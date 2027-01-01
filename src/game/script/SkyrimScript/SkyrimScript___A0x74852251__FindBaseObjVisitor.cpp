@@ -1,6 +1,6 @@
 // SkyrimScript___A0x74852251__FindBaseObjVisitor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript___A0x74852251__FindBaseObjVisitor.h
-#include "types/Struct_140231280.h"
+#include "types/_nested.h"
 #include "types/InventoryEntryData.h"
 #include "types/SkyrimScript___A0x74852251__FindBaseObjVisitor.h"
 #include "global_names.h"  // global names
@@ -22,15 +22,15 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 unsigned int SkyrimScript___A0x74852251__FindBaseObjVisitor::Visit(char* list__p /* src: GUESS (medium) */) {
     InventoryEntryData* list = (InventoryEntryData*)list__p;
     SKD_FN(1409babb0);
-    Struct_140231280* node = (Struct_140231280*)list->extraLists;  // src: GUESS (medium)
+    clib::BSSimpleList<ExtraDataList*>* node = (clib::BSSimpleList<ExtraDataList*>*)list->extraLists;  // src: GUESS (medium)
     unsigned short key16 = 0;  // src: GUESS (medium)
     unsigned int out32 = 0;  // src: GUESS (low)
     bool keepGoing = true;  // src: GUESS (high)
     while (node) {
         if (!keepGoing)
             break;
-        if (node->extraList) {
-            ExtraDataList_GetUniqueID(node->extraList, &key16, &out32);
+        if (node->item) {
+            ExtraDataList_GetUniqueID(node->item, &key16, &out32);
             unsigned short selfKey = this->targetInventoryID;  // src: GUESS (medium)
             keepGoing = (key16 != selfKey);
             if (key16 == selfKey)

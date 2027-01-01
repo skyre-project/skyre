@@ -30,7 +30,7 @@ struct BSPrecomputedNavmeshInfoSearch : public BSNavmeshInfoSearch {
     // flat union member was: const BSPrecomputedNavmeshInfoSearch_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long* Construct();                  // sub_1411c8a20
+    __declspec(noinline) long long* Construct();                  // sub_1411c8a20
     SKD_METHOD BSPrecomputedNavmeshInfoSearch* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411c95d0
 };
 

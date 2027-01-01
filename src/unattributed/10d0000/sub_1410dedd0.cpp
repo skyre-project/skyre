@@ -29,26 +29,22 @@ static_assert(sizeof(Struct_1410dedd0_self) == 0x18, "Struct_1410dedd0_self layo
 extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned long long hkpCharacterProxy_getShapePhantom(void* a);  // 140b9ddf0
 
-extern "C" unsigned int sub_1410dedd0(Struct_1410dedd0_self* self /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_1410dedd0(Struct_1410dedd0_self* self /* src: GUESS (medium) */) throw(...) {
     unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTag;  // src: GUESS (high)
-    try {
-        savedTag = *tlsTag;
-        *tlsTag = MC_HAVOK_CONTROLLER;
-        Opaque_1410dedd0_innerRef* innerRef = (Opaque_1410dedd0_innerRef*)self->innerRef;  // src: GUESS (medium)
-        if (innerRef) {
-            Struct_1410dedd0_owner* owner = (Struct_1410dedd0_owner*)(hkpCharacterProxy_getShapePhantom(innerRef));  // src: GUESS (medium)
-            if (owner) {
-                NiRefObject* refObj = (NiRefObject*)owner->unk18;  // src: GUESS (medium) [retyped refObj -> NiRefObject: GUESS (confidence: low), read off the code]
-                if (refObj) {
-                    // Drop the refcount; the last release runs the object's destructor slot.
-                    if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
-                        refObj->DeleteThis();
-                }
+    savedTag = *tlsTag;
+    *tlsTag = MC_HAVOK_CONTROLLER;
+    Opaque_1410dedd0_innerRef* innerRef = (Opaque_1410dedd0_innerRef*)self->innerRef;  // src: GUESS (medium)
+    if (innerRef) {
+        Struct_1410dedd0_owner* owner = (Struct_1410dedd0_owner*)(hkpCharacterProxy_getShapePhantom(innerRef));  // src: GUESS (medium)
+        if (owner) {
+            NiRefObject* refObj = (NiRefObject*)owner->unk18;  // src: GUESS (medium) [retyped refObj -> NiRefObject: GUESS (confidence: low), read off the code]
+            if (refObj) {
+                // Drop the refcount; the last release runs the object's destructor slot.
+                if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
+                    refObj->DeleteThis();
             }
         }
-    } catch (...) {
-        throw;
     }
     *tlsTag = savedTag;
     return savedTag;  // src: GUESS (low)

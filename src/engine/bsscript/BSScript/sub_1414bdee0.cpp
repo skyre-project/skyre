@@ -6,7 +6,7 @@
 #include "types/BSScript__IVMSaveLoadInterface.h"
 #include "types/Struct_1414bc7c0.h"
 #include <intrin.h>
-#include "types/Struct_1414aafe0.h"
+#include "types/BSScript__Internal__WritableStringTable.h"
 #include "types/BSScript__Internal__IFuncCallQuery.h"
 #include "skd_ints.h"
 

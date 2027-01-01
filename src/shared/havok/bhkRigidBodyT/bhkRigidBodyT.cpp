@@ -374,23 +374,19 @@ void bhkRigidBodyT::PostInit(char* src /* src: GUESS (medium) */) {
 // sub_141081960  name: bhkRigidBodyT::~bhkRigidBodyT  // src: COMMONLIB (vtable slot 0x0: ~bhkRigidBodyT() override)
 bhkRigidBodyT* bhkRigidBodyT::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141081960);
-    try {
-        (*(void**)this) = bhkRigidBodyT_vftable;
-        bhkRigidBody_Kill(this);
-        --g_bhkRigidBodyT_count;
-        bhkRigidBody_dtor(this);
-        if ((flags & 1) == 0)
-            return this;
-        if ((flags & 4) != 0) {
-            // flag 4: release through the aligned-free path
-            crt_global_delete(this, 0x60);
-            return this;
-        }
-        MemoryManager::Instance().Deallocate(this, true);
+    (*(void**)this) = bhkRigidBodyT_vftable;
+    bhkRigidBody_Kill(this);
+    --g_bhkRigidBodyT_count;
+    bhkRigidBody_dtor(this);
+    if ((flags & 1) == 0)
         return this;
-    } catch (...) {
-        throw;
+    if ((flags & 4) != 0) {
+        // flag 4: release through the aligned-free path
+        crt_global_delete(this, 0x60);
+        return this;
     }
+    MemoryManager::Instance().Deallocate(this, true);
+    return this;
 }
 
 // sub_141081520  name: bhkRigidBodyT::SetRotation  // src: COMMONLIB (vtable slot 0x36: void SetRotation(hkQuaternion& a_rotation) override)

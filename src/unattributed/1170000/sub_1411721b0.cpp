@@ -15,14 +15,10 @@ struct Opaque_1411721b0_obj;
 
 extern "C" void GFxResource_Release_07fb0(void* self);  // 140d07fb0
 
-extern "C" long long sub_1411721b0(Struct_1411721b0_holder* holder /* src: GUESS (low) */) {
+extern "C" long long sub_1411721b0(Struct_1411721b0_holder* holder /* src: GUESS (low) */) throw(...) {
     s64 result;
-    try {
-        Opaque_1411721b0_obj* obj = (Opaque_1411721b0_obj*)holder->resource;  // src: GUESS (medium) pointer loaded from holder
-        if (obj)
-            GFxResource_Release_07fb0(obj);
-    } catch (...) {
-        throw;
-    }
+    Opaque_1411721b0_obj* obj = (Opaque_1411721b0_obj*)holder->resource;  // src: GUESS (medium) pointer loaded from holder
+    if (obj)
+        GFxResource_Release_07fb0(obj);
     return result;
 }

@@ -10,14 +10,10 @@ extern "C" void ExtraDataList_RemoveExtra(void* self, void* a, bool b);  // 1401
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 
-extern "C" void sub_14016d9b0(ExtraDataList* self /* src: GUESS (high) */) {
+extern "C" void sub_14016d9b0(ExtraDataList* self /* src: GUESS (high) */) throw(...) {
     char* lock = (char*)&self->_lock;  // src: GUESS (medium) lock field at +0x18
-    try {
-        BSReadWriteLock_LockForWrite(lock);
-        ExtraPersistentCell* found = (ExtraPersistentCell*)BaseExtraList_GetExtraByType(self, 0x6b);  // src: GUESS (low) lookup result [retyped found -> ExtraPersistentCell: GUESS (confidence: low), read off the code]
-        if (found) ExtraDataList_RemoveExtra(self, found, true);
-        if (lock) BSReadWriteLock_UnlockForWrite(lock);
-    } catch (...) {
-        throw;
-    }
+    BSReadWriteLock_LockForWrite(lock);
+    ExtraPersistentCell* found = (ExtraPersistentCell*)BaseExtraList_GetExtraByType(self, 0x6b);  // src: GUESS (low) lookup result [retyped found -> ExtraPersistentCell: GUESS (confidence: low), read off the code]
+    if (found) ExtraDataList_RemoveExtra(self, found, true);
+    if (lock) BSReadWriteLock_UnlockForWrite(lock);
 }

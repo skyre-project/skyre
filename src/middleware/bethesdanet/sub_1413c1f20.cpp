@@ -40,12 +40,8 @@ static_assert(sizeof(Struct_1413c1f20_src) == 0x21, "Struct_1413c1f20_src layout
 extern "C" void* FixedString_FixedString_Move_0c6e0(void* dst, void* src);  // 14130c6e0
 extern "C" void FixedString_Append_70cc0(void* dst, void* src, long long n);  // 141270cc0
 
-extern "C" void* sub_1413c1f20(Struct_1413c1f20_a1* self, Struct_1413c1f20_a2* source /* src: GUESS (medium) */) {
-    try {
-        FixedString_FixedString_Move_0c6e0(self, source);
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_1413c1f20(Struct_1413c1f20_a1* self, Struct_1413c1f20_a2* source /* src: GUESS (medium) */) throw(...) {
+    FixedString_FixedString_Move_0c6e0(self, source);
     {
         Struct_1413c1f20_dst* dst = (Struct_1413c1f20_dst*)&self->secondText;
         Struct_1413c1f20_src* src = (Struct_1413c1f20_src*)&source->secondText;

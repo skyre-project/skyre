@@ -51,7 +51,7 @@ struct MessageBoxMenu : public IMenu {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD MessageBoxMenu* Construct();             // sub_1409624b0
     SKD_METHOD unsigned char Create(Opaque_140962940_buttons* buttons /* src: GUESS (low) */, bool allowCancel /* src: GUESS (low) */, unsigned int messageType /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, char* extra /* src: GUESS (low) */); // sub_140962940
-    SKD_METHOD long long Accept_140962e80(FxDelegateHandler__CallbackProcessor* processor /* src: GUESS (high) */); // sub_140962e80
+    __declspec(noinline) long long Accept_140962e80(FxDelegateHandler__CallbackProcessor* processor /* src: GUESS (high) */); // sub_140962e80
     SKD_METHOD int ProcessMessage_140963050(UIMessage* message /* src: GUESS (medium) */); // sub_140963050
     SKD_METHOD void RemoveMessageFromQueue(MessageBoxData* message /* src: GUESS (medium) */); // sub_140963410
     SKD_METHOD IMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140964150

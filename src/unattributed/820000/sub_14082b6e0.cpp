@@ -16,17 +16,13 @@ static_assert(sizeof(Struct_14082b6e0_self) == 0x810, "Struct_14082b6e0_self lay
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 
-extern "C" void sub_14082b6e0(Struct_14082b6e0_self* self /* src: GUESS (medium) */) {
-    try {
-        char* dataPtr = (char*)&self->dataPtr;  // src: GUESS (medium) inline buffer or heap pointer
-        if (self->allocFlags >= 0)
-            dataPtr = (char*)self->dataPtr;
-        if (dataPtr) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(self);
-            self->count = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&self->count);
-    } catch (...) {
-        throw;
+extern "C" void sub_14082b6e0(Struct_14082b6e0_self* self /* src: GUESS (medium) */) throw(...) {
+    char* dataPtr = (char*)&self->dataPtr;  // src: GUESS (medium) inline buffer or heap pointer
+    if (self->allocFlags >= 0)
+        dataPtr = (char*)self->dataPtr;
+    if (dataPtr) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(self);
+        self->count = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&self->count);
 }

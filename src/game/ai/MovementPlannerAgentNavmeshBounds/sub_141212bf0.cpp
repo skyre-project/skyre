@@ -25,7 +25,7 @@ extern "C" void VelocityObstacle_ObstaclePolygon_dtor(void* elem);  // 141247d70
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 
-extern "C" void sub_141212bf0(Struct_141212bf0_self* self /* src: GUESS (medium) */) {
+extern "C" void sub_141212bf0(Struct_141212bf0_self* self /* src: GUESS (medium) */) throw(...) {
     int headFlags = ((int*)self)[0];  // src: GUESS (medium) sign bit selects inline vs heap storage
     Struct_141212bf0_elemsInline* elemsInline = (Struct_141212bf0_elemsInline*)self->polygons;  // src: GUESS (medium) inline array slot at +8
     void** elems = (void**)elemsInline;  // src: GUESS (medium) element base pointer
@@ -38,19 +38,13 @@ extern "C" void sub_141212bf0(Struct_141212bf0_self* self /* src: GUESS (medium)
         if (*elemCount) {
             size_t remaining = (unsigned int)*elemCount;  // src: GUESS (high) loop counter
             do {
-                try {
-                    VelocityObstacle_ObstaclePolygon_dtor(elemsInline);
-                } catch (...) { throw; }
+                VelocityObstacle_ObstaclePolygon_dtor(elemsInline);
                 elemsInline = (Struct_141212bf0_elemsInline*)&elemsInline->next;
                 --remaining;
             } while (remaining);
         }
-        try {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(self);
-        } catch (...) { throw; }
+        BSTSmallArrayHeapAllocatorCore_Deallocate(self);
         *elemCount = 0;
     }
-    try {
-        BSTArrayBase_dtor_e0ca0();
-    } catch (...) { throw; }
+    BSTArrayBase_dtor_e0ca0();
 }

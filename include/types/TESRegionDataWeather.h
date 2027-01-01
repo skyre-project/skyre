@@ -50,7 +50,7 @@ struct TESRegionDataWeather : public TESRegionData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESRegionDataWeather* Construct_140253a80(); // sub_140253a80
-    SKD_METHOD TESRegionDataWeather* Construct_140253ac0(TESRegionDataWeather* src /* src: GUESS (medium) */); // sub_140253ac0
+    __declspec(noinline) TESRegionDataWeather* Construct_140253ac0(TESRegionDataWeather* src /* src: GUESS (medium) */); // sub_140253ac0
     SKD_METHOD TESRegionDataWeather* Construct_140253b30(TESRegionDataWeather* other /* src: GUESS (medium) */); // sub_140253b30
     SKD_METHOD TESRegionDataWeather* ConstructSelf_140253c20(); // sub_140253c20
     SKD_METHOD void BlendInto(TESRegionData* apRegionData /* name src: FO4_PDB */, int aiTotalBlending /* name src: FO4_PDB */);          // sub_140253d20

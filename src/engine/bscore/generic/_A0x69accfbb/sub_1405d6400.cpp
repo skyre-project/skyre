@@ -33,48 +33,44 @@ struct ScrapFunctor {
 };
 
 }  // namespace
-extern "C" int sub_1405d6400(_A0x69accfbb__CastWornEnchantmentsVisitor* list /* src: GUESS (medium) */, Struct_1405d6400* args /* src: GUESS (medium) */) {
-    try {
-        Struct_1406d5c60* nextEntry = args->unk08;  // src: GUESS (medium)
-        unsigned i = 0;  // src: GUESS (medium)
-        BaseExtraList* firstItem;  // src: GUESS (medium)
-        if (nextEntry)
-            firstItem = (BaseExtraList*)nextEntry->unk00;
-        else
-            firstItem = 0;
-        TESForm* handler = (TESForm*)TESEnchantableForm_GetFormEnchanting((TESForm*)args->enchantedItem, firstItem);  // src: GUESS (medium)
-        if (handler && !((EnchantmentItem*)handler)->GetCastingType() && !((EnchantmentItem*)handler)->GetDelivery()) {
-            Opaque_1405d6400_item* item = (Opaque_1405d6400_item*)args->enchantedItem;  // src: GUESS (medium)
-            unsigned foundIndex = 0xFFFFFFFF;  // src: GUESS (medium)
-            unsigned count = list->castItems.size;  // src: GUESS (medium)
-            if (count) {
-                while (foundIndex == 0xFFFFFFFF) {
-                    foundIndex = i;
-                    if (((void**)*(void***)&list->castItems)[i] != item)
-                        foundIndex = 0xFFFFFFFF;
-                    if (++i >= count) {
-                        if (foundIndex != 0xFFFFFFFF)
-                            return 1;
-                        goto LABEL_13;
-                    }
-                }
-            } else {
-            LABEL_13:
-                // Not yet registered: append it to the list.
-                if (Actor_CanCastWornEnchantments(list->actor, args, count, item)) {
-                    MagicCaster_CastWornEnchantment((MagicCaster*)list->caster, (MagicItem*)handler, (TESBoundObject*)args->enchantedItem, 1);
-                    Opaque_1405d6400_item* itemCopy = (Opaque_1405d6400_item*)args->enchantedItem;  // src: GUESS (medium)
-                    ScrapFunctor scrapAlloc;  // src: GUESS (medium)
-                    scrapAlloc.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-                    scrapAlloc.data = &list->castItemsAllocator[0];
-                    unsigned newIndex = BSTArrayBase_AddUninitialized(&list->castItems.size, &scrapAlloc,  // src: GUESS (low)
-                                                                      list->castItems.capacity, 8);  // src: GUESS (medium)
-                    ((void**)*(void***)&list->castItems)[newIndex] = itemCopy;
+extern "C" int sub_1405d6400(_A0x69accfbb__CastWornEnchantmentsVisitor* list /* src: GUESS (medium) */, Struct_1405d6400* args /* src: GUESS (medium) */) throw(...) {
+    Struct_1406d5c60* nextEntry = args->unk08;  // src: GUESS (medium)
+    unsigned i = 0;  // src: GUESS (medium)
+    BaseExtraList* firstItem;  // src: GUESS (medium)
+    if (nextEntry)
+        firstItem = (BaseExtraList*)nextEntry->unk00;
+    else
+        firstItem = 0;
+    TESForm* handler = (TESForm*)TESEnchantableForm_GetFormEnchanting((TESForm*)args->enchantedItem, firstItem);  // src: GUESS (medium)
+    if (handler && !((EnchantmentItem*)handler)->GetCastingType() && !((EnchantmentItem*)handler)->GetDelivery()) {
+        Opaque_1405d6400_item* item = (Opaque_1405d6400_item*)args->enchantedItem;  // src: GUESS (medium)
+        unsigned foundIndex = 0xFFFFFFFF;  // src: GUESS (medium)
+        unsigned count = list->castItems.size;  // src: GUESS (medium)
+        if (count) {
+            while (foundIndex == 0xFFFFFFFF) {
+                foundIndex = i;
+                if (((void**)*(void***)&list->castItems)[i] != item)
+                    foundIndex = 0xFFFFFFFF;
+                if (++i >= count) {
+                    if (foundIndex != 0xFFFFFFFF)
+                        return 1;
+                    goto LABEL_13;
                 }
             }
+        } else {
+        LABEL_13:
+            // Not yet registered: append it to the list.
+            if (Actor_CanCastWornEnchantments(list->actor, args, count, item)) {
+                MagicCaster_CastWornEnchantment((MagicCaster*)list->caster, (MagicItem*)handler, (TESBoundObject*)args->enchantedItem, 1);
+                Opaque_1405d6400_item* itemCopy = (Opaque_1405d6400_item*)args->enchantedItem;  // src: GUESS (medium)
+                ScrapFunctor scrapAlloc;  // src: GUESS (medium)
+                scrapAlloc.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+                scrapAlloc.data = &list->castItemsAllocator[0];
+                unsigned newIndex = BSTArrayBase_AddUninitialized(&list->castItems.size, &scrapAlloc,  // src: GUESS (low)
+                                                                  list->castItems.capacity, 8);  // src: GUESS (medium)
+                ((void**)*(void***)&list->castItems)[newIndex] = itemCopy;
+            }
         }
-        return 1;
-    } catch (...) {
-        throw;
     }
+    return 1;
 }

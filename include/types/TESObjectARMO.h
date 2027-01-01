@@ -179,7 +179,7 @@ struct TESObjectARMO : public TESBoundObject, public TESFullName, public TESRace
     SKD_METHOD void* Construct();                       // sub_14027d710
     SKD_METHOD void Destruct();                         // sub_14027d900
     SKD_METHOD long long Copy(TESObjectARMO* apCopy /* name src: FO4_PDB */);           // sub_14027e4f0
-    SKD_METHOD void* GetDefaultKeyword_14027ed60();     // sub_14027ed60
+    __declspec(noinline) void* GetDefaultKeyword_14027ed60();     // sub_14027ed60
     SKD_METHOD int GetArmorSkillActorValue();           // sub_14027edf0
     SKD_METHOD TESObjectARMO* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14027ef80
     SKD_METHOD void CopyFromTemplate();                 // sub_14027e620

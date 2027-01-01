@@ -11,7 +11,7 @@ struct NiBlendInterpolator__InterpArrayItem {
     SKD_METHOD void LoadBinary(NiStream* stream /* src: GUESS (high) */); // sub_140f5d110
     SKD_METHOD int SaveBinary(void* ctx__p);            // sub_140f5d220
     SKD_METHOD bool IsEqual(void* rhs__p);              // sub_140f5d340
-    SKD_METHOD void** ctor();                // sub_140f5d440
+    __declspec(noinline) void** ctor();                // sub_140f5d440
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* interpolator;                      // 00  // src: FO4_PDB (confidence: high) InterpArrayItem::m_spInterpolator (interpolator linked on load and compared by IsEqual)

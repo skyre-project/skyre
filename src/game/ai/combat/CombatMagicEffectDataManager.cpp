@@ -44,41 +44,37 @@ extern "C" bool BSTScatterTable_InsertOrAssign_4a720(void*, const void*, const v
 char* CombatMagicEffectDataManager::Construct_140833180() {
     SKD_FN(140833180);
     CombatMagicEffectDataManager* self /* src: GUESS (medium) */ = this;
-    try {
-        unsigned int recordIndex;  // src: GUESS (medium)
-        Struct_140833180_recordPtr* record;  // src: GUESS (medium)
-        Struct_140833180_recordPtr* recordPtr;  // src: GUESS (medium)
-        unsigned long long key;  // src: GUESS (medium)
-        char scratch;  // src: GUESS (low)
-        CombatMagicEffectDataManager_pInstance = self;
-        *(unsigned long long*)((Struct_140833180_self_2*)self)->unk14 = 0;
-        self->effectDataMap.good = 0;
-        self->effectDataMap.sentinel = g_CombatMagicEffectDataManager_ctor_data_2;
-        self->effectDataMap.entries = 0;
-        recordIndex = 0;
-        if (g_CombatMagicEffectDataManager_ctor_int != 0) {
-            do {
-                record = (Struct_140833180_recordPtr*)ARRAY_ELEMENT(Struct_140833180_DAT_1420b98d0_el, g_CombatMagicEffectDataManager_ctor_data, recordIndex);
-                recordPtr = record;
-                // Build the key from record bytes 4, 8, 9 and the leading dword.
-                key = (unsigned long long)(unsigned char)record->unk08 | (2ULL * (unsigned long long)(unsigned char)record->unk09) | (unsigned long long)((((unsigned int)(unsigned char)record->unk04) | (record->unk00 << 8)) << 8);
+    unsigned int recordIndex;  // src: GUESS (medium)
+    Struct_140833180_recordPtr* record;  // src: GUESS (medium)
+    Struct_140833180_recordPtr* recordPtr;  // src: GUESS (medium)
+    unsigned long long key;  // src: GUESS (medium)
+    char scratch;  // src: GUESS (low)
+    CombatMagicEffectDataManager_pInstance = self;
+    *(unsigned long long*)((Struct_140833180_self_2*)self)->unk14 = 0;
+    self->effectDataMap.good = 0;
+    self->effectDataMap.sentinel = g_CombatMagicEffectDataManager_ctor_data_2;
+    self->effectDataMap.entries = 0;
+    recordIndex = 0;
+    if (g_CombatMagicEffectDataManager_ctor_int != 0) {
+        do {
+            record = (Struct_140833180_recordPtr*)ARRAY_ELEMENT(Struct_140833180_DAT_1420b98d0_el, g_CombatMagicEffectDataManager_ctor_data, recordIndex);
+            recordPtr = record;
+            // Build the key from record bytes 4, 8, 9 and the leading dword.
+            key = (unsigned long long)(unsigned char)record->unk08 | (2ULL * (unsigned long long)(unsigned char)record->unk09) | (unsigned long long)((((unsigned int)(unsigned char)record->unk04) | (record->unk00 << 8)) << 8);
+            BSTScatterTable_InsertOrAssign_4a720(&self->effectDataMap.pad08, &key, &recordPtr, &scratch);  // src: GUESS (low)
+            if (!record->unk00) {
+                // Zero leading dword: emit four extra keys with different flag bits.
+                key = (unsigned long long)(unsigned char)record->unk08 | (2ULL * ((unsigned long long)(unsigned char)record->unk09 | 0x28000ULL)) | ((unsigned long long)(unsigned char)record->unk04 << 8);
                 BSTScatterTable_InsertOrAssign_4a720(&self->effectDataMap.pad08, &key, &recordPtr, &scratch);  // src: GUESS (low)
-                if (!record->unk00) {
-                    // Zero leading dword: emit four extra keys with different flag bits.
-                    key = (unsigned long long)(unsigned char)record->unk08 | (2ULL * ((unsigned long long)(unsigned char)record->unk09 | 0x28000ULL)) | ((unsigned long long)(unsigned char)record->unk04 << 8);
-                    BSTScatterTable_InsertOrAssign_4a720(&self->effectDataMap.pad08, &key, &recordPtr, &scratch);  // src: GUESS (low)
-                    key = (unsigned long long)(unsigned char)record->unk08 | (2ULL * ((unsigned long long)(unsigned char)record->unk09 | 0x100000ULL)) | ((unsigned long long)(unsigned char)record->unk04 << 8);
-                    BSTScatterTable_InsertOrAssign_4a720(&self->effectDataMap.pad08, &key, &recordPtr, &scratch);  // src: GUESS (low)
-                    key = (unsigned long long)(unsigned char)record->unk08 | (2ULL * ((unsigned long long)(unsigned char)record->unk09 | 0x20000ULL)) | ((unsigned long long)(unsigned char)record->unk04 << 8);
-                    BSTScatterTable_InsertOrAssign_4a720(&self->effectDataMap.pad08, &key, &recordPtr, &scratch);  // src: GUESS (low)
-                    key = (unsigned long long)(unsigned char)record->unk08 | (2ULL * ((unsigned long long)(unsigned char)record->unk09 | 0x110000ULL)) | ((unsigned long long)(unsigned char)record->unk04 << 8);
-                    BSTScatterTable_InsertOrAssign_4a720(&self->effectDataMap.pad08, &key, &recordPtr, &scratch);  // src: GUESS (low)
-                }
-                ++recordIndex;
-            } while (recordIndex < g_CombatMagicEffectDataManager_ctor_int);
-        }
-        return (char*)self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+                key = (unsigned long long)(unsigned char)record->unk08 | (2ULL * ((unsigned long long)(unsigned char)record->unk09 | 0x100000ULL)) | ((unsigned long long)(unsigned char)record->unk04 << 8);
+                BSTScatterTable_InsertOrAssign_4a720(&self->effectDataMap.pad08, &key, &recordPtr, &scratch);  // src: GUESS (low)
+                key = (unsigned long long)(unsigned char)record->unk08 | (2ULL * ((unsigned long long)(unsigned char)record->unk09 | 0x20000ULL)) | ((unsigned long long)(unsigned char)record->unk04 << 8);
+                BSTScatterTable_InsertOrAssign_4a720(&self->effectDataMap.pad08, &key, &recordPtr, &scratch);  // src: GUESS (low)
+                key = (unsigned long long)(unsigned char)record->unk08 | (2ULL * ((unsigned long long)(unsigned char)record->unk09 | 0x110000ULL)) | ((unsigned long long)(unsigned char)record->unk04 << 8);
+                BSTScatterTable_InsertOrAssign_4a720(&self->effectDataMap.pad08, &key, &recordPtr, &scratch);  // src: GUESS (low)
+            }
+            ++recordIndex;
+        } while (recordIndex < g_CombatMagicEffectDataManager_ctor_int);
     }
+    return (char*)self;  // src: GUESS (low)
 }

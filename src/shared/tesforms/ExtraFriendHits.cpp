@@ -2,7 +2,6 @@
 // Layout: types/ExtraFriendHits.h
 #include "types/ExtraFriendHits.h"
 #include <new>
-#include "types/Struct_140185180.h"
 #include "mem_tag_ref_rwlock_havok_alloc.h"
 #include "global_names.h"  // global names
 extern "C" char vtbl_1417ea138[];
@@ -81,17 +80,17 @@ ExtraFriendHits* ExtraFriendHits::Destruct_14017ca80(char freeMemory /* src: GUE
 // sub_140185180 -- under alloc tag: refresh, then append current time to float array if enough elapsed since last
 void ExtraFriendHits::AddHit() {
     SKD_FN(140185180);
-    Struct_140185180* self = (Struct_140185180*)this;
+    ExtraFriendHits* self = (ExtraFriendHits*)this;
     AutoMemContext tag(MC_GAME_EXTRADATA);
     ExtraFriendHits_RemoveOldHits(self);
     float now = AITimer_fTimer;  // src: GUESS (medium) current time global
     // Append a timestamp only when the array is empty or enough time has passed since the last entry.
-    if (*(int*)&self->hitCount < 1 || fFriendMinimumLastHitTime <= now - *(float*)((char*)self->hitTimes + (unsigned long long)(*(int*)&self->hitCount - 1) * 4)) {
+    if (*(int*)&self->hits.size < 1 || fFriendMinimumLastHitTime <= now - *(float*)((char*)(*(uint64_t*)&self->hits.data) + (unsigned long long)(*(int*)&self->hits.size - 1) * 4)) {
         Functor searchFunctor;  // src: GUESS (medium) functor passed to the array-grow helper
         searchFunctor.vt = vtbl_1417e16e8;
-        searchFunctor.arr = &self->hitTimes;
-        unsigned slot = BSTArrayBase_AddUninitialized(&self->hitCount, &searchFunctor, self->unk18, 4);  // src: GUESS (medium) index of the written element
-        if (slot != 0xffffffffu) *(float*)((char*)self->hitTimes + (unsigned long long)slot * 4) = now;
+        searchFunctor.arr = &(*(uint64_t*)&self->hits.data);
+        unsigned slot = BSTArrayBase_AddUninitialized(&self->hits.size, &searchFunctor, self->hits.capacity, 4);  // src: GUESS (medium) index of the written element
+        if (slot != 0xffffffffu) *(float*)((char*)(*(uint64_t*)&self->hits.data) + (unsigned long long)slot * 4) = now;
     }
 }
 
@@ -99,8 +98,8 @@ void ExtraFriendHits::AddHit() {
 // sub_140185260 -- under alloc tag: refresh, return count (+0x20)
 unsigned ExtraFriendHits::GetHitCount() {
     SKD_FN(140185260);
-    Struct_140185180* self = (Struct_140185180*)this;
+    ExtraFriendHits* self = (ExtraFriendHits*)this;
     AutoMemContext tag(MC_GAME_EXTRADATA);
-    ((void (*)(Struct_140185180* self))ExtraFriendHits_RemoveOldHits)(self);
-    return self->hitCount;
+    ((void (*)(ExtraFriendHits* self))ExtraFriendHits_RemoveOldHits)(self);
+    return self->hits.size;
 }

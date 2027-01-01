@@ -54,7 +54,7 @@ struct CombatMagicCasterLight : public CombatMagicCaster {
     SKD_METHOD unsigned int CheckStartCast_140836880(CombatController* apCombatController /* name src: FO4_PDB */); // sub_140836880
     SKD_METHOD CombatMagicCasterLight* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_14083f680
     static SKD_METHOD bool CheckShouldEquip(CombatController* self /* src: GUESS (medium) */, CombatInventoryItemMagicT* other /* src: GUESS (low) */); // sub_140836750
-    SKD_METHOD unsigned GetObjectType_140850a70();      // sub_140850a70
+    __declspec(noinline) unsigned GetObjectType_140850a70();      // sub_140850a70
 };
 
 static_assert(sizeof(CombatMagicCasterLight) == 0x20, "CombatMagicCasterLight layout");

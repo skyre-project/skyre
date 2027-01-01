@@ -3,7 +3,7 @@
 #include "types/Struct_1409644d0.h"
 #include "types/UI3DSceneManager.h"
 #include "types/BSFadeNode.h"
-#include "types/Struct_140152b50.h"
+#include "types/BSResourceEntry.h"
 #include "global_names.h"  // global names
 #include "types/MistMenu.h"
 
@@ -76,7 +76,7 @@ extern "C" void sub_140965a90(const char* key /* src: GUESS (medium) */, int* pa
                     UI3DSceneManager_pInstance->DetachChild(modelChild);
             }
         }
-        Struct_140152b50* node2 = (Struct_140152b50*)(((Struct_140965a90_DAT_143258430*)MistMenu_pMenu)->logoModel);  // src: GUESS (low)
+        BSResourceEntry* node2 = (BSResourceEntry*)(((Struct_140965a90_DAT_143258430*)MistMenu_pMenu)->logoModel);  // src: GUESS (low)
         if (node2) {
             ((Struct_140965a90_DAT_143258430*)MistMenu_pMenu)->logoModel = nullptr;
             BSModelDB_ReleaseEntry(node2);

@@ -5,7 +5,7 @@
 // vtbl_141b0bcf8 and finalises. Then attaches the client shared_ptr (a2, passed by value: AddRef'd copies go to
 // sub_1413d48b0 and sub_1413d3f00, and a2 itself is released at the end), sets the content type, builds the
 // JSON body from a3[1] (sub_1412ffe50) and assigns it to +0x21fb8. Returns self.
-#include "types/Struct_14134dc00.h"
+#include "bnet_request_object.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -86,7 +86,7 @@ struct UrlGuard {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char* sub_1413d7540(Struct_14134dc00* self, void** session /* src: GUESS (medium) */, void** pair /* src: GUESS (medium) */, void** callback /* src: GUESS (medium) */) {
+extern "C" char* sub_1413d7540(bnet::JsonRequest* self, void** session /* src: GUESS (medium) */, void** pair /* src: GUESS (medium) */, void** callback /* src: GUESS (medium) */) {
     {
         unsigned long long url[506];
         UrlGuard g{url};
@@ -96,10 +96,10 @@ extern "C" char* sub_1413d7540(Struct_14134dc00* self, void** session /* src: GU
         if (s->capacityEnd == s->begin)
             data = &s->inlineText;
         bnet_Request_ctor_d39a0(self, 0xa, data, 2, 0, 0);
-        self->unk00 = bnet_HttpRequest_void_t_vftable;
-        JsonWriter_ctor_ffec0((char*)&self->jsonWriter);
-        self->callback = callback[0];
-        self->callbackDeleter = callback[1];
+        bnet::SetVtbl(self, bnet_HttpRequest_void_t_vftable);
+        JsonWriter_ctor_ffec0((char*)bnet::WriterOf(self));
+        self->callback.object = callback[0];
+        self->callback.deleter = (void (*)(void*))callback[1];
         callback[0] = 0;
         callback[1] = 0;
         self->error = 0;
@@ -107,7 +107,7 @@ extern "C" char* sub_1413d7540(Struct_14134dc00* self, void** session /* src: GU
         void* accept = wstr_ApplicationJson;
         bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &accept);
     }
-    self->unk00 = vtbl_141b0bcf8;
+    bnet::SetVtbl(self, vtbl_141b0bcf8);
     bnet_Request_AddStandardHeaders(self);
 
     SP sessionCopy = {0, 0};
@@ -135,7 +135,7 @@ extern "C" char* sub_1413d7540(Struct_14134dc00* self, void** session /* src: GU
     {
         void* body[526];
         JsonWriter_JsonWriter_Clear(body, pair[1]);
-        JsonWriter_assign(&self->jsonWriter, body);
+        JsonWriter_assign(bnet::WriterOf(self), body);
         bnet_TextBuffers_Clear(body);
     }
 

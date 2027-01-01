@@ -36,14 +36,6 @@ static_assert(sizeof(Struct_1403476d0_entry) == 0x20, "Struct_1403476d0_entry la
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_14183b4e0[];
 namespace {
-// Struct_140347680_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140347680_self {
-    unsigned char _pad_0[0x40];
-    unsigned int refObjectCount;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140347680_self) == 0x44, "Struct_140347680_self layout");
-}
-namespace {
 struct ListNode {
     void* item;
     ListNode* next;
@@ -193,7 +185,7 @@ char ScriptCompileData::VerifyReferencedObjectList() {
 // sub_140347680: 1-based indexed lookup in BSSimpleList at +0x60 bounded by count at +0x40
 void* ScriptCompileData::GetReferencedObject_140347680(unsigned int index) {
     SKD_FN(140347680);
-    Struct_140347680_self* self = (Struct_140347680_self*)this;
+    ScriptCompileData* self = (ScriptCompileData*)this;
     if (!index || index > self->refObjectCount)
         return 0;
 

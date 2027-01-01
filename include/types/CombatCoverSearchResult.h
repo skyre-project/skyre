@@ -48,7 +48,7 @@ struct CombatCoverSearchResult : public CombatObject {
     SKD_METHOD CombatCoverSearchResult* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140816150
     SKD_METHOD char GetResult(volatile long** refSlot /* src: GUESS (medium) */);        // sub_140814710
     SKD_METHOD CombatCoverSearchResult* Construct_1408145f0(CombatCoverSearch* search); // sub_1408145f0
-    SKD_METHOD unsigned GetObjectType_140816e00();      // sub_140816e00
+    __declspec(noinline) unsigned GetObjectType_140816e00();      // sub_140816e00
 };
 
 static_assert(sizeof(CombatCoverSearchResult) == 0x20, "CombatCoverSearchResult layout");

@@ -105,16 +105,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // NOTE: retail's trailing indirect jump table is not recovered; tail emitted as a plain sink call.
 struct Opaque_14026a180_fp;
 namespace {
-// Struct_14026a180_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14026a180_actor {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x94];
-    unsigned char flags;  // 9C  src: GUESS (low) (field of TESCombatStyle)
-    unsigned char _pad_9D[0x3];
-};
-static_assert(sizeof(Struct_14026a180_actor) == 0xA0, "Struct_14026a180_actor layout");
-}
-namespace {
 // Struct_14026a180_sink: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14026a180_sink {
     void* unk00;  // 00
@@ -338,10 +328,10 @@ TESCombatStyle* TESCombatStyle::DeletingDtor(unsigned int deleteFlags /* src: GU
 // NOTE: retail's trailing indirect jump table is not recovered; tail emitted as a plain sink call.
 void TESCombatStyle::DisplayDebugText(void* apDebugText__p) {
     SKD_FN(14026a180);
-    Struct_14026a180_actor* actor /* src: GUESS (medium) */ = (Struct_14026a180_actor*)this;
+    TESCombatStyle* actor /* src: GUESS (medium) */ = (TESCombatStyle*)this;
     Struct_14026a180_sink* apDebugText /* name src: FO4_PDB */ = (Struct_14026a180_sink*)apDebugText__p;
     Struct_14026a180_sinkVtbl* sinkVtbl = (Struct_14026a180_sinkVtbl*)apDebugText->unk00;  // src: GUESS (high)
-    const char* styleName = ((const char* (*)(void*))(((void**)actor->unk00))[400 / 8])(actor);  // src: GUESS (medium)
+    const char* styleName = ((const char* (*)(void*))(((void**)(*(void**)actor)))[400 / 8])(actor);  // src: GUESS (medium)
     ((void (*)(void*, int, int, const char*, ...))sinkVtbl->unk30)(apDebugText, 0, 1, "COMBAT STYLE: %s", styleName);
     ((void (*)(void*, int, int))(((void**)apDebugText->unk00))[0x10 / 8])(apDebugText, 0, 1);
     ((void (*)(void*, int, int))(((void**)apDebugText->unk00))[0x10 / 8])(apDebugText, 2, 2);

@@ -30,42 +30,38 @@ extern "C" char DAT_1420bce08[];
 extern "C" long long hkArrayPair_Free(void*);  // 140aaa250
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
-extern "C" void sub_1410ab060(Struct_1410ab060_container* container /* src: GUESS (low) */) {
-    try {
-        // Clear the first array's count before freeing its storage.
-        container->slotCount = 0;
-        int capacityBits = container->capacityBits;  // src: GUESS (medium)
-        if (capacityBits >= 0) {
-            // Top bit flags an external buffer; only owned buffers are released here.
-            unsigned count = (unsigned)capacityBits & 0x3fffffffu;  // src: GUESS (medium)
-            ((void (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
-                hkContainerHeapAllocator_s_alloc, container->slots, count * 8);
-        }
-        container->slots = 0;
-        container->capacityBits = 0x80000000;
-        // Destroy elements from last to first.
-        int elemIndex = container->elementCount - 1;  // src: GUESS (medium)
-        if (elemIndex >= 0) {
-            char* elem = (char*)(container->elements)[(long long)elemIndex].unk00;  // src: GUESS (medium)
-            do {
-                hkArrayPair_Free(elem);
-                elem -= 0x20;
-                --elemIndex;
-            } while (elemIndex >= 0);
-        }
-        container->elementCount = 0;
-        // Second owned array, same capacity-bit scheme with 0x20-byte elements.
-        int auxCapacityBits = container->auxCapacityBits;  // src: GUESS (medium)
-        if (auxCapacityBits >= 0) {
-            unsigned count = (unsigned)auxCapacityBits & 0x3fffffffu;  // src: GUESS (medium)
-            ((void (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
-                hkContainerHeapAllocator_s_alloc, container->elements, count * 0x20);
-        }
-        container->elements = 0;
-        container->auxCapacityBits = 0x80000000;
-    } catch (...) {
-        throw;
+extern "C" void sub_1410ab060(Struct_1410ab060_container* container /* src: GUESS (low) */) throw(...) {
+    // Clear the first array's count before freeing its storage.
+    container->slotCount = 0;
+    int capacityBits = container->capacityBits;  // src: GUESS (medium)
+    if (capacityBits >= 0) {
+        // Top bit flags an external buffer; only owned buffers are released here.
+        unsigned count = (unsigned)capacityBits & 0x3fffffffu;  // src: GUESS (medium)
+        ((void (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
+            hkContainerHeapAllocator_s_alloc, container->slots, count * 8);
     }
+    container->slots = 0;
+    container->capacityBits = 0x80000000;
+    // Destroy elements from last to first.
+    int elemIndex = container->elementCount - 1;  // src: GUESS (medium)
+    if (elemIndex >= 0) {
+        char* elem = (char*)(container->elements)[(long long)elemIndex].unk00;  // src: GUESS (medium)
+        do {
+            hkArrayPair_Free(elem);
+            elem -= 0x20;
+            --elemIndex;
+        } while (elemIndex >= 0);
+    }
+    container->elementCount = 0;
+    // Second owned array, same capacity-bit scheme with 0x20-byte elements.
+    int auxCapacityBits = container->auxCapacityBits;  // src: GUESS (medium)
+    if (auxCapacityBits >= 0) {
+        unsigned count = (unsigned)auxCapacityBits & 0x3fffffffu;  // src: GUESS (medium)
+        ((void (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
+            hkContainerHeapAllocator_s_alloc, container->elements, count * 0x20);
+    }
+    container->elements = 0;
+    container->auxCapacityBits = 0x80000000;
     // Tail call: release the embedded base member at +8 (BSFixedString::Release).
     BSFixedString_Release(&container->name);
 }

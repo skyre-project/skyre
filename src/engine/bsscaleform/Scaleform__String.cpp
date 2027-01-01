@@ -2,7 +2,7 @@
 // Layout: types/Scaleform__String.h
 #include "types/Scaleform__String.h"
 #include "types/GMemoryHeap.h"
-#include "types/Struct_140cfe3d0.h"
+#include "types/GStringDH.h"
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -60,7 +60,7 @@ extern "C" void* crt_memcpy(void*, const void*, unsigned long long);
 // old header is released (virtual(+0x60) of the allocator when the count hits zero).
 u64* Scaleform__String::sub_140cfd780(u64* dstStr /* src: GUESS (medium) */, u64* srcStr /* src: GUESS (medium) */) {
     SKD_FN(140cfd780);
-    Struct_140cfe3d0* initArg /* src: GUESS (low) */ = (Struct_140cfe3d0*)this;
+    GStringDH* initArg /* src: GUESS (low) */ = (GStringDH*)this;
     GString_ctor_fc640((GString*)dstStr, initArg);  // src: GUESS (low)
     u64 srcTagged = *srcStr;  // src: GUESS (medium)
     u64 dstTagged = *dstStr;  // src: GUESS (medium)
@@ -93,9 +93,9 @@ u64* Scaleform__String::sub_140cfd780(u64* dstStr /* src: GUESS (medium) */, u64
 // sub_140cfd890  name: Scaleform::String::operator+  // src: FO4_PDB (Scaleform::String::operator+, Diaphora partial match (Local affinity, ratio 0.739), agrees with candidate rank 1)
 // sub_140cfd890 -- string assign from a C string: dst = init(dst, srcHandle) via sub_140cfc640, then
 // sub_140cfdd30(dst, text ? text : "", -1); returns dst. (src: GUESS (low))
-Struct_140cfe3d0* Scaleform__String::sub_140cfd890(Struct_140cfe3d0* dst, const char* cstr /* src: GUESS (medium) */) {
+GStringDH* Scaleform__String::sub_140cfd890(GStringDH* dst, const char* cstr /* src: GUESS (medium) */) {
     SKD_FN(140cfd890);
-    Struct_140cfe3d0* srcHandle /* src: GUESS (low) */ = (Struct_140cfe3d0*)this;
+    GStringDH* srcHandle /* src: GUESS (low) */ = (GStringDH*)this;
     ((void (*)(void* dst, void* p1))GString_ctor_fc640)(dst, srcHandle);
     const char* text = cstr ? cstr : str_Empty_19;  // null C string becomes empty string (src: GUESS (low))
     GString_AppendString_fdd30(dst, text, -1);  // src: GUESS (low)

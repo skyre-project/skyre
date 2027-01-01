@@ -3,7 +3,7 @@
 #include "types/hkError.h"
 #include "types/hkpCollisionDispatcher.h"
 #include <stdint.h>
-#include "types/Struct_140aaf000.h"
+#include "types/hkOstream.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -20,7 +20,7 @@ extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6
 extern "C" void* hkStringBuf_ctor_ad470(void* builder, const char* s0, const char* s1, const char* s2, long long s3, long long s4, long long s5);  // 140aad470
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(void* self, const char* str);  // 140aaf000
-extern "C" Struct_140aaf000* hkOstream_isOk(void* self, void* a2);  // 140aaf2f0
+extern "C" hkOstream* hkOstream_isOk(void* self, void* a2);  // 140aaf2f0
 extern "C" const char* hkcdShapeType_GetName(int type);  // 140b3c5c0
 
 extern "C" char str_1419e6a78[];

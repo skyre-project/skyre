@@ -126,7 +126,7 @@ struct NiPSysFieldMaxDistanceCtlr : public NiPSysModifierFloatCtlr {
     // flat union member was: const NiPSysFieldMaxDistanceCtlr_vtbl* vtbl;  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** CreateClone(NiCloningProcess* initData /* src: FO4_PDB */ /* src: GUESS (low) */);        // sub_140faffe0
+    __declspec(noinline) void** CreateClone(NiCloningProcess* initData /* src: FO4_PDB */ /* src: GUESS (low) */);        // sub_140faffe0
     SKD_METHOD NiPSysFieldMaxDistanceCtlr* Construct_140fb01c0(const char* name /* src: GUESS (low) */); // sub_140fb01c0
     SKD_METHOD NiPSysFieldMaxDistanceCtlr* Construct_140fb01f0(); // sub_140fb01f0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* owner__p /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140fb0220

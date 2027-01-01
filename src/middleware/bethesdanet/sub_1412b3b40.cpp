@@ -13,15 +13,11 @@ static_assert(sizeof(Struct_1412b3b40_r) == 0x20, "Struct_1412b3b40_r layout");
 }
 extern "C" void* std_Allocate(void* allocator, unsigned long long count);  // 1412b4140
 
-extern "C" void* sub_1412b3b40(void* allocator /* src: GUESS (medium) */) {
-    try {
-        Struct_1412b3b40_r* r = (Struct_1412b3b40_r*)std_Allocate(allocator, 1);
-        r->left = r;
-        *((void**)r + 1) = r;
-        *((void**)r + 2) = r;
-        r->colorFlags = 0x101;
-        return r;
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_1412b3b40(void* allocator /* src: GUESS (medium) */) throw(...) {
+    Struct_1412b3b40_r* r = (Struct_1412b3b40_r*)std_Allocate(allocator, 1);
+    r->left = r;
+    *((void**)r + 1) = r;
+    *((void**)r + 2) = r;
+    r->colorFlags = 0x101;
+    return r;
 }

@@ -102,15 +102,8 @@ struct Opaque_14041b290_glareColors;
 extern "C" int NiGeometryData_VertexCompare(const void* self, uint16_t first, uint16_t second, const void* positions, const void* normals, const void* colors, const void* textures);  // 140efb320
 extern "C" void NiGeometryData_IndexQSort(const void* self, uint16_t* indices, int first, int last, const void* positions, const void* normals, const void* colors, const void* textures);  // 140efb9c0
 namespace {
-// Struct_140eface0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// NiGeometryData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of NiGeometryData at the same offsets
-struct Struct_140eface0_self {
-    unsigned char _pad_0[0x10];
-    unsigned short vertices;  // 10
-    unsigned char _pad_12[0x26];
-    void* color;  // 38
-};
-static_assert(sizeof(Struct_140eface0_self) == 0x40, "Struct_140eface0_self layout");
 }
 extern "C" char DAT_1420ceee0[];
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
@@ -589,30 +582,26 @@ NiGeometryData* NiGeometryData::Construct_140efb7e0(unsigned short vertexCount /
 // Constructs NiGeometryData-like object at a1: base ctor, vtable, defaults, sub-object at +0x48.
 NiGeometryData* NiGeometryData::Construct_140efb920() {
     SKD_FN(140efb920);
-    try {
-        NiObject_ctor(this);
-        (*(void**)this) = NiGeometryData_vftable;
-        // 0x10..0x17 is written as one pointer-sized zero (vertices/id/flags), so keep the raw store width.
-        *(void**)&this->vertices = 0;
-        // Bound fields are written as raw floats; NiBound has no member layout here.
-        this->bound.center.x = NiPoint3_ZERO;
-        this->bound.center.y = g_HighProcessData_ctor_float;
-        this->bound.center.z = g_HighProcessData_ctor_float_2;
-        *(unsigned int*)&this->bound.radius = 0;
-        this->vertex = 0;
-        this->normal = 0;
-        this->color = 0;
-        this->texture = 0;
-        BSReadWriteLock_ctor(&this->lock);
-        this->materialCRC = 0;
-        this->additionalGeomData = 0;
-        // 32-bit store covers keepFlags..unk63, so keep the raw width.
-        *(unsigned int*)&this->keepFlags = 0x10000;
-        this->dirtyFlags &= 0x8FFF;
-        return this;
-    } catch (...) {
-        throw;
-    }
+    NiObject_ctor(this);
+    (*(void**)this) = NiGeometryData_vftable;
+    // 0x10..0x17 is written as one pointer-sized zero (vertices/id/flags), so keep the raw store width.
+    *(void**)&this->vertices = 0;
+    // Bound fields are written as raw floats; NiBound has no member layout here.
+    this->bound.center.x = NiPoint3_ZERO;
+    this->bound.center.y = g_HighProcessData_ctor_float;
+    this->bound.center.z = g_HighProcessData_ctor_float_2;
+    *(unsigned int*)&this->bound.radius = 0;
+    this->vertex = 0;
+    this->normal = 0;
+    this->color = 0;
+    this->texture = 0;
+    BSReadWriteLock_ctor(&this->lock);
+    this->materialCRC = 0;
+    this->additionalGeomData = 0;
+    // 32-bit store covers keepFlags..unk63, so keep the raw width.
+    *(unsigned int*)&this->keepFlags = 0x10000;
+    this->dirtyFlags &= 0x8FFF;
+    return this;
 }
 
 // sub_140efbe60  name: NiGeometryData::~NiGeometryData  // src: COMMONLIB (vtable slot 0x0: ~NiGeometryData() override)
@@ -783,14 +772,14 @@ unsigned short NiGeometryData::GetActiveVertexCount() {
 // sub_140eface0: lazily allocate the 16-byte-per-element buffer at self+0x38 (count at +0x10), optionally fill with DAT_1420ceee0.
 void NiGeometryData::AllocateVertexColors(bool clear /* src: GUESS (medium) */) {
     SKD_FN(140eface0);
-    Struct_140eface0_self* self = (Struct_140eface0_self*)this;
+    NiGeometryData* self = (NiGeometryData*)this;
     char* buffer = (char*)self->color;  // src: GUESS (high) (buffer pointer field at +0x38)
     if (!buffer) {
         unsigned int byteSize = (unsigned int)(self->vertices) << 4;  // src: GUESS (medium) (count * 16)
         buffer = (char*)MemoryManager::Instance().Allocate(byteSize, 4, true);
         if (buffer && byteSize)
             ((void* (*)(void* dst /* src: GUESS (medium) */, int value /* src: GUESS (medium) */, unsigned long long count /* src: GUESS (medium) */))crt_memset)(buffer, 0, byteSize);
-        self->color = buffer;
+        self->color = (NiColorA*)buffer;
     }
     if (clear) {
         __m128i fillValue = _mm_loadu_si128((__m128i*)g_BSShaderAccumulator_SelectActiveLights_vector);  // src: GUESS (medium) (16-byte fill constant)

@@ -126,9 +126,7 @@ NativeFunction5* NativeFunction5::Construct_140a29f30(long long name /* src: GUE
     SKD_FN(140a29f30);
     Struct_140a29f30_self* self = (Struct_140a29f30_self*)this;  // src: GUESS (medium)
     // base NativeFunctionBase ctor, isStatic = 1, 5 params
-    try {
-        ((BSScript__NF_util__NativeFunctionBase*)this)->NativeFunctionBase_1414aa0f0((const char*)name, (const char*)cls, 1, 5);
-    } catch (...) { throw; }
+    ((BSScript__NF_util__NativeFunctionBase*)this)->NativeFunctionBase_1414aa0f0((const char*)name, (const char*)cls, 1, 5);
     self->vtbl = vtbl_1419a0098;
     this->stub = callback;
     AutoMemContext tag(MC_VM_SYSTEM);

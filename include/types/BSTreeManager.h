@@ -1,4 +1,4 @@
-// BSTreeManager -- the class owns functions of the original (names from its link map / debug information); its members are not known yet.
+// BSTreeManager -- the class owns functions of the original (names from its link map / debug information); its members are known in part (below).
 // Declares the methods of src/shared/tesforms/BSTreeManager.cpp;
 // keep it in step with the class file.
 #pragma once
@@ -18,10 +18,23 @@ struct BSTreeManager {
     SKD_METHOD void UpdateTreeVisibility(BSCullingProcess* cullProc /* src: GUESS (medium) */); // sub_14043f2b0
     SKD_METHOD void UpdateTreeAnimations(float dt /* src: GUESS (medium) */); // sub_14043f640
     SKD_METHOD void SetTreeFlexibility(void* flex__p, float value /* src: GUESS (high) */, int mode /* src: GUESS (high) */); // sub_14043fb20
-    SKD_METHOD long long Destruct_14043e460();          // sub_14043e460
+    __declspec(noinline) long long Destruct_14043e460();          // sub_14043e460
     SKD_METHOD void AddTree(BSLeafAnimNode* target /* src: GUESS (medium) */); // sub_14043eb50
     SKD_METHOD void RemoveTree(NiAVObject* obj);        // sub_14043eca0
     SKD_METHOD void SetChildrenActiveIndex(uint32_t activeIndex /* src: GUESS (high) */); // sub_14043f9e0
     SKD_METHOD long long UpdateBranchAnimations(BSTreeNode* ctx /* src: GUESS (low) */, void* owner__p, void* params__p); // sub_14043fa50
     SKD_METHOD void SetTreesEnabled(unsigned char b);   // sub_14043f9d0
+
+    // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
+    unsigned char _pad_0[0x10];
+    unsigned long treeNodeLock;               // 10  src: GUESS (medium)
+    unsigned char _pad_14[0x4];
+    unsigned char objectLock[0x8];            // 18  src: GUESS (medium)
+    unsigned char treeNodes[0x30];            // 20  src: GUESS (medium)
+    unsigned char trees[0x8];                 // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char _pad_58[0x8];
+    unsigned int count;                       // 60  src: GUESS (low)
+    unsigned char _pad_64[0x14];
+    float windMagnitude;                      // 78  src: GUESS (low)
 };
+static_assert(offsetof(BSTreeManager, windMagnitude) == 0x78, "BSTreeManager layout");

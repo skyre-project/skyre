@@ -18,23 +18,19 @@ struct AllocFunctor {
 }
 
 // Container layout (per header comment): data@0, size@8, capacity@0x10.
-extern "C" unsigned sub_1408cef80(clib::BSTArray<void>* container /* src: GUESS (high) */, unsigned* record /* src: GUESS (high) */) {
+extern "C" unsigned sub_1408cef80(clib::BSTArray<void>* container /* src: GUESS (high) */, unsigned* record /* src: GUESS (high) */) throw(...) {
     AllocFunctor f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.self = container;
-    try {
-        unsigned slotIndex /* src: GUESS (medium) */ = BSTArrayBase_AddUninitialized(&container->size, &f,
-                                                                                     container->capacity, 0xC);
-        if (slotIndex != 0xFFFFFFFFu) {
-            // Each record is 3 dwords (12 bytes); index into the dword array.
-            size_t dwordIndex /* src: GUESS (medium) */ = (size_t)slotIndex * 3;
-            unsigned* data /* src: GUESS (medium) */ = (unsigned*)container->data;
-            data[dwordIndex] = record[0];
-            data[dwordIndex + 1] = record[1];
-            data[dwordIndex + 2] = record[2];
-        }
-        return slotIndex;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    unsigned slotIndex /* src: GUESS (medium) */ = BSTArrayBase_AddUninitialized(&container->size, &f,
+                                                                                 container->capacity, 0xC);
+    if (slotIndex != 0xFFFFFFFFu) {
+        // Each record is 3 dwords (12 bytes); index into the dword array.
+        size_t dwordIndex /* src: GUESS (medium) */ = (size_t)slotIndex * 3;
+        unsigned* data /* src: GUESS (medium) */ = (unsigned*)container->data;
+        data[dwordIndex] = record[0];
+        data[dwordIndex + 1] = record[1];
+        data[dwordIndex + 2] = record[2];
     }
+    return slotIndex;  // src: GUESS (low)
 }

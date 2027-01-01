@@ -37,21 +37,17 @@ long long NiBSplineCompTransformInterpolator::CopyMembers(NiBSplineCompTransform
 // static
 NiBSplineCompTransformInterpolator* NiBSplineCompTransformInterpolator::Create() {
     SKD_FN(140f7a1a0);
-    try {
-        AutoMemContext scope(MC_GB_ANIMATION);
-        NiBSplineCompTransformInterpolator* interp = (NiBSplineCompTransformInterpolator*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)
-        if (interp) {
-            NiBSplineTransformInterpolator_ctor_7b710((NiBSplineTransformInterpolator*)interp, 0, 0xffff, 0xffff, 0xffff, 0);  // src: GUESS (low)
-            (*(void**)interp) = NiBSplineCompTransformInterpolator_vftable;
-            *(uint32_t*)&interp->compScalarPositionOffset = 0x7f7fffff;
-            *(uint32_t*)&interp->compScalarPositionRange = 0x7f7fffff;
-            *(uint32_t*)&interp->compScalarRotationOffset = 0x7f7fffff;
-            *(uint32_t*)&interp->compScalarRotationRange = 0x7f7fffff;
-            *(uint32_t*)&interp->compScalarScaleOffset = 0x7f7fffff;
-            *(uint32_t*)&interp->compScalarScaleRange = 0x7f7fffff;
-        }
-        return interp;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    AutoMemContext scope(MC_GB_ANIMATION);
+    NiBSplineCompTransformInterpolator* interp = (NiBSplineCompTransformInterpolator*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)
+    if (interp) {
+        NiBSplineTransformInterpolator_ctor_7b710((NiBSplineTransformInterpolator*)interp, 0, 0xffff, 0xffff, 0xffff, 0);  // src: GUESS (low)
+        (*(void**)interp) = NiBSplineCompTransformInterpolator_vftable;
+        *(uint32_t*)&interp->compScalarPositionOffset = 0x7f7fffff;
+        *(uint32_t*)&interp->compScalarPositionRange = 0x7f7fffff;
+        *(uint32_t*)&interp->compScalarRotationOffset = 0x7f7fffff;
+        *(uint32_t*)&interp->compScalarRotationRange = 0x7f7fffff;
+        *(uint32_t*)&interp->compScalarScaleOffset = 0x7f7fffff;
+        *(uint32_t*)&interp->compScalarScaleRange = 0x7f7fffff;
     }
+    return interp;  // src: GUESS (low)
 }

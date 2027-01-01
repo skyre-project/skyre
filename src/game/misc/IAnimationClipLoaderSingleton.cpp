@@ -191,48 +191,26 @@ char* IAnimationClipLoaderSingleton::Construct_140be7170() {
     ((Struct_140be7170_this*)this)->unk30 = 0;
     ((Struct_140be7170_this*)this)->unk34 = 0;
     Struct_140be7170_members* members = (Struct_140be7170_members*)((Struct_140be7170_this*)this)->queuedAnimations;  // src: GUESS (medium)
-    try {
-        BSTArrayHeapAllocator_ctor((char*)members);
-    } catch (...) { throw; }
-    try {
-        BSTArrayBase_ctor((char*)&members->entryCount);
-    } catch (...) { throw; }
+    BSTArrayHeapAllocator_ctor((char*)members);
+    BSTArrayBase_ctor((char*)&members->entryCount);
     Fn f;  // src: GUESS (medium)
     f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.data = members;
-    try {
-        BSTArrayBase_InitialReserve(&members->entryCount, &f.vt, 0, 0x10);
-    } catch (...) { throw; }
+    BSTArrayBase_InitialReserve(&members->entryCount, &f.vt, 0, 0x10);
     f.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
-    try {
-        BSTArrayHeapAllocator_ctor((char*)((Struct_140be7170_this*)this)->loadedAnimations);
-    } catch (...) { throw; }
-    try {
-        BSTArrayBase_ctor((char*)((Struct_140be7170_this*)this)->unk60);
-    } catch (...) { throw; }
-    try {
-        BSTArrayHeapAllocator_ctor((char*)((Struct_140be7170_this*)this)->requestQueue);
-    } catch (...) { throw; }
-    try {
-        BSTArrayBase_ctor((char*)((Struct_140be7170_this*)this)->unk78);
-    } catch (...) { throw; }
+    BSTArrayHeapAllocator_ctor((char*)((Struct_140be7170_this*)this)->loadedAnimations);
+    BSTArrayBase_ctor((char*)((Struct_140be7170_this*)this)->unk60);
+    BSTArrayHeapAllocator_ctor((char*)((Struct_140be7170_this*)this)->requestQueue);
+    BSTArrayBase_ctor((char*)((Struct_140be7170_this*)this)->unk78);
     f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.data = ((Struct_140be7170_this*)this)->requestQueue;
-    try {
-        BSTArrayBase_InitialReserve(((Struct_140be7170_this*)this)->unk78, &f.vt, 0, 0x10);
-    } catch (...) { throw; }
+    BSTArrayBase_InitialReserve(((Struct_140be7170_this*)this)->unk78, &f.vt, 0, 0x10);
     ((Struct_140be7170_this*)this)->activeRequest = 0;
-    try {
-        BSTArrayHeapAllocator_ctor((char*)((Struct_140be7170_this*)this)->completedRequests);
-    } catch (...) { throw; }
-    try {
-        BSTArrayBase_ctor((char*)((Struct_140be7170_this*)this)->unk98);
-    } catch (...) { throw; }
+    BSTArrayHeapAllocator_ctor((char*)((Struct_140be7170_this*)this)->completedRequests);
+    BSTArrayBase_ctor((char*)((Struct_140be7170_this*)this)->unk98);
     f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.data = ((Struct_140be7170_this*)this)->completedRequests;
-    try {
-        BSTArrayBase_InitialReserve(((Struct_140be7170_this*)this)->unk98, &f.vt, 0x78, 8);
-    } catch (...) { throw; }
+    BSTArrayBase_InitialReserve(((Struct_140be7170_this*)this)->unk98, &f.vt, 0x78, 8);
     return (char*)this;  // src: GUESS (low)
 }
 

@@ -17,13 +17,11 @@
 #include <emmintrin.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_1411d8d80.h"
-#include "types/Struct_140502030.h"
 #include "types/Struct_1404f9830.h"
 #include "field_vcall_ref_extra_handle.h"
 #include "types/BSVirtualPathingNode.h"
 #include "types/MovementControllerAI.h"
 #include "types/PathingStreamSaveGame.h"
-#include "types/Struct_1408ded50.h"
 #include "types/PathPolylineData.h"
 #include "types/MovementPathData.h"
 #include "types/NiRefObject.h"
@@ -33,7 +31,6 @@
 #include "types/Struct_141204a20.h"
 #include "array_element.h"
 #include "types/Struct_MovementAgentPathFollowerStandard_unk90_el.h"
-#include "types/Struct_1411c7090.h"
 
 namespace {
 // Struct_1408e0290_a1_el: the fields this code uses; src: SHAPE (7 accesses, class not known)
@@ -489,10 +486,10 @@ void* BSPathingSolution::FindClosestPointOnPathXY(void* queryArg__p, float thres
 // callees: sub_141203e30 = AIProcess::Reset (per element), sub_140ce0ed0 = BSTArrayBase::FreeBuffer
 void BSPathingSolution::ClearCurrentDetailedPath() {
     SKD_FN(140502b10);
-    Struct_140502030* self /* src: GUESS (high) */ = (Struct_140502030*)this;
-  char* elements = (char*)self->pathPoints;  // src: GUESS (medium)
+    BSPathingSolution* self /* src: GUESS (high) */ = (BSPathingSolution*)this;
+  char* elements = (char*)self->currentPathingNodes.data;  // src: GUESS (medium)
   if (elements) {
-    unsigned int count = self->pathPointCount;  // src: GUESS (medium)
+    unsigned int count = self->currentPathingNodes.size;  // src: GUESS (medium)
     if (count) {
       u64 remaining = count;  // src: GUESS (medium)
       do {
@@ -501,11 +498,11 @@ void BSPathingSolution::ClearCurrentDetailedPath() {
         --remaining;
       } while (remaining);
     }
-    BSTArrayHeapAllocator_Deallocate(&self->pathPoints);
-    self->pathPointCount = 0;
-    self->unk88 = -1;
+    BSTArrayHeapAllocator_Deallocate(&self->currentPathingNodes.data);
+    self->currentPathingNodes.size = 0;
+    (*(int64_t*)&self->firstLoadedVirtualNodeIndex) = -1;
   } else {
-    self->unk88 = -1;
+    (*(int64_t*)&self->firstLoadedVirtualNodeIndex) = -1;
   }
 }
 
@@ -672,14 +669,14 @@ unsigned BSPathingSolution::GetClassType() {
 // sub_1411d7930: clears the small-array at +0x08 (0x38-byte items) and heap array at +0x90 (0x48-byte items) under TLS tag 0x4E
 void BSPathingSolution::Clear() {
     SKD_FN(1411d7930);
-    Struct_1408ded50* self = (Struct_1408ded50*)this;
+    BSPathingSolution* self = (BSPathingSolution*)this;
     AutoMemContext scope(MC_NM_PATH);
 
     int cap = self->virtualNodeCapacity;
     char* inlineBuf = (char*)&((BSPathingSolution*)self)->virtualNodes;
     char* data = (cap < 0) ? inlineBuf : *(char**)inlineBuf;
     if (data) {
-        unsigned count = (self->unk80);
+        unsigned count = (self->virtualPathingNodesSize);
         char* p = (cap < 0) ? inlineBuf : *(char**)inlineBuf;
         if (count) {
             size_t n = count;
@@ -690,12 +687,12 @@ void BSPathingSolution::Clear() {
             } while (n);
         }
         BSTSmallArrayHeapAllocatorCore_Deallocate(&self->virtualNodeCapacity);
-        (self->unk80) = 0;
+        (self->virtualPathingNodesSize) = 0;
     }
 
-    char* nodeCursor = (char*)self->nodes;
+    char* nodeCursor = (char*)self->currentPathingNodes.data;
     if (nodeCursor) {
-        unsigned count2 = self->nodeCount;
+        unsigned count2 = self->currentPathingNodes.size;
         if (count2) {
             size_t remaining = count2;
             do {
@@ -704,8 +701,8 @@ void BSPathingSolution::Clear() {
                 --remaining;
             } while (remaining);
         }
-        BSTArrayHeapAllocator_Deallocate(&self->nodes);
-        self->nodeCount = 0;
+        BSTArrayHeapAllocator_Deallocate(&self->currentPathingNodes.data);
+        self->currentPathingNodes.size = 0;
     }
 
     ((*(unsigned long long*)&((BSPathingSolution*)self)->firstLoadedVirtualNodeIndex)) = 0xFFFFFFFFFFFFFFFFULL;
@@ -939,9 +936,9 @@ int BSPathingSolution::GetVirtualPathingNodeIndex(char* record /* src: GUESS (me
 // sub_1411c7090: return last 0x48-byte element in array at +0x90 (size at +0xA0), or null if empty
 void* BSPathingSolution::GetLastNode_1411c7090() {
     SKD_FN(1411c7090);
-    Struct_1411c7090* solution = (Struct_1411c7090*)this;
-    unsigned int count = solution->nodeCount;
+    BSPathingSolution* solution = (BSPathingSolution*)this;
+    unsigned int count = solution->currentPathingNodes.size;
     if (!count)
         return 0;
-    return ((Struct_1411c7090_unk90_el*)solution->unk90)[count - 1].node;
+    return ((Struct_1411c7090_unk90_el*)solution->currentPathingNodes.data)[count - 1].node;
 }

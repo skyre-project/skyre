@@ -174,19 +174,15 @@ void SettingT::Destruct() {
 // Constructs a SettingT<INIPrefSettingCollection> object: sets vftable, runs singleton virtual init on the embedded and outer settings.
 void SettingT::Construct_140329ca0() {
     SKD_FN(140329ca0);
-    try {
-        Opaque_140329ca0_vtable* vtable = (Opaque_140329ca0_vtable*)SettingT_INIPrefSettingCollection_vftable;  // src: GUESS (medium) vftable of the constructed object
-        ((Struct_140329ca0_this*)this)->vtableVtbl = vtable;  // embedded setting at +0x18, past SettingT's declared size
-        INISettingCollection* coll = SettingT_INIPrefSettingCollection_InitCollection();  // src: GUESS (medium) singleton collection
-        coll->RemoveSetting((void**)this + 3);
-        ((Setting*)&((Struct_140329ca0_this_b*)((void**)this))->setting[0])->Destroy();
-        (*(void**)this) = vtable;
-        INISettingCollection* outerColl = SettingT_INIPrefSettingCollection_InitCollection();  // src: GUESS (medium) singleton collection
-        outerColl->RemoveSetting(this);
-        ((Setting*)this)->Destroy();
-    } catch (...) {
-        throw;
-    }
+    Opaque_140329ca0_vtable* vtable = (Opaque_140329ca0_vtable*)SettingT_INIPrefSettingCollection_vftable;  // src: GUESS (medium) vftable of the constructed object
+    ((Struct_140329ca0_this*)this)->vtableVtbl = vtable;  // embedded setting at +0x18, past SettingT's declared size
+    INISettingCollection* coll = SettingT_INIPrefSettingCollection_InitCollection();  // src: GUESS (medium) singleton collection
+    coll->RemoveSetting((void**)this + 3);
+    ((Setting*)&((Struct_140329ca0_this_b*)((void**)this))->setting[0])->Destroy();
+    (*(void**)this) = vtable;
+    INISettingCollection* outerColl = SettingT_INIPrefSettingCollection_InitCollection();  // src: GUESS (medium) singleton collection
+    outerColl->RemoveSetting(this);
+    ((Setting*)this)->Destroy();
 }
 
 // sub_1410a1b10  name: SettingT::Shutdown  // src: GUESS (confidence: low) (releases buffer and refcounted object, unregisters setting, nulls global singleton DAT_14326fb78)

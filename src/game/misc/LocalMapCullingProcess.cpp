@@ -31,23 +31,19 @@ void LocalMapCullingProcess::Destruct_140248530() {
     SKD_FN(140248530);
     Proc* self_ /* src: GUESS (high) */ = (Proc*)this;
     Struct_140248530_self* self = (Struct_140248530_self*)self_;  // src: GUESS (high)
-    try {
-        // Release the refcounted object at +0x30358; destroy it when the count drops to zero.
-        NiRefObject* rc = self->unk30358;  // src: GUESS (medium)
-        if (rc && _InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) == 1)
-            rc->DeleteThis();
+    // Release the refcounted object at +0x30358; destroy it when the count drops to zero.
+    NiRefObject* rc = self->unk30358;  // src: GUESS (medium)
+    if (rc && _InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) == 1)
+        rc->DeleteThis();
 
-        ImageSpaceShaderParam_dtor_2aeb0((ImageSpaceShaderParam*)self->shaderParam);
+    ImageSpaceShaderParam_dtor_2aeb0((ImageSpaceShaderParam*)self->shaderParam);
 
-        // Same release pattern for the refcounted object at +0x302c8.
-        rc = self->unk302C8;
-        if (rc && _InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) == 1)
-            rc->DeleteThis();
+    // Same release pattern for the refcounted object at +0x302c8.
+    rc = self->unk302C8;
+    if (rc && _InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) == 1)
+        rc->DeleteThis();
 
-        LocalMapCamera_dtor_48060((LocalMapCamera*)self->localMapCamera);
-        LocalMapCamera_dtor_495e0(self->unk301F8);
-    } catch (...) {
-        throw;
-    }
+    LocalMapCamera_dtor_48060((LocalMapCamera*)self->localMapCamera);
+    LocalMapCamera_dtor_495e0(self->unk301F8);
     BSCullingProcess_dtor_ed8e0((BSCullingProcess*)self_);
 }

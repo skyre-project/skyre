@@ -2,7 +2,7 @@
 // Push a 0x18-byte node onto a spinlock-guarded list under a TLS tag scope; returns the previous tag word.
 #include "mem_context.h"
 #include "mem_context.h"
-#include "types/Struct_141562af0.h"
+#include "types/BSShaderPackageManager.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -27,7 +27,7 @@ extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 
 
-extern "C" unsigned int sub_141562af0(Struct_141562af0* list /* src: GUESS (low) */, int nodeValue /* src: GUESS (low) */, Opaque_141562af0_payload* payload /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_141562af0(BSShaderPackageManager* list /* src: GUESS (low) */, int nodeValue /* src: GUESS (low) */, Opaque_141562af0_payload* payload /* src: GUESS (medium) */) {
     // per-thread tag word (TLS slot DAT_14369a278 + 0x768); scope restores it on return
     unsigned* tag = &tls_memContext;
     AutoMemContext g(MC_RENDER_SHADER);

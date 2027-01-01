@@ -16,36 +16,32 @@ extern "C" unsigned DAT_1432550ac;
 extern "C" unsigned DAT_14325507c;
 extern "C" unsigned DAT_14325509c;
 
-extern "C" unsigned sub_14089d500(void) {
-    try {
-        int* tlsSlot = &_Init_thread_epoch;  // src: GUESS (low)
-        if (CombatPathT_GetObjectType_9d500_guard > *tlsSlot) {
-            crt_Init_thread_header(&CombatPathT_GetObjectType_9d500_guard);
-            if (CombatPathT_GetObjectType_9d500_guard == -1) {
-                if (CombatPathT_GetObjectType_9d500_guard_2 > *tlsSlot) {
-                    crt_Init_thread_header(&CombatPathT_GetObjectType_9d500_guard_2);
-                    if (CombatPathT_GetObjectType_9d500_guard_2 == -1) {
-                        unsigned hoverHash = BSCRC32_Hash("CombatPathRequestHover");  // src: GUESS (medium)
-                        unsigned keyA = CombatPathingGoalPolicyFlankDistant_GetClassType() ^ hoverHash;  // src: GUESS (low)
-                        CombatPathT_GetObjectType_9d500_static_int = keyA ^ CombatNavmeshSearch_GetSearchPolicy();
-                        crt_Init_thread_footer(&CombatPathT_GetObjectType_9d500_guard_2);
-                    }
+extern "C" unsigned sub_14089d500(void) throw(...) {
+    int* tlsSlot = &_Init_thread_epoch;  // src: GUESS (low)
+    if (CombatPathT_GetObjectType_9d500_guard > *tlsSlot) {
+        crt_Init_thread_header(&CombatPathT_GetObjectType_9d500_guard);
+        if (CombatPathT_GetObjectType_9d500_guard == -1) {
+            if (CombatPathT_GetObjectType_9d500_guard_2 > *tlsSlot) {
+                crt_Init_thread_header(&CombatPathT_GetObjectType_9d500_guard_2);
+                if (CombatPathT_GetObjectType_9d500_guard_2 == -1) {
+                    unsigned hoverHash = BSCRC32_Hash("CombatPathRequestHover");  // src: GUESS (medium)
+                    unsigned keyA = CombatPathingGoalPolicyFlankDistant_GetClassType() ^ hoverHash;  // src: GUESS (low)
+                    CombatPathT_GetObjectType_9d500_static_int = keyA ^ CombatNavmeshSearch_GetSearchPolicy();
+                    crt_Init_thread_footer(&CombatPathT_GetObjectType_9d500_guard_2);
                 }
-                unsigned keyHover = CombatPathT_GetObjectType_9d500_static_int;  // src: GUESS (medium)
-                if (CombatPathT_GetDestinationLocationHash_guard > *tlsSlot) {
-                    crt_Init_thread_header(&CombatPathT_GetDestinationLocationHash_guard);
-                    if (CombatPathT_GetDestinationLocationHash_guard == -1) {
-                        CombatPathT_GetDestinationLocationHash_static_int = BSCRC32_Hash("CombatPathDestinationLocation");
-                        crt_Init_thread_footer(&CombatPathT_GetDestinationLocationHash_guard);
-                    }
-                }
-                unsigned keyDest = CombatPathT_GetDestinationLocationHash_static_int;  // src: GUESS (medium)
-                g_CombatPathT_GetObjectType_9d500_int = keyHover ^ keyDest ^ BSCRC32_Hash("CombatPathT");
-                crt_Init_thread_footer(&CombatPathT_GetObjectType_9d500_guard);
             }
+            unsigned keyHover = CombatPathT_GetObjectType_9d500_static_int;  // src: GUESS (medium)
+            if (CombatPathT_GetDestinationLocationHash_guard > *tlsSlot) {
+                crt_Init_thread_header(&CombatPathT_GetDestinationLocationHash_guard);
+                if (CombatPathT_GetDestinationLocationHash_guard == -1) {
+                    CombatPathT_GetDestinationLocationHash_static_int = BSCRC32_Hash("CombatPathDestinationLocation");
+                    crt_Init_thread_footer(&CombatPathT_GetDestinationLocationHash_guard);
+                }
+            }
+            unsigned keyDest = CombatPathT_GetDestinationLocationHash_static_int;  // src: GUESS (medium)
+            g_CombatPathT_GetObjectType_9d500_int = keyHover ^ keyDest ^ BSCRC32_Hash("CombatPathT");
+            crt_Init_thread_footer(&CombatPathT_GetObjectType_9d500_guard);
         }
-        return g_CombatPathT_GetObjectType_9d500_int;
-    } catch (...) {
-        throw;
     }
+    return g_CombatPathT_GetObjectType_9d500_int;
 }

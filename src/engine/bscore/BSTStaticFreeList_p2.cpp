@@ -22,15 +22,11 @@ extern "C" void EmptyFunction_c72b0(void* p);  // 1414c72b0
 // BSTStaticFreeList<BSScript::Internal::FunctionMessage,1024> ctor (sub_1414c7880)
 void** BSTStaticFreeList::Construct_FunctionMessage() {
     SKD_FN(1414c7880);
-    try {
-        // first vtable is installed before the item buffer is constructed
-        *(void***)this = (void**)BSTStaticFreeList_BSScript_Internal_FunctionMessage_1024_vftable;
-        // 1024 slots of 0x20 bytes starting at offset 0x18
-        CRT_EHVectorDestructorIterator(((Struct_1414c7880_this*)this)->items, 0x20, 0x400, EmptyFunction_c72b0);
-        // final vtable replaces the temporary one
-        *(void***)this = (void**)BSTFreeList_BSScript_Internal_FunctionMessage_vftable;
-        return (void**)BSTFreeList_BSScript_Internal_FunctionMessage_vftable;
-    } catch (...) {
-        throw;
-    }
+    // first vtable is installed before the item buffer is constructed
+    *(void***)this = (void**)BSTStaticFreeList_BSScript_Internal_FunctionMessage_1024_vftable;
+    // 1024 slots of 0x20 bytes starting at offset 0x18
+    CRT_EHVectorDestructorIterator(((Struct_1414c7880_this*)this)->items, 0x20, 0x400, EmptyFunction_c72b0);
+    // final vtable replaces the temporary one
+    *(void***)this = (void**)BSTFreeList_BSScript_Internal_FunctionMessage_vftable;
+    return (void**)BSTFreeList_BSScript_Internal_FunctionMessage_vftable;
 }

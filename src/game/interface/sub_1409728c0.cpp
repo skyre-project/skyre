@@ -26,16 +26,12 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 
-extern "C" void sub_1409728c0(Struct_1409728c0_self* self /* src: GUESS (medium) */) {
-    try {
-        Struct_1409728c0_handleField* handleField = (Struct_1409728c0_handleField*)&self->entries;  // src: GUESS (medium) pointer-sized field at +8 holding a handle
-        if (handleField->storage) {
-            BSTArrayHeapAllocator_Deallocate(handleField);
-            handleField->count = 0;  // clears the companion int at +0x10 after release
-        }
-        BSTArrayBase_dtor_e0ca0();
-        BSTArrayHeapAllocator_dtor();
-    } catch (...) {
-        throw;
+extern "C" void sub_1409728c0(Struct_1409728c0_self* self /* src: GUESS (medium) */) throw(...) {
+    Struct_1409728c0_handleField* handleField = (Struct_1409728c0_handleField*)&self->entries;  // src: GUESS (medium) pointer-sized field at +8 holding a handle
+    if (handleField->storage) {
+        BSTArrayHeapAllocator_Deallocate(handleField);
+        handleField->count = 0;  // clears the companion int at +0x10 after release
     }
+    BSTArrayBase_dtor_e0ca0();
+    BSTArrayHeapAllocator_dtor();
 }

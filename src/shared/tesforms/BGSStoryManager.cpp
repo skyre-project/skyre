@@ -2,7 +2,7 @@
 // Layout: types/BGSStoryManager.h
 #include "mem_context.h"
 #include "polymorphic_object.h"
-#include "types/Struct_140ff9de0.h"
+#include "types/BSLog.h"
 #include "types/BGSStoryManagerQuestFinder.h"
 #include "types/MemoryManager.h"
 #include "types/BGSStoryManager.h"
@@ -19,15 +19,6 @@ struct Struct_140533f40_self_2 {
 static_assert(sizeof(Struct_140533f40_self_2) == 0x28, "Struct_140533f40_self_2 layout");
 }
 
-namespace {
-// Struct_140533f40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140533f40_self {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    unsigned char unk08[0x1C];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_140533f40_self) == 0x28, "Struct_140533f40_self layout");
-}
 extern "C" char* BSTArrayBase_ctor(void* a /* src: GUESS (low) */);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a /* src: GUESS (low) */);  // 140ce0cb0
 extern "C" char* DAT_1421a3700;
@@ -53,10 +44,10 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // vtables as vtbl_).
 BGSStoryManager* BGSStoryManager::BGSStoryEventManager_140533f40() {
     SKD_FN(140533f40);
-    Struct_140533f40_self* self /* src: GUESS (high) */ = (Struct_140533f40_self*)this;
+    BGSStoryManager* self /* src: GUESS (high) */ = (BGSStoryManager*)this;
     char* base = (char*)&self->unk08;  // src: GUESS (medium)
     BGSStoryEventManager_pInstance = base ? base - 8 : 0;
-    self->vtbl = vtbl_1418e7558;
+    (*(void**)self) = vtbl_1418e7558;
     this->root = 0;
     *(unsigned long long*)((Struct_140533f40_self_2*)self)->unk24 = 0;
     this->eventBranchMap.good = 0;
@@ -100,7 +91,7 @@ BGSStoryManager* BGSStoryManager::BGSStoryEventManager_140533f40() {
 // sub_140535200: vtable reset + member teardown + conditional sized free (scalar deleting dtor shape)
 BGSStoryManager* BGSStoryManager::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140535200);
-    Struct_140ff9de0* unk58Obj = (Struct_140ff9de0*)this->log;  // src: GUESS (low)
+    BSLog* unk58Obj = (BSLog*)this->log;  // src: GUESS (low)
     (*(void**)this) = BGSStoryManager_vftable;
     if (unk58Obj) {
         SkyrimScript_Log_Close(unk58Obj);

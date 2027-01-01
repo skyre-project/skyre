@@ -17,11 +17,11 @@ struct CombatGroup;
 struct CombatInventory;
 struct CombatState;
 struct CombatTargetSelectorStandard;
-struct Struct_140563540;
+struct CombatBlackboard;
 struct TESCombatStyle;
 
 struct BGSSaveGameBuffer;  // classhdr: method type
-struct Struct_1408c78c0;  // classhdr: method type
+struct CombatSearchLocation;
 struct CombatTargetSelector;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct BGSLoadFormBuffer;  // classhdr: method type
@@ -41,7 +41,7 @@ struct CombatController {
     CombatGroup* combatGroup;                 // 00
     CombatState* state;                       // 08
     CombatInventory* inventory;               // 10
-    Struct_140563540* blackboard;             // 18  CombatBlackboard*  (retail code: Struct_140563540)
+    CombatBlackboard* blackboard;             // 18  CombatBlackboard*  (retail code: CombatBlackboard)
     CombatBehaviorController* behaviorController; // 20
     uint32_t attackerHandle;                  // 28  ActorHandle
     uint32_t targetHandle;                    // 2C  ActorHandle
@@ -79,7 +79,7 @@ struct CombatController {
     SKD_METHOD float CallState_140560f50();             // sub_140560f50
     SKD_METHOD void ForceStance(unsigned char b);       // sub_140561bf0
     static SKD_METHOD bool IsCurrentTargetInvalid();    // sub_1408d0ed0
-    SKD_METHOD char CheckMovement(Struct_1408c78c0* pos /* src: GUESS (high) */, float range /* src: GUESS (medium) */);          // sub_140563180
+    SKD_METHOD char CheckMovement(CombatSearchLocation* pos /* src: GUESS (high) */, float range /* src: GUESS (medium) */);          // sub_140563180
     SKD_METHOD void Update();                           // sub_140560820
     SKD_METHOD char UpdateLow();                        // sub_1405609e0
     SKD_METHOD void UpdateTrackedReferencePair();       // sub_1405610f0

@@ -11,13 +11,9 @@ extern "C" char DAT_143336550[];
 extern "C" char DAT_143336578[];
 extern "C" unsigned int DAT_143336678;
 
-extern "C" int sub_1400ea8a0(void) {
-    try {
-        InitializeCriticalSection(g_InitStaticCriticalSectionAndTable_data);
-        EHVectorConstructorIterator(g_InitStaticCriticalSectionAndTable_data_2, 0x10, 0x10, sub_141050bb0, EmptyFunction_50fe0);
-        g_InitStaticCriticalSectionAndTable_count = 0;
-        return crt_atexit(DestroyGlobalTableAndLock);
-    } catch (...) {
-        throw;
-    }
+extern "C" int sub_1400ea8a0(void) throw(...) {
+    InitializeCriticalSection(g_InitStaticCriticalSectionAndTable_data);
+    EHVectorConstructorIterator(g_InitStaticCriticalSectionAndTable_data_2, 0x10, 0x10, sub_141050bb0, EmptyFunction_50fe0);
+    g_InitStaticCriticalSectionAndTable_count = 0;
+    return crt_atexit(DestroyGlobalTableAndLock);
 }

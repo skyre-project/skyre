@@ -3,11 +3,10 @@
 #include "types/BIPOBJECT.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
-#include "types/Struct_140152b50.h"
-#include "types/Struct_14021eab0.h"
+#include "types/BSResourceEntry.h"
 #include "types/Struct_140218000.h"
 #include <intrin.h>
-#include "types/Struct_14021fd70.h"
+#include "types/BSTObjectArena.h"
 namespace {
 // Struct_1402178d0_refAt20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402178d0_refAt20 {
@@ -123,7 +122,7 @@ struct Struct_14021f110_src {
 };
 static_assert(sizeof(Struct_14021f110_src) == 0x8, "Struct_14021f110_src layout");
 }
-extern "C" void** BlockPool_AllocateSlot(Struct_14021fd70*);
+extern "C" void** BlockPool_AllocateSlot(BSTObjectArena*);
 
 // sub_1402178d0  name: BIPOBJECT::Clear  // src: FO4_PDB (?Clear@BIPOBJECT@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.2, gap 5.5)
 // sub_1402178d0: reset/teardown of a state block -- zero the first four qwords, drop the ref-counted pointers at +0x20
@@ -152,74 +151,74 @@ void BIPOBJECT::Clear() {
             ((PolymorphicObject*)refAt60)->DeletingDtor(1);
     }
     self->skinned = 0;
-    Struct_140152b50* pooledNodeAt70 = (Struct_140152b50*)self->partHandle;  // src: GUESS (medium)
+    BSResourceEntry* pooledNodeAt70 = (BSResourceEntry*)self->partHandle;  // src: GUESS (medium)
     if (pooledNodeAt70) {
         self->partHandle = 0;
         BSModelDB_ReleaseEntry(pooledNodeAt70);
     }
 
     // embedded chunked deque at +0x28
-    Struct_14021eab0* deque = (Struct_14021eab0*)&self->handleList;  // src: GUESS (medium)
+    BSTObjectArena* deque = (BSTObjectArena*)&self->handleList;  // src: GUESS (medium)
     Struct_140218000* cursor;  // src: GUESS (low)
-    if (deque->count != 0) {
+    if ((*(uint32_t*)&deque->size) != 0) {
         do {
-            BSModelDB_ReleaseEntry(*(char**)deque->readCursor);
-            Struct_140218000* block = deque->headBlock;  // src: GUESS (medium)
-            *(char**)&deque->readCursor += 8;
-            if ((unsigned long long)deque->readCursor < (unsigned long long)&*(void**)&block->nextPage) {
+            BSModelDB_ReleaseEntry(*(char**)(*(Struct_140218000**)&deque->currentHeadPos));
+            Struct_140218000* block = (*(Struct_140218000**)&deque->head);  // src: GUESS (medium)
+            *(char**)&(*(Struct_140218000**)&deque->currentHeadPos) += 8;
+            if ((unsigned long long)(*(Struct_140218000**)&deque->currentHeadPos) < (unsigned long long)&*(void**)&block->nextPage) {
                 cursor = block;
             } else {
                 cursor = block->nextPage;
                 Struct_140218000* newBlockCursor;  // src: GUESS (low)
                 // last block of the deque: reset the map to the empty state
-                if ((char*)block == (char*)deque->tailBlock) {
-                    deque->unk20 = 0;
+                if ((char*)block == (char*)(*(void**)&deque->current)) {
+                    (*(void**)&deque->currentAddPos) = 0;
                     newBlockCursor = 0;
-                    deque->tailLink = deque;
-                    deque->tailBlock = 0;
+                    deque->tail = deque;
+                    (*(void**)&deque->current) = 0;
                 } else {
                     newBlockCursor = block->nextPage;
                 }
-                deque->readCursor = newBlockCursor;
+                (*(Struct_140218000**)&deque->currentHeadPos) = newBlockCursor;
                 Free_e3eb0(deque, block);
-                deque->headBlock = cursor;
+                (*(Struct_140218000**)&deque->head) = cursor;
             }
-        } while (--deque->count != 0);
+        } while (--(*(uint32_t*)&deque->size) != 0);
     } else {
-        cursor = deque->headBlock;
+        cursor = (*(Struct_140218000**)&deque->head);
     }
     if (cursor) {
         do {
             Struct_140218000* nextBlock = cursor->nextPage;  // src: GUESS (medium)
             Struct_140218000* newBlockCursor2;  // src: GUESS (low)
             // last block of the deque: reset the map to the empty state
-            if ((char*)cursor == (char*)deque->tailBlock) {
-                deque->unk20 = 0;
+            if ((char*)cursor == (char*)(*(void**)&deque->current)) {
+                (*(void**)&deque->currentAddPos) = 0;
                 newBlockCursor2 = 0;
-                deque->tailLink = deque;
-                deque->tailBlock = 0;
+                deque->tail = deque;
+                (*(void**)&deque->current) = 0;
             } else {
                 newBlockCursor2 = cursor->nextPage;
             }
-            deque->readCursor = newBlockCursor2;
-            Free_e3eb0(deque, deque->headBlock);
-            deque->headBlock = nextBlock;
+            (*(Struct_140218000**)&deque->currentHeadPos) = newBlockCursor2;
+            Free_e3eb0(deque, (*(Struct_140218000**)&deque->head));
+            (*(Struct_140218000**)&deque->head) = nextBlock;
             cursor = nextBlock;
         } while (cursor);
     }
-    bool headEmpty = deque->freeBlocks == nullptr;  // src: GUESS (low)
-    deque->tailBlock = 0;
-    deque->unk20 = 0;
-    deque->readCursor = 0;
-    deque->tailLink = deque;
+    bool headEmpty = (*(Struct_140218000**)&deque->available) == nullptr;  // src: GUESS (low)
+    (*(void**)&deque->current) = 0;
+    (*(void**)&deque->currentAddPos) = 0;
+    (*(Struct_140218000**)&deque->currentHeadPos) = 0;
+    deque->tail = deque;
     if (!headEmpty) {
         Struct_140218000* nextNode;  // src: GUESS (low)
         // free the remaining singly linked pooled nodes headed at +0x18
         do {
-            Struct_140218000* node = deque->freeBlocks;  // src: GUESS (medium)
+            Struct_140218000* node = (*(Struct_140218000**)&deque->available);  // src: GUESS (medium)
             nextNode = node->nextPage;
             Free_e3eb0(deque, node);
-            deque->freeBlocks = nextNode;
+            (*(Struct_140218000**)&deque->available) = nextNode;
         } while (nextNode);
     }
 }
@@ -253,10 +252,10 @@ void* BIPOBJECT::sub_140217a50(long long* src /* src: GUESS (high) */) {
     }
     ((Struct_140217a50_dst*)dst)->isSkinned = ((Struct_140217a50_dst*)src)->isSkinned;
     // third smart pointer (refcount at +0xc); extra ref kept until after the swap
-    Struct_140152b50* newSp = (Struct_140152b50*)((Struct_140217a50_dst*)src)->partHandle;  // src: GUESS (medium)
-    Struct_140152b50* tmpSp = newSp;  // src: GUESS (low)
-    if (newSp) _InterlockedIncrement((volatile long*)&newSp->refCountAndState);
-    Struct_140152b50* oldSp = (Struct_140152b50*)((Struct_140217a50_dst*)dst)->partHandle;  // src: GUESS (medium)
+    BSResourceEntry* newSp = (BSResourceEntry*)((Struct_140217a50_dst*)src)->partHandle;  // src: GUESS (medium)
+    BSResourceEntry* tmpSp = newSp;  // src: GUESS (low)
+    if (newSp) _InterlockedIncrement((volatile long*)&newSp->refCount);
+    BSResourceEntry* oldSp = (BSResourceEntry*)((Struct_140217a50_dst*)dst)->partHandle;  // src: GUESS (medium)
     if (newSp != oldSp) {
         tmpSp = 0;
         ((Struct_140217a50_dst*)dst)->partHandle = (long long)newSp;
@@ -272,10 +271,10 @@ void* BIPOBJECT::sub_140217a50(long long* src /* src: GUESS (high) */) {
 // sub_14021f110 -- move a pointer into a newly reserved slot and return (count-1).
 int BIPOBJECT::SetModExtra(void* src__p) {
     SKD_FN(14021f110);
-    Struct_14021fd70* self /* src: GUESS (medium) */ = (Struct_14021fd70*)this;
+    BSTObjectArena* self /* src: GUESS (medium) */ = (BSTObjectArena*)this;
     Struct_14021f110_src* src /* src: GUESS (medium) */ = (Struct_14021f110_src*)src__p;
     void** slot = BlockPool_AllocateSlot(self);  // src: GUESS (medium) reserved slot returned by callee
     *slot = src->unk00;
     src->unk00 = 0;  // moved-from pointer is cleared
-    return self->elementCount - 1;
+    return self->size - 1;
 }

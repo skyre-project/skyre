@@ -9,7 +9,7 @@
 #include <stdint.h>
 #include "types/_nested.h"
 
-struct Struct_14044bcd0;
+struct BGSPackageDataList;
 
 struct ConditionEvalContext {
     void* subject;                            // 00  // src: GUESS (confidence: medium) (the reference conditions are evaluated on; swapped with the target by run-on kind)
@@ -19,7 +19,7 @@ struct ConditionEvalContext {
     void* packageActor;                       // 20  // src: GUESS (confidence: medium) (if set, replaces the subject when resolving a package data target)
     char isOrGroupTrue;                       // 28  // src: GUESS (confidence: medium) (cleared at start, set when an or-group condition holds)
     unsigned char _pad_29[0x7];
-    Struct_14044bcd0* packageData;            // 30  // src: GUESS (confidence: medium) (package data list searched by UID to resolve run-on package data)
+    BGSPackageDataList* packageData;            // 30  // src: GUESS (confidence: medium) (package data list searched by UID to resolve run-on package data)
     void* unk38;                              // 38
     void* unk40;                              // 40
     void* unk48;                              // 48

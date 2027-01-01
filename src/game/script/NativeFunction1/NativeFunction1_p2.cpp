@@ -13,9 +13,7 @@ extern "C" long long* BSScript_TypeTraits_TESWordOfPower_QTypeInfo(void* out, BS
 // sub_140a29b60: NativeFunction1<StaticFunctionTag,void,TESWordOfPower*> ctor
 NativeFunction1* NativeFunction1::Construct_140a29b60(long long name /* src: GUESS (low) */, long long cls /* src: GUESS (low) */, long long stubPtr /* src: GUESS (low) */, void** vmHandle /* src: GUESS (low) */) {
     SKD_FN(140a29b60);
-    try {
-        BSScript_NF_util_NativeFunctionBase_ctor(this /* src: GUESS (low) */, (const char*)name, (const char*)cls, 1, 1);
-    } catch (...) { throw; }
+    BSScript_NF_util_NativeFunctionBase_ctor(this /* src: GUESS (low) */, (const char*)name, (const char*)cls, 1, 1);
     ((*(void**)this)) = vtbl_1419a0f98;  // vtable pointer lives at +0x00
     (*(int64_t*)&this->stub) = stubPtr;
     AutoMemContext tag(MC_VM_SYSTEM);

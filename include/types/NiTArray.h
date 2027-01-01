@@ -7,23 +7,23 @@
 #include "skd.h"
 
 struct NiTArray {
-    SKD_METHOD void** Destruct_1403fb3c0();             // sub_1403fb3c0
+    __declspec(noinline) void** Destruct_1403fb3c0();             // sub_1403fb3c0
     SKD_METHOD void Destruct_1404b01b0();               // sub_1404b01b0
-    SKD_METHOD void** Destruct_1405e1c50();             // sub_1405e1c50
-    SKD_METHOD void** Destruct_140ee31b0();             // sub_140ee31b0
+    __declspec(noinline) void** Destruct_1405e1c50();             // sub_1405e1c50
+    __declspec(noinline) void** Destruct_140ee31b0();             // sub_140ee31b0
     SKD_METHOD void** Destruct_140eec900();             // sub_140eec900
-    SKD_METHOD void** Destruct_140f13200();             // sub_140f13200
-    SKD_METHOD void** Destruct_140f53080();             // sub_140f53080
+    __declspec(noinline) void** Destruct_140f13200();             // sub_140f13200
+    __declspec(noinline) void** Destruct_140f53080();             // sub_140f53080
     SKD_METHOD void** Destruct_140f530e0();             // sub_140f530e0
     SKD_METHOD void** Destruct_140f87a00();             // sub_140f87a00
-    SKD_METHOD void** Destruct_140f87a60();             // sub_140f87a60
-    SKD_METHOD void Destruct_140fb4720();               // sub_140fb4720
+    __declspec(noinline) void** Destruct_140f87a60();             // sub_140f87a60
+    __declspec(noinline) void Destruct_140fb4720();               // sub_140fb4720
     SKD_METHOD void** Destruct_140fb47e0();             // sub_140fb47e0
-    SKD_METHOD void** Destruct_140fb4840();             // sub_140fb4840
+    __declspec(noinline) void** Destruct_140fb4840();             // sub_140fb4840
     SKD_METHOD void Destruct_140fe1ad0();               // sub_140fe1ad0
     SKD_METHOD void Destruct_140fe1b00();               // sub_140fe1b00
     SKD_METHOD void* Destruct_140fece80(char flags /* src: GUESS (medium) */); // sub_140fece80
-    SKD_METHOD void** Destruct_14152b1f0();             // sub_14152b1f0
+    __declspec(noinline) void** Destruct_14152b1f0();             // sub_14152b1f0
     SKD_METHOD void Destruct_1415549b0();               // sub_1415549b0
     SKD_METHOD void Destruct_141554a40();               // sub_141554a40
     SKD_METHOD void Destruct_141554a70();               // sub_141554a70

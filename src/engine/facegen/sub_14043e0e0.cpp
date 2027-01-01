@@ -31,34 +31,30 @@ extern "C" void EmptyFunction_a6bb0(const void*, int);  // 1415a6bb0
 extern "C" char* ResizeUInt32Vector(void* vec, unsigned long long, void* self);  // 14043dd90
 extern "C" char DAT_1418c0cc0[];
 
-extern "C" Struct_14043dd90* sub_14043e0e0(Struct_14043e0e0_lhs* lhs /* src: GUESS (medium) */, Struct_14043dd90* out /* src: GUESS (high) */, Struct_14043e0e0_rhs* rhs /* src: GUESS (medium) */) {
-    try {
-        int rows = lhs->rows;  // src: GUESS (medium)
-        if (rows != rhs->rows || lhs->cols != rhs->cols) {
-            // dimension mismatch: report and continue with lhs rows
-            EmptyFunction_a6bb0(str_EBuildagentWorkF683c548f9575350Scripts, 0x174);
-            rows = lhs->rows;
-        }
-        int cols = lhs->cols;  // src: GUESS (medium)
-        // reset out's storage fields and dimensions before resizing its element vector
-        *(void**)out = 0;
-        *(void**)&out->unk08 = 0;
-        *(void**)&out->unk10 = 0;
-        out->unk18 = rows;
-        out->unk1C = cols;
-        ResizeUInt32Vector(out, (unsigned int)(cols * rows), out);  // src: GUESS (low) (resize to rows*cols)
-        float* elem = (float*)lhs->elements;  // src: GUESS (medium)
-        float* end = (float*)lhs->elementsEnd;  // src: GUESS (medium)
-        if (elem != end) {
-            ptrdiff_t rhsOffset = (char*)rhs->elements - (char*)elem;  // src: GUESS (low)
-            ptrdiff_t outOffset = *(char**)out - (char*)elem;  // src: GUESS (low)
-            do {
-                *(float*)((char*)elem + outOffset) = *(float*)((char*)elem + rhsOffset) + *elem;
-                ++elem;
-            } while (elem != end);
-        }
-        return out;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+extern "C" Struct_14043dd90* sub_14043e0e0(Struct_14043e0e0_lhs* lhs /* src: GUESS (medium) */, Struct_14043dd90* out /* src: GUESS (high) */, Struct_14043e0e0_rhs* rhs /* src: GUESS (medium) */) throw(...) {
+    int rows = lhs->rows;  // src: GUESS (medium)
+    if (rows != rhs->rows || lhs->cols != rhs->cols) {
+        // dimension mismatch: report and continue with lhs rows
+        EmptyFunction_a6bb0(str_EBuildagentWorkF683c548f9575350Scripts, 0x174);
+        rows = lhs->rows;
     }
+    int cols = lhs->cols;  // src: GUESS (medium)
+    // reset out's storage fields and dimensions before resizing its element vector
+    *(void**)out = 0;
+    *(void**)&out->unk08 = 0;
+    *(void**)&out->unk10 = 0;
+    out->unk18 = rows;
+    out->unk1C = cols;
+    ResizeUInt32Vector(out, (unsigned int)(cols * rows), out);  // src: GUESS (low) (resize to rows*cols)
+    float* elem = (float*)lhs->elements;  // src: GUESS (medium)
+    float* end = (float*)lhs->elementsEnd;  // src: GUESS (medium)
+    if (elem != end) {
+        ptrdiff_t rhsOffset = (char*)rhs->elements - (char*)elem;  // src: GUESS (low)
+        ptrdiff_t outOffset = *(char**)out - (char*)elem;  // src: GUESS (low)
+        do {
+            *(float*)((char*)elem + outOffset) = *(float*)((char*)elem + rhsOffset) + *elem;
+            ++elem;
+        } while (elem != end);
+    }
+    return out;  // src: GUESS (low)
 }

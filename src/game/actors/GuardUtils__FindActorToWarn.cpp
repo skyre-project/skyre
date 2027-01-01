@@ -2,7 +2,6 @@
 // Layout: types/GuardUtils__FindActorToWarn.h
 #include "types/GuardUtils__FindActorToWarn.h"
 #include "types/TESQuest.h"
-#include "types/Struct_1404473d0.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
 #include "types/TESForm.h"
@@ -56,7 +55,7 @@ struct Ref {
 // sub_1404473d0 -- record constructor: store args, flag from sub_140300440(c), squared radius, squared distance to a point
 long long* GuardUtils__FindActorToWarn::FindActorToWarn(Actor* valueA /* src: GUESS (low) */, TESQuest* valueB /* src: GUESS (low) */, Actor* form /* src: GUESS (medium) */, long long valueD /* src: GUESS (low) */, float radius /* src: GUESS (medium) */, float* pos /* src: GUESS (medium) */, s64 refObj /* src: GUESS (medium) */) {
     SKD_FN(1404473d0);
-    Struct_1404473d0* self = (Struct_1404473d0*)this;  // src: GUESS (confidence: low) (read off the code: valueB -> TESQuest)
+    GuardUtils__FindActorToWarn* self = (GuardUtils__FindActorToWarn*)this;  // src: GUESS (confidence: low) (read off the code: valueB -> TESQuest)
     ((long long*)self)[0] = (long long)form;
     self->actor = (long long)valueA;
     self->quest = (long long)valueB;
@@ -88,7 +87,7 @@ long long* GuardUtils__FindActorToWarn::FindActorToWarn(Actor* valueA /* src: GU
 // anything else (incl. 5) rejects.
 bool GuardUtils__FindActorToWarn::CheckSuspicions(TESObjectREFR* candidate /* src: GUESS (medium) */) {
     SKD_FN(140447660);
-    Struct_1404473d0* filterSpec /* src: GUESS (medium) */ = (Struct_1404473d0*)this;
+    GuardUtils__FindActorToWarn* filterSpec /* src: GUESS (medium) */ = (GuardUtils__FindActorToWarn*)this;
     bool result = true;  // src: GUESS (medium)
     void* storedRef = (void*)filterSpec->actor;  // src: GUESS (medium) (a1+8 per header note)
     TESQuest* secondRef = (TESQuest*)(filterSpec->quest);  // src: GUESS (low)

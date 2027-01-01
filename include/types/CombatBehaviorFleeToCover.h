@@ -15,7 +15,7 @@ struct CombatBehaviorFleeToCover {
     SKD_METHOD void Update();                           // sub_1408a05f0
     SKD_METHOD void* SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_1408a07a0
     SKD_METHOD CombatProjectileAimController* LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408a07f0
-    static SKD_METHOD CombatBehaviorTreeNodeObject* Create(); // sub_1408a5f60
+    static __declspec(noinline) CombatBehaviorTreeNodeObject* Create(); // sub_1408a5f60
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* path;                              // 00  // src: FO4_PDB (confidence: high) CombatBehaviorFleeToCover::spPath (path updated in Update and saved first, ahead of the cover objects)

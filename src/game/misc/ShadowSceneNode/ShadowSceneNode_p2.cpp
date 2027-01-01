@@ -328,9 +328,7 @@ void ShadowSceneNode::RemoveLight(unsigned long long* ref /* src: GUESS (medium)
         f.vtbl = vtbl_1417e16e8;
         f.arr = &this->lightQueueRemove;
         unsigned idx;  // src: GUESS (medium) slot index returned by the grow call
-        try {
-            idx = BSTArrayBase_AddUninitialized(&this->lightQueueRemove.size, &f, this->lightQueueRemove.capacity, 8);
-        } catch (...) { throw; }
+        idx = BSTArrayBase_AddUninitialized(&this->lightQueueRemove.size, &f, this->lightQueueRemove.capacity, 8);
         if (idx != 0xffffffff) {
             u64* slot = &((unsigned long long*)this->lightQueueRemove.data)[(unsigned long long)idx];  // src: GUESS (medium) element slot
             *slot = *ref;

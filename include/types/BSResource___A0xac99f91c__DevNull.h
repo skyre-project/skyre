@@ -23,7 +23,7 @@ struct BSResource___A0xac99f91c__DevNull {
     void* nullWriter;                         // 20  // src: FO4_PDB (confidence: medium) DevNull::spNullWriter (second of two refcounted streams, picked by the write index)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSResource___A0xac99f91c__DevNull* Destruct_140ed0a20(unsigned flags /* src: GUESS (medium) */); // sub_140ed0a20
+    __declspec(noinline) BSResource___A0xac99f91c__DevNull* Destruct_140ed0a20(unsigned flags /* src: GUESS (medium) */); // sub_140ed0a20
     SKD_METHOD int DoCreateStream(void* unused /* src: GUESS (high) */, long long* slot /* src: GUESS (medium) */, void** outObj /* src: GUESS (medium) */, unsigned char index /* src: GUESS (medium) */); // sub_140ed1450
 };
 

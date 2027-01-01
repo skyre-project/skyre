@@ -44,7 +44,7 @@ struct TESContainer : public BaseFormComponent {
     unsigned char _pad_15[0x3];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** Destruct();                       // sub_1401e0000
+    __declspec(noinline) void** Destruct();                       // sub_1401e0000
     SKD_METHOD int CopyComponent_1401e0060(BaseFormComponent* rhs); // sub_1401e0060
     SKD_METHOD TESBoundObject* InitItem(TESBoundObject* ctx /* src: GUESS (low) */);     // sub_1401e01d0
     SKD_METHOD void ClearContainerObjects();            // sub_1401e0360

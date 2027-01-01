@@ -2,7 +2,7 @@
 // Layout: types/ItemChange.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with ItemChange.cpp.
 #include "types/ItemChange.h"
-#include "types/Struct_140228200.h"
+#include "types/_nested.h"
 #include "types/BaseExtraList.h"
 #include <windows.h>
 #include <stdint.h>
@@ -254,8 +254,8 @@ float ItemChange::GetItemBaseCharge() {
     SKD_FN(1402288c0);
     InventoryEntryData* self = (InventoryEntryData*)this;
     // args[0] is the form, args[1] points at a slot whose first value is passed as b
-    Struct_140228200* entry = (Struct_140228200*)((void**)self)[1];  // src: GUESS (low)
-    BaseExtraList* enchantment = (BaseExtraList*)(entry ? entry->extraList : 0);  // src: GUESS (low)
+    clib::BSSimpleList<ExtraDataList*>* entry = (clib::BSSimpleList<ExtraDataList*>*)((void**)self)[1];  // src: GUESS (low)
+    BaseExtraList* enchantment = (BaseExtraList*)(entry ? entry->item : 0);  // src: GUESS (low)
     return (float)(unsigned short)((unsigned (*)(void* form, BaseExtraList* b))TESEnchantableForm_GetFormBaseCharge)(((void**)self)[0], enchantment);
 }
 
@@ -263,9 +263,9 @@ float ItemChange::GetItemBaseCharge() {
 TESForm* ItemChange::GetItemOwnership() {
     SKD_FN(140228900);
     InventoryEntryData* self = (InventoryEntryData*)this;
-    Struct_140228200* head = (Struct_140228200*)self->extraLists;  // src: GUESS (medium) list head node
+    clib::BSSimpleList<ExtraDataList*>* head = (clib::BSSimpleList<ExtraDataList*>*)self->extraLists;  // src: GUESS (medium) list head node
     if (head) {
-        TESObjectREFR* item = (TESObjectREFR*)(head->extraList);  // src: GUESS (medium) first list element
+        TESObjectREFR* item = (TESObjectREFR*)(head->item);  // src: GUESS (medium) first list element
         if (item) {
             if (((ExtraDataList*)item)->GetOwner()) return ((ExtraDataList*)item)->GetOwner();
         }
@@ -310,10 +310,10 @@ unsigned char ItemChange::IsMatchingQuestItem(long long owner /* src: GUESS (low
         }
 
         s64 savedBuf = anchor.buf;  // src: GUESS (low) (scratch buffer pointer, checked at the end)
-        for (Struct_140228200* node = (Struct_140228200*)self->extraLists; node; node = node->next) {
-            if (!node->extraList)
+        for (clib::BSSimpleList<ExtraDataList*>* node = (clib::BSSimpleList<ExtraDataList*>*)self->extraLists; node; node = node->next) {
+            if (!node->item)
                 break;
-            ExtraAliasInstanceArray* obj = (ExtraAliasInstanceArray*)ExtraDataList_GetExtraAliasInstanceArray((long long)node->extraList);
+            ExtraAliasInstanceArray* obj = (ExtraAliasInstanceArray*)ExtraDataList_GetExtraAliasInstanceArray((long long)node->item);
             savedBuf = anchor.buf;
             if (obj && obj->aliases.size) {
                 long long arr = (long long)obj->aliases.data;
@@ -364,9 +364,9 @@ float ItemChange::GetModifiedAttackDamage(ActorValueOwner* ctx /* src: GUESS (lo
 void ItemChange::InitLoadGame(Struct_140178f70* obj /* src: GUESS (low) */) {
     SKD_FN(14022a920);
     InventoryEntryData* self = (InventoryEntryData*)this;
-    Struct_140228200* entry = (Struct_140228200*)self->extraLists;  // src: GUESS (medium) list head at +8
+    clib::BSSimpleList<ExtraDataList*>* entry = (clib::BSSimpleList<ExtraDataList*>*)self->extraLists;  // src: GUESS (medium) list head at +8
     while (entry) {
-        if (entry->extraList) ExtraDataList_InitLoadGame(entry->extraList, obj);
+        if (entry->item) ExtraDataList_InitLoadGame(entry->item, obj);
         entry = entry->next;
     }
 }

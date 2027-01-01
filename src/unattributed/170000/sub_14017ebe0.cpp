@@ -3,8 +3,8 @@
 // handle into the NiPointer out-param (add-ref new / release old) and return whether a live
 // object is held.  If the slot is inactive, the generation differs, or the object's own
 // handle-index disagrees, the caller's handle is zeroed and out is released/nulled.
-#include "types/Struct_14017be10.h"
 #include "pointer_handle_lookup.h"
+struct TESObjectREFR;
 
 namespace {
 // Struct_14017ebe0_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_14017ebe0_unk00) == 0x2C, "Struct_14017ebe0_unk00 la
 // Opaque_14017ebe0_np: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14017ebe0_np;
 
-extern "C" bool sub_14017ebe0(unsigned* handle /* src: GUESS (high) */, Struct_14017be10* out /* src: GUESS (high) */) {
+extern "C" bool sub_14017ebe0(unsigned* handle /* src: GUESS (high) */, TESObjectREFR** out /* src: GUESS (high) */) {
     unsigned h = *handle;  // src: GUESS (medium) raw handle value
     Opaque_14017ebe0_np* p;  // src: GUESS (medium) currently held object
     if (h != 0) {
@@ -26,26 +26,26 @@ extern "C" bool sub_14017ebe0(unsigned* handle /* src: GUESS (high) */, Struct_1
         unsigned gen = h & 0x3f00000;  // src: GUESS (high) bits 20-25 = generation
         HandleEntry* e = HandleSlot(idx);  // src: GUESS (medium) slot entry for idx
         Opaque_14017ebe0_np* np = (Opaque_14017ebe0_np*)(e->ref ? e->ref - 0x20 : 0);  // src: GUESS (medium) new object, ref points past header
-        p = (Opaque_14017ebe0_np*)out->reference;
+        p = (Opaque_14017ebe0_np*)*out;
         if (p != np) {
             if (np) RefAdd((char*)np);
-            *(void**)&out->reference = np;
+            *(void**)&*out = np;
             if (p) RefRelease(RefSub((char*)p));
         }
         if (((e->flags >> 26) & 1) && (e->flags & 0x3f00000) == gen &&
-            (((Struct_14017ebe0_unk00*)out->reference)->refCount >> 11) == idx)
+            (((Struct_14017ebe0_unk00*)*out)->refCount >> 11) == idx)
             goto done;
         *handle = 0;
-        p = (Opaque_14017ebe0_np*)out->reference;
+        p = (Opaque_14017ebe0_np*)*out;
         if (!p) goto done;
-        *(void**)&out->reference = 0;
+        *(void**)&*out = 0;
     } else {
-        p = (Opaque_14017ebe0_np*)out->reference;
+        p = (Opaque_14017ebe0_np*)*out;
         if (!p) goto done;
-        *(void**)&out->reference = 0;
+        *(void**)&*out = 0;
         if (!p) goto done;
     }
     RefRelease(RefSub((char*)p));
 done:
-    return (char*)out->reference != 0;
+    return (char*)*out != 0;
 }

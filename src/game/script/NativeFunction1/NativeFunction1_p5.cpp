@@ -2299,24 +2299,20 @@ char NativeFunction1::MarshallAndDispatch_Actor_SpellItem_ToBool(int* target /* 
 char NativeFunction1::MarshallAndDispatch_Actor_TESFaction_ToBool(int* target /* src: GUESS (medium) */, void* context /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* objectSlot__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* objectSlot = (BSScript__StackFrame*)objectSlot__p;
     SKD_FN(140a10ad0);
-    try {
-        unsigned lookupKey = BSScript_Stack_GetPageForFrame((BSScript__Stack*)objectSlot->parent, (unsigned long long)(objectSlot));  // src: GUESS (medium)
-        long long resolved = ((long long (*)(void* self, int zero, unsigned v))BSScript_Stack_GetFrameVariableObjectHandle)(objectSlot, 0, lookupKey);  // src: GUESS (low)
-        // dispatch function pointer stored at this+0x50
-        unsigned char (*invoke)(void*, unsigned, long long, long long) =
-            *(unsigned char (**)(void*, unsigned, long long, long long))(&this->stub);  // src: GUESS (medium)
-        long long resolvedTarget = BSScript_TypeTraits_Actor_ExtractFromVariable((unsigned*)target);  // src: GUESS (medium)
-        if (!resolvedTarget)
-            return 0;
-        unsigned long long variant[2];  // src: GUESS (medium)
-        variant[0] = 5;
-        variant[1] = invoke(context, flags, resolvedTarget, resolved) != 0;
-        BSScript_Variable_Assign(result, variant);
-        BSScript_Variable_Cleanup((Variant*)variant);
-        return 1;
-    } catch (...) {
-        throw;
-    }
+    unsigned lookupKey = BSScript_Stack_GetPageForFrame((BSScript__Stack*)objectSlot->parent, (unsigned long long)(objectSlot));  // src: GUESS (medium)
+    long long resolved = ((long long (*)(void* self, int zero, unsigned v))BSScript_Stack_GetFrameVariableObjectHandle)(objectSlot, 0, lookupKey);  // src: GUESS (low)
+    // dispatch function pointer stored at this+0x50
+    unsigned char (*invoke)(void*, unsigned, long long, long long) =
+        *(unsigned char (**)(void*, unsigned, long long, long long))(&this->stub);  // src: GUESS (medium)
+    long long resolvedTarget = BSScript_TypeTraits_Actor_ExtractFromVariable((unsigned*)target);  // src: GUESS (medium)
+    if (!resolvedTarget)
+        return 0;
+    unsigned long long variant[2];  // src: GUESS (medium)
+    variant[0] = 5;
+    variant[1] = invoke(context, flags, resolvedTarget, resolved) != 0;
+    BSScript_Variable_Assign(result, variant);
+    BSScript_Variable_Cleanup((Variant*)variant);
+    return 1;
 }
 
 // sub_140a10c70  name: BSScript::NativeFunction1<Actor,bool,TESIdleForm *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)

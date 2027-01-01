@@ -27,17 +27,13 @@ extern "C" char DAT_141b10480[];
 extern "C" char DAT_141b105b8[];
 extern "C" void* bnet_DeleteObject_08bb0(void* p);  // 141408bb0
 
-extern "C" void** sub_14140b560(Struct_14140b560_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
-    try {
-        Struct_14140b560_v* v = (Struct_14140b560_v*)g_bnet_ModDetails_dtor_pItem(0x18);
-        v->vtbl = bnet_CustomData_Value_vftable;
-        v->valueType = self->valueType;
-        v->vtbl = bnet_CustomData_BoolValue_vftable;
-        ((char*)v)[0x10] = ((char*)self)[0x10];
-        *out = v;
-        out[1] = (void*)bnet_DeleteObject_08bb0;
-        return out;
-    } catch (...) {
-        throw;
-    }
+extern "C" void** sub_14140b560(Struct_14140b560_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) throw(...) {
+    Struct_14140b560_v* v = (Struct_14140b560_v*)g_bnet_ModDetails_dtor_pItem(0x18);
+    v->vtbl = bnet_CustomData_Value_vftable;
+    v->valueType = self->valueType;
+    v->vtbl = bnet_CustomData_BoolValue_vftable;
+    ((char*)v)[0x10] = ((char*)self)[0x10];
+    *out = v;
+    out[1] = (void*)bnet_DeleteObject_08bb0;
+    return out;
 }

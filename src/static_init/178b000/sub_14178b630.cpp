@@ -17,19 +17,15 @@ static_assert(sizeof(Struct_14178b630_p) == 0x2C, "Struct_14178b630_p layout");
 
 extern "C" void* DAT_1431ec7b0;
 
-extern "C" long long sub_14178b630() {
-    try {
-        Struct_14178b630_p* p = (Struct_14178b630_p*)spstaticTeleportDoor;
-        long long result = (long long)p;
-        if (p) {
-            char* obj = (char*)&p->handleRefObject;
-            unsigned r = (unsigned)_InterlockedExchangeAdd((volatile long*)&p->refCount, -1) - 1;
-            result = (long long)r;
-            if ((r & 0x3FF) == 0)
-                return ((long long (*)(void *))(*(const NiRefObject_vtbl**)obj)->DeleteThis)(obj);
-        }
-        return result;
-    } catch (...) {
-        throw;
+extern "C" long long sub_14178b630() throw(...) {
+    Struct_14178b630_p* p = (Struct_14178b630_p*)spstaticTeleportDoor;
+    long long result = (long long)p;
+    if (p) {
+        char* obj = (char*)&p->handleRefObject;
+        unsigned r = (unsigned)_InterlockedExchangeAdd((volatile long*)&p->refCount, -1) - 1;
+        result = (long long)r;
+        if ((r & 0x3FF) == 0)
+            return ((long long (*)(void *))(*(const NiRefObject_vtbl**)obj)->DeleteThis)(obj);
     }
+    return result;
 }

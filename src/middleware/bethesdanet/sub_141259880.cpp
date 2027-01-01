@@ -25,14 +25,10 @@ struct Struct_141259880_self {
 };
 static_assert(sizeof(Struct_141259880_self) == 0x1888, "Struct_141259880_self layout");
 }
-extern "C" long long sub_141259880(Struct_141259880_self* self) {
-    try {
-        void (*fn)(void*) = *(void (**)(void*))(&self->deleter);
-        if (fn)
-            fn(self->resource);
-    } catch (...) {
-        throw;
-    }
+extern "C" long long sub_141259880(Struct_141259880_self* self) throw(...) {
+    void (*fn)(void*) = *(void (**)(void*))(&self->deleter);
+    if (fn)
+        fn(self->resource);
     self->resource = nullptr;
     ((Struct_141259880_self_2*)self)->unk440 = 0;
     if (self->unk428)

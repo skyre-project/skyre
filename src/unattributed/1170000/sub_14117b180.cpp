@@ -18,14 +18,10 @@ struct Opaque_14117b180_value;
 
 extern "C" void* RefCountImpl_Release(void* p);  // 140cf3250
 
-extern "C" void* sub_14117b180(Struct_14117b180_slot* slot /* src: GUESS (medium) */) {
-    try {
-        Opaque_14117b180_target* target = (Opaque_14117b180_target*)slot->refObject;  // src: GUESS (medium)
-        if (target)
-            return RefCountImpl_Release(target);
-        Opaque_14117b180_value* value;  // src: GUESS (low) uninitialised return path kept as-is
-        return value;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_14117b180(Struct_14117b180_slot* slot /* src: GUESS (medium) */) throw(...) {
+    Opaque_14117b180_target* target = (Opaque_14117b180_target*)slot->refObject;  // src: GUESS (medium)
+    if (target)
+        return RefCountImpl_Release(target);
+    Opaque_14117b180_value* value;  // src: GUESS (low) uninitialised return path kept as-is
+    return value;  // src: GUESS (low)
 }

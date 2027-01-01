@@ -30,15 +30,6 @@ static_assert(sizeof(Struct_1405b9020_self) == 0x34, "Struct_1405b9020_self layo
 }
 
 namespace {
-// Struct_1405b9090_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405b9090_self {
-    unsigned char _pad_0[0x28];
-    int requestCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405b9090_self) == 0x2C, "Struct_1405b9090_self layout");
-}
-
-namespace {
 // Struct_1405b8e50_payload: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405b8e50_payload {
     unsigned char _pad_0[0x20];
@@ -108,35 +99,40 @@ static_assert(sizeof(Struct_1405b8d40_self) == 0x60, "Struct_1405b8d40_self layo
 }
 extern "C" char DAT_1418f4e60[];
 extern "C" char DAT_1420b47e0[];
+namespace {
+// Struct_1405b9090_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405b9090_self {
+    unsigned char _pad_0[0x28];
+    int requestCount;  // 28  src: GUESS (medium)
+};
+static_assert(sizeof(Struct_1405b9090_self) == 0x2C, "Struct_1405b9090_self layout");
+}
+
 // sub_1405b8c40  name: LoadWaitSpinner::LoadWaitSpinner  // src: GUESS (confidence: high) (constructor pattern: base init, vtable assignments, field zeroing, movie load, event sink registrati)
 // LoadWaitSpinner constructor: base init, vtables, field zeroing, menu registration, sink hookups.
 LoadWaitSpinner* LoadWaitSpinner::Construct() {
     SKD_FN(1405b8c40);
-    try {
-        this->IMenu::Construct();
-        (*(void**)(this)) = LoadWaitSpinner_vftable;
-        (*(void**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*this)) = LoadWaitSpinner_vftable_BSTEventSink;
-        (*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)) = LoadWaitSpinner_vftable_BSTEventSink_2;
-        (*(void**)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this)) = LoadWaitSpinner_vftable_BSTEventSink_3;
-        *(void**)&this->root = 0;
-        this->root.type = 0;
-        this->showRequestCount = 0;
-        this->fadeIn = false;
-        float zero = 0.0f;  // src: GUESS (low)
-        if (BSScaleformManager_pInstance->LoadMovie(this, &this->uiMovie, g_LoadWaitSpinner_data, 2, zero)) {
-            void* movie = this->uiMovie;  // src: GUESS (medium)
-            (*(void (**)(void*, void*, const char*))(*(char**)movie + 0x88))(movie, &this->root, str_1418f4e60);
-        }
-        this->menuFlags = 0x802;
-        this->inputContext = 0x13;
-        this->depthPriority = 0x0A;
-        BSWin32SystemUtility* util = BSWin32SystemUtility_func();  // src: GUESS (medium)
-        ::BSTEventSource_RegisterSink_b5440(&util->sinks, &(*(void**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*this)));
-        BSWin32GamerProfile* eventSource = (BSWin32GamerProfile*)BSWin32GamerProfile_GetSingleton();  // src: GUESS (low)
-        ::BSTEventSource_BSGamerProfileEvent_RegisterSink(&eventSource->profileEventSource, &(*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)));
-    } catch (...) {
-        throw;
+    this->IMenu::Construct();
+    (*(void**)(this)) = LoadWaitSpinner_vftable;
+    (*(void**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*this)) = LoadWaitSpinner_vftable_BSTEventSink;
+    (*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)) = LoadWaitSpinner_vftable_BSTEventSink_2;
+    (*(void**)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this)) = LoadWaitSpinner_vftable_BSTEventSink_3;
+    *(void**)&this->root = 0;
+    this->root.type = 0;
+    this->showRequestCount = 0;
+    this->fadeIn = false;
+    float zero = 0.0f;  // src: GUESS (low)
+    if (BSScaleformManager_pInstance->LoadMovie(this, &this->uiMovie, g_LoadWaitSpinner_data, 2, zero)) {
+        void* movie = this->uiMovie;  // src: GUESS (medium)
+        (*(void (**)(void*, void*, const char*))(*(char**)movie + 0x88))(movie, &this->root, str_1418f4e60);
     }
+    this->menuFlags = 0x802;
+    this->inputContext = 0x13;
+    this->depthPriority = 0x0A;
+    BSWin32SystemUtility* util = BSWin32SystemUtility_func();  // src: GUESS (medium)
+    ::BSTEventSource_RegisterSink_b5440(&util->sinks, &(*(void**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*this)));
+    BSWin32GamerProfile* eventSource = (BSWin32GamerProfile*)BSWin32GamerProfile_GetSingleton();  // src: GUESS (low)
+    ::BSTEventSource_BSGamerProfileEvent_RegisterSink(&eventSource->profileEventSource, &(*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)));
     return this;
 }
 
@@ -277,37 +273,33 @@ L7:
 // LoadWaitSpinner ctor (vtables, event-sink registration, optional dtor/free by flags)
 LoadWaitSpinner* LoadWaitSpinner::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405b9290);
-    try {
-        // byte-offset access kept: header layout does not cover 0x50 and vtable slots are rewritten raw
-        *(void**)this = LoadWaitSpinner_vftable;
-        *(void**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*this) = LoadWaitSpinner_vftable_BSTEventSink;
-        ((Struct_1405b9290_this*)this)->unk38 = LoadWaitSpinner_vftable_BSTEventSink_2;
-        ((Struct_1405b9290_this*)this)->unk40 = LoadWaitSpinner_vftable_BSTEventSink_3;
-        BSTEventSource_BGSSaveLoadManagerEvent_UnregisterSink((*(char**)&pSaveLoadManager) + 0x18, &static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this));
-        BSWin32GamerProfile* sinkOwner = (BSWin32GamerProfile*)BSWin32GamerProfile_GetSingleton();  // src: GUESS (low)
-        BSTEventSource_BSGamerProfileEvent_UnregisterSink(&sinkOwner->profileEventSource, &static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this));
-        BSWin32SystemUtility* sysUtil = BSWin32SystemUtility_func();  // src: GUESS (medium)
-        BSTEventSource_UnregisterSink_b5f10((EventSource*)&sysUtil->sinks, &static_cast<BSTEventSinkT<BSSystemEvent>&>(*this));
-        if ((this->root.type & 0x40) != 0) {
-            GFxValue_ObjectInterface_ObjectRelease(this->root.objectInterface, (char*)&this->root, (int*)this->root.value);
-            this->root.objectInterface = 0;
-        }
-        ((Struct_1405b9290_this*)this)->unk40 = BSTEventSink_BGSSaveLoadManagerEvent_vftable;
-        ((Struct_1405b9290_this*)this)->unk38 = BSTEventSink_BSGamerProfileEvent_vftable;
-        *(void**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*this) = BSTEventSink_BSSystemEvent_vftable;
-        this->Destruct();
-        if ((flags & 1) != 0) {
-            if ((flags & 4) != 0) {
-                crt_global_delete(this, 0x68);
-            } else {
-                void** manager = GMemory_pGlobalHeap;  // src: GUESS (low)
-                ((GMemoryHeap*)manager)->vtbl->Free((GMemoryHeap*)manager, this);
-            }
-        }
-        return this;
-    } catch (...) {
-        throw;
+    // byte-offset access kept: header layout does not cover 0x50 and vtable slots are rewritten raw
+    *(void**)this = LoadWaitSpinner_vftable;
+    *(void**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*this) = LoadWaitSpinner_vftable_BSTEventSink;
+    ((Struct_1405b9290_this*)this)->unk38 = LoadWaitSpinner_vftable_BSTEventSink_2;
+    ((Struct_1405b9290_this*)this)->unk40 = LoadWaitSpinner_vftable_BSTEventSink_3;
+    BSTEventSource_BGSSaveLoadManagerEvent_UnregisterSink((*(char**)&pSaveLoadManager) + 0x18, &static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this));
+    BSWin32GamerProfile* sinkOwner = (BSWin32GamerProfile*)BSWin32GamerProfile_GetSingleton();  // src: GUESS (low)
+    BSTEventSource_BSGamerProfileEvent_UnregisterSink(&sinkOwner->profileEventSource, &static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this));
+    BSWin32SystemUtility* sysUtil = BSWin32SystemUtility_func();  // src: GUESS (medium)
+    BSTEventSource_UnregisterSink_b5f10((EventSource*)&sysUtil->sinks, &static_cast<BSTEventSinkT<BSSystemEvent>&>(*this));
+    if ((this->root.type & 0x40) != 0) {
+        GFxValue_ObjectInterface_ObjectRelease(this->root.objectInterface, (char*)&this->root, (int*)this->root.value);
+        this->root.objectInterface = 0;
     }
+    ((Struct_1405b9290_this*)this)->unk40 = BSTEventSink_BGSSaveLoadManagerEvent_vftable;
+    ((Struct_1405b9290_this*)this)->unk38 = BSTEventSink_BSGamerProfileEvent_vftable;
+    *(void**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*this) = BSTEventSink_BSSystemEvent_vftable;
+    this->Destruct();
+    if ((flags & 1) != 0) {
+        if ((flags & 4) != 0) {
+            crt_global_delete(this, 0x68);
+        } else {
+            void** manager = GMemory_pGlobalHeap;  // src: GUESS (low)
+            ((GMemoryHeap*)manager)->vtbl->Free((GMemoryHeap*)manager, this);
+        }
+    }
+    return this;
 }
 
 // sub_1405b8d40  name: LoadWaitSpinner::~LoadWaitSpinner  // src: GUESS (confidence: high) (rebinds vtable slots, unregisters event sinks, releases GFx object, tail-calls base dtor sub_14116ed)

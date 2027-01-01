@@ -1,5 +1,6 @@
 // MovementPathManagerArbiter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementPathManagerArbiter.h
+#include "static_fixed_name.h"
 #include "types/MovementAgent.h"
 #include "types/MovementAgentPathFollowerVirtual.h"
 #include "types/PathingRequest.h"
@@ -26,7 +27,7 @@
 #include "types/PathingStreamSaveGame.h"
 #include "types/PathingStreamLoadGame.h"
 #include <string.h>
-#include "types/Struct_1411f2e50.h"
+#include "types/BSPathManager.h"
 #include "types/MovementPathRecord.h"
 #include "types/IMovementState.h"
 #include "win_macro_names.h"
@@ -684,16 +685,6 @@ struct Arbiter : Base0, Base18, Base20 {
 };
 
 }
-namespace {
-// Struct_1411d42a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411d42a0_a1 {
-    unsigned char _pad_0[0x28];
-    unsigned int requestState;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-    unsigned long long requestHandle;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411d42a0_a1) == 0x38, "Struct_1411d42a0_a1 layout");
-}
 struct MovementControllerAI;
 struct MovementPathManagerArbiter;
 namespace {
@@ -726,7 +717,6 @@ struct Rel_1411d47c0 {
 }
 extern "C" char* DAT_1433509a0;
 extern "C" int DAT_1433509a8;
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void dtor_1417b6110(void);
 namespace {
 struct Pin {
@@ -750,6 +740,17 @@ struct Struct_1411d5690_a1 {
     unsigned char agents[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411d5690_a1) == 0x10, "Struct_1411d5690_a1 layout");
+}
+
+namespace {
+// Struct_1411d42a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411d42a0_a1 {
+    unsigned char _pad_0[0x28];
+    unsigned int requestState;  // 28  src: GUESS (medium)
+    unsigned char _pad_2C[0x4];
+    unsigned long long requestHandle;  // 30  src: GUESS (medium)
+};
+static_assert(sizeof(Struct_1411d42a0_a1) == 0x38, "Struct_1411d42a0_a1 layout");
 }
 
 // sub_1411d31c0  name: MovementPathManagerArbiter::MovementPathManagerArbiter  // src: FO4_PDB (MovementPathManagerArbiter::MovementPathManagerArbiter, tufill sim 0.69)
@@ -981,7 +982,7 @@ LABEL_17: {
             } while (i < (((Struct_1411d3920_self_2*)self)->agentCount));
         }
         self->agentsA.capacity = 1;
-        Struct_1411f2e50* mgr = (Struct_1411f2e50*)BSPathManager_GetSingleton();  // src: GUESS (low)
+        BSPathManager* mgr = (BSPathManager*)BSPathManager_GetSingleton();  // src: GUESS (low)
         if (BSPathManager_BuildPath((void**)mgr, (char**)&(*(void**)&self->agentsA.size), (char**)&(*(unsigned char(*)[8])(&self->state)), true)) {
             result = 1;
         } else {
@@ -1086,7 +1087,7 @@ int MovementPathManagerArbiter::UpdatePathRecord() {
                     ++index;
                 } while (index < (unsigned int)self->agentCount);
             }
-            Struct_1411f2e50* mgr = (Struct_1411f2e50*)BSPathManager_GetSingleton();  // src: GUESS (low) manager singleton
+            BSPathManager* mgr = (BSPathManager*)BSPathManager_GetSingleton();  // src: GUESS (low) manager singleton
             bool registered = BSPathManager_BuildPath((void**)mgr, (char**)&((MovementPathManagerArbiter*)((char*)this - 0x18))->request, (char**)&self->state, true);  // src: GUESS (medium) registration result
             if (registered) {
                 ((MovementPathManagerArbiter*)((char*)this - 0x18))->state = 1;
@@ -1316,7 +1317,7 @@ long long MovementPathManagerArbiter::LoadGame(PathingStreamLoadGame* visitor /*
                 operator_delete_sized((void*)oldNode, 0x30);  // retail frees (p, size); this was sub_1415a743c() with no arguments
             }
         }
-        Struct_1411f2e50* singleton = (Struct_1411f2e50*)BSPathManager_GetSingleton();  // src: GUESS (low) shared manager object
+        BSPathManager* singleton = (BSPathManager*)BSPathManager_GetSingleton();  // src: GUESS (low) shared manager object
         status = BSPathManager_BuildPath((void**)singleton, (char**)&this->request, (char**)&this->messageQueue, true);  // src: GUESS (low)
         if (!(char)status) {
             MovementPathManagerArbiter_ClearPath(this, true);
@@ -1485,24 +1486,11 @@ void MovementPathManagerArbiter::UpdateBuildingPath() {
 }
 
 // sub_1411d34e0  name: MovementPathManagerArbiter::GetStaticName  // src: GUESS (confidence: medium) (thread-local guarded static constructs BSFixedString "Path Manager Arbiter" once and returns it)
-// sub_1411d34e0: magic-static accessor for "Path Manager Arbiter" (TLS-indexed guard)
 // static
 void* MovementPathManagerArbiter::GetStaticName() {
     SKD_FN(1411d34e0);
-    Pin staticName{(char**)&MovementPathManagerArbiter_GetStaticName_static_data};  // src: GUESS (medium) holder for the cached BSFixedString
-    unsigned tlsSlot = (*(unsigned*)&g_tls_index);  // src: GUESS (high) per-thread slot index
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium) thread-local storage block
-    // Fast path: guard already initialised for this thread's slot.
-    if (MovementPathManagerArbiter_GetStaticName_guard <= tlsBlock->initThreadEpoch)
-        return staticName.p;
-    ((void (*)(void* guard))crt_Init_thread_header)(&MovementPathManagerArbiter_GetStaticName_guard);
-    // First initialisation: construct the string once, register its dtor, then publish the guard.
-    if (MovementPathManagerArbiter_GetStaticName_guard == -1) {
-        BSFixedString_ctor_b0f90(staticName.p, "Path Manager Arbiter");
-        crt_atexit(dtor_1417b6110);
-        ((void (*)(void* guard))crt_Init_thread_footer)(&MovementPathManagerArbiter_GetStaticName_guard);
-    }
-    return staticName.p;
+    static StaticFixedName name("Path Manager Arbiter");
+    return (void*)&name;
 }
 
 // sub_1411d5690  name: MovementPathManagerArbiter::MovementPathManagerArbiter  // src: GUESS (confidence: medium) (zeroes header fields, sets sentinel 0x80000000, constructs subobject at +0x18, returns this)

@@ -173,15 +173,11 @@ void bhkRagdollTemplate::SaveBinary_14109db20(NiStream* stream /* src: GUESS (hi
 // sub_14109dc90  name: bhkRagdollTemplate::bhkRagdollTemplate  // src: LE_MAP (??0bhkRagdollTemplate@@QAE@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.2, 3.6 above the next one)
 bhkRagdollTemplate* bhkRagdollTemplate::Construct() {
     SKD_FN(14109dc90);
-    try {
-        this->Construct_140ef9a70();
-        *(void**)this = bhkRagdollTemplate_vftable;
-        Struct_14109dc90_member18* member18 = (Struct_14109dc90_member18*)&this->ragdollTemplateA;  // src: GUESS (medium) (field at 0x18, constructed first)
-        BSTArrayHeapAllocator_ctor((char*)member18);
-        BSTArrayBase_ctor((char*)&member18->unk10);
-    } catch (...) {
-        throw;
-    }
+    this->Construct_140ef9a70();
+    *(void**)this = bhkRagdollTemplate_vftable;
+    Struct_14109dc90_member18* member18 = (Struct_14109dc90_member18*)&this->ragdollTemplateA;  // src: GUESS (medium) (field at 0x18, constructed first)
+    BSTArrayHeapAllocator_ctor((char*)member18);
+    BSTArrayBase_ctor((char*)&member18->unk10);
     return this;
 }
 

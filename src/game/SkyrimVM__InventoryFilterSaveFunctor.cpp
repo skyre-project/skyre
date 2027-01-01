@@ -1,7 +1,7 @@
 // SkyrimVM__InventoryFilterSaveFunctor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimVM__InventoryFilterSaveFunctor.h
 #include "types/SkyrimVM__InventoryFilterSaveFunctor.h"
-#include "types/Struct_140ec2310.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/SaveStorageWrapper.h"
 #include "types/BSMemStorage.h"
 #include <intrin.h>
@@ -14,8 +14,6 @@ static_assert(sizeof(Struct_1409e8510_recHolder) == 0x8, "Struct_1409e8510_recHo
 }
 // Opaque_1409e8510_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409e8510_ctx;
-namespace {
-}
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
 extern "C" int BSStream_WriteUInt32(void* self, unsigned int v);  // 1409b0ce0
 extern "C" unsigned int SkyrimVM_InventoryFilter_SaveFormIDs(void* a, void* b);  // 1409eab50
@@ -42,7 +40,7 @@ bool SkyrimVM__InventoryFilterSaveFunctor::sub_1409e8510(void* ctx__p, void* rec
                 value = _byteswap_ulong(value);
             if (((char*)out)[0x18] && out->streamBuffer) {
                 if (!BSStorage_PrepareStreamBuffer(out, 4)) {
-                    Struct_140ec2310* buf = out->streamBuffer;  // src: GUESS (medium) direct write buffer
+                    BSStorageDefs__StreamBuffer* buf = out->streamBuffer;  // src: GUESS (medium) direct write buffer
                     *(unsigned int*)buf->head = value;
                     *(char**)&buf->head += 4;
                     goto LABEL_14;

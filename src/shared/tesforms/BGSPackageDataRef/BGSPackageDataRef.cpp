@@ -6,7 +6,7 @@
 #include "types/BSHandleRefObject.h"
 #include "types/NiRefObject.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
-#include "types/Struct_1404a5a30.h"
+#include "types/AITargetContext.h"
 #include "types/Struct_140453db0.h"
 #include "types/Struct_1404539e0.h"
 #include "types/BGSPackageDataRef.h"
@@ -253,14 +253,14 @@ __int64 BGSPackageDataRef::AllocateLocation(Struct_1404539e0* refs /* src: GUESS
 }
 
 // sub_140453b40  name: BGSPackageDataRef::GetObjectA  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of IAITarget; the LE vtables of the classes with this slot have it there)
-unsigned* BGSPackageDataRef::GetObjectA(unsigned* out /* src: GUESS (high) */, Struct_1404a5a30* ctx /* src: GUESS (medium) */) {
+unsigned* BGSPackageDataRef::GetObjectA(unsigned* out /* src: GUESS (high) */, AITargetContext* ctx /* src: GUESS (medium) */) {
     SKD_FN(140453b40);
     PackageTarget_GetRef((char*)this->packageTarget, out, (void**)ctx);
     return out;
 }
 
 // sub_140453b70  name: BGSPackageDataRef::GetAcquireType  // src: LE_MAP (by vtable slot, confidence: high: slot 0x5 of IAITarget; the LE vtables of the classes with this slot have it there)
-long long BGSPackageDataRef::GetAcquireType(Struct_1404a5a30* ctx /* src: GUESS (low) (passed through to sub_1404a5a30) */) {
+long long BGSPackageDataRef::GetAcquireType(AITargetContext* ctx /* src: GUESS (low) (passed through to sub_1404a5a30) */) {
     SKD_FN(140453b70);
     long long result = 0;  // src: GUESS (medium) (returned value)
     RefGuard guard;  // src: GUESS (medium) (scope-owned refcounted pointer)
@@ -276,7 +276,7 @@ long long BGSPackageDataRef::GetAcquireType(Struct_1404a5a30* ctx /* src: GUESS 
 
 // sub_140453c00  name: BGSPackageDataRef::IsValidTarget  // src: FO4_PDB (BGSPackageDataRef::IsValidTarget, vtable sim 0.87)
 // sub_140453c00: resolves handle from a1+0x18, compares result to a3, then releases the held ref; returns (result && result == a3).
-unsigned int BGSPackageDataRef::IsValidTarget(Struct_1404a5a30* ctx /* src: GUESS (medium) */, TESObjectREFR* expected /* src: GUESS (high) */) {
+unsigned int BGSPackageDataRef::IsValidTarget(AITargetContext* ctx /* src: GUESS (medium) */, TESObjectREFR* expected /* src: GUESS (high) */) {
     SKD_FN(140453c00);
     RelGuard guard = {0};  // src: GUESS (medium)
     unsigned handleOut = 0;  // src: GUESS (medium)

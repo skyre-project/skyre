@@ -97,25 +97,21 @@ void* MovementAgent::Construct_14079beb0() {
     SKD_FN(14079beb0);
     MovementAgent* obj /* src: GUESS (medium) */ = this;
     unsigned* self = (unsigned*)obj;  // src: GUESS (low)
-    try {
-        *self = 0x80000000u;
-        BSTArrayBase_ctor(((Struct_14079beb0_obj*)obj)->interfaceCount);  // src: GUESS (low)
-        Struct_14079beb0_second* second = (Struct_14079beb0_second*)((Struct_14079beb0_obj*)obj)->pathFollowers;  // src: GUESS (low)
-        second->capacityFlags = 0x80000000u;
-        BSTArrayBase_ctor(&second->size);
-        char* tail = (char*)((Struct_14079beb0_obj*)obj)->singletonBase;  // src: GUESS (low)
-        if (tail)
-            g_Main_Shutdown_ptr_12 = tail - 0x160;
-        else
-            g_Main_Shutdown_ptr_12 = 0;
-        Opaque_14079beb0_ifaceA* ifaceA = (Opaque_14079beb0_ifaceA*)MovementPathManagerArbiter_GetStaticName();  // src: GUESS (low)
-        BSTSmallArray_BSFixedString_8_Add(self, ifaceA);
-        Opaque_14079beb0_ifaceB* ifaceB = (Opaque_14079beb0_ifaceB*)MovementPlannerArbiter_GetSingleton();  // src: GUESS (low)
-        BSTSmallArray_BSFixedString_8_Add(self, ifaceB);
-        Opaque_14079beb0_ifaceC* ifaceC = (Opaque_14079beb0_ifaceC*)MovementAgentPathFollowerVirtual_GetPathFollowerName();  // src: GUESS (low)
-        BSTSmallArray_BSFixedString_32_Add(&second->capacityFlags, ifaceC);
-    } catch (...) {
-        throw;
-    }
+    *self = 0x80000000u;
+    BSTArrayBase_ctor(((Struct_14079beb0_obj*)obj)->interfaceCount);  // src: GUESS (low)
+    Struct_14079beb0_second* second = (Struct_14079beb0_second*)((Struct_14079beb0_obj*)obj)->pathFollowers;  // src: GUESS (low)
+    second->capacityFlags = 0x80000000u;
+    BSTArrayBase_ctor(&second->size);
+    char* tail = (char*)((Struct_14079beb0_obj*)obj)->singletonBase;  // src: GUESS (low)
+    if (tail)
+        g_Main_Shutdown_ptr_12 = tail - 0x160;
+    else
+        g_Main_Shutdown_ptr_12 = 0;
+    Opaque_14079beb0_ifaceA* ifaceA = (Opaque_14079beb0_ifaceA*)MovementPathManagerArbiter_GetStaticName();  // src: GUESS (low)
+    BSTSmallArray_BSFixedString_8_Add(self, ifaceA);
+    Opaque_14079beb0_ifaceB* ifaceB = (Opaque_14079beb0_ifaceB*)MovementPlannerArbiter_GetSingleton();  // src: GUESS (low)
+    BSTSmallArray_BSFixedString_8_Add(self, ifaceB);
+    Opaque_14079beb0_ifaceC* ifaceC = (Opaque_14079beb0_ifaceC*)MovementAgentPathFollowerVirtual_GetPathFollowerName();  // src: GUESS (low)
+    BSTSmallArray_BSFixedString_32_Add(&second->capacityFlags, ifaceC);
     return obj;  // src: GUESS (low)
 }

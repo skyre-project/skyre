@@ -1,9 +1,10 @@
 // BGSProcedurePursue: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedurePursue.h
 #include "types/ProcedureFactory.h"
+#include "types/BGSProcessContext.h"
+#include "types/BGSPackageDataList.h"
 #include "types/NiRefObject.h"
 #include "ref_release.h"
-#include "types/Struct_14045c070.h"
 #include "types/BGSProcedurePursue.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -64,8 +65,7 @@ extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" char DAT_1431ec800[];
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-struct Struct_14044bcd0;
-extern "C" long long BGSProcedureBase_ParameterArray_GetParam(char* self, unsigned index, Struct_14044bcd0* ctx);  // 14045c380
+extern "C" long long BGSProcedureBase_ParameterArray_GetParam(char* self, unsigned index, BGSPackageDataList* ctx);  // 14045c380
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 extern "C" float DAT_1420a0d48;
 extern "C" float DAT_1420a0d90;
@@ -187,7 +187,7 @@ void BGSProcedurePursue::InitExecState(long long** cond /* src: GUESS (low) (con
     RefPtr ref;
     BSPointerHandleManagerInterface_GetSmartPointer(&target->resolved, &ref.p);
     if (!ref.p) {
-        char* iterRaw = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (Struct_14044bcd0*)(*cond)[2]);  // src: GUESS (medium) (raw iterator lookup)
+        char* iterRaw = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (BGSPackageDataList*)(*cond)[2]);  // src: GUESS (medium) (raw iterator lookup)
         Iter* iter = iterRaw ? (Iter*)(iterRaw - 8) : nullptr;  // src: GUESS (medium) (iterator object behind raw pointer)
         if (!iterRaw || !iter) {
             BGSProcessContext_SetNodeFailed((char*)cond);
@@ -230,9 +230,9 @@ void BGSProcedurePursue::InitExecState(long long** cond /* src: GUESS (low) (con
         }
     found:
         target->resolved = resolved;
-        this->AllocateLocation((Struct_1404696e0*)cond, 1u, (long long*)target + 4);
-        this->AllocateLocation((Struct_1404696e0*)cond, 2u, (long long*)target + 3);
-        Struct_14047ccc0_flagNode* flagNode = (Struct_14047ccc0_flagNode*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 3u, (Struct_14044bcd0*)(*cond)[2]);  // src: GUESS (medium) (node carrying flag bits)
+        this->AllocateLocation((BGSProcessContext*)cond, 1u, (long long*)target + 4);
+        this->AllocateLocation((BGSProcessContext*)cond, 2u, (long long*)target + 3);
+        Struct_14047ccc0_flagNode* flagNode = (Struct_14047ccc0_flagNode*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 3u, (BGSPackageDataList*)(*cond)[2]);  // src: GUESS (medium) (node carrying flag bits)
         bool hasFlag = flagNode ? (((flagNode->boolFlags) >> 1) & 1) != 0 : false;  // src: GUESS (medium) (bit 1 of node byte 8)
         target->hasFlag = hasFlag;
         target->fFollowSlowdownZoneWidth = fFollowSlowdownZoneWidth;
@@ -245,7 +245,7 @@ void BGSProcedurePursue::InitExecState(long long** cond /* src: GUESS (low) (con
 // sub_14047cfd0: forwards a3 and (result-8) to sub_1404964f0 when lookup result is neither 0 nor 8.
 void BGSProcedurePursue::InitActorLocation(void** arContext /* name src: FO4_PDB */, char* arVisitor /* name src: FO4_PDB */) {
     SKD_FN(14047cfd0);
-    char* lookup = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (Struct_14044bcd0*)*(char**)((char*)*arContext + 0x10));  // src: GUESS (medium)
+    char* lookup = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (BGSPackageDataList*)*(char**)((char*)*arContext + 0x10));  // src: GUESS (medium)
     // 8 is a sentinel value, not a real entry; only forward genuine entries (stored base is entry+8).
     if (lookup) {
         if (lookup != (char*)8) {
@@ -259,7 +259,7 @@ void BGSProcedurePursue::InitActorLocation(void** arContext /* name src: FO4_PDB
 // sub_14047d020: resolve handle at a2->8+8, call virtual fallback if empty, re-resolve, call helper, then release the resolved ref.
 void BGSProcedurePursue::ResolveTargetHandleAndProcess(void* arg /* src: GUESS (low) */) {
     SKD_FN(14047d020);
-    Struct_14045c070* actorHolder = (Struct_14045c070*)arg;  // src: GUESS (confidence: low) (read off the code: arg -> Struct_14045c070)
+    BGSProcessContext* actorHolder = (BGSProcessContext*)arg;  // src: GUESS (confidence: low) (read off the code: arg -> BGSProcessContext)
     BGSProcedureFollowExecState* holder = (BGSProcedureFollowExecState*)actorHolder->execState;  // src: GUESS (low)
     char* resolved = 0;  // src: GUESS (medium)
     RefRel relGuard;  // src: GUESS (medium)
@@ -272,7 +272,7 @@ void BGSProcedurePursue::ResolveTargetHandleAndProcess(void* arg /* src: GUESS (
         if (!resolved)
             return;
     }
-    holder->Process((Struct_14045c070*)arg, 0);
+    holder->Process((BGSProcessContext*)arg, 0);
 }
 
 // sub_14047d330  name: BGSProcedurePursue::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedurePursue@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedurePursue)

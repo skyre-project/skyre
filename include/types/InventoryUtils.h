@@ -8,5 +8,5 @@
 
 struct BGSKeyword;  // classhdr: method type
 struct InventoryUtils {
-    SKD_METHOD unsigned char WornHasKeyword(BGSKeyword* keyword /* src: GUESS (medium) */); // sub_14022b6d0
+    __declspec(noinline) unsigned char WornHasKeyword(BGSKeyword* keyword /* src: GUESS (medium) */); // sub_14022b6d0
 };

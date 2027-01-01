@@ -151,7 +151,7 @@ struct BGSProjectile : public TESBoundObject, public TESFullName, public TESMode
     SKD_METHOD int GetPreCloneCount(TESObjectWEAP* ammo /* src: GUESS (medium) */); // sub_1402665c0
     SKD_METHOD long long QueueModelsImpl(void* queueCollection /* src: GUESS (low) */, unsigned int queuePriority /* src: GUESS (low) */, Opaque_140266630_a4* queueSink /* src: GUESS (low) */);  // sub_140266630
     SKD_METHOD BGSProjectile* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140266780
-    SKD_METHOD bool DecideIsTracer();                   // sub_140266500
+    __declspec(noinline) bool DecideIsTracer();                   // sub_140266500
     SKD_METHOD float GetRelaunchInterval();             // sub_140266090
     SKD_METHOD unsigned int GetProjectileRefFormType(); // sub_1402661b0
     SKD_METHOD unsigned int GetCollisionLayer();        // sub_1402660b0

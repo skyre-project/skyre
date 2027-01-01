@@ -12,21 +12,17 @@ static_assert(sizeof(Struct_1413a86b0_self) == 0xF8, "Struct_1413a86b0_self layo
 }
 extern "C" char DAT_141ae8920[];
 extern "C" char DAT_141ae63e8[];
-extern "C" void bnet_Operation_dtor_03f90(void** self);  // 141303f90
-extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
-extern "C" void std_vector_dtor_0a340(void* p);  // 14130a340
+extern "C" void bnet_Operation_dtor_03f90(void** self) throw(...);  // 141303f90
+extern "C" void bnet_Subscription_Detach(char* self) throw(...);  // 14130a840
+extern "C" void std_vector_dtor_0a340(void* p) throw(...);  // 14130a340
 extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
 
 extern "C" void sub_1413a86b0(Struct_1413a86b0_self* self) noexcept {
-    try {
-        bnet_Operation_dtor_03f90((void**)self + 0x2B);
-        ((void**)self)[0x24] = bnet_impl_Observable_AsyncOperation_vftable;
-        bnet_Subscription_Detach((char*)((void**)self + 0x24));
-        CRT_EHVectorDestructorIterator(&self->jobShards, 0x18, 2, std_vector_dtor_0a340);
-        ((void**)self)[0x1C] = bnet_IProducerConsumerQueue_Job_vftable;
-    } catch (...) {
-        throw;
-    }
+    bnet_Operation_dtor_03f90((void**)self + 0x2B);
+    ((void**)self)[0x24] = bnet_impl_Observable_AsyncOperation_vftable;
+    bnet_Subscription_Detach((char*)((void**)self + 0x24));
+    CRT_EHVectorDestructorIterator(&self->jobShards, 0x18, 2, std_vector_dtor_0a340);
+    ((void**)self)[0x1C] = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
 }

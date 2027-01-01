@@ -76,26 +76,6 @@ struct Struct_140a74320_otherBytes {
 };
 static_assert(sizeof(Struct_140a74320_otherBytes) == 0x80, "Struct_140a74320_otherBytes layout");
 }
-namespace {
-// Struct_140a74320_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140a74320_self {
-    unsigned char _pad_0[0x28];
-    unsigned char version[0x18];          // 28  src: GUESS (medium)
-    unsigned long long name;           // 40  src: GUESS (medium)
-    unsigned int unk48;                 // 48
-    unsigned char _pad_4C[0x4];
-    void* strings;                        // 50  src: GUESS (low)
-    unsigned int stringsCapacity;                 // 58  src: GUESS (medium)
-    unsigned char _pad_5C[0x4];
-    unsigned stringsCount;  // 60  src: GUESS (medium)
-    unsigned char _pad_64[0x4];
-    unsigned long long unk68;           // 68
-    unsigned long long unk70;           // 70
-    char unk78;                         // 78
-    unsigned char _pad_79[0x7];
-};
-static_assert(sizeof(Struct_140a74320_self) == 0x80, "Struct_140a74320_self layout");
-}
 struct Rec;
 struct BSStr;
 struct IAllocatorFunctor;
@@ -157,7 +137,7 @@ void Rec::Destruct_1401b1fd0() {
 // Copy-constructs a record (string, two BSTArrays, scalars) from another record; returns dst.
 Rec* Rec::Construct_140a74320(const Rec* other /* src: GUESS (high) */) {
     SKD_FN(140a74320);
-    Struct_140a74320_self* self = (Struct_140a74320_self*)this;
+    Rec* self = (Rec*)this;
     const Struct_140a74320_otherBytes* otherBytes = (Struct_140a74320_otherBytes*)other;  // src: GUESS (medium)
     BSPlatform_ContentId_ContentId_Copy(this, other);
     Rec_ctor_e7ac0(&self->version, (char*)&otherBytes->version[0]);

@@ -34,7 +34,7 @@ struct ModManager__ReportMod_CategoryCallback : public IMessageBoxCallback {
     void* unk20;                              // 20
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ModManager__ReportMod_CategoryCallback* Destruct_1405b7e70(char deleteFlags /* src: GUESS (medium) */); // sub_1405b7e70
+    __declspec(noinline) ModManager__ReportMod_CategoryCallback* Destruct_1405b7e70(char deleteFlags /* src: GUESS (medium) */); // sub_1405b7e70
     SKD_METHOD void Run_1405b78b0(int8_t category /* src: GUESS (medium) */); // sub_1405b78b0
 };
 

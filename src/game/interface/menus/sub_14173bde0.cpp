@@ -10,24 +10,20 @@ extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self) noexcept
 extern "C" void* DAT_14369ade8;
 extern "C" unsigned int DAT_14369adf8;
 
-extern "C" void sub_14173bde0() {
-    try {
-        char* entry = (char*)g_pRecord_2;  // src: GUESS (medium) first entry in the 0x170-byte array
-        if (entry) {
-            unsigned int remaining = g_ShutdownGlobalRecordArray_BSTArrayBase;  // src: GUESS (medium) number of entries left to destroy
-            if (remaining) {
-                do {
-                    MarketplaceContent_dtor_bdb80((MarketplaceContent*)entry);
-                    entry += 0x170;
-                    --remaining;
-                } while (remaining);
-            }
-            BSTArrayHeapAllocator_Deallocate(&g_pRecord_2);
-            g_ShutdownGlobalRecordArray_BSTArrayBase = 0;
+extern "C" void sub_14173bde0() throw(...) {
+    char* entry = (char*)g_pRecord_2;  // src: GUESS (medium) first entry in the 0x170-byte array
+    if (entry) {
+        unsigned int remaining = g_ShutdownGlobalRecordArray_BSTArrayBase;  // src: GUESS (medium) number of entries left to destroy
+        if (remaining) {
+            do {
+                MarketplaceContent_dtor_bdb80((MarketplaceContent*)entry);
+                entry += 0x170;
+                --remaining;
+            } while (remaining);
         }
-        BSTArrayBase_dtor_e0ca0(&g_ShutdownGlobalRecordArray_BSTArrayBase);
-        BSTArrayHeapAllocator_dtor(&g_pRecord_2);
-    } catch (...) {
-        throw;
+        BSTArrayHeapAllocator_Deallocate(&g_pRecord_2);
+        g_ShutdownGlobalRecordArray_BSTArrayBase = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&g_ShutdownGlobalRecordArray_BSTArrayBase);
+    BSTArrayHeapAllocator_dtor(&g_pRecord_2);
 }

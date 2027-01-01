@@ -1,7 +1,7 @@
 // name: GTextureD3D1x::Bind  // src: GUESS (confidence: medium) (sets the texture's shader view and the sampler for wrap and filter mode on a stage)
 // Two vtable dispatches on the object at [self+0x68]+0x498; the second is a tail jump.
-#include "types/GVClass_141ab7618.h"
-#include "types/GVClass_141ab7768.h"
+#include "types/GTextureD3D1x.h"
+#include "types/GRendererD3D1xImpl.h"
 #include "d3d11_slots.h"
 
 namespace {
@@ -18,10 +18,10 @@ struct Struct_141189220_mgr_el {
     unsigned char unk00[0x8];  // 00
 };
 }
-extern "C" long long sub_141189220(GVClass_141ab7618* self, unsigned int firstSlot /* src: GUESS (low) */, int samplerRow /* src: GUESS (low) */, int samplerCol /* src: GUESS (low) */) {
+extern "C" long long sub_141189220(GTextureD3D1x* self, unsigned int firstSlot /* src: GUESS (low) */, int samplerRow /* src: GUESS (low) */, int samplerCol /* src: GUESS (low) */) {
     char* obj = (char*)self->renderer->deviceContext;
     ((void (*)(void*, unsigned int, int, void*))(*(ID3D11DeviceContext_vtbl**)obj)->PSSetShaderResources)(obj, firstSlot, 1, &self->shaderResourceView);
-    GVClass_141ab7768* mgr = self->renderer;
+    GRendererD3D1xImpl* mgr = self->renderer;
     char* obj2 = (char*)mgr->deviceContext;
     long long idx = (long long)(int)(samplerCol + 2 * samplerRow);
     return ((long long (*)(void*, unsigned int, int, void*))(*(ID3D11DeviceContext_vtbl**)obj2)->PSSetSamplers)(obj2, firstSlot, 1, (char*)&((Struct_141189220_mgr_el*)((Struct_141189220_mgr_h*)mgr)->samplerStates)[idx]);

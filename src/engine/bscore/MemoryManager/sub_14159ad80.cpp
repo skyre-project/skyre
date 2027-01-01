@@ -27,25 +27,21 @@ struct MemoryManager;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 
 
-extern "C" void sub_14159ad80(Struct_14159ad80_self* self /* src: GUESS (medium) */, const Opaque_14159ad80_src* src /* src: GUESS (high) */, unsigned int size /* src: GUESS (high) */) {
-    try {
-        if (src) {
-            size_t byteCount = size;  // src: GUESS (medium)
-            if (size) {
-                Opaque_14159ad80_buf* newBuf = (Opaque_14159ad80_buf*)MemoryManager::Instance().Allocate(byteCount, 0, 0);  // src: GUESS (medium)
-                Opaque_14159ad80_buf* oldBuf = (Opaque_14159ad80_buf*)self->buffer;  // src: GUESS (medium)
-                self->buffer = newBuf;
-                if (oldBuf) {
-                    MemoryManager::Instance().Deallocate(oldBuf, 0);
-                }
-                Opaque_14159ad80_buf* buf = (Opaque_14159ad80_buf*)self->buffer;  // src: GUESS (medium)
-                if (buf) {
-                    crt_memcpy_s_0c240(buf, byteCount, src, byteCount);
-                    self->size = size;
-                }
+extern "C" void sub_14159ad80(Struct_14159ad80_self* self /* src: GUESS (medium) */, const Opaque_14159ad80_src* src /* src: GUESS (high) */, unsigned int size /* src: GUESS (high) */) throw(...) {
+    if (src) {
+        size_t byteCount = size;  // src: GUESS (medium)
+        if (size) {
+            Opaque_14159ad80_buf* newBuf = (Opaque_14159ad80_buf*)MemoryManager::Instance().Allocate(byteCount, 0, 0);  // src: GUESS (medium)
+            Opaque_14159ad80_buf* oldBuf = (Opaque_14159ad80_buf*)self->buffer;  // src: GUESS (medium)
+            self->buffer = newBuf;
+            if (oldBuf) {
+                MemoryManager::Instance().Deallocate(oldBuf, 0);
+            }
+            Opaque_14159ad80_buf* buf = (Opaque_14159ad80_buf*)self->buffer;  // src: GUESS (medium)
+            if (buf) {
+                crt_memcpy_s_0c240(buf, byteCount, src, byteCount);
+                self->size = size;
             }
         }
-    } catch (...) {
-        throw;
     }
 }

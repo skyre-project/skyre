@@ -13,17 +13,13 @@ static_assert(sizeof(Struct_14016e3d0_self) == 0x20, "Struct_14016e3d0_self layo
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 
-extern "C" void sub_14016e3d0(BaseExtraList* self /* src: GUESS (medium) */) {
+extern "C" void sub_14016e3d0(BaseExtraList* self /* src: GUESS (medium) */) throw(...) {
     char* lock = (char*)((Struct_14016e3d0_self*)self)->lock;  // src: GUESS (high) (passed to LockForWrite/UnlockForWrite)
-    try {
-        // Lock the object's embedded BSReadWriteLock for the duration of the call
-        BSReadWriteLock_LockForWrite(lock);
-        // Query extra 0x87; if present, remove extra 0x1D
-        if (self->GetExtraByType(0x87))
-            self->RemoveExtraByType(0x1D);
-        if (lock)
-            BSReadWriteLock_UnlockForWrite(lock);
-    } catch (...) {
-        throw;
-    }
+    // Lock the object's embedded BSReadWriteLock for the duration of the call
+    BSReadWriteLock_LockForWrite(lock);
+    // Query extra 0x87; if present, remove extra 0x1D
+    if (self->GetExtraByType(0x87))
+        self->RemoveExtraByType(0x1D);
+    if (lock)
+        BSReadWriteLock_UnlockForWrite(lock);
 }

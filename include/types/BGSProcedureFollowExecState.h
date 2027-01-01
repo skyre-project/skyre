@@ -21,7 +21,7 @@ struct Actor;  // classhdr: method type
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct Struct_140470370;  // classhdr: method type
-struct Struct_14045c070;  // classhdr: method type
+struct BGSProcessContext;
 struct Struct_1404797c0;  // classhdr: method type
 struct BGSProcedureFollowExecState_vtbl {
     /* 000 */ void* vf0;
@@ -36,7 +36,6 @@ struct BGSProcedureFollowExecState_vtbl {
 };
 static_assert(sizeof(BGSProcedureFollowExecState_vtbl) == 0x48, "BGSProcedureFollowExecState vtable");
 
-struct Struct_14046f7f0;  // classhdr: method type
 struct BGSProcedureFollowExecState : public BGSTypedItem {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BGSProcedureFollowExecState();      // slot 000
@@ -71,9 +70,9 @@ struct BGSProcedureFollowExecState : public BGSTypedItem {
     SKD_METHOD unsigned int InitLoadGame(Struct_140470370* apLoadGameBuffer /* name src: FO4_PDB */);           // sub_140470370
     SKD_METHOD void ProcessLow(char** context /* src: GUESS (medium) */, char forceFlag /* src: GUESS (medium) */);           // sub_140471dd0
     SKD_METHOD BGSProcedureFollowExecState* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140472500
-    SKD_METHOD void Process(Struct_14045c070* actorHolder /* src: GUESS (low) */, unsigned char mode /* src: GUESS (low) */); // sub_14046fbc0
+    SKD_METHOD void Process(BGSProcessContext* actorHolder /* src: GUESS (low) */, unsigned char mode /* src: GUESS (low) */); // sub_14046fbc0
     SKD_METHOD void ProcessHigh(Struct_1404797c0* ctx, char forceFlag /* src: GUESS (low) */); // sub_1404703c0
-    SKD_METHOD Struct_14046f7f0* Construct_14046f7f0(); // sub_14046f7f0
+    SKD_METHOD BGSProcedureFollowExecState* Construct_14046f7f0(); // sub_14046f7f0
 };
 
 static_assert(sizeof(BGSProcedureFollowExecState) == 0x40, "BGSProcedureFollowExecState layout");

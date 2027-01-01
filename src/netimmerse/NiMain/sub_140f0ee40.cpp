@@ -1,43 +1,26 @@
 // name: NiShadeProperty::CreateObject  // src: FO4_PDB (NiShadeProperty::CreateObject, name bridge: our GUESS name, sim 0.74, call graph consistent)
 // sub_140f0ee40: NiShadeProperty factory — TLS tag scope, MM alloc 0x30, ctor, set vtable.
-#include "mem_context.h"
-#include "types/NiObject.h"
-#include "types/MemoryManager.h"
-#include "types/NiObjectNET.h"
-#include <windows.h>
-#include <intrin.h>
-
-// Opaque_140f0ee40_tls: an object the code only passes on; src: SHAPE (class not known)
-#include <stdint.h>
 #include "global_names.h"  // global names
-struct MemoryManager;
-struct Opaque_140f0ee40_tls;
+#include "mem_context.h"
+#include "new_object.h"
+#include "types/NiObject.h"
+#include "types/NiShadeProperty.h"
 
-
-extern "C" int DAT_14369a278;
 extern "C" char DAT_141a4c690[];
 
+MADE_BY(NiObjectNET, 0x30, 140eeb940);
+namespace made {
 namespace {
-struct TagScope {
-    int* p;
-    int old;
-    ~TagScope() { *p = old; }
+struct NiShadeProperty : NiObjectNET {
+    __forceinline NiShadeProperty() {
+        ::NiShadeProperty* property = (::NiShadeProperty*)this;
+        *(void**)property = NiShadeProperty_vftable;
+    }
 };
 }
+}  // namespace made
 
-extern "C" NiObject* /* src: FO4_PDB */ sub_140f0ee40() {
-    Opaque_140f0ee40_tls* tls = (Opaque_140f0ee40_tls*)&tls_memContext;  // src: GUESS (medium) per-thread tag block
-    int* tagSlot = (int*)tls;  // src: GUESS (medium) per-thread tag word
-    TagScope g{tagSlot, *tagSlot};  // src: GUESS (medium) restores previous tag on scope exit
-    *tagSlot = 0x3D;
-    NiObjectNET* obj = (NiObjectNET*)MemoryManager::Instance().Allocate(0x30ull, 0, false);  // src: GUESS (medium) allocated NiShadeProperty
-    NiObjectNET* created;  // src: GUESS (medium) factory return value
-    if (obj) {
-        obj->Construct();
-        (*(void**)obj) = NiShadeProperty_vftable;
-        created = obj;
-    } else {
-        created = nullptr;
-    }
-    return created;  // src: GUESS (low)
+extern "C" NiObject* /* src: FO4_PDB */ sub_140f0ee40() throw(...) {
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiObject*)new made::NiShadeProperty;
 }

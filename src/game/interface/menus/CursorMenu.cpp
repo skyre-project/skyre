@@ -190,21 +190,17 @@ char CursorMenu::ProcessThumbstick(ButtonEvent* event) {
 CursorMenu* CursorMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14092a280);
     CursorMenu* self /* src: GUESS (high) */ = this;
-    try {
-        *(void**)(&static_cast<MenuEventHandler&>(*self)) = MenuEventHandler_vftable;
-        self->Destruct();
-        if (flags & 1) {
-            if (!(flags & 4)) {
-                GMemoryHeap* manager = GMemory_pGlobalHeap;  // src: GUESS (low)
-                GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
-                return self;
-            }
-            crt_global_delete(self, 0x40);
+    *(void**)(&static_cast<MenuEventHandler&>(*self)) = MenuEventHandler_vftable;
+    self->Destruct();
+    if (flags & 1) {
+        if (!(flags & 4)) {
+            GMemoryHeap* manager = GMemory_pGlobalHeap;  // src: GUESS (low)
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
+            return self;
         }
-        return self;
-    } catch (...) {
-        throw;
+        crt_global_delete(self, 0x40);
     }
+    return self;
 }
 
 // sub_14092a220  name: CursorMenu::RefreshInputContext  // src: LE_MAP (?RefreshInputContext@CursorMenu@@IAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

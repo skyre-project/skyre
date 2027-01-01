@@ -1,6 +1,6 @@
 // name: GFx_DefineTextLoader  // src: SCALEFORM_SDK (same string literals 0.643, 3 matched callees agree; declared void GFx_DefineTextLoader(GFxLoadProcess *,GFxTagInfo const &))
 // sub_140e090f0: text-character record setup; allocates 0x68-byte object, traces, dispatches.
-#include "types/Struct_140d271d0.h"
+#include "types/GFxStream.h"
 #include "types/GFxLoadProcess.h"
 #include "global_names.h"
 
@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_140e090f0_task) == 0x68, "Struct_140e090f0_task layo
 
 extern "C" char DAT_141a2b938[];
 extern "C" char DAT_141a3c950[];
-extern "C" void GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 140d78540
+extern "C" void GFxStream_PopulateBuffer(GFxStream* self, int need);  // 140d78540
 extern "C" void GFxMatrix2D_SetIdentity(void* self);  // 140d03aa0
 extern "C" void GFxLogBase_LogParse_2b8b0(void*, void*, ...);  // 140d2b8b0
 extern "C" void GFxMovieDataDef_LoadTaskData_AddResource(void* a, void* b, void* c);  // 140d7da90
@@ -48,20 +48,20 @@ extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" void sub_140e090f0(void* ownerRaw /* src: GUESS (low) */, unsigned int* keyPtr /* src: GUESS (low) */) {
     GFxLoadProcess* const self_ = (GFxLoadProcess*)ownerRaw;
     GFxLoadProcess* owner = (GFxLoadProcess*)ownerRaw;  // src: GUESS (low)
-    Struct_140d271d0* reader = (Struct_140d271d0*)*(char**)&self_->pAltStream;  // src: GUESS (low)
+    GFxStream* reader = (GFxStream*)*(char**)&self_->pAltStream;  // src: GUESS (low)
     if (!reader)
-        reader = (Struct_140d271d0*)owner->ProcessInfo.Stream;
-    unsigned int readPos = reader->bufferPosition;  // src: GUESS (medium)
-    int bytesAvail = reader->bufferedSize - (int)readPos;  // src: GUESS (medium)
-    reader->unusedBitCount = 0;
+        reader = (GFxStream*)owner->ProcessInfo.Stream;
+    unsigned int readPos = reader->Pos;  // src: GUESS (medium)
+    int bytesAvail = reader->DataSize - (int)readPos;  // src: GUESS (medium)
+    reader->UnusedBits = 0;
     if (bytesAvail < 2) {
         GFxStream_PopulateBuffer(reader, 2);
-        readPos = reader->bufferPosition;
+        readPos = reader->Pos;
     }
-    char* textBuf = (char*)reader->buffer;  // src: GUESS (medium)
+    char* textBuf = (char*)reader->pBuffer;  // src: GUESS (medium)
     unsigned char hiByte = textBuf[readPos + 1];  // src: GUESS (medium)
     unsigned char loByte = textBuf[readPos];  // src: GUESS (medium)
-    reader->bufferPosition = readPos + 2;
+    reader->Pos = readPos + 2;
     void* factory = *(void**)(*(char**)(*(char**)&self_->pLoadData) + 0); /* placeholder replaced below */  // src: GUESS (low)
     Struct_140e090f0_ownerHolder* ownerHolder = (Struct_140e090f0_ownerHolder*)*(char**)&self_->pLoadData;  // src: GUESS (low)
     factory = ownerHolder->factory;

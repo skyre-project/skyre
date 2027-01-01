@@ -8,7 +8,7 @@
 #include "types/GASGlobalContext.h"
 #include "types/GASStringContext.h"
 #include "types/GFxTextParagraphFormat.h"
-#include "types/GVClass_141a2c670.h"
+#include "types/GASArrayObject.h"
 #include "types/GASTextFormatObject.h"
 #include "types/GFxTaggedValueSlot.h"
 
@@ -51,7 +51,7 @@ extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(void* a);  // 140d0be30
 extern "C" void* GASValue_ctor_0b700(void* dst, void* src);  // 140d0b700
-extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aba0(char* self, long long* stringContext);  // 140d6aba0
+extern "C" GASArrayObject* GASArrayObject_ctor_6aba0(char* self, long long* stringContext);  // 140d6aba0
 extern "C" void GASArrayObject_Resize(char* self, int newLength);  // 140d6d6a0
 extern "C" void GASArrayObject_SetElement(char* self, int a2, void* src);  // 140d6d860
 extern "C" GFxTaggedValueSlot* GASValue_ctor_0bb00(void* out, char* o);  // 140d0bb00
@@ -164,7 +164,7 @@ extern "C" void sub_140dca300(GASTextFormatObject* self, GASStringContext* strin
         unsigned* u32FromStreamCursor = GFxTextParagraphFormat_GetTabStops((char*)paraFmt, &count);
         GMemoryHeap* heap = (GMemoryHeap*)stringContext->pContext->pHeap;
         char* arrayMemory = (char*)heap->vtbl->Alloc_A(heap, 0x98, 0);
-        GVClass_141a2c670* arrayObject;
+        GASArrayObject* arrayObject;
         if (arrayMemory)
             arrayObject = GASArrayObject_ctor_6aba0(arrayMemory, (long long*)stringContext);
         else

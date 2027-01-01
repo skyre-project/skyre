@@ -12,7 +12,7 @@ struct SkyrimScript__Store;  // classhdr: method type
 struct BSScript__ByteCode__Argument {
     SKD_METHOD void* GetVarName(void* out__p);          // sub_1414a2140
     SKD_METHOD void* GetStringLiteral(void* out__p);    // sub_1414a2180
-    static SKD_METHOD int* CreateVariable(int* self /* src: GUESS (low) */, void* other__p); // sub_1414a2260
+    static __declspec(noinline) int* CreateVariable(int* self /* src: GUESS (low) */, void* other__p); // sub_1414a2260
     static SKD_METHOD unsigned* CreateStringLiteral(unsigned* value /* src: GUESS (medium) */, void* str /* src: GUESS (medium) */); // sub_1414a22b0
     static SKD_METHOD unsigned long long ReadBitStream(unsigned* token /* src: GUESS (medium) */, long long* stream /* src: GUESS (medium) */, unsigned width6 /* src: GUESS (low) */, unsigned width7 /* src: GUESS (low) */); // sub_1414a23a0
     static SKD_METHOD unsigned __int64 WriteBitStream(void* buffer__p, int* tagged /* src: GUESS (medium) */, unsigned int bits6 /* src: GUESS (low) */, unsigned int bits7 /* src: GUESS (low) */); // sub_1414a25e0

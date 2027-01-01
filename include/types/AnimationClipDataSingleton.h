@@ -26,7 +26,8 @@ struct AnimationClipDataSingleton : public BSTSingletonSDM {
 
     // flat union member was: const AnimationClipDataSingleton_vtbl* vtbl;  // classhdr: vtable access
 
-    unsigned char _pad_8[0x8];
+    unsigned char _pad_8[0x4];
+    unsigned int freeCount;                   // 0C  src: GUESS (low)
     clib::BSTScatterTable clipGeneratorData;  // 10  BSTScatterTable  // src: FO4_PDB (confidence: medium) AnimationClipDataSingleton::mClipGeneratorData (first name keyed table set up in the constructor, holds per project data)
     clib::BSTArray<void> emptyFilenames;      // 40  BSTArray<void>  // src: GUESS (confidence: medium) (array returned when the project lookup fails; nothing shown fills it)
 

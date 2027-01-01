@@ -233,17 +233,6 @@ struct Struct_14086e340_elem {
 };
 static_assert(sizeof(Struct_14086e340_elem) == 0x158, "Struct_14086e340_elem layout");
 }
-namespace {
-// Struct_14086e340_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14086e340_self {
-    unsigned char _pad_0[0x8];
-    unsigned long long threads;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned int count;  // 18  src: GUESS (low)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_14086e340_self) == 0x20, "Struct_14086e340_self layout");
-}
 struct CombatBehaviorResource;
 namespace {
 // Struct_14086e370_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -454,23 +443,6 @@ struct Struct_14086e5d0_entry {
     char* next;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14086e5d0_entry) == 0x18, "Struct_14086e5d0_entry layout");
-}
-namespace {
-// Struct_14086e5d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14086e5d0_self {
-    void* defaultThread;                // 00  // src: FO4_PDB (confidence: high) (CombatBehaviorController::pDefaultThread)
-    long long threads;                    // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned int childCount;  // 18  src: GUESS (low)
-    unsigned char _pad_1C[0x18];
-    unsigned int resourceCapacity;                 // 34  src: GUESS (low)
-    unsigned int freeCount;                 // 38  src: GUESS (low)
-    unsigned char _pad_3C[0x14];
-    void* list;  // 50  src: GUESS (low)
-    unsigned char _pad_58[0x18];
-    unsigned char nextThreadID[0x1];  // 70 only its address is used: extent unknown  src: GUESS (low) (field of CombatBehaviorController)
-};
-static_assert(sizeof(Struct_14086e5d0_self) == 0x78, "Struct_14086e5d0_self layout");
 }
 extern "C" void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer*, const char*, int);
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);
@@ -780,11 +752,11 @@ void* CombatBehaviorController::RemoveThread(CombatBehaviorThread* target /* src
 // sub_14086e340: find element in pointer array by 32-bit key at +0x154
 void* CombatBehaviorController::GetThread(uint32_t key) {
     SKD_FN(14086e340);
-    const Struct_14086e340_self* self = (const Struct_14086e340_self*)this;
-    uint32_t count = self->count;
+    const CombatBehaviorController* self = (const CombatBehaviorController*)this;
+    uint32_t count = self->threadArray.size;
     uint32_t i = 0;
     if (count) {
-        char* const* data = (char* const* const)self->threads;
+        char* const* data = (char* const* const)self->threadArray.data;
         do {
             Struct_14086e340_elem* elem = (Struct_14086e340_elem*)data[i];
             if ((const uint32_t)elem->threadID == key)
@@ -1030,7 +1002,7 @@ Character* CombatBehaviorController::GetCurrentAttacker() {
 // sub_14086e5d0: serialize object state (flag byte, child count and ids, 0x18-stride entry list) into buffer a2.
 __int64 CombatBehaviorController::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(14086e5d0);
-    Struct_14086e5d0_self* self /* src: GUESS (medium) */ = (Struct_14086e5d0_self*)this;
+    CombatBehaviorController* self /* src: GUESS (medium) */ = (CombatBehaviorController*)this;
     __int64 flagWord = 0;  // src: GUESS (medium) holds the flag byte, then the list-end flag
     char* idWord = nullptr;  // src: GUESS (medium) scratch 4-byte id written to the buffer
     unsigned childCount;  // src: GUESS (high) count of child ids written
@@ -1048,32 +1020,32 @@ __int64 CombatBehaviorController::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS 
         CombatBehaviorThread_Save(buf, self->defaultThread);
 
     // count of child ids; the array lives at self+8
-    if ((&self->threads) == nullptr)
+    if ((&(*(long long*)&self->threadArray.data)) == nullptr)
         childCount = 0;
     else
-        childCount = self->childCount;
+        childCount = (*(unsigned int*)&self->threadArray.size);
     BGSSaveGameBuffer_SaveVariableSizedValue(buf, childCount);
     if (childCount) {
         __int64 idOffset = 0;  // src: GUESS (medium) byte offset into the child pointer array
         do {
-            *(unsigned*)&idWord = *(unsigned*)(*(char**)(idOffset + self->threads) + 0x154);
+            *(unsigned*)&idWord = *(unsigned*)(*(char**)(idOffset + (*(long long*)&self->threadArray.data)) + 0x154);
             buf->SaveDataEndian(&idWord, 4u);
             idOffset += 8;
             --childCount;
         } while (childCount);
     }
 
-    BGSSaveGameBuffer_SaveVariableSizedValue(buf, self->resourceCapacity - self->freeCount);
+    BGSSaveGameBuffer_SaveVariableSizedValue(buf, (*(unsigned int*)&self->resources.capacity) - (*(unsigned int*)&self->resources.free));
 
     // find the first entry whose child slot (+0x10) is non-null
     entry = nullptr;
     entryEnd = nullptr;
     {
-        char* list = (char*)self->list;  // src: GUESS (medium) base of the entry list
+        char* list = (char*)(*(void**)&self->resources.entries);  // src: GUESS (medium) base of the entry list
         if (list) {
-            entryEnd = list + 0x18 * (uintptr_t)self->resourceCapacity;
+            entryEnd = list + 0x18 * (uintptr_t)(*(unsigned int*)&self->resources.capacity);
             found = 0;
-            entry = (Struct_14086e5d0_entry*)self->list;
+            entry = (Struct_14086e5d0_entry*)(*(void**)&self->resources.entries);
             do {
                 if ((char*)entry >= entryEnd)
                     break;
@@ -1088,8 +1060,8 @@ __int64 CombatBehaviorController::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS 
     ownerObj = (CombatBehaviorResource*)flagWord;
     __int64 listEndAddr;  // src: GUESS (medium) end address of the entry list, re-read each pass
     while (1) {
-        char* curList = (char*)self->list;  // src: GUESS (medium) re-read each pass
-        listEndAddr = curList ? (__int64)(curList + 0x18 * (uintptr_t)self->resourceCapacity) : 0;
+        char* curList = (char*)(*(void**)&self->resources.entries);  // src: GUESS (medium) re-read each pass
+        listEndAddr = curList ? (__int64)(curList + 0x18 * (uintptr_t)(*(unsigned int*)&self->resources.capacity)) : 0;
         if ((char*)entry == (char*)listEndAddr)
             break;
         char* entryPtr = nullptr;  // src: GUESS (low) pointer produced for the current entry

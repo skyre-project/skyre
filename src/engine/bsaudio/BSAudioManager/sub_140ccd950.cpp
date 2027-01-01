@@ -1,6 +1,6 @@
 // name: BSAudioManager::Shutdown  // src: GUESS (confidence: medium) (frees global free-list and message stacks, then tears down the manager's owned sub-objects in order)
 // Tears down the global free-list and the owned sub-objects of mgr (sized frees via sub_1415a743c).
-#include "types/Struct_140cd50a0.h"
+#include "types/SoundMessageStack.h"
 #include "types/BSAudioManager.h"
 #include <windows.h>
 #include <stdint.h>
@@ -86,12 +86,12 @@ extern "C" void sub_140ccd950(Struct_140ccd950_mgr* mgr /* src: GUESS (high) */)
         ++queueSlot;
         --remaining;
     } while (remaining);
-    Struct_140cd50a0* freeStack = (Struct_140cd50a0*)self->freeMessages;  // src: GUESS (medium)
+    SoundMessageStack* freeStack = (SoundMessageStack*)self->freeMessages;  // src: GUESS (medium)
     if (freeStack) {
         SoundMessageStack_Clear(freeStack);
         relsz(freeStack, 0x18);
     }
-    Struct_140cd50a0* processedStack = (Struct_140cd50a0*)self->processedMessages;  // src: GUESS (medium)
+    SoundMessageStack* processedStack = (SoundMessageStack*)self->processedMessages;  // src: GUESS (medium)
     if (processedStack) {
         SoundMessageStack_Clear(processedStack);
         relsz(processedStack, 0x18);

@@ -17,22 +17,18 @@ static_assert(sizeof(Struct_1413db4b0_a1) == 0x1B8, "Struct_1413db4b0_a1 layout"
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" __int64 sub_1413db4b0(Struct_1413db4b0_a1* self) {
+extern "C" __int64 sub_1413db4b0(Struct_1413db4b0_a1* self) throw(...) {
     __int64 result;
-    try {
-        void* unk1A0 = self->entriesBegin;
-        if (unk1A0) {
-            if (g_bnet_ModDetails_dtor_pItem) {
-                if (g_bnet_ModDetails_dtor_ptr)
-                    ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(unk1A0);
-            }
-            self->entriesBegin = 0;
-            self->entriesEnd = 0;
-            self->capacityEnd = 0;
-            return 0;
+    void* unk1A0 = self->entriesBegin;
+    if (unk1A0) {
+        if (g_bnet_ModDetails_dtor_pItem) {
+            if (g_bnet_ModDetails_dtor_ptr)
+                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(unk1A0);
         }
-    } catch (...) {
-        throw;
+        self->entriesBegin = 0;
+        self->entriesEnd = 0;
+        self->capacityEnd = 0;
+        return 0;
     }
     return result;
 }

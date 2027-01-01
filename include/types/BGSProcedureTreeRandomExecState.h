@@ -49,7 +49,7 @@ struct BGSProcedureTreeRandomExecState : public BGSTypedItem {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSProcedureTreeRandomExecState* Destruct_140458fe0(char deleteFlags /* src: GUESS (medium) */); // sub_140458fe0
-    SKD_METHOD void CreateNewPermutation();             // sub_14048c7b0
+    __declspec(noinline) void CreateNewPermutation();             // sub_14048c7b0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */, CustomActorPackageData* apCustomData /* name src: FO4_PDB */); // sub_14048c8c0
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */, CustomActorPackageData* apCustomData /* name src: FO4_PDB */); // sub_14048c980
 };

@@ -126,7 +126,7 @@ struct NiPSysEmitterDeclinationCtlr : public NiPSysModifierFloatCtlr {
     // flat union member was: const NiPSysEmitterDeclinationCtlr_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** CreateClone(NiCloningProcess* initArg /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_140fadbe0
+    __declspec(noinline) void** CreateClone(NiCloningProcess* initArg /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_140fadbe0
     SKD_METHOD NiPSysEmitterDeclinationCtlr* Construct_140faddc0(const char* name /* src: GUESS (medium) */); // sub_140faddc0
     SKD_METHOD NiPSysEmitterDeclinationCtlr* Construct_140faddf0(); // sub_140faddf0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* nodeOwner /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140fade20

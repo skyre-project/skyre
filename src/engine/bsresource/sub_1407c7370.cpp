@@ -2,7 +2,7 @@
 // sub_1407c7370: loads BSResponse table from text stream
 #include "types/BSResponse.h"
 #include "polymorphic_object.h"
-#include "types/Struct_140be0b90.h"
+#include "types/BSStaticStringT260.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include <stddef.h>

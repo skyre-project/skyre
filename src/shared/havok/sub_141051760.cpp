@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_141051760_self) == 0x18, "Struct_141051760_self layo
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 // Release refcounted entries [idx, idx+count) (or all when count==size), then compact the tail.
-extern "C" void sub_141051760(Struct_141051760_self* self /* src: GUESS (high) */, unsigned int idx /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
+extern "C" void sub_141051760(Struct_141051760_self* self /* src: GUESS (high) */, unsigned int idx /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) throw(...) {
     unsigned int size = self->size;
     if (count == size) {
         char* entries = (char*)self->entries;  // src: GUESS (medium)
@@ -27,9 +27,7 @@ extern "C" void sub_141051760(Struct_141051760_self* self /* src: GUESS (high) *
                 do {
                     char* obj = *entry;  // src: GUESS (medium)
                     if (obj && _InterlockedExchangeAdd((volatile long*)(obj + 8), -1) == 1)
-                        try {
-                            ((NiRefObject*)obj)->DeleteThis();
-                        } catch (...) { throw; }
+                        ((NiRefObject*)obj)->DeleteThis();
                     ++entry;
                     --remaining;
                 } while (remaining);
@@ -44,9 +42,7 @@ extern "C" void sub_141051760(Struct_141051760_self* self /* src: GUESS (high) *
             do {
                 char* obj = *entry;  // src: GUESS (medium)
                 if (obj && _InterlockedExchangeAdd((volatile long*)(obj + 8), -1) == 1)
-                    try {
-                        ((NiRefObject*)obj)->DeleteThis();
-                    } catch (...) { throw; }
+                    ((NiRefObject*)obj)->DeleteThis();
                 ++entry;
                 --remaining;
             } while (remaining);

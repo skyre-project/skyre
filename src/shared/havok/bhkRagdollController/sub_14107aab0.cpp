@@ -31,20 +31,16 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* hkLifoAllocator_slowBlockFree(void* heap, void* base, int size);  // 140aa3430
 
-extern "C" void* sub_14107aab0(Struct_14107aab0_req* request /* src: GUESS (low) */) {
-    try {
-        Struct_14107aab0_req* req = request;  // src: GUESS (medium)
-        unsigned long long cursor = req->blockStart;  // src: GUESS (medium)
-        unsigned int count = req->count;  // src: GUESS (medium)
-        int bytes = (4 * count + 0x7F) & 0xFFFFFF80;  // src: GUESS (medium)
-        hkMemoryRouter* tls_heap = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
-        int alloc_size = (bytes + 0xF) & 0xFFFFFFF0;  // src: GUESS (medium)
-        // Fast path only when the block fits and extends the current end exactly.
-        if (bytes > tls_heap->stack.slabSize || cursor + (long long)alloc_size != (unsigned long long)tls_heap->stack.cur || (unsigned long long)tls_heap->stack.firstNonLifoEnd == cursor)
-            return hkLifoAllocator_slowBlockFree(tls_heap, (void*)cursor, alloc_size);  // src: GUESS (low)
-        *(unsigned long long*)&tls_heap->stack.cur = cursor;
-        return tls_heap;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_14107aab0(Struct_14107aab0_req* request /* src: GUESS (low) */) throw(...) {
+    Struct_14107aab0_req* req = request;  // src: GUESS (medium)
+    unsigned long long cursor = req->blockStart;  // src: GUESS (medium)
+    unsigned int count = req->count;  // src: GUESS (medium)
+    int bytes = (4 * count + 0x7F) & 0xFFFFFF80;  // src: GUESS (medium)
+    hkMemoryRouter* tls_heap = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
+    int alloc_size = (bytes + 0xF) & 0xFFFFFFF0;  // src: GUESS (medium)
+    // Fast path only when the block fits and extends the current end exactly.
+    if (bytes > tls_heap->stack.slabSize || cursor + (long long)alloc_size != (unsigned long long)tls_heap->stack.cur || (unsigned long long)tls_heap->stack.firstNonLifoEnd == cursor)
+        return hkLifoAllocator_slowBlockFree(tls_heap, (void*)cursor, alloc_size);  // src: GUESS (low)
+    *(unsigned long long*)&tls_heap->stack.cur = cursor;
+    return tls_heap;  // src: GUESS (low)
 }

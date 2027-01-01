@@ -27,42 +27,38 @@ extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const 
 
 extern "C" char DAT_141b58020[];
 
-extern "C" void* sub_1405fbe40(Struct_1405fbe40_rec* rec /* src: GUESS (high) */) {
-    try {
-        rec->unk00 = -1;
-        rec->buffer = 0;
-        *(int*)&rec->length = 0;
-        char* buf = (char*)MemoryManager::Instance().Allocate(1, 0, 0);  // src: GUESS (medium)
-        rec->buffer = buf;
-        unsigned short capacity = buf != 0;  // src: GUESS (medium)
-        rec->capacity = capacity;
-        unsigned bufSize = 1;  // src: GUESS (medium)
-        if (capacity < bufSize)
-            bufSize = capacity;
-        unsigned len = bufSize - 1;  // src: GUESS (medium)
-        if (bufSize)
-            len = 0;
-        if (buf) {
-            if (capacity >= 1) {
-                const char* emptyStr = str_Empty_19;  // src: GUESS (medium)
-                if (buf > emptyStr) {
-                    if (buf <= emptyStr + len)
-                        crt_memmove_s_0c1d0(buf, capacity, emptyStr, len);
-                    else if (buf != emptyStr)
-                        crt_memcpy_s_0c240(buf, capacity, emptyStr, len);
-                } else if (buf != emptyStr) {
+extern "C" void* sub_1405fbe40(Struct_1405fbe40_rec* rec /* src: GUESS (high) */) throw(...) {
+    rec->unk00 = -1;
+    rec->buffer = 0;
+    *(int*)&rec->length = 0;
+    char* buf = (char*)MemoryManager::Instance().Allocate(1, 0, 0);  // src: GUESS (medium)
+    rec->buffer = buf;
+    unsigned short capacity = buf != 0;  // src: GUESS (medium)
+    rec->capacity = capacity;
+    unsigned bufSize = 1;  // src: GUESS (medium)
+    if (capacity < bufSize)
+        bufSize = capacity;
+    unsigned len = bufSize - 1;  // src: GUESS (medium)
+    if (bufSize)
+        len = 0;
+    if (buf) {
+        if (capacity >= 1) {
+            const char* emptyStr = str_Empty_19;  // src: GUESS (medium)
+            if (buf > emptyStr) {
+                if (buf <= emptyStr + len)
+                    crt_memmove_s_0c1d0(buf, capacity, emptyStr, len);
+                else if (buf != emptyStr)
                     crt_memcpy_s_0c240(buf, capacity, emptyStr, len);
-                }
-                (rec->buffer)[len] = 0;
-                rec->length = len > 0xFFFF ? (unsigned short)0xFFFF : (unsigned short)len;
-            } else {
-                rec->length = 0;
+            } else if (buf != emptyStr) {
+                crt_memcpy_s_0c240(buf, capacity, emptyStr, len);
             }
+            (rec->buffer)[len] = 0;
+            rec->length = len > 0xFFFF ? (unsigned short)0xFFFF : (unsigned short)len;
+        } else {
+            rec->length = 0;
         }
-        rec->unk20 = 0;
-        rec->unk28 = 0;
-        return rec;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    rec->unk20 = 0;
+    rec->unk28 = 0;
+    return rec;  // src: GUESS (low)
 }

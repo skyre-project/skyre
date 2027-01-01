@@ -117,7 +117,7 @@ struct BGSListForm : public TESForm {
     SKD_METHOD BGSListForm* DeletingDtor(unsigned int flags);   // sub_140320b50
     SKD_METHOD __int64 AppendFilteredForms(Struct_140a29730* destHolder /* src: GUESS (low) pointer to destination list owner */); // sub_140a29730
     SKD_METHOD void RemoveScriptAddedForm(TESWorldSpace* item); // sub_140320650
-    SKD_METHOD BGSListForm* Destruct();                 // sub_140320ab0
+    __declspec(noinline) BGSListForm* Destruct();                 // sub_140320ab0
     SKD_METHOD bool AllEntriesMatchForm(TESForm* form /* src: GUESS (high) */); // sub_1401daec0
     SKD_METHOD unsigned int QSizeOfArray();             // sub_140320390
 };

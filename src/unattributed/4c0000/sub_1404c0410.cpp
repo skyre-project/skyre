@@ -6,21 +6,17 @@ struct IAllocatorFunctor;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];
 
-extern "C" unsigned sub_1404c0410(clib::BSTArray<void>* self, unsigned short* src /* src: GUESS (medium) value to append */) {
+extern "C" unsigned sub_1404c0410(clib::BSTArray<void>* self, unsigned short* src /* src: GUESS (medium) value to append */) throw(...) {
     struct Functor {
         void* vt;  // src: GUESS (low) allocator vtable
         char* arr; /* src: GUESS (medium) array being grown */
     };
-    try {
-        Functor functor;  // src: GUESS (medium) allocator functor passed to sub_140ce0a20
-        functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.arr = (char*)self;
-        unsigned index = BSTArrayBase_AddUninitialized(&self->size, &functor, self->capacity, 2);  // src: GUESS (medium) slot index returned by allocator
-        // 0xFFFFFFFF means allocation failed; nothing to store
-        if (index != 0xFFFFFFFFu)
-            *(unsigned short*)(*(char**)self + 2ull * index) = *src;
-        return index;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    Functor functor;  // src: GUESS (medium) allocator functor passed to sub_140ce0a20
+    functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    functor.arr = (char*)self;
+    unsigned index = BSTArrayBase_AddUninitialized(&self->size, &functor, self->capacity, 2);  // src: GUESS (medium) slot index returned by allocator
+    // 0xFFFFFFFF means allocation failed; nothing to store
+    if (index != 0xFFFFFFFFu)
+        *(unsigned short*)(*(char**)self + 2ull * index) = *src;
+    return index;  // src: GUESS (low)
 }

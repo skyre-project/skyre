@@ -107,7 +107,7 @@ struct BGSEncounterZone : public TESForm {
     SKD_METHOD long long SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */);           // sub_14028fbc0
     SKD_METHOD BGSEncounterZone* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14028fe70
     SKD_METHOD void* RebindCellCallbacks();             // sub_140773100
-    static SKD_METHOD void CreateNoZone();              // sub_14028fcf0
+    static __declspec(noinline) void CreateNoZone();              // sub_14028fcf0
     SKD_METHOD __int64 SetAttachTime(unsigned int newValue /* src: GUESS (low) */);   // sub_14028f920
     SKD_METHOD bool ShouldCellRecalc(TESObjectCELL* key /* src: GUESS (low) */); // sub_14028f980
     SKD_METHOD unsigned GetCalcedZoneLevel();           // sub_14028f9e0

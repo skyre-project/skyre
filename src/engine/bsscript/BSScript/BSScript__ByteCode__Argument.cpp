@@ -181,17 +181,13 @@ void* BSScript__ByteCode__Argument::GetStringLiteral(void* out__p) {
 int* BSScript__ByteCode__Argument::CreateVariable(int* self /* src: GUESS (low) */, void* other__p) {
     SKD_FN(1414a2260);
     Opaque_1414a2260_other* other /* src: GUESS (medium) */ = (Opaque_1414a2260_other*)other__p;
-    try {
-        // slot is the BSFixedString field that follows the int tag at offset 0
-        char** slot = (char**)(self + 1);  // src: GUESS (medium)
-        *(long long*)slot = 0;
-        _ReadWriteBarrier();
-        *(int*)slot = 0;
-        *self = 1;
-        BSFixedString_assign_b11e0(slot, other);
-    } catch (...) {
-        throw;
-    }
+    // slot is the BSFixedString field that follows the int tag at offset 0
+    char** slot = (char**)(self + 1);  // src: GUESS (medium)
+    *(long long*)slot = 0;
+    _ReadWriteBarrier();
+    *(int*)slot = 0;
+    *self = 1;
+    BSFixedString_assign_b11e0(slot, other);
     return self;
 }
 

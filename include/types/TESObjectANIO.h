@@ -103,7 +103,7 @@ struct TESObjectANIO : public TESForm, public TESModelTextureSwap {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESObjectANIO* Construct();              // sub_14027b620
-    SKD_METHOD void Destruct();                         // sub_14027b6e0
+    __declspec(noinline) void Destruct();                         // sub_14027b6e0
     SKD_METHOD unsigned int InitItemImpl_14027b9b0();   // sub_14027b9b0
     SKD_METHOD TESObjectANIO* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_14027bae0
 };

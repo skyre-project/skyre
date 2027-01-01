@@ -40,7 +40,7 @@ struct BSMouseDevice : public BSInputDevice {
     unsigned char _pad_71[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSMouseDevice* Construct();              // sub_140e12f90
+    __declspec(noinline) BSMouseDevice* Construct();              // sub_140e12f90
     SKD_METHOD BSMouseDevice* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140e13000
 };
 

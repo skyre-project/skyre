@@ -1,5 +1,6 @@
 // CombatTrackTargetAimController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatTrackTargetAimController.h
+#include "static_name_hash.h"
 #include "types/Actor.h"
 #include "types/CombatInventory.h"
 #include "types/CombatController.h"
@@ -62,9 +63,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...)
 extern "C" int DAT_1432542b8;
 extern "C" unsigned DAT_1432542b4;
 extern "C" unsigned DAT_14369a278;
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_14080ab90  name: CombatTrackTargetAimController::CombatTrackTargetAimController  // src: GUESS (confidence: medium) (calls base CombatAimController constructor, then stores derived vtable and float/byte fields; exact )
 // sub_14080ab90: CombatTrackTargetAimController init; calls base init, stores vptr, float +0x48, byte +0x4C, returns this.
@@ -240,21 +238,8 @@ CombatTrackTargetAimController* CombatTrackTargetAimController::dtor(unsigned in
 }
 
 // sub_14080dc00  name: CombatTrackTargetAimController::GetObjectType  // src: LE_MAP (?GetObjectType@CombatTrackTargetAimController@@UBEIXZ, matched by vtable slot 0x2 of CombatTrackTargetAimController)
-// sub_14080dc00: thread-safe function-local static init (CombatTrackTargetAimController), TLS-gated fast path
 unsigned CombatTrackTargetAimController::GetObjectType_14080dc00() {
     SKD_FN(14080dc00);
-    try {
-        // Fast path: the per-thread block's generation is at least the guard's, so the cached hash is valid.
-        ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) per-thread data block from TLS index
-        if (CombatTrackTargetAimController_GetObjectType_0dc00_guard <= tlsBlock->initThreadEpoch)
-            return CombatTrackTargetAimController_GetObjectType_0dc00_static_int;
-        crt_Init_thread_header(&CombatTrackTargetAimController_GetObjectType_0dc00_guard);
-        if (CombatTrackTargetAimController_GetObjectType_0dc00_guard != -1)
-            return CombatTrackTargetAimController_GetObjectType_0dc00_static_int;
-        CombatTrackTargetAimController_GetObjectType_0dc00_static_int = BSCRC32_Hash("CombatTrackTargetAimController");
-        crt_Init_thread_footer(&CombatTrackTargetAimController_GetObjectType_0dc00_guard);
-        return CombatTrackTargetAimController_GetObjectType_0dc00_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatTrackTargetAimController");
+    return type;
 }

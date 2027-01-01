@@ -1,6 +1,6 @@
 // AlarmPackage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AlarmPackage.h
-#include "types/Struct_14074cec0.h"
+#include "types/Crime.h"
 #include "types/AlarmEntryNode.h"
 #include "types/BGSLoadFormBuffer.h"  // sigunify retype: slot parameter type
 #include "types/BGSSaveFormBuffer.h"  // sigunify retype: slot parameter type
@@ -275,7 +275,7 @@ void AlarmPackage::LoadGame(BGSLoadFormBuffer* stream /* src: GUESS (medium) */)
             word = 0;
             stream->LoadDataEndian(&slot, 1);
             stream->LoadDataEndian(&word, 2);
-            Struct_14074cec0* node = (Struct_14074cec0*)ProcessLists_GetCrimeByIndex(ProcessLists_pInstance, (char)*(char*)&slot, word);  // src: GUESS (medium)
+            Crime* node = (Crime*)ProcessLists_GetCrimeByIndex(ProcessLists_pInstance, (char)*(char*)&slot, word);  // src: GUESS (medium)
             if (node) {
                 if (this->crimes) {
                     // Lazily initialise the global pool before the first allocation.
@@ -300,7 +300,7 @@ void AlarmPackage::LoadGame(BGSLoadFormBuffer* stream /* src: GUESS (medium) */)
 
 // sub_1407b82d0  name: AlarmPackage::IsCrimeInList  // src: FO4_PDB (?IsCrimeInList@AlarmPackage@@QEAA_NPEAVCrime@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.3, 4.8 above the next one)
 // Searches embedded singly-linked list at +0xE0 for crime.
-bool AlarmPackage::IsCrimeInList(Struct_14074cec0* crime /* src: GUESS (high) */) {
+bool AlarmPackage::IsCrimeInList(Crime* crime /* src: GUESS (high) */) {
     SKD_FN(1407b82d0);
     ListNode* volatile head = reinterpret_cast<ListNode*>((char*)&this->crimes);
     ListNode* cur = head;

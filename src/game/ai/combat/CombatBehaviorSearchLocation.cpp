@@ -10,7 +10,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/Actor.h"
-#include "types/Struct_1408c78c0.h"
+#include "types/CombatSearchLocation.h"
 #include "types/BGSSaveGameBuffer.h"
 
 namespace {
@@ -174,7 +174,7 @@ extern "C" float DAT_141b5beac;
 extern "C" float DAT_1420a3bc8;
 extern "C" long long DAT_1431df208;
 extern "C" long long Pathing_MakePathingLocation_d7630(long long self, long long outHandle, float* pos);  // 1404d7630
-extern "C" Struct_1408c78c0* CombatGroup_FindSearchLocation(char* self, char* other, int a3, float a4);  // 14081ea50
+extern "C" CombatSearchLocation* CombatGroup_FindSearchLocation(char* self, char* other, int a3, float a4);  // 14081ea50
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" long long CombatPathUtilities_CreatePath_ecad0(char* self, int* posIn, float a3, int a4);  // 1408ecad0
 extern "C" char* CombatPathUtilities_CreateRotatePath(char* self, void* a2, int a3);  // 1408ed620
@@ -364,7 +364,7 @@ void CombatBehaviorSearchLocation::Enter() {
     ArrSlice slice = *(ArrSlice*)((Struct_1408c78c0_tlsCtx*)tlsCtx)->currentContext;
     Struct_1408c78c0_elem* elem = (Struct_1408c78c0_elem*)(slice.base ? (*slice.base + slice.off) : 0);  // src: GUESS (low)
 
-    Struct_1408c78c0* res = CombatGroup_FindSearchLocation((char*)ctxObj, (char*)target, elem->remainingSearchTime, kFloat_NegMax);  // src: GUESS (medium)
+    CombatSearchLocation* res = CombatGroup_FindSearchLocation((char*)ctxObj, (char*)target, elem->remainingSearchTime, kFloat_NegMax);  // src: GUESS (medium)
     if (res) {
         pathState->searchLocation = res->unk00;
         pathState->searchLocationY = res->unk04;

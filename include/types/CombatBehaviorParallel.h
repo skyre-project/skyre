@@ -9,6 +9,6 @@
 struct CombatBehaviorTreeNodeObject;  // classhdr: method type
 struct CombatBehaviorParallel {
     SKD_METHOD long long Destruct_1408701a0();          // sub_1408701a0
-    static SKD_METHOD CombatBehaviorTreeNodeObject* Create(); // sub_1408a6080
+    static __declspec(noinline) CombatBehaviorTreeNodeObject* Create(); // sub_1408a6080
     SKD_METHOD __int64 Enter();                         // sub_140870250
 };

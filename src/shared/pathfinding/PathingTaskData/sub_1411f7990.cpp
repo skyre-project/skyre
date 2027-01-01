@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_1411f7990_entry) == 0x10, "Struct_1411f7990_entry la
 extern "C" char vtbl_1417eab50[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
 
-extern "C" unsigned long long sub_1411f7990(Struct_1411f7990_entries* entries /* src: GUESS (medium) */, Struct_1411f7990_entry* entry /* src: GUESS (medium) */) {
+extern "C" unsigned long long sub_1411f7990(Struct_1411f7990_entries* entries /* src: GUESS (medium) */, Struct_1411f7990_entry* entry /* src: GUESS (medium) */) throw(...) {
     struct Functor {
         void* vtbl;
         void* owner;
@@ -41,11 +41,7 @@ extern "C" unsigned long long sub_1411f7990(Struct_1411f7990_entries* entries /*
     functor.vtbl = vtbl_1417eab50;
     functor.owner = entries;
     unsigned idx;  // src: GUESS (medium)
-    try {
-        idx = BSTArrayBase_AddUninitialized((unsigned*)entries + 6, &functor, *(unsigned*)entries & 0x7fffffff, 0x10);
-    } catch (...) {
-        throw;
-    }
+    idx = BSTArrayBase_AddUninitialized((unsigned*)entries + 6, &functor, *(unsigned*)entries & 0x7fffffff, 0x10);
     unsigned long long slotIndex = idx;  // src: GUESS (medium)
     if (idx != 0xffffffffu) {
         unsigned* data;  // src: GUESS (medium)

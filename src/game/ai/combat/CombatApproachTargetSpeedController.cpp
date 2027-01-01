@@ -1,5 +1,6 @@
 // CombatApproachTargetSpeedController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatApproachTargetSpeedController.h
+#include "static_name_hash.h"
 #include "types/IMovementQueryPathFollowing.h"
 #include "types/MovementControllerNPC.h"
 #include "types/IMovementControllerRegisterInterface.h"
@@ -122,9 +123,6 @@ extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_143255a24;
 extern "C" unsigned DAT_143255a20;
 extern "C" char str_14196b678[];
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_140888750  name: CombatApproachTargetSpeedController::~CombatApproachTargetSpeedController  // src: GUESS (confidence: high) (scalar deleting dtor, sub_140888750 description)
 // sub_140888750: scalar deleting destructor (base dtor, optional sized delete when flags&1), returns this.
@@ -327,21 +325,8 @@ void CombatApproachTargetSpeedController::LoadGame(BGSLoadGameBuffer* stream /* 
 }
 
 // sub_1408f07b0  name: CombatApproachTargetSpeedController::GetObjectType  // src: LE_MAP (?GetObjectType@CombatApproachTargetSpeedController@@UBEIXZ, matched by vtable slot 0x2 of CombatApproachTargetSpeedController)
-// Lazy-init getter: returns cached id for "ApproachTargetSpeedController" (TLS slot check + Init_thread guard).
 unsigned CombatApproachTargetSpeedController::GetObjectType_1408f07b0() {
     SKD_FN(1408f07b0);
-    try {
-        // Per-thread TLS block for this module; +0x2a08 holds the thread's init epoch.
-        Struct_1408f07b0_tls* tls = (Struct_1408f07b0_tls*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-        if (CombatApproachTargetSpeedController_GetObjectType_f07b0_guard <= tls->initThreadEpoch)
-            return CombatApproachTargetSpeedController_GetObjectType_f07b0_static_int;
-        crt_Init_thread_header(&CombatApproachTargetSpeedController_GetObjectType_f07b0_guard);
-        if (CombatApproachTargetSpeedController_GetObjectType_f07b0_guard != -1)
-            return CombatApproachTargetSpeedController_GetObjectType_f07b0_static_int;
-        CombatApproachTargetSpeedController_GetObjectType_f07b0_static_int = BSCRC32_Hash(str_ApproachTargetSpeedController);
-        crt_Init_thread_footer(&CombatApproachTargetSpeedController_GetObjectType_f07b0_guard);
-        return CombatApproachTargetSpeedController_GetObjectType_f07b0_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("ApproachTargetSpeedController");
+    return type;
 }

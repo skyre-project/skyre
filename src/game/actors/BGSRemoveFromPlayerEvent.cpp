@@ -87,36 +87,32 @@ char* BGSRemoveFromPlayerEvent::Construct_140530680(TESObjectREFR* refA /* src: 
 // static
 long long BGSRemoveFromPlayerEvent::CreateMembers() {
     SKD_FN(1405322f0);
-    try {
-        Fn allocCtx;  // src: GUESS (low)
-        unsigned slotIndex;  // src: GUESS (medium)
+    Fn allocCtx;  // src: GUESS (low)
+    unsigned slotIndex;  // src: GUESS (medium)
 
-        slotIndex = allocSlot(&allocCtx);
-        allocCtx.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
-        if (slotIndex != 0xFFFFFFFF)
-            BGSStoryEventMember_ctor(((Struct_1405322f0_DAT_143204168_el*)BSTArray_BGSRemoveFromPlayerEvent_MemberArray)[slotIndex].eventMember, 0, str_OwnerRef, str_R1);
+    slotIndex = allocSlot(&allocCtx);
+    allocCtx.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
+    if (slotIndex != 0xFFFFFFFF)
+        BGSStoryEventMember_ctor(((Struct_1405322f0_DAT_143204168_el*)BSTArray_BGSRemoveFromPlayerEvent_MemberArray)[slotIndex].eventMember, 0, str_OwnerRef, str_R1);
 
-        slotIndex = allocSlot(&allocCtx);
-        allocCtx.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
-        if (slotIndex != 0xFFFFFFFF)
-            BGSStoryEventMember_ctor(((Struct_1405322f0_DAT_143204168_el*)BSTArray_BGSRemoveFromPlayerEvent_MemberArray)[slotIndex].eventMember, 0, str_ItemRef, str_R2);
+    slotIndex = allocSlot(&allocCtx);
+    allocCtx.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
+    if (slotIndex != 0xFFFFFFFF)
+        BGSStoryEventMember_ctor(((Struct_1405322f0_DAT_143204168_el*)BSTArray_BGSRemoveFromPlayerEvent_MemberArray)[slotIndex].eventMember, 0, str_ItemRef, str_R2);
 
-        slotIndex = allocSlot(&allocCtx);
-        allocCtx.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
-        if (slotIndex != 0xFFFFFFFF)
-            BGSStoryEventMember_ctor(((Struct_1405322f0_DAT_143204168_el*)BSTArray_BGSRemoveFromPlayerEvent_MemberArray)[slotIndex].eventMember, 2, str_Location, str_L1);
+    slotIndex = allocSlot(&allocCtx);
+    allocCtx.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
+    if (slotIndex != 0xFFFFFFFF)
+        BGSStoryEventMember_ctor(((Struct_1405322f0_DAT_143204168_el*)BSTArray_BGSRemoveFromPlayerEvent_MemberArray)[slotIndex].eventMember, 2, str_Location, str_L1);
 
-        slotIndex = allocSlot(&allocCtx);
-        allocCtx.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
-        if (slotIndex != 0xFFFFFFFF)
-            BGSStoryEventMember_ctor(((Struct_1405322f0_DAT_143204168_el*)BSTArray_BGSRemoveFromPlayerEvent_MemberArray)[slotIndex].eventMember, 1, str_ObjectForm, str_F1);
+    slotIndex = allocSlot(&allocCtx);
+    allocCtx.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
+    if (slotIndex != 0xFFFFFFFF)
+        BGSStoryEventMember_ctor(((Struct_1405322f0_DAT_143204168_el*)BSTArray_BGSRemoveFromPlayerEvent_MemberArray)[slotIndex].eventMember, 1, str_ObjectForm, str_F1);
 
-        slotIndex = allocSlot(&allocCtx);
-        allocCtx.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
-        if (slotIndex != 0xFFFFFFFF)
-            return (long long)BGSStoryEventMember_ctor(((Struct_1405322f0_DAT_143204168_el*)BSTArray_BGSRemoveFromPlayerEvent_MemberArray)[slotIndex].eventMember, 3, str_RemoveType, str_V1);
-        return slotIndex;
-    } catch (...) {
-        throw;
-    }
+    slotIndex = allocSlot(&allocCtx);
+    allocCtx.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
+    if (slotIndex != 0xFFFFFFFF)
+        return (long long)BGSStoryEventMember_ctor(((Struct_1405322f0_DAT_143204168_el*)BSTArray_BGSRemoveFromPlayerEvent_MemberArray)[slotIndex].eventMember, 3, str_RemoveType, str_V1);
+    return slotIndex;
 }

@@ -16,14 +16,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140ec5290_this_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140ec5290_this_h {
-    unsigned char _pad_0[0x30];
-    unsigned char threadHandlesHandle[0x8];  // 30  // src: FO4_PDB (confidence: medium) (BSWin32TaskletManager::hThreadHandles)
-};
-}
-
-namespace {
 // Struct_140ec5290_this_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ec5290_this_el {
     unsigned char threadHandle[0x8];  // 00  src: GUESS (medium)
@@ -191,7 +183,7 @@ int BSWin32TaskletManager::Shutdown() {
     }
     if (this->numThreadsCreated) {
         do {
-            CloseHandle(*(HANDLE*)&((Struct_140ec5290_this_el*)((Struct_140ec5290_this_h*)this)->threadHandlesHandle)[i].threadHandle[0]);
+            CloseHandle(*(HANDLE*)&((Struct_140ec5290_this_el*)&this->threadHandles)[i].threadHandle[0]);
             i = i + 1;
         } while (i < this->numThreadsCreated);
     }

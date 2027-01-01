@@ -13,7 +13,7 @@
 #include "types/Actor.h"
 #include "types/MiddleHighProcessData.h"
 #include "types/TES.h"
-#include "types/Struct_1401d3420.h"
+#include "types/TESFileArray.h"
 #include "types/TESObjectCELL.h"
 #include "types/NiLight.h"
 #include "types/BSLight.h"
@@ -35,7 +35,6 @@
 #include "types/BGSTerrainManager.h"
 #include "types/TESWorldSpace.h"
 #include "types/NiRefObject.h"
-#include "types/Struct_1401bb0c0.h"
 #include "types/BSHandleRefObject.h"
 #include <stddef.h>
 #include "types/AIProcess.h"
@@ -43,7 +42,6 @@
 #include <math.h>
 #include "types/IPostAnimationChannelUpdateFunctor.h"
 #include "types/BSTEventSource.h"
-#include "types/Struct_140547a50.h"
 #include "types/TESBoundObject.h"
 #include "types/TESObjectARMO.h"
 #include "types/InventoryEntryData.h"
@@ -53,19 +51,10 @@
 #include "types/bhkCollisionFilter.h"
 #include "types/CombatController.h"
 #include "types/TESCombatStyle.h"
-#include "types/Struct_140563540.h"
+#include "types/CombatBlackboard.h"
 #include "global_names.h"  // global names
 #include "types/_nested.h"
 
-namespace {
-// Struct_14078c580_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14078c580_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    long long unk10;  // 10
-};
-static_assert(sizeof(Struct_14078c580_self) == 0x18, "Struct_14078c580_self layout");
-}
 extern "C" char vtbl_14192d890[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_14192d878[];
@@ -129,10 +118,10 @@ extern "C" void ExtraDataList_SetInteraction(void*, void*);  // 1401739a0
 // sub_14078c580 -- RefrInteraction constructor(this, refA, refB): handle of A at +0x14, handle of B at +0x10
 RefrInteraction* RefrInteraction::Construct(TESObjectREFR* arActor /* name src: FO4_PDB */, TESObjectREFR* arTargetRefr /* name src: FO4_PDB */) {
     SKD_FN(14078c580);
-    Struct_14078c580_self* self /* src: GUESS (high) */ = (Struct_14078c580_self*)this;
+    RefrInteraction* self /* src: GUESS (high) */ = (RefrInteraction*)this;
     this->_refCount = 0;
-    self->vtbl = vtbl_14192d890;
-    self->unk10 = 0;
+    (*(void**)self) = vtbl_14192d890;
+    (*(long long*)&self->actor) = 0;
     *(char*)&this->synced = 0;
     char handleBuf[8];  // src: GUESS (medium) scratch buffer passed to both lookups
     try {

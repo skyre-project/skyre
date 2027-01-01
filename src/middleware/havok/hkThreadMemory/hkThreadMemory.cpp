@@ -142,14 +142,6 @@ struct Struct_1410e0e60_self_a {
 struct Opaque_1410e11a0_data;
 // sub_1410e1320 -- Havok thread memory forwarder: rounds sizes <= 0x2000 up to their free-list row's block size
 // (+0x128 + row*4) and tail-calls the parent allocator's vfunc +0x48 with (p, size).
-namespace {
-// Struct_1410e1320_self: a record only this function uses, as far as it is known; src: SHAPE (used as hkThreadMemory by the code it comes from or goes to, field names from there)
-struct Struct_1410e1320_self {
-    unsigned char _pad_0[0x8];
-    void* memory;  // 08
-};
-static_assert(sizeof(Struct_1410e1320_self) == 0x10, "Struct_1410e1320_self layout");
-}
 // Opaque_1410e1320_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410e1320_p;
 namespace {
@@ -306,7 +298,7 @@ void hkThreadMemory::setMemory(void* data__p, int count /* src: GUESS (medium) *
 // (+0x128 + row*4) and tail-calls the parent allocator's vfunc +0x48 with (p, size).
 long long hkThreadMemory::getAllocatedSize_1410e1320(void* p__p, int size /* src: GUESS (high) block size in bytes */) {
     SKD_FN(1410e1320);
-    Struct_1410e1320_self* self = (Struct_1410e1320_self*)this;
+    hkThreadMemory* self = (hkThreadMemory*)this;
     Opaque_1410e1320_p* p /* src: GUESS (medium) block pointer being freed */ = (Opaque_1410e1320_p*)p__p;
     if (size <= 0x2000) {
         int row;  // src: GUESS (medium) free-list row index

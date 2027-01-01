@@ -1,6 +1,6 @@
 // name: Point_normalize  // src: GUESS (confidence: medium) (Scales the x/y pair to a target length from an AS2 argument; otherwise returns "Point" or sets x/y p)
 // sub_140dad710: Scaleform GFx AS2 Point.normalize method implementation
-#include "types/GVClass_141a327d8.h"
+#include "types/GASPointObject.h"
 #include "types/GASFnCall.h"
 #include <math.h>
 #include <stdint.h>
@@ -56,7 +56,7 @@ extern "C" void sub_140dad710(GASFnCall* call /* src: GUESS (medium) */) {
     }
 
     char* p = (char*)call->ThisPtr;
-    GVClass_141a327d8* obj = p ? (GVClass_141a327d8*)(p - 0x20) : nullptr;  // src: GUESS (confidence: low) (read off the code: obj -> GVClass_141a327d8)
+    GASPointObject* obj = p ? (GASPointObject*)(p - 0x20) : nullptr;  // src: GUESS (confidence: low) (read off the code: obj -> GASPointObject)
 
     if (call->NArgs > 0) {
         Val lengthInput;

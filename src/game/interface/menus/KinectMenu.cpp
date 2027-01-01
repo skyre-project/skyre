@@ -3,7 +3,6 @@
 #include "mem_context.h"
 #include "types/GMemoryHeap.h"
 #include "types/BSTMessageQueue.h"
-#include "types/Struct_140378e80.h"
 #include "types/UIMessage.h"
 #include "types/BSScaleformManager.h"
 #include "types/MemoryManager.h"

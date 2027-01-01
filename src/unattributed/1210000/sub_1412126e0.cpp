@@ -32,15 +32,11 @@ extern "C" void* DAT_1432309e8;
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 
-extern "C" char* sub_1412126e0(Struct_1412126e0_self* self /* src: GUESS (medium) */) {
-    try {
-        MovementNavmeshBoundsManager_pInstance = self;  // publish the singleton instance before sub-init
-        *(unsigned long long*)((Struct_1412126e0_self_2*)self)->unk04 = 0;
-        Struct_1412126e0_inner* inner = (Struct_1412126e0_inner*)&self->boundsArray;  // src: GUESS (medium)
-        BSTArrayHeapAllocator_ctor(inner);
-        BSTArrayBase_ctor(&inner->count);
-    } catch (...) {
-        throw;
-    }
+extern "C" char* sub_1412126e0(Struct_1412126e0_self* self /* src: GUESS (medium) */) throw(...) {
+    MovementNavmeshBoundsManager_pInstance = self;  // publish the singleton instance before sub-init
+    *(unsigned long long*)((Struct_1412126e0_self_2*)self)->unk04 = 0;
+    Struct_1412126e0_inner* inner = (Struct_1412126e0_inner*)&self->boundsArray;  // src: GUESS (medium)
+    BSTArrayHeapAllocator_ctor(inner);
+    BSTArrayBase_ctor(&inner->count);
     return (char*)self;  // src: GUESS (low)
 }

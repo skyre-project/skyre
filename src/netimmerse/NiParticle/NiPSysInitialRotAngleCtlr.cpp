@@ -1,5 +1,6 @@
 // NiPSysInitialRotAngleCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysInitialRotAngleCtlr.h
+#include "ni_target_modifier.h"
 #include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/NiCloningProcess.h"
@@ -11,28 +12,11 @@
 #include <intrin.h>
 
 namespace {
-// Struct_140fb1e20_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fb1e20_unk00 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140fb1e20_unk00) == 0x18, "Struct_140fb1e20_unk00 layout");
-}
-
-namespace {
 struct Struct_140fb1e20_item;
 }
 
 namespace {
 struct Struct_140fb1e20_entry;
-}
-namespace {
-// Struct_140fb1e20_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fb1e20_ctx {
-    unsigned char _pad_0[0x168];
-    Struct_140fb1e20_entry* modifierListHead;  // 168  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fb1e20_ctx) == 0x170, "Struct_140fb1e20_ctx layout");
 }
 
 namespace {
@@ -68,7 +52,6 @@ struct NiPSysInitialRotAngleCtlr : NiPSysModifierFloatCtlr {
 }  // namespace made
 extern "C" char DAT_141a64f98[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
-extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
 extern "C" char DAT_14331f478[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" int DAT_14369a278;
@@ -79,18 +62,10 @@ struct NiPSysModifierFloatCtlr;
 // sub_140fb1be0: TLS-tagged allocate+construct NiPSysInitialRotAngleCtlr (0x60 bytes), call helper, restore tag.
 void** NiPSysInitialRotAngleCtlr::CreateClone(NiCloningProcess* initData /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fb1be0);
-    AutoMemContext g(MC_GB_PARTICLES);  // tag allocations for the duration of the call
-    void** obj = (void**)MemoryManager::Instance().Allocate(0x60ULL, 0, false);  // src: GUESS (medium)
-    void** result;  // src: GUESS (medium)
-    if (obj) {
-        ::NiPSysModifierFloatCtlr_ctor(obj);
-        *obj = NiPSysInitialRotAngleCtlr_vftable;  // write the class vtable pointer into the new object
-        result = obj;
-    } else {
-        result = nullptr;
-    }
-    ((void (*)(char*, void*, void*))NiPSysModifierFloatCtlr_CopyMembers)((char*)this, result, initData);  // follow-up init with the new object
-    return result;
+    AutoMemContext context(MC_GB_PARTICLES);
+    void** clone = (void**)new made::NiPSysInitialRotAngleCtlr;
+    ((void (*)(char*, void*, void*))NiPSysModifierFloatCtlr_CopyMembers)((char*)this, clone, initData);  // follow-up init with the new object
+    return clone;
 }
 
 // sub_140fb1dc0  name: NiPSysInitialRotAngleCtlr::NiPSysInitialRotAngleCtlr  // src: FO4_PDB (order: between 140fb1be0 and 140fb1e20; same size, bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 33, here 33)
@@ -113,40 +88,9 @@ NiPSysInitialRotAngleCtlr* NiPSysInitialRotAngleCtlr::Construct_140fb1df0() {
 }
 
 // sub_140fb1e20  name: NiPSysInitialRotAngleCtlr::InterpTargetIsCorrectType  // src: FNV_XBOX_PDB (vtable slot 0x3c of NiPSysInitialRotAngleCtlr, by order between named slots)
-// sub_140fb1e20: gated list lookup on a1+0x50 via vfunc+0x10, then chain scan for DAT_14331f478.
 bool NiPSysInitialRotAngleCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx__p /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fb1e20);
-    Struct_140fb1e20_ctx* ctx = (Struct_140fb1e20_ctx*)ctx__p;
-    Struct_140fb1e20_entry* node;  // src: GUESS (medium) list cursor
-    Struct_140fb1e20_entry* entry;  // src: GUESS (medium) list entry holding a pointer at +0x10
-    Struct_140fb1e20_item* item;  // src: GUESS (medium) value returned by entry's vfunc
-    if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)ctx))
-        return 0;
-    node = ctx->modifierListHead;
-    if (!node)
-        return 0;
-    // walk the list until an entry matches this->unk50
-    while (1) {
-        entry = node->unk10;
-        node = (Struct_140fb1e20_entry*)node->next;
-        if (entry) {
-            if (entry->unk10 == *(void**)&this->modifierName)
-                break;
-        }
-        if (!node)
-            return 0;
-    }
-    // vfunc slot 2 of entry's vtable yields the candidate item
-    item = (Struct_140fb1e20_item*)(*(void* (**)(void*))((Struct_140fb1e20_unk00*)entry->next)->unk10)(entry);
-    if (!item)
-        return 0;
-    // chain scan (next pointer at +8) for the global marker
-    while (item != (void*)NiPSysRotationModifier_ms_RTTI) {
-        item = item->next;
-        if (!item)
-            return 0;
-    }
-    return 1;
+    return modifier_ctlr::TargetHasModifier(this, ctx__p, NiPSysRotationModifier_ms_RTTI);
 }
 
 // sub_140fb1f90  name: NiPSysInitialRotAngleCtlr::~NiPSysInitialRotAngleCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysInitialRotAngleCtlr, by order between named slots)

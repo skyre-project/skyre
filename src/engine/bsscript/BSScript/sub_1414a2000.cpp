@@ -28,21 +28,17 @@ struct Struct_1414a2000_self {
 static_assert(sizeof(Struct_1414a2000_self) == 0x40, "Struct_1414a2000_self layout");
 }
 
-extern "C" void sub_1414a2000(Struct_1414a2000_self* self /* src: GUESS (medium) */) {
-    try {
-        s64 lastIndex = (unsigned)(self->count - 1);  // src: GUESS (high) (count - 1)
-        char* entries;  // src: GUESS (medium) (heap pointer or inline storage)
-        if (self->capacityAndFlag >= 0)
-            entries = (char*)self->entries;
-        else
-            entries = (char*)&self->entries;
-        Opaque_1414a2000_entry* entry = (Opaque_1414a2000_entry*)((Struct_1414a2000_entries_el*)entries)[lastIndex].entry;  // src: GUESS (high) (16-byte stride)
-        if (entry) {
-            // lazy one-time init of the MM allocator before freeing
-            MemoryManager::Instance().Deallocate(entry, false);  // MemoryManager::Deallocate
-        }
-        --self->count;
-    } catch (...) {
-        throw;
+extern "C" void sub_1414a2000(Struct_1414a2000_self* self /* src: GUESS (medium) */) throw(...) {
+    s64 lastIndex = (unsigned)(self->count - 1);  // src: GUESS (high) (count - 1)
+    char* entries;  // src: GUESS (medium) (heap pointer or inline storage)
+    if (self->capacityAndFlag >= 0)
+        entries = (char*)self->entries;
+    else
+        entries = (char*)&self->entries;
+    Opaque_1414a2000_entry* entry = (Opaque_1414a2000_entry*)((Struct_1414a2000_entries_el*)entries)[lastIndex].entry;  // src: GUESS (high) (16-byte stride)
+    if (entry) {
+        // lazy one-time init of the MM allocator before freeing
+        MemoryManager::Instance().Deallocate(entry, false);  // MemoryManager::Deallocate
     }
+    --self->count;
 }

@@ -1,8 +1,7 @@
 // name: ModManagerMenu_ToggleInstall  // src: GUESS (confidence: medium) (by installed, update_wasDisabled and localVersion starts the installation, the removal or the update)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405b32e0: installed/update_wasDisabled/localVersion probe over a1 (flag word at +8, obj at +0, +0x10); cleanup via sub_140cf6890.
-#include "types/Struct_140cf5a40.h"
-#include "types/Struct_1401bb0c0.h"
+#include "types/GFxValue__ObjectInterface.h"
 #include "types/Struct_140571400.h"
 #include <windows.h>
 #include "global_names.h"  // global names
@@ -18,9 +17,9 @@ struct Rec {
 };
 }
 
-extern "C" bool GFxValue_ObjectInterface_GetMember(Struct_140cf5a40* ctx, VObj* obj, void* x, char* var, bool flag);
+extern "C" bool GFxValue_ObjectInterface_GetMember(GFxValue__ObjectInterface* ctx, VObj* obj, void* x, char* var, bool flag);
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" bool GFxValue_ObjectInterface_SetMember(Struct_140cf5a40* self, Struct_1401bb0c0* slot2, void* key, void* arg, char resolve);  // 140cf8350
+extern "C" bool GFxValue_ObjectInterface_SetMember(GFxValue__ObjectInterface* self, const char* slot2, void* key, void* arg, char resolve);  // 140cf8350
 extern "C" void BSFixedString_Release(void);  // 140eb1100
 extern "C" unsigned BSResource_DeleteFile(const char* path);  // 140ec0250
 extern "C" void ModManagerMenu_DownloadObject(void* self);  // 1405b3080

@@ -42,14 +42,6 @@ extern "C" unsigned long BSSemaphore_Wait(void*);  // 140ec5a40
 extern "C" void BSTaskletManager_OnStartup();  // 140ec3c00
 extern "C" unsigned int BSTaskletManager_OnExit(BSTaskletManager*);  // 140ec3c50
 
-namespace {
-// Struct_140ec5700_this_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
-struct Struct_140ec5700_this_a {
-    unsigned char _pad_0[0x2A8];
-    void* queueTails[1];  // 2A8  src: GUESS (medium)
-};
-}
-
 // sub_140ec5700  name: BSWin32TaskletManager::QueueTaskData  // src: FO4_PDB (BSWin32TaskletManager::QueueTaskData, exact hash of the masked bytes, unique on both sides)
 // Task manager: append a queued slot to the per-priority intrusive list (priority = owner task +0x44 clamped to 63) under CS +0x80, then signal the worker semaphore.
 char BSWin32TaskletManager::QueueTaskData(BSWin32TaskletData* slot /* src: GUESS (medium) */) {
@@ -64,9 +56,9 @@ char BSWin32TaskletManager::QueueTaskData(BSWin32TaskletData* slot /* src: GUESS
         priority = 0x3f;
     // empty list: tail pointer starts at the list head itself
     if (!((Struct_140ec5700_unkA8_el*)(&this->queueHead))[priority].head)
-        *(char**)&((Struct_140ec5700_this_a*)this)->queueTails[priority] = (char*)&((Struct_140ec5700_unkA8_el*)(&this->queueHead))[priority];
-    **(char***)&((Struct_140ec5700_this_a*)this)->queueTails[priority] = (char*)slot;
-    *(char**)&((Struct_140ec5700_this_a*)this)->queueTails[priority] = (char*)&slot->link;
+        *(char**)&this->queueTails[priority] = (char*)&((Struct_140ec5700_unkA8_el*)(&this->queueHead))[priority];
+    **(char***)&this->queueTails[priority] = (char*)slot;
+    *(char**)&this->queueTails[priority] = (char*)&slot->link;
     slot->link = 0;
     slot->yielding = 0;
     LeaveCriticalSection((LPCRITICAL_SECTION) & this->queueLock[0]);

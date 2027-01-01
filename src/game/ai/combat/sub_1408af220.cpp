@@ -16,19 +16,15 @@ static_assert(sizeof(Struct_1408af220_self) == 0x410, "Struct_1408af220_self lay
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 
-extern "C" void sub_1408af220(Struct_1408af220_self* obj /* src: GUESS (medium) */) {
+extern "C" void sub_1408af220(Struct_1408af220_self* obj /* src: GUESS (medium) */) throw(...) {
     Struct_1408af220_self* self = obj;  // src: GUESS (medium)
-    try {
-        char* subRec = (char*)&self->subRec;  // src: GUESS (medium)
-        // A non-negative flag at +0x0 means the sub-record pointer is loaded from +0x8.
-        if (self->capacityAndFlags >= 0)
-            subRec = (char*)self->subRec;
-        if (subRec) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(self);
-            self->unk408 = 0;
-        }
-        BSTArrayBase_dtor_e0ca0();
-    } catch (...) {
-        throw;
+    char* subRec = (char*)&self->subRec;  // src: GUESS (medium)
+    // A non-negative flag at +0x0 means the sub-record pointer is loaded from +0x8.
+    if (self->capacityAndFlags >= 0)
+        subRec = (char*)self->subRec;
+    if (subRec) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(self);
+        self->unk408 = 0;
     }
+    BSTArrayBase_dtor_e0ca0();
 }

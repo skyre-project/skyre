@@ -38,7 +38,7 @@ struct BGSPlayerMusicChanger {
     SKD_METHOD BGSPlayerMusicChanger* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_1405eaf20
     SKD_METHOD BSEventNotifyControl ProcessEvent(BGSActorCellEvent* handle /* src: GUESS (high) */);      // sub_140737360
     SKD_METHOD BSEventNotifyControl ProcessEvent(unsigned* handle /* src: GUESS (medium) (handle passed to BSPointerHandle::get) */);          // sub_140737470
-    static SKD_METHOD long long* GetSingleton();        // sub_1405eb1e0
+    static __declspec(noinline) long long* GetSingleton();        // sub_1405eb1e0
     SKD_METHOD __int64 SetPlayer(TESObjectREFR* apPlayer /* name src: FO4_PDB */); // sub_140737590
     SKD_METHOD void Revert();                            // sub_1407375e0
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* idString /* src: GUESS (low) */);     // sub_140737650

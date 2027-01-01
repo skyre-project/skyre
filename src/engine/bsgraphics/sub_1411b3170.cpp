@@ -37,46 +37,42 @@ extern "C" void BSRefCountedObject_DecRefAndFree(char* cs, volatile int* p);  //
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" void sub_1411b3170(Struct_1411b3170_self* self /* src: GUESS (medium) */) {
-    try {
-        if (self->entries) {
-            for (unsigned i = 0; i < self->entryCount; ++i) {  // src: GUESS (high) loop index over the entry array
-                volatile int* entry = ((volatile int**)self->entries)[i];  // src: GUESS (low)
-                if (entry)
-                    BSRefCountedObject_DecRefAndFree(BSGraphics_gRenderer, entry);
-            }
-            self->entries = 0;
-            char** refs = (char**)self->refs;  // src: GUESS (low)
-            if (refs) {
-                unsigned count = self->count;  // src: GUESS (low)
-                if (count) {
-                    do {
-                        NiRefObject* ref = (NiRefObject*)*refs;  // src: GUESS (low)
-                        if (ref && _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)
-                            ref->DeleteThis();
-                        ++refs;
-                        --count;
-                    } while (count);
-                }
-                BSTArrayHeapAllocator_Deallocate(&self->refs);
-            }
-            self->count = 0;
-            Struct_1411b3170_objA* objA = (Struct_1411b3170_objA*)self->objA;  // src: GUESS (low) first owned object, released with size 0x68
-            if (objA) {
-                (*(void (**)(char*))(*(char**)(objA->resource) + 0x10))((char*)objA->resource);
-                operator_delete_sized(self->objA, 0x68);
-                self->objA = 0;
-            }
-            Struct_1411b3170_objA* objB = (Struct_1411b3170_objA*)self->objB;  // src: GUESS (low) second owned object, released with size 0x80
-            if (objB) {
-                (*(void (**)(char*))(*(char**)(objB->resource) + 0x10))((char*)objB->resource);
-                operator_delete_sized(self->objB, 0x80);
-                self->objB = 0;
-            }
-            // one-time init guard for the manager; re-register self afterwards
-            MemoryManager::Instance().Deallocate(self, false);
+extern "C" void sub_1411b3170(Struct_1411b3170_self* self /* src: GUESS (medium) */) throw(...) {
+    if (self->entries) {
+        for (unsigned i = 0; i < self->entryCount; ++i) {  // src: GUESS (high) loop index over the entry array
+            volatile int* entry = ((volatile int**)self->entries)[i];  // src: GUESS (low)
+            if (entry)
+                BSRefCountedObject_DecRefAndFree(BSGraphics_gRenderer, entry);
         }
-    } catch (...) {
-        throw;
+        self->entries = 0;
+        char** refs = (char**)self->refs;  // src: GUESS (low)
+        if (refs) {
+            unsigned count = self->count;  // src: GUESS (low)
+            if (count) {
+                do {
+                    NiRefObject* ref = (NiRefObject*)*refs;  // src: GUESS (low)
+                    if (ref && _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)
+                        ref->DeleteThis();
+                    ++refs;
+                    --count;
+                } while (count);
+            }
+            BSTArrayHeapAllocator_Deallocate(&self->refs);
+        }
+        self->count = 0;
+        Struct_1411b3170_objA* objA = (Struct_1411b3170_objA*)self->objA;  // src: GUESS (low) first owned object, released with size 0x68
+        if (objA) {
+            (*(void (**)(char*))(*(char**)(objA->resource) + 0x10))((char*)objA->resource);
+            operator_delete_sized(self->objA, 0x68);
+            self->objA = 0;
+        }
+        Struct_1411b3170_objA* objB = (Struct_1411b3170_objA*)self->objB;  // src: GUESS (low) second owned object, released with size 0x80
+        if (objB) {
+            (*(void (**)(char*))(*(char**)(objB->resource) + 0x10))((char*)objB->resource);
+            operator_delete_sized(self->objB, 0x80);
+            self->objB = 0;
+        }
+        // one-time init guard for the manager; re-register self afterwards
+        MemoryManager::Instance().Deallocate(self, false);
     }
 }

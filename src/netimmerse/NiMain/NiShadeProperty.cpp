@@ -10,6 +10,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct Node;
 extern "C" void* NiObjectNET_dtor_eabc0(void* self);  // 140eeabc0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -55,14 +56,23 @@ NiShadeProperty* NiShadeProperty::DeletingDtor(unsigned int flags) {
     return (NiShadeProperty*)self;
 }
 
+MADE_BY(NiObjectNET, 0x30, 140eeb940);
+namespace made {
+namespace {
+struct NiShadeProperty : NiObjectNET {
+    __forceinline NiShadeProperty() { vtable = NiShadeProperty_vftable; }
+};
+}
+}  // namespace made
+
 // sub_140f0ed10  name: NiShadeProperty::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // sub_140f0ed10: NiShadeProperty::CreateClone
 void* NiShadeProperty::CreateClone_140f0ed10(NiCloningProcess* cloneContext /* src: GUESS (high) */) {
     SKD_FN(140f0ed10);
-    AutoMemContext scope(MC_GB_SYSTEM);
-    NiShadePropertyClone* obj = new NiShadePropertyClone();
-    NiProperty_CopyMembers(this, obj, cloneContext);
-    return obj;
+    AutoMemContext context(MC_GB_SYSTEM);
+    NiShadePropertyClone* clone = (NiShadePropertyClone*)new made::NiShadeProperty;
+    NiProperty_CopyMembers(this, clone, cloneContext);
+    return (void*)clone;
 }
 
 // sub_140f0ef10  name: NiShadeProperty::_SDMInit  // src: FO4_PDB (order: between 140f0ee40 and 140f0f0b0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 143, here 166)

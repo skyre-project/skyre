@@ -5,7 +5,7 @@
 // contended), pops the head node (next link at node+0x18, fixing the tail
 // pointer at +0x138 when the list empties), drops the lock and hands the node
 // to sub_140bc87e0(this, node, idx) until the stripe is empty. Returns 0.
-#include "types/BSResourceCacheEntry.h"
+#include "types/BSResourceEntry.h"
 #include <intrin.h>
 #include "skd_ints.h"
 
@@ -26,7 +26,6 @@ struct Struct_140bc7e30_self_el {
     unsigned char tail[0x8];           // 10  src: GUESS (medium)
 };
 }
-struct BSResourceCacheEntry;
 
 namespace {
 // Struct_140bc7e30_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -38,7 +37,7 @@ static_assert(sizeof(Struct_140bc7e30_head) == 0x20, "Struct_140bc7e30_head layo
 }
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-extern "C" long long BSResource_EntryDB_RemoveEntry_c87e0(void* self, BSResourceCacheEntry* node, int idx);  // 140bc87e0: known name: BSResource::EntryDB::RemoveEntry
+extern "C" long long BSResource_EntryDB_RemoveEntry_c87e0(void* self, BSResourceEntry* node, int idx);  // 140bc87e0: known name: BSResource::EntryDB::RemoveEntry
 
 extern "C" char sub_140bc7e30(char* self) {
     volatile unsigned* stripeIdxPtr = (volatile unsigned*)(self + 0x158);  // src: GUESS (medium) (rotating index field at +0x158)
@@ -49,7 +48,7 @@ extern "C" char sub_140bc7e30(char* self) {
         stripe = *stripeIdxPtr;
     } while (stripe != (unsigned)_InterlockedCompareExchange((volatile long*)stripeIdxPtr, (stripe - 1) & 1, stripe));
 
-    BSResourceCacheEntry* node = 0;  // src: GUESS (medium) (node popped from the stripe list)
+    BSResourceEntry* node = 0;  // src: GUESS (medium) (node popped from the stripe list)
     s64* stripeHead = (s64*)&((Struct_140bc7e30_self_el*)((Struct_140bc7e30_self_h*)self)->lanes)[stripe].head[0];  // src: GUESS (medium) (head link of this stripe)
     char hadNode;  // src: GUESS (medium) (whether a node was popped this pass)
     for (;;) {
@@ -59,7 +58,7 @@ extern "C" char sub_140bc7e30(char* self) {
         _mm_mfence();
         Struct_140bc7e30_head* head = (Struct_140bc7e30_head*)(*stripeHead);  // src: GUESS (medium) (current list head)
         if (head) {
-            node = (BSResourceCacheEntry*)head;
+            node = (BSResourceEntry*)head;
             *stripeHead = head->stripeHead;
             hadNode = 1;
             head->stripeHead = 0;

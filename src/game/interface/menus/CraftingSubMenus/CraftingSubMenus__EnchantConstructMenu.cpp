@@ -477,18 +477,6 @@ struct Struct_1409221c0_entryA {
 };
 static_assert(sizeof(Struct_1409221c0_entryA) == 0x30, "Struct_1409221c0_entryA layout");
 }
-namespace {
-// Struct_1409221c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409221c0_self {
-    unsigned char _pad_0[0x18];
-    void* menu;  // 18  src: GUESS (low)
-    unsigned char _pad_20[0x8];
-    void* args;                        // 28  src: GUESS (medium)
-    unsigned int count;                 // 30  src: GUESS (low)
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_1409221c0_self) == 0x38, "Struct_1409221c0_self layout");
-}
 extern "C" BSScaleformManager* DAT_14369b060;
 extern "C" char DAT_141971dc0[];
 namespace {
@@ -1072,19 +1060,19 @@ __int64 CraftingSubMenus__EnchantConstructMenu::RenameItem(const char* newName /
 // sub_1409221c0: conditional string-assign on a1->0x28 object, then cleanup calls on a1->0x18.
 void CraftingSubMenus__EnchantConstructMenu::EndItemRename() {
     SKD_FN(1409221c0);
-    Struct_1409221c0_self* enchantMenu /* src: GUESS (medium) */ = (Struct_1409221c0_self*)this;
-    Struct_1409221c0_self* self = enchantMenu;  // src: GUESS (high)
-    unsigned count = self->count;  // src: GUESS (medium)
+    CraftingSubMenus__EnchantConstructMenu* enchantMenu /* src: GUESS (medium) */ = (CraftingSubMenus__EnchantConstructMenu*)this;
+    CraftingSubMenus__EnchantConstructMenu* self = enchantMenu;  // src: GUESS (high)
+    unsigned count = (unsigned int)self->bottomBar;  // src: GUESS (medium)
     if (count) {
-        CraftingSubMenus__EnchantConstructMenu* menu = (CraftingSubMenus__EnchantConstructMenu*)self->menu;  // src: GUESS (medium)
-        Struct_1409221c0_entryA* entryA = (Struct_1409221c0_entryA*)self->args;  // src: GUESS (medium)
+        CraftingSubMenus__EnchantConstructMenu* menu = (CraftingSubMenus__EnchantConstructMenu*)self->view;  // src: GUESS (medium)
+        Struct_1409221c0_entryA* entryA = (Struct_1409221c0_entryA*)self->itemCard;  // src: GUESS (medium)
         if (entryA->isAccepted && count > 1) {
             Struct_1409221c0_name* nameA = (Struct_1409221c0_name*)entryA->nameString;  // src: GUESS (medium)
             // flag 0x40 means the field is an indirection to the string data
             if (entryA->valueType & 0x40)
                 nameA = nameA->next;
             if (BSScaleformManager_pInstance->IsValidName((char*)nameA)) {
-                Struct_1409221c0_entryA* entryB = (Struct_1409221c0_entryA*)self->args;  // src: GUESS (medium)
+                Struct_1409221c0_entryA* entryB = (Struct_1409221c0_entryA*)self->itemCard;  // src: GUESS (medium)
                 Struct_1409221c0_name* name = (Struct_1409221c0_name*)entryB->nameString;  // src: GUESS (medium)
                 if (entryB->valueType & 0x40)
                     name = name->next;

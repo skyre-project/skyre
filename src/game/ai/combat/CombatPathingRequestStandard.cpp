@@ -117,21 +117,17 @@ CombatPathBuilderT* CombatPathingRequestStandard::CreateBuilder(volatile int** a
 // static
 int CombatPathingRequestStandard::GetType_1408e7cf0() {
     SKD_FN(1408e7cf0);
-    try {
-        char* tlsArray = (char*)__readgsqword(0x58);  // src: GUESS (medium) (gs:[0x58] is the TLS array)
-        Struct_1408e7cf0_threadData* threadData = (Struct_1408e7cf0_threadData*)((char**)tlsArray)[(unsigned long long)g_tls_index];  // src: GUESS (medium) (per-thread slot)
-        int perThreadStamp = threadData->perThreadStamp;  // src: GUESS (low) (per-thread counter)
-        if (CombatPathingRequestStandard_GetType_e7cf0_guard <= perThreadStamp)
-            return CombatPathingRequestStandard_GetType_e7cf0_static_int;
-        crt_Init_thread_header(&CombatPathingRequestStandard_GetType_e7cf0_guard);
-        if (CombatPathingRequestStandard_GetType_e7cf0_guard != -1)
-            return CombatPathingRequestStandard_GetType_e7cf0_static_int;
-        unsigned lookupResult = 0;  // src: GUESS (medium) (out-param of the name lookup)
-        BSCRC32_GenerateCRC_e2240(&lookupResult, str_CombatPathingRequestStandard, 0);
-        CombatPathingRequestStandard_GetType_e7cf0_static_int = lookupResult;
-        crt_Init_thread_footer(&CombatPathingRequestStandard_GetType_e7cf0_guard);
+    char* tlsArray = (char*)__readgsqword(0x58);  // src: GUESS (medium) (gs:[0x58] is the TLS array)
+    Struct_1408e7cf0_threadData* threadData = (Struct_1408e7cf0_threadData*)((char**)tlsArray)[(unsigned long long)g_tls_index];  // src: GUESS (medium) (per-thread slot)
+    int perThreadStamp = threadData->perThreadStamp;  // src: GUESS (low) (per-thread counter)
+    if (CombatPathingRequestStandard_GetType_e7cf0_guard <= perThreadStamp)
         return CombatPathingRequestStandard_GetType_e7cf0_static_int;
-    } catch (...) {
-        throw;
-    }
+    crt_Init_thread_header(&CombatPathingRequestStandard_GetType_e7cf0_guard);
+    if (CombatPathingRequestStandard_GetType_e7cf0_guard != -1)
+        return CombatPathingRequestStandard_GetType_e7cf0_static_int;
+    unsigned lookupResult = 0;  // src: GUESS (medium) (out-param of the name lookup)
+    BSCRC32_GenerateCRC_e2240(&lookupResult, str_CombatPathingRequestStandard, 0);
+    CombatPathingRequestStandard_GetType_e7cf0_static_int = lookupResult;
+    crt_Init_thread_footer(&CombatPathingRequestStandard_GetType_e7cf0_guard);
+    return CombatPathingRequestStandard_GetType_e7cf0_static_int;
 }

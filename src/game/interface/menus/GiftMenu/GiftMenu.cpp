@@ -1,6 +1,7 @@
 // GiftMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GiftMenu.h
 #include "mem_context.h"
+#include "types/GFxValue__ObjectInterface.h"
 #include "mem_context.h"
 #include "types/GRefCountImplCore.h"
 #include "polymorphic_object.h"
@@ -25,11 +26,10 @@
 #include "types/InterfaceStrings.h"
 #include "types/Actor.h"
 #include "types/NiRefObject.h"
-#include "types/Struct_14022af40.h"
+#include "types/ExtraDataList.h"
 #include "types/PlayerCharacter.h"
 #include "types/TESBoundObject.h"
 #include "types/InventoryEntryData.h"
-#include "types/Struct_140228200.h"
 #include "types/FxDelegateArgs.h"
 #include "types/TESForm.h"
 #include "types/GMemoryHeap.h"
@@ -102,9 +102,8 @@ static_assert(sizeof(Struct_14092ed20_evt) == 0x20, "Struct_14092ed20_evt layout
 }
 struct VObj;
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
-struct Struct_140cf5a40;
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
-extern "C" bool GFxValue_ObjectInterface_GetMember(Struct_140cf5a40* ctx, VObj* obj, void* x, char* var, bool flag);
+extern "C" bool GFxValue_ObjectInterface_GetMember(GFxValue__ObjectInterface* ctx, VObj* obj, void* x, char* var, bool flag);
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void SendHUDMessage_PushHUDMode(char* a);  // 140935090
 extern "C" char DAT_141975538[];
@@ -293,7 +292,7 @@ GiftMenu* GiftMenu::Construct() {
         char* obj = (char*)this->uiMovie;  // src: GUESS (medium) movie view used for the MovieView vcall
         // vcall slot 0x88 / 8 = 17 on the movie view: binds the "Menu_mc" clip into this->root
         (*(void (**)(void*, void*, const char*))(*(char**)obj + 0x88))(obj, &this->root, "Menu_mc");
-        if (GFxValue_ObjectInterface_GetMember((Struct_140cf5a40*)*(void***)(&this->root), (VObj*)this->root.value, "bPCControlsReady",
+        if (GFxValue_ObjectInterface_GetMember((GFxValue__ObjectInterface*)*(void***)(&this->root), (VObj*)this->root.value, "bPCControlsReady",
                                                (char*)&g.ctxObj, ((int)this->root.type & 0x8f) == 8))
             this->pcControlsReady = true;
         SendHUDMessage_PushHUDMode("InventoryMode");
@@ -376,7 +375,7 @@ __int64 GiftMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) messa
                     GFxValue_ObjectInterface_ObjectAddRef(heldIface, (char*)entrySlot, (int*)invResult.value);
                 }
             }
-            GFxValue_ObjectInterface_GetMember((Struct_140cf5a40*)invResult.pInterface, (VObj*)invResult.value, "entryList", (char*)&itemListObj->entryList, (invResult.type & 0x8F) == 8);
+            GFxValue_ObjectInterface_GetMember((GFxValue__ObjectInterface*)invResult.pInterface, (VObj*)invResult.value, "entryList", (char*)&itemListObj->entryList, (invResult.type & 0x8F) == 8);
             if ((tmpEntry.type & 0x40) != 0)
                 GFxValue_ObjectInterface_ObjectRelease(tmpEntry.pInterface, (char*)&tmpEntry, (int*)tmpEntry.value);
         } else {
@@ -721,14 +720,14 @@ void GiftMenu::ItemSelect(FxDelegateArgs* self /* src: GUESS (medium) */) {
     flags = *(double*)((char*)self->_args + 0x10);
     DisableHeavyItemsFunc_ctor(outBuf, &(*(unsigned*)&GiftMenu_hSourceRef), &GiftMenu_hDestRef);
     int count = cachePair->GetValue();  // src: GUESS (medium) InventoryEntryData::GetValue result
-    Struct_14022af40* candidate = 0;  // src: GUESS (low) first usable entry from list
+    ExtraDataList* candidate = 0;  // src: GUESS (low) first usable entry from list
     DisableHeavyItemsFunc_IsItemTooHeavy(outBuf, cachePair->object, flags, GiftMenu_hDestRef == (*(unsigned*)&hPlayer), &flags);
 
-    Struct_140228200* node = (Struct_140228200*)cachePair->extraLists;  // src: GUESS (low) linked list walk
+    clib::BSSimpleList<ExtraDataList*>* node = (clib::BSSimpleList<ExtraDataList*>*)cachePair->extraLists;  // src: GUESS (low) linked list walk
     if (node) {
-        while (node->extraList) {
-            if ((*(unsigned char*)&GiftMenu_bShowStolenItems) || !ExtraDataList_GetOwner(node->extraList)) {
-                candidate = (Struct_14022af40*)node->extraList;
+        while (node->item) {
+            if ((*(unsigned char*)&GiftMenu_bShowStolenItems) || !ExtraDataList_GetOwner(node->item)) {
+                candidate = (ExtraDataList*)node->item;
                 break;
             }
             node = node->next;

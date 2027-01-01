@@ -7,7 +7,7 @@
 // Runs under alloc tag 0x14.
 #include "mem_context.h"
 #include "array_element.h"
-#include "types/Struct_141492010.h"
+#include "types/BSScript__ObjectTypeInfo.h"
 
 namespace {
 // Struct_141493090_entryData_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -30,19 +30,19 @@ static_assert(sizeof(Struct_141493090_node) == 0x38, "Struct_141493090_node layo
 }
 extern "C" __declspec(dllimport) int _stricmp(const char* a, const char* b);
 
-extern "C" unsigned sub_141493090(Struct_141492010* node /* src: GUESS (medium) */, const char** name /* src: GUESS (medium) */) {
+extern "C" unsigned sub_141493090(BSScript__ObjectTypeInfo* node /* src: GUESS (medium) */, const char** name /* src: GUESS (medium) */) {
     AutoMemContext tag(MC_VM_SYSTEM);
     unsigned result = 0xFFFFFFFFu;  // src: GUESS (medium)
     if (!node) {
         return 0xFFFFFFFFu;
     }
     do {
-        unsigned nodeHeader = node->packedLinkState;  // src: GUESS (medium)
+        unsigned nodeHeader = node->linkedValid;  // src: GUESS (medium)
         if ((nodeHeader & 3) != 3)
             break;
         const char* searchKey = *name;  // src: GUESS (medium)
         const char** matchEntry = nullptr;  // src: GUESS (medium)
-        char* entryData = (char*)ARRAY_ELEMENT(void*, node->memberEntries, ((nodeHeader >> 2) & 0x3F));  // src: GUESS (medium)
+        char* entryData = (char*)ARRAY_ELEMENT(void*, (*(uint64_t*)&node->data), ((nodeHeader >> 2) & 0x3F));  // src: GUESS (medium)
         unsigned entryCount = (nodeHeader >> 8) & 0x3FF;  // src: GUESS (medium)
         if (entryCount) {
             unsigned lowIndex = 0;  // src: GUESS (medium)
@@ -64,8 +64,8 @@ extern "C" unsigned sub_141493090(Struct_141492010* node /* src: GUESS (medium) 
             }
             if (matchEntry) {
                 int entriesBefore = 0;  // src: GUESS (medium)
-                Struct_141493090_node* nextNode = (Struct_141493090_node*)node->parentType;  // src: GUESS (medium)
-                long long localIndex = ((char*)matchEntry - (char*)&((unsigned long long*)node->memberEntries)[(node->packedLinkState >> 2) & 0x3F]) >> 4;  // src: GUESS (medium)
+                Struct_141493090_node* nextNode = (Struct_141493090_node*)(*(uint64_t*)&node->parentTypeInfo);  // src: GUESS (medium)
+                long long localIndex = ((char*)matchEntry - (char*)&((unsigned long long*)(*(uint64_t*)&node->data))[(node->linkedValid >> 2) & 0x3F]) >> 4;  // src: GUESS (medium)
                 while (nextNode) {
                     unsigned nextHeader = nextNode->nextHeader;  // src: GUESS (medium)
                     if ((nextHeader & 3) != 3)
@@ -76,7 +76,7 @@ extern "C" unsigned sub_141493090(Struct_141492010* node /* src: GUESS (medium) 
                 result = entriesBefore + localIndex;
             }
         }
-        node = (Struct_141492010*)node->parentType;
+        node = (BSScript__ObjectTypeInfo*)(*(uint64_t*)&node->parentTypeInfo);
     } while (node);
     return result;
 }

@@ -22,30 +22,26 @@ extern "C" void bnet_Buffer_Close_6dff0(void*);  // 14126dff0
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_1412d1c30(Struct_1412d1c30_self* self) {
-    try {
-        bnet_Buffer_Close_6dff0(&self->buffer);
-        void* v = self->otherBegin;
-        if (v) {
-            if (g_bnet_ModDetails_dtor_pItem) {
-                if (g_bnet_ModDetails_dtor_ptr)
-                    ((release_fn_1412d1c30)g_bnet_ModDetails_dtor_ptr)(v);
-            }
-            self->otherBegin = 0;
-            self->otherEnd = 0;
-            self->otherCapacityEnd = 0;
+extern "C" void sub_1412d1c30(Struct_1412d1c30_self* self) throw(...) {
+    bnet_Buffer_Close_6dff0(&self->buffer);
+    void* v = self->otherBegin;
+    if (v) {
+        if (g_bnet_ModDetails_dtor_pItem) {
+            if (g_bnet_ModDetails_dtor_ptr)
+                ((release_fn_1412d1c30)g_bnet_ModDetails_dtor_ptr)(v);
         }
-        v = self->begin;
-        if (v) {
-            if (g_bnet_ModDetails_dtor_pItem) {
-                if (g_bnet_ModDetails_dtor_ptr)
-                    ((release_fn_1412d1c30)g_bnet_ModDetails_dtor_ptr)(v);
-            }
-            self->begin = 0;
-            self->end = 0;
-            self->capacityEnd = 0;
+        self->otherBegin = 0;
+        self->otherEnd = 0;
+        self->otherCapacityEnd = 0;
+    }
+    v = self->begin;
+    if (v) {
+        if (g_bnet_ModDetails_dtor_pItem) {
+            if (g_bnet_ModDetails_dtor_ptr)
+                ((release_fn_1412d1c30)g_bnet_ModDetails_dtor_ptr)(v);
         }
-    } catch (...) {
-        throw;
+        self->begin = 0;
+        self->end = 0;
+        self->capacityEnd = 0;
     }
 }

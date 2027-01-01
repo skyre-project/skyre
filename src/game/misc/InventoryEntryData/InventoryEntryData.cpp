@@ -4,7 +4,7 @@
 #include "types/Struct_140464aa0.h"
 #include "types/TESNPC.h"
 #include "types/Actor.h"
-#include "types/Struct_140228200.h"
+#include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include "types/BaseExtraList.h"
 #include "types/ExtraDataList.h"
@@ -19,7 +19,6 @@
 #include "types/Struct_140178f70.h"
 #include "types/MagicItem.h"
 #include "types/TESObjectREFR.h"
-#include "types/Struct_14022af40.h"
 #include "types/BSExtraData.h"
 #include "types/ExtraAliasInstanceArray.h"
 #include "skd_ints.h"
@@ -252,9 +251,9 @@ char* InventoryEntryData::DeepCopy(Struct_140464aa0* src /* src: GUESS (high) */
     dst->object = nullptr;
     dst->extraLists = nullptr;
     *(void**)&dst->object = src->unk00;
-    Struct_140228200* dstHead = (Struct_140228200*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) list head node
+    clib::BSSimpleList<ExtraDataList*>* dstHead = (clib::BSSimpleList<ExtraDataList*>*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) list head node
     if (dstHead) {
-        dstHead->extraList = 0;
+        dstHead->item = 0;
         dstHead->next = 0;
     } else {
         dstHead = 0;
@@ -413,11 +412,11 @@ void InventoryEntryData::PoisonObject(void* ctx /* src: GUESS (low) */, int flag
 // destroy + free it and restart the tally from zero. Returns the tally.
 unsigned InventoryEntryData::NormalizeAndCountNonStackableExtraLists() {
     SKD_FN(14022ad60);
-    Struct_140228200* listNode = (Struct_140228200*)this->extraLists;  // src: GUESS (medium) list cursor over {payload,next} nodes
+    clib::BSSimpleList<ExtraDataList*>* listNode = (clib::BSSimpleList<ExtraDataList*>*)this->extraLists;  // src: GUESS (medium) list cursor over {payload,next} nodes
     unsigned nonStackableCount = 0;  // src: GUESS (medium) tally returned to the caller
     if (!listNode) return 0;
     for (;;) {
-        Struct_14022ad60_payload* payload = (Struct_14022ad60_payload*)listNode->extraList;  // src: GUESS (medium) ExtraDataList payload of this node
+        Struct_14022ad60_payload* payload = (Struct_14022ad60_payload*)listNode->item;  // src: GUESS (medium) ExtraDataList payload of this node
         if (!payload) return nonStackableCount;
         if (!ExtraDataList_IsInventoryStackable(payload, 1) && ExtraDataList_GetCount_648f0(payload) > 0) ++nonStackableCount;
         listNode = listNode->next;
@@ -428,13 +427,13 @@ unsigned InventoryEntryData::NormalizeAndCountNonStackableExtraLists() {
         }
         if (state == 1 && ExtraDataList_GetCount_648f0(payload) > 1) {
             BaseExtraList_RemoveExtraByType_0x24(payload);
-            listNode = (Struct_140228200*)this->extraLists;
+            listNode = (clib::BSSimpleList<ExtraDataList*>*)this->extraLists;
             if (payload) {
-                Struct_140228200* nextNode = listNode->next;  // src: GUESS (medium) successor of the head node
-                if (nextNode || listNode->extraList) {
-                    Struct_140228200* curNode = listNode;  // src: GUESS (medium) search cursor for the retired payload
-                    Struct_140228200* prevNode = listNode;  // src: GUESS (medium) node before curNode
-                    while ((char*)curNode->extraList != (char*)payload) {
+                clib::BSSimpleList<ExtraDataList*>* nextNode = listNode->next;  // src: GUESS (medium) successor of the head node
+                if (nextNode || listNode->item) {
+                    clib::BSSimpleList<ExtraDataList*>* curNode = listNode;  // src: GUESS (medium) search cursor for the retired payload
+                    clib::BSSimpleList<ExtraDataList*>* prevNode = listNode;  // src: GUESS (medium) node before curNode
+                    while ((char*)curNode->item != (char*)payload) {
                         prevNode = curNode;
                         curNode = curNode->next;
                         if (!curNode) goto done;
@@ -447,17 +446,17 @@ unsigned InventoryEntryData::NormalizeAndCountNonStackableExtraLists() {
                     }
                     if (nextNode) {
                         listNode->next = nextNode->next;
-                        listNode->extraList = nextNode->extraList;
+                        listNode->item = nextNode->item;
                         nextNode->next = nullptr;
                         ExtraDataList_dtor_c6f30(nextNode, 1);
                         goto done;
                     }
-                    listNode->extraList = nullptr;
+                    listNode->item = nullptr;
                 }
             done:
                 ExtraDataList_dtor_57470(payload);
                 operator_delete_sized(payload, 0x20);
-                listNode = (Struct_140228200*)this->extraLists;
+                listNode = (clib::BSSimpleList<ExtraDataList*>*)this->extraLists;
             }
             nonStackableCount = 0;
         }
@@ -490,16 +489,16 @@ char InventoryEntryData::LogDiagnostic(Opaque_140764ab0_logSink* logSink /* src:
 // until 2026-11-11 (hit in a melee fight, attacknpc.txt).
 MagicItem* InventoryEntryData::GetEnchantment() {
     SKD_FN(14022a290);
-    Struct_140228200* holder = (Struct_140228200*)this->extraLists;
-    return (MagicItem*)(((TESForm * (*)(void* form, void* fallback)) TESEnchantableForm_GetFormEnchanting)(((void**)this)[0], holder ? holder->extraList : 0));
+    clib::BSSimpleList<ExtraDataList*>* holder = (clib::BSSimpleList<ExtraDataList*>*)this->extraLists;
+    return (MagicItem*)(((TESForm * (*)(void* form, void* fallback)) TESEnchantableForm_GetFormEnchanting)(((void**)this)[0], holder ? holder->item : 0));
 }
 
 // sub_140228760  name: InventoryEntryData::GetExtraDataIntValue  // src: GUESS (confidence: low) (walks extraLists, returns int at +0x10 of first helper-matched extra; returns 0 otherwise)
 // sub_140228760 -- first list entry whose helper returns non-null -> field at +0x10 of the helper result
 int InventoryEntryData::GetExtraDataIntValue() {
     SKD_FN(140228760);
-    for (Struct_140228200* node = (Struct_140228200*)this->extraLists; node; node = node->next) {  // src: GUESS (medium) (list node walk)
-        ExtraDataList* item = (ExtraDataList*)node->extraList;  // src: GUESS (medium) (list item, extraLists holds ExtraDataList*)
+    for (clib::BSSimpleList<ExtraDataList*>* node = (clib::BSSimpleList<ExtraDataList*>*)this->extraLists; node; node = node->next) {  // src: GUESS (medium) (list node walk)
+        ExtraDataList* item = (ExtraDataList*)node->item;  // src: GUESS (medium) (list item, extraLists holds ExtraDataList*)
         if (!item) break;
         if (BaseExtraList_GetExtraByType_0x8e(item)) return ((Struct_140228760_ret*)(BaseExtraList_GetExtraByType_0x8e(item)))->outfitFormID;
     }
@@ -513,10 +512,10 @@ float InventoryEntryData::GetMaxExtraListValue() {
     float floorVal = kFloat_1_copy10;  // src: GUESS (medium) constant floor for the result
     float best = floorVal;  // src: GUESS (medium) running maximum
     float cmpFloor = floorVal;  // src: GUESS (low) second comparison value, same floor
-    Struct_140228200* node = (Struct_140228200*)this->extraLists;  // src: GUESS (medium) list walk cursor
+    clib::BSSimpleList<ExtraDataList*>* node = (clib::BSSimpleList<ExtraDataList*>*)this->extraLists;  // src: GUESS (medium) list walk cursor
     if (node == 0) return floorVal;
     do {
-        ExtraDataList* obj = (ExtraDataList*)node->extraList;  // src: GUESS (medium) list item is an ExtraDataList* per BSSimpleList<ExtraDataList*>
+        ExtraDataList* obj = (ExtraDataList*)node->item;  // src: GUESS (medium) list item is an ExtraDataList* per BSSimpleList<ExtraDataList*>
         if (obj == 0) break;  // a null object terminates the list
         float valA = ExtraDataList_GetHealthPerc(obj);  // src: GUESS (medium) per-object value
         if (valA > best) {
@@ -532,9 +531,9 @@ float InventoryEntryData::GetMaxExtraListValue() {
 // sub_140228cb0 -- obj = **(this+8); when sub_140169c30(obj) is nonzero return (tail-call) sub_140169c30(obj) again, else 0.
 long long InventoryEntryData::GetPoison() {
     SKD_FN(140228cb0);
-    Struct_140228200* pp = (Struct_140228200*)this->extraLists;  // reads the 08 slot as a pointer to a first-element pointer
+    clib::BSSimpleList<ExtraDataList*>* pp = (clib::BSSimpleList<ExtraDataList*>*)this->extraLists;  // reads the 08 slot as a pointer to a first-element pointer
     if (pp != 0) {
-        BaseExtraList* o = (BaseExtraList*)pp->extraList;
+        BaseExtraList* o = (BaseExtraList*)pp->item;
         if (o != nullptr) {
             if (((long long (*)(BaseExtraList*))ExtraDataList_GetPoison)(o) != 0) return ((long long (*)(BaseExtraList*))ExtraDataList_GetPoison)(o);
         }
@@ -546,9 +545,9 @@ long long InventoryEntryData::GetPoison() {
 // sub_140228cf0 -- if head element passes predicate, run action on it
 void InventoryEntryData::ProcessHeadExtraData() {
     SKD_FN(140228cf0);
-    Struct_140228200* head = (Struct_140228200*)this->extraLists;  // src: GUESS (medium) (list head node, read from +0x08)
+    clib::BSSimpleList<ExtraDataList*>* head = (clib::BSSimpleList<ExtraDataList*>*)this->extraLists;  // src: GUESS (medium) (list head node, read from +0x08)
     if (head) {
-        BaseExtraList* item = (BaseExtraList*)(head->extraList);  // src: GUESS (medium) (first element of the list)
+        BaseExtraList* item = (BaseExtraList*)(head->item);  // src: GUESS (medium) (first element of the list)
         if (item) {
             if (((void* (*)(BaseExtraList*))ExtraDataList_GetPoison)(item)) ExtraDataList_RemovePoison(item);
         }
@@ -558,15 +557,15 @@ void InventoryEntryData::ProcessHeadExtraData() {
 // sub_140229040  name: InventoryEntryData::HasMatchingExtraList  // src: GUESS (confidence: low) (walks extraLists chain, predicate on each node, returns first nonzero match)
 char InventoryEntryData::HasMatchingExtraList_140229040() {
     SKD_FN(140229040);
-    Struct_140228200* extraNode = (Struct_140228200*)this->extraLists;  // src: GUESS (medium)
+    clib::BSSimpleList<ExtraDataList*>* extraNode = (clib::BSSimpleList<ExtraDataList*>*)this->extraLists;  // src: GUESS (medium)
     char found = 0;  // src: GUESS (medium)
     do {
         if (!extraNode)
             break;
-        if (!extraNode->extraList)
+        if (!extraNode->item)
             break;
         // sub_140164840 is BaseExtraList::IsPresenceBitSet per the known-name list
-        found = ExtraDataList_HasLeveledItem((char*)extraNode->extraList);  // src: GUESS (low)
+        found = ExtraDataList_HasLeveledItem((char*)extraNode->item);  // src: GUESS (low)
         extraNode = extraNode->next;
     } while (!found);
     return found;  // src: GUESS (low)
@@ -593,13 +592,13 @@ char InventoryEntryData::HasAnyMatchingExtraList() {
 // sub_140229130 -- sum of sub_1401648f0(obj) (short) over list p1+8 where sub_14015f220(obj) != 0.
 int InventoryEntryData::GetCountWithMatchingExtraData() {
     SKD_FN(140229130);
-    Struct_140228200* listNode = (Struct_140228200*)this->extraLists;  // src: GUESS (medium) first list node
+    clib::BSSimpleList<ExtraDataList*>* listNode = (clib::BSSimpleList<ExtraDataList*>*)this->extraLists;  // src: GUESS (medium) first list node
     int sum = 0;  // src: GUESS (high) accumulator returned to caller
     if (listNode == nullptr) {
         return 0;
     }
     do {
-        ExtraDataList* extraList = (ExtraDataList*)listNode->extraList;  // src: GUESS (medium) list payload
+        ExtraDataList* extraList = (ExtraDataList*)listNode->item;  // src: GUESS (medium) list payload
         if (extraList == nullptr) {
             return sum;
         }
@@ -617,9 +616,9 @@ int InventoryEntryData::GetCountWithMatchingExtraData() {
 char InventoryEntryData::HasEquippedExtraList() {
     SKD_FN(1402291f0);
     // extraLists is a BSSimpleList head: item at +0, next at +8
-    Struct_140228200* node = (Struct_140228200*)this->extraLists;  // src: GUESS (medium)
+    clib::BSSimpleList<ExtraDataList*>* node = (clib::BSSimpleList<ExtraDataList*>*)this->extraLists;  // src: GUESS (medium)
     while (node) {
-        Struct_14022af40* item = (Struct_14022af40*)node->extraList;  // src: GUESS (medium)
+        ExtraDataList* item = (ExtraDataList*)node->item;  // src: GUESS (medium)
         if (!item)
             break;
         if (((TESForm * (*)(void* self)) ExtraDataList_GetOwner)(item)) {
@@ -659,11 +658,11 @@ unsigned int InventoryEntryData::GetItemCategoryCode() {
 // sub_1402297b0: resolves a1->[8]->[0] chain via sub_140164570, compares vtable-resolved object against DAT globals and float score.
 bool InventoryEntryData::IsOwnedBy(PlayerCharacter* owner /* src: GUESS (medium) */, bool defaultResult /* src: GUESS (medium) */) {
     SKD_FN(1402297b0);
-    Struct_140228200* extraLists = (Struct_140228200*)this->extraLists;  // src: GUESS (medium)
+    clib::BSSimpleList<ExtraDataList*>* extraLists = (clib::BSSimpleList<ExtraDataList*>*)this->extraLists;  // src: GUESS (medium)
     TESObjectREFR* firstExtra;  // src: GUESS (medium)
     Struct_1402297b0_target* target = 0;  // src: GUESS (medium)
     // sub_140164570 = TESObjectREFR::GetExtraOwnerForm
-    if (extraLists && (firstExtra = (TESObjectREFR*)extraLists->extraList) != 0 && ((ExtraDataList*)firstExtra)->GetOwner())
+    if (extraLists && (firstExtra = (TESObjectREFR*)extraLists->item) != 0 && ((ExtraDataList*)firstExtra)->GetOwner())
         target = (Struct_1402297b0_target*)((ExtraDataList*)firstExtra)->GetOwner();
     if (!target || !owner)
         return defaultResult;  // src: GUESS (low)

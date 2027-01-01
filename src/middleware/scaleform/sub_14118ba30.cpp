@@ -1,7 +1,7 @@
 // name: GRendererD3D1xImpl::EndSubmitMask  // src: SCALEFORM_SDK (slot 41 of the vtable 141ab7768, where the header GRenderer.h has GRenderer::EndSubmitMask)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14118ba30: conditional vtable dispatch on a1 state (0xC0 gate), then stack-cookie check
-#include "types/GVClass_141ab7768.h"
+#include "types/GRendererD3D1xImpl.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -21,7 +21,7 @@ extern "C" char DAT_141829440[];
 extern "C" int DAT_141aafc58[];
 extern "C" unsigned long long DAT_1420da488;
 
-extern "C" void sub_14118ba30(GVClass_141ab7768* self /* src: GUESS (medium) */) {
+extern "C" void sub_14118ba30(GRendererD3D1xImpl* self /* src: GUESS (medium) */) {
     unsigned long long ck;
     ck = security_cookie ^ (unsigned long long)&ck;
     if (self->isInitialized) {

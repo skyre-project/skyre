@@ -137,21 +137,6 @@ struct Obj {
 }
 // sub_140398e80: cloned from sub_14039e820 (same instruction shape; address references re-pointed by shapeclone.py)
 // Resets two paired slots (+0x20/+0x30 and +0x8/+0x18) of the object.
-namespace {
-// Struct_140398e80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140398e80_self {
-    unsigned char _pad_0[0x8];
-    void* firstStorage;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    int firstCount;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-    void* secondStorage;  // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x8];
-    int secondCount;  // 30  src: GUESS (medium)
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_140398e80_self) == 0x38, "Struct_140398e80_self layout");
-}
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder /* src: GUESS (low) */);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
@@ -243,14 +228,6 @@ struct Functor {
     void* vt;  // src: GUESS (medium)
     void* owner;  // src: GUESS (medium)
 };
-}
-namespace {
-// Struct_140399740_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSQuestInstanceText by the code it comes from or goes to, field names from there)
-struct Struct_140399740_self {
-    unsigned char _pad_0[0x20];
-    unsigned char valueDatas[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140399740_self) == 0x28, "Struct_140399740_self layout");
 }
 namespace {
 // Struct_140399740_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -396,21 +373,21 @@ void* BGSQuestInstanceText::Construct_140398d80() {
 // Resets two paired slots (+0x20/+0x30 and +0x8/+0x18) of the object.
 void BGSQuestInstanceText::Destruct_140398e80() {
     SKD_FN(140398e80);
-    Struct_140398e80_self* obj /* src: GUESS (low) */ = (Struct_140398e80_self*)this;
-    Struct_140398e80_self* self = obj;  // src: GUESS (low) - byte-offset view, object type not known from this shape
+    BGSQuestInstanceText* obj /* src: GUESS (low) */ = (BGSQuestInstanceText*)this;
+    BGSQuestInstanceText* self = obj;  // src: GUESS (low) - byte-offset view, object type not known from this shape
     try {
-        if (self->secondStorage) {
-            BSTArrayHeapAllocator_Deallocate(&self->secondStorage);
-            self->secondCount = 0;
+        if (self->valueDatas.data) {
+            BSTArrayHeapAllocator_Deallocate(&self->valueDatas.data);
+            self->valueDatas.size = 0;
         }
-        call_ca0(&self->secondCount);
-        call_f30(&self->secondStorage);
-        if (self->firstStorage) {
-            BSTArrayHeapAllocator_Deallocate(&self->firstStorage);
-            self->firstCount = 0;
+        call_ca0(&self->valueDatas.size);
+        call_f30(&self->valueDatas.data);
+        if (self->stringDatas.data) {
+            BSTArrayHeapAllocator_Deallocate(&self->stringDatas.data);
+            self->stringDatas.size = 0;
         }
-        call_ca0(&self->firstCount);
-        call_f30(&self->firstStorage);
+        call_ca0(&self->stringDatas.size);
+        call_f30(&self->stringDatas.data);
     } catch (...) {
         throw;
     }
@@ -613,7 +590,7 @@ unsigned long long BGSQuestInstanceText::AddAlias(BGSBaseAlias* entry /* src: GU
 // data +0x20, capacity +0x28, size +0x30). The whole 16 bytes are copied, padding included.
 void BGSQuestInstanceText::AddGlobal(TESGlobal* form /* src: GUESS (medium) (record source, value read at +0x34) */) {
     SKD_FN(140399740);
-    Struct_140399740_self* self /* src: GUESS (high) (BSTArray owner, arr = self+0x20) */ = (Struct_140399740_self*)this;
+    BGSQuestInstanceText* self /* src: GUESS (high) (BSTArray owner, arr = self+0x20) */ = (BGSQuestInstanceText*)this;
     AutoMemContext tag(MC_GAME_QUESTS);  // src: GUESS (medium) (alloc tag scope 0x6f)
     if (form) {
         Entry e;  // src: GUESS (medium) (record copied into the array)

@@ -14,26 +14,22 @@ extern "C" unsigned CombatPathingGoalPolicyFlankDistant_GetClassType(void);  // 
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
-extern "C" unsigned sub_14089d6f0(void) {
-    try {
-        // per-thread block indexed by TLS slot
-        ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        int curGen = tlsBlock->initThreadEpoch;  // src: GUESS (low)
-        if (CombatPathingRequestGeneric_GetType_9d6f0_guard <= curGen)
-            return CombatPathingRequestGeneric_GetType_9d6f0_static_int;
-        crt_Init_thread_header(&CombatPathingRequestGeneric_GetType_9d6f0_guard);
-        if (CombatPathingRequestGeneric_GetType_9d6f0_guard != -1)
-            return CombatPathingRequestGeneric_GetType_9d6f0_static_int;
-        unsigned hashSeed = 0;  // src: GUESS (medium)
-        BSCRC32_GenerateCRC_e2240(&hashSeed, "CombatPathingRequestGeneric", 0);
-        unsigned seed = hashSeed;  // src: GUESS (medium)
-        unsigned hash = CombatPathingGoalPolicyFlankDistant_GetClassType();  // src: GUESS (medium)
-        hash ^= CombatNavmeshSearch_GetSearchPolicy();
-        hash ^= seed;
-        CombatPathingRequestGeneric_GetType_9d6f0_static_int = hash;
-        crt_Init_thread_footer(&CombatPathingRequestGeneric_GetType_9d6f0_guard);
+extern "C" unsigned sub_14089d6f0(void) throw(...) {
+    // per-thread block indexed by TLS slot
+    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
+    int curGen = tlsBlock->initThreadEpoch;  // src: GUESS (low)
+    if (CombatPathingRequestGeneric_GetType_9d6f0_guard <= curGen)
         return CombatPathingRequestGeneric_GetType_9d6f0_static_int;
-    } catch (...) {
-        throw;
-    }
+    crt_Init_thread_header(&CombatPathingRequestGeneric_GetType_9d6f0_guard);
+    if (CombatPathingRequestGeneric_GetType_9d6f0_guard != -1)
+        return CombatPathingRequestGeneric_GetType_9d6f0_static_int;
+    unsigned hashSeed = 0;  // src: GUESS (medium)
+    BSCRC32_GenerateCRC_e2240(&hashSeed, "CombatPathingRequestGeneric", 0);
+    unsigned seed = hashSeed;  // src: GUESS (medium)
+    unsigned hash = CombatPathingGoalPolicyFlankDistant_GetClassType();  // src: GUESS (medium)
+    hash ^= CombatNavmeshSearch_GetSearchPolicy();
+    hash ^= seed;
+    CombatPathingRequestGeneric_GetType_9d6f0_static_int = hash;
+    crt_Init_thread_footer(&CombatPathingRequestGeneric_GetType_9d6f0_guard);
+    return CombatPathingRequestGeneric_GetType_9d6f0_static_int;
 }

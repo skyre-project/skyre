@@ -16,18 +16,14 @@ extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void dtor_14173c080(void);
 
-extern "C" BGSKeyword* /* src: LE_MAP */ sub_14014ee70() {
-    try {
-        if (Papyrus_ObjectReference_Say_guard > *(int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x2a08)) {
-            crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-            if (Papyrus_ObjectReference_Say_guard == -1) {
-                BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
-                crt_atexit(dtor_14173c080);
-                crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-            }
+extern "C" BGSKeyword* /* src: LE_MAP */ sub_14014ee70() throw(...) {
+    if (Papyrus_ObjectReference_Say_guard > *(int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x2a08)) {
+        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
+        if (Papyrus_ObjectReference_Say_guard == -1) {
+            BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
+            crt_atexit(dtor_14173c080);
+            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
         }
-    } catch (...) {
-        throw;
     }
     long long result = 0;
     if (DAT_14219de00)

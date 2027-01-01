@@ -16,6 +16,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct NiBlendInterpolator;
 struct NiStream;
 
@@ -137,20 +138,27 @@ unsigned long long NiBlendColorInterpolator::CopyMembers_140f732a0(NiBlendColorI
     return value;  // this: GUESS (low)
 }
 
+MADE_BY(NiBlendInterpolator, 0x60, 140f5ccf0);
+namespace made {
+namespace {
+struct NiBlendColorInterpolator : NiBlendInterpolator {
+    __forceinline NiBlendColorInterpolator() {
+        ::NiBlendColorInterpolator* interp = (::NiBlendColorInterpolator*)this;
+        (*(void**)interp) = NiBlendColorInterpolator_vftable;
+        _mm_storeu_ps(&interp->colorValueR, _mm_loadu_ps((float*)g_NiBlendColorInterpolator_float));
+        interp->validValue = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f73430  name: NiBlendColorInterpolator::CreateObject  // src: FO4_PDB (order: between 140f733c0 and 140f73530; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 205, here 185)
 // Allocates and constructs a NiBlendColorInterpolator (0x60 bytes) under a TLS tag scope; returns it or null.
 // static
 NiBlendColorInterpolator* NiBlendColorInterpolator::CreateObject() {
     SKD_FN(140f73430);
-    AutoMemContext tagScope(MC_GB_ANIMATION);  // src: GUESS (medium)
-    NiBlendColorInterpolator* interp = (NiBlendColorInterpolator*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
-    if (interp) {
-        interp->Construct_140f5ccf0();
-        (*(void**)interp) = NiBlendColorInterpolator_vftable;
-        _mm_storeu_ps(&interp->colorValueR, _mm_loadu_ps((float*)g_NiBlendColorInterpolator_float));
-        interp->validValue = 0;
-    }
-    return interp;
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiBlendColorInterpolator*)new made::NiBlendColorInterpolator;
 }
 
 // sub_140f738a0  name: NiBlendColorInterpolator::Create  // src: GUESS (confidence: medium) (allocates 0x60-byte object via MemoryManager, runs base ctor, sets vtable and defaults, returns poin)

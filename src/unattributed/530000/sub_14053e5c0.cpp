@@ -15,12 +15,8 @@ struct Struct_14053e5c0_self {
 static_assert(sizeof(Struct_14053e5c0_self) == 0x20, "Struct_14053e5c0_self layout");
 }
 
-extern "C" void sub_14053e5c0(Struct_14053e5c0_self* self, Opaque_14053e5c0_newPtr* newPtr /* src: GUESS (medium) */) {
-    try {
-        Opaque_14053e5c0_newPtr* oldPtr = (Opaque_14053e5c0_newPtr*)self->buffer;  // src: GUESS (medium) old value is passed to MemoryManager::Deallocate
-        MemoryManager::Instance().Deallocate(oldPtr, false);
-        self->buffer = newPtr;
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_14053e5c0(Struct_14053e5c0_self* self, Opaque_14053e5c0_newPtr* newPtr /* src: GUESS (medium) */) throw(...) {
+    Opaque_14053e5c0_newPtr* oldPtr = (Opaque_14053e5c0_newPtr*)self->buffer;  // src: GUESS (medium) old value is passed to MemoryManager::Deallocate
+    MemoryManager::Instance().Deallocate(oldPtr, false);
+    self->buffer = newPtr;
 }

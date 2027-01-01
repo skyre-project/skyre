@@ -35,8 +35,8 @@ struct CellMopp__HeightFieldWeldingTasklet : public BSWin32TaskletData {
 
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) void ReleaseRef() throw(...);                       // sub_1403fb2f0
-    SKD_METHOD void Destruct();                         // sub_1403fb420
-    SKD_METHOD CellMopp__HeightFieldWeldingTasklet* Destruct_1403fb730(char deleteFlags /* src: GUESS (medium) */); // sub_1403fb730
+    __declspec(noinline) void Destruct() noexcept;                         // sub_1403fb420
+    __declspec(noinline) CellMopp__HeightFieldWeldingTasklet* Destruct_1403fb730(char deleteFlags /* src: GUESS (medium) */); // sub_1403fb730
 };
 
 static_assert(sizeof(CellMopp__HeightFieldWeldingTasklet) == 0x30, "CellMopp__HeightFieldWeldingTasklet layout");

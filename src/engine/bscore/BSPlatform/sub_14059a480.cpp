@@ -1,6 +1,7 @@
 // name: ReleaseSharedRefPair  // src: GUESS (confidence: low) (increments and then decrements the refcount at pair[1]+8, with a lookup and status dispatch in betwe)
 // Releases a shared-ref pair: runs a 2F0 lookup under a Tmp guard, dispatches on result, then drops the refcount.
-#include "types/Struct_140575800.h"
+struct Struct_140593320;
+#include "msvc_shared_ptr.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -40,17 +41,17 @@ struct Pair {
 };
 }
 
-extern "C" char sub_14059a480(Struct_140575800* pair /* src: GUESS (high) */) {
+extern "C" char sub_14059a480(msvc::SharedPointer* pair /* src: GUESS (high) */) {
     int keepGoing = 1;  // src: GUESS (high) (cleared only on status == -1)
     {
         Tmp guard;  // src: GUESS (medium) (RAII guard around the lookup)
         Pair key = {0, 0};  // src: GUESS (medium) (argument block for the lookup)
-        Struct_14059a480_rc* rc = (Struct_14059a480_rc*)pair->controlBlock;  // src: GUESS (medium) (refcount object)
+        Struct_14059a480_rc* rc = (Struct_14059a480_rc*)(*(void**)&pair->count);  // src: GUESS (medium) (refcount object)
         if (rc) {
             _InterlockedIncrement((volatile long*)&rc->refCount);
-            rc = (Struct_14059a480_rc*)pair->controlBlock;
+            rc = (Struct_14059a480_rc*)(*(void**)&pair->count);
         }
-        key.p = pair->response;
+        key.p = (*(Struct_140593320**)&pair->object);
         key.q = (char*)rc;
         const char* errMsg;  // src: GUESS (low) (out-param of the lookup)
         int status = GetDownloadFromResponse(&key, &guard, &errMsg);  // src: GUESS (medium) (lookup result code)
@@ -82,7 +83,7 @@ extern "C" char sub_14059a480(Struct_140575800* pair /* src: GUESS (high) */) {
         ReleaseSharedControlBlock_75800(pair);
         return 0;
     }
-    NiRefObject* rcRelease = (NiRefObject*)pair->controlBlock;  // src: GUESS (medium) (refcount object to release)
+    NiRefObject* rcRelease = (NiRefObject*)(*(void**)&pair->count);  // src: GUESS (medium) (refcount object to release)
     if (rcRelease && _InterlockedDecrement((volatile long*)&rcRelease->_refCount) == 0) {
         ((void (*)(void*))(*(NiRefObject_vtbl**)rcRelease)->__vecDelDtor)(rcRelease);
         if (_InterlockedExchangeAdd((volatile long*)&rcRelease->unk0C, -1) == 1)

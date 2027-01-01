@@ -9,7 +9,7 @@
 struct NiStream;  // classhdr: method type
 struct NiMorphData__MorphTarget {
     SKD_METHOD long long Destruct_140f81930();          // sub_140f81930
-    SKD_METHOD void ReplaceTargetVerts(void* newValue__p); // sub_140f819c0
+    __declspec(noinline) void ReplaceTargetVerts(void* newValue__p); // sub_140f819c0
     SKD_METHOD int LoadBinary(NiStream* owner /* src: GUESS (low) */, unsigned int recordCount /* src: GUESS (medium) */); // sub_140f81a50
     SKD_METHOD void SaveBinary(NiStream* stream /* src: GUESS (medium) */, int count /* src: GUESS (medium) */); // sub_140f81b40
 

@@ -15,19 +15,15 @@ static_assert(sizeof(Struct_1407687d0_base) == 0x30, "Struct_1407687d0_base layo
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 
-extern "C" void sub_1407687d0(int* rec /* src: GUESS (medium) */) {
-    try {
-        Struct_1407687d0_base* base = (Struct_1407687d0_base*)rec;  // src: GUESS (medium)
-        char* slot = (char*)&base->entries;  // src: GUESS (low)
-        // A non-negative flag at rec[0] means the slot pointer at +8 is loaded from memory.
-        if (rec[0] >= 0)
-            slot = (char*)base->entries;
-        if (slot) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(rec);
-            base->count = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&base->count);
-    } catch (...) {
-        throw;
+extern "C" void sub_1407687d0(int* rec /* src: GUESS (medium) */) throw(...) {
+    Struct_1407687d0_base* base = (Struct_1407687d0_base*)rec;  // src: GUESS (medium)
+    char* slot = (char*)&base->entries;  // src: GUESS (low)
+    // A non-negative flag at rec[0] means the slot pointer at +8 is loaded from memory.
+    if (rec[0] >= 0)
+        slot = (char*)base->entries;
+    if (slot) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(rec);
+        base->count = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&base->count);
 }

@@ -10,7 +10,7 @@
 struct Actor;  // classhdr: method type
 struct NiTPrimitiveArray;  // classhdr: method type
 struct TESObjectREFR;  // classhdr: method type
-struct Struct_140818d00;  // classhdr: method type
+struct CombatGroup;
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct CombatManager {
@@ -25,7 +25,7 @@ struct CombatManager {
     SKD_METHOD bool GetWanttoHelpGroup(Actor* actor /* src: GUESS (medium) */, Actor* groupOwner /* src: GUESS (medium) */); // sub_140852560
     SKD_METHOD bool GetWantToHelpTarget(Actor* filter /* src: GUESS (low) */, Actor* actor /* src: GUESS (medium) */); // sub_140852730
     SKD_METHOD bool GetHostileToActorsTargets(Actor* obj, Actor* owner /* src: GUESS (medium) */); // sub_140852840
-    SKD_METHOD void NotifyCombatGroupAddedMember(Struct_140818d00* a, Actor* b); // sub_140852b90
+    SKD_METHOD void NotifyCombatGroupAddedMember(CombatGroup* a, Actor* b); // sub_140852b90
     SKD_METHOD void UpdateCombatMusic();                // sub_140852ca0
     SKD_METHOD bool ShouldPlayCombatMusic();            // sub_140852df0
     SKD_METHOD void RemoveLocalActor(TESObjectREFR* refr /* src: GUESS (medium) */); // sub_140853270

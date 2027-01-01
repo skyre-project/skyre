@@ -391,7 +391,7 @@ struct TESObjectCELL : public TESForm, public TESFullName {
     static SKD_METHOD bhkWorld* CreateWorld(const float* pos /* src: GUESS (medium) */, TESObjectCELL* src /* src: GUESS (medium) */); // sub_1402cc880
     SKD_METHOD int AddObstaclesAndDoors();              // sub_1402cdd80
     SKD_METHOD unsigned int AssignPersistentRefsToCellsInWorld(char**** ctx /* src: GUESS (low) */); // sub_1402ce4f0
-    SKD_METHOD int FillLootBag(void*** ctx /* src: GUESS (medium) */); // sub_1402cf200
+    __declspec(noinline) int FillLootBag(void*** ctx /* src: GUESS (medium) */); // sub_1402cf200
     SKD_METHOD long long ProcessAddonNodesForRefs(char*** outDesc /* src: GUESS (medium) */); // sub_1402cf840
     static SKD_METHOD int CheckRefWants3D(void* captures__p, void* holder__p); // sub_1402d2b80
     SKD_METHOD unsigned int HandleExpiredReferences_1402d2cb0(TESObjectREFR** pointer); // sub_1402d2cb0

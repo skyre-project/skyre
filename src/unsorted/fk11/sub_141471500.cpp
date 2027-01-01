@@ -26,7 +26,7 @@ struct Vec {
 
 }  // namespace
 
-extern "C" Elem* sub_141471500(Vec* vec, Elem* where_ptr, Opaque_141471500_arg* arg) {
+extern "C" Elem* sub_141471500(Vec* vec, Elem* where_ptr, Opaque_141471500_arg* arg) throw(...) {
     Elem* first = vec->first;
     ptrdiff_t off = where_ptr - first;
     size_t old_size = vec->last - first;
@@ -51,42 +51,38 @@ extern "C" Elem* sub_141471500(Vec* vec, Elem* where_ptr, Opaque_141471500_arg* 
     Elem* constructed_first = new_vec + off;
     Elem* constructed_last = constructed_first + 1;
 
-    try {
-        bnet_Legal_Document_Document_Move(constructed_first, arg);
-        constructed_last = constructed_first;
+    bnet_Legal_Document_Document_Move(constructed_first, arg);
+    constructed_last = constructed_first;
 
-        Elem* last = vec->last;
-        if (where_ptr == last) {
-            Elem* cur = vec->first;
-            if (cur != last) {
-                ptrdiff_t delta = (char*)new_vec - (char*)cur;
-                do {
-                    bnet_Legal_Document_Document_Move((char*)cur + delta, cur);
-                    ++cur;
-                } while (cur != last);
-            }
-        } else {
-            Elem* cur = vec->first;
-            if (cur != where_ptr) {
-                ptrdiff_t delta = (char*)new_vec - (char*)cur;
-                do {
-                    bnet_Legal_Document_Document_Move((char*)cur + delta, cur);
-                    ++cur;
-                } while (cur != where_ptr);
-                last = vec->last;
-            }
-            constructed_last = new_vec;
-            if (where_ptr != last) {
-                Elem* cur2 = where_ptr;
-                ptrdiff_t delta = (char*)(new_vec + off + 1) - (char*)cur2;
-                do {
-                    bnet_Legal_Document_Document_Move((char*)cur2 + delta, cur2);
-                    ++cur2;
-                } while (cur2 != last);
-            }
+    Elem* last = vec->last;
+    if (where_ptr == last) {
+        Elem* cur = vec->first;
+        if (cur != last) {
+            ptrdiff_t delta = (char*)new_vec - (char*)cur;
+            do {
+                bnet_Legal_Document_Document_Move((char*)cur + delta, cur);
+                ++cur;
+            } while (cur != last);
         }
-    } catch (...) {
-        throw;
+    } else {
+        Elem* cur = vec->first;
+        if (cur != where_ptr) {
+            ptrdiff_t delta = (char*)new_vec - (char*)cur;
+            do {
+                bnet_Legal_Document_Document_Move((char*)cur + delta, cur);
+                ++cur;
+            } while (cur != where_ptr);
+            last = vec->last;
+        }
+        constructed_last = new_vec;
+        if (where_ptr != last) {
+            Elem* cur2 = where_ptr;
+            ptrdiff_t delta = (char*)(new_vec + off + 1) - (char*)cur2;
+            do {
+                bnet_Legal_Document_Document_Move((char*)cur2 + delta, cur2);
+                ++cur2;
+            } while (cur2 != last);
+        }
     }
 
     std_vector_Change_array_72200(vec, new_vec, new_size, new_cap);

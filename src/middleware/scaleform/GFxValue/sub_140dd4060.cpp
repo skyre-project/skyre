@@ -3,7 +3,7 @@
 // sub_140dd4060: cloned from sub_140dd45a0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140dd4060: builds a 0x28-byte frame, calls into the object graph, and tail-returns sub_140d3f180(&frame).
 #include "types/Struct_140dd3dc0.h"
-#include "types/Struct_140d4aca0.h"
+#include "types/GFxMovieRoot__ActionEntry.h"
 #include "types/GFxIMEManager.h"
 #include <intrin.h>
 
@@ -113,21 +113,21 @@ extern "C" long long sub_140dd4060(GFxIMEManager* self, char* string) {
         char* base = (char*)f.p - 0x20;
         GASValue_ctor_0b700((char*)&((Struct_140dd4060_base_el*)base)[f.n], (char*)&f.tag);
         GASValue_dtor((char*)&f.tag);
-        Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)((Struct_140dd4060_unk00*)impl->movieRoot)->ActionQueue, 4u);
+        GFxMovieRoot__ActionEntry* actionEntry = (GFxMovieRoot__ActionEntry*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)((Struct_140dd4060_unk00*)impl->movieRoot)->ActionQueue, 4u);
         Struct_140dd4060_v9* unk58 = (Struct_140dd4060_v9*)((Struct_140dd4060_unk00*)impl->movieRoot)->mainMovie;
-        actionEntry->actionType = 4;
+        (*(int32_t*)&actionEntry->Type) = 4;
         if (unk58)
             ++unk58->refCount;
-        char* unk10 = (char*)actionEntry->character;
+        char* unk10 = (char*)actionEntry->pCharacter;
         if (unk10)
             GRefCountNTSImpl_Release(unk10);
-        actionEntry->character = unk58;
-        char* unk18 = (char*)actionEntry->unk18;
+        actionEntry->pCharacter = (GFxASCharacter*)unk58;
+        char* unk18 = (char*)actionEntry->pActionBuffer;
         if (unk18)
             GRefCountNTSImpl_Release(unk18);
-        actionEntry->unk18 = 0;
-        actionEntry->callback = (void*)&sub_140dd5810;
-        GArray_GASValue_assign((char*)&actionEntry->callArguments, &f.p);
+        actionEntry->pActionBuffer = 0;
+        (*(void**)&actionEntry->CFunction) = (void*)&sub_140dd5810;
+        GArray_GASValue_assign((char*)&(*(void**)&actionEntry->FunctionParams), &f.p);
         if (--stringRef->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)stringRef);
     }

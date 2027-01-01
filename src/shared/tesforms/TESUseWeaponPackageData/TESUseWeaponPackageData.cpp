@@ -1,6 +1,7 @@
 // TESUseWeaponPackageData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESUseWeaponPackageData.h
 #include "polymorphic_object.h"
+#include "types/PackageTarget.h"
 #include "types/TESObjectWEAP.h"
 #include "types/MemoryManager.h"
 #include "types/TESUseWeaponPackageData.h"
@@ -43,7 +44,6 @@ extern "C" void PackageTarget_SaveGame(void* p, BGSSaveGameBuffer* s);  // 1404a
 typedef long long (*F00)(char*, const void*, unsigned, int);
 typedef void (*F0B)(char*, unsigned long long, int);
 extern "C" void PackageTarget_LoadGame(char* obj, BGSLoadGameBuffer* s);  // 1404a64c0
-struct Struct_1404a5840;
 
 // sub_1404a1870  name: TESUseWeaponPackageData::~TESUseWeaponPackageData  // src: FO4_PDB (TESUseWeaponPackageData::~TESUseWeaponPackageData, Diaphora partial match (Local affinity, ratio 0.730), agrees with candidate rank 1)
 // TESUseWeaponPackageData dtor body: swap vtables, free owned +8 (0x18 bytes) and release +0x10 via vfunc0.

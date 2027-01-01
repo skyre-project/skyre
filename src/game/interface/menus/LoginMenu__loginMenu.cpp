@@ -1,6 +1,5 @@
 // LoginMenu__loginMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/LoginMenu__loginMenu.h
-#include "types/Struct_1401bb0c0.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "types/IMenu.h"
@@ -248,12 +247,12 @@ void LoginMenu__loginMenu::HandleGFxFunction(Opaque_14057b4a0_params__p* params_
     }
     case 10: {
         structGFxValue* args = params->pArgs;
-        Struct_1401bb0c0* target;  // src: GUESS (low)
+        const char* target;  // src: GUESS (low)
         if (((args[0].Type >> 6) & 1) != 0)
-            target = (Struct_1401bb0c0*)*(void**)args[0].Value;
+            target = (const char*)*(void**)args[0].Value;
         else
-            target = (Struct_1401bb0c0*)args[0].Value;
-        UIUtils_PlayMenuSound_920a0(target);
+            target = (const char*)args[0].Value;
+        UIUtils_PlayMenuSound_920a0((void*)target);
         break;
     }
     default:

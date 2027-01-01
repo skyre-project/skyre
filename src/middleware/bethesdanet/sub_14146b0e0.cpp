@@ -24,7 +24,7 @@ extern "C" void bnet_CriticalSection_Lock();  // 1412ed490
 extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
 typedef void (*CSFn)(void*);
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_14146b0e0(Struct_14146b0e0_a1* self /* src: GUESS (medium) */) {
+extern "C" void sub_14146b0e0(Struct_14146b0e0_a1* self /* src: GUESS (medium) */) throw(...) {
     try {
         Struct_14146b0e0_v2* unk10 = (Struct_14146b0e0_v2*)self->sharedState;
         char* guardAddr;

@@ -1,7 +1,7 @@
 // name: bnet::Mods::LookupContentRequest::LookupContentRequest  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141af4900 and stores the arguments; class from url /ugcmods/v1/content lookup)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Builds the /ugcmods/v1/content HTTP request at a1 (vtable, fields, Accept header), then runs its finaliser.
-#include "types/Struct_14134dc00.h"
+#include "bnet_request_object.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -59,7 +59,7 @@ struct V11Guard {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char* sub_1413569e0(Struct_14134dc00* self, unsigned long long legacyId /* src: GUESS (medium) */, void** callbackRef /* src: GUESS (medium) */) {
+extern "C" char* sub_1413569e0(bnet::JsonRequest* self, unsigned long long legacyId /* src: GUESS (medium) */, void** callbackRef /* src: GUESS (medium) */) {
     void* acceptType[3];
     char numberStorage[48];
     unsigned long long urlStorage[506];
@@ -76,10 +76,10 @@ extern "C" char* sub_1413569e0(Struct_14134dc00* self, unsigned long long legacy
         if (url->heapTextEnd == url->heapText)
             unk00 = &url->inlineText;
         bnet_Request_ctor_d39a0(self, 0xA, unk00, 0, 0, 0);
-        self->unk00 = bnet_Mods_LookupContentRequest_Base_vftable;
-        JsonWriter_ctor_ffec0(&self->jsonWriter);
-        self->callback = callbackRef[0];
-        self->callbackDeleter = callbackRef[1];
+        bnet::SetVtbl(self, bnet_Mods_LookupContentRequest_Base_vftable);
+        JsonWriter_ctor_ffec0(bnet::WriterOf(self));
+        self->callback.object = callbackRef[0];
+        self->callback.deleter = (void (*)(void*))callbackRef[1];
         callbackRef[0] = 0;
         callbackRef[1] = 0;
         self->error = 0;
@@ -87,7 +87,7 @@ extern "C" char* sub_1413569e0(Struct_14134dc00* self, unsigned long long legacy
         acceptType[0] = wstr_ApplicationJson;
         bnet_Request_AddHeader_49740((char*)self, wstr_Accept, acceptType);
     }
-    self->unk00 = DAT_141af4900;
+    bnet::SetVtbl(self, DAT_141af4900);
     bnet_Request_AddStandardHeaders(self);
     return (char*)self;
 }

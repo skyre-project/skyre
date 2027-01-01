@@ -4,15 +4,11 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 extern "C" void* DAT_143436260;
-extern "C" void sub_1417c2fb0() {
-    try {
-        NiRefObject* p = (NiRefObject*)g_Main_ctor_pNiRefObject;
-        if (p) {
-            if (_InterlockedExchangeAdd((volatile long*)&p->_refCount, -1) == 1) {
-                p->DeleteThis();
-            }
+extern "C" void sub_1417c2fb0() noexcept {
+    NiRefObject* p = (NiRefObject*)g_Main_ctor_pNiRefObject;
+    if (p) {
+        if (_InterlockedExchangeAdd((volatile long*)&p->_refCount, -1) == 1) {
+            p->DeleteThis();
         }
-    } catch (...) {
-        throw;
     }
 }

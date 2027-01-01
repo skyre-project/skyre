@@ -16,28 +16,24 @@ struct Struct_1405767b0_a {
 };
 static_assert(sizeof(Struct_1405767b0_a) == 0x58, "Struct_1405767b0_a layout");
 }
-extern "C" void ImageLoader_Clear(void* self);  // 140576940
-extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
+extern "C" void ImageLoader_Clear(void* self) throw(...);  // 140576940
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayBase_dtor_e0ca0() throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_dtor() throw(...);  // 140ce0f30
 
 extern "C" void sub_1405767b0(Struct_1405767b0_a* p) noexcept {
     Struct_1405767b0_a* a = p;
-    try {
-        ImageLoader_Clear(p);
-        if (a->secondArray) {
-            BSTArrayHeapAllocator_Deallocate(&a->secondArray);
-            a->secondCount = 0;
-        }
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&a->secondCount);
-        ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&a->secondArray);
-        if (a->firstArray) {
-            BSTArrayHeapAllocator_Deallocate(&a->firstArray);
-            a->firstCount = 0;
-        }
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&a->firstCount);
-        ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&a->firstArray);
-    } catch (...) {
-        throw;
+    ImageLoader_Clear(p);
+    if (a->secondArray) {
+        BSTArrayHeapAllocator_Deallocate(&a->secondArray);
+        a->secondCount = 0;
     }
+    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&a->secondCount);
+    ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&a->secondArray);
+    if (a->firstArray) {
+        BSTArrayHeapAllocator_Deallocate(&a->firstArray);
+        a->firstCount = 0;
+    }
+    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&a->firstCount);
+    ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&a->firstArray);
 }

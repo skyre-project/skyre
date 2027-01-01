@@ -120,7 +120,7 @@ struct bhkWorldObject : public bhkSerializable {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long RegisterStreamables_141047920(NiStream* stream); // sub_141047920
     __declspec(noinline) bhkWorldObject* Construct() throw(...);             // sub_141047aa0
-    SKD_METHOD void* Destruct();                        // sub_141047ae0
+    __declspec(noinline) void* Destruct();                        // sub_141047ae0
     SKD_METHOD bool MoveToWorld_141047d00(bhkWorld* world /* src: GUESS (high) */); // sub_141047d00
     SKD_METHOD long long AdjustRefCount(unsigned char increment /* src: GUESS (high) */);           // sub_1410483b0
     SKD_METHOD bhkWorldObject* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;  // sub_1410485f0

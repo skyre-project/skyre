@@ -18,7 +18,7 @@
 #include "types/ScriptVariableEntry.h"
 #include <stdint.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
-#include "types/Struct_140206b80.h"
+#include "types/BGSGrassManager.h"
 #include "types/NiNode.h"
 #include "script_console.h"
 #include "global_names.h"  // global names
@@ -193,7 +193,7 @@ extern "C" unsigned char sub_140346b80(char* a);
 extern "C" unsigned char sub_140346ba0(char* list /* src: GUESS (low) (list end check) */);
 extern "C" void* ClearLinkedList_46dd0(void** node /* src: GUESS (low) (ClearLinkedList target) */, long long (*callback)(void*, long long) /* src: GUESS (low) */, long long argValue /* src: GUESS (low) */);  // 140346dd0
 struct TES;
-extern "C" Struct_140206b80* DAT_1421a05f8;
+extern "C" BGSGrassManager* DAT_1421a05f8;
 extern "C" TES* DAT_1432303b8;
 extern "C" void BGSGrassManager_SetEnabled(void* a, bool b);  // 140208c20
 extern "C" int ShowGlobalVarsFunctor(TESForm* global);  // 1403827b0
@@ -640,7 +640,7 @@ void Script::ClearVariables() {
 // static
 char Script::ToggleGrassFunction() {
     SKD_FN(140371260);
-    NiNode* grass = BGSGrassManager_pInstance->grassNode;  // src: GUESS (medium) grass object from global at +0x68 [retyped DAT_1421a05f8 -> Struct_140206b80: GUESS (confidence: low), read off the code]
+    NiNode* grass = BGSGrassManager_pInstance->grassNode;  // src: GUESS (medium) grass object from global at +0x68 [retyped DAT_1421a05f8 -> BGSGrassManager: GUESS (confidence: low), read off the code]
     if (grass) {
         // flagWasClear: bit0 of grass+0xF4 was 0 before the toggle
         bool flagWasClear = ((*(unsigned char*)&grass->flags) & 1) == 0;  // src: GUESS (medium)

@@ -30,26 +30,22 @@ struct L;
 extern "C" void BSSimpleList_dtor(L* self);  // 140222900
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" char* sub_140221d10(Struct_140221d10_self* self /* src: GUESS (medium) */) {
-    try {
-        self->unk00 = 0;
-        self->head = 0;
-        self->unk10 = 0;
-        Struct_140221d10_node* node = (Struct_140221d10_node*)self->head;  // src: GUESS (medium) list head taken from self+8
-        while (node) {
-            char** nextLink = (char**)&node->next;  // src: GUESS (medium) link field at node+8
-            node = (Struct_140221d10_node*)*nextLink;
-            *nextLink = 0;
-            Opaque_140221d10_head* head = (Opaque_140221d10_head*)self->head;  // src: GUESS (medium) current list head
-            if (head) {
-                BSSimpleList_dtor((L*)head);
-                operator_delete_sized(head, 0x10);
-            }
-            self->head = node;
+extern "C" char* sub_140221d10(Struct_140221d10_self* self /* src: GUESS (medium) */) throw(...) {
+    self->unk00 = 0;
+    self->head = 0;
+    self->unk10 = 0;
+    Struct_140221d10_node* node = (Struct_140221d10_node*)self->head;  // src: GUESS (medium) list head taken from self+8
+    while (node) {
+        char** nextLink = (char**)&node->next;  // src: GUESS (medium) link field at node+8
+        node = (Struct_140221d10_node*)*nextLink;
+        *nextLink = 0;
+        Opaque_140221d10_head* head = (Opaque_140221d10_head*)self->head;  // src: GUESS (medium) current list head
+        if (head) {
+            BSSimpleList_dtor((L*)head);
+            operator_delete_sized(head, 0x10);
         }
-        self->unk00 = 0;
-    } catch (...) {
-        throw;
+        self->head = node;
     }
+    self->unk00 = 0;
     return (char*)self;
 }

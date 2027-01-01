@@ -9,11 +9,7 @@ struct Struct_141288f60_a1 {
 };
 static_assert(sizeof(Struct_141288f60_a1) == 0x9, "Struct_141288f60_a1 layout");
 }
-extern "C" void sub_141288f60(Struct_141288f60_a1* holder /* src: GUESS (medium) */) {
-    try {
-        if (holder->unk08)
-            holder->unk08 = 0;
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_141288f60(Struct_141288f60_a1* holder /* src: GUESS (medium) */) throw(...) {
+    if (holder->unk08)
+        holder->unk08 = 0;
 }

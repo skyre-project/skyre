@@ -21,39 +21,31 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // BGSStoryManagerTreeVisitor::~BGSStoryManagerTreeVisitor (sub_1405351a0)
 void BGSStoryManagerTreeVisitor::Destruct() {
     SKD_FN(1405351a0);
-    try {
-        *((void**)this) = BGSStoryManagerTreeVisitor_vftable;
-        Struct_1405351a0_subobj* subobj = (Struct_1405351a0_subobj*)((void**)this + 4);  // src: GUESS (low) member block at offset 0x20
-        if (((void**)subobj)[0]) {
-            BSTArrayHeapAllocator_Deallocate(subobj);
-            subobj->count = 0;
-            BSTArrayBase_dtor_e0ca0(&subobj->count);
-        } else {
-            BSTArrayBase_dtor_e0ca0((void**)this + 6);
-        }
-        BSTArrayHeapAllocator_dtor(subobj);
-    } catch (...) {
-        throw;
+    *((void**)this) = BGSStoryManagerTreeVisitor_vftable;
+    Struct_1405351a0_subobj* subobj = (Struct_1405351a0_subobj*)((void**)this + 4);  // src: GUESS (low) member block at offset 0x20
+    if (((void**)subobj)[0]) {
+        BSTArrayHeapAllocator_Deallocate(subobj);
+        subobj->count = 0;
+        BSTArrayBase_dtor_e0ca0(&subobj->count);
+    } else {
+        BSTArrayBase_dtor_e0ca0((void**)this + 6);
     }
+    BSTArrayHeapAllocator_dtor(subobj);
 }
 
 // sub_140535330  name: BGSStoryManagerTreeVisitor::~BGSStoryManagerTreeVisitor  // src: COMMONLIB (vtable slot 0x0: virtual ~BGSStoryManagerTreeVisitor())
 // BGSStoryManagerTreeVisitor teardown: sets vptr, releases +0x20 holder, optionally frees (size 0x40).
 BGSStoryManagerTreeVisitor* BGSStoryManagerTreeVisitor::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140535330);
-    try {
-        // vptr is set first so the holder release below runs under this type's vtable
-        *(void**)this = BGSStoryManagerTreeVisitor_vftable;
-        if (this->cursorAncestry.data) {
-            BSTArrayHeapAllocator_Deallocate(&this->cursorAncestry);
-            this->cursorAncestry.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->cursorAncestry.size);
-        BSTArrayHeapAllocator_dtor(&this->cursorAncestry);
-        if (freeSelf & 1)
-            operator_delete_sized(this, 0x40);
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    // vptr is set first so the holder release below runs under this type's vtable
+    *(void**)this = BGSStoryManagerTreeVisitor_vftable;
+    if (this->cursorAncestry.data) {
+        BSTArrayHeapAllocator_Deallocate(&this->cursorAncestry);
+        this->cursorAncestry.size = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&this->cursorAncestry.size);
+    BSTArrayHeapAllocator_dtor(&this->cursorAncestry);
+    if (freeSelf & 1)
+        operator_delete_sized(this, 0x40);
+    return this;  // src: GUESS (low)
 }

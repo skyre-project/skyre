@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 
 extern "C" char DAT_1417e16e8[];
-extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
+extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra) throw(...);  // 140ce0c10
 
 namespace {
 struct HeapAllocFunctor {
@@ -16,14 +16,10 @@ struct HeapAllocFunctor {
 };
 }
 
-extern "C" char sub_14150b830(clib::BSTArray<void>* arr /* src: GUESS (medium) */, unsigned int req /* src: GUESS (medium) */) {
-    try {
-        HeapAllocFunctor functor;  // src: GUESS (medium) (stack functor passed to the grow routine)
-        functor.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.arr = arr;
-        return BSTArrayBase_SetAllocSize(&arr->size, &functor,
-                                         arr->capacity, req, 8);
-    } catch (...) {
-        throw;
-    }
+extern "C" char sub_14150b830(clib::BSTArray<void>* arr /* src: GUESS (medium) */, unsigned int req /* src: GUESS (medium) */) noexcept {
+    HeapAllocFunctor functor;  // src: GUESS (medium) (stack functor passed to the grow routine)
+    functor.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    functor.arr = arr;
+    return BSTArrayBase_SetAllocSize(&arr->size, &functor,
+                                     arr->capacity, req, 8);
 }

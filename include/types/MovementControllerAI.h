@@ -92,7 +92,7 @@ struct MovementControllerAI : public BSIntrusiveRefCounted {
     uint64_t dataTracker;                     // 118  std::uint64_t  // src: FO4_PDB +0x118 (old: unk118)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MovementControllerAI* Construct(int value /* src: GUESS (low) */);           // sub_141212f50
+    __declspec(noinline) MovementControllerAI* Construct(int value /* src: GUESS (low) */);           // sub_141212f50
     SKD_METHOD char RegisterInterface(void** src /* src: GUESS (medium) */, Opaque_1412134a0_value* value /* src: GUESS (medium) */); // sub_1412134a0
     SKD_METHOD uint64_t GetValueForKey(uint64_t* keyPtr /* src: GUESS (medium) */);   // sub_141213580
     SKD_METHOD unsigned long long FindEntryValue(unsigned long long* arInterfaceType /* name src: FO4_PDB */);   // sub_141213650
@@ -102,7 +102,7 @@ struct MovementControllerAI : public BSIntrusiveRefCounted {
     SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141216c70
     SKD_METHOD bool LoadSet(int* source /* src: GUESS (medium) */);                   // sub_141213890
     SKD_METHOD bool GetMovementAgent(uint64_t* target /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */); // sub_1412155c0
-    SKD_METHOD void** Destruct_141213070();             // sub_141213070
+    __declspec(noinline) void** Destruct_141213070();             // sub_141213070
     SKD_METHOD unsigned int ActivateSet(Struct_141214580* other /* src: GUESS (low) */); // sub_141214580
     SKD_METHOD bool GetMovementArbiterForStage(void* ctx /* src: GUESS (medium) */, unsigned long long* outRef /* src: GUESS (medium) */); // sub_141215420
     static SKD_METHOD int KillArbiter(unsigned long long* taggedPtr /* src: GUESS (medium) */); // sub_141216eb0

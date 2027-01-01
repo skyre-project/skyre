@@ -31,7 +31,7 @@ struct CombatBehaviorTree {
     CombatBehaviorTreeNode* root;             // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatBehaviorTree* Construct(Opaque_140873f20_name* name /* src: GUESS (medium) */);           // sub_140873f20
+    __declspec(noinline) CombatBehaviorTree* Construct(Opaque_140873f20_name* name /* src: GUESS (medium) */);           // sub_140873f20
     SKD_METHOD void Destruct();                         // sub_140873ff0
     SKD_METHOD CombatBehaviorTree* AddNode(void* name /* src: GUESS (medium) */, char* entry__p /* src: GUESS (medium) */); // sub_140874040
     SKD_METHOD void CreateTree(CombatBehaviorTreeNode* context /* src: GUESS (medium) */); // sub_1408741b0

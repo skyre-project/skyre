@@ -8,22 +8,6 @@
 #include "types/PackageLocation.h"
 #include "types/TESFile.h"
 
-namespace {
-// Struct_14044dfd0_a0: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_14044dfd0_a0 {
-    unsigned char _pad_0[0x10];
-    char* nameAndFlags;  // 10  // src: FO4_PDB (confidence: high) (BGSNamedPackageData<IPackageDataAIWorldLocationHandle>::NameAndFlags)
-};
-}
-
-namespace {
-// Struct_14044e080_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14044e080_a0 {
-    unsigned char _pad_0[0x10];
-    char* nameAndFlags;  // 10  // src: FO4_PDB (confidence: medium) (BGSNamedPackageData<IPackageDataAIWorldLocationHandle>::NameAndFlags)
-};
-}
-
 // Opaque_14044df70_arg2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14044df70_arg2;
 
@@ -39,6 +23,20 @@ extern "C" void ByteSwapDwordPair(void* p);  // 1404a3350
 extern "C" PackageLocation* PackageLocation_ctor_a33a0(void* out, void* in);  // 1404a33a0
 extern "C" void BGSPackageDataPointerTemplate_dtor_50690(BGSPackageDataLocation* self);  // 140450690
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+
+namespace {
+// Struct_14044e080_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14044e080_a0 {
+    unsigned char _pad_0[0x10];
+    char* nameAndFlags;  // 10  // src: FO4_PDB (confidence: medium) (BGSNamedPackageData<IPackageDataAIWorldLocationHandle>::NameAndFlags)
+};
+
+// Struct_14044dfd0_a0: the fields this code uses; src: SHAPE (4 accesses, class not known)
+struct Struct_14044dfd0_a0 {
+    unsigned char _pad_0[0x10];
+    char* nameAndFlags;  // 10  // src: FO4_PDB (confidence: high) (BGSNamedPackageData<IPackageDataAIWorldLocationHandle>::NameAndFlags)
+};
+}
 
 // sub_14044df30  name: BGSPackageDataLocation::AllocateLocation  // src: FO4_PDB (BGSPackageDataLocation::AllocateLocation, Diaphora best match (Same cleaned assembly, ratio 1.000), agrees with candidate rank 1)
 // sub_14044df30: if the object at +0x18 exists, tail-call its vtable slot 1 (+8); otherwise return 0.

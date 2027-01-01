@@ -2,7 +2,7 @@
 // sub_14124cc60: stores a2/a3 into self, conditional sub_1411e1ee0 call, then sub_1404c0f60/sub_1404c0ee0 calls; returns 1.
 #include "types/BSNavmeshObstacleUndoData.h"
 #include "types/Struct_14124cc60.h"
-#include "types/Struct_14124b080.h"
+#include "types/BSNavmeshObstacleCutter.h"
 #include "types/BSNavmesh.h"
 struct BSNavmesh;
 
@@ -10,7 +10,7 @@ extern "C" char BSNavmesh_RemoveTrianglesFromGrid(BSNavmesh* a, unsigned short b
 extern "C" bool BSTArray_Resize_c0f60(void* a, unsigned int b);  // 1404c0f60
 extern "C" char BSTArray_SetSize_c0ee0(void* a, unsigned int b);  // 1404c0ee0
 
-extern "C" char sub_14124cc60(Struct_14124b080* self, BSNavmesh* items /* src: GUESS (low) */, BSNavmeshObstacleUndoData* range /* src: GUESS (low) */) {
+extern "C" char sub_14124cc60(BSNavmeshObstacleCutter* self, BSNavmesh* items /* src: GUESS (low) */, BSNavmeshObstacleUndoData* range /* src: GUESS (low) */) {
     // Cache both inputs in self so the later calls can reload them.
     self->navmesh = items;  // src: GUESS (medium)
     *(char**)&self->undoData = (char*)range;  // src: GUESS (medium)

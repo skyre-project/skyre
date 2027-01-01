@@ -14,7 +14,7 @@ extern "C" char DAT_14191df90[];
 extern "C" void MagicCaster_CastAbility(void* a, TESForm* b, unsigned char c);  // 1405ca480
 
 // Dispel-first-only helper: conditional vcall/cleanup or build functor and dispatch.
-extern "C" int sub_1406da970(_A0xf43600f6__StopStartEquipabilityFunctor* self /* src: GUESS (medium) */, Effect* source /* src: GUESS (medium) */) {
+extern "C" int sub_1406da970(_A0xf43600f6__StopStartEquipabilityFunctor* self /* src: GUESS (medium) */, Effect* source /* src: GUESS (medium) */) throw(...) {
     MagicItem* target = (MagicItem*)(source->baseEffect->data).equipAbility;  // src: GUESS (medium)
     if (target) {
         if (self->isStarting) {
@@ -30,11 +30,7 @@ extern "C" int sub_1406da970(_A0xf43600f6__StopStartEquipabilityFunctor* self /*
         functor[0] = DispelFirstOnlyFunctor_vftable;
         functor[2] = owner;
         functor[3] = target;
-        try {
-            target->Traverse((MagicItemDataCollector*)functor);
-        } catch (...) {
-            throw;
-        }
+        target->Traverse((MagicItemDataCollector*)functor);
     }
     return 1;
 }

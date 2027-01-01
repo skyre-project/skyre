@@ -32,29 +32,25 @@ static_assert(sizeof(Struct_14073dce0_self) == 0xE0, "Struct_14073dce0_self layo
 }
 extern "C" void EmptyFunction_3de40();  // 14073de40
 
-extern "C" void sub_14073dce0(Struct_14073dce0_self* self /* src: GUESS (high) */) {
-    try {
-        Struct_14073dce0_entries* entries = (Struct_14073dce0_entries*)self->entries;  // src: GUESS (medium)
-        if (entries) {
-            unsigned int remaining = self->capacity;  // src: GUESS (medium)
-            if (remaining) {
-                do {
-                    --remaining;
-                    if (entries->next) {
-                        ((void (*)(char*, char*))EmptyFunction_3de40)((char*)entries, (char*)((Struct_14073dce0_entries_2*)entries)->mappedItem);
-                        entries->next = 0;
-                    }
-                    ++entries;
-                } while (remaining);
-            }
-            *(long long*)&self->capacity = 0;
-            self->entries = 0;
-            self->freeCursor = 0;
-        } else {
-            *(long long*)&self->capacity = 0;
-            self->freeCursor = 0;
+extern "C" void sub_14073dce0(Struct_14073dce0_self* self /* src: GUESS (high) */) throw(...) {
+    Struct_14073dce0_entries* entries = (Struct_14073dce0_entries*)self->entries;  // src: GUESS (medium)
+    if (entries) {
+        unsigned int remaining = self->capacity;  // src: GUESS (medium)
+        if (remaining) {
+            do {
+                --remaining;
+                if (entries->next) {
+                    ((void (*)(char*, char*))EmptyFunction_3de40)((char*)entries, (char*)((Struct_14073dce0_entries_2*)entries)->mappedItem);
+                    entries->next = 0;
+                }
+                ++entries;
+            } while (remaining);
         }
-    } catch (...) {
-        throw;
+        *(long long*)&self->capacity = 0;
+        self->entries = 0;
+        self->freeCursor = 0;
+    } else {
+        *(long long*)&self->capacity = 0;
+        self->freeCursor = 0;
     }
 }

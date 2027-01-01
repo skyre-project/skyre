@@ -1,6 +1,7 @@
 // AutoRegisterPathBuilderFactory: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AutoRegisterPathBuilderFactory.h
 #include "polymorphic_object.h"
+#include "types/BSPathingSolution.h"
 #include "types/BSPathingLocation.h"
 #include "types/PathingQueryObject.h"
 #include "types/PathingRequestClosePoint.h"
@@ -96,9 +97,8 @@ struct RefGuard {
 }
 extern "C" int PathingRequestStopMoving_GetClassType();  // 1404f96b0
 extern "C" void BSPathingSolution_SetLoadedVirtualNodeIndices(char* a, char* b, char* c);  // 1411d7bc0
-struct Struct_140502030;
 extern "C" void PathBuilderFlight_AppendWaypoint(char* a, char* b);  // 1404f3a10
-extern "C" unsigned BSTArray_Add_f9830(Struct_140502030* self, BSPathingLocation* arg, float* vec3);  // 1404f9830
+extern "C" unsigned BSTArray_Add_f9830(BSPathingSolution* self, BSPathingLocation* arg, float* vec3);  // 1404f9830
 extern "C" char DAT_14331c458[];
 namespace {
 // Scoped intrusive refcount hold on p+8; the last release calls vtbl slot 0 on the object.
@@ -225,8 +225,8 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestStopMoving(
                 PathBuilderFlight_AppendWaypoint(*targetSlot, (char*)&held->start);
                 PathBuilderFlight_AppendWaypoint(*targetSlot, (char*)&held->start);
                 BSPathingSolution_SetLoadedVirtualNodeIndices(*targetSlot, 0, (char*)1);
-                BSTArray_Add_f9830((Struct_140502030*)*targetSlot, (BSPathingLocation*)&held->start, (float*)NiPoint3_ZERO);
-                BSTArray_Add_f9830((Struct_140502030*)*targetSlot, (BSPathingLocation*)&held->start, (float*)NiPoint3_ZERO);
+                BSTArray_Add_f9830((BSPathingSolution*)*targetSlot, (BSPathingLocation*)&held->start, (float*)NiPoint3_ZERO);
+                BSTArray_Add_f9830((BSPathingSolution*)*targetSlot, (BSPathingLocation*)&held->start, (float*)NiPoint3_ZERO);
             }
             ok = 1;
         }
@@ -266,8 +266,8 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestRotate(char
         PathBuilderFlight_AppendWaypoint(*dstSlot, (char*)&held->start);
         PathBuilderFlight_AppendWaypoint(*dstSlot, (char*)&held->start);
         BSPathingSolution_SetLoadedVirtualNodeIndices(*dstSlot, 0, (char*)(intptr_t)1);
-        BSTArray_Add_f9830((Struct_140502030*)*dstSlot, (BSPathingLocation*)&held->start, (float*)NiPoint3_ZERO);
-        BSTArray_Add_f9830((Struct_140502030*)*dstSlot, (BSPathingLocation*)&held->start, (float*)NiPoint3_ZERO);
+        BSTArray_Add_f9830((BSPathingSolution*)*dstSlot, (BSPathingLocation*)&held->start, (float*)NiPoint3_ZERO);
+        BSTArray_Add_f9830((BSPathingSolution*)*dstSlot, (BSPathingLocation*)&held->start, (float*)NiPoint3_ZERO);
         release_ref((char*)held);
         didAcquire = true;
         release_ref((char*)held);

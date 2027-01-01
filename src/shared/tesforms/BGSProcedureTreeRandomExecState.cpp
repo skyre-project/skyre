@@ -71,15 +71,11 @@ void BGSProcedureTreeRandomExecState::CreateNewPermutation() {
         uint64_t off = (uint64_t)last * 4;  // src: GUESS (medium) byte offset of last element
         do {
             if (ImageSpaceEffectTemporalAA_Render_guard > *epoch) {
-                try {
-                    crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-                    if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                        MersenneTwister_ctor(g_MersenneTwister);
-                        crt_atexit(AtExit_SharedRandomGenerator);
-                        crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-                    }
-                } catch (...) {
-                    throw;
+                crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
+                if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
+                    MersenneTwister_ctor(g_MersenneTwister);
+                    crt_atexit(AtExit_SharedRandomGenerator);
+                    crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
                 }
             }
             // RNG::NextUInt: random index in [0, last]

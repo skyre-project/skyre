@@ -16,7 +16,7 @@ struct BGSLargeRefData {
     SKD_METHOD void ClearAllOverlapData();              // sub_140290b50
     SKD_METHOD void AddOverlapDataForRef(TESObjectREFR* ref /* src: GUESS (medium) */); // sub_140290cd0
     SKD_METHOD char* InitScatterTables();               // sub_14028feb0
-    SKD_METHOD void Destruct_14028ff50();               // sub_14028ff50
+    __declspec(noinline) void Destruct_14028ff50();               // sub_14028ff50
     SKD_METHOD void DecrementQueuedRefTimer(TESObjectREFR* refr /* src: GUESS (high) */); // sub_140290f90
     SKD_METHOD long long RemoveOverlapDataForRef(int tag /* src: GUESS (medium) */); // sub_140290ae0
 };

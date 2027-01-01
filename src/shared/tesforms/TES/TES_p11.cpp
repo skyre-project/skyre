@@ -38,14 +38,6 @@ static_assert(sizeof(Struct_1401a1340_oldGrid) == 0x8, "Struct_1401a1340_oldGrid
 extern "C" bool GridArray_SetCenter(GridArray*, unsigned int, unsigned int);  // 140226ce0
 extern "C" u64* GridCellArray_Get(void*, unsigned, unsigned);  // 140227120
 extern "C" unsigned DAT_142079eb0;
-namespace {
-// Struct_1401a7df0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401a7df0_self {
-    unsigned char _pad_0[0x78];
-    void* gridCells;  // 78  src: GUESS (low) (field of TES)
-};
-static_assert(sizeof(Struct_1401a7df0_self) == 0x80, "Struct_1401a7df0_self layout");
-}
 struct MemoryManager;
 namespace {
 // Struct_1401a83d0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -157,8 +149,8 @@ void TES::ResizeGrid(unsigned newSize /* src: GUESS (high) */) {
 // sub_1401a7df0: replace object at this+0x78 (release old via vtbl[0](1), alloc 0x30 from MM, init, store), then tail-call sub_140227250.
 void TES::InitGridCellArray(bool flag /* src: GUESS (medium) */) {
     SKD_FN(1401a7df0);
-    Struct_1401a7df0_self* self /* src: GUESS (medium) */ = (Struct_1401a7df0_self*)this;
-    void** slot = &self->gridCells;  // src: GUESS (high) field at +0x78
+    TES* self /* src: GUESS (medium) */ = (TES*)this;
+    void** slot = (void**)&self->gridCells;  // src: GUESS (high) field at +0x78
     void* oldObj = *slot;  // src: GUESS (medium) previous object at +0x78
     if (oldObj)
         ((PolymorphicObject*)oldObj)->DeletingDtor(1);  // release old object via vtbl[0]

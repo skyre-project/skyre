@@ -41,7 +41,7 @@ struct CombatDisableAimController : public CombatAimController {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CombatDisableAimController* Destruct_14080d680(int flags /* src: GUESS (high) */) noexcept; // sub_14080d680
-    SKD_METHOD unsigned GetObjectType_14080da80();      // sub_14080da80
+    __declspec(noinline) unsigned GetObjectType_14080da80();      // sub_14080da80
 };
 
 static_assert(sizeof(CombatDisableAimController) == 0x48, "CombatDisableAimController layout");

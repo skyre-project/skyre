@@ -3,7 +3,7 @@
 #include "types/hkStringBuf.h"
 #include "types/hkError.h"
 #include "types/hkBsdSocket.h"
-#include "types/Struct_140aaf000.h"
+#include "types/hkOstream.h"
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
 extern "C" unsigned short htons_ac736(unsigned short v);  // 140eac736
@@ -15,8 +15,8 @@ extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6
 extern "C" hkStringBuf* hkStringBuf_assign(char* self, const char* p2);
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char*);  // 140aaf000
-extern "C" Struct_140aaf000* hkOstream_write_int(char* self, unsigned arg);  // 140aaf0d0
-extern "C" Struct_140aaf000* hkOstream_isOk(char* self, void* p);  // 140aaf2f0
+extern "C" hkOstream* hkOstream_write_int(char* self, unsigned arg);  // 140aaf0d0
+extern "C" hkOstream* hkOstream_isOk(char* self, void* p);  // 140aaf2f0
 extern "C" char DAT_1419bff30[];
 extern "C" char DAT_1419bff48[];
 extern "C" char DAT_1419bff08[];
@@ -65,7 +65,7 @@ extern "C" int sub_140abada0(hkBsdSocket* bsdSocket /* src: GUESS (medium) */, u
         hkStringBuf_assign((char*)&sb, hostName);
         hkErrStream_ctor(errStream, buf, 0x200);
         void* msgStream = hkOstream_write_char_const((char*)errStream, str_ListeningOnHost);
-        Struct_140aaf000* hostStream = hkOstream_isOk((char*)msgStream, &sb);
+        hkOstream* hostStream = hkOstream_isOk((char*)msgStream, &sb);
         void* portStream = hkOstream_write_char_const((char*)hostStream, str_port);
         hkOstream_write_int((char*)portStream, hostshort);
         void* obj = hkSingleton_hkError_s_instance;

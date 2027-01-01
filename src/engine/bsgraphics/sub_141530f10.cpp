@@ -120,52 +120,48 @@ __forceinline unsigned long long Pair(unsigned lo, unsigned hi) {
 }
 }  // namespace
 
-extern "C" void* sub_141530f10(Struct_141530e60* self /* src: GUESS (high) */, BSIStream* ctx /* src: GUESS (medium) */) {
-    try {
-        g_FunctionSetVolumetricLightingParameters_Execute_float = V4{{0, 0, 0, 0}};
-        g_FunctionSetVolumetricLightingParameters_Execute_float_5 = kVec4_0_0_0p1_0;
-        g_FunctionSetVolumetricLightingParameters_Execute_float_9 = kVec4_0_0_Neg1_1;
-        g_FunctionSetVolumetricLightingParameters_Execute_float_13 = kVec4_30_1_1_1;
-        g_FunctionSetVolumetricLightingParameters_Execute_float_17 = kVec4_1_1_10000_100;
-        g_FunctionSetVolumetricLightingParameters_Execute_float_21 = kVec4_100_1_1_80;
-        g_BSVolumetricLightingEffect_Initialize_double = Pair(iVolumetricLightingTextureWidthLow_Display, iVolumetricLightingTextureHeightLow_Display);
-        g_BSVolumetricLightingEffect_Initialize_int = iVolumetricLightingTextureDepthLow_Display;
-        g_BSVolumetricLightingEffect_Initialize_double_2 = Pair(iVolumetricLightingTextureWidthMedium_Display, iVolumetricLightingTextureHeightMedium_Display);
-        g_BSVolumetricLightingEffect_Initialize_int_2 = iVolumetricLightingTextureDepthMedium_Display;
-        g_BSVolumetricLightingEffect_Initialize_double_3 = Pair(iVolumetricLightingTextureWidthHigh_Display, iVolumetricLightingTextureHeightHigh_Display);
-        g_BSVolumetricLightingEffect_Initialize_int_3 = iVolumetricLightingTextureDepthHigh_Display;
-        g_FunctionToggleVolumetricLighting_Execute_7bf90_flag = bVolumetricLightingEnable_Display;
-        g_FunctionSetVolumetricLightingParameters_Execute_flag = bVolumetricLightingUpdateWeather_Display;
-        *(unsigned char*)&ImageSpaceManager_pInstance->BSImagespaceShaderISApplyVolumetricLighting->_refCount = bVolumetricLightingEnable_Display;
-        ((Struct_ImageSpaceManager_BSImagespaceShaderISCompositeVolumetricLighting*)ImageSpaceManager_pInstance->BSImagespaceShaderISCompositeVolumetricLighting)->unk18 = bVolumetricLightingEnable_Display;
-        // quality level selects one of three tuning entries (clamped to 3 = out of range)
-        u64 lvl = 3;  // src: GUESS (medium)
-        if (iVolumetricLightingQuality_Display < 3)
-            lvl = iVolumetricLightingQuality_Display;
-        Struct_141530f10_rec* rec = (Struct_141530f10_rec*)&((Struct_141530f10_g_BSVolumetricLightingEffect_Initialize_double_el*)(&g_BSVolumetricLightingEffect_Initialize_double))[lvl];  // src: GUESS (medium)
-        self->gridWidthHeight = rec->dimensions;
-        self->gridDepth = rec->depth;
-        RegisterVolumetricLightingConstants(self);
-        self->repartitionTexture = BSGraphics_Renderer_SetShaders(BSGraphics_gRenderer, 0x1000, "Volumetric Lighting Repartition", 2, 0x29);
-        self->inverseRepartitionTexture = BSGraphics_Renderer_SetShaders(BSGraphics_gRenderer, 0x1000, "Volumetric Lighting Inverse Repartition", 2, 0x29);
-        BSComputeShader* m = (BSComputeShader*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
-        BSComputeShader* raymarch = 0;  // src: GUESS (medium)
-        BSComputeShader* gen = 0;  // src: GUESS (medium)
-        if (m)
-            gen = m->Construct("ISVolumetricLightingGenerateCS");
-        self->generateShader = gen;
-        m = (BSComputeShader*)MemoryManager::Instance().Allocate(0x50, 0, 0);
-        if (m)
-            raymarch = m->Construct("ISVolumetricLightingRaymarchCS");
-        self->raymarchShader = raymarch;
-        crt_sprintf_s_18990(g_BSVolumetricLightingEffect_Initialize_data, 2, "%i", 3);
-        if (ctx && ((Struct_141530f10_ctx*)ctx)->isValid) {
-            BSComputeShader_LoadTechniquesFromStream(self->generateShader, ctx);
-            BSComputeShader_LoadTechniquesFromStream(self->raymarchShader, ctx);
-        }
-        BSGraphics_FillVolumetricLightingNoise(self, self->repartitionFunction, self->repartitionTexture);
-        return BSGraphics_FillVolumetricLightingNoise(self, self->inverseRepartition, self->inverseRepartitionTexture);
-    } catch (...) {
-        throw;
+extern "C" void* sub_141530f10(Struct_141530e60* self /* src: GUESS (high) */, BSIStream* ctx /* src: GUESS (medium) */) throw(...) {
+    g_FunctionSetVolumetricLightingParameters_Execute_float = V4{{0, 0, 0, 0}};
+    g_FunctionSetVolumetricLightingParameters_Execute_float_5 = kVec4_0_0_0p1_0;
+    g_FunctionSetVolumetricLightingParameters_Execute_float_9 = kVec4_0_0_Neg1_1;
+    g_FunctionSetVolumetricLightingParameters_Execute_float_13 = kVec4_30_1_1_1;
+    g_FunctionSetVolumetricLightingParameters_Execute_float_17 = kVec4_1_1_10000_100;
+    g_FunctionSetVolumetricLightingParameters_Execute_float_21 = kVec4_100_1_1_80;
+    g_BSVolumetricLightingEffect_Initialize_double = Pair(iVolumetricLightingTextureWidthLow_Display, iVolumetricLightingTextureHeightLow_Display);
+    g_BSVolumetricLightingEffect_Initialize_int = iVolumetricLightingTextureDepthLow_Display;
+    g_BSVolumetricLightingEffect_Initialize_double_2 = Pair(iVolumetricLightingTextureWidthMedium_Display, iVolumetricLightingTextureHeightMedium_Display);
+    g_BSVolumetricLightingEffect_Initialize_int_2 = iVolumetricLightingTextureDepthMedium_Display;
+    g_BSVolumetricLightingEffect_Initialize_double_3 = Pair(iVolumetricLightingTextureWidthHigh_Display, iVolumetricLightingTextureHeightHigh_Display);
+    g_BSVolumetricLightingEffect_Initialize_int_3 = iVolumetricLightingTextureDepthHigh_Display;
+    g_FunctionToggleVolumetricLighting_Execute_7bf90_flag = bVolumetricLightingEnable_Display;
+    g_FunctionSetVolumetricLightingParameters_Execute_flag = bVolumetricLightingUpdateWeather_Display;
+    *(unsigned char*)&ImageSpaceManager_pInstance->BSImagespaceShaderISApplyVolumetricLighting->_refCount = bVolumetricLightingEnable_Display;
+    ((Struct_ImageSpaceManager_BSImagespaceShaderISCompositeVolumetricLighting*)ImageSpaceManager_pInstance->BSImagespaceShaderISCompositeVolumetricLighting)->unk18 = bVolumetricLightingEnable_Display;
+    // quality level selects one of three tuning entries (clamped to 3 = out of range)
+    u64 lvl = 3;  // src: GUESS (medium)
+    if (iVolumetricLightingQuality_Display < 3)
+        lvl = iVolumetricLightingQuality_Display;
+    Struct_141530f10_rec* rec = (Struct_141530f10_rec*)&((Struct_141530f10_g_BSVolumetricLightingEffect_Initialize_double_el*)(&g_BSVolumetricLightingEffect_Initialize_double))[lvl];  // src: GUESS (medium)
+    self->gridWidthHeight = rec->dimensions;
+    self->gridDepth = rec->depth;
+    RegisterVolumetricLightingConstants(self);
+    self->repartitionTexture = BSGraphics_Renderer_SetShaders(BSGraphics_gRenderer, 0x1000, "Volumetric Lighting Repartition", 2, 0x29);
+    self->inverseRepartitionTexture = BSGraphics_Renderer_SetShaders(BSGraphics_gRenderer, 0x1000, "Volumetric Lighting Inverse Repartition", 2, 0x29);
+    BSComputeShader* m = (BSComputeShader*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
+    BSComputeShader* raymarch = 0;  // src: GUESS (medium)
+    BSComputeShader* gen = 0;  // src: GUESS (medium)
+    if (m)
+        gen = m->Construct("ISVolumetricLightingGenerateCS");
+    self->generateShader = gen;
+    m = (BSComputeShader*)MemoryManager::Instance().Allocate(0x50, 0, 0);
+    if (m)
+        raymarch = m->Construct("ISVolumetricLightingRaymarchCS");
+    self->raymarchShader = raymarch;
+    crt_sprintf_s_18990(g_BSVolumetricLightingEffect_Initialize_data, 2, "%i", 3);
+    if (ctx && ((Struct_141530f10_ctx*)ctx)->isValid) {
+        BSComputeShader_LoadTechniquesFromStream(self->generateShader, ctx);
+        BSComputeShader_LoadTechniquesFromStream(self->raymarchShader, ctx);
     }
+    BSGraphics_FillVolumetricLightingNoise(self, self->repartitionFunction, self->repartitionTexture);
+    return BSGraphics_FillVolumetricLightingNoise(self, self->inverseRepartition, self->inverseRepartitionTexture);
 }

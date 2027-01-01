@@ -2,7 +2,7 @@
 // sub_141193170: Scaleform heap descriptor -> HeapDesc: clear flags/alignment/granularity, copy the reserve and
 // limit (+0x10, +0x18) to +0x18/+0x20, set the byte at +0x28.
 #include "skd_ints.h"
-#include "types/GVClass_141ab7960.h"
+#include "types/GSysAllocGranulator.h"
 
 namespace {
 // Struct_141193170_desc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -17,7 +17,7 @@ struct Struct_141193170_desc {
 };
 static_assert(sizeof(Struct_141193170_desc) == 0x30, "Struct_141193170_desc layout");
 }
-extern "C" unsigned long long sub_141193170(GVClass_141ab7960* self, Struct_141193170_desc* desc) {
+extern "C" unsigned long long sub_141193170(GSysAllocGranulator* self, Struct_141193170_desc* desc) {
     desc->unk00 = 0;
     desc->unk08 = 0;
     desc->unk10 = 0;

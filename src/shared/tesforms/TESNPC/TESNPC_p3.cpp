@@ -4,7 +4,6 @@
 #include "mem_context.h"
 #include "types/TESFullName.h"
 #include "types/BSShaderProperty.h"
-#include "types/Struct_140ef51b0.h"
 #include "types/Struct_140432b90.h"
 #include "types/Struct_1403c5b80.h"
 #include "types/AIProcess.h"
@@ -2173,7 +2172,7 @@ long long TESNPC::UpdateHeadParts(NiAVObject* ctx__p) {
             Struct_1404342a0_part* part = (Struct_1404342a0_part*)*headPartCursor;  // src: GUESS (medium)
             if (part) {
                 float scale = (*(float*)&ctx->controllers);  // src: GUESS (low)
-                Struct_140ef51b0* ctxArg2 = (Struct_140ef51b0*)ctx->name.data;  // src: GUESS (low)
+                const char* ctxArg2 = (const char*)ctx->name.data;  // src: GUESS (low)
                 NiAVObject* owner = (NiAVObject*)(*(long long*)ctx);  // src: GUESS (low)
                 BSFaceGenManager* manager = (BSFaceGenManager*)BSFaceGenManager_pInstance;  // src: GUESS (low)
                 ret = ((long long (*)(char* const* self))BSFixedString_length)((char* const*)&part->modelPath);  // src: GUESS (low)
@@ -2192,7 +2191,7 @@ long long TESNPC::UpdateHeadParts(NiAVObject* ctx__p) {
                                 if (fieldAddr) {
                                     ret = ((long long (*)(char* const* self))BSFixedString_length)(&((TESModelTri*)fieldAddr)->model.data);  // src: GUESS (low)
                                     if ((unsigned)ret)
-                                        ret = BSFaceGenModel_ApplyMorphToExistingMesh((char*)ref, ctxArg2, (void**)fieldAddr, (void**)&addRefObj, scale, 1);  // src: GUESS (low)
+                                        ret = BSFaceGenModel_ApplyMorphToExistingMesh((char*)ref, (void*)ctxArg2, (void**)fieldAddr, (void**)&addRefObj, scale, 1);  // src: GUESS (low)
                                 }
                             }
                             NiRefObject* refTemp = (NiRefObject*)ref;  // src: GUESS (medium)

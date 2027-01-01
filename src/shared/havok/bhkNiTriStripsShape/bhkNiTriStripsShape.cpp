@@ -22,6 +22,7 @@
 #include "types/bhkRefObject.h"
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_14108a770_unk10_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -259,14 +260,6 @@ extern "C" char DAT_141826ec8[];
 extern "C" char DAT_141a7faf0[];
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_14108b670 {
-    unsigned* slot;  // src: GUESS (medium) per-thread tag slot
-    unsigned old;  // src: GUESS (medium) saved tag value
-    TagScope_14108b670(unsigned* s /* src: GUESS (medium) */, unsigned v /* src: GUESS (medium) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope_14108b670() { *slot = old; }
-};
-}
 extern "C" long long bhkShape_GetCinfo(bhkRefObject* self, void* outValue);  // 141082fb0
 extern "C" long long hkNiTriStripsShape_CopyShapeData(void* self, void* a2);  // 141084920
 
@@ -651,16 +644,13 @@ bhkNiTriStripsShape* bhkNiTriStripsShape::Create_14108ab20() {
     return obj;  // src: GUESS (low)
 }
 
-// sub_14108b670  name: bhkNiTriStripsShape::Create  // src: GUESS (confidence: medium) (allocates 0x28 object, runs bhkRefObject ctor, then sets three vtables and returns it)
-// sub_14108b670: TLS-tag-guarded alloc (0x28) of a bhkNiTriStripsShape-family object; returns it or null.
-// static
-bhkNiTriStripsShape* bhkNiTriStripsShape::Create_14108b670() {
-    SKD_FN(14108b670);
-    TagScope_14108b670 tag((unsigned*)(((char**)__readgsqword(0x58))[(*(unsigned int*)&g_tls_index)] + 0x768), 0x35);  // src: GUESS (medium) scoped TLS tag
-    bhkShape* obj = (bhkShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) allocated shape object
-    if (obj) {
-        obj->Construct();  // src: GUESS (low)
-        ((bhkNiTriStripsShape*)obj)->serializable = nullptr;
+MADE_BY(bhkRefObject, 0x28, 141082510);
+namespace made {
+namespace {
+struct bhkNiTriStripsShape : bhkRefObject {
+    __forceinline bhkNiTriStripsShape() {
+        bhkShape* obj = (bhkShape*)this;
+        ((::bhkNiTriStripsShape*)obj)->serializable = nullptr;
         *(void**)obj = bhkShape_vftable;
         *((int*)obj + 8) = 0;
         ++bhkShape_iCount;
@@ -668,10 +658,18 @@ bhkNiTriStripsShape* bhkNiTriStripsShape::Create_14108b670() {
         ++g_bhkListShape_ctor_count;
         *(void**)obj = bhkNiTriStripsShape_vftable;
         ++g_bhkNiTriStripsShape_count;
-    } else {
-        obj = 0;
     }
-    return (bhkNiTriStripsShape*)obj;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_14108b670  name: bhkNiTriStripsShape::Create  // src: GUESS (confidence: medium) (allocates 0x28 object, runs bhkRefObject ctor, then sets three vtables and returns it)
+// sub_14108b670: TLS-tag-guarded alloc (0x28) of a bhkNiTriStripsShape-family object; returns it or null.
+// static
+bhkNiTriStripsShape* bhkNiTriStripsShape::Create_14108b670() {
+    SKD_FN(14108b670);
+    AutoMemContext context(MC_HAVOK_SHAPE);
+    return (bhkNiTriStripsShape*)new made::bhkNiTriStripsShape;
 }
 
 // sub_14108b610  name: bhkNiTriStripsShape::CopyCinfo  // src: LE_MAP (?CopyCinfo@bhkNiTriStripsShape@@IAEXAAVhkNiTriStripsShapeCinfo@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.3, 2.0 above the next one)

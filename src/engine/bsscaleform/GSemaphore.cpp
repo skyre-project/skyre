@@ -1,7 +1,7 @@
 // GSemaphore: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GSemaphore.h
 #include "types/GSemaphore.h"
-#include "types/GVClass_141a3dc40.h"
+#include "types/GMutex.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "types/GMemoryHeap.h"
@@ -43,7 +43,7 @@ bool GSemaphore::ReleaseSemaphore(int count) {
     if (!count)
         return true;
 
-    GVClass_141a3dc40* lock = (GVClass_141a3dc40*)self->mutex;  // src: GUESS (confidence: low) (read off the code: lock -> GVClass_141a3dc40)
+    GMutex* lock = (GMutex*)self->mutex;  // src: GUESS (confidence: low) (read off the code: lock -> GMutex)
     GMutex_Lock(lock);
 
     if ((((GSemaphore*)self)->acquiredCount) - count >= 0)

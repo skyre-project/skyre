@@ -37,7 +37,7 @@ struct TitleSequenceMenu : public IMenu {
     // flat union member was: const TitleSequenceMenu_vtbl* vtbl;           // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TitleSequenceMenu* Construct();           // sub_140984f00
+    __declspec(noinline) TitleSequenceMenu* Construct();           // sub_140984f00
     SKD_METHOD TitleSequenceMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140985200
     static SKD_METHOD TitleSequenceMenu* Create();      // sub_140985270
 };

@@ -17,21 +17,17 @@ static_assert(sizeof(Struct_1413e59d0_a1) == 0xFC8, "Struct_1413e59d0_a1 layout"
 
 extern "C" void FixedString_Append_e5bf0(void* self, void*);  // 1413e5bf0
 
-extern "C" void* sub_1413e59d0(Struct_1413e59d0_a1* self, void* text /* src: GUESS (medium) */, char a3) {
+extern "C" void* sub_1413e59d0(Struct_1413e59d0_a1* self, void* text /* src: GUESS (medium) */, char a3) throw(...) {
     (void)text;
     unsigned long long* p = (unsigned long long*)self;
-    try {
-        p[0] = 0;
-        p[1] = 0;
-        p[2] = 0;
-        p[3] = 0;
-        self->inlineBuffer = 0;
-        _ReadWriteBarrier();
-        p[1] = p[0];
-        FixedString_Append_e5bf0(self, text);
-    } catch (...) {
-        throw;
-    }
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = 0;
+    self->inlineBuffer = 0;
+    _ReadWriteBarrier();
+    p[1] = p[0];
+    FixedString_Append_e5bf0(self, text);
     self->hasParameters = 0;
     self->separator = a3;
     return self;

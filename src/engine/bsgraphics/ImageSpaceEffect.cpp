@@ -143,19 +143,15 @@ extern "C" void ImageSpaceEffect_dtor_53a30(ImageSpaceEffect* a);
 ImageSpaceEffect* ImageSpaceEffect::Construct() {
     SKD_FN(141553950);
     ImageSpaceEffect* obj = this;  // src: GUESS (high) (returned as the constructed object)
-    try {
-        *(void**)obj = ImageSpaceEffect_vftable;
-        *(unsigned short*)&obj->active = 0x100;
-        // Five inline primitive arrays live at fixed offsets inside the object.
-        initPrimArray((char* volatile*)&((void*)this), (Struct_141553950_initPrimArray_data*)&obj->effects, NiTPrimitiveArray_ImageSpaceEffect_Ptr_vftable);
-        initPrimArray((char* volatile*)&((void*)this), (Struct_141553950_initPrimArray_data*)&obj->effectParams, NiTPrimitiveArray_ImageSpaceEffectParam_Ptr_vftable);
-        initPrimArray((char* volatile*)&((void*)this), (Struct_141553950_initPrimArray_data*)&obj->effectTextures, NiTPrimitiveArray_ImageSpaceTexture_Ptr_vftable);
-        initPrimArray((char* volatile*)&((void*)this), (Struct_141553950_initPrimArray_data*)&obj->effectInputs, NiTPrimitiveArray_ImageSpaceEffect_EffectInput_Ptr_vftable);
-        initPrimArray((char* volatile*)&((void*)this), (Struct_141553950_initPrimArray_data*)&obj->effectOutput, NiTPrimitiveArray_int_vftable_2);
-        obj->usesDynamicResolution = 1;
-    } catch (...) {
-        throw;
-    }
+    *(void**)obj = ImageSpaceEffect_vftable;
+    *(unsigned short*)&obj->active = 0x100;
+    // Five inline primitive arrays live at fixed offsets inside the object.
+    initPrimArray((char* volatile*)&((void*)this), (Struct_141553950_initPrimArray_data*)&obj->effects, NiTPrimitiveArray_ImageSpaceEffect_Ptr_vftable);
+    initPrimArray((char* volatile*)&((void*)this), (Struct_141553950_initPrimArray_data*)&obj->effectParams, NiTPrimitiveArray_ImageSpaceEffectParam_Ptr_vftable);
+    initPrimArray((char* volatile*)&((void*)this), (Struct_141553950_initPrimArray_data*)&obj->effectTextures, NiTPrimitiveArray_ImageSpaceTexture_Ptr_vftable);
+    initPrimArray((char* volatile*)&((void*)this), (Struct_141553950_initPrimArray_data*)&obj->effectInputs, NiTPrimitiveArray_ImageSpaceEffect_EffectInput_Ptr_vftable);
+    initPrimArray((char* volatile*)&((void*)this), (Struct_141553950_initPrimArray_data*)&obj->effectOutput, NiTPrimitiveArray_int_vftable_2);
+    obj->usesDynamicResolution = 1;
     return obj;  // src: GUESS (low)
 }
 

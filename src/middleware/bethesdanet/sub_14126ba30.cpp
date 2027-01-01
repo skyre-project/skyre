@@ -10,22 +10,18 @@ struct Struct_14126ba30_a1 {
 static_assert(sizeof(Struct_14126ba30_a1) == 0x28, "Struct_14126ba30_a1 layout");
 }
 extern "C" void FixedString_Append_71510(void*, void*, void*);  // 141271510
-extern "C" void* sub_14126ba30(Struct_14126ba30_a1* self /* src: GUESS (medium) */, unsigned long long* s) {
+extern "C" void* sub_14126ba30(Struct_14126ba30_a1* self /* src: GUESS (medium) */, unsigned long long* s) throw(...) {
     unsigned long long* p = (unsigned long long*)self;
-    try {
-        p[0] = 0;
-        p[1] = 0;
-        p[2] = 0;
-        p[3] = 0;
-        *(char*)&self->unk20 = 0;
-        p[1] = p[0];
-        void* r8 = (void*)s[3];
-        void* rdx = (void*)s[0];
-        if (s[2] == s[0])
-            rdx = s + 4;
-        FixedString_Append_71510(self, rdx, r8);
-    } catch (...) {
-        throw;
-    }
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = 0;
+    *(char*)&self->unk20 = 0;
+    p[1] = p[0];
+    void* r8 = (void*)s[3];
+    void* rdx = (void*)s[0];
+    if (s[2] == s[0])
+        rdx = s + 4;
+    FixedString_Append_71510(self, rdx, r8);
     return self;
 }

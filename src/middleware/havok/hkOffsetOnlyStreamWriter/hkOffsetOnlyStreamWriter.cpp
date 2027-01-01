@@ -2,16 +2,6 @@
 // Layout: types/hkOffsetOnlyStreamWriter.h
 #include "types/hkOffsetOnlyStreamWriter.h"
 #include <stdint.h>
-namespace {
-// Struct_140cb9c80_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140cb9c80_a1 {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    unsigned int sizeAndRefCount;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned long long unk10;  // 10
-};
-static_assert(sizeof(Struct_140cb9c80_a1) == 0x18, "Struct_140cb9c80_a1 layout");
-}
 extern "C" char vtbl_141a1b858[];
 namespace {
 struct SeekBuffer {
@@ -26,10 +16,10 @@ struct SeekBuffer {
 // hkOffsetOnlyStreamWriter::hkOffsetOnlyStreamWriter constructor
 void* hkOffsetOnlyStreamWriter::Construct_140cb9c80() {
     SKD_FN(140cb9c80);
-    Struct_140cb9c80_a1* self = (Struct_140cb9c80_a1*)this;
-    self->sizeAndRefCount = 0x1FFFF;
-    self->vtbl = vtbl_141a1b858;
-    self->unk10 = 0;
+    hkOffsetOnlyStreamWriter* self = (hkOffsetOnlyStreamWriter*)this;
+    (*(unsigned int*)&self->memSizeAndFlags) = 0x1FFFF;
+    (*(void**)self) = vtbl_141a1b858;
+    (*(unsigned long long*)&self->offset) = 0;
     return self;
 }
 

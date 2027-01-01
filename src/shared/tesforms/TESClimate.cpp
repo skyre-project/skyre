@@ -90,21 +90,17 @@ extern "C" void* RTDynamicCast_a97da(void* obj, long, void* from, void* to, int)
 // TESClimate::TESClimate() -- base init, vtable, member ctors, field defaults; returns this.
 long long TESClimate::Construct() {
     SKD_FN(1402a5900);
-    try {
-        this->TESForm::Construct();
-        *(void**)this = TESClimate_vftable;
-        TESModel_ctor((void**)&this->nightSky.__vftable);
-        TESWeatherList_ctor((void*)&this->weatherList.item);
-        EHVectorConstructorIterator((void*)&this->skyObjects[0].__vftable, 0x10, 2,
-                                    (void(__cdecl*)(void*))TESTexture_ctor,
-                                    (void(__cdecl*)(void*))TESTexture_dtor_f2a20);
-        this->formType = 0x37;
-        *(unsigned int*)&this->timing.sunrise.begin = 0;
-        *(unsigned short*)&this->timing.volatility = 0;
-        this->timing.moonPhaseLength = 3;
-    } catch (...) {
-        throw;
-    }
+    this->TESForm::Construct();
+    *(void**)this = TESClimate_vftable;
+    TESModel_ctor((void**)&this->nightSky.__vftable);
+    TESWeatherList_ctor((void*)&this->weatherList.item);
+    EHVectorConstructorIterator((void*)&this->skyObjects[0].__vftable, 0x10, 2,
+                                (void(__cdecl*)(void*))TESTexture_ctor,
+                                (void(__cdecl*)(void*))TESTexture_dtor_f2a20);
+    this->formType = 0x37;
+    *(unsigned int*)&this->timing.sunrise.begin = 0;
+    *(unsigned short*)&this->timing.volatility = 0;
+    this->timing.moonPhaseLength = 3;
     return ((long long)this);
 }
 

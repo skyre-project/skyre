@@ -1,5 +1,6 @@
 // MovementPostUpdateArbiter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementPostUpdateArbiter.h
+#include "static_fixed_name.h"
 #include "types/IMovementState.h"
 #include "types/MovementArbiter.h"
 #include "types/MovementPostUpdateArbiter.h"
@@ -44,10 +45,6 @@ extern "C" char DAT_143350af8[];
 extern "C" int DAT_143350b00;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void dtor_1417b6b60(void);
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
 
 // sub_14121b7a0  name: MovementPostUpdateArbiter::MovementPostUpdateArbiter  // src: GUESS (confidence: medium) (ctor: base init, vtable writes, zeroed fields)
 MovementPostUpdateArbiter* MovementPostUpdateArbiter::Construct() {
@@ -252,21 +249,9 @@ MovementPostUpdateArbiter* MovementPostUpdateArbiter::DeletingDtor(unsigned int 
 }
 
 // sub_14121b970  name: MovementPostUpdateArbiter::GetArbiterType  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; MovementPostUpdateArbiter::GetArbiterType: gives the static name "Post Update Arbiter"; the arbiter lists are filled with these names)
-// sub_14121b970: function-local static "Post Update Arbiter" accessor (thread-safe static init, guard 143350b00).
 // static
 void* MovementPostUpdateArbiter::GetArbiterType_14121b970() {
     SKD_FN(14121b970);
-    try {
-        if (MovementPostUpdateArbiter_GetArbiterType_1b970_guard <= _Init_thread_epoch)
-            return MovementPostUpdateArbiter_GetArbiterType_1b970_static_data;
-        crt_Init_thread_header(&MovementPostUpdateArbiter_GetArbiterType_1b970_guard);
-        if (MovementPostUpdateArbiter_GetArbiterType_1b970_guard != -1)
-            return MovementPostUpdateArbiter_GetArbiterType_1b970_static_data;
-        BSFixedString_ctor_b0f90(MovementPostUpdateArbiter_GetArbiterType_1b970_static_data, "Post Update Arbiter");
-        crt_atexit(dtor_1417b6b60);
-        crt_Init_thread_footer(&MovementPostUpdateArbiter_GetArbiterType_1b970_guard);
-        return MovementPostUpdateArbiter_GetArbiterType_1b970_static_data;
-    } catch (...) {
-        throw;
-    }
+    static StaticFixedName name("Post Update Arbiter");
+    return (void*)&name;
 }

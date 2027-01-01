@@ -44,16 +44,8 @@ struct MemoryManager;
 struct Opaque_140f60d90_a2;
 // sub_140f60df0: forwards this+0x10/0x20 and two floats to sub_140f606c0, then stores the 64-bit result back to this+0x18
 namespace {
-// Struct_140f60df0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// NiFloatData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of NiFloatData at the same offsets
-struct Struct_140f60df0_self {
-    unsigned char _pad_0[0x10];
-    unsigned char numKeys[0x8];           // 10  src: GUESS (low) (field of NiFloatData)
-    long long keys;                    // 18
-    int type;                          // 20
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_140f60df0_self) == 0x28, "Struct_140f60df0_self layout");
 }
 extern "C" void NiAnimationKey_GuaranteeKeyAtStartAndEnd(int, int, void*, void*, float, float);
 struct NiFloatData;
@@ -171,17 +163,13 @@ bool NiFloatData::IsEqual(NiObject* object) {
 // NiFloatData-style destructor: reset vtable, release +0x18 via table[+0x20], reset to NiRefObject, decrement global count.
 void NiFloatData::Destruct() {
     SKD_FN(140f60ca0);
-    try {
-        *(void**)this = NiFloatData_vftable;
-        Struct_140f61890* payload = (Struct_140f61890*)this->keys;  // src: GUESS (low)
-        // Free slot index is read from the 4-byte type field at +0x20.
-        if (payload)
-            ((void (*)(void*))((void**)NiAnimationKey_ms_deletes)[*(int*)&this->type])(payload);
-        *(void**)this = NiRefObject_vftable;
-        _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = NiFloatData_vftable;
+    Struct_140f61890* payload = (Struct_140f61890*)this->keys;  // src: GUESS (low)
+    // Free slot index is read from the 4-byte type field at +0x20.
+    if (payload)
+        ((void (*)(void*))((void**)NiAnimationKey_ms_deletes)[*(int*)&this->type])(payload);
+    *(void**)this = NiRefObject_vftable;
+    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
 }
 
 MADE_BY(NiObject, 0x28, 140edcbc0);
@@ -233,12 +221,12 @@ void NiFloatData::SetAnim(void* a2__p, unsigned int elementCount /* src: GUESS (
 // sub_140f60df0  name: NiFloatData::GuaranteeKeysAtStartAndEnd  // src: FO4_PDB (NiFloatData::GuaranteeKeysAtStartAndEnd, grow rv6 G3)
 long long NiFloatData::GuaranteeKeysAtStartAndEnd(float x /* src: GUESS (low) */, float y /* src: GUESS (low) */) {
     SKD_FN(140f60df0);
-    Struct_140f60df0_self* self /* src: GUESS (medium) */ = (Struct_140f60df0_self*)this;
+    NiFloatData* self /* src: GUESS (medium) */ = (NiFloatData*)this;
     int ctx = self->type;  // src: GUESS (low) (second int argument forwarded to callee)
-    long long value = self->keys;  // src: GUESS (medium) (read back and written to same slot)
+    long long value = (long long)self->keys;  // src: GUESS (medium) (read back and written to same slot)
     NiAnimationKey_GuaranteeKeyAtStartAndEnd(0, ctx, &value, &self->numKeys, x, y);
     s64 retval = value;  // src: GUESS (medium) (copy of updated value)
-    self->keys = value;
+    self->keys = (NiFloatKey*)value;
     return retval;  // src: GUESS (low)
 }
 

@@ -288,18 +288,14 @@ char NiPSysModifierCtlr::InterpTargetIsCorrectType(char* list /* src: GUESS (low
 // NiPSysModifierCtlr scalar deleting dtor: release members, base dtor, optional sized delete.
 NiPSysModifierCtlr* NiPSysModifierCtlr::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140fa0df0);
-    try {
-        (*(void**)this) = NiPSysModifierCtlr_vftable;
-        BSFixedString_Release(&this->modifierName);
-        NiInterpolator* interp = this->interpolator;  // src: GUESS (medium) refcounted member released below
-        if (interp && _InterlockedExchangeAdd((volatile long*)&interp->_refCount, -1) == 1)
-            interp->DeleteThis();
-        this->dtor();
-        if ((deleteFlags & 1) != 0)
-            operator_delete_sized(this, 0x60);
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = NiPSysModifierCtlr_vftable;
+    BSFixedString_Release(&this->modifierName);
+    NiInterpolator* interp = this->interpolator;  // src: GUESS (medium) refcounted member released below
+    if (interp && _InterlockedExchangeAdd((volatile long*)&interp->_refCount, -1) == 1)
+        interp->DeleteThis();
+    this->dtor();
+    if ((deleteFlags & 1) != 0)
+        operator_delete_sized(this, 0x60);
     return this;
 }
 

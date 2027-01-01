@@ -102,20 +102,16 @@ __int64 TESEscortPackageData::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (
 void TESEscortPackageData::LoadGame(void* buf__p /* src: GUESS (medium) */) {
     SKD_FN(1404a0bd0);
     BGSLoadGameBuffer* buf = (BGSLoadGameBuffer*)buf__p;
-    try {
-        char bhasLocation /* name src: FO4_PDB */;  // name was: flag (GUESS medium)
-        buf->LoadDataEndian(&this->followPackRadius, 4);
-        bhasLocation = 0;
-        buf->LoadDataEndian(&bhasLocation, 1);
-        if (bhasLocation) {
-            PackageLocation* object = (PackageLocation*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
-            if (object)
-                object = (PackageLocation*)PackageLocation_ctor_a3370((char*)object);
-            this->searchLocation = object;
-            object->LoadGame(buf);
-        }
-    } catch (...) {
-        throw;
+    char bhasLocation /* name src: FO4_PDB */;  // name was: flag (GUESS medium)
+    buf->LoadDataEndian(&this->followPackRadius, 4);
+    bhasLocation = 0;
+    buf->LoadDataEndian(&bhasLocation, 1);
+    if (bhasLocation) {
+        PackageLocation* object = (PackageLocation*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
+        if (object)
+            object = (PackageLocation*)PackageLocation_ctor_a3370((char*)object);
+        this->searchLocation = object;
+        object->LoadGame(buf);
     }
 }
 

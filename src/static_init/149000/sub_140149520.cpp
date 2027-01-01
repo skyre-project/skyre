@@ -38,37 +38,35 @@ struct EffectItem  { float mag; unsigned area; unsigned dur; int pad; EffectOwne
 struct Builder { BSStr buf; EffectItem* item; const char* prefix; const char* suffix; };
 #define BIT(f, n) ((unsigned char)((f) >> (n)) & 1)
 
-extern "C" const char* sub_140149520(Builder* self, const char* name, void* /*unused*/, const char* arg) {
-    try {
+extern "C" const char* sub_140149520(Builder* self, const char* name, void* /*unused*/, const char* arg) throw(...) {
     BSClear(&self->buf);
     if (self->item) {
-        long long value;
-        if (_stricmp(name, str_MAG) == 0) {
-            EffectOwner* ow = self->item->owner;
-            unsigned char masked = BIT(ow->flags, 10);
-            float m = masked ? 0.0f : self->item->mag;
-            int idx = ow->baseIdx;
-            if (masked) goto done;
-            if (idx != -1 && BIT(*(unsigned*)(*(char**)(g_ActorValueList_ctor_pTable + 8 + (long long)idx * 8) + 0x60), 21))
-                m = m * kFloat_100;
-            value = (long long)m;
-        } else if (_stricmp(name, str_DUR) == 0) {
-            if (BIT(self->item->owner->flags, 9)) goto done;
-            value = self->item->dur;
-        } else if (_stricmp(name, str_AREA) == 0) {
-            if (BIT(self->item->owner->flags, 11)) goto done;
-            value = self->item->area;
-        } else if (_stricmp(name, str_GLOBAL) == 0) {
-            Struct_140149520_g* g = (Struct_140149520_g*)TESForm_GetFormByEditorID(arg);
-            if (!g || ((char*)g)[0x1a] != 9) goto done;
-            value = (long long)g->globalValue;
-        } else {
-            FormatString_27190(&self->buf, str_SSS, self->prefix, name, self->suffix);
-            goto done;
-        }
-        FormatString_27190(&self->buf, DAT_1417e104c, self->prefix, value, self->suffix);
+    long long value;
+    if (_stricmp(name, str_MAG) == 0) {
+        EffectOwner* ow = self->item->owner;
+        unsigned char masked = BIT(ow->flags, 10);
+        float m = masked ? 0.0f : self->item->mag;
+        int idx = ow->baseIdx;
+        if (masked) goto done;
+        if (idx != -1 && BIT(*(unsigned*)(*(char**)(g_ActorValueList_ctor_pTable + 8 + (long long)idx * 8) + 0x60), 21))
+            m = m * kFloat_100;
+        value = (long long)m;
+    } else if (_stricmp(name, str_DUR) == 0) {
+        if (BIT(self->item->owner->flags, 9)) goto done;
+        value = self->item->dur;
+    } else if (_stricmp(name, str_AREA) == 0) {
+        if (BIT(self->item->owner->flags, 11)) goto done;
+        value = self->item->area;
+    } else if (_stricmp(name, str_GLOBAL) == 0) {
+        Struct_140149520_g* g = (Struct_140149520_g*)TESForm_GetFormByEditorID(arg);
+        if (!g || ((char*)g)[0x1a] != 9) goto done;
+        value = (long long)g->globalValue;
+    } else {
+        FormatString_27190(&self->buf, str_SSS, self->prefix, name, self->suffix);
+        goto done;
     }
-    } catch (...) { throw; }
+    FormatString_27190(&self->buf, DAT_1417e104c, self->prefix, value, self->suffix);
+    }
 done:
     return self->buf.data ? self->buf.data : str_Empty_19;
 }

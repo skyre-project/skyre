@@ -24,7 +24,8 @@ struct GMutex {
     const GMutex_vtbl* vtbl;
     };
     void* RefCount;                           // 08  // src: SCALEFORM_SDK +0x8 (old: unk08)
-    unsigned char _pad_10[0x10];
+    unsigned char _pad_10[0x8];
+    void* unk18;                              // 18
     void* pImpl;                              // 20  // src: SCALEFORM_SDK +0x20 (old: unk20)
 };
 

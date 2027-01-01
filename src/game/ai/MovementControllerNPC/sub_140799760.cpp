@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 
 namespace {
 // Struct_140799760_vftable: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -29,19 +30,7 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long k
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" bool MovementControllerAI_GetMovementAgent(void* self, void* target, void* out);  // 1412155c0
 extern "C" unsigned char MovementAgent_GetTypeFromSaveType(char key, void* outValue);  // 1412201b0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void dtor_14179da50(void);
 
-extern "C" char DAT_1420b80b4[];
-extern "C" char DAT_14324f418[];
-extern "C" unsigned long long DAT_14324f41c;
-extern "C" unsigned int DAT_14324f424;
-extern "C" void* DAT_14324f428;
-extern "C" unsigned long long DAT_14324f730;
-extern "C" int DAT_14324f738;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 
@@ -115,24 +104,13 @@ extern "C" void sub_140799760(Struct_140799760_resolver* resolver /* src: GUESS 
             SmartPtr ref;  // src: GUESS (medium) resolved ref-counted object
             if (!MovementControllerAI_GetMovementAgent(resolver->controller, &key, &ref.p)) {
                 RefObj* resolved = nullptr;  // src: GUESS (low) object created on lookup miss
-                if (MovementControllerAI_LoadSet_guard_2 > _Init_thread_epoch) {
-                    crt_Init_thread_header(&MovementControllerAI_LoadSet_guard_2);
-                    if (MovementControllerAI_LoadSet_guard_2 == -1) {
-                        memset(MovementControllerAI_LoadSet_static_data_4, 0, 0x320);
-                        MovementControllerAI_LoadSet_static_ptr_4 = 0;
-                        MovementControllerAI_LoadSet_static_int_2 = 0;
-                        MovementControllerAI_LoadSet_static_ptr_5 = MovementControllerAI_LoadSet_static_data_2;
-                        MovementControllerAI_LoadSet_static_ptr_6 = 0;
-                        crt_atexit(dtor_14179da50);
-                        crt_Init_thread_footer(&MovementControllerAI_LoadSet_guard_2);
-                    }
-                }
+                creator_managers::MovementAgents* movementAgents = creator_managers::MovementAgents::GetSingleton();
                 unsigned int keyHash = 0;  // src: GUESS (medium) hash of key.data
                 BSCRC32_CRC_8Bytes(&keyHash, (unsigned long long)key.data);
-                if (MovementControllerAI_LoadSet_static_ptr_6) {
-                    ScatterEntry* bucket = (ScatterEntry*)(MovementControllerAI_LoadSet_static_ptr_6 + 0x18ULL * (keyHash & ((unsigned int)MovementControllerAI_LoadSet_static_ptr_4 - 1)));  // src: GUESS (medium) hash bucket
+                if (((unsigned long long)movementAgents->creators.entries)) {
+                    ScatterEntry* bucket = (ScatterEntry*)(((unsigned long long)movementAgents->creators.entries) + 0x18ULL * (keyHash & (movementAgents->creators.capacity - 1)));  // src: GUESS (medium) hash bucket
                     if (bucket->next != nullptr) {
-                        void* tableEnd = MovementControllerAI_LoadSet_static_ptr_5;  // src: GUESS (low) chain terminator
+                        void* tableEnd = ((void*)movementAgents->creators.sentinel);  // src: GUESS (low) chain terminator
                         while (bucket->key != key.data) {
                             bucket = bucket->next;
                             if (bucket == tableEnd) {

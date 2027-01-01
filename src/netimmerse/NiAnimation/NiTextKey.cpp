@@ -12,13 +12,9 @@ float* NiTextKey::Construct_140f98580(float value /* src: GUESS (medium) */, voi
     SKD_FN(140f98580);
     float* self /* src: GUESS (high) */ = (float*)this;
     Opaque_140f98580_other* other /* src: GUESS (medium) */ = (Opaque_140f98580_other*)other__p;
-    try {
-        char** text = (char**)(self + 2);  // src: GUESS (medium) text field at +8 of self
-        *(long long*)text = 0;
-        *self = value;
-        BSFixedString_assign_b11e0(text, other);
-    } catch (...) {
-        throw;
-    }
+    char** text = (char**)(self + 2);  // src: GUESS (medium) text field at +8 of self
+    *(long long*)text = 0;
+    *self = value;
+    BSFixedString_assign_b11e0(text, other);
     return self;
 }

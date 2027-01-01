@@ -100,7 +100,7 @@ struct BSInvMarker : public NiExtraData {
     uint8_t pad22[6];                         // 22  std::uint8_t [6]
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSInvMarker* Construct();                // sub_140fff090
+    __declspec(noinline) BSInvMarker* Construct();                // sub_140fff090
     SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fff1d0
     SKD_METHOD __int64 CopyMembers(void* pDest__p, NiCloningProcess* arCloneData /* name src: FO4_PDB */); // sub_140ffed40
     static SKD_METHOD BSInvMarker* CreateObject();      // sub_140ffefe0

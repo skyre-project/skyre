@@ -1,7 +1,7 @@
 // name: BSShaderPackageManager::LoadPixelShader  // src: GUESS (confidence: high) (creates one pixel shader from the stream, puts it in the table or the locked pending list)
 // Reconstructs sub_141562db0: allocates and inserts an entry into a table or updates a locked head pointer.
 #include "mem_context.h"
-#include "types/Struct_141562af0.h"
+#include "types/BSShaderPackageManager.h"
 #include "types/BSIStream.h"
 #include <windows.h>
 #include <intrin.h>
@@ -45,7 +45,7 @@ struct SpinLockGuard {
 }
 
 // Table object: +0x4 is a spin lock, +0x28 is compared against owner.
-extern "C" void sub_141562db0(Struct_141562af0* table /* src: GUESS (low) */, BSIStream* key /* src: GUESS (low) */, u64*** headSlot /* src: GUESS (medium) */, Struct_141562db0_owner* owner /* src: GUESS (low) */) {
+extern "C" void sub_141562db0(BSShaderPackageManager* table /* src: GUESS (low) */, BSIStream* key /* src: GUESS (low) */, u64*** headSlot /* src: GUESS (medium) */, Struct_141562db0_owner* owner /* src: GUESS (low) */) {
     AutoMemContext tag(MC_RENDER_SHADER);  // src: GUESS (low) (allocation tag set for the duration of the call)
     u64* node = BSGraphics_Renderer_CreatePixelShaderFromStream(BSGraphics_gRenderer, (char*)key);  // src: GUESS (medium) (newly allocated entry)
     if (node) {

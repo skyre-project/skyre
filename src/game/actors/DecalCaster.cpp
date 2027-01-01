@@ -254,9 +254,8 @@ hkpAllCdPointCollector* DecalCaster::GetInstance(float r /* src: GUESS (medium) 
             cur = 0;
             if (raw) {
                 unsigned id = Bump();  // src: GUESS (medium) ctor id
-                try {
-                    cur = DecalCaster_ctor(raw, kFloat_256, id);
-                } catch (...) { throw; }  // retail 0x14105e21e: r8d = id
+                // retail 0x14105e21e: r8d = id
+                cur = DecalCaster_ctor(raw, kFloat_256, id);
             }
             DecalCaster_pLargeInstance = cur;
         }
@@ -268,9 +267,8 @@ hkpAllCdPointCollector* DecalCaster::GetInstance(float r /* src: GUESS (medium) 
             cur = 0;
             if (raw) {
                 unsigned id = Bump();  // src: GUESS (medium) ctor id
-                try {
-                    cur = DecalCaster_ctor(raw, kFloat_32, id);
-                } catch (...) { throw; }  // retail 0x14105e282: r8d = id
+                // retail 0x14105e282: r8d = id
+                cur = DecalCaster_ctor(raw, kFloat_32, id);
             }
             DecalCaster_pSmallInstance = cur;
         }

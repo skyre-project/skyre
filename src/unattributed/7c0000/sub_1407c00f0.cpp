@@ -15,17 +15,13 @@ struct IAllocatorFunctor;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];
 
-extern "C" unsigned long long sub_1407c00f0(clib::BSTArray<void>* array /* src: GUESS (medium) */, unsigned* elem /* src: GUESS (medium) */) {
+extern "C" unsigned long long sub_1407c00f0(clib::BSTArray<void>* array /* src: GUESS (medium) */, unsigned* elem /* src: GUESS (medium) */) throw(...) {
     unsigned slotIndex;  // src: GUESS (medium)
-    try {
-        void* allocFunctor[4];  // src: GUESS (low)
-        allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocFunctor[1] = array;
-        slotIndex = BSTArrayBase_AddUninitialized(&array->size, allocFunctor,  // src: GUESS (low)
-                                                  array->capacity, 0x10);
-    } catch (...) {
-        throw;
-    }
+    void* allocFunctor[4];  // src: GUESS (low)
+    allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocFunctor[1] = array;
+    slotIndex = BSTArrayBase_AddUninitialized(&array->size, allocFunctor,  // src: GUESS (low)
+                                              array->capacity, 0x10);
     // Copy the 16-byte element into the slot returned by the allocator.
     unsigned* slot = (unsigned*)((Struct_1407c00f0_data_el*)array->data)[(unsigned long long)slotIndex].unk00;  // src: GUESS (medium)
     slot[0] = elem[0];

@@ -13,12 +13,10 @@ struct Functor {
 };
 }
 
-extern "C" void sub_14017e070(clib::BSTArray<void>* self, int* val /* src: GUESS (medium) */) {
+extern "C" void sub_14017e070(clib::BSTArray<void>* self, int* val /* src: GUESS (medium) */) throw(...) {
     Functor f((char*)self);  // src: GUESS (medium) -- functor passed to sub_140ce0a20
     unsigned i;  // src: GUESS (high) -- index returned by sub_140ce0a20, 0xFFFFFFFF = not found
-    try {
-        i = BSTArrayBase_AddUninitialized(&self->size, &f, self->capacity, 4);
-    } catch (...) { throw; }
+    i = BSTArrayBase_AddUninitialized(&self->size, &f, self->capacity, 4);
     if (i != 0xFFFFFFFFu) {
         int* dst = (int*)*(char**)self + i;  // src: GUESS (medium) -- element slot at index i
         *dst = *val;

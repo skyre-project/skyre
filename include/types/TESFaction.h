@@ -132,17 +132,17 @@ struct TESFaction : public TESForm, public TESFullName, public TESReactionForm {
     SKD_METHOD void ModCrimeGoldValue(TESBoundObject* key, int delta); // sub_1403b5360
     SKD_METHOD unsigned GetCrimeGoldValue(unsigned long long hashKey /* src: GUESS (medium) */); // sub_1403b5480
     SKD_METHOD void ResetResistArrestTimeStamp();       // sub_1403b5520
-    SKD_METHOD void ClearRankDataList();                // sub_1403b5750
+    __declspec(noinline) void ClearRankDataList();                // sub_1403b5750
     SKD_METHOD void AddRankDataAtIndex(int index /* src: GUESS (medium) */, void** rank /* src: GUESS (medium) */); // sub_1403b59d0
     SKD_METHOD int ProcessReactions();                  // sub_1403b5b70
-    SKD_METHOD TESFaction* Destruct_1403b5fc0();        // sub_1403b5fc0
+    __declspec(noinline) TESFaction* Destruct_1403b5fc0();        // sub_1403b5fc0
     SKD_METHOD void* SetFlag0x10_WithNotify();          // sub_1401de060
     SKD_METHOD void TryResetVendorContainer();          // sub_1403b4780
     SKD_METHOD bool GetPCAnEnemy();                     // sub_1403b4a90
     SKD_METHOD long long SetFactionReaction(TESFaction* pFaction /* name src: FO4_PDB */, int reaction /* name src: FO4_PDB */); // sub_1403b4f20
     SKD_METHOD long long ModFactionReaction(TESFaction* pFaction /* name src: FO4_PDB */, int reaction /* name src: FO4_PDB */); // sub_1403b4f60
     static SKD_METHOD long long CheckFactionReactions();  // sub_1403b5680
-    SKD_METHOD __int64* RemoveRank(long long key /* src: GUESS (high) */); // sub_1403b5830
+    __declspec(noinline) __int64* RemoveRank(long long key /* src: GUESS (high) */); // sub_1403b5830
     SKD_METHOD char IsPlayerResistingArrest();          // sub_1403b5590
     SKD_METHOD char* GetRankName(int index /* src: GUESS (medium) */, Struct_14020d100* candidates /* src: GUESS (medium) */); // sub_1403b48f0
     SKD_METHOD long long GetRankInsignia(int aiRank /* name src: FO4_PDB */); // sub_1403b4970

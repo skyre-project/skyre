@@ -32,7 +32,7 @@ struct bhkFilteredCdBodyCollector {
     unsigned char _pad_1C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkFilteredCdBodyCollector* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1406d0850
+    __declspec(noinline) bhkFilteredCdBodyCollector* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1406d0850
     SKD_METHOD void addCdBodyPair(char* ctx /* src: GUESS (low) */, char* rootNode /* src: GUESS (medium) */);       // sub_14109f090
 };
 

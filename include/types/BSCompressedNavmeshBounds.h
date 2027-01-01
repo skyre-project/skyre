@@ -7,9 +7,8 @@
 #include "skd.h"
 #include "types/_nested.h"
 
-struct Struct_1411ecb00;  // classhdr: method type
 struct BSCompressedNavmeshBounds {
-    SKD_METHOD Struct_1411ecb00* Construct_1411ecb00(); // sub_1411ecb00
+    SKD_METHOD BSCompressedNavmeshBounds* Construct_1411ecb00(); // sub_1411ecb00
     SKD_METHOD void Destruct_1411ecb70();               // sub_1411ecb70
     SKD_METHOD void* FromBSNavmeshBounds(void* src__p); // sub_1411ecc00
     SKD_METHOD unsigned long long ToBSNavmeshBounds(void* arBounds__p); // sub_1411ece40

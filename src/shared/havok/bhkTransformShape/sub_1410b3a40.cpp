@@ -9,8 +9,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
-
 
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141826ec8[];
@@ -18,20 +18,25 @@ extern "C" char DAT_141a8dd58[];
 extern "C" int DAT_143337858;
 extern "C" int DAT_143338920;
 
-// Allocates and constructs a bhkTransformShape (0x28 bytes) under a module-TLS tag scope; returns it or null.
-extern "C" bhkTransformShape* sub_1410b3a40() {
-    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (medium) (restores the previous tag on scope exit)
-    bhkShape* shape = (bhkShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
-    if (shape) {
-        shape->Construct();  // src: GUESS (low)
+MADE_BY(bhkRefObject, 0x28, 141082510);
+namespace made {
+namespace {
+struct bhkTransformShape : bhkRefObject {
+    __forceinline bhkTransformShape() {
+        bhkShape* shape = (bhkShape*)this;
         ((void**)shape)[3] = 0;  // serializable (0x18) cleared
         *(void**)shape = bhkShape_vftable;
         *(int*)((char*)shape + 0x20) = 0;  // materialID (0x20) cleared
         ++bhkShape_iCount;
         *(void**)shape = bhkTransformShape_vftable;
         ++g_bhkTransformShape_count;
-    } else {
-        shape = 0;
     }
-    return (bhkTransformShape*)shape;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// Allocates and constructs a bhkTransformShape (0x28 bytes) under a module-TLS tag scope; returns it or null.
+extern "C" bhkTransformShape* sub_1410b3a40() throw(...) {
+    AutoMemContext context(MC_HAVOK_SHAPE);
+    return (bhkTransformShape*)new made::bhkTransformShape;
 }

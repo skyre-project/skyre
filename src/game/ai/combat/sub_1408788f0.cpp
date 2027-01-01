@@ -11,16 +11,12 @@ struct Struct_1408788f0_slot {
 static_assert(sizeof(Struct_1408788f0_slot) == 0x8, "Struct_1408788f0_slot layout");
 }
 
-extern "C" void sub_1408788f0(Struct_1408788f0_slot* slot /* src: GUESS (high) */) {
-    try {
-        NiRefObject* obj = (NiRefObject*)slot->sharedRef;  // src: GUESS (medium)
-        if (obj) {
-            long refCount = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);  // src: GUESS (medium)
-            if (refCount == 1) {
-                obj->DeleteThis();
-            }
+extern "C" void sub_1408788f0(Struct_1408788f0_slot* slot /* src: GUESS (high) */) noexcept {
+    NiRefObject* obj = (NiRefObject*)slot->sharedRef;  // src: GUESS (medium)
+    if (obj) {
+        long refCount = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);  // src: GUESS (medium)
+        if (refCount == 1) {
+            obj->DeleteThis();
         }
-    } catch (...) {
-        throw;
     }
 }

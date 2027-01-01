@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_1414524f0_s) == 0x28, "Struct_1414524f0_s layout");
 
 extern "C" void FixedString_Append_53610(long long* self, const char* text, unsigned long long length);  // 141453610
 
-extern "C" long long* sub_1414524f0(long long* self, long long* other /* src: GUESS (medium) */) {
+extern "C" long long* sub_1414524f0(long long* self, long long* other /* src: GUESS (medium) */) throw(...) {
     Struct_1414524f0_d* d = (Struct_1414524f0_d*)self;
     Struct_1414524f0_s* s = (Struct_1414524f0_s*)other;
     d->heapBegin = 0;
@@ -39,21 +39,19 @@ extern "C" long long* sub_1414524f0(long long* self, long long* other /* src: GU
     d->length = 0;
     d->inlineChars = 0;
     d->heapEnd = d->heapBegin;
-    try {
-        if (s->heapCapacity == s->heapBegin) {
-            FixedString_Append_53610(self, (const char*)&s->inlineChars, s->length);
-        } else {
-            if (self != other) {
-                d->heapBegin = s->heapBegin;
-                d->heapEnd = s->heapEnd;
-                d->heapCapacity = s->heapCapacity;
-                s->heapBegin = 0;
-                s->heapEnd = 0;
-                s->heapCapacity = 0;
-            }
-            d->length = s->length;
+    if (s->heapCapacity == s->heapBegin) {
+        FixedString_Append_53610(self, (const char*)&s->inlineChars, s->length);
+    } else {
+        if (self != other) {
+            d->heapBegin = s->heapBegin;
+            d->heapEnd = s->heapEnd;
+            d->heapCapacity = s->heapCapacity;
+            s->heapBegin = 0;
+            s->heapEnd = 0;
+            s->heapCapacity = 0;
         }
-    } catch (...) { throw; }
+        d->length = s->length;
+    }
     s->length = 0;
     s->inlineChars = 0;
     s->heapEnd = s->heapBegin;

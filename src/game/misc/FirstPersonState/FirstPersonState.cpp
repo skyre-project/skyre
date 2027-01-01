@@ -856,15 +856,11 @@ void FirstPersonState::UpdateSittingRotation() {
         float limit = fFirstPersonSittingAngleLimit_Camera;  // src: GUESS (medium) clamp bound, may be overridden below
         ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) thread-local storage block
         if (Papyrus_ObjectReference_Say_guard > tls[g_tls_index]->initThreadEpoch) {
-            try {
-                ((void (*)(void* guard))crt_Init_thread_header)(&Papyrus_ObjectReference_Say_guard);
-                if (Papyrus_ObjectReference_Say_guard == -1) {
-                    ((BGSDefaultObjectManager * (*)(void* self)) BGSDefaultObjectManager_ctor)(g_BGSDefaultObjectManager);
-                    crt_atexit(DestroyDefaultObjectManagerAtExit);
-                    ((void (*)(void* guard))crt_Init_thread_footer)(&Papyrus_ObjectReference_Say_guard);
-                }
-            } catch (...) {
-                throw;
+            ((void (*)(void* guard))crt_Init_thread_header)(&Papyrus_ObjectReference_Say_guard);
+            if (Papyrus_ObjectReference_Say_guard == -1) {
+                ((BGSDefaultObjectManager * (*)(void* self)) BGSDefaultObjectManager_ctor)(g_BGSDefaultObjectManager);
+                crt_atexit(DestroyDefaultObjectManagerAtExit);
+                ((void (*)(void* guard))crt_Init_thread_footer)(&Papyrus_ObjectReference_Say_guard);
             }
         }
         if ((*(char*)&g_FirstPersonState_flag) && g_pTESGlobal && g_pTESGlobal->value > 0.0f)

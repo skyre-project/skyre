@@ -28,21 +28,17 @@ struct Buf {
     char data[0x21];
 };
 
-extern "C" Buf* sub_141262fb0(Buf* self, Struct_141262fb0_a2* source /* src: GUESS (medium) */) {
-    try {
-        ((Struct_141262fb0_a1*)self)->begin = 0;
-        ((Struct_141262fb0_a1*)self)->end = 0;
-        ((Struct_141262fb0_a1*)self)->capacityEnd = 0;
-        ((Struct_141262fb0_a1*)self)->length = 0;
-        ((Struct_141262fb0_a1*)self)->inlineText = 0;
-        ((Struct_141262fb0_a1*)self)->end = *(unsigned long long*)self;
-        unsigned long long n = ((unsigned long long*)source)[3];
-        const char* unk20 = (const char*)((unsigned long long*)source)[0];
-        if (((unsigned long long*)source)[2] == ((unsigned long long*)source)[0])
-            unk20 = (const char*)&source->inlineText;
-        FixedString_39_Append(self, unk20, n);
-        return self;
-    } catch (...) {
-        throw;
-    }
+extern "C" Buf* sub_141262fb0(Buf* self, Struct_141262fb0_a2* source /* src: GUESS (medium) */) throw(...) {
+    ((Struct_141262fb0_a1*)self)->begin = 0;
+    ((Struct_141262fb0_a1*)self)->end = 0;
+    ((Struct_141262fb0_a1*)self)->capacityEnd = 0;
+    ((Struct_141262fb0_a1*)self)->length = 0;
+    ((Struct_141262fb0_a1*)self)->inlineText = 0;
+    ((Struct_141262fb0_a1*)self)->end = *(unsigned long long*)self;
+    unsigned long long n = ((unsigned long long*)source)[3];
+    const char* unk20 = (const char*)((unsigned long long*)source)[0];
+    if (((unsigned long long*)source)[2] == ((unsigned long long*)source)[0])
+        unk20 = (const char*)&source->inlineText;
+    FixedString_39_Append(self, unk20, n);
+    return self;
 }

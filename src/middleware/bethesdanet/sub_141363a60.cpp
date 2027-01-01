@@ -1,6 +1,6 @@
 // name: bnet::Mods::MediaUploadInitiateRequest::OnResponse  // src: GUESS (confidence: medium) (slot 3 of its vtable, the answer handler: keeps the answer, checks the status and reads the JSON or fails; class from the error texts of its answer handler)
 // sub_141363a60: MediaUploadInitiateRequest JSON response handler
-#include "types/Struct_14134a900.h"
+#include "bnet_http_response.h"
 #include <stdint.h>
 #include <string.h>
 #include "global_names.h"  // global names
@@ -66,10 +66,10 @@ extern "C" int FindJsonMemberDefault(char* a, const char* b, void* c);  // 1413e
 extern "C" unsigned long long ConvertMediaUploadCompleteResponse(void* json, unsigned long long mediaId, unsigned long long* error, unsigned long long request);  // 141400da0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" uint64_t* sub_141363a60(uint64_t* client /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (medium) */, Struct_14134a900* reply /* src: GUESS (medium) */) {
+extern "C" uint64_t* sub_141363a60(uint64_t* client /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     void* resp = out;
     sub_141363ea0(client, reply);
-    long long err = bnet_Mods_MapError(reply->status, reply->errorCode, reply->errorContext);
+    long long err = bnet_Mods_MapError(reply->status, reply->code, reply->context);
     if (bnet_HttpResponse_HasError((char*)reply)) {
         (*(void (**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, out, err);
     } else {

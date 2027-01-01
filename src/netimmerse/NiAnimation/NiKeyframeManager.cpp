@@ -222,26 +222,22 @@ char NiKeyframeManager::Add(NiSequence* refObj /* src: FO4_PDB */ /* src: GUESS 
 // static
 NiKeyframeManager* NiKeyframeManager::Construct_140f7d930() {
     SKD_FN(140f7d930);
-    try {
-        AutoMemContext scope(MC_GB_ANIMATION);
-        NiKeyframeManager* obj = (NiKeyframeManager*)MemoryManager::Instance().Allocate(0x70, 0, false);  // src: GUESS (medium)
-        if (obj) {
-            obj->Construct();  // src: GUESS (low)
-            *(void**)obj = NiKeyframeManager_vftable;
-            Struct_140f7d930_map* map = (Struct_140f7d930_map*)&obj->map[0];  // src: GUESS (low)
-            map->vtbl = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_NiPointer_NiSequence_vftable;
-            map->capacity = 0x25;
-            map->unk18 = 0;
-            Opaque_140f7d930_table* table = (Opaque_140f7d930_table*)crt_NiMalloc(0x128);  // src: GUESS (medium)
-            map->table = table;
-            crt_memset(table, 0, (unsigned long long)map->capacity << 3);
-            map->unk20 = 0;
-            map->vtbl = NiTStringPointerMap_NiPointer_NiSequence_vftable;
-        }
-        return obj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    AutoMemContext scope(MC_GB_ANIMATION);
+    NiKeyframeManager* obj = (NiKeyframeManager*)MemoryManager::Instance().Allocate(0x70, 0, false);  // src: GUESS (medium)
+    if (obj) {
+        obj->Construct();  // src: GUESS (low)
+        *(void**)obj = NiKeyframeManager_vftable;
+        Struct_140f7d930_map* map = (Struct_140f7d930_map*)&obj->map[0];  // src: GUESS (low)
+        map->vtbl = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_NiPointer_NiSequence_vftable;
+        map->capacity = 0x25;
+        map->unk18 = 0;
+        Opaque_140f7d930_table* table = (Opaque_140f7d930_table*)crt_NiMalloc(0x128);  // src: GUESS (medium)
+        map->table = table;
+        crt_memset(table, 0, (unsigned long long)map->capacity << 3);
+        map->unk20 = 0;
+        map->vtbl = NiTStringPointerMap_NiPointer_NiSequence_vftable;
     }
+    return obj;  // src: GUESS (low)
 }
 
 // sub_140f7dc40  name: NiKeyframeManager::NiKeyframeManager  // src: LE_MAP (??0NiKeyframeManager@@IAE@XZ, best candidate within its source file (tools: small pool), confidence: low: score 6.8, 2.2 above the next one)
@@ -250,24 +246,20 @@ NiKeyframeManager* NiKeyframeManager::Construct_140f7d930() {
 // static
 NiKeyframeManager* NiKeyframeManager::Construct_140f7dc40() {
     SKD_FN(140f7dc40);
-    try {
-        AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (medium) RAII restore of the alloc tag
-        NiKeyframeManager* obj = (NiKeyframeManager*)MemoryManager::Instance().Allocate(0x70, 0, false);  // src: GUESS (medium) allocated 0x70-byte object
-        if (obj) {
-            obj->Construct();  // src: GUESS (low)
-            *(void**)obj = NiKeyframeManager_vftable;
-            Struct_140f7dc40_table* table = (Struct_140f7dc40_table*)&obj->map[0];  // src: GUESS (medium) embedded sub-object at +0x48
-            table->vtbl = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_NiPointer_NiSequence_vftable;
-            table->capacity = 0x25;  // slot count
-            table->unk18 = 0;
-            Opaque_140f7dc40_slots* slots = (Opaque_140f7dc40_slots*)crt_NiMalloc(0x128);  // src: GUESS (medium) slot array allocation
-            table->slots = slots;
-            crt_memset(slots, 0, (unsigned long long)table->capacity << 3);  // zero 8-byte slots
-            table->unk20 = 0;
-            table->vtbl = NiTStringPointerMap_NiPointer_NiSequence_vftable;
-        }
-        return obj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (medium) RAII restore of the alloc tag
+    NiKeyframeManager* obj = (NiKeyframeManager*)MemoryManager::Instance().Allocate(0x70, 0, false);  // src: GUESS (medium) allocated 0x70-byte object
+    if (obj) {
+        obj->Construct();  // src: GUESS (low)
+        *(void**)obj = NiKeyframeManager_vftable;
+        Struct_140f7dc40_table* table = (Struct_140f7dc40_table*)&obj->map[0];  // src: GUESS (medium) embedded sub-object at +0x48
+        table->vtbl = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_NiPointer_NiSequence_vftable;
+        table->capacity = 0x25;  // slot count
+        table->unk18 = 0;
+        Opaque_140f7dc40_slots* slots = (Opaque_140f7dc40_slots*)crt_NiMalloc(0x128);  // src: GUESS (medium) slot array allocation
+        table->slots = slots;
+        crt_memset(slots, 0, (unsigned long long)table->capacity << 3);  // zero 8-byte slots
+        table->unk20 = 0;
+        table->vtbl = NiTStringPointerMap_NiPointer_NiSequence_vftable;
     }
+    return obj;  // src: GUESS (low)
 }

@@ -15,7 +15,10 @@
 struct GColor {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
-    unsigned char _pad_0[0x4];
+    unsigned char blue;                       // 00  src: GUESS (medium)
+    unsigned char green;                      // 01  src: GUESS (low)
+    unsigned char red;                        // 02  src: GUESS (medium)
+    unsigned char _pad_3[0x1];
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long GetHSV(unsigned int* hue /* src: GUESS (medium) */, unsigned int* saturation /* src: GUESS (medium) */, unsigned int* value /* src: GUESS (medium) */); // sub_140e75590

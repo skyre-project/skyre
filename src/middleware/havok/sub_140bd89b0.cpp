@@ -25,10 +25,10 @@ static_assert(sizeof(Struct_140bd89b0_a1) == 0x10, "Struct_140bd89b0_a1 layout")
 extern "C" __int64 hkStringPtr_dtor(void* elem);  // 140aa77d0
 extern "C" char DAT_1420bce08[];
 
-extern "C" __int64 sub_140bd89b0(Struct_140bd89b0_a1* self /* src: GUESS (high) */) {
+extern "C" __int64 sub_140bd89b0(Struct_140bd89b0_a1* self /* src: GUESS (high) */) throw(...) {
     int i = self->size - 1;
     __int64 result = 0;
-    try {
+    {
         if (i >= 0) {
             char* p = (char*)(self->data)[(__int64)i].unk00;
             do {
@@ -46,7 +46,5 @@ extern "C" __int64 sub_140bd89b0(Struct_140bd89b0_a1* self /* src: GUESS (high) 
         self->capacityAndFlags = 0x80000000u;
         self->data = 0;
         return result;
-    } catch (...) {
-        throw;
     }
 }

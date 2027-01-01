@@ -8,15 +8,15 @@
 #include "types/_nested.h"
 
 struct TESFile;  // classhdr: method type
-struct Struct_14044bcd0;  // classhdr: method type
+struct BGSPackageDataList;
 struct BGSProcedureBase__ParameterArray {
     SKD_METHOD unsigned long long Load(TESFile* file /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */); // sub_14045c3b0
-    SKD_METHOD void SetPointerMode(Struct_14044bcd0* context /* src: GUESS (low) */); // sub_14045c4f0
-    SKD_METHOD void SetIndexMode(Struct_14044bcd0* ctx /* src: GUESS (low) */); // sub_14045c550
+    SKD_METHOD void SetPointerMode(BGSPackageDataList* context /* src: GUESS (low) */); // sub_14045c4f0
+    SKD_METHOD void SetIndexMode(BGSPackageDataList* ctx /* src: GUESS (low) */); // sub_14045c550
     SKD_METHOD long long SetParam(unsigned int index /* src: GUESS (medium) */, long long value /* src: GUESS (medium) */); // sub_14045c5b0
     SKD_METHOD long long SetParamByUID(unsigned int index /* src: GUESS (medium) */, unsigned char value /* src: GUESS (medium) */); // sub_14045c600
     SKD_METHOD long long Copy(clib::BSTArray<void>* apSource /* name src: FO4_PDB */); // sub_14045c280
-    SKD_METHOD long long GetParam(unsigned index /* src: GUESS (medium) */, Struct_14044bcd0* ctx /* src: GUESS (low) */); // sub_14045c380
+    SKD_METHOD long long GetParam(unsigned index /* src: GUESS (medium) */, BGSPackageDataList* ctx /* src: GUESS (low) */); // sub_14045c380
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     clib::BSTArray<void> parameters;          // 00  BSTArray  // src: FO4_PDB (confidence: high) ParameterArray::ParametersA (entry array walked in SetIndexMode) // size: src: FO4_PDB (confidence: high) ParameterArray::ParametersA.iSize (loop bound over the entries in SetIndexMode)

@@ -54,7 +54,7 @@ struct CombatMagicCasterDisarm : public CombatMagicCaster {
     SKD_METHOD unsigned int CheckStartCast_140835fb0(CombatController* apCombatController /* name src: FO4_PDB */); // sub_140835fb0
     SKD_METHOD CombatMagicCasterDisarm* DeletingDtor(unsigned int flags);       // sub_14083efd0
     static SKD_METHOD bool CheckShouldEquip(CombatInventoryItemMagicT* self, CombatInventoryItemMagicT* owner /* src: GUESS (low) */); // sub_140835d50
-    SKD_METHOD unsigned GetObjectType_140850970();      // sub_140850970
+    __declspec(noinline) unsigned GetObjectType_140850970();      // sub_140850970
 };
 
 static_assert(sizeof(CombatMagicCasterDisarm) == 0x20, "CombatMagicCasterDisarm layout");

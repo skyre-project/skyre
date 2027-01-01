@@ -1,7 +1,6 @@
 // CombatTargetMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatTargetMap.h
 #include "types/CombatTargetMap.h"
-#include "types/Struct_14085bd20.h"
 #include <windows.h>
 #include <stdint.h>
 #include "types/_nested.h"
@@ -296,9 +295,9 @@ struct ScrapArray {
 
 // sub_14085bd20  name: CombatTargetMap::CombatTargetMap  // src: LE_MAP (??0CombatTargetMap@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14085bd20: init object (zero fields, set vtbl at +0x18), construct member at +0x30, return this
-Struct_14085bd20* CombatTargetMap::Construct_14085bd20() {
+CombatTargetMap* CombatTargetMap::Construct_14085bd20() {
     SKD_FN(14085bd20);
-    Struct_14085bd20* self /* src: GUESS (medium) */ = (Struct_14085bd20*)this;
+    CombatTargetMap* self /* src: GUESS (medium) */ = (CombatTargetMap*)this;
     *(unsigned long long*)&self->unk0C = 0;
     self->unk14 = 0;
     self->unk18 = g_CombatTargetMap_ctor_data;
@@ -526,7 +525,7 @@ LABEL_17:
 // Reconstruct sub_14085bfa0: lock scatter table, query scrap array of angle entries, and test angular delta threshold.
 bool CombatTargetMap::CanReserveTarget(unsigned int reserveKey /* src: GUESS (medium) */, int* refKey /* src: GUESS (medium) */, float* windowRange /* src: GUESS (medium) */) {
     SKD_FN(14085bfa0);
-    Struct_14085bd20* lockedMap = (Struct_14085bd20*)this;
+    CombatTargetMap* lockedMap = (CombatTargetMap*)this;
     LockGuard_14085bfa0 guard((unsigned*)&lockedMap->lock);
 
     unsigned int hash;

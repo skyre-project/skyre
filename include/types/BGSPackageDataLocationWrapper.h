@@ -41,7 +41,7 @@ struct BGSPackageDataLocationWrapper : public IPackageDataAIWorldLocationHandle 
     IAIWorldLocation* location;               // 10  (retail code: IAIWorldLocation)  // src: FO4_PDB +0x10 (old: iaiWorldLocation)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** Destruct();                       // sub_14044e210
+    __declspec(noinline) void** Destruct();                       // sub_14044e210
     SKD_METHOD void** Copy(void** apSource /* name src: FO4_PDB */);          // sub_14044e290
     SKD_METHOD void* LoadGame(Opaque_14044e330_input* apLoadGameBuffer /* name src: FO4_PDB */);         // sub_14044e330
     SKD_METHOD __int64 GetDescription(Opaque_14044e370_out* out /* src: GUESS (low) */);      // sub_14044e370

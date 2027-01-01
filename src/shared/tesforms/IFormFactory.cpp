@@ -1,13 +1,13 @@
 // IFormFactory: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/IFormFactory.h
+#include "form_factory.h"
+extern "C" char DAT_141825de0[];
+extern "C" char DAT_1418c22a8[];
 #include "types/IFormFactory.h"
 #include <string.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" char DAT_141825de0[];
 extern "C" char DAT_1417df350[];
-extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
-extern "C" char DAT_1418c22a8[];
 extern "C" unsigned char DAT_1421a3800;
 extern "C" void* DAT_1421a3810[];
 // Walks the 0x8A-entry object-factory table and dispatches each non-null entry through the ObjectFactoryVisitor vtable (slot 1) while the visitor returns 1.
@@ -47,30 +47,18 @@ struct ObjectTypeFinder {
 
 // sub_1402f83d0  name: BGSFormFactoryBase::BGSFormFactoryBase  // src: GUESS (confidence: low) (ctor-style: sets derived vptr, calls base init with form type 0x3d, then sets IFormFactory vptr)
 // sub_1402f83d0: ctor-style thunk; sets derived vptr, calls sub_1401e2e40(0x3d), sets IFormFactory vptr, returns it.
-void** IFormFactory::BGSFormFactoryBase() {
+void** IFormFactory::BGSFormFactoryBase() noexcept {
     SKD_FN(1402f83d0);
-    try {
-        *((void**)this) = TESObjectREFRFactory_vftable;
-        IFormFactory_UnregisterFormFactory(0x3d);
-        *((void**)this) = IFormFactory_vftable;
-        return (void**)IFormFactory_vftable;
-    } catch (...) {
-        throw;
-    }
+    ((form_factory::Factory<61, TESObjectREFRFactory_vftable>*)this)->~Factory();
+    return (void**)IFormFactory_vftable;
 }
 
 // sub_140446bc0  name: ActorValueFormFactory::~ActorValueFormFactory  // src: GUESS (confidence: medium) (writes the vtable of this class and doesn't return this, so a destructor)
 // sub_140446bc0: ctor-like stub; sets ActorValueFormFactory vptr, calls sub_1401e2e40(0x5f), resets vptr to IFormFactory.
-void* IFormFactory::ActorValueFormFactory() {
+void* IFormFactory::ActorValueFormFactory() noexcept {
     SKD_FN(140446bc0);
-    try {
-        *((void**)this) = ActorValueFormFactory_vftable;
-        IFormFactory_UnregisterFormFactory(0x5f);
-        *((void**)this) = IFormFactory_vftable;
-    } catch (...) {
-        throw;
-    }
-    return IFormFactory_vftable;
+    ((form_factory::Factory<95, ActorValueFormFactory_vftable>*)this)->~Factory();
+    return (void*)IFormFactory_vftable;
 }
 
 // sub_1401e2e40  name: IFormFactory::UnregisterFormFactory  // src: FO4_PDB (order: between 1401e2d80 and 1401e34d0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 79, here 79)
@@ -95,23 +83,19 @@ void IFormFactory::VisitObjectFactories(void* visitorOwner__p) {
     ObjectFactoryVisitor visitor;  // src: GUESS (medium)
     visitor.vt = (void**)ObjectFactoryVisitor_vftable;
     visitor.self = visitorOwner;
-    try {
-        if ((*(char*)&bFormFactoriesInitialized)) {
-            int result = 1;  // src: GUESS (medium)
-            unsigned int index = 0;  // src: GUESS (medium)
-            void** entry = (void**)((char*)pFormFactoriesA);  // src: GUESS (medium)
-            do {
-                if (result != 1)
-                    break;
-                if (*entry) {
-                    result = ((int (*)(void*, void*))(visitor.vt[1]))(&visitor, *entry);
-                }
-                ++index;
-                ++entry;
-            } while (index < 0x8A);
-        }
-    } catch (...) {
-        throw;
+    if ((*(char*)&bFormFactoriesInitialized)) {
+        int result = 1;  // src: GUESS (medium)
+        unsigned int index = 0;  // src: GUESS (medium)
+        void** entry = (void**)((char*)pFormFactoriesA);  // src: GUESS (medium)
+        do {
+            if (result != 1)
+                break;
+            if (*entry) {
+                result = ((int (*)(void*, void*))(visitor.vt[1]))(&visitor, *entry);
+            }
+            ++index;
+            ++entry;
+        } while (index < 0x8A);
     }
 }
 

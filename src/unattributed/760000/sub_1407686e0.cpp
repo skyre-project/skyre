@@ -3,18 +3,14 @@
 #include "types/NiTMap.h"
 #include "types/NiTMapBase.h"
 #include "global_names.h"  // global names
-extern "C" void crt_NiFree(const char* a);  // 140eaca30
+extern "C" void crt_NiFree(const char* a) throw(...);  // 140eaca30
 extern "C" char DAT_141929680[];
 extern "C" char DAT_141929640[];
 
 extern "C" void sub_1407686e0(NiTMap* self /* src: GUESS (medium) */) noexcept {
-    try {
-        *((void**)self) = NiTMap_int_char_vftable;
-        self->RemoveAll();
-        *((void**)self) = NiTMapBase_DFALL_NiTMapItem_int_char_int_char_vftable;
-        self->RemoveAll();
-        crt_NiFree((char*)((void**)self)[2]);
-    } catch (...) {
-        throw;
-    }
+    *((void**)self) = NiTMap_int_char_vftable;
+    self->RemoveAll();
+    *((void**)self) = NiTMapBase_DFALL_NiTMapItem_int_char_int_char_vftable;
+    self->RemoveAll();
+    crt_NiFree((char*)((void**)self)[2]);
 }

@@ -33,15 +33,11 @@ long long* BGSVoiceType::Construct() {
 // sub_1403aeb90: BGSVoiceType destructor thunk (vptr store, base dtor, member dtor, tail-call to base helper)
 void** BGSVoiceType::Destruct() {
     SKD_FN(1403aeb90);
-    try {
-        // install the BGSVoiceType vtable before running base/member teardown
-        *((void**)this) = BGSVoiceType_vftable;
-        TESForm_ClearData();
-        FreeBlockAndNull((void**)this + 5);
-        return (void**)this->TESForm::Destruct();
-    } catch (...) {
-        throw;
-    }
+    // install the BGSVoiceType vtable before running base/member teardown
+    *((void**)this) = BGSVoiceType_vftable;
+    TESForm_ClearData();
+    FreeBlockAndNull((void**)this + 5);
+    return (void**)this->TESForm::Destruct();
 }
 
 // sub_1403aebd0  name: BGSVoiceType::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)

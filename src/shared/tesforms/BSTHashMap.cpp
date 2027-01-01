@@ -169,33 +169,29 @@ long long BSTHashMap::Destruct_140293b10() {
     SKD_FN(140293b10);
     clib::BSTScatterTableBody* self /* src: GUESS (medium) */ = (clib::BSTScatterTableBody*)this;
     s64 retval = 0;  // src: GUESS (low) always returned as 0
-    try {
-        Struct_140293b10_entry* entry = (Struct_140293b10_entry*)self->entries;  // src: GUESS (medium) entry array base
-        if (entry) {
-            int remaining = self->capacity;  // src: GUESS (medium) entry count
-            if (remaining) {
-                do {
-                    --remaining;
-                    if (entry->next) {
-                        // releases the entry's payload before clearing its slot
-                        BSTScatterTable_NoOpFunctor(entry, ((Struct_140293b10_entry_2*)entry)->unk04);
-                        entry->next = 0;
-                    }
-                    ++entry;
-                } while (remaining);
-                entry = (Struct_140293b10_entry*)self->entries;
-            }
-            // one-time init of the memory manager; state 2 means already initialised
-            MemoryManager::Instance().Deallocate(entry, false);  // MemoryManager::Deallocate
-            *(long long*)((Struct_140293b10_self*)self)->capacity = 0;
-            self->entries = 0;
-            self->good = 0;
-        } else {
-            *(long long*)((Struct_140293b10_self*)self)->capacity = 0;
-            self->good = 0;
+    Struct_140293b10_entry* entry = (Struct_140293b10_entry*)self->entries;  // src: GUESS (medium) entry array base
+    if (entry) {
+        int remaining = self->capacity;  // src: GUESS (medium) entry count
+        if (remaining) {
+            do {
+                --remaining;
+                if (entry->next) {
+                    // releases the entry's payload before clearing its slot
+                    BSTScatterTable_NoOpFunctor(entry, ((Struct_140293b10_entry_2*)entry)->unk04);
+                    entry->next = 0;
+                }
+                ++entry;
+            } while (remaining);
+            entry = (Struct_140293b10_entry*)self->entries;
         }
-    } catch (...) {
-        throw;
+        // one-time init of the memory manager; state 2 means already initialised
+        MemoryManager::Instance().Deallocate(entry, false);  // MemoryManager::Deallocate
+        *(long long*)((Struct_140293b10_self*)self)->capacity = 0;
+        self->entries = 0;
+        self->good = 0;
+    } else {
+        *(long long*)((Struct_140293b10_self*)self)->capacity = 0;
+        self->good = 0;
     }
     return retval;  // src: GUESS (low)
 }
@@ -270,32 +266,28 @@ void BSTHashMap::Destruct_14062bf20() {
 void BSTHashMap::Destruct_140cfbf10() {
     SKD_FN(140cfbf10);
     BSTHashMap* self = this;
-    try {
-        Struct_140cfbf10_entries* entries = (Struct_140cfbf10_entries*)self->entries;  // src: GUESS (medium) (array base at +0x20)
-        if (entries) {
-            unsigned count = self->capacity;  // src: GUESS (medium) (element count at +0x04)
-            if (count) {
-                do {
-                    --count;
-                    if (entries->next) {
-                        // release the live slot's payload before the array is freed
-                        EmptyFunction_fc190(entries, ((Struct_140cfbf10_entries_2*)entries)->unk08);
-                        entries->next = 0;
-                    }
-                    ++entries;
-                } while (count);
-                entries = (Struct_140cfbf10_entries*)self->entries;
-            }
-            // MemoryManager::Deallocate(mm, array, false)
-            MemoryManager::Instance().Deallocate(entries, false);
-            *(long long*)&self->capacity = 0;
-            self->entries = 0;
-            self->good = 0;
-        } else {
-            *(long long*)&self->capacity = 0;
-            self->good = 0;
+    Struct_140cfbf10_entries* entries = (Struct_140cfbf10_entries*)self->entries;  // src: GUESS (medium) (array base at +0x20)
+    if (entries) {
+        unsigned count = self->capacity;  // src: GUESS (medium) (element count at +0x04)
+        if (count) {
+            do {
+                --count;
+                if (entries->next) {
+                    // release the live slot's payload before the array is freed
+                    EmptyFunction_fc190(entries, ((Struct_140cfbf10_entries_2*)entries)->unk08);
+                    entries->next = 0;
+                }
+                ++entries;
+            } while (count);
+            entries = (Struct_140cfbf10_entries*)self->entries;
         }
-    } catch (...) {
-        throw;
+        // MemoryManager::Deallocate(mm, array, false)
+        MemoryManager::Instance().Deallocate(entries, false);
+        *(long long*)&self->capacity = 0;
+        self->entries = 0;
+        self->good = 0;
+    } else {
+        *(long long*)&self->capacity = 0;
+        self->good = 0;
     }
 }

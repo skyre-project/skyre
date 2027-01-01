@@ -6,7 +6,7 @@
 // tag-scope (TLS+0x768:=0x73) and appends the formID. Returns the release status.
 #include "mem_context.h"
 #include "mem_context.h"
-#include "types/Struct_14077be80.h"
+#include "types/ProcessLists.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
 #include <intrin.h>
@@ -23,16 +23,16 @@ extern "C" char vtbl_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAlloc
 extern "C" long DAT_143245558;  // owner thread id
 extern "C" long DAT_14324555c;  // recursion count
 
-extern "C" unsigned sub_1407812e0(Struct_14077be80* listOwner /* src: GUESS (medium) */, Actor* actor /* src: GUESS (high) */) {
+extern "C" unsigned sub_1407812e0(ProcessLists* listOwner /* src: GUESS (medium) */, Actor* actor /* src: GUESS (high) */) {
     BSRecursiveLock_Lock(&TempChangeListLock, 0);
 
     int formKey[2];  // src: GUESS (medium) (formID is out[0])
     actor->GetHandle((unsigned*)formKey);
     // BSTArray header of listOwner: data ptr +0x158, capacity +0x160, count +0x168
-    long long* formIdData = (long long*)&listOwner->unk158;  // src: GUESS (medium) (BSTArray data)
+    long long* formIdData = (long long*)&(*(uint64_t*)&listOwner->tempShouldMoves.data);  // src: GUESS (medium) (BSTArray data)
 
     int foundIdx = -1;  // src: GUESS (high)
-    if (listOwner->entryCount != 0) {
+    if (listOwner->tempShouldMoves.size != 0) {
         unsigned idx = 0;  // src: GUESS (high)
         do {
             if (((int*)(*formIdData))[(unsigned long long)idx] == formKey[0]) {
@@ -40,7 +40,7 @@ extern "C" unsigned sub_1407812e0(Struct_14077be80* listOwner /* src: GUESS (med
                 break;
             }
             idx = idx + 1;
-        } while (idx < listOwner->entryCount);
+        } while (idx < listOwner->tempShouldMoves.size);
     }
 
     if (foundIdx == -1 && actor->currentProcess != nullptr) {
@@ -52,7 +52,7 @@ extern "C" unsigned sub_1407812e0(Struct_14077be80* listOwner /* src: GUESS (med
             void* vt;
             long long* arr;
         } functor = {vtbl_1417e16e8, formIdData};
-        unsigned newIdx = BSTArrayBase_AddUninitialized(&listOwner->entryCount, &functor, listOwner->unk160, 4);  // src: GUESS (medium)
+        unsigned newIdx = BSTArrayBase_AddUninitialized(&listOwner->tempShouldMoves.size, &functor, listOwner->tempShouldMoves.capacity, 4);  // src: GUESS (medium)
         if (newIdx != 0xffffffff)
             ((int*)(*formIdData))[(unsigned long long)newIdx] = formKey[0];
         actor->boolBits |= 0x200;

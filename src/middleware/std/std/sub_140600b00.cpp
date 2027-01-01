@@ -9,10 +9,6 @@ struct Struct_140600b00_a1 {
 };
 static_assert(sizeof(Struct_140600b00_a1) == 0x10, "Struct_140600b00_a1 layout");
 }
-extern "C" long long sub_140600b00(Struct_140600b00_a1* callable /* src: GUESS (low) */, long long keyArg /* src: GUESS (low) */) {
-    try {
-        return (*(long long (**)(long long))callable->callback)(keyArg);
-    } catch (...) {
-        throw;
-    }
+extern "C" long long sub_140600b00(Struct_140600b00_a1* callable /* src: GUESS (low) */, long long keyArg /* src: GUESS (low) */) noexcept {
+    return (*(long long (**)(long long))callable->callback)(keyArg);
 }

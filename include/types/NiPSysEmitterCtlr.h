@@ -165,7 +165,7 @@ struct NiPSysEmitterCtlr {
     virtual void SetInterpolator(NiInterpolator* interpolator, uint16_t index); // slot 034
     virtual SKD_METHOD char ResetTimeExtrema();         // slot 035  sub_140f9b6d0
     virtual const char* GetCtlrID();                    // slot 036
-    virtual SKD_METHOD void* CreatePoseInterpolator(short selector /* src: GUESS (high) */); // slot 037  sub_140f9b880
+    virtual __declspec(noinline) void* CreatePoseInterpolator(short selector /* src: GUESS (high) */); // slot 037  sub_140f9b880
     virtual void SynchronizePoseInterpolator(NiInterpolator* interp, uint16_t index); // slot 038
     virtual SKD_METHOD NiBlendFloatInterpolator* CreateBlendInterpolator(short index /* src: GUESS (medium) */, unsigned char managerControlled /* src: GUESS (low) */, void* unusedArg /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (medium) */); // slot 039  sub_140f9b950
     virtual SKD_METHOD void GuaranteeTimeRange(float startTime /* src: GUESS (medium) */, float endTime /* src: GUESS (medium) */); // slot 03A  sub_140f9b680
@@ -213,10 +213,10 @@ struct NiPSysEmitterCtlr {
     SKD_METHOD void LinkObject(NiStream* stream);           // sub_140f9a4d0
     SKD_METHOD int CopyMembers(NiPSysEmitterCtlr* ctlr /* src: GUESS (medium) */, NiCloningProcess* context /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_140f9a3f0
     SKD_METHOD void EmitParticles(float time /* src: GUESS (medium) */, float intervalEnd /* src: GUESS (low) */, float intervalStart /* src: GUESS (low) */, float windowStart /* src: GUESS (low) */, float windowEnd /* src: GUESS (low) */, float rateScale /* src: GUESS (low) */);            // sub_140f9bcf0
-    static SKD_METHOD NiPSysEmitterCtlr* CreateObject(); // sub_140f9a970
+    static __declspec(noinline) NiPSysEmitterCtlr* CreateObject(); // sub_140f9a970
     SKD_METHOD void* GetInterpolatorID_140f9b770(short index /* src: GUESS (high) */); // sub_140f9b770
     SKD_METHOD void SetInterpolator_140f9b820(void* obj__p, unsigned short index); // sub_140f9b820
-    static SKD_METHOD NiPSysEmitterCtlr* Create();      // sub_140f9bf90
+    static __declspec(noinline) NiPSysEmitterCtlr* Create();      // sub_140f9bf90
 };
 
 static_assert(sizeof(NiPSysEmitterCtlr) == 0x90, "NiPSysEmitterCtlr layout");

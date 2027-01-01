@@ -37,12 +37,12 @@ struct SkyrimScript__Internal__AnimationCallbacks : public BSIntrusiveRefCounted
     clib::BSTScatterTable eventCallbacks;     // 20  BSTScatterTable  // src: GUESS (confidence: medium) (hash map searched by animation event name for the callback list)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long AnimationCallbacks(long long owner /* src: GUESS (low) */, int flags /* src: GUESS (low) */, long long* registry /* src: GUESS (low) */); // sub_1409ae5e0
-    SKD_METHOD BSEventNotifyControl DispatchCallback(BSAnimationGraphEvent* callbackArg /* src: GUESS (low) */); // sub_1409ae6a0
+    __declspec(noinline) long long AnimationCallbacks(long long owner /* src: GUESS (low) */, int flags /* src: GUESS (low) */, long long* registry /* src: GUESS (low) */); // sub_1409ae5e0
+    __declspec(noinline) BSEventNotifyControl DispatchCallback(BSAnimationGraphEvent* callbackArg /* src: GUESS (low) */); // sub_1409ae6a0
     SKD_METHOD __int64 RegisterScriptCallback(__int64 eventName /* src: GUESS (medium) */, __int64 callbackRef /* src: GUESS (medium) */); // sub_1409ae710
     SKD_METHOD bool ReadCallbacks(long long ctx /* src: GUESS (low) */, BSMemStorage* stream /* src: GUESS (high) */, unsigned char* outFailed /* src: GUESS (medium) */); // sub_1409aee80
     SKD_METHOD SkyrimScript__Internal__AnimationCallbacks* Destruct_1409b10d0(unsigned int flags /* src: GUESS (medium) */); // sub_1409b10d0
-    SKD_METHOD void** Destruct_1409ae640();             // sub_1409ae640
+    __declspec(noinline) void** Destruct_1409ae640();             // sub_1409ae640
     SKD_METHOD long long AddEvent(void* key__p, void* arg /* src: GUESS (low) */); // sub_1409ae8b0
     SKD_METHOD void ReceivedEvent(BSAnimationGraphEvent* graphEvent /* src: GUESS (medium) */); // sub_1409aeb20
 };

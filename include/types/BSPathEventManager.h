@@ -26,7 +26,7 @@ struct BSPathEventManager : public BSTSingletonSDM {
 
     // flat union member was: const BSPathEventManager_vtbl* vtbl;          // classhdr: vtable access
 
-    unsigned char _pad_8[0x8];
+    unsigned char unk08[0x8];                 // 08  src: SHAPE (embedded object: address only)
     clib::BSTArray<void> eventSource;         // 10  BSTArray<void>  // src: GUESS (confidence: high) (listeners register on it and TriggerEvents sends each request id through it)
     unsigned char _pad_28[0x30];
     uint64_t unk58;                           // 58  std::uint64_t

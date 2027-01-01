@@ -134,9 +134,9 @@ struct TESKey : public TESObjectMISC {
     // flat union member was: const TESKey_vtbl* vtbl;                      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TESKey* Construct();                     // sub_140270cb0
+    __declspec(noinline) TESKey* Construct();                     // sub_140270cb0
     SKD_METHOD void* Destruct();                        // sub_140270d70
-    SKD_METHOD long long GetDefaultKeyword_140270e20(); // sub_140270e20
+    __declspec(noinline) long long GetDefaultKeyword_140270e20(); // sub_140270e20
     SKD_METHOD TESKey* DeletingDtor(unsigned int flag);         // sub_140270f50
 };
 

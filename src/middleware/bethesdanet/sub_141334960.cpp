@@ -25,28 +25,24 @@ extern "C" void** BSAsyncRequestBase_ctor(void** self, void*);  // 1412b1fc0
 extern "C" char DAT_141ad1848[];
 
 // BSAsyncRequest move-ctor: base ctor, vtable, steal/relocate source's pending handle at +0x38.
-extern "C" void** sub_141334960(BSAsyncRequest* self, void* operation /* src: GUESS (low) */, Struct_141334960_src* src) {
-    try {
-        BSAsyncRequestBase_ctor((void**)self, operation);
-        *(void**)self = BSPlatform_BSAsyncRequest_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSPlatform_BSU;
-        Struct_141334960_d* d = (Struct_141334960_d*)&self->unk48;
-        d->callbackImpl = 0;
-        char* unk38 = src->function;
-        if (unk38) {
-            if (unk38 != (char*)src) {
-                d->callbackImpl = unk38;
-                goto L6;
-            }
-            d->callbackImpl = (*(void* (**)(void*, void*))(*(char**)unk38 + 8))(unk38, d);
-            char* function = src->function;
-            if (function) {
-                (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (char*)src);
-            L6:
-                src->function = 0;
-            }
+extern "C" void** sub_141334960(BSAsyncRequest* self, void* operation /* src: GUESS (low) */, Struct_141334960_src* src) throw(...) {
+    BSAsyncRequestBase_ctor((void**)self, operation);
+    *(void**)self = BSPlatform_BSAsyncRequest_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSPlatform_BSU;
+    Struct_141334960_d* d = (Struct_141334960_d*)&self->unk48;
+    d->callbackImpl = 0;
+    char* unk38 = src->function;
+    if (unk38) {
+        if (unk38 != (char*)src) {
+            d->callbackImpl = unk38;
+            goto L6;
         }
-        return (void**)self;
-    } catch (...) {
-        throw;
+        d->callbackImpl = (*(void* (**)(void*, void*))(*(char**)unk38 + 8))(unk38, d);
+        char* function = src->function;
+        if (function) {
+            (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (char*)src);
+        L6:
+            src->function = 0;
+        }
     }
+    return (void**)self;
 }

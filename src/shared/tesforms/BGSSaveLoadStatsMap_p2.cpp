@@ -55,11 +55,6 @@ const unsigned int kFirstLateGlobalData = 1000;
 const unsigned int kLateGlobalDataCount = 6;
 
 // BGSSaveLoadStatsMap; src: SHAPE
-struct Struct_140633c40_stats {
-    unsigned char unk00[0x38];
-    unsigned int flags;  // 38  // src: GUESS (confidence: medium) (1: the changed forms as they are, 2: measured from the file)
-};
-static_assert(sizeof(Struct_140633c40_stats) == 0x3C, "Struct_140633c40_stats layout");
 
 struct ChangeForm {  // src: GUESS (confidence: medium) (what the map of changed forms keeps per form)
     unsigned int changeFlags;  // 00
@@ -92,8 +87,8 @@ static_assert(sizeof(Struct_140633c40_initialData) == 0x30, "Struct_140633c40_in
 extern "C" void BGSSaveLoadGameUtil_BuildStatsFunctor_call(clib::BSTScatterTableBody* changes, void* context);  // 140636260: measures each changed form
 extern "C" bool BSTScatterTable_InsertOrAssign_36460(clib::BSTScatterTableBody* self, const unsigned int* key, const ChangeForm* value);  // 140636460: BSTScatterTable::insert
 extern "C" void BSScrapArray_ClearAndFree(clib::BSTScatterTableBody* self);  // 140636910: frees the entries
-extern "C" void BGSSaveLoadStatsMap_AddMiscSaveStat(Struct_140633c40_stats* self, const char* name, unsigned int bytes, unsigned int unk3);  // 140635bb0: adds a line, sorted by size
-extern "C" void BGSSaveLoadStatsMap_AddUnloadedForm(Struct_140633c40_stats* self, TESForm* form, const ChangeForm* change);  // 1406339a0: measures one form
+extern "C" void BGSSaveLoadStatsMap_AddMiscSaveStat(BGSSaveLoadStatsMap* self, const char* name, unsigned int bytes, unsigned int unk3);  // 140635bb0: adds a line, sorted by size
+extern "C" void BGSSaveLoadStatsMap_AddUnloadedForm(BGSSaveLoadStatsMap* self, TESForm* form, const ChangeForm* change);  // 1406339a0: measures one form
 extern "C" void BGSSaveLoadInitialData_LoadInitialDataStruct_208f0(const unsigned char* const* data, int kind, Struct_140633c40_initialData* result);  // 1406208f0: reads the start of a change form
 extern "C" TESObjectREFR* BGSSaveLoadInitialData_CreateReference(unsigned int formID, Struct_140633c40_initialData* data, TESObjectREFR* reference);  // 1406218e0: BGSSaveLoadInitialData::CreateReference
 
@@ -153,7 +148,7 @@ __forceinline void Erase(ScrapMap& map, unsigned int formID) {
 }
 
 // The form is loaded again from the file, as when the game starts.
-__forceinline void MeasureFromFile(Struct_140633c40_stats* self, TESFile* file, unsigned int formID, const ChangeForm& changed) {
+__forceinline void MeasureFromFile(BGSSaveLoadStatsMap* self, TESFile* file, unsigned int formID, const ChangeForm& changed) {
     alignas(16) ChangeForm change = changed;  // src: GUESS (high)
     g_pTESDataHandler->ConstructObject(file, true, nullptr, true);
     TESForm* form = TESForm_GetFormByNumericID(formID);
@@ -164,7 +159,7 @@ __forceinline void MeasureFromFile(Struct_140633c40_stats* self, TESFile* file, 
 }
 
 // Forms of the master file are measured as the file has them.
-__forceinline void MeasureFormsOfMaster(Struct_140633c40_stats* self, ScrapMap& copy) {
+__forceinline void MeasureFormsOfMaster(BGSSaveLoadStatsMap* self, ScrapMap& copy) {
     tls_saveLoad = true;
     TESFile* file = TESDataHandler_GetCompiledFile(g_pTESDataHandler, 0)->GetThreadSafeFile(kDuplicateBuffer);  // src: GUESS (high)
     file->TESRewind(true);
@@ -186,7 +181,7 @@ __forceinline unsigned int FormIDOf(const Entry* entry) { return entry ? entry->
 __forceinline ChangeForm ChangeOf(const Entry* entry) { return entry ? entry->value : ChangeForm{0, 0, nullptr}; }
 
 // What is left are references that the game made: they are made again from the start of their data.
-__forceinline void MeasureCreatedReferences(Struct_140633c40_stats* self, const ScrapMap& copy) {
+__forceinline void MeasureCreatedReferences(BGSSaveLoadStatsMap* self, const ScrapMap& copy) {
     for (Entry* entry = copy.Begin(); entry != copy.End(); entry = copy.Next(entry + 1)) {
         const unsigned int formID = FormIDOf(entry);  // src: GUESS (high)
         alignas(16) ChangeForm change = ChangeOf(entry);  // src: GUESS (high)
@@ -208,7 +203,7 @@ __forceinline const char* GlobalDataName(unsigned int type) {
     return BGSSaveLoadGlobalData_pGlobalDataInitialNames[type];
 }
 
-__forceinline void MeasureGlobalData(Struct_140633c40_stats* self, SaveBuffer& buffer, unsigned int first, unsigned int count) {
+__forceinline void MeasureGlobalData(BGSSaveLoadStatsMap* self, SaveBuffer& buffer, unsigned int first, unsigned int count) {
     for (unsigned int type = first; type < first + count; ++type) {
         buffer.position = 0;
         if (BGSSaveLoadGlobalData_SaveGlobalData_1b9a0(type, &buffer))
@@ -592,16 +587,16 @@ struct ListNode {
 // Forms from the master file are loaded again from it first, so that the measure starts from the form as the file has it.
 void BGSSaveLoadStatsMap::BuildStatsMap() {
     SKD_FN(140633c40);
-    Struct_140633c40_stats* self /* src: GUESS (high) */ = (Struct_140633c40_stats*)this;
+    BGSSaveLoadStatsMap* self /* src: GUESS (high) */ = (BGSSaveLoadStatsMap*)this;
     SaveBuffer buffer;  // src: GUESS (high)
-    if (self->flags & 1) {
+    if (self->outputStats & 1) {
         struct {
-            Struct_140633c40_stats* stats;
+            BGSSaveLoadStatsMap* stats;
             SaveBuffer* buffer;
         } context = {self, &buffer};  // src: GUESS (high)
         BGSSaveLoadGameUtil_BuildStatsFunctor_call((clib::BSTScatterTableBody*)&Changes().pad08, &context);
     }
-    if (self->flags & 2) {
+    if (self->outputStats & 2) {
         ScrapMap copy;  // src: GUESS (high)
         CopyChanges(copy);
         MeasureFormsOfMaster(self, copy);

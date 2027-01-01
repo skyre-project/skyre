@@ -112,7 +112,7 @@ struct bhkPointToPathConstraint : public bhkConstraint {
     // flat union member was: const bhkPointToPathConstraint_vtbl* vtbl;    // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** Destruct();                       // sub_141103ac0
+    __declspec(noinline) void** Destruct();                       // sub_141103ac0
     SKD_METHOD void* CreateAndAttachChild(void* arg /* src: GUESS (low) */); // sub_141103bd0
     SKD_METHOD long long GetOrCreateSerializable(bool* wasNull /* src: GUESS (high) */); // sub_141103cd0
     SKD_METHOD void ReleaseSerializable(char release /* src: GUESS (medium) */); // sub_141103dc0

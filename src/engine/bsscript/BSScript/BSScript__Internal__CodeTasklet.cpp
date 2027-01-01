@@ -1996,59 +1996,57 @@ char BSScript__Internal__CodeTasklet::ResolveVariableTarget(int* operand /* src:
     char formatted[1024];  // src: GUESS (medium)
     unsigned index;  // src: GUESS (medium)
     const char* name;  // src: GUESS (medium)
-    try {
-        *isObjectSlot = 0;
-        *isStateSlot = 0;
-        int kind = *operand;  // src: GUESS (high)
-        if (kind == 6) {
-            index = 0;
-            BSScript_ByteCode_Argument_GetLocalVarIndex((const unsigned*)operand, &index);
-            char* frame = (char*)this->topFrame;  // src: GUESS (medium)
-            *resolved = ((long long (*)(long long a, long long b, int c, int d))BSScript_Stack_GetStackFrameVariable)(*(long long*)frame, (long long)frame, (int)index, (int)this->frameMemoryPage);
+    *isObjectSlot = 0;
+    *isStateSlot = 0;
+    int kind = *operand;  // src: GUESS (high)
+    if (kind == 6) {
+        index = 0;
+        BSScript_ByteCode_Argument_GetLocalVarIndex((const unsigned*)operand, &index);
+        char* frame = (char*)this->topFrame;  // src: GUESS (medium)
+        *resolved = ((long long (*)(long long a, long long b, int c, int d))BSScript_Stack_GetStackFrameVariable)(*(long long*)frame, (long long)frame, (int)index, (int)this->frameMemoryPage);
+        return 1;
+    }
+    if (kind == 7) {
+        index = 0;
+        BSScript_ByteCode_Argument_GetMemberVarIndex((const unsigned*)operand, &index);
+        const char* msg;  // src: GUESS (medium)
+        if (index == 0) {
+            *resolved = *(long long*)&this->topFrame + 0x28;
+            *isObjectSlot = 1;
             return 1;
         }
-        if (kind == 7) {
-            index = 0;
-            BSScript_ByteCode_Argument_GetMemberVarIndex((const unsigned*)operand, &index);
-            const char* msg;  // src: GUESS (medium)
-            if (index == 0) {
-                *resolved = *(long long*)&this->topFrame + 0x28;
-                *isObjectSlot = 1;
+        if (index == 1) {
+            if (*(long long*)((void* (*)(void* p))BSScript_Variable_AsObjectReference)(((Struct_1414d58f0_topFrame*)this->topFrame)->selfVariable)) {
+                *resolved = 0;
+                *isStateSlot = 1;
                 return 1;
             }
-            if (index == 1) {
-                if (*(long long*)((void* (*)(void* p))BSScript_Variable_AsObjectReference)(((Struct_1414d58f0_topFrame*)this->topFrame)->selfVariable)) {
-                    *resolved = 0;
-                    *isStateSlot = 1;
-                    return 1;
-                }
-                msg = "Static functions cannot set state";
-            } else {
-                Struct_1414d58f0_frameBase* frameBase = (Struct_1414d58f0_frameBase*)this->topFrame;  // src: GUESS (medium)
-                unsigned slotKind = frameBase->slotKind;  // src: GUESS (medium)
-                if (slotKind >= 0x10) {
-                    slotKind = 1;
-                    if (*(unsigned char*)&frameBase->slotKind & 1) slotKind = 0xB;
-                }
-                if (slotKind == 1 && !BSScript_Variant_IsNoneOrNullObject((unsigned long long*)&frameBase->slotKind)) {
-                    s64* memberArray = (s64*)((void* (*)(void* p))BSScript_Variable_AsObjectReference)((char*)&frameBase->slotKind);  // src: GUESS (medium)
-                    *resolved = *memberArray + 0x10 * ((index - 2) + 3LL);
-                    return 1;
-                }
-                msg = "Static functions cannot set member variables";
+            msg = "Static functions cannot set state";
+        } else {
+            Struct_1414d58f0_frameBase* frameBase = (Struct_1414d58f0_frameBase*)this->topFrame;  // src: GUESS (medium)
+            unsigned slotKind = frameBase->slotKind;  // src: GUESS (medium)
+            if (slotKind >= 0x10) {
+                slotKind = 1;
+                if (*(unsigned char*)&frameBase->slotKind & 1) slotKind = 0xB;
             }
-            ((void (*)(void* owner, const char* msg, int sev, char* buf, unsigned n))BSScript_FormatError_9ab10)(this->stack, msg, 2, logBuf, 0x400);
-            ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(logBuf, 2);
-        } else if (kind == 1) {
-            void* nameSrc = InputEvent_QUserEvent_7eed0();  // src: GUESS (medium)
-            BSFixedString_ctor_b1040((void**)&name, (void* const*)nameSrc);
-            BSScript_ByteCode_Argument_GetVarName((unsigned*)operand, &name);
-            crt_sprintf_s_18990(logBuf, 0x400, "Attempting to manipulate variable \"%s\" was not successfully looked up", name);
-            ((void (*)(void* owner, const char* msg, int sev, char* buf, unsigned n))BSScript_FormatError_9ab10)(this->stack, logBuf, 2, formatted, 0x400);
-            ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(formatted, 2);
-            BSFixedString_Release((clib::BSFixedString*)&name);
+            if (slotKind == 1 && !BSScript_Variant_IsNoneOrNullObject((unsigned long long*)&frameBase->slotKind)) {
+                s64* memberArray = (s64*)((void* (*)(void* p))BSScript_Variable_AsObjectReference)((char*)&frameBase->slotKind);  // src: GUESS (medium)
+                *resolved = *memberArray + 0x10 * ((index - 2) + 3LL);
+                return 1;
+            }
+            msg = "Static functions cannot set member variables";
         }
-    } catch (...) { throw; }
+        ((void (*)(void* owner, const char* msg, int sev, char* buf, unsigned n))BSScript_FormatError_9ab10)(this->stack, msg, 2, logBuf, 0x400);
+        ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(logBuf, 2);
+    } else if (kind == 1) {
+        void* nameSrc = InputEvent_QUserEvent_7eed0();  // src: GUESS (medium)
+        BSFixedString_ctor_b1040((void**)&name, (void* const*)nameSrc);
+        BSScript_ByteCode_Argument_GetVarName((unsigned*)operand, &name);
+        crt_sprintf_s_18990(logBuf, 0x400, "Attempting to manipulate variable \"%s\" was not successfully looked up", name);
+        ((void (*)(void* owner, const char* msg, int sev, char* buf, unsigned n))BSScript_FormatError_9ab10)(this->stack, logBuf, 2, formatted, 0x400);
+        ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(formatted, 2);
+        BSFixedString_Release((clib::BSFixedString*)&name);
+    }
     return 0;
 }
 

@@ -9,27 +9,23 @@ extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 
-extern "C" void* sub_1405963d0(clib::BSTArray<void>* holder /* src: GUESS (medium) */) {
+extern "C" void* sub_1405963d0(clib::BSTArray<void>* holder /* src: GUESS (medium) */) throw(...) {
     typedef void* (*Tail)(void*);
-    try {
-        char* element = (char*)holder->data;  // src: GUESS (medium) first 0x40-byte element
-        char* countPtr = (char*)&holder->size;  // src: GUESS (medium) points at the +0x10 count field
-        if (element) {
-            unsigned remaining = *(unsigned*)countPtr;  // src: GUESS (high) loop counter
-            if (remaining) {
-                do {
-                    FreeBlockAndNull_Member08(element + 0x28);
-                    BSPlatform_ContentId_dtor(element);
-                    element += 0x40;
-                    --remaining;
-                } while (remaining);
-            }
-            BSTArrayHeapAllocator_Deallocate(holder);
-            *(unsigned*)countPtr = 0;
+    char* element = (char*)holder->data;  // src: GUESS (medium) first 0x40-byte element
+    char* countPtr = (char*)&holder->size;  // src: GUESS (medium) points at the +0x10 count field
+    if (element) {
+        unsigned remaining = *(unsigned*)countPtr;  // src: GUESS (high) loop counter
+        if (remaining) {
+            do {
+                FreeBlockAndNull_Member08(element + 0x28);
+                BSPlatform_ContentId_dtor(element);
+                element += 0x40;
+                --remaining;
+            } while (remaining);
         }
-        BSTArrayBase_dtor_e0ca0(countPtr);
-    } catch (...) {
-        throw;
+        BSTArrayHeapAllocator_Deallocate(holder);
+        *(unsigned*)countPtr = 0;
     }
+    BSTArrayBase_dtor_e0ca0(countPtr);
     return ((Tail)BSTArrayHeapAllocator_dtor)(holder);
 }

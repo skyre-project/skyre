@@ -1,7 +1,7 @@
 // name: BSResource::EntryDB::ReleaseEntry  // src: GUESS (confidence: medium) (decrements user count in flag word at obj+0xc, recycles entry via locked free ring, finalizes loaded)
 // sub_14020c050 -- release/unload counterpart of the flag-word state machine at obj+0xc: drop a user count (recycling the entry through a locked free ring when it hits zero), or run the finalize path (sub_14020bed0 + sub_14020b8d0) for entries in the loaded states, returning pooled blocks to the lock-free pool.
 #include "types/BSResourceOpenContext.h"
-#include "types/Struct_140152b50.h"
+#include "types/BSResourceEntry.h"
 #include "types/Struct_14020b8d0_a0.h"
 #include "types/Struct_14020c050_base.h"
 #include <intrin.h>
@@ -49,8 +49,8 @@ extern "C" void BSResource_EntryDB_FreeLoadRequest(void*, unsigned long long);  
 extern "C" void sub_14020c320(void*, void*);
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 
-extern "C" unsigned long long sub_14020c050(Struct_14020c050_self* self, Struct_140152b50* obj) {
-    volatile long* flagWord = (volatile long*)&obj->refCountAndState;  // src: GUESS (medium)
+extern "C" unsigned long long sub_14020c050(Struct_14020c050_self* self, BSResourceEntry* obj) {
+    volatile long* flagWord = (volatile long*)&obj->refCount;  // src: GUESS (medium)
     long flags = *flagWord;  // src: GUESS (medium)
     long pendingFlags = 0;  // src: GUESS (medium)
     long expected;  // src: GUESS (medium)
@@ -64,10 +64,10 @@ extern "C" unsigned long long sub_14020c050(Struct_14020c050_self* self, Struct_
                 if (((flags - 0x10000000) & 0xefffffff) != 0) break;
                 flags = _InterlockedCompareExchange(flagWord, 0xf0000000, flags);
                 if (flags == expected) {
-                    unsigned long long blockAddr = (unsigned long long)obj->openContext;  // src: GUESS (medium)
+                    unsigned long long blockAddr = (unsigned long long)obj->loadRequest;  // src: GUESS (medium)
                     unsigned int retries = 0;  // src: GUESS (medium)
                     unsigned long long poolBase = (unsigned long long)((Struct_14020c050_self_2*)self)->requestPool;  // src: GUESS (medium)
-                    obj->openContext = 0;
+                    obj->loadRequest = 0;
                     if (blockAddr && blockAddr >= poolBase && blockAddr < poolBase + 0x6000) {
                         BSFixedString_Release((void*)&((BSResourceOpenContext*)blockAddr)->blockData);
                         unsigned long long ringSlot = poolBase + 8ull * (unsigned int)_InterlockedExchangeAdd((volatile long*)&((Struct_14020b8d0_a0*)poolBase)->freeSlotIndex, 1);  // src: GUESS (medium)
@@ -119,8 +119,8 @@ extern "C" unsigned long long sub_14020c050(Struct_14020c050_self* self, Struct_
             if (loopOk) break;
         }
     }
-    BSResourceOpenContext* block = (BSResourceOpenContext*)obj->openContext;  // src: GUESS (medium)
-    obj->openContext = 0;
+    BSResourceOpenContext* block = (BSResourceOpenContext*)obj->loadRequest;  // src: GUESS (medium)
+    obj->loadRequest = 0;
     int finalizeOk = sub_14020bed0(self, obj, (const char*)block->blockData, block, state);  // src: GUESS (medium)
     BSResource_EntryDB_FreeLoadRequest(((Struct_14020c050_self_2*)self)->requestPool, (unsigned long long)block);
     if (finalizeOk) {

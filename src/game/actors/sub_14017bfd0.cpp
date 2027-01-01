@@ -20,24 +20,20 @@ struct Struct_14017bfd0_self {
 static_assert(sizeof(Struct_14017bfd0_self) == 0x10, "Struct_14017bfd0_self layout");
 }
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" void* sub_14017bfd0(Struct_14017bfd0_self* self, unsigned flags /* src: GUESS (medium) */) {
+extern "C" void* sub_14017bfd0(Struct_14017bfd0_self* self, unsigned flags /* src: GUESS (medium) */) throw(...) {
     Struct_14017bfd0_node* node = (Struct_14017bfd0_node*)self->next;  // src: GUESS (medium) -- head of the child chain at +8
     while (node) {
         long long* nextField = &node->next;  // src: GUESS (medium) -- link slot inside node
         node = (Struct_14017bfd0_node*)*nextField;
         *nextField = 0;
         if (self->next) {
-            try {
-                sub_14017bfd0((Struct_14017bfd0_self*)self->next, 1);
-            } catch (...) { throw; }
+            sub_14017bfd0((Struct_14017bfd0_self*)self->next, 1);
         }
         self->next = node;
     }
     self->size = 0;
     if (flags & 1) {
-        try {
-            operator_delete_sized(self, 0x10);
-        } catch (...) { throw; }
+        operator_delete_sized(self, 0x10);
     }
     return self;
 }

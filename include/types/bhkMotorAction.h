@@ -111,7 +111,7 @@ struct bhkMotorAction : public bhkUnaryAction {
     // flat union member was: const bhkMotorAction_vtbl* vtbl;              // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long DeletingDtor_1410bf760(long long deleteFlags /* src: GUESS (low) */); // sub_1410bf760
+    __declspec(noinline) long long DeletingDtor_1410bf760(long long deleteFlags /* src: GUESS (low) */); // sub_1410bf760
     SKD_METHOD bhkMotorAction* Create(void* context /* src: GUESS (low) */); // sub_1410bf880
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* createdOut /* src: GUESS (medium) */); // sub_1410bf990
     SKD_METHOD void KillCinfo(bool doFree);             // sub_1410bfb00
@@ -120,8 +120,8 @@ struct bhkMotorAction : public bhkUnaryAction {
     SKD_METHOD long long SaveBinary_1410bfd30(NiStream* stream /* src: GUESS (medium) */); // sub_1410bfd30
     SKD_METHOD bhkMotorAction* DeletingDtor_1410bffe0(int deleteFlags /* src: GUESS (medium) */) noexcept; // sub_1410bffe0
     static SKD_METHOD bhkMotorAction* Create_1410bf7a0(); // sub_1410bf7a0
-    static SKD_METHOD bhkMotorAction* Create_1410bfea0(); // sub_1410bfea0
-    SKD_METHOD long long CopyCinfo(unsigned int defaultValue /* src: GUESS (low) */); // sub_1410bff80
+    static __declspec(noinline) bhkMotorAction* Create_1410bfea0(); // sub_1410bfea0
+    __declspec(noinline) long long CopyCinfo(unsigned int defaultValue /* src: GUESS (low) */); // sub_1410bff80
 };
 
 static_assert(sizeof(bhkMotorAction) == 0x20, "bhkMotorAction layout");

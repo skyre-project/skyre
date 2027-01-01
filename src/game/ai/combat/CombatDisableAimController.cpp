@@ -1,5 +1,6 @@
 // CombatDisableAimController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatDisableAimController.h
+#include "static_name_hash.h"
 #include "types/CombatController.h"
 #include "types/NiRefObject.h"
 #include "types/CombatAimController.h"
@@ -15,9 +16,6 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size) thro
 extern "C" extern unsigned DAT_14369a278;
 extern "C" int DAT_1432542d0;
 extern "C" unsigned DAT_1432542cc;
-extern "C" unsigned int BSCRC32_Hash(const char* s);
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
 
 namespace {
 // Holds the object's vptr at the aim controller table while its held controller is released; leaving the scope switches it to the base table.
@@ -53,20 +51,6 @@ CombatDisableAimController* CombatDisableAimController::Destruct_14080d680(int f
 // sub_14080da80  name: CombatDisableAimController::GetObjectType  // src: LE_MAP (?GetObjectType@CombatDisableAimController@@UBEIXZ, matched by vtable slot 0x2 of CombatDisableAimController)
 unsigned CombatDisableAimController::GetObjectType_14080da80() {
     SKD_FN(14080da80);
-    unsigned tlsSlot = g_tls_index;  // src: GUESS (high) (TLS index read from global)
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium) (per-thread data block)
-    // Fast path: this thread's counter at +0x2a08 already covers the cached value
-    if (CombatDisableAimController_GetObjectType_0da80_guard <= tlsBlock->initThreadEpoch)
-        return CombatDisableAimController_GetObjectType_0da80_static_int;
-    try {
-        crt_Init_thread_header(&CombatDisableAimController_GetObjectType_0da80_guard);
-        if (CombatDisableAimController_GetObjectType_0da80_guard != -1)
-            return CombatDisableAimController_GetObjectType_0da80_static_int;
-        // Cache the setting value once; the guard keeps other threads from re-reading it
-        CombatDisableAimController_GetObjectType_0da80_static_int = BSCRC32_Hash("CombatDisableAimController");
-        crt_Init_thread_footer(&CombatDisableAimController_GetObjectType_0da80_guard);
-        return CombatDisableAimController_GetObjectType_0da80_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatDisableAimController");
+    return type;
 }

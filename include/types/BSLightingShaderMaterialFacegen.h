@@ -40,7 +40,7 @@ static_assert(sizeof(BSLightingShaderMaterialFacegen_vtbl) == 0x70, "BSLightingS
 struct BSLightingShaderMaterialFacegen : public BSLightingShaderMaterialBase {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSLightingShaderMaterialFacegen();  // slot 000
-    virtual SKD_METHOD void* Create() override;         // slot 001  sub_1415268c0
+    virtual __declspec(noinline) void* Create() override;         // slot 001  sub_1415268c0
     virtual SKD_METHOD void CopyMembers(BSShaderMaterial* other /* src: GUESS (high) */) override; // slot 002  sub_141526950
     virtual SKD_METHOD unsigned ComputeCRC32(int seed /* src: GUESS (low) */) override; // slot 004  sub_141526a40
     virtual uint32_t GetFeature() override;             // slot 006  retail: sub_141526e20

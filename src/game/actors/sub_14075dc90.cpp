@@ -2,7 +2,6 @@
 #include "types/Actor.h"
 #include "types/PlayerCharacter.h"
 #include "task_msg_ref28_spin_guard.h"
-#include "types/Struct_1401bb0c0.h"
 #include "global_names.h"  // global names
 struct Actor;
 
@@ -21,7 +20,7 @@ extern "C" void* DAT_1420af548;
 extern "C" void* DAT_1420af530;
 extern "C" void Actor_StopHover(Actor*);  // 1406a4e30
 extern "C" void PlayerCharacter_MoveDragonPatrolMarker(int);  // 140762950
-extern "C" void SendHUDMessage_ShowHUDMessage(void*, Struct_1401bb0c0*, bool);  // 140991a30
+extern "C" void SendHUDMessage_ShowHUDMessage(void*, const char*, bool);  // 140991a30
 extern "C" void Actor_Dismount_5db50(Actor*, int);  // 14075db50
 extern "C" void sub_14075dc90(PlayerCharacter* a, Opaque_14075dc90_b* b, Opaque_14075dc90_c* c, Opaque_14075dc90_d* d) {
     RefP28 g;

@@ -1,7 +1,7 @@
 // name: CancelContentUpdates  // src: GUESS (confidence: medium) (cancels the running list request with code 0x33, cancels each entry's download, drops the callbacks and empties the list)
 // sub_14064a4f0: object teardown (release ref slots at +0x40/+0x80/+0xC0, clear entry table at +0xD8, reset +0xC8)
 #include "public_slots.h"
-#include "types/Struct_140648d70.h"
+#include "types/ContentUpdater.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
@@ -22,7 +22,7 @@ extern "C" void BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(void* a, void*
 extern "C" bool FileStreamRequests_Cancel(void* a);  // 1405fe6a0
 extern "C" long long BSPlatform_ClearUserContentEntries(char* a, bool b);  // 14064ade0
 
-extern "C" long long sub_14064a4f0(Struct_140648d70* self /* src: GUESS (high) */) {
+extern "C" long long sub_14064a4f0(ContentUpdater* self /* src: GUESS (high) */) {
     long long handle = self->queryHandle;  // src: GUESS (medium) value at +0xC8
     long long result = 0;  // src: GUESS (medium) return value
     if (handle != -1) {

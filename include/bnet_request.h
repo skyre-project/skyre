@@ -3,9 +3,10 @@
 // are named by their messages, e.g. "JSON response error in ListAuthoredContentRequest")
 #pragma once
 #include "bnet_callback.h"
+#include "bnet_http_response.h"
+#include "bnet_request_object.h"
 #include "bnet_shared_ptr.h"
 
-extern "C" void bnet_DeleteObject_09e30(void* callback);  // 141309e30: deletes a callback
 extern "C" long long bnet_Mods_MapError(int status, int code, void* context);  // 14133fbb0: the library's error for an HTTP answer
 extern "C" bool bnet_HttpResponse_HasError(const struct HttpResponse* response);  // 1413e0e90: the answer is an error
 extern "C" const void* bnet_HttpResponse_GetJson(struct HttpResponse* response);  // 1413e05f0: the answer as JSON
@@ -13,16 +14,6 @@ extern "C" int FindJsonMemberDefault(const void* json, const char* path, const v
 extern "C" int DAT_1420d5040;                                                     // the channel's number, "BDK Mods"
 extern "C" void bnet_Log_BDK_Internal(int level, const char* text, ...);  // 1412d7c70: log
 extern "C" void bnet_ReportLog_bdk_internal(int level, const char* text, ...);  // 1412d7cb0: report, the same channel
-
-// The answer of the server, as far as the requests read it themselves.
-struct HttpResponse {
-    char unk0000[0x0C];     // 0000
-    int status;             // 000C
-    int code;               // 0010
-    char unk0014[0x1E1C];   // 0014
-    void* context;          // 1E30
-};
-static_assert(offsetof(HttpResponse, context) == 0x1E30, "HttpResponse layout");
 
 namespace bnet {
 
@@ -32,33 +23,6 @@ __forceinline long long ErrorOf(const HttpResponse* response) {
 
 constexpr long long kMemberNotFound = 0x1000000010001;
 
-// kCallbackOffset: where the request keeps the callback; it differs between the two base classes.
-template <size_t kCallbackOffset> struct RequestOf {
-    struct Vtbl {
-        void* slots00[4];                                                                        // 00
-        OwnedPointer* (*Fail)(RequestOf* self, OwnedPointer* callback, long long error);         // 20
-        void* slot28;                                                                            // 28
-        void (*SetMessage)(RequestOf* self, const char* message);                                // 30
-    };
-    const Vtbl* vtbl;                          // 00000
-    char unk00008[kCallbackOffset - 8];        // 00008
-    OwnedPointer callback;                     // 23028
-
-    template <class Answer> __forceinline Callback<Answer>* GetCallback() { return (Callback<Answer>*)callback.object; }
-
-    // Hands the callback over to the caller, who calls the game with it.
-    __forceinline OwnedPointer* ReturnCallback(OwnedPointer* result) {
-        void* object = callback.object;
-        callback.object = nullptr;
-        result->object = object;
-        result->deleter = bnet_DeleteObject_09e30;
-        return result;
-    }
-};
-using Request = RequestOf<0x23028>;
-static_assert(offsetof(Request, callback) == 0x23028, "bnet Request layout");
-
-constexpr size_t kRequestSize = 0x23040;
 
 // ---- one request from start to end ----------------------------------------------------------------------------------
 

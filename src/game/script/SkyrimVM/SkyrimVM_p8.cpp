@@ -9,7 +9,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/BSScript__IHandleReaderWriter.h"
-#include "types/Struct_140ec2310.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/BSMemStorage.h"
 #include <stdint.h>
 #include "types/MemoryManager.h"
@@ -307,7 +307,7 @@ unsigned char SkyrimVM::SaveStatsEvents(BSScript__IHandleReaderWriter* visitor /
         status = BSStorage_PrepareStreamBuffer((Stream*)out, 4u);
         ok = status == 0;
         if (!status) {
-            Struct_140ec2310* s = out->streamBuffer;  // src: GUESS (low) (stream buffer state)
+            BSStorageDefs__StreamBuffer* s = out->streamBuffer;  // src: GUESS (low) (stream buffer state)
             *(unsigned int*)s->head = sizeDelta;
             *(unsigned long long*)&s->head += 4;
         }

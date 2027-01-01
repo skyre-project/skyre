@@ -1,5 +1,4 @@
 // name: ParsePathComponent  // src: GUESS (confidence: low) (splits on backslash, strips optional "PA" prefix, matches table entries, writes out-indices)
-#include "types/Struct_1401f2c80.h"
 #include <string.h>
 #include "global_names.h"  // global names
 // sub_1403b16f0: parses a path component (optional "PA" prefix, then table lookups); writes out-params.
@@ -10,13 +9,13 @@ extern "C" char DAT_14209c358[];
 extern "C" const char* DAT_14209c378[];
 
 extern "C" int sub_1403b16f0(const char* path /* src: GUESS (high) */, unsigned int* outIndex /* src: GUESS (medium) */, int* outSubIndex /* src: GUESS (medium) */, char* outPrefix /* src: GUESS (medium) */) {
-    Struct_1401f2c80* sep = (Struct_1401f2c80*)crt_strrchr_a97fe(path, 0x5c);  // src: GUESS (high)
+    char* sep = (char*)crt_strrchr_a97fe(path, 0x5c);  // src: GUESS (high)
     *outPrefix = 0;
     int cmp = 0;  // src: GUESS (medium)
     *outIndex = 0;
     *outSubIndex = 0;
     if (sep) {
-        const char* component = &sep->textAfterSeparator;  // src: GUESS (high)
+        const char* component = &sep[1];  // src: GUESS (high)
         if (!_strnicmp(component, "PA", 2)) {
             *outPrefix = 1;
             component += 2;

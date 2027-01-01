@@ -33,42 +33,26 @@ extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 
-extern "C" long long sub_1407c5060() {
+extern "C" long long sub_1407c5060() throw(...) {
     AutoMemContext tag(MC_GAME_SYSTEM);  // src: GUESS (medium) scoped TLS tag guard
     if (MemoryManager_Instance_uiinitFence != 2)
-        try {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        } catch (...) { throw; }
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_1407c5060* rawMem = (Struct_1407c5060*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium) allocation result
     Struct_1407c5060_record* record = (Struct_1407c5060_record*)rawMem;  // src: GUESS (medium) 0x50-byte record
     long long ret;  // src: GUESS (medium) returned to caller
     if (record) {
-        try {
-            BSTArrayHeapAllocator_ctor(record);
-        } catch (...) { throw; }
-        try {
-            BSTArrayBase_ctor(&record->size);
-        } catch (...) { throw; }
+        BSTArrayHeapAllocator_ctor(record);
+        BSTArrayBase_ctor(&record->size);
         void* arrA[2];  // src: GUESS (low) BSTArray init args
         arrA[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         arrA[1] = record;
-        try {
-            BSTArrayBase_InitialReserve(&record->size, arrA, 0, 8);
-        } catch (...) { throw; }
+        BSTArrayBase_InitialReserve(&record->size, arrA, 0, 8);
         arrA[0] = BSTArrayBase_IAllocatorFunctor_vftable;
         record->unk18 = 0;
-        try {
-            BSTArrayHeapAllocator_ctor(&record->unk20);
-        } catch (...) { throw; }
-        try {
-            BSTArrayBase_ctor(&record->unk30);
-        } catch (...) { throw; }
-        try {
-            BSTArrayHeapAllocator_ctor(&record->unk38);
-        } catch (...) { throw; }
-        try {
-            BSTArrayBase_ctor(&record->unk48);
-        } catch (...) { throw; }
+        BSTArrayHeapAllocator_ctor(&record->unk20);
+        BSTArrayBase_ctor(&record->unk30);
+        BSTArrayHeapAllocator_ctor(&record->unk38);
+        BSTArrayBase_ctor(&record->unk48);
         void* arrB[2];  // src: GUESS (low) second BSTArray init args
         arrB[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         arrB[1] = &record->unk38;

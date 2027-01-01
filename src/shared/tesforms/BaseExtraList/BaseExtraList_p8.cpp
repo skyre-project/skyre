@@ -17,10 +17,10 @@
 #include "types/MemoryManager.h"
 #include "types/TESQuest.h"
 #include <stdint.h>
-#include "types/Struct_140185180.h"
+#include "types/ExtraFriendHits.h"
 #include "types/ExtraStartingPosition.h"
 #include "types/ExtraLight.h"
-#include "types/Struct_1402ddd00.h"
+#include "types/REFR_LIGHT.h"
 #include "types/ExtraTeleport.h"
 #include "types/ExtraGhost.h"
 #include "types/ExtraHealth.h"
@@ -29,7 +29,7 @@
 #include "types/ExtraTresPassPackage.h"
 #include "types/TrespassPackage.h"
 #include "types/ExtraPlayerCrimeList.h"
-#include "types/Struct_140339670.h"
+#include "types/_nested.h"
 #include "types/ExtraTeleportName.h"
 #include "types/Struct_1401650a0.h"
 #include "types/ExtraRunOncePacks.h"
@@ -106,7 +106,7 @@ extern "C" void* ExtraDataList_Add(char* self, void* arg);  // 14017e0e0
 extern "C" void ExtraDataList_RemoveExtra(BaseExtraList* self, void* a, bool b);  // 14017fa30
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
-extern "C" void* ExtraFriendHits_GetHitCount(Struct_140185180* p);  // 140185260
+extern "C" void* ExtraFriendHits_GetHitCount(ExtraFriendHits* p);  // 140185260
 namespace {
 // Struct_140164a40_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140164a40_out {

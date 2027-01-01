@@ -1,15 +1,7 @@
-// name: InitFormFactory_0x3A  // src: GUESS (confidence: low) (swaps a vtable global around one call with index 0x3a, then returns the IFormFactory vtable)
-// Swaps the form-factory vtable global around a call to sub_1401e2e40(0x3a), returns the IFormFactory vtable.
-#include "global_names.h"  // global names
+// name: ConcreteFormFactory<TESRegion, 58>::~ConcreteFormFactory  // src: EXE (the vtable it sets is the one of ConcreteFormFactory<TESRegion, 58>, by its RTTI; called for the static object when the game ends)
+#include "form_factory.h"
+
 extern "C" char DAT_1418090c8[];
-extern "C" char DAT_1417df350[];
-extern "C" void* DAT_14207a7b8;
-extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx) throw(...);  // 1401e2e40
+extern "C" form_factory::Factory<58, ConcreteFormFactory_TESRegion_58_vftable> DAT_14207a7b8;
 
-#include "static_form_factory.h"
-
-extern "C" void sub_1417456d0() {
-    StaticFormFactory<0x3a>* factory = (StaticFormFactory<0x3a>*)&g_ConcreteFormFactory_TESRegion_58;
-    factory->vtbl = ConcreteFormFactory_TESRegion_58_vftable;
-    factory->~StaticFormFactory();
-}
+extern "C" void sub_1417456d0() throw(...) { g_ConcreteFormFactory_TESRegion_58.~Factory(); }

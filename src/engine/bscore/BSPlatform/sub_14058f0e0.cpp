@@ -1,6 +1,6 @@
 // name: BSTArray<BSPlatform::ContentId>::push_back  // src: GUESS (confidence: high) (reserves a 0x28-byte slot and copy-constructs a ContentId with both strings into it, returns the index)
 // Allocates a 0x28-byte slot in the BSTArray at self, fills it from rec (two BSStr fields), returns index or -1.
-#include "types/Struct_1405869a0.h"
+#include "types/BSPlatform__ContentId.h"
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 
@@ -45,7 +45,7 @@ extern "C" char DAT_141b58020[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 
-extern "C" unsigned sub_14058f0e0(clib::BSTArray<void>* self, Struct_1405869a0* rec /* src: GUESS (medium) (record with two string fields) */) {
+extern "C" unsigned sub_14058f0e0(clib::BSTArray<void>* self, BSPlatform__ContentId* rec /* src: GUESS (medium) (record with two string fields) */) {
     Functor f;  // src: GUESS (low)
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.owner = self;

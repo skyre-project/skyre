@@ -145,7 +145,7 @@ struct NiBlendAccumTransformInterpolator : public NiBlendInterpolator {
     SKD_METHOD NiBlendAccumTransformInterpolator* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140f6a130
     SKD_METHOD long long CreateClone(long long extra /* src: GUESS (low) */);           // sub_140f6a910
     SKD_METHOD long long Init(NiStream* owner /* src: GUESS (medium) */); // sub_140f6ae40
-    SKD_METHOD long long Destruct();                    // sub_140f6b010
+    __declspec(noinline) long long Destruct();                    // sub_140f6b010
     SKD_METHOD char Update(float time /* src: GUESS (medium) */, NiObjectNET* interpTarget /* src: GUESS (low) */, void* value /* src: GUESS (low) */); // sub_140f6b080
     SKD_METHOD unsigned int AddInterpInfo_140f6b230(void* target /* src: GUESS (low) */, float time /* src: GUESS (medium) */, char flag /* src: GUESS (low) */, float value /* src: GUESS (low) */); // sub_140f6b230
     SKD_METHOD NiBlendAccumTransformInterpolator* Construct();           // sub_140f6cb30

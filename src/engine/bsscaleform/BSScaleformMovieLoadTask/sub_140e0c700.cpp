@@ -3,7 +3,7 @@
 // stream, then for each import reads {id, name}, resolves it, appends it to a new import record, registers the record
 // (sub_140df8650) and pushes an import-node (vtbl_141a3cdd8) on the loader's array at +0x3d0.
 #include "types/GMemoryHeap.h"
-#include "types/Struct_140d271d0.h"
+#include "types/GFxStream.h"
 #include "types/GFxDataAllocator.h"
 #include "types/GFxLoadProcess.h"
 #include <intrin.h>
@@ -100,17 +100,17 @@ static __forceinline void ReleaseStr(long long h) {
 }
 
 static __forceinline unsigned ReadU16(char* s) {
-    unsigned pos = ((Struct_140d271d0*)s)->bufferPosition;
-    int avail = ((Struct_140d271d0*)s)->bufferedSize - (int)pos;
-    ((Struct_140d271d0*)s)->unusedBitCount = 0;
+    unsigned pos = ((GFxStream*)s)->Pos;
+    int avail = ((GFxStream*)s)->DataSize - (int)pos;
+    ((GFxStream*)s)->UnusedBits = 0;
     if (avail < 2) {
         GFxStream_PopulateBuffer(s, 2);
-        pos = ((Struct_140d271d0*)s)->bufferPosition;
+        pos = ((GFxStream*)s)->Pos;
     }
-    char* buf = (char*)((Struct_140d271d0*)s)->buffer;
+    char* buf = (char*)((GFxStream*)s)->pBuffer;
     unsigned hi = (unsigned char)buf[pos + 1];
     unsigned lo = (unsigned char)buf[pos];
-    ((Struct_140d271d0*)s)->bufferPosition = pos + 2;
+    ((GFxStream*)s)->Pos = pos + 2;
     return (hi << 8) | lo;
 }
 
@@ -126,9 +126,9 @@ struct Look {
 }
 
 extern "C" void sub_140e0c700(GFxLoadProcess* loader /* src: GUESS (medium) */, unsigned* tagPtr /* src: GUESS (medium) */) {
-    Struct_140d271d0* stream = (Struct_140d271d0*)loader->pAltStream;  // src: GUESS (medium) read stream, falls back to inline buffer
+    GFxStream* stream = (GFxStream*)loader->pAltStream;  // src: GUESS (medium) read stream, falls back to inline buffer
     if (!stream)
-        stream = (Struct_140d271d0*)loader->ProcessInfo.Stream;
+        stream = (GFxStream*)loader->ProcessInfo.Stream;
     long long sourceUrl;  // src: GUESS (medium) URL string handle
     GString_ctor_fc9d0(&sourceUrl);
     GFxStream_ReadString((char*)stream, &sourceUrl);

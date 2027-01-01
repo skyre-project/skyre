@@ -1,7 +1,7 @@
 // name: bnet::Mods::CreateCollectionRequest::CreateCollectionRequest  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141af2c60 and stores the arguments; class from the error texts of its answer handler)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14134dc00: builds a /ugcmods/v2/collection request object from a shared-ptr arg, then releases a2's ref.
-#include "types/Struct_14134dc00.h"
+#include "bnet_request_object.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"
@@ -51,24 +51,24 @@ extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void bnet_Mods_CreateCollectionParameters_WriteJson(void* self, void* manifest);  // 14134e9b0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_14134dc00(Struct_14134dc00* self, void** sharedSession /* src: GUESS (medium) */, void* manifest /* src: GUESS (medium) */, void** callback /* src: GUESS (low) */) {
+extern "C" void* sub_14134dc00(bnet::JsonRequest* self, void** sharedSession /* src: GUESS (medium) */, void* manifest /* src: GUESS (medium) */, void** callback /* src: GUESS (low) */) {
     void* acceptType;
     SP s1;
     SP s2;
     Struct_14134dc00_v10* controlBlock;
 
     bnet_Request_ctor_d39a0(self, 0xA, str_ugcmodsV2Collection_2, 1, 0, 0);
-    self->unk00 = bnet_Mods_CollectionRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&self->jsonWriter);
-    self->callback = callback[0];
-    self->callbackDeleter = callback[1];
+    bnet::SetVtbl(self, bnet_Mods_CollectionRequest_Base_vftable);
+    JsonWriter_ctor_ffec0(bnet::WriterOf(self));
+    self->callback.object = callback[0];
+    self->callback.deleter = (void (*)(void*))callback[1];
     callback[0] = 0;
     callback[1] = 0;
     self->error = 0;
     bnet_Request_AddAgentHeader_4e500(self);
     acceptType = wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &acceptType);
-    self->unk00 = DAT_141af2c60;
+    bnet::SetVtbl(self, DAT_141af2c60);
     bnet_Request_AddStandardHeaders(self);
 
     s1.p = 0;

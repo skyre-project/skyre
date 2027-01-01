@@ -107,51 +107,47 @@ void BGSNote::Destruct() {
 // BGSNote scalar deleting destructor: reset vtables, drain node list under alloc tag 0x65, tear down members.
 BGSNote* BGSNote::DeletingDtor(unsigned int flags /* src: GUESS (high) bit 0 = free the object */) {
     SKD_FN(140395410);
-    try {
-        (*(void**)this) = BGSNote_vftable;  // primary vtable
-        (*(void**)&static_cast<TESModel&>(*this)) = BGSNote_vftable_TESModel;
-        (*(void**)&static_cast<TESFullName&>(*this)) = BGSNote_vftable_TESFullName;
-        (*(void**)&static_cast<TESIcon&>(*this)) = BGSNote_vftable_TESIcon;
-        BGSPickupPutdownSounds* pickupVftbl /* src: GUESS (medium) address of pickup/putdown vtable slot */ = &static_cast<BGSPickupPutdownSounds&>(*this);
-        *(void**)pickupVftbl = BGSNote_vftable_BGSPickupPutdownSounds;
-        // Drain the node list with the TLS alloc tag set to 0x65, restoring it afterwards.
-        {
-            AutoMemContext tag(MC_GAME_FORMS);
-            Struct_140395410_node* node /* src: GUESS (medium) */ = (Struct_140395410_node*)this->quests.next;
-            if (node) {
-                do {
-                    char** nextField /* src: GUESS (medium) */ = (char**)&node->next;
-                    node = (Struct_140395410_node*)*nextField;
-                    *nextField = 0;
-                    Struct_1403945f0* item /* src: GUESS (medium) */ = (Struct_1403945f0*)this->quests.next;
-                    if (item) {
-                        BSSimpleList_TESQuest_dtor(item);
-                        operator_delete_sized(item, 0x10);
-                    }
-                    *(char**)&this->quests.next = (char*)node;
-                } while (node);
-            }
-            this->quests.item = nullptr;
-            signed char kind /* src: GUESS (low) byte at 0xB0 */ = this->type;
-            if (kind == 1 || kind == 2) {
-                TESTopic* topic /* src: GUESS (medium) owned topic at 0x90 */ = this->topic;
-                if (topic)
-                    (*(const TESTopic_vtbl**)(topic))->__vecDelDtor(topic, 1);
-                this->topic = nullptr;
-            }
+    (*(void**)this) = BGSNote_vftable;  // primary vtable
+    (*(void**)&static_cast<TESModel&>(*this)) = BGSNote_vftable_TESModel;
+    (*(void**)&static_cast<TESFullName&>(*this)) = BGSNote_vftable_TESFullName;
+    (*(void**)&static_cast<TESIcon&>(*this)) = BGSNote_vftable_TESIcon;
+    BGSPickupPutdownSounds* pickupVftbl /* src: GUESS (medium) address of pickup/putdown vtable slot */ = &static_cast<BGSPickupPutdownSounds&>(*this);
+    *(void**)pickupVftbl = BGSNote_vftable_BGSPickupPutdownSounds;
+    // Drain the node list with the TLS alloc tag set to 0x65, restoring it afterwards.
+    {
+        AutoMemContext tag(MC_GAME_FORMS);
+        Struct_140395410_node* node /* src: GUESS (medium) */ = (Struct_140395410_node*)this->quests.next;
+        if (node) {
+            do {
+                char** nextField /* src: GUESS (medium) */ = (char**)&node->next;
+                node = (Struct_140395410_node*)*nextField;
+                *nextField = 0;
+                Struct_1403945f0* item /* src: GUESS (medium) */ = (Struct_1403945f0*)this->quests.next;
+                if (item) {
+                    BSSimpleList_TESQuest_dtor(item);
+                    operator_delete_sized(item, 0x10);
+                }
+                *(char**)&this->quests.next = (char*)node;
+            } while (node);
         }
-        BSSimpleList_TESQuest_dtor(&this->quests);
-        ((void (*)(void* pickupSlot /* src: GUESS (medium) pickup/putdown member teardown */))BaseFormComponent_dtor_db6d0)(pickupVftbl);
-        TESTexture_dtor_f2a20(&static_cast<TESIcon&>(*this));
-        (*(void**)&static_cast<TESFullName&>(*this)) = TESFullName_vftable;
-        BSFixedString_Release(&this->fullName);
-        (*(void**)&static_cast<TESFullName&>(*this)) = BaseFormComponent_vftable;
-        TESModel_dtor_ea9e0(&static_cast<TESModel&>(*this));
-        ((void (*)(void* obj /* src: GUESS (medium) base form teardown */))TESObject_dtor_76980)(this);
-        if (flags & 1)
-            operator_delete_sized(this, 0xb8);
-    } catch (...) {
-        throw;
+        this->quests.item = nullptr;
+        signed char kind /* src: GUESS (low) byte at 0xB0 */ = this->type;
+        if (kind == 1 || kind == 2) {
+            TESTopic* topic /* src: GUESS (medium) owned topic at 0x90 */ = this->topic;
+            if (topic)
+                (*(const TESTopic_vtbl**)(topic))->__vecDelDtor(topic, 1);
+            this->topic = nullptr;
+        }
     }
+    BSSimpleList_TESQuest_dtor(&this->quests);
+    ((void (*)(void* pickupSlot /* src: GUESS (medium) pickup/putdown member teardown */))BaseFormComponent_dtor_db6d0)(pickupVftbl);
+    TESTexture_dtor_f2a20(&static_cast<TESIcon&>(*this));
+    (*(void**)&static_cast<TESFullName&>(*this)) = TESFullName_vftable;
+    BSFixedString_Release(&this->fullName);
+    (*(void**)&static_cast<TESFullName&>(*this)) = BaseFormComponent_vftable;
+    TESModel_dtor_ea9e0(&static_cast<TESModel&>(*this));
+    ((void (*)(void* obj /* src: GUESS (medium) base form teardown */))TESObject_dtor_76980)(this);
+    if (flags & 1)
+        operator_delete_sized(this, 0xb8);
     return this;
 }

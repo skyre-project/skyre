@@ -5,7 +5,7 @@
 #include "types/GASFunctionObject.h"
 #include "types/Struct_140d0cbf0.h"
 #include "types/GFxValueTaggedSlot.h"
-#include "types/Struct_140d12200.h"
+#include "types/GASGlobalContext.h"
 #include "types/Struct_140d0d4c0.h"
 #include "types/GASEnvironment.h"
 
@@ -43,7 +43,7 @@ extern "C" GFxValueTaggedSlot* sub_140d0d4c0(GASValue* self, GFxValueTaggedSlot*
         ++*(unsigned int*)&unk08->refCount;
         if (--functionName->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)functionName);
-        Struct_140d12200* globalContext = (Struct_140d12200*)(*(int64_t*)&environment->StringContext_pContext);
+        GASGlobalContext* globalContext = (GASGlobalContext*)(*(int64_t*)&environment->StringContext_pContext);
         functionName = (Struct_140d0d4c0_v14*)unk08;
         Struct_140d0d4c0* object = (Struct_140d0d4c0*)GASGlobalContext_ResolveFunctionName(globalContext, (void**)&functionName);
         Struct_140d0d4c0* functionObject = object;

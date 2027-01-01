@@ -3,7 +3,7 @@
 #include "types/Options.h"
 #include "types/hkPackfileWriter.h"
 #include <intrin.h>
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -22,7 +22,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" char DAT_14325b250[];
 extern "C" char DAT_14325b2a0[];
 extern "C" char DAT_14325b1b0[];
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 
 extern "C" void* sub_140c58b20(hkPackfileWriter* self /* src: GUESS (high) */, Options* options /* name src: FO4_PDB */ /* src: FO4_PDB */) {

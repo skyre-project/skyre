@@ -258,15 +258,11 @@ void* BGSConstructFormsInAllFilesMap::Construct_1401fb5f0() {
     SKD_FN(1401fb5f0);
     Struct_1401fb5f0_base* self = (Struct_1401fb5f0_base*)this;
     Struct_1401fb5f0_base* base = self;  // src: GUESS (medium) byte view of self for fixed offsets
-    try {
-        (*(unsigned long long*)&base->mapCapacityAndFree) = 0;
-        base->lastFree = 0;
-        base->sentinel = g_BGSConstructFormsInAllFilesMap_ctor_data;  // vtable pointer
-        base->mapEntries = 0;
-        EHVectorConstructorIterator(&base->constructedForms, 0x18, 3, sub_1401fd430, BGSConstructedForms_dtor);  // 3-element array at +0x30
-    } catch (...) {
-        throw;
-    }
+    (*(unsigned long long*)&base->mapCapacityAndFree) = 0;
+    base->lastFree = 0;
+    base->sentinel = g_BGSConstructFormsInAllFilesMap_ctor_data;  // vtable pointer
+    base->mapEntries = 0;
+    EHVectorConstructorIterator(&base->constructedForms, 0x18, 3, sub_1401fd430, BGSConstructedForms_dtor);  // 3-element array at +0x30
     base->unk78 = 0;
     return self;
 }

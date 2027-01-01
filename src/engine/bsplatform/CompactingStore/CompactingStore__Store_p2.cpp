@@ -2,7 +2,6 @@
 // Layout: types/CompactingStore__Store.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CompactingStore__Store.cpp.
 #include "types/CompactingStore__Store.h"
-#include "types/Struct_140ce4c40.h"
 #include <intrin.h>
 extern "C" unsigned long long CompactingStore_Store_RequestCompact(void* self, unsigned long long n);
 extern "C" void CompactingStore_Store_TryDecommit(void* self);
@@ -15,17 +14,17 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void
 // lock value (0 on success).
 int CompactingStore__Store::RequestDecommit(bool abAlwaysCompact /* name src: FO4_PDB */) {
     SKD_FN(140ce5710);
-    Struct_140ce4c40* self = (Struct_140ce4c40*)this;
+    CompactingStore__Store* self = (CompactingStore__Store*)this;
     int prevLock = _InterlockedCompareExchange((volatile long*)&self->lock, 1, 0);  // src: GUESS (medium)
     if (prevLock == 0) {
         _mm_mfence();
         self->currentThread = GetCurrentThreadId();
-        if (self->freeSize >= 0x10000ull &&
+        if (self->free >= 0x10000ull &&
             self->allocEnd > self->allocEndMin) {
-            CompactingStore_Store_RequestCompact(self, self->reserveEnd - self->reserveStart);
+            CompactingStore_Store_RequestCompact(self, self->storeBlockMin - (*(uint64_t*)&self->allocBase));
             CompactingStore_Store_TryDecommit(self);
         } else if (abAlwaysCompact) {
-            CompactingStore_Store_RequestCompact(self, self->reserveEnd - self->reserveStart);
+            CompactingStore_Store_RequestCompact(self, self->storeBlockMin - (*(uint64_t*)&self->allocBase));
         }
         prevLock = 0;
         self->currentThread = 0;

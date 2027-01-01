@@ -25,17 +25,13 @@ struct ScrapArray;
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 
-extern "C" long long sub_1406efb90(Struct_1406efb90_self* self /* src: GUESS (medium) */) {
-    try {
-        Struct_1406efb90_scrap* scrap = (Struct_1406efb90_scrap*)&self->allocator;  // src: GUESS (medium)
-        if (self->entries != 0) {
-            BSScrapArrayAllocator_Deallocate(scrap);
-            // reset the field that sits 0x18 into the array block, so the forward call sees it cleared
-            scrap->count = 0;
-            return ((long long (*)(void*))BSTArrayBase_dtor_e0ca0)(&scrap->count);
-        }
-        return ((long long (*)(void*))BSTArrayBase_dtor_e0ca0)(&self->count);
-    } catch (...) {
-        throw;
+extern "C" long long sub_1406efb90(Struct_1406efb90_self* self /* src: GUESS (medium) */) throw(...) {
+    Struct_1406efb90_scrap* scrap = (Struct_1406efb90_scrap*)&self->allocator;  // src: GUESS (medium)
+    if (self->entries != 0) {
+        BSScrapArrayAllocator_Deallocate(scrap);
+        // reset the field that sits 0x18 into the array block, so the forward call sees it cleared
+        scrap->count = 0;
+        return ((long long (*)(void*))BSTArrayBase_dtor_e0ca0)(&scrap->count);
     }
+    return ((long long (*)(void*))BSTArrayBase_dtor_e0ca0)(&self->count);
 }

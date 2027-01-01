@@ -22,26 +22,8 @@ struct Struct_140d8e400_r {
 static_assert(sizeof(Struct_140d8e400_r) == 0x10, "Struct_140d8e400_r layout");
 }
 namespace {
-// Struct_140d8e400_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// GFxTextFormat: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxTextFormat at the same offsets
-struct Struct_140d8e400_s {
-    int RefCount;  // 00
-    unsigned char _pad_4[0x4];
-    unsigned long long FontList_pData;           // 08
-    unsigned long long FontList_pHeap;           // 10
-    unsigned long long Url_pData;           // 18
-    unsigned long long urlHeap;           // 20  src: GUESS (low)
-    void* pImageDesc;                        // 28
-    void* pFontHandle;                        // 30
-    int Color;                          // 38
-    unsigned short LetterSpacing;               // 3C
-    unsigned short FontSize;               // 3E
-    unsigned char FormatFlags;                // 40
-    unsigned char _pad_41[0x1];
-    unsigned short PresentMask;  // 42
-    unsigned char _pad_44[0x4];
-};
-static_assert(sizeof(Struct_140d8e400_s) == 0x48, "Struct_140d8e400_s layout");
 }
 extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
 namespace {
@@ -214,18 +196,8 @@ __forceinline void* EmptyText() {
 
 }
 namespace {
-// Struct_140e00300_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// GFxTextFormat: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxTextFormat at the same offsets
-struct Struct_140e00300_self {
-    unsigned char _pad_0[0x8];
-    unsigned long long FontList_pData;  // 08
-    unsigned char _pad_10[0x20];
-    void* pFontHandle;  // 30
-    unsigned char _pad_38[0xA];
-    unsigned short PresentMask;  // 42
-    unsigned char _pad_44[0x4];
-};
-static_assert(sizeof(Struct_140e00300_self) == 0x48, "Struct_140e00300_self layout");
 }
 extern "C" int GString_CompareNoCase(const void* a, const void* b);  // 140cfe2f0
 extern "C" char* GFxTextFormat_SetFontList_003e0(char* dest /* src: GUESS (medium) */, const char* src /* src: GUESS (medium) */, unsigned long long length /* src: GUESS (medium) */);  // 140e003e0
@@ -234,11 +206,11 @@ extern "C" char* GFxTextFormat_SetFontList_003e0(char* dest /* src: GUESS (mediu
 // Scaleform GFx record copy-assign (operator=): two sub-object assigns, ref-counted members at +0x28/+0x30, POD tail.
 char* GFxTextFormat::sub_140d8e400(GFxTextFormatRecord* src /* src: GUESS (high) */) {
     SKD_FN(140d8e400);
-    Struct_140d8e400_s* self /* src: GUESS (high) */ = (Struct_140d8e400_s*)this;
+    GFxTextFormat* self /* src: GUESS (high) */ = (GFxTextFormat*)this;
     GFxTextFormatRecord* s = src;  // src: GUESS (medium)
     self->RefCount = s->unk00;
     GString_assign_fd1f0(&self->FontList_pData, &s->fontList);
-    self->FontList_pHeap = (unsigned long long)s->fontListHeap;
+    self->FontList_pHeap = (void*)(unsigned long long)s->fontListHeap;
     GString_assign_fd1f0(&self->Url_pData, &s->url);
     self->urlHeap = s->urlHeap;
     // take a reference on the source's +0x28 object before releasing the destination's
@@ -249,12 +221,12 @@ char* GFxTextFormat::sub_140d8e400(GFxTextFormatRecord* src /* src: GUESS (high)
     }
     if ((self->pImageDesc))
         ((void (*)(void* p))GRefCountNTSImpl_Release)((self->pImageDesc));
-    self->pImageDesc = s->imageDesc;
+    self->pImageDesc = (GFxTextHTMLImageTagDesc*)s->imageDesc;
     if (s->fontHandle)
         ++*(int*)s->fontHandle;
     if (self->pFontHandle)
         ((void (*)(void* self))GFxFontHandle_Release)(self->pFontHandle);
-    self->pFontHandle = s->fontHandle;
+    self->pFontHandle = (GFxFontHandle*)s->fontHandle;
     self->Color = s->color;
     self->LetterSpacing = s->letterSpacing;
     self->FontSize = s->fontSize;
@@ -356,7 +328,7 @@ unsigned int* GFxTextFormat::Merge(void* result__p, GFxTextFormat* addedFormat /
 // set/clear bit 12 depending on whether the name contains a ','.
 void GFxTextFormat::SetFontList(Struct_140cfea00* src /* src: GUESS (high) */) {
     SKD_FN(140e00300);
-    Struct_140e00300_self* self = (Struct_140e00300_self*)this;
+    GFxTextFormat* self = (GFxTextFormat*)this;
     unsigned short* flags = &self->PresentMask;  // src: GUESS (medium) (flag word at +0x42)
     if ((*flags >> 11) & 1) {
         void* nameKeyA = ((void* (*)(Struct_140cfea00* p))GString_GetLength)((Struct_140cfea00*)&self->FontList_pData);  // src: GUESS (medium) (cached key of current name)

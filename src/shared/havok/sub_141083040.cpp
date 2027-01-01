@@ -31,27 +31,23 @@ struct CleanupGuard {
 };
 }
 
-extern "C" void sub_141083040(Struct_141083040_owner* owner /* src: GUESS (medium) */) {
-    try {
-        Struct_140b4b0c0* inner = (Struct_140b4b0c0*)owner->entity;  // src: GUESS (medium) object at +0x10 of owner
-        if (inner) {
-            CleanupGuard guard;  // src: GUESS (medium) RAII cleanup for the child
-            Struct_141083040_child* child = (Struct_141083040_child*)inner->world;  // src: GUESS (medium) child at +0x10 of inner
-            guard.p = (char*)child;
-            guard.st = 1;
-            if (child) {
-                char* handles = (char*)child->handles;  // src: GUESS (medium) handle table at +0x430
-                if (handles)
-                    bhkWorld_LockForWrite(handles);
-            }
-            hkpEntity_deactivate(inner);
-            if (child) {
-                char* handles2 = (char*)child->handles;  // src: GUESS (medium) reloaded after cleanup
-                if (handles2)
-                    bhkWorld_UnlockForWrite(handles2);
-            }
+extern "C" void sub_141083040(Struct_141083040_owner* owner /* src: GUESS (medium) */) throw(...) {
+    Struct_140b4b0c0* inner = (Struct_140b4b0c0*)owner->entity;  // src: GUESS (medium) object at +0x10 of owner
+    if (inner) {
+        CleanupGuard guard;  // src: GUESS (medium) RAII cleanup for the child
+        Struct_141083040_child* child = (Struct_141083040_child*)inner->world;  // src: GUESS (medium) child at +0x10 of inner
+        guard.p = (char*)child;
+        guard.st = 1;
+        if (child) {
+            char* handles = (char*)child->handles;  // src: GUESS (medium) handle table at +0x430
+            if (handles)
+                bhkWorld_LockForWrite(handles);
         }
-    } catch (...) {
-        throw;
+        hkpEntity_deactivate(inner);
+        if (child) {
+            char* handles2 = (char*)child->handles;  // src: GUESS (medium) reloaded after cleanup
+            if (handles2)
+                bhkWorld_UnlockForWrite(handles2);
+        }
     }
 }

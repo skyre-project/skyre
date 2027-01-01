@@ -115,7 +115,7 @@ struct bhkAngularDashpotAction : public bhkBinaryAction {
 
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) __int64 Destruct(__int64 unused /* src: GUESS (high) */);           // sub_1410bc860
-    SKD_METHOD void** CreateClone(long long context /* src: GUESS (low) */); // sub_1410bc980
+    __declspec(noinline) void** CreateClone(long long context /* src: GUESS (low) */); // sub_1410bc980
     SKD_METHOD bhkSerializable* GetOrCreateParameters(bool* outCreated /* src: GUESS (medium) */); // sub_1410bca60
     SKD_METHOD void KillCinfo(bool doFree /* src: GUESS (medium) */);       // sub_1410bcbf0
     SKD_METHOD void CreateHavokObject(char* cinfo /* src: GUESS (low) */); // sub_1410bcca0

@@ -36,46 +36,42 @@ __forceinline void bindHandler(char* a1, Val& v3, Val& v6, const char* name, int
 }
 }  // namespace
 
-extern "C" long long sub_14095c820(IMenu* self /* src: GUESS (medium) */) {
+extern "C" long long sub_14095c820(IMenu* self /* src: GUESS (medium) */) throw(...) {
     char* mv = (char*)self->uiMovie;
     long long result = (*(long long (**)(char*, const char*))(*(char**)mv + 0x50))(mv, "_root.CodeObj");
     if ((char)result) {
-        try {
-            Val value;
-            Val codeObject;
-            value.ptr = 0;
-            value.flags = 0;
+        Val value;
+        Val codeObject;
+        value.ptr = 0;
+        value.flags = 0;
+        mv = (char*)self->uiMovie;
+        (*(void (**)(char*, Val*, const char*))(*(char**)mv + 0x88))(mv, &value, "_root.CodeObj");
+        codeObject.ptr = 0;
+        codeObject.flags = 0;
+        mv = (char*)self->uiMovie;
+        (*(void (**)(char*, Val*, char*, int))(*(char**)mv + 0x78))(mv, &codeObject, (char*)((Struct_14095c820_a1*)self)->functionHandler, 0);
+        GFxValue_ObjectInterface_SetMember((void**)value.ptr, (char*)value.data, "initLogin", &codeObject, (value.flags & 0x8F) == 8);
+        if ((codeObject.flags & 0x40) != 0) GFxValue_ObjectInterface_ObjectRelease((void*)codeObject.ptr, (char*)&codeObject, (int*)codeObject.data);
+        bindHandler((char*)self, value, codeObject, "BeginLogin", 1);
+        bindHandler((char*)self, value, codeObject, "startEditText", 2);
+        bindHandler((char*)self, value, codeObject, "endEditText", 3);
+        bindHandler((char*)self, value, codeObject, "onLoginScreenOpen", 4);
+        bindHandler((char*)self, value, codeObject, "onLoginScreenClose", 5);
+        bindHandler((char*)self, value, codeObject, "attemptLogin", 6);
+        bindHandler((char*)self, value, codeObject, "PopulateEULA", 7);
+        bindHandler((char*)self, value, codeObject, "AcceptLegalDoc", 8);
+        bindHandler((char*)self, value, codeObject, "createQuickAccount", 9);
+        bindHandler((char*)self, value, codeObject, "GetBnetUpdate", 10);
+        bindHandler((char*)self, value, codeObject, "CClubBlockedByBnet", 11);
+        bindHandler((char*)self, value, codeObject, "CClubBlockedByPermissions", 12);
+        mv = (char*)self->uiMovie;
+        if ((*(unsigned char (**)(char*, const char*))(*(char**)mv + 0x50))(mv, "_root.onCodeObjectInit")) {
             mv = (char*)self->uiMovie;
-            (*(void (**)(char*, Val*, const char*))(*(char**)mv + 0x88))(mv, &value, "_root.CodeObj");
-            codeObject.ptr = 0;
-            codeObject.flags = 0;
-            mv = (char*)self->uiMovie;
-            (*(void (**)(char*, Val*, char*, int))(*(char**)mv + 0x78))(mv, &codeObject, (char*)((Struct_14095c820_a1*)self)->functionHandler, 0);
-            GFxValue_ObjectInterface_SetMember((void**)value.ptr, (char*)value.data, "initLogin", &codeObject, (value.flags & 0x8F) == 8);
-            if ((codeObject.flags & 0x40) != 0) GFxValue_ObjectInterface_ObjectRelease((void*)codeObject.ptr, (char*)&codeObject, (int*)codeObject.data);
-            bindHandler((char*)self, value, codeObject, "BeginLogin", 1);
-            bindHandler((char*)self, value, codeObject, "startEditText", 2);
-            bindHandler((char*)self, value, codeObject, "endEditText", 3);
-            bindHandler((char*)self, value, codeObject, "onLoginScreenOpen", 4);
-            bindHandler((char*)self, value, codeObject, "onLoginScreenClose", 5);
-            bindHandler((char*)self, value, codeObject, "attemptLogin", 6);
-            bindHandler((char*)self, value, codeObject, "PopulateEULA", 7);
-            bindHandler((char*)self, value, codeObject, "AcceptLegalDoc", 8);
-            bindHandler((char*)self, value, codeObject, "createQuickAccount", 9);
-            bindHandler((char*)self, value, codeObject, "GetBnetUpdate", 10);
-            bindHandler((char*)self, value, codeObject, "CClubBlockedByBnet", 11);
-            bindHandler((char*)self, value, codeObject, "CClubBlockedByPermissions", 12);
-            mv = (char*)self->uiMovie;
-            if ((*(unsigned char (**)(char*, const char*))(*(char**)mv + 0x50))(mv, "_root.onCodeObjectInit")) {
-                mv = (char*)self->uiMovie;
-                (*(void (**)(char*, const char*, long long, long long, int))(*(char**)mv + 0xB8))(mv, "_root.onCodeObjectInit", 0, 0,
-                                                                                                  0);
-            }
-            result = value.flags >> 6;
-            if ((value.flags & 0x40) != 0) return GFxValue_ObjectInterface_ObjectRelease((void*)value.ptr, (char*)&value, (int*)value.data);
-        } catch (...) {
-            throw;
+            (*(void (**)(char*, const char*, long long, long long, int))(*(char**)mv + 0xB8))(mv, "_root.onCodeObjectInit", 0, 0,
+                                                                                              0);
         }
+        result = value.flags >> 6;
+        if ((value.flags & 0x40) != 0) return GFxValue_ObjectInterface_ObjectRelease((void*)value.ptr, (char*)&value, (int*)value.data);
     }
     return result;
 }

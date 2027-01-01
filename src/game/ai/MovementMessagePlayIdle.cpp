@@ -127,17 +127,13 @@ MovementMessagePlayIdle* MovementMessagePlayIdle::Construct_14121a870(void* cons
 // MovementMessagePlayIdle dtor: vptr reset, release +0xA0 member, member dtors +0x18/+0x10, tail base dtor.
 void MovementMessagePlayIdle::Destruct() {
     SKD_FN(14121a900);
-    try {
-        *(char**)this = MovementMessagePlayIdle_vftable;
-        IMovementPlayIdleResult* ownedA0 = (IMovementPlayIdleResult*)this->requester;  // src: GUESS (low) object held at +0xA0
-        if (ownedA0 && !((unsigned (*)(void*))(*(IMovementPlayIdleResult_vtbl**)ownedA0)->SelectIdleResultDecRef)(ownedA0))
-            ((PolymorphicObject*)ownedA0)->DeletingDtor(1);
-        EmptyDtor(&this->correction[0]);
-        BSFixedString_Release(&this->animEventName);
-        MovementMessage_dtor((void**)this);
-    } catch (...) {
-        throw;
-    }
+    *(char**)this = MovementMessagePlayIdle_vftable;
+    IMovementPlayIdleResult* ownedA0 = (IMovementPlayIdleResult*)this->requester;  // src: GUESS (low) object held at +0xA0
+    if (ownedA0 && !((unsigned (*)(void*))(*(IMovementPlayIdleResult_vtbl**)ownedA0)->SelectIdleResultDecRef)(ownedA0))
+        ((PolymorphicObject*)ownedA0)->DeletingDtor(1);
+    EmptyDtor(&this->correction[0]);
+    BSFixedString_Release(&this->animEventName);
+    MovementMessage_dtor((void**)this);
 }
 
 // sub_14121a980  name: MovementMessagePlayIdle::GetType  // src: FO4_PDB (MovementMessagePlayIdle::GetType, Diaphora partial match (Same KOKA hash and constants, ratio 0.757), agrees with candidate rank 1)

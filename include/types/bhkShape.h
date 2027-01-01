@@ -121,7 +121,7 @@ struct bhkShape : public bhkSerializable {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkShape* DeletingDtor_1402f9560(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1402f9560
-    SKD_METHOD void** DeletingDtor_141082e30(long long extra /* src: GUESS (low) */); // sub_141082e30
+    __declspec(noinline) void** DeletingDtor_141082e30(long long extra /* src: GUESS (low) */) noexcept; // sub_141082e30
     SKD_METHOD unsigned int func(int idx /* src: GUESS (medium) */); // sub_141082f40
     SKD_METHOD bool CanShare(char* other /* src: GUESS (low) */);        // sub_141082ee0
     SKD_METHOD unsigned long long GetCinfo(unsigned* outValue /* src: GUESS (high) */); // sub_141082fb0

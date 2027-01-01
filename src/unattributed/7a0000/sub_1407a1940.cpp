@@ -15,31 +15,27 @@ static_assert(sizeof(Struct_1407a1940_self) == 0x24, "Struct_1407a1940_self layo
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
-extern "C" void* sub_1407a1940(int* rec /* src: GUESS (medium) */) {
-    try {
-        int header = *rec;  // src: GUESS (low)  sign bit selects inline vs heap storage
-        Struct_1407a1940_self* self = (Struct_1407a1940_self*)rec;
-        void** elems = (void**)&self->entries;  // src: GUESS (medium)
-        void* base = &self->entries;  // src: GUESS (medium)
+extern "C" void* sub_1407a1940(int* rec /* src: GUESS (medium) */) throw(...) {
+    int header = *rec;  // src: GUESS (low)  sign bit selects inline vs heap storage
+    Struct_1407a1940_self* self = (Struct_1407a1940_self*)rec;
+    void** elems = (void**)&self->entries;  // src: GUESS (medium)
+    void* base = &self->entries;  // src: GUESS (medium)
+    if (header >= 0)
+        base = *(void**)elems;
+    int* count = &self->count;  // src: GUESS (medium)
+    if (base) {
         if (header >= 0)
-            base = *(void**)elems;
-        int* count = &self->count;  // src: GUESS (medium)
-        if (base) {
-            if (header >= 0)
-                elems = (void**)*elems;
-            if (*count) {
-                size_t remaining = (unsigned int)*count;  // src: GUESS (medium)
-                do {
-                    BSFixedString_Release(elems);
-                    elems++;
-                    --remaining;
-                } while (remaining);
-            }
-            BSTSmallArrayHeapAllocatorCore_Deallocate(rec);
-            *count = 0;
+            elems = (void**)*elems;
+        if (*count) {
+            size_t remaining = (unsigned int)*count;  // src: GUESS (medium)
+            do {
+                BSFixedString_Release(elems);
+                elems++;
+                --remaining;
+            } while (remaining);
         }
-    } catch (...) {
-        throw;
+        BSTSmallArrayHeapAllocatorCore_Deallocate(rec);
+        *count = 0;
     }
     return ((void* (*)(void*))BSTArrayBase_dtor_e0ca0)(((char*)rec) + 0x20);
 }

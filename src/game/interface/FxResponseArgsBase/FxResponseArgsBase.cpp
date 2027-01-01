@@ -82,11 +82,7 @@ void** FxResponseArgsBase::Construct_1409043c0() {
     SKD_FN(1409043c0);
     Struct_1409043c0_self* self = (Struct_1409043c0_self*)this;
     // Construct the 2-element array of 0x18-byte entries at +8; the wrapper rethrows unchanged.
-    try {
-        CRT_EHVectorDestructorIterator(&self->args, 0x18, 2, GFxValue_Release);
-    } catch (...) {
-        throw;
-    }
+    CRT_EHVectorDestructorIterator(&self->args, 0x18, 2, GFxValue_Release);
     // Install the vftable pointer at offset 0 and return it.
     *(void**)self = FxResponseArgsBase_vftable;
     return (void**)FxResponseArgsBase_vftable;
@@ -96,12 +92,8 @@ void** FxResponseArgsBase::Construct_1409043c0() {
 // FxResponseArgsBase ctor: builds 3-element array at +8 (dtor sub_140575960), sets vptr at +0, returns vtable.
 void** FxResponseArgsBase::Construct_140904400() {
     SKD_FN(140904400);
-    try {
-        // 3 elements of 0x18 bytes each, starting at +8
-        CRT_EHVectorDestructorIterator(((Struct_140904400_this*)this)->args, 0x18, 3, GFxValue_Release);
-    } catch (...) {
-        throw;
-    }
+    // 3 elements of 0x18 bytes each, starting at +8
+    CRT_EHVectorDestructorIterator(((Struct_140904400_this*)this)->args, 0x18, 3, GFxValue_Release);
     *(void**)this = FxResponseArgsBase_vftable;
     return (void**)FxResponseArgsBase_vftable;
 }
@@ -111,12 +103,8 @@ void** FxResponseArgsBase::Construct_140904400() {
 void** FxResponseArgsBase::Construct_140904440() {
     SKD_FN(140904440);
     Struct_140904440_self* self /* src: GUESS (high) */ = (Struct_140904440_self*)this;
-    try {
-        // array of 5 elements, stride 0x18, begins at +8
-        CRT_EHVectorDestructorIterator(&self->args, 0x18, 5, GFxValue_Release);
-    } catch (...) {
-        throw;
-    }
+    // array of 5 elements, stride 0x18, begins at +8
+    CRT_EHVectorDestructorIterator(&self->args, 0x18, 5, GFxValue_Release);
     // vftable pointer stored at offset 0
     *(void**)self = FxResponseArgsBase_vftable;
     return (void**)FxResponseArgsBase_vftable;
@@ -126,11 +114,7 @@ void** FxResponseArgsBase::Construct_140904440() {
 void** FxResponseArgsBase::Construct_140904480() {
     SKD_FN(140904480);
     Struct_140904480_self* self = (Struct_140904480_self*)this;
-    try {
-        CRT_EHVectorDestructorIterator(&self->args, 0x18, 1, GFxValue_Release);
-    } catch (...) {
-        throw;
-    }
+    CRT_EHVectorDestructorIterator(&self->args, 0x18, 1, GFxValue_Release);
     *(void**)self = FxResponseArgsBase_vftable;
     return (void**)FxResponseArgsBase_vftable;
 }
@@ -139,14 +123,10 @@ void** FxResponseArgsBase::Construct_140904480() {
 // FxResponseArgsBase-style dtor thunk: base cleanup, virtual release on global, set vptr.
 void** FxResponseArgsBase::Destruct_140904680() {
     SKD_FN(140904680);
-    try {
-        ReleaseGFxValueArray((char*)((void**)this)[1], (ptrdiff_t)((void**)this)[2]);
-        GMemoryHeap* g = GMemory_pGlobalHeap;  // src: GUESS (medium) (global object whose slot 0x60 is released)
-        g->vtbl->Free(g, ((void**)this)[1]);
-        ((void**)this)[0] = FxResponseArgsBase_vftable;
-    } catch (...) {
-        throw;
-    }
+    ReleaseGFxValueArray((char*)((void**)this)[1], (ptrdiff_t)((void**)this)[2]);
+    GMemoryHeap* g = GMemory_pGlobalHeap;  // src: GUESS (medium) (global object whose slot 0x60 is released)
+    g->vtbl->Free(g, ((void**)this)[1]);
+    ((void**)this)[0] = FxResponseArgsBase_vftable;
     return (void**)FxResponseArgsBase_vftable;
 }
 
@@ -165,11 +145,7 @@ FxResponseArgsBase* FxResponseArgsBase::DeletingDtor(unsigned int flags) {
 // FxResponseArgsBase ctor: init vector at +8 (4 x 0x18), set vftable at +0, return vftable.
 void** FxResponseArgsBase::Construct_14094c990() {
     SKD_FN(14094c990);
-    try {
-        CRT_EHVectorDestructorIterator(((Struct_140904400_this*)this)->args, 0x18, 4, (void (*)(void*))GFxValue_Release);
-    } catch (...) {
-        throw;
-    }
+    CRT_EHVectorDestructorIterator(((Struct_140904400_this*)this)->args, 0x18, 4, (void (*)(void*))GFxValue_Release);
     *(void**)this = FxResponseArgsBase_vftable;
     return (void**)FxResponseArgsBase_vftable;
 }
@@ -177,11 +153,7 @@ void** FxResponseArgsBase::Construct_14094c990() {
 // sub_140950650  name: FxResponseArgsBase::~FxResponseArgsBase  // src: GUESS (confidence: medium) (writes the vtable of this class and doesn't return this, so a destructor)
 void** FxResponseArgsBase::Construct_140950650() {
     SKD_FN(140950650);
-    try {
-        CRT_EHVectorDestructorIterator(((Struct_140904400_this*)this)->args, 0x18, 7, GFxValue_Release);
-    } catch (...) {
-        throw;
-    }
+    CRT_EHVectorDestructorIterator(((Struct_140904400_this*)this)->args, 0x18, 7, GFxValue_Release);
     *(void**)this = FxResponseArgsBase_vftable;
     return (void**)FxResponseArgsBase_vftable;
 }
@@ -192,11 +164,7 @@ void** FxResponseArgsBase::Construct_14095e140() {
     SKD_FN(14095e140);
     void** self /* src: GUESS (high) */ = (void**)this;
     // Embedded array: 0x10 elements of 0x18 bytes starting at self+8, destroyed via GFxValue::Release.
-    try {
-        CRT_EHVectorDestructorIterator(self + 1, 0x18, 0x10, GFxValue_Release);
-    } catch (...) {
-        throw;
-    }
+    CRT_EHVectorDestructorIterator(self + 1, 0x18, 0x10, GFxValue_Release);
     *self = FxResponseArgsBase_vftable;
     return (void**)FxResponseArgsBase_vftable;
 }
@@ -206,15 +174,11 @@ void** FxResponseArgsBase::Construct_14095e140() {
 void** FxResponseArgsBase::Destruct_140972920() {
     SKD_FN(140972920);
     Struct_140972920_self* self /* src: GUESS (medium) */ = (Struct_140972920_self*)this;
-    try {
-        ReleaseGFxValueArray((char*)self->values, (ptrdiff_t)self->valueCount);
-        // Singleton vfunc at +0x60 releases the object held in self[1].
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->values);
-        self->vtbl = FxResponseArgsBase_vftable;
-        return (void**)FxResponseArgsBase_vftable;
-    } catch (...) {
-        throw;
-    }
+    ReleaseGFxValueArray((char*)self->values, (ptrdiff_t)self->valueCount);
+    // Singleton vfunc at +0x60 releases the object held in self[1].
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->values);
+    self->vtbl = FxResponseArgsBase_vftable;
+    return (void**)FxResponseArgsBase_vftable;
 }
 
 // sub_140981d40  name: FxResponseArgsBase::~FxResponseArgsBase  // src: GUESS (confidence: medium) (writes the vtable of this class and doesn't return this, so a destructor)
@@ -222,11 +186,7 @@ void** FxResponseArgsBase::Destruct_140972920() {
 void** FxResponseArgsBase::Construct_140981d40() {
     SKD_FN(140981d40);
     Struct_140981d40_self* self = (Struct_140981d40_self*)this;
-    try {
-        CRT_EHVectorDestructorIterator(&self->args, 0x18, 9, GFxValue_Release);
-    } catch (...) {
-        throw;
-    }
+    CRT_EHVectorDestructorIterator(&self->args, 0x18, 9, GFxValue_Release);
     *(void**)self = FxResponseArgsBase_vftable;
     return (void**)FxResponseArgsBase_vftable;
 }
@@ -236,12 +196,8 @@ void** FxResponseArgsBase::Construct_140981d40() {
 void** FxResponseArgsBase::Construct_140981d80() {
     SKD_FN(140981d80);
     Struct_140981d80_self* self = (Struct_140981d80_self*)this;
-    try {
-        // construct the 0xE-element item array at +8
-        CRT_EHVectorDestructorIterator(&self->args, 0x18, 0xE, (void (*)(void*))GFxValue_Release);
-    } catch (...) {
-        throw;
-    }
+    // construct the 0xE-element item array at +8
+    CRT_EHVectorDestructorIterator(&self->args, 0x18, 0xE, (void (*)(void*))GFxValue_Release);
     // store the vtable pointer at +0
     void** vtbl = (void**)FxResponseArgsBase_vftable;  // src: GUESS (medium) (global loaded then stored as vptr)
     *(void**)self = vtbl;
@@ -252,12 +208,8 @@ void** FxResponseArgsBase::Construct_140981d80() {
 // FxResponseArgsBase ctor: sets vtable, constructs 6-element array of 0x18-byte items at +8
 void** FxResponseArgsBase::Construct_1409a3080() {
     SKD_FN(1409a3080);
-    try {
-        // array of six 0x18-byte items starts at +8
-        CRT_EHVectorDestructorIterator(((Struct_140904400_this*)this)->args, 0x18, 6, GFxValue_Release);
-    } catch (...) {
-        throw;
-    }
+    // array of six 0x18-byte items starts at +8
+    CRT_EHVectorDestructorIterator(((Struct_140904400_this*)this)->args, 0x18, 6, GFxValue_Release);
     *(void**)this = FxResponseArgsBase_vftable;
     return (void**)FxResponseArgsBase_vftable;
 }

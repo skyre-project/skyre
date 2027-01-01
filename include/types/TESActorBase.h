@@ -180,7 +180,7 @@ struct TESActorBase : public TESBoundAnimObject, public TESActorBaseData, public
     SKD_METHOD long long LoadGame(char* apLoadGameBuffer /* name src: FO4_PDB */);           // sub_1403b05d0
     SKD_METHOD TESActorBase* DeletingDtor(unsigned int dl);       // sub_1403cbc60
     SKD_METHOD bool ShouldRunInitDefaultWorn(TESObjectREFR* obj /* src: GUESS (medium) */); // sub_1403b03c0
-    SKD_METHOD PlayerCharacter* Reset3DForLoadedActors(unsigned char flag /* src: GUESS (low) */); // sub_1403b06b0
+    __declspec(noinline) PlayerCharacter* Reset3DForLoadedActors(unsigned char flag /* src: GUESS (low) */); // sub_1403b06b0
     SKD_METHOD void** Destruct();                       // sub_1403cb6e0
     SKD_METHOD float GetDesirability(TESBoundObject* form /* src: GUESS (high) */); // sub_1403aff20
     SKD_METHOD void SetObjectVoiceType_1403cd8d0(unsigned long long b); // sub_1403cd8d0

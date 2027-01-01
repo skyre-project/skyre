@@ -1,9 +1,9 @@
 // name: ItemList_Item::GetFilterFlag  // src: GUESS (confidence: medium) (reads the number filterFlag from the entry's movie object)
-#include "types/Struct_140cf5a40.h"
+#include "types/GFxValue__ObjectInterface.h"
 #include "types/ContainerMenuItemEntry.h"
 #include "global_names.h"
 struct VObj;
-extern "C" bool GFxValue_ObjectInterface_GetMember(Struct_140cf5a40* ctx, VObj* obj, void* x, char* var, bool flag);
+extern "C" bool GFxValue_ObjectInterface_GetMember(GFxValue__ObjectInterface* ctx, VObj* obj, void* x, char* var, bool flag);
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" char DAT_14196f618[];
 

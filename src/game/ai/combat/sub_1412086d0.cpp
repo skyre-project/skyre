@@ -7,7 +7,7 @@
 // +0xc0 exceeds 150. The chosen point/triangle becomes a pathing location (sub_1411b6900) copied into a4.
 #include "types/PathingRequest.h"
 #include "types/CombatNavmeshSearchT.h"
-#include "types/Struct_141207fd0.h"
+#include "types/BSPathingLocation.h"
 #include "types/BSPathingRequest.h"
 #include "types/BSPathBuilder.h"
 #include <stddef.h>
@@ -72,18 +72,18 @@ __forceinline const float* Vtx(char* nav, unsigned int v) {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_1412086d0(BSPathBuilder* self, Struct_141207fd0* queryPos /* src: GUESS (medium) */, Struct_141207fd0* srcLoc /* src: GUESS (medium) */, Opaque_1412086d0_outLoc* outLoc /* src: GUESS (medium) */) {
-    Struct_141207fd0* loc = srcLoc;  // src: GUESS (medium)
-    Struct_141207fd0* pos = queryPos;  // src: GUESS (medium)
+extern "C" char sub_1412086d0(BSPathBuilder* self, BSPathingLocation* queryPos /* src: GUESS (medium) */, BSPathingLocation* srcLoc /* src: GUESS (medium) */, Opaque_1412086d0_outLoc* outLoc /* src: GUESS (medium) */) {
+    BSPathingLocation* loc = srcLoc;  // src: GUESS (medium)
+    BSPathingLocation* pos = queryPos;  // src: GUESS (medium)
     BSPathingLocation_ResolveNavMeshInfoOnly((char*)loc);
     CombatNavmeshSearchT* nav = 0;  // src: GUESS (medium)
     if (!BSPathingQueue_GetFirst((char*)BSPathingLocation_GetBestNavMeshInfo((char*)loc), (char*)&nav))
         return 0;
-    if ((unsigned char)loc->locationFlags & 2) {
+    if ((unsigned char)(*(char*)&loc->clientData) & 2) {
         float* lp = (float*)BSPathingLocation_GetBestNavMeshInfo((char*)loc);  // src: GUESS (medium)
-        float dz = pos->unk08 - lp[3];  // src: GUESS (medium)
-        float dy = pos->unk04 - lp[2];  // src: GUESS (medium)
-        float dx = pos->unk00 - lp[1];  // src: GUESS (medium)
+        float dz = pos->location.z - lp[3];  // src: GUESS (medium)
+        float dy = pos->location.y - lp[2];  // src: GUESS (medium)
+        float dx = pos->location.x - lp[1];  // src: GUESS (medium)
         float r = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));  // src: GUESS (medium)
         unsigned short tri = 0xffff;  // src: GUESS (medium)
         unsigned int edge = 0xffffffffu;  // src: GUESS (medium)

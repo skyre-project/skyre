@@ -346,16 +346,6 @@ __forceinline void ShutEyes(BSFaceGenAnimationData* face) {
 }
 
 }
-namespace {
-// Struct_1404231a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404231a0_self {
-    unsigned char _pad_0[0x12C];
-    float elapsed;  // 12C  src: GUESS (low)
-    unsigned char _pad_130[0xF8];
-    void* dialogueData;  // 228  src: GUESS (low) (field of BSFaceGenAnimationData)
-};
-static_assert(sizeof(Struct_1404231a0_self) == 0x230, "Struct_1404231a0_self layout");
-}
 extern "C" float DAT_141806258;
 extern "C" float DAT_141b5bdf8;
 
@@ -872,12 +862,8 @@ void BSFaceGenAnimationData::UpdateHeadTracking(void* out__p, float deltaTime /*
             if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
                 crt_Init_thread_header(&StatsMenu_InitSkills_guard);
                 if (StatsMenu_InitSkills_guard == -1) {
-                    try {
-                        FixedStrings_ctor(g_FixedStrings);  // PlayerCharacter_DropObject
-                        crt_atexit(dtor_14173cf60);
-                    } catch (...) {
-                        throw;
-                    }
+                    FixedStrings_ctor(g_FixedStrings);  // PlayerCharacter_DropObject
+                    crt_atexit(dtor_14173cf60);
                     crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
                 }
             }
@@ -1035,7 +1021,7 @@ unsigned BSFaceGenAnimationData::Update_140424ae0(float seconds, unsigned char i
 // Reconstructs sub_1404231a0: checks handle state and timer threshold, releasing the object at +0x228 if expired.
 void BSFaceGenAnimationData::ReleaseLipHandleIfFinished() {
     SKD_FN(1404231a0);
-    Struct_1404231a0_self* self /* src: GUESS (medium) */ = (Struct_1404231a0_self*)this;
+    BSFaceGenAnimationData* self /* src: GUESS (medium) */ = (BSFaceGenAnimationData*)this;
     Struct_1404231a0* obj = (Struct_1404231a0*)self->dialogueData;  // src: GUESS (medium) object held at +0x228
     if (!obj)
         return;
@@ -1043,7 +1029,7 @@ void BSFaceGenAnimationData::ReleaseLipHandleIfFinished() {
         return;
 
     Struct_1404231a0* heldObj = (Struct_1404231a0*)self->dialogueData;  // src: GUESS (low) same pointer re-read before use
-    float elapsed = self->elapsed;  // src: GUESS (medium) timer value at +0x12C
+    float elapsed = self->phoneme1.timer;  // src: GUESS (medium) timer value at +0x12C
     float scale = kFloat_0p03333334;  // src: GUESS (low) per-unit multiplier from global
     int32_t* bounds = (int32_t*)heldObj->unk28;  // src: GUESS (low) pair of ints at +0x28
     int32_t extent = bounds[1];  // src: GUESS (low) second int of the pair

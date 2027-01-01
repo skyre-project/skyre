@@ -33,7 +33,7 @@ struct BSScript__Object {
     SKD_METHOD void* GetHandle();                       // sub_14148e250
     SKD_METHOD unsigned IncRef();                       // sub_14148eeb0
     SKD_METHOD int DecRef();                            // sub_14148ef60
-    SKD_METHOD void ReleaseAndFree();                   // sub_140385410
+    __declspec(noinline) void ReleaseAndFree();                   // sub_140385410
     SKD_METHOD long long PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadInterface /* name src: FO4_PDB */); // sub_14148e2d0
     SKD_METHOD bool SaveObject(BSMemStorage* storage /* src: GUESS (medium) */, BSScript__IVMSaveLoadInterface* obj /* src: GUESS (medium) */, BSScript__IVirtualMachine* writer /* src: GUESS (medium) */); // sub_14148e360
     static SKD_METHOD char SaveEmptyObject(BSMemStorage* arkStorage /* name src: FO4_PDB */, char* akSaveLoadInterface /* name src: FO4_PDB */); // sub_14148e6d0
@@ -48,7 +48,7 @@ struct BSScript__Object {
     SKD_METHOD void ClearObjectVariables();             // sub_14148fa10
     SKD_METHOD void SetHandle(void* newPtr__p);         // sub_14148fb60
     SKD_METHOD void LockForReset();                     // sub_14148f3c0
-    SKD_METHOD ScriptObjectHandleEntry* ctor(volatile long** refPtr /* src: GUESS (medium) */, SkyrimScript__HandlePolicy* policy /* src: GUESS (medium) */, int kind /* src: GUESS (low) */); // sub_14148f060
+    __declspec(noinline) ScriptObjectHandleEntry* ctor(volatile long** refPtr /* src: GUESS (medium) */, SkyrimScript__HandlePolicy* policy /* src: GUESS (medium) */, int kind /* src: GUESS (low) */); // sub_14148f060
 };
 
 static_assert(sizeof(BSScript__Object) == 0x30, "BSScript__Object layout");

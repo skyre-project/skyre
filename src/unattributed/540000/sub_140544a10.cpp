@@ -21,18 +21,14 @@ extern "C" void sub_140545070(int* record /* src: GUESS (medium) */, char destro
 extern "C" void BSTArrayBase_dtor_e0ca0(void* member);  // 140ce0ca0: no-op member destructor
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* storage /* src: GUESS (medium) */);  // 140ce2900
 
-extern "C" void sub_140544a10(Struct_140544a10_self* self /* src: GUESS (high) */) {
-    try {
-        sub_140545070((int*)&self->innerArray, 1);
-        BSTArrayBase_dtor_e0ca0(&self->extraArray);
-        char* data = (char*)&self->entries;  // src: GUESS (medium) inline storage unless the sign test selects the heap pointer
-        if (self->capacity >= 0) data = (char*)self->entries;
-        if (data) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(self);
-            self->count = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&self->count);
-    } catch (...) {
-        throw;
+extern "C" void sub_140544a10(Struct_140544a10_self* self /* src: GUESS (high) */) throw(...) {
+    sub_140545070((int*)&self->innerArray, 1);
+    BSTArrayBase_dtor_e0ca0(&self->extraArray);
+    char* data = (char*)&self->entries;  // src: GUESS (medium) inline storage unless the sign test selects the heap pointer
+    if (self->capacity >= 0) data = (char*)self->entries;
+    if (data) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(self);
+        self->count = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&self->count);
 }

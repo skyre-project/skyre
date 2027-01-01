@@ -16,6 +16,7 @@
 #include <windows.h>
 #include <new>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1410bd3c0_scaleSource: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -374,15 +375,12 @@ void bhkDashpotAction::Init_1410bd5b0(void* a2__p) {
     this->PostInit((char*)info);
 }
 
-// sub_1410bd1d0  name: bhkDashpotAction::Create  // src: GUESS (confidence: medium) (allocates 0x20-byte object, runs bhkRefObject base ctor, sets vtable chain, returns object or null)
-// sub_1410bd1d0: TLS-tagged alloc of 0x20-byte bhk action object; base ctor; vtable chain; returns object or null.
-// static
-bhkDashpotAction* bhkDashpotAction::Create_1410bd1d0() {
-    SKD_FN(1410bd1d0);
-    AutoMemContext tag(MC_HAVOK_ACTION);
-    bhkDashpotAction* obj = (bhkDashpotAction*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct();
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkDashpotAction : bhkRefObject {
+    __forceinline bhkDashpotAction() {
+        ::bhkDashpotAction* obj = (::bhkDashpotAction*)this;
         obj->serializable = nullptr;
         (*(void**)obj) = bhkAction_vftable;
         ++bhkAction_iCount;
@@ -390,10 +388,18 @@ bhkDashpotAction* bhkDashpotAction::Create_1410bd1d0() {
         ++g_bhkAngularDashpotAction_ctor_count;
         (*(void**)obj) = bhkDashpotAction_vftable;
         ++g_bhkDashpotAction_count;
-    } else {
-        obj = nullptr;
     }
-    return obj;
+};
+}
+}  // namespace made
+
+// sub_1410bd1d0  name: bhkDashpotAction::Create  // src: GUESS (confidence: medium) (allocates 0x20-byte object, runs bhkRefObject base ctor, sets vtable chain, returns object or null)
+// sub_1410bd1d0: TLS-tagged alloc of 0x20-byte bhk action object; base ctor; vtable chain; returns object or null.
+// static
+bhkDashpotAction* bhkDashpotAction::Create_1410bd1d0() {
+    SKD_FN(1410bd1d0);
+    AutoMemContext context(MC_HAVOK_ACTION);
+    return (bhkDashpotAction*)new made::bhkDashpotAction;
 }
 
 #include "game_heap_new.h"

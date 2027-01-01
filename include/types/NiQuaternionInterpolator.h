@@ -153,16 +153,16 @@ struct NiQuaternionInterpolator : public NiKeyBasedInterpolator {
     SKD_METHOD NiQuaternionInterpolator* Construct_140f85770(void* ref /* src: GUESS (medium) */); // sub_140f85770
     SKD_METHOD NiQuaternionInterpolator* Construct_140f857d0(void* value /* src: GUESS (medium) */); // sub_140f857d0
     SKD_METHOD bool Update(float time /* src: GUESS (medium) */, NiObjectNET* interpTarget /* src: GUESS (low) */, void* value /* src: GUESS (medium) */); // sub_140f85820
-    SKD_METHOD NiQuaternionInterpolator* DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */);       // sub_140f85eb0
+    __declspec(noinline) NiQuaternionInterpolator* DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */);       // sub_140f85eb0
     SKD_METHOD __int64 CopyMembers(NiQuaternionInterpolator* dst /* src: GUESS (high) copy destination */, __int64 baseArg /* src: GUESS (low) forwarded unchanged to the base copy */); // sub_140f85490
     SKD_METHOD __int64 SetPoseValue(void* value__p);                 // sub_140f85960
-    static SKD_METHOD NiQuaternionInterpolator* CreateObject(); // sub_140f856a0
+    static __declspec(noinline) NiQuaternionInterpolator* CreateObject(); // sub_140f856a0
     SKD_METHOD uint32_t GetKeyCount_140f859c0();        // sub_140f859c0
     SKD_METHOD uint32_t GetKeyType_140f859e0();         // sub_140f859e0
     SKD_METHOD void* GetKeyArray_140f85a10();           // sub_140f85a10
     SKD_METHOD unsigned int GetKeyStride_140f85a30();   // sub_140f85a30
     SKD_METHOD bool GetChannelPosed_140f85a50();        // sub_140f85a50
-    static SKD_METHOD NiQuaternionInterpolator* Create(); // sub_140f85db0
+    static __declspec(noinline) NiQuaternionInterpolator* Create(); // sub_140f85db0
 };
 
 static_assert(sizeof(NiQuaternionInterpolator) == 0x38, "NiQuaternionInterpolator layout");

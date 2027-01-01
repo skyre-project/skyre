@@ -67,13 +67,12 @@ extern "C" char* DAT_1421a05d0;
 extern "C" float DAT_14185c194;
 extern "C" float DAT_1418cf9d8;
 extern "C" float DAT_1417ed6a8;
-struct Struct_14017be10;
 extern "C" unsigned int Calendar_GetMidnightsPassed(char* a);  // 1406460a0
 extern "C" float Calendar_GetHour(const Calendar* self);  // 140645fe0
 extern "C" void AiFormulas_ComputeRandomSandboxActivityStartAndDuration(int idx, float* out1, float* out2);  // 14041da40
 #define F_(T, p, o) (*(T*)((char*)(p) + (o)))
 extern "C" void* AIProcess_GetGenericLocation(void*, void*);  // 1406ea950
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);  // 14017ebe0
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, TESObjectREFR** out);  // 14017ebe0
 extern "C" int PackageLocation_GetLocType(void*);  // 1404a3480
 struct BGSKeyword;
 extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
@@ -84,7 +83,7 @@ extern "C" unsigned DAT_143275610;
 namespace {
 struct Ref {
     char* p;
-    __forceinline Ref(void* src) : p(0) { BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)src, (Struct_14017be10*)&p); }
+    __forceinline Ref(void* src) : p(0) { BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)src, (TESObjectREFR**)&p); }
     __forceinline ~Ref() {
         if (p) {
             char* o = p + 0x20;
@@ -111,7 +110,7 @@ namespace {
 struct RefGuard_1407bda30 {
     char* p;
     __forceinline RefGuard_1407bda30(unsigned* handle) : p(nullptr) {
-        BSPointerHandleManagerInterface_GetSmartPointer(handle, (Struct_14017be10*)&p);
+        BSPointerHandleManagerInterface_GetSmartPointer(handle, (TESObjectREFR**)&p);
     }
     __forceinline ~RefGuard_1407bda30() {
         if (p) {
@@ -134,7 +133,7 @@ BSA33_DEFINE_REFG20()
 extern "C" void SandBoxActorPackageData_PickProcedure(void*, void*, void*);  // 1407bdea0
 namespace {
 struct Look : Ref28 {  // src: GUESS (medium) handle wrapper around BSPointerHandle lookup
-    __forceinline Look(char* h) : Ref28(0) { BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)h, (Struct_14017be10*)&p); }
+    __forceinline Look(char* h) : Ref28(0) { BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)h, (TESObjectREFR**)&p); }
 };
 }
 extern "C" char TESDataHandler_GetClearingData(void*);  // 1401c2280
@@ -823,7 +822,7 @@ bool SandBoxActorPackageData::MoveToNextLocation() {
     SKD_FN(1407bdce0);
     RefG20 fetchedRef;  // src: GUESS (medium)
     fetchedRef.p = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->locationHandle, (Struct_14017be10*)&fetchedRef.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->locationHandle, (TESObjectREFR**)&fetchedRef.p);
     Struct_1407bdce0_obj* obj = (Struct_1407bdce0_obj*)fetchedRef.p;  // src: GUESS (medium)
     if (obj != 0 && this->nextLocationTime != 0xffffffffu && this->nextLocationTime < appTimer) {
         TESObjectREFR* replacement = ((ExtraDataList*)((BaseExtraList*)&obj->extraList))->GetLinkedRef(0);  // src: GUESS (medium)
@@ -892,7 +891,7 @@ void SandBoxActorPackageData::ReleaseTargetObject() {
     SKD_FN(1407bfc40);
     if (g_pTESDataHandler == 0 || TESDataHandler_GetClearingData(g_pTESDataHandler) == 0) {
         RefGuard g(0);
-        BSPointerHandleManagerInterface_GetSmartPointer(&this->targetObjectHandle, (Struct_14017be10*)&g.p);
+        BSPointerHandleManagerInterface_GetSmartPointer(&this->targetObjectHandle, (TESObjectREFR**)&g.p);
         if (g.p) TESObjectREFR_SetMarkerReserved(g.p, this->targetMarkerIndex, 0, 0, 0);
     }
     this->targetObjectHandle = BSUntypedPointerHandle_16_10_hNull;

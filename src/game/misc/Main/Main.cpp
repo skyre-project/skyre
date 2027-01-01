@@ -65,7 +65,7 @@
 #include "types/InterfaceStrings.h"
 #include "types/BSCullingProcess.h"
 #include "global_names.h"  // global names
-#include "types/Struct_140650a90.h"
+#include "types/BSPathManager.h"
 #include "types/NiAlphaAccumulator.h"
 #include "types/ScreenSplatter.h"
 #include "types/Struct_140658870_ret.h"
@@ -462,7 +462,6 @@ extern "C" float DAT_1420b5c68;
 extern "C" unsigned DAT_1420b5cf8;
 extern "C" unsigned Return0x4000000_3bce0();  // 14063bce0
 struct BSStringPool__Entry;
-struct Struct_1411f2e50;
 extern "C" void ScrapHeap_ctor(void* self, unsigned long long, unsigned long long, const char* name);  // 140cdf4e0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* BSShaderAccumulator_ctor(BSShaderAccumulator* p, unsigned tag);  // 14151dea0
@@ -828,7 +827,7 @@ extern "C" unsigned UI_ProcessMessages(char* self);  // 141169d20
 extern "C" void UI_AdvanceMenus(char* self);  // 14116aa10
 extern "C" DWORD MoviePlayer_StartSequence(void* self, void* a2, char letterBoxed, unsigned int a4);  // 1411b2560
 extern "C" void BSMusicManager_Update(void* self);  // 1411b48b0
-extern "C" void BSPathManager_Update(Struct_1411f2e50* objRef, int pool);  // 1411f3950
+extern "C" void BSPathManager_Update(BSPathManager* objRef, int pool);  // 1411f3950
 extern "C" void BSPlatform_BSBethesdaPlatform_Update(char* self);  // 141252f10
 extern "C" void ImageSpaceManager_ResetToBaseData_eec10(char* self);  // 1414eec10
 extern "C" void ImageSpaceManager_FinishApplyModifiers(char* a);  // 1414eed00
@@ -2080,7 +2079,7 @@ main_body:
         {
             AutoMemContext tagScope2(MC_NM_PATH);
             if (!this->freezeTime) {
-                BSPathManager_Update((Struct_1411f2e50*)BSPathManager_GetSingleton(), 0);
+                BSPathManager_Update((BSPathManager*)BSPathManager_GetSingleton(), 0);
             }
         }
         SkyrimVM_DispatchPostRenderCalls(GameVM_pInstance, 0.0f);
@@ -2299,7 +2298,7 @@ void Main::OnIdle_UpdatePathingAndNavMesh(void* arg__p) {
     AutoMemContext tag(MC_NM_PATH);
     // freezeTime (+0x16) gates the dispatch; when clear, dispatch the call
     if (!this->freezeTime)
-        ((void (*)(void* a1, void* a2))BSPathManager_Update)(((Struct_140650a90 * (*)()) BSPathManager_GetSingleton)(), arg);
+        ((void (*)(void* a1, void* a2))BSPathManager_Update)(((BSPathManager * (*)()) BSPathManager_GetSingleton)(), arg);
 }
 
 // sub_14065c0f0  name: Main::InitSky  // src: FO4_PDB (order: between 14065c000 and 14065c310; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 528, here 525)

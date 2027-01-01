@@ -263,33 +263,29 @@ void* BGSEncounterZone::RebindCellCallbacks() {
 // static
 void BGSEncounterZone::CreateNoZone() {
     SKD_FN(14028fcf0);
-    try {
-        if (BGSEncounterZone_pNoZone)
-            return;
-        BGSEncounterZone* zone = (BGSEncounterZone*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium) (BGSEncounterZone allocation, size 0x48)
-        if (zone) {
-            zone->TESForm::Construct();
-            *(void**)zone = BGSEncounterZone_vftable;
-            zone->data.zoneOwner = nullptr;
-            zone->data.location = nullptr;
-            *(int*)&zone->data.ownerRank = 0;
-            zone->formType = 0x67;  // formType byte of the zone record
-            _ReadWriteBarrier();
-            zone->data.zoneOwner = nullptr;
-            zone->data.location = nullptr;
-            *(long long*)&zone->data.ownerRank = 0;
-            *(long long*)&zone->gameData.detachTime = 0;
-            *(long long*)&zone->gameData.resetTime = 0;
-        } else {
-            zone = 0;
-        }
-        BGSEncounterZone_pNoZone = (char*)zone;
-        // vtbl slot 038 (SetFormID): assign form id 0x1e, update file
-        zone->SetFormID(0x1e, true);
-        // vtbl slot 033 (SetFormEditorID): set "NoZoneZone" editor id
-        (*(BGSEncounterZone_vtbl**)BGSEncounterZone_pNoZone)->SetFormEditorID((BGSEncounterZone*)BGSEncounterZone_pNoZone, str_NoZoneZone);
-        g_pTESDataHandler->AddFormToDataHandler((BGSExplosion*)BGSEncounterZone_pNoZone);  // TESDataHandler::AddFormToDataHandler
-    } catch (...) {
-        throw;
+    if (BGSEncounterZone_pNoZone)
+        return;
+    BGSEncounterZone* zone = (BGSEncounterZone*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium) (BGSEncounterZone allocation, size 0x48)
+    if (zone) {
+        zone->TESForm::Construct();
+        *(void**)zone = BGSEncounterZone_vftable;
+        zone->data.zoneOwner = nullptr;
+        zone->data.location = nullptr;
+        *(int*)&zone->data.ownerRank = 0;
+        zone->formType = 0x67;  // formType byte of the zone record
+        _ReadWriteBarrier();
+        zone->data.zoneOwner = nullptr;
+        zone->data.location = nullptr;
+        *(long long*)&zone->data.ownerRank = 0;
+        *(long long*)&zone->gameData.detachTime = 0;
+        *(long long*)&zone->gameData.resetTime = 0;
+    } else {
+        zone = 0;
     }
+    BGSEncounterZone_pNoZone = (char*)zone;
+    // vtbl slot 038 (SetFormID): assign form id 0x1e, update file
+    zone->SetFormID(0x1e, true);
+    // vtbl slot 033 (SetFormEditorID): set "NoZoneZone" editor id
+    (*(BGSEncounterZone_vtbl**)BGSEncounterZone_pNoZone)->SetFormEditorID((BGSEncounterZone*)BGSEncounterZone_pNoZone, str_NoZoneZone);
+    g_pTESDataHandler->AddFormToDataHandler((BGSExplosion*)BGSEncounterZone_pNoZone);  // TESDataHandler::AddFormToDataHandler
 }

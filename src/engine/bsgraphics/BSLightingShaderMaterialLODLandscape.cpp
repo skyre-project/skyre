@@ -114,24 +114,20 @@ void BSLightingShaderMaterialLODLandscape::Destruct() {
 BSLightingShaderMaterialLODLandscape* BSLightingShaderMaterialLODLandscape::Create_141527c00() {
     SKD_FN(141527c00);
     void** material;  // src: GUESS (medium) (object written as derived-class instance, vtable at +0)
-    try {
-        BSLightingShaderMaterialLODLandscape* allocated = (BSLightingShaderMaterialLODLandscape*)MemoryManager::Instance().Allocate(0xC8ull, 0u, false);  // src: GUESS (medium) (raw allocation from MemoryManager)
-        material = (void**)allocated;
-        if (allocated) {
-            // Base constructor runs before the derived vtable is installed.
-            allocated->BSLightingShaderMaterialBase::Construct();  // src: GUESS (low)
-            *material = BSLightingShaderMaterialLODLandscape_vftable;
-            ((BSLightingShaderMaterialLODLandscape*)material)->parentDiffuseTexture = nullptr;
-            ((BSLightingShaderMaterialLODLandscape*)material)->parentNormalTexture = nullptr;
-            *(void**)((BSLightingShaderMaterialLODLandscape*)material)->landscapeNoiseTexture = 0;
-            *(void**)&((BSLightingShaderMaterialLODLandscape*)material)->terrainTexOffsetY = 0;
-            *((int*)material + 0x30) = 0;
-            return (BSLightingShaderMaterialLODLandscape*)(material);  // src: GUESS (low)
-        }
-        return allocated;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    BSLightingShaderMaterialLODLandscape* allocated = (BSLightingShaderMaterialLODLandscape*)MemoryManager::Instance().Allocate(0xC8ull, 0u, false);  // src: GUESS (medium) (raw allocation from MemoryManager)
+    material = (void**)allocated;
+    if (allocated) {
+        // Base constructor runs before the derived vtable is installed.
+        allocated->BSLightingShaderMaterialBase::Construct();  // src: GUESS (low)
+        *material = BSLightingShaderMaterialLODLandscape_vftable;
+        ((BSLightingShaderMaterialLODLandscape*)material)->parentDiffuseTexture = nullptr;
+        ((BSLightingShaderMaterialLODLandscape*)material)->parentNormalTexture = nullptr;
+        *(void**)((BSLightingShaderMaterialLODLandscape*)material)->landscapeNoiseTexture = 0;
+        *(void**)&((BSLightingShaderMaterialLODLandscape*)material)->terrainTexOffsetY = 0;
+        *((int*)material + 0x30) = 0;
+        return (BSLightingShaderMaterialLODLandscape*)(material);  // src: GUESS (low)
     }
+    return allocated;  // src: GUESS (low)
 }
 
 // sub_141527db0  name: BSLightingShaderMaterialLODLandscape::ClearTextures  // src: COMMONLIB (vtable slot 0x9: void ClearTextures() override)

@@ -22,7 +22,7 @@ struct TagScope {
 };
 }
 
-extern "C" bhkCharacterPointCollector* sub_14105e6a0(bhkCharacterPointCollector* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" bhkCharacterPointCollector* sub_14105e6a0(bhkCharacterPointCollector* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) throw(...) {
     int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     {
         // release the +0x220 refcounted ref while the tag is set
@@ -38,20 +38,14 @@ extern "C" bhkCharacterPointCollector* sub_14105e6a0(bhkCharacterPointCollector*
     NiRefObject* refObj2 = (NiRefObject*)*(volatile long**)&self->startCollector;  // src: GUESS (medium)
     if (refObj2 && _InterlockedExchangeAdd((volatile long*)&refObj2->_refCount, -1) == 1)
         refObj2->DeleteThis();
-    try {
-        hkpAllCdPointCollector_dtor_ffbe0(self);
-    } catch (...) { throw; }
+    hkpAllCdPointCollector_dtor_ffbe0(self);
     if ((flags & 1) != 0) {
         if ((flags & 4) != 0) {
             crt_global_delete(self, 0x230);
         } else {
             if (MemoryManager_Instance_uiinitFence != 2)
-                try {
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                } catch (...) { throw; }
-            try {
-                MemoryManager_Instance_cbuffer.Deallocate(self, true);
-            } catch (...) { throw; }
+                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+            MemoryManager_Instance_cbuffer.Deallocate(self, true);
         }
     }
     return self;

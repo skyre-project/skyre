@@ -76,13 +76,11 @@ void CombatInventoryItem::Destruct() {
     SKD_FN(14082cd30);
     CombatInventoryItem* self = this;
     (*(const void**)self) = vtbl_141947468;
-    try {
-        if (self->item != nullptr && *((char*)((Struct_14082cd30_item*)self->item)->formType) == '.' && TESForm_IsCreated(self->item)) {  // retail: rcx = item
-            BGSSaveLoadGame* worldState = (BGSSaveLoadGame*)pSaveLoadGame;  // src: GUESS (medium)
-            if (worldState == 0 || ((*(volatile unsigned int*)&worldState->globalFlags >> 1) & 1) == 0)
-                BGSCreatedObjectManager_DecrementRef(BGSCreatedObjectManager_pInstance, self->item);  // BGSCreatedObjectManager::DecrementRef
-        }
-    } catch (...) { throw; }
+    if (self->item != nullptr && *((char*)((Struct_14082cd30_item*)self->item)->formType) == '.' && TESForm_IsCreated(self->item)) {  // retail: rcx = item
+        BGSSaveLoadGame* worldState = (BGSSaveLoadGame*)pSaveLoadGame;  // src: GUESS (medium)
+        if (worldState == 0 || ((*(volatile unsigned int*)&worldState->globalFlags >> 1) & 1) == 0)
+            BGSCreatedObjectManager_DecrementRef(BGSCreatedObjectManager_pInstance, self->item);  // BGSCreatedObjectManager::DecrementRef
+    }
     NiRefObject_dtor_54f30(self);
 }
 

@@ -1,7 +1,6 @@
 // name: `anonymous namespace'::CreateFolderAndParents  // src: LE_MAP (?CreateFolderAndParents@?A0xbf3ca3b4@@YA_NPBD@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Recursive directory-walk helper: trims trailing slash, checks dir, splits parent and recurses.
 #include <stddef.h>
-#include "types/Struct_14060a920.h"
 
 extern "C" __declspec(dllimport) int strcpy_s(char*, size_t, const char*);
 extern "C" __declspec(dllimport) int _splitpath_s(const char*, char*, size_t, char*, size_t, char*, size_t, char*, size_t);

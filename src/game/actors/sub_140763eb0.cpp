@@ -27,24 +27,20 @@ static_assert(sizeof(Struct_140763eb0_objBits) == 0x28, "Struct_140763eb0_objBit
 extern "C" char* DAT_143230778;
 extern "C" bool Actor_GetMount(Actor* self, void* out);  // 1406d32c0
 
-extern "C" long long sub_140763eb0(char skipLookup /* src: GUESS (low) */) {
+extern "C" long long sub_140763eb0(char skipLookup /* src: GUESS (low) */) throw(...) {
     Actor* mount = 0;  // src: GUESS (medium) out-param of Actor::GetMount
     Struct_140763eb0_objBits* objBits = 0;  // src: GUESS (medium) object pointer or 0
-    try {
-        if (!skipLookup) {
-            if (Actor_GetMount((Actor*)g_pPlayer, &mount))
-                mount->SetInjured(0);
-            objBits = (Struct_140763eb0_objBits*)mount;
-        }
-        if (objBits) {
-            Struct_140763eb0_obj* obj = (Struct_140763eb0_obj*)&objBits->handleRefObject;  // src: GUESS (medium) refcount lives at +0x28 of the object
-            unsigned newRefCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1;  // src: GUESS (high)
-            objBits = (Struct_140763eb0_objBits*)newRefCount;
-            if ((newRefCount & 0x3FF) == 0)
-                return ((long long (*)(void*))(*(const NiRefObject_vtbl**)obj)->DeleteThis)(obj);
-        }
-    } catch (...) {
-        throw;
+    if (!skipLookup) {
+        if (Actor_GetMount((Actor*)g_pPlayer, &mount))
+            mount->SetInjured(0);
+        objBits = (Struct_140763eb0_objBits*)mount;
+    }
+    if (objBits) {
+        Struct_140763eb0_obj* obj = (Struct_140763eb0_obj*)&objBits->handleRefObject;  // src: GUESS (medium) refcount lives at +0x28 of the object
+        unsigned newRefCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1;  // src: GUESS (high)
+        objBits = (Struct_140763eb0_objBits*)newRefCount;
+        if ((newRefCount & 0x3FF) == 0)
+            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)obj)->DeleteThis)(obj);
     }
     return (long long)objBits;
 }

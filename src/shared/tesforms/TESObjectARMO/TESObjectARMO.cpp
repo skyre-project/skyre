@@ -603,13 +603,9 @@ void* TESObjectARMO::GetDefaultKeyword_14027ed60() {
     if (Papyrus_ObjectReference_Say_guard > *(int*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x2A08)) {
         crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
         if (Papyrus_ObjectReference_Say_guard == -1) {
-            try {
-                BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
-                crt_atexit(DestroyDefaultObjectManagerAtExit);
-                crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-            } catch (...) {
-                throw;
-            }
+            BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
+            crt_atexit(DestroyDefaultObjectManagerAtExit);
+            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
         }
     }
     // Stays null unless the guarded initialiser has set the flag.

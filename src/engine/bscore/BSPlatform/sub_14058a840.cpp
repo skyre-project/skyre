@@ -58,63 +58,61 @@ struct Tmp {
 };
 }
 
-extern "C" long long sub_14058a840(Struct_14058a840_exc* exc /* src: GUESS (high) */, unsigned char ch /* src: GUESS (high) */, Str* out /* src: GUESS (medium) destination std::string */) {
-    try {
-        const char* msg = (const char*)exc->message;  // src: GUESS (medium) what() text
-        if (!msg) msg = str_Empty_19;
-        size_t len = -1;  // src: GUESS (medium) strlen counter
-        do { ++len; } while (msg[len]);
-        std_string_assign_0d1b0(out, msg, len);
-        std_string_append_14530(out, str_Dot, 1);
-        unsigned value = ch;  // src: GUESS (medium) working copy for decimal digits
-        if (isalpha(ch)) {
-            size_t sz = out->size;  // src: GUESS (medium) current length
-            size_t cap = out->cap;  // src: GUESS (medium) current capacity
-            if (sz < cap) {
-                out->size = sz + 1;
-                char* d = cap >= 0x10 ? out->ptr : out->buf;  // src: GUESS (medium) data pointer
-                d[sz] = ch;
-                d[sz + 1] = 0;
-            } else {
-                size_t nc = 0x7fffffffffffffffull;  // src: GUESS (medium) new capacity
-                if (sz == nc) ThrowStringLengthError();
-                size_t want = (sz + 1) | 0xf;  // src: GUESS (low) requested capacity
-                if (want <= nc && cap <= nc - (cap >> 1)) {
-                    nc = want;
-                    if (want < cap + (cap >> 1)) nc = cap + (cap >> 1);
-                }
-                char* np = MemoryManager_AllocAligned_0ec50(nc + 1);  // src: GUESS (medium) new buffer
-                out->size = sz + 1;
-                out->cap = nc;
-                if (cap < 0x10) {
-                    memcpy(np, out, sz);
-                    np[sz] = ch;
-                    np[sz + 1] = 0;
-                    out->ptr = np;
-                } else {
-                    char* old = out->ptr;  // src: GUESS (medium) previous heap buffer
-                    memcpy(np, old, sz);
-                    np[sz] = ch;
-                    np[sz + 1] = 0;
-                    freeHeap(old, cap);
-                    out->ptr = np;
-                }
-            }
+extern "C" long long sub_14058a840(Struct_14058a840_exc* exc /* src: GUESS (high) */, unsigned char ch /* src: GUESS (high) */, Str* out /* src: GUESS (medium) destination std::string */) throw(...) {
+    const char* msg = (const char*)exc->message;  // src: GUESS (medium) what() text
+    if (!msg) msg = str_Empty_19;
+    size_t len = -1;  // src: GUESS (medium) strlen counter
+    do { ++len; } while (msg[len]);
+    std_string_assign_0d1b0(out, msg, len);
+    std_string_append_14530(out, str_Dot, 1);
+    unsigned value = ch;  // src: GUESS (medium) working copy for decimal digits
+    if (isalpha(ch)) {
+        size_t sz = out->size;  // src: GUESS (medium) current length
+        size_t cap = out->cap;  // src: GUESS (medium) current capacity
+        if (sz < cap) {
+            out->size = sz + 1;
+            char* d = cap >= 0x10 ? out->ptr : out->buf;  // src: GUESS (medium) data pointer
+            d[sz] = ch;
+            d[sz + 1] = 0;
         } else {
-            char digits[3];  // src: GUESS (medium) decimal digit scratch
-            char* e = digits + 3;  // src: GUESS (medium) end of digit scratch
-            char* p = e;  // src: GUESS (medium) first written digit
-            do {
-                *--p = value % 10 + '0';
-                value /= 10;
-            } while (value);
-            Tmp t;  // src: GUESS (medium) temporary string holding the digits
-            t.s.size = 0;
-            t.s.cap = 0xf;
-            t.s.buf[0] = 0;
-            if (p != e) std_string_assign_0d1b0(&t.s, p, e - p);
-            std_string_append_14530(out, t.s.cap >= 0x10 ? t.s.ptr : t.s.buf, t.s.size);
+            size_t nc = 0x7fffffffffffffffull;  // src: GUESS (medium) new capacity
+            if (sz == nc) ThrowStringLengthError();
+            size_t want = (sz + 1) | 0xf;  // src: GUESS (low) requested capacity
+            if (want <= nc && cap <= nc - (cap >> 1)) {
+                nc = want;
+                if (want < cap + (cap >> 1)) nc = cap + (cap >> 1);
+            }
+            char* np = MemoryManager_AllocAligned_0ec50(nc + 1);  // src: GUESS (medium) new buffer
+            out->size = sz + 1;
+            out->cap = nc;
+            if (cap < 0x10) {
+                memcpy(np, out, sz);
+                np[sz] = ch;
+                np[sz + 1] = 0;
+                out->ptr = np;
+            } else {
+                char* old = out->ptr;  // src: GUESS (medium) previous heap buffer
+                memcpy(np, old, sz);
+                np[sz] = ch;
+                np[sz + 1] = 0;
+                freeHeap(old, cap);
+                out->ptr = np;
+            }
         }
-    } catch (...) { throw; }
+    } else {
+        char digits[3];  // src: GUESS (medium) decimal digit scratch
+        char* e = digits + 3;  // src: GUESS (medium) end of digit scratch
+        char* p = e;  // src: GUESS (medium) first written digit
+        do {
+            *--p = value % 10 + '0';
+            value /= 10;
+        } while (value);
+        Tmp t;  // src: GUESS (medium) temporary string holding the digits
+        t.s.size = 0;
+        t.s.cap = 0xf;
+        t.s.buf[0] = 0;
+        if (p != e) std_string_assign_0d1b0(&t.s, p, e - p);
+        std_string_append_14530(out, t.s.cap >= 0x10 ? t.s.ptr : t.s.buf, t.s.size);
+    }
     return BSPlatform_ContentId_dtor(exc);
 }

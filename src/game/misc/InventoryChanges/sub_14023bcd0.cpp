@@ -27,25 +27,21 @@ struct Struct_14023bcd0_node {
 };
 static_assert(sizeof(Struct_14023bcd0_node) == 0x10, "Struct_14023bcd0_node layout");
 }
-extern "C" void* sub_14023bcd0(Struct_14023bcd0_listHead* listHead /* src: GUESS (medium) */, s64 key /* src: GUESS (medium) */, int countDelta /* src: GUESS (medium) */) {
-    try {
-        Struct_14023bcd0_node* node = (Struct_14023bcd0_node*)listHead->head;  // src: GUESS (medium)
-        char searching = 1;  // src: GUESS (medium)
-        if (node) {
-            while (searching) {
-                if (node->item && *(long long*)node->item == key)
-                    searching = 0;
-                else
-                    node = (Struct_14023bcd0_node*)node->next;
-                if (!node)
-                    return node;  // src: GUESS (low)
-            }
-            // Add the delta to the matched entry's counter at +0x10.
-            if (node && node->item)
-                node->item->unk10 += countDelta;
+extern "C" void* sub_14023bcd0(Struct_14023bcd0_listHead* listHead /* src: GUESS (medium) */, s64 key /* src: GUESS (medium) */, int countDelta /* src: GUESS (medium) */) throw(...) {
+    Struct_14023bcd0_node* node = (Struct_14023bcd0_node*)listHead->head;  // src: GUESS (medium)
+    char searching = 1;  // src: GUESS (medium)
+    if (node) {
+        while (searching) {
+            if (node->item && *(long long*)node->item == key)
+                searching = 0;
+            else
+                node = (Struct_14023bcd0_node*)node->next;
+            if (!node)
+                return node;  // src: GUESS (low)
         }
-        return node;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+        // Add the delta to the matched entry's counter at +0x10.
+        if (node && node->item)
+            node->item->unk10 += countDelta;
     }
+    return node;  // src: GUESS (low)
 }

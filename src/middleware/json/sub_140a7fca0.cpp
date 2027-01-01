@@ -37,7 +37,7 @@ struct Rec {
 };
 }
 
-extern "C" char sub_140a7fca0(long long self /* src: GUESS (high) */, Struct_140a7fca0_a2* object /* src: GUESS (low) */, __m128i* tok /* src: GUESS (medium) */, long long extra /* src: GUESS (low) */) {
+extern "C" char sub_140a7fca0(long long self /* src: GUESS (high) */, Struct_140a7fca0_a2* object /* src: GUESS (low) */, __m128i* tok /* src: GUESS (medium) */, long long extra /* src: GUESS (low) */) throw(...) {
     Rec r;
     r.s.size = 0;
     r.s.cap = 0xF;
@@ -51,9 +51,7 @@ extern "C" char sub_140a7fca0(long long self /* src: GUESS (high) */, Struct_140
         std_string_assign_0d1b0((long long*)&r.s, src, (unsigned long long)object->length);
     }
     r.c = extra;
-    try {
-        std_deque_Json_OurReader_ErrorInfo_push_back((void*)(self + 0x28), &r);
-    } catch (...) { throw; }
+    std_deque_Json_OurReader_ErrorInfo_push_back((void*)(self + 0x28), &r);
     if (r.s.cap >= 0x10) {
         char* p = r.s.p;
         unsigned long long sz = r.s.cap + 1;

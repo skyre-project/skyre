@@ -1,6 +1,5 @@
 // name: RunConsoleBatch_Execute  // src: EXE (script command table entry 1420911e0 "RunConsoleBatch": its execute function)
 // sub_140378e80: console Bat (batch file) command execution handler
-#include "types/Struct_140378e80.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
 #include "types/UIMessageQueue.h"
@@ -15,6 +14,7 @@
 #include "skd_ints.h"
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 
 namespace {
 // Struct_140378e80_msg: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -36,23 +36,11 @@ extern "C" void Console_CreateConsoleMenu();  // 14090a8c0
 extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void* BSResourceNiBinaryStream_ctor_011e0(void* self, void* path, bool a3, void* a4);  // 140f011e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void BSTScatterTable_Clear_On();  // 14174a6d0
 
-extern "C" char DAT_14207e584[];
 extern "C" unsigned int DAT_14219e55c;
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" void* DAT_1431dfb70;
-extern "C" char DAT_1431dff88[];
-extern "C" unsigned long long DAT_1431dff8c;
-extern "C" unsigned int DAT_1431dff94;
-extern "C" void* DAT_1431dff98;
-extern "C" void* DAT_1431e0120;
-extern "C" int DAT_1431e0128;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 
@@ -122,27 +110,16 @@ found_stream:
     if (stream && ((bool (*)(void*))stream->vftbl[1])(stream)) {
         Console_CreateConsoleMenu();
         InterfaceStrings* strings = g_pInterfaceStrings;
-        if (MenuManager_FindOrCreateMenuRecord_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&MenuManager_FindOrCreateMenuRecord_guard);
-            if (MenuManager_FindOrCreateMenuRecord_guard == -1) {
-                memset(MenuManager_FindOrCreateMenuRecord_static_data_2, 0, 0x1a0);
-                MenuManager_FindOrCreateMenuRecord_static_qword = 0;
-                MenuManager_FindOrCreateMenuRecord_static_int = 0;
-                MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry = MenuManager_FindOrCreateMenuRecord_static_data;
-                MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry_2 = nullptr;
-                crt_atexit(BSTScatterTable_Clear_On);
-                crt_Init_thread_footer(&MenuManager_FindOrCreateMenuRecord_guard);
-            }
-        }
+        creator_managers::UIMessageData* messageData = creator_managers::UIMessageData::GetSingleton();
 
         unsigned int hash = 0;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hash, (uint64_t)strings->consoleData.data);
-        FactoryEntry* table = (FactoryEntry*)MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry_2;  // src: GUESS (medium)
+        FactoryEntry* table = (FactoryEntry*)((void*)messageData->creators.entries);  // src: GUESS (medium)
         if (table) {
-            FactoryEntry* entry = &table[hash & (unsigned int)(MenuManager_FindOrCreateMenuRecord_static_qword - 1)];  // src: GUESS (medium)
+            FactoryEntry* entry = &table[hash & (unsigned int)((*(unsigned long long*)&messageData->creators.capacity) - 1)];  // src: GUESS (medium)
             if (entry->next) {
                 u64 target = (uint64_t)strings->consoleData.data;  // src: GUESS (medium)
-                FactoryEntry* sentinel = (FactoryEntry*)MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry;  // src: GUESS (medium)
+                FactoryEntry* sentinel = (FactoryEntry*)((void*)messageData->creators.sentinel);  // src: GUESS (medium)
                 while (entry->key != target) {
                     entry = entry->next;
                     if (entry == sentinel) {

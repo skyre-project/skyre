@@ -150,7 +150,7 @@ struct TESAmmo : public TESBoundObject, public TESFullName, public TESModelTextu
     virtual void InitItemImpl() override;               // slot 013  retail: sub_140268f30
     virtual bool GetPlayable() override;                // slot 019  retail: sub_1402695f0
     virtual SKD_METHOD NiAVObject* Clone3D(TESObjectREFR* ref, bool arg3) override; // slot 040  sub_140269010
-    virtual SKD_METHOD void HandleRemoveItemFromContainer(TESObjectREFR* container) override; // slot 04E  sub_140269340
+    virtual __declspec(noinline) void HandleRemoveItemFromContainer(TESObjectREFR* container) override; // slot 04E  sub_140269340
 
     // flat union member was: const TESAmmo_vtbl* vtbl;                     // classhdr: vtable access
 
@@ -164,7 +164,7 @@ struct TESAmmo : public TESBoundObject, public TESFullName, public TESModelTextu
     SKD_METHOD void Destruct();                         // sub_140268940
     SKD_METHOD long long InitItemImpl_140268f30();      // sub_140268f30
     SKD_METHOD TESAmmo* DeletingDtor(int flags /* src: GUESS (medium) */);       // sub_140269470
-    SKD_METHOD long long GetDefaultKeyword_140269230(); // sub_140269230
+    __declspec(noinline) long long GetDefaultKeyword_140269230(); // sub_140269230
 };
 
 static_assert(sizeof(TESAmmo) == 0x128, "TESAmmo layout");

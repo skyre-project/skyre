@@ -71,9 +71,7 @@ NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier::Construct_140fa1b60(const ch
 // NiPSysMeshUpdateModifier ctor: base ctor, set vptr, init embedded NiTObjectArray at +0x30 (EH-state frame).
 NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier::Construct_140fa2160() {
     SKD_FN(140fa2160);
-    try {
-        this->Construct_140fa12b0();
-    } catch (...) { throw; }
+    this->Construct_140fa12b0();
     (*(const NiPSysMeshUpdateModifier_vtbl**)(this)) = (const NiPSysMeshUpdateModifier_vtbl*)NiPSysMeshUpdateModifier_vftable;
     NiTObjectArray* block = (NiTObjectArray*)&this->meshes;  // src: GUESS (low) embedded array begins at unk30
     *(int*)&block->_capacity = 0;  // src: GUESS (confidence: medium) (read off the code: member NiTObjectArray)

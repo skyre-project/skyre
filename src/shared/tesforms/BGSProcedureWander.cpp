@@ -1,8 +1,9 @@
 // BGSProcedureWander: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureWander.h
 #include "types/ProcedureFactory.h"
+#include "types/BGSPackageDataList.h"
 #include "types/BGSProcedureFleeExecState.h"
-#include "types/Struct_1404696e0.h"
+#include "types/BGSProcessContext.h"
 #include "types/Struct_140494b80.h"
 #include "types/Struct_140494aa0.h"
 #include "types/IAIWorldLocation.h"
@@ -90,7 +91,6 @@ struct Struct_140494b80_inner {
 static_assert(sizeof(Struct_140494b80_inner) == 0x10, "Struct_140494b80_inner layout");
 }
 
-struct Struct_14044bcd0;
 namespace {
 // Struct_140494c00_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140494c00_state {
@@ -104,7 +104,7 @@ struct Struct_140494c00_state {
 };
 static_assert(sizeof(Struct_140494c00_state) == 0x28, "Struct_140494c00_state layout");
 }
-extern "C" long long BGSProcedureBase_ParameterArray_GetParam(void* self, unsigned index, Struct_14044bcd0* ctx);  // 14045c380
+extern "C" long long BGSProcedureBase_ParameterArray_GetParam(void* self, unsigned index, BGSPackageDataList* ctx);  // 14045c380
 extern "C" __int64 BGSProcedureWanderExecState_ProcessHigh(void* a, void* b, bool c);  // 140495370
 extern "C" __int64 BGSProcedureWanderExecState_ProcessLow(void* a, void* b, bool c);  // 140495d10
 extern "C" long long BGSVisitProceduresInitActorLocation_SetInitialLocation(long long, long long);  // 1404964b0
@@ -142,7 +142,7 @@ extern "C" char DAT_1418d2e08[];
 __int64 BGSProcedureWander::Process(Struct_140494aa0* arContext /* name src: FO4_PDB */) {
     SKD_FN(140494aa0);
     BGSProcedureWanderExecState* inner = (BGSProcedureWanderExecState*)arContext->unk08;  // src: GUESS (medium)
-    Struct_140494aa0_entry* entry = (Struct_140494aa0_entry*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 2u, (Struct_14044bcd0*)((Struct_140494aa0_unk00_v*)arContext->processParams)->parameterContext);  // src: GUESS (medium)
+    Struct_140494aa0_entry* entry = (Struct_140494aa0_entry*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 2u, (BGSPackageDataList*)((Struct_140494aa0_unk00_v*)arContext->processParams)->parameterContext);  // src: GUESS (medium)
     bool flag;  // src: GUESS (medium)
     if (entry)
         flag = ((entry->flags) >> 1) & 1;
@@ -200,19 +200,19 @@ void BGSProcedureWander::InitActorLocation(Struct_140494b80* arContext /* name s
 // Conditional flag refresh on a node, then float field copy from lookup result (sub_140494c00).
 void* BGSProcedureWander::InitExecState(void* arContext /* name src: FO4_PDB */) {
     SKD_FN(140494c00);
-    BGSProcedureFleeExecState* state = ((Struct_1404696e0*)arContext)->execState;  // src: GUESS (low) [retyped member Struct_1404696e0: GUESS (confidence: low), read off the code]
+    BGSProcedureFleeExecState* state = (BGSProcedureFleeExecState*)((BGSProcessContext*)arContext)->execState;  // src: GUESS (low) [retyped member BGSProcessContext: GUESS (confidence: low), read off the code]
     char* child = (char*)state->location;  // src: GUESS (low)
     // Refresh the cached flag when there is no active child node.
     if (!child || !((unsigned char (*)(void*))(*(IAIWorldLocation_vtbl**)child)->IsValid)(child)) {
-        this->AllocateLocation((Struct_1404696e0*)arContext, 0, (s64*)&state->location);
-        Struct_140494aa0_entry* entry = (Struct_140494aa0_entry*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 1u, (Struct_14044bcd0*)((Struct_140494c00_arContext*)(*(char**)arContext))->parameterContext);  // src: GUESS (low)
+        this->AllocateLocation((BGSProcessContext*)arContext, 0, (s64*)&state->location);
+        Struct_140494aa0_entry* entry = (Struct_140494aa0_entry*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 1u, (BGSPackageDataList*)((Struct_140494c00_arContext*)(*(char**)arContext))->parameterContext);  // src: GUESS (low)
         unsigned char flag = 0;  // src: GUESS (low)
         if (entry)
             flag = (entry->flags >> 1) & 1;
         (((Struct_140494c00_state_2*)state)->preferredTrisOnly) = flag;
     }
     float fallback = fAIWanderDefaultMinDist_value;  // src: GUESS (low)
-    Struct_140494c00_found* found = (Struct_140494c00_found*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 3u, (Struct_14044bcd0*)((Struct_140494c00_arContext*)(*(char**)arContext))->parameterContext);  // src: GUESS (low)
+    Struct_140494c00_found* found = (Struct_140494c00_found*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 3u, (BGSPackageDataList*)((Struct_140494c00_arContext*)(*(char**)arContext))->parameterContext);  // src: GUESS (low)
     if (found)
         (((Struct_140494c00_state_2*)state)->minWanderDistance) = found->minDistance;
     else

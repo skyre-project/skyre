@@ -104,59 +104,47 @@ void* MagicTarget__ForEachActiveEffectVisitor::Destruct_140384a70(char flags /* 
 // sub_1405be3a0: MagicTarget::ForEachActiveEffectVisitor cleanup; releases members, sets vftable, returns it.
 char* MagicTarget__ForEachActiveEffectVisitor::Destruct_1405be3a0() {
     SKD_FN(1405be3a0);
-    try {
-        if (((Struct_1405be3a0_this*)this)->storage) {
-            BSScrapArrayAllocator_Deallocate((ScrapArray*)((Struct_1405be3a0_this*)this)->entries);
-            ((Struct_1405be3a0_this*)this)->count = 0;
-        }
-        BSTArrayBase_dtor_e0ca0();
-        *(char**)this = MagicTarget_ForEachActiveEffectVisitor_vftable;
-        return MagicTarget_ForEachActiveEffectVisitor_vftable;
-    } catch (...) {
-        throw;
+    if (((Struct_1405be3a0_this*)this)->storage) {
+        BSScrapArrayAllocator_Deallocate((ScrapArray*)((Struct_1405be3a0_this*)this)->entries);
+        ((Struct_1405be3a0_this*)this)->count = 0;
     }
+    BSTArrayBase_dtor_e0ca0();
+    *(char**)this = MagicTarget_ForEachActiveEffectVisitor_vftable;
+    return MagicTarget_ForEachActiveEffectVisitor_vftable;
 }
 
 // sub_1405d4030  name: MagicTarget::ForEachActiveEffectVisitor::~ForEachActiveEffectVisitor  // src: EXE (RTTI MagicTarget::ForEachActiveEffectVisitor; destructor stores vtbl_141840138)
 // MagicTarget::ForEachActiveEffectVisitor dtor-like teardown (sub_1405d4030)
 void** MagicTarget__ForEachActiveEffectVisitor::Destruct_1405d4030() {
     SKD_FN(1405d4030);
-    try {
-        if (((Struct_1405d4030_this*)this)->entries) {
-            // release the buffer at +8 and reset its count at +0x18
-            BSTArrayHeapAllocator_Deallocate(&((Struct_1405d4030_this*)this)->entries);
-            ((Struct_1405d4030_this*)this)->count = 0;
-        }
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&((Struct_1405d4030_this*)this)->count);
-        BSTArrayHeapAllocator_dtor(&((Struct_1405d4030_this*)this)->entries);
-        // reset the vtable pointer to the visitor's own vtable as the base teardown runs
-        *(void**)this = MagicTarget_ForEachActiveEffectVisitor_vftable;
-        return (void**)MagicTarget_ForEachActiveEffectVisitor_vftable;
-    } catch (...) {
-        throw;
+    if (((Struct_1405d4030_this*)this)->entries) {
+        // release the buffer at +8 and reset its count at +0x18
+        BSTArrayHeapAllocator_Deallocate(&((Struct_1405d4030_this*)this)->entries);
+        ((Struct_1405d4030_this*)this)->count = 0;
     }
+    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&((Struct_1405d4030_this*)this)->count);
+    BSTArrayHeapAllocator_dtor(&((Struct_1405d4030_this*)this)->entries);
+    // reset the vtable pointer to the visitor's own vtable as the base teardown runs
+    *(void**)this = MagicTarget_ForEachActiveEffectVisitor_vftable;
+    return (void**)MagicTarget_ForEachActiveEffectVisitor_vftable;
 }
 
 // sub_1405d4120  name: MagicTarget::ForEachActiveEffectVisitor::~ForEachActiveEffectVisitor  // src: GUESS (confidence: medium) (resets vptr to class vtbl, releases holder at +0x8, runs cleanup calls; existing comment says visito)
 // sub_1405d4120: MagicTarget::ForEachActiveEffectVisitor dtor (vptr store, holder release, cleanup calls)
 void** MagicTarget__ForEachActiveEffectVisitor::Destruct_1405d4120() {
     SKD_FN(1405d4120);
-    try {
-        char* slot = (char*)&((Struct_1405d4030_this*)this)->count;  // src: GUESS (low) (field at +0x18 used as cleanup target)
-        if (((Struct_1405d4030_this*)this)->entries) {
-            // release the holder at +0x8 and clear its counter-like field at +0x18
-            BSTArrayHeapAllocator_Deallocate(&((Struct_1405d4030_this*)this)->entries);
-            slot = (char*)&((Struct_1405d4030_this*)this)->count;
-            ((Struct_1405d4030_this*)this)->count = 0;
-        }
-        ((void (*)(char*))BSTArrayBase_dtor_e0ca0)(slot);
-        BSTArrayHeapAllocator_dtor(&((Struct_1405d4030_this*)this)->entries);
-        // reset the vtable pointer to this class's vtbl
-        *(void**)this = MagicTarget_ForEachActiveEffectVisitor_vftable;
-        return (void**)MagicTarget_ForEachActiveEffectVisitor_vftable;
-    } catch (...) {
-        throw;
+    char* slot = (char*)&((Struct_1405d4030_this*)this)->count;  // src: GUESS (low) (field at +0x18 used as cleanup target)
+    if (((Struct_1405d4030_this*)this)->entries) {
+        // release the holder at +0x8 and clear its counter-like field at +0x18
+        BSTArrayHeapAllocator_Deallocate(&((Struct_1405d4030_this*)this)->entries);
+        slot = (char*)&((Struct_1405d4030_this*)this)->count;
+        ((Struct_1405d4030_this*)this)->count = 0;
     }
+    ((void (*)(char*))BSTArrayBase_dtor_e0ca0)(slot);
+    BSTArrayHeapAllocator_dtor(&((Struct_1405d4030_this*)this)->entries);
+    // reset the vtable pointer to this class's vtbl
+    *(void**)this = MagicTarget_ForEachActiveEffectVisitor_vftable;
+    return (void**)MagicTarget_ForEachActiveEffectVisitor_vftable;
 }
 
 // sub_140955ba0  name: ForEachActiveEffectVisitor::~ForEachActiveEffectVisitor  // src: GUESS (confidence: medium) (teardown comment and member release order)

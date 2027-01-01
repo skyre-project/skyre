@@ -36,32 +36,28 @@ static_assert(sizeof(Struct_14079a410_entry) == 0x18, "Struct_14079a410_entry la
 extern "C" void EmptyFunction_9ad10();  // 14079ad10
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
-extern "C" void sub_14079a410(Struct_14079a410_base* self /* src: GUESS (medium) */) {
-    try {
-        Struct_14079a410_base* base = self;  // byte view for the fixed offsets below (src: GUESS (low))
-        Struct_14079a410_entry* entry = (Struct_14079a410_entry*)base->entries;  // src: GUESS (medium) list buffer of 0x18-byte entries
-        if (entry) {
-            unsigned int remaining = base->capacity;  // src: GUESS (medium) entry count
-            if (remaining) {
-                do {
-                    --remaining;
-                    // Only entries with a live handle at +0x10 are released.
-                    if (entry->next) {
-                        ((void (*)(void*, void*))EmptyFunction_9ad10)(entry, ((Struct_14079a410_entry_2*)entry)->mappedValue);
-                        entry->next = 0;
-                        BSFixedString_Release(entry);
-                    }
-                    ++entry;
-                } while (remaining);
-            }
-            *(unsigned long long*)&base->capacity = 0;
-            base->entries = 0;
-            base->freeIndex = 0;
-        } else {
-            *(unsigned long long*)&base->capacity = 0;
-            base->freeIndex = 0;
+extern "C" void sub_14079a410(Struct_14079a410_base* self /* src: GUESS (medium) */) throw(...) {
+    Struct_14079a410_base* base = self;  // byte view for the fixed offsets below (src: GUESS (low))
+    Struct_14079a410_entry* entry = (Struct_14079a410_entry*)base->entries;  // src: GUESS (medium) list buffer of 0x18-byte entries
+    if (entry) {
+        unsigned int remaining = base->capacity;  // src: GUESS (medium) entry count
+        if (remaining) {
+            do {
+                --remaining;
+                // Only entries with a live handle at +0x10 are released.
+                if (entry->next) {
+                    ((void (*)(void*, void*))EmptyFunction_9ad10)(entry, ((Struct_14079a410_entry_2*)entry)->mappedValue);
+                    entry->next = 0;
+                    BSFixedString_Release(entry);
+                }
+                ++entry;
+            } while (remaining);
         }
-    } catch (...) {
-        throw;
+        *(unsigned long long*)&base->capacity = 0;
+        base->entries = 0;
+        base->freeIndex = 0;
+    } else {
+        *(unsigned long long*)&base->capacity = 0;
+        base->freeIndex = 0;
     }
 }

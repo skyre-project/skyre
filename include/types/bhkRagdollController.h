@@ -206,7 +206,7 @@ struct bhkRagdollController : public hkaRaycastInterface {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkRagdollController* Construct_14106c040(NiNode* source /* src: GUESS (low) */, void* actor /* src: GUESS (low) */, void* extra /* src: GUESS (low) */) throw(...); // sub_14106c040
-    SKD_METHOD bhkRagdollController* DeletingDtor(unsigned flags /* src: GUESS (medium) */);       // sub_14107b110
+    __declspec(noinline) bhkRagdollController* DeletingDtor(unsigned flags /* src: GUESS (medium) */);       // sub_14107b110
     SKD_METHOD void ActivateBodies();                   // sub_141072ae0
     SKD_METHOD void SetFullyDynamic(bool mode /* src: GUESS (medium) */); // sub_141074bc0
     SKD_METHOD void UpdateConstraintsWorld(bool enable /* src: GUESS (medium) */); // sub_141076180

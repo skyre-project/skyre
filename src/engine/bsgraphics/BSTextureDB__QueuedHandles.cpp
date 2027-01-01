@@ -154,9 +154,7 @@ struct Hd {
 // sub_140fd6790 -- BSTextureDB::QueuedHandles ctor: base ctor (sub_140fc8380), temporary collection vtbls at +0/+0x38, member array at +0x58
 BSTextureDB__QueuedHandles* BSTextureDB__QueuedHandles::QueuedHandles(void* flag /* src: GUESS (low) passed through to base ctor */, QueuedFile* queuedFile /* src: GUESS (low) passed through to base ctor */) {
     SKD_FN(140fd6790);
-    try {
-        BSQueuedResourceCollectionBase_ctor_c8380(this, (unsigned char)flag, queuedFile);
-    } catch (...) { throw; }
+    BSQueuedResourceCollectionBase_ctor_c8380(this, (unsigned char)flag, queuedFile);
     ((void**)this)[0] = vtbl_141a6b088;
     this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = vtbl_141a6b128;
     Struct_140fd6790_memberArray* memberArray = (Struct_140fd6790_memberArray*)&this->entryCapacity;  // src: GUESS (medium) member array base at +0x58
@@ -352,9 +350,7 @@ void BSTextureDB__QueuedHandles::AddEntry(u64* slot /* src: GUESS (medium) */, b
             allocator.vtbl = vtbl_1417ff7a0;
             allocator.arr = smallArr;
             unsigned slotIdx;  // src: GUESS (medium)
-            try {
-                slotIdx = BSTArrayBase_AddUninitialized(&smallArr->count, &allocator, smallArr->capacity & 0x7fffffffu, 0x10);
-            } catch (...) { throw; }
+            slotIdx = BSTArrayBase_AddUninitialized(&smallArr->count, &allocator, smallArr->capacity & 0x7fffffffu, 0x10);
             allocator.vtbl = vtbl_1417e1408;
             // sign bit of count selects inline storage (+8) or heap pointer (+8 deref)
             char* elems = ((int)smallArr->capacity < 0) ? (char*)&smallArr->entries : smallArr->entries;  // src: GUESS (medium)

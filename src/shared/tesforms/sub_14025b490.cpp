@@ -1,38 +1,7 @@
 // name: BSSimpleList<TESRegionPoint *>::RemoveAll  // src: GUESS (confidence: medium) (unlinks and frees every node, optional callback, clears head; region point list callers)
-// Walks and detaches list nodes at a1+8: calls a2(node,a3) or recursively frees the node (size 0x10).
-#include "types/Struct_140259d60.h"
-#include "skd_ints.h"
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+#include "bs_simple_list_clear.h"
 
-namespace {
-struct ListFin {
-    void** p;
-    ~ListFin() { *p = 0; }
-};
-}
-
-extern "C" void* sub_14025b490(Struct_140259d60* listHead /* src: GUESS (medium) */, long long (*callback)(void*, long long) /* src: GUESS (medium) */, s64 callbackArg /* src: GUESS (medium) */) {
-    Struct_140259d60* self = listHead;
-    ListFin fin{(void**)self};  // src: GUESS (low) RAII guard that clears the head pointer on exit
-    Struct_140259d60* node = self->next;  // src: GUESS (medium) first list node at +8
-    void* ret = 0;  // src: GUESS (medium) last callback result
-    if (node) {
-        do {
-            ret = &node->next;
-            void** nextLink = (void**)&node->next;  // src: GUESS (medium) link field at +8
-            node = (Struct_140259d60*)*nextLink;
-            *nextLink = 0;  // detach the node before processing it
-            if (callback) {
-                ret = (void*)callback(self->next, callbackArg);
-            } else {
-                Struct_140259d60* child = self->next;  // src: GUESS (medium) detached node to free
-                if (child) {
-                    sub_14025b490(child, 0, 0);
-                    operator_delete_sized(child, 0x10);
-                }
-            }
-            self->next = node;
-        } while (node);
-    }
-    return ret;  // src: GUESS (low)
+extern "C" void sub_14025b490(void* list, simple_list::Removed* removed, void* argument) throw(...);
+extern "C" void sub_14025b490(void* list, simple_list::Removed* removed, void* argument) throw(...) {
+    simple_list::ClearNodes<sub_14025b490>(list, removed, argument);
 }

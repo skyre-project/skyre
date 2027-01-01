@@ -5,7 +5,6 @@
 #include "types/ImageSpaceManager.h"
 #include "skd_ints.h"
 #include "types/ImageSpaceShaderParam.h"
-#include "types/Struct_14043c9d0.h"
 #include "types/ImageSpaceEffectParam.h"
 #include "types/ImageSpaceEffect.h"
 #include <windows.h>

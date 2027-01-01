@@ -12,13 +12,9 @@ extern "C" char DAT_1419914d0[];
 // BSTStaticFreeList<SkyrimScript::DelayFunctor,512> ctor: vtable, static buffer init at +0x18, base vtable.
 void** BSTStaticFreeList::Construct_1409ecdc0() {
     SKD_FN(1409ecdc0);
-    try {
-        // vtable is set first, then the 512-entry buffer at +0x18 is initialised, then the base vtable is restored
-        *((void**)this) = BSTStaticFreeList_DelayFunctor_BSTSmartPointerIntrusiveRefCount_512_vftable;
-        CRT_EHVectorDestructorIterator((char*)this + 0x18, 0x10, 0x200, EmptyFunction_ec880);
-        *((void**)this) = BSTFreeList_SkyrimScript_DelayFunctor_BSTSmartPointerIntrusiveRefCount_vftable;
-    } catch (...) {
-        throw;
-    }
+    // vtable is set first, then the 512-entry buffer at +0x18 is initialised, then the base vtable is restored
+    *((void**)this) = BSTStaticFreeList_DelayFunctor_BSTSmartPointerIntrusiveRefCount_512_vftable;
+    CRT_EHVectorDestructorIterator((char*)this + 0x18, 0x10, 0x200, EmptyFunction_ec880);
+    *((void**)this) = BSTFreeList_SkyrimScript_DelayFunctor_BSTSmartPointerIntrusiveRefCount_vftable;
     return (void**)BSTFreeList_SkyrimScript_DelayFunctor_BSTSmartPointerIntrusiveRefCount_vftable;
 }

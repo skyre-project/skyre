@@ -6,17 +6,17 @@
 // d_desc +0xb58 (max_code +0xb60), bl_desc +0xb70, opt_len +0x1700, static_len +0x1704,
 // bi_buf (u16) +0x1710, bi_valid +0x1714; strm->data_type at +0x48.
 // Inlined here: detect_data_type (black-list mask 0xf3ffc07f), build_bl_tree, send_bits.
-#include "types/Struct_140a97980.h"
+#include "types/deflate_state.h"
 #include "mem_tag_handle_ref_spin_guard.h"
 #include "global_names.h"  // global names
 
 extern "C" void build_tree(char* s, void* desc);  // 140a9c660: build_tree
-extern "C" void scan_tree(Struct_140a97980* s, void* tree, int max_code);  // 140a9d340: scan_tree
+extern "C" void scan_tree(deflate_state* s, void* tree, int max_code);  // 140a9d340: scan_tree
 extern "C" void send_all_trees(char* s, int lcodes, int dcodes, int blcodes);  // 140a9d450: send_all_trees
-extern "C" void compress_block(Struct_140a97980* s, const void* ltree, const void* dtree);  // 140a9c8c0: compress_block
+extern "C" void compress_block(deflate_state* s, const void* ltree, const void* dtree);  // 140a9c8c0: compress_block
 extern "C" void init_block(char* s);  // 140a9d080: init_block
-extern "C" void bi_windup(Struct_140a97980* s);  // 140a9c600: bi_windup
-extern "C" void crt_tr_stored_block(Struct_140a97980* s, char* buf, u32 len, int last);  // 140a9c370: _tr_stored_block
+extern "C" void bi_windup(deflate_state* s);  // 140a9c600: bi_windup
+extern "C" void crt_tr_stored_block(deflate_state* s, char* buf, u32 len, int last);  // 140a9c370: _tr_stored_block
 extern "C" const u8 DAT_1419ba0a8[];  // bl_order
 extern "C" const char DAT_1419b9bb0[];  // static_ltree
 extern "C" const char DAT_1419ba030[];  // static_dtree
@@ -53,7 +53,7 @@ static __forceinline int DetectDataType(char* s) {
 }
 }
 
-extern "C" void sub_140a9bfa0(Struct_140a97980* self, char* buf, u32 stored_len, int last) {
+extern "C" void sub_140a9bfa0(deflate_state* self, char* buf, u32 stored_len, int last) {
     u32 opt_lenb, static_lenb;
     int max_blindex = 0;
     if ((*(int*)&self->unkAC) > 0) {

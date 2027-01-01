@@ -2,6 +2,7 @@
 // Layout: types/TESPackage.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESPackage.cpp.
 #include "mem_context.h"
+#include "types/PackageTarget.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
 #include "types/TESQuest.h"
@@ -745,7 +746,7 @@ void TESPackage::InitItemImpl() {
             void* cur40 = this->packTarg;
             if (!cur40) {
                 ObjA5820* obj = new ObjA5820();
-                this->SetPackageTarget((Struct_1404a5840*)obj);
+                this->SetPackageTarget((PackageTarget*)obj);
                 cur40 = this->packTarg;
             }
             PackageTarget_SetTargType(cur40, 3);

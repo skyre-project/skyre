@@ -120,14 +120,10 @@ NiHalfSpaceBV* NiHalfSpaceBV::DeletingDtor(unsigned int flags) {
 // sub_140f3bce0: lazy-init guard, allocate 0x28 bytes from MM singleton, call sub_140f3bb80 on success, else return 0.
 long long NiHalfSpaceBV::Create_140f3bce0() {
     SKD_FN(140f3bce0);
-    try {
-        NiHalfSpaceBV* halfSpace = static_cast<NiHalfSpaceBV*>(MemoryManager::Instance().Allocate(0x28, 0u, false));  // src: GUESS (medium)
-        if (halfSpace)
-            return NiHalfSpaceBV_ctor(halfSpace, &NiPoint3_ZERO, &NiPoint3_UNIT_Y);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    NiHalfSpaceBV* halfSpace = static_cast<NiHalfSpaceBV*>(MemoryManager::Instance().Allocate(0x28, 0u, false));  // src: GUESS (medium)
+    if (halfSpace)
+        return NiHalfSpaceBV_ctor(halfSpace, &NiPoint3_ZERO, &NiPoint3_UNIT_Y);
+    return 0;
 }
 
 // sub_140f3a470  name: NiHalfSpaceBV::HalfSpaceTriTestIntersect  // src: FO4_PDB (order: between 140f3a070 and 140f3bce0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 349, here 342)

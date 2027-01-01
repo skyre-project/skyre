@@ -12,14 +12,10 @@ static_assert(sizeof(Struct_141282160_a1) == 0xA0, "Struct_141282160_a1 layout")
 }
 extern "C" void bnet_FixedVector_dtor_81c90(void* a1);  // 141281c90
 
-extern "C" void sub_141282160(Struct_141282160_a1* self /* src: GUESS (high) */) {
-    try {
-        if (*(char*)&self->unk98)
-            *(char*)&self->unk98 = 0;
-        if (*(char*)&self->unk88)
-            *(char*)&self->unk88 = 0;
-        bnet_FixedVector_dtor_81c90(self);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_141282160(Struct_141282160_a1* self /* src: GUESS (high) */) throw(...) {
+    if (*(char*)&self->unk98)
+        *(char*)&self->unk98 = 0;
+    if (*(char*)&self->unk88)
+        *(char*)&self->unk88 = 0;
+    bnet_FixedVector_dtor_81c90(self);
 }

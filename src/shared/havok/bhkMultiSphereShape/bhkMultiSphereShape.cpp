@@ -22,6 +22,7 @@
 #include <xmmintrin.h>
 #include <string.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1410b0830_scaleInfo: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -200,32 +201,15 @@ struct ArrData {
 extern "C" unsigned long long bhkShape_GetCinfo(bhkRefObject* self /* src: GUESS (low) */, void* owner /* src: GUESS (low) */);  // 141082fb0
 extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSize);  // 140aa36f0
 // 140aa36f0
-namespace {
-struct TagScope_1410b0f40 {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    explicit TagScope_1410b0f40(unsigned v /* src: GUESS (medium) */) {
-        unsigned idx = (*(unsigned*)&g_tls_index);  // src: GUESS (medium)
-        slot = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8) + 0x768);
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope_1410b0f40() { *slot = old; }
-};
-}
 
 // sub_1410b0620  name: bhkMultiSphereShape::~bhkMultiSphereShape  // src: GUESS (confidence: high) (stores vtable at offset 0, calls base dtor sub_141082b90, decrements a global counter, tail-calls th)
 // sub_1410b0620: bhkMultiSphereShape deleting-chain dtor (vtbl store, base dtor, global dec, tail-call base dtor)
 void** bhkMultiSphereShape::DeletingDtor_1410b0620(long long unused /* src: GUESS (low) */) {
     SKD_FN(1410b0620);
-    try {
-        // Store the vtable pointer at offset 0 (__vftable union member)
-        (*(void**)this) = bhkMultiSphereShape_vftable;
-        this->bhkSerializable::Kill();
-        --g_bhkMultiSphereShape_count;
-    } catch (...) {
-        throw;
-    }
+    // Store the vtable pointer at offset 0 (__vftable union member)
+    (*(void**)this) = bhkMultiSphereShape_vftable;
+    this->bhkSerializable::Kill();
+    --g_bhkMultiSphereShape_count;
     return bhkSphereRepShape_dtor_83b90(this);
 }
 
@@ -489,15 +473,12 @@ void bhkMultiSphereShape::CopySphereArray(void* owner__p) {
     }
 }
 
-// sub_1410b0f40  name: bhkMultiSphereShape::CreateClone  // src: GUESS (confidence: medium) (allocates 0x28-byte bhkMultiSphereShape, sets vtables)
-// Allocates a 0x28-byte bhk multi-sphere shape under a TLS tag scope; returns it or null.
-// static
-bhkMultiSphereShape* bhkMultiSphereShape::CreateClone_1410b0f40() {
-    SKD_FN(1410b0f40);
-    TagScope_1410b0f40 tag(0x35);
-    bhkMultiSphereShape* shape = (bhkMultiSphereShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
-    if (shape) {
-        shape->Construct();  // src: GUESS (low)
+MADE_BY(bhkRefObject, 0x28, 141082510);
+namespace made {
+namespace {
+struct bhkMultiSphereShape : bhkRefObject {
+    __forceinline bhkMultiSphereShape() {
+        ::bhkMultiSphereShape* shape = (::bhkMultiSphereShape*)this;
         shape->serializable = 0;  // serializable = null
         (*(void**)shape) = bhkShape_vftable;  // vtable
         *((int*)shape + 8) = 0;  // materialID / filterInfo init
@@ -506,8 +487,16 @@ bhkMultiSphereShape* bhkMultiSphereShape::CreateClone_1410b0f40() {
         ++bhkSphereRepShape_iCount;
         (*(void**)shape) = bhkMultiSphereShape_vftable;  // final vtable
         ++g_bhkMultiSphereShape_count;
-    } else {
-        shape = 0;
     }
-    return shape;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_1410b0f40  name: bhkMultiSphereShape::CreateClone  // src: GUESS (confidence: medium) (allocates 0x28-byte bhkMultiSphereShape, sets vtables)
+// Allocates a 0x28-byte bhk multi-sphere shape under a TLS tag scope; returns it or null.
+// static
+bhkMultiSphereShape* bhkMultiSphereShape::CreateClone_1410b0f40() {
+    SKD_FN(1410b0f40);
+    AutoMemContext context(MC_HAVOK_SHAPE);
+    return (bhkMultiSphereShape*)new made::bhkMultiSphereShape;
 }

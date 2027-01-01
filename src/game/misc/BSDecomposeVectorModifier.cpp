@@ -9,16 +9,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140bb63a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb63a0_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x30];
-    unsigned char name[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSDecomposeVectorModifier)
-};
-static_assert(sizeof(Struct_140bb63a0_self) == 0x40, "Struct_140bb63a0_self layout");
-}
-
-namespace {
 // Struct_140bb6310_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb6310_self {
     void* vtbl;  // 00  src: GUESS (medium)
@@ -108,17 +98,17 @@ BSDecomposeVectorModifier* BSDecomposeVectorModifier::Construct_140bb6310() {
 // sub_140bb63a0  name: BSDecomposeVectorModifier::BSDecomposeVectorModifier  // src: LE_MAP (??0BSDecomposeVectorModifier@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 BSDecomposeVectorModifier* BSDecomposeVectorModifier::Construct_140bb63a0() {
     SKD_FN(140bb63a0);
-    Struct_140bb63a0_self* self /* src: GUESS (high) */ = (Struct_140bb63a0_self*)this;
+    BSDecomposeVectorModifier* self /* src: GUESS (high) */ = (BSDecomposeVectorModifier*)this;
     // Reset the object's fields, then set its vtable-like pointer before and after the sub-object init.
     this->cachedBindables.capacityAndFlags = 0x80000000u;
     this->cachedBindables.data = 0;
     this->cachedBindables.size = 0;
     this->areBindablesCached = 0;
-    self->vtbl = hkbNode_vftable;
+    (*(void**)self) = hkbNode_vftable;
     hkStringPtr_ctor_a77c0((char*)&self->name);  // src: GUESS (low)
     this->userData |= 2ull;
     this->id = 0xFFFF;
-    self->vtbl = BSDecomposeVectorModifier_vftable;
+    (*(void**)self) = BSDecomposeVectorModifier_vftable;
     return (BSDecomposeVectorModifier*)self;  // src: GUESS (low)
 }
 

@@ -4,7 +4,7 @@
 #include "types/TESObjectREFR.h"
 #include <windows.h>
 #include <intrin.h>
-#include "types/Struct_14044bcd0.h"
+#include "types/BGSPackageDataList.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 struct IPackageData;
@@ -25,7 +25,7 @@ extern "C" char sub_14033cee0(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[slotIndex];  // src: GUESS (medium) per-thread data block
     *((unsigned long long*)out) = 0;
     if (tlsData->scopeActor) {
-        Struct_14044bcd0* pkgList = (Struct_14044bcd0*)tlsData->scopePackageDataList;  // src: GUESS (medium)
+        BGSPackageDataList* pkgList = (BGSPackageDataList*)tlsData->scopePackageDataList;  // src: GUESS (medium)
         if (pkgList) {
             char* found = (char*)BGSPackageDataList_GetByUID(pkgList, (char)key);  // src: GUESS (medium) lookup result
             if (found) {

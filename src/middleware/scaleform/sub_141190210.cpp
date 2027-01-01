@@ -1,6 +1,6 @@
 // name: GPrimitiveBufferD3D1x::UnlockAndBindVertices  // src: GUESS (confidence: medium) (unmaps the vertex buffer and binds it with stride and offset)
 // calls two virtual methods on the object at this+8 and returns the second result
-#include "types/Struct_14118b320.h"
+#include "types/GPrimitiveDeviceD3D1x.h"
 
 namespace {
 // Struct_141190210_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -11,7 +11,7 @@ struct Struct_141190210_self {
 };
 static_assert(sizeof(Struct_141190210_self) == 0x78, "Struct_141190210_self layout");
 }
-extern "C" long long sub_141190210(Struct_14118b320* self) {
+extern "C" long long sub_141190210(GPrimitiveDeviceD3D1x* self) {
     void* obj = self->deviceContext;
     (*(void (**)(void*, void*, int))(*(char**)obj + 0x78))(obj, self->vertexBuffer, 0);
     obj = self->deviceContext;

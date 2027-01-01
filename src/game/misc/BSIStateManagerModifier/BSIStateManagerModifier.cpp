@@ -11,16 +11,6 @@
 struct BSIStateManagerModifier;
 
 namespace {
-// Struct_140bb2a00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb2a00_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x30];
-    unsigned char name[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSIStateManagerModifier)
-};
-static_assert(sizeof(Struct_140bb2a00_self) == 0x40, "Struct_140bb2a00_self layout");
-}
-
-namespace {
 // Struct_140bb2f50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bb2f50_self {
     unsigned char _pad_0[0x8];
@@ -108,15 +98,15 @@ BSIStateManagerModifier* BSIStateManagerModifier::Construct_140bb2950() {
 // sub_140bb2a00: BSIStateManagerModifier-style ctor (hkbNode base), returns this
 BSIStateManagerModifier* BSIStateManagerModifier::Construct_140bb2a00() {
     SKD_FN(140bb2a00);
-    Struct_140bb2a00_self* self /* src: GUESS (high) */ = (Struct_140bb2a00_self*)this;
+    BSIStateManagerModifier* self /* src: GUESS (high) */ = (BSIStateManagerModifier*)this;
     this->cachedBindables.data = 0;
     this->cachedBindables.size = 0;
     this->cachedBindables.capacityAndFlags = 0x80000000u;
     this->areBindablesCached = 0;
-    self->vtbl = hkbNode_vftable;
+    (*(void**)self) = hkbNode_vftable;
     hkStringPtr_ctor_a77c0(&self->name);  // src: GUESS (low)
     this->id = 0xFFFF;
-    self->vtbl = BSIStateManagerModifier_vftable;
+    (*(void**)self) = BSIStateManagerModifier_vftable;
     *(void**)&this->stateManagerStateListener = BSIStateManagerModifier_BSIStateManagerStateListener_vftable;
     this->unk70 = 0x1FFFF;
     this->myStateListenerPStateManager = 0;

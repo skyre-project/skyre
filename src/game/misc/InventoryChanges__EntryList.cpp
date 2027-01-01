@@ -27,17 +27,13 @@ void* InventoryChanges__EntryList::Destruct_140240480(unsigned flags) {
         node = (Struct_140240480_node*)*nextLink;
         *nextLink = 0;
         if (self_->owner) {
-            try {
-                InventoryChanges_EntryList_dtor(((char*)self_->owner), 1);
-            } catch (...) { throw; }
+            InventoryChanges_EntryList_dtor(((char*)self_->owner), 1);
         }
         (*(char**)&self_->owner) = (char*)node;
     }
     self_->entryList = nullptr;
     if (flags & 1) {
-        try {
-            operator_delete_sized(self, 0x10);
-        } catch (...) { throw; }
+        operator_delete_sized(self, 0x10);
     }
     return self;
 }

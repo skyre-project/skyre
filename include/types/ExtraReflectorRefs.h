@@ -36,7 +36,7 @@ struct ExtraReflectorRefs : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct();                       // sub_14017b440
-    SKD_METHOD ExtraReflectorRefs* Destruct_14017d870(char freeFlag /* src: GUESS (medium) */); // sub_14017d870
+    __declspec(noinline) ExtraReflectorRefs* Destruct_14017d870(char freeFlag /* src: GUESS (medium) */); // sub_14017d870
     SKD_METHOD void InitItem(TESObjectREFR* targetRef /* src: GUESS (low) target container */);           // sub_140183650
     SKD_METHOD void Copy(long long* srcArr /* src: GUESS (medium) */); // sub_1401837d0
     SKD_METHOD void ClearReferenceData();               // sub_140183940

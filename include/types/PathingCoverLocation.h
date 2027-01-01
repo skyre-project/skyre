@@ -36,7 +36,9 @@ struct PathingCoverLocation {
     void* pathingCell;                        // 20  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: high) (reference counted pathing cell passed to SetLocationAndCell)
     uint16_t unk28;                           // 28  std::uint16_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     uint8_t unk2A;                            // 2A  std::uint8_t  // src: SHAPE (gap member: 3 accesses in 1 functions, width from our code; no class evidence)
-    unsigned char _pad_2B[0xD];
+    unsigned char _pad_2B[0x5];
+    unsigned short obstacleKey;               // 30  src: GUESS (low)
+    unsigned char _pad_32[0x6];
     clib::NiPoint3 leftVertex;                // 38  NiPoint3  // src: FNV_XBOX_PDB +0x38 (old: unk38, unk3C, unk40)
     clib::NiPoint3 rightVertex;               // 44  NiPoint3  // src: FNV_XBOX_PDB +0x44 (old: unk44, unk48, unk4C)
     clib::NiPoint3 edgeDirection;             // 50  NiPoint3  // src: FNV_XBOX_PDB +0x50 (old: unk50, unk54, unk58)

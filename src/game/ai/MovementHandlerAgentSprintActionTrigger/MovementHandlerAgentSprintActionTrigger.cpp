@@ -1,5 +1,6 @@
 // MovementHandlerAgentSprintActionTrigger: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementHandlerAgentSprintActionTrigger.h
+#include "static_fixed_name.h"
 #include <stddef.h>
 #include "types/IMovementQueryPathFollowing.h"
 #include "types/NiRefObject.h"
@@ -97,7 +98,6 @@ extern "C" unsigned* Actor_GetActorHandle(char* obj, unsigned* out);  // 1406874
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 struct BSStringPool__Entry;
 extern "C" bool Actor_ComputeMovementType(Actor* self, char* a2, char* a3);  // 1406ae380
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
 extern "C" bool Actor_IsRunning(Actor* self);  // 1406742a0
 extern "C" void MovementHandlerAgentSprintActionTrigger_DoSprintAction(char* self, bool sprinting);  // 1407a61e0
@@ -236,7 +236,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" char DAT_14324fdc8[];
 extern "C" int DAT_14324fdd0;
 extern "C" void dtor_14179de70(void);
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 
 // sub_1407a5a70  name: MovementHandlerAgentSprintActionTrigger::MovementHandlerAgentSprintActionTrigger  // src: FO4_PDB (MovementHandlerAgentSprintActionTrigger::MovementHandlerAgentSprintActionTrigger, exact hash of the masked bytes, unique on both sides)
 // sub_1407a5a70: MovementHandlerAgentSprintActionTrigger ctor (base ctor + vtables + field zeroing), returns this
@@ -498,23 +497,8 @@ MovementHandlerAgentSprintActionTrigger* MovementHandlerAgentSprintActionTrigger
 }
 
 // sub_1407a5b20  name: MovementHandlerAgentSprintActionTrigger::GetAgentType  // src: LE_MAP (?GetAgentType@MovementHandlerAgentSprintActionTrigger@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x1 of MovementHandlerAgentSprintActionTrigger)
-// sub_1407a5b20: function-local static "Sprint Action Trigger" accessor (thread-safe static init).
 void* MovementHandlerAgentSprintActionTrigger::GetAgentType_1407a5b20() {
     SKD_FN(1407a5b20);
-    try {
-        // Fast path: guard already completed for this thread's epoch.
-        if (MovementHandlerAgentSprintActionTrigger_GetAgentType_a5b20_guard <= _Init_thread_epoch)
-            return MovementHandlerAgentSprintActionTrigger_GetAgentType_a5b20_static_data;
-        ((void (*)(void* guard))crt_Init_thread_header)(&MovementHandlerAgentSprintActionTrigger_GetAgentType_a5b20_guard);
-        if (MovementHandlerAgentSprintActionTrigger_GetAgentType_a5b20_guard != -1)
-            return MovementHandlerAgentSprintActionTrigger_GetAgentType_a5b20_static_data;
-        // First call: construct the string in place, register its destructor with atexit.
-        char* name = MovementHandlerAgentSprintActionTrigger_GetAgentType_a5b20_static_data;  // src: GUESS (medium)
-        BSFixedString_ctor_b0f90(name, "Sprint Action Trigger");  // src: GUESS (low)
-        crt_atexit(dtor_14179de70);
-        ((void (*)(void* guard))crt_Init_thread_footer)(&MovementHandlerAgentSprintActionTrigger_GetAgentType_a5b20_guard);
-        return name;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    static StaticFixedName name("Sprint Action Trigger");
+    return (void*)&name;
 }

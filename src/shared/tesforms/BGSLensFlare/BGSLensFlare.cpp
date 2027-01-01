@@ -115,25 +115,21 @@ struct Struct_1402629c0_fn {
 // sub_1402629c0: BGSLensFlare ctor (base ctor, member ctors, BSTArray init, vtable + field stores)
 BGSLensFlare* BGSLensFlare::Construct() {
     SKD_FN(1402629c0);
-    try {
-        this->TESForm::Construct();
-        Struct_1402629c0_fieldBase* fieldBase = (Struct_1402629c0_fieldBase*)&this->fadeDistRadiusScale;  // fadeDistRadiusScale / colorInfluence block (src: GUESS (low))
-        char* volatile hold = (char*)fieldBase;  // volatile keeps this temp store in place (src: GUESS (low))
-        Struct_1402629c0_spritesArray* spritesArray = (Struct_1402629c0_spritesArray*)&fieldBase->sprites;  // sprites BSTArray at 0x28  // src: GUESS (medium)
-        hold = (char*)spritesArray;
-        BSTArrayHeapAllocator_ctor((char*)spritesArray);
-        BSTArrayBase_ctor((char*)&spritesArray->count);
-        Struct_1402629c0_fn ctorArgs;  // src: GUESS (low)
-        ctorArgs.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        ctorArgs.owner = spritesArray;
-        BSTArrayBase_InitialReserve(&spritesArray->count, (void***)&ctorArgs, 0x14, 8);
-        *(void**)this = BGSLensFlare_vftable;
-        this->formType = 0x87;
-        *(unsigned int*)&this->colorInfluence = 0;
-        fieldBase->fadeDistRadiusScale = 0x3F800000u;
-    } catch (...) {
-        throw;
-    }
+    this->TESForm::Construct();
+    Struct_1402629c0_fieldBase* fieldBase = (Struct_1402629c0_fieldBase*)&this->fadeDistRadiusScale;  // fadeDistRadiusScale / colorInfluence block (src: GUESS (low))
+    char* volatile hold = (char*)fieldBase;  // volatile keeps this temp store in place (src: GUESS (low))
+    Struct_1402629c0_spritesArray* spritesArray = (Struct_1402629c0_spritesArray*)&fieldBase->sprites;  // sprites BSTArray at 0x28  // src: GUESS (medium)
+    hold = (char*)spritesArray;
+    BSTArrayHeapAllocator_ctor((char*)spritesArray);
+    BSTArrayBase_ctor((char*)&spritesArray->count);
+    Struct_1402629c0_fn ctorArgs;  // src: GUESS (low)
+    ctorArgs.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    ctorArgs.owner = spritesArray;
+    BSTArrayBase_InitialReserve(&spritesArray->count, (void***)&ctorArgs, 0x14, 8);
+    *(void**)this = BGSLensFlare_vftable;
+    this->formType = 0x87;
+    *(unsigned int*)&this->colorInfluence = 0;
+    fieldBase->fadeDistRadiusScale = 0x3F800000u;
     return this;
 }
 

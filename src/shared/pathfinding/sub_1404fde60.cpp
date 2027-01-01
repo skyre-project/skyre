@@ -7,7 +7,7 @@
 #include "types/BSPathingLocation.h"
 #include "types/NiRefObject.h"
 #include "polymorphic_object.h"
-#include "types/Struct_140502030.h"
+#include "types/BSPathingSolution.h"
 #include "types/MemoryManager.h"
 #include "types/PathingRequestFlyOrbit.h"
 #include <intrin.h>
@@ -182,7 +182,7 @@ extern "C" float MovementUtils_ComputePitchFromVector(float* v);  // 14120e4c0
 extern "C" void PathBuilderFlight_AppendWaypoint(char* a, char* b);  // 1404f3a10
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" void BSTArray_Add_f9830(Struct_140502030* self, void* a2, float* vec3);  // 1404f9830
+extern "C" void BSTArray_Add_f9830(BSPathingSolution* self, void* a2, float* vec3);  // 1404f9830
 extern "C" void PathBuilderFlight_GetFlightPositions(char** builder, void* outPts, float radius, float* rot);  // 140500470
 extern "C" void PathBuilderFlight_PadSolution(char** builder, char** path, float radius);  // 140502030
 extern "C" void PathBuilderFlight_CalculateTangents(char** path);  // 140502330
@@ -273,7 +273,7 @@ __forceinline bool Probe(char* builder, float* pos, float radius, float* out) {
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" bool sub_1404fde60(Struct_1404fde60_self* self, Struct_140502030** path) {
+extern "C" bool sub_1404fde60(Struct_1404fde60_self* self, BSPathingSolution** path) {
     Struct_1404fde60_target* target = nullptr;  // src: GUESS (medium) entity the path is aimed at (handle at builder +0x100)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&self->request->unk100, (char**)&target);
     int mode = 3;  // src: GUESS (medium) path mode; <= 1 enables the copy-and-fly pass

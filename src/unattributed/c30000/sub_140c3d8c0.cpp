@@ -6,7 +6,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <new>
-#include "types/Struct_140acbb50.h"
 #include "types/_nested.h"
 #include "types/BGSGamebryoSequenceGenerator.h"
 #include "types/BSLimbIKModifier.h"
@@ -320,8 +319,8 @@ extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, c
     hkbBehaviorGraph* const graph = character->behaviorGraph;
     if (!graph)
         return;
-    const Struct_140acbb50* const activeNodes = graph->activeNodes;
-    for (const ActiveNode* active = (const ActiveNode*)activeNodes->nodes; active != (const ActiveNode*)activeNodes->nodes + activeNodes->count; ++active) {
+    const clib::hkArray* const activeNodes = graph->activeNodes;
+    for (const ActiveNode* active = (const ActiveNode*)activeNodes->data; active != (const ActiveNode*)activeNodes->data + activeNodes->size; ++active) {
         void* const nodeClass = active->nodeTemplate ? ClassOf(active->nodeTemplate) : nullptr;
 
         if (GetHkbStateMachineClass() == nodeClass) {

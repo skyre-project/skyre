@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct RefAndTwoStringsRecord {
-    SKD_METHOD void Destruct_1409b7460();               // sub_1409b7460
+    __declspec(noinline) void Destruct_1409b7460();               // sub_1409b7460
 };

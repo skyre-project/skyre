@@ -166,7 +166,7 @@ L1:
 
 // sub_140fe48a0  name: BSIStream::~BSIStream  // src: LE_MAP (??1BSIStream@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140fe48a0 -- BSIStream-derived dtor body: set vtable, clear low state bits of owned object (+8) via CAS, release it, chain to base dtor
-void BSIStream::Destruct() {
+void BSIStream::Destruct() noexcept {
     SKD_FN(140fe48a0);
     (*(void**)this) = vtbl_141a6d7f0;
     BSResource__ArchiveStream* owned = (BSResource__ArchiveStream*)this->resourceStream;  // src: GUESS (medium) (object at +8, released below) [retyped owned -> BSResource__ArchiveStream: GUESS (confidence: medium), read off the code]
@@ -175,11 +175,7 @@ void BSIStream::Destruct() {
         do {
             old = *(volatile long*)&owned->flags;
         } while (_InterlockedCompareExchange((volatile long*)&owned->flags, old & 0xFFFFFFF1, old) != old);
-        try {
-            owned->DoClose();
-        } catch (...) {
-            throw;
-        }
+        owned->DoClose();
     }
     BSTIOStream_TIStream_BSIOStreamTraits_dtor(this);
 }

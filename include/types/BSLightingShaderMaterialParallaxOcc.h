@@ -40,7 +40,7 @@ static_assert(sizeof(BSLightingShaderMaterialParallaxOcc_vtbl) == 0x70, "BSLight
 struct BSLightingShaderMaterialParallaxOcc : public BSLightingShaderMaterialBase {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSLightingShaderMaterialParallaxOcc(); // slot 000
-    virtual SKD_METHOD void* Create() override;         // slot 001  sub_141526240
+    virtual __declspec(noinline) void* Create() override;         // slot 001  sub_141526240
     virtual SKD_METHOD void CopyMembers(BSShaderMaterial* src) override; // slot 002  sub_1415262d0
     virtual SKD_METHOD unsigned int ComputeCRC32(int seed /* src: GUESS (medium) */) override; // slot 004  sub_141526350
     virtual uint32_t GetFeature() override;             // slot 006  retail: sub_141526610
@@ -59,7 +59,7 @@ struct BSLightingShaderMaterialParallaxOcc : public BSLightingShaderMaterialBase
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSLightingShaderMaterialParallaxOcc* Construct(); // sub_141526170
-    SKD_METHOD void Destruct();                         // sub_1415261b0
+    __declspec(noinline) void Destruct();                         // sub_1415261b0
     SKD_METHOD long long OnLoadTextureSet(void* unused /* src: GUESS (high) */, volatile int* newTextureSet /* src: GUESS (medium) */);           // sub_1415263f0
     SKD_METHOD BSLightingShaderMaterialParallaxOcc* DeletingDtor(int flags /* src: GUESS (medium) */);       // sub_141529160
     SKD_METHOD unsigned int GetTextures_1415265a0(uint64_t* out /* src: GUESS (medium) */); // sub_1415265a0

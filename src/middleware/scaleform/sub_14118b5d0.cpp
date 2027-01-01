@@ -1,6 +1,6 @@
 // name: GRendererD3D1xImpl::DrawLineStrip  // src: SCALEFORM_SDK (slot 31 of the vtable 141ab7768, where the header GRenderer.h has GRenderer::DrawLineStrip)
 // sub_14118b5d0: guarded per-frame update; refreshes two subsystems, copies a stride block via memcpy, drives vtable calls, bumps counters.
-#include "types/GVClass_141ab7768.h"
+#include "types/GRendererD3D1xImpl.h"
 #include "d3d11_slots.h"
 
 namespace {
@@ -11,13 +11,13 @@ struct Struct_14118b5d0_self_h {
 };
 }
 
-extern "C" void GRendererD3D1x_FillStyle_Apply(void*, GVClass_141ab7768*);  // 141188040
+extern "C" void GRendererD3D1x_FillStyle_Apply(void*, GRendererD3D1xImpl*);  // 141188040
 extern "C" void GRendererD3D1xImpl_ApplyMatrix(void*, void*);  // 1411884f0
 extern "C" void* D3D1xRenderer_LockVertices(void*, unsigned int, unsigned int);  // 14118d6b0
 extern "C" void* crt_memcpy(void*, const void*, unsigned __int64);  // 1415a97ec
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_14118b5d0(GVClass_141ab7768* self /* src: GUESS (medium) */, int startVertex /* src: GUESS (medium) */, int lastIndex /* src: GUESS (medium) */) {
+extern "C" void sub_14118b5d0(GRendererD3D1xImpl* self /* src: GUESS (medium) */, int startVertex /* src: GUESS (medium) */, int lastIndex /* src: GUESS (medium) */) {
     unsigned one = 1;
     if (self->isInitialized && self->vertexData) {
         if (self->inputLayoutIndex != one) {

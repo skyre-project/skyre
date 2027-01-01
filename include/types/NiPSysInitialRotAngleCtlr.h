@@ -126,7 +126,7 @@ struct NiPSysInitialRotAngleCtlr : public NiPSysModifierFloatCtlr {
     // flat union member was: const NiPSysInitialRotAngleCtlr_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** CreateClone(NiCloningProcess* initData /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_140fb1be0
+    __declspec(noinline) void** CreateClone(NiCloningProcess* initData /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_140fb1be0
     SKD_METHOD NiPSysInitialRotAngleCtlr* Construct_140fb1dc0(const char* name /* src: GUESS (low) */); // sub_140fb1dc0
     SKD_METHOD NiPSysInitialRotAngleCtlr* Construct_140fb1df0(); // sub_140fb1df0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* ctx__p /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140fb1e20

@@ -52,24 +52,6 @@ __forceinline __m128 NormalizeVec3(__m128 v) {
 }
 }
 extern "C" void hkVector4_setTransformedPos_a71c0(void* a, void* b, void* c);  // 140aa71c0
-namespace {
-// Struct_140b727c0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b727c0_p {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;                 // 10
-    unsigned char unk14;                // 14
-    unsigned char _pad_15[0x1B];
-    void* unk30;                        // 30
-    unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
-    void* unk40;                        // 40
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
-};
-static_assert(sizeof(Struct_140b727c0_p) == 0x50, "Struct_140b727c0_p layout");
-}
 extern "C" __m128 DAT_141865b90;
 extern "C" char vtbl_1419f2f30[];
 struct ArrData;
@@ -325,7 +307,7 @@ void hkpLinearParametricCurve::transformPoints(void* transformation /* name src:
 // sub_140b727c0: hkpLinearParametricCurve constructor
 void* hkpLinearParametricCurve::Construct_140b727c0() {
     SKD_FN(140b727c0);
-    Struct_140b727c0_p* self = (Struct_140b727c0_p*)this;
+    hkpLinearParametricCurve* self = (hkpLinearParametricCurve*)this;
     hkpLinearParametricCurve* p = (hkpLinearParametricCurve*)self;
     *(__m128*)&p->dirNotParallelToTangentAlongWholePath = kVec4_0_1_0_0;  // src: GUESS (confidence: low) (read off the code: member hkpLinearParametricCurve)
     ((*(void**)p)) = vtbl_1419f2f30;

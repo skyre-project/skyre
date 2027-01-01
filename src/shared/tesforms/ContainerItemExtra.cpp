@@ -13,17 +13,6 @@
 #include "mem_tag_ref_rwlock_spin_guards.h"
 #include "types/Struct_140155ef0.h"
 #include <stdint.h>
-namespace {
-// Struct_140155d30_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140155d30_out {
-    unsigned long long owner;           // 00  src: GUESS (medium)
-    unsigned int conditionValue;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    float healthMultiplier;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140155d30_out) == 0x18, "Struct_140155d30_out layout");
-}
 struct TESFile;
 struct TESForm;
 namespace {
@@ -41,16 +30,6 @@ extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);
 extern "C" char DAT_1420dcb20[];
 extern "C" char DAT_1420db9f8[];
 struct ExtraDataList;
-namespace {
-// Struct_140156060_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140156060_self {
-    unsigned char _pad_0[0x8];
-    int rank;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    float scale;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140156060_self) == 0x14, "Struct_140156060_self layout");
-}
 extern "C" void ExtraDataList_SetOwnership(ExtraDataList* a, void* p, void* b);
 extern "C" void ExtraDataList_SetRank(ExtraDataList* a, int v);
 extern "C" void ExtraDataList_SetHealth(ExtraDataList* a, float scale);
@@ -59,7 +38,7 @@ extern "C" void ExtraDataList_SetHealth(ExtraDataList* a, float scale);
 // sub_140155d30: validate 'COED' tag, read 3 dwords (byte-swap if flag at +0x2e9), store {u64,u32,float} to out.
 bool ContainerItemExtra::Load(TESFile* file /* src: GUESS (medium) */) {
     SKD_FN(140155d30);
-    Struct_140155d30_out* out /* src: GUESS (medium) */ = (Struct_140155d30_out*)this;
+    ContainerItemExtra* out /* src: GUESS (medium) */ = (ContainerItemExtra*)this;
     // the record is ONE u32[3] (retail [rsp+0x20..0x28]): sub_1401cdd10 reads all 12 bytes through one pointer.
     unsigned fields[3];  // src: GUESS (medium) COED subrecord payload: u64, u32, float
     if (!file || file->GetCurrentSubRecordType() != 0x44454F43)
@@ -112,7 +91,7 @@ TESGlobal* ContainerItemExtra::InitItem(TESObjectCONT* name /* src: GUESS (low) 
 // 0x2b -> (self->+8 ptr) sub_14015fed0(a,ptr). If b with kind 0x1a/0x29 and self->float(+0x10) not within (0.9999,1.0001) -> sub_140160630(a).
 void ContainerItemExtra::AddToExtraDataList(ExtraDataList* a, TESBoundObject* b) {
     SKD_FN(140156060);
-    Struct_140156060_self* self = (Struct_140156060_self*)this;
+    ContainerItemExtra* self = (ContainerItemExtra*)this;
     AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) allocation-tag scope guard, name from the tag value
     if (a != nullptr) {
         if (*(char**)self != nullptr) {
@@ -121,11 +100,11 @@ void ContainerItemExtra::AddToExtraDataList(ExtraDataList* a, TESBoundObject* b)
             if (kind != 0xB) {
                 if (kind == 0x2B && ((char**)self)[1] != nullptr) a->SetExtraPointer((TESObjectCELL*)((char**)self)[1]);
             } else {
-                if (self->rank != -1) ExtraDataList_SetRank(a, self->rank);
+                if (self->conditionValue != -1) ExtraDataList_SetRank(a, self->conditionValue);
             }
         }
         if (b != nullptr && (b->formType == 0x1A || b->formType == 0x29)) {
-            float scale = self->scale;  // src: GUESS (medium) scale value at +0x10
+            float scale = self->healthMultiplier;  // src: GUESS (medium) scale value at +0x10
             bool nearOne;  // src: GUESS (medium) true when scale is within 1.0 +/- 0.0001
             if (scale > 1.0f)
                 nearOne = scale < 1.0001f;

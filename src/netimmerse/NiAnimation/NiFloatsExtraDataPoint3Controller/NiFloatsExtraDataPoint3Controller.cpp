@@ -181,23 +181,19 @@ do_interp:
 // sub_140f7d200: compute three float samples from a1's sub-object, allocate 0x38 bytes and init via sub_140f84ca0.
 NiInterpolator* NiFloatsExtraDataPoint3Controller::CreatePoseInterpolator(uint16_t index) {
     SKD_FN(140f7d200);
-    try {
-        // unk58 is the sample source; samples are read at unk60 + 2, + 1, + 0
-        NiFloatExtraData* self = this->extraData;  // src: GUESS (medium)
-        float sample2 = NiFloatsExtraData_GetValue(self, this->floatsExtraDataIndex + 2);  // src: GUESS (low)
-        float sample1 = NiFloatsExtraData_GetValue(self, this->floatsExtraDataIndex + 1);  // src: GUESS (low)
-        float sample0 = NiFloatsExtraData_GetValue(self, this->floatsExtraDataIndex);  // src: GUESS (low)
-        NiPoint3Interpolator* mem = (NiPoint3Interpolator*)MemoryManager::Instance().Allocate(0x38ULL, 0, false);  // src: GUESS (medium)
-        if (!mem)
-            return nullptr;
-        float samples[3];  // src: GUESS (medium)
-        samples[0] = sample0;
-        samples[1] = sample1;
-        samples[2] = sample2;
-        return mem->Construct_140f84ca0((unsigned int*)samples);
-    } catch (...) {
-        throw;
-    }
+    // unk58 is the sample source; samples are read at unk60 + 2, + 1, + 0
+    NiFloatExtraData* self = this->extraData;  // src: GUESS (medium)
+    float sample2 = NiFloatsExtraData_GetValue(self, this->floatsExtraDataIndex + 2);  // src: GUESS (low)
+    float sample1 = NiFloatsExtraData_GetValue(self, this->floatsExtraDataIndex + 1);  // src: GUESS (low)
+    float sample0 = NiFloatsExtraData_GetValue(self, this->floatsExtraDataIndex);  // src: GUESS (low)
+    NiPoint3Interpolator* mem = (NiPoint3Interpolator*)MemoryManager::Instance().Allocate(0x38ULL, 0, false);  // src: GUESS (medium)
+    if (!mem)
+        return nullptr;
+    float samples[3];  // src: GUESS (medium)
+    samples[0] = sample0;
+    samples[1] = sample1;
+    samples[2] = sample2;
+    return mem->Construct_140f84ca0((unsigned int*)samples);
 }
 
 // sub_140f7d2e0  name: NiFloatsExtraDataPoint3Controller::SynchronizePoseInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x38 of NiFloatsExtraDataPoint3Controller, by order between named slots)
@@ -238,50 +234,42 @@ void NiFloatsExtraDataPoint3Controller::SynchronizePoseInterpolator(NiInterpolat
 // Lazy-init MM allocate 0x58 bytes, then forward to sub_140f73d60 (returns 0 if alloc fails).
 NiBlendInterpolator* NiFloatsExtraDataPoint3Controller::CreateBlendInterpolator(uint16_t index /* src: GUESS (low) */, bool managerControlled /* src: GUESS (medium) */, bool accumulateAnimations /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (medium) */) {
     SKD_FN(140f7d3b0);
-    try {
-        NiBlendPoint3Interpolator* alloc = (NiBlendPoint3Interpolator*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
-        if (alloc)
-            return alloc->Construct_140f73d60((unsigned char)managerControlled, weightThreshold, arraySize);
-        return nullptr;
-    } catch (...) {
-        throw;
-    }
+    NiBlendPoint3Interpolator* alloc = (NiBlendPoint3Interpolator*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
+    if (alloc)
+        return alloc->Construct_140f73d60((unsigned char)managerControlled, weightThreshold, arraySize);
+    return nullptr;
 }
 
 // sub_140f7d430  name: NiFloatsExtraDataPoint3Controller::GetCtlrID  // src: FNV_XBOX_PDB (vtable slot 0x36 of NiFloatsExtraDataPoint3Controller, by order between named slots)
 // Lazily builds and caches a "%s[%d]" name at a1+0x68 (uses a1+0x50 string and a1+0x60 int).
 const char* NiFloatsExtraDataPoint3Controller::GetCtlrID() {
     SKD_FN(140f7d430);
-    try {
-        // cached name at +0x68; return it if already built
-        long long cached = *(int64_t*)&this->ctlrID;  // src: GUESS (high)
-        if (cached)
-            return (const char*)(cached);  // src: GUESS (low)
+    // cached name at +0x68; return it if already built
+    long long cached = *(int64_t*)&this->ctlrID;  // src: GUESS (high)
+    if (cached)
+        return (const char*)(cached);  // src: GUESS (low)
 
-        long long tmpHandle = 0;  // src: GUESS (low)
-        char** tmpStr = BSFixedString_ctor_b0f90((char**)&tmpHandle, nullptr);  // src: GUESS (low)
-        BSFixedString_MoveAssign((char*)&this->ctlrID, (char*)tmpStr);
+    long long tmpHandle = 0;  // src: GUESS (low)
+    char** tmpStr = BSFixedString_ctor_b0f90((char**)&tmpHandle, nullptr);  // src: GUESS (low)
+    BSFixedString_MoveAssign((char*)&this->ctlrID, (char*)tmpStr);
+    BSFixedString_Release((clib::BSFixedString*)&tmpHandle);
+
+    char* baseName = (char*)(*(void**)&this->extraDataName);  // src: GUESS (medium)
+    if (baseName) {
+        unsigned long long len = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (medium)
+        do
+            ++len;
+        while (baseName[len]);
+
+        char* buf = (char*)crt_NiMalloc(len + 0xF);  // src: GUESS (medium)
+        SafeSprintf(buf, len + 0xF, str_SD_copy2, baseName, this->floatsExtraDataIndex);
+
+        char** builtStr = BSFixedString_ctor_b0f90((char**)&tmpHandle, buf);  // src: GUESS (low)
+        BSFixedString_MoveAssign((char*)&this->ctlrID, (char*)builtStr);
         BSFixedString_Release((clib::BSFixedString*)&tmpHandle);
-
-        char* baseName = (char*)(*(void**)&this->extraDataName);  // src: GUESS (medium)
-        if (baseName) {
-            unsigned long long len = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (medium)
-            do
-                ++len;
-            while (baseName[len]);
-
-            char* buf = (char*)crt_NiMalloc(len + 0xF);  // src: GUESS (medium)
-            SafeSprintf(buf, len + 0xF, str_SD_copy2, baseName, this->floatsExtraDataIndex);
-
-            char** builtStr = BSFixedString_ctor_b0f90((char**)&tmpHandle, buf);  // src: GUESS (low)
-            BSFixedString_MoveAssign((char*)&this->ctlrID, (char*)builtStr);
-            BSFixedString_Release((clib::BSFixedString*)&tmpHandle);
-            crt_NiFree(buf);
-        }
-        return (const char*)(*(int64_t*)&this->ctlrID);
-    } catch (...) {
-        throw;
+        crt_NiFree(buf);
     }
+    return (const char*)(*(int64_t*)&this->ctlrID);
 }
 
 // sub_140f7d510  name: NiFloatsExtraDataPoint3Controller::NiFloatsExtraDataPoint3Controller  // src: GUESS (confidence: high) (calls base ctor first, sets vtable and fields +0x60/+0x68, returns this)

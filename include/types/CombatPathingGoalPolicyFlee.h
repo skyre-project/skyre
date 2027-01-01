@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct CombatPathingGoalPolicyFlee {
-    static SKD_METHOD int GetClassType();               // sub_1408a7dd0
+    static __declspec(noinline) int GetClassType();               // sub_1408a7dd0
 };

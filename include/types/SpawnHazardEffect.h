@@ -70,7 +70,7 @@ struct SpawnHazardEffect : public ActiveEffect {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Finish_140666c00();            // sub_140666c00
-    SKD_METHOD SpawnHazardEffect* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140666c80
+    __declspec(noinline) SpawnHazardEffect* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140666c80
     SKD_METHOD long long SpawnHazard();                 // sub_140666ed0
     SKD_METHOD SpawnHazardEffect* Construct_140666d30(MagicItem* spell /* src: GUESS (low) */, long long effectItem /* src: GUESS (low) */); // sub_140666d30
 };

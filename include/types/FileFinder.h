@@ -23,7 +23,7 @@ struct FileFinder {
     static SKD_METHOD bool BuildFileArray(const char* path /* src: GUESS (medium) */, clib::BSTArray<void>* outArray /* src: GUESS (medium) */); // sub_140eb3330
     SKD_METHOD unsigned SearchCWD(unsigned flags);      // sub_140ec3f70
     SKD_METHOD bool SearchAlternateSubdirectories(unsigned flags); // sub_140ec3f90
-    static SKD_METHOD void DeleteFileNameList(void* list__p); // sub_140eb3930
+    static __declspec(noinline) void DeleteFileNameList(void* list__p); // sub_140eb3930
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* paths;                             // 00  // src: FO4_PDB (confidence: high) FileFinder::PathA (array of path prefixes tried in LookForFile in both games)

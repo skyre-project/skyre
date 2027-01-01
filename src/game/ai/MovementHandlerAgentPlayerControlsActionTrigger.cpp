@@ -1,5 +1,6 @@
 // MovementHandlerAgentPlayerControlsActionTrigger: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementHandlerAgentPlayerControlsActionTrigger.h
+#include "static_fixed_name.h"
 #include "types/IMovementState.h"
 #include "types/MovementHandlerAgent.h"
 #include "types/MovementHandlerAgentPlayerControlsActionTrigger.h"
@@ -24,11 +25,6 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14324fdb8;
 extern "C" char DAT_14324fdb0[];
-extern "C" void BSFixedString_ctor_b0f90(void* self, const char* str);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(int* guard);
-extern "C" void crt_Init_thread_header(int* guard);
-extern "C" void BSFixedString_Release_On_9dd60(void);
 
 // sub_1407a5680  name: MovementHandlerAgentPlayerControlsActionTrigger::MovementHandlerAgentPlayerControlsActionTrigger  // src: LE_MAP (??0MovementHandlerAgentPlayerControlsActionTrigger@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 MovementHandlerAgentPlayerControlsActionTrigger* MovementHandlerAgentPlayerControlsActionTrigger::Construct_1407a5680() {
@@ -90,20 +86,8 @@ MovementHandlerAgentPlayerControlsActionTrigger* MovementHandlerAgentPlayerContr
 }
 
 // sub_1407a56f0  name: MovementHandlerAgentPlayerControlsActionTrigger::GetAgentType  // src: LE_MAP (?GetAgentType@MovementHandlerAgentPlayerControlsActionTrigger@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x1 of MovementHandlerAgentPlayerControlsActionTrigger)
-// Thread-safe magic-static accessor for the "Player Controls Actions Trigger" string-like singleton at DAT_14324fdb0.
 void* MovementHandlerAgentPlayerControlsActionTrigger::GetAgentType_1407a56f0() {
     SKD_FN(1407a56f0);
-    try {
-        if (MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0_guard <= _Init_thread_epoch)
-            return MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0_static_data;
-        crt_Init_thread_header(&MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0_guard);
-        if (MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0_guard != -1)
-            return MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0_static_data;
-        BSFixedString_ctor_b0f90(MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0_static_data, "Player Controls Actions Trigger");
-        crt_atexit(BSFixedString_Release_On_9dd60);
-        crt_Init_thread_footer(&MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0_guard);
-        return MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0_static_data;
-    } catch (...) {
-        throw;
-    }
+    static StaticFixedName name("Player Controls Actions Trigger");
+    return (void*)&name;
 }

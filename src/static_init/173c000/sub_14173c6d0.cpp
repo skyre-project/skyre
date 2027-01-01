@@ -1,15 +1,7 @@
-// name: InitEffectSettingFormFactory  // src: GUESS (confidence: medium) (installs ConcreteFormFactory<EffectSetting> vtable, calls registration with form type 0x12 EffectSet)
-// sub_14173c6d0: installs ConcreteFormFactory<EffectSetting,18> vtable, calls sub_1401e2e40(0x12), restores IFormFactory vtable, returns it.
-#include "global_names.h"  // global names
-extern "C" void* DAT_142076638;
+// name: ConcreteFormFactory<EffectSetting, 18>::~ConcreteFormFactory  // src: EXE (the vtable it sets is the one of ConcreteFormFactory<EffectSetting, 18>, by its RTTI; called for the static object when the game ends)
+#include "form_factory.h"
+
 extern "C" char DAT_1417e1080[];
-extern "C" char DAT_1417df350[];
-extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx) throw(...);  // 1401e2e40
+extern "C" form_factory::Factory<18, ConcreteFormFactory_EffectSetting_18_vftable> DAT_142076638;
 
-#include "static_form_factory.h"
-
-extern "C" void sub_14173c6d0() {
-    StaticFormFactory<0x12>* factory = (StaticFormFactory<0x12>*)&g_ConcreteFormFactory_EffectSetting_18;
-    factory->vtbl = ConcreteFormFactory_EffectSetting_18_vftable;
-    factory->~StaticFormFactory();
-}
+extern "C" void sub_14173c6d0() throw(...) { g_ConcreteFormFactory_EffectSetting_18.~Factory(); }

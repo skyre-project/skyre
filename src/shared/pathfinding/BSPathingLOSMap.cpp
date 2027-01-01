@@ -150,22 +150,8 @@ struct Struct_141202e40_bucketNode {
 static_assert(sizeof(Struct_141202e40_bucketNode) == 0x10, "Struct_141202e40_bucketNode layout");
 }
 namespace {
-// Struct_141202e40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// BSPathingLOSMap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSPathingLOSMap at the same offsets
-struct Struct_141202e40_self {
-    unsigned char _pad_0[0xC];
-    unsigned int bucketCount;                 // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;                        // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* hashTable;                        // 28  src: GUESS (low)
-    unsigned char _pad_30[0x8];
-    void* navMeshesBuffer;                        // 38
-    unsigned char _pad_40[0x8];
-    unsigned int navMeshesSize;                 // 48
-    unsigned char _pad_4C[0x4];
-};
-static_assert(sizeof(Struct_141202e40_self) == 0x50, "Struct_141202e40_self layout");
 }
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);
 namespace {
@@ -314,7 +300,7 @@ bool BSPathingLOSMap::Setup(void* list__p) {
 // Hash-table lookup of a child node by virtual key; writes 16-bit remainder to *a4 and swaps refcounted ref in *a3.
 char BSPathingLOSMap::GetNavMeshAndTriangleForIndex(unsigned position /* src: GUESS (low) */, void* outRef__p, unsigned short* outRemainder /* src: GUESS (medium) */) {
     SKD_FN(141202e40);
-    Struct_141202e40_self* self /* src: GUESS (medium) */ = (Struct_141202e40_self*)this;
+    BSPathingLOSMap* self /* src: GUESS (medium) */ = (BSPathingLOSMap*)this;
     Struct_141202e40_outRef* outRef /* src: GUESS (medium) */ = (Struct_141202e40_outRef*)outRef__p;
   unsigned short accumLength = 0;  // src: GUESS (low)
   unsigned childIndex = 0;  // src: GUESS (low)
@@ -324,14 +310,14 @@ char BSPathingLOSMap::GetNavMeshAndTriangleForIndex(unsigned position /* src: GU
     char* childNode = ((char**)self->navMeshesBuffer)[(unsigned long long)childIndex];  // src: GUESS (medium)
     unsigned childKey = (*(int (**)(void*))(*(char**)childNode + 8))(childNode);  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&childHash, childKey);
-    char* hashTable = (char*)self->hashTable;  // src: GUESS (medium)
+    char* hashTable = (char*)self->navMeshToOffsetMap.entries;  // src: GUESS (medium)
     if (!hashTable) return 0;
     // Bucket index is the hash masked by (bucketCount - 1).
-    Struct_141202e40_bucketNode* bucketNode = (Struct_141202e40_bucketNode*)(hashTable + 0x10 * ((unsigned long long)(self->bucketCount - 1) & childHash));  // src: GUESS (medium)
+    Struct_141202e40_bucketNode* bucketNode = (Struct_141202e40_bucketNode*)(hashTable + 0x10 * ((unsigned long long)(self->navMeshToOffsetMap.capacity - 1) & childHash));  // src: GUESS (medium)
     if (!bucketNode->next) return 0;
     while (bucketNode->key != childKey) {
       bucketNode = (Struct_141202e40_bucketNode*)bucketNode->next;
-      if ((char*)bucketNode == (char*)self->sentinel) return 0;
+      if ((char*)bucketNode == (char*)self->navMeshToOffsetMap.sentinel) return 0;
     }
     if (bucketNode->accumLength <= position) {
       ++childIndex;

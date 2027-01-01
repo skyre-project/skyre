@@ -1,17 +1,9 @@
-// name: InitSceneResultsCallBackFactory  // src: GUESS (confidence: medium) (stores a vtable into a global, calls two init routines on it, no other logic)
-// Stores SceneResultsCallBack factory vtable into global, runs init, returns sub_1402fe9d0(&global).
-#include "global_names.h"  // global names
-extern "C" void* DAT_141858bc0[];
-extern "C" void* DAT_1431e02b0;
-extern "C" void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void** a);  // 1402feb00
-extern "C" void REFREventCallbacks_IEventCallbackFactory_dtor(void** a);  // 1402fe9d0
+// name: AtExit_EventCallbackFactory_SceneResultsCallBack  // src: GUESS (confidence: high: the vtable and the function that is called)
+#include "event_callback_factory.h"
 
-extern "C" void sub_14174b6f0(void) {
-    try {
-        DAT_1431e02b0 = (void*)REFREventCallbacks_ConcreteEventCallbackFactory_SceneResultsCallBack_vftable;
-        REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(&DAT_1431e02b0);
-        REFREventCallbacks_IEventCallbackFactory_dtor(&DAT_1431e02b0);
-    } catch (...) {
-        throw;
-    }
+extern "C" char DAT_141858bc0[];  // REFREventCallbacks_ConcreteEventCallbackFactory_SceneResultsCallBack_vftable
+extern "C" event_callback_factory::Factory<REFREventCallbacks_ConcreteEventCallbackFactory_SceneResultsCallBack_vftable> DAT_1431e02b0;
+
+extern "C" void sub_14174b6f0() {
+    DAT_1431e02b0.DestroyStatic();
 }

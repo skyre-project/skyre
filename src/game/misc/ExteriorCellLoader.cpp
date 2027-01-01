@@ -121,18 +121,6 @@ struct Struct_1402a1950_node {
 };
 static_assert(sizeof(Struct_1402a1950_node) == 0x18, "Struct_1402a1950_node layout");
 }
-namespace {
-// Struct_1402a1950_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402a1950_self {
-    unsigned char _pad_0[0x14];
-    int capacity;  // 14  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    void* sentinel;  // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x8];
-    void* bucketArray;  // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402a1950_self) == 0x38, "Struct_1402a1950_self layout");
-}
 // 140ce3510
 namespace {
 struct LockGuard {
@@ -174,18 +162,6 @@ struct Struct_1402a1aa0_outRef {
 static_assert(sizeof(Struct_1402a1aa0_outRef) == 0x8, "Struct_1402a1aa0_outRef layout");
 }
 namespace {
-// Struct_1402a1aa0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402a1aa0_table {
-    unsigned char _pad_0[0x14];
-    int capacity;  // 14  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    void* sentinel;  // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x8];
-    void* buckets;  // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402a1aa0_table) == 0x38, "Struct_1402a1aa0_table layout");
-}
-namespace {
 // Struct_1402a1aa0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402a1aa0_node {
     unsigned int key;  // 00  src: GUESS (medium)
@@ -194,16 +170,6 @@ struct Struct_1402a1aa0_node {
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a1aa0_node) == 0x18, "Struct_1402a1aa0_node layout");
-}
-namespace {
-// Struct_1402a2700_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402a2700_self {
-    unsigned char _pad_0[0x14];
-    unsigned int finishedCount;                 // 14  src: GUESS (low)
-    unsigned int queuedCount;                 // 18  src: GUESS (low)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_1402a2700_self) == 0x20, "Struct_1402a2700_self layout");
 }
 struct BSTask;
 struct BSTaskManager;
@@ -422,16 +388,12 @@ char* ExteriorCellLoader::Construct() {
 // static
 void ExteriorCellLoader::Release() {
     SKD_FN(1402a18f0);
-    try {
-        ExteriorCellLoader* singleton = (ExteriorCellLoader*)pExteriorCellLoader;  // src: GUESS (medium) global singleton instance
-        if (singleton) {
-            ExteriorCellLoader_ClearData(singleton);
-            BSScatterTable_Clear_a2c10(SCATTER_BODY(&singleton->queuedCellMap));  // tear down embedded sub-object at +0x10
-            operator_delete_sized(singleton, 0x38);  // free instance (size 0x38)
-            pExteriorCellLoader = 0;
-        }
-    } catch (...) {
-        throw;
+    ExteriorCellLoader* singleton = (ExteriorCellLoader*)pExteriorCellLoader;  // src: GUESS (medium) global singleton instance
+    if (singleton) {
+        ExteriorCellLoader_ClearData(singleton);
+        BSScatterTable_Clear_a2c10(SCATTER_BODY(&singleton->queuedCellMap));  // tear down embedded sub-object at +0x10
+        operator_delete_sized(singleton, 0x38);  // free instance (size 0x38)
+        pExteriorCellLoader = 0;
     }
 }
 
@@ -439,17 +401,17 @@ void ExteriorCellLoader::Release() {
 // sub_1402a1950: lock-guarded hash-bucket lookup of (int16 hi, uint16 lo) key; returns found flag
 __int64 ExteriorCellLoader::CellIsQueued(short keyHi /* src: GUESS (medium) */, unsigned short keyLo /* src: GUESS (medium) */) {
     SKD_FN(1402a1950);
-    Struct_1402a1950_self* map /* src: GUESS (medium) */ = (Struct_1402a1950_self*)this;
+    ExteriorCellLoader* map /* src: GUESS (medium) */ = (ExteriorCellLoader*)this;
     unsigned key = ((unsigned)(int)keyHi << 16) | (unsigned)keyLo;  // src: GUESS (high)
     LockGuard guard((char*)map);  // src: GUESS (high)
     unsigned bucket;  // src: GUESS (medium)
     ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&bucket, key);
-    Struct_1402a1950_self* self = map;
-    char* bucketArray = (char*)self->bucketArray;  // src: GUESS (medium)
+    ExteriorCellLoader* self = map;
+    char* bucketArray = (char*)self->queuedCellMap.entries;  // src: GUESS (medium)
     unsigned char found = 0;  // src: GUESS (high)
     if (bucketArray) {
-        Struct_1402a1950_node* node = (Struct_1402a1950_node*)(bucketArray + 0x18ULL * (bucket & (unsigned)(self->capacity - 1)));  // src: GUESS (medium)
-        for (bool atEnd = node->next == nullptr; !atEnd; atEnd = node == self->sentinel) {  // src: GUESS (medium)
+        Struct_1402a1950_node* node = (Struct_1402a1950_node*)(bucketArray + 0x18ULL * (bucket & (unsigned)(self->queuedCellMap.capacity - 1)));  // src: GUESS (medium)
+        for (bool atEnd = node->next == nullptr; !atEnd; atEnd = node == self->queuedCellMap.sentinel) {  // src: GUESS (medium)
             if (node->key == key) {
                 found = 1;
                 break;
@@ -464,7 +426,7 @@ __int64 ExteriorCellLoader::CellIsQueued(short keyHi /* src: GUESS (medium) */, 
 // sub_1402a1aa0: lookup by packed (short,ushort) key in a chained table; swaps refcounted ref in *a4 on hit, then calls sub_140ce3510.
 void ExteriorCellLoader::GetQueuedCell(short keyHi /* src: GUESS (medium) */, unsigned short keyLo /* src: GUESS (medium) */, void* outRef__p) {
     SKD_FN(1402a1aa0);
-    Struct_1402a1aa0_table* table /* src: GUESS (medium) */ = (Struct_1402a1aa0_table*)this;
+    ExteriorCellLoader* table /* src: GUESS (medium) */ = (ExteriorCellLoader*)this;
     Struct_1402a1aa0_outRef* outRef /* src: GUESS (medium) */ = (Struct_1402a1aa0_outRef*)outRef__p;
     unsigned int key = ((unsigned int)(int)keyHi << 16) | (unsigned int)keyLo;  // src: GUESS (medium)
     Struct_1402a1aa0_oldRef* oldRef = (Struct_1402a1aa0_oldRef*)outRef->ref;  // src: GUESS (high)
@@ -478,9 +440,9 @@ void ExteriorCellLoader::GetQueuedCell(short keyHi /* src: GUESS (medium) */, un
     BSReadWriteLock_LockForRead(table);
     unsigned int hash;  // src: GUESS (medium)
     ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, key);
-    char* buckets = (char*)table->buckets;  // src: GUESS (medium)
+    char* buckets = (char*)table->queuedCellMap.entries;  // src: GUESS (medium)
     if (buckets) {
-        Struct_1402a1aa0_node* node = (Struct_1402a1aa0_node*)(buckets + 0x18 * (hash & (unsigned int)(table->capacity - 1)));  // src: GUESS (medium)
+        Struct_1402a1aa0_node* node = (Struct_1402a1aa0_node*)(buckets + 0x18 * (hash & (unsigned int)(table->queuedCellMap.capacity - 1)));  // src: GUESS (medium)
         if (node->next != nullptr) {
             for (;;) {
                 if (node->key == key) {
@@ -497,7 +459,7 @@ void ExteriorCellLoader::GetQueuedCell(short keyHi /* src: GUESS (medium) */, un
                     break;
                 }
                 node = (Struct_1402a1aa0_node*)node->next;
-                if (node == table->sentinel)
+                if (node == table->queuedCellMap.sentinel)
                     break;
             }
         }
@@ -508,12 +470,12 @@ void ExteriorCellLoader::GetQueuedCell(short keyHi /* src: GUESS (medium) */, un
 // sub_1402a2700  name: ExteriorCellLoader::FinishLoadingAllQueuedCells  // src: FO4_PDB (ExteriorCellLoader::FinishLoadingAllQueuedCells, exact hash of the masked bytes, unique on both sides)
 long long ExteriorCellLoader::FinishLoadingAllQueuedCells() {
     SKD_FN(1402a2700);
-    Struct_1402a2700_self* self /* src: GUESS (medium) */ = (Struct_1402a2700_self*)this;
+    ExteriorCellLoader* self /* src: GUESS (medium) */ = (ExteriorCellLoader*)this;
     // Poll the counter at +0x14 until it matches +0x18, pumping the IO queue each pass.
-    unsigned int cur = self->finishedCount;  // src: GUESS (low)
-    while (cur != self->queuedCount) {
+    unsigned int cur = self->queuedCellMap.capacity;  // src: GUESS (low)
+    while (cur != self->queuedCellMap.free) {
         pIOManager->LoadQueuedPriority(0);
-        cur = self->finishedCount;
+        cur = self->queuedCellMap.capacity;
     }
     return (long long)cur;
 }
@@ -525,21 +487,17 @@ __int64 ExteriorCellLoader::QQueuedCells(s64* slot /* src: GUESS (medium) */) {
     __int64 lock /* src: GUESS (medium) */ = (__int64)this;
     __int64 held;  // src: GUESS (medium)
     __int64 previous;  // src: GUESS (medium)
-    try {
-        held = lock;
-        BSReadWriteLock_LockForRead((unsigned*)lock);
-        previous = *slot;
-        if (held != previous) {
-            if (previous)
-                BSReadWriteLock_UnlockForRead((void*)previous);
-            *slot = lock;
-            held = 0;
-        }
-        if (held)
-            BSReadWriteLock_UnlockForRead((void*)held);
-    } catch (...) {
-        throw;
+    held = lock;
+    BSReadWriteLock_LockForRead((unsigned*)lock);
+    previous = *slot;
+    if (held != previous) {
+        if (previous)
+            BSReadWriteLock_UnlockForRead((void*)previous);
+        *slot = lock;
+        held = 0;
     }
+    if (held)
+        BSReadWriteLock_UnlockForRead((void*)held);
     return lock + 8;
 }
 
@@ -598,20 +556,16 @@ long long ExteriorCellLoader::RemoveCell(int mode /* src: GUESS (low) */) {
     SKD_FN(1402a2680);
     int modeCopy = mode;  // src: GUESS (low) copy whose address is passed to sub_1402a3140
     long long result;  // src: GUESS (low) value returned to the caller, holds the TLS context pointer
-    try {
-        ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) per-thread slot table from gs:[0x58]
-        char* tls = (char*)tlsSlots[g_tls_index];  // src: GUESS (medium) per-thread context for this slot
-        result = (long long)tls;
-        // Skip the locked path when the TLS context flag at +0x5e8 is set.
-        if (!*(tls + 0x5e8)) {
-            BSReadWriteLock_LockForWrite(this);
-            BSTScatterTable_Remove_a3140(&this->queuedCellMap, &modeCopy);
-            if (this) {
-                BSReadWriteLock_UnlockForWrite(this);
-            }
+    ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) per-thread slot table from gs:[0x58]
+    char* tls = (char*)tlsSlots[g_tls_index];  // src: GUESS (medium) per-thread context for this slot
+    result = (long long)tls;
+    // Skip the locked path when the TLS context flag at +0x5e8 is set.
+    if (!*(tls + 0x5e8)) {
+        BSReadWriteLock_LockForWrite(this);
+        BSTScatterTable_Remove_a3140(&this->queuedCellMap, &modeCopy);
+        if (this) {
+            BSReadWriteLock_UnlockForWrite(this);
         }
-    } catch (...) {
-        throw;
     }
     return result;
 }

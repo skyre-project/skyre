@@ -1,5 +1,6 @@
 // CombatTargetLocationSearchResult: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatTargetLocationSearchResult.h
+#include "static_name_hash.h"
 #include "types/_nested.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatObject.h"
@@ -86,9 +87,6 @@ static_assert(sizeof(Struct_14085a770_targetLocationSearch) == 0x18, "Struct_140
 extern "C" char vtbl_1417fffb8[];
 extern "C" char vtbl_141954728[];
 extern "C" volatile long DAT_14331c620;
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_143254b4c;
 extern "C" unsigned DAT_143254b48;
@@ -232,16 +230,6 @@ CombatTargetLocationSearchResult* CombatTargetLocationSearchResult::Construct_14
 // sub_1408612c0  name: CombatTargetLocationSearchResult::GetObjectType  // src: LE_MAP (?GetObjectType@CombatTargetLocationSearchResult@@UBEIXZ, LE matcher vtable pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 2)
 unsigned CombatTargetLocationSearchResult::GetObjectType_1408612c0() {
     SKD_FN(1408612c0);
-    try {
-        if (CombatTargetLocationSearchResult_GetObjectType_612c0_guard <= *(int*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x2A08))
-            return CombatTargetLocationSearchResult_GetObjectType_612c0_static_int;
-        crt_Init_thread_header(&CombatTargetLocationSearchResult_GetObjectType_612c0_guard);
-        if (CombatTargetLocationSearchResult_GetObjectType_612c0_guard != -1)
-            return CombatTargetLocationSearchResult_GetObjectType_612c0_static_int;
-        CombatTargetLocationSearchResult_GetObjectType_612c0_static_int = BSCRC32_Hash(str_CombatTargetLocationSearchResult);
-        crt_Init_thread_footer(&CombatTargetLocationSearchResult_GetObjectType_612c0_guard);
-        return CombatTargetLocationSearchResult_GetObjectType_612c0_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatTargetLocationSearchResult");
+    return type;
 }

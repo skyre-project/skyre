@@ -5,36 +5,14 @@
 #include "skd_ints.h"
 #include "types/TESFile.h"
 #include <intrin.h>
-#include "types/Struct_14044bcd0.h"
+#include "types/BGSPackageDataList.h"
 #include "types/Struct_14045c4f0.h"
 extern "C" long long BSTArray_SetSize(void* a, unsigned int n);  // 14045d540
 struct IPackageData;
 extern "C" IPackageData* BGSPackageDataList_GetByUID(void* self, char v);  // 14044bcd0
-namespace {
-}
 extern "C" char BGSPackageDataList_GetUIDForData(void*, void*);  // 14044c140
 // sub_14045c5b0: grow-if-needed array slot store (data[idx] = val), returns data pointer
-namespace {
-// Struct_14045c5b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14045c5b0_self {
-    long long entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14045c5b0_self) == 0x18, "Struct_14045c5b0_self layout");
-}
 // sub_14045c600: ensure capacity for index a2 (grow via sub_14045d540 if needed), store byte a3 at slot a2 (8-byte stride), return base.
-namespace {
-// Struct_14045c600_buffer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14045c600_buffer {
-    long long elements;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14045c600_buffer) == 0x18, "Struct_14045c600_buffer layout");
-}
 namespace {
 // Struct_14045c380_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSProcedureBase::ParameterArray by the code it comes from or goes to, field names from there)
 struct Struct_14045c380_self {
@@ -109,7 +87,7 @@ unsigned long long BGSProcedureBase__ParameterArray::Load(TESFile* file /* src: 
 
 // sub_14045c4f0  name: BGSProcedureBase::ParameterArray::SetPointerMode  // src: LE_MAP (?SetPointerMode@ParameterArray@BGSProcedureBase@@QAEXABVBGSPackageDataList@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14045c4f0: if not yet flagged, set flag at +0x18 and replace each byte entry of the array (ptr +0x0, u32 count +0x10) with sub_14044bcd0(a2, byte) result.
-void BGSProcedureBase__ParameterArray::SetPointerMode(Struct_14044bcd0* context /* src: GUESS (low) */) {
+void BGSProcedureBase__ParameterArray::SetPointerMode(BGSPackageDataList* context /* src: GUESS (low) */) {
     SKD_FN(14045c4f0);
     Struct_14045c4f0* self /* src: GUESS (medium) */ = (Struct_14045c4f0*)this;
     // Run the conversion only once: the flag at +0x18 guards re-entry.
@@ -131,7 +109,7 @@ void BGSProcedureBase__ParameterArray::SetPointerMode(Struct_14044bcd0* context 
 
 // sub_14045c550  name: BGSProcedureBase::ParameterArray::SetIndexMode  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BGSProcedureBase::ParameterArray::SetIndexMode: replaces each pointer of the array by its index in the package data list and clears the flag for pointers; called at the end of building a custom package)
 // Re-evaluate a cached predicate over an array of 8-byte entries (one result byte stored in-place per entry).
-void BGSProcedureBase__ParameterArray::SetIndexMode(Struct_14044bcd0* ctx /* src: GUESS (low) */) {
+void BGSProcedureBase__ParameterArray::SetIndexMode(BGSPackageDataList* ctx /* src: GUESS (low) */) {
     SKD_FN(14045c550);
     BGSProcedureBase__ParameterArray* self /* src: GUESS (high) */ = this;
     if (self->pointerMode) {
@@ -154,12 +132,12 @@ void BGSProcedureBase__ParameterArray::SetIndexMode(Struct_14044bcd0* ctx /* src
 // body: MUDCRAB (unmapped/support/Obj45c5b0.cpp)
 long long BGSProcedureBase__ParameterArray::SetParam(unsigned int index /* src: GUESS (medium) */, long long value /* src: GUESS (medium) */) {
     SKD_FN(14045c5b0);
-    Struct_14045c5b0_self* self /* src: GUESS (medium) */ = (Struct_14045c5b0_self*)this;
+    BGSProcedureBase__ParameterArray* self /* src: GUESS (medium) */ = (BGSProcedureBase__ParameterArray*)this;
     // dword at +0x10 is the element count; grow when index is not below it
-    if (self->count <= index)
+    if (self->parameters.size <= index)
         BSTArray_SetSize(self, index + 1);
-    long long data = self->entries;  // src: GUESS (medium)
-    ((long long*)self->entries)[index] = value;
+    long long data = (long long)self->parameters.data;  // src: GUESS (medium)
+    ((long long*)self->parameters.data)[index] = value;
     return data;  // src: GUESS (low)
 }
 
@@ -167,21 +145,21 @@ long long BGSProcedureBase__ParameterArray::SetParam(unsigned int index /* src: 
 // body: MUDCRAB (unmapped/support/Obj45c600.cpp)
 long long BGSProcedureBase__ParameterArray::SetParamByUID(unsigned int index /* src: GUESS (medium) */, unsigned char value /* src: GUESS (medium) */) {
     SKD_FN(14045c600);
-    Struct_14045c600_buffer* buffer /* src: GUESS (medium) */ = (Struct_14045c600_buffer*)this;
+    BGSProcedureBase__ParameterArray* buffer /* src: GUESS (medium) */ = (BGSProcedureBase__ParameterArray*)this;
     // grow the array when the index is at or past the stored count (uint at +16)
-    if (buffer->count <= index)
+    if (buffer->parameters.size <= index)
         BSTArray_SetSize(buffer, index + 1);
-    long long base = buffer->elements;  // src: GUESS (low)
+    long long base = (long long)buffer->parameters.data;  // src: GUESS (low)
     ((unsigned char*)base)[8ull * index] = value;
     return base;  // src: GUESS (low)
 }
 
 // sub_14045c380  name: BGSProcedureBase::ParameterArray::GetParam  // src: FO4_PDB (parameter i, looked up by its id in the package data list; the only FO4 function of this size between the same neighbours)
-long long BGSProcedureBase__ParameterArray::GetParam(unsigned index /* src: GUESS (medium) */, Struct_14044bcd0* ctx /* src: GUESS (low) */) {
+long long BGSProcedureBase__ParameterArray::GetParam(unsigned index /* src: GUESS (medium) */, BGSPackageDataList* ctx /* src: GUESS (low) */) {
     SKD_FN(14045c380);
     Struct_14045c380_self* self /* src: GUESS (medium) */ = (Struct_14045c380_self*)this;
     unsigned char* elem = (unsigned char*)(&((unsigned long long*)self->parameters)[index]);  // src: GUESS (medium)
     // flag at +0x18 selects between the raw 8-byte value and a resolved lookup
     if (self->pointerMode) return *(long long*)elem;
-    return ((long long (*)(Struct_14044bcd0* a, unsigned char b))BGSPackageDataList_GetByUID)(ctx, *elem);
+    return ((long long (*)(BGSPackageDataList* a, unsigned char b))BGSPackageDataList_GetByUID)(ctx, *elem);
 }

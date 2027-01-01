@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Validates a Point-typed node against its ctx-derived pair and stores a {2, bool} result record.
 #include "types/GASValue.h"
-#include "types/GVClass_141a327d8.h"
+#include "types/GASPointObject.h"
 #include "types/GASFnCall.h"
 #include <windows.h>
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
@@ -34,7 +34,7 @@ extern "C" char sub_140dad610(GASFnCall* fnCall) {
         char* argValue = GASFnCall_Arg((char*)fnCall, 0);
         long long otherObject = GASValue_ToObject(argValue, (long long*)fnCall->Env);
         if (otherObject) {
-            GVClass_141a327d8* p = (GVClass_141a327d8*)otherObject;
+            GASPointObject* p = (GASPointObject*)otherObject;
             if ((*(unsigned (**)(void*))((Struct_140dad610_unk20*)p->objectInterface)->unk10)(&p->objectInterface) == 0x10) {
                 if (!GASFnCall_CheckThisPtr((void**)fnCall, 0x10)) {
                     GASFnCall_ThisPtrError((char*)fnCall, "Point", 0, 0);

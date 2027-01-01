@@ -32,7 +32,7 @@ struct DetectSignOut : public BSTEventSinkT<BSSystemEvent> {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD DetectSignOut* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) noexcept;       // sub_140661c80
-    SKD_METHOD void** Destruct_140660a00();             // sub_140660a00
+    __declspec(noinline) void** Destruct_140660a00();             // sub_140660a00
 };
 
 static_assert(sizeof(DetectSignOut) == 0x8, "DetectSignOut layout");

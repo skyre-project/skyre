@@ -23,16 +23,12 @@ extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void* vtbl_1418f3818;
 extern "C" char* DAT_1431e0138;
 
-extern "C" void sub_1405aeed0(Rec* record /* src: GUESS (medium) */) {
-    try {
-        void* callback[8];  // src: GUESS (medium) inline std::function-style storage
-        callback[0] = &vtbl_1418f3818;
-        callback[7] = &callback[0];
-        Rec copy;  // src: GUESS (medium) working copy of the input record
-        Rec* copyRet = (Rec*)BSPlatform_ContentId_ContentId_Copy(&copy, record);  // src: GUESS (low) returned copy pointer
-        BSPlatform_BSBethesdaPlatform_CallProvider_ReleaseId(g_pBSPlatform_BSBethesdaPlatform, copyRet, callback);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1405aeed0(Rec* record /* src: GUESS (medium) */) throw(...) {
+    void* callback[8];  // src: GUESS (medium) inline std::function-style storage
+    callback[0] = &vtbl_1418f3818;
+    callback[7] = &callback[0];
+    Rec copy;  // src: GUESS (medium) working copy of the input record
+    Rec* copyRet = (Rec*)BSPlatform_ContentId_ContentId_Copy(&copy, record);  // src: GUESS (low) returned copy pointer
+    BSPlatform_BSBethesdaPlatform_CallProvider_ReleaseId(g_pBSPlatform_BSBethesdaPlatform, copyRet, callback);
     BSPlatform_ContentId_dtor(record);
 }

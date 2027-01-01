@@ -183,15 +183,6 @@ struct SizedDeleter_140324570 {
 };
 }
 namespace {
-// Struct_140323e90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140323e90_self {
-    unsigned char _pad_0[0x50];
-    unsigned char menuButtons[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSMessage)
-    void* nextButton;                        // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140323e90_self) == 0x60, "Struct_140323e90_self layout");
-}
-namespace {
 struct Struct_140323e90_cur;
 }
 // Opaque_140323e90_node: an object the code only passes on; src: SHAPE (class not known)
@@ -238,15 +229,6 @@ struct Struct_1403241f0_node {
 static_assert(sizeof(Struct_1403241f0_node) == 0x10, "Struct_1403241f0_node layout");
 }
 namespace {
-// Struct_1403241f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403241f0_self {
-    unsigned char _pad_0[0x50];
-    unsigned char menuButtons[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSMessage)
-    void* tailNode;                        // 58  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1403241f0_self) == 0x60, "Struct_1403241f0_self layout");
-}
-namespace {
 // Struct_1403241f0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403241f0_cur {
     void* unk00;                        // 00
@@ -264,27 +246,23 @@ typedef long long (*FreeFn)(void*, unsigned int);
 // (Promoted from drafts: vtables were DAT_ names.)
 BGSMessage* BGSMessage::Construct() {
     SKD_FN(1403235f0);
-    try {
-        this->TESForm::Construct();
-        // +0x20 is the TESFullName sub-object
-        Struct_1403235f0_fullName* fullName = (Struct_1403235f0_fullName*)&static_cast<TESFullName&>(*this);  // src: GUESS (medium)
-        fullName->vtbl = vtbl_1417e1430;
-        BGSLocalizedString_ctor(&fullName->fullName);
-        TESDescription_ctor((char*)&static_cast<TESDescription&>(*this));
-        *(void**)this = vtbl_141833328;
-        fullName->vtbl = vtbl_141833508;
-        *(void**)&static_cast<TESDescription&>(*this) = vtbl_141833540;
-        this->menuButtons.item = nullptr;
-        this->menuButtons.next = nullptr;
-        this->formType = 0x69;
-        this->icon = nullptr;
-        this->flags = 1;
-        this->displayTime = 2;
-        this->ownerQuest = nullptr;
-        return this;
-    } catch (...) {
-        throw;
-    }
+    this->TESForm::Construct();
+    // +0x20 is the TESFullName sub-object
+    Struct_1403235f0_fullName* fullName = (Struct_1403235f0_fullName*)&static_cast<TESFullName&>(*this);  // src: GUESS (medium)
+    fullName->vtbl = vtbl_1417e1430;
+    BGSLocalizedString_ctor(&fullName->fullName);
+    TESDescription_ctor((char*)&static_cast<TESDescription&>(*this));
+    *(void**)this = vtbl_141833328;
+    fullName->vtbl = vtbl_141833508;
+    *(void**)&static_cast<TESDescription&>(*this) = vtbl_141833540;
+    this->menuButtons.item = nullptr;
+    this->menuButtons.next = nullptr;
+    this->formType = 0x69;
+    this->icon = nullptr;
+    this->flags = 1;
+    this->displayTime = 2;
+    this->ownerQuest = nullptr;
+    return this;
 }
 
 // sub_1403236a0  name: BGSMessage::~BGSMessage  // src: GUESS (confidence: high) (resets vtables in sequence, drains owned node list, then calls base-class teardown)
@@ -566,12 +544,12 @@ void** BGSMessage::DeletingDtor(unsigned int flags) {
 // sub_140323e90: append a node (value=a2) to the list headed at a1+0x50/0x58, allocating via MM singleton.
 void BGSMessage::AddButton(void* node__p) {
     SKD_FN(140323e90);
-    Struct_140323e90_self* self /* src: GUESS (medium) */ = (Struct_140323e90_self*)this;
+    BGSMessage* self /* src: GUESS (medium) */ = (BGSMessage*)this;
     Opaque_140323e90_node* node /* src: GUESS (medium) */ = (Opaque_140323e90_node*)node__p;
     if (!node)
         return;
     Struct_140323e90_newNode* tail = (Struct_140323e90_newNode*)&self->menuButtons;  // src: GUESS (medium)
-    Struct_140323e90_cur* cur = (Struct_140323e90_cur*)self->nextButton;  // src: GUESS (medium)
+    Struct_140323e90_cur* cur = (Struct_140323e90_cur*)self->menuButtons.next;  // src: GUESS (medium)
     while (cur) {
         tail = (Struct_140323e90_newNode*)cur;
         cur = cur->next;
@@ -656,7 +634,7 @@ bool BGSMessage::IsValidMessageText(const char* text) {
 // Removes node a2 from intrusive list at a1+0x50 (head ptr at a1+0x58), frees it, then tears down a2.
 long long BGSMessage::RemoveMenuButton(void* node__p) {
     SKD_FN(1403241f0);
-    Struct_1403241f0_self* self /* src: GUESS (medium) */ = (Struct_1403241f0_self*)this;
+    BGSMessage* self /* src: GUESS (medium) */ = (BGSMessage*)this;
     Struct_1403241f0_node* node /* src: GUESS (medium) */ = (Struct_1403241f0_node*)node__p;
     void** listHeadSlot;  // src: GUESS (medium)  (address of self+0x50)
     BGSMessageListNode* tailNode;  // src: GUESS (medium)  (self+0x58)
@@ -665,7 +643,7 @@ long long BGSMessage::RemoveMenuButton(void* node__p) {
     long long result;  // src: GUESS (low)
     listHeadSlot = (void**)&self->menuButtons;
     if (node) {
-        tailNode = (BGSMessageListNode*)self->tailNode;
+        tailNode = (BGSMessageListNode*)self->menuButtons.next;
         if (!tailNode && !(*listHeadSlot))
             goto LABEL_14;
         cur = (BGSMessageListNode*)&self->menuButtons;
@@ -683,7 +661,7 @@ long long BGSMessage::RemoveMenuButton(void* node__p) {
                 *listHeadSlot = 0;
                 goto LABEL_14;
             }
-            self->tailNode = tailNode->next;
+            self->menuButtons.next = (clib::BSSimpleList<void*>*)tailNode->next;
             *listHeadSlot = tailNode->data;
             tailNode->next = 0;
             ((void (*)(BGSMessageListNode* node, void*, long long))BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll)(tailNode, 0, 0);

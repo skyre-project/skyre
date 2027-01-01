@@ -17,17 +17,13 @@ extern "C" char DAT_141afd3e0[];
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_141392690(Struct_141392690_p* p, unsigned flags /* src: GUESS (medium) */) noexcept {
-    try {
-        *(void**)p = bnet_BaseCallbackJob_Job_vftable;
-        void (*fn)(void*) = *(void (**)(void*))(&p->deleter);
-        if (fn)
-            fn(p->resource);
-        p->resource = nullptr;
-        *(void**)p = bnet_Job_vftable;
-        if (flags & 1)
-            ((void (*)(void*, unsigned))operator_delete_sized)(p, 0x40);
-    } catch (...) {
-        throw;
-    }
+    *(void**)p = bnet_BaseCallbackJob_Job_vftable;
+    void (*fn)(void*) = *(void (**)(void*))(&p->deleter);
+    if (fn)
+        fn(p->resource);
+    p->resource = nullptr;
+    *(void**)p = bnet_Job_vftable;
+    if (flags & 1)
+        ((void (*)(void*, unsigned))operator_delete_sized)(p, 0x40);
     return p;
 }

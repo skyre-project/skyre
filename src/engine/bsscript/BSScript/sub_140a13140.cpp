@@ -8,28 +8,24 @@ struct BSScript__ObjectTypeInfo;
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" long long* sub_140a13140(long long* outRef /* src: GUESS (medium) */, BSScript__IVirtualMachine* queryObj /* src: GUESS (low) */) {
-    try {
-        volatile long* refObj = 0;  // src: GUESS (medium) out-param filled by vtable slot 0x50
-        bool ok = queryObj->GetScriptObjectType2(0, &refObj);  // src: GUESS (medium) success flag
-        volatile long* held = refObj;  // src: GUESS (medium) refcounted object to release
-        long long value;  // src: GUESS (medium) value stored into *outRef
-        if (ok) {
-            if (refObj)
-                value = (long long)refObj;
-            else
-                value = 1;
-        } else {
+extern "C" long long* sub_140a13140(long long* outRef /* src: GUESS (medium) */, BSScript__IVirtualMachine* queryObj /* src: GUESS (low) */) throw(...) {
+    volatile long* refObj = 0;  // src: GUESS (medium) out-param filled by vtable slot 0x50
+    bool ok = queryObj->GetScriptObjectType2(0, &refObj);  // src: GUESS (medium) success flag
+    volatile long* held = refObj;  // src: GUESS (medium) refcounted object to release
+    long long value;  // src: GUESS (medium) value stored into *outRef
+    if (ok) {
+        if (refObj)
+            value = (long long)refObj;
+        else
             value = 1;
-        }
-        *outRef = value;
-        // Last reference dropped: sub_141491e00 is ObjectTypeInfo::~ObjectTypeInfo, then the object is freed.
-        if (held && _InterlockedExchangeAdd(held, -1) == 1) {
-            BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)held);
-            operator_delete_sized((void*)held, 0x38);
-        }
-        return outRef;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    } else {
+        value = 1;
     }
+    *outRef = value;
+    // Last reference dropped: sub_141491e00 is ObjectTypeInfo::~ObjectTypeInfo, then the object is freed.
+    if (held && _InterlockedExchangeAdd(held, -1) == 1) {
+        BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)held);
+        operator_delete_sized((void*)held, 0x38);
+    }
+    return outRef;  // src: GUESS (low)
 }

@@ -95,7 +95,7 @@ struct NiStringPalette : public NiObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiStringPalette* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140f88720
-    static SKD_METHOD NiStringPalette* Create();        // sub_140f885a0
+    static __declspec(noinline) NiStringPalette* Create();        // sub_140f885a0
 };
 
 static_assert(sizeof(NiStringPalette) == 0x20, "NiStringPalette layout");

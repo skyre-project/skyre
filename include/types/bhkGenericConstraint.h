@@ -113,7 +113,7 @@ struct bhkGenericConstraint : public bhkConstraint {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkGenericConstraint* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1410b8cc0
-    SKD_METHOD void* dtor(void* unused /* src: GUESS (low) */); // sub_1410c3770
+    __declspec(noinline) void* dtor(void* unused /* src: GUESS (low) */) noexcept; // sub_1410c3770
     SKD_METHOD void** CreateAndAttachRefObject(void* arg /* src: GUESS (low) */); // sub_1410c3880
     SKD_METHOD bhkSerializable* GetOrCreateCinfo(bool* wasNull /* src: GUESS (medium) */); // sub_1410c3980
     __declspec(noinline) void ReleaseSerializable(char releaseFlag /* src: GUESS (low) */); // sub_1410c3a70

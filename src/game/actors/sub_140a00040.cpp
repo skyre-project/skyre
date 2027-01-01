@@ -10,7 +10,6 @@
 #include "types/MemoryManager.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/Actor.h"
-#include "types/Struct_1401bb0c0.h"
 #include "global_names.h"  // global names
 struct Actor;
 struct BSScript__IVirtualMachine;

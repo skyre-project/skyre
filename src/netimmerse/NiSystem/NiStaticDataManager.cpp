@@ -55,17 +55,13 @@ void* NiStaticDataManager::Init(void* pkOptions /* name src: FO4_PDB */) {
     } else {
         // one-time init of the allocator, guarded by DAT_14369ac98 == 2
         if (MemoryManager_Instance_uiinitFence != 2)
-            try {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            } catch (...) { throw; }
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Opaque_140eaea80_mem* mem = (Opaque_140eaea80_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
         pkOptions = mem ? NiInitOptions_ctor(mem) : 0;
         NiStaticDataManager_ms_bAutoCreatedInitOptions = 1;
     }
     NiStaticDataManager_ms_pkInitOptions = pkOptions;
-    try {
-        NiSystemSDM_Init(pkOptions);
-    } catch (...) { throw; }
+    NiSystemSDM_Init(pkOptions);
     void* ret = NiStaticDataManager_ms_pfnRootInitFunction;  // src: GUESS (low)
     if (ret)
         ret = ((void* (*)())ret)();

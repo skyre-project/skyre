@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct StageItemFinishedCallback {
-    SKD_METHOD void** Destruct_1403e2280();             // sub_1403e2280
+    SKD_METHOD void Destruct_1403e2280();             // sub_1403e2280
 };

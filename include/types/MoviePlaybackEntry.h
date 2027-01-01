@@ -26,7 +26,7 @@ struct MoviePlaybackEntry {
     unsigned char _pad_29[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void Destruct_1411b3950();               // sub_1411b3950
+    __declspec(noinline) void Destruct_1411b3950() noexcept;               // sub_1411b3950
     SKD_METHOD void Shutdown();                         // sub_1411b22e0
 };
 

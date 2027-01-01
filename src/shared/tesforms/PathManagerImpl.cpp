@@ -15,7 +15,7 @@
 #include "types/BSTMessageQueue.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_1411f6c20.h"
-#include "types/Struct_141207fd0.h"
+#include "types/BSPathingLocation.h"
 #include "types/PathingTaskData.h"
 #include "types/Struct_1411f59b0.h"
 #include "types/BSTaskletGroupData.h"
@@ -424,18 +424,6 @@ static_assert(sizeof(Struct_1411f5ce0_self) == 0x878, "Struct_1411f5ce0_self lay
 }
 // Opaque_1411f5ce0_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411f5ce0_unused;
-namespace {
-// Struct_1411f5d60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411f5d60_self {
-    unsigned char _pad_0[0x10A4];
-    unsigned int capacity;  // 10A4  src: GUESS (medium)
-    unsigned char _pad_10A8[0x8];
-    void* sentinel;  // 10B0  src: GUESS (low)
-    unsigned char _pad_10B8[0x8];
-    void* table;  // 10C0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1411f5d60_self) == 0x10C8, "Struct_1411f5d60_self layout");
-}
 // 140ce3510
 namespace {
 
@@ -674,9 +662,9 @@ unsigned PathManagerImpl::GetRayCastPath(u64* keyPtr /* src: GUESS (medium) */, 
 
 // sub_1411f5f80  name: PathManagerImpl::GetRayCastPathToNavmesh  // src: FO4_PDB (?GetRayCastPathToNavmesh@PathManagerImpl@@QEAA?AW4RAYCASTPATH_RESULT@@AEBV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@AEBV?$BSScrapArray@UBSNavmeshEdgeLocation@@@@AEBVBSPathingLocation@@AEAV?$BSScrapArray@VBSPathingNode@@@@_N@Z, matched within its source file (tools: small pool), confidence: medium: score 12.9, gap 4.6)
 // Lock-guarded table lookup at this+0x10C0; calls sub_1411f4e90 on the matched entry, then releases the entry ref.
-unsigned int PathManagerImpl::GetRayCastPathToNavmesh(u64* keyPtr /* src: GUESS (medium) */, __int64 ctxA /* src: GUESS (low) */, Struct_141207fd0* ctxB /* src: GUESS (low) */, Struct_1411f6c20* ctxC /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */) {
+unsigned int PathManagerImpl::GetRayCastPathToNavmesh(u64* keyPtr /* src: GUESS (medium) */, __int64 ctxA /* src: GUESS (low) */, BSPathingLocation* ctxB /* src: GUESS (low) */, Struct_1411f6c20* ctxC /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1411f5f80);
-    PathManagerImpl* self /* src: GUESS (medium) */ = this;  // src: GUESS (confidence: low) (read off the code: ctxB -> Struct_141207fd0)
+    PathManagerImpl* self /* src: GUESS (medium) */ = this;  // src: GUESS (confidence: low) (read off the code: ctxB -> BSPathingLocation)
     PathingTaskData* entryObj = 0;  // src: GUESS (medium)
     unsigned int result = 2;  // src: GUESS (medium)
     char* lockWord = (char*)&self->requestDataMapLock;  // src: GUESS (medium)
@@ -1049,7 +1037,7 @@ char PathManagerImpl::ResetSubobjectSlot(void* unused__p, char useAltSlot /* src
 // sub_1411f5d60: scatter-table lookup under lock, set flag +0x89 on found object
 bool PathManagerImpl::LookupAndMarkFlag89(u64* keyPtr /* src: GUESS (medium) */) {
     SKD_FN(1411f5d60);
-    Struct_1411f5d60_self* self /* src: GUESS (medium) */ = (Struct_1411f5d60_self*)this;
+    PathManagerImpl* self /* src: GUESS (medium) */ = (PathManagerImpl*)this;
     SmartPtr_1411f5d60 ref;  // src: GUESS (medium)
     RefObj_1411f5d60* found = nullptr;  // src: GUESS (medium)
     {
@@ -1057,11 +1045,11 @@ bool PathManagerImpl::LookupAndMarkFlag89(u64* keyPtr /* src: GUESS (medium) */)
         uint64_t key = *keyPtr;  // src: GUESS (high)
         unsigned hash;  // src: GUESS (medium)
         ((unsigned long long (*)(unsigned* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, key);  // CRC32 of the key
-        Node_1411f5d60* table = (Node_1411f5d60*)self->table;  // src: GUESS (medium)
+        Node_1411f5d60* table = (Node_1411f5d60*)self->requestToTaskletDataMap.entries;  // src: GUESS (medium)
         if (table) {
-            unsigned mask = self->capacity - 1;  // src: GUESS (medium)
+            unsigned mask = self->requestToTaskletDataMap.capacity - 1;  // src: GUESS (medium)
             Node_1411f5d60* node = &table[hash & mask];  // src: GUESS (high)
-            Node_1411f5d60* sentinel = (Node_1411f5d60*)self->sentinel;  // src: GUESS (medium)
+            Node_1411f5d60* sentinel = (Node_1411f5d60*)self->requestToTaskletDataMap.sentinel;  // src: GUESS (medium)
             for (bool empty = (node->next == nullptr); !empty; empty = (node == sentinel)) {  // src: GUESS (medium)
                 if (node->key == key) {
                     RefObj_1411f5d60* val = node->val;  // src: GUESS (high)

@@ -84,8 +84,8 @@ struct NativeFunction3 {
     int64_t stub;                             // 50  std::int64_t  // src: FO4_PDB +0x50 (old: unk50)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NativeFunction3* Construct(long long name /* src: GUESS (medium) */, long long cls /* src: GUESS (medium) */, long long stored /* src: GUESS (low) */, long long* argPtr /* src: GUESS (low) */);           // sub_140a0c100
-    SKD_METHOD NativeFunction3* Construct_TESFaction(long long funcName /* src: GUESS (medium) */, long long funcClass /* src: GUESS (medium) */, long long owner /* src: GUESS (medium) */, long long* argRef /* src: GUESS (low) */); // sub_140a36160
+    __declspec(noinline) NativeFunction3* Construct(long long name /* src: GUESS (medium) */, long long cls /* src: GUESS (medium) */, long long stored /* src: GUESS (low) */, long long* argPtr /* src: GUESS (low) */);           // sub_140a0c100
+    __declspec(noinline) NativeFunction3* Construct_TESFaction(long long funcName /* src: GUESS (medium) */, long long funcClass /* src: GUESS (medium) */, long long owner /* src: GUESS (medium) */, long long* argRef /* src: GUESS (low) */); // sub_140a36160
     SKD_METHOD NativeFunction3* DeletingDtor_Actor_TESFormBoolBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a0d1f0
     SKD_METHOD NativeFunction3* DeletingDtor_BGSReferenceEffect(unsigned int flags /* src: GUESS (medium) */); // sub_140a1cce0
     SKD_METHOD unsigned int MarshallAndDispatch(void* ctx /* src: GUESS (low) */, void* vm /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, void* outValue__p, unsigned long long* query__p /* src: GUESS (medium) */); // sub_140a1cf60
@@ -105,7 +105,7 @@ struct NativeFunction3 {
     SKD_METHOD NativeFunction3* DeletingDtor_TESObjectREFR_StringTESObjectREFRString_ToBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a55a90
     SKD_METHOD long long DeletingDtor_TESObjectREFR_StringBoolFloat_ToBool(unsigned int flags /* src: GUESS (low) */); // sub_140a55ad0
     SKD_METHOD NativeFunction3* DeletingDtor_TESObjectREFR_TESFormUIntBool_ToBool(unsigned int flags /* src: GUESS (low) */); // sub_140a55b50
-    SKD_METHOD char MarshallAndDispatch(unsigned* ctx /* src: GUESS (low) */, void* target /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, void* outVariant /* src: GUESS (medium) */, char* frame__p /* src: GUESS (medium) */); // sub_140a5ab00
+    __declspec(noinline) char MarshallAndDispatch(unsigned* ctx /* src: GUESS (low) */, void* target /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, void* outVariant /* src: GUESS (medium) */, char* frame__p /* src: GUESS (medium) */); // sub_140a5ab00
     SKD_METHOD char MarshallAndDispatch(int* lhs /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, unsigned mode /* src: GUESS (low) */, void* outFlag /* src: GUESS (medium) */, unsigned long long* operands__p /* src: GUESS (medium) */);              // sub_140a5b120
     SKD_METHOD char MarshallAndDispatch_TESObjectREFR_StringBoolFloat_ToBool(int* target /* src: GUESS (low) */, void* context /* src: GUESS (low) */, unsigned mode /* src: GUESS (low) */, unsigned long long* outResult /* src: GUESS (medium) */, unsigned long long* argList__p /* src: GUESS (medium) */); // sub_140a5b290
     SKD_METHOD char MarshallAndDispatch_TESObjectREFR_TESFormUIntBool_ToBool(unsigned* handleSlot /* src: GUESS (low) (passed to sub_140a56b20) */, char* target /* src: GUESS (low) (first arg of callback) */, unsigned targetId /* src: GUESS (low) (second arg of callback) */, unsigned long long* result /* src: GUESS (medium) (Variant copied out) */, char** frame /* src: GUESS (medium) (stack frame, args read from it) */); // sub_140a5b680

@@ -1,7 +1,7 @@
 // name: BNETRequester::StartRequest_1405f54f0  // src: GUESS (confidence: medium) (calls a platform function with a callback and notes the request; without a connection queues error 0x30 and returns -1)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405f54f0: resolve name (default "Default"), dispatch via sub_141254890 with a std::function-like callback, else report error.
-#include "types/Struct_1405869a0.h"
+#include "types/BSPlatform__ContentId.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -30,7 +30,7 @@ extern "C" char DAT_141b58020[];
 extern "C" void* DAT_1431e0138;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned long long sub_1405f54f0(Struct_1405f54f0_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, Struct_1405869a0* key /* src: GUESS (low) */, long long purchaseArgs /* src: GUESS (low) */) {
+extern "C" unsigned long long sub_1405f54f0(Struct_1405f54f0_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, BSPlatform__ContentId* key /* src: GUESS (low) */, long long purchaseArgs /* src: GUESS (low) */) {
     unsigned char* t = (unsigned char*)key->contentPath;
     unsigned char* srcName = t ? t : (unsigned char*)str_Empty_19;
     if (*(char*)&((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F) {

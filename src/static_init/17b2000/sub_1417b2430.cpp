@@ -6,15 +6,11 @@
 
 extern "C" void* DAT_14332e1d8;
 
-extern "C" void sub_1417b2430() {
-    try {
-        NiRefObject* obj = (NiRefObject*)NiTObjectArray_SetAtGrow_static_pNiRefObject;
-        if (obj) {
-            if (_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1) {
-                obj->DeleteThis();
-            }
+extern "C" void sub_1417b2430() noexcept {
+    NiRefObject* obj = (NiRefObject*)NiTObjectArray_SetAtGrow_static_pNiRefObject;
+    if (obj) {
+        if (_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1) {
+            obj->DeleteThis();
         }
-    } catch (...) {
-        throw;
     }
 }

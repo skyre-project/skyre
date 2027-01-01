@@ -1,6 +1,6 @@
 // name: GPrimitiveBufferD3D1x::LockVertices  // src: GUESS (confidence: medium) (maps the vertex buffer behind the used part, or from its start with discard when it is full)
 // sub_14118d610: map ring-buffered resource with discard/no-overwrite
-#include "types/Struct_14118b320.h"
+#include "types/GPrimitiveDeviceD3D1x.h"
 #include <stdint.h>
 
 namespace {
@@ -11,7 +11,7 @@ struct MapSubresource {
 };
 }
 
-extern "C" char* sub_14118d610(Struct_14118b320* self, uint32_t count, uint32_t stride) {
+extern "C" char* sub_14118d610(GPrimitiveDeviceD3D1x* self, uint32_t count, uint32_t stride) {
     if (self->unk10)
         return nullptr;
 

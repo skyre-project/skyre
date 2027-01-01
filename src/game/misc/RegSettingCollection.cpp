@@ -1,6 +1,7 @@
 // RegSettingCollection: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/RegSettingCollection.h
 #include "mem_context.h"
+#include "types/Setting.h"
 #include "types/Struct_140fc2530.h"
 #include "types/RegSettingCollection.h"
 #include <windows.h>
@@ -21,7 +22,6 @@ struct Struct_140ffada0_entry {
 static_assert(sizeof(Struct_140ffada0_entry) == 0x18, "Struct_140ffada0_entry layout");
 }
 extern "C" void* SettingCollectionList_Setting_dtor(SettingCollection*);  // 14019afb0
-struct Struct_140ffada0;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" int Setting_DataSize(Setting* self);  // 140fc2530
 extern "C" int Setting_DataType(const void* name);  // 140fc25d0

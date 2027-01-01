@@ -1,7 +1,7 @@
 // name: BSPathing_RunWaterAndLedgeSplitPath  // src: GUESS (confidence: medium) (builds a stack TrianglePathWaterAndLedgeSplitter and scrap array, runs sub_1411bf0c0, then destroys )
 // sub_1411bee50: builds a TrianglePathWaterAndLedgeSplitter (0x70 bytes, one stack object) and a scrap
 // array (0x20 bytes), runs sub_1411bf0c0 with them, then destroys both.
-#include "types/Struct_1411c7090.h"
+#include "types/BSPathingSolution.h"
 #include "types/Pathing.h"
 #include "types/IPathSmootherRayCast.h"
 #include "types/PathSmootherRayCastUseTrianglePath.h"
@@ -49,7 +49,7 @@ struct Splitter {  // 0x70
 };
 }
 
-extern "C" unsigned long long sub_1411bee50(Pathing* self /* src: GUESS (low) */, BSPathingRequest* request /* src: GUESS (high) */, Struct_1411c7090* pathSegments /* src: GUESS (low) */, PathSmootherRayCastUseTrianglePath* smoother /* src: GUESS (medium) */, unsigned* outA /* src: GUESS (low) */, unsigned* outB /* src: GUESS (low) */, Opaque_1411bee50_stateA* stateA /* src: GUESS (low) */, Opaque_1411bee50_stateB* stateB /* src: GUESS (low) */) {
+extern "C" unsigned long long sub_1411bee50(Pathing* self /* src: GUESS (low) */, BSPathingRequest* request /* src: GUESS (high) */, BSPathingSolution* pathSegments /* src: GUESS (low) */, PathSmootherRayCastUseTrianglePath* smoother /* src: GUESS (medium) */, unsigned* outA /* src: GUESS (low) */, unsigned* outB /* src: GUESS (low) */, Opaque_1411bee50_stateA* stateA /* src: GUESS (low) */, Opaque_1411bee50_stateB* stateB /* src: GUESS (low) */) {
     ScrapArr scratch;  // src: GUESS (medium)
     Splitter splitter;  // src: GUESS (medium)
     scratch.q0 = 0;

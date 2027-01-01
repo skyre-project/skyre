@@ -1,7 +1,7 @@
 // name: BSScript::Internal::VirtualMachine::SaveSuspendQueues  // src: LE_MAP (?SaveSuspendQueues@VirtualMachine@Internal@BSScript@@AAE_NAAVBSStorage@@@Z, LE matcher tufill candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 2)
 // Save-game suspended-stack writer: writes a dword, runs fixup pairs, logs on failure.
 #include "types/BSScript__Internal__VirtualMachine.h"
-#include "types/Struct_140ec2310.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/BSStorage.h"
 #include <intrin.h>
 #include "types/SaveStorageWrapper.h"
@@ -98,7 +98,7 @@ extern "C" unsigned char sub_1414c1e80(Struct_1414c1e80_mgr* mgr /* src: GUESS (
     if ((char)akStorage->useStreamBuffer != 0 && akStorage->streamBuffer != 0) {
         err = BSStorage_PrepareStreamBuffer(akStorage, 4);
         if (err == 0) {
-            Struct_140ec2310* buf = akStorage->streamBuffer;  // src: GUESS (medium) (write cursor buffer)
+            BSStorageDefs__StreamBuffer* buf = akStorage->streamBuffer;  // src: GUESS (medium) (write cursor buffer)
             *(unsigned int*)buf->head = value;
             *(unsigned long long*)&buf->head += 4;
         }

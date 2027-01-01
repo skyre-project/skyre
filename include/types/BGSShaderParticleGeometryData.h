@@ -100,11 +100,11 @@ struct BGSShaderParticleGeometryData : public TESForm {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Construct();                   // sub_14029ef40
-    SKD_METHOD void** Destruct_14029f0b0();             // sub_14029f0b0
+    __declspec(noinline) void** Destruct_14029f0b0();             // sub_14029f0b0
     SKD_METHOD unsigned int Load_14029f130(TESFile* mod); // sub_14029f130
     SKD_METHOD void CreateShaderGeometry(float scale /* src: GUESS (low) */, float rotAngle /* src: GUESS (low) */, void** outShape /* src: GUESS (medium) */); // sub_14029f4e0
     SKD_METHOD BGSShaderParticleGeometryData* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_1402a0ac0
-    SKD_METHOD void Destruct_1402a0a20();               // sub_1402a0a20
+    __declspec(noinline) void Destruct_1402a0a20();               // sub_1402a0a20
     static SKD_METHOD void UpdateShaderGeometry(BSGeometry* self, NiCamera* sourceData /* src: GUESS (medium) */, float dt /* src: GUESS (medium) */, float period /* src: GUESS (low) */, float frameTime /* src: GUESS (low) */, float strength /* src: GUESS (low) */, float angle /* src: GUESS (low) */); // sub_1402a0440
     static SKD_METHOD void GetWindVector(float s /* src: GUESS (medium) */, float x /* src: GUESS (medium) */, float* o /* src: GUESS (medium) */); // sub_1402a07b0
 };

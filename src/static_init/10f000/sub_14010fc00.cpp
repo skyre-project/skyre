@@ -5,14 +5,10 @@
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long* sub_14010fc00(long long* pointerSlot /* src: GUESS (medium) */) noexcept {
-    try {
-        void* bufferBase = (void*)*pointerSlot;
-        if (bufferBase) {
-            MemoryManager::Instance().Deallocate(bufferBase, false);
-            *pointerSlot = 0;
-        }
-        return pointerSlot;
-    } catch (...) {
-        throw;
+    void* bufferBase = (void*)*pointerSlot;
+    if (bufferBase) {
+        MemoryManager::Instance().Deallocate(bufferBase, false);
+        *pointerSlot = 0;
     }
+    return pointerSlot;
 }

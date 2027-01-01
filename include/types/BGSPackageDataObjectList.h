@@ -75,7 +75,7 @@ struct BGSPackageDataObjectList : public BGSNamedPackageData {
     SKD_METHOD char Validate(Opaque_140451b00_context* arContext /* name src: FO4_PDB */); // sub_140451b00
     SKD_METHOD void* AllocateLocation(void** handleSlot /* src: GUESS (low) */);        // sub_140451ba0
     __declspec(noinline) char IsRefAtLocation(Opaque_140451cf0_context* context /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */);  // sub_140451cf0
-    SKD_METHOD long long GetAcquireType();              // sub_140451d90
+    __declspec(noinline) long long GetAcquireType();              // sub_140451d90
     SKD_METHOD unsigned int IsValidTarget(uintptr_t unusedA2 /* src: GUESS (high) unused in body */, TESObjectREFR* apRef /* name src: FO4_PDB */);  // sub_140451e30
     SKD_METHOD void RemoveFirstEntry();                 // sub_140451f20
     SKD_METHOD __int64 SaveGame(BGSSaveGameBuffer* saveBuffer /* src: GUESS (high) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */); // sub_1404523e0

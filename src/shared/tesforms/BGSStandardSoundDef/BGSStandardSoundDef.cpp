@@ -176,25 +176,21 @@ extern "C" char DAT_141835d18[];
 // BGSStandardSoundDef::BGSStandardSoundDef (sub_14032bcc0): ctor, sets vtables, inits sub-objects and fields.
 BGSStandardSoundDef* BGSStandardSoundDef::Construct() {
     SKD_FN(14032bcc0);
-    try {
-        BGSStandardSoundDef* self = this;  // src: GUESS (high) (object under construction, returned at end)
-        this->category = nullptr;
-        this->alternateSoundFormID = 0;
-        *(char**)self = BGSStandardSoundDef_vftable;  // primary vtable
-        Struct_14032bcc0_subobj* subobj = (Struct_14032bcc0_subobj*)&self->soundFiles;  // src: GUESS (medium) (embedded sub-object at +0x18)
-        BSTArrayHeapAllocator_ctor((char*)subobj);
-        BSTArrayBase_ctor((char*)&subobj->count);
-        this->soundCharacteristics.__vftable = BGSStandardSoundDef_SoundPlaybackCharacteristics_vftable;  // secondary vtable
-        *(uint16_t*)&self->soundCharacteristics.frequencyShift = 0;
-        *(uint32_t*)&self->soundCharacteristics.priority = 0x80;
-        this->conditions = nullptr;
-        this->outputModel = nullptr;
-        *(uint32_t*)&self->lengthCharacteristics.unk0 = 0;
-        this->lastResolvedTo = 0xFFFFFFFFu;  // -1 sentinel
-        return self;
-    } catch (...) {
-        throw;
-    }
+    BGSStandardSoundDef* self = this;  // src: GUESS (high) (object under construction, returned at end)
+    this->category = nullptr;
+    this->alternateSoundFormID = 0;
+    *(char**)self = BGSStandardSoundDef_vftable;  // primary vtable
+    Struct_14032bcc0_subobj* subobj = (Struct_14032bcc0_subobj*)&self->soundFiles;  // src: GUESS (medium) (embedded sub-object at +0x18)
+    BSTArrayHeapAllocator_ctor((char*)subobj);
+    BSTArrayBase_ctor((char*)&subobj->count);
+    this->soundCharacteristics.__vftable = BGSStandardSoundDef_SoundPlaybackCharacteristics_vftable;  // secondary vtable
+    *(uint16_t*)&self->soundCharacteristics.frequencyShift = 0;
+    *(uint32_t*)&self->soundCharacteristics.priority = 0x80;
+    this->conditions = nullptr;
+    this->outputModel = nullptr;
+    *(uint32_t*)&self->lengthCharacteristics.unk0 = 0;
+    this->lastResolvedTo = 0xFFFFFFFFu;  // -1 sentinel
+    return self;
 }
 
 // sub_14032bd50  name: BGSStandardSoundDef::~BGSStandardSoundDef  // src: FO4_PDB (BGSStandardSoundDef::~BGSStandardSoundDef, grow rv6 G3 (name deferred to rv8: file was claimed by another lane))
@@ -475,30 +471,26 @@ bool BGSStandardSoundDef::DoResolve(void* resolution__p /* src: GUESS (high) */)
 // sub_14032c8d0: scalar deleting dtor for sound-def object (vtbl reset, free +0x40, optional free(this) on flag bit 0).
 BGSStandardSoundDef* BGSStandardSoundDef::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14032c8d0);
-    try {
-        // vtbl is set to the base-class table first, so member teardown runs under it
-        (*(void**)this) = BGSStandardSoundDef_vftable;
-        TESCondition* conditions = this->conditions;  // src: GUESS (medium) owned list at +0x40
-        if (conditions) {
-            TESCondition_dtor((Node**)conditions);
-            operator_delete_sized(conditions, 8u);
-        }
-        this->conditions = 0;
-        this->soundCharacteristics.__vftable = BSISoundDescriptor_BSIPlaybackCharacteristics_vftable;
-        if (this->soundFiles.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->soundFiles);
-            this->soundFiles.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->soundFiles.size);
-        BSTArrayHeapAllocator_dtor(&this->soundFiles);
-        (*(void**)this) = BSISoundDescriptor_vftable;
-        // flag bit 0 = scalar deleting dtor: free the object itself
-        if (flags & 1)
-            operator_delete_sized(this, 0x58u);
-        return this;
-    } catch (...) {
-        throw;
+    // vtbl is set to the base-class table first, so member teardown runs under it
+    (*(void**)this) = BGSStandardSoundDef_vftable;
+    TESCondition* conditions = this->conditions;  // src: GUESS (medium) owned list at +0x40
+    if (conditions) {
+        TESCondition_dtor((Node**)conditions);
+        operator_delete_sized(conditions, 8u);
     }
+    this->conditions = 0;
+    this->soundCharacteristics.__vftable = BSISoundDescriptor_BSIPlaybackCharacteristics_vftable;
+    if (this->soundFiles.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->soundFiles);
+        this->soundFiles.size = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(&this->soundFiles.size);
+    BSTArrayHeapAllocator_dtor(&this->soundFiles);
+    (*(void**)this) = BSISoundDescriptor_vftable;
+    // flag bit 0 = scalar deleting dtor: free the object itself
+    if (flags & 1)
+        operator_delete_sized(this, 0x58u);
+    return this;
 }
 
 // sub_14032c1d0  name: BGSStandardSoundDef::GetTypeS  // src: FO4_PDB (order: between 14032be90 and 14032c210; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 50, here 47)

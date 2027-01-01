@@ -451,22 +451,18 @@ void TESAmmo::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_PDB 
 // sub_140269340: if a1->+0x110 has flags (+0x80) with type 0x400000 and bit 0x40 set, reset list at a2+0x70 and lock at a2+0x88.
 void TESAmmo::HandleRemoveItemFromContainer(TESObjectREFR* container) {
     SKD_FN(140269340);
-    try {
-        BGSProjectile* projectile = this->data_110.projectile;  // src: GUESS (medium)
-        if (projectile) {
-            // Only projectiles with this type/flag combination need their container list reset.
-            unsigned flags = *(unsigned int*)&projectile->data_80.flags;  // src: GUESS (medium)
-            if ((flags & 0x7F0000) == 0x400000 && (flags & 0x40) != 0) {
-                BaseExtraList* list = (BaseExtraList*)(&container->extraList);  // src: GUESS (medium)
-                clib::BSReadWriteLock* lock = &container->extraList._lock;  // src: GUESS (medium)
-                BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
-                list->RemoveExtra(0x98);
-                if (lock)
-                    BSReadWriteLock_UnlockForWrite((char*)lock);
-            }
+    BGSProjectile* projectile = this->data_110.projectile;  // src: GUESS (medium)
+    if (projectile) {
+        // Only projectiles with this type/flag combination need their container list reset.
+        unsigned flags = *(unsigned int*)&projectile->data_80.flags;  // src: GUESS (medium)
+        if ((flags & 0x7F0000) == 0x400000 && (flags & 0x40) != 0) {
+            BaseExtraList* list = (BaseExtraList*)(&container->extraList);  // src: GUESS (medium)
+            clib::BSReadWriteLock* lock = &container->extraList._lock;  // src: GUESS (medium)
+            BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
+            list->RemoveExtra(0x98);
+            if (lock)
+                BSReadWriteLock_UnlockForWrite((char*)lock);
         }
-    } catch (...) {
-        throw;
     }
 }
 

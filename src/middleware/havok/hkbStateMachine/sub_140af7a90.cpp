@@ -1,7 +1,7 @@
 // name: hkbStateMachine::updateTransitions  // src: LE_MAP (?updateTransitions@hkbStateMachine@@AAEXABVhkbContext@@H_N@Z, grow rv6 G1)
 // sub_140af7a90: slot-match dispatch / buffer-build + vtable release (size 352)
 #include "types/hkMemoryAllocator.h"
-#include "types/Struct_140c40020.h"
+#include "types/hkbContext.h"
 #include "types/hkbStateMachine.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -44,10 +44,10 @@ struct Buf {
 extern "C" bool hkbStateMachine_isThereNextClosestStateId(hkbStateMachine* self, unsigned int idx, int eventId, unsigned int* out);  // 140af50e0
 extern "C" void hkbStateMachine_setState(hkbStateMachine* self, unsigned int idx, void* context, int z, bool f1, bool f2);  // 140af4600
 extern "C" void hkbStateMachine_findBestTransitions(hkbStateMachine* self, void* rdx, int eventId, int r9, int z5, bool f6, bool f7, void* p8, void* ctxRef, void* outRecords);  // 140af5a90
-extern "C" void hkbStateMachine_requestTransitions(hkbStateMachine* self, Struct_140c40020* ctx, void* buf, int eventKey, bool f5, bool f6);  // 140af6700
+extern "C" void hkbStateMachine_requestTransitions(hkbStateMachine* self, hkbContext* ctx, void* buf, int eventKey, bool f5, bool f6);  // 140af6700
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_140af7a90(hkbStateMachine* self, Struct_140c40020* context, int eventId) {
+extern "C" void sub_140af7a90(hkbStateMachine* self, hkbContext* context, int eventId) {
     unsigned int stateId;
     if (eventId != -1 && (self->transitionToNextHigherStateEventID == eventId || self->transitionToNextLowerStateEventID == eventId)) {
         if (self->states.size > 1) {
@@ -55,7 +55,7 @@ extern "C" void sub_140af7a90(hkbStateMachine* self, Struct_140c40020* context, 
                 hkbStateMachine_setState(self, stateId, context, 0, true, false);
         }
     } else if (self->canTransition((char*)((Struct_140af7a90_unk00*)context->character)->unk58)) {
-        Struct_140af7a90_v6* unk08 = (Struct_140af7a90_v6*)context->rootBehavior;
+        Struct_140af7a90_v6* unk08 = (Struct_140af7a90_v6*)(*(uint64_t*)&context->behavior);
         Struct_140af7a90_v7* unk00 = (Struct_140af7a90_v7*)context->character;
         int currentStateID = self->currentStateID;
         Buf buffer;

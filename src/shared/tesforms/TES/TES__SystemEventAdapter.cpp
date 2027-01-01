@@ -17,17 +17,13 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // sub_1401abb50: TES::SystemEventAdapter ctor - set vptr, clear flag byte, register self with event source from sub_141598ef0()+8.
 TES__SystemEventAdapter* TES__SystemEventAdapter::SystemEventAdapter_1401abb50() {
     SKD_FN(1401abb50);
-    try {
-        // vptr of SystemEventAdapter
-        *(void**)this = TES_SystemEventAdapter_vftable;
-        // flag byte at +8, cleared before registration
-        this->unk08 = 0;
-        BSWin32SystemUtility* sys = BSWin32SystemUtility_func();  // src: GUESS (high) (return type from prototype)
-        // register with the event source embedded at sys->sinks
-        BSTEventSource_RegisterSink_b5440(&sys->sinks, this);
-    } catch (...) {
-        throw;
-    }
+    // vptr of SystemEventAdapter
+    *(void**)this = TES_SystemEventAdapter_vftable;
+    // flag byte at +8, cleared before registration
+    this->unk08 = 0;
+    BSWin32SystemUtility* sys = BSWin32SystemUtility_func();  // src: GUESS (high) (return type from prototype)
+    // register with the event source embedded at sys->sinks
+    BSTEventSource_RegisterSink_b5440(&sys->sinks, this);
     return this;
 }
 

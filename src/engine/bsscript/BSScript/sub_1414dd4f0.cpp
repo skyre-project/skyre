@@ -49,51 +49,47 @@ extern "C" int DAT_1433d38f8;
 extern "C" void* DAT_1433d38e8;
 extern "C" void* DAT_1433d38f0;
 
-extern "C" bool sub_1414dd4f0(clib::BSTArray<void>* table /* src: GUESS (medium) */, Struct_1414dd4f0_entries* entries /* src: GUESS (medium) */, Struct_1414dd4f0_key* key /* src: GUESS (medium) */, unsigned* outId /* src: GUESS (high) */) {
-    try {
-        *outId = 0;
-        if (!table->data) return false;
-        int mask = (int)table->capacity - 1;  // src: GUESS (high) -- slot count minus one
-        unsigned hash;  // src: GUESS (medium)
-        BSCRC32_GenerateCRC_e2240(&hash, (char*)key->keyPtr, 2);
-        u64 homeSlot = mask & hash;  // src: GUESS (medium)
-        hash = homeSlot;
-        unsigned probeSlot = homeSlot;  // src: GUESS (medium)
-        unsigned id = ((unsigned*)table->data)[homeSlot];  // src: GUESS (medium)
-        if (id == 0x1FFFF) return false;
-        int* epoch = &_Init_thread_epoch;
-        bool found;  // src: GUESS (high)
-        do {
-            void** entryPtr;  // src: GUESS (medium)
-            if (id >= entries->count) {
-                if (BSScript_Internal_StackIndexMap_GetIndex_guard > *epoch) {
-                    crt_Init_thread_header(&BSScript_Internal_StackIndexMap_GetIndex_guard);
-                    if (BSScript_Internal_StackIndexMap_GetIndex_guard == -1) {
-                        Opaque_1414dd4f0_newDefault* newDefault = (Opaque_1414dd4f0_newDefault*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
-                        BSFixedString_ctor_b1040(&BSScript_Internal_StackIndexMap_GetIndex_static_BSFixedString, newDefault);
-                        BSScript_Internal_StackIndexMap_GetIndex_static_ptr = 0;
-                        crt_atexit(dtor_1417c0650);
-                        crt_Init_thread_footer(&BSScript_Internal_StackIndexMap_GetIndex_guard);
-                    }
+extern "C" bool sub_1414dd4f0(clib::BSTArray<void>* table /* src: GUESS (medium) */, Struct_1414dd4f0_entries* entries /* src: GUESS (medium) */, Struct_1414dd4f0_key* key /* src: GUESS (medium) */, unsigned* outId /* src: GUESS (high) */) throw(...) {
+    *outId = 0;
+    if (!table->data) return false;
+    int mask = (int)table->capacity - 1;  // src: GUESS (high) -- slot count minus one
+    unsigned hash;  // src: GUESS (medium)
+    BSCRC32_GenerateCRC_e2240(&hash, (char*)key->keyPtr, 2);
+    u64 homeSlot = mask & hash;  // src: GUESS (medium)
+    hash = homeSlot;
+    unsigned probeSlot = homeSlot;  // src: GUESS (medium)
+    unsigned id = ((unsigned*)table->data)[homeSlot];  // src: GUESS (medium)
+    if (id == 0x1FFFF) return false;
+    int* epoch = &_Init_thread_epoch;
+    bool found;  // src: GUESS (high)
+    do {
+        void** entryPtr;  // src: GUESS (medium)
+        if (id >= entries->count) {
+            if (BSScript_Internal_StackIndexMap_GetIndex_guard > *epoch) {
+                crt_Init_thread_header(&BSScript_Internal_StackIndexMap_GetIndex_guard);
+                if (BSScript_Internal_StackIndexMap_GetIndex_guard == -1) {
+                    Opaque_1414dd4f0_newDefault* newDefault = (Opaque_1414dd4f0_newDefault*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
+                    BSFixedString_ctor_b1040(&BSScript_Internal_StackIndexMap_GetIndex_static_BSFixedString, newDefault);
+                    BSScript_Internal_StackIndexMap_GetIndex_static_ptr = 0;
+                    crt_atexit(dtor_1417c0650);
+                    crt_Init_thread_footer(&BSScript_Internal_StackIndexMap_GetIndex_guard);
                 }
-                entryPtr = &BSScript_Internal_StackIndexMap_GetIndex_static_BSFixedString;
-            } else {
-                entryPtr = (void**)(entries->elements)[id].unk00;
             }
-            char* entryKey = (char*)*entryPtr;  // src: GUESS (medium)
-            char* keyPtr = (char*)key->keyPtr;  // src: GUESS (medium)
-            found = entryKey == keyPtr;
-            if (entryKey == keyPtr) {
-                *outId = id;
-            } else {
-                probeSlot = mask & (probeSlot + 1);
-                id = ((unsigned*)table->data)[probeSlot];
-            }
-            if (entryKey == keyPtr) break;
-            if (id == 0x1FFFF) break;
-        } while (probeSlot != (unsigned)homeSlot);
-        return found;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+            entryPtr = &BSScript_Internal_StackIndexMap_GetIndex_static_BSFixedString;
+        } else {
+            entryPtr = (void**)(entries->elements)[id].unk00;
+        }
+        char* entryKey = (char*)*entryPtr;  // src: GUESS (medium)
+        char* keyPtr = (char*)key->keyPtr;  // src: GUESS (medium)
+        found = entryKey == keyPtr;
+        if (entryKey == keyPtr) {
+            *outId = id;
+        } else {
+            probeSlot = mask & (probeSlot + 1);
+            id = ((unsigned*)table->data)[probeSlot];
+        }
+        if (entryKey == keyPtr) break;
+        if (id == 0x1FFFF) break;
+    } while (probeSlot != (unsigned)homeSlot);
+    return found;  // src: GUESS (low)
 }

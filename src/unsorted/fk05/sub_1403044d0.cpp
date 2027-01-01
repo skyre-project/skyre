@@ -1,6 +1,6 @@
 // name: UpdateRefLocalTransformRelativeToNode  // src: GUESS (confidence: low) (inverts a node's world matrix, multiplies the ref's transform by it, writes matrix, position and sca)
 // sub_1403044d0: transforms a TESObjectREFR's world transform into a target NiAVObject's local space
-#include "types/Struct_1402da3d0.h"
+#include "types/_nested.h"
 #include "types/TESObjectREFR.h"
 #include "types/NiAVObject.h"
 #include "types/bhkWorld.h"
@@ -74,7 +74,7 @@ extern "C" void sub_1403044d0(NiAVObject* worldNode /* src: GUESS (medium) */, T
     (*(void (**)(float*, char*, bool))(*(uint64_t*)worldNode + 0x1A8))((float*)worldNode, (char*)localNode, true);
 
     NiMatrix3 refMat;
-    reference->GetOrientation((Struct_1402da3d0*)&refMat);
+    reference->GetOrientation((clib::NiMatrix3*)&refMat);
 
     const NiMatrix3* worldMat = (const NiMatrix3*)&worldNode->world;
     NiMatrix3 invMat = worldMat->Inverse();

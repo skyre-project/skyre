@@ -11,7 +11,7 @@ struct TESIdleForm;  // classhdr: method type
 struct TESObjectREFR;  // classhdr: method type
 struct BGSCameraPathManager {
     SKD_METHOD void CreateDefaultPath();                // sub_140317f10
-    SKD_METHOD void Destruct_140317ec0();               // sub_140317ec0
+    __declspec(noinline) void Destruct_140317ec0();               // sub_140317ec0
     SKD_METHOD long long AddLoadedPath(BGSCameraPath* item /* src: GUESS (low) */); // sub_140318020
     SKD_METHOD long long InitLoadedPaths();             // sub_140318050
     SKD_METHOD __int64 DestroyRootPathArrayForms();     // sub_1403181f0

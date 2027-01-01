@@ -1,5 +1,5 @@
 // name: hkbBehaviorClient::hkbBehaviorClient  // src: FO4_PDB (hkbBehaviorClient::hkbBehaviorClient, vtref sim 0.72)
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 #include "global_names.h"
 // sub_141104610: hkbBehaviorClient-style ctor; sets vtables, zero-inits fields, inits two sub-objects, returns this.
 
@@ -25,7 +25,7 @@ struct Struct_141104610_b {
 };
 static_assert(sizeof(Struct_141104610_b) == 0x80, "Struct_141104610_b layout");
 }
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" char DAT_141a97e60[];
 extern "C" char DAT_141a97e80[];
 

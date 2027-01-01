@@ -26,28 +26,24 @@ static_assert(sizeof(Struct_1402b9d90_table) == 0x10, "Struct_1402b9d90_table la
 extern "C" char* DAT_1431df168;
 extern "C" unsigned int DAT_1431df178;
 
-extern "C" void sub_1402b9d90() {
-    try {
-        Struct_1402b9d90_table* table = (Struct_1402b9d90_table*)g_DestroyReferenceArray_data;  // src: GUESS (medium) global entry table base
-        if (table) {
-            unsigned int remaining = g_TESObjectCELL_ReleaseGlobalRefTable_BSTArrayBase;  // src: GUESS (medium) entry count
-            if (remaining) {
-                char* entry = (char*)&table->reference;  // src: GUESS (medium) first entry's object slot (16-byte stride)
-                do {
-                    Struct_1402b9d90_refObj* refObj = (Struct_1402b9d90_refObj*)*(char**)entry;  // src: GUESS (low) refcounted object pointer
-                    if (refObj) {
-                        NiRefObject* innerObj = (NiRefObject*)&refObj->handleRefObject;  // src: GUESS (low) inner object owned by refObj
-                        // Last reference (refcount drops to zero) releases the inner object.
-                        if (((_InterlockedExchangeAdd((volatile long*)&refObj->handleRefCount, -1) - 1) & 0x3ff) == 0)
-                            innerObj->DeleteThis();
-                    }
-                    entry += 0x10;
-                    --remaining;
-                } while (remaining);
-            }
-            g_TESObjectCELL_ReleaseGlobalRefTable_BSTArrayBase = 0;
+extern "C" void sub_1402b9d90() throw(...) {
+    Struct_1402b9d90_table* table = (Struct_1402b9d90_table*)g_DestroyReferenceArray_data;  // src: GUESS (medium) global entry table base
+    if (table) {
+        unsigned int remaining = g_TESObjectCELL_ReleaseGlobalRefTable_BSTArrayBase;  // src: GUESS (medium) entry count
+        if (remaining) {
+            char* entry = (char*)&table->reference;  // src: GUESS (medium) first entry's object slot (16-byte stride)
+            do {
+                Struct_1402b9d90_refObj* refObj = (Struct_1402b9d90_refObj*)*(char**)entry;  // src: GUESS (low) refcounted object pointer
+                if (refObj) {
+                    NiRefObject* innerObj = (NiRefObject*)&refObj->handleRefObject;  // src: GUESS (low) inner object owned by refObj
+                    // Last reference (refcount drops to zero) releases the inner object.
+                    if (((_InterlockedExchangeAdd((volatile long*)&refObj->handleRefCount, -1) - 1) & 0x3ff) == 0)
+                        innerObj->DeleteThis();
+                }
+                entry += 0x10;
+                --remaining;
+            } while (remaining);
         }
-    } catch (...) {
-        throw;
+        g_TESObjectCELL_ReleaseGlobalRefTable_BSTArrayBase = 0;
     }
 }

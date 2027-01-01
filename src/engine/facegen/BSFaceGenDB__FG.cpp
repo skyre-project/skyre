@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
-#include "types/BSResourceCachedMeshEntry.h"
+#include "types/BSResourceEntry.h"
 #include "skd_ints.h"
 #include "types/Struct_1404291e0.h"
 #include "global_names.h"  // global names
@@ -267,10 +267,10 @@ bool BSFaceGenDB__FG::GetCached(char* Source /* src: GUESS (high) */, s64* outEn
     }
     long long* slot = (long long*)BSResource_FindEntrySlot(cache, key, g_BSResource_EntryDB_GetOrCreateEntry_2b810_pNode);  // src: GUESS (medium) hash bucket slot
     if (slot) {
-        BSResourceCachedMeshEntry* entry = (BSResourceCachedMeshEntry*)*slot;  // src: GUESS (medium) entry pointer in the bucket
+        BSResourceEntry* entry = (BSResourceEntry*)*slot;  // src: GUESS (medium) entry pointer in the bucket
         if (entry) {
-            if ((char*)entry != g_BSResource_EntryDB_GetOrCreateEntry_2b810_pNode && entry->dirCRC == (int)key->dir && (long long)entry->unk00 == *(long long*)key && (((entry->stateAndRefCount & 0x70000000) - 0x30000000) & 0xEFFFFFFF) == 0) {
-                _InterlockedIncrement((volatile long*)&entry->stateAndRefCount);
+            if ((char*)entry != g_BSResource_EntryDB_GetOrCreateEntry_2b810_pNode && entry->nameDir == (int)key->dir && (long long)(*(int64_t*)&entry->nameFile) == *(long long*)key && (((entry->refCount & 0x70000000) - 0x30000000) & 0xEFFFFFFF) == 0) {
+                _InterlockedIncrement((volatile long*)&entry->refCount);
                 ++cache->hitCount;
                 result = (long long)entry;
             }

@@ -1,6 +1,6 @@
 // name: ShutdownRefObjectArray  // src: GUESS (confidence: low) (releases refcounted entries at self+8, frees the buffer, clears a global; called from ReleaseGlobalS)
 // sub_14054f700: clears a pointer array at a1+8 (releasing each non-null entry), resets its count, then calls the container teardown and clears a global.
-#include "types/Struct_14054f690.h"
+#include "types/BGSSynchronizedAnimationManager.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -28,7 +28,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" __int64 sub_1405513f0(void* self);
 extern "C" void* DAT_1431df410;
 
-extern "C" __int64 sub_14054f700(Struct_14054f690* self /* src: GUESS (medium) */) {
+extern "C" __int64 sub_14054f700(BGSSynchronizedAnimationManager* self /* src: GUESS (medium) */) {
     Struct_14054f700_container* container = (Struct_14054f700_container*)((Struct_14054f700_self*)self)->entryList;  // src: GUESS (medium) (container at self+8)
     void** cur = 0;  // src: GUESS (medium) (iterator over entries)
     unsigned count;  // src: GUESS (medium) (entry count at container+0x10)

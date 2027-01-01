@@ -33,8 +33,8 @@ struct BSMusicManager {
     uint32_t pad34;                           // 34  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSMusicManager* InitSDM();               // sub_1411b45f0
-    SKD_METHOD void Update();                           // sub_1411b48b0
+    __declspec(noinline) BSMusicManager* InitSDM();               // sub_1411b45f0
+    __declspec(noinline) void Update();                           // sub_1411b48b0
     SKD_METHOD BSEventNotifyControl ProcessEvent(BSMusicEvent* msg__p);   // sub_1411b4a80
     SKD_METHOD BSMusicManager* DeletingDtor(unsigned int flags);       // sub_1411b5050
     SKD_METHOD void StopAll();                          // sub_1411b4780

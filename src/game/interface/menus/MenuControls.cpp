@@ -89,32 +89,28 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 MenuControls* MenuControls::Construct() {
     SKD_FN(14095ed10);
     Struct_14095ed10_self* self /* src: GUESS (medium) */ = (Struct_14095ed10_self*)this;
-    try {
-        self->vtbl = BSTEventSink_InputEvent_Ptr_vftable;
-        unsigned long long selfBits = (unsigned long long)&self->unk10[0];  // src: GUESS (low) address held as an integer for the null check
-        g_pMenuControls = selfBits ? (void*)(selfBits - 0x10) : 0;
-        self->vtbl = MenuControls_vftable;
-        self->menuEventSink = MenuControls_vftable_BSTEventSink;
-        Struct_14095ed10_subobj* subobj = (Struct_14095ed10_subobj*)&self->handlers;  // src: GUESS (low) first embedded sub-object at +0x18
-        BSTArrayHeapAllocator_ctor((char*)subobj);
-        BSTArrayBase_ctor((char*)&subobj->handlerCount);
-        BSTArrayHeapAllocator_ctor((char*)&self->regBuffer);  // src: GUESS (low)
-        BSTArrayBase_ctor((char*)&self->extraHandlerCount);  // src: GUESS (low)
-        this->clickHandler = nullptr;
-        this->directionHandler = nullptr;
-        this->consoleOpenHandler = nullptr;
-        this->quickSaveLoadHandler = nullptr;
-        this->menuOpenHandler = nullptr;
-        this->favoritesHandler = nullptr;
-        this->screenshotHandler = nullptr;
-        self->isProcessing = 0;
-        BSTEventSource_RegisterSink_44f40(g_Main_ctor_ptr, self);  // src: GUESS (low)
-        BSTEventSource_MenuModeChangeEvent_RegisterSink(((Struct_14095ed10_DAT_14219e5c0*)UI_pInstance)->unk60, &self->menuEventSink);  // src: GUESS (low)
-        MenuControls_CreateInputHandlers(self);  // src: GUESS (low)
-        return (MenuControls*)self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    self->vtbl = BSTEventSink_InputEvent_Ptr_vftable;
+    unsigned long long selfBits = (unsigned long long)&self->unk10[0];  // src: GUESS (low) address held as an integer for the null check
+    g_pMenuControls = selfBits ? (void*)(selfBits - 0x10) : 0;
+    self->vtbl = MenuControls_vftable;
+    self->menuEventSink = MenuControls_vftable_BSTEventSink;
+    Struct_14095ed10_subobj* subobj = (Struct_14095ed10_subobj*)&self->handlers;  // src: GUESS (low) first embedded sub-object at +0x18
+    BSTArrayHeapAllocator_ctor((char*)subobj);
+    BSTArrayBase_ctor((char*)&subobj->handlerCount);
+    BSTArrayHeapAllocator_ctor((char*)&self->regBuffer);  // src: GUESS (low)
+    BSTArrayBase_ctor((char*)&self->extraHandlerCount);  // src: GUESS (low)
+    this->clickHandler = nullptr;
+    this->directionHandler = nullptr;
+    this->consoleOpenHandler = nullptr;
+    this->quickSaveLoadHandler = nullptr;
+    this->menuOpenHandler = nullptr;
+    this->favoritesHandler = nullptr;
+    this->screenshotHandler = nullptr;
+    self->isProcessing = 0;
+    BSTEventSource_RegisterSink_44f40(g_Main_ctor_ptr, self);  // src: GUESS (low)
+    BSTEventSource_MenuModeChangeEvent_RegisterSink(((Struct_14095ed10_DAT_14219e5c0*)UI_pInstance)->unk60, &self->menuEventSink);  // src: GUESS (low)
+    MenuControls_CreateInputHandlers(self);  // src: GUESS (low)
+    return (MenuControls*)self;  // src: GUESS (low)
 }
 
 namespace menu_input {

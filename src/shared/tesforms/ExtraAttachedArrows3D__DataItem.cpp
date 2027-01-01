@@ -19,7 +19,6 @@
 #include "skd_ints.h"
 #include "types/PlayerCharacter.h"
 #include "global_names.h"  // global names
-#include "types/Struct_14018adb0.h"
 struct BSFadeNode;
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void TaskQueueInterface_QueueNodeDetach(void* a, BSFadeNode* obj);  // 140667ad0
@@ -143,22 +142,7 @@ struct Struct_14018b020_node {
 };
 static_assert(sizeof(Struct_14018b020_node) == 0x38, "Struct_14018b020_node layout");
 }
-namespace {
-// Struct_14018a870_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14018a870_self {
-    unsigned char _pad_0[0x8];
-    long long startTime;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14018a870_self) == 0x10, "Struct_14018a870_self layout");
-}
 extern "C" float DAT_142077628;
-namespace {
-// Struct_14018a8c0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14018a8c0_holder {
-    void* holderObj;  // 00  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14018a8c0_holder) == 0x8, "Struct_14018a8c0_holder layout");
-}
 namespace {
 // Struct_14018a8c0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14018a8c0_target {
@@ -373,7 +357,7 @@ bool ExtraAttachedArrows3D__DataItem::GetTreeIndex(BSFadeNode* searchCtx /* src:
 // sub_14018a870: returns (GetTickCount() - *(int64*)(a1+8)) as float (2^64 wrap if negative) >= DAT_142077628*1000.
 bool ExtraAttachedArrows3D__DataItem::IsExpired() {
     SKD_FN(14018a870);
-    Struct_14018a870_self* self /* src: GUESS (medium) */ = (Struct_14018a870_self*)this;
+    ExtraAttachedArrows3D__DataItem* self /* src: GUESS (medium) */ = (ExtraAttachedArrows3D__DataItem*)this;
     unsigned twoTo64Bits = 0x5F800000;  // src: GUESS (high) bit pattern of float 2^64
     float two64 = *(float*)&twoTo64Bits;  // src: GUESS (high)
     u64 tickNow = GetTickCount();  // src: GUESS (high) GetTickCount call
@@ -389,9 +373,9 @@ bool ExtraAttachedArrows3D__DataItem::IsExpired() {
 // sub_14018a8c0: pointer-chain predicate on *a1 (vfunc+0x28, flags +0xF4, float +0x130, byte +0x109)
 bool ExtraAttachedArrows3D__DataItem::IsVisible() {
     SKD_FN(14018a8c0);
-    Struct_14018a8c0_holder* holder /* src: GUESS (medium) */ = (Struct_14018a8c0_holder*)this;
+    ExtraAttachedArrows3D__DataItem* holder /* src: GUESS (medium) */ = (ExtraAttachedArrows3D__DataItem*)this;
     Struct_14018a8c0_target* target;  // src: GUESS (medium)
-    char* holderObj = (char*)holder->holderObj;  // src: GUESS (medium)
+    char* holderObj = (char*)holder->arrow3D;  // src: GUESS (medium)
     if (holderObj) {
         target = (Struct_14018a8c0_target*)(*(void* (**)(void*))(*(char**)holderObj + 0x28))(holderObj);
         if (!target)
@@ -423,7 +407,7 @@ void ExtraAttachedArrows3D__DataItem::FadeOut() {
 // sub_14018ff30: release a refcounted handle at a1 (clear ptr, decrement refcount, destroy on last ref, zero +8/+0x10)
 long long ExtraAttachedArrows3D__DataItem::Release() {
     SKD_FN(14018ff30);
-    Struct_14018adb0* self /* src: GUESS (medium) */ = (Struct_14018adb0*)this;
+    ExtraAttachedArrows3D__DataItem* self /* src: GUESS (medium) */ = (ExtraAttachedArrows3D__DataItem*)this;
     volatile Struct_14018ff30_refObj* refObj = (Struct_14018ff30_refObj*)*(volatile long**)self;  // src: GUESS (medium)
     long long result = 0;  // src: GUESS (medium)
     if (refObj) {

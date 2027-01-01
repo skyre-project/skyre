@@ -7,7 +7,6 @@
 #include "types/NiRefObject.h"
 #include "types/Struct_141539f10.h"
 #include "types/Struct_1407f7ce0.h"
-#include "types/Struct_14043c9d0.h"
 #include "types/NiCamera.h"
 #include "types/Sun.h"
 #include "types/BSImagespaceShader.h"

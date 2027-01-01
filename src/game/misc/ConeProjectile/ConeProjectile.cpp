@@ -343,25 +343,21 @@ static_assert(sizeof(Struct_1407e3300_dataPtr) == 0xF0, "Struct_1407e3300_dataPt
 // ConeProjectile constructor (sub_1407e1630): base init, vtable stores, member ctors, tag byte 0x44.
 ConeProjectile* ConeProjectile::Construct_1407e1630() {
     SKD_FN(1407e1630);
-    try {
-        this->Construct_1407f8850();
-        (*(void**)this) = ConeProjectile_vftable;
-        (*(void**)&static_cast<BSHandleRefObject&>(*this)) = ConeProjectile_vftable_BSHandleRefObject;
-        (*(void**)&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*this)) = ConeProjectile_vftable_BSTEventSink;
-        (*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this)) = ConeProjectile_vftable_IAnimationGraphManagerHolder;
-        // zero the tail POD fields in 8-byte pairs (impactResult+environmentTimer, coneAngleTangent+initialCollisionSphereRadius)
-        *(unsigned long long*)&this->impactResult = 0;
-        *(unsigned long long*)&this->coneAngleTangent = 0;
-        *(unsigned long long*)&this->origin.x = 0;
-        *(unsigned int*)&this->origin.z = 0;
-        this->collisionShape = nullptr;
-        BSTArrayHeapAllocator_ctor((char*)&this->collisions);
-        BSTArrayBase_ctor((char*)&this->collisions.size);
-        this->formType = 0x44;
-        return this;
-    } catch (...) {
-        throw;
-    }
+    this->Construct_1407f8850();
+    (*(void**)this) = ConeProjectile_vftable;
+    (*(void**)&static_cast<BSHandleRefObject&>(*this)) = ConeProjectile_vftable_BSHandleRefObject;
+    (*(void**)&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*this)) = ConeProjectile_vftable_BSTEventSink;
+    (*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this)) = ConeProjectile_vftable_IAnimationGraphManagerHolder;
+    // zero the tail POD fields in 8-byte pairs (impactResult+environmentTimer, coneAngleTangent+initialCollisionSphereRadius)
+    *(unsigned long long*)&this->impactResult = 0;
+    *(unsigned long long*)&this->coneAngleTangent = 0;
+    *(unsigned long long*)&this->origin.x = 0;
+    *(unsigned int*)&this->origin.z = 0;
+    this->collisionShape = nullptr;
+    BSTArrayHeapAllocator_ctor((char*)&this->collisions);
+    BSTArrayBase_ctor((char*)&this->collisions.size);
+    this->formType = 0x44;
+    return this;
 }
 
 // sub_1407e16e0  name: ConeProjectile::ConeProjectile  // src: LE_MAP (??0ConeProjectile@@QAE@ABVLaunchData@Projectile@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -371,26 +367,22 @@ ConeProjectile* ConeProjectile::Construct_1407e1630() {
 ConeProjectile* ConeProjectile::Construct_1407e16e0(char* src__p /* src: GUESS (medium) */) {
     clib::BSTArray<void>* src = (clib::BSTArray<void>*)src__p;
     SKD_FN(1407e16e0);
-    try {
-        this->Construct_1407f8a50((char*)src);
-        (*(void**)this) = vtbl_14193dea0;
-        (*(void**)&static_cast<BSHandleRefObject&>(*this)) = vtbl_14193e4c0;
-        (*(void**)&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*this)) = vtbl_14193e4d8;
-        (*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this)) = vtbl_14193e4f0;
-        *(void**)&this->impactResult = 0;
-        *(void**)&this->coneAngleTangent = 0;
-        *(void**)&this->origin.x = 0;
-        *(unsigned*)&((ConeProjectile*)((void**)this))->origin.z = 0;
-        this->collisionShape = 0;
-        BSTArrayHeapAllocator_ctor((char*)&this->collisions);
-        BSTArrayBase_ctor((char*)&this->collisions.size);
-        this->formType = 0x44;
-        *(unsigned*)&((ConeProjectile*)((void**)this))->origin.x = src->capacity;
-        *(unsigned*)&((ConeProjectile*)((void**)this))->origin.y = src->pad0C;
-        *(unsigned*)&((ConeProjectile*)((void**)this))->origin.z = src->size;
-    } catch (...) {
-        throw;
-    }
+    this->Construct_1407f8a50((char*)src);
+    (*(void**)this) = vtbl_14193dea0;
+    (*(void**)&static_cast<BSHandleRefObject&>(*this)) = vtbl_14193e4c0;
+    (*(void**)&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*this)) = vtbl_14193e4d8;
+    (*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this)) = vtbl_14193e4f0;
+    *(void**)&this->impactResult = 0;
+    *(void**)&this->coneAngleTangent = 0;
+    *(void**)&this->origin.x = 0;
+    *(unsigned*)&((ConeProjectile*)((void**)this))->origin.z = 0;
+    this->collisionShape = 0;
+    BSTArrayHeapAllocator_ctor((char*)&this->collisions);
+    BSTArrayBase_ctor((char*)&this->collisions.size);
+    this->formType = 0x44;
+    *(unsigned*)&((ConeProjectile*)((void**)this))->origin.x = src->capacity;
+    *(unsigned*)&((ConeProjectile*)((void**)this))->origin.y = src->pad0C;
+    *(unsigned*)&((ConeProjectile*)((void**)this))->origin.z = src->size;
     return this;
 }
 

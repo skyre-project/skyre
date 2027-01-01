@@ -53,34 +53,30 @@ struct Pr {
 typedef Pr* (*VFn)(char*, Pr*, char*, unsigned int, int);
 }
 
-extern "C" long long* sub_141304c70(Struct_141304c70_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */) {
+extern "C" long long* sub_141304c70(Struct_141304c70_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */) throw(...) {
     Struct_141304c70_v4* newTask;
     Pr* movedPair;
     long long callable;
     Pr pa;
     Pr pb;
     unsigned int f = 0;
-    try {
-        newTask = (Struct_141304c70_v4*)g_bnet_ModDetails_dtor_pItem(0x2C0);
-        newTask->vtbl = bnet_detail_CallbackImpl_1_void_t_Message_vftable;
-        char* unk08 = self->callable;
-        if (unk08) {
-            movedPair = (*(VFn*)(*(char**)unk08 + 0x10))(unk08, &pb, (char*)&newTask->callableStorage, 0x60, 0);
-            f = 4;
-            callable = movedPair->a;
-        } else {
-            pa.b = 0;
-            movedPair = &pa;
-            f = 8;
-            callable = 0;
-        }
-        newTask->callable = callable;
-        newTask->callableDeleter = movedPair->b;
-        movedPair->a = 0;
-        movedPair->b = 0;
-    } catch (...) {
-        throw;
+    newTask = (Struct_141304c70_v4*)g_bnet_ModDetails_dtor_pItem(0x2C0);
+    newTask->vtbl = bnet_detail_CallbackImpl_1_void_t_Message_vftable;
+    char* unk08 = self->callable;
+    if (unk08) {
+        movedPair = (*(VFn*)(*(char**)unk08 + 0x10))(unk08, &pb, (char*)&newTask->callableStorage, 0x60, 0);
+        f = 4;
+        callable = movedPair->a;
+    } else {
+        pa.b = 0;
+        movedPair = &pa;
+        f = 8;
+        callable = 0;
     }
+    newTask->callable = callable;
+    newTask->callableDeleter = movedPair->b;
+    movedPair->a = 0;
+    movedPair->b = 0;
     if (f & 8u) {
         f &= ~8u;
         if (pa.b) ((void (*)(long long))pa.b)(pa.a);

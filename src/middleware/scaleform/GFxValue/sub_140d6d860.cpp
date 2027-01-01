@@ -1,16 +1,16 @@
 // name: GASArrayObject::SetElement  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.652, 1 matched callees agree; declared void GASArrayObject::SetElement(int,GASValue const &))
 // Bounds-checked indexed slot lazy-alloc (0x20-byte object via MM vtbl+0x70), then sub_140d0be80(slot, src).
 #include "types/GASValue.h"
-#include "types/GVClass_141a2c670.h"
+#include "types/GASArrayObject.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140d6d860(GVClass_141a2c670* self /* src: GUESS (medium) */, int index /* src: GUESS (low) */, GASValue* src /* src: GUESS (medium) */) {
+extern "C" void sub_140d6d860(GASArrayObject* self /* src: GUESS (medium) */, int index /* src: GUESS (low) */, GASValue* src /* src: GUESS (medium) */) {
     if (index < 0 || index >= *(int*)&self->elementCount)
         return;
-    self->unk94 = 0;
+    self->hasOwnLength = 0;
     long long idx = index;
     long long off = idx * 8;
     if (*(void**)((char*)self->elements + off) == 0) {

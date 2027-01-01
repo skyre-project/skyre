@@ -18,17 +18,15 @@ struct Rec {
 };
 }
 
-extern "C" void sub_14057ce90(s64 text /* src: GUESS (high) */) {
+extern "C" void sub_14057ce90(s64 text /* src: GUESS (high) */) throw(...) {
     unsigned r = g_LoginMenu_ResetGlobals_int & 0x8f;
     if (r >= 2) {
         Rec s;
-        try {
-            s.a = 0;
-            s.b = 4;
-            s.c = text;
-            GFxValue_ObjectInterface_Invoke(g_LoginMenu_ResetGlobals_pGFxValue, g_pVObj, 0, str_ShowSpinner, &s, 1, r == 8);
-            if ((s.b >> 6) & 1)
-                GFxValue_ObjectInterface_ObjectRelease(s.a, &s, s.c);
-        } catch (...) { throw; }
+        s.a = 0;
+        s.b = 4;
+        s.c = text;
+        GFxValue_ObjectInterface_Invoke(g_LoginMenu_ResetGlobals_pGFxValue, g_pVObj, 0, str_ShowSpinner, &s, 1, r == 8);
+        if ((s.b >> 6) & 1)
+            GFxValue_ObjectInterface_ObjectRelease(s.a, &s, s.c);
     }
 }

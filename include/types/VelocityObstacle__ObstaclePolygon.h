@@ -9,7 +9,7 @@
 
 struct VelocityObstacle__ObstaclePolygon {
     SKD_METHOD unsigned int* ObstaclePolygon();         // sub_141247d00
-    SKD_METHOD void Destruct_141247d70();               // sub_141247d70
+    __declspec(noinline) void Destruct_141247d70();               // sub_141247d70
     SKD_METHOD bool CheckVelocity(const float* origin /* src: GUESS (medium) */, const float* delta /* src: GUESS (medium) */, float* outEnter /* src: GUESS (medium) */, float* outExit /* src: GUESS (medium) */); // sub_141247dd0
     SKD_METHOD char IsPointInside(float* point /* src: GUESS (low) */); // sub_1412482a0
 

@@ -1,5 +1,11 @@
-// name: FormFactory_RegisterType2E  // src: GUESS (confidence: low) (static-init macro registers factory sub_14173c090 with vtable for form ID 0x2e)
-// 0x140007b90: form-factory static-init thunk (see static_init_form_factory.h)
-#include "static_init_form_factory.h"
-#include "global_names.h"
-M1C_FAC(sub_140007b90, g_ConcreteFormFactory_AlchemyItem_46, IFormFactory_InitStatic, 0x2e, vtbl_1417df308)
+// name: ConcreteFormFactory<AlchemyItem, 46>::StaticInit  // src: EXE (the object it constructs is the static one of ConcreteFormFactory<AlchemyItem, 46>, by its RTTI)
+#include "form_factory.h"
+
+extern "C" char DAT_1417df2c8[];
+extern "C" char vtbl_1417df308[];
+extern "C" form_factory::Factory<46, ConcreteFormFactory_AlchemyItem_46_vftable> DAT_142076000;
+extern "C" void ConcreteFormFactory_AlchemyItem_46_dtor();  // 14173c090
+
+extern "C" void sub_140007b90() {
+    g_ConcreteFormFactory_AlchemyItem_46.ConstructStatic(vtbl_1417df308, ConcreteFormFactory_AlchemyItem_46_dtor);
+}

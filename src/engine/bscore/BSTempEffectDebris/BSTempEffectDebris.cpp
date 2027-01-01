@@ -139,18 +139,14 @@ long long BSTempEffectDebris::Construct_1404aa290(TESObjectCELL* parent /* src: 
 // sub_1404aa3d0: BSTempEffectDebris ctor (base init, vtable, fields, then sub_1404aaa60 init)
 BSTempEffectDebris* BSTempEffectDebris::Construct_1404aa3d0(TESObjectCELL* owner /* src: GUESS (low) */, float lifetime /* src: GUESS (medium) */, char* debrisFileName /* src: GUESS (medium) */, long long debrisData /* src: GUESS (low) */, int* debrisCounter /* src: GUESS (low) */, char* modelPath /* src: GUESS (low) */, float* initPos /* src: GUESS (low) */, float* initRot /* src: GUESS (low) */, float scale /* src: GUESS (low) */, char flags /* src: GUESS (low) */, char unk40Init /* src: GUESS (medium) */) {
     SKD_FN(1404aa3d0);
-    try {
-        // xmm2 untouched: the incoming float lifetime passes through
-        this->Construct_1404a9860(owner, lifetime);
-        (*(void**)this) = BSTempEffectDebris_vftable;
-        this->debris3D = nullptr;
-        this->debrisFileName = debrisFileName;
-        *(char*)&this->useDebrisCounter = unk40Init;
-        this->forceDelete = 0;
-        BSTempEffectDebris_Init(this, (Actor*)debrisData, debrisCounter, modelPath, initPos, initRot, scale, flags);
-    } catch (...) {
-        throw;
-    }
+    // xmm2 untouched: the incoming float lifetime passes through
+    this->Construct_1404a9860(owner, lifetime);
+    (*(void**)this) = BSTempEffectDebris_vftable;
+    this->debris3D = nullptr;
+    this->debrisFileName = debrisFileName;
+    *(char*)&this->useDebrisCounter = unk40Init;
+    this->forceDelete = 0;
+    BSTempEffectDebris_Init(this, (Actor*)debrisData, debrisCounter, modelPath, initPos, initRot, scale, flags);
     return this;
 }
 

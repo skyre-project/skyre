@@ -115,8 +115,8 @@ struct bhkSpringAction : public bhkBinaryAction {
     // flat union member was: const bhkSpringAction_vtbl* vtbl;             // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor_1410c0a60(long long unk_arg /* src: GUESS (low) */); // sub_1410c0a60
-    SKD_METHOD bhkSpringAction* Create(void* context /* src: GUESS (low) */); // sub_1410c0b80
+    __declspec(noinline) void* DeletingDtor_1410c0a60(long long unk_arg /* src: GUESS (low) */) noexcept; // sub_1410c0a60
+    __declspec(noinline) bhkSpringAction* Create(void* context /* src: GUESS (low) */); // sub_1410c0b80
     SKD_METHOD __int64 CopyMembers(bhkSerializable* ctx /* src: GUESS (low) */, void* settings /* src: GUESS (low) */);      // sub_1410c0c60
     SKD_METHOD void* GetOrCreateSpringData(bool* wasNull /* src: GUESS (high) */); // sub_1410c0ce0
     __declspec(noinline) void KillCinfo(bool doFree /* src: GUESS (medium) */);  // sub_1410c0df0
@@ -124,8 +124,8 @@ struct bhkSpringAction : public bhkBinaryAction {
     SKD_METHOD unsigned int SwapDataEndian(NiStream* input /* src: GUESS (low) */); // sub_1410c0ff0
     SKD_METHOD __int64 ByteSwapStreamData(NiStream* stream /* src: GUESS (medium) */); // sub_1410c1090
     __declspec(noinline) bhkSpringAction* DeletingDtor_1410c1380(int flag /* src: GUESS (medium) */) noexcept; // sub_1410c1380
-    SKD_METHOD long long sub_1410c1320(unsigned int fallbackIndex /* src: GUESS (medium) */); // sub_1410c1320
-    static SKD_METHOD bhkSpringAction* Create_1410c0aa0(); // sub_1410c0aa0
+    __declspec(noinline) long long sub_1410c1320(unsigned int fallbackIndex /* src: GUESS (medium) */); // sub_1410c1320
+    static __declspec(noinline) bhkSpringAction* Create_1410c0aa0(); // sub_1410c0aa0
     static __declspec(noinline) bhkSpringAction* Create_1410c1240() throw(...); // sub_1410c1240
 };
 

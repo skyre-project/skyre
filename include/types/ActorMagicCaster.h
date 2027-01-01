@@ -124,9 +124,9 @@ struct ActorMagicCaster : public MagicCaster, public SimpleAnimationGraphManager
     SKD_METHOD long long AdjustLight(float* offset /* src: GUESS (medium) */);                     // sub_1405c0c70
     SKD_METHOD void FinishLoadGame_1405c15e0();         // sub_1405c15e0
     SKD_METHOD long long AdjustActiveEffect(ActiveEffect* activeEffect /* src: GUESS (high) */, float power /* src: GUESS (medium) */, char adjustFlag /* src: GUESS (medium) */);           // sub_1405c1a70
-    SKD_METHOD void ModifyInitialAnimationState_1405c1b20(); // sub_1405c1b20
+    __declspec(noinline) void ModifyInitialAnimationState_1405c1b20(); // sub_1405c1b20
     SKD_METHOD void PostChangeAnimationManager(char* prevGraph /* src: GUESS (medium) */, char* nextGraph /* src: GUESS (medium) */);           // sub_1405c1c60
-    SKD_METHOD bool InitializeAnimationGraphVariables(char** aspNewGraph /* name src: FO4_PDB */); // sub_1405c1d00
+    __declspec(noinline) bool InitializeAnimationGraphVariables(char** aspNewGraph /* name src: FO4_PDB */); // sub_1405c1d00
     SKD_METHOD char SetupAnimEventSinks(long long* a_animGraph /* src: COMMONLIB */);           // sub_1405c1fa0
     SKD_METHOD BSEventNotifyControl ProcessEvent(BSAnimationGraphEvent* event /* src: GUESS (medium) */); // sub_1405c1fe0
     SKD_METHOD void CheckAttachCastingArt();            // sub_1405c2190

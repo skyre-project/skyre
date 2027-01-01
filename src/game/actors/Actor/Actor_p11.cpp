@@ -47,7 +47,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/BGSBodyPartData.h"
 #include "types/Struct_1401d36e0.h"
-#include "types/Struct_14067f1d0.h"
+#include "types/BGSBodyPart.h"
 #include "types/BGSDebris.h"
 #include <stddef.h>
 #include "types/MemoryManager.h"
@@ -1964,10 +1964,10 @@ NiAVObject* Actor::ExplodeLimb(unsigned int index /* src: GUESS (low) */, void* 
     TESRace* unk1f8 = this->race;
     if (manager || (unk1f8 && (manager = (BGSBodyPartData*)TESRace_GetBodyPartData((char*)unk1f8)) != nullptr) || (manager = (BGSBodyPartData*)BGSBodyPartData_pDefaultBodyPartData) != nullptr) {
         if (this->parentCell != nullptr) {
-            Struct_14067f1d0* item = (Struct_14067f1d0*)manager->GetBodyPart(index);  // src: GUESS (low)
-            if (item && ((uint8_t)item->unk7C & 8) != 0) {
+            BGSBodyPart* item = (BGSBodyPart*)manager->GetBodyPart(index);  // src: GUESS (low)
+            if (item && ((uint8_t)(*(char*)&item->flags) & 8) != 0) {
                 if (launch) {
-                    Opaque_140697510_unk90* unk90 = (Opaque_140697510_unk90*)item->unk90;
+                    Opaque_140697510_unk90* unk90 = (Opaque_140697510_unk90*)item->explosion;
                     float* posPtr = &xform->position;
                     if (unk90) {
                         LaunchData ld;
@@ -1985,11 +1985,11 @@ NiAVObject* Actor::ExplodeLimb(unsigned int index /* src: GUESS (low) */, void* 
                         ld.rot[8] = src->rotationLast;
                         Explosion_SpawnExplosion(&ld);
                     }
-                    BGSDebris* unk88 = (BGSDebris*)item->unk88;
+                    BGSDebris* unk88 = (BGSDebris*)item->explosionGenericDebris;
                     if (unk88) {
-                        uint8_t flag82 = item->unk82;
+                        uint8_t flag82 = item->explosionGenericDebrisCount;
                         if (flag82) {
-                            float mult = item->unk9C;
+                            float mult = item->explosionGenericDebrisScale;
                             TESObjectCELL* node60 = this->parentCell;
                             float val = this->GetScale();
                             unk88->SpawnDebris(node60, (int*)posPtr, flag82, val * mult);

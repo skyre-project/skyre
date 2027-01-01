@@ -29,38 +29,34 @@ struct Struct_141250490_fn {
     void* vtbl;                         // 00
     Struct_14124ff20* owner;            // 08
 };
-extern "C" __int64 sub_141250490(Struct_1404d1710* entry /* src: GUESS (low) */, Opaque_141250490_owner* owner /* src: GUESS (low) */, Struct_14124ff20* list /* src: GUESS (low) */) {
+extern "C" __int64 sub_141250490(Struct_1404d1710* entry /* src: GUESS (low) */, Opaque_141250490_owner* owner /* src: GUESS (low) */, Struct_14124ff20* list /* src: GUESS (low) */) throw(...) {
     unsigned index;  // src: GUESS (medium) index returned by sub_141250010
-    try {
-        index = FindFirstMatchingEntryIndex(owner, entry);
-        if (index == 0xFFFFFFFFu) {
-            FindOrAppendKeyIndex(((Struct_141250490_owner*)owner)->secondaryKeys, entry);
-        } else if ((long long)entry->primaryKey != (long long)entry->unk18 || entry->secondaryKey != entry->unk20 || entry->tertiaryKey != entry->unk28) {
-            unsigned found = 0xFFFFFFFFu;  // src: GUESS (medium) slot of index in list, or -1
-            unsigned count = list->count;  // src: GUESS (medium) list element count
-            unsigned i = 0;  // src: GUESS (medium) scan cursor over list elements
-            if (count) {
-                do {
-                    if (found != 0xFFFFFFFFu) break;
-                    found = i;
-                    if (((unsigned*)(list->indices))[i] != index)
-                        found = 0xFFFFFFFFu;
-                    i++;
-                } while (i < count);
-            }
-            if (found == 0xFFFFFFFFu) {
-                Struct_141250490_fn allocArgs;  // src: GUESS (medium) allocator functor state
-                allocArgs.vtbl = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-                allocArgs.owner = list;
-                unsigned newSlot;  // src: GUESS (low) new element slot returned by ReserveSlot
-                newSlot = BSTArrayBase_AddUninitialized(&list->count, &allocArgs,
-                                                        list->unk10, 4u);
-                if (newSlot != 0xFFFFFFFFu)
-                    ((unsigned*)(list->indices))[newSlot] = index;
-            }
+    index = FindFirstMatchingEntryIndex(owner, entry);
+    if (index == 0xFFFFFFFFu) {
+        FindOrAppendKeyIndex(((Struct_141250490_owner*)owner)->secondaryKeys, entry);
+    } else if ((long long)entry->primaryKey != (long long)entry->unk18 || entry->secondaryKey != entry->unk20 || entry->tertiaryKey != entry->unk28) {
+        unsigned found = 0xFFFFFFFFu;  // src: GUESS (medium) slot of index in list, or -1
+        unsigned count = list->count;  // src: GUESS (medium) list element count
+        unsigned i = 0;  // src: GUESS (medium) scan cursor over list elements
+        if (count) {
+            do {
+                if (found != 0xFFFFFFFFu) break;
+                found = i;
+                if (((unsigned*)(list->indices))[i] != index)
+                    found = 0xFFFFFFFFu;
+                i++;
+            } while (i < count);
         }
-    } catch (...) {
-        throw;
+        if (found == 0xFFFFFFFFu) {
+            Struct_141250490_fn allocArgs;  // src: GUESS (medium) allocator functor state
+            allocArgs.vtbl = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+            allocArgs.owner = list;
+            unsigned newSlot;  // src: GUESS (low) new element slot returned by ReserveSlot
+            newSlot = BSTArrayBase_AddUninitialized(&list->count, &allocArgs,
+                                                    list->unk10, 4u);
+            if (newSlot != 0xFFFFFFFFu)
+                ((unsigned*)(list->indices))[newSlot] = index;
+        }
     }
     return FindOrAppendKeyIndex(owner, (Struct_1404d1710*)&entry->unk18);
 }

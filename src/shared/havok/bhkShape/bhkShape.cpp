@@ -93,15 +93,11 @@ bool bhkShape::IsEqual(NiObject* object) {
 
 // sub_141082e30  name: bhkShape::~bhkShape  // src: LE_MAP (??1bhkShape@@UAE@XZ, matched by the vtables it references: bhkShape)
 // sub_141082e30: bhkShape deleting-dtor body (vptr set, base dtor, counter--, tail-call sub_1410828c0)
-void** bhkShape::DeletingDtor_141082e30(long long extra /* src: GUESS (low) */) {
+void** bhkShape::DeletingDtor_141082e30(long long extra /* src: GUESS (low) */) noexcept {
     SKD_FN(141082e30);
-    try {
-        // vptr is set to the bhkShape vtable before the base dtor runs
-        (*(void**)this) = bhkShape_vftable;
-        this->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    // vptr is set to the bhkShape vtable before the base dtor runs
+    (*(void**)this) = bhkShape_vftable;
+    this->bhkSerializable::Kill();
     // global live-object counter is decremented on destruction
     --bhkShape_iCount;
     return this->Destruct();

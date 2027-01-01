@@ -117,7 +117,7 @@ struct bhkWheelConstraint : public bhkConstraint {
     SKD_METHOD __int64 GetOrCreateCinfo(bool* wasEmpty /* src: GUESS (medium) */); // sub_1410bb9c0
     SKD_METHOD void KillCinfo(bool releaseRef /* src: GUESS (medium) */);           // sub_1410bbab0
     SKD_METHOD bhkWheelConstraint* DeletingDtor(int deleteFlags /* src: GUESS (high) */) noexcept;       // sub_1410bbca0
-    static SKD_METHOD bhkWheelConstraint* Create_1410bb7f0(); // sub_1410bb7f0
+    static __declspec(noinline) bhkWheelConstraint* Create_1410bb7f0(); // sub_1410bb7f0
     static SKD_METHOD bhkWheelConstraint* Create_1410bbb70(); // sub_1410bbb70
 };
 

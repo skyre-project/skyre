@@ -52,22 +52,18 @@ ButtonEvent* ButtonEvent::DeletingDtor(unsigned int flags /* src: GUESS (high) *
 // sub_140cfafe0  name: ButtonEvent::ButtonEvent  // src: COMMUNITY (CrashLogger; the code agrees: sets ButtonEvent vtable and fills device, id, value, held time, user event)
 ButtonEvent* ButtonEvent::ctor(unsigned* init /* src: GUESS (low) */) {
     SKD_FN(140cfafe0);
-    try {
-        this->device = 7;
-        // zero the 8-byte next pointer in one store
-        this->next = nullptr;
-        char** subObj = (char**)&this->userEvent;  // src: GUESS (medium) sub-object at +0x18, passed to sub_140eb11e0
-        *subObj = 0;
-        this->idCode = 0xFFFFFFFFu;
-        (*(void**)this) = ButtonEvent_vftable;
-        this->eventType = 0;
-        this->device = init[2];
-        this->idCode = init[8];
-        *(unsigned int*)&this->value = init[0xA];
-        *(unsigned int*)&this->heldDownSecs = init[0xB];
-        BSFixedString_assign_b11e0(subObj, init + 6);
-    } catch (...) {
-        throw;
-    }
+    this->device = 7;
+    // zero the 8-byte next pointer in one store
+    this->next = nullptr;
+    char** subObj = (char**)&this->userEvent;  // src: GUESS (medium) sub-object at +0x18, passed to sub_140eb11e0
+    *subObj = 0;
+    this->idCode = 0xFFFFFFFFu;
+    (*(void**)this) = ButtonEvent_vftable;
+    this->eventType = 0;
+    this->device = init[2];
+    this->idCode = init[8];
+    *(unsigned int*)&this->value = init[0xA];
+    *(unsigned int*)&this->heldDownSecs = init[0xB];
+    BSFixedString_assign_b11e0(subObj, init + 6);
     return this;
 }

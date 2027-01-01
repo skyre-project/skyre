@@ -558,22 +558,6 @@ struct Functor_141489580 {
 // Opaque_1414897b0_keyTarget: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414897b0_keyTarget;
 namespace {
-// Struct_1414897b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414897b0_self {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    void* vm;                        // 08  src: GUESS (low) (field of BSScript__ObjectBindPolicy)
-    void* handler;                        // 10  src: GUESS (low)
-    unsigned long lock;                // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x10];
-    unsigned int capacity;                 // 2C  src: GUESS (medium)
-    unsigned int freeCount;                 // 30  src: GUESS (medium)
-    unsigned int lastFreeIndex;                 // 34  src: GUESS (low)
-    unsigned char _pad_38[0x10];
-    void* entries;  // 48  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1414897b0_self) == 0x50, "Struct_1414897b0_self layout");
-}
-namespace {
 
 struct SpinLock_1414897b0 {
     volatile unsigned long ownerThread;  // src: GUESS (medium)
@@ -1715,22 +1699,22 @@ void BSScript__ObjectBindPolicy::ClearAllDiskLoadedBoundInfo() {
 // Reconstructs sub_1414897b0: clears entries in a locked table and releases references.
 void BSScript__ObjectBindPolicy::Reset() {
     SKD_FN(1414897b0);
-    Struct_1414897b0_self* self /* src: GUESS (high) */ = (Struct_1414897b0_self*)this;
+    BSScript__ObjectBindPolicy* self /* src: GUESS (high) */ = (BSScript__ObjectBindPolicy*)this;
     AutoMemContext tag1(MC_VM_BINDING);  // src: GUESS (low)
-    (*(void (**)(char*))((void**)self->vtbl + 4))((char*)self);
+    (*(void (**)(char*))((void**)(*(void**)self) + 4))((char*)self);
 
-    SpinLockGuard_1414897b0 lockGuard((volatile unsigned long*)&self->lock);  // src: GUESS (low)
+    SpinLockGuard_1414897b0 lockGuard((volatile unsigned long*)&self->attachedScriptsLock.owningThread);  // src: GUESS (low)
 
     void* holder = self->vm;  // src: GUESS (low)
     void* listObj = (*(void* (**)(void*))(*(void***)holder + 0x2D))(holder);  // src: GUESS (low)
     Opaque_1414897b0_keyTarget* keyTarget = (Opaque_1414897b0_keyTarget*)(*(void* (**)(void*))(*(void***)listObj + 3))(listObj);  // src: GUESS (low)
 
-    void* handler = self->handler;  // src: GUESS (low)
-    Entry_1414897b0* entries = (Entry_1414897b0*)self->entries;  // src: GUESS (medium)
+    void* handler = self->bindInterface;  // src: GUESS (low)
+    Entry_1414897b0* entries = (Entry_1414897b0*)self->attachedScripts.entries;  // src: GUESS (medium)
     uint32_t count = 0;  // src: GUESS (medium)
 
     if (entries) {
-        count = self->capacity;
+        count = self->attachedScripts.capacity;
         if (count) {
             do {
                 --count;
@@ -1747,12 +1731,12 @@ void BSScript__ObjectBindPolicy::Reset() {
                 }
                 ++entries;
             } while (count);
-            count = self->capacity;
+            count = self->attachedScripts.capacity;
         }
     } else {
-        self->capacity = 0;
+        self->attachedScripts.capacity = 0;
     }
 
-    self->freeCount = count;
-    self->lastFreeIndex = count;
+    self->attachedScripts.free = count;
+    self->attachedScripts.good = count;
 }

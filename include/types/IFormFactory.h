@@ -36,11 +36,11 @@ struct IFormFactory {
     // flat union member was: const IFormFactory_vtbl* vtbl;                // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** BGSFormFactoryBase();             // sub_1402f83d0
-    SKD_METHOD void* ActorValueFormFactory();           // sub_140446bc0
+    __declspec(noinline) void** BGSFormFactoryBase() noexcept;             // sub_1402f83d0
+    __declspec(noinline) void* ActorValueFormFactory() noexcept;           // sub_140446bc0
     static SKD_METHOD IFormFactory* GetFormFactory(unsigned char aucType /* name src: FO4_PDB */); // sub_1401e2d80
     static SKD_METHOD void UnregisterFormFactory(unsigned char idx); // sub_1401e2e40
-    static SKD_METHOD void VisitObjectFactories(void* visitorOwner__p); // sub_1401e2f10
+    static __declspec(noinline) void VisitObjectFactories(void* visitorOwner__p); // sub_1401e2f10
     static SKD_METHOD void* FindObjectTypeFactory(int typeId /* src: GUESS (high) */); // sub_1401e2f90
     static SKD_METHOD void RegisterFormFactory(unsigned char index /* src: GUESS (high) */, unsigned long long value /* src: GUESS (high) */); // sub_1401e2de0
 };

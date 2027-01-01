@@ -5,7 +5,7 @@
 
 struct IAllocatorFunctor;
 
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 extern "C" char DAT_14197a960[];
 
 namespace {
@@ -17,12 +17,8 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_140cdc960(unsigned* arr /* src: GUESS (medium) */) {
+extern "C" unsigned sub_140cdc960(unsigned* arr /* src: GUESS (medium) */) noexcept {
     AllocFunctor allocFunctor(arr);  // src: GUESS (medium)
-    try {
-        // Capacity lives in the low 31 bits of the first header word; the high bit is a flag.
-        return BSTArrayBase_AddUninitialized(arr + 0xC, &allocFunctor, *arr & 0x7FFFFFFFu, 0xC);
-    } catch (...) {
-        throw;
-    }
+    // Capacity lives in the low 31 bits of the first header word; the high bit is a flag.
+    return BSTArrayBase_AddUninitialized(arr + 0xC, &allocFunctor, *arr & 0x7FFFFFFFu, 0xC);
 }

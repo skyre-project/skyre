@@ -1,6 +1,6 @@
 // name: BSTHashMap_ReserveForInsert  // src: GUESS (confidence: medium) (null table gets capacity 8; otherwise load-factor check count*5 > cap*4+4 triggers resize to 2*mask+)
 // sub_140d7ea20: hash table grow/reserve check before insertion
-#include "types/Struct_140cfe3d0.h"
+#include "types/GStringDH.h"
 
 namespace {
 struct Struct_140d7ea20_p;
@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140d7ea20_p) == 0x10, "Struct_140d7ea20_p layout");
 }
 extern "C" void BSTScatterTable_Resize_84290(void* tableRef, void* a2, unsigned long long requestedCount);  // 140d84290
 
-extern "C" void sub_140d7ea20(Struct_140d7ea20_a1* object /* src: GUESS (low) */, Struct_140cfe3d0* heap /* src: GUESS (low) */) {
+extern "C" void sub_140d7ea20(Struct_140d7ea20_a1* object /* src: GUESS (low) */, GStringDH* heap /* src: GUESS (low) */) {
     Struct_140d7ea20_p* p = object->table;
     if (!p) {
         BSTScatterTable_Resize_84290(object, heap, 8);

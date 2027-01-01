@@ -32,7 +32,7 @@ struct IMovementSetSprinting : public IMovementInterface {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD IMovementSetSprinting* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407a63f0
-    static SKD_METHOD void* QClassType();               // sub_14079ad20
+    static __declspec(noinline) void* QClassType();               // sub_14079ad20
 };
 
 static_assert(sizeof(IMovementSetSprinting) == 0x8, "IMovementSetSprinting layout");

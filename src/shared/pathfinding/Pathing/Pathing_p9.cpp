@@ -8,13 +8,13 @@
 #include "types/Pathing.h"
 #include <stddef.h>
 #include "types/PathingRequest.h"
-#include "types/Struct_1411c7090.h"
+#include "types/BSPathingSolution.h"
 #include "types/IPathSmootherRayCast.h"
 #include "types/PathSmootherRayCastUsePreferredTris.h"
 #include <windows.h>
 #include "types/BSPathingLocation.h"
 #include <intrin.h>
-#include "types/Struct_14036d610.h"
+#include "types/BSScrapNavmeshInfoPath.h"
 #include "types/PathingLockData.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -186,7 +186,7 @@ static_assert(offsetof(CheckSphereVisitor, result) == 0x18, "layout");
 extern "C" char DAT_141abc9f0[];
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* sub_141241940(char* a);
-extern "C" unsigned char BSPathing_PiecewiseSmoothPath_bf0c0(Pathing* self, long long a2, Struct_1411c7090* a3, IPathSmootherRayCast* a4, void* a5, long long a6, long long a7, long long a8, long long a9, long long a10);  // 1411bf0c0
+extern "C" unsigned char BSPathing_PiecewiseSmoothPath_bf0c0(Pathing* self, long long a2, BSPathingSolution* a3, IPathSmootherRayCast* a4, void* a5, long long a6, long long a7, long long a8, long long a9, long long a10);  // 1411bf0c0
 extern "C" void** TrianglePathWaterAndLedgeSplitter_dtor(char* self);  // 1411c0890
 namespace {
 // retail object at rsp+0x60, 0x70 bytes: +0 vtbl, +8 a2, +0x10 dword, +0x14 sub_141241940 member,
@@ -280,7 +280,7 @@ extern "C" void* BSPathSmootherPOVSearch_ctor(void* self, unsigned long long a2,
 extern "C" unsigned char BSPathSmootherPOVSearch_SmoothPath(char* self, char* start, char* goal);  // 141238340
 extern "C" long long BSPathSmootherPOVSearch_dtor_381e0(void* self);  // 1412381e0
 extern "C" int MovementMessageJump_GetClassType();  // 14121b360
-extern "C" char* BSPathingSolution_GetLastNode_c7090(Struct_1411c7090* a);
+extern "C" char* BSPathingSolution_GetLastNode_c7090(BSPathingSolution* a);
 extern "C" void sub_1411c4a10(char* self);
 namespace {
 struct ScrapArr {
@@ -367,10 +367,10 @@ extern "C" void BSScrapNavmeshInfoPath_ctor(void*);  // 1411b8d60
 extern "C" void BSScrapArray_Assign(long long, void*);  // 1411c3ee0
 extern "C" void BSTArray_BSTSmartPointer_PathNode_Assign(long long, void*);  // 1411c40a0
 extern "C" void BSScrapArray_dtor(void*);  // 1404c3790
-extern "C" char BSPrecomputedNavmeshInfoPathUtils_ReversePath(void*, Struct_14036d610*);  // 1411f1030
-extern "C" char BSPrecomputedNavmeshInfoPathUtils_MergePaths_f12b0(void*, void*, Struct_14036d610*);  // 1411f12b0
+extern "C" char BSPrecomputedNavmeshInfoPathUtils_ReversePath(void*, BSScrapNavmeshInfoPath*);  // 1411f1030
+extern "C" char BSPrecomputedNavmeshInfoPathUtils_MergePaths_f12b0(void*, void*, BSScrapNavmeshInfoPath*);  // 1411f12b0
 extern "C" long long BSPrecomputedNavmeshInfoPathMap_GetPrecomputedPath(long long, long long, long long);  // 1411f0b00
-extern "C" char BSPrecomputedNavmeshInfoPathUtils_MergePaths_f1580(void*, long long, void*, Struct_14036d610*);  // 1411f1580
+extern "C" char BSPrecomputedNavmeshInfoPathUtils_MergePaths_f1580(void*, long long, void*, BSScrapNavmeshInfoPath*);  // 1411f1580
 extern "C" long long DAT_1433508f8;
 namespace {
 struct Walker {

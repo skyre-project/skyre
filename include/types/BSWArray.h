@@ -95,8 +95,8 @@ struct BSWArray : public NiIntegersExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool RegisterStreamables_141001fd0(NiStream* arStream /* name src: FO4_PDB */); // sub_141001fd0
-    SKD_METHOD BSWArray* Construct_1410020c0();         // sub_1410020c0
-    SKD_METHOD BSWArray* Construct_141002110(unsigned int capacity /* src: GUESS (low) */, long long desc /* src: GUESS (low) */); // sub_141002110
+    __declspec(noinline) BSWArray* Construct_1410020c0();         // sub_1410020c0
+    __declspec(noinline) BSWArray* Construct_141002110(unsigned int capacity /* src: GUESS (low) */, long long desc /* src: GUESS (low) */); // sub_141002110
     SKD_METHOD BSWArray* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_141002330
     static SKD_METHOD void* Find(NiIntegersExtraData* self); // sub_1410021b0
     static SKD_METHOD BSWArray* CreateObject_141002010(); // sub_141002010

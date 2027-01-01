@@ -235,16 +235,12 @@ unsigned PathingRequestLOS::GetClassType_1404f82f0() {
 void PathingRequestLOS::Destruct_1404f86b0() {
     SKD_FN(1404f86b0);
     clib::BSTArray<void>* self /* src: GUESS (high) */ = (clib::BSTArray<void>*)this;
-    try {
-        if (self->data) {
-            ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(self);
-            self->size = 0;
-            ((void (*)(void*))BSTArrayBase_dtor_e0ca0)((char*)self + 0x10);
-        } else {
-            ((void (*)(void*))BSTArrayBase_dtor_e0ca0)((char*)self + 0x10);
-        }
-        ((void (*)(void*))BSTArrayHeapAllocator_dtor)(self);
-    } catch (...) {
-        throw;
+    if (self->data) {
+        ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(self);
+        self->size = 0;
+        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)((char*)self + 0x10);
+    } else {
+        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)((char*)self + 0x10);
     }
+    ((void (*)(void*))BSTArrayHeapAllocator_dtor)(self);
 }

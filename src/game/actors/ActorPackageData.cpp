@@ -34,7 +34,7 @@ void* ActorPackageData::CreateActorPackageDataFromType(int typeId /* src: GUESS 
     SKD_FN(1406e1210);
     Opaque_1406e1210_created* created = 0;  // src: GUESS (medium) -- init result, 0 when nothing is built
     Opaque_1406e1210_result* result;  // src: GUESS (medium) -- value returned to the caller
-    try {
+    {
         switch (typeId) {
         case -1:
         case 0x2c:
@@ -85,8 +85,6 @@ void* ActorPackageData::CreateActorPackageDataFromType(int typeId /* src: GUESS 
             result = (Opaque_1406e1210_result*)(created);
             break;
         }
-    } catch (...) {
-        throw;
     }
     return result;
 }

@@ -22,6 +22,10 @@
 // expected the call to throw, the call goes through the second declaration.
 #define SKD_MAY_THROW(va) sub_##va
 
+// SKD_BY_ADDRESS(140eb1100) -- the same for shared headers: a file that includes the header may declare the function by its
+// name with other argument types.
+#define SKD_BY_ADDRESS(va) sub_##va
+
 // SKD_METHOD -- on the class-header declaration of every method a class file implements: the method keeps the code
 // generation of the `extern "C"` function it used to be.
 //  * __declspec(nothrow): the build's /EHsc treats extern "C" functions as not throwing; a C++ member is not, and

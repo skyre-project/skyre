@@ -45,59 +45,54 @@ static inline const char* cstr(const BSStr* s) { return s->data ? s->data : ""; 
 
 #define CPY(T, off) FLD<T>(self, off) = FLD<T>((void*)src, off)
 
-extern "C" char* sub_14011e4b0(Struct_14011e4b0_self* self, const char* src)
-{
-    try {
-        std_string_ctor_0cbc0(self, src);
-        std_string_ctor_0cbc0((char*)&self->unk20, src + 0x20);
-        std_string_ctor_0cbc0((char*)&self->unk40, src + 0x40);
-        std_string_ctor_0cbc0((char*)&self->unk60, src + 0x60);
+extern "C" char* sub_14011e4b0(Struct_14011e4b0_self* self, const char* src) throw(...) {
+    std_string_ctor_0cbc0(self, src);
+    std_string_ctor_0cbc0((char*)&self->unk20, src + 0x20);
+    std_string_ctor_0cbc0((char*)&self->unk40, src + 0x40);
+    std_string_ctor_0cbc0((char*)&self->unk60, src + 0x60);
 
-        BSStr* s80 = (BSStr*)&self->unk80;
-        s80->data = 0;
-        s80->lencap = 0;
-        BSString_Set_0d710(s80, cstr((const BSStr*)(src + 0x80)), 0);
+    BSStr* s80 = (BSStr*)&self->unk80;
+    s80->data = 0;
+    s80->lencap = 0;
+    BSString_Set_0d710(s80, cstr((const BSStr*)(src + 0x80)), 0);
 
-        Rec_ctor_e7ac0((char*)&self->unk90, src + 0x90);
-        CPY(unsigned long long, 0xa8);
-        CPY(unsigned long long, 0xb0);
-        CPY(unsigned long long, 0xb8);
-        CPY(unsigned, 0xc0);
-        CPY(unsigned, 0xc4);
-        CPY(unsigned, 0xc8);
-        CPY(unsigned, 0xcc);
-        CPY(unsigned, 0xd0);
-        CPY(char, 0xd4);
-        CPY(char, 0xd5);
-        CPY(char, 0xd6);
-        CPY(char, 0xd7);
-        CPY(char, 0xd8);
-        CPY(char, 0xd9);
-        CPY(char, 0xda);
-        CPY(char, 0xdb);
-        CPY(char, 0xdc);
-        CPY(char, 0xdd);
-        CPY(char, 0xde);
-        CPY(char, 0xdf);
-        CPY(char, 0xe0);
-        CPY(char, 0xe1);
-        CPY(char, 0xe2);
-        CPY(char, 0xe3);
-        CPY(char, 0xe4);
-        CPY(char, 0xe5);
-        CPY(char, 0xe6);
-        CPY(char, 0xe7);
-        CPY(char, 0xe8);
-        CPY(unsigned long long, 0xf0);
-        CPY(unsigned long long, 0xf8);
-        CPY(unsigned long long, 0x100);
-        CPY(unsigned long long, 0x108);
-        std_vector_T_ctor_1eff0((char*)&self->unk110, src + 0x110);
-        std_vector_T32_ctor((char*)&self->unk128, src + 0x128);
-        BSTArray_BSFixedString_ctor((char*)&self->unk140, src + 0x140);
-        BSTArray_BSFixedString_ctor((char*)&self->unk158, src + 0x158);
-        return (char*)self;
-    } catch (...) {
-        throw;
-    }
+    Rec_ctor_e7ac0((char*)&self->unk90, src + 0x90);
+    CPY(unsigned long long, 0xa8);
+    CPY(unsigned long long, 0xb0);
+    CPY(unsigned long long, 0xb8);
+    CPY(unsigned, 0xc0);
+    CPY(unsigned, 0xc4);
+    CPY(unsigned, 0xc8);
+    CPY(unsigned, 0xcc);
+    CPY(unsigned, 0xd0);
+    CPY(char, 0xd4);
+    CPY(char, 0xd5);
+    CPY(char, 0xd6);
+    CPY(char, 0xd7);
+    CPY(char, 0xd8);
+    CPY(char, 0xd9);
+    CPY(char, 0xda);
+    CPY(char, 0xdb);
+    CPY(char, 0xdc);
+    CPY(char, 0xdd);
+    CPY(char, 0xde);
+    CPY(char, 0xdf);
+    CPY(char, 0xe0);
+    CPY(char, 0xe1);
+    CPY(char, 0xe2);
+    CPY(char, 0xe3);
+    CPY(char, 0xe4);
+    CPY(char, 0xe5);
+    CPY(char, 0xe6);
+    CPY(char, 0xe7);
+    CPY(char, 0xe8);
+    CPY(unsigned long long, 0xf0);
+    CPY(unsigned long long, 0xf8);
+    CPY(unsigned long long, 0x100);
+    CPY(unsigned long long, 0x108);
+    std_vector_T_ctor_1eff0((char*)&self->unk110, src + 0x110);
+    std_vector_T32_ctor((char*)&self->unk128, src + 0x128);
+    BSTArray_BSFixedString_ctor((char*)&self->unk140, src + 0x140);
+    BSTArray_BSFixedString_ctor((char*)&self->unk158, src + 0x158);
+    return (char*)self;
 }

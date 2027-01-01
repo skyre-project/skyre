@@ -2,6 +2,7 @@
 // Layout: types/Actor.h
 // Part 7: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "mem_context.h"
+#include "types/PackageTarget.h"
 #include "types/Calendar.h"
 #include "mem_context.h"
 #include "types/DECAL_CREATION_DATA.h"
@@ -59,7 +60,6 @@
 #include "mem_tag_field_vcall.h"
 #include "types/ActorMover.h"
 #include "types/Struct_1402474c0.h"
-#include "types/Struct_140339670.h"
 #include "types/TESQuest.h"
 #include "types/TESPackage.h"
 #include "ref_handle.h"
@@ -88,7 +88,7 @@
 #include "types/InventoryEntryData.h"
 #include "types/Struct_14068c5e0.h"
 #include "types/BSFaceGenAnimationData.h"
-#include "types/Struct_14067f1d0.h"
+#include "types/BGSBodyPart.h"
 #include "types/DecalCaster.h"
 #include "types/Struct_1407f1040.h"
 #include "types/bhkWorld.h"
@@ -132,7 +132,6 @@
 #include "types/TESNPC.h"
 #include "types/MagicItem.h"
 #include "types/ScriptEventSourceHolder.h"
-#include "types/Struct_1401bb0c0.h"
 #include "types/BGSEquipType.h"
 #include "types/BGSEquipSlot.h"
 #include "types/TESBoundObject.h"
@@ -149,11 +148,11 @@
 #include "types/MiddleHighProcessData.h"
 #include "types/ExtraDataList.h"
 #include "types/Effect.h"
-#include "types/Struct_140818870.h"
+#include "types/CombatGroup.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/Struct_1406d5c60.h"
 #include "types/Struct_1405d6400.h"
-#include "types/Struct_140228200.h"
+#include "types/_nested.h"
 #include "types/Struct_1406d7850.h"
 #include "types/TESCombatStyle.h"
 #include "types/MagicTarget.h"
@@ -1141,7 +1140,6 @@ struct PackageProcedureNodeState;
 struct BGSDefaultObjectManager;
 struct BipedAnim;
 struct Pathing;
-struct Struct_1406e8240;
 extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* self);  // 1402ebce0
 extern "C" char* TESRace_GetBodyPartData(char* a);  // 1403e6250
 extern "C" NiNode* BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0
@@ -1234,7 +1232,7 @@ extern "C" float DAT_143275608;
 extern "C" float DAT_143244174;
 extern "C" char DAT_1420b6a60;
 extern "C" void BaseExtraList_RemoveExtraByType_0x4c(char* a);  // 140163ce0
-extern "C" Struct_140339670* ExtraDataList_GetPlayerCrimeList(BaseExtraList* self);  // 140164df0
+extern "C" clib::BSSimpleList<void*>* ExtraDataList_GetPlayerCrimeList(BaseExtraList* self);  // 140164df0
 extern "C" void ExtraDataList_CheckRemoveRunOnceDayPackage(BaseExtraList* list, char flag);  // 1401652a0
 extern "C" void ExtraDataList_RemovePlayerCrimeListExtra(BaseExtraList* self, Actor* param_2);  // 14016eaf0
 extern "C" uint32_t* BSPointerHandleManager_GetHandle(uint32_t* outHandle, TESObjectREFR* ref);  // 14017e4b0
@@ -2182,7 +2180,7 @@ extern "C" void AIProcess_SetBumped(char* a, char* b);  // 1406fde10
 extern "C" int AIProcess_GetBumped(AIProcess* a);  // 1406fde30
 extern "C" void AIProcess_SetHigh_PlayerActionReaction(char* a, char* b);  // 140700e90
 extern "C" void AIProcess_SetHigh_LastBumpDirection(char* a, float b);  // 140701210
-extern "C" TESPackage* AIProcess_GetRunOncePackage(Struct_1406e8240* owner);  // 140721f50
+extern "C" TESPackage* AIProcess_GetRunOncePackage(AIProcess* owner);  // 140721f50
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
 namespace {
 
@@ -2653,7 +2651,7 @@ extern "C" void Actor_Eat(TESObjectREFR* self, char* ing, void* extra);  // 1406
 extern "C" char sub_1406d5d50(Actor* t, void* a, void* b);
 extern "C" void Actor_ClearWeaponAbilityFlags(char* self, unsigned char val);  // 140755620
 extern "C" char* sub_14075d390(char* a);
-extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, Struct_1401bb0c0* ctx, bool dedupe);  // 140991a30
+extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, const char* ctx, bool dedupe);  // 140991a30
 extern "C" const char* DAT_1420ac038;
 extern "C" const char* DAT_1420aca40;
 extern "C" const char* DAT_1420af7b8;
@@ -2920,7 +2918,7 @@ extern "C" void PlayerCharacter_AddActorToPlayerCombatList(char* self, TESObject
 extern "C" unsigned* ProcessLists_GetActorRefInHigh_7fb90(char* self, unsigned* out, long long target);  // 14077fb90
 extern "C" unsigned* ProcessLists_GetActorRefInHigh_7fc80(char* self, unsigned* out, void* subject, bool needDetect, bool nearest);  // 14077fc80
 extern "C" unsigned long long CombatDialogueManager_StartDialogue_17110(unsigned long long self, Actor* speaker, Actor* target, int type, int subtype, char interrupts, long long* combat);  // 140817110
-extern "C" bool CombatGroup_IsTarget_18c50(Struct_140818870* self, void* key);  // 140818c50
+extern "C" bool CombatGroup_IsTarget_18c50(CombatGroup* self, void* key);  // 140818c50
 extern "C" int DAT_14209f818;
 extern "C" int DAT_14209f830;
 extern "C" int DAT_14209f848;
@@ -5284,9 +5282,9 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
     }
     BGSImpactDataSet* bloodSet = nullptr;
     if (race) {
-        Struct_14067f1d0* bp = (Struct_14067f1d0*)race->GetBodyPart(hitData->unk8C);
+        BGSBodyPart* bp = (BGSBodyPart*)race->GetBodyPart(hitData->unk8C);
         if (bp)
-            bloodSet = (BGSImpactDataSet*)*(char**)&bp->unkD8;
+            bloodSet = (BGSImpactDataSet*)*(char**)&bp->dismemberImpactDataSet;
     }
 
     if (bloodSet) {
@@ -6446,7 +6444,7 @@ int Actor::OnActorCollision(char* msg /* src: GUESS (medium) */) {
 
             AIProcess* ctrl = actor->currentProcess;  // src: GUESS (medium)
             if (ctrl) {
-                TESPackage* pkg = AIProcess_GetRunOncePackage((Struct_1406e8240*)ctrl);  // src: GUESS (medium)
+                TESPackage* pkg = AIProcess_GetRunOncePackage((AIProcess*)ctrl);  // src: GUESS (medium)
                 if (AIProcess_GetBumped(actor->currentProcess) == -1) {
                     AIProcess_SetBumped((char*)actor->currentProcess, nullptr);
                 }
@@ -6769,7 +6767,7 @@ bool Actor::InitiateDismountPackage() {
             PackageLocation_SetLocReference(&ta, this);
             dismountPkg->SetPackageLocation((PackageLocation*)&ta);
             TargetB tb;  // src: GUESS (low) (package target)
-            dismountPkg->SetPackageTarget((Struct_1404a5840*)&tb);
+            dismountPkg->SetPackageTarget((PackageTarget*)&tb);
             dismountPkg->procedureType = 0x16;
             PackageTarget_SetTargType(dismountPkg->packTarg, 0);
             {
@@ -8449,7 +8447,7 @@ void Actor::AttackedBy(Actor* attacker, Effect* effect, unsigned int crimeValue)
 
     bool isAttack = true;  // false for a hit among enemies
     if (!AIProcess_TestLowProcessFlagsBit2((char*)attacker->currentProcess)) {
-        Struct_140818870* group = (Struct_140818870*)this->GetCombatGroup();
+        CombatGroup* group = (CombatGroup*)this->GetCombatGroup();
         if (group && CombatGroup_IsTarget_18c50(group, attacker))
             isAttack = false;
     }
@@ -8831,15 +8829,15 @@ float Actor::CalculateEquippedEnchantedItemCharge(InventoryEntryData* formPair /
     SKD_FN(1406d9d50);
     if (!formPair)
         return kFloat_Max;
-    Struct_140228200* fallbackSlot = (Struct_140228200*)formPair->extraLists;  // src: GUESS (low)
+    clib::BSSimpleList<ExtraDataList*>* fallbackSlot = (clib::BSSimpleList<ExtraDataList*>*)formPair->extraLists;  // src: GUESS (low)
     BaseExtraList* fallback = 0;  // src: GUESS (low)
-    BaseExtraList* fallbackForm = (BaseExtraList*)(fallbackSlot ? fallbackSlot->extraList : 0);  // src: GUESS (low)
+    BaseExtraList* fallbackForm = (BaseExtraList*)(fallbackSlot ? fallbackSlot->item : 0);  // src: GUESS (low)
     MagicItem* resource = (MagicItem*)TESEnchantableForm_GetFormEnchanting(formPair->object, fallbackForm);  // src: GUESS (medium)
     if (!resource)
         return kFloat_Max;
-    Struct_140228200* slot = (Struct_140228200*)formPair->extraLists;  // src: GUESS (low)
+    clib::BSSimpleList<ExtraDataList*>* slot = (clib::BSSimpleList<ExtraDataList*>*)formPair->extraLists;  // src: GUESS (low)
     if (slot)
-        fallback = (BaseExtraList*)slot->extraList;
+        fallback = (BaseExtraList*)slot->item;
     unsigned short charge = TESEnchantableForm_GetFormBaseCharge(formPair->object, fallback);  // src: GUESS (medium)
     if (!charge)
         return kFloat_Max;
@@ -8896,7 +8894,7 @@ bool Actor::IsValidCombatTarget(Actor* B) {
             if (Actor_IsTargetInAggroRadius(this, B, 3 - (c != 0)) != 0) {
                 if (this->IsInCombatWithActor(B) == 0) {
                     if (this->IsHostileToActorWithThreshold(B, 1) != 0) {
-                        TESPackage* t = AIProcess_GetRunOncePackage((Struct_1406e8240*)this->currentProcess);
+                        TESPackage* t = AIProcess_GetRunOncePackage((AIProcess*)this->currentProcess);
                         if (t == 0 || (t->packData.packType) != 0x0e)
                             return true;
                     }

@@ -3,7 +3,7 @@
 #include "types/BSMemStorage.h"
 #include <stdint.h>
 #include "types/BSStorage.h"
-#include "types/Struct_140ec2310.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include <intrin.h>
 #include "skd_ints.h"
 
@@ -144,7 +144,7 @@ int BSMemStorage::WriteU64(u64 value /* src: GUESS (medium) */) {
         return this->Write(8, &data);
     int result = BSStorage_PrepareStreamBuffer(this, 8);  // src: GUESS (medium)
     if (result == 0) {
-        Struct_140ec2310* buf = this->streamBuffer;  // src: GUESS (medium)
+        BSStorageDefs__StreamBuffer* buf = this->streamBuffer;  // src: GUESS (medium)
         *(unsigned long long*)buf->head = data;
         *(unsigned long long*)&buf->head += 8;
     }

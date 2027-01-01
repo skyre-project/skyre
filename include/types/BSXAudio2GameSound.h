@@ -115,7 +115,7 @@ struct BSXAudio2GameSound : public BSGameSound {
     SKD_METHOD void SubmitStreamPacket(char* packet /* src: GUESS (medium) */);    // sub_140cda9d0
     SKD_METHOD int StartXAudio2Voice();                 // sub_140cdb0d0
     SKD_METHOD float ComputeEffectiveVolume();          // sub_140cd5410
-    SKD_METHOD float ComputeFrequency();                // sub_140cd5cc0
+    __declspec(noinline) float ComputeFrequency();                // sub_140cd5cc0
     SKD_METHOD bool IsCategoryEnabled(BSISoundCategory* parentCategory); // sub_140cd5de0
     SKD_METHOD void SetDescriptor(clib::BSTScatterTable* desc /* src: GUESS (low) */); // sub_140cd2ee0
     SKD_METHOD void UnregisterFromTable(unsigned char notifyListeners /* src: GUESS (medium) */); // sub_140cd32d0

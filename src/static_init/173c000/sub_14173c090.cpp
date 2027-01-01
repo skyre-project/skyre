@@ -1,16 +1,7 @@
-// name: IFormFactory_InitStatic  // src: GUESS (confidence: medium) (swaps a factory vtable global around a call with form-type 0x2e, then returns the IFormFactory vtabl)
-// Factory init: set form-factory vtable global around sub_1401e2e40(0x2e); returns IFormFactory vtable.
-#include <windows.h>
-#include "global_names.h"  // global names
-extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx) throw(...);  // 1401e2e40
-extern "C" void* DAT_142076000;
+// name: ConcreteFormFactory<AlchemyItem, 46>::~ConcreteFormFactory  // src: EXE (the vtable it sets is the one of ConcreteFormFactory<AlchemyItem, 46>, by its RTTI; called for the static object when the game ends)
+#include "form_factory.h"
+
 extern "C" char DAT_1417df2c8[];
-extern "C" char DAT_1417df350[];
+extern "C" form_factory::Factory<46, ConcreteFormFactory_AlchemyItem_46_vftable> DAT_142076000;
 
-#include "static_form_factory.h"
-
-extern "C" void sub_14173c090() {
-    StaticFormFactory<0x2e>* factory = (StaticFormFactory<0x2e>*)&g_ConcreteFormFactory_AlchemyItem_46;
-    factory->vtbl = ConcreteFormFactory_AlchemyItem_46_vftable;
-    factory->~StaticFormFactory();
-}
+extern "C" void sub_14173c090() throw(...) { g_ConcreteFormFactory_AlchemyItem_46.~Factory(); }

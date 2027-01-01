@@ -334,34 +334,30 @@ char* BSScript__UnlinkedTypes__InstructionStream::InstructionStream_1414d72d0(cl
     BSScript__UnlinkedTypes__InstructionStream* table /* src: GUESS (medium) */ = this;
     unsigned listIndex = 0;  // src: GUESS (medium) loop counter over list
     unsigned i;  // src: GUESS (medium) loop counter over entries
-    try {
-        table->scrapHeap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (low)
-        table->numInstructions = entries->size;
-        (*(unsigned long long*)&table->numArguments) = 0;
-        table->memberVarBitCount = 0;
-        ((unsigned long long* (*)(void* out, unsigned long long size, unsigned long long align))MemoryManager_AutoScrapBuffer_ctor)(&table->scrapBuffer,  // src: GUESS (low)
-                                                                                                                                    (unsigned long long)entries->size * 12ULL, 8);
-        table->baseIntruction = table->scrapBuffer;
-        table->currentInstruction = table->scrapBuffer;
-        table->head = 0;
-        table->current = 0;
-        table->tail = &table->head;
-        for (i = 0; i < entries->size; i++) {
-            Struct_1414d72d0_srcEntry* srcEntry = (Struct_1414d72d0_srcEntry*)((Struct_1414d72d0_data_el*)entries->data)[i].unk00;  // src: GUESS (medium) 12-byte source record
-            Struct_1414d72d0_srcEntry* dstEntry = (Struct_1414d72d0_srcEntry*)table->currentInstruction;  // src: GUESS (medium) current write slot
-            dstEntry->opcode = srcEntry->opcode;
-            dstEntry->argCount = srcEntry->argCount;
-            dstEntry->unk08 = srcEntry->unk08;
-            *(char**)&table->currentInstruction += 12;
-        }
-        if (list->size) {
-            do {
-                BSScript_UnlinkedTypes_InstructionStream_AddArgument(table, ((Struct_1414d72d0_data_el*)list->data)[listIndex].unk00);  // src: GUESS (low)
-                listIndex++;
-            } while (listIndex < list->size);
-        }
-    } catch (...) {
-        throw;
+    table->scrapHeap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (low)
+    table->numInstructions = entries->size;
+    (*(unsigned long long*)&table->numArguments) = 0;
+    table->memberVarBitCount = 0;
+    ((unsigned long long* (*)(void* out, unsigned long long size, unsigned long long align))MemoryManager_AutoScrapBuffer_ctor)(&table->scrapBuffer,  // src: GUESS (low)
+                                                                                                                                (unsigned long long)entries->size * 12ULL, 8);
+    table->baseIntruction = table->scrapBuffer;
+    table->currentInstruction = table->scrapBuffer;
+    table->head = 0;
+    table->current = 0;
+    table->tail = &table->head;
+    for (i = 0; i < entries->size; i++) {
+        Struct_1414d72d0_srcEntry* srcEntry = (Struct_1414d72d0_srcEntry*)((Struct_1414d72d0_data_el*)entries->data)[i].unk00;  // src: GUESS (medium) 12-byte source record
+        Struct_1414d72d0_srcEntry* dstEntry = (Struct_1414d72d0_srcEntry*)table->currentInstruction;  // src: GUESS (medium) current write slot
+        dstEntry->opcode = srcEntry->opcode;
+        dstEntry->argCount = srcEntry->argCount;
+        dstEntry->unk08 = srcEntry->unk08;
+        *(char**)&table->currentInstruction += 12;
+    }
+    if (list->size) {
+        do {
+            BSScript_UnlinkedTypes_InstructionStream_AddArgument(table, ((Struct_1414d72d0_data_el*)list->data)[listIndex].unk00);  // src: GUESS (low)
+            listIndex++;
+        } while (listIndex < list->size);
     }
     return (char*)table;  // src: GUESS (low)
 }
@@ -790,19 +786,15 @@ unsigned char BSScript__UnlinkedTypes__InstructionStream::WriteToStorage(void* s
     Struct_1414d7570* unlinkedTypes /* src: GUESS (low) */ = (Struct_1414d7570*)this;
     Opaque_1414d8700_source* source /* src: GUESS (medium) */ = (Opaque_1414d8700_source*)source__p;
     Opaque_1414d8700_target* target /* src: GUESS (medium) */ = (Opaque_1414d8700_target*)target__p;
-    try {
-        WriteInstrFunctor functor;  // src: GUESS (medium)
-        functor.vt = BSScript_UnlinkedTypes_WriteInstructionsFunctor_vftable;
-        functor.source = source;
-        functor.target = target;
-        functor.c = 0;
-        functor.d = 0;
-        functor.e = 1;
-        ((void (*)(Struct_1414d7570* a1, void* functor))BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction)(unlinkedTypes, &functor);
-        return functor.e;
-    } catch (...) {
-        throw;
-    }
+    WriteInstrFunctor functor;  // src: GUESS (medium)
+    functor.vt = BSScript_UnlinkedTypes_WriteInstructionsFunctor_vftable;
+    functor.source = source;
+    functor.target = target;
+    functor.c = 0;
+    functor.d = 0;
+    functor.e = 1;
+    ((void (*)(Struct_1414d7570* a1, void* functor))BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction)(unlinkedTypes, &functor);
+    return functor.e;
 }
 
 namespace {

@@ -1,7 +1,7 @@
 // name: GrassManager::~GrassManager  // src: COMMUNITY (CrashLogger; the code agrees: frees grass tables and nodes, clears grass manager singleton)
 // Tears down the object's node list, guard and TLS-tagged state, then releases the owned refcounted pointer.
 #include "record_of.h"
-#include "types/Struct_140206b80.h"
+#include "types/BGSGrassManager.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
@@ -38,7 +38,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" long long BSTArray_dtor_0aaa0(void* p);  // 14020aaa0
 extern "C" long long ClearHandleEntries_0af60(char* p);  // 14020af60
 
-extern "C" long long sub_140206b80(Struct_140206b80* self /* src: GUESS (high) */) {
+extern "C" long long sub_140206b80(BGSGrassManager* self /* src: GUESS (high) */) {
     int* tlsTag = (int*)&tls_memContext;  // src: GUESS (medium) TLS tag slot
     int savedTlsTag = *tlsTag;  // src: GUESS (medium) restored at the end
     *tlsTag = 0x22;

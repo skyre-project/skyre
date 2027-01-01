@@ -4,10 +4,10 @@
 #include "types/hkMemoryRouter.h"
 #include "types/hkTypeInfoRegistry.h"
 #include <windows.h>
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 #include "global_names.h"  // global names
 
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" char DAT_1419e58f0[];
 extern "C" unsigned long DAT_14325a844;
 

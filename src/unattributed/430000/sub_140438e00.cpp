@@ -17,17 +17,13 @@ static_assert(sizeof(Struct_140438e00_self) == 0x18, "Struct_140438e00_self layo
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 
-extern "C" void sub_140438e00(Struct_140438e00_self* self /* src: GUESS (medium) */) {
-    try {
-        char* owned = (char*)&self->entries;  // src: GUESS (medium)
-        if (self->allocFlags >= 0)
-            owned = (char*)self->entries;
-        if (owned) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(self);
-            self->count = 0;  // clear the slot after release
-        }
-        BSTArrayBase_dtor_e0ca0();
-    } catch (...) {
-        throw;
+extern "C" void sub_140438e00(Struct_140438e00_self* self /* src: GUESS (medium) */) throw(...) {
+    char* owned = (char*)&self->entries;  // src: GUESS (medium)
+    if (self->allocFlags >= 0)
+        owned = (char*)self->entries;
+    if (owned) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(self);
+        self->count = 0;  // clear the slot after release
     }
+    BSTArrayBase_dtor_e0ca0();
 }

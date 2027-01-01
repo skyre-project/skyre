@@ -8,14 +8,10 @@ extern "C" char DAT_141829370[];
 extern "C" void* DAT_1431df3e0;
 extern "C" char* DAT_1431df3f0;
 
-extern "C" void sub_1417492e0() {
-    try {
-        g_NiTMap_BSUntypedPointerHandle_20_6 = (void*)NiTMap_BSUntypedPointerHandle_20_6_vftable_2;
-        NiTMap_RemoveAll_fbbf0((char*)&g_NiTMap_BSUntypedPointerHandle_20_6);
-        g_NiTMap_BSUntypedPointerHandle_20_6 = (void*)NiTMapBase_BSUntypedPointerHandle_20_6_vftable_3;
-        NiTMap_RemoveAll_fbbf0((char*)&g_NiTMap_BSUntypedPointerHandle_20_6);
-        crt_NiFree(GetStaticFormTable_static_pMapItem);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1417492e0() throw(...) {
+    g_NiTMap_BSUntypedPointerHandle_20_6 = (void*)NiTMap_BSUntypedPointerHandle_20_6_vftable_2;
+    NiTMap_RemoveAll_fbbf0((char*)&g_NiTMap_BSUntypedPointerHandle_20_6);
+    g_NiTMap_BSUntypedPointerHandle_20_6 = (void*)NiTMapBase_BSUntypedPointerHandle_20_6_vftable_3;
+    NiTMap_RemoveAll_fbbf0((char*)&g_NiTMap_BSUntypedPointerHandle_20_6);
+    crt_NiFree(GetStaticFormTable_static_pMapItem);
 }

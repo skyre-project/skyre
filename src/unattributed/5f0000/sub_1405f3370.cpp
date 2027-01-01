@@ -32,20 +32,16 @@ struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void* BSPlatform_BSUserContent_ctor_84ba0(void* self, const void* src);  // 140584ba0
 
-extern "C" void* sub_1405f3370(Struct_1405f3370_info* self /* src: GUESS (high) */, int flags /* src: GUESS (low) */, const char* name /* src: GUESS (medium) */, int extra /* src: GUESS (low) */, Opaque_1405f3370_other* other /* src: GUESS (low) */) {
-    try {
-        Struct_1405f3370_info* info = self;  // src: GUESS (high) object base used for all field writes
-        info->flags = flags;
-        Struct_1405f3370_nameStr* nameStr = (Struct_1405f3370_nameStr*)&info->name;  // src: GUESS (medium) inline BSString at +8
-        nameStr->chars = 0;  // reset string storage before Set
-        nameStr->length = 0;
-        BSString_Set_0d710(nameStr, name, 0);
-        info->extraValue = extra;  // src: GUESS (low) stored value
-        info->unk28 = 0;
-        info->unk30 = 0;
-        BSPlatform_BSUserContent_ctor_84ba0(&info->userContent, other);  // copy embedded sub-object
-        return self;
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_1405f3370(Struct_1405f3370_info* self /* src: GUESS (high) */, int flags /* src: GUESS (low) */, const char* name /* src: GUESS (medium) */, int extra /* src: GUESS (low) */, Opaque_1405f3370_other* other /* src: GUESS (low) */) throw(...) {
+    Struct_1405f3370_info* info = self;  // src: GUESS (high) object base used for all field writes
+    info->flags = flags;
+    Struct_1405f3370_nameStr* nameStr = (Struct_1405f3370_nameStr*)&info->name;  // src: GUESS (medium) inline BSString at +8
+    nameStr->chars = 0;  // reset string storage before Set
+    nameStr->length = 0;
+    BSString_Set_0d710(nameStr, name, 0);
+    info->extraValue = extra;  // src: GUESS (low) stored value
+    info->unk28 = 0;
+    info->unk30 = 0;
+    BSPlatform_BSUserContent_ctor_84ba0(&info->userContent, other);  // copy embedded sub-object
+    return self;
 }

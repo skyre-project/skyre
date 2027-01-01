@@ -77,7 +77,7 @@ struct CombatInventoryItemRanged : public CombatInventoryItemComposite {
     SKD_METHOD CombatInventoryItemRanged* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14082f260
     static SKD_METHOD float CalculateScore(CombatController* self, TESObjectWEAP* context /* src: GUESS (low) */, TESAmmo* extra /* src: GUESS (low) */);           // sub_14082d7b0
     SKD_METHOD void* QAmmo();                           // sub_14082d6e0
-    SKD_METHOD unsigned GetObjectType_14082fbd0();      // sub_14082fbd0
+    __declspec(noinline) unsigned GetObjectType_14082fbd0();      // sub_14082fbd0
     static SKD_METHOD float CalculateScore_14082d8b0(CombatController* combatController, TESObjectWEAP* weap, TESAmmo* ammo, float value /* src: GUESS (low) */); // sub_14082d8b0
 };
 

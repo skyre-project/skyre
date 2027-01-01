@@ -185,18 +185,14 @@ BSPlatform__BSBNETFile__download* BSPlatform__BSBNETFile__download::download_141
     SKD_FN(141294530);
     void** self /* src: GUESS (high) */ = (void**)this;
     bool freeSelf = shouldFree;  // copy kept so the flag is read once before the sub-object teardown (src: GUESS (low))
-    try {
-        *self = BSPlatform_BSBNETFile_download_vftable;  // install the BSBNETFile vtable
-        ((void (*)(void** self, bool a2, void* a3, void* a4))BSPlatform_BSBNETFile_download_Clear)(self, shouldFree, arg3, arg4);  // SetRequestStrings (known name)
-        FreeBlockAndNull(self + 0xE);  // FreeBlockAndNull on sub-object
-        FreeBlockAndNull(self + 0xB);  // FreeBlockAndNull on sub-object
-        FreeBlockAndNull_Member08(self + 8);
-        BSPlatform_ContentId_dtor(self + 3);
-        FreeBlockAndNull(self + 1);  // FreeBlockAndNull on sub-object
-        if (freeSelf)
-            operator_delete_sized(self, 0x80);
-        return (BSPlatform__BSBNETFile__download*)self;
-    } catch (...) {
-        throw;
-    }
+    *self = BSPlatform_BSBNETFile_download_vftable;  // install the BSBNETFile vtable
+    ((void (*)(void** self, bool a2, void* a3, void* a4))BSPlatform_BSBNETFile_download_Clear)(self, shouldFree, arg3, arg4);  // SetRequestStrings (known name)
+    FreeBlockAndNull(self + 0xE);  // FreeBlockAndNull on sub-object
+    FreeBlockAndNull(self + 0xB);  // FreeBlockAndNull on sub-object
+    FreeBlockAndNull_Member08(self + 8);
+    BSPlatform_ContentId_dtor(self + 3);
+    FreeBlockAndNull(self + 1);  // FreeBlockAndNull on sub-object
+    if (freeSelf)
+        operator_delete_sized(self, 0x80);
+    return (BSPlatform__BSBNETFile__download*)self;
 }

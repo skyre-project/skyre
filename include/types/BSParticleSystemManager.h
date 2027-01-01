@@ -140,9 +140,9 @@ struct BSParticleSystemManager : public NiNode {
     SKD_METHOD BSParticleSystemManager* Construct();           // sub_140fef480
     SKD_METHOD void Destruct();                         // sub_140fef550
     SKD_METHOD void AttachChild(BSMasterParticleSystem* particleSystem /* src: GUESS (medium) */);            // sub_140fef670
-    SKD_METHOD long long DetachChild(NiAVObject* child /* src: GUESS (high) */); // sub_140fef740
+    __declspec(noinline) long long DetachChild(NiAVObject* child /* src: GUESS (high) */); // sub_140fef740
     SKD_METHOD void DetachChild1(NiAVObject* child /* src: GUESS (medium) */, Opaque_140fef790_outRef__p* outRef__p);          // sub_140fef790
-    SKD_METHOD long long DetachChildAt2(ptrdiff_t idx /* src: GUESS (medium) */); // sub_140fef850
+    __declspec(noinline) long long DetachChildAt2(ptrdiff_t idx /* src: GUESS (medium) */); // sub_140fef850
     SKD_METHOD void DetachChildAt1(unsigned int idx /* src: GUESS (medium) */);          // sub_140fef8a0
     SKD_METHOD __int64 SetAt2(Opaque_140fef950_idx* idx /* src: GUESS (low) */, NiAVObject* child /* src: GUESS (medium) */); // sub_140fef950
     SKD_METHOD void FlushAddQueue();                    // sub_140fefda0
@@ -151,7 +151,7 @@ struct BSParticleSystemManager : public NiNode {
     SKD_METHOD NiAVObject* GetMasterParticleSystem(unsigned idx /* src: GUESS (medium) */); // sub_140ff0350
     SKD_METHOD void AddEmitter(unsigned int id /* src: GUESS (medium) type ID used as table index */, BSValueNode* obj /* src: GUESS (medium) ref-counted object to dispatch */); // sub_140fef9d0
     SKD_METHOD long long ClearAllParticles();           // sub_140fefb50
-    SKD_METHOD __int64 UpdateChild(__int64 updateData /* src: GUESS (low) */, unsigned int slot /* src: GUESS (medium) */); // sub_140fefc00
+    __declspec(noinline) __int64 UpdateChild(__int64 updateData /* src: GUESS (low) */, unsigned int slot /* src: GUESS (medium) */); // sub_140fefc00
     SKD_METHOD void UpdateAll(void* data__p);           // sub_140fefca0
     static SKD_METHOD BSMasterParticleSystem* MakeMasterParticleSystem(NiParticleSystem* self /* src: GUESS (high) */); // sub_140ff0020
     SKD_METHOD char IsValidMasterParticleSystem();      // sub_140ff00d0

@@ -1,7 +1,7 @@
 // name: ReleaseOwnedObjectsAndShutdown  // src: GUESS (confidence: low) (releases owned objects at +0x80 and +0x40 via vtbl+0x20, clears a global, runs scoped teardown)
 // sub_140605710: scoped setup/teardown of object at a1; releases owned objects at +0x80 and +0x40 via vtbl+0x20, clears global.
 #include "public_slots.h"
-#include "types/Struct_140605670.h"
+#include "types/DownloadAll.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
@@ -28,7 +28,7 @@ struct Locals {
 };
 }
 
-extern "C" void sub_140605710(Struct_140605670* self /* src: GUESS (medium) */) {
+extern "C" void sub_140605710(DownloadAll* self /* src: GUESS (medium) */) {
     Locals L;  // src: GUESS (low)
     L.v8 = 0;
     L.v9[7] = 0;

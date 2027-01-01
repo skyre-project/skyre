@@ -19,7 +19,7 @@ struct CombatBehaviorPerchAttack {
     void* path;                              // 00  // src: FO4_PDB (confidence: high) CombatBehaviorPerchAttack::spPath (first object saved and loaded)
     void* disableActionController;           // 08  // src: FO4_PDB (confidence: high) CombatBehaviorPerchAttack::spDisableActionController (second object saved and loaded, before the two timers)
     float waitTimer;                         // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorPerchAttack::WaitTimer)
-    unsigned char _pad_14[0x4];
+    float perchTargetTime;                    // 14  src: GUESS (low)
     float checkTargetTimer;                  // 18  // src: FO4_PDB (confidence: medium) (CombatBehaviorPerchAttack::CheckTargetTimer)
 };
 static_assert(offsetof(CombatBehaviorPerchAttack, checkTargetTimer) == 0x18, "CombatBehaviorPerchAttack layout");

@@ -18,7 +18,7 @@ struct NiBezPosKey {
     static SKD_METHOD void InterpolateD1(float t /* src: GUESS (high) */, float* coeffs /* src: GUESS (medium) */, long long reserved /* src: GUESS (low) */, float* out /* src: GUESS (high) */); // sub_140f8efc0
     static SKD_METHOD void InterpolateD2(float t /* src: GUESS (high) */, float* coeffs /* src: GUESS (medium) */, long long unused /* src: GUESS (low) */, float* out /* src: GUESS (high) */); // sub_140f8f050
     static SKD_METHOD void Copy(unsigned int* dst, const unsigned int* src); // sub_140f8e6e0
-    static SKD_METHOD unsigned long long* CreateArray(unsigned int elementCount /* src: GUESS (medium) */); // sub_140f8e750
+    static __declspec(noinline) unsigned long long* CreateArray(unsigned int elementCount /* src: GUESS (medium) */); // sub_140f8e750
     static SKD_METHOD void Interpolate(float t /* src: GUESS (high) */, const float* key /* src: GUESS (medium) */, void* reserved__p, float* out /* src: GUESS (high) */); // sub_140f8ef40
     static SKD_METHOD bool Equal(float* first /* src: GUESS (low) */, float* second /* src: GUESS (low) */); // sub_140f8f0b0
 };

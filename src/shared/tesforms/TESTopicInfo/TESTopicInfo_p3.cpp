@@ -16,7 +16,7 @@
 #include "types/PlayerCharacter.h"
 #include "types/BGSSoundOutput.h"
 #include "types/TESTopic.h"
-#include "types/Struct_1403ba390.h"
+#include "types/ConditionCheckParams.h"
 #include "types/Actor.h"
 #include "types/MemoryManager.h"
 #include "types/ScriptEventSourceHolder.h"
@@ -296,7 +296,7 @@ extern "C" void BSTScatterTable_u64_u64_InsertOrAssign_f3a60(void* a, void* b, v
 extern "C" void TESTopicInfo_Erase(void* a, void* b);  // 1403f5850
 struct ConditionEvalContext;
 struct TESCondition;
-extern "C" Struct_1403ba390* ConditionCheckParams_ctor_a6660(Struct_1403ba390* self, Actor* first, Actor* second, TESPackage* package);  // 1404a6660
+extern "C" ConditionCheckParams* ConditionCheckParams_ctor_a6660(ConditionCheckParams* self, Actor* first, Actor* second, TESPackage* package);  // 1404a6660
 extern "C" char vtbl_141863be8[];
 extern "C" MenuTopicManager* DAT_1431df408;
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer(void*, long long*);  // 14017ebe0
@@ -700,7 +700,7 @@ char TESTopicInfo::CheckConditions(Actor* subjectActor /* src: GUESS (low) */, A
         return 0;
     alignas(8) char condParams[0x40];  // ConditionCheckParams: ctor sub_1404a6660 writes to +0x38 (retail room 0x40)
     char result = 0;  // src: GUESS (medium) (default result when no condition path passes)
-    ConditionCheckParams_ctor_a6660((Struct_1403ba390*)condParams, subjectActor, objectActor, (TESPackage*)this->parentTopic->ownerQuest);
+    ConditionCheckParams_ctor_a6660((ConditionCheckParams*)condParams, subjectActor, objectActor, (TESPackage*)this->parentTopic->ownerQuest);
     Struct_1403f2a70_target* target = (Struct_1403f2a70_target*)((Struct_1403f2a70_condParams*)condParams)->ownerQuest;  // src: GUESS (low) (owner pointer stored in params at +0x10)
     if (!target || ((TESCondition*)&target->conditions)->IsTrue((ConditionEvalContext*)condParams))
         return ((TESCondition*)&this->objConditions)->IsTrue((ConditionEvalContext*)condParams);
@@ -715,7 +715,7 @@ bool TESTopicInfo::EvaluateConditions(char* pout /* src: GUESS (low) */, Actor* 
     if (((*(unsigned char*)&this->data >> 2) & 1) && *(char*)&this->saidOnce != 0) return false;
     bool matched = false;  // src: GUESS (medium)
     alignas(16) char checkParams[0x40];  // src: GUESS (medium) ConditionCheckParams: ctor sub_1404a6660 writes to +0x38 (retail room 0x40)
-    ConditionCheckParams_ctor_a6660((Struct_1403ba390*)checkParams, a, b, (TESPackage*)this->parentTopic->ownerQuest);
+    ConditionCheckParams_ctor_a6660((ConditionCheckParams*)checkParams, a, b, (TESPackage*)this->parentTopic->ownerQuest);
     Struct_1403f2b00_parentCtx* parentCtx = (Struct_1403f2b00_parentCtx*)((Struct_1403f2a70_condParams*)checkParams)->ownerQuest;  // src: GUESS (low)
     if (parentCtx == 0 || ((TESCondition*)&parentCtx->conditions)->IsTrue((ConditionEvalContext*)checkParams)) matched = ((TESCondition*)&this->objConditions)->IsTrue((ConditionEvalContext*)checkParams);  // src: GUESS (low)
     *pout = checkParams[0x28];

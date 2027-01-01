@@ -47,7 +47,7 @@ struct SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder {
     virtual ~SimpleAnimationGraphManagerHolder(); // slot 000
     virtual SKD_METHOD bool GetAnimationGraphManagerImpl(void* arspAnimGraphMgr /* name src: FO4_PDB */) override; // slot 002  sub_140556610
     virtual SKD_METHOD bool SetAnimationGraphManagerImpl(void* arspAnimGraphMgr /* name src: FO4_PDB */) override; // slot 003  sub_140556670
-    virtual SKD_METHOD bool ConstructAnimationGraph(void* out__p /* src: GUESS (high) */) override; // slot 005  sub_1405566c0
+    virtual __declspec(noinline) bool ConstructAnimationGraph(void* out__p /* src: GUESS (high) */) override; // slot 005  sub_1405566c0
     virtual void BackgroundTaskFinishedLoading();       // slot 013  signature unknown
 
     // flat union member was: const SimpleAnimationGraphManagerHolder_vtbl* vtbl; // classhdr: vtable access
@@ -58,7 +58,7 @@ struct SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD SimpleAnimationGraphManagerHolder* Construct();           // sub_140556200
     SKD_METHOD void Destruct();                         // sub_140556240
-    SKD_METHOD SimpleAnimationGraphManagerHolder* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_1405567d0
+    __declspec(noinline) SimpleAnimationGraphManagerHolder* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_1405567d0
     SKD_METHOD bool CreateBackgroundSimpleManager(void* unused /* src: GUESS (low) */, BSFadeNode* node /* src: GUESS (low) */, unsigned int priority /* src: GUESS (low) */); // sub_140556360
     SKD_METHOD void ClearAnimationLoadingTask();        // sub_140556500
     SKD_METHOD void WaitForLoadingTask();               // sub_140556560

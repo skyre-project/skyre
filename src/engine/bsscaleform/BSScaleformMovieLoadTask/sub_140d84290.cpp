@@ -1,7 +1,7 @@
 // name: BSTScatterTable::Resize  // src: GUESS (confidence: medium) (rebuilds a power-of-two bucket table and rehashes live entries; a zero count clears it)
 // sub_140d84290: Scaleform hash table resize / rehash / clear
 #include "types/Struct_140d7abd0.h"
-#include "types/Struct_140cfe3d0.h"
+#include "types/GStringDH.h"
 #include <intrin.h>
 #include <math.h>
 #include <stdint.h>
@@ -54,17 +54,17 @@ extern "C" unsigned long long GString_BernsteinHashFunctionCIS(const void* data,
 extern "C" void BSTHashMap_ReserveForInsert(void* table_ptr, void* heap);  // 140d7ea20
 
 // a3 == 0 clears the table; otherwise the table is rebuilt sized for that many entries
-extern "C" void sub_140d84290(Struct_140cfe3d0* tableRef /* src: GUESS (medium) */,
-                              Struct_140cfe3d0* heap /* src: GUESS (low) */,
+extern "C" void sub_140d84290(GStringDH* tableRef /* src: GUESS (medium) */,
+                              GStringDH* heap /* src: GUESS (low) */,
                               unsigned long long requestedCount /* src: GUESS (medium) */) {
     if (!requestedCount) {
         // clear path: release every live entry, then free the table
-        Struct_140d7abd0* tbl = (Struct_140d7abd0*)tableRef->unk00;  // src: GUESS (medium)
+        Struct_140d7abd0* tbl = (Struct_140d7abd0*)tableRef->HeapTypeBits;  // src: GUESS (medium)
         if (tbl) {
             unsigned long long count = tbl->hashMask + 1;  // src: GUESS (medium)
             unsigned long long offset = 0;  // src: GUESS (medium)
             do {
-                unsigned long long* cur = (unsigned long long*)tableRef->unk00;  // src: GUESS (medium)
+                unsigned long long* cur = (unsigned long long*)tableRef->HeapTypeBits;  // src: GUESS (medium)
                 if (((Struct_140d84290_cur*)((char*)cur + offset))->chainNext != ~1ULL) {
                     Struct_140d84290_ptr* ptr = (Struct_140d84290_ptr*)(((Struct_140d84290_cur*)((char*)cur + offset))->key & ~3ULL);  // src: GUESS (medium)
                     if (_InterlockedExchangeAdd((volatile long*)ptr->refCount, -1) == 1) {
@@ -75,8 +75,8 @@ extern "C" void sub_140d84290(Struct_140cfe3d0* tableRef /* src: GUESS (medium) 
                 offset += 0x18;
                 --count;
             } while (count);
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (unsigned long long*)tableRef->unk00);
-            *(unsigned long long**)&tableRef->unk00 = nullptr;
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (unsigned long long*)tableRef->HeapTypeBits);
+            *(unsigned long long**)&tableRef->HeapTypeBits = nullptr;
         }
         return;
     }
@@ -105,12 +105,12 @@ extern "C" void sub_140d84290(Struct_140cfe3d0* tableRef /* src: GUESS (medium) 
         } while (capacity);
     }
 
-    if (tableRef->unk00) {
+    if (tableRef->HeapTypeBits) {
         // rehash every live entry from the old table into newTable
-        unsigned long long count = ((Struct_140d84290_unk00*)tableRef->unk00)->sizeMask + 1;  // src: GUESS (medium)
+        unsigned long long count = ((Struct_140d84290_unk00*)tableRef->HeapTypeBits)->sizeMask + 1;  // src: GUESS (medium)
         unsigned long long offset = 0;  // src: GUESS (medium)
         do {
-            unsigned long long* cur = (unsigned long long*)tableRef->unk00;  // src: GUESS (medium)
+            unsigned long long* cur = (unsigned long long*)tableRef->HeapTypeBits;  // src: GUESS (medium)
             if (((Struct_140d84290_cur*)((char*)cur + offset))->chainNext != ~1ULL) {
                 u64* entry = (u64*)((char*)cur + offset + 0x20);  // src: GUESS (medium)
                 unsigned long long strObj = *entry & ~3ULL;  // src: GUESS (medium)
@@ -167,7 +167,7 @@ extern "C" void sub_140d84290(Struct_140cfe3d0* tableRef /* src: GUESS (medium) 
             offset += 0x18;
             --count;
         } while (count);
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (unsigned long long*)tableRef->unk00);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (unsigned long long*)tableRef->HeapTypeBits);
     }
-    *(unsigned long long**)&tableRef->unk00 = (unsigned long long*)newTable;
+    *(unsigned long long**)&tableRef->HeapTypeBits = (unsigned long long*)newTable;
 }

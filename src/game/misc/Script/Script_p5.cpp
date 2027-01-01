@@ -2,12 +2,12 @@
 // Layout: types/Script.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with Script.cpp.
 #include "types/Script.h"
+struct BipedAnim;
 #include "types/NiRefObject.h"
 #include "types/PlayerCharacter.h"
 #include "types/TESSound.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_14021b950.h"
-#include "types/Struct_1401944d0.h"
 #include "types/Struct_140559d00.h"
 #include "types/TESBipedModelForm.h"
 #include "types/MemoryManager.h"
@@ -53,7 +53,6 @@
 #include "types/ExtraReservedMarkers.h"
 #include "types/Struct_1401820a0.h"
 #include "types/Actor.h"
-#include "types/Struct_1406e66a0.h"
 #include "types/ConsoleLog.h"
 #include "types/TESFurniture.h"
 #include <math.h>

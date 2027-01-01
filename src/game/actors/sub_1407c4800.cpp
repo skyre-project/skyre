@@ -22,14 +22,12 @@ struct AF {
     void* arr;
 };
 }
-extern "C" void sub_1407c4800(clib::BSTArray<void>* arr /* src: GUESS (medium) */, DetectionListener* obj /* src: GUESS (medium) */) {
+extern "C" void sub_1407c4800(clib::BSTArray<void>* arr /* src: GUESS (medium) */, DetectionListener* obj /* src: GUESS (medium) */) throw(...) {
     AF ctx;  // src: GUESS (medium) grow-callback context: vtable + array pointer
     ctx.vt = vtbl_1417e16e8;
     ctx.arr = arr;
     unsigned idx;  // src: GUESS (high) slot index returned by grow routine, 0xffffffff on failure
-    try {
-        idx = BSTArrayBase_AddUninitialized(&arr->size, &ctx, (int)((Struct_1407c4800_arr*)arr)->capacity, 8);
-    } catch (...) { throw; }
+    idx = BSTArrayBase_AddUninitialized(&arr->size, &ctx, (int)((Struct_1407c4800_arr*)arr)->capacity, 8);
     if (idx != 0xffffffff) {
         ((long long*)arr->data)[(unsigned long long)idx] = (long long)obj;
         // Refcount bump on the stored pointer (NiPointer), skipped for null.

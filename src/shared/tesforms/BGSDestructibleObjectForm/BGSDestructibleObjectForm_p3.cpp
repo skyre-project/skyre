@@ -2,6 +2,7 @@
 // Layout: types/BGSDestructibleObjectForm.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BGSDestructibleObjectForm.cpp.
 #include "types/BGSDestructibleObjectForm.h"
+#include "types/_nested.h"
 #include "ref_release.h"
 #include "types/NiObject.h"
 #include "types/ActorValueOwner.h"
@@ -393,15 +394,6 @@ struct Struct_1401d5ec0_entry {
 static_assert(sizeof(Struct_1401d5ec0_entry) == 0x10, "Struct_1401d5ec0_entry layout");
 }
 // DestructibleObjectData in sub_1401d63b0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
-namespace {
-// Struct_1401d63b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401d63b0_node {
-    unsigned char _pad_0[0x8];
-    DestructibleObjectData* data;  // 08  // src: FO4_PDB (confidence: medium) (BGSDestructibleObjectForm::pData)
-};
-static_assert(sizeof(Struct_1401d63b0_node) == 0x10, "Struct_1401d63b0_node layout");
-}
-
 // sub_1401d35c0  name: BGSDestructibleObjectForm::GetModelSwapIndex  // src: FO4_PDB (BGSDestructibleObjectForm::GetModelSwapIndex, obj order: same position between paired neighbours, sim 0.87)
 // static
 long long BGSDestructibleObjectForm::GetModelSwapIndex(TESForm* self, void* target__p) {
@@ -591,7 +583,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
                                     float refRot[10];
                                     float rotProductA[16];
                                     float rotProductB[10];
-                                    ref->GetOrientation((Struct_1402da3d0*)refRot);
+                                    ref->GetOrientation((clib::NiMatrix3*)refRot);
                                     float* r = NiMatrix3_times(aCopy, rotProductA, bt);
                                     NiMatrix3_times(r, rotProductB, refRot);
                                     sub_1402eedb0(ref, rotProductB);
@@ -653,7 +645,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
                 Opaque_1401d36e0_debris* debris = (Opaque_1401d36e0_debris*)st->debris;
                 if (debris && BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(self, obj, debris, lastStage, ref) == 0) {
                     float rot[9];
-                    ref->GetOrientation((Struct_1402da3d0*)rot);
+                    ref->GetOrientation((clib::NiMatrix3*)rot);
                     float boundCenterX = obj->worldBound.center.x;
                     float boundCenterY = obj->worldBound.center.y;
                     float boundCenterZ = obj->worldBound.center.z;
@@ -971,7 +963,7 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionTerminalTime(unsigne
 // sub_1401d63b0: clear node flag, release node's payload via MM free, zero node link, return node.
 long long BGSDestructibleObjectForm::ClearStages() {
     SKD_FN(1401d63b0);
-    Struct_1401d63b0_node* node /* src: GUESS (medium) */ = (Struct_1401d63b0_node*)this;
+    BGSDestructibleObjectForm* node /* src: GUESS (medium) */ = (BGSDestructibleObjectForm*)this;
     DestructibleObjectData* record;  // src: GUESS (low) node->link target, cleared and returned
     long long allocation;  // src: GUESS (medium) payload pointer passed to MM free
     try {

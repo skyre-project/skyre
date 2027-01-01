@@ -282,17 +282,6 @@ struct BGSLoadGameBuffer;
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 struct BGSSaveGameBuffer;
-namespace {
-// Struct_140884280_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorFallback by the code it comes from or goes to, field names from there)
-struct Struct_140884280_self {
-    void* path;                        // 00
-    float checkPathTimer;                        // 08  src: GUESS (low) (field of CombatBehaviorFallback)
-    unsigned char _pad_C[0x4];
-    float waitTimer;  // 10  src: GUESS (low) (field of CombatBehaviorFallback)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140884280_self) == 0x18, "Struct_140884280_self layout");
-}
 struct VObj;
 extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream /* src: GUESS (medium) */);  // 140736e90
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream /* src: GUESS (medium) */, void* obj /* src: GUESS (low) */);  // 140854fa0
@@ -568,7 +557,7 @@ __int64 CombatBehaviorFallback::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS
 // sub_140884280: calls sub_140736e90 on this+8 and this+0x10, then tail-calls sub_140854fa0(stream, this->vptr_slot0).
 void CombatBehaviorFallback::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140884280);
-    Struct_140884280_self* self = (Struct_140884280_self*)this;
+    CombatBehaviorFallback* self = (CombatBehaviorFallback*)this;
     // Save the two float sub-members at +0x8 and +0x10 first, then the nested object.
     AITimer_SaveGame(&self->checkPathTimer, stream);
     AITimer_SaveGame(&self->waitTimer, stream);

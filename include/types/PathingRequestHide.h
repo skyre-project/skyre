@@ -48,7 +48,7 @@ struct PathingRequestHide : public PathingRequest {
     unsigned char _pad_134[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD PathingRequestHide* Construct_1404f7b80(); // sub_1404f7b80
+    __declspec(noinline) PathingRequestHide* Construct_1404f7b80(); // sub_1404f7b80
     SKD_METHOD PathingRequestHide* Construct_1404f7be0(void* src /* src: GUESS (high) */); // sub_1404f7be0
     SKD_METHOD unsigned int GetTypeId();                // sub_1404f7cf0
     SKD_METHOD long long Write(PathingStreamSaveGame* target /* src: GUESS (low) */);   // sub_1404f7d70

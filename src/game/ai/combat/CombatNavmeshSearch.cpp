@@ -22,8 +22,6 @@ struct Struct_1408e1d60_self_2 {
 static_assert(sizeof(Struct_1408e1d60_self_2) == 0x50, "Struct_1408e1d60_self_2 layout");
 }
 
-namespace {
-}
 extern "C" char* BSTArrayBase_ctor(void*);  // 140ce0970
 extern "C" char* BSScrapArray_ctor_e3260(void*, unsigned int);  // 1408e3260
 extern "C" char* BSScrapArray_Initialize(void*, unsigned int);  // 1408e31e0
@@ -62,19 +60,6 @@ struct Struct_1408e1eb0_node {
     Struct_1408e1eb0_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408e1eb0_node) == 0x18, "Struct_1408e1eb0_node layout");
-}
-namespace {
-// Struct_1408e1eb0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408e1eb0_self {
-    Struct_1408e1eb0_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x44];
-    unsigned int nodeMapCapacity;  // 4C  src: GUESS (low) (field of CombatNavmeshSearch)
-    unsigned char _pad_50[0x8];
-    void* nodeMapSentinel;  // 58  src: GUESS (low) (field of CombatNavmeshSearch)
-    unsigned char _pad_60[0x8];
-    void* buckets;  // 68  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408e1eb0_self) == 0x70, "Struct_1408e1eb0_self layout");
 }
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
 
@@ -136,12 +121,12 @@ CombatNavmeshSearch* CombatNavmeshSearch::DeletingDtor(unsigned int flags /* src
 // Hash-table lookup: virtual fast path, then key derivation via callee, then bucket chain walk.
 unsigned long long CombatNavmeshSearch::GetOrAddNode(void* owner__p, void* extraA__p, void* extraB__p, float threshold /* src: GUESS (low) */) {
     SKD_FN(1408e1eb0);
-    Struct_1408e1eb0_self* self /* src: GUESS (high) */ = (Struct_1408e1eb0_self*)this;
+    CombatNavmeshSearch* self /* src: GUESS (high) */ = (CombatNavmeshSearch*)this;
     Struct_1408e1eb0_owner* owner /* src: GUESS (medium) */ = (Struct_1408e1eb0_owner*)owner__p;
     Opaque_1408e1eb0_extraA* extraA /* src: GUESS (low) */ = (Opaque_1408e1eb0_extraA*)extraA__p;
     Opaque_1408e1eb0_extraB* extraB /* src: GUESS (low) */ = (Opaque_1408e1eb0_extraB*)extraB__p;
     volatile float spill = threshold;
-    unsigned long long cached = (*(unsigned long long (**)(void*))(self->vtbl)->unk20)(self);  // src: GUESS (medium)
+    unsigned long long cached = (*(unsigned long long (**)(void*))((*(Struct_1408e1eb0_unk00**)self))->unk20)(self);  // src: GUESS (medium)
     if (cached)
         return cached;  // src: GUESS (low)
     u64 notFound = 0;  // src: GUESS (medium)
@@ -149,7 +134,7 @@ unsigned long long CombatNavmeshSearch::GetOrAddNode(void* owner__p, void* extra
                                  | (unsigned long long)owner->triangleIndex;
     unsigned bucketHash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&bucketHash, hashKey);
-    char* buckets = (char*)self->buckets;  // src: GUESS (medium)
+    char* buckets = (char*)self->nodeMapEntries;  // src: GUESS (medium)
     if (buckets) {
         Struct_1408e1eb0_node* bucketHead = (Struct_1408e1eb0_node*)(buckets + 0x18ULL * (bucketHash & (unsigned int)(self->nodeMapCapacity - 1)));  // src: GUESS (medium)
         if (bucketHead->next) {

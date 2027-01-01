@@ -19,21 +19,17 @@ struct Struct_140131d60_i {
 };
 static_assert(sizeof(Struct_140131d60_i) == 0x40, "Struct_140131d60_i layout");
 }
-extern "C" void* sub_140131d60(void* a1, char* first, char* last, Struct_140131d60_dst* dst) {
-  try {
+extern "C" void* sub_140131d60(void* a1, char* first, char* last, Struct_140131d60_dst* dst) throw(...) {
     char marker;
     void* result = &marker;
     for (Struct_140131d60_i* i = (Struct_140131d60_i*)first; (char*)i != last; ++i) {
-      dst->impl = 0;
-      char* obj = i->impl;
-      if (obj) {
-        result = (*(void* (**)(void*, void*))(*(char**)obj))(obj, dst);
-        dst->impl = result;
-      }
-      ++dst;
+  dst->impl = 0;
+  char* obj = i->impl;
+  if (obj) {
+    result = (*(void* (**)(void*, void*))(*(char**)obj))(obj, dst);
+    dst->impl = result;
+  }
+  ++dst;
     }
     return result;
-  } catch (...) {
-    throw;
-  }
 }

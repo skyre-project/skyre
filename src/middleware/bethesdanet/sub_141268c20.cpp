@@ -3,7 +3,7 @@
 #include <stddef.h>
 extern "C" void bnet_CatalogRecord_CatalogRecord_Copy(void* dst, void* src);  // 14126d8d0
 
-extern "C" void* sub_141268c20(void* owner /* src: GUESS (medium) */, char* sourceFirst /* src: GUESS (medium) */, char* sourceLast /* src: GUESS (medium) */, char* destBegin /* src: GUESS (medium) */) {
+extern "C" void* sub_141268c20(void* owner /* src: GUESS (medium) */, char* sourceFirst /* src: GUESS (medium) */, char* sourceLast /* src: GUESS (medium) */, char* destBegin /* src: GUESS (medium) */) throw(...) {
     struct Unwind {
         void* ctx;
         char* begin;
@@ -13,14 +13,10 @@ extern "C" void* sub_141268c20(void* owner /* src: GUESS (medium) */, char* sour
     u.ctx = owner;
     u.begin = destBegin;
     u.cur = destBegin;
-    try {
-        for (char* i = sourceFirst; i != sourceLast; i += 0x380) {
-            bnet_CatalogRecord_CatalogRecord_Copy(destBegin, i);
-            destBegin += 0x380;
-            u.cur = destBegin;
-        }
-    } catch (...) {
-        throw;
+    for (char* i = sourceFirst; i != sourceLast; i += 0x380) {
+        bnet_CatalogRecord_CatalogRecord_Copy(destBegin, i);
+        destBegin += 0x380;
+        u.cur = destBegin;
     }
     return destBegin;
 }

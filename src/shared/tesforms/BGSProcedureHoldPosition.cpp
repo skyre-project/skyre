@@ -1,6 +1,7 @@
 // BGSProcedureHoldPosition: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureHoldPosition.h
 #include "types/ProcedureFactory.h"
+#include "types/BGSProcessContext.h"
 #include "types/IAIWorldLocation.h"
 #include "types/Actor.h"
 #include "types/BGSProcedureHoldPositionExecState.h"
@@ -77,7 +78,7 @@ __int64 BGSProcedureHoldPosition::Process(void** arContext /* name src: FO4_PDB 
     Actor* owner = (Actor*)*(char**)*arContext;  // src: GUESS (low)
     __int64 ret = 0;  // src: GUESS (medium) (return value of the Begin dispatch)
     if (!target || (ret = ((long long (*)(void*))(*(const IAIWorldLocation_vtbl**)target)->IsValid)(target), !(char)ret)) {
-        this->AllocateLocation((Struct_1404696e0*)arContext, 0, (s64*)&data->holdLocation);
+        this->AllocateLocation((BGSProcessContext*)arContext, 0, (s64*)&data->holdLocation);
         IAIWorldLocation* current = data->holdLocation;  // src: GUESS (medium) [retyped current -> BGSAIWorldLocationPointRadius: GUESS (confidence: medium), read off the code]
         if (current && (ret = ((long long (*)(void*))(*(const IAIWorldLocation_vtbl**)current)->IsValid)(current), (char)ret)) {
             CombatController* handler = owner->combatController;  // src: GUESS (low)

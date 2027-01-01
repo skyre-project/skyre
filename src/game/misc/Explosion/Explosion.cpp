@@ -1,6 +1,7 @@
 // Explosion: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Explosion.h
 #include "mem_context.h"
+struct NiAVObject;
 #include "mem_context.h"
 #include "types/bhkShapeCollection.h"
 #include "types/hkMemoryAllocator.h"
@@ -20,7 +21,6 @@
 #include "types/NiObject.h"
 #include "types/NiControllerSequence.h"
 #include "types/TESBoundObject.h"
-#include "types/Struct_1401eeb10.h"
 #include "types/NonActorMagicCaster.h"
 #include "types/bhkSerializable.h"
 #include "types/MagicCaster.h"

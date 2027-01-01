@@ -3,7 +3,7 @@
 // sub_140d95fd0: processes an input event and queues a 2-arg callback with sub_140d95000
 #include "types/GFxTextDocView.h"
 #include "types/GMemoryHeap.h"
-#include "types/Struct_140d4aca0.h"
+#include "types/GFxMovieRoot__ActionEntry.h"
 #include "types/GFxEditTextCharacter.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -133,19 +133,19 @@ extern "C" char sub_140d95fd0(GFxEditTextCharacter* self, int* eventData /* src:
         GASValue_ctor_0b700(arr.data - 0x20 + (arr.size << 5), (char*)&keyCodeValue);
         GASValue_dtor((char*)&keyCodeValue);
 
-        Struct_140d4aca0* queuedAction = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->actionQueue, 4);
-        queuedAction->actionType = 4;
+        GFxMovieRoot__ActionEntry* queuedAction = (GFxMovieRoot__ActionEntry*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->actionQueue, 4);
+        (*(int32_t*)&queuedAction->Type) = 4;
         *(uint32_t*)&self->RefCount += 1;
-        void* unk10 = queuedAction->character;
+        void* unk10 = queuedAction->pCharacter;
         if (unk10)
             GRefCountNTSImpl_Release(unk10);
-        queuedAction->character = self;
-        void* unk18 = queuedAction->unk18;
+        queuedAction->pCharacter = (GFxASCharacter*)self;
+        void* unk18 = queuedAction->pActionBuffer;
         if (unk18)
             GRefCountNTSImpl_Release(unk18);
-        queuedAction->unk18 = nullptr;
-        queuedAction->callback = (void*)&GFxEditTextCharacter_KeyProcessing;
-        GArray_GASValue_assign((unsigned long long*)&queuedAction->callArguments, (unsigned long long*)&arr);
+        queuedAction->pActionBuffer = nullptr;
+        (*(void**)&queuedAction->CFunction) = (void*)&GFxEditTextCharacter_KeyProcessing;
+        GArray_GASValue_assign((unsigned long long*)&(*(void**)&queuedAction->FunctionParams), (unsigned long long*)&arr);
         GArray_GASValue_2_GArrayDefaultPolicy_dtor((char*)&arr);
     }
 

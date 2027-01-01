@@ -27,14 +27,10 @@ BGSAddonNodeSoundHandleExtra* BGSAddonNodeSoundHandleExtra::Construct() {
 
 // sub_14025be70  name: BGSAddonNodeSoundHandleExtra::~BGSAddonNodeSoundHandleExtra  // src: LE_MAP (??1BGSAddonNodeSoundHandleExtra@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14025be70: dtor for BGSAddonNodeSoundHandleExtra; sets vptr, destroys member at +0x18, tail-calls base dtor.
-void BGSAddonNodeSoundHandleExtra::Destruct() {
+void BGSAddonNodeSoundHandleExtra::Destruct() noexcept {
     SKD_FN(14025be70);
-    try {
-        *((void**)this) = BGSAddonNodeSoundHandleExtra_vftable;
-        BSSoundHandle_Stop((char*)this + 0x18);  // BSSoundHandle::Stop on the member at +0x18
-    } catch (...) {
-        throw;
-    }
+    *((void**)this) = BGSAddonNodeSoundHandleExtra_vftable;
+    BSSoundHandle_Stop((char*)this + 0x18);  // BSSoundHandle::Stop on the member at +0x18
     this->Destruct_140ef9b00();
 }
 

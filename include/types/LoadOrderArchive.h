@@ -79,7 +79,7 @@ struct LoadOrderArchive : public UI_page {
     SKD_METHOD void HandleMenuFocusInput(char* menu /* src: GUESS (low) */); // sub_141616f70
     SKD_METHOD unsigned __int64 Update();               // sub_1416170b0
     SKD_METHOD void** UpdateNodes(float f /* src: GUESS (medium) */); // sub_141617230
-    SKD_METHOD void Destruct();                         // sub_141618840
+    __declspec(noinline) void Destruct();                         // sub_141618840
     SKD_METHOD LoadOrderArchive* Construct();           // sub_141618aa0
     SKD_METHOD void AskToLoadLoadOrder();               // sub_141617d00
     SKD_METHOD void AskToSaveLoadOrder();               // sub_141617d90

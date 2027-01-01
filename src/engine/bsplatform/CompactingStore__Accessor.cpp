@@ -5,14 +5,6 @@
 #include <intrin.h>
 #include <windows.h>
 // sub_140ce4880: copy *a2 into *a1, set a1[1] = non-null ? sub_140ce49c0(v, a2) : 0, return a1
-namespace {
-// Struct_140ce4880_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ce4880_dst {
-    long long storeBlock;               // 00  // src: FO4_PDB (confidence: medium) (CompactingStore::Accessor::pStoreBlock)
-    long long address;                  // 08  // src: FO4_PDB (confidence: high) (CompactingStore::Accessor::pAddress)
-};
-static_assert(sizeof(Struct_140ce4880_dst) == 0x10, "Struct_140ce4880_dst layout");
-}
 extern "C" long long CompactingStore_Accessor_BeginStoreBlockAccess(long long v, long long* apStoreBlock);
 namespace {
 // Struct_140ce48c0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -34,9 +26,9 @@ static_assert(sizeof(Struct_140ce4970_dstSlot) == 0x10, "Struct_140ce4970_dstSlo
 // sub_140ce4880  name: CompactingStore::Accessor::Accessor  // src: FO4_PDB (CompactingStore::Accessor::Accessor, exact hash of the masked bytes, unique on both sides)
 long long* CompactingStore__Accessor::Accessor(s64* aRhs /* name src: FO4_PDB */) {
     SKD_FN(140ce4880);
-    Struct_140ce4880_dst* dst /* src: GUESS (medium) */ = (Struct_140ce4880_dst*)this;
+    CompactingStore__Accessor* dst /* src: GUESS (medium) */ = (CompactingStore__Accessor*)this;
     s64 value = *aRhs;  // src: GUESS (medium)
-    dst->storeBlock = *aRhs;
+    dst->storeBlock = (void*)*aRhs;
     if (value)
         dst->address = CompactingStore_Accessor_BeginStoreBlockAccess(value, aRhs);  // src: GUESS (low)
     else

@@ -19,15 +19,13 @@ static_assert(sizeof(Struct_140202480_self) == 0x20, "Struct_140202480_self layo
 extern "C" char* DAT_1420bce00;
 extern "C" char vtbl_1417fde48[];
 extern "C" char vtbl_1417fde30[];
-extern "C" void sub_140202480(Struct_140202480_self* self) {
+extern "C" void sub_140202480(Struct_140202480_self* self) noexcept {
     self->vtbl = vtbl_1417fde48;
     self->entryCount = 0;
     int cap = self->capacity;
     if (cap >= 0) {
-        try {
-            (*(void (**)(void*, void*, unsigned))(hkContainerTempAllocator_s_alloc + 0x20))(&hkContainerTempAllocator_s_alloc, self->entries,
-                                                                                            ((unsigned)cap & 0x3fffffff) * 0x60);
-        } catch (...) { throw; }
+        (*(void (**)(void*, void*, unsigned))(hkContainerTempAllocator_s_alloc + 0x20))(&hkContainerTempAllocator_s_alloc, self->entries,
+                                                                                        ((unsigned)cap & 0x3fffffff) * 0x60);
     }
     self->entries = 0;
     self->capacity = 0x80000000;

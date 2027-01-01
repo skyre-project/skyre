@@ -3,7 +3,7 @@
 #include "mem_context.h"
 #include "types/TESBoundObject.h"
 #include "types/InventoryChanges.h"
-#include "types/Struct_140231280.h"
+#include "types/_nested.h"
 #include "types/TESForm.h"
 #include "types/InventoryEntryData.h"
 #include "types/BGSBipedObjectForm.h"
@@ -62,19 +62,19 @@ extern "C" long long sub_140236ef0(InventoryChanges* listHead /* src: GUESS (low
     TagScope ts(threadTag);
     Struct_140236ef0_node* node = (Struct_140236ef0_node*)listHead->entryList;  // src: GUESS (medium) current list node
     InventoryEntryData* entry;  // src: GUESS (medium) entry pulled from node
-    Struct_140231280* chainHead;  // src: GUESS (medium) first element of entry's chain
+    clib::BSSimpleList<ExtraDataList*>* chainHead;  // src: GUESS (medium) first element of entry's chain
     bool found;  // src: GUESS (medium) set when a chain element matches
-    Struct_140231280* chainCur;  // src: GUESS (medium) iterator over the chain
+    clib::BSSimpleList<ExtraDataList*>* chainCur;  // src: GUESS (medium) iterator over the chain
     unsigned char matched;  // src: GUESS (medium) result of sub_140164840 test
     for (;;) {
         if (!node) goto L25;
         entry = (InventoryEntryData*)node->entryData;
         if (!entry) goto L25;
-        chainHead = (Struct_140231280*)entry->extraLists;
+        chainHead = (clib::BSSimpleList<ExtraDataList*>*)entry->extraLists;
         found = false;
         chainCur = chainHead;
-        while (chainCur && chainCur->extraList) {
-            matched = ExtraDataList_HasLeveledItem(chainCur->extraList);
+        while (chainCur && chainCur->item) {
+            matched = ExtraDataList_HasLeveledItem(chainCur->item);
             chainCur = chainCur->next;
             if (matched) {
                 if (entry->countDelta < 0) {
@@ -87,9 +87,9 @@ extern "C" long long sub_140236ef0(InventoryChanges* listHead /* src: GUESS (low
         node = (Struct_140236ef0_node*)node->next;
     }
     do {
-        if (!chainHead->extraList) break;
+        if (!chainHead->item) break;
         if (found) goto L23;
-        if (ExtraDataList_IsWorn(chainHead->extraList, 1, 0)) {
+        if (ExtraDataList_IsWorn(chainHead->item, 1, 0)) {
             if ((unsigned int)(matchKind - 0x20) > 8) {
                 BGSBipedObjectForm* result = entry->object->GetBipedModel();  // src: GUESS (medium) lookup result
                 if (result) found = BGSBipedObjectForm_FillsBipedSlot(result, matchKind);

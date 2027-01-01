@@ -1,5 +1,4 @@
 // name: `anonymous namespace'::FindDPVGRecurseFunctor::operator()  // src: LE_MAP (??RFindDPVGRecurseFunctor@?A0x51017b72@@QAE?AW4BSVisitControl@BSVisit@@PAVNiNode@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 4.7)
-#include "types/Struct_140ef51b0.h"
 #include "types/NiExtraData.h"
 #include <string.h>
 // Parses "prefix<N>" record, lazily builds per-index entry table of normalized vectors.
@@ -62,7 +61,7 @@ extern "C" int sub_141001490(BSDecalPlacementVectorExtraData* self /* src: GUESS
     Struct_141001490_record* record = src;  // input record; +0x10 holds the name string (src: GUESS (low))
     if (!record)
         return 0;
-    const Struct_140ef51b0* s = (Struct_140ef51b0*)record->name;  // src: GUESS (medium)
+    const char* s = (const char*)record->name;  // src: GUESS (medium)
     if (!s || _strnicmp((const char*)s, BSDecalPlacementNodeName, 7))
         return 0;
     if (!*(void**)&self->_refCount) {

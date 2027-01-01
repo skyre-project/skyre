@@ -18,14 +18,6 @@ struct ExtraDataList;
 struct TESFile;
 struct TESForm;
 struct TESObjectREFR;
-namespace {
-// Struct_140184240_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140184240_self {
-    unsigned char _pad_0[0x10];
-    unsigned char refList[0x8];  // 10  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (ExtraLitWaterRefs::RefList)
-};
-static_assert(sizeof(Struct_140184240_self) == 0x18, "Struct_140184240_self layout");
-}
 // Opaque_140184240_item: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140184240_item;
 extern "C" TESFile* TESForm_GetFile(TESForm* ctx, int flags);  // 1401e5ae0: file / load-order context for ctx
@@ -62,14 +54,6 @@ struct TmpList {
     }
 };
 namespace {
-// Struct_140184890_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140184890_list {
-    unsigned char _pad_0[0x10];
-    unsigned char refList[0x8];  // 10  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (ExtraLitWaterRefs::RefList)
-};
-static_assert(sizeof(Struct_140184890_list) == 0x18, "Struct_140184890_list layout");
-}
-namespace {
 // Struct_140184890_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140184890_newNode {
     unsigned long long reference;           // 00  src: GUESS (medium)
@@ -105,9 +89,9 @@ struct ListNode {
 // Runs under TLS alloc-tag 0x61.
 void ExtraLitWaterRefs::InitItem(TESForm* ctx /* src: GUESS (medium) */) {
     SKD_FN(140184240);
-    Struct_140184240_self* self /* src: GUESS (high) */ = (Struct_140184240_self*)this;
+    ExtraLitWaterRefs* self /* src: GUESS (high) */ = (ExtraLitWaterRefs*)this;
     AutoMemContext tag(MC_GAME_EXTRADATA);
-    SNode* head = (SNode*)&self->refList;  // embedded list head {item, next}  // src: GUESS (high)
+    SNode* head = (SNode*)&self->refs;  // embedded list head {item, next}  // src: GUESS (high)
     TmpList tmp;  // src: GUESS (medium)
     {
         SNode* n = head;  // src: GUESS (medium)
@@ -179,10 +163,10 @@ void ExtraLitWaterRefs::InitItem(TESForm* ctx /* src: GUESS (medium) */) {
 // sub_140184890  name: ExtraLitWaterRefs::AddReference  // src: FO4_PDB (?AddReference@ExtraLitWaterRefs@@QEAAXPEAVTESObjectREFR@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.6, 3.2 above the next one)
 unsigned long long* ExtraLitWaterRefs::AddReference(u64 key /* src: GUESS (medium) */) {
     SKD_FN(140184890);
-    Struct_140184890_list* list /* src: GUESS (medium) */ = (Struct_140184890_list*)this;
+    ExtraLitWaterRefs* list /* src: GUESS (medium) */ = (ExtraLitWaterRefs*)this;
     AutoMemContext ts(MC_GAME_EXTRADATA);
-    Struct_140184890_newNode* head = (Struct_140184890_newNode*)&list->refList;  // src: GUESS (high)
-    unsigned long long* cur = (unsigned long long*)&list->refList;  // src: GUESS (medium)
+    Struct_140184890_newNode* head = (Struct_140184890_newNode*)&list->refs;  // src: GUESS (high)
+    unsigned long long* cur = (unsigned long long*)&list->refs;  // src: GUESS (medium)
     // list == -16 is a sentinel that skips the search and goes straight to insert.
     if ((char*)list == (char*)-16) goto LABEL_4;
     while (*cur != key) {

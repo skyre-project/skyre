@@ -1,12 +1,12 @@
 // name: GFxStream::ReadCxformRgba  // src: GUESS (confidence: medium) (reads flags and bit widths, then factors and added values of a colour transform with alpha)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Decodes bit-packed signed/unsigned float fields from a bit reader into a float[8] output (sub_140d789a0).
-#include "types/Struct_140d271d0.h"
-extern "C" int GFxStream_ReadUInt1(Struct_140d271d0* self);  // 140d79970
-extern "C" int GFxStream_ReadUInt(Struct_140d271d0* self, int nbits);  // 140d79a00
+#include "types/GFxStream.h"
+extern "C" int GFxStream_ReadUInt1(GFxStream* self);  // 140d79970
+extern "C" int GFxStream_ReadUInt(GFxStream* self, int nbits);  // 140d79a00
 
-extern "C" int sub_140d789a0(Struct_140d271d0* self, float* pcxform /* src: GUESS (medium) */) {
-    self->unusedBitCount = 0;
+extern "C" int sub_140d789a0(GFxStream* self, float* pcxform /* src: GUESS (medium) */) {
+    self->UnusedBits = 0;
     int uInt = GFxStream_ReadUInt1(self);
     int hasAlpha = GFxStream_ReadUInt1(self);
     unsigned bitcount = (unsigned)GFxStream_ReadUInt(self, 4);

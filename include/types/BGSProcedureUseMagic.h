@@ -18,7 +18,7 @@ struct BGSProcedureUseMagic;
 
 struct Struct_14048ef20;  // classhdr: method type
 struct BGSVisitProceduresInitActorLocation;  // classhdr: method type
-struct Struct_1404696e0;  // classhdr: method type
+struct BGSProcessContext;
 struct BGSProcedureUseMagic_vtbl {
     /* 000 */ void* vf0;
     /* 001 */ void* GetProcedureLocation;
@@ -73,7 +73,7 @@ struct BGSProcedureUseMagic : public BGSProcedureTyped {
     SKD_METHOD void InitActorLocation(Struct_14048ef20* arContext /* name src: FO4_PDB */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */); // sub_14048ef20
     SKD_METHOD void Process(long long* arContext /* name src: FO4_PDB */);          // sub_14048efa0
     SKD_METHOD BGSProcedureUseMagic* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140490fe0
-    SKD_METHOD void ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high) */);   // sub_14048f1d0
+    SKD_METHOD void ProcessHigh(BGSProcessContext* ctx /* src: GUESS (high) */);   // sub_14048f1d0
     static SKD_METHOD void InitSDM();                   // sub_14048f0f0
     SKD_METHOD u64 ProcessLow(u64* arContext /* name src: FO4_PDB */); // sub_140490310
 };

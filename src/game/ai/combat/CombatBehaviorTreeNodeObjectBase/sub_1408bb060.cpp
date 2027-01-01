@@ -4,16 +4,12 @@
 // Release a refcounted pointer: if the last reference drops, call its vtable slot 1 (destroy).
 #include <windows.h>
 
-extern "C" void sub_1408bb060(volatile long** refPtr /* src: GUESS (medium) */) {
-    try {
-        NiRefObject* refObj = (NiRefObject*)*refPtr;  // src: GUESS (medium)
-        if (refObj) {
-            // Refcount is the long at +8; the thread that drops it to zero destroys the object.
-            if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1) {
-                refObj->DeleteThis();
-            }
+extern "C" void sub_1408bb060(volatile long** refPtr /* src: GUESS (medium) */) noexcept {
+    NiRefObject* refObj = (NiRefObject*)*refPtr;  // src: GUESS (medium)
+    if (refObj) {
+        // Refcount is the long at +8; the thread that drops it to zero destroys the object.
+        if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1) {
+            refObj->DeleteThis();
         }
-    } catch (...) {
-        throw;
     }
 }

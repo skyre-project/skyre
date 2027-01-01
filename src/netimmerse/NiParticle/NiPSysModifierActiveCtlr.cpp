@@ -62,14 +62,6 @@ static_assert(sizeof(Struct_140fb5740_value) == 0x18, "Struct_140fb5740_value la
 extern "C" void* NiPSysModifierBoolCtlr_CopyMembers(NiPSysModifierActiveCtlr*, NiPSysModifierActiveCtlr*, void*);  // 140fc1640
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a65f80[];
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s) : slot(s), old(*s) { *s = 0x42; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // 140cde250
 // 140cde250
@@ -78,17 +70,10 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // sub_140fb5500: TLS-tagged once-init + pool alloc of 0x60 bytes, vtable set, then sub_140fc1640(a1, obj, a2). (src: GUESS (low))
 NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr::CreateClone(NiCloningProcess* userData /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fb5500);
-    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
-    TagScope tagGuard(tagSlot);  // src: GUESS (medium)
-    NiPSysModifierActiveCtlr* obj = (NiPSysModifierActiveCtlr*)MemoryManager::Instance().Allocate(0x60ull, 0u, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_140fc1a50();  // src: GUESS (low)
-        (*(void**)(obj)) = NiPSysModifierActiveCtlr_vftable;
-    } else {
-        obj = nullptr;
-    }
-    NiPSysModifierBoolCtlr_CopyMembers(this, obj, userData);
-    return obj;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    NiPSysModifierActiveCtlr* clone = (NiPSysModifierActiveCtlr*)new made::NiPSysModifierActiveCtlr;
+    NiPSysModifierBoolCtlr_CopyMembers(this, clone, userData);
+    return clone;
 }
 
 // sub_140fb56e0  name: NiPSysModifierActiveCtlr::NiPSysModifierActiveCtlr  // src: GUESS (confidence: high) (calls base ctor with name, stores NiPSysModifierActiveCtlr vtable into self, returns this)

@@ -1,4 +1,5 @@
 #include "mem_context.h"
+struct BipedAnim;
 #include "types/TESModel.h"
 #include "polymorphic_object.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
@@ -11,7 +12,6 @@
 #include "types/TESSound.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_14021b950.h"
-#include "types/Struct_1401944d0.h"
 #include "types/Struct_140559d00.h"
 #include "types/TESBipedModelForm.h"
 #include "types/MemoryManager.h"
@@ -57,7 +57,6 @@
 #include "types/ExtraReservedMarkers.h"
 #include "types/Struct_1401820a0.h"
 #include "types/Actor.h"
-#include "types/Struct_1406e66a0.h"
 #include "types/ConsoleLog.h"
 #include "types/TESFurniture.h"
 #include <math.h>
@@ -2014,7 +2013,7 @@ char TESForm::PropagateFlag800ToChildren() {
                         candidate = (Actor*)ref;
                     if (candidate && candidate->currentProcess == nullptr) {
                         // lazily initialise the helper object once per candidate
-                        Struct_1406e66a0* alloc = (Struct_1406e66a0*)MemoryManager::Instance().Allocate(0x140, 0, 0);  // src: GUESS (low) memory block
+                        AIProcess* alloc = (AIProcess*)MemoryManager::Instance().Allocate(0x140, 0, 0);  // src: GUESS (low) memory block
                         void* helper;  // src: GUESS (low) object built from alloc
                         if (alloc)
                             helper = AIProcess_ctor((char*)alloc);
@@ -2157,8 +2156,8 @@ char TESForm::IsTorchOut_Condition(Opaque_140334a80_reserved1* reserved1 /* src:
             target = self;
         if (target) {
             // vfunc 0x3F8 is outside the header vtbl range, so it is called raw
-            Struct_1401944d0* refSlot = (Struct_1401944d0*)((TESObjectREFR*)target)->GetBiped2();  // src: GUESS (low)
-            refCount = (volatile long*)refSlot->biped;
+            BipedAnim** refSlot = (BipedAnim**)((TESObjectREFR*)target)->GetBiped2();  // src: GUESS (low)
+            refCount = (volatile long*)*refSlot;
             if (refCount) {
                 // hold a reference while the two probes run
                 _InterlockedIncrement(refCount);

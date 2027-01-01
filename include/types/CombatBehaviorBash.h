@@ -9,5 +9,5 @@
 struct CombatBehaviorTreeNode;  // classhdr: method type
 struct CombatBehaviorBash {
     static SKD_METHOD void Enter();                     // sub_1408806e0
-    static SKD_METHOD CombatBehaviorTreeNode* Create(); // sub_140881210
+    static __declspec(noinline) CombatBehaviorTreeNode* Create(); // sub_140881210
 };

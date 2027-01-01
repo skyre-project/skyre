@@ -39,7 +39,7 @@ struct Rec {
 };
 }
 
-extern "C" void sub_140452fb0(Struct_140452fb0_self* self, Struct_1404529c0* key) {
+extern "C" void sub_140452fb0(Struct_140452fb0_self* self, Struct_1404529c0* key) throw(...) {
     Arr* arr = (Arr*)self;  // src: GUESS (medium) view of self as array
     Rec* rec = (Rec*)key;  // src: GUESS (medium) record being inserted
     unsigned slot = 0xFFFFFFFF;  // src: GUESS (medium) found insert index, sentinel = not found
@@ -84,13 +84,9 @@ extern "C" void sub_140452fb0(Struct_140452fb0_self* self, Struct_1404529c0* key
     } else {
         slot = 0;
     }
-    try {
-        AllocFn fn;  // src: GUESS (medium) allocator callback passed to grow helper
-        fn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        fn.owner = self;
-        if (BSTArrayBase_InsertUninitialized(&arr->count, &fn, arr->data, arr->cap, slot, 0x30))
-            BSTArray_ConstructItems(self, slot, 1, (const ObjectListItem*)key);
-    } catch (...) {
-        throw;
-    }
+    AllocFn fn;  // src: GUESS (medium) allocator callback passed to grow helper
+    fn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    fn.owner = self;
+    if (BSTArrayBase_InsertUninitialized(&arr->count, &fn, arr->data, arr->cap, slot, 0x30))
+        BSTArray_ConstructItems(self, slot, 1, (const ObjectListItem*)key);
 }

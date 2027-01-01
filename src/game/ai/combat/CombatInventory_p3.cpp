@@ -206,26 +206,22 @@ void CombatInventory::PeriodicUpdate() {
 char CombatInventory::CombatUtil_CanTargetWithClearLOS(MagicItem* other /* src: GUESS (low) */) {
     SKD_FN(140827e20);
     CombatInventory* self /* src: GUESS (low) */ = this;
-    try {
-        // Per-thread guard check; the first-time init runs the setup chain once.
-        if (Papyrus_ObjectReference_Say_guard > *(int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2A08)) {
-            crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-            if (Papyrus_ObjectReference_Say_guard == -1) {
-                BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-                crt_atexit(dtor_14173c080);
-                crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-            }
+    // Per-thread guard check; the first-time init runs the setup chain once.
+    if (Papyrus_ObjectReference_Say_guard > *(int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2A08)) {
+        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
+        if (Papyrus_ObjectReference_Say_guard == -1) {
+            BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
+            crt_atexit(dtor_14173c080);
+            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
         }
-        long long flag /* src: GUESS (low) */ = 0;
-        if (g_CombatInventory_AddItem_26ba0_flag)
-            flag = g_CombatInventory_AddItem_26ba0_ptr;
-        // Gate: bail out unless the first predicate passes.
-        if (!CombatInventory_CheckSlot(self, (const BGSEquipSlot*)flag))
-            return 0;
-        // Build an attack record for the pair, then test it (CombatMagicItemData_BuildAttackRecord / CombatInventory::InsertRecursive per known names).
-        Opaque_140827cd0_r* node /* src: GUESS (low) */ = (Opaque_140827cd0_r*)CombatInventory_CreateMagicInventoryItem(self, 7, other, other);
-        return CombatInventory_AddItem_269a0(self, node, (BGSEquipSlot*)flag);
-    } catch (...) {
-        throw;
     }
+    long long flag /* src: GUESS (low) */ = 0;
+    if (g_CombatInventory_AddItem_26ba0_flag)
+        flag = g_CombatInventory_AddItem_26ba0_ptr;
+    // Gate: bail out unless the first predicate passes.
+    if (!CombatInventory_CheckSlot(self, (const BGSEquipSlot*)flag))
+        return 0;
+    // Build an attack record for the pair, then test it (CombatMagicItemData_BuildAttackRecord / CombatInventory::InsertRecursive per known names).
+    Opaque_140827cd0_r* node /* src: GUESS (low) */ = (Opaque_140827cd0_r*)CombatInventory_CreateMagicInventoryItem(self, 7, other, other);
+    return CombatInventory_AddItem_269a0(self, node, (BGSEquipSlot*)flag);
 }

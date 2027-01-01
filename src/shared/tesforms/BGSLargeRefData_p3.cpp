@@ -334,15 +334,11 @@ void BGSLargeRefData::AddOverlapDataForRef(TESObjectREFR* ref /* src: GUESS (med
 void BGSLargeRefData::Destruct_14028ff50() {
     SKD_FN(14028ff50);
     Struct_14028ff50_self* self /* src: GUESS (medium) */ = (Struct_14028ff50_self*)this;
-    try {
-        BGSLargeRefData_ClearAllOverlapData(self);
-        sub_140293c90(&self->unkD0);
-        Table_Clear(&self->table);
-        sub_140293bd0(&self->unk68);
-        BSTHashMap_dtor_93b10(&self->map);
-    } catch (...) {
-        throw;
-    }
+    BGSLargeRefData_ClearAllOverlapData(self);
+    sub_140293c90(&self->unkD0);
+    Table_Clear(&self->table);
+    sub_140293bd0(&self->unk68);
+    BSTHashMap_dtor_93b10(&self->map);
     sub_140293bd0(&self->unk08);
 }
 

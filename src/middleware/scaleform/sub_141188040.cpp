@@ -1,7 +1,7 @@
 // name: GRendererD3D1x_FillStyle::Apply  // src: GUESS (confidence: medium) (by the kind of fill sets the pixel shader, the colour, the textures and the texture matrices)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141188040: dispatches a state record a1 against actor/context a2 (state-transition handler).
-#include "types/GVClass_141ab7768.h"
+#include "types/GRendererD3D1xImpl.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -40,12 +40,12 @@ extern "C" char DAT_141829440[];
 extern "C" int DAT_141aafc58[];
 
 extern "C" void GRendererD3D1xImpl_ApplyFillTexture(void* self, void* p, int mode);  // 141188450
-extern "C" void GRendererD3D1xImpl_ApplyPShaderCxform(GVClass_141ab7768* self, void* p);  // 1411887a0
-extern "C" void GRendererD3D1xImpl_SetPixelShader(GVClass_141ab7768* self, int v);  // 14118ff70
-extern "C" __int64 GRendererD3D1xImpl_ApplyColor(GVClass_141ab7768* self, unsigned int* p);  // 141188340
+extern "C" void GRendererD3D1xImpl_ApplyPShaderCxform(GRendererD3D1xImpl* self, void* p);  // 1411887a0
+extern "C" void GRendererD3D1xImpl_SetPixelShader(GRendererD3D1xImpl* self, int v);  // 14118ff70
+extern "C" __int64 GRendererD3D1xImpl_ApplyColor(GRendererD3D1xImpl* self, unsigned int* p);  // 141188340
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_141188040(Struct_141188040_a1* self /* src: GUESS (medium) */, GVClass_141ab7768* renderer /* src: GUESS (medium) */) {
+extern "C" __int64 sub_141188040(Struct_141188040_a1* self /* src: GUESS (medium) */, GRendererD3D1xImpl* renderer /* src: GUESS (medium) */) {
     unsigned int vertexFormat;
     __m128i blendFactor;
     int samplerIndex = 0;

@@ -7,22 +7,18 @@
 #include "skd_ints.h"
 #include "types/NiRefObject.h"
 
-extern "C" __int64 sub_140882200(volatile signed __int32** counted_pair /* src: GUESS (medium) */) {
+extern "C" __int64 sub_140882200(volatile signed __int32** counted_pair /* src: GUESS (medium) */) throw(...) {
     s64 ret = 0;  // src: GUESS (medium) (holds the release result of the second block)
-    try {
-        volatile signed __int32* second_ctrl = counted_pair[1];  // src: GUESS (medium) (ref-count block at pair+8)
-        if (second_ctrl) {
-            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)(second_ctrl + 2), 0xFFFFFFFF);
-            if ((int)ret == 1)
-                ret = ((long long (*)(volatile int*))(*(const NiRefObject_vtbl**)second_ctrl)->DeleteThis)(second_ctrl);
-        }
-        volatile signed __int32* first_ctrl = *counted_pair;  // src: GUESS (medium) (ref-count block at pair+0)
-        if (first_ctrl) {
-            if (_InterlockedExchangeAdd((volatile long*)(first_ctrl + 2), 0xFFFFFFFF) == 1)
-                return ((long long (*)(volatile int*))(*(const NiRefObject_vtbl**)first_ctrl)->DeleteThis)(first_ctrl);
-        }
-    } catch (...) {
-        throw;
+    volatile signed __int32* second_ctrl = counted_pair[1];  // src: GUESS (medium) (ref-count block at pair+8)
+    if (second_ctrl) {
+        ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)(second_ctrl + 2), 0xFFFFFFFF);
+        if ((int)ret == 1)
+            ret = ((long long (*)(volatile int*))(*(const NiRefObject_vtbl**)second_ctrl)->DeleteThis)(second_ctrl);
+    }
+    volatile signed __int32* first_ctrl = *counted_pair;  // src: GUESS (medium) (ref-count block at pair+0)
+    if (first_ctrl) {
+        if (_InterlockedExchangeAdd((volatile long*)(first_ctrl + 2), 0xFFFFFFFF) == 1)
+            return ((long long (*)(volatile int*))(*(const NiRefObject_vtbl**)first_ctrl)->DeleteThis)(first_ctrl);
     }
     return ret;  // src: GUESS (low)
 }

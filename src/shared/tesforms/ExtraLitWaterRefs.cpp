@@ -23,12 +23,8 @@ ExtraLitWaterRefs* ExtraLitWaterRefs::DeletingDtor(int flags /* src: GUESS (medi
 // ExtraLitWaterRefs ctor: set vtbl, init list at +0x10, reset vtbl to BSExtraData, return its vtbl.
 void* ExtraLitWaterRefs::Destruct() {
     SKD_FN(1401841f0);
-    try {
-        *((void**)this) = ExtraLitWaterRefs_vftable;
-        BSSimpleList_Clear_7f6b0((long long*)((char*)this + 0x10), 0, 0);
-        *((void**)this) = BSExtraData_vftable;
-    } catch (...) {
-        throw;
-    }
+    *((void**)this) = ExtraLitWaterRefs_vftable;
+    BSSimpleList_Clear_7f6b0((long long*)((char*)this + 0x10), 0, 0);
+    *((void**)this) = BSExtraData_vftable;
     return BSExtraData_vftable;
 }

@@ -112,12 +112,8 @@ notify:
 // sub_140320ab0: calls sub_140ce0cb0(this), then sub_140ce0970(this+0x10); returns this.
 BGSListForm* BGSListForm::Destruct() {
     SKD_FN(140320ab0);
-    try {
-        // base teardown first, then the subobject at +0x10
-        BSTArrayHeapAllocator_ctor(this);
-        BSTArrayBase_ctor((char*)&this->formFlags);
-    } catch (...) {
-        throw;
-    }
+    // base teardown first, then the subobject at +0x10
+    BSTArrayHeapAllocator_ctor(this);
+    BSTArrayBase_ctor((char*)&this->formFlags);
     return this;
 }

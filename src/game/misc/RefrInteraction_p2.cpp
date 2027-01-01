@@ -18,6 +18,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 
 namespace {
 // Struct_p_p_8: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -116,22 +117,10 @@ extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr); 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
-extern "C" void dtor_14179ac20();
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420de278[];
 extern "C" char desc_1420df628[];
-extern "C" char DAT_1420b7150[];
-extern "C" char DAT_143244998[];
-extern "C" unsigned long long DAT_14324499c;
-extern "C" unsigned DAT_1432449a4;
-extern "C" void* DAT_1432449a8;
-extern "C" char* DAT_143244a70;
-extern "C" int DAT_143244a78;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct RefObj {
@@ -167,16 +156,6 @@ struct ActorRefGuard {
 }
 struct BaseExtraList;
 struct TESObjectREFR;
-namespace {
-// Struct_14078d720_self: a record only this function uses, as far as it is known; src: SHAPE (used as RefrInteraction by the code it comes from or goes to, field names from there)
-struct Struct_14078d720_self {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x8];
-    unsigned char targetRefr[0x4];  // 14  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14078d720_self) == 0x18, "Struct_14078d720_self layout");
-}
 extern "C" void BSReadWriteLock_LockForRead(void*);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void*);  // 140ce3510
 extern "C" bool BaseExtraList_HasExtra(BaseExtraList*, unsigned int);  // 1401573e0
@@ -302,27 +281,16 @@ unsigned RefrInteraction::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medi
     stream->LoadDataEndian(&key, 4);
 
     RefObj* found = nullptr;  // src: GUESS (medium)
-    if (RefrInteraction_LoadGame_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&RefrInteraction_LoadGame_guard);
-        if (RefrInteraction_LoadGame_guard == -1) {
-            memset(RefrInteraction_LoadGame_static_data_2, 0, 0xE0);
-            RefrInteraction_LoadGame_static_qword = 0;
-            RefrInteraction_LoadGame_static_int = 0;
-            RefrInteraction_LoadGame_static_ptr = RefrInteraction_LoadGame_static_data;
-            RefrInteraction_LoadGame_static_ptr_2 = nullptr;
-            crt_atexit(dtor_14179ac20);
-            crt_Init_thread_footer(&RefrInteraction_LoadGame_guard);
-        }
-    }
+    creator_managers::RefrInteractions* refrInteractions = creator_managers::RefrInteractions::GetSingleton();
 
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, key);
-    if (RefrInteraction_LoadGame_static_ptr_2) {
-        Struct_14078d190_entry* entry = (Struct_14078d190_entry*)(RefrInteraction_LoadGame_static_ptr_2 + 0x18ULL * (hash & (unsigned)(RefrInteraction_LoadGame_static_qword - 1)));
+    if (((char*)refrInteractions->creators.entries)) {
+        Struct_14078d190_entry* entry = (Struct_14078d190_entry*)(((char*)refrInteractions->creators.entries) + 0x18ULL * (hash & (unsigned)((*(unsigned long long*)&refrInteractions->creators.capacity) - 1)));
         if (entry->next) {
             while (entry->key != key) {
                 entry = (Struct_14078d190_entry*)entry->next;
-                if (entry == RefrInteraction_LoadGame_static_ptr)
+                if (entry == ((void*)refrInteractions->creators.sentinel))
                     goto done_lookup;
             }
             void* factory = entry->factory;  // src: GUESS (medium)
@@ -397,7 +365,7 @@ done_lookup: {
 // new one (vtable slot 0x30), with temporary refs released on scope exit.
 void RefrInteraction::AssignHelper(unsigned char notify /* src: GUESS (low) */) {
     SKD_FN(14078d720);
-    Struct_14078d720_self* self /* src: GUESS (high) */ = (Struct_14078d720_self*)this;
+    RefrInteraction* self /* src: GUESS (high) */ = (RefrInteraction*)this;
     HRef handleRef;  // src: GUESS (medium)
     handleRef.p = 0;
     ((bool (*)(void*, void*))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&self->targetRefr, &handleRef.p);
@@ -416,7 +384,7 @@ void RefrInteraction::AssignHelper(unsigned char notify /* src: GUESS (low) */) 
             if (oldHolder.p) ((void (*)(void*, unsigned char))RefrInteraction_ClearHelper)(oldHolder.p, notify);
             Ref8 newHolder;  // src: GUESS (medium)
             newHolder.p = (char*)self;
-            if (self) _InterlockedIncrement((volatile long*)&self->refCount);
+            if (self) _InterlockedIncrement((volatile long*)&self->_refCount);
             ((void (*)(void*, void*))ExtraDataList_SetInteraction)(targetSub, &newHolder.p);
             (*(void (**)(char*, unsigned))(*(char**)handleRef.p + 0x50))(handleRef.p, 0x80000000u);
             (*(void (**)(char*, void*))(*(char**)self + 0x30))((char*)self, &newHolder.p);

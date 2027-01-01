@@ -12,29 +12,32 @@ struct BGSSaveGameBuffer;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct Crime {
     // known in part: the members the code of this repository uses
-    int unk00;                          // 00
-    unsigned char unk04[0x4];           // 04  src: SHAPE (its address only)
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    char unk10;                         // 10
+    unsigned int refCount;              // 00  // src: FO4_PDB (confidence: high) Crime::iRefCount
+    unsigned int crimeType;             // 04  // src: FO4_PDB (confidence: high) Crime::ecrime (kind of crime, decides the bounty and who helps)
+    unsigned int crimeTargetHandle;     // 08  // src: FO4_PDB (confidence: high) Crime::hCrimetarget
+    unsigned int criminalHandle;        // 0C  // src: FO4_PDB (confidence: high) Crime::hCriminal
+    char reported;                      // 10  // src: FO4_PDB (confidence: high) Crime::breported
     unsigned char _pad_11[0x7];
     void* objectStolen;                 // 18  src: GUESS (confidence: low) (named from its use)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (its address only)
+    unsigned int numberStolen;          // 20  // src: FO4_PDB (confidence: high) Crime::iNumberstolen
+    unsigned char _pad_24[0x4];
     void* witnessHandles;               // 28  // src: GUESS (confidence: medium) (array of handles of actors who know about the crime)
-    unsigned char _pad_30[0x8];
-    unsigned int unk38;                 // 38
+    unsigned int witnessCapacity;       // 30  // src: FO4_PDB (confidence: high) Crime::pActorsknowofCrime (an array: memory, capacity, size)
+    unsigned char _pad_34[0x4];
+    unsigned int witnessCount;          // 38  // src: FO4_PDB (confidence: high) Crime::pActorsknowofCrime
     unsigned char _pad_3C[0x4];
     void* ownership;                    // 40  src: GUESS (confidence: low) (named from its use)
-    unsigned char unk48[0x4];           // 48  src: SHAPE (its address only)
-    char unk4C;                         // 4C
+    unsigned int crimeNumber;           // 48  // src: FO4_PDB (confidence: high) Crime::iCrimeNumber
+    char guardResponded;                // 4C  // src: FO4_PDB (confidence: high) Crime::bguardrespond
     unsigned char _pad_4D[0x3];
-    unsigned char unk50[0x4];           // 50  src: SHAPE (its address only)
-    float unk54;                        // 54
-    unsigned char unk58[0x8];           // 58  src: SHAPE (its address only)
+    unsigned int crimeStamp;            // 50  // src: FO4_PDB (confidence: high) Crime::iCrimeStamp
+    float crimeTimeStamp;               // 54  // src: FO4_PDB (confidence: high) Crime::fCrimeTimeStamp
+    unsigned int crimeGoldAdded;        // 58  // src: FO4_PDB (confidence: high) Crime::iCrimeGoldAdded
+    unsigned char _pad_5C[0x4];
     unsigned long long crimeFaction;    // 60  src: GUESS (confidence: low) (named from its use)
-    char unk68;                         // 68
+    char cannotRemove;                  // 68  // src: FO4_PDB (confidence: high) Crime::bCanNotRemove
     unsigned char _pad_69[0x1];
-    unsigned short unk6A;               // 6A
+    unsigned short numberComments;      // 6A  // src: FO4_PDB (confidence: high) Crime::iNumberComments
     unsigned int witnessLock;           // 6C  // src: GUESS (confidence: medium) (taken around every access to the knowing actors)
     SKD_METHOD Struct_1407b6cb0* Construct_1407b6cb0(); // sub_1407b6cb0
     SKD_METHOD unsigned* Construct_1407b6d60(unsigned id /* src: GUESS (medium) record id */, unsigned* criminalHandle /* src: GUESS (low) first identity source */, unsigned* victimHandle /* src: GUESS (low) second identity source */, TESObjectWEAP* stolenObject /* src: GUESS (low) stored pointer */, unsigned crimeKind /* src: GUESS (low) stored dword */, void* ownerRecord /* src: GUESS (low) stored pointer */); // sub_1407b6d60

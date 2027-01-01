@@ -176,21 +176,17 @@ void BSNodeReferences::ProcessNodeReferences(NiStream* ctx /* src: FO4_PDB */ /*
 // static
 BSNodeReferences* BSNodeReferences::CreateObject() {
     SKD_FN(141000510);
-    try {
-        BSNodeReferences* nodeRefs = (BSNodeReferences*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (high)
-        if (nodeRefs) {
-            NiObject_ctor(nodeRefs);  // src: GUESS (low)
-            *(void**)nodeRefs = BSNodeReferences_vftable;
-            *(int*)&nodeRefs->refNodeA.capacity = 0;
-            *(int*)&nodeRefs->refNodeA.size = 0x10000;
-            nodeRefs->refNodeA.data = 0;
-            nodeRefs->refNodeA.__vftable = NiTPrimitiveArray_NiAVObject_Ptr_vftable;
-            return nodeRefs;  // src: GUESS (low)
-        }
+    BSNodeReferences* nodeRefs = (BSNodeReferences*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (high)
+    if (nodeRefs) {
+        NiObject_ctor(nodeRefs);  // src: GUESS (low)
+        *(void**)nodeRefs = BSNodeReferences_vftable;
+        *(int*)&nodeRefs->refNodeA.capacity = 0;
+        *(int*)&nodeRefs->refNodeA.size = 0x10000;
+        nodeRefs->refNodeA.data = 0;
+        nodeRefs->refNodeA.__vftable = NiTPrimitiveArray_NiAVObject_Ptr_vftable;
         return nodeRefs;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    return nodeRefs;  // src: GUESS (low)
 }
 
 namespace {

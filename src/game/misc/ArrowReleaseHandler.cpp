@@ -2,7 +2,7 @@
 // Layout: types/ArrowReleaseHandler.h
 #include "types/ActorValueOwner.h"
 #include "types/TESObjectWEAP.h"
-#include "types/Struct_140228200.h"
+#include "types/_nested.h"
 #include "types/InventoryEntryData.h"
 #include "types/BaseExtraList.h"
 #include "types/AIProcess.h"
@@ -40,8 +40,8 @@ char ArrowReleaseHandler::executeHandler(Actor* actor /* src: GUESS (medium) */)
     // gate: weapon form type check and actor flags in the high nibble
     if (weaponForm && ((weaponForm->weaponData.animationType - 7) & 0xFD) == 0 &&
         (actor->actorState1.lifeState & 0xF0000000u) >= 0x90000000u) {
-        Struct_140228200* ammoEntry = (Struct_140228200*)equipEntry->extraLists;  // src: GUESS (low)
-        BaseExtraList* ammoForm = (BaseExtraList*)(ammoEntry ? ammoEntry->extraList : (void*)0);  // src: GUESS (low)
+        clib::BSSimpleList<ExtraDataList*>* ammoEntry = (clib::BSSimpleList<ExtraDataList*>*)equipEntry->extraLists;  // src: GUESS (low)
+        BaseExtraList* ammoForm = (BaseExtraList*)(ammoEntry ? ammoEntry->item : (void*)0);  // src: GUESS (low)
         TESForm* resolved = (TESForm*)TESEnchantableForm_GetFormEnchanting(weaponForm, ammoForm);  // src: GUESS (low)
         if (resolved) {
             float value = MagicItem_CalculateTotalGoldValue((MagicItem*)resolved, actor);  // src: GUESS (low)

@@ -38,39 +38,35 @@ extern "C" void sub_1401fd670(void* self);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void BSTScatterTableBase_unsigned_int_BGSConstructFormsMap_dtor(void* self);  // 1401fd730
 
-extern "C" void sub_1401f9120(Struct_1401f9120_self* self /* src: GUESS (medium) */) {
-    try {
-        Struct_1401f9120_slots* slots = (Struct_1401f9120_slots*)self->slots;  // src: GUESS (medium)
-        if (slots) {
-            int remaining = self->capacity;  // src: GUESS (medium)
-            if (remaining) {
-                char** slot = (char**)&slots->next;  // src: GUESS (medium)
-                do {
-                    --remaining;
-                    if (*slot) {
-                        // Each live slot owns an entry that must be destroyed before the array is freed.
-                        Struct_1401f9120_entry* entry = (Struct_1401f9120_entry*)slot[-1];  // src: GUESS (medium)
-                        if (entry) {
-                            BSContainer_ClearHashMap(entry, 1);
-                            BSTScatterTableBase_unsigned_int_BGSConstructFormsMap_dtor(&entry->formsTable);
-                            operator_delete_sized(entry, 0x30);
-                        }
-                        *slot = 0;
+extern "C" void sub_1401f9120(Struct_1401f9120_self* self /* src: GUESS (medium) */) throw(...) {
+    Struct_1401f9120_slots* slots = (Struct_1401f9120_slots*)self->slots;  // src: GUESS (medium)
+    if (slots) {
+        int remaining = self->capacity;  // src: GUESS (medium)
+        if (remaining) {
+            char** slot = (char**)&slots->next;  // src: GUESS (medium)
+            do {
+                --remaining;
+                if (*slot) {
+                    // Each live slot owns an entry that must be destroyed before the array is freed.
+                    Struct_1401f9120_entry* entry = (Struct_1401f9120_entry*)slot[-1];  // src: GUESS (medium)
+                    if (entry) {
+                        BSContainer_ClearHashMap(entry, 1);
+                        BSTScatterTableBase_unsigned_int_BGSConstructFormsMap_dtor(&entry->formsTable);
+                        operator_delete_sized(entry, 0x30);
                     }
-                    slot += 3;
-                } while (remaining);
-                slots = (Struct_1401f9120_slots*)self->slots;
-            }
-            // Lazily initialise the allocator guard before freeing the slot array
-            MemoryManager::Instance().Deallocate(slots, false);
-            self->capacity = 0;
-            self->slots = 0;
-        } else {
-            self->capacity = 0;
+                    *slot = 0;
+                }
+                slot += 3;
+            } while (remaining);
+            slots = (Struct_1401f9120_slots*)self->slots;
         }
-        self->unk10 = 0;
-    } catch (...) {
-        throw;
+        // Lazily initialise the allocator guard before freeing the slot array
+        MemoryManager::Instance().Deallocate(slots, false);
+        self->capacity = 0;
+        self->slots = 0;
+    } else {
+        self->capacity = 0;
     }
+    self->unk10 = 0;
     sub_1401fd670(&self->scatterTable);
 }

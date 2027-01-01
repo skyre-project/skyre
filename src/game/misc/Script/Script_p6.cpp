@@ -2,6 +2,7 @@
 // Layout: types/Script.h
 // Part 6: methods whose helper headers / declarations cannot share a translation unit with Script.cpp.
 #include "types/Script.h"
+struct TESObjectREFR;
 #include "engine_views.h"
 #include "ref_handle.h"
 #include "polymorphic_object.h"
@@ -41,11 +42,10 @@
 #include "types/GarbageCollector.h"
 #include "types/BGSProjectile.h"
 #include "types/hkReferencedObject.h"
-#include "types/Struct_1402da3d0.h"
 #include "types/ConcreteObjectFormFactory.h"
 #include "types/ActorValueOwner.h"
 #include "types/ArrowProjectile.h"
-#include "types/Struct_14054f690.h"
+#include "types/BGSSynchronizedAnimationManager.h"
 #include "types/Struct_140300cc0.h"
 #include "types/bhkRagdollPenetrationUtil.h"
 #include "types/ExtraDismemberedLimbs.h"
@@ -71,10 +71,10 @@
 #include "types/Struct_140676610.h"
 #include "types/Struct_1402f3330.h"
 #include "types/BSCurrent__ActionArray.h"
-#include "types/Struct_1402ddd00.h"
+#include "types/REFR_LIGHT.h"
 #include "types/NiControllerManager.h"
 #include "types/BSAnimationGraphEvent.h"
-#include "types/Struct_1402e6e50.h"
+#include "types/ExtraSayToTopicInfo.h"
 #include "types/BGSAcousticSpaceListener.h"
 #include "types/AIProcess.h"
 #include "types/FORM.h"
@@ -107,7 +107,7 @@
 #include "types/InventoryEntryData.h"
 #include "types/TESQuest.h"
 #include "types/TESContainer.h"
-#include "types/Struct_1405d8d90.h"
+#include "types/NonActorMagicCaster.h"
 #include "types/BGSPrimitiveBox.h"
 #include "types/bhkNiCollisionObject.h"
 #include "types/NiNode.h"
@@ -259,9 +259,8 @@ struct Struct_14033a6f0_threadData {
 extern "C" char str_141838570[];
 // Opaque_14033a8d0_oldRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14033a8d0_oldRef;
-struct Struct_14017be10;
 extern "C" unsigned DAT_14219e55c;
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);  // 14017ebe0
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, TESObjectREFR** out);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, long long* out);  // 14017ed00
 extern "C" char CompareRefFilteredEditorLocations(TESObjectREFR* a, void* b, BGSKeyword* c);  // 1403406e0
 namespace {
@@ -296,7 +295,6 @@ struct Struct_140350a40_child {
     unsigned char _pad_6C[0x4];
 };
 }
-struct Struct_1402da3d0;
 extern "C" void bhkNiCollisionObject_ResetSim(void*, bool);  // 14106b550
 extern "C" void TESObjectREFR_SetAngleOnReferenceY(void* node /* src: GUESS (medium) */, float rad /* src: GUESS (medium) */);  // 1402f0da0
 struct TES;
@@ -680,7 +678,7 @@ char Script::IsInInteriorConditionFunction(TESObjectREFR* self, void* arg2 /* sr
 char Script::GetPairedAnimationConditionFunction(TESObjectREFR* self_1403381b0, void* ctx /* src: GUESS (low) */, void* extra /* src: GUESS (low) */, double* progress /* src: GUESS (high) */) {
     SKD_FN(1403381b0);
     Actor* self /* src: GUESS (medium) */ = (Actor*)self_1403381b0;
-    Struct_14054f690* table = (Struct_14054f690*)(*(char**)&BGSSynchronizedAnimationManager_pInstance);  // src: GUESS (low) global string table passed to lookup
+    BGSSynchronizedAnimationManager* table = (BGSSynchronizedAnimationManager*)(*(char**)&BGSSynchronizedAnimationManager_pInstance);  // src: GUESS (low) global string table passed to lookup
     unsigned outKey;  // src: GUESS (medium) output of key resolve
     unsigned* key = self->GetHandle(&outKey);
     double value = (double)(int)(unsigned char)BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene((char*)table, (int*)key);  // src: GUESS (medium)
@@ -832,7 +830,7 @@ char Script::IsInSameLocAsRefAliasConditionFunction(TESObjectREFR* self, unsigne
         unsigned localHandle;  // src: GUESS (medium) handle out of CreateRefHandleByAliasID
         quest->GetAliasedRef(&localHandle, key);
         Ref newRef;  // src: GUESS (medium) freshly resolved ref
-        BSPointerHandleManagerInterface_GetSmartPointer(&localHandle, (Struct_14017be10*)&newRef.p);
+        BSPointerHandleManagerInterface_GetSmartPointer(&localHandle, (TESObjectREFR**)&newRef.p);
         if (curRef.p != newRef.p) {
             if (newRef.p)
                 _InterlockedIncrement((volatile long*)&((Struct_14033a8d0_p*)newRef.p)->refCount[0]);
@@ -900,7 +898,7 @@ void Script::SetAngleBase_140350a40(TESObjectREFR* self, char axis /* src: GUESS
         if (child != 0) {
             unsigned char matrixBuf[48];  // src: GUESS (medium)
             // copy the 9-dword matrix block from the rotated node into the child transform
-            Struct_1402da3d0* matrixSrc = self->GetOrientation((Struct_1402da3d0*)matrixBuf);  // src: GUESS (medium)
+            clib::NiMatrix3* matrixSrc = self->GetOrientation((clib::NiMatrix3*)matrixBuf);  // src: GUESS (medium)
             unsigned int matrixWordA = ((unsigned int*)matrixSrc)[1], w2 = ((unsigned int*)matrixSrc)[2], w3 = ((unsigned int*)matrixSrc)[3];  // src: GUESS (low)
             child->rotationXx = ((unsigned int*)matrixSrc)[0];
             child->rotationXy = matrixWordA;
@@ -909,11 +907,11 @@ void Script::SetAngleBase_140350a40(TESObjectREFR* self, char axis /* src: GUESS
             matrixWordA = ((unsigned int*)matrixSrc)[5];
             w2 = ((unsigned int*)matrixSrc)[6];
             w3 = ((unsigned int*)matrixSrc)[7];
-            child->rotationYy = matrixSrc->rotationYy;
+            child->rotationYy = (*(unsigned*)&matrixSrc->entry[1][1]);
             child->rotationYz = matrixWordA;
             child->rotationZx = w2;
             child->rotationZy = w3;
-            child->rotationZz = matrixSrc->rotationZz;
+            child->rotationZz = (*(int*)&matrixSrc->entry[2][2]);
             ((void (*)(void* node /* src: GUESS (medium) */, int flag /* src: GUESS (medium) */))bhkNiCollisionObject_ResetSim)(child, 1);
         }
     }
@@ -946,7 +944,7 @@ void Script::MoveToFunctionBase(TESObjectREFR* self, char* targetRef /* src: GUE
     ExtraDataList_GetContainerReferenceHandle((BaseExtraList*)&self->extraList, &movedHandle);
 
     RefGuard_1403595b0 movedGuard;  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer(&movedHandle, (Struct_14017be10*)&movedGuard.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(&movedHandle, (TESObjectREFR**)&movedGuard.p);
     if (movedGuard.p) {
         InventoryChanges* holder = (InventoryChanges*)((long long** (*)(char* a))TESObjectREFR_GetInventoryChanges)(movedGuard.p);  // src: GUESS (low)
         if (holder) {
@@ -1039,7 +1037,7 @@ void Script::MoveToFunctionBase(TESObjectREFR* self, char* targetRef /* src: GUE
                     node->local.translate.y = self->data.location.y;
                     node->local.translate.z = self->data.location.z;
                     Mat34 matBuf;  // src: GUESS (low)
-                    Mat34* mat = (Mat34*)self->GetOrientation((Struct_1402da3d0*)&matBuf);  // src: GUESS (low)
+                    Mat34* mat = (Mat34*)self->GetOrientation((clib::NiMatrix3*)&matBuf);  // src: GUESS (low)
                     *(Mat34*)&node->local.rotate.entry[0][0] = *mat;
                     ((void (*)(void* p1, unsigned char p2))bhkNiCollisionObject_ResetSim)(node, 1);
                     float zeroArg[2] = {0.0f, 0.0f};  // src: GUESS (low)

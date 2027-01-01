@@ -63,7 +63,7 @@ struct CraftingSubMenus__CraftingSubMenu : public FxDelegateHandler, public BSTE
     uint32_t pad0FC;                          // FC  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CraftingSubMenus__CraftingSubMenu* CraftingSubMenu(long long* movieRef /* src: GUESS (high) */, long long ctxArg /* src: GUESS (medium) */, long long nameArg /* src: GUESS (medium) */); // sub_14091abb0
+    __declspec(noinline) CraftingSubMenus__CraftingSubMenu* CraftingSubMenu(long long* movieRef /* src: GUESS (high) */, long long ctxArg /* src: GUESS (medium) */, long long nameArg /* src: GUESS (medium) */); // sub_14091abb0
     __declspec(noinline) void Destruct_14091c1f0();     // sub_14091c1f0
     SKD_METHOD CraftingSubMenus__CraftingSubMenu* Destruct_14091d420(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_14091d420
     SKD_METHOD void UpdateCraftingInfo(unsigned actorValueIndex /* src: GUESS (medium) */); // sub_140922000

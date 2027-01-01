@@ -25,20 +25,16 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 // sub_1404d2980: BSNavmeshReferenceObstacleArray ctor (NiRefObject base, two embedded member ctors, refcount bump).
 BSNavmeshReferenceObstacleArray* BSNavmeshReferenceObstacleArray::Construct() {
     SKD_FN(1404d2980);
-    try {
-        // base vtable first; the derived vtable below overwrites it
-        *(void**)this = NiRefObject_vftable;
-        this->_refCount = 0;
-        _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-        *(void**)this = BSNavmeshReferenceObstacleArray_vftable;
-        Struct_1404d2980_member* member = (Struct_1404d2980_member*)&this->obstacles;  // src: GUESS (medium) embedded member at +0x18
-        BSTArrayHeapAllocator_ctor(member);
-        BSTArrayBase_ctor(&member->unk10);
-        this->sourceFormID = 0;
-        return this;
-    } catch (...) {
-        throw;
-    }
+    // base vtable first; the derived vtable below overwrites it
+    *(void**)this = NiRefObject_vftable;
+    this->_refCount = 0;
+    _InterlockedIncrement(&NiRefObject_ms_uiObjects);
+    *(void**)this = BSNavmeshReferenceObstacleArray_vftable;
+    Struct_1404d2980_member* member = (Struct_1404d2980_member*)&this->obstacles;  // src: GUESS (medium) embedded member at +0x18
+    BSTArrayHeapAllocator_ctor(member);
+    BSTArrayBase_ctor(&member->unk10);
+    this->sourceFormID = 0;
+    return this;
 }
 
 // sub_1404d3110  name: BSNavmeshReferenceObstacleArray::~BSNavmeshReferenceObstacleArray  // src: LE_MAP (??1BSNavmeshReferenceObstacleArray@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

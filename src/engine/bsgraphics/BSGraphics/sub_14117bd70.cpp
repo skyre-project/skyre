@@ -1,7 +1,7 @@
 // name: BSGraphics_ShutdownSubsystem  // src: GUESS (confidence: low) (calls a virtual slot on a held subobject, then tail-calls a global; looks like teardown)
 // sub_14117bd70: calls vfunc+0x28 on the object at a1->[0x18], then tail-calls sub_1410107b0(&DAT_143331f40).
 // sub_1410107b0 is BSGraphics::ResetDisplayState (known name, comment only).
-#include "types/GVClass_141ab7768.h"
+#include "types/GRendererD3D1xImpl.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -14,7 +14,7 @@ struct Struct_14117bd70_self {
 extern "C" long long BSGraphics_Renderer_SetPerFrameBuffers(void* p);  // 1410107b0
 extern "C" char DAT_143331f40[];
 extern "C" long long sub_14117bd70(void** self /* src: GUESS (low) */) {
-    GVClass_141ab7768* subObj = *(GVClass_141ab7768**)&((Struct_14117bd70_self*)(*self))->unk18;  // src: GUESS (low) [retyped subObj -> GVClass_141ab7768: GUESS (confidence: medium), read off the code]
-    ((void (*)(GVClass_141ab7768*))subObj->vtbl->vf5)(subObj);
+    GRendererD3D1xImpl* subObj = *(GRendererD3D1xImpl**)&((Struct_14117bd70_self*)(*self))->unk18;  // src: GUESS (low) [retyped subObj -> GRendererD3D1xImpl: GUESS (confidence: medium), read off the code]
+    ((void (*)(GRendererD3D1xImpl*))subObj->vtbl->vf5)(subObj);
     return BSGraphics_Renderer_SetPerFrameBuffers(BSGraphics_gRenderer);
 }

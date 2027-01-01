@@ -33,14 +33,12 @@ struct AF {
     void* arr;
 };
 }
-extern "C" unsigned sub_14079a7f0(Struct_1407992d0* array /* src: GUESS (medium) */, Struct_14079a7f0_source* source /* src: GUESS (medium) */) {
+extern "C" unsigned sub_14079a7f0(Struct_1407992d0* array /* src: GUESS (medium) */, Struct_14079a7f0_source* source /* src: GUESS (medium) */) throw(...) {
     AF allocator;  // src: GUESS (medium) allocator functor passed to the grow routine
     allocator.vt = vtbl_1417efb40;
     allocator.arr = array;
     unsigned index;  // src: GUESS (medium) slot index returned by the grow routine
-    try {
-        index = BSTArrayBase_AddUninitialized(((Struct_14079a7f0_array*)array)->count, &allocator, array->allocSize, 0x40);
-    } catch (...) { throw; }
+    index = BSTArrayBase_AddUninitialized(((Struct_14079a7f0_array*)array)->count, &allocator, array->allocSize, 0x40);
     allocator.vt = vtbl_1417e1408;
     if (index != 0xffffffff) {
         Struct_14079a7f0_source* element = &((Struct_14079a7f0_source*)array->locations)[(unsigned long long)index];  // src: GUESS (medium) new element slot

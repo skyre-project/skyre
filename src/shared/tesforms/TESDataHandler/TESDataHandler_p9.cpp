@@ -321,25 +321,9 @@ struct LockGuard {
 // module TLS +0x768
 // sub_1401be710 (SkyrimSE.exe 1.7.104.0): walk intrusive list at self+0xd60 (node: [0]=value, [1]=next); f(value, head, false)
 struct TESFile;
-namespace {
-// Struct_1401be710_self: a record only this function uses, as far as it is known; src: SHAPE (used as TESDataHandler by the code it comes from or goes to, field names from there)
-struct Struct_1401be710_self {
-    unsigned char _pad_0[0xD60];
-    unsigned char files[0x8];  // D60  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1401be710_self) == 0xD68, "Struct_1401be710_self layout");
-}
 extern "C" bool TESFile_GenIndexTable(TESFile*, void*, bool);  // 1401cbaf0
 // sub_1401beba0 (SkyrimSE.exe 1.7.104.0): count list nodes at self+0xd60 matching a filter selected by mode p2 (0: ce510; 1: ce3e0&&ce510; 2: !ce3e0&&ce510; 3: !ce3e0&&ce5b0)
 struct TESFile_1401beba0;
-namespace {
-// Struct_1401beba0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401beba0_self {
-    unsigned char _pad_0[0xD60];
-    unsigned char listFiles[0x8];  // D60  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (TESDataHandler::listFiles)
-};
-static_assert(sizeof(Struct_1401beba0_self) == 0xD68, "Struct_1401beba0_self layout");
-}
 namespace {
 // Struct_1401beba0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401beba0_node {
@@ -1025,7 +1009,7 @@ long long TESDataHandler::ClearFileList() {
 // sub_1401be710 (SkyrimSE.exe 1.7.104.0): walk intrusive list at self+0xd60 (node: [0]=value, [1]=next); f(value, head, false)
 void TESDataHandler::RegenFileListIndexTables() {
     SKD_FN(1401be710);
-    Struct_1401be710_self* self = (Struct_1401be710_self*)this;
+    TESDataHandler* self = (TESDataHandler*)this;
     void** node = (void**)&self->files;  // src: GUESS (medium) list cursor, walked via [1]
     while (node != 0 && (node[1] != 0 || node[0] != 0)) {
         TESFile_GenIndexTable((TESFile*)node[0], &self->files, false);
@@ -1072,9 +1056,9 @@ void TESDataHandler::MoveFileAfterFileInFileList(TESFile* file, TESFile* target)
 // sub_1401beba0 (SkyrimSE.exe 1.7.104.0): count list nodes at self+0xd60 matching a filter selected by mode p2 (0: ce510; 1: ce3e0&&ce510; 2: !ce3e0&&ce510; 3: !ce3e0&&ce5b0)
 int TESDataHandler::CountCheckedFiles(int mode /* src: GUESS (medium) */) {
     SKD_FN(1401beba0);
-    Struct_1401beba0_self* self /* src: GUESS (high) */ = (Struct_1401beba0_self*)this;
+    TESDataHandler* self /* src: GUESS (high) */ = (TESDataHandler*)this;
     int matchCount = 0;  // src: GUESS (medium) count of nodes that passed the filter
-    Struct_1401beba0_node* node = (Struct_1401beba0_node*)&self->listFiles;  // src: GUESS (medium) list head stored at self+0xd60
+    Struct_1401beba0_node* node = (Struct_1401beba0_node*)&self->files;  // src: GUESS (medium) list head stored at self+0xd60
     if (node == 0) return 0;
     do {
         TESFile* item = (TESFile*)node->file;  // src: GUESS (medium) value field of the list node

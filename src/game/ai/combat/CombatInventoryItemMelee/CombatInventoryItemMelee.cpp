@@ -1,5 +1,6 @@
 // CombatInventoryItemMelee: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatInventoryItemMelee.h
+#include "static_name_hash.h"
 #include "types/Actor.h"
 #include "types/NiRefObject.h"
 #include "types/CombatController.h"
@@ -94,9 +95,6 @@ struct RefGuard_14082d3c0 {
     }
 };
 }
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_1432543fc;
 extern "C" unsigned DAT_1432543f8;
@@ -271,16 +269,6 @@ float CombatInventoryItemMelee::CalculateScore_14082d3c0(Struct_14082d3c0* self_
 // sub_14082fad0  name: CombatInventoryItemMelee::GetObjectType  // src: LE_MAP (?GetObjectType@CombatInventoryItemMelee@@UBEIXZ, matched by vtable slot 0x2 of CombatInventoryItemMelee)
 unsigned CombatInventoryItemMelee::GetObjectType_14082fad0() {
     SKD_FN(14082fad0);
-    try {
-        if (CombatInventoryItemMelee_GetObjectType_2fad0_guard <= *(int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2a08))
-            return CombatInventoryItemMelee_GetObjectType_2fad0_static_int;
-        crt_Init_thread_header(&CombatInventoryItemMelee_GetObjectType_2fad0_guard);
-        if (CombatInventoryItemMelee_GetObjectType_2fad0_guard != -1)
-            return CombatInventoryItemMelee_GetObjectType_2fad0_static_int;
-        CombatInventoryItemMelee_GetObjectType_2fad0_static_int = BSCRC32_Hash(str_CombatInventoryItemMelee);
-        crt_Init_thread_footer(&CombatInventoryItemMelee_GetObjectType_2fad0_guard);
-        return CombatInventoryItemMelee_GetObjectType_2fad0_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatInventoryItemMelee");
+    return type;
 }

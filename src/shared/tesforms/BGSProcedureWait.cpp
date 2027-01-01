@@ -1,7 +1,7 @@
 // BGSProcedureWait: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureWait.h
 #include "types/ProcedureFactory.h"
-#include "types/Struct_14045c650.h"
+#include "types/BGSProcessParams.h"
 #include "types/AIProcess.h"
 #include "types/Actor.h"
 #include "types/BGSProcedureWait.h"
@@ -97,8 +97,8 @@ extern "C" unsigned int DAT_14369a278;
 // sub_140494500: timer-step update over object chain (a2 -> P -> S), returns low-byte status
 char BGSProcedureWait::Process(char** arContext /* name src: FO4_PDB */) {
     SKD_FN(140494500);
-    Struct_14045c650* entry = (Struct_14045c650*)*arContext;  // src: GUESS (low)
-    Actor* actor = (Actor*)(entry->actor);  // src: GUESS (medium)
+    BGSProcessParams* entry = (BGSProcessParams*)*arContext;  // src: GUESS (low)
+    Actor* actor = (Actor*)(entry->processingActor);  // src: GUESS (medium)
     AIProcess* process = actor->currentProcess;  // src: GUESS (low)
     unsigned char status = (unsigned char)(uintptr_t)entry;  // src: GUESS (low)
     if (process) {
@@ -106,7 +106,7 @@ char BGSProcedureWait::Process(char** arContext /* name src: FO4_PDB */) {
         if ((int)actor->Actor::GetProcessLevel())
             stepDelta = AIProcess_GetTimeDelta(process);  // src: GUESS (low)
         else
-            stepDelta = entry->unk30;
+            stepDelta = entry->seconds;
         Struct_140494500_timerEntry* timerEntry = (Struct_140494500_timerEntry*)arContext[1];  // src: GUESS (low)
         if (timerEntry->timeRemaining < 0.0f) {
             Struct_140494500_lookupHit* lookupHit = (Struct_140494500_lookupHit*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 0, ((Struct_140494500_arContext*)(*arContext))->parameterContext);  // src: GUESS (low)

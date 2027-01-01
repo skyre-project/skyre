@@ -80,14 +80,10 @@ TESRegionDataWeather* TESRegionDataWeather::Construct_140253a80() {
 // TESRegionDataWeather ctor: base init, set vtable, init member at +0x10 and copy-init from source.
 TESRegionDataWeather* TESRegionDataWeather::Construct_140253ac0(TESRegionDataWeather* src /* src: GUESS (medium) */) {
     SKD_FN(140253ac0);
-    try {
-        TESRegionData_ctor_4fe90((char*)this, (char*)src);
-        (*(void**)this) = TESRegionDataWeather_vftable;
-        TESWeatherList_ctor((TESRegionDataWeather*)&this->weatherTypes);
-        TESWeatherList_CopyComponent((TESRegionDataWeather*)&this->weatherTypes, (Struct_14030a1c0*)&src->weatherTypes, 0);
-    } catch (...) {
-        throw;
-    }
+    TESRegionData_ctor_4fe90((char*)this, (char*)src);
+    (*(void**)this) = TESRegionDataWeather_vftable;
+    TESWeatherList_ctor((TESRegionDataWeather*)&this->weatherTypes);
+    TESWeatherList_CopyComponent((TESRegionDataWeather*)&this->weatherTypes, (Struct_14030a1c0*)&src->weatherTypes, 0);
     return this;
 }
 

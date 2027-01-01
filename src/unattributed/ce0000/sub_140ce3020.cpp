@@ -16,18 +16,14 @@ static_assert(sizeof(Struct_140ce3020_self) == 0x20, "Struct_140ce3020_self layo
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 
-extern "C" void sub_140ce3020(Struct_140ce3020_self* self /* src: GUESS (low) */) {
-    try {
-        char* selected = (char*)&self->selected;  // src: GUESS (medium) (inline slot at +8 when flag >= 0)
-        if (self->allocFlags >= 0)
-            selected = self->selected;
-        if (selected) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(self);
-            self->count = 0;  // clear the cached slot after releasing the buffer
-        } else {
-            BSTArrayBase_dtor_e0ca0(&self->count);
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_140ce3020(Struct_140ce3020_self* self /* src: GUESS (low) */) throw(...) {
+    char* selected = (char*)&self->selected;  // src: GUESS (medium) (inline slot at +8 when flag >= 0)
+    if (self->allocFlags >= 0)
+        selected = self->selected;
+    if (selected) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(self);
+        self->count = 0;  // clear the cached slot after releasing the buffer
+    } else {
+        BSTArrayBase_dtor_e0ca0(&self->count);
     }
 }

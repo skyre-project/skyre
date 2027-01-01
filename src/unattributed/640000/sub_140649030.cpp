@@ -1,6 +1,6 @@
 // name: SetCallbacksAndStart  // src: GUESS (confidence: low) (validates 0x80-byte entry array at +0xD8, installs two std::function callbacks at +0x48/+0x88, then )
 // sub_140649030: sets two std::function callbacks on a1 (+0x48 and +0x88) and invokes sub_14064a270
-#include "types/Struct_140648d70.h"
+#include "types/ContentUpdater.h"
 #include <stdint.h>
 
 extern "C" void std_Func_class_Reset_move_07640(char* dst, char* src);  // 140607640
@@ -91,7 +91,7 @@ struct Func {
 
 }  // namespace
 
-extern "C" unsigned int sub_140649030(Struct_140648d70* self /* src: GUESS (medium) */, Func onCallbackA /* src: GUESS (medium) */, Func onCallbackB /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_140649030(ContentUpdater* self /* src: GUESS (medium) */, Func onCallbackA /* src: GUESS (medium) */, Func onCallbackB /* src: GUESS (medium) */) {
     unsigned int entryCount = self->entryCount;  // src: GUESS (medium)
     if (entryCount == 0) {
         return 3;

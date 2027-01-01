@@ -2,7 +2,7 @@
 // Layout: types/BSFadeNode.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSFadeNode.cpp.
 #include "types/NiObjectNET.h"
-#include "types/Struct_1401eeb10.h"
+struct NiAVObject;
 #include "types/BSDismemberSkinInstance.h"
 #include "types/NiNode.h"
 #include "types/BSFadeNode.h"
@@ -48,9 +48,9 @@ void BSFadeNode::UpdateSelectedDownwardPass(NiUpdateData* data /* src: GUESS (me
                 callbackAllowed = g_Main_Init_ptr_8((char*)this) == 0;
             if (callbackAllowed) {
                 if (this->children.freeIdx) {
-                    Struct_1401eeb10* childData = (Struct_1401eeb10*)this->children.data;  // src: GUESS (low)
-                    if (childData->firstChild) {
-                        BSDismemberSkinInstance* child = (BSDismemberSkinInstance*)*(char**)&((NiObjectNET*)childData->firstChild)->controllers;  // src: GUESS (low)
+                    NiAVObject** childData = (NiAVObject**)this->children.data;  // src: GUESS (low)
+                    if (childData[0]) {
+                        BSDismemberSkinInstance* child = (BSDismemberSkinInstance*)*(char**)&((NiObjectNET*)childData[0])->controllers;  // src: GUESS (low)
                         if (child)
                             NiDynamicCast(NiControllerManager_ms_RTTI, child);
                     }

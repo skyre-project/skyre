@@ -337,14 +337,10 @@ void* BSFurnitureMarkerNode::CreateObject() {
 void BSFurnitureMarkerNode::Destruct_140ff14a0() {
     SKD_FN(140ff14a0);
     clib::BSTArray<void>* array /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
-    try {
-        if (array->data) {
-            BSTArrayHeapAllocator_Deallocate(array);
-            array->size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&array->size);
-        BSTArrayHeapAllocator_dtor(array);
-    } catch (...) {
-        throw;
+    if (array->data) {
+        BSTArrayHeapAllocator_Deallocate(array);
+        array->size = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&array->size);
+    BSTArrayHeapAllocator_dtor(array);
 }

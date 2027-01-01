@@ -25,7 +25,7 @@ struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve /* src: GUESS (low) */);  // 14010d710
 extern "C" char DAT_141b58020[];
 
-extern "C" void* sub_140582720(void* ctx /* src: GUESS (low) */, char** srcBegin /* src: GUESS (medium) */, char** srcEnd /* src: GUESS (medium) */, Struct_140582720_dest* dest /* src: GUESS (medium) */) {
+extern "C" void* sub_140582720(void* ctx /* src: GUESS (low) */, char** srcBegin /* src: GUESS (medium) */, char** srcEnd /* src: GUESS (medium) */, Struct_140582720_dest* dest /* src: GUESS (medium) */) throw(...) {
     struct Frame {
         char* begin;
         char* cur;
@@ -34,22 +34,18 @@ extern "C" void* sub_140582720(void* ctx /* src: GUESS (low) */, char** srcBegin
     volatile Frame f;  // src: GUESS (low) unwind state for the EH block
     Struct_140582720_out* out = (Struct_140582720_out*)dest;  // src: GUESS (medium)
     char** it;  // src: GUESS (medium)
-    try {
-        f.begin = (char*)out;
+    f.begin = (char*)out;
+    f.cur = (char*)out;
+    f.obj = ctx;
+    for (it = srcBegin; it != srcEnd; it += 2) {
+        *(unsigned long long*)out = 0;
+        *(unsigned*)&out->unk08 = 0;
+        char* str = str_Empty_19;  // src: GUESS (medium) default string when entry is null
+        if (*it)
+            str = *it;
+        BSString_Set_0d710(out, str, 0);
+        ++out;
         f.cur = (char*)out;
-        f.obj = ctx;
-        for (it = srcBegin; it != srcEnd; it += 2) {
-            *(unsigned long long*)out = 0;
-            *(unsigned*)&out->unk08 = 0;
-            char* str = str_Empty_19;  // src: GUESS (medium) default string when entry is null
-            if (*it)
-                str = *it;
-            BSString_Set_0d710(out, str, 0);
-            ++out;
-            f.cur = (char*)out;
-        }
-    } catch (...) {
-        throw;
     }
     return out;
 }

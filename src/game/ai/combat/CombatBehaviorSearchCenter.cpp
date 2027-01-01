@@ -1,6 +1,7 @@
 // CombatBehaviorSearchCenter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorSearchCenter.h
 #include "types/CombatBehaviorSearchCenter.h"
+#include "types/CombatSearchLocation.h"
 #include "types/Actor.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
@@ -79,7 +80,6 @@ struct Pathing;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" long long Pathing_MakePathingLocation_d7630(Pathing* self, long long outHandle, float* pos);  // 1404d7630
 // 1404d7630
-struct Struct_1408c78c0;
 extern "C" void BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580(char* a);  // 1411b7580
 extern "C" long long CombatPathUtilities_CreatePath_ecad0(char* self, int* posIn, float a3, int a4);  // 1408ecad0
 extern "C" volatile long** BSTSmartPointer_CombatPath_Set(volatile long** slot, volatile long* newObj);  // 140887e20
@@ -186,7 +186,7 @@ void CombatBehaviorSearchCenter::Enter() {
                 pos.z = query.data[2];
                 Struct_1408c7f50_curCtx* curCtx = (Struct_1408c7f50_curCtx*)tls->currentThread;  // src: GUESS (medium) per-thread context
                 Opaque_1408c7f50_curObj* curObj = (Opaque_1408c7f50_curObj*)((Struct_1408c7f50_unk158_2*)curCtx->controller)->combatController;  // src: GUESS (low) owner object
-                if (((CombatController*)curObj)->CheckMovement((Struct_1408c78c0*)&pos.x, 0.0f)) {
+                if (((CombatController*)curObj)->CheckMovement((CombatSearchLocation*)&pos.x, 0.0f)) {
                     volatile long* pathRes = (volatile long*)CombatPathUtilities_CreatePath_ecad0((char*)actor, (int*)&pos.x, fCombatSearchCenterRadius, 1);  // src: GUESS (medium) path result
                     BSTSmartPointer_CombatPath_Set(out, pathRes);
                     CombatPath_Start((long long*)*out);

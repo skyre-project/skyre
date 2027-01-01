@@ -60,7 +60,7 @@ struct BGSPackageDataTopic : public BGSNamedPackageData {
     SKD_METHOD bool Validate();                 // sub_140454500
     SKD_METHOD void LoadPackage(TESFile* file /* src: GUESS (medium) */);    // sub_140454550
     SKD_METHOD BGSPackageDataTopic* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_140454920
-    static SKD_METHOD void InitSDM();                       // sub_1404546e0
+    static __declspec(noinline) void InitSDM();                       // sub_1404546e0
     SKD_METHOD void* GetTopicInfo(void* b, void* c, void* d); // sub_140454530
 };
 

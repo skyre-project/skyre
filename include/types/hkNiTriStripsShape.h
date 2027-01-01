@@ -48,7 +48,7 @@ struct hkNiTriStripsShape : public hkpShapeCollection {
     float unk80;                              // 80
     unsigned char _pad_84[0xC];
     uint64_t unk90;                           // 90
-    unsigned char _pad_98[0x4];
+    float unk98;                              // 98
     int32_t unk9C;                            // 9C
 
     // ---- class methods ----

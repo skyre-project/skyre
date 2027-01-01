@@ -72,7 +72,7 @@ struct NiBoxBV : public NiBoundingVolume {
     SKD_METHOD bool operator==(void* kABV /* name src: FO4_PDB */); // sub_140f2e040
     SKD_METHOD bool operator!=(void* other /* src: GUESS (medium) */);       // sub_140f2e090
     SKD_METHOD NiBoxBV* DeletingDtor(unsigned int flags);       // sub_140f38370
-    SKD_METHOD NiBoxBV* Create_140f383a0();             // sub_140f383a0
+    __declspec(noinline) NiBoxBV* Create_140f383a0();             // sub_140f383a0
     static SKD_METHOD NiBoxBV* CreateFromStream(void* arg__p); // sub_140f2d940
     SKD_METHOD void* Construct_140f2db60(const float* pointA /* src: GUESS (high) */, const float* pointB /* src: GUESS (high) */, const float* pointC /* src: GUESS (high) */, const float* pointD /* src: GUESS (high) */, const float* pointE /* src: GUESS (high) */); // sub_140f2db60
     static SKD_METHOD bool BoxSphereTestIntersect(float rayScale /* src: GUESS (low) */, float* boxA /* src: GUESS (medium) */, float* segStart /* src: GUESS (medium) */, float* boxB /* src: GUESS (medium) */, float* segEnd /* src: GUESS (medium) */); // sub_140f2e0b0

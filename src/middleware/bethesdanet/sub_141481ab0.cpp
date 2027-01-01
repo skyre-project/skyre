@@ -28,23 +28,19 @@ extern "C" char DAT_141b20a08[];
 extern "C" char DAT_141afd3e0[];
 
 extern "C" void* sub_141481ab0(Struct_141481ab0_self* self) noexcept {
-    try {
-        self->vtbl = DAT_141b20a88;
-        self->observable = DAT_141b20ac8;
-        bnet_Subscription_Detach((char*)&self->observable);
-        self->unk2150 = 0;
-        bnet_Buffer_Close_61830((char*)&self->unk1130);
-        bnet_Buffer_Close_61830((char*)&self->unk108);
-        self->observable = bnet_impl_Observable_AsyncOperation_vftable;
-        bnet_Subscription_Detach((char*)&self->observable);
-        self->vtbl = bnet_BaseCallbackJob_SecureSocket_vftable;
-        void (*f)(void*) = *(void (**)(void*))(&self->callbackDeleter);
-        if (f)
-            f(self->callback);
-        self->callback = 0;
-        self->vtbl = bnet_Job_vftable;
-        return bnet_Job_vftable;
-    } catch (...) {
-        throw;
-    }
+    self->vtbl = DAT_141b20a88;
+    self->observable = DAT_141b20ac8;
+    bnet_Subscription_Detach((char*)&self->observable);
+    self->unk2150 = 0;
+    bnet_Buffer_Close_61830((char*)&self->unk1130);
+    bnet_Buffer_Close_61830((char*)&self->unk108);
+    self->observable = bnet_impl_Observable_AsyncOperation_vftable;
+    bnet_Subscription_Detach((char*)&self->observable);
+    self->vtbl = bnet_BaseCallbackJob_SecureSocket_vftable;
+    void (*f)(void*) = *(void (**)(void*))(&self->callbackDeleter);
+    if (f)
+        f(self->callback);
+    self->callback = 0;
+    self->vtbl = bnet_Job_vftable;
+    return bnet_Job_vftable;
 }

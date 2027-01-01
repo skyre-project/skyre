@@ -44,20 +44,16 @@ extern "C" void* QueuedFile_dtor_c79a0(QueuedFile* a);  // 140fc79a0
 BGSQueuedGrassModelHandles* BGSQueuedGrassModelHandles::Construct(unsigned long long aePriority /* name src: FO4_PDB */, QueuedFile* apParent /* name src: FO4_PDB */) {
     SKD_FN(140206560);
     Struct_140206560_self* self /* src: GUESS (high) */ = (Struct_140206560_self*)this;
-    try {
-        // Run the base constructor first, then install the base vtable.
-        BSQueuedResourceCollectionBase_ctor_c8380(self, aePriority, apParent);
-        self->vtbl = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable;
-        self->unk38 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotify;
-        // Initial state dword; 0x80000000 is the value the ctor sets.
-        this->entryCapacity = 0x80000000u;
-        BSTArrayBase_ctor(&self->entryArray);
-        // Switch to the derived vtables.
-        self->vtbl = BGSQueuedGrassModelHandles_vftable;
-        self->unk38 = BGSQueuedGrassModelHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
-    } catch (...) {
-        throw;
-    }
+    // Run the base constructor first, then install the base vtable.
+    BSQueuedResourceCollectionBase_ctor_c8380(self, aePriority, apParent);
+    self->vtbl = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable;
+    self->unk38 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotify;
+    // Initial state dword; 0x80000000 is the value the ctor sets.
+    this->entryCapacity = 0x80000000u;
+    BSTArrayBase_ctor(&self->entryArray);
+    // Switch to the derived vtables.
+    self->vtbl = BGSQueuedGrassModelHandles_vftable;
+    self->unk38 = BGSQueuedGrassModelHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
     return (BGSQueuedGrassModelHandles*)self;
 }
 

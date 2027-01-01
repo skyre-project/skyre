@@ -106,7 +106,7 @@ struct bhkShapePhantom : public bhkPhantom {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkShapePhantom* DeletingDtor(char flag /* src: GUESS (medium) */);       // sub_1402f95a0
-    SKD_METHOD void* Destruct(unsigned long long flags /* src: GUESS (low) */);           // sub_1410873b0
+    __declspec(noinline) void* Destruct(unsigned long long flags /* src: GUESS (low) */);           // sub_1410873b0
 };
 
 static_assert(sizeof(bhkShapePhantom) == 0x30, "bhkShapePhantom layout");

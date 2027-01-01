@@ -7,23 +7,11 @@
 #include "types/BShkbHkxDB__QueuedHandles.h"
 #include <intrin.h>
 #include "types/BSQueuedResourceCollection.h"
-#include "types/Struct_140bc6940.h"
+#include "types/BSResourceEntry.h"
 #include "global_names.h"  // global names
 struct BSQueuedResourceCollection;
 struct BSQueuedResourceCollectionBase;
 struct QueuedFile;
-
-namespace {
-// Struct_140bc5560_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bc5560_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x30];
-    void* unk38;  // 38
-    unsigned char _pad_40[0x40];
-    unsigned char handles[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140bc5560_self) == 0x88, "Struct_140bc5560_self layout");
-}
 
 namespace {
 // Struct_140bc5800_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -86,16 +74,16 @@ extern "C" long long BShkbHkxDB_QueuedHandles_dtor(BShkbHkxDB__QueuedHandles* se
 // sub_140bc5560: BShkbHkxDB::QueuedHandles ctor (BSQueuedResourceCollection base, sub-object at +0x80)
 BShkbHkxDB__QueuedHandles* BShkbHkxDB__QueuedHandles::QueuedHandles(void* ctorArg2 /* src: GUESS (low) */, QueuedFile* ctorArg3 /* src: GUESS (low) */) {
     SKD_FN(140bc5560);
-    Struct_140bc5560_self* self /* src: GUESS (high) */ = (Struct_140bc5560_self*)this;
+    BShkbHkxDB__QueuedHandles* self /* src: GUESS (high) */ = (BShkbHkxDB__QueuedHandles*)this;
     try {
         // base ctor runs first, then the derived vtables are installed over it
         BSQueuedResourceCollectionBase_ctor_c8380(self, (unsigned char)ctorArg2, ctorArg3);
-        self->vtbl = BSQueuedResourceCollection_BSResource_EntryDB_BShkbHkxDB_DBTraits_2_vftable;
-        self->unk38 = BSQueuedResourceCollection_BSResource_EntryDB_BShkbHkxDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotif;
+        (*(void**)self) = BSQueuedResourceCollection_BSResource_EntryDB_BShkbHkxDB_DBTraits_2_vftable;
+        self->__vftable_BSResource__IEntryDB__PostFlushNotify_ = BSQueuedResourceCollection_BSResource_EntryDB_BShkbHkxDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotif;
         this->entryCapacity = 0x80000000u;
-        BSTArrayBase_ctor(&self->handles);
-        self->vtbl = BShkbHkxDB_QueuedHandles_vftable;
-        self->unk38 = BShkbHkxDB_QueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
+        BSTArrayBase_ctor(&self->entryCount);
+        (*(void**)self) = BShkbHkxDB_QueuedHandles_vftable;
+        self->__vftable_BSResource__IEntryDB__PostFlushNotify_ = BShkbHkxDB_QueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
         this->arg = 0;
         this->callback = 0;
     } catch (...) {
@@ -149,7 +137,7 @@ void BShkbHkxDB__QueuedHandles::ResolveAndReleaseFile(char* path /* src: GUESS (
         if (status) {
             if (status != 6) {
                 if (resolved) {
-                    Struct_140bc6940* refToRelease = (Struct_140bc6940*)resolved;  // src: GUESS (medium) (ref being dropped)
+                    BSResourceEntry* refToRelease = (BSResourceEntry*)resolved;  // src: GUESS (medium) (ref being dropped)
                     resolved = 0;
                     resolvedRef = 0;
                     BSResource_DecRefAndRelease(refToRelease);

@@ -111,7 +111,7 @@ struct BGSMessage : public TESForm, public TESFullName, public TESDescription {
     uint32_t displayTime;                     // 64  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSMessage* Construct();                 // sub_1403235f0
+    __declspec(noinline) BGSMessage* Construct();                 // sub_1403235f0
     SKD_METHOD void* Destruct();                        // sub_1403236a0
     SKD_METHOD long long InitItemImpl_140323b80();      // sub_140323b80
     SKD_METHOD long long ClearMenuButtons();            // sub_140323de0

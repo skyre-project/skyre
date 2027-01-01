@@ -81,40 +81,36 @@ void* CombatPathingDebugData::Construct() {
 // sub_1408e75d0: release refcounted member at +0x58, three field-release blocks, base dtor, optional deleting free (a2&1).
 CombatPathingDebugData* CombatPathingDebugData::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1408e75d0);
-    try {
-        // Drop one reference on the object at +0x58 (refcount at +8); call its slot 0 when the last ref goes.
-        Struct_1408e75d0_refObj* refObj = (Struct_1408e75d0_refObj*)this->request;  // src: GUESS (medium)
-        if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
-            ((PolymorphicObject*)refObj)->DeletingDtor(1);
+    // Drop one reference on the object at +0x58 (refcount at +8); call its slot 0 when the last ref goes.
+    Struct_1408e75d0_refObj* refObj = (Struct_1408e75d0_refObj*)this->request;  // src: GUESS (medium)
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
+        ((PolymorphicObject*)refObj)->DeletingDtor(1);
 
-        // Each field block: release the held object if present, then clear its paired int32 and destroy the field.
-        if (*(void**)&this->pathDataArray) {
-            BSTArrayHeapAllocator_Deallocate(&this->pathDataArray);
-            this->pathDataArray.size = 0;
-        }
-        ((void (*)(void*))&BSTArrayBase_dtor_e0ca0)(&this->pathDataArray.size);
-        BSTArrayHeapAllocator_dtor(&this->pathDataArray);
-
-        if (*(void**)&this->pathPoints) {
-            BSTArrayHeapAllocator_Deallocate(&this->pathPoints);
-            this->pathPoints.size = 0;
-        }
-        ((void (*)(void*))&BSTArrayBase_dtor_e0ca0)(&this->pathPoints.size);
-        BSTArrayHeapAllocator_dtor(&this->pathPoints);
-
-        if (*(void**)&this->pathSegments) {
-            BSTArrayHeapAllocator_Deallocate(&this->pathSegments);
-            this->pathSegments.size = 0;
-        }
-        ((void (*)(void*))&BSTArrayBase_dtor_e0ca0)(&this->pathSegments.size);
-        BSTArrayHeapAllocator_dtor(&this->pathSegments);
-
-        NiRefObject_dtor_54f30(this);
-        // Bit 0 of freeFlags requests the deleting-destructor path (free of 0x68-byte object).
-        if ((freeFlags & 1) != 0)
-            operator_delete_sized(this, 0x68u);
-    } catch (...) {
-        throw;
+    // Each field block: release the held object if present, then clear its paired int32 and destroy the field.
+    if (*(void**)&this->pathDataArray) {
+        BSTArrayHeapAllocator_Deallocate(&this->pathDataArray);
+        this->pathDataArray.size = 0;
     }
+    ((void (*)(void*))&BSTArrayBase_dtor_e0ca0)(&this->pathDataArray.size);
+    BSTArrayHeapAllocator_dtor(&this->pathDataArray);
+
+    if (*(void**)&this->pathPoints) {
+        BSTArrayHeapAllocator_Deallocate(&this->pathPoints);
+        this->pathPoints.size = 0;
+    }
+    ((void (*)(void*))&BSTArrayBase_dtor_e0ca0)(&this->pathPoints.size);
+    BSTArrayHeapAllocator_dtor(&this->pathPoints);
+
+    if (*(void**)&this->pathSegments) {
+        BSTArrayHeapAllocator_Deallocate(&this->pathSegments);
+        this->pathSegments.size = 0;
+    }
+    ((void (*)(void*))&BSTArrayBase_dtor_e0ca0)(&this->pathSegments.size);
+    BSTArrayHeapAllocator_dtor(&this->pathSegments);
+
+    NiRefObject_dtor_54f30(this);
+    // Bit 0 of freeFlags requests the deleting-destructor path (free of 0x68-byte object).
+    if ((freeFlags & 1) != 0)
+        operator_delete_sized(this, 0x68u);
     return this;
 }

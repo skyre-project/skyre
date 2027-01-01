@@ -58,7 +58,7 @@ struct PathingRequestLOS : public PathingRequest {
     SKD_METHOD PathingRequestLOS* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404f8790
     SKD_METHOD PathingRequestLOS* operator=(void* aRequest /* name src: FO4_PDB */); // sub_1404f81b0
     static SKD_METHOD unsigned GetClassType_1404f82f0(); // sub_1404f82f0
-    SKD_METHOD void Destruct_1404f86b0();               // sub_1404f86b0
+    __declspec(noinline) void Destruct_1404f86b0();               // sub_1404f86b0
 };
 
 static_assert(sizeof(PathingRequestLOS) == 0x138, "PathingRequestLOS layout");

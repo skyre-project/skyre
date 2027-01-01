@@ -1,5 +1,4 @@
 // name: BSFaceGenManager_GetAsNearestDetailDDSFile  // src: FNV_XBOX_PDB (unique strings shared with fnv_decomp's function, strings=1 fnv_decomp_src=FNV_XBOX_PDB)
-#include "types/Struct_1401f2c80.h"
 #include <string.h>
 #include <stddef.h>
 
@@ -20,10 +19,10 @@ extern "C" char* sub_14043c2b0(char* outPath /* src: GUESS (medium) */, int gend
     if (!texturePath || index > 0x64 || genderIndex >= 2 || genderIndex == -1)
         return 0;
     strcpy_s(stem, 0x104, texturePath);
-    Struct_1401f2c80* dotPos = (Struct_1401f2c80*)crt_strrchr_a97fe(stem, 0x2e);  // src: GUESS (medium) position of the extension dot
+    char* dotPos = (char*)crt_strrchr_a97fe(stem, 0x2e);  // src: GUESS (medium) position of the extension dot
     if (!dotPos)
         return 0;
-    dotPos->separatorChar = 0;
+    dotPos[0] = 0;
     int sexChar = 0x46;  // src: GUESS (medium) 'F' for genderIndex 1, otherwise 'M'
     if (genderIndex != 1)
         sexChar = 0x4D;

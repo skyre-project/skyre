@@ -40,7 +40,7 @@ static_assert(sizeof(BSLightingShaderMaterialEnvmap_vtbl) == 0x70, "BSLightingSh
 struct BSLightingShaderMaterialEnvmap : public BSLightingShaderMaterialBase {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSLightingShaderMaterialEnvmap();   // slot 000
-    virtual SKD_METHOD void* Create() override;         // slot 001  sub_141524b80
+    virtual __declspec(noinline) void* Create() override;         // slot 001  sub_141524b80
     virtual SKD_METHOD void CopyMembers(BSShaderMaterial* other) override; // slot 002  sub_141524c20
     virtual SKD_METHOD unsigned ComputeCRC32(int crcSeed /* src: GUESS (low) */) override; // slot 004  sub_141524ce0
     virtual uint32_t GetFeature() override;             // slot 006  retail: sub_141525010

@@ -16,7 +16,7 @@ struct CombatBehaviorFallbackToRanged {
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408849a0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    unsigned char _pad_0[0x8];
+    void* path;                               // 00  src: GUESS (low)
     clib::AITimer checkPathTimer;             // 08  AITimer  // src: FO4_PDB (confidence: high) CombatBehaviorFallbackToRanged::CheckPathTimer (throttle timer of the path check in Update)
 };
 static_assert(offsetof(CombatBehaviorFallbackToRanged, checkPathTimer) == 0x08, "CombatBehaviorFallbackToRanged layout");

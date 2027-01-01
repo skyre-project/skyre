@@ -7,10 +7,6 @@ struct Opaque_1414c7ca0_ptr;
 
 
 extern "C" void sub_1414c7ca0(Opaque_1414c7ca0_ptr* ptr /* src: GUESS (high) */) noexcept {
-    try {
-        // Init guard: state 2 means the MM singleton is already initialised.
-        MemoryManager::Instance().Deallocate(ptr, false);
-    } catch (...) {
-        throw;
-    }
+    // Init guard: state 2 means the MM singleton is already initialised.
+    MemoryManager::Instance().Deallocate(ptr, false);
 }

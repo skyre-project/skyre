@@ -10,7 +10,7 @@
 #include "field_vcall_ref_lock_dyn_cast.h"
 #include "field_vcall_ref_extra_handle.h"
 #include "types/AIProcess.h"
-#include "types/Struct_140339670.h"
+#include "types/_nested.h"
 #include "types/Struct_1407b6e80.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
@@ -24,7 +24,6 @@
 #include <stddef.h>
 #include "types/TESValueForm.h"
 #include "array_element.h"
-#include "types/Struct_14074cec0.h"
 
 namespace {
 // Struct_1407b73d0_unk28_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -258,16 +257,6 @@ __forceinline void* ReadForm(BGSLoadGameBuffer* loadBuf /* src: GUESS (high) */)
     return TESForm_GetFormByNumericID(id);
 }
 }
-namespace {
-// Struct_1407b7de0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407b7de0_self {
-    unsigned char _pad_0[0x18];
-    char* objectStolen;                        // 18  src: GUESS (low) (field of Crime)
-    int itemCount;                          // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_1407b7de0_self) == 0x28, "Struct_1407b7de0_self layout");
-}
 extern "C" int DAT_1420a8540;
 
 // sub_1407b6cb0  name: Crime::Crime  // src: LE_MAP (??0Crime@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -310,7 +299,7 @@ Struct_1407b6cb0* Crime::Construct_1407b6cb0() {
 unsigned* Crime::Construct_1407b6d60(unsigned id /* src: GUESS (medium) record id */, unsigned* criminalHandle /* src: GUESS (low) first identity source */, unsigned* victimHandle /* src: GUESS (low) second identity source */, TESObjectWEAP* stolenObject /* src: GUESS (low) stored pointer */, unsigned crimeKind /* src: GUESS (low) stored dword */, void* ownerRecord /* src: GUESS (low) stored pointer */) {
     SKD_FN(1407b6d60);
     Crime* self = (Crime*)this;
-    (*(unsigned long long*)&self->unk08) = 0;
+    (*(unsigned long long*)&self->crimeTargetHandle) = 0;
     try {
         ((void (*)(void*))BSTArrayHeapAllocator_ctor)((unsigned*)self + 10);
     } catch (...) { throw; }
@@ -322,15 +311,15 @@ unsigned* Crime::Construct_1407b6d60(unsigned id /* src: GUESS (medium) record i
     ((unsigned*)self)[1] = id;
     ((unsigned*)self)[0] = 0;
     ((unsigned*)self)[3] = *victimHandle;
-    *(unsigned int*)&(*(unsigned long long*)&self->unk08) = *criminalHandle;
-    self->unk10 = 0;
+    *(unsigned int*)&(*(unsigned long long*)&self->crimeTargetHandle) = *criminalHandle;
+    self->reported = 0;
     self->objectStolen = stolenObject;
     ((unsigned*)self)[8] = crimeKind;
     self->ownership = ownerRecord;
     int seqNum = (ProcessLists_pInstance->nextCrimeNumber);  // src: GUESS (medium) sequence number from global counter
     ProcessLists_pInstance->nextCrimeNumber = seqNum + 1;
     ((unsigned*)self)[0x12] = seqNum;
-    self->unk4C = 0;
+    self->guardResponded = 0;
     ((unsigned*)self)[0x16] = 0;
     self->crimeFaction = 0;
     Calendar* queryObj = (Calendar*)Calendar_pInstance;  // src: GUESS (medium) query target for the flag packing below
@@ -339,8 +328,8 @@ unsigned* Crime::Construct_1407b6d60(unsigned id /* src: GUESS (medium) record i
     char stateC = Calendar_GetDay(queryObj);  // src: GUESS (low) third query result
     ((unsigned*)self)[0x14] = (int)stateC | ((stateB | (stateA << 4)) << 9);
     ((unsigned*)self)[0x15] = AITimer_fTimer;
-    self->unk68 = 0;
-    self->unk6A = 0;
+    self->cannotRemove = 0;
+    self->numberComments = 0;
     return (unsigned*)self;
 }
 
@@ -352,7 +341,7 @@ bool Crime::DoesActorKnowaboutCrime(int* key /* src: GUESS (high) */) {
     Crime* self = (Crime*)this;
     LockG lockGuard(((char*)&self->witnessLock));  // src: GUESS (medium) -- RAII read lock held for the scan
     bool found = false;  // src: GUESS (high)
-    unsigned count = self->unk38;  // src: GUESS (high) -- element count
+    unsigned count = self->witnessCount;  // src: GUESS (high) -- element count
     int* arr = (int*)self->witnessHandles;  // src: GUESS (high) -- dword array data
     for (unsigned i = 0; i < count; i++) {  // src: GUESS (high)
         if (arr[i] == *key) {
@@ -396,7 +385,7 @@ void Crime::AddtoActorKnowList(unsigned* value /* src: GUESS (medium) */) {
         functor.a = list;
         unsigned insertIdx = BSTArrayBase_AddUninitialized(&list->size, &functor, list->capacity, 4);  // src: GUESS (medium)
         if (insertIdx != 0xffffffff) (list->handles)[insertIdx] = *value;
-        (self->unk00)++;
+        (self->refCount)++;
     }
 }
 
@@ -416,12 +405,12 @@ void Crime::ClearActorKnowList() {
             if (refObj) {
                 AIProcess* ownerLink = (AIProcess*)refObj->ownerLink;  // src: GUESS (medium) back-link to owner
                 if (ownerLink && AIProcess_GetCrimeReaction(ownerLink) == (char*)self) AIProcess_SetCrimeReaction(refObj->ownerLink, 0);
-                Struct_140339670* chainHead = (Struct_140339670*)ExtraDataList_GetPlayerCrimeList(&refObj->extraList);  // src: GUESS (medium) list head
+                clib::BSSimpleList<void*>* chainHead = (clib::BSSimpleList<void*>*)ExtraDataList_GetPlayerCrimeList(&refObj->extraList);  // src: GUESS (medium) list head
                 if (chainHead) {
-                    Struct_140339670* chainNext = chainHead->next;  // src: GUESS (medium) second node
+                    clib::BSSimpleList<void*>* chainNext = chainHead->next;  // src: GUESS (medium) second node
                     if (chainNext || chainHead->item) {
-                        Struct_140339670* node = chainHead;  // src: GUESS (medium) search cursor
-                        Struct_140339670* prevNode = chainHead;  // src: GUESS (medium) node before cursor
+                        clib::BSSimpleList<void*>* node = chainHead;  // src: GUESS (medium) search cursor
+                        clib::BSSimpleList<void*>* prevNode = chainHead;  // src: GUESS (medium) node before cursor
                         while ((char*)node->item != (char*)self) {
                             prevNode = node;
                             node = node->next;
@@ -525,24 +514,24 @@ unsigned char Crime::ShouldCrimeBeRemoved() {
 void Crime::SaveGame(BGSSaveGameBuffer* buf) {
     SKD_FN(1407b7830);
     Crime* self = (Crime*)this;
-    SaveData(buf, ((unsigned char*)&((Crime*)self)->unk00), 4);
-    SaveData(buf, ((unsigned char*)&((Crime*)self)->unk04), 4);
-    SaveData(buf, ((unsigned char*)&((Crime*)self)->unk10), 1);
-    SaveData(buf, ((unsigned char*)&((Crime*)self)->unk20), 4);
-    SaveData(buf, ((unsigned char*)&((Crime*)self)->unk48), 4);
-    SaveData(buf, ((unsigned char*)&((Crime*)self)->unk4C), 1);
-    SaveData(buf, ((unsigned char*)&((Crime*)self)->unk50), 4);
-    AITimeStamp_SaveGame(&((Crime*)self)->unk54, buf);
+    SaveData(buf, ((unsigned char*)&((Crime*)self)->refCount), 4);
+    SaveData(buf, ((unsigned char*)&((Crime*)self)->crimeType), 4);
+    SaveData(buf, ((unsigned char*)&((Crime*)self)->reported), 1);
+    SaveData(buf, ((unsigned char*)&((Crime*)self)->numberStolen), 4);
+    SaveData(buf, ((unsigned char*)&((Crime*)self)->crimeNumber), 4);
+    SaveData(buf, ((unsigned char*)&((Crime*)self)->guardResponded), 1);
+    SaveData(buf, ((unsigned char*)&((Crime*)self)->crimeStamp), 4);
+    AITimeStamp_SaveGame(&((Crime*)self)->crimeTimeStamp, buf);
 
     {
-        unsigned h = self->unk08;
+        unsigned h = self->crimeTargetHandle;
         RefGuard_1407b7830 g;
         BSPointerHandleManagerInterface_GetSmartPointer(&h, &g.p);
         SaveForm(buf, (unsigned long long)g.p);
     }
 
     {
-        unsigned h = self->unk0C;
+        unsigned h = self->criminalHandle;
         buf->WriteObjectHandle(&h, 0);
     }
 
@@ -562,10 +551,10 @@ void Crime::SaveGame(BGSSaveGameBuffer* buf) {
         }
     }
 
-    SaveData(buf, ((unsigned char*)&((Crime*)self)->unk58), 4);
+    SaveData(buf, ((unsigned char*)&((Crime*)self)->crimeGoldAdded), 4);
     SaveForm(buf, self->crimeFaction);
-    SaveData(buf, ((unsigned char*)&((Crime*)self)->unk68), 1);
-    SaveData(buf, ((unsigned char*)&((Crime*)self)->unk6A), 2);
+    SaveData(buf, ((unsigned char*)&((Crime*)self)->cannotRemove), 1);
+    SaveData(buf, ((unsigned char*)&((Crime*)self)->numberComments), 2);
 }
 
 // sub_1407b7ad0  name: Crime::LoadGame  // src: FO4_PDB (order: between 1407b6e80 and 1407b7e30; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 585, here 763)
@@ -637,12 +626,12 @@ void Crime::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (high) */) {
 // sub_1407b7de0  name: Crime::CalculateValueofStolenItem  // src: LE_MAP (?CalculateValueofStolenItem@Crime@@QBEIXZ, matched within its source file (tools: small pool), confidence: medium: score 12.5, gap 10.4)
 int Crime::CalculateValueofStolenItem() {
     SKD_FN(1407b7de0);
-    Struct_1407b7de0_self* self = (Struct_1407b7de0_self*)this;
+    Crime* self = (Crime*)this;
     TESObjectWEAP* target = (TESObjectWEAP*)self->objectStolen;  // src: GUESS (low) (pointer at self+0x18, sub-object)
     if (target != 0) {
         // Byte at target+0x1A holds a '+' marker that short-circuits to the global.
         if (((char*)target)[0x1a] == '+') return iCrimeGoldStealHorse;
-        return TESValueForm::GetFormValue(target) * self->itemCount;
+        return TESValueForm::GetFormValue(target) * self->numberStolen;
     }
     return 0;
 }
@@ -651,6 +640,6 @@ int Crime::CalculateValueofStolenItem() {
 // sub_1407b7810: returns true if *(uint32_t*)(self + 4) is 3 or 4
 bool Crime::IsCrimeViolent_b7810() {
     SKD_FN(1407b7810);
-    const Struct_14074cec0* self = (const Struct_14074cec0*)this;
+    const Crime* self = (const Crime*)this;
     return (unsigned int)((const uint32_t)self->crimeType - 3) <= 1;
 }

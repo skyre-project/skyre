@@ -110,14 +110,14 @@ struct NiPSysBoundUpdateModifier : public NiPSysModifier {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiPSysBoundUpdateModifier* Construct_140fa7fe0(const char* str /* src: GUESS (medium) */, unsigned short w /* src: GUESS (low) */); // sub_140fa7fe0
-    SKD_METHOD void Destruct_140fa8060();                         // sub_140fa8060
+    __declspec(noinline) void Destruct_140fa8060();                         // sub_140fa8060
     SKD_METHOD unsigned int Update(float time /* src: GUESS (medium) */, char* particleData /* src: GUESS (medium) */, float* positions /* src: GUESS (medium) */);           // sub_140fa80d0
     SKD_METHOD NiPSysBoundUpdateModifier* Construct_140fa8550(); // sub_140fa8550
     SKD_METHOD NiPSysBoundUpdateModifier* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140fa8e80
-    SKD_METHOD void SetUpdateSkip(short newCount /* src: GUESS (high) (parameter n, stored to self->count) */); // sub_140fa8f20
+    __declspec(noinline) void SetUpdateSkip(short newCount /* src: GUESS (high) (parameter n, stored to self->count) */); // sub_140fa8f20
     SKD_METHOD unsigned int UpdateStripBounds(float unusedA2 /* src: GUESS (high) */, BSStripPSysData* particleData /* src: GUESS (medium) */, float* unusedA4 /* src: GUESS (high) */); // sub_140fa8800
     SKD_METHOD long long CopyMembers_140fa7d70(NiPSysModifier* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */); // sub_140fa7d70
-    static SKD_METHOD NiPSysBoundUpdateModifier* CreateObject(); // sub_140fa7f20
+    static __declspec(noinline) NiPSysBoundUpdateModifier* CreateObject(); // sub_140fa7f20
     SKD_METHOD void UpdateMeshBounds(void* unused /* src: GUESS (high) */, ParticleBoundUpdateContext* ctx /* src: GUESS (medium) */); // sub_140fa8580
     static SKD_METHOD void* Create();                   // sub_140fa8d80
 };

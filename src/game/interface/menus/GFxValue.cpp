@@ -66,17 +66,13 @@ static_assert(sizeof(Struct_140909030_pending) == 0x18, "Struct_140909030_pendin
 // sub_140575960: if bit 6 of [a1+8] is set, call sub_140cf6890(*a1, a1, *(a1+0x10)) and clear *a1; returns [a1+8]>>6.
 unsigned GFxValue::Release() {
     SKD_FN(140575960);
-    try {
-        // Bits above 6 of the flags word are returned; bit 6 gates the release below.
-        unsigned state = this->Type >> 6;  // src: GUESS (medium)
-        if ((unsigned char)state & 1) {
-            GFxValue_ObjectInterface_ObjectRelease(this->pObjectInterface, this, *(void**)&this->Value);
-            this->pObjectInterface = 0;
-        }
-        return state;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    // Bits above 6 of the flags word are returned; bit 6 gates the release below.
+    unsigned state = this->Type >> 6;  // src: GUESS (medium)
+    if ((unsigned char)state & 1) {
+        GFxValue_ObjectInterface_ObjectRelease(this->pObjectInterface, this, *(void**)&this->Value);
+        this->pObjectInterface = 0;
     }
+    return state;  // src: GUESS (low)
 }
 
 // sub_140575550  name: GFxValue::GFxValue  // src: GUESS (confidence: high) (clears the object interface and the type; the array constructor gets it together with GFxValue::Release, for arrays of 0x18-byte items)
@@ -166,11 +162,7 @@ unsigned long long GFxValue::ReleaseManagedObject() {
     SKD_FN(14117b1b0);
     u64 flagBits = this->Type >> 6;  // src: GUESS (low) flags >> 6 is the return value (32-bit Type field)
     if ((this->Type & 0x40) != 0) {
-        try {
-            ((void (*)(void* unused /* src: GUESS (low) */, void* t /* src: GUESS (low) */, void* p /* src: GUESS (low) */))GFxValue_ObjectInterface_ObjectRelease)(this->pObjectInterface, this, *(void**)&this->Value);
-        } catch (...) {
-            throw;
-        }
+        ((void (*)(void* unused /* src: GUESS (low) */, void* t /* src: GUESS (low) */, void* p /* src: GUESS (low) */))GFxValue_ObjectInterface_ObjectRelease)(this->pObjectInterface, this, *(void**)&this->Value);
         this->pObjectInterface = 0;
     }
     return flagBits;  // src: GUESS (low)

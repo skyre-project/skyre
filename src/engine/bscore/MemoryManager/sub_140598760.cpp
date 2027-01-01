@@ -21,7 +21,7 @@ extern "C" void* DAT_143210f50;
 extern "C" char DAT_1418f2714[];
 extern "C" char DAT_1418f2720[];
 
-extern "C" void sub_140598760(unsigned code /* src: GUESS (medium) */, int value /* src: GUESS (medium) */) {
+extern "C" void sub_140598760(unsigned code /* src: GUESS (medium) */, int value /* src: GUESS (medium) */) throw(...) {
     char Buffer[512];  // src: GUESS (medium) status text buffer
     // ONE 0x18 PtrVec at retail rsp0-0x228: vecData (+0x0) and vecEndCap (+0x8); sub_14011a950 reads/writes to +0x18
     struct {
@@ -31,33 +31,29 @@ extern "C" void sub_140598760(unsigned code /* src: GUESS (medium) */, int value
     void*& vecData = vec.p;  // src: GUESS (medium) begin pointer
     unsigned long long(&vecEndCap)[2] = vec.v6;  // src: GUESS (medium) capacity/end words
     char* text;  // src: GUESS (medium) formatted string pointer
-    try {
-        void* formatArg;  // src: GUESS (low) format argument
-        Opaque_140598760_ctxArg* ctxArg;  // src: GUESS (low) value from sub_14059b120
-        if ((float)value < 0.0f) {
-            formatArg = g_InitializeGlobalState_data ? g_InitializeGlobalState_data : (void*)str_Empty_19;
-            ctxArg = (Opaque_140598760_ctxArg*)GetLocalizedDownloadingString();
-            snprintf_9b5e0(Buffer, 0x200u, str_SS_copy11, (void*)ctxArg, formatArg);
-        } else {
-            formatArg = g_InitializeGlobalState_data ? g_InitializeGlobalState_data : (void*)str_Empty_19;
-            ctxArg = (Opaque_140598760_ctxArg*)GetLocalizedDownloadingString();
-            snprintf_9b5e0(Buffer, 0x200u, str_SSD, (void*)ctxArg, formatArg, value);
+    void* formatArg;  // src: GUESS (low) format argument
+    Opaque_140598760_ctxArg* ctxArg;  // src: GUESS (low) value from sub_14059b120
+    if ((float)value < 0.0f) {
+        formatArg = g_InitializeGlobalState_data ? g_InitializeGlobalState_data : (void*)str_Empty_19;
+        ctxArg = (Opaque_140598760_ctxArg*)GetLocalizedDownloadingString();
+        snprintf_9b5e0(Buffer, 0x200u, str_SS_copy11, (void*)ctxArg, formatArg);
+    } else {
+        formatArg = g_InitializeGlobalState_data ? g_InitializeGlobalState_data : (void*)str_Empty_19;
+        ctxArg = (Opaque_140598760_ctxArg*)GetLocalizedDownloadingString();
+        snprintf_9b5e0(Buffer, 0x200u, str_SSD, (void*)ctxArg, formatArg, value);
+    }
+    vecData = 0;
+    _mm_storeu_si128((__m128i*)vecEndCap, _mm_setzero_si128());
+    text = Buffer;
+    vector_void_ptr_Emplace_reallocate(&vec, 0, &text);
+    BSPlatform_DispatchListenerEvent(code, &vec.p, 0);
+    void* blockPtr = vecData;  // src: GUESS (medium) block to release
+    if (vecData) {
+        if (((vecEndCap[1] - (unsigned long long)vecData) & ~7ull) >= 0x1000) {
+            blockPtr = *(void**)((char*)vecData - 8);
+            if ((unsigned long long)((char*)vecData - (char*)blockPtr - 8) > 0x1F)
+                _invalid_parameter_noinfo_noreturn();
         }
-        vecData = 0;
-        _mm_storeu_si128((__m128i*)vecEndCap, _mm_setzero_si128());
-        text = Buffer;
-        vector_void_ptr_Emplace_reallocate(&vec, 0, &text);
-        BSPlatform_DispatchListenerEvent(code, &vec.p, 0);
-        void* blockPtr = vecData;  // src: GUESS (medium) block to release
-        if (vecData) {
-            if (((vecEndCap[1] - (unsigned long long)vecData) & ~7ull) >= 0x1000) {
-                blockPtr = *(void**)((char*)vecData - 8);
-                if ((unsigned long long)((char*)vecData - (char*)blockPtr - 8) > 0x1F)
-                    _invalid_parameter_noinfo_noreturn();
-            }
-            ((void (*)(void*))operator_delete_sized)(blockPtr);
-        }
-    } catch (...) {
-        throw;
+        ((void (*)(void*))operator_delete_sized)(blockPtr);
     }
 }

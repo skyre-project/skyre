@@ -11,14 +11,10 @@ static_assert(sizeof(Struct_14102a650_slot) == 0x8, "Struct_14102a650_slot layou
 }
 
 extern "C" void sub_14102a650(Struct_14102a650_slot* slot /* src: GUESS (medium) */) noexcept {
-    try {
-        void* object = slot->unk00;  // src: GUESS (medium)
-        if (object) {
-            // vfunc slot 2 (offset 0x10) is called, then the slot is cleared
-            (*(void (**)(void*))(*(char**)object + 0x10))(object);
-            slot->unk00 = nullptr;
-        }
-    } catch (...) {
-        throw;
+    void* object = slot->unk00;  // src: GUESS (medium)
+    if (object) {
+        // vfunc slot 2 (offset 0x10) is called, then the slot is cleared
+        (*(void (**)(void*))(*(char**)object + 0x10))(object);
+        slot->unk00 = nullptr;
     }
 }

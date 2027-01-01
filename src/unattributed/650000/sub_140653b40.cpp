@@ -8,7 +8,7 @@
 #include "types/BSThread.h"
 #include "types/BSStreamSystemUtility.h"
 #include "polymorphic_object.h"
-#include "types/Struct_140650a90.h"
+#include "types/BSPathManager.h"
 #include "types/StaticAvoidNodeManager.h"
 #include "types/MemoryManager.h"
 #include "types/IMovementAvoidanceManager.h"
@@ -105,7 +105,7 @@ extern "C" void* DAT_1432113e8;
 extern "C" char DAT_143231690[];
 extern "C" void* SkyrimSpeechRecognition_ctor(void*);  // 140a66920
 extern "C" void Actor_MessageMapInitSDM(void);  // 1406a7f00
-extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
+extern "C" BSPathManager* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" void sub_1411f2e50(void* p);
 extern "C" void sub_140a03bd0(void);
 extern "C" UIMessageQueue* DAT_1421a05c0;

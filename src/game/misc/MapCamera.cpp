@@ -482,20 +482,16 @@ void MapCamera::Init() {
 // sub_1409966a0  name: MapCamera::~MapCamera  // src: LE_MAP (??1MapCamera@@UAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.0, gap 9.1)
 void MapCamera::Destruct_1409966a0() {
     SKD_FN(1409966a0);
-    try {
-        (*(void**)this) = MapCamera_vftable;
-        long neg = -1;  // src: GUESS (low)
-        MapCameraStates__Transition* transition = (MapCameraStates__Transition*)this->transitionState;  // src: GUESS (medium) [retyped transition -> MapCameraStates__Transition: GUESS (confidence: medium), read off the code]
-        if (transition && _InterlockedExchangeAdd((volatile long*)&transition->_refCount, neg) == 1)
-            ((PolymorphicObject*)transition)->DeletingDtor(neg + 2);
-        MapCameraStates__Transition* exitState = (MapCameraStates__Transition*)this->exitState;  // src: GUESS (medium) [retyped exitState -> MapCameraStates__Transition: GUESS (confidence: medium), read off the code]
-        if (exitState && _InterlockedExchangeAdd((volatile long*)&exitState->_refCount, neg) == 1)
-            ((PolymorphicObject*)exitState)->DeletingDtor(1);
-        CRT_EHVectorDestructorIterator(this->worldStates, 8, 2, BSTSmartPointer_MapCameraStates_World_dtor);
-        this->Destruct();
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = MapCamera_vftable;
+    long neg = -1;  // src: GUESS (low)
+    MapCameraStates__Transition* transition = (MapCameraStates__Transition*)this->transitionState;  // src: GUESS (medium) [retyped transition -> MapCameraStates__Transition: GUESS (confidence: medium), read off the code]
+    if (transition && _InterlockedExchangeAdd((volatile long*)&transition->_refCount, neg) == 1)
+        ((PolymorphicObject*)transition)->DeletingDtor(neg + 2);
+    MapCameraStates__Transition* exitState = (MapCameraStates__Transition*)this->exitState;  // src: GUESS (medium) [retyped exitState -> MapCameraStates__Transition: GUESS (confidence: medium), read off the code]
+    if (exitState && _InterlockedExchangeAdd((volatile long*)&exitState->_refCount, neg) == 1)
+        ((PolymorphicObject*)exitState)->DeletingDtor(1);
+    CRT_EHVectorDestructorIterator(this->worldStates, 8, 2, BSTSmartPointer_MapCameraStates_World_dtor);
+    this->Destruct();
 }
 
 // sub_140996740  name: MapCamera::SetMapCameraRoot  // src: COMMONLIB (vtable slot 0x3: virtual void SetMapCameraRoot(NiNode* a_root, const NiPoint3& a_mapPos))

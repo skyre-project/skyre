@@ -15,7 +15,7 @@ struct Struct_14010f4d0_a1 {
 static_assert(sizeof(Struct_14010f4d0_a1) == 0x18, "Struct_14010f4d0_a1 layout");
 }
 
-extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
+extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra) throw(...);  // 140ce0c10
 extern "C" char DAT_1417e16e8[];
 
 namespace {
@@ -25,13 +25,9 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned char sub_14010f4d0(Struct_14010f4d0_a1* object /* src: GUESS (low) */, unsigned auiNewAllocSize /* src: GUESS (medium) */) {
+extern "C" unsigned char sub_14010f4d0(Struct_14010f4d0_a1* object /* src: GUESS (low) */, unsigned auiNewAllocSize /* src: GUESS (medium) */) noexcept {
     AllocFunctor f;
     f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.arr = (void*)object;  // functor+8 = the array (retail: the first argument)
-    try {
-        return BSTArrayBase_SetAllocSize((unsigned*)&object->count, (void***)&f, object->capacity, auiNewAllocSize, 0x10);
-    } catch (...) {
-        throw;
-    }
+    return BSTArrayBase_SetAllocSize((unsigned*)&object->count, (void***)&f, object->capacity, auiNewAllocSize, 0x10);
 }

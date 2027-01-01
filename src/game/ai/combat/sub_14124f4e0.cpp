@@ -1,6 +1,6 @@
 // name: BSNavmeshObstacleCutter::CheckPotentialEdgeAgainstRunningEdgeList  // src: LE_MAP (matched by reading the code, confidence: high: takes two vertices, tests the new edge against every listed edge for duplicates and crossings)
 #include "types/BSNavmesh.h"
-#include "types/Struct_14124b080.h"
+#include "types/BSNavmeshObstacleCutter.h"
 #include <windows.h>
 struct NiPoint3;
 
@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_14124f4e0_edgeA) == 0x8, "Struct_14124f4e0_edgeA lay
 extern "C" char BSNavmeshObstacleCutter_IsPointInOverlappedArea(void* self, void* m);  // 14124fa90
 extern "C" bool BSNavmeshMath_Find2DIntersection_facd0(const NiPoint3* a, const NiPoint3* b, void* c, void* d);  // 1411facd0
 
-extern "C" bool sub_14124f4e0(Struct_14124b080* self, Struct_14124f4e0_edgeA* edgeA /* src: GUESS (medium) */, Struct_14124f4e0_edgeA* edgeB /* src: GUESS (medium) */) {
-    Struct_14124b080* base = self;  // src: GUESS (medium)
+extern "C" bool sub_14124f4e0(BSNavmeshObstacleCutter* self, Struct_14124f4e0_edgeA* edgeA /* src: GUESS (medium) */, Struct_14124f4e0_edgeA* edgeB /* src: GUESS (medium) */) {
+    BSNavmeshObstacleCutter* base = self;  // src: GUESS (medium)
     // flag bytes at +2 of each edge record; they must match or a midpoint test is needed
     unsigned char flagA = *((unsigned char*)edgeA->unk02);  // src: GUESS (medium)
     if (flagA) {

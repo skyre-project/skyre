@@ -1,7 +1,7 @@
 // name: GASPointObject::GASPointObject_140dae910  // src: GUESS (confidence: high) (constructor: GASObject's, then the vtables of GASPointObject)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dae910: ctor-style init; base call, vptr/field stores, two vfunc dispatches on a1+0x20, returns a1
-#include "types/GVClass_141a327d8.h"
+#include "types/GASPointObject.h"
 #include "global_names.h"
 
 namespace {
@@ -20,7 +20,7 @@ extern "C" char DAT_141a32820[];
 extern "C" char DAT_1420cde20[];
 extern "C" char DAT_1420cde40[];
 
-extern "C" void** sub_140dae910(GVClass_141a327d8* self, char* environment /* src: GUESS (medium) */) {
+extern "C" void** sub_140dae910(GASPointObject* self, char* environment /* src: GUESS (medium) */) {
     char* stringContext = environment;
     GASObject_ctor_10f50((void**)self, environment);
     stringContext += 0xf0;

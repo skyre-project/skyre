@@ -23,20 +23,16 @@ struct Struct_1405c84d0_obj {
 static_assert(sizeof(Struct_1405c84d0_obj) == 0x28, "Struct_1405c84d0_obj layout");
 }
 
-extern "C" long long sub_1405c84d0(s64* holder /* src: GUESS (medium) */) {
+extern "C" long long sub_1405c84d0(s64* holder /* src: GUESS (medium) */) throw(...) {
     long long newCount;  // src: GUESS (medium)
-    try {
-        Struct_1405c84d0_obj* obj = (Struct_1405c84d0_obj*)(*holder);  // src: GUESS (medium)
-        if (obj) {
-            // Refcount lives at obj+0x28; the callback target is the subobject at obj+0x20.
-            volatile long* refCount = (volatile long*)((long long)obj + 0x28);  // src: GUESS (high)
-            newCount = (unsigned)_InterlockedExchangeAdd(refCount, -1) - 1;
-            // Only every 1024th release reaches the slot-1 callback.
-            if ((newCount & 0x3ff) == 0)
-                return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&obj->handleRefObject)->DeleteThis)(&obj->handleRefObject);
-        }
-    } catch (...) {
-        throw;
+    Struct_1405c84d0_obj* obj = (Struct_1405c84d0_obj*)(*holder);  // src: GUESS (medium)
+    if (obj) {
+        // Refcount lives at obj+0x28; the callback target is the subobject at obj+0x20.
+        volatile long* refCount = (volatile long*)((long long)obj + 0x28);  // src: GUESS (high)
+        newCount = (unsigned)_InterlockedExchangeAdd(refCount, -1) - 1;
+        // Only every 1024th release reaches the slot-1 callback.
+        if ((newCount & 0x3ff) == 0)
+            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&obj->handleRefObject)->DeleteThis)(&obj->handleRefObject);
     }
     return newCount;  // src: GUESS (low)
 }

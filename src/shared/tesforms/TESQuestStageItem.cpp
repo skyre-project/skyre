@@ -10,7 +10,7 @@
 #include "types/_A0xa5eef477__StageItemFinishedCallback.h"
 #include "types/MemoryManager.h"
 #include "types/ScriptEventSourceHolder.h"
-#include "types/Struct_1403ba390.h"
+#include "types/ConditionCheckParams.h"
 #include "types/TESQuest.h"
 #include "types/BGSQuestObjective.h"
 #include "types/TESForm.h"
@@ -82,7 +82,7 @@ struct Struct_1403e1f60_holder2 {
 static_assert(sizeof(Struct_1403e1f60_holder2) == 0xAB0, "Struct_1403e1f60_holder2 layout");
 }
 struct PlayerCharacter;
-extern "C" Struct_1403ba390* ConditionCheckParams_ctor_a6660(char* self, void* a, void* b, char* p);  // 1404a6660
+extern "C" ConditionCheckParams* ConditionCheckParams_ctor_a6660(char* self, void* a, void* b, char* p);  // 1404a6660
 extern "C" bool TESCondition_IsTrue_a6e70(char* self, void* p);  // 1404a6e70
 extern "C" void PlayerCharacter_AddQuestStageItem(void* a, TESQuestStageItem* b);  // 14074a750
 extern "C" void TESQuest_SetCurrentJournalText(void* p, unsigned short w, unsigned char b);  // 1403d8bd0

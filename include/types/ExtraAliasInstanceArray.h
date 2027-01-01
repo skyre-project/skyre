@@ -43,7 +43,7 @@ struct ExtraAliasInstanceArray : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ExtraAliasInstanceArray* DeletingDtor(unsigned int flag);       // sub_14017c1e0
-    SKD_METHOD void** Destruct();                       // sub_140187560
+    __declspec(noinline) void** Destruct();                       // sub_140187560
     SKD_METHOD __int64 RemoveAlias(BGSRefAlias* key /* src: GUESS (medium) */);         // sub_140187820
     SKD_METHOD void ForEachAlias(long long* arkFunctor /* name src: FO4_PDB */);         // sub_140187920
     SKD_METHOD long long FindCurrentPackage(Actor* actor /* src: GUESS (medium) */);  // sub_1401879d0

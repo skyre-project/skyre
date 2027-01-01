@@ -30,7 +30,6 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "types/TESRace.h"
-#include "types/Struct_1406e66a0.h"
 #include "types/TESForm.h"
 #include "mem_ref_release_array_helpers.h"
 #include "action_data_stack.h"
@@ -40,7 +39,7 @@
 #include "types/InventoryEntryData.h"
 #include "types/TESImageSpaceModifier.h"
 #include "types/Struct_1406ca640.h"
-#include "types/Struct_14067f1d0.h"
+#include "types/BGSBodyPart.h"
 #include "types/CombatController.h"
 #include "types/ScriptEventSourceHolder.h"
 #include "types/MagicItem.h"
@@ -1307,12 +1306,12 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
                     for (Struct_1406ca640_n* n = (Struct_1406ca640_n*)Explosion_GetAffectedLimbArray(e, this); n;) {  // src: GUESS (low) (iterator node)
                         void** next = (void**)n->next;  // src: GUESS (low) (next node)
                         if (!next && !n->limbIndex) break;
-                        Struct_14067f1d0* it = (Struct_14067f1d0*)stats->GetBodyPart(*(unsigned*)n->limbIndex);  // src: GUESS (low) (matching entry)
+                        BGSBodyPart* it = (BGSBodyPart*)stats->GetBodyPart(*(unsigned*)n->limbIndex);  // src: GUESS (low) (matching entry)
                         n = (Struct_1406ca640_n*)next;
                         if (it) {
-                            int av = (signed char)it->unk7F;  // src: GUESS (low) (actor value index)
+                            int av = (signed char)(*(char*)&it->actorValue);  // src: GUESS (low) (actor value index)
                             if (av >= 0) {
-                                unsigned char pct = it->unk7E;  // src: GUESS (low) (percentage)
+                                unsigned char pct = it->healthPercent;  // src: GUESS (low) (percentage)
                                 float v = dmg / (AVBase((char*)this, 0x18) * ((float)pct * 0.01f)) * 100.0f;  // src: GUESS (low) (damage by armor percent)
                                 char* w = h->form ? *(char**)&h->form : pUnarmed;  // src: GUESS (low) (weapon)
                                 BGSEntryPoint_HandleEntryPoint(4, (char*)this, (char*)aggr, w, &v);

@@ -38,23 +38,19 @@ int32_t StartSpellHelpers__SpellEffectGatherFunctor::Accept(ActiveEffect* candid
 // ForEachActiveEffectVisitor deleting-dtor body: release members at +8/+0x18, set vtable, optional sized free.
 StartSpellHelpers__SpellEffectGatherFunctor* StartSpellHelpers__SpellEffectGatherFunctor::Destruct_1405d49e0(char flags /* src: GUESS (medium) */) {
     SKD_FN(1405d49e0);
-    try {
-        Opaque_1405d49e0_tail* tail;  // src: GUESS (low)
-        if (*(void**)&this->results) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->results);
-            tail = (Opaque_1405d49e0_tail*)(&this->results.size);
-            this->results.size = 0;
-        } else {
-            tail = (Opaque_1405d49e0_tail*)(&this->results.size);
-        }
-        BSTArrayBase_dtor_e0ca0(tail);
-        BSTArrayHeapAllocator_dtor(&this->results);
-        (*(void**)this) = MagicTarget_ForEachActiveEffectVisitor_vftable;
-        // flag bit 0 requests a sized delete of the 0x28-byte object
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 0x28);
-        return this;
-    } catch (...) {
-        throw;
+    Opaque_1405d49e0_tail* tail;  // src: GUESS (low)
+    if (*(void**)&this->results) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->results);
+        tail = (Opaque_1405d49e0_tail*)(&this->results.size);
+        this->results.size = 0;
+    } else {
+        tail = (Opaque_1405d49e0_tail*)(&this->results.size);
     }
+    BSTArrayBase_dtor_e0ca0(tail);
+    BSTArrayHeapAllocator_dtor(&this->results);
+    (*(void**)this) = MagicTarget_ForEachActiveEffectVisitor_vftable;
+    // flag bit 0 requests a sized delete of the 0x28-byte object
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0x28);
+    return this;
 }

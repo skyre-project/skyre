@@ -10,28 +10,24 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1417c7370() {
-  try {
+extern "C" void sub_1417c7370() throw(...) {
     void** entryBase = (void**)g_ReleaseStaticEntryTable_BSTArrayHeapAllocator;
     if (entryBase) {
-      unsigned int n = g_ReleaseStaticEntryTable_BSTArrayBase;
-      if (n) {
-        do {
-          void* p = entryBase[0];
-          if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
-            entryBase[0] = 0;
-          }
-          entryBase += 2;
-          n--;
-        } while (n);
+  unsigned int n = g_ReleaseStaticEntryTable_BSTArrayBase;
+  if (n) {
+    do {
+      void* p = entryBase[0];
+      if (p) {
+        MemoryManager::Instance().Deallocate(p, false);
+        entryBase[0] = 0;
       }
-      BSTArrayHeapAllocator_Deallocate((void**)&g_ReleaseStaticEntryTable_BSTArrayHeapAllocator);
-      g_ReleaseStaticEntryTable_BSTArrayBase = 0;
+      entryBase += 2;
+      n--;
+    } while (n);
+  }
+  BSTArrayHeapAllocator_Deallocate((void**)&g_ReleaseStaticEntryTable_BSTArrayHeapAllocator);
+  g_ReleaseStaticEntryTable_BSTArrayBase = 0;
     }
     BSTArrayBase_dtor_e0ca0(&g_ReleaseStaticEntryTable_BSTArrayBase);
     BSTArrayHeapAllocator_dtor();
-  } catch (...) {
-    throw;
-  }
 }

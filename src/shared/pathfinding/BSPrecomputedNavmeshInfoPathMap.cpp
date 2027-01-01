@@ -3,7 +3,7 @@
 #include "types/BSPrecomputedNavmeshInfoPathMap.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
-#include "types/Struct_14036d610.h"
+#include "types/BSScrapNavmeshInfoPath.h"
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -83,7 +83,7 @@ extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);
-extern "C" Struct_14036d610* BSScrapNavmeshInfoPath_ctor(char* self);
+extern "C" BSScrapNavmeshInfoPath* BSScrapNavmeshInfoPath_ctor(char* self);
 extern "C" void BSNavmeshInfoSearch_ctor(void* self);
 extern "C" void BSNavmeshInfoSearch_dtor(void** a);
 extern "C" bool BSNavmeshInfoSearch_Pathfind(char* self, long long lockData, unsigned* start, long long startMesh, unsigned* goal, long long goalMesh, char* path, unsigned doorLockDisposition, char isReversed);
@@ -199,21 +199,6 @@ struct Struct_1411f0b00_node {
     long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f0b00_node) == 0x18, "Struct_1411f0b00_node layout");
-}
-namespace {
-// Struct_1411f0b00_map: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411f0b00_map {
-    long long paths;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int pathCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x10];
-    int capacity;                          // 24  src: GUESS (medium)
-    long long freeCount;                    // 28  src: GUESS (medium)
-    long long sentinel;                    // 30  src: GUESS (medium)
-    unsigned char _pad_38[0x8];
-    long long buckets;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1411f0b00_map) == 0x48, "Struct_1411f0b00_map layout");
 }
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void*, unsigned long long);
 
@@ -377,33 +362,33 @@ __int64 BSPrecomputedNavmeshInfoPathMap::ClearPrecomputedPaths() {
 // use (mask-skip)*stride + k2's value as an index into the element array; returns the element or 0.
 long long BSPrecomputedNavmeshInfoPathMap::GetPrecomputedPath(long long key1 /* src: GUESS (medium) */, long long key2 /* src: GUESS (medium) */) {
     SKD_FN(1411f0b00);
-    Struct_1411f0b00_map* map /* src: GUESS (medium) */ = (Struct_1411f0b00_map*)this;
+    BSPrecomputedNavmeshInfoPathMap* map /* src: GUESS (medium) */ = (BSPrecomputedNavmeshInfoPathMap*)this;
     unsigned hash[2];  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(hash, key1);
-    long long buckets = map->buckets;  // src: GUESS (medium)
+    long long buckets = (long long)map->infoToIndexMap.entries;  // src: GUESS (medium)
     if (buckets != 0) {
-        unsigned long long bucket = map->capacity - 1U & hash[0];  // src: GUESS (medium)
+        unsigned long long bucket = map->infoToIndexMap.capacity - 1U & hash[0];  // src: GUESS (medium)
         Struct_1411f0b00_node* node = (Struct_1411f0b00_node*)&((Struct_1411f0b00_unk10_el*)buckets)[bucket];  // src: GUESS (medium)
         if (((Struct_1411f0b00_unk10_el*)buckets)[bucket].next != 0) {
             do {
                 if (node->key == key1) {
                     int stride = node->stride;  // src: GUESS (medium)
                     BSCRC32_CRC_8Bytes(hash, key2);
-                    buckets = map->buckets;
+                    buckets = (long long)map->infoToIndexMap.entries;
                     if (buckets == 0) return 0;
-                    bucket = map->capacity - 1U & hash[0];
+                    bucket = map->infoToIndexMap.capacity - 1U & hash[0];
                     node = (Struct_1411f0b00_node*)&((Struct_1411f0b00_unk10_el*)buckets)[bucket];
                     if (((Struct_1411f0b00_unk10_el*)buckets)[bucket].next == 0) return 0;
                     while (node->key != key2) {
                         node = (Struct_1411f0b00_node*)node->next;
-                        if ((long long*)node == (long long*)map->sentinel) return 0;
+                        if ((long long*)node == (long long*)map->infoToIndexMap.sentinel) return 0;
                     }
-                    unsigned elemIndex = (map->capacity - (int)map->freeCount) * stride + (int)node->stride;  // src: GUESS (medium)
-                    if (elemIndex >= map->pathCount) return 0;
-                    return ((long long*)map->paths)[(unsigned long long)elemIndex];
+                    unsigned elemIndex = (map->infoToIndexMap.capacity - (int)map->infoToIndexMap.free) * stride + (int)node->stride;  // src: GUESS (medium)
+                    if (elemIndex >= map->allPaths.size) return 0;
+                    return ((long long*)map->allPaths.data)[(unsigned long long)elemIndex];
                 }
                 node = (Struct_1411f0b00_node*)node->next;
-            } while ((long long*)node != (long long*)map->sentinel);
+            } while ((long long*)node != (long long*)map->infoToIndexMap.sentinel);
         }
     }
     return 0;

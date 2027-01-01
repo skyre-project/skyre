@@ -8,7 +8,7 @@
 #include "types/hkbCharacterData.h"
 #include "types/hkbCharacter.h"
 #include <stdint.h>
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 #include "types/_A0x3d37f7d5__BSResourceAssetLoader.h"
 #include "global_names.h"  // global names
 
@@ -52,7 +52,7 @@ struct SStr {
 }  // namespace
 
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" void hkbSymbolLinker_dtor(hkbSymbolLinker* self);  // 140adb640
 extern "C" void BSResource_DecRefAndRelease(void* p);  // 140bc8780
 extern "C" void BSResourceAssetLoader_dtor(Loader* self);  // 140be14e0

@@ -17,17 +17,13 @@ extern "C" void* DAT_143211b58_ptr;
 #pragma comment(linker, "/alternatename:DAT_143211b58=DAT_143211b58_ptr")
 extern "C" long _InterlockedExchangeAdd(volatile long*, long);
 
-extern "C" __int64 sub_141792a10() {
-  try {
+extern "C" __int64 sub_141792a10() throw(...) {
     Struct_141792a10_p* p = (Struct_141792a10_p*)*(char**)g_Actor_ReleaseCachedSubobjects_pNiRefObject;
     unsigned int r = 0;
     if (p) {
-      r = (unsigned int)_InterlockedExchangeAdd((volatile long*)&p->refCount, -1);
-      if (r == 1)
-        return ((long long (*)(void *))(*(const NiRefObject_vtbl**)p)->DeleteThis)(p);
+  r = (unsigned int)_InterlockedExchangeAdd((volatile long*)&p->refCount, -1);
+  if (r == 1)
+    return ((long long (*)(void *))(*(const NiRefObject_vtbl**)p)->DeleteThis)(p);
     }
     return r;
-  } catch (...) {
-    throw;
-  }
 }

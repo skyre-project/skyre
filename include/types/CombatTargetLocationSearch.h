@@ -62,7 +62,7 @@ struct CombatTargetLocationSearch : public CombatObject {
     SKD_METHOD bool FindGoal(unsigned short* handle /* src: GUESS (low) */, CombatNavmeshSearchT* actor /* src: GUESS (low) */); // sub_140858f30
     SKD_METHOD unsigned int CalculateGoalLocations(CombatNavmeshSearch* actor /* src: GUESS (medium) */); // sub_140859230
     SKD_METHOD bool ReserveGoalLocation(unsigned int nodeIndex /* src: GUESS (medium) */); // sub_140859e80
-    SKD_METHOD unsigned GetObjectType_140861240();      // sub_140861240
+    __declspec(noinline) unsigned GetObjectType_140861240();      // sub_140861240
     SKD_METHOD unsigned long ClearSearchResult();       // sub_140859fe0
     static SKD_METHOD float CalculateActorWidth(float bodyWidth /* src: GUESS (medium) */, float rangeDist /* src: GUESS (medium) */); // sub_14085a0b0
 };

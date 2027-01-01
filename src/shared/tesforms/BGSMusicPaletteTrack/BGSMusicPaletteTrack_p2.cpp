@@ -9,11 +9,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 // sub_1403252b0: calls sub_140ce0cb0(this) then sub_140ce0970(this+0x10); returns this (EH frame)
 BGSMusicPaletteTrack* BGSMusicPaletteTrack::Init() {
     SKD_FN(1403252b0);
-    try {
-        BSTArrayHeapAllocator_ctor(this);
-        BSTArrayBase_ctor(&this->conditions);  // +0x10 is the conditions member
-    } catch (...) {
-        throw;
-    }
+    BSTArrayHeapAllocator_ctor(this);
+    BSTArrayBase_ctor(&this->conditions);  // +0x10 is the conditions member
     return this;
 }

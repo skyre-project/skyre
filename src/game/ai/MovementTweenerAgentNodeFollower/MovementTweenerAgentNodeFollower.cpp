@@ -1,5 +1,6 @@
 // MovementTweenerAgentNodeFollower: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementTweenerAgentNodeFollower.h
+#include "static_fixed_name.h"
 #include "types/MovementControllerAI.h"
 #include "types/NiRefObject.h"
 #include "types/MovementTweenerAgent.h"
@@ -50,10 +51,6 @@ static_assert(sizeof(Struct_1407ab5c0_a1_2) == 0x28, "Struct_1407ab5c0_a1_2 layo
 }
 namespace {
 }
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void dtor_14179e220(void);
 extern "C" int DAT_14324feb0;
 extern "C" char DAT_14324fea8[];
@@ -105,22 +102,18 @@ struct RefTransform {
 // sub_1407ab410: MovementTweenerAgentNodeFollower ctor (base ctor, vptr stores, zero fields, member ctor at +0x40)
 MovementTweenerAgentNodeFollower* MovementTweenerAgentNodeFollower::Construct_1407ab410() {
     SKD_FN(1407ab410);
-    try {
-        // base (MovementTweenerAgent) ctor runs first
-        this->Construct();
-        // vftables are installed after the base ctor, one per base interface
-        (*(void**)this) = MovementTweenerAgentNodeFollower_vftable;
-        this->__vftable_IMovementTweenerAgent_ = MovementTweenerAgentNodeFollower_vftable_IMovementTweenerAgent;
-        (*(void**)&static_cast<ITweenerNodeFollowerSetup&>(*this)) = MovementTweenerAgentNodeFollower_vftable_ITweenerNodeFollowerSetup;
-        this->registerInterface = nullptr;
-        this->myID = 0;
-        this->actor = BSUntypedPointerHandle_16_10_hNull;
-        this->nodeToFollow = 0;
-        // member object at +0x40 constructed last
-        BSReadWriteLock_ctor((unsigned int*)&this->lock[0]);
-    } catch (...) {
-        throw;
-    }
+    // base (MovementTweenerAgent) ctor runs first
+    this->Construct();
+    // vftables are installed after the base ctor, one per base interface
+    (*(void**)this) = MovementTweenerAgentNodeFollower_vftable;
+    this->__vftable_IMovementTweenerAgent_ = MovementTweenerAgentNodeFollower_vftable_IMovementTweenerAgent;
+    (*(void**)&static_cast<ITweenerNodeFollowerSetup&>(*this)) = MovementTweenerAgentNodeFollower_vftable_ITweenerNodeFollowerSetup;
+    this->registerInterface = nullptr;
+    this->myID = 0;
+    this->actor = BSUntypedPointerHandle_16_10_hNull;
+    this->nodeToFollow = 0;
+    // member object at +0x40 constructed last
+    BSReadWriteLock_ctor((unsigned int*)&this->lock[0]);
     return this;
 }
 
@@ -220,27 +213,8 @@ int64_t MovementTweenerAgentNodeFollower::RegisterWithController_1407ab5c0(Movem
 // sub_1407ab640  name: MovementTweenerAgentNodeFollower::GetAgentType  // src: LE_MAP (?GetAgentType@MovementTweenerAgentNodeFollower@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x1 of MovementTweenerAgentNodeFollower)
 char** MovementTweenerAgentNodeFollower::GetAgentType_1407ab640() {
     SKD_FN(1407ab640);
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
-    unsigned int tlsOffset = 0x2a08;  // src: GUESS (medium)
-    char* threadLocal = ((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-    // Fast path: this thread's init generation already covers the guard, so the object is ready.
-    if (MovementTweenerAgentNodeFollower_GetAgentType_ab640_guard <= *(int*)(threadLocal + tlsOffset))
-        return (char**)MovementTweenerAgentNodeFollower_GetAgentType_ab640_static_data;
-    try {
-        crt_Init_thread_header(&MovementTweenerAgentNodeFollower_GetAgentType_ab640_guard);
-        // Another thread finished construction while we waited for the guard.
-        if (MovementTweenerAgentNodeFollower_GetAgentType_ab640_guard != -1)
-            return (char**)MovementTweenerAgentNodeFollower_GetAgentType_ab640_static_data;
-        char** obj = (char**)MovementTweenerAgentNodeFollower_GetAgentType_ab640_static_data;  // src: GUESS (medium)
-        BSFixedString_ctor_b0f90(obj, "Node Follower");  // src: GUESS (low)
-        try {
-            crt_atexit(dtor_14179e220);
-        } catch (...) { throw; }
-        crt_Init_thread_footer(&MovementTweenerAgentNodeFollower_GetAgentType_ab640_guard);
-        return obj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    static StaticFixedName name("Node Follower");
+    return (char**)&name;
 }
 
 // sub_1407ab700  name: MovementTweenerAgentNodeFollower::Update  // src: LE_MAP (?Update@MovementTweenerAgentNodeFollower@@UAEXABUMovementHandlerOutputDataSmallDelta@@AAUMovementTweenerAgentOutputData@@@Z, matched by vtable slot 0x3 of MovementTweenerAgentNodeFollower (+0x18))

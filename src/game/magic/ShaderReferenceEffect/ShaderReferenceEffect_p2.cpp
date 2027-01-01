@@ -11,7 +11,7 @@
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-#include "types/Struct_140152b50.h"
+#include "types/BSResourceEntry.h"
 
 namespace {
 // Struct_1405e0350_textureRequests_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -269,7 +269,7 @@ char ShaderReferenceEffect::AddTrackedNode(void* nodeSlot__p, int handle /* src:
         unsigned int slotIndex = self->nodeCount;  // src: GUESS (medium)
         Opaque_1405e21c0_displacedNode* incomingNode = (Opaque_1405e21c0_displacedNode*)nodeSlot->node;  // src: GUESS (medium)
         Struct_1405e21c0_nodeSlot* slot = &((Struct_1405e21c0_nodeSlot*)self)[(size_t)slotIndex];  // src: GUESS (medium)
-        Struct_140152b50* displacedNode = (Struct_140152b50*)slot->node;  // src: GUESS (medium) [retyped displacedNode -> Struct_140152b50: GUESS (confidence: low), read off the code]
+        BSResourceEntry* displacedNode = (BSResourceEntry*)slot->node;  // src: GUESS (medium) [retyped displacedNode -> BSResourceEntry: GUESS (confidence: low), read off the code]
         if ((char*)nodeSlot->node != (char*)displacedNode) {
             // Displaced node is released; the incoming node takes its slot.
             nodeSlot->node = 0;

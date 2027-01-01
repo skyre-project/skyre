@@ -29,16 +29,6 @@ struct Struct_141211670_members {
 static_assert(sizeof(Struct_141211670_members) == 0x58, "Struct_141211670_members layout");
 }
 
-namespace {
-// Struct_141211670_self: a record only this function uses, as far as it is known; src: SHAPE (used as BSPathEventManager by the code it comes from or goes to, field names from there)
-struct Struct_141211670_self {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char eventSource[0x64];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char _pad_74[0x4];
-};
-static_assert(sizeof(Struct_141211670_self) == 0x78, "Struct_141211670_self layout");
-}
 extern "C" char DAT_141ac3c18[];
 extern "C" char DAT_1420d4310[];
 extern "C" char* DAT_1432309f0;
@@ -226,7 +216,7 @@ struct AllocFunctor {
 // vftables at +0 and +0x80. Returns this.
 BSPathEventManager* BSPathEventManager::Construct() {
     SKD_FN(141211670);
-    Struct_141211670_self* self /* src: GUESS (high) */ = (Struct_141211670_self*)this;
+    BSPathEventManager* self /* src: GUESS (high) */ = (BSPathEventManager*)this;
   char* secBase = (char*)&self->unk08;  // src: GUESS (medium)
   if (secBase)
     BSPathEventManager_pInstance = secBase - 8;
@@ -251,7 +241,7 @@ BSPathEventManager* BSPathEventManager::Construct() {
   }
   members->unk48 = 0;
   members->unk50 = 0;
-  self->vtbl = BSPathEventManager_vftable;
+  (*(void**)self) = BSPathEventManager_vftable;
   *(unsigned long long*)((Struct_141211670_self_2*)self)->unk74 = 0;
   this->pathingCallbacks.good = 0;
   *(void**)&this->pathingCallbacks.sentinel = g_BSPathEventManager_ctor_data;

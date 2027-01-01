@@ -37,19 +37,15 @@ extern "C" void* DAT_1421a05f0;
 extern "C" char DAT_14209c678[];
 
 // Constructor-style init of object at self: sets globals, fields, vtable, and calls two sub-object inits.
-extern "C" char* sub_1403b8390(Struct_1403b8390_self* self /* src: GUESS (medium) */) {
-    try {
-        // Publish self as the global instance pointer.
-        TESIdleManager_pInstance = self;
-        *(long long*)((Struct_1403b8390_self_2*)self)->unk14 = 0;
-        self->unk1C = 0;
-        self->unk20 = g_InitSingletonInstance_data;
-        self->unk30 = 0;
-        Struct_1403b8390_subObjA* subObjA = (Struct_1403b8390_subObjA*)&self->loadedIdleArrayBuffer;  // src: GUESS (low)
-        BSTArrayHeapAllocator_ctor(subObjA);
-        BSTArrayBase_ctor(&subObjA->arrayBase);
-    } catch (...) {
-        throw;
-    }
+extern "C" char* sub_1403b8390(Struct_1403b8390_self* self /* src: GUESS (medium) */) throw(...) {
+    // Publish self as the global instance pointer.
+    TESIdleManager_pInstance = self;
+    *(long long*)((Struct_1403b8390_self_2*)self)->unk14 = 0;
+    self->unk1C = 0;
+    self->unk20 = g_InitSingletonInstance_data;
+    self->unk30 = 0;
+    Struct_1403b8390_subObjA* subObjA = (Struct_1403b8390_subObjA*)&self->loadedIdleArrayBuffer;  // src: GUESS (low)
+    BSTArrayHeapAllocator_ctor(subObjA);
+    BSTArrayBase_ctor(&subObjA->arrayBase);
     return (char*)self;  // src: GUESS (low)
 }

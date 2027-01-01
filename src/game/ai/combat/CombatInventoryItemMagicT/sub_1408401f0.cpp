@@ -38,27 +38,40 @@ static_assert(sizeof(Struct_1408401f0_srcBytes) == 0x50, "Struct_1408401f0_srcBy
 struct CII;
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/CombatInventoryItemMagic.h"
+#include "new_object.h"
 struct CombatInventoryItem;
 struct MemoryManager;
-extern "C" CombatInventoryItem* CombatInventoryItem_ctor_2cc90(void* self, const void* src);  // 14082cc90
 extern "C" char DAT_141948200[];
 extern "C" char DAT_14194bda8[];
 
-extern "C" CombatInventoryItemMagicT* sub_1408401f0(const CII* src /* src: GUESS (high) */) {
-    CombatInventoryItemMagicT* clone = (CombatInventoryItemMagicT*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
-    if (!clone)
-        return nullptr;
-    CombatInventoryItem_ctor_2cc90(clone, src);  // base constructor copies the CombatInventoryItem part
-    CombatInventoryItemMagicT* dst = clone;  // src: GUESS (medium)
-    const Struct_1408401f0_srcBytes* srcBytes = (Struct_1408401f0_srcBytes*)src;  // src: GUESS (medium)
-    // copy the vtable pointer, then the scalar fields, then restore the final vtable
-    (*(void**)dst) = CombatInventoryItemMagic_vftable;
-    *(int*)&dst->minRange = srcBytes->minRange;
-    *(int*)&dst->maxRange = srcBytes->maxRange;
-    *(int*)&dst->tacticalDuration = srcBytes->tacticalDuration;
-    *(int*)&dst->power = srcBytes->power;
-    *(int*)&dst->currentAV = srcBytes->currentAV;
-    *(unsigned long long*)&dst->effect = srcBytes->effect;
-    (*(void**)dst) = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterArmor_vftable;
-    return clone;  // src: GUESS (low)
+MADE_BY_WITH(CombatInventoryItem_Base, 0x30, 14082cc90, (void*), "PEAX");
+namespace made {
+namespace {
+struct CombatInventoryItemMagic : CombatInventoryItem_Base {
+    char more[0x20];
+
+    __forceinline CombatInventoryItemMagic(::CombatInventoryItemMagic* source) : CombatInventoryItem_Base(source) {
+        ::CombatInventoryItemMagic* item = (::CombatInventoryItemMagic*)this;
+        *(void**)item = CombatInventoryItemMagic_vftable;
+        item->minRange = source->minRange;
+        item->maxRange = source->maxRange;
+        item->tacticalDuration = source->tacticalDuration;
+        item->power = source->power;
+        item->currentAV = source->currentAV;
+        item->effect = source->effect;
+    }
+};
+}
+}  // namespace made
+namespace made {
+namespace {
+struct CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterArmor : CombatInventoryItemMagic {
+    __forceinline CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterArmor(::CombatInventoryItemMagic* source) : CombatInventoryItemMagic(source) { *(void**)this = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterArmor_vftable; }
+};
+}
+}  // namespace made
+
+extern "C" CombatInventoryItemMagicT* sub_1408401f0(const CII* src /* src: GUESS (high) */) throw(...) {
+    return (CombatInventoryItemMagicT*)new made::CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterArmor((::CombatInventoryItemMagic*)src);
 }

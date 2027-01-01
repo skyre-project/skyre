@@ -82,15 +82,8 @@ struct Struct_1405526a0_chainB {
 static_assert(sizeof(Struct_1405526a0_chainB) == 0x218, "Struct_1405526a0_chainB layout");
 }
 namespace {
-// Struct_1405526a0_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// BSLimbIKModifierUtilityCastInfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSLimbIKModifierUtilityCastInfo at the same offsets
-struct Struct_1405526a0_result {
-    unsigned char _pad_0[0x8];
-    unsigned int group;  // 08  // src: FO4_PDB (confidence: medium) (BSLimbIKModifierUtilityCastInfo::uiGroup)
-    unsigned char _pad_C[0x4];
-    void* world;  // 10
-};
-static_assert(sizeof(Struct_1405526a0_result) == 0x18, "Struct_1405526a0_result layout");
 }
 extern "C" unsigned int* Actor_GetCollisionFilter(Actor* self, void* out);
 
@@ -169,7 +162,7 @@ BSLimbIKModifierUtilityCastInfo* BSLimbIKModifierUtilityCastInfo::DeletingDtor(u
 // Reconstructed pointer chain and form 0x3E resolver (sub_1405526a0)
 bool BSLimbIKModifierUtilityCastInfo::SetCastInfo(void* refHandle__p) {
     SKD_FN(1405526a0);
-    Struct_1405526a0_result* result /* src: GUESS (low) */ = (Struct_1405526a0_result*)this;
+    BSLimbIKModifierUtilityCastInfo* result /* src: GUESS (low) */ = (BSLimbIKModifierUtilityCastInfo*)this;
     Struct_1405526a0_refHandle* refHandle /* src: GUESS (low) */ = (Struct_1405526a0_refHandle*)refHandle__p;
     Struct_1405526a0_chainA* chainA = (refHandle->character)->unk58;  // src: GUESS (low)
     if (!chainA)
@@ -191,6 +184,6 @@ bool BSLimbIKModifierUtilityCastInfo::SetCastInfo(void* refHandle__p) {
     if (!cell)
         return false;
     bhkWorld* world = cell->GetbhkWorld();  // src: GUESS (medium)
-    result->world = world;
+    result->world = (uint64_t)world;
     return world != nullptr;
 }

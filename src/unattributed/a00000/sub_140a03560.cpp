@@ -6,7 +6,7 @@
 #include "types/Actor.h"
 #include "types/BaseExtraList.h"
 #include <stdint.h>
-#include "types/Struct_1406de5c0.h"
+#include "types/ActorEquipManager.h"
 
 namespace {
 struct LNode;
@@ -25,7 +25,7 @@ struct InventoryChanges;
 struct TESBoundObject;
 struct TESForm;
 extern "C" long long BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
-extern "C" unsigned long long ActorEquipManager_UnequipObject(Struct_1406de5c0* self, Actor* actor, TESBoundObject* item, BaseExtraList* list, unsigned count, long long handSlot, unsigned char queue, unsigned char force, unsigned char silent, unsigned char applyNow, s64 slotToReplace);  // 1406dcb00
+extern "C" unsigned long long ActorEquipManager_UnequipObject(ActorEquipManager* self, Actor* actor, TESBoundObject* item, BaseExtraList* list, unsigned count, long long handSlot, unsigned char queue, unsigned char force, unsigned char silent, unsigned char applyNow, s64 slotToReplace);  // 1406dcb00
 extern "C" void sub_1407481c0(void* a);
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" void SkyrimScript_LogFormError(const TESForm* item, const void* a2, BSScript__IVirtualMachine* obj, int a4, unsigned int a5);  // 1409cf6e0
@@ -63,7 +63,7 @@ extern "C" void sub_140a03560(VObj* vm /* src: GUESS (medium) */, int stackId /*
                 BaseExtraList* entry1 = InventoryChanges_WearingObject((InventoryChanges*)inv, item, 0, 0);  // src: GUESS (medium)
                 if (entry1) {
                     ExtraCannotWear_ctor(entry1, false);
-                    ActorEquipManager_UnequipObject((Struct_1406de5c0*)ActorEquipManager_pInstance, actor, item, 0, 1, 0, 1, forceUnequip, 1, 0, 0);
+                    ActorEquipManager_UnequipObject((ActorEquipManager*)ActorEquipManager_pInstance, actor, item, 0, 1, 0, 1, forceUnequip, 1, 0, 0);
                     if (((char*)actor) == TESObjectREFR_pPlayerRefr && !suppressMessage) {
                         BSString msg;  // src: GUESS (high) (formatted HUD text buffer)
                         const char* suffix = sUnequipItemOnPlayer;  // src: GUESS (medium) (format suffix global)
@@ -76,7 +76,7 @@ extern "C" void sub_140a03560(VObj* vm /* src: GUESS (medium) */, int stackId /*
                 BaseExtraList* entry2 = InventoryChanges_WearingObject((InventoryChanges*)inv, item, 0, 1);  // src: GUESS (medium)
                 if (entry2) {
                     ExtraCannotWear_ctor(entry2, false);
-                    Struct_1406de5c0* eqMan = (Struct_1406de5c0*)ActorEquipManager_pInstance;  // src: GUESS (medium) (ActorEquipManager global)
+                    ActorEquipManager* eqMan = (ActorEquipManager*)ActorEquipManager_pInstance;  // src: GUESS (medium) (ActorEquipManager global)
                     long long slot = BGSEquipSlot_GetLeftHandSlot();  // src: GUESS (low) (equip slot id)
                     ActorEquipManager_UnequipObject(eqMan, actor, item, 0, 1, slot, 1, forceUnequip, 1, 0, 0);
                     if (((char*)actor) == TESObjectREFR_pPlayerRefr && !suppressMessage) {

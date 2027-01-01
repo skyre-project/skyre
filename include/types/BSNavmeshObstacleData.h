@@ -54,7 +54,7 @@ struct BSNavmeshObstacleData : public NiRefObject {
     void* sp3DNode;                           // B8  // src: FO4_PDB (confidence: high) BSNavmeshObstacleData::sp3DNode (counted pointer cleared right after the navmesh array in the constructor)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSNavmeshObstacleData* Construct();           // sub_1411f2630
+    __declspec(noinline) BSNavmeshObstacleData* Construct();           // sub_1411f2630
     SKD_METHOD void** Destruct();                       // sub_1411f26f0
     SKD_METHOD BSNavmeshObstacleData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411f28b0
 };

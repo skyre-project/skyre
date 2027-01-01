@@ -30,7 +30,7 @@ struct MountDismountEndHandler : public IHandlerFunctor {
     // flat union member was: const MountDismountEndHandler_vtbl* vtbl;     // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char executeHandler(Actor* actor /* src: GUESS (medium) */); // sub_1407ced60
+    __declspec(noinline) char executeHandler(Actor* actor /* src: GUESS (medium) */); // sub_1407ced60
     SKD_METHOD MountDismountEndHandler* DeletingDtor(unsigned int flags);  // sub_1407d4390
 };
 

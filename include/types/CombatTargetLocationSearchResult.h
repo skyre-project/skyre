@@ -47,7 +47,7 @@ struct CombatTargetLocationSearchResult : public CombatObject {
     SKD_METHOD CombatTargetLocationSearchResult* DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */);       // sub_14085d380
     SKD_METHOD char GetResult(void** outRef /* src: GUESS (medium) */);           // sub_14085a890
     SKD_METHOD CombatTargetLocationSearchResult* Construct_14085a770(CombatTargetLocationSearch* search); // sub_14085a770
-    SKD_METHOD unsigned GetObjectType_1408612c0();      // sub_1408612c0
+    __declspec(noinline) unsigned GetObjectType_1408612c0();      // sub_1408612c0
 };
 
 static_assert(sizeof(CombatTargetLocationSearchResult) == 0x20, "CombatTargetLocationSearchResult layout");

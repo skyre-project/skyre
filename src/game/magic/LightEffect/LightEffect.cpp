@@ -84,13 +84,9 @@ extern "C" char DAT_1418f8128[];
 
 // sub_1405c92b0  name: LightEffect::LightEffect  // src: FO4_PDB (LightEffect::LightEffect, name bridge: our GUESS name, sim 0.92, call graph consistent)
 // LightEffect ctor: base ctor call, vtable store, [+0x90]=0, return this.
-LightEffect* LightEffect::Construct(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */) {
+LightEffect* LightEffect::Construct(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */) noexcept {
     SKD_FN(1405c92b0);
-    try {
-        this->ActiveEffect::Construct(apCaster, apSpell, (void*)apEffect);  // base ctor (ActiveEffect), src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    this->ActiveEffect::Construct(apCaster, apSpell, (void*)apEffect);  // base ctor (ActiveEffect), src: GUESS (low)
     (*(void**)this) = LightEffect_vftable;  // LightEffect vtable
     this->light = nullptr;  // src: GUESS (medium)
     return this;  // src: GUESS (low)
@@ -182,19 +178,15 @@ void LightEffect::Revert(BGSLoadGameBuffer* buf) {
 // sub_1405c9c40  name: LightEffect::~LightEffect  // src: COMMONLIB (vtable slot 0x13: ~LightEffect() override)
 LightEffect* LightEffect::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1405c9c40);
-    try {
-        NiPointLight* light = this->light;
-        // drop the NiPointer reference; destroy the light when the last ref goes
-        if (light && _InterlockedExchangeAdd((long*)((char*)light + 8), -1) == 1)
-            light->DeleteThis();
-        this->Destruct_1405bccd0();
-        // scalar deleting dtor: free the object when bit 0 is set
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 0x98);
-        return this;
-    } catch (...) {
-        throw;
-    }
+    NiPointLight* light = this->light;
+    // drop the NiPointer reference; destroy the light when the last ref goes
+    if (light && _InterlockedExchangeAdd((long*)((char*)light + 8), -1) == 1)
+        light->DeleteThis();
+    this->Destruct_1405bccd0();
+    // scalar deleting dtor: free the object when bit 0 is set
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0x98);
+    return this;
 }
 
 // sub_1405c92f0  name: LightEffect::Instantiate  // src: FO4_PDB (LightEffect::Instantiate, obj order: same position between paired neighbours, sim 0.71)

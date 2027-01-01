@@ -10,7 +10,6 @@
 #include "skd_ints.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_140eb3600.h"
-#include "types/Struct_1401f2c80.h"
 #include "types/Archive.h"
 #include "types/Struct_140eb4ba0.h"
 #include "ref_release.h"
@@ -526,9 +525,9 @@ void ArchiveManager::AddToFileList(Struct_140eb3600* nodeList /* src: GUESS (med
     if ((*(char**)&ArchiveManager_pArchiveList)) {
         char* normalizedBase = ArchiveManager_TrimFileName(basePath);  // SkyDataPrefix-style strip (sub_140ec4a80 = SkipDataPrefix)  // src: GUESS (medium)
         strcpy_s(dirBuf, 0x104, sourcePath);
-        Struct_1401f2c80* lastSep = (Struct_1401f2c80*)crt_strrchr_a97fe(dirBuf, 0x5c);  // src: GUESS (medium)
+        char* lastSep = (char*)crt_strrchr_a97fe(dirBuf, 0x5c);  // src: GUESS (medium)
         if (lastSep)
-            lastSep->textAfterSeparator = 0;
+            lastSep[1] = 0;
         if (flagMask == 0xFFFF)
             flagMask = ArchiveManager_GetArchiveTypeFromFileExtension_b7230(normalizedBase);  // GetFileTypeFromExtension
         void** matches = 0;  // src: GUESS (medium)

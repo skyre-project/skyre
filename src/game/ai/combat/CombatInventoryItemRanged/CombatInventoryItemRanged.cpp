@@ -1,5 +1,6 @@
 // CombatInventoryItemRanged: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatInventoryItemRanged.h
+#include "static_name_hash.h"
 #include "types/NiRefObject.h"
 #include "types/CombatController.h"
 #include "types/MemoryManager.h"
@@ -79,9 +80,6 @@ struct RefGuard {
     }
 };
 }
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" int DAT_143254404;
 extern "C" unsigned DAT_143254400;
 extern "C" unsigned DAT_14369a278;
@@ -280,25 +278,8 @@ float CombatInventoryItemRanged::GetEquipRange() {
 }
 
 // sub_14082fbd0  name: CombatInventoryItemRanged::GetObjectType  // src: LE_MAP (?GetObjectType@CombatInventoryItemRanged@@UBEIXZ, matched by vtable slot 0x2 of CombatInventoryItemRanged)
-// Thread-safe magic static: cached lookup of "CombatInventoryItemRanged" via TLS-indexed guard.
 unsigned CombatInventoryItemRanged::GetObjectType_14082fbd0() {
     SKD_FN(14082fbd0);
-    try {
-        unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) (TLS slot index of this thread's block)
-        ModuleTlsBlock** tlsArr = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS array from the thread block)
-        unsigned off = 0x2a08;  // src: GUESS (medium) (per-thread offset of the cached counter)
-        char* blk = (char*)tlsArr[tlsIndex];  // src: GUESS (medium) (this thread's data block)
-        int threadEpoch = *(int*)(blk + off);  // src: GUESS (low) (per-thread copy of the guard counter)
-        // Fast path: the per-thread counter already covers the guard, so the cached value is valid.
-        if (CombatInventoryItemRanged_GetObjectType_2fbd0_guard <= threadEpoch)
-            return CombatInventoryItemRanged_GetObjectType_2fbd0_static_int;
-        crt_Init_thread_header(&CombatInventoryItemRanged_GetObjectType_2fbd0_guard);
-        if (CombatInventoryItemRanged_GetObjectType_2fbd0_guard != -1)
-            return CombatInventoryItemRanged_GetObjectType_2fbd0_static_int;
-        CombatInventoryItemRanged_GetObjectType_2fbd0_static_int = BSCRC32_Hash("CombatInventoryItemRanged");
-        crt_Init_thread_footer(&CombatInventoryItemRanged_GetObjectType_2fbd0_guard);
-        return CombatInventoryItemRanged_GetObjectType_2fbd0_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatInventoryItemRanged");
+    return type;
 }

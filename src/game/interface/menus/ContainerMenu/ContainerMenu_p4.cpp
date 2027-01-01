@@ -14,7 +14,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "types/Inventory3DManager.h"
-#include "types/Struct_140231280.h"
+#include "types/_nested.h"
 #include "types/StandardItemData.h"
 #include "types/TESBoundObject.h"
 #include "types/InventoryEntryData.h"
@@ -252,8 +252,8 @@ void ContainerMenu::AddTempDroppedItems() {
             InventoryChanges_RemoveFavorite(owner, entry, favExtra);
         } else {
             // not yet a favorite: add it
-            Struct_140231280* extraList = (Struct_140231280*)entry->extraLists;  // src: GUESS (low)
-            Opaque_140231280_cand* extraHead = (Opaque_140231280_cand*)(extraList ? (void*)extraList->extraList : (void*)0);  // src: GUESS (low)
+            clib::BSSimpleList<ExtraDataList*>* extraList = (clib::BSSimpleList<ExtraDataList*>*)entry->extraLists;  // src: GUESS (low)
+            Opaque_140231280_cand* extraHead = (Opaque_140231280_cand*)(extraList ? (void*)extraList->item : (void*)0);  // src: GUESS (low)
             InventoryChanges_SetFavorite(owner, (SrcRecord*)entry, extraHead);
         }
         if (entry->object->formType == 0x29)

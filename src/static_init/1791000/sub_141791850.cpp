@@ -9,7 +9,7 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void* DAT_143211008;
 extern "C" int DAT_143211018;
 
-extern "C" void sub_141791850() {
+extern "C" void sub_141791850() throw(...) {
   try {
     char* p = (char*)g_DownloadQueue_Update_BSTArrayHeapAllocator;
     if (p) {

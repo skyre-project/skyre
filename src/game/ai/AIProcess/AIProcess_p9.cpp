@@ -14,7 +14,7 @@
 #include "types/NiNode.h"
 #include "field_vcall_fixed_strings_ref.h"
 #include "types/FixedStrings.h"
-#include "types/Struct_14067f1d0.h"
+#include "types/BGSBodyPart.h"
 #include "types/BGSBodyPartData.h"
 #include "types/bhkCharacterController.h"
 #include "types/BSFaceGenAnimationData.h"
@@ -460,8 +460,8 @@ void AIProcess::UpdateKnockState(Actor* actor /* src: GUESS (medium) */) {
     }
 LABEL_34: {
     BGSBodyPartData* node;  // src: GUESS (low)
-    Struct_14067f1d0* key;  // src: GUESS (low)
-    if (flagByte || (node = (BGSBodyPartData*)Actor_GetBodyPartData(actor)) == 0 || (key = (Struct_14067f1d0*)node->GetBodyPart(0), !key->nodeName) ||
+    BGSBodyPart* key;  // src: GUESS (low)
+    if (flagByte || (node = (BGSBodyPartData*)Actor_GetBodyPartData(actor)) == 0 || (key = (BGSBodyPart*)node->GetBodyPart(0), !key->nodeName) ||
         !((unsigned long long (*)(void* obj, void* key, unsigned char fallback))BSUtilities_GetObjectByName)(actor->Get3D2(), key, 1)) {
         actor->StopCurrentDialogue();
         int newState = 1;  // src: GUESS (medium)

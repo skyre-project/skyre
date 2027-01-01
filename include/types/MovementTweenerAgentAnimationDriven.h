@@ -58,14 +58,14 @@ struct MovementTweenerAgentAnimationDriven : public MovementTweenerAgent {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD MovementTweenerAgentAnimationDriven* Construct_1407aab10();           // sub_1407aab10
-    SKD_METHOD __int64 ResolveTargetForm();             // sub_1407aab80
+    __declspec(noinline) __int64 ResolveTargetForm();             // sub_1407aab80
     SKD_METHOD void ResetTweenTarget();                 // sub_1407aac20
     SKD_METHOD void GetInitialXForm(unsigned int* src /* src: GUESS (medium) */, unsigned int* out /* src: GUESS (medium) */);         // sub_1407aadc0
     SKD_METHOD void LoadGame(PathingStreamLoadGame* query /* src: GUESS (low) */);             // sub_1407ab160
     SKD_METHOD MovementTweenerAgentAnimationDriven* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_1407ab220
     SKD_METHOD void Update(char* ctx /* src: GUESS (low) */, Struct_1407aae50* outDelta /* src: GUESS (medium) */);                  // sub_1407aae50
     SKD_METHOD void RegisterWithController_1407aacc0(unsigned long long b); // sub_1407aacc0
-    SKD_METHOD void* GetAgentType_1407aad00();          // sub_1407aad00
+    __declspec(noinline) void* GetAgentType_1407aad00();          // sub_1407aad00
     SKD_METHOD uint64_t SaveGame_1407ab140(PathingStreamSaveGame* writer /* src: GUESS (high) */); // sub_1407ab140
 };
 

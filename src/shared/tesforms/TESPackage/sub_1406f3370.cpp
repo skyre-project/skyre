@@ -3,6 +3,7 @@
 // `a1`: early-outs depending on the current package type table, then builds the task
 // (flags, params, timeout 0xbb8/0xc8), dispatches via vfunc +0x6f8 and notifies the owner.
 #include "types/PackageProcedureNodeState.h"
+#include "types/PackageTarget.h"
 #include "types/HighProcessData.h"
 #include "types/Actor.h"
 #include "types/TESPackage.h"
@@ -57,7 +58,7 @@ extern "C" void sub_1406f3370(AIProcess* process /* src: GUESS (high) */, Actor*
     newPackage->SetPackType(1);
     newPackage->packData.packFlags |= 6;
     Tmp tmp;
-    newPackage->SetPackageTarget((Struct_1404a5840*)tmp.buf);
+    newPackage->SetPackageTarget((PackageTarget*)tmp.buf);
     PackageTarget_SetTargType(newPackage->packTarg, 0);
     PackageTarget_SetTargReference(newPackage->packTarg, g_pPlayer);
     PackageTarget_SetTargValue(newPackage->packTarg, immediate ? 0xbb8 : 0xc8);

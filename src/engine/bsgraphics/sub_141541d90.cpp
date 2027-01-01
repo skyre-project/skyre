@@ -47,26 +47,22 @@ struct AllocFunctor {
 };
 }
 
-extern "C" void sub_141541d90(Struct_141541d90_self* self, Struct_141541d90_entry* src /* src: GUESS (medium) (pointer to the object being inserted) */) {
-    try {
-        if (self->count < 8u) {
-            void** arrayPtr = (void**)&self->entries;  // src: GUESS (medium) (slot holding the element buffer)
-            AllocFunctor allocator;  // src: GUESS (medium) (functor passed to the grow routine)
-            allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            allocator.p = arrayPtr;
-            unsigned index = BSTArrayBase_AddUninitialized(&self->count,  // src: GUESS (medium) (returned slot index, -1 on failure)
-                                                           &allocator,
-                                                           self->capacity, 8u);
-            if (index != 0xFFFFFFFFu) {
-                Struct_141541d90_entry* entry = (Struct_141541d90_entry*)((char*)*arrayPtr + 8 * (size_t)index);  // src: GUESS (medium) (element slot in the buffer)
-                entry->ref = src->ref;
-                Opaque_141541d90_ref* ref = (Opaque_141541d90_ref*)src->ref;  // src: GUESS (medium) (pointer being stored)
-                if (ref)
-                    _InterlockedIncrement((volatile long*)((Struct_141541d90_ref*)ref)->refCount);  // AddRef on the stored object
-                entry->ref = ref;
-            }
+extern "C" void sub_141541d90(Struct_141541d90_self* self, Struct_141541d90_entry* src /* src: GUESS (medium) (pointer to the object being inserted) */) throw(...) {
+    if (self->count < 8u) {
+        void** arrayPtr = (void**)&self->entries;  // src: GUESS (medium) (slot holding the element buffer)
+        AllocFunctor allocator;  // src: GUESS (medium) (functor passed to the grow routine)
+        allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        allocator.p = arrayPtr;
+        unsigned index = BSTArrayBase_AddUninitialized(&self->count,  // src: GUESS (medium) (returned slot index, -1 on failure)
+                                                       &allocator,
+                                                       self->capacity, 8u);
+        if (index != 0xFFFFFFFFu) {
+            Struct_141541d90_entry* entry = (Struct_141541d90_entry*)((char*)*arrayPtr + 8 * (size_t)index);  // src: GUESS (medium) (element slot in the buffer)
+            entry->ref = src->ref;
+            Opaque_141541d90_ref* ref = (Opaque_141541d90_ref*)src->ref;  // src: GUESS (medium) (pointer being stored)
+            if (ref)
+                _InterlockedIncrement((volatile long*)((Struct_141541d90_ref*)ref)->refCount);  // AddRef on the stored object
+            entry->ref = ref;
         }
-    } catch (...) {
-        throw;
     }
 }

@@ -37,14 +37,10 @@ long long BGSLocationRefType::Construct_14029e620() {
 // sub_14029e6b0: BGSLocationRefType scalar deleting dtor (base/member teardown, optional sized free 0x28).
 BGSLocationRefType* BGSLocationRefType::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14029e6b0);  // bit 0 = free storage after teardown
-    try {
-        *(void**)this = BGSLocationRefType_vftable;
-        ((void (*)(void*))TESForm_ClearData)(this);
-        this->Destruct();
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 0x28);
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = BGSLocationRefType_vftable;
+    ((void (*)(void*))TESForm_ClearData)(this);
+    this->Destruct();
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0x28);
     return this;
 }

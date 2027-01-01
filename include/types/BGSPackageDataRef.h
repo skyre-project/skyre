@@ -16,7 +16,7 @@
 struct BGSPackageDataRef;
 
 struct Struct_1404539e0;  // classhdr: method type
-struct Struct_1404a5a30;  // classhdr: method type
+struct AITargetContext;
 struct TESObjectREFR;  // classhdr: method type
 struct Opaque_140453d40_unused;  // classhdr: method type
 struct Struct_140453db0;  // classhdr: method type
@@ -60,9 +60,9 @@ struct BGSPackageDataRef : public BGSPackageDataPointerTemplate {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD __int64 AllocateLocation(Struct_1404539e0* refs /* src: GUESS (medium) */); // sub_1404539e0
-    SKD_METHOD unsigned* GetObjectA(unsigned* out /* src: GUESS (high) */, Struct_1404a5a30* ctx /* src: GUESS (medium) */);    // sub_140453b40
-    SKD_METHOD long long GetAcquireType(Struct_1404a5a30* ctx /* src: GUESS (low) (passed through to sub_1404a5a30) */);      // sub_140453b70
-    SKD_METHOD unsigned int IsValidTarget(Struct_1404a5a30* ctx /* src: GUESS (medium) */, TESObjectREFR* expected /* src: GUESS (high) */); // sub_140453c00
+    SKD_METHOD unsigned* GetObjectA(unsigned* out /* src: GUESS (high) */, AITargetContext* ctx /* src: GUESS (medium) */);    // sub_140453b40
+    SKD_METHOD long long GetAcquireType(AITargetContext* ctx /* src: GUESS (low) (passed through to sub_1404a5a30) */);      // sub_140453b70
+    SKD_METHOD unsigned int IsValidTarget(AITargetContext* ctx /* src: GUESS (medium) */, TESObjectREFR* expected /* src: GUESS (high) */); // sub_140453c00
     SKD_METHOD unsigned int Validate(void** keyIn /* src: GUESS (medium) */);      // sub_140453cc0
     SKD_METHOD unsigned int RemapInterruptData(unsigned int expected /* src: GUESS (medium) */, Opaque_140453d40_unused* unused /* src: GUESS (low) */, int* valuePtr /* src: GUESS (medium) */); // sub_140453d40
     SKD_METHOD unsigned int IsRefAtLocation(Struct_140453db0* args /* src: GUESS (low) */, TESObjectREFR* outPtr /* src: GUESS (low) */);       // sub_140453db0

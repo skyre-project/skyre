@@ -29,7 +29,7 @@ extern "C" void BSString_Clear(void* a);  // 14010c3b0
 
 extern "C" char DAT_141b58020[];  // default string
 
-extern "C" char* sub_14059ad50(Struct_14059ad50_str* str /* src: GUESS (medium) */) {
+extern "C" char* sub_14059ad50(Struct_14059ad50_str* str /* src: GUESS (medium) */) throw(...) {
     unsigned extra = 0;  // src: GUESS (low) extra bytes beyond default length
     char* oldData = 0;  // src: GUESS (medium) data pointer read from +0x18 on entry
     char* data = 0;  // src: GUESS (medium) current data pointer
@@ -39,63 +39,59 @@ extern "C" char* sub_14059ad50(Struct_14059ad50_str* str /* src: GUESS (medium) 
     int nonZeroCap = 1;  // src: GUESS (low) flag: capacity was non-zero
     bool sameAsDefault = false;  // src: GUESS (low) data pointer equals default string
     unsigned long long zero = 0;
-    try {
-        str->unk00 = zero;
-        str->unk08 = zero;
-        BSString_Clear(str);  // src: GUESS (low)
-        *(unsigned long long*)&str->text = zero;
-        *(unsigned*)&str->textLength = zero;
-        str->unk28 = zero;
-        extra = 0;
-        oldData = str->text;
-        capacity = str->capacity;
-        data = oldData;
-        newData = oldData;
-        nonZeroCap = 1;
+    str->unk00 = zero;
+    str->unk08 = zero;
+    BSString_Clear(str);  // src: GUESS (low)
+    *(unsigned long long*)&str->text = zero;
+    *(unsigned*)&str->textLength = zero;
+    str->unk28 = zero;
+    extra = 0;
+    oldData = str->text;
+    capacity = str->capacity;
+    data = oldData;
+    newData = oldData;
+    nonZeroCap = 1;
+    if (!capacity) {
+        newData = (char*)MemoryManager::Instance().Allocate(1, 0, 0);
+        str->text = newData;
+        capacity = newData != 0;
+        str->capacity = capacity;
+        if (capacity < nonZeroCap)
+            nonZeroCap = capacity;
+        data = newData;
+        if (!nonZeroCap)
+            extra = 0xFFFFFFFF;
+    }
+    if (data) {
         if (!capacity) {
-            newData = (char*)MemoryManager::Instance().Allocate(1, 0, 0);
-            str->text = newData;
-            capacity = newData != 0;
-            str->capacity = capacity;
-            if (capacity < nonZeroCap)
-                nonZeroCap = capacity;
-            data = newData;
-            if (!nonZeroCap)
-                extra = 0xFFFFFFFF;
+            str->textLength = 0;
+            goto L20;
         }
-        if (data) {
-            if (!capacity) {
-                str->textLength = 0;
-                goto L20;
+        sameAsDefault = data == str_Empty_19;
+        if (data > str_Empty_19) {
+            if (data <= str_Empty_19 + extra) {
+                crt_memmove_s_0c1d0(data, capacity, str_Empty_19, extra);
+                goto L16;
             }
             sameAsDefault = data == str_Empty_19;
-            if (data > str_Empty_19) {
-                if (data <= str_Empty_19 + extra) {
-                    crt_memmove_s_0c1d0(data, capacity, str_Empty_19, extra);
-                    goto L16;
-                }
-                sameAsDefault = data == str_Empty_19;
-            }
-            if (!sameAsDefault)
-                crt_memcpy_s_0c240(data, capacity, str_Empty_19, extra);
-            goto L16;
         }
-        goto L25;
-    L16:
-        (str->text)[extra] = 0;
-        len16 = 0xFFFF;
-        if (extra <= 0xFFFF)
-            len16 = extra;
-        str->textLength = len16;
-        data = str->text;
-    L20:
-        if (oldData != data && oldData) {
-            MemoryManager::Instance().Deallocate(oldData, 0);
-        }
-    L25:
-        str->unk10 = 0xFFFFFFFFFFFFFFFFULL;
-        return (char*)str;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+        if (!sameAsDefault)
+            crt_memcpy_s_0c240(data, capacity, str_Empty_19, extra);
+        goto L16;
     }
+    goto L25;
+    L16:
+    (str->text)[extra] = 0;
+    len16 = 0xFFFF;
+    if (extra <= 0xFFFF)
+        len16 = extra;
+    str->textLength = len16;
+    data = str->text;
+    L20:
+    if (oldData != data && oldData) {
+        MemoryManager::Instance().Deallocate(oldData, 0);
+    }
+    L25:
+    str->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+    return (char*)str;  // src: GUESS (low)
 }

@@ -23,19 +23,15 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141953fd0[];
 extern "C" void* DAT_143254a78;
 
-extern "C" void sub_1408518a0(Opaque_1408518a0_owner* owner /* src: GUESS (low) */) {
-    try {
-        sub_140816f60(owner);
-        sub_1405673f0(owner);
-        Struct_1408518a0_state* state = (Struct_1408518a0_state*)pCombatManager;  // src: GUESS (medium) global object, freed below
-        if (state) {
-            CombatManager_ClearData((NiTPrimitiveArray*)state);
-            state->vtbl = NiTArray_CombatGroup_Ptr_NiTMallocInterface_CombatGroup_Ptr_vftable;
-            crt_NiFree(state->combatGroupsBase);
-            operator_delete_sized(state, 0x68);
-        }
-        pCombatManager = 0;
-    } catch (...) {
-        throw;
+extern "C" void sub_1408518a0(Opaque_1408518a0_owner* owner /* src: GUESS (low) */) throw(...) {
+    sub_140816f60(owner);
+    sub_1405673f0(owner);
+    Struct_1408518a0_state* state = (Struct_1408518a0_state*)pCombatManager;  // src: GUESS (medium) global object, freed below
+    if (state) {
+        CombatManager_ClearData((NiTPrimitiveArray*)state);
+        state->vtbl = NiTArray_CombatGroup_Ptr_NiTMallocInterface_CombatGroup_Ptr_vftable;
+        crt_NiFree(state->combatGroupsBase);
+        operator_delete_sized(state, 0x68);
     }
+    pCombatManager = 0;
 }

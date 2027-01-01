@@ -87,19 +87,15 @@ __int64 BGSParticleObjectCloneTask::Destruct() {
 // BGSParticleObjectCloneTask scalar deleting destructor (sub_1404b0330)
 BGSParticleObjectCloneTask* BGSParticleObjectCloneTask::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1404b0330);
-    try {
-        (*(void**)this) = BGSParticleObjectCloneTask_vftable;
-        BSFadeNode* refObj = this->clone;  // src: GUESS (low)
-        if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
-            ((NiRefObject*)refObj)->DeleteThis();
-        NiPointer_Release_9adc0(&this->modelHandle);
-        BSTask_dtor_c26b0(this);
-        // bit 0 requests freeing the storage after the base cleanup
-        if ((deleteFlags & 1) != 0)
-            operator_delete_sized(this, 0x40);
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = BGSParticleObjectCloneTask_vftable;
+    BSFadeNode* refObj = this->clone;  // src: GUESS (low)
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
+        ((NiRefObject*)refObj)->DeleteThis();
+    NiPointer_Release_9adc0(&this->modelHandle);
+    BSTask_dtor_c26b0(this);
+    // bit 0 requests freeing the storage after the base cleanup
+    if ((deleteFlags & 1) != 0)
+        operator_delete_sized(this, 0x40);
     return this;
 }
 

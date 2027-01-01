@@ -1,7 +1,7 @@
 // CombatBehaviorTreeCreateContextNode2: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorTreeCreateContextNode2.h
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
-#include "types/Struct_14055f110.h"
+#include "types/_nested.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorTreeCreateContextNode2.h"
 #include <windows.h>
@@ -94,10 +94,10 @@ long long CombatBehaviorTreeCreateContextNode2::Enter_ba5d0(char* ctx /* src: GU
     Struct_1408ba5d0_handle* handle = (Struct_1408ba5d0_handle*)(*(void** (**)(char*))((Struct_1408ba5d0_this*)this)->data1)(arg);  // src: GUESS (low)
     CombatBehaviorContextMelee_ctor(dst, handle->inventoryItem, this->data2);
     slot = *(P16*)((Struct_1408ba5d0_ctx*)ctx)->contextStack;
-    Struct_14055f110* entry = (Struct_14055f110*)ByteBuffer_ReserveAdvance(ctx, &newSlot, 0x10);  // src: GUESS (low)
+    clib::CombatBehaviorStack__ObjectPtr* entry = (clib::CombatBehaviorStack__ObjectPtr*)ByteBuffer_ReserveAdvance(ctx, &newSlot, 0x10);  // src: GUESS (low)
     char* dstSlot;  // src: GUESS (low)
     if (*(char**)entry)
-        dstSlot = **(char***)entry + entry->offset;
+        dstSlot = **(char***)entry + entry->pos;
     else
         dstSlot = 0;
     *(P16*)dstSlot = slot;

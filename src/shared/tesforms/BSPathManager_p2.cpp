@@ -3,7 +3,6 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSPathManager.cpp.
 #include "mem_context.h"
 #include "types/BSPathManager.h"
-#include "types/Struct_1411f2e50.h"
 #include "types/BSWin32TaskletManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -36,7 +35,7 @@ extern "C" char DAT_141ac1130[];
 // sub_1411f3000: TLS-tagged (0x4E) init of a 0x768-byte object and a 0x10E0-byte member block; clears *a1 and restores tag.
 __int64 BSPathManager::Release() {
     SKD_FN(1411f3000);
-    Struct_1411f2e50* objHandle /* src: GUESS (low) */ = (Struct_1411f2e50*)this;
+    BSPathManager* objHandle /* src: GUESS (low) */ = (BSPathManager*)this;
     AutoMemContext tagScope(MC_NM_PATH);  // restores the TLS tag on return (src: GUESS (low))
     char* ownerObj = (char*)objHandle->impl;  // src: GUESS (medium)
     BSWin32TaskletManager* taggedObj = (BSWin32TaskletManager*)((void* (*)(unsigned))BSTaskletManager_QInstance)(0x768);  // src: GUESS (high)

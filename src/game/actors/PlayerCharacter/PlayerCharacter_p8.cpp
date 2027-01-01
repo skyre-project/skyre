@@ -13,7 +13,7 @@
 #include "types/Actor.h"
 #include "types/MiddleHighProcessData.h"
 #include "types/TES.h"
-#include "types/Struct_1401d3420.h"
+#include "types/TESFileArray.h"
 #include "types/TESObjectCELL.h"
 #include "types/NiLight.h"
 #include "types/BSLight.h"
@@ -37,7 +37,6 @@
 #include "types/BGSTerrainManager.h"
 #include "types/TESWorldSpace.h"
 #include "types/NiRefObject.h"
-#include "types/Struct_1401bb0c0.h"
 #include "types/BSHandleRefObject.h"
 #include <stddef.h>
 #include "types/AIProcess.h"
@@ -45,7 +44,7 @@
 #include <math.h>
 #include "types/IPostAnimationChannelUpdateFunctor.h"
 #include "types/BSTEventSource.h"
-#include "types/Struct_140547a50.h"
+#include "types/_nested.h"
 #include "types/TESBoundObject.h"
 #include "types/TESObjectARMO.h"
 #include "types/InventoryEntryData.h"
@@ -55,7 +54,7 @@
 #include "types/bhkCollisionFilter.h"
 #include "types/CombatController.h"
 #include "types/TESCombatStyle.h"
-#include "types/Struct_140563540.h"
+#include "types/CombatBlackboard.h"
 #include "global_names.h"  // global names
 struct TESNPC;
 namespace {

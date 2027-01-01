@@ -2,6 +2,7 @@
 // Layout: types/TESQuest.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESQuest.cpp.
 #include "mem_context.h"
+struct TESObjectREFR;
 #include "scatter_table_erase.h"
 #include "types/BGSDynamicPersistenceManager.h"
 #include "types/Struct_1403d1900.h"
@@ -35,8 +36,7 @@
 #include "types/QuestAliasLoadContext.h"
 #include "types/TESObjectCELL.h"
 #include "types/Struct_1403d7b90.h"
-#include "types/Struct_1403ba390.h"
-#include "types/Struct_1402dd7d0.h"
+#include "types/ConditionCheckParams.h"
 #include "types/BGSLocAlias.h"
 #include "types/ConsoleLog.h"
 #include "mem_tag_field_vcall.h"
@@ -426,7 +426,6 @@ static_assert(sizeof(Struct_1403cffd0_list) == 0x10, "Struct_1403cffd0_list layo
 }
 extern "C" void BGSQuestObjective_SetState(void* node, int kind);  // 14039b500
 struct BaseExtraList;
-struct Struct_14017be10;
 struct IAllocatorFunctor {
     void* vtbl;
 };
@@ -579,7 +578,7 @@ struct IAllocatorFunctor_1403d1f50 {
 }
 extern "C" void ExtraDataList_SetLocationRefType(char* list, BGSKeyword* val);  // 140166d20
 extern "C" void ExtraDataList_SetLocation(BaseExtraList* self, BGSLocation* payload);  // 14016a220
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);  // 14017ebe0
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, TESObjectREFR** out);  // 14017ebe0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" bool BSTScatterTable_u32_u32_insert_or_assign(char* t, unsigned* key, unsigned* value, char* out);  // 140297930
 struct BGSDynamicPersistenceManager;
@@ -941,7 +940,7 @@ extern "C" char* BGSStoryEvent_QLocation(char* a, unsigned b);  // 140532a20
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void TESForm_SetTemporary(char* self);  // 1401e6260
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" Struct_1403ba390* ConditionCheckParams_ctor_a6660(char* self, void* a, void* b, char* p);  // 1404a6660
+extern "C" ConditionCheckParams* ConditionCheckParams_ctor_a6660(char* self, void* a, void* b, char* p);  // 1404a6660
 extern "C" unsigned char TESCondition_IsTrue_a6e70(void* a, void* b);  // 1404a6e70
 extern "C" void HandleTable_ReleaseHandle(unsigned* h);  // 1401c7bb0
 extern "C" BGSLocation* TESObjectREFR_GetCurrentLocation(void* self);  // 1402f3b70
@@ -1958,7 +1957,7 @@ void TESQuest::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (high) */) {
                             }
                         }
                         RefPtr targetRef;
-                        BSPointerHandleManagerInterface_GetSmartPointer(&targetHandle, (Struct_14017be10*)&targetRef.p);
+                        BSPointerHandleManagerInterface_GetSmartPointer(&targetHandle, (TESObjectREFR**)&targetRef.p);
                         TESObjectREFR_SetLinkedRef_ExtraList((char*)refObj, targetRef.p, nullptr);
                     }
 
@@ -2310,7 +2309,7 @@ unsigned char TESQuest::FillAliases(unsigned long long eventRec /* src: GUESS (l
                     abort_ = true;
                 } else {
                     Opaque_1403d3d10_ref* ref = 0;
-                    BSPointerHandleManagerInterface_GetSmartPointer(&handle, (Struct_14017be10*)&ref);
+                    BSPointerHandleManagerInterface_GetSmartPointer(&handle, (TESObjectREFR**)&ref);
                     if (ref) {
                         unsigned k = obj->aliasID;
                         unsigned char insertFlag, s2;
@@ -2507,7 +2506,7 @@ void TESQuest::ClearPartialAliasFill() {
         } while (cur < end && !cur->val);
 
         RefGuard ref;
-        BSPointerHandleManagerInterface_GetSmartPointer(&handle, (Struct_14017be10*)&ref.ptr);
+        BSPointerHandleManagerInterface_GetSmartPointer(&handle, (TESObjectREFR**)&ref.ptr);
         TESObjectREFR* obj = (TESObjectREFR*)ref.ptr;
         if (obj && ((obj->formFlags >> 14) & 1) != 0) {
             TESObjectCELL* ownerCell = obj->parentCell;
@@ -2667,7 +2666,7 @@ void TESQuest::ClearRefAlias(BGSBaseAlias* alias /* src: GUESS (high) */) {
 
 after_remove:
     RefPtr_1403d4bc0 ref;
-    BSPointerHandleManagerInterface_GetSmartPointer(&handle, (Struct_14017be10*)&ref.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(&handle, (TESObjectREFR**)&ref.p);
     Struct_1403d4bc0_targetRef* targetRef = (Struct_1403d4bc0_targetRef*)ref.p;  // src: GUESS (medium) (ref pointer resolved from handle)
     if (targetRef) {
         Struct_1403d4bc0_sub* sub = (Struct_1403d4bc0_sub*)(*(char* (**)(char*))((uintptr_t)targetRef->unk00 + 0x250))((char*)targetRef);
@@ -2876,7 +2875,7 @@ __forceinline unsigned int ReferenceOf(TESQuest* quest, BGSBaseAlias* const& ali
     if (filled)
         handle = filled->value;
     HandleRefGuard pointer;
-    BSPointerHandleManagerInterface_GetSmartPointer(&handle, (Struct_14017be10*)&pointer.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(&handle, (TESObjectREFR**)&pointer.p);
     const TESObjectREFR* const reference = (const TESObjectREFR*)pointer.p;
     if (!reference || (alias->fillType == kCreatedReference && reference->formFlags & kTemporary))
         return 0;
@@ -2959,7 +2958,7 @@ bool TESQuest::HasAliasWithFormID(int formID /* src: GUESS (medium) */) {
             ++cursor;
         } while ((char*)cursor < end && !cursor->next);
         Struct_1403d5c70_entry* entry = 0;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&refID, (Struct_14017be10*)&entry);
+        BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&refID, (TESObjectREFR**)&entry);
         if (entry) {
             if (((TESForm*)entry)->formID == formID) found = true;
             NiRefObject* holder = (NiRefObject*)&entry->handleRefObject;  // src: GUESS (low)
@@ -3126,7 +3125,7 @@ BGSLocation* TESQuest::FindLocForAlias(BGSLocAlias* alias /* src: GUESS (high) *
                 }
             }
             char* ref = 0;
-            BSPointerHandleManagerInterface_GetSmartPointer(&handle, (Struct_14017be10*)&ref);
+            BSPointerHandleManagerInterface_GetSmartPointer(&handle, (TESObjectREFR**)&ref);
             if (ref) {
                 result = TESObjectREFR_GetCurrentLocation(ref);
                 if (result) {
@@ -3152,7 +3151,7 @@ BGSLocation* TESQuest::FindLocForAlias(BGSLocAlias* alias /* src: GUESS (high) *
         if ((result->formFlags >> 5) & 1) return nullptr;
         if (*(unsigned long long*)alias->conditions) {
             AutoMemContext tag(MC_GAME_REF);
-            Struct_1402dd7d0* mem = (Struct_1402dd7d0*)MemoryManager_Allocate_0b9f0(0xa0);
+            TESObjectREFR* mem = (TESObjectREFR*)MemoryManager_Allocate_0b9f0(0xa0);
             Struct_1403d7b90_tmp* tmp = (Struct_1403d7b90_tmp*)(mem ? ((char* (*)(void* p))TESObjectREFR_ctor)(mem) : 0);
             _InterlockedIncrement((volatile long*)&tmp->refCount);
             TESForm_SetTemporary((char*)tmp);
@@ -3235,7 +3234,7 @@ void TESQuest::OutputAliases() {
                 }
 
                 RefPtrGuard ref;  // src: GUESS (medium) (owns the resolved reference)
-                BSPointerHandleManagerInterface_GetSmartPointer(&handle, (Struct_14017be10*)&ref.p);
+                BSPointerHandleManagerInterface_GetSmartPointer(&handle, (TESObjectREFR**)&ref.p);
                 TESObjectREFR* refObj = (TESObjectREFR*)ref.p;  // src: GUESS (medium) (resolved reference object)
                 if (refObj) {
                     unsigned refId = refObj->formID;  // src: GUESS (high) (form ID)

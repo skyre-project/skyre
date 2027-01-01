@@ -1,19 +1,7 @@
-// name: TetherFunctor_Init  // src: GUESS (confidence: medium) (stores TetherFunctor vtable into a global, then registers its atexit cleanup)
-// Stores functor vtable into global, calls sub_1409b29d0(13), then sub_1409b28f0(&global).
-#include <windows.h>
-#include "global_names.h"  // global names
+// name: SkyrimScript::ConcreteDelayFunctorFactory<TetherFunctor, 13>::~ConcreteDelayFunctorFactory  // src: EXE (the vtable it sets is the one of SkyrimScript::ConcreteDelayFunctorFactory<TetherFunctor, 13>, by its RTTI; called for the static object when the game ends)
+#include "delay_functor_factory.h"
 
 extern "C" char DAT_1419a8558[];
-extern "C" void* DAT_1420bcc98;
-extern "C" void SkyrimScript_DelayFunctorFactory_dtor(void** a);  // 1409b28f0
-extern "C" void SkyrimScript_DelayFunctorFactory_UnregisterFactory(int i);  // 1409b29d0
+extern "C" delay_functor_factory::Factory<13, SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_TetherFunctor_13_vftable> DAT_1420bcc98;
 
-extern "C" void sub_1417afa20() {
-    try {
-        g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_TetherFunctor_13 = (void*)SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_TetherFunctor_13_vftable;
-        SkyrimScript_DelayFunctorFactory_UnregisterFactory(0xD);
-        SkyrimScript_DelayFunctorFactory_dtor((void**)&g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_TetherFunctor_13);
-    } catch (...) {
-        throw;
-    }
-}
+extern "C" void sub_1417afa20() throw(...) { g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_TetherFunctor_13.DestroyStatic(); }

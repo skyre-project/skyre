@@ -13,14 +13,10 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);
 void CALCED_OBJECT::Destruct_1401de2d0() {
     SKD_FN(1401de2d0);
     CALCED_OBJECT* self /* src: GUESS (medium) */ = this;
-    try {
-        // Clear the count only when the array at +8 is populated.
-        if (self->unk08) {
-            BSScrapArrayAllocator_Deallocate(self);
-            self->unk18 = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&self->unk18);
-    } catch (...) {
-        throw;
+    // Clear the count only when the array at +8 is populated.
+    if (self->unk08) {
+        BSScrapArrayAllocator_Deallocate(self);
+        self->unk18 = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&self->unk18);
 }

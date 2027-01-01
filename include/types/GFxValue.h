@@ -22,13 +22,13 @@ struct GFxValue {
     unsigned char Value[0x8];                         // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD unsigned Release();                      // sub_140575960
+    __declspec(noinline) unsigned Release();                      // sub_140575960
     SKD_METHOD void* Construct_140575550();             // sub_140575550
     SKD_METHOD void SetNull(char value /* src: GUESS (low) */); // sub_1405b8130
     SKD_METHOD __int64 SetString(void* payload__p);     // sub_14093cf80
     SKD_METHOD long long Clear();                       // sub_14093cfe0
     SKD_METHOD void* Destruct_140e59d90(char flags /* src: GUESS (medium) */); // sub_140e59d90
-    SKD_METHOD unsigned long long ReleaseManagedObject(); // sub_14117b1b0
+    __declspec(noinline) unsigned long long ReleaseManagedObject(); // sub_14117b1b0
     SKD_METHOD long long SetNumber(double value /* src: GUESS (medium) */); // sub_140909030
 };
 

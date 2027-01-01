@@ -14,27 +14,16 @@ extern "C" char DAT_141826ec8[];
 extern "C" char DAT_141a7faf0[];
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 extern "C" char DAT_141a84f60[];
 
-
+MADE_BY(bhkRefObject, 0x28, 141082510);
+namespace made {
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s) : slot(s), old(*s) { *s = 0x35; }
-    ~TagScope() { *slot = old; }
-};
-}
-
-extern "C" bhkPackedNiTriStripsShape* sub_14108bec0() {
-    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium) (per-thread memory tag)
-    TagScope guard(tagSlot);
-
-
-    bhkPackedNiTriStripsShape* shape = (bhkPackedNiTriStripsShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (high) (0x28-byte allocation)
-    if (shape) {
-        shape->Construct();  // src: GUESS (low)
+struct bhkPackedNiTriStripsShape : bhkRefObject {
+    __forceinline bhkPackedNiTriStripsShape() {
+        ::bhkPackedNiTriStripsShape* shape = (::bhkPackedNiTriStripsShape*)this;
         shape->serializable = 0;
         (*(void**)shape) = bhkShape_vftable;
         shape->materialID = 0;
@@ -43,8 +32,12 @@ extern "C" bhkPackedNiTriStripsShape* sub_14108bec0() {
         ++g_bhkListShape_ctor_count;
         (*(void**)shape) = bhkPackedNiTriStripsShape_vftable;
         ++g_bhkPackedNiTriStripsShape_count;
-    } else {
-        shape = 0;
     }
-    return shape;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+extern "C" bhkPackedNiTriStripsShape* sub_14108bec0() throw(...) {
+    AutoMemContext context(MC_HAVOK_SHAPE);
+    return (bhkPackedNiTriStripsShape*)new made::bhkPackedNiTriStripsShape;
 }

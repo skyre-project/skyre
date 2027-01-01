@@ -10,15 +10,11 @@ struct RcObj {
 };
 
 }  // namespace
-extern "C" void sub_1402023e0(RcObj** slot /* src: GUESS (medium) */) {
-    try {
-        RcObj* obj = *slot;  // src: GUESS (medium) held object pointer
-        if (obj) {
-            // vt[1] (offset 8) is the destructor/free slot run when the last reference drops
-            if (_InterlockedExchangeAdd(&obj->rc, -1) == 1)
-                ((void (*)(void*))(*(const NiRefObject_vtbl**)obj)->DeleteThis)(obj);
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_1402023e0(RcObj** slot /* src: GUESS (medium) */) noexcept {
+    RcObj* obj = *slot;  // src: GUESS (medium) held object pointer
+    if (obj) {
+        // vt[1] (offset 8) is the destructor/free slot run when the last reference drops
+        if (_InterlockedExchangeAdd(&obj->rc, -1) == 1)
+            ((void (*)(void*))(*(const NiRefObject_vtbl**)obj)->DeleteThis)(obj);
     }
 }

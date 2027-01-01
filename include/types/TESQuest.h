@@ -245,7 +245,7 @@ struct TESQuest : public BGSStoryManagerTreeForm, public TESFullName {
     static SKD_METHOD void ClearConditionalAliasStateData(); // sub_1403d89a0
     SKD_METHOD void CollectUniqueReferences(void* out__p); // sub_1403da250
     SKD_METHOD long long AddTopic(TESTopic* topic /* src: GUESS (medium) */);              // sub_1403daa10
-    SKD_METHOD long long CollectInstanceData();         // sub_1403db180
+    __declspec(noinline) long long CollectInstanceData();         // sub_1403db180
     SKD_METHOD void AddBranch(int tableIndex /* src: GUESS (low) */, BGSDialogueBranch* key /* src: GUESS (high) */);     // sub_1403dacb0
     SKD_METHOD Struct_14038ce30* GetTopicArray(int index /* src: GUESS (medium) */, BGSDialogueBranch* key /* src: GUESS (medium) */); // sub_1403daea0
     static SKD_METHOD bool CanLocBeAlias(BGSLocation* self, char skipFormIDCheck /* src: GUESS (medium) */, char skipKeyCheck /* src: GUESS (low) */); // sub_1403d5610

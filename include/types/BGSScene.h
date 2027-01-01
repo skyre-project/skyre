@@ -101,7 +101,7 @@ struct BGSScene : public TESForm {
     virtual SKD_METHOD void LoadGame(BGSLoadFormBuffer* stream /* src: GUESS (medium) */) override; // slot 00F  sub_1403a8eb0
     virtual SKD_METHOD void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_PDB */) override; // slot 010  sub_1403a9250
     virtual SKD_METHOD void Revert(BGSLoadFormBuffer* buf /* src: COMMONLIB (Revert arg a_buf) */) override; // slot 012  sub_1403a9170
-    virtual SKD_METHOD void InitItemImpl() override;    // slot 013  sub_1403a6e30
+    virtual __declspec(noinline) void InitItemImpl() override;    // slot 013  sub_1403a6e30
 
     // flat union member was: const BGSScene_vtbl* vtbl;                    // classhdr: vtable access
 
@@ -130,7 +130,7 @@ struct BGSScene : public TESForm {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char* Construct();                       // sub_1403a5fd0
-    SKD_METHOD void Destruct();                         // sub_1403a6100
+    __declspec(noinline) void Destruct();                         // sub_1403a6100
     SKD_METHOD unsigned int Load_1403a68d0(TESFile* mod /* src: COMMONLIB (vtable Load a_mod) */); // sub_1403a68d0
     SKD_METHOD bool sub_1403a7630(TESObjectREFR* unused /* src: GUESS (medium) -- unread parameter */, unsigned bit /* src: GUESS (medium) -- bit index into mask word */); // sub_1403a7630
     SKD_METHOD void Update();                           // sub_1403a76b0
@@ -149,7 +149,7 @@ struct BGSScene : public TESForm {
     SKD_METHOD long long RefreshAliasRefCache(unsigned* request /* src: GUESS (low) */); // sub_1403a9c70
     SKD_METHOD int UpdateActionCompletion(clib::BSTArray<void>* ref /* src: GUESS (low) */); // sub_1403a9d90
     SKD_METHOD bool LoadFromFile(void* file__p);        // sub_1403a9e40
-    SKD_METHOD void AddAction(BGSSceneAction* action /* src: GUESS (medium) */); // sub_1403a6760
+    __declspec(noinline) void AddAction(BGSSceneAction* action /* src: GUESS (medium) */); // sub_1403a6760
     SKD_METHOD void RemoveAction(Opaque_1403a6810_elem* elem /* src: GUESS (medium) */); // sub_1403a6810
     SKD_METHOD unsigned int ProcessActions();           // sub_1403a92b0
     SKD_METHOD void ProcessActions_1403a9330();         // sub_1403a9330

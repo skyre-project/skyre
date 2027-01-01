@@ -6,13 +6,9 @@ extern "C" unsigned int DAT_143204d28;
 extern "C" void* DAT_143204d20;
 extern "C" void* DAT_143204d30;
 
-extern "C" void sub_141790e70() {
-  try {
+extern "C" void sub_141790e70() throw(...) {
     if (g_LoginMenu_ResetGlobals_int & 0x40) {
-      GFxValue_ObjectInterface_ObjectRelease(g_LoginMenu_ResetGlobals_pGFxValue, (char*)&g_LoginMenu_ResetGlobals_pGFxValue, (int*)g_pVObj);
-      g_LoginMenu_ResetGlobals_pGFxValue = 0;
+  GFxValue_ObjectInterface_ObjectRelease(g_LoginMenu_ResetGlobals_pGFxValue, (char*)&g_LoginMenu_ResetGlobals_pGFxValue, (int*)g_pVObj);
+  g_LoginMenu_ResetGlobals_pGFxValue = 0;
     }
-  } catch (...) {
-    throw;
-  }
 }

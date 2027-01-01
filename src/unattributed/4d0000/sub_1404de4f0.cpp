@@ -15,46 +15,42 @@ struct Functor {
 };
 }
 
-extern "C" void sub_1404de4f0(clib::BSScrapArray<void>* arr /* src: GUESS (medium) */, u64* key /* src: GUESS (medium) */) {
-    try {
-        unsigned found = 0xFFFFFFFFu;  // src: GUESS (medium) index of an equal element, or -1
-        int count = arr->size;  // src: GUESS (medium) element count
-        int lo = 0;  // src: GUESS (medium) binary search low bound
-        if (count) {
-            int hi = count - 1;  // src: GUESS (medium) binary search high bound
-            if (hi < 0) goto L12;
-            while (found == 0xFFFFFFFFu) {
-                unsigned mid = lo + ((hi - lo) >> 1);  // src: GUESS (medium)
-                unsigned long long* data = (unsigned long long*)arr->data;  // src: GUESS (medium)
-                if (*key > data[mid]) {
-                    lo = (int)mid + 1;
-                } else if (*key >= data[mid]) {
-                    found = lo + ((hi - lo) >> 1);
-                } else {
-                    hi = (int)mid - 1;
-                }
-                if (lo > hi) {
-                    if (found != 0xFFFFFFFFu) break;
-                    goto L12;
-                }
+extern "C" void sub_1404de4f0(clib::BSScrapArray<void>* arr /* src: GUESS (medium) */, u64* key /* src: GUESS (medium) */) throw(...) {
+    unsigned found = 0xFFFFFFFFu;  // src: GUESS (medium) index of an equal element, or -1
+    int count = arr->size;  // src: GUESS (medium) element count
+    int lo = 0;  // src: GUESS (medium) binary search low bound
+    if (count) {
+        int hi = count - 1;  // src: GUESS (medium) binary search high bound
+        if (hi < 0) goto L12;
+        while (found == 0xFFFFFFFFu) {
+            unsigned mid = lo + ((hi - lo) >> 1);  // src: GUESS (medium)
+            unsigned long long* data = (unsigned long long*)arr->data;  // src: GUESS (medium)
+            if (*key > data[mid]) {
+                lo = (int)mid + 1;
+            } else if (*key >= data[mid]) {
+                found = lo + ((hi - lo) >> 1);
+            } else {
+                hi = (int)mid - 1;
             }
-        } else {
-            found = 0;
+            if (lo > hi) {
+                if (found != 0xFFFFFFFFu) break;
+                goto L12;
+            }
         }
-        goto INS;
-    L12:
-        // no exact match: insertion point is the lower bound
-        found = lo;
-        if (found == 0xFFFFFFFFu) return;
-    INS: {
-        Functor f;  // src: GUESS (medium) vtable/owner pair passed as the allocator context
-        f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        f.owner = (char*)arr;
-        if (BSTArrayBase_InsertUninitialized(&arr->size, &f, arr->data,
-                                             arr->capacity, found, 8))
-            ((unsigned long long*)(arr->data))[found] = *key;
+    } else {
+        found = 0;
     }
-    } catch (...) {
-        throw;
+    goto INS;
+    L12:
+    // no exact match: insertion point is the lower bound
+    found = lo;
+    if (found == 0xFFFFFFFFu) return;
+    INS: {
+    Functor f;  // src: GUESS (medium) vtable/owner pair passed as the allocator context
+    f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    f.owner = (char*)arr;
+    if (BSTArrayBase_InsertUninitialized(&arr->size, &f, arr->data,
+                                         arr->capacity, found, 8))
+        ((unsigned long long*)(arr->data))[found] = *key;
     }
 }

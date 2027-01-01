@@ -1,6 +1,6 @@
 // name: bnet::Mods::StartUploadRequest::OnResponse  // src: GUESS (confidence: medium) (slot 3 of its vtable, the answer handler: keeps the answer, checks the status and reads the JSON or fails; class from the error texts of its answer handler)
 // sub_14136b210: StartUploadRequest JSON response handler
-#include "types/Struct_14134a900.h"
+#include "bnet_http_response.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
@@ -75,11 +75,11 @@ struct ErrorBuf {
 
 }  // namespace
 
-extern "C" void** sub_14136b210(void** client /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14134a900* reply /* src: GUESS (medium) */) {
+extern "C" void** sub_14136b210(void** client /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     void* jsonNode = out;
     sub_14136b810(client, reply);
 
-    long long status = bnet_Mods_MapError(reply->status, reply->errorCode, reply->errorContext);
+    long long status = bnet_Mods_MapError(reply->status, reply->code, reply->context);
     if (status == 0x10000000000003LL || !bnet_HttpResponse_HasError((char*)reply)) {
         Struct_14136b210_obj* obj = (Struct_14136b210_obj*)g_bnet_ModDetails_dtor_pItem(0x120);
         ((uint64_t*)obj)[0] = 0;

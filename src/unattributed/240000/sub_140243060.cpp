@@ -34,24 +34,20 @@ static_assert(sizeof(Struct_140243060_self) == 0x40, "Struct_140243060_self layo
 
 // MemoryManager::Deallocate is sub_140cde6a0; the guard is initialised on first use.
 extern "C" void sub_140243060(Struct_140243060_self* self /* src: GUESS (medium) */) noexcept {
-    try {
-        Struct_140243060_ptrAt10* slots = (Struct_140243060_ptrAt10*)self->slots;  // src: GUESS (medium)
-        Opaque_140243060_first* first;  // src: GUESS (low)
-        if (slots)
-            first = (Opaque_140243060_first*)slots->unk00;
-        else
-            first = 0;
-        MemoryManager::Instance().Deallocate(first, false);
+    Struct_140243060_ptrAt10* slots = (Struct_140243060_ptrAt10*)self->slots;  // src: GUESS (medium)
+    Opaque_140243060_first* first;  // src: GUESS (low)
+    if (slots)
+        first = (Opaque_140243060_first*)slots->unk00;
+    else
+        first = 0;
+    MemoryManager::Instance().Deallocate(first, false);
 
-        Struct_140243060_ptrAt10* ptrAt10 = (Struct_140243060_ptrAt10*)self->slots;  // src: GUESS (low)
-        MemoryManager::Instance().Deallocate(ptrAt10, false);
+    Struct_140243060_ptrAt10* ptrAt10 = (Struct_140243060_ptrAt10*)self->slots;  // src: GUESS (low)
+    MemoryManager::Instance().Deallocate(ptrAt10, false);
 
-        Opaque_140243060_ptrAt18* ptrAt18 = (Opaque_140243060_ptrAt18*)self->unk18;  // src: GUESS (low)
-        MemoryManager::Instance().Deallocate(ptrAt18, false);
+    Opaque_140243060_ptrAt18* ptrAt18 = (Opaque_140243060_ptrAt18*)self->unk18;  // src: GUESS (low)
+    MemoryManager::Instance().Deallocate(ptrAt18, false);
 
-        Opaque_140243060_ptrAt38* ptrAt38 = (Opaque_140243060_ptrAt38*)self->unk38;  // src: GUESS (low)
-        MemoryManager::Instance().Deallocate(ptrAt38, false);
-    } catch (...) {
-        throw;
-    }
+    Opaque_140243060_ptrAt38* ptrAt38 = (Opaque_140243060_ptrAt38*)self->unk38;  // src: GUESS (low)
+    MemoryManager::Instance().Deallocate(ptrAt38, false);
 }

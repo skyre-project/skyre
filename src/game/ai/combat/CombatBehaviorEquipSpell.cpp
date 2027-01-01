@@ -13,7 +13,6 @@
 #include "types/SpellItem.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "types/Struct_140877130.h"
 #include "global_names.h"  // global names
 
 namespace {

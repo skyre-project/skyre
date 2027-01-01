@@ -188,14 +188,6 @@ struct LockGuard {
 };
 }
 namespace {
-// Struct_14063f3d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14063f3d0_self {
-    unsigned char _pad_0[0xC8];
-    unsigned int lock;  // C8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14063f3d0_self) == 0xCC, "Struct_14063f3d0_self layout");
-}
-namespace {
 // Struct_14063f3d0_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14063f3d0_unk00_el {
     void* unk00;                        // 00
@@ -782,7 +774,7 @@ void BGSCreatedObjectManager::AddPoison(void* task__p, Struct_1406404d0* context
 // Table entry find/refcount-release under recursive lock (sub_14063f3d0).
 void BGSCreatedObjectManager::DestroyEnchantment(char* target /* src: GUESS (medium) */, bool useAltTable /* src: GUESS (low) */) {
     SKD_FN(14063f3d0);
-    Struct_14063f3d0_self* self /* src: GUESS (high) */ = (Struct_14063f3d0_self*)this;
+    BGSCreatedObjectManager* self /* src: GUESS (high) */ = (BGSCreatedObjectManager*)this;
     if (!target) return;
     void* guard;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor(&guard, (volatile unsigned long*)&self->lock);

@@ -6,6 +6,7 @@
 #include "types/AutoRegisterCreator.h"
 #include "types/IUIMessageData.h"
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 
 namespace {
 // Struct_14062e6a0_DAT_1431dff88: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -37,38 +38,20 @@ struct Struct_14062e6a0_entry {
 static_assert(sizeof(Struct_14062e6a0_entry) == 0x18, "Struct_14062e6a0_entry layout");
 }
 extern "C" {
-extern __declspec(thread) int _Init_thread_epoch;
-void __cdecl _Init_thread_header(int* guard);
-void __cdecl _Init_thread_footer(int* guard);
 int atexit(void(__cdecl*)(void));
 void* memset(void*, int, unsigned long long);
 void dtor_14174a6d0(void);
 void BSCRC32_CRC_8Bytes(unsigned*, unsigned long long);
-extern char DAT_1431dff88[];
-extern char DAT_14207e584[];
-extern long long DAT_1431e0120;
-extern int DAT_1431e0128;
 }
 extern "C" IUIMessageData* sub_14062e6a0(unsigned long long* key /* src: GUESS (medium) */) {
     // one-time init of the registry (guarded by DAT_1431e0128)
-    if (MenuManager_FindOrCreateMenuRecord_guard > _Init_thread_epoch) {
-        _Init_thread_header(&MenuManager_FindOrCreateMenuRecord_guard);
-        if (MenuManager_FindOrCreateMenuRecord_guard == -1) {
-            memset(MenuManager_FindOrCreateMenuRecord_static_data_2, 0, 0x1a0);
-            *(long long*)&((Struct_14062e6a0_DAT_1431dff88*)MenuManager_FindOrCreateMenuRecord_static_data_2)->capacity = 0;
-            ((Struct_14062e6a0_DAT_1431dff88*)MenuManager_FindOrCreateMenuRecord_static_data_2)->endEntry = MenuManager_FindOrCreateMenuRecord_static_data;
-            ((Struct_14062e6a0_DAT_1431dff88*)MenuManager_FindOrCreateMenuRecord_static_data_2)->unk0C = 0;
-            MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry_2 = 0;
-            atexit(dtor_14174a6d0);
-            _Init_thread_footer(&MenuManager_FindOrCreateMenuRecord_guard);
-        }
-    }
+    creator_managers::UIMessageData* messageData = creator_managers::UIMessageData::GetSingleton();
     unsigned hash;  // src: GUESS (low)
     BSCRC32_CRC_8Bytes(&hash, *key);
-    if (MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry_2 != 0) {
+    if (((long long)messageData->creators.entries) != 0) {
         // bucket index: hash masked by (bucket count - 1)
-        unsigned long long bucket = (unsigned long long)(((Struct_14062e6a0_DAT_1431dff88*)MenuManager_FindOrCreateMenuRecord_static_data_2)->capacity - 1u) & hash;  // src: GUESS (medium)
-        Struct_14062e6a0_entry* entry = &((Struct_14062e6a0_entry*)MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry_2)[bucket];  // src: GUESS (low)
+        unsigned long long bucket = (unsigned long long)(((Struct_14062e6a0_DAT_1431dff88*)&messageData->creators)->capacity - 1u) & hash;  // src: GUESS (medium)
+        Struct_14062e6a0_entry* entry = &((Struct_14062e6a0_entry*)((long long)messageData->creators.entries))[bucket];  // src: GUESS (low)
         if (entry->next != 0) {
             do {
                 if (entry->key == *key) {
@@ -78,7 +61,7 @@ extern "C" IUIMessageData* sub_14062e6a0(unsigned long long* key /* src: GUESS (
                     return (IUIMessageData*)(((Fn)(*(const AutoRegisterCreator_vtbl**)obj)->Create)(obj));
                 }
                 entry = (Struct_14062e6a0_entry*)entry->next;
-            } while ((char*)entry != ((Struct_14062e6a0_DAT_1431dff88*)MenuManager_FindOrCreateMenuRecord_static_data_2)->endEntry);
+            } while ((char*)entry != ((Struct_14062e6a0_DAT_1431dff88*)&messageData->creators)->endEntry);
         }
     }
     return nullptr;

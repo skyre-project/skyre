@@ -16,15 +16,6 @@
 #include "havok_b_delete.h"
 
 namespace {
-// Struct_1402f9440_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402f9440_this {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1402f9440_this) == 0x28, "Struct_1402f9440_this layout");
-}
-
-namespace {
 // Struct_140525f40_outer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140525f40_outer {
     unsigned char _pad_0[0x60];
@@ -207,7 +198,7 @@ BGSWaterCollisionManager__bhkPlaceableWater* BGSWaterCollisionManager__bhkPlacea
     SKD_FN(1402f9440);
     {
         BaseGuard g{(this)};  // src: GUESS (low)
-        BGSWaterCollisionManager_BGSWaterUpdateI_dtor((char*)((Struct_1402f9440_this*)this)->unk20);
+        BGSWaterCollisionManager_BGSWaterUpdateI_dtor((char*)&this->__vftable_BGSWaterCollisionManager__BGSWaterUpdateI_);
     }
     havok::FinishDelete(this, flags, 0x70);
     return this;

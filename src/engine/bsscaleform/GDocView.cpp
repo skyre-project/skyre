@@ -3,15 +3,6 @@
 #include "types/GDocView.h"
 #include <stdint.h>
 namespace {
-// Struct_140e4f5a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e4f5a0_self {
-    unsigned char _pad_0[0x48];
-    unsigned char entries[0x180];         // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char isDirty;               // 1C8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e4f5a0_self) == 0x1C9, "Struct_140e4f5a0_self layout");
-}
-namespace {
 // Struct_140e4f5a0_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e4f5a0_request {
     unsigned char _pad_0[0x40];
@@ -33,7 +24,7 @@ static_assert(sizeof(Struct_140e4f5a0_entries) == 0x10, "Struct_140e4f5a0_entrie
 // Marks matching records in the array at +0x48 and sets dirty bit at +0x1C8.
 void GDocView::OnDocumentParagraphRemoving(void* request__p) {
     SKD_FN(140e4f5a0);
-    Struct_140e4f5a0_self* self /* src: GUESS (medium) */ = (Struct_140e4f5a0_self*)this;
+    GDocView* self /* src: GUESS (medium) */ = (GDocView*)this;
     Struct_140e4f5a0_request* request /* src: GUESS (low) */ = (Struct_140e4f5a0_request*)request__p;
     uint32_t entryIndex = 0;  // src: GUESS (medium)
     bool matchFound = false;  // src: GUESS (medium)

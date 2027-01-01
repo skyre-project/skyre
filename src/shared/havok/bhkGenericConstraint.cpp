@@ -89,14 +89,10 @@ bhkGenericConstraint* bhkGenericConstraint::DeletingDtor(unsigned int deleteFlag
 }
 
 // sub_1410c3770  name: bhkGenericConstraint::~bhkGenericConstraint  // src: COMMUNITY (CrashLogger; the code agrees: writes bhkGenericConstraint vtable, then base constraint destruction)
-void* bhkGenericConstraint::dtor(void* unused /* src: GUESS (low) */) {
+void* bhkGenericConstraint::dtor(void* unused /* src: GUESS (low) */) noexcept {
     SKD_FN(1410c3770);
     (*(void**)this) = bhkGenericConstraint_vftable;
-    try {
-        this->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    this->bhkSerializable::Kill();
     --g_bhkFixedConstraint_Create_count;
     return bhkConstraint_dtor_91830(this);
 }

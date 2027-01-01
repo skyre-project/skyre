@@ -1,6 +1,6 @@
 // name: _tr_stored_block  // src: GUESS (confidence: high) (zlib stored-block emitter: header bits, bi_windup, LEN/NLEN, raw memcpy; called from _tr_flush_block)
 // sub_140a9c370 - deflate: emit a stored block (header bits, LEN, NLEN, raw bytes)
-#include "types/Struct_140a97980.h"
+#include "types/deflate_state.h"
 #include <intrin.h>
 
 namespace {
@@ -14,7 +14,7 @@ struct Struct_140a9c370_stream {
 };
 static_assert(sizeof(Struct_140a9c370_stream) == 0x1716, "Struct_140a9c370_stream layout");
 }
-extern "C" Struct_140a97980* sub_140a9c370(Struct_140a97980* self /* src: GUESS (medium) */, char* src /* src: GUESS (medium) */, int len /* src: GUESS (high) */, unsigned short value /* src: GUESS (medium) */) {
+extern "C" deflate_state* sub_140a9c370(deflate_state* self /* src: GUESS (medium) */, char* src /* src: GUESS (medium) */, int len /* src: GUESS (high) */, unsigned short value /* src: GUESS (medium) */) {
     // state+0x1714: pending bit count; state+0x1710: bit buffer; state+0x28: output index; state+0x10: output buffer
     int bitCount = self->bitCount;  // src: GUESS (medium)
     Struct_140a9c370_stream* stream = (Struct_140a9c370_stream*)self;  // src: GUESS (medium)
@@ -67,5 +67,5 @@ LABEL_9:
         *(char*)(copyPos + self->pendingBuffer) = rawByte;
         copyPos = ++*(int*)&self->pendingCount;
     }
-    return (Struct_140a97980*)stream;  // src: GUESS (low)
+    return (deflate_state*)stream;  // src: GUESS (low)
 }

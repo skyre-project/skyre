@@ -45,14 +45,6 @@ struct Opaque_14157c870_extra;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141b4db20[];
 extern "C" void NiFloatInterpController_CopyMembers();  // 140f97ed0
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* s /* src: GUESS (low) */, int v /* src: GUESS (low) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" float DAT_141a53190;
 extern "C" float DAT_141b5bf6c;
 namespace {
@@ -68,17 +60,10 @@ struct MemoryManager;
 // sub_14157c870  name: BSNiAlphaPropertyTestRefController::CreateClone  // src: FO4_PDB (BSNiAlphaPropertyTestRefController::CreateClone, vttail_end sim 0.67)
 BSNiAlphaPropertyTestRefController* BSNiAlphaPropertyTestRefController::CreateClone(Opaque_14157c870_extra* extra /* src: GUESS (low) */) {
     SKD_FN(14157c870);
-    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (high)
-    TagScope tag(tagSlot, 0x3d);  // src: GUESS (medium)
-    NiFloatInterpController* allocated = (NiFloatInterpController*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
-    if (allocated) {
-        allocated->Construct();  // src: GUESS (low)
-        *(void**)allocated = BSNiAlphaPropertyTestRefController_vftable;
-    } else {
-        allocated = nullptr;
-    }
-    ((void (*)(void*, void*, void*))NiFloatInterpController_CopyMembers)(this, allocated, extra);
-    return (BSNiAlphaPropertyTestRefController*)(allocated);  // src: GUESS (low)
+    AutoMemContext context(MC_GB_SYSTEM);
+    NiFloatInterpController* clone = (NiFloatInterpController*)new made::BSNiAlphaPropertyTestRefController;
+    ((void (*)(void*, void*, void*))NiFloatInterpController_CopyMembers)(this, clone, extra);
+    return (BSNiAlphaPropertyTestRefController*)clone;
 }
 
 // sub_14157ca50  name: BSNiAlphaPropertyTestRefController::Update  // src: FO4_PDB (order: between 14157c870 and 14157cbb0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 159, here 256)

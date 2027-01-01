@@ -22,34 +22,30 @@ extern "C" void (*DAT_143356370)(void*);
 extern "C" char DAT_141aea358[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_14131abb0(Struct_14131abb0_p* p) {
+extern "C" void* sub_14131abb0(Struct_14131abb0_p* p) throw(...) {
     void* result = bnet_ExternalAuthInfo_vftable;
-    try {
-        p->vtbl = bnet_ExternalAuthInfo_vftable;
-        void* buffer = p->otherBegin;
-        if (buffer) {
-            if (g_bnet_ModDetails_dtor_pItem) {
-                result = (void*)g_bnet_ModDetails_dtor_ptr;
-                if (g_bnet_ModDetails_dtor_ptr)
-                    g_bnet_ModDetails_dtor_ptr(buffer);
-            }
-            p->otherBegin = 0;
-            p->otherEnd = 0;
-            p->otherCapacityEnd = 0;
+    p->vtbl = bnet_ExternalAuthInfo_vftable;
+    void* buffer = p->otherBegin;
+    if (buffer) {
+        if (g_bnet_ModDetails_dtor_pItem) {
+            result = (void*)g_bnet_ModDetails_dtor_ptr;
+            if (g_bnet_ModDetails_dtor_ptr)
+                g_bnet_ModDetails_dtor_ptr(buffer);
         }
-        void* heldBuffer = p->begin;
-        if (heldBuffer) {
-            if (g_bnet_ModDetails_dtor_pItem) {
-                result = (void*)g_bnet_ModDetails_dtor_ptr;
-                if (g_bnet_ModDetails_dtor_ptr)
-                    g_bnet_ModDetails_dtor_ptr(heldBuffer);
-            }
-            p->begin = 0;
-            p->end = 0;
-            p->capacityEnd = 0;
+        p->otherBegin = 0;
+        p->otherEnd = 0;
+        p->otherCapacityEnd = 0;
+    }
+    void* heldBuffer = p->begin;
+    if (heldBuffer) {
+        if (g_bnet_ModDetails_dtor_pItem) {
+            result = (void*)g_bnet_ModDetails_dtor_ptr;
+            if (g_bnet_ModDetails_dtor_ptr)
+                g_bnet_ModDetails_dtor_ptr(heldBuffer);
         }
-    } catch (...) {
-        throw;
+        p->begin = 0;
+        p->end = 0;
+        p->capacityEnd = 0;
     }
     return result;
 }

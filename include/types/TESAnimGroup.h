@@ -47,7 +47,7 @@ struct TESAnimGroup : public NiRefObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_1403b0860
     SKD_METHOD TESAnimGroup* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1403b2430
-    SKD_METHOD TESAnimGroup* Construct_1403b07c0(unsigned int animGroupId /* src: GUESS (medium) */); // sub_1403b07c0
+    __declspec(noinline) TESAnimGroup* Construct_1403b07c0(unsigned int animGroupId /* src: GUESS (medium) */); // sub_1403b07c0
 };
 
 static_assert(sizeof(TESAnimGroup) == 0x58, "TESAnimGroup layout");

@@ -6,7 +6,6 @@
 #include <new>
 #include "pex1_common.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
-#include "types/Struct_141499f20.h"
 #include <windows.h>
 #include <intrin.h>
 #include "types/MemoryManager.h"
@@ -318,7 +317,7 @@ void BSScript__ErrorLogger::PostError(const char* file /* src: GUESS (high) */, 
 // sub_14149a140: save TLS tag 0x768 = 0x14, format "%s(%u)" into a 1 KiB buffer, forward to sub_141499f20, restore tag.
 void BSScript__ErrorLogger::PostError_14149a140(const char* file /* src: GUESS (medium) */, int line /* src: GUESS (medium) */, const char* msg /* src: GUESS (medium) */, unsigned sev /* src: GUESS (low) */) {
     SKD_FN(14149a140);
-    Struct_141499f20* self = (Struct_141499f20*)this;
+    BSScript__ErrorLogger* self = (BSScript__ErrorLogger*)this;
     AutoMemContext g(MC_VM_SYSTEM);  // RAII restore of the TLS error-context tag
     char buf[1024];  // src: GUESS (medium)
     ((int (*)(char* dst, unsigned long long cap, const char* fmt, ...))crt_sprintf_s_18990)(buf, 0x400, str_SU, file, line);

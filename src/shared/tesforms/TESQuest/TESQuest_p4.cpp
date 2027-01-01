@@ -267,16 +267,6 @@ struct ListNode {
 };
 }
 namespace {
-// Struct_1401c85c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401c85c0_a1 {
-    unsigned char _pad_0[0xDC];
-    unsigned char questFlags;  // DC  src: GUESS (medium)
-    unsigned char _pad_DD[0x16B];
-    unsigned long long promoteTask;  // 248  src: GUESS (low) (field of TESQuest)
-};
-static_assert(sizeof(Struct_1401c85c0_a1) == 0x250, "Struct_1401c85c0_a1 layout");
-}
-namespace {
 __forceinline bool test_bit7(const char* p) {
     return ((unsigned char)(*(const uint8_t*)(p + 0xDC) >> 7) & 1) != 0;
 }
@@ -408,8 +398,8 @@ void* TESQuest::GetObjectiveByIndex(int searchIndex /* src: GUESS (high) */) {
 // sub_1401c85c0: checks flags at +0xDC (bit 0 set, bit 7 clear) and null pointer at +0x248
 bool TESQuest::QRunning() {
     SKD_FN(1401c85c0);
-    const Struct_1401c85c0_a1* questRec = (const Struct_1401c85c0_a1*)this;
-    if (((const uint8_t)questRec->questFlags & 1) != 0 && !test_bit7((const char*)questRec) && (const uint64_t)questRec->promoteTask == 0) {
+    const TESQuest* questRec = (const TESQuest*)this;
+    if (((const uint8_t)questRec->data.flags & 1) != 0 && !test_bit7((const char*)questRec) && (const uint64_t)questRec->promoteTask == 0) {
         return true;
     }
     return false;

@@ -1,7 +1,7 @@
 // SkyrimScript___A0x74852251__FindRefrObjVisitor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript___A0x74852251__FindRefrObjVisitor.h
 #include "types/NiRefObject.h"
-#include "types/Struct_140231280.h"
+#include "types/_nested.h"
 #include "types/InventoryEntryData.h"
 #include "types/BaseExtraList.h"
 #include "types/SkyrimScript___A0x74852251__FindRefrObjVisitor.h"
@@ -32,10 +32,10 @@ int SkyrimScript___A0x74852251__FindRefrObjVisitor::Visit(char* container__p /* 
     unsigned nodeId32 = 0;  // src: GUESS (low)
     unsigned scratch = 0;  // src: GUESS (low)
     int keepGoing = 1;  // src: GUESS (medium)
-    for (Struct_140231280* node = (Struct_140231280*)container->extraLists; node; node = node->next) {  // src: GUESS (medium)
+    for (clib::BSSimpleList<ExtraDataList*>* node = (clib::BSSimpleList<ExtraDataList*>*)container->extraLists; node; node = node->next) {  // src: GUESS (medium)
         if (!keepGoing)
             break;
-        BaseExtraList* entry = (BaseExtraList*)(node->extraList);  // src: GUESS (medium)
+        BaseExtraList* entry = (BaseExtraList*)(node->item);  // src: GUESS (medium)
         if (entry) {
             ExtraDataList_GetUniqueID(entry, &nodeKey, &nodeId32);
             unsigned short key = this->uniqueID;  // src: GUESS (medium)

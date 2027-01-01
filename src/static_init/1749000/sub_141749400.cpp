@@ -15,30 +15,25 @@ extern "C" char DAT_1431df398[];
 extern "C" char DAT_1431df370[];
 extern "C" char DAT_1431df380[];
 
-extern "C" void sub_141749400()
-{
-    try {
-        if (*(void**)GetStaticPairArray_static_BSTArrayHeapAllocator_2) {
-            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)GetStaticPairArray_static_BSTArrayHeapAllocator_2);
-            *(unsigned int*)GetStaticPairArray_static_BSTArrayBase_3 = 0;
-            BSTArrayBase_dtor_e0ca0(GetStaticPairArray_static_BSTArrayBase_3);
-        }
-        BSTArrayHeapAllocator_dtor(GetStaticPairArray_static_BSTArrayHeapAllocator_2);
-
-        if (*(void**)GetStaticPairArray_static_BSTArrayHeapAllocator) {
-            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)GetStaticPairArray_static_BSTArrayHeapAllocator);
-            *(unsigned int*)GetStaticPairArray_static_BSTArrayBase_2 = 0;
-            BSTArrayBase_dtor_e0ca0(GetStaticPairArray_static_BSTArrayBase_2);
-        }
-        BSTArrayHeapAllocator_dtor(GetStaticPairArray_static_BSTArrayHeapAllocator);
-
-        if (*(void**)GetStaticPairArray_static_data) {
-            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)GetStaticPairArray_static_data);
-            *(unsigned int*)GetStaticPairArray_static_BSTArrayBase = 0;
-            BSTArrayBase_dtor_e0ca0(GetStaticPairArray_static_BSTArrayBase);
-        }
-        BSTArrayHeapAllocator_dtor(GetStaticPairArray_static_data);
-    } catch (...) {
-        throw;
+extern "C" void sub_141749400() throw(...) {
+    if (*(void**)GetStaticPairArray_static_BSTArrayHeapAllocator_2) {
+        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)GetStaticPairArray_static_BSTArrayHeapAllocator_2);
+        *(unsigned int*)GetStaticPairArray_static_BSTArrayBase_3 = 0;
+        BSTArrayBase_dtor_e0ca0(GetStaticPairArray_static_BSTArrayBase_3);
     }
+    BSTArrayHeapAllocator_dtor(GetStaticPairArray_static_BSTArrayHeapAllocator_2);
+
+    if (*(void**)GetStaticPairArray_static_BSTArrayHeapAllocator) {
+        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)GetStaticPairArray_static_BSTArrayHeapAllocator);
+        *(unsigned int*)GetStaticPairArray_static_BSTArrayBase_2 = 0;
+        BSTArrayBase_dtor_e0ca0(GetStaticPairArray_static_BSTArrayBase_2);
+    }
+    BSTArrayHeapAllocator_dtor(GetStaticPairArray_static_BSTArrayHeapAllocator);
+
+    if (*(void**)GetStaticPairArray_static_data) {
+        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)GetStaticPairArray_static_data);
+        *(unsigned int*)GetStaticPairArray_static_BSTArrayBase = 0;
+        BSTArrayBase_dtor_e0ca0(GetStaticPairArray_static_BSTArrayBase);
+    }
+    BSTArrayHeapAllocator_dtor(GetStaticPairArray_static_data);
 }

@@ -113,7 +113,7 @@ struct bhkHingeConstraint : public bhkConstraint {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkHingeConstraint* DeletingDtor(unsigned int flag);       // sub_1407f52f0
-    SKD_METHOD void* Destruct();                        // sub_14109fe60
+    __declspec(noinline) void* Destruct() noexcept;                        // sub_14109fe60
     SKD_METHOD bhkHingeConstraint* Create(void* param2 /* src: GUESS (low) */); // sub_14109ff70
     SKD_METHOD unsigned long long GetOrCreateCinfo(bool* wasNull /* src: GUESS (high) */); // sub_1410a0070
     SKD_METHOD void KillCinfo(bool release /* src: GUESS (medium) */);           // sub_1410a0160

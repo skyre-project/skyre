@@ -51,8 +51,8 @@ struct NiStandardAllocator : public NiAllocator {
     SKD_METHOD void* TrackAllocate(unsigned long long* sizePtr /* src: GUESS (medium) */, unsigned char* alignPtr /* src: GUESS (medium) */, int allocKind /* src: GUESS (low) */);         // sub_140eafa60
     SKD_METHOD void DeallocateExternal(void* memory /* src: GUESS (high) */, int alignment /* src: GUESS (medium) */);   // sub_140eafb10
     SKD_METHOD void* ReallocateExternal(void* memory /* src: GUESS (medium) */, unsigned long long* size /* src: GUESS (high) */, unsigned char* align /* src: GUESS (high) */, int kind /* src: GUESS (low) */); // sub_140eafb80
-    SKD_METHOD void* InitStaticBlockPool();             // sub_140eafc50
-    SKD_METHOD void FreeStaticPoolBlock();              // sub_140eafcd0
+    __declspec(noinline) void* InitStaticBlockPool();             // sub_140eafc50
+    __declspec(noinline) void FreeStaticPoolBlock();              // sub_140eafcd0
     SKD_METHOD void Deallocate_140eaf820(unsigned char* block /* src: GUESS (high) */, unsigned int allocType /* src: GUESS (medium) */, unsigned long long blockSize /* src: GUESS (high) */); // sub_140eaf820
 };
 

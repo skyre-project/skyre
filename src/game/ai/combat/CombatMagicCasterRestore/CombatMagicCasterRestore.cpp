@@ -1,5 +1,6 @@
 // CombatMagicCasterRestore: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatMagicCasterRestore.h
+#include "static_name_hash.h"
 #include "types/CombatMagicTargetHandle.h"
 #include "types/CombatController.h"
 #include "types/CombatInventoryItemMagic.h"
@@ -110,15 +111,6 @@ struct Struct_1408354c0_ptr2_2 {
 static_assert(sizeof(Struct_1408354c0_ptr2_2) == 0xC0, "Struct_1408354c0_ptr2_2 layout");
 }
 namespace {
-// Struct_1408354c0_a1: a record only this function uses, as far as it is known; src: SHAPE (used as CombatMagicCasterRestore by the code it comes from or goes to, field names from there)
-struct Struct_1408354c0_a1 {
-    unsigned char _pad_0[0x24];
-    float totalMagnitude;                        // 24
-    unsigned int actorValue;                 // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408354c0_a1) == 0x2C, "Struct_1408354c0_a1 layout");
-}
-namespace {
 // Struct_1408354c0_ptr2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408354c0_ptr2 {
     unsigned char _pad_0[0xC8];
@@ -171,9 +163,6 @@ static_assert(sizeof(Struct_140850c70_threadData) == 0x2A10, "Struct_140850c70_t
 extern "C" int DAT_14369a278;
 extern "C" int DAT_1432546dc;
 extern "C" unsigned DAT_1432546d8;
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_140834c00  name: CombatMagicCasterRestore::CombatMagicCasterRestore  // src: FO4_PDB (CombatMagicCasterRestore::CombatMagicCasterRestore, vtref sim 0.93)
 // sub_140834c00: CombatMagicCasterRestore ctor (vtable setup, ref-take on source, cache state)
@@ -390,7 +379,7 @@ bool CombatMagicCasterRestore::CheckRestoreTarget(CombatController* owner /* src
 // sub_1408354c0: checks actor value threshold on target ref and dispatches an event via sub_14084a5b0
 void CombatMagicCasterRestore::CheckTotalMagnitude(CombatController* controller /* src: GUESS (medium) */, float magnitude /* src: GUESS (medium) */) {
     SKD_FN(1408354c0);
-    Struct_1408354c0_a1* self = (Struct_1408354c0_a1*)this;
+    CombatMagicCasterRestore* self = (CombatMagicCasterRestore*)this;
     Actor* ptr1;  // src: GUESS (confidence: low) (read off the code: ptr1 -> Actor)
     unsigned int handle1;
     if (controller->cacheCount != 0) {
@@ -429,13 +418,13 @@ void CombatMagicCasterRestore::CheckTotalMagnitude(CombatController* controller 
     }
 
     if (ptr2) {
-        int av = self->actorValue;
+        int av = (*(unsigned int*)&self->primaryAV);
         if (av != 0x18 || (ptr2->stateFlags & 0x1E00000) != 0x1000000) {
             float mult = CombatAIFormulas_CalcRestorePercentage(ptr1, av) + fCombatRestoreStopCastThreshold;
             char* avOwner = (char*)((Struct_1408354c0_ptr2_2*)ptr2)->actorValueOwner;
-            float cur = (*(float (**)(char*, unsigned int))(*(char**)avOwner + 0x18))(avOwner, self->actorValue);
+            float cur = (*(float (**)(char*, unsigned int))(*(char**)avOwner + 0x18))(avOwner, (*(unsigned int*)&self->primaryAV));
             if (magnitude + self->totalMagnitude > cur * mult) {
-                float val = CombatAIFormulas_CalcRestoreRestrictTime(self->actorValue);
+                float val = CombatAIFormulas_CalcRestoreRestrictTime((*(unsigned int*)&self->primaryAV));
                 EventPair pair;
                 pair.a = AITimer_fTimer;
                 pair.b = val;
@@ -449,20 +438,6 @@ void CombatMagicCasterRestore::CheckTotalMagnitude(CombatController* controller 
 // sub_140850c70  name: CombatMagicCasterRestore::GetObjectType  // src: LE_MAP (?GetObjectType@CombatMagicCasterRestore@@UBEIXZ, LE matcher vtable pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 3)
 unsigned CombatMagicCasterRestore::GetObjectType_140850c70() {
     SKD_FN(140850c70);
-    try {
-        Opaque_140850c70_tlsBase* tlsBase = (Opaque_140850c70_tlsBase*)__readgsqword(0x58);  // src: GUESS (medium) (TLS block array base from gs:[0x58])
-        unsigned slotIndex = g_tls_index;  // src: GUESS (medium) (per-thread slot index)
-        Struct_140850c70_threadData* threadData = (Struct_140850c70_threadData*)((char**)tlsBase)[slotIndex];  // src: GUESS (medium) (this thread's data block)
-        int localGen = threadData->gen;  // src: GUESS (low) (per-thread generation counter)
-        if (CombatMagicCasterRestore_GetObjectType_50c70_guard <= localGen)
-            return CombatMagicCasterRestore_GetObjectType_50c70_static_int;
-        crt_Init_thread_header(&CombatMagicCasterRestore_GetObjectType_50c70_guard);
-        if (CombatMagicCasterRestore_GetObjectType_50c70_guard != -1)
-            return CombatMagicCasterRestore_GetObjectType_50c70_static_int;
-        CombatMagicCasterRestore_GetObjectType_50c70_static_int = BSCRC32_Hash("CombatMagicCasterRestore");
-        crt_Init_thread_footer(&CombatMagicCasterRestore_GetObjectType_50c70_guard);
-        return CombatMagicCasterRestore_GetObjectType_50c70_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatMagicCasterRestore");
+    return type;
 }

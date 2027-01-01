@@ -14,14 +14,10 @@ static_assert(sizeof(Struct_1405ebe30_obj) == 0x18, "Struct_1405ebe30_obj layout
 }
 extern "C" long long sub_1403eeeb0(long long, Actor*, long long*, long long);
 
-extern "C" long long* sub_1405ebe30(Struct_1405ebe30_obj* obj /* src: GUESS (medium) */, Actor* ctx /* src: GUESS (low) */, Actor* data /* src: GUESS (low) */, TESTopic* flags /* src: GUESS (low) */) {
-    try {
-        obj->unk00 = 0;
-        obj->unk08 = 0;
-        obj->unk10 = 0;
-        sub_1403eeeb0((long long)ctx, data, (long long*)obj, (long long)flags);  // callee is TESTopic::RebuildRandomizedChainList (comment only); src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+extern "C" long long* sub_1405ebe30(Struct_1405ebe30_obj* obj /* src: GUESS (medium) */, Actor* ctx /* src: GUESS (low) */, Actor* data /* src: GUESS (low) */, TESTopic* flags /* src: GUESS (low) */) throw(...) {
+    obj->unk00 = 0;
+    obj->unk08 = 0;
+    obj->unk10 = 0;
+    sub_1403eeeb0((long long)ctx, data, (long long*)obj, (long long)flags);  // callee is TESTopic::RebuildRandomizedChainList (comment only); src: GUESS (low)
     return (long long*)obj;  // src: GUESS (low)
 }

@@ -1,7 +1,7 @@
 // TESTexture: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESTexture.h
 #include "mem_context.h"
-#include "types/Struct_1401f2c80.h"
+struct BipedAnim;
 #include "types/TESTexture.h"
 #include "mem_tag_field_vcall.h"
 #include "types/BaseFormComponent.h"
@@ -15,7 +15,6 @@
 #include "types/TESSound.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_14021b950.h"
-#include "types/Struct_1401944d0.h"
 #include "types/Struct_140559d00.h"
 #include "types/TESBipedModelForm.h"
 #include "types/MemoryManager.h"
@@ -56,7 +55,6 @@
 #include "types/ExtraReservedMarkers.h"
 #include "types/Struct_1401820a0.h"
 #include "types/Actor.h"
-#include "types/Struct_1406e66a0.h"
 #include "types/ConsoleLog.h"
 #include "types/TESFurniture.h"
 #include <math.h>
@@ -178,10 +176,10 @@ const char* TESTexture::GetAsNormalFile(clib::BSString* out /* src: GUESS (high)
     char stemPath[272];  // src: GUESS (medium) copy of texture name, extension stripped
     char normalPath[272];  // src: GUESS (high) "<stem>_n.dds"
     strcpy_s(stemPath, 0x104, texName);
-    Struct_1401f2c80* dot = (Struct_1401f2c80*)crt_strrchr_a97fe(stemPath, 0x2e);  // src: GUESS (medium) search for '.'
+    char* dot = (char*)crt_strrchr_a97fe(stemPath, 0x2e);  // src: GUESS (medium) search for '.'
     if (!dot)
         return nullptr;
-    dot->separatorChar = 0;  // cut the extension off the copied name
+    dot[0] = 0;  // cut the extension off the copied name
     crt_sprintf_s_18990(normalPath, 0x104, "%s_n.dds", stemPath);
     BSString_Set_0d710(out, normalPath, 0);  // BSString::Set
     const char* text = out->data;  // src: GUESS (medium)

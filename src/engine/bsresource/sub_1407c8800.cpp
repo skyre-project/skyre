@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 
 namespace {
 // Struct_1407c8800_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -60,22 +61,11 @@ static_assert(sizeof(Struct_1407c8800_tlsBlock) == 0x2A10, "Struct_1407c8800_tls
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void* crt_memset(void* dst, int c, unsigned long long n);  // 1415a97f8
 extern "C" void BSTHashMap_Clear_On_9fdb0(void);  // 14179fdb0
 extern "C" bool BSTHashMap_Find_c83c0(void* self, void* key, void* out);  // 1407c83c0
 extern "C" void BSTScatterTable_InsertOrAssign_c7cb0(char* self, unsigned long long* key, __int64* out, void* r9);  // 1407c7cb0
 
-extern "C" int DAT_143252078;
 extern "C" unsigned DAT_14369a278;
-extern "C" void* DAT_143252070;
-extern "C" char DAT_14325085c[];
-extern "C" char DAT_143250864[];
-extern "C" void* DAT_143250868;
-extern "C" char DAT_143250858[];
-extern "C" char DAT_1420b8ae8[];
 
 namespace {
 struct Node {
@@ -118,31 +108,20 @@ extern "C" __int64 sub_1407c8800(Struct_1407c8800_self* self /* src: GUESS (medi
             __int64 found = 0;  // src: GUESS (medium) cache hit object
             ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) per-thread slot table
             Struct_1407c8800_tlsBlock* tlsBlock = (Struct_1407c8800_tlsBlock*)tlsSlots[g_tls_index];  // src: GUESS (medium) this thread's cache state
-            if (GetStaticTableInstance_guard_2 > tlsBlock->initEpoch) {
-                crt_Init_thread_header(&GetStaticTableInstance_guard_2);
-                if (GetStaticTableInstance_guard_2 == -1) {
-                    crt_memset(GetStaticTableInstance_static_data_3, 0, 0x1820);
-                    *(unsigned long long*)GetStaticTableInstance_static_qword_2 = 0;
-                    *(int*)GetStaticTableInstance_static_int = 0;
-                    GetStaticTableInstance_static_ptr = GetStaticTableInstance_static_data;
-                    GetStaticTableInstance_static_ptr_2 = 0;
-                    crt_atexit(BSTHashMap_Clear_On_9fdb0);
-                    crt_Init_thread_footer(&GetStaticTableInstance_guard_2);
-                }
-            }
+            creator_managers::CachedEntries* cachedEntries = creator_managers::CachedEntries::GetSingleton();
             unsigned hash;  // src: GUESS (medium) hash of key
             BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key->data);
-            if (GetStaticTableInstance_static_ptr_2) {
-                unsigned idx = hash & (*(unsigned*)GetStaticTableInstance_static_qword_2 - 1);  // src: GUESS (medium) bucket index
-                Node* node = (Node*)((Struct_1407c8800_DAT_143252070_el*)GetStaticTableInstance_static_ptr_2)[(size_t)idx].head;  // src: GUESS (medium) current chain node
+            if (((void*)cachedEntries->creators.entries)) {
+                unsigned idx = hash & (cachedEntries->creators.capacity - 1);  // src: GUESS (medium) bucket index
+                Node* node = (Node*)((Struct_1407c8800_DAT_143252070_el*)((void*)cachedEntries->creators.entries))[(size_t)idx].head;  // src: GUESS (medium) current chain node
                 if (node->next) {
                     while (node->key != (unsigned long long)key->data) {
                         node = node->next;
-                        if ((void*)node == GetStaticTableInstance_static_ptr) goto LABEL_10;
+                        if ((void*)node == ((void*)cachedEntries->creators.sentinel)) goto LABEL_10;
                     }
                     AutoRegisterCreator* val = (AutoRegisterCreator*)node->val;  // src: GUESS (medium) refcounted entry [retyped val -> AutoRegisterCreator: GUESS (confidence: medium), read off the code]
                     if (val)
-                        found = ((__int64 (*)(void*, void*))(*(AutoRegisterCreator_vtbl**)val)->Create)(val, GetStaticTableInstance_static_ptr);
+                        found = ((__int64 (*)(void*, void*))(*(AutoRegisterCreator_vtbl**)val)->Create)(val, ((void*)cachedEntries->creators.sentinel));
                 }
             }
         LABEL_10:

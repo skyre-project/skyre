@@ -11,19 +11,15 @@ struct Struct_140fecd70_self {
 };
 static_assert(sizeof(Struct_140fecd70_self) == 0x18, "Struct_140fecd70_self layout");
 }
-extern "C" void NiTMapBase_RemoveAll_ed360(void* a);  // 140fed360
-extern "C" void crt_NiFree(const char* a);  // 140eaca30
+extern "C" void NiTMapBase_RemoveAll_ed360(void* a) throw(...);  // 140fed360
+extern "C" void crt_NiFree(const char* a) throw(...);  // 140eaca30
 extern "C" char DAT_141a6ec70[];
 extern "C" char DAT_141a6ec30[];
 
 extern "C" void sub_140fecd70(Struct_140fecd70_self* self /* src: GUESS (high) */) noexcept {
-    try {
-        self->vtbl = NiTPointerMap_int_bool_vftable;
-        NiTMapBase_RemoveAll_ed360(self);
-        self->vtbl = NiTMapBase_NiTPointerAllocator_int64_int_bool_vftable;
-        NiTMapBase_RemoveAll_ed360(self);
-        crt_NiFree(self->buckets);
-    } catch (...) {
-        throw;
-    }
+    self->vtbl = NiTPointerMap_int_bool_vftable;
+    NiTMapBase_RemoveAll_ed360(self);
+    self->vtbl = NiTMapBase_NiTPointerAllocator_int64_int_bool_vftable;
+    NiTMapBase_RemoveAll_ed360(self);
+    crt_NiFree(self->buckets);
 }

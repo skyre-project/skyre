@@ -16,6 +16,6 @@ struct MagicSystem {
     static SKD_METHOD const char* GetWardStateName(int stateIndex /* src: GUESS (medium) */); // sub_140153760
     static SKD_METHOD char* GetCannotCastString(int failReason /* src: GUESS (medium) */); // sub_1401537e0
     static SKD_METHOD unsigned RegisterNoCastReason(void* value__p); // sub_140153890
-    static SKD_METHOD void GetMagicItemDescription(char* arBuffer /* name src: FO4_PDB */, MagicItem* apMagicItem /* name src: FO4_PDB */, char* apBeginTagFormat /* name src: FO4_PDB */, char* apEndTagFormat /* name src: FO4_PDB */); // sub_140153980
+    static __declspec(noinline) void GetMagicItemDescription(char* arBuffer /* name src: FO4_PDB */, MagicItem* apMagicItem /* name src: FO4_PDB */, char* apBeginTagFormat /* name src: FO4_PDB */, char* apEndTagFormat /* name src: FO4_PDB */); // sub_140153980
     static SKD_METHOD int MagicSchoolToSkill(int school /* src: GUESS (medium) */);   // sub_140153900
 };

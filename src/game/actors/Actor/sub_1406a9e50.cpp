@@ -17,7 +17,7 @@
 #include "types/TESFullName.h"
 #include "types/TESObjectREFR.h"
 #include "types/TESNPC.h"
-#include "types/Struct_14054f690.h"
+#include "types/BGSSynchronizedAnimationManager.h"
 #include "polymorphic_object.h"
 #include "types/bhkCharacterController.h"
 #include "types/NiRefObject.h"
@@ -26,7 +26,7 @@
 #include "types/TESRace.h"
 #include "types/TESObjectCELL.h"
 #include "types/TESForm.h"
-#include "types/Struct_1406de5c0.h"
+#include "types/ActorEquipManager.h"
 #include "types/NiNode.h"
 #include "types/MagicItem.h"
 #include "types/IAnimationGraphManagerHolder.h"
@@ -37,7 +37,7 @@
 #include "types/ActorState.h"
 #include "types/Actor.h"
 #include "types/TESPackage.h"
-#include "types/Struct_14067d590.h"
+#include "types/VATS.h"
 #include <intrin.h>
 #include <math.h>
 #include <windows.h>
@@ -759,8 +759,8 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
         char* pl = *(char**)TESObjectREFR_pPlayerRefr;
         if (killer == pl && (char*)self != pl) {
             BGSEntryPoint_HandleEntryPoint(9, (char*)g_pPlayer, (char*)self, (char*)self);
-            Struct_14067d590* stats = (Struct_14067d590*)*(char**)VATS_pInstance;
-            if (stats->mode == 4) ++stats->unk7C;
+            VATS* stats = (VATS*)*(char**)VATS_pInstance;
+            if (stats->mode == 4) ++stats->killCount;
         }
         CombatController* faction = (CombatController*)*(char**)&self->combatController;
         if (!faction || CombatController_IsTarget((char*)faction, killer)) {
@@ -956,12 +956,12 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
         }
         {
             MagicItem* left = (MagicItem*)*(char**)&self->selectedSpells[0];
-            Struct_1406de5c0* mgr = (Struct_1406de5c0*)*(char**)ActorEquipManager_pInstance;
+            ActorEquipManager* mgr = (ActorEquipManager*)*(char**)ActorEquipManager_pInstance;
             ActorEquipManager_UnequipSpell_dcd30((char*)mgr, (char*)self, (char*)left, BGSEquipSlot_GetLeftHandSlot());
             MagicItem* right = (MagicItem*)*(char**)&self->selectedSpells[1];
-            Struct_1406de5c0* mgr2 = (Struct_1406de5c0*)*(char**)ActorEquipManager_pInstance;
+            ActorEquipManager* mgr2 = (ActorEquipManager*)*(char**)ActorEquipManager_pInstance;
             ActorEquipManager_UnequipSpell_dcd30((char*)mgr2, (char*)self, (char*)right, BGSEquipSlot_GetRightHandSlot());
-            Struct_1406de5c0* mgr3 = (Struct_1406de5c0*)*(char**)ActorEquipManager_pInstance;
+            ActorEquipManager* mgr3 = (ActorEquipManager*)*(char**)ActorEquipManager_pInstance;
             ActorEquipManager_UnequipShout((char*)mgr3, (char*)self, Actor_GetEquippedShout((char*)self));
         }
         {
@@ -1192,7 +1192,7 @@ log_and_scripts:
         arr.data = nullptr;
         arr.capacity = 0;
         BSTArrayBase_ctor((char*)&arr.size);
-        Struct_14054f690* reg = (Struct_14054f690*)*(char**)BGSSynchronizedAnimationManager_pInstance;
+        BGSSynchronizedAnimationManager* reg = (BGSSynchronizedAnimationManager*)*(char**)BGSSynchronizedAnimationManager_pInstance;
         unsigned tmp;
         unsigned* ph = TESObjectREFR_GetHandle_f60c0((char*)self, &tmp);
         bool ok = BGSSynchronizedAnimationManager_GetScenesForReference((char*)reg, ph, &arr) != 0;

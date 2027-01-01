@@ -27,6 +27,7 @@
 #include "types/ScrapHeap.h"
 #include "global_names.h"  // global names
 #include <string.h>
+#include "new_object.h"
 
 namespace {
 // Struct_1410b3fa0_scaleSource_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -359,14 +360,6 @@ struct TagScope_1410b4160 {
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 namespace {
-struct TagScope_1410b4330 {
-    int* slot;
-    int old;
-    TagScope_1410b4330(int* s) : slot(s), old(*s) { *s = 0x35; }
-    ~TagScope_1410b4330() { *slot = old; }
-};
-}
-namespace {
 // Struct_1410b4230_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b4230_src {
     unsigned char _pad_0[0x10];
@@ -568,14 +561,10 @@ __int64 bhkTransformShape::SaveBinary_1410b38a0(NiStream* stream /* src: GUESS (
 // Dtor for bhkTransformShape: set vptr, call base dtor, decrement global, tail-jump to sub_141082e30.
 void** bhkTransformShape::Destruct() {
     SKD_FN(1410b3b20);
-    try {
-        *((void**)this) = bhkTransformShape_vftable;
-        this->bhkSerializable::Kill();
-        --g_bhkTransformShape_count;
-        return bhkShape_dtor_82e30(this);
-    } catch (...) {
-        throw;
-    }
+    *((void**)this) = bhkTransformShape_vftable;
+    this->bhkSerializable::Kill();
+    --g_bhkTransformShape_count;
+    return bhkShape_dtor_82e30(this);
 }
 
 // sub_1410b3b60  name: bhkTransformShape::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
@@ -798,27 +787,30 @@ bhkTransformShape* bhkTransformShape::DeletingDtor(unsigned int flags /* src: GU
     return this;
 }
 
-// sub_1410b4330  name: bhkTransformShape::Create  // src: GUESS (confidence: medium) (allocates 0x28-byte object, runs bhkRefObject ctor, sets vtables, returns it or null)
-// Allocates a 0x28-byte bhkTransformShape-derived object, initialises its vtables/counters, and returns it (or null); TLS tag 0x768 saved/restored around it.
-// static
-void** bhkTransformShape::Create_1410b4330() {
-    SKD_FN(1410b4330);
-    TagScope_1410b4330 g((int*)(((char**)__readgsqword(0x58))[(*(int*)&g_tls_index)] + 0x768));  // src: GUESS (low)
-    bhkTransformShape* obj = (bhkTransformShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
-    void** result;  // src: GUESS (high)
-    if (obj) {
-        obj->Construct();
+MADE_BY(bhkRefObject, 0x28, 141082510);
+namespace made {
+namespace {
+struct bhkTransformShape : bhkRefObject {
+    __forceinline bhkTransformShape() {
+        ::bhkTransformShape* obj = (::bhkTransformShape*)this;
         obj->serializable = nullptr;  // serializable slot (0x18) cleared
         (*(void**)obj) = bhkShape_vftable;
         obj->materialID = 0;  // materialID
         ++bhkShape_iCount;
         (*(void**)obj) = bhkTransformShape_vftable;
         ++g_bhkTransformShape_count;
-        result = (void**)obj;
-    } else {
-        result = nullptr;
     }
-    return result;
+};
+}
+}  // namespace made
+
+// sub_1410b4330  name: bhkTransformShape::Create  // src: GUESS (confidence: medium) (allocates 0x28-byte object, runs bhkRefObject ctor, sets vtables, returns it or null)
+// Allocates a 0x28-byte bhkTransformShape-derived object, initialises its vtables/counters, and returns it (or null); TLS tag 0x768 saved/restored around it.
+// static
+void** bhkTransformShape::Create_1410b4330() {
+    SKD_FN(1410b4330);
+    AutoMemContext context(MC_HAVOK_SHAPE);
+    return (void**)new made::bhkTransformShape;
 }
 
 // sub_1410b4230  name: bhkTransformShape::GetTransform  // src: GUESS (confidence: low) (copies a 4x4 matrix from referencedObject+0x50 or a default into out, transposing lanes; returns the)

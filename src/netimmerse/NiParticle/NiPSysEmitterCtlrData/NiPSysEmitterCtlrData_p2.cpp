@@ -17,21 +17,17 @@ extern "C" long long NiAnimationKey_GuaranteeKeyAtStartAndEnd(long long, int, vo
 // sub_140fad900: NiPSysEmitterCtlrData dtor (vptr reset, two table-dispatched releases, base vptr, global refcount dec)
 void** NiPSysEmitterCtlrData::Destruct() {
     SKD_FN(140fad900);
-    try {
-        (*(void**)this) = NiPSysEmitterCtlrData_vftable;
-        // Release the birth-rate keys through the type-indexed release table.
-        NiFloatKey* birthRateKeys = this->pkBirthRateKeys;  // src: GUESS (medium)
-        if (birthRateKeys)
-            ((void (*)(void*))((void**)NiAnimationKey_ms_deletes)[this->birthRateKeyType])(birthRateKeys);
-        // Emitter-active keys use the same table, offset by 0x1E slots.
-        Opaque_140fad900_emitterActiveKeys* emitterActiveKeys = (Opaque_140fad900_emitterActiveKeys*)this->pkEmitterActiveKeys;  // src: GUESS (medium)
-        if (emitterActiveKeys)
-            ((void (*)(void*))((void**)NiAnimationKey_ms_deletes)[this->emitterActiveKeyType + 0x1E])(emitterActiveKeys);
-        (*(void**)this) = NiRefObject_vftable;
-        _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = NiPSysEmitterCtlrData_vftable;
+    // Release the birth-rate keys through the type-indexed release table.
+    NiFloatKey* birthRateKeys = this->pkBirthRateKeys;  // src: GUESS (medium)
+    if (birthRateKeys)
+        ((void (*)(void*))((void**)NiAnimationKey_ms_deletes)[this->birthRateKeyType])(birthRateKeys);
+    // Emitter-active keys use the same table, offset by 0x1E slots.
+    Opaque_140fad900_emitterActiveKeys* emitterActiveKeys = (Opaque_140fad900_emitterActiveKeys*)this->pkEmitterActiveKeys;  // src: GUESS (medium)
+    if (emitterActiveKeys)
+        ((void (*)(void*))((void**)NiAnimationKey_ms_deletes)[this->emitterActiveKeyType + 0x1E])(emitterActiveKeys);
+    (*(void**)this) = NiRefObject_vftable;
+    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     return (void**)NiRefObject_vftable;
 }
 

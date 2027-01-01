@@ -14,5 +14,5 @@ struct BSFixedString {
     SKD_METHOD void* Construct_14019a7d0();             // sub_14019a7d0
     SKD_METHOD void* Construct_1401f3330();             // sub_1401f3330
     SKD_METHOD char** Construct_14034c4c0(const char* str /* src: GUESS (high) */); // sub_14034c4c0
-    static SKD_METHOD void* QEmptyString();             // sub_140cdb420
+    static __declspec(noinline) void* QEmptyString();             // sub_140cdb420
 };

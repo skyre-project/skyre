@@ -24,9 +24,7 @@
 #include "mem_tag_field_ref_release.h"
 #include "types/MemoryManager.h"
 #include "types/CombatGroupRecord.h"
-#include "types/Struct_140818d00.h"
 #include "types/TESForm.h"
-#include "types/Struct_14081b810.h"
 #include "bs_read_write_lock.h"
 #include "ni_math.h"
 #include "ref_release.h"
@@ -346,8 +344,8 @@ static_assert(sizeof(Struct_140852df0_self) == 0x50, "Struct_140852df0_self layo
 extern "C" unsigned Actor_RequestDetectionLevel(char* self, Actor* b, int c);  // 1406a2520
 extern "C" float Actor_CalculateCombatStrength(char* self, float x);  // 1406c9130
 extern "C" bool CombatGroup_IsTarget_18c50(char* self, void* key);  // 140818c50
-extern "C" bool CombatGroup_GetTargetLost(Struct_14081b810* self, char* obj);  // 14081a790
-extern "C" __int64 CombatGroup_FindFirstRefInRadius(Struct_14081b810* self, char* player, float radius);
+extern "C" bool CombatGroup_GetTargetLost(CombatGroup* self, char* obj);  // 14081a790
+extern "C" __int64 CombatGroup_FindFirstRefInRadius(CombatGroup* self, char* player, float radius);
 extern "C" unsigned char CombatGroup_IsFleeing(char* a);  // 14081d000
 extern "C" float CombatGroup_GetMemberCombatStrength(char* self, char* target);  // 14081f830
 extern "C" float DAT_1417e2820;
@@ -1214,7 +1212,7 @@ bool CombatManager::GetHostileToActorsTargets(Actor* obj, Actor* owner /* src: G
 
 // sub_140852b90  name: CombatManager::NotifyCombatGroupAddedMember  // src: FO4_PDB (order: between 140852450 and 1408549c0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 26, here 26)
 // sub_140852b90 -- forward (self, b) to sub_140853180, then bump the self+0x5c counter.
-void CombatManager::NotifyCombatGroupAddedMember(Struct_140818d00* a, Actor* b) {
+void CombatManager::NotifyCombatGroupAddedMember(CombatGroup* a, Actor* b) {
     SKD_FN(140852b90);
     CombatManager* self = this;
   ((void (*)(void* self, TESObjectREFR* b))CombatManager_AddLocalActor)(self, b);
@@ -1296,8 +1294,8 @@ bool CombatManager::ShouldPlayCombatMusic() {
     for (unsigned int i = 0; i < self->combatGroupCount; ++i) { // src: GUESS (medium) i indexes the element array
         if (done)
             break;
-        Struct_14081b810* elem = (Struct_14081b810*)((char**)self->combatGroupsBase)[i]; // src: GUESS (medium) element pointer from array at +0x08
-        if (!elem || elem->unkD8 > 0 || elem->unk18 == 0 || CombatGroup_IsFleeing((char*)elem))
+        CombatGroup* elem = (CombatGroup*)((char**)self->combatGroupsBase)[i]; // src: GUESS (medium) element pointer from array at +0x08
+        if (!elem || elem->searchCount > 0 || elem->targetArray.size == 0 || CombatGroup_IsFleeing((char*)elem))
             continue;
 
         if (CombatGroup_IsTarget_18c50((char*)elem, (*(char**)&g_pPlayer))) {
@@ -1306,10 +1304,10 @@ bool CombatManager::ShouldPlayCombatMusic() {
                     done = true;
                 } else {
                     float sumValue = 0.0f;               // src: GUESS (low) sum of linked weights
-                    uint32_t handleCount = elem->memberCount; // src: GUESS (medium) count of handles
+                    uint32_t handleCount = elem->memberArray.size; // src: GUESS (medium) count of handles
                     if (handleCount) {
                         for (uint32_t handleIdx = 0; handleIdx < handleCount; ++handleIdx) {
-                            unsigned refHandle = ((Struct_140852df0_unk20_el*)elem->memberHandles)[handleIdx].memberHandle; // src: GUESS (medium) handle from list at +0x20
+                            unsigned refHandle = ((Struct_140852df0_unk20_el*)elem->memberArray.data)[handleIdx].memberHandle; // src: GUESS (medium) handle from list at +0x20
                             RefGuard_140852df0 guard;  // src: GUESS (low)
                             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&refHandle, &guard.p);  // src: GUESS (low)
                             Actor* ref = (Actor*)(guard.p);         // src: GUESS (medium) resolved reference
@@ -1326,16 +1324,16 @@ bool CombatManager::ShouldPlayCombatMusic() {
                     }
                 }
             }
-        } else if (elem->unk15C == 1) {
+        } else if (elem->combatMusicState == 1) {
             if (fieldNonZero) {
                 if (CombatGroup_FindFirstRefInRadius(elem, (*(char**)&g_pPlayer), fCombatMusicNearCombatOuterRadius)) {
                     done = true;
                 }
             } else if (CombatGroup_FindFirstRefInRadius(elem, (*(char**)&g_pPlayer), fCombatMusicNearCombatInnerRadius)) {
                 if (!hasMatch) {
-                    uint32_t handleCount = elem->memberCount; // src: GUESS (medium) count of handles
+                    uint32_t handleCount = elem->memberArray.size; // src: GUESS (medium) count of handles
                     for (uint32_t handleIdx = 0; handleIdx < handleCount; ++handleIdx) {
-                        unsigned refHandle = ((Struct_140852df0_unk20_el*)elem->memberHandles)[handleIdx].memberHandle; // src: GUESS (medium) handle from list at +0x20
+                        unsigned refHandle = ((Struct_140852df0_unk20_el*)elem->memberArray.data)[handleIdx].memberHandle; // src: GUESS (medium) handle from list at +0x20
                         RefGuard_140852df0 guard;  // src: GUESS (low)
                         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&refHandle, &guard.p);  // src: GUESS (low)
                         Actor* candidate = (Actor*)(guard.p);       // src: GUESS (medium) resolved reference

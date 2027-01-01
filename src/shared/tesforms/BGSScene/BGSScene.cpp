@@ -756,52 +756,48 @@ char* BGSScene::Construct() {
 // BGSScene teardown: reset vtable, release arrays/holders, tail-call base dtor sub_1401e3350.
 void BGSScene::Destruct() {
     SKD_FN(1403a6100);
-    try {
-        *(void**)this = BGSScene_vftable;
-        unsigned actorIdx = 0;  // src: GUESS (medium)
-        for (actorIdx = 0; actorIdx < this->phases.size; ++actorIdx) {
-            char* entries = (char*)this->phases.data;  // src: GUESS (medium)
-            BGSScene* actor = (BGSScene*)*ARRAY_ELEMENT(char*, entries, actorIdx);  // src: GUESS (medium)
-            if (actor) {
-                actor->ClearLists();
-                operator_delete_sized(actor, 0x18);
-            }
+    *(void**)this = BGSScene_vftable;
+    unsigned actorIdx = 0;  // src: GUESS (medium)
+    for (actorIdx = 0; actorIdx < this->phases.size; ++actorIdx) {
+        char* entries = (char*)this->phases.data;  // src: GUESS (medium)
+        BGSScene* actor = (BGSScene*)*ARRAY_ELEMENT(char*, entries, actorIdx);  // src: GUESS (medium)
+        if (actor) {
+            actor->ClearLists();
+            operator_delete_sized(actor, 0x18);
         }
-        if (this->phases.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->phases);
-            this->phases.size = 0;
-        }
-        unsigned actionIdx = 0;  // src: GUESS (medium)
-        for (actionIdx = 0; actionIdx < this->actions.size; ++actionIdx) {
-            Struct_1403a6100_action* action = (Struct_1403a6100_action*)*ARRAY_ELEMENT(void**, this->actions.data, actionIdx);  // src: GUESS (medium)
-            if (action) {
-                void** vtbl = *(void***)action;  // src: GUESS (medium)
-                ((PolymorphicObject*)action)->DeletingDtor(1);
-            }
-        }
-        if (this->actions.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->actions);
-            this->actions.size = 0;
-        }
-        if (this->actors.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->actors);
-            this->actors.size = 0;
-        }
-        TESCondition_ClearAllConditionItems((void**)&this->conditions);
-        TESCondition_dtor((Node**)&this->conditions);
-        if (this->actions.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->actions);
-            this->actions.size = 0;
-        }
-        BSTArrayHeapAllocator_dtor(&this->actions);
-        release_pair((clib::BSTArray<void>*)&this->actorProgressionFlags);
-        release_pair((clib::BSTArray<void>*)&this->actorFlags);
-        release_pair((clib::BSTArray<void>*)&this->actors);
-        release_pair((clib::BSTArray<void>*)&this->phases);
-        this->TESForm::Destruct();
-    } catch (...) {
-        throw;
     }
+    if (this->phases.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->phases);
+        this->phases.size = 0;
+    }
+    unsigned actionIdx = 0;  // src: GUESS (medium)
+    for (actionIdx = 0; actionIdx < this->actions.size; ++actionIdx) {
+        Struct_1403a6100_action* action = (Struct_1403a6100_action*)*ARRAY_ELEMENT(void**, this->actions.data, actionIdx);  // src: GUESS (medium)
+        if (action) {
+            void** vtbl = *(void***)action;  // src: GUESS (medium)
+            ((PolymorphicObject*)action)->DeletingDtor(1);
+        }
+    }
+    if (this->actions.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->actions);
+        this->actions.size = 0;
+    }
+    if (this->actors.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->actors);
+        this->actors.size = 0;
+    }
+    TESCondition_ClearAllConditionItems((void**)&this->conditions);
+    TESCondition_dtor((Node**)&this->conditions);
+    if (this->actions.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->actions);
+        this->actions.size = 0;
+    }
+    BSTArrayHeapAllocator_dtor(&this->actions);
+    release_pair((clib::BSTArray<void>*)&this->actorProgressionFlags);
+    release_pair((clib::BSTArray<void>*)&this->actorFlags);
+    release_pair((clib::BSTArray<void>*)&this->actors);
+    release_pair((clib::BSTArray<void>*)&this->phases);
+    this->TESForm::Destruct();
 }
 
 // sub_1403a68d0  name: BGSScene::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
@@ -945,13 +941,9 @@ void BGSScene::InitItemImpl() {
         if (Papyrus_Actor_SetRelationshipRank_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&Papyrus_Actor_SetRelationshipRank_guard);
             if (Papyrus_Actor_SetRelationshipRank_guard == -1) {
-                try {
-                    BGSStoryEventManager_ctor_32f90(g_BGSStoryEventManager);
-                    crt_atexit(dtor_14174a530);
-                    crt_Init_thread_footer(&Papyrus_Actor_SetRelationshipRank_guard);
-                } catch (...) {
-                    throw;
-                }
+                BGSStoryEventManager_ctor_32f90(g_BGSStoryEventManager);
+                crt_atexit(dtor_14174a530);
+                crt_Init_thread_footer(&Papyrus_Actor_SetRelationshipRank_guard);
             }
         }
 

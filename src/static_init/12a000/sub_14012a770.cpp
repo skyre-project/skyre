@@ -18,16 +18,12 @@ struct Struct_14012a770_src {
 };
 static_assert(sizeof(Struct_14012a770_src) == 0x40, "Struct_14012a770_src layout");
 }
-extern "C" void* sub_14012a770(Struct_14012a770_self* self, Struct_14012a770_src* src) {
+extern "C" void* sub_14012a770(Struct_14012a770_self* self, Struct_14012a770_src* src) throw(...) {
     self->impl = 0;
     void* v = src->impl;
     if (v) {
-        try {
-            self->impl =
-                (*(void* (**)(void*, void*))(*(char**)v))(v, self);
-        } catch (...) {
-            throw;
-        }
+        self->impl =
+            (*(void* (**)(void*, void*))(*(char**)v))(v, self);
     }
     return self;
 }

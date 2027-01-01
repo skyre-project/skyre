@@ -179,29 +179,25 @@ bool BGSApparatus::Load(TESFile* mod) {
 // BGSApparatus-style ctor: installs vtables at fixed offsets, runs base/member init, optional sub_1415a743c(this,0x120) when flag bit0 set.
 BGSApparatus* BGSApparatus::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14025caa0);
-    try {
-        // vtable pointers for each embedded base, written in ctor order
-        (*(void**)(this)) = BGSApparatus_vftable;
-        (*(void**)&static_cast<TESFullName&>(*this)) = BGSApparatus_vftable_TESFullName;
-        (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = BGSApparatus_vftable_TESModelTextureSwap;
-        (*(void**)&static_cast<TESIcon&>(*this)) = BGSApparatus_vftable_TESIcon;
-        (*(void**)&static_cast<TESValueForm&>(*this)) = BGSApparatus_vftable_TESValueForm;
-        (*(void**)&static_cast<TESWeightForm&>(*this)) = BGSApparatus_vftable_TESWeightForm;
-        (*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)) = BGSApparatus_vftable_BGSDestructibleObjectForm;
-        (*(void**)&static_cast<BGSMessageIcon&>(*this)) = BGSApparatus_vftable_BGSMessageIcon;
-        (*(void**)&static_cast<BGSPickupPutdownSounds&>(*this)) = BGSApparatus_vftable_BGSPickupPutdownSounds;
-        (*(void**)&static_cast<BGSKeywordForm&>(*this)) = BGSApparatus_vftable_BGSKeywordForm;
-        (*(void**)&static_cast<TESQualityForm&>(*this)) = BGSApparatus_vftable_TESQualityForm;
-        (*(void**)&static_cast<TESDescription&>(*this)) = BGSApparatus_vftable_TESDescription;
-        TESForm_ClearData(this);
-        (*(void**)&static_cast<TESDescription&>(*this)) = BaseFormComponent_vftable;
-        BaseFormComponent_dtor_ef630(&(*(void**)&static_cast<TESQualityForm&>(*this)));
-        TESObjectMISC_dtor_86830(this);
-        // flag bit0 requests extra init with size 0x120
-        if (flags & 1)
-            operator_delete_sized(this, 0x120u);
-    } catch (...) {
-        throw;
-    }
+    // vtable pointers for each embedded base, written in ctor order
+    (*(void**)(this)) = BGSApparatus_vftable;
+    (*(void**)&static_cast<TESFullName&>(*this)) = BGSApparatus_vftable_TESFullName;
+    (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = BGSApparatus_vftable_TESModelTextureSwap;
+    (*(void**)&static_cast<TESIcon&>(*this)) = BGSApparatus_vftable_TESIcon;
+    (*(void**)&static_cast<TESValueForm&>(*this)) = BGSApparatus_vftable_TESValueForm;
+    (*(void**)&static_cast<TESWeightForm&>(*this)) = BGSApparatus_vftable_TESWeightForm;
+    (*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)) = BGSApparatus_vftable_BGSDestructibleObjectForm;
+    (*(void**)&static_cast<BGSMessageIcon&>(*this)) = BGSApparatus_vftable_BGSMessageIcon;
+    (*(void**)&static_cast<BGSPickupPutdownSounds&>(*this)) = BGSApparatus_vftable_BGSPickupPutdownSounds;
+    (*(void**)&static_cast<BGSKeywordForm&>(*this)) = BGSApparatus_vftable_BGSKeywordForm;
+    (*(void**)&static_cast<TESQualityForm&>(*this)) = BGSApparatus_vftable_TESQualityForm;
+    (*(void**)&static_cast<TESDescription&>(*this)) = BGSApparatus_vftable_TESDescription;
+    TESForm_ClearData(this);
+    (*(void**)&static_cast<TESDescription&>(*this)) = BaseFormComponent_vftable;
+    BaseFormComponent_dtor_ef630(&(*(void**)&static_cast<TESQualityForm&>(*this)));
+    TESObjectMISC_dtor_86830(this);
+    // flag bit0 requests extra init with size 0x120
+    if (flags & 1)
+        operator_delete_sized(this, 0x120u);
     return this;
 }

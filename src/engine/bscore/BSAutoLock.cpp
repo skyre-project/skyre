@@ -2,13 +2,6 @@
 // Layout: types/BSAutoLock.h
 #include "types/BSAutoLock.h"
 #include <intrin.h>
-namespace {
-// Struct_140ce3560_guard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ce3560_guard {
-    void* lock;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ce3560_guard) == 0x8, "Struct_140ce3560_guard layout");
-}
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId();
 extern "C" __declspec(dllimport) void Sleep(unsigned long ms);
 
@@ -17,7 +10,7 @@ extern "C" __declspec(dllimport) void Sleep(unsigned long ms);
 // else spin on state at lk[1]), storing tid as owner. Returns out.
 void* BSAutoLock::Construct_140ce3560(unsigned int* lock /* src: GUESS (medium) */) {
     SKD_FN(140ce3560);
-    Struct_140ce3560_guard* guard /* src: GUESS (medium) */ = (Struct_140ce3560_guard*)this;
+    BSAutoLock* guard /* src: GUESS (medium) */ = (BSAutoLock*)this;
     guard->lock = lock;
     unsigned int* lockBase = (unsigned int*)guard->lock;  // src: GUESS (medium) -- same pointer as lock
     unsigned long threadId = GetCurrentThreadId();  // src: GUESS (medium)

@@ -17,16 +17,12 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void UI_element_dtor(long long* self);  // 1415e7980
 
-extern "C" long long sub_140137100(Struct_140137100_a1* self /* src: GUESS (medium) */) {
-  try {
+extern "C" long long sub_140137100(Struct_140137100_a1* self /* src: GUESS (medium) */) throw(...) {
     if (self->entries) {
-      BSTArrayHeapAllocator_Deallocate((void**)&self->entries);
-      self->count = 0;
+  BSTArrayHeapAllocator_Deallocate((void**)&self->entries);
+  self->count = 0;
     }
     BSTArrayBase_dtor_e0ca0((void*)&self->count);
     BSTArrayHeapAllocator_dtor((void*)&self->entries);
     return ((long long (*)(long long*))UI_element_dtor)((long long*)self);
-  } catch (...) {
-    throw;
-  }
 }

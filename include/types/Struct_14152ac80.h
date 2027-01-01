@@ -21,7 +21,7 @@ struct Struct_14152ac80 {
     unsigned char _pad_21[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD Struct_14152ac80* Construct();           // sub_14152ac80
+    __declspec(noinline) Struct_14152ac80* Construct();           // sub_14152ac80
 };
 
 static_assert(sizeof(Struct_14152ac80) == 0x28, "Struct_14152ac80 layout");

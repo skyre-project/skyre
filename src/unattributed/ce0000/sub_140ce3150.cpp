@@ -28,19 +28,15 @@ struct AllocFn {
 }
 
 // Forwards to BSTArrayBase::InsertSlot (sub_140ce0ab0) with elem size 4.
-extern "C" char sub_140ce3150(Struct_140ce3150_arr* arr /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */) {
+extern "C" char sub_140ce3150(Struct_140ce3150_arr* arr /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */) throw(...) {
     AllocFn allocFn;  // src: GUESS (medium)
     allocFn.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_vftable;
     allocFn.self = arr;
     allocFn.pad[0] = 0;
     allocFn.pad[1] = 0;
-    try {
-        // Inline storage at +8 unless the capacity sign bit marks a heap buffer.
-        char* elems = (char*)&arr->elems;  // src: GUESS (medium)
-        if (arr->capacity >= 0)
-            elems = (char*)arr->elems;
-        return BSTArrayBase_InsertUninitialized(&arr->count, &allocFn, elems, (unsigned int)arr->capacity & 0x7FFFFFFFu, index, 4);
-    } catch (...) {
-        throw;
-    }
+    // Inline storage at +8 unless the capacity sign bit marks a heap buffer.
+    char* elems = (char*)&arr->elems;  // src: GUESS (medium)
+    if (arr->capacity >= 0)
+        elems = (char*)arr->elems;
+    return BSTArrayBase_InsertUninitialized(&arr->count, &allocFn, elems, (unsigned int)arr->capacity & 0x7FFFFFFFu, index, 4);
 }

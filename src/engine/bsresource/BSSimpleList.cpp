@@ -47,22 +47,18 @@ void* BSSimpleList::Construct_140506bb0() {
 void* BSSimpleList::Destruct_140eb40b0(char flags /* src: GUESS (low) */) {
     SKD_FN(140eb40b0);
     Struct_140eb40b0_list* list /* src: GUESS (medium) */ = (Struct_140eb40b0_list*)this;
-    try {
-        Struct_140eb40b0_node* node = (Struct_140eb40b0_node*)list->next;  // src: GUESS (medium)
-        while (node) {
-            void** nextLink = (void**)&node->next;  // src: GUESS (medium)
-            node = (Struct_140eb40b0_node*)*nextLink;
-            *nextLink = 0;
-            Struct_140eb3600* head = (Struct_140eb3600*)list->next;  // src: GUESS (medium)
-            if (head)
-                BSSimpleList_char_const_ptr64_dtor((Struct_140eb40b0_list*)head, 1);
-            list->next = node;
-        }
-        list->item = 0;
-        if (flags & 1)
-            operator_delete_sized(list, 16);
-        return list;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    Struct_140eb40b0_node* node = (Struct_140eb40b0_node*)list->next;  // src: GUESS (medium)
+    while (node) {
+        void** nextLink = (void**)&node->next;  // src: GUESS (medium)
+        node = (Struct_140eb40b0_node*)*nextLink;
+        *nextLink = 0;
+        Struct_140eb3600* head = (Struct_140eb3600*)list->next;  // src: GUESS (medium)
+        if (head)
+            BSSimpleList_char_const_ptr64_dtor((Struct_140eb40b0_list*)head, 1);
+        list->next = node;
     }
+    list->item = 0;
+    if (flags & 1)
+        operator_delete_sized(list, 16);
+    return list;  // src: GUESS (low)
 }

@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_1403c9860_value) == 0x8, "Struct_1403c9860_value lay
 }
 extern "C" char vtbl_1417e16e8[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
-extern "C" unsigned sub_1403c9860(clib::BSTArray<void>* array /* src: GUESS (high) */, Struct_1403c9860_value* value /* src: GUESS (high) */) {
+extern "C" unsigned sub_1403c9860(clib::BSTArray<void>* array /* src: GUESS (high) */, Struct_1403c9860_value* value /* src: GUESS (high) */) throw(...) {
     unsigned result = 0xFFFFFFFFu;  // src: GUESS (medium)
     unsigned prev = 0xFFFFFFFFu;  // src: GUESS (low)
     unsigned i = 0;  // src: GUESS (low)
@@ -31,9 +31,7 @@ extern "C" unsigned sub_1403c9860(clib::BSTArray<void>* array /* src: GUESS (hig
             void* vt;
             void** a;
         } fn = {vtbl_1417e16e8, (void**)array};
-        try {
-            result = BSTArrayBase_AddUninitialized(&array->size, &fn, array->capacity, 8);
-        } catch (...) { throw; }
+        result = BSTArrayBase_AddUninitialized(&array->size, &fn, array->capacity, 8);
         if (result != 0xFFFFFFFFu) ((void**)array->data)[result] = value->item;
     }
     return result;

@@ -42,7 +42,7 @@ struct CraftingSubMenus__EnchantConstructMenu__EnchantmentEntry : public Craftin
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CraftingSubMenus__EnchantConstructMenu__EnchantmentEntry* Destruct_14091d890(char flags /* src: GUESS (high) */); // sub_14091d890
-    SKD_METHOD __int64 InitDisplayDataImpl_237e0(Struct_1409237e0* ctx /* src: GUESS (low) */); // sub_1409237e0
+    __declspec(noinline) __int64 InitDisplayDataImpl_237e0(Struct_1409237e0* ctx /* src: GUESS (low) */); // sub_1409237e0
     SKD_METHOD long long Update3DItemPreview(bool doLoad /* src: GUESS (low) */); // sub_140926b60
 };
 

@@ -1,7 +1,7 @@
 // name: GASSelection::QueueSetFocus  // src: GUESS (confidence: medium) (puts a call of sub_140dc4540 with the new focus and two numbers into the action queue; GFxMovieRoot::QueueSetFocusTo calls it)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Builds a tagged 0x20-stride item list (3 entries) and fills a new object from a1's sub-table; returns sub_140d3f180 result.
-#include "types/Struct_140d4aca0.h"
+#include "types/GFxMovieRoot__ActionEntry.h"
 #include "types/GFxTaggedValueSlot.h"
 
 namespace {
@@ -92,22 +92,22 @@ extern "C" long long sub_140dc5be0(char* environment /* src: GUESS (medium) */, 
     GASValue_dtor((char*)&controllerElement);
 
     Struct_140dc5be0_r11* r11 = (Struct_140dc5be0_r11*)((Fn27d70)GASEnvironment_GetMovieRoot)(environment);
-    Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&r11->actionQueue, 4);
+    GFxMovieRoot__ActionEntry* actionEntry = (GFxMovieRoot__ActionEntry*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&r11->actionQueue, 4);
     char* r13 = (char*)((Fn27d70)GASEnvironment_GetMovieRoot)(environment);
     Struct_140dc5be0_v14* value = (Struct_140dc5be0_v14*)GFxMovieRoot_GetLevelMovie(r13, 0);
-    actionEntry->actionType = 4;
+    (*(int32_t*)&actionEntry->Type) = 4;
     char* heldCharacter = (char*)value;
     if (value)
         ++value->refCount;
-    char* unk10 = (char*)actionEntry->character;
+    char* unk10 = (char*)actionEntry->pCharacter;
     if (unk10)
         GRefCountNTSImpl_Release(unk10);
-    actionEntry->character = heldCharacter;
-    char* unk18 = (char*)actionEntry->unk18;
+    actionEntry->pCharacter = (GFxASCharacter*)heldCharacter;
+    char* unk18 = (char*)actionEntry->pActionBuffer;
     if (unk18)
         GRefCountNTSImpl_Release(unk18);
-    actionEntry->unk18 = 0;
-    actionEntry->callback = (void*)GASSelection_DoTransferFocus;
-    GArray_GASValue_assign(&actionEntry->callArguments, &v);
+    actionEntry->pActionBuffer = 0;
+    (*(void**)&actionEntry->CFunction) = (void*)GASSelection_DoTransferFocus;
+    GArray_GASValue_assign(&(*(void**)&actionEntry->FunctionParams), &v);
     return GArray_GASValue_2_GArrayDefaultPolicy_dtor(&v);
 }

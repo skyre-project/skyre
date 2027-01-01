@@ -154,7 +154,7 @@ struct NiSwitchNode : public NiNode {
     SKD_METHOD long long UpdateRigidDownwardPass(unsigned* upd /* src: GUESS (medium) (update data words) */, unsigned flags /* src: GUESS (medium) (forwarded to child update) */);           // sub_140eedf20
     __declspec(noinline) NiSwitchNode* DeletingDtor(unsigned int flag) noexcept;       // sub_140eee310
     SKD_METHOD long long CopyMembers(char* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */);     // sub_140eed350
-    SKD_METHOD NiSwitchNode* Construct();               // sub_140eed630
+    __declspec(noinline) NiSwitchNode* Construct();               // sub_140eed630
     static SKD_METHOD bool IsEqual(NiSwitchNode* self, NiObject* object); // sub_140eed530
     static SKD_METHOD void* InitRTTI();                 // sub_1400e5050
     static __declspec(noinline) NiSwitchNode* Create();           // sub_140eee1b0

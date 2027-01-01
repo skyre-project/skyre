@@ -29,12 +29,8 @@ __forceinline void release_block(
 }
 }
 
-extern "C" void sub_14107ac40(Opaque_14107ac40_self* self /* src: GUESS (medium) */) {
-    try {
-        release_block((char*)self, 0x48, 0x4c, 0x40);
-        release_block((char*)self, 0x38, 0x3c, 0x30);
-        release_block((char*)self, 0x28, 0x2c, 0x20);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_14107ac40(Opaque_14107ac40_self* self /* src: GUESS (medium) */) throw(...) {
+    release_block((char*)self, 0x48, 0x4c, 0x40);
+    release_block((char*)self, 0x38, 0x3c, 0x30);
+    release_block((char*)self, 0x28, 0x2c, 0x20);
 }

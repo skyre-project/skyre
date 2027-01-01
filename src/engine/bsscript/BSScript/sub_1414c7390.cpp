@@ -12,14 +12,10 @@ static_assert(sizeof(Struct_1414c7390_self) == 0x10, "Struct_1414c7390_self layo
 
 // Opaque_1414c7390_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414c7390_self;
-extern "C" void BSTScatterTableBase_KillTable_c4ff0(void*, void*, bool);  // 1414c4ff0: BSScript_ClearEntryTable
-extern "C" void EmptyFunction_ca960();  // a code address (was DAT_1414ca960, a zero data stub)
+extern "C" void BSTScatterTableBase_KillTable_c4ff0(void*, void*, bool) throw(...);  // 1414c4ff0: BSScript_ClearEntryTable
+extern "C" void EmptyFunction_ca960() throw(...);  // a code address (was DAT_1414ca960, a zero data stub)
 
-extern "C" void sub_1414c7390(Opaque_1414c7390_self* self /* src: GUESS (medium) */) {
+extern "C" void sub_1414c7390(Opaque_1414c7390_self* self /* src: GUESS (medium) */) noexcept {
     // Rethrowing catch-all: kept so the function keeps its EH frame.
-    try {
-        BSTScatterTableBase_KillTable_c4ff0(((Struct_1414c7390_self*)self)->hashMap, ((char*)&EmptyFunction_ca960), true);
-    } catch (...) {
-        throw;
-    }
+    BSTScatterTableBase_KillTable_c4ff0(((Struct_1414c7390_self*)self)->hashMap, ((char*)&EmptyFunction_ca960), true);
 }

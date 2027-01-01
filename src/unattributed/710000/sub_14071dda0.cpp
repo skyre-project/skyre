@@ -21,23 +21,19 @@ struct Struct_14071dda0_slotBase {
 static_assert(sizeof(Struct_14071dda0_slotBase) == 0x8, "Struct_14071dda0_slotBase layout");
 }
 
-extern "C" void sub_14071dda0(Struct_14071dda0_slotBase* slotBase /* src: GUESS (medium) */, unsigned firstIndex /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
+extern "C" void sub_14071dda0(Struct_14071dda0_slotBase* slotBase /* src: GUESS (medium) */, unsigned firstIndex /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) throw(...) {
     if (count) {
-        try {
-            char** slot = (char**)(slotBase->entries)[(unsigned __int64)firstIndex].unk08;  // src: GUESS (medium)
-            size_t remaining = count;  // src: GUESS (medium)
-            do {
-                NiRefObject* obj = (NiRefObject*)*slot;  // src: GUESS (medium)
-                if (obj) {
-                    // Drop one reference; the last owner destroys the object through its vtable.
-                    long refsBefore = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);  // src: GUESS (medium)
-                    if (refsBefore == 1)
-                        obj->DeleteThis();
-                }
-                slot += 2;
-            } while (--remaining);
-        } catch (...) {
-            throw;
-        }
+        char** slot = (char**)(slotBase->entries)[(unsigned __int64)firstIndex].unk08;  // src: GUESS (medium)
+        size_t remaining = count;  // src: GUESS (medium)
+        do {
+            NiRefObject* obj = (NiRefObject*)*slot;  // src: GUESS (medium)
+            if (obj) {
+                // Drop one reference; the last owner destroys the object through its vtable.
+                long refsBefore = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);  // src: GUESS (medium)
+                if (refsBefore == 1)
+                    obj->DeleteThis();
+            }
+            slot += 2;
+        } while (--remaining);
     }
 }

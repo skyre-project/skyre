@@ -5,22 +5,18 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_1403fe260(clib::BSTArray<void>* array /* src: GUESS (medium) */) {
+extern "C" void sub_1403fe260(clib::BSTArray<void>* array /* src: GUESS (medium) */) throw(...) {
     // +0x8 is cleared first; +0xC holds a count in its low 30 bits with a 0x80000000 flag.
     array->capacity = 0;
     int countAndFlags = array->pad0C;  // src: GUESS (medium)
-    try {
-        if (countAndFlags < 0) {
-            array->data = 0;
-            array->pad0C = 0x80000000;
-        } else {
-            // Free the buffer through the allocator's vtable slot +0x20; size is count * 16 bytes.
-            ((void* (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
-                hkContainerHeapAllocator_s_alloc, array->data, (unsigned)(countAndFlags & 0x3fffffff) << 4);
-            array->data = 0;
-            array->pad0C = 0x80000000;
-        }
-    } catch (...) {
-        throw;
+    if (countAndFlags < 0) {
+        array->data = 0;
+        array->pad0C = 0x80000000;
+    } else {
+        // Free the buffer through the allocator's vtable slot +0x20; size is count * 16 bytes.
+        ((void* (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
+            hkContainerHeapAllocator_s_alloc, array->data, (unsigned)(countAndFlags & 0x3fffffff) << 4);
+        array->data = 0;
+        array->pad0C = 0x80000000;
     }
 }

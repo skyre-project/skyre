@@ -1,8 +1,8 @@
 // ImageSpaceEffectRadialBlur: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ImageSpaceEffectRadialBlur.h
 #include "mem_context.h"
+struct ImageSpaceEffectParam;
 #include "polymorphic_object.h"
-#include "types/Struct_14153d860.h"
 #include "types/MemoryManager.h"
 #include "types/ImageSpaceEffect.h"
 #include "types/ImageSpaceEffectRadialBlur.h"
@@ -95,19 +95,19 @@ void ImageSpaceEffectRadialBlur::Destruct() {
     SKD_FN(141565c60);
     // install this class's vtable first
     *(void**)this = ImageSpaceEffectRadialBlur_vftable;
-    Struct_14153d860* slot = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (medium) (array data pointer of effectParams)
-    void** owned = (void**)slot->unk00;  // src: GUESS (low) (first entry of the effect param array)
+    ImageSpaceEffectParam** slot = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (medium) (array data pointer of effectParams)
+    void** owned = (void**)slot[0];  // src: GUESS (low) (first entry of the effect param array)
     if (owned) {
         // release the owned entry through its vtable (slot 0 = deleting dtor)
         ((PolymorphicObject*)owned)->DeletingDtor(1);
-        slot = (Struct_14153d860*)this->effectParams.data;
+        slot = (ImageSpaceEffectParam**)this->effectParams.data;
         if (this->effectParams.freeIdx) {
-            if (slot->unk00)
+            if (slot[0])
                 this->effectParams.size -= 1;
         } else {
             this->effectParams.freeIdx = 1;
         }
-        slot->unk00 = 0;
+        slot[0] = 0;
     }
     // base teardown: ImageSpaceEffect::Destruct
     this->ImageSpaceEffect::Destruct();
@@ -153,15 +153,15 @@ void* ImageSpaceEffectRadialBlur::Setup(char* src__p /* src: GUESS (low) */) {
         if (!obj)
             subObj = 0;
         this->SetEffect(0, (__int64)subObj, pass, 0);
-        Struct_14153d860* slots = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (medium)
+        ImageSpaceEffectParam** slots = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (medium)
         if (this->effectParams.freeIdx) {
-            if (!slots->unk00)
+            if (!slots[0])
                 ++this->effectParams.size;
         } else {
             this->effectParams.freeIdx = 1;
             ++this->effectParams.size;
         }
-        slots->unk00 = pass;
+        slots[0] = pass;
         return this->SetEffectInputs(0, 1, 0);
     } catch (...) {
         throw;

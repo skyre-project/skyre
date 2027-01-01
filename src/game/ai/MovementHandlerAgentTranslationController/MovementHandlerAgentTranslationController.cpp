@@ -1,5 +1,6 @@
 // MovementHandlerAgentTranslationController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementHandlerAgentTranslationController.h
+#include "static_fixed_name.h"
 #include "types/IMovementQueryDeltas.h"
 #include "types/MovementMessageFreezeDirection.h"
 #include "types/Struct_141221370.h"
@@ -107,10 +108,6 @@ extern "C" char DAT_143350f90[];
 extern "C" int DAT_143350f98;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void dtor_1417b7230(void);
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 struct MovementMessageFreezeDirection;
 // 14121ad70
 namespace {
@@ -405,23 +402,11 @@ MovementHandlerAgentTranslationController* MovementHandlerAgentTranslationContro
 }
 
 // sub_141221240  name: MovementHandlerAgentTranslationController::GetControllerName  // src: GUESS (confidence: medium) (thread-safe static guard builds a BSFixedString "Translation Controller" once and returns it)
-// sub_141221240: function-local static "Translation Controller" accessor (thread-safe static init, guard 143350f98).
 // static
 void* MovementHandlerAgentTranslationController::GetControllerName() {
     SKD_FN(141221240);
-    try {
-        if (MovementHandlerAgentTranslationController_GetControllerName_guard <= _Init_thread_epoch)
-            return MovementHandlerAgentTranslationController_GetControllerName_static_data;
-        crt_Init_thread_header(&MovementHandlerAgentTranslationController_GetControllerName_guard);
-        if (MovementHandlerAgentTranslationController_GetControllerName_guard != -1)
-            return MovementHandlerAgentTranslationController_GetControllerName_static_data;
-        BSFixedString_ctor_b0f90(MovementHandlerAgentTranslationController_GetControllerName_static_data, "Translation Controller");
-        crt_atexit(dtor_1417b7230);
-        crt_Init_thread_footer(&MovementHandlerAgentTranslationController_GetControllerName_guard);
-        return MovementHandlerAgentTranslationController_GetControllerName_static_data;
-    } catch (...) {
-        throw;
-    }
+    static StaticFixedName name("Translation Controller");
+    return (void*)&name;
 }
 
 // sub_141221b60  name: MovementHandlerAgentTranslationController::SendFreezeDirectionMessage  // src: GUESS (confidence: high) (Builds a MovementMessageFreezeDirection of the given type and sends it on the message interface)

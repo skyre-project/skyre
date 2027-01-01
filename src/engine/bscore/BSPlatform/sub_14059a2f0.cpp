@@ -1,7 +1,7 @@
 // name: GetDownloadFromResponse  // src: GUESS (confidence: medium) (updates the content from a request's answer and gives its ContentId and download record, or an error code)
 // Reads two string fields from the object at *a1 into a temporary record, resolves a path via sub_141257a10, and returns a status code.
 #include "types/Struct_140593320.h"
-#include "types/Struct_140575800.h"
+#include "msvc_shared_ptr.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct MarketplaceContentRecord;
@@ -45,11 +45,11 @@ extern "C" void* DAT_1431e0138;
 extern "C" char DAT_141b58020[];
 
 // sub_141257a10  name: BSPlatform::BSBethesdaPlatform::IsValidDownloadRecord  // src: GUESS (confidence: medium) (forwards to 141292b90, which parses the V2 download text and accepts it only when complete and with a size)
-extern "C" int sub_14059a2f0(Struct_140575800* ownerSlot /* src: GUESS (high) */, int* outRecord /* src: GUESS (medium) */, const char** outPath /* src: GUESS (medium) */) {
+extern "C" int sub_14059a2f0(msvc::SharedPointer* ownerSlot /* src: GUESS (high) */, int* outRecord /* src: GUESS (medium) */, const char** outPath /* src: GUESS (medium) */) {
     try {
-        if (BSPlatform_IsErrorResult((ownerSlot->response->resultCode))) {
+        if (BSPlatform_IsErrorResult(((*(Struct_140593320**)&ownerSlot->object)->resultCode))) {
             // slot[1] is a refcounted handle; release it when the object is flagged
-            volatile long* refCounter = (volatile long*)ownerSlot->controlBlock;  // src: GUESS (low)
+            volatile long* refCounter = (volatile long*)(*(void**)&ownerSlot->count);  // src: GUESS (low)
             if (refCounter && _InterlockedExchangeAdd(refCounter + 2, -1) == 1) {
                 (*(void (**)(void*))(*(char**)refCounter))((void*)refCounter);
                 if (_InterlockedExchangeAdd(refCounter + 3, -1) == 1)
@@ -57,7 +57,7 @@ extern "C" int sub_14059a2f0(Struct_140575800* ownerSlot /* src: GUESS (high) */
             }
             return -1;
         }
-        Struct_140593320* obj = ownerSlot->response;  // src: GUESS (medium)
+        Struct_140593320* obj = (*(Struct_140593320**)&ownerSlot->object);  // src: GUESS (medium)
         if (obj->resultCode) {
             ReleaseSharedControlBlock_75800(ownerSlot);
             return -2;

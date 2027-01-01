@@ -11,7 +11,7 @@
 #include "types/TESModel.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
-#include "types/Struct_140152b50.h"
+#include "types/BSResourceEntry.h"
 #include "types/NiAVObject.h"
 #include "types/SkyObject.h"
 #include "types/BSSceneGraph.h"
@@ -2020,7 +2020,7 @@ void Sky::UpdateAurora() {
                         BSShaderProperty_SetFlagRecurse((void**)sp.p, 0x20, 0, 0);
                         BSShaderProperty_SetFlagRecurse((void**)sp.p, 0x2D, 1, 0);
                         BSEffectShaderProperty_SetBaseColorAlphaRecurse(this->auroraRoot, fade);
-                        Struct_140152b50* reqToFree = (Struct_140152b50*)this->auroraModel.entry;
+                        BSResourceEntry* reqToFree = (BSResourceEntry*)this->auroraModel.entry;
                         if (reqToFree) {
                             this->auroraModel.entry = nullptr;
                             BSModelDB_ReleaseEntry((char*)reqToFree);
@@ -2056,7 +2056,7 @@ void Sky::UpdateAurora() {
         this->auroraRoot = nullptr;
         nodeToRel->DecRef();
     }
-    Struct_140152b50* reqToRel = (Struct_140152b50*)this->auroraModel.entry;
+    BSResourceEntry* reqToRel = (BSResourceEntry*)this->auroraModel.entry;
     if (reqToRel) {
         this->auroraModel.entry = nullptr;
         BSModelDB_ReleaseEntry((char*)reqToRel);

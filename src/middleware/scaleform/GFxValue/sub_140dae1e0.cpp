@@ -5,7 +5,7 @@
 #include "types/GASFnCall.h"
 #include "types/GASEnvironment.h"
 #include "types/Struct_140dad2b0.h"
-#include "types/GVClass_141a327d8.h"
+#include "types/GASPointObject.h"
 #include "global_names.h"  // global names
 #include "types/GASGlobalContext.h"
 
@@ -36,9 +36,9 @@ extern "C" char DAT_1432766b0[];
 extern "C" void sub_140dae1e0(GASFnCall* fnCall) {
     char* contextHeap = *(char**)&fnCall->Env->StringContext_pContext->pHeap;
     char* pointMemory = (*(char* (**)(char*, int))(*(char**)contextHeap + 0x50))(contextHeap, 0x68);
-    GVClass_141a327d8* pointObject;
+    GASPointObject* pointObject;
     if (pointMemory)
-        pointObject = (GVClass_141a327d8*)GASPointObject_ctor_ae910(pointMemory, (char*)fnCall->Env);
+        pointObject = (GASPointObject*)GASPointObject_ctor_ae910(pointMemory, (char*)fnCall->Env);
     else
         pointObject = 0;
     char isDone = 0;

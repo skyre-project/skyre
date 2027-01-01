@@ -24,15 +24,11 @@ extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
 
 extern "C" void sub_1412ed610(Struct_1412ed610_a1* self /* src: GUESS (medium) */) noexcept {
     void* out[2];
-    try {
-        bnet_SharedState_Lock_ed660((char*)&self->link, out);
-        void** lockedObject = (void**)out[0];
-        if (lockedObject)
-            (*(void (**)(void*))(*(char**)lockedObject))(lockedObject);
-        Struct_1412ed610_v2* state = (Struct_1412ed610_v2*)out[1];
-        if (state)
-            ((void (*)(char*))bnet_CriticalSection_Unlock)((char*)&state->lock);
-    } catch (...) {
-        throw;
-    }
+    bnet_SharedState_Lock_ed660((char*)&self->link, out);
+    void** lockedObject = (void**)out[0];
+    if (lockedObject)
+        (*(void (**)(void*))(*(char**)lockedObject))(lockedObject);
+    Struct_1412ed610_v2* state = (Struct_1412ed610_v2*)out[1];
+    if (state)
+        ((void (*)(char*))bnet_CriticalSection_Unlock)((char*)&state->lock);
 }

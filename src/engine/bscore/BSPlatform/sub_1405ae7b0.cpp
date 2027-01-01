@@ -5,7 +5,7 @@
 // name that fails sub_140ce7690), or forward the record to sub_14058f0e0(a2, rec). The temp copy of the key made
 // in the loop is deliberately not destroyed on the continue/forward paths (retail leaves it).
 #include "types/MarketplaceContent.h"
-#include "types/Struct_1405869a0.h"
+#include "types/BSPlatform__ContentId.h"
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 struct MarketplaceContent;
@@ -110,7 +110,7 @@ extern "C" void sub_1405ae7b0(clib::BSTArray<void>* outList /* src: GUESS (mediu
     Arr arr;  // src: GUESS (high) gathered record list
     GetInstalledContentList(g_Main_Init_ptr, &arr);
     for (unsigned i = 0; i < arr.count; ++i) {  // src: GUESS (high) loop index
-        Struct_1405869a0* e = (Struct_1405869a0*)(arr.data + 0x88ull * i);  // src: GUESS (high) current record
+        BSPlatform__ContentId* e = (BSPlatform__ContentId*)(arr.data + 0x88ull * i);  // src: GUESS (high) current record
         if (!(((Struct_1405ae7b0_e*)e)->isEnabled)) continue;
         Key28 k;  // src: GUESS (medium) filter key copied from record
         k.a = e->contentKind;

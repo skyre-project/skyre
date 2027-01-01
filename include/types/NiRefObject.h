@@ -31,7 +31,7 @@ struct NiRefObject {
     SKD_METHOD NiRefObject* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_140213be0
     SKD_METHOD char ProcessPendingUpdate();             // sub_140223940
     SKD_METHOD void** Destruct();                       // sub_140263540
-    SKD_METHOD void** Destruct_140fb71b0();             // sub_140fb71b0
+    __declspec(noinline) void** Destruct_140fb71b0();             // sub_140fb71b0
     SKD_METHOD void Destruct_140f8a7f0();               // sub_140f8a7f0
     SKD_METHOD void Destruct_140213940();               // sub_140213940
     SKD_METHOD void Destruct_140213980();               // sub_140213980

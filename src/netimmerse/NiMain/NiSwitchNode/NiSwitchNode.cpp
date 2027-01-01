@@ -1,9 +1,9 @@
 // NiSwitchNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiSwitchNode.h
 #include "mem_context.h"
+struct NiAVObject;
 #include "types/NiRefObject.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
-#include "types/Struct_1401eeb10.h"
 #include "types/NiTimeController.h"
 #include "types/NiUpdateData.h"
 #include "types/MemoryManager.h"
@@ -501,7 +501,7 @@ void NiSwitchNode::UpdateDownwardPass(NiUpdateData* ctx__p, unsigned flags) {
     ((void (*)(char*, char*, unsigned))(*(const NiSwitchNode_vtbl**)this)->UpdateWorldData)((char*)this, (char*)ctx, flags);
     int childIndex = this->index;  // src: GUESS (medium)
     if (childIndex >= 0) {
-        Struct_1401eeb10* childArray = (Struct_1401eeb10*)this->children.data;  // src: GUESS (medium)
+        NiAVObject** childArray = (NiAVObject**)this->children.data;  // src: GUESS (medium)
         NiAVObject* child = (NiAVObject*)((char**)childArray)[(long long)childIndex];  // src: GUESS (medium)
         if (child) {
             child->UpdateDownwardPass(ctx, flags);

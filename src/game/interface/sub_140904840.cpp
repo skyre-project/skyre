@@ -1,7 +1,7 @@
 // name: InventoryEntryData::RemoveUnownedItems  // src: GUESS (confidence: medium) (walks container[1] list, removes nodes failing IsOwnedBy_Impl, then adjusts count via sub_14022a560)
 // Walks a linked list at a2[1], removes matched nodes via sub_1401c6f30, and adjusts a count via sub_14022a560.
 #include "types/TESBoundObject.h"
-#include "types/Struct_140228200.h"
+#include "types/_nested.h"
 #include "types/PlayerCharacter.h"
 #include "types/InventoryEntryData.h"
 #include "types/BaseExtraList.h"
@@ -62,44 +62,44 @@ extern "C" char sub_140904840(Struct_140904840_ctx* ctx /* src: GUESS (medium) *
     Struct_140904840_owner* owner = (Struct_140904840_owner*)ctx->merchant->unk168;  // src: GUESS (medium)
     if (!owner || owner->unkB0 || ctx->unk09)
         return 1;
-    Struct_140228200* node = (Struct_140228200*)container->extraLists;  // src: GUESS (medium)
+    clib::BSSimpleList<ExtraDataList*>* node = (clib::BSSimpleList<ExtraDataList*>*)container->extraLists;  // src: GUESS (medium)
     int removedCount = 0;  // src: GUESS (medium)
     while (node) {
-        if (!node->extraList)
+        if (!node->item)
             break;
         PlayerCharacter* globalOwner = g_pPlayer;  // src: GUESS (low)
-        TESForm* formKey = ExtraDataList_GetOwner(node->extraList);  // src: GUESS (medium)
+        TESForm* formKey = ExtraDataList_GetOwner(node->item);  // src: GUESS (medium)
         if (container->IsOwnedBy_Impl((char*)globalOwner, (char*)formKey, 1)) {
             node = node->next;
         } else {
-            BaseExtraList* itemKey = (BaseExtraList*)node->extraList;  // src: GUESS (medium)
+            BaseExtraList* itemKey = (BaseExtraList*)node->item;  // src: GUESS (medium)
             int itemCount = (short)ExtraDataList_GetCount_648f0(itemKey);  // src: GUESS (medium)
-            Struct_140228200* head = (Struct_140228200*)container->extraLists;  // src: GUESS (medium)
+            clib::BSSimpleList<ExtraDataList*>* head = (clib::BSSimpleList<ExtraDataList*>*)container->extraLists;  // src: GUESS (medium)
             removedCount += itemCount;
             if (itemKey) {
-                Struct_140228200* next = head->next;  // src: GUESS (medium)
-                if (next || head->extraList) {
-                    Struct_140228200* cur = (Struct_140228200*)container->extraLists;  // src: GUESS (medium)
-                    Struct_140228200* prev = cur;  // src: GUESS (medium)
-                    while ((long long)cur->extraList != (long long)itemKey) {
+                clib::BSSimpleList<ExtraDataList*>* next = head->next;  // src: GUESS (medium)
+                if (next || head->item) {
+                    clib::BSSimpleList<ExtraDataList*>* cur = (clib::BSSimpleList<ExtraDataList*>*)container->extraLists;  // src: GUESS (medium)
+                    clib::BSSimpleList<ExtraDataList*>* prev = cur;  // src: GUESS (medium)
+                    while ((long long)cur->item != (long long)itemKey) {
                         prev = cur;
                         cur = cur->next;
                         if (!cur) {
-                            node = (Struct_140228200*)container->extraLists;
+                            node = (clib::BSSimpleList<ExtraDataList*>*)container->extraLists;
                             goto LABEL_25;
                         }
                     }
                     if (cur == head) {
                         if (next) {
-                            Struct_140228200* detached = head->next;  // src: GUESS (medium)
+                            clib::BSSimpleList<ExtraDataList*>* detached = head->next;  // src: GUESS (medium)
                             head->next = next->next;
-                            head->extraList = next->extraList;
+                            head->item = next->item;
                             next->next = 0;
                             ExtraDataList_dtor_c6f30(detached, 1);
                         } else {
-                            head->extraList = 0;
+                            head->item = 0;
                         }
-                        node = (Struct_140228200*)container->extraLists;
+                        node = (clib::BSSimpleList<ExtraDataList*>*)container->extraLists;
                         continue;
                     }
                     prev->next = cur->next;
@@ -107,7 +107,7 @@ extern "C" char sub_140904840(Struct_140904840_ctx* ctx /* src: GUESS (medium) *
                     ExtraDataList_dtor_c6f30(cur, 1);
                 }
             }
-            node = (Struct_140228200*)container->extraLists;
+            node = (clib::BSSimpleList<ExtraDataList*>*)container->extraLists;
         }
     LABEL_25:;
     }

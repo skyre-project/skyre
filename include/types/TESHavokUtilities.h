@@ -18,7 +18,7 @@ struct TESHavokUtilities {
     static SKD_METHOD void AddVelocity(NiObject* self, const float* inVec /* src: GUESS (medium) */, bool applyOffset /* src: GUESS (medium) */); // sub_140404d20
     static SKD_METHOD NiAVObject* FindCollidableObject(NiAVObject* p /* src: GUESS (medium) */); // sub_1402236d0
     static SKD_METHOD float GetMaterialBuoyancy(int key /* src: GUESS (low) */); // sub_140404710
-    static SKD_METHOD TESObjectREFR* FindCollidableRef(char* collidable /* src: GUESS (low) */); // sub_140404740
+    static __declspec(noinline) TESObjectREFR* FindCollidableRef(char* collidable /* src: GUESS (low) */); // sub_140404740
     static SKD_METHOD float ScaleGameplayImpulseForce(float impulse /* src: GUESS (medium) */, bhkRefObject* target /* src: GUESS (low) */, bool scaleBySpeed /* src: GUESS (medium) */); // sub_1404047c0
     static SKD_METHOD void AddExplosionImpulse(BSFadeNode* self /* src: GUESS (medium) scene node being walked */, void* origin__p, float scale /* src: GUESS (medium) strength multiplier */, Struct_1404048e0* ctx /* src: GUESS (low) context with mode field */); // sub_1404048e0
     static SKD_METHOD float GetDamageForImpact(float mass /* src: GUESS (medium) */, float speed /* src: GUESS (medium) */); // sub_140405310

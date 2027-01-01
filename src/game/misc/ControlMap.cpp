@@ -412,14 +412,6 @@ static_assert(sizeof(Struct_140cf1200_base) == 0x10, "Struct_140cf1200_base layo
 }
 namespace { struct Struct_140cf1200_entry; }
 namespace {
-// Struct_140cf1200_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cf1200_self {
-    unsigned char _pad_0[0x60];
-    Struct_140cf1200_entry* mappingArrays;                        // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cf1200_self) == 0x68, "Struct_140cf1200_self layout");
-}
-namespace {
 // Struct_140cf1200_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cf1200_entry {
     void* entries;                        // 00  src: GUESS (medium)
@@ -900,10 +892,10 @@ char ControlMap::GetMappingFromEventName(u64* key /* src: GUESS (medium) */, int
 // Copies up to a4 bytes of 0x18-byte entry records into a3 (5 bytes per flagged entry), then writes a 3-byte header; returns the final write cursor.
 unsigned short ControlMap::GetMappings(int index /* src: GUESS (medium) */, unsigned char* out /* src: GUESS (medium) */, unsigned int capacity /* src: GUESS (medium) */) {
     SKD_FN(140cf1200);
-    Struct_140cf1200_self* self /* src: GUESS (low) */ = (Struct_140cf1200_self*)this;
+    ControlMap* self /* src: GUESS (low) */ = (ControlMap*)this;
     unsigned short cursor = 3;  // starts after the 3-byte header (src: GUESS (low))
     *out = 2;
-    Struct_140cf1200_entry* entry = &self->mappingArrays[index];  // src: GUESS (medium)
+    Struct_140cf1200_entry* entry = &(*(Struct_140cf1200_entry**)&self->controlMap)[index];  // src: GUESS (medium)
     Struct_140cf1200_base* base = (Struct_140cf1200_base*)((entry->count) ? (char*)entry->entries : 0);  // src: GUESS (medium)
     for (char* rec = (char*)&base->unk08; ; rec += 0x18) {  // src: GUESS (medium)
         unsigned int count = entry->count;  // src: GUESS (high)

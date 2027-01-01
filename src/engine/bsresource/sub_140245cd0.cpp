@@ -12,11 +12,7 @@ struct Opaque_140245cd0_p;
 
 extern "C" unsigned int DAT_14369a278;
 
-extern "C" void sub_140245cd0(Opaque_140245cd0_p* p /* src: GUESS (medium) */) {
-    try {
-        AutoMemContext tag(MC_FILE_RESOURCE);
-        MemoryManager::Instance().Deallocate(p, false);  // MemoryManager::Deallocate
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_140245cd0(Opaque_140245cd0_p* p /* src: GUESS (medium) */) throw(...) {
+    AutoMemContext tag(MC_FILE_RESOURCE);
+    MemoryManager::Instance().Deallocate(p, false);  // MemoryManager::Deallocate
 }

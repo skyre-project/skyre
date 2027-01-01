@@ -36,28 +36,24 @@ extern "C" void EmptyFunction_c3f00();  // 140bc3f00
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
 // Clears the element array at +0xD8 (stride 0x18) and resets count/capacity fields.
-extern "C" void sub_140bc3a70(Struct_140bc3a70_self* self /* src: GUESS (high) */) {
-    try {
-        Struct_140bc3a70_entry* entry = (Struct_140bc3a70_entry*)self->entries;  // src: GUESS (medium)
-        if (entry) {
-            unsigned int remaining = self->capacity;  // src: GUESS (medium)
-            for (; remaining; ++entry) {
-                --remaining;
-                if (entry->next) {
-                    // Release the element's owned resource before clearing its slot.
-                    ((void (*)(void*, void*))EmptyFunction_c3f00)(entry, ((Struct_140bc3a70_entry_2*)entry)->mappedValue);
-                    entry->next = 0;
-                    BSFixedString_Release(entry);
-                }
+extern "C" void sub_140bc3a70(Struct_140bc3a70_self* self /* src: GUESS (high) */) throw(...) {
+    Struct_140bc3a70_entry* entry = (Struct_140bc3a70_entry*)self->entries;  // src: GUESS (medium)
+    if (entry) {
+        unsigned int remaining = self->capacity;  // src: GUESS (medium)
+        for (; remaining; ++entry) {
+            --remaining;
+            if (entry->next) {
+                // Release the element's owned resource before clearing its slot.
+                ((void (*)(void*, void*))EmptyFunction_c3f00)(entry, ((Struct_140bc3a70_entry_2*)entry)->mappedValue);
+                entry->next = 0;
+                BSFixedString_Release(entry);
             }
-            *(unsigned long long*)&self->capacity = 0;
-            self->entries = 0;
-            self->freeIndex = 0;
-        } else {
-            *(unsigned long long*)&self->capacity = 0;
-            self->freeIndex = 0;
         }
-    } catch (...) {
-        throw;
+        *(unsigned long long*)&self->capacity = 0;
+        self->entries = 0;
+        self->freeIndex = 0;
+    } else {
+        *(unsigned long long*)&self->capacity = 0;
+        self->freeIndex = 0;
     }
 }

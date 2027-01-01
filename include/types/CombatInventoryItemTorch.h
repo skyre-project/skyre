@@ -77,7 +77,7 @@ struct CombatInventoryItemTorch : public CombatInventoryItem {
     SKD_METHOD void* LoadGame_14082e780(BGSLoadGameBuffer* buf /* src: GUESS (high) */); // sub_14082e780
     SKD_METHOD CombatInventoryItemTorch* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14082f320
     static SKD_METHOD float CalculateScore_14082e420(CombatController* self); // sub_14082e420
-    SKD_METHOD unsigned GetObjectType_14082fcd0();      // sub_14082fcd0
+    __declspec(noinline) unsigned GetObjectType_14082fcd0();      // sub_14082fcd0
 };
 
 static_assert(sizeof(CombatInventoryItemTorch) == 0x38, "CombatInventoryItemTorch layout");

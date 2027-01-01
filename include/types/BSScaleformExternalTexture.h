@@ -20,7 +20,7 @@ struct BSScaleformExternalTexture {
     clib::BSFixedString filePath;             // 10  BSFixedString
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long ReleaseRefs();                 // sub_14116f430
+    __declspec(noinline) long long ReleaseRefs();                 // sub_14116f430
     SKD_METHOD unsigned long long* ReleaseTexture();    // sub_14116f480
     SKD_METHOD long long SetTexture(volatile long* newObj /* src: GUESS (medium) */); // sub_14116f4f0
     SKD_METHOD long long LoadPNG(char** other /* src: GUESS (low) */); // sub_14116f5c0

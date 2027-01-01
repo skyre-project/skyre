@@ -57,7 +57,7 @@ struct CombatInventoryItemScroll : public CombatInventoryItemMagic {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CombatInventoryItemScroll* DeletingDtor(unsigned int flags);       // sub_14083be00
-    static SKD_METHOD unsigned GetClassType_140850670(); // sub_140850670
+    static __declspec(noinline) unsigned GetClassType_140850670(); // sub_140850670
 };
 
 static_assert(sizeof(CombatInventoryItemScroll) == 0x50, "CombatInventoryItemScroll layout");

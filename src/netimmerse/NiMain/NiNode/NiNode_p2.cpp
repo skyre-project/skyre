@@ -7,7 +7,6 @@
 #include "types/NiRefObject.h"
 #include "types/BSGeometry.h"
 #include "types/bhkCollisionObject.h"
-#include "types/Struct_1401eeb10.h"
 #include "types/BSMapBase.h"
 #include "types/BSShaderProperty.h"
 #include <intrin.h>
@@ -463,7 +462,7 @@ void NiNode::ParseNameForValue(void* child__p, bool firstAvail /* src: GUESS (hi
         unsigned short n = this->children.freeIdx;
         bool placed = false;  // src: GUESS (medium) set once an empty slot is filled
         if (n) {
-            Struct_1401eeb10* data = (Struct_1401eeb10*)this->children.data;
+            NiAVObject** data = (NiAVObject**)this->children.data;
             while (i < n) {
                 Obj** slot = (Obj**)data + i;  // src: GUESS (medium) candidate slot in the scan
                 Obj* old = *slot;

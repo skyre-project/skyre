@@ -30,7 +30,7 @@
 #include "types/BSScript__ObjectTypeInfo.h"
 #include "types/TESLevSpell.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
-#include "types/Struct_140ec2310.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/NativeFunction2.h"
 #include "types/TESAmmo.h"
 #include "types/SkyrimScript__QuestCallbackMgr.h"
@@ -2775,7 +2775,7 @@ bool SkyrimScript::SaveTESObjectREFRBindingData(BSMemStorage* self /* src: GUESS
   if (((char*)self)[0x18] && self->streamBuffer) {
     result = BSStorage_PrepareStreamBuffer(self, 4);
     if (!result) {
-      Struct_140ec2310* buf = self->streamBuffer;  // src: GUESS (medium)
+      BSStorageDefs__StreamBuffer* buf = self->streamBuffer;  // src: GUESS (medium)
       *((unsigned int*)buf->head) = outCount;
       (*(char**)&buf->head) += 4;
     }
@@ -2800,7 +2800,7 @@ bool SkyrimScript::SaveTESObjectREFRBindingData(BSMemStorage* self /* src: GUESS
         ok = false;
         continue;
       }
-      Struct_140ec2310* buf = self->streamBuffer;  // src: GUESS (medium) [retyped buf -> Struct_140ec2310: GUESS (confidence: low), read off the code]
+      BSStorageDefs__StreamBuffer* buf = self->streamBuffer;  // src: GUESS (medium) [retyped buf -> BSStorageDefs__StreamBuffer: GUESS (confidence: low), read off the code]
       char* dst = (char*)buf->head;  // src: GUESS (medium)
       *dst = flag;
       ++*(char**)&buf->head;

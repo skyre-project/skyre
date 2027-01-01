@@ -16,16 +16,12 @@ extern "C" char DAT_141b21068[];
 extern "C" void* bnet_DeleteObject_5d000(void* callable);  // 14145d000
 extern "C" void sub_14147e120(char* a);
 
-extern "C" void** sub_141482f50(Struct_141482f50_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
-    try {
-        void** copy = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
-        copy[0] = bnet_std_Functional_SecureSocket_IsTokenComplete_vftable;
-        copy[1] = self->capturedState;
-        out[0] = copy;
-        out[1] = (void*)bnet_DeleteObject_5d000;
-        sub_14147e120(nullptr);
-        return out;
-    } catch (...) {
-        throw;
-    }
+extern "C" void** sub_141482f50(Struct_141482f50_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) throw(...) {
+    void** copy = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
+    copy[0] = bnet_std_Functional_SecureSocket_IsTokenComplete_vftable;
+    copy[1] = self->capturedState;
+    out[0] = copy;
+    out[1] = (void*)bnet_DeleteObject_5d000;
+    sub_14147e120(nullptr);
+    return out;
 }

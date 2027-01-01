@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_14078bb90_newRef) == 0x8, "Struct_14078bb90_newRef l
 struct IAllocatorFunctor;
 
 extern "C" char DAT_1417efb40[];
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 
 namespace {
 struct ScrapFunctor {
@@ -31,22 +31,18 @@ struct ScrapFunctor {
 }
 
 extern "C" unsigned sub_14078bb90(clib::BSScrapArray<void>* self /* src: GUESS (high) */, Struct_14078bb90_newRef* newRef /* src: GUESS (medium) */) noexcept {
-    try {
-        ScrapFunctor allocFunctor;  // src: GUESS (high)
-        allocFunctor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        allocFunctor.self = self;
-        unsigned slotIndex = BSTArrayBase_AddUninitialized(&self->size, &allocFunctor,  // src: GUESS (low)
-                                                           self->capacity, 8);  // src: GUESS (medium)
-        if (slotIndex != 0xFFFFFFFFu) {
-            Struct_14078bb90_newRef* slot = &((Struct_14078bb90_newRef*)self->data)[(size_t)slotIndex];  // src: GUESS (medium)
-            slot->reference = newRef->reference;
-            Opaque_14078bb90_obj* obj = (Opaque_14078bb90_obj*)newRef->reference;  // src: GUESS (medium)
-            if (obj)
-                _InterlockedIncrement((volatile long*)&((TESObjectREFR*)obj)->_refCount);  // AddRef on the stored object
-            slot->reference = obj;
-        }
-        return slotIndex;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    ScrapFunctor allocFunctor;  // src: GUESS (high)
+    allocFunctor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    allocFunctor.self = self;
+    unsigned slotIndex = BSTArrayBase_AddUninitialized(&self->size, &allocFunctor,  // src: GUESS (low)
+                                                       self->capacity, 8);  // src: GUESS (medium)
+    if (slotIndex != 0xFFFFFFFFu) {
+        Struct_14078bb90_newRef* slot = &((Struct_14078bb90_newRef*)self->data)[(size_t)slotIndex];  // src: GUESS (medium)
+        slot->reference = newRef->reference;
+        Opaque_14078bb90_obj* obj = (Opaque_14078bb90_obj*)newRef->reference;  // src: GUESS (medium)
+        if (obj)
+            _InterlockedIncrement((volatile long*)&((TESObjectREFR*)obj)->_refCount);  // AddRef on the stored object
+        slot->reference = obj;
     }
+    return slotIndex;  // src: GUESS (low)
 }

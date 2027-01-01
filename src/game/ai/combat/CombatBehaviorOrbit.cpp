@@ -12,6 +12,7 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatProjectileAimController.h"
+#include "new_object.h"
 struct Actor;
 struct CombatPathT;
 struct TESObjectREFR;
@@ -167,7 +168,6 @@ struct Struct_1408aecd0_node {
 };
 static_assert(sizeof(Struct_1408aecd0_node) == 0x8, "Struct_1408aecd0_node layout");
 }
-extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* node /* src: GUESS (low) */);  // 1408752f0
 extern "C" char DAT_1419608c0[];
 struct BGSSaveGameBuffer;
 namespace {
@@ -307,24 +307,27 @@ int CombatBehaviorOrbit::Update() {
     return result;
 }
 
+MADE_BY(CombatBehaviorTreeNode_Base, 0x28, 1408752f0);
+namespace made {
+namespace {
+// zeroed before its constructor runs
+struct CombatBehaviorTreeNode : CombatBehaviorTreeNode_Base {};
+}
+}  // namespace made
+namespace made {
+namespace {
+struct CombatBehaviorTreeNodeObject_CombatBehaviorOrbit : CombatBehaviorTreeNode {
+    __forceinline CombatBehaviorTreeNodeObject_CombatBehaviorOrbit() : CombatBehaviorTreeNode() { vtable = CombatBehaviorTreeNodeObject_CombatBehaviorOrbit_vftable; }
+};
+}
+}  // namespace made
+
 // sub_1408aecd0  name: CombatBehaviorOrbit::Create  // src: GUESS (confidence: medium) (allocates 0x28-byte orbit node, sets vftable)
 // Allocates a 0x28-byte CombatBehaviorOrbit node, zeroes its fields, runs the base init, and sets its vftable.
 // static
 CombatBehaviorTreeNodeObject* CombatBehaviorOrbit::Create() {
     SKD_FN(1408aecd0);
-    // one-time init of the memory manager before first allocation
-    CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
-    if (!node)
-        return nullptr;
-    ((Struct_1408aecd0_node*)node)->unk00 = 0;
-    node->name.data = 0;
-    node->parent = 0;
-    node->children = 0;
-    *(unsigned long long*)&node->childCount = 0;
-    CombatBehaviorTreeNode_ctor(node);  // src: GUESS (low)
-    // vftable is written after the base init, which may have touched the object
-    *(void**)node = CombatBehaviorTreeNodeObject_CombatBehaviorOrbit_vftable;
-    return node;
+    return (CombatBehaviorTreeNodeObject*)new made::CombatBehaviorTreeNodeObject_CombatBehaviorOrbit;
 }
 
 // sub_1408aa8a0  name: CombatBehaviorOrbit::SaveGame  // src: FO4_PDB (order: between 1408a92a0 and 1408acd10; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 49, here 49)

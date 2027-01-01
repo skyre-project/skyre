@@ -57,17 +57,13 @@ NiTMapBase* NiTMapBase::DeletingDtor_TESForm(unsigned int flags /* src: GUESS (l
 NiTMapBase* NiTMapBase::DeletingDtor_TESObjectREFR_BSMultiBoundNode(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1402d37d0);
     void** self /* src: GUESS (high) */ = (void**)this;
-    try {
-        *self = NiTMapBase_6_NiPointer_BSMultiBoundNode_vftable;
-        NiTPointerMap_RemoveAll_d5db0(self);
-        crt_NiFree((char*)self[2]);
-        // bit 0 of flags: also free the object's storage
-        if ((flags & 1) != 0)
-            operator_delete_sized(self, 0x20);
-        return (NiTMapBase*)self;
-    } catch (...) {
-        throw;
-    }
+    *self = NiTMapBase_6_NiPointer_BSMultiBoundNode_vftable;
+    NiTPointerMap_RemoveAll_d5db0(self);
+    crt_NiFree((char*)self[2]);
+    // bit 0 of flags: also free the object's storage
+    if ((flags & 1) != 0)
+        operator_delete_sized(self, 0x20);
+    return (NiTMapBase*)self;
 }
 
 // sub_1402d6430  name: NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,NiPointer<BSMultiBoundNode> > >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,NiPointer<BSMultiBoundNode> >::SetValue  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,NiPointer<BSMultiBoundNode> > >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,NiPointer<BSMultiBoundNode> >; the LE vtables of the classes with this slot have it there)

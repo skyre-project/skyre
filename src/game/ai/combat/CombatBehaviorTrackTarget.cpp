@@ -12,6 +12,7 @@
 #include "global_names.h"  // global names
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatProjectileAimController.h"
+#include "new_object.h"
 namespace {
 // Struct_1408baf60_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408baf60_newObj {
@@ -60,7 +61,6 @@ struct Struct_1408a6110_node {
 };
 static_assert(sizeof(Struct_1408a6110_node) == 0x8, "Struct_1408a6110_node layout");
 }
-extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* self /* src: GUESS (medium) */);  // 1408752f0
 extern "C" char DAT_14195f5c8[];
 namespace {
 // Struct_1408bb0c0_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -77,13 +77,6 @@ struct Struct_1408bb0c0_ret {
     unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408bb0c0_ret) == 0x10, "Struct_1408bb0c0_ret layout");
-}
-namespace {
-// Struct_1408bb0c0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408bb0c0_slot {
-    void* aimController;  // 00  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408bb0c0_slot) == 0x8, "Struct_1408bb0c0_slot layout");
 }
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
@@ -115,30 +108,33 @@ long long* CombatBehaviorTrackTarget::Construct_1408baf60(float scale /* src: GU
     return outPtr;  // src: GUESS (low)
 }
 
+MADE_BY(CombatBehaviorTreeNode_Base, 0x28, 1408752f0);
+namespace made {
+namespace {
+// zeroed before its constructor runs
+struct CombatBehaviorTreeNode : CombatBehaviorTreeNode_Base {};
+}
+}  // namespace made
+namespace made {
+namespace {
+struct CombatBehaviorTreeNodeObject_CombatBehaviorTrackTarget : CombatBehaviorTreeNode {
+    __forceinline CombatBehaviorTreeNodeObject_CombatBehaviorTrackTarget() : CombatBehaviorTreeNode() { vtable = CombatBehaviorTreeNodeObject_CombatBehaviorTrackTarget_vftable; }
+};
+}
+}  // namespace made
+
 // sub_1408a6110  name: CombatBehaviorTrackTarget::Create  // src: GUESS (confidence: medium) (allocates 0x28 node, runs base ctor)
 // static
 CombatBehaviorTreeNodeObject* CombatBehaviorTrackTarget::Create() {
     SKD_FN(1408a6110);
-    CombatBehaviorTreeNodeObject* node;  // src: GUESS (medium) (allocated 0x28-byte node)
-    node = (CombatBehaviorTreeNodeObject*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (low)
-    if (!node)
-        return nullptr;
-    // Zero the five 8-byte fields before the base ctor runs.
-    ((Struct_1408a6110_node*)node)->unk00 = 0;
-    node->name.data = 0;
-    node->parent = 0;
-    node->children = 0;
-    *(unsigned long long*)&node->childCount = 0;
-    CombatBehaviorTreeNode_ctor(node);  // src: GUESS (low)
-    *(char**)node = CombatBehaviorTreeNodeObject_CombatBehaviorTrackTarget_vftable;
-    return node;  // src: GUESS (low)
+    return (CombatBehaviorTreeNodeObject*)new made::CombatBehaviorTreeNodeObject_CombatBehaviorTrackTarget;
 }
 
 // sub_1408bb0c0  name: CombatBehaviorTrackTarget::LoadGame  // src: FO4_PDB (order: between 1408baf30 and 1408bb690; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 66, here 75)
 // refcounted pointer assign (*slot = sub_140855090(stream) with AddRef/Release)
 long long CombatBehaviorTrackTarget::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (high) */) {
     SKD_FN(1408bb0c0);
-    Struct_1408bb0c0_slot* slot /* src: GUESS (high) */ = (Struct_1408bb0c0_slot*)this;
+    CombatBehaviorTrackTarget* slot /* src: GUESS (high) */ = (CombatBehaviorTrackTarget*)this;
     long long ret;  // src: GUESS (high) return value of the assign
     Struct_1408bb0c0_oldObj* oldObj;  // src: GUESS (high) previous pointer held in *slot
     ret = (long long)ReadTaggedObject_55090(stream);  // src: GUESS (low)

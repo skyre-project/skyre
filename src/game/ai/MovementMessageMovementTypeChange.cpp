@@ -35,14 +35,10 @@ extern "C" void crt_Init_thread_header(void* guard);
 // MovementMessageMovementTypeChange ctor: sets vptr, zeroes +8, constructs two subobjects at +0x10 and +0x50.
 MovementMessageMovementTypeChange* MovementMessageMovementTypeChange::Construct(void* firstArg /* src: GUESS (low) */, void* secondArg /* src: GUESS (low) */) {
     SKD_FN(1407a7340);
-    try {
-        this->_refCount = 0;
-        *(void**)this = MovementMessageMovementTypeChange_vftable;
-        MovementTypeData_ctor(&this->oldTypeName, firstArg);
-        MovementTypeData_ctor(&this->newTypeName, secondArg);
-    } catch (...) {
-        throw;
-    }
+    this->_refCount = 0;
+    *(void**)this = MovementMessageMovementTypeChange_vftable;
+    MovementTypeData_ctor(&this->oldTypeName, firstArg);
+    MovementTypeData_ctor(&this->newTypeName, secondArg);
     return this;
 }
 
@@ -97,14 +93,10 @@ int MovementMessageMovementTypeChange::GetType_1407a73f0() {
     // Fast path: generation counter in thread data is not newer than the guard.
     if (MovementMessageMovementTypeChange_GetType_a73f0_guard <= threadData->initThreadEpoch)
         return MovementMessageMovementTypeChange_GetType_a73f0_static_data;
-    try {
-        crt_Init_thread_header(&MovementMessageMovementTypeChange_GetType_a73f0_guard);
-        if (MovementMessageMovementTypeChange_GetType_a73f0_guard != -1)
-            return MovementMessageMovementTypeChange_GetType_a73f0_static_data;
-        MovementMessageMovementTypeChange_GetType_a73f0_static_data = BSCRC32_GenerateCRC_e2240(&MovementMessageMovementTypeChange_GetType_a73f0_static_data, str_MovementMessageMovementTypeChange, 0);
-        crt_Init_thread_footer(&MovementMessageMovementTypeChange_GetType_a73f0_guard);
-    } catch (...) {
-        throw;
-    }
+    crt_Init_thread_header(&MovementMessageMovementTypeChange_GetType_a73f0_guard);
+    if (MovementMessageMovementTypeChange_GetType_a73f0_guard != -1)
+        return MovementMessageMovementTypeChange_GetType_a73f0_static_data;
+    MovementMessageMovementTypeChange_GetType_a73f0_static_data = BSCRC32_GenerateCRC_e2240(&MovementMessageMovementTypeChange_GetType_a73f0_static_data, str_MovementMessageMovementTypeChange, 0);
+    crt_Init_thread_footer(&MovementMessageMovementTypeChange_GetType_a73f0_guard);
     return MovementMessageMovementTypeChange_GetType_a73f0_static_data;
 }

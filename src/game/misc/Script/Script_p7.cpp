@@ -41,7 +41,7 @@
 #include "types/SpellItem.h"
 #include "types/TESShout.h"
 #include "types/_enums.h"
-#include "types/Struct_140352f10.h"
+#include "types/UI.h"
 #include "bs_read_write_lock.h"
 #include "ref_handle.h"
 #include "types/ActorKnowledge.h"
@@ -2102,13 +2102,13 @@ char Script::ToggleGodModeFunction() {
 // static
 char Script::ToggleMenusFunction() {
     SKD_FN(14036e5d0);
-    Struct_140352f10* menuState = (Struct_140352f10*)UI_pInstance;  // src: GUESS (medium) global holding the menu-debug flag at +0x1c0
-    menuState->isShowingMenus = (menuState->isShowingMenus == 0);
+    UI* menuState = (UI*)UI_pInstance;  // src: GUESS (medium) global holding the menu-debug flag at +0x1c0
+    menuState->menuSystemVisible = (menuState->menuSystemVisible == 0);
     unsigned tlsSlot = (*(unsigned*)&g_tls_index);  // src: GUESS (medium) TLS slot index for this thread's data
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + tlsSlot);  // src: GUESS (medium) per-thread data block
     if (tlsData->systemOutput) {  // logging enabled flag
         const char* stateText = "Off";  // src: GUESS (high) log text for flag value
-        if (menuState->isShowingMenus)
+        if (menuState->menuSystemVisible)
             stateText = "On";
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "Menus -> %s", (void*)stateText);
     }

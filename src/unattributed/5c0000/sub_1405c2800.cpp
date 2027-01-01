@@ -13,18 +13,14 @@ struct Struct_1405c2800_owner {
 static_assert(sizeof(Struct_1405c2800_owner) == 0x24, "Struct_1405c2800_owner layout");
 }
 
-extern "C" __int64 sub_1405c2800(s64* ownerPtr /* src: GUESS (medium) */) {
+extern "C" __int64 sub_1405c2800(s64* ownerPtr /* src: GUESS (medium) */) throw(...) {
     __int64 result = 0;  // src: GUESS (medium)
-    try {
-        Struct_1405c2800_owner* owner = (Struct_1405c2800_owner*)*ownerPtr;  // src: GUESS (medium)
-        if (owner) {
-            volatile long* refCounted = (volatile long*)&owner->handleRefObject;  // src: GUESS (medium)
-            result = (unsigned int)(_InterlockedExchangeAdd(refCounted + 2, -1) - 1);
-            if ((result & 0x3FF) == 0)
-                return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)refCounted)->DeleteThis)(refCounted);
-        }
-    } catch (...) {
-        throw;
+    Struct_1405c2800_owner* owner = (Struct_1405c2800_owner*)*ownerPtr;  // src: GUESS (medium)
+    if (owner) {
+        volatile long* refCounted = (volatile long*)&owner->handleRefObject;  // src: GUESS (medium)
+        result = (unsigned int)(_InterlockedExchangeAdd(refCounted + 2, -1) - 1);
+        if ((result & 0x3FF) == 0)
+            return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)refCounted)->DeleteThis)(refCounted);
     }
     return result;
 }

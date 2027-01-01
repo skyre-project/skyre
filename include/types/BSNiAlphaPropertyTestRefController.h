@@ -125,7 +125,7 @@ struct BSNiAlphaPropertyTestRefController : public NiFloatInterpController {
     // flat union member was: const BSNiAlphaPropertyTestRefController_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSNiAlphaPropertyTestRefController* CreateClone(Opaque_14157c870_extra* extra /* src: GUESS (low) */); // sub_14157c870
+    __declspec(noinline) BSNiAlphaPropertyTestRefController* CreateClone(Opaque_14157c870_extra* extra /* src: GUESS (low) */); // sub_14157c870
     SKD_METHOD void Update(float* time /* src: GUESS (medium) */);      // sub_14157ca50
     SKD_METHOD char InterpTargetIsCorrectType(void* source /* src: GUESS (low) */); // sub_14157cb60
     SKD_METHOD BSNiAlphaPropertyTestRefController* DeletingDtor(unsigned int deleteThis /* src: GUESS (medium) */) noexcept;       // sub_14157cc90

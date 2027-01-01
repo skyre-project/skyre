@@ -1,6 +1,6 @@
 // SkyrimScript__Logger: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript__Logger.h
-#include "types/Struct_140ff9de0.h"
+#include "types/BSLog.h"
 #include "types/MemoryManager.h"
 #include "types/BSScript__ErrorLogger.h"
 #include "types/SkyrimScript__Logger.h"
@@ -21,7 +21,7 @@ extern "C" char DAT_1420bca10;
 // sub_1409bbc30: SkyrimScript::Logger dtor (vptr reset, member release, sub-object dtors, tail to base dtor)
 void SkyrimScript__Logger::Destruct_1409bbc30() {
     SKD_FN(1409bbc30);
-    Struct_140ff9de0* unkObj = (Struct_140ff9de0*)this->log;  // src: GUESS (low) (raw pointer at 0xA8, purpose unknown)
+    BSLog* unkObj = (BSLog*)this->log;  // src: GUESS (low) (raw pointer at 0xA8, purpose unknown)
     *(void**)this = SkyrimScript_Logger_vftable;  // reset vptr to this class's vtable
     if (unkObj) {
         SkyrimScript_Log_Close(unkObj);
@@ -58,7 +58,7 @@ void SkyrimScript__Logger::LogMessage(void* arg /* src: GUESS (low) */) {
 // sub_1409bbe20: SkyrimScript::Logger deleting destructor (vptr reset, member/base dtors, optional delete of this).
 SkyrimScript__Logger* SkyrimScript__Logger::Destruct_1409bbe20(char flags /* src: GUESS (medium) */) {
     SKD_FN(1409bbe20);
-    Struct_140ff9de0* ownedPtr = (Struct_140ff9de0*)this->log;  // src: GUESS (low)
+    BSLog* ownedPtr = (BSLog*)this->log;  // src: GUESS (low)
     *(void**)this = SkyrimScript_Logger_vftable;
     if (ownedPtr) {
         SkyrimScript_Log_Close(ownedPtr);

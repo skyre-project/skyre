@@ -65,7 +65,7 @@ struct MenuControls : public BSTEventSinkT<InputEvent*>, public BSTSingletonSDM,
     uint32_t unk84;                           // 84  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MenuControls* Construct();               // sub_14095ed10
+    __declspec(noinline) MenuControls* Construct();               // sub_14095ed10
     SKD_METHOD MenuControls* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140960be0
     SKD_METHOD void RegisterHandler(MenuEventHandler* entry /* src: GUESS (high) */); // sub_14095f4b0
     SKD_METHOD void UnregisterHandler(MenuEventHandler* eventHandler /* src: GUESS (medium) */); // sub_14095f580

@@ -22,14 +22,12 @@ struct AF {
     void* arr;
 };
 }
-extern "C" void sub_140789c50(clib::BSTArray<void>* arr /* src: GUESS (medium) */, BSTempEffect* obj /* src: GUESS (medium) */) {
+extern "C" void sub_140789c50(clib::BSTArray<void>* arr /* src: GUESS (medium) */, BSTempEffect* obj /* src: GUESS (medium) */) throw(...) {
     AF f;  // src: GUESS (medium)
     f.vt = vtbl_1417e16e8;
     f.arr = arr;
     unsigned idx;  // src: GUESS (medium)
-    try {
-        idx = BSTArrayBase_AddUninitialized(&arr->size, &f, (int)((Struct_140789c50_arr*)arr)->capacity, 8);
-    } catch (...) { throw; }
+    idx = BSTArrayBase_AddUninitialized(&arr->size, &f, (int)((Struct_140789c50_arr*)arr)->capacity, 8);
     if (idx != 0xffffffff) {
         ((long long*)arr->data)[(unsigned long long)idx] = (long long)obj;
         // NiPointer semantics: the array holds a reference, so bump the refcount

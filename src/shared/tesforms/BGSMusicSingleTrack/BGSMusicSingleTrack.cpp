@@ -187,22 +187,18 @@ BGSMusicSingleTrack* BGSMusicSingleTrack::Construct_140325f50() {
 // BGSMusicSingleTrack dtor: reset vtable, release members at +0x60/+0x38/+0x48, tail-call base dtor.
 long long BGSMusicSingleTrack::Destruct_140326010() {
     SKD_FN(140326010);
-    try {
-        (*(void**)this) = BGSMusicSingleTrack_vftable;  // reset to this class's vtable before releasing members
-        operator_delete_sized(this->loopData, 0xc);
-        char* releaseTarget;  // src: GUESS (low)
-        if (this->cuePoints.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->cuePoints);
-            releaseTarget = (char*)&this->cuePoints.size;
-            this->cuePoints.size = 0;
-        } else {
-            releaseTarget = (char*)&this->cuePoints.size;
-        }
-        BSTArrayBase_dtor_e0ca0(releaseTarget);
-        ((void (*)())BSTArrayHeapAllocator_dtor)();
-    } catch (...) {
-        throw;
+    (*(void**)this) = BGSMusicSingleTrack_vftable;  // reset to this class's vtable before releasing members
+    operator_delete_sized(this->loopData, 0xc);
+    char* releaseTarget;  // src: GUESS (low)
+    if (this->cuePoints.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->cuePoints);
+        releaseTarget = (char*)&this->cuePoints.size;
+        this->cuePoints.size = 0;
+    } else {
+        releaseTarget = (char*)&this->cuePoints.size;
     }
+    BSTArrayBase_dtor_e0ca0(releaseTarget);
+    ((void (*)())BSTArrayHeapAllocator_dtor)();
     return (long long)this->Destruct();  // tail-call to base dtor BGSMusicTrack::~BGSMusicTrack
 }
 

@@ -9,6 +9,7 @@
 #include <stddef.h>
 #include "types/Struct_14121fc10.h"
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 
 namespace {
 // Struct_14121fcb0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -81,19 +82,7 @@ struct Struct_14079adb0_entry {
 static_assert(sizeof(Struct_14079adb0_entry) == 0x18, "Struct_14079adb0_entry layout");
 }
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void* crt_memset(void* dst, int val, unsigned long long n);  // 1415a97f8
-extern "C" void sub_14179da40(void);
-extern "C" int DAT_14324fd68;
 extern "C" unsigned DAT_14369a278;
-extern "C" unsigned DAT_14324f74c;
-extern "C" void* DAT_14324f758;
-extern "C" unsigned DAT_14324f754;
-extern "C" void* DAT_14324fd60;
-extern "C" char DAT_14324f748[];
-extern "C" char DAT_1420b80b8[];
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" void BSTArray_ConstructDefaultItems_1fc10(Struct_14121fc10* arr, unsigned front, unsigned count);
@@ -116,27 +105,16 @@ char PathingStreamLoadGame::sub_14079adb0(void** cachedRef /* src: GUESS (medium
         Struct_14079adb0_blk* blk = (Struct_14079adb0_blk*)tls[g_tls_index];  // src: GUESS (low) per-thread block
         int tv = blk->initEpoch;  // src: GUESS (low) thread-local version
         // Rebuild the shared table once per version bump, under the guard lock.
-        if (BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IBSTCreator_MovementMessage_guard > tv) {
-            crt_Init_thread_header(&BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IBSTCreator_MovementMessage_guard);
-            if (BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IBSTCreator_MovementMessage_guard == -1) {
-                crt_memset(BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IBSTCreator_MovementMessage_static_data_2, 0, 0x620);
-                *(unsigned long long*)&BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IBSTCreator_MovementMessage_static_ptr = 0;
-                BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IBSTCreator_MovementMessage_static_ptr_2 = BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IBSTCreator_MovementMessage_static_data;
-                BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IBSTCreator_MovementMessage_static_int = 0;
-                BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IBSTCreator_MovementMessage_static_ptr_3 = 0;
-                crt_atexit(sub_14179da40);
-                crt_Init_thread_footer(&BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IBSTCreator_MovementMessage_guard);
-            }
-        }
+        creator_managers::MovementMessages* movementMessages = creator_managers::MovementMessages::GetSingleton();
         BSCRC32_CRC_4Bytes(&hash, key);
-        if (BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IBSTCreator_MovementMessage_static_ptr_3) {
-            unsigned idx = (BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IBSTCreator_MovementMessage_static_ptr - 1) & hash;  // src: GUESS (medium) bucket index
-            entry = &((Struct_14079adb0_entry*)BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IBSTCreator_MovementMessage_static_ptr_3)[(size_t)idx];
+        if (((void*)movementMessages->creators.entries)) {
+            unsigned idx = ((*(unsigned*)&movementMessages->creators.capacity) - 1) & hash;  // src: GUESS (medium) bucket index
+            entry = &((Struct_14079adb0_entry*)((void*)movementMessages->creators.entries))[(size_t)idx];
             if (entry->next) {
                 // Walk the bucket chain until the key matches or the chain sentinel is hit.
                 while (entry->key != key) {
                     entry = (Struct_14079adb0_entry*)entry->next;
-                    if ((void*)entry == BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IBSTCreator_MovementMessage_static_ptr_2)
+                    if ((void*)entry == ((void*)movementMessages->creators.sentinel))
                         goto LABEL_10;
                 }
                 obj = (IBSTCreator*)entry->creator;

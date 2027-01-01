@@ -132,23 +132,19 @@ struct Menu {
 UI_homePage* UI_homePage::Construct() {
     SKD_FN(1415ffe00);
     UI_homePage* self /* src: GUESS (high) */ = this;
-    try {
-        __m128 initRect = *(const __m128*)kVec4_0_0_1_1;  // src: GUESS (low) constant loaded from global
-        self->UI_element::Construct(0, 0, (const float*)&initRect);
-        *(void**)self = UI_homePage_vftable;
-        *(unsigned long long*)&self->scrollOffset = 0;
-        *(unsigned long long*)&self->scrollTarget = 0;
-        *(unsigned long long*)&self->unk7C = 0;
-        this->unk84 = 0;
-        this->emptyListsBegin = nullptr;
-        this->emptyListsEnd = 0;
-        this->emptyListsCapacityEnd = 0;
-        Struct_1415ffe00_subObject* subObject = (Struct_1415ffe00_subObject*)&self->scrollingLists;  // src: GUESS (medium) embedded sub-object at +0xE0
-        BSTArrayHeapAllocator_ctor(subObject);
-        BSTArrayBase_ctor(&subObject->arrayBase);
-    } catch (...) {
-        throw;
-    }
+    __m128 initRect = *(const __m128*)kVec4_0_0_1_1;  // src: GUESS (low) constant loaded from global
+    self->UI_element::Construct(0, 0, (const float*)&initRect);
+    *(void**)self = UI_homePage_vftable;
+    *(unsigned long long*)&self->scrollOffset = 0;
+    *(unsigned long long*)&self->scrollTarget = 0;
+    *(unsigned long long*)&self->unk7C = 0;
+    this->unk84 = 0;
+    this->emptyListsBegin = nullptr;
+    this->emptyListsEnd = 0;
+    this->emptyListsCapacityEnd = 0;
+    Struct_1415ffe00_subObject* subObject = (Struct_1415ffe00_subObject*)&self->scrollingLists;  // src: GUESS (medium) embedded sub-object at +0xE0
+    BSTArrayHeapAllocator_ctor(subObject);
+    BSTArrayBase_ctor(&subObject->arrayBase);
     return self;
 }
 

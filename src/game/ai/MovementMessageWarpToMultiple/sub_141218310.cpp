@@ -7,26 +7,22 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 
 // holder is an array header: element buffer at +0, element count at +0x10.
-extern "C" void sub_141218310(clib::BSTArray<void>* holder /* src: GUESS (high) */) {
-    try {
-        char* elements = (char*)holder->data;  // src: GUESS (medium)
-        unsigned* count = &holder->size;  // src: GUESS (medium)
-        if (elements) {
-            if (*count) {
-                // Call slot 0 (destructor-style, flag 0) on each 0x50-byte element.
-                unsigned remaining = *count;  // src: GUESS (medium)
-                do {
-                    ((PolymorphicObject*)elements)->DeletingDtor(0);
-                    elements += 0x50;
-                    --remaining;
-                } while (remaining);
-            }
-            BSTArrayHeapAllocator_Deallocate(holder);
-            *count = 0;
+extern "C" void sub_141218310(clib::BSTArray<void>* holder /* src: GUESS (high) */) throw(...) {
+    char* elements = (char*)holder->data;  // src: GUESS (medium)
+    unsigned* count = &holder->size;  // src: GUESS (medium)
+    if (elements) {
+        if (*count) {
+            // Call slot 0 (destructor-style, flag 0) on each 0x50-byte element.
+            unsigned remaining = *count;  // src: GUESS (medium)
+            do {
+                ((PolymorphicObject*)elements)->DeletingDtor(0);
+                elements += 0x50;
+                --remaining;
+            } while (remaining);
         }
-        BSTArrayBase_dtor_e0ca0();
-        BSTArrayHeapAllocator_dtor();
-    } catch (...) {
-        throw;
+        BSTArrayHeapAllocator_Deallocate(holder);
+        *count = 0;
     }
+    BSTArrayBase_dtor_e0ca0();
+    BSTArrayHeapAllocator_dtor();
 }

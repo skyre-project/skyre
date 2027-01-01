@@ -25,7 +25,6 @@
 #include "types/Projectile.h"
 #include "types/_nested.h"
 #include "types/Struct_140319f60.h"
-#include "types/Struct_14067d590.h"
 #include <xmmintrin.h>
 #include "types/NiLight.h"
 #include "field_vcall_array_lock_bit_helpers.h"
@@ -1039,7 +1038,7 @@ void VATS::Update() {
 // sub_140807fd0: float3 getter with default fill, optional sub-call override, and global-scaled fallback.
 float* VATS::GetTargetPos(float* out /* src: GUESS (medium) */) {
     SKD_FN(140807fd0);
-    Struct_14067d590* self /* src: GUESS (high) */ = (Struct_14067d590*)this;
+    VATS* self /* src: GUESS (high) */ = (VATS*)this;
     char buf[16];  // src: GUESS (medium) scratch passed to sub_140319f60
     float defaultX = NiPoint3_ZERO;  // src: GUESS (medium) default x component
     BGSCameraShot* owner = (BGSCameraShot*)self->cameraShot;  // src: GUESS (medium) pointer at +0x30

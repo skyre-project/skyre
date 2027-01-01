@@ -6,6 +6,7 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct CombatBehaviorTreeNode;
 struct MemoryManager;
 namespace {
@@ -15,27 +16,27 @@ struct Struct_1408879b0_node {
 };
 static_assert(sizeof(Struct_1408879b0_node) == 0x8, "Struct_1408879b0_node layout");
 }
-extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* self /* src: GUESS (medium) */);
 extern "C" char vtbl_1418ed320[];
+
+MADE_BY(CombatBehaviorTreeNode_Base, 0x28, 1408752f0);
+namespace made {
+namespace {
+// zeroed before its constructor runs
+struct CombatBehaviorTreeNode : CombatBehaviorTreeNode_Base {};
+}
+}  // namespace made
+namespace made {
+namespace {
+struct CombatBehaviorTreeNodeObject_1418ed320 : CombatBehaviorTreeNode {
+    __forceinline CombatBehaviorTreeNodeObject_1418ed320() : CombatBehaviorTreeNode() { vtable = vtbl_1418ed320; }
+};
+}
+}  // namespace made
 
 // sub_1408879b0  name: CombatBehaviorFallbackSelector::Create  // src: GUESS (confidence: medium) (lazy-inits MM singleton, allocates 0x28 node, runs base ctor, sets vtable, returns it)
 // sub_1408879b0: lazy-init MM singleton, allocate 0x28-byte CombatBehaviorFallbackSelector node, zero fields, run base ctor, set vtable.
 // static
 CombatBehaviorTreeNode* CombatBehaviorFallbackSelector::Create() {
     SKD_FN(1408879b0);
-    CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
-    if (!node)
-        return nullptr;
-    ((Struct_1408879b0_node*)node)->unk00 = 0;
-    node->name.data = 0;
-    node->parent = 0;
-    node->children = 0;
-    *(unsigned long long*)&node->childCount = 0;
-    try {
-        CombatBehaviorTreeNode_ctor(node);  // base ctor (CombatBehaviorTreeNode::Ctor)
-    } catch (...) {
-        throw;
-    }
-    *(void**)node = vtbl_1418ed320;
-    return node;  // src: GUESS (low)
+    return (CombatBehaviorTreeNode*)new made::CombatBehaviorTreeNodeObject_1418ed320;
 }

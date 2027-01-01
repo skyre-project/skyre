@@ -9,15 +9,11 @@ static_assert(sizeof(Struct_1410690b0_slot) == 0x8, "Struct_1410690b0_slot layou
 }
 
 struct RefObj;
-extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj) throw(...);  // 140aa2770
 
 extern "C" void sub_1410690b0(Struct_1410690b0_slot* slot /* src: GUESS (medium) */) noexcept {
-    try {
-        RefObj* obj = (RefObj*)slot->referencedObject;  // src: GUESS (medium)
-        if (obj)
-            hkReferencedObject_RemoveReference(obj);  // hkReferencedObject::RemoveReference
-        slot->referencedObject = 0;
-    } catch (...) {
-        throw;
-    }
+    RefObj* obj = (RefObj*)slot->referencedObject;  // src: GUESS (medium)
+    if (obj)
+        hkReferencedObject_RemoveReference(obj);  // hkReferencedObject::RemoveReference
+    slot->referencedObject = 0;
 }

@@ -538,16 +538,14 @@ void BGSLoadGameBuffer::sub_14061efe0(char* self /* src: GUESS (low) */) {
 // sub_140637850 -- BGSLoadGameBuffer dtor body: set vtable, release the owned buffer.
 void BGSLoadGameBuffer::Destruct() {
     SKD_FN(140637850);
-    try {
-        ((void**)this)[0] = vtbl_14190bf98;
-        if (this->buffer) {
-            // ScrapHeap::Deallocate(heap, buffer)
-            ((ScrapHeap*)this->bufferScrapHeap)->Deallocate((unsigned long long)this->buffer);
-            this->buffer = 0;
-            this->bufferScrapHeap = nullptr;
-            ((BGSLoadGameBuffer*)((void**)this))->bufferCapacity = 0;  // bufferCapacity cleared as an int
-        }
-    } catch (...) { throw; }
+    ((void**)this)[0] = vtbl_14190bf98;
+    if (this->buffer) {
+        // ScrapHeap::Deallocate(heap, buffer)
+        ((ScrapHeap*)this->bufferScrapHeap)->Deallocate((unsigned long long)this->buffer);
+        this->buffer = 0;
+        this->bufferScrapHeap = nullptr;
+        ((BGSLoadGameBuffer*)((void**)this))->bufferCapacity = 0;  // bufferCapacity cleared as an int
+    }
 }
 
 // sub_140637e10  name: BGSLoadGameBuffer::ReadVarCount  // src: GUESS (confidence: medium) (varint count read from load buffer, advances offset)
@@ -589,21 +587,17 @@ void BGSLoadGameBuffer::LoadDataEndian(void* dst, unsigned size, unsigned elemen
 // BGSLoadGameBuffer deleting-dtor style: reset vtable, free owned buffer, optional delete (size 0x28).
 BGSLoadGameBuffer* BGSLoadGameBuffer::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140638010);
-    try {
-        (*(void**)this) = BGSLoadGameBuffer_vftable;
-        unsigned long long size = (unsigned long long)this->buffer;  // src: GUESS (medium) (buffer length read as 64-bit)
-        if (size) {
-            ((ScrapHeap*)this->bufferScrapHeap)->Deallocate(size);
-            this->buffer = 0;
-            this->bufferScrapHeap = 0;
-            this->bufferCapacity = 0;
-        }
-        if (flags & 1)
-            operator_delete_sized(this, 0x28);
-        return this;
-    } catch (...) {
-        throw;
+    (*(void**)this) = BGSLoadGameBuffer_vftable;
+    unsigned long long size = (unsigned long long)this->buffer;  // src: GUESS (medium) (buffer length read as 64-bit)
+    if (size) {
+        ((ScrapHeap*)this->bufferScrapHeap)->Deallocate(size);
+        this->buffer = 0;
+        this->bufferScrapHeap = 0;
+        this->bufferCapacity = 0;
     }
+    if (flags & 1)
+        operator_delete_sized(this, 0x28);
+    return this;
 }
 
 // sub_1406e4030  name: LoadIndexedValueTable  // src: GUESS (confidence: low) (reads count and id/value pairs from load buffer, sorts ids, emits string and value table)

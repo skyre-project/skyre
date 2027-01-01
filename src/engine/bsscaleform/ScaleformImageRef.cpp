@@ -10,12 +10,8 @@ long long ScaleformImageRef::Destruct_141173990() {
     SKD_FN(141173990);
     s64* slot /* src: GUESS (medium) */ = (s64*)this;
     s64 ret;  // src: GUESS (medium) uninitialised on the null path, left as-is
-    try {
-        long long value = *slot;  // src: GUESS (high) loaded then tested for null
-        if (value)
-            return GRefCountNTSImpl_Release(value);
-    } catch (...) {
-        throw;
-    }
+    long long value = *slot;  // src: GUESS (high) loaded then tested for null
+    if (value)
+        return GRefCountNTSImpl_Release(value);
     return ret;  // src: GUESS (low)
 }

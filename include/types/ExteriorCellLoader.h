@@ -21,14 +21,14 @@ struct ExteriorCellLoader {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void QueueCellLoad(TESWorldSpace* worldSpace /* src: GUESS (high) */, short cellX /* src: GUESS (medium) */, unsigned short cellY /* src: GUESS (medium) */, char flagArg /* src: GUESS (low) */); // sub_1402a1d90
     SKD_METHOD char* Construct();                       // sub_1402a16c0
-    static SKD_METHOD void Release();                   // sub_1402a18f0
+    static __declspec(noinline) void Release();                   // sub_1402a18f0
     SKD_METHOD __int64 CellIsQueued(short keyHi /* src: GUESS (medium) */, unsigned short keyLo /* src: GUESS (medium) */); // sub_1402a1950
     SKD_METHOD void GetQueuedCell(short keyHi /* src: GUESS (medium) */, unsigned short keyLo /* src: GUESS (medium) */, void* outRef__p); // sub_1402a1aa0
     SKD_METHOD long long FinishLoadingAllQueuedCells(); // sub_1402a2700
-    SKD_METHOD __int64 QQueuedCells(long long* slot /* src: GUESS (medium) */); // sub_1402a28d0
+    __declspec(noinline) __int64 QQueuedCells(long long* slot /* src: GUESS (medium) */); // sub_1402a28d0
     SKD_METHOD void ClearData();                        // sub_1402a2940
     SKD_METHOD void Destruct_1402a1790();               // sub_1402a1790
-    SKD_METHOD long long RemoveCell(int mode /* src: GUESS (low) */); // sub_1402a2680
+    __declspec(noinline) long long RemoveCell(int mode /* src: GUESS (low) */); // sub_1402a2680
     SKD_METHOD char CellIsQueued_1402a19f0(void* entry__p); // sub_1402a19f0
     SKD_METHOD void QueueCellLoad_1402a1b90(TESForm* cell /* src: GUESS (medium) */, bool replace /* src: GUESS (low) */); // sub_1402a1b90
     SKD_METHOD void UpdateRequestKey(int16_t hiPart /* src: GUESS (low) */, uint16_t loPart /* src: GUESS (low) */); // sub_1402a25e0

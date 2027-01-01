@@ -8,14 +8,14 @@
 #include <stdint.h>
 #include "types/_nested.h"
 
-struct Struct_140d67b60;
+struct GASGlobalContext;
 
 struct Struct_140d57e90 {
     unsigned char _pad_0[0x38];
     int32_t unk38;                            // 38  std::int32_t
     unsigned char _pad_3C[0xAC];
     void* unkE8;                              // E8
-    Struct_140d67b60* stringContext;          // F0  // src: GUESS (confidence: medium) (string context of the environment, passed when members are set)
+    GASGlobalContext* stringContext;          // F0  // src: GUESS (confidence: medium) (string context of the environment, passed when members are set)
     uint8_t unkF8;                            // F8  std::uint8_t
     unsigned char _pad_F9[0x7];
 };

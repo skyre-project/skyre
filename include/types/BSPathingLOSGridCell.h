@@ -38,8 +38,8 @@ struct BSPathingLOSGridCell {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Read(void** visitor /* src: GUESS (low) */);      // sub_141202150
     SKD_METHOD __int64 Write(BSPathingStreamWrite* writer /* src: FO4_PDB */ /* src: GUESS (medium) */); // sub_141202210
-    SKD_METHOD void Destruct();                         // sub_141202610
-    SKD_METHOD BSPathingLOSGridCell* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_141202720
+    __declspec(noinline) void Destruct();                         // sub_141202610
+    __declspec(noinline) BSPathingLOSGridCell* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_141202720
     SKD_METHOD long long SetLOSMapFromSeenTriangles(void* key__p); // sub_141201cd0
     SKD_METHOD bool SetSeenTrianglesFromLOSMap(void* source__p); // sub_141201e10
     SKD_METHOD char IsLocationSeen(void* ref__p);       // sub_141201f60

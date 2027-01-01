@@ -1,6 +1,6 @@
 // ActorEquipManager -- minimal class header: no layout source has this class yet;
 // it declares only what is certain (the name) so the class's functions can
-// live in a class file. fields: types/Struct_1406de5c0.h. Name: // src: LE_MAP (member functions of the class in the LE map)
+// live in a class file. Name: // src: LE_MAP (member functions of the class in the LE map)
 // CLASS MODE: virtual slots and the methods of src/game/actors/ActorEquipManager/ActorEquipManager.cpp, src/game/actors/ActorEquipManager/ActorEquipManager_p2.cpp;
 // keep it in step with the class file.
 #pragma once
@@ -55,4 +55,10 @@ struct ActorEquipManager {
     SKD_METHOD bool IsSlotCurrentlyBeingReplaced(TESBoundObject* refr /* src: GUESS (low) */); // sub_1406dd5b0
     SKD_METHOD bool IsWeaponValidForSlot(Actor* actor /* src: GUESS (medium) */, TESForm* form /* src: GUESS (medium) */, BGSEquipSlot* candidate /* src: GUESS (low) */); // sub_1406de4c0
     SKD_METHOD void ProcessEquipChange(Actor* actor /* src: GUESS (medium) */, TESBoundObject* item /* src: GUESS (medium) */, ActorEquipCache* cache /* src: GUESS (low) */); // sub_1406df300
+
+    // members: what the code uses; offsets from the original's code, the end of the class is not known
+    unsigned char _pad_0[0x1];
+    char isReequipAllowed;                    // 01  // src: GUESS (confidence: low) (must be set before the previous hand items are equipped again)
+    unsigned char _pad_2[0x6];
 };
+static_assert(offsetof(ActorEquipManager, isReequipAllowed) == 0x01, "ActorEquipManager layout");

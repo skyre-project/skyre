@@ -116,7 +116,7 @@ struct BSMultiBoundCapsule : public BSMultiBoundShape {
     unsigned char _pad_34[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* CreateClone(NiCloningProcess* extra /* src: GUESS (low) */); // sub_1410023a0
+    __declspec(noinline) void* CreateClone(NiCloningProcess* extra /* src: GUESS (low) */); // sub_1410023a0
     SKD_METHOD BSMultiBoundCapsule* Construct();           // sub_141002700
     SKD_METHOD long long ProcessChildBound(BSMultiBound* aTargetBound /* name src: FO4_PDB */); // sub_141002760
     SKD_METHOD BSMultiBoundCapsule* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_141002830

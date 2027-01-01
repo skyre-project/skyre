@@ -47,16 +47,6 @@ struct Struct_140c8eae0_target {
 };
 static_assert(sizeof(Struct_140c8eae0_target) == 0x8, "Struct_140c8eae0_target layout");
 }
-namespace {
-// Struct_140c8eae0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c8eae0_self {
-    unsigned char _pad_0[0x18];
-    Struct_140c8eae0_holder* childEntries;     // 18  src: GUESS (low)
-    int sphereCount;                          // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_140c8eae0_self) == 0x28, "Struct_140c8eae0_self layout");
-}
 extern "C" char* hkpSphereShape_ctor(char* self, float radius);
 // 140b3a8f0
 namespace {
@@ -102,7 +92,7 @@ struct ChildInput {
 // Reconstruct sub_140c8eae0: transform sphere entries and invoke child collision callback
 void hkpMultiSphereAgent::linearCast_140c8eae0(void* a2__p, void* a3__p, void* a4__p, void* a5__p, void* a6__p) {
     SKD_FN(140c8eae0);
-    Struct_140c8eae0_self* self = (Struct_140c8eae0_self*)this;
+    hkpMultiSphereAgent* self = (hkpMultiSphereAgent*)this;
     Struct_140c8eae0_a2* castIn = (Struct_140c8eae0_a2*)a2__p;
     Opaque_140c8eae0_a3* bodyA = (Opaque_140c8eae0_a3*)a3__p;
     Opaque_140c8eae0_a4* bodyB = (Opaque_140c8eae0_a4*)a4__p;
@@ -133,8 +123,8 @@ void hkpMultiSphereAgent::linearCast_140c8eae0(void* a2__p, void* a3__p, void* a
     StackSphereShape sphereShape;
     hkpSphereShape_ctor((char*)&sphereShape, 0.0f);
 
-    int idx = self->sphereCount - 1;
-    Struct_140c8eae0_holder* holder = self->childEntries;
+    int idx = (*(int*)&self->agents.size) - 1;
+    Struct_140c8eae0_holder* holder = (*(Struct_140c8eae0_holder**)&self->agents.data);
 
     ChildInput input;
     input.ctx = &localCtx;

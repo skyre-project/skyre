@@ -2,7 +2,7 @@
 // sub_14124fa90: scan a word-index array, calling sub_1411e38d0 per entry; true on first hit.
 #include "types/BSNavmesh.h"
 #include "types/Struct_14124cc60.h"
-#include "types/Struct_14124b080.h"
+#include "types/BSNavmeshObstacleCutter.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
@@ -30,7 +30,7 @@ struct FindFilt {
 };
 }
 
-extern "C" char sub_14124fa90(Struct_14124b080* ctx /* src: GUESS (low) */, Opaque_14124fa90_hitOut* hitOut /* src: GUESS (low) */) {
+extern "C" char sub_14124fa90(BSNavmeshObstacleCutter* ctx /* src: GUESS (low) */, Opaque_14124fa90_hitOut* hitOut /* src: GUESS (low) */) {
     try {
         float outDist = 0.0f;  // src: GUESS (low)
         FindFilt filter;  // src: GUESS (low)

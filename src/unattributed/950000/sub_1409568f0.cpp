@@ -3,9 +3,9 @@
 #include "global_names.h"  // global names
 struct IAllocatorFunctor;
 extern "C" char DAT_14197a960[];
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 
-extern "C" unsigned sub_1409568f0(unsigned* self /* src: GUESS (medium) */) {
+extern "C" unsigned sub_1409568f0(unsigned* self /* src: GUESS (medium) */) noexcept {
     struct Fn {
         void* vt;
         unsigned* self;
@@ -13,10 +13,6 @@ extern "C" unsigned sub_1409568f0(unsigned* self /* src: GUESS (medium) */) {
     Fn allocator;  // src: GUESS (medium) stack-built allocator functor
     allocator.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable;
     allocator.self = self;
-    try {
-        // Low 31 bits of the first dword are the capacity; the array size sits at +0xC.
-        return BSTArrayBase_AddUninitialized(self + 0xC, &allocator, *self & 0x7FFFFFFFu, 4);
-    } catch (...) {
-        throw;
-    }
+    // Low 31 bits of the first dword are the capacity; the array size sits at +0xC.
+    return BSTArrayBase_AddUninitialized(self + 0xC, &allocator, *self & 0x7FFFFFFFu, 4);
 }

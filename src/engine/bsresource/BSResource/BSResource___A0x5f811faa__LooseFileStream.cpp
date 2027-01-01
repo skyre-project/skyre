@@ -21,14 +21,6 @@ struct Struct_140ed5d20_this {
 }
 
 namespace {
-// Struct_140ed6010_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140ed6010_a0 {
-    unsigned char _pad_0[0x28];
-    void* blockCache;  // 28  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140ed5e60_hdr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ed5e60_hdr {
     unsigned char _pad_0[0x40];
@@ -48,18 +40,6 @@ struct Struct_140ed5e60_self {
     void* hdr;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ed5e60_self) == 0x30, "Struct_140ed5e60_self layout");
-}
-
-namespace {
-// Struct_140ed6180_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ed6180_self {
-    unsigned char _pad_0[0x8];
-    unsigned int fileSize;  // 08  src: GUESS (low)
-    unsigned char _pad_C[0x14];
-    unsigned char position[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    long long buffer;                    // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ed6180_self) == 0x30, "Struct_140ed6180_self layout");
 }
 
 namespace {
@@ -184,6 +164,24 @@ extern "C" unsigned LooseFile_BlockCache_Write(void* child /* src: GUESS (medium
                                                unsigned long long* a4 /* src: GUESS (low) */);
 extern "C" int BSSystemFile_DoWrite(void* primary /* src: GUESS (medium) */, long long arg2 /* src: GUESS (low) */,
                                     long long arg3 /* src: GUESS (low) */, unsigned long long* a4 /* src: GUESS (low) */);
+
+namespace {
+// Struct_140ed6180_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140ed6180_self {
+    unsigned char _pad_0[0x8];
+    unsigned int fileSize;  // 08  src: GUESS (low)
+    unsigned char _pad_C[0x14];
+    unsigned char position[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long buffer;                    // 28  src: GUESS (medium)
+};
+static_assert(sizeof(Struct_140ed6180_self) == 0x30, "Struct_140ed6180_self layout");
+
+// Struct_140ed6010_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140ed6010_a0 {
+    unsigned char _pad_0[0x28];
+    void* blockCache;  // 28  src: GUESS (medium)
+};
+}
 
 // sub_140ed5840  name: LooseFileStream::~LooseFileStream  // src: GUESS (confidence: high) (deleting destructor; sets LooseFileStream vtables, calls base LooseFileStreamBase::~LooseFileStreamB)
 // sub_140ed5840 -- BSResource::{anon}::LooseFileStream deleting destructor (this = full object).

@@ -39,7 +39,7 @@ struct MessageHandler : public BSCoreMessage {
     unsigned char _pad_21[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MessageHandler* Construct(char flag /* src: GUESS (medium) */);           // sub_140fdc660
+    __declspec(noinline) MessageHandler* Construct(char flag /* src: GUESS (medium) */);           // sub_140fdc660
     SKD_METHOD void Destruct();                         // sub_140fdc970
     SKD_METHOD MessageHandler* DeletingDtor(unsigned int flags) noexcept;       // sub_140fdd250
     SKD_METHOD long long MenuMessageBoxYesNo();         // sub_140fdcc30

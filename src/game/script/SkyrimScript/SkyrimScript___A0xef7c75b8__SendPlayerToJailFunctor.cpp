@@ -1,7 +1,7 @@
 // SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor.h
 #include "polymorphic_object.h"
-#include "types/Struct_140ec2310.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor.h"
 #include "types/_enums.h"
 #include "types/TESForm.h"
@@ -80,7 +80,7 @@ char SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor::Save(BSMemStorage* sin
             if (!((int (*)(void*, unsigned long long, char*))(*(const BSMemStorage_vtbl**)sink)->Write)(sink, 1, &flag))
                 return 1;
         } else if (!BSStorage_PrepareStreamBuffer(sink, 1)) {
-            Struct_140ec2310* stream = sink->streamBuffer;  // src: GUESS (medium)
+            BSStorageDefs__StreamBuffer* stream = sink->streamBuffer;  // src: GUESS (medium)
             *(char*)stream->head = flag;
             ++*(long long*)&stream->head;
             return 1;

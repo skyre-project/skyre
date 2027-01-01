@@ -1,7 +1,7 @@
 // name: `anonymous namespace'::GetAllGoodLocationsFunctor::operator()  // src: FO4_PDB (??RGetAllGoodLocationsFunctor@?A0xe4c011d0@@QEAA?AW4ForEachResult@BSContainer@@PEAVTESForm@@@Z, matched within its source file (tools: small pool), confidence: medium: score 17.7, gap 4.3)
 // sub_1403dc4e0: iterate per-index entry list, filter nodes, call helpers, push matches into scrap-array bucket.
 #include "types/NiRefObject.h"
-#include "types/Struct_1403ba390.h"
+#include "types/ConditionCheckParams.h"
 #include "types/BGSLocation.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -69,7 +69,7 @@ extern "C" bool TESQuest_IsFormReserved(unsigned a1);  // 1403d5810
 extern "C" unsigned Calendar_GetHoursPassed(void* g);  // 140646040
 extern "C" void ExtraDataList_SetLocation(char* self, BGSLocation* p);  // 14016a220
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" Struct_1403ba390* ConditionCheckParams_ctor_a6660(char* self, void* a, void* b, char* p);  // 1404a6660
+extern "C" ConditionCheckParams* ConditionCheckParams_ctor_a6660(char* self, void* a, void* b, char* p);  // 1404a6660
 extern "C" bool TESCondition_IsTrue_a6e70(void* self, void* p);  // 1404a6e70
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 

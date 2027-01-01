@@ -12,7 +12,7 @@ struct Actor;  // classhdr: method type
 struct Character;  // classhdr: method type
 struct Struct_140818d90;  // classhdr: method type
 struct DetectionState;  // classhdr: method type
-struct Struct_1408c78c0;  // classhdr: method type
+struct CombatSearchLocation;
 struct Struct_14081f450;  // classhdr: method type
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
@@ -58,7 +58,7 @@ struct CombatGroup {
     __declspec(noinline) void BuildSearchTeleportDoorArray() throw(...);     // sub_14081e850
     SKD_METHOD void ClearSearch();                      // sub_14081e910
     SKD_METHOD unsigned int SetSearchingMember(TESObjectREFR* refr /* src: GUESS (medium) */); // sub_14081ea00
-    SKD_METHOD Struct_1408c78c0* FindSearchLocation(Actor* other /* src: GUESS (medium) */, int minScore /* src: GUESS (low) */, float minKey /* src: GUESS (low) */); // sub_14081ea50
+    SKD_METHOD CombatSearchLocation* FindSearchLocation(Actor* other /* src: GUESS (medium) */, int minScore /* src: GUESS (low) */, float minKey /* src: GUESS (low) */); // sub_14081ea50
     SKD_METHOD void InvestigatedSearchLocation(void* query__p); // sub_14081eb60
     SKD_METHOD TESObjectREFR* FindSearchDoor(Actor* ref /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */); // sub_14081eec0
     SKD_METHOD Struct_14081f450* ReserveSearchDoor(TESObjectREFR* ref /* src: GUESS (medium) */); // sub_14081f490

@@ -16,14 +16,10 @@ extern "C" char* JsonValue_Create(char* a);  // 141426d60
 extern "C" void* bnet_JsonValue_DeleteList_260b0(char* self);  // 1414260b0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char* sub_141429e10(char*** context /* src: GUESS (medium) */, Struct_141429e10_a2* out /* src: GUESS (medium) */, char* a3) {
-    try {
-        char* node;
-        FindJsonMemberDefault(**context, a3, (char*)&node);
-        out->list = JsonValue_Create(node);
-        out->deleter = (char*)bnet_JsonValue_DeleteList_260b0;
-        return (char*)out;
-    } catch (...) {
-        throw;
-    }
+extern "C" char* sub_141429e10(char*** context /* src: GUESS (medium) */, Struct_141429e10_a2* out /* src: GUESS (medium) */, char* a3) throw(...) {
+    char* node;
+    FindJsonMemberDefault(**context, a3, (char*)&node);
+    out->list = JsonValue_Create(node);
+    out->deleter = (char*)bnet_JsonValue_DeleteList_260b0;
+    return (char*)out;
 }

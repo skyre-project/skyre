@@ -68,36 +68,32 @@ struct Span {
 };
 }
 
-extern "C" void sub_14013d4f0(void* ctxRoot /* src: GUESS (medium) */, char* first, char* last, char* out) {
+extern "C" void sub_14013d4f0(void* ctxRoot /* src: GUESS (medium) */, char* first, char* last, char* out) throw(...) {
     Span s;
     s.a = out;
     s.b = out;
     s.c = ctxRoot;
-    try {
-        if (first != last) {
-            Struct_14013d4f0_p* p = (Struct_14013d4f0_p*)first;
-            do {
-                Struct_14013d4f0_dst* dst = (Struct_14013d4f0_dst*)s.b;
-                dst->unk00 = p->unk00;
-                dst->unk04 = p->unk04;
-                dst->unk08 = p->unk08;
-                dst->unk0C = p->unk0C;
-                dst->unk10 = p->unk10;
-                dst->unk14 = p->unk14;
-                dst->unk18 = p->unk18;
-                dst->unk1C = p->unk1C;
-                dst->unk20 = p->unk20;
-                dst->unk24 = p->unk24;
-                std_vector_T8_ctor((Vec8*)&dst->items, (Vec8*)((Struct_14013d4f0_p_2*)p)->items);
-                dst->unk40 = p->unk40;
-                dst->unk48 = p->unk48;
-                dst->unk50 = p->unk50;
-                s.b = (char*)&dst->unk58;
-                ++p;
-            } while ((char*)p != last);
-        }
-    } catch (...) {
-        throw;
+    if (first != last) {
+        Struct_14013d4f0_p* p = (Struct_14013d4f0_p*)first;
+        do {
+            Struct_14013d4f0_dst* dst = (Struct_14013d4f0_dst*)s.b;
+            dst->unk00 = p->unk00;
+            dst->unk04 = p->unk04;
+            dst->unk08 = p->unk08;
+            dst->unk0C = p->unk0C;
+            dst->unk10 = p->unk10;
+            dst->unk14 = p->unk14;
+            dst->unk18 = p->unk18;
+            dst->unk1C = p->unk1C;
+            dst->unk20 = p->unk20;
+            dst->unk24 = p->unk24;
+            std_vector_T8_ctor((Vec8*)&dst->items, (Vec8*)((Struct_14013d4f0_p_2*)p)->items);
+            dst->unk40 = p->unk40;
+            dst->unk48 = p->unk48;
+            dst->unk50 = p->unk50;
+            s.b = (char*)&dst->unk58;
+            ++p;
+        } while ((char*)p != last);
     }
     char* end = s.b;
     return UI_MarkdownText_DestroyRecordRange(end, end);

@@ -10,13 +10,9 @@ extern "C" float DAT_1432739b8;
 extern "C" void sub_1417b0d70(void);
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 
-extern "C" int sub_1400e3ae0(void) {
-    try {
-        g_InitGlobalFloat3AndRegisterAtexit_float = NiPoint3_ZERO;
-        g_InitGlobalFloat3AndRegisterAtexit_float_2 = g_HighProcessData_ctor_float;
-        g_InitGlobalFloat3AndRegisterAtexit_float_3 = g_HighProcessData_ctor_float_2;
-        return crt_atexit(sub_1417b0d70);
-    } catch (...) {
-        throw;
-    }
+extern "C" int sub_1400e3ae0(void) throw(...) {
+    g_InitGlobalFloat3AndRegisterAtexit_float = NiPoint3_ZERO;
+    g_InitGlobalFloat3AndRegisterAtexit_float_2 = g_HighProcessData_ctor_float;
+    g_InitGlobalFloat3AndRegisterAtexit_float_3 = g_HighProcessData_ctor_float_2;
+    return crt_atexit(sub_1417b0d70);
 }

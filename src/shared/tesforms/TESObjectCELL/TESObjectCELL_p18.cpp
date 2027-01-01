@@ -1,6 +1,7 @@
 // TESObjectCELL: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectCELL.h
 #include "mem_context.h"
+struct TESObjectREFR;
 #include "types/NiAVObject.h"
 #include "types/TESBoundObject.h"
 #include "engine_slots.h"
@@ -65,7 +66,6 @@ static_assert(sizeof(Struct_1402d94b0_parent) == 0x120, "Struct_1402d94b0_parent
 }
 
 // Opaque_1402d9b30_resolved: an object the code only passes on; src: SHAPE (class not known)
-struct Struct_14017be10;
 struct Opaque_1402d9b30_resolved;
 extern "C" bool tArray_RemoveFirstInt(void* arr, int* key);  // 1402dc220
 extern "C" void BSSimpleList_delete_dc830(void*, int);  // 1402dc830
@@ -76,7 +76,7 @@ struct Node {
     Node* next;
 };
 }
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);  // 14017ebe0
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, TESObjectREFR** out);  // 14017ebe0
 extern "C" char* TESObjectREFR_GetEmittanceSource(char* a);  // 140301ff0
 extern "C" void Sky_AddSkyStaticReference(char* self, unsigned* idp);  // 140418f10
 extern "C" void BSShaderManager_SetExternalEmittanceRecurse(BSFadeNode* self, unsigned long long v);  // 1414ebfd0
@@ -202,7 +202,7 @@ void TESObjectCELL::AddEmittanceRef(unsigned* handle) {
     AutoMemContext tag(MC_GAME_CELL);
     RefPtr rp;
     char*& ref = rp.p;
-    BSPointerHandleManagerInterface_GetSmartPointer(handle, (Struct_14017be10*)&ref);
+    BSPointerHandleManagerInterface_GetSmartPointer(handle, (TESObjectREFR**)&ref);
     if (this->loadedData && ref && ((TESObjectREFR*)ref)->Get3D2()) {  // class: RECORDED (receiver seen in the original game)
         if (((TESBoundObject*)(((TESObjectREFR*)ref)->data.objectReference))->formType == 0x1f) {
             unsigned key = *handle;
@@ -288,7 +288,7 @@ void TESObjectCELL::RemoveReferenceFromMaps(int* refKey /* src: GUESS (medium) *
     SKD_FN(1402d97c0);
     AutoMemContext tag(MC_GAME_CELL);  // src: GUESS (low) alloc-tag scope guard
     TESObjectREFR* out = 0;  // src: GUESS (medium) out-param receiving the looked-up object
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)refKey, (Struct_14017be10*)&out);
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)refKey, (TESObjectREFR**)&out);
     RefG g(0);  // src: GUESS (low) releases looked-up object on scope exit
     TESObjectREFR* refObj = out;  // src: GUESS (medium) looked-up object
     g.p = (char*)refObj;
@@ -416,7 +416,7 @@ void TESObjectCELL::RemoveActivatingRef(int* entryId /* src: GUESS (medium) */) 
     }
 done:
     TESObjectREFR* resolvedRef = 0;  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)entryId, (Struct_14017be10*)&resolvedRef);
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)entryId, (TESObjectREFR**)&resolvedRef);
     RefG_1402d9dd0 g(0);
     TESObjectREFR* target = resolvedRef;  // src: GUESS (medium)
     g.p = (char*)target;

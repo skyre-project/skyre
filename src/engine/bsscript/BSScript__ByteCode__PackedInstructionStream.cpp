@@ -8,7 +8,7 @@
 #include "skd_ints.h"
 #include <windows.h>
 #include "placeholder_slots.h"
-extern "C" void BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(BSScript__ByteCode__PackedInstructionStream* self);  // 1414a39c0
+extern "C" void BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(BSScript__ByteCode__PackedInstructionStream* self) throw(...);  // 1414a39c0
 struct BSScript__ByteCode__PackedInstructionStream;
 namespace {
 // Struct_1414a3170_srcBytes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -73,14 +73,10 @@ extern "C" unsigned int BSCRC32_GenerateCRC_e2510(void* out /* src: GUESS (low) 
 // sub_1414a3150  name: BSScript::ByteCode::PackedInstructionStream::~PackedInstructionStream  // src: LE_MAP (??1PackedInstructionStream@ByteCode@BSScript@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.5, gap 10.5)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414a3150: EH-framed forwarding thunk to sub_1414a39c0 (returns its result unchanged).
-void BSScript__ByteCode__PackedInstructionStream::Destruct_1414a3150() {
+void BSScript__ByteCode__PackedInstructionStream::Destruct_1414a3150() noexcept {
     SKD_FN(1414a3150);
     BSScript__ByteCode__PackedInstructionStream* instructionStream = this;
-    try {
-        BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(instructionStream);
-    } catch (...) {
-        throw;
-    }
+    BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(instructionStream);
 }
 
 // sub_1414a3170  name: BSScript::ByteCode::PackedInstructionStream::Adopt  // src: FO4_PDB (order: between 1414a29f0 and 1414a3350; same size, bytes alike, no other candidate close, callees or strings agree; FO4 size 75, here 75)

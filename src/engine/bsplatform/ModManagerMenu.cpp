@@ -18,7 +18,6 @@
 #include <new>
 #include "types/ButtonEvent.h"
 #include "types/GMemoryHeap.h"
-#include "types/Struct_1401bb0c0.h"
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
 #include "types/BSScaleformManager.h"
@@ -122,7 +121,7 @@ extern "C" unsigned char BNETRequester_CompleteRequest(char* self, unsigned int 
 extern "C" void ModManager_GetDownloadPath(SrcObj* a1, void* a2, void* a3);  // 1406476e0
 extern "C" unsigned short sub_14095b040(char forModMenu);
 extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
-extern "C" void UIUtils_PlayMenuSound_920a0(Struct_1401bb0c0* arg);  // 1409920a0
+extern "C" void UIUtils_PlayMenuSound_920a0(const char* arg);  // 1409920a0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -707,7 +706,7 @@ void ModManagerMenu::Call(void* params__p) {
         break;
     case 37: {
         GFxVal* args = params->args;
-        Struct_1401bb0c0* s = (Struct_1401bb0c0*)(((args->type >> 6) & 1) ? *(void**)args->val : args->val);
+        const char* s = (const char*)(((args->type >> 6) & 1) ? *(void**)args->val : args->val);
         UIUtils_PlayMenuSound_920a0(s);
         break;
     }

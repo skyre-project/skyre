@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct NiTextKey {
-    SKD_METHOD float* Construct_140f98580(float value /* src: GUESS (medium) */, void* other__p); // sub_140f98580
+    __declspec(noinline) float* Construct_140f98580(float value /* src: GUESS (medium) */, void* other__p); // sub_140f98580
 };

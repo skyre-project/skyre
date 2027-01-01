@@ -124,7 +124,7 @@ struct NiVisController : public NiBoolInterpController {
     // flat union member was: const NiVisController_vtbl* vtbl;             // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiVisController* Clone(void* kCloning /* name src: FO4_PDB */); // sub_140f8a130
+    __declspec(noinline) NiVisController* Clone(void* kCloning /* name src: FO4_PDB */); // sub_140f8a130
     SKD_METHOD NiVisController* Construct_140f8a310();            // sub_140f8a310
     SKD_METHOD char Update(char* timeAndFlags /* src: GUESS (low) */);           // sub_140f8a340
     SKD_METHOD char InterpTargetIsCorrectType(char* pkTarget /* name src: FO4_PDB */);           // sub_140f8a460

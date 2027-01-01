@@ -23,7 +23,7 @@
 #include "types/ActorState.h"
 #include "types/TES.h"
 #include "types/BaseExtraList.h"
-#include "types/Struct_140195980.h"
+#include "types/ModelLoader.h"
 #include "types/ProcessLists.h"
 #include "types/Actor.h"
 #include "types/BGSPrimitiveBox.h"
@@ -481,14 +481,6 @@ struct Struct_1402ffc80_self_2 {
 };
 static_assert(sizeof(Struct_1402ffc80_self_2) == 0x78, "Struct_1402ffc80_self_2 layout");
 }
-namespace {
-// Struct_1402ffc80_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402ffc80_self {
-    unsigned char _pad_0[0x40];
-    void* baseForm;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402ffc80_self) == 0x48, "Struct_1402ffc80_self layout");
-}
 extern "C" char DAT_1420dba80[];
 extern "C" char DAT_1420dff60[];
 extern "C" void ExtraDataList_SetHealth(ExtraDataList* self, float h);  // 140160630
@@ -511,19 +503,6 @@ struct Struct_1402ffe90_target {
 };
 static_assert(sizeof(Struct_1402ffe90_target) == 0x28, "Struct_1402ffe90_target layout");
 }
-namespace {
-// Struct_1402ffe90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402ffe90_self {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x2C];
-    void* baseObject;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0x20];
-    long long loadedData;                    // 68  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char extraList[0x1];           // 70 only its address is used: extent unknown  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1402ffe90_self) == 0x78, "Struct_1402ffe90_self layout");
-}
 extern "C" void ExtraDataList_SetRadius(void* list, float value);  // 14016c1f0
 extern "C" int DAT_1420a8588;
 extern "C" void* DAT_1431df280;
@@ -540,16 +519,6 @@ struct Struct_140300330_form {
     int duration;  // E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140300330_form) == 0xE4, "Struct_140300330_form layout");
-}
-namespace {
-// Struct_140300330_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140300330_self {
-    unsigned char _pad_0[0x40];
-    char* form;  // 40  src: GUESS (low)
-    unsigned char _pad_48[0x28];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140300330_self) == 0x78, "Struct_140300330_self layout");
 }
 // sub_140301030: this+0x70 helper pair, optional callback on result->+0x10, then vtable[0x58](this, 0x20000)
 // Opaque_140301030_callback: an object the code only passes on; src: SHAPE (class not known)
@@ -575,16 +544,6 @@ extern "C" void TESForm_ForceChange(TESForm*, unsigned int);  // 1401e5680
 extern "C" void ExtraDataList_SetLeveledCreature(void*, TESNPC*, TESNPC*);  // 1401696d0
 extern "C" void* DAT_1431df240;
 extern "C" void BaseExtraList_GetExtraByType_0x5f(void* a);  // 14016a760
-namespace {
-// Struct_140301e10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140301e10_self {
-    unsigned char _pad_0[0x40];
-    char* baseForm;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0x28];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140301e10_self) == 0x78, "Struct_140301e10_self layout");
-}
 extern "C" void ExtraDataList_SetSpawnContainer(ExtraDataList* list, void* newId);  // 140169f70
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" bool TESContainer_ContainerCanHoldType(char type);  // 1401e0bf0
@@ -1250,9 +1209,9 @@ L4e3:
 // sub_1402ffc80: dynamic-cast to TESHealthForm, then update/compare health value via sub-object at +0x70
 void TESObjectREFR::SetHealth(float newValue /* src: GUESS (medium) */) {
     SKD_FN(1402ffc80);
-    Struct_1402ffc80_self* self /* src: GUESS (high) */ = (Struct_1402ffc80_self*)this;
+    TESObjectREFR* self /* src: GUESS (high) */ = (TESObjectREFR*)this;
     // RTDynamicCast of owner (+0x40) to TESHealthForm; known name: RTDynamicCast
-    void* healthForm = RTDynamicCast_a97da(self->baseForm, 0, TESBoundObject_TypeDescriptor, TESHealthForm_TypeDescriptor, 0);  // src: GUESS (high)
+    void* healthForm = RTDynamicCast_a97da((*(void**)&self->data), 0, TESBoundObject_TypeDescriptor, TESHealthForm_TypeDescriptor, 0);  // src: GUESS (high)
     if (healthForm) {
         // Sub-object at +0x70 holds the extra-data list; known name: BaseExtraList::GetExtraByType
         BaseExtraList* subObj = (BaseExtraList*)((Struct_1402ffc80_self_2*)self)->extraList;  // src: GUESS (medium)
@@ -1275,12 +1234,12 @@ void TESObjectREFR::SetHealth(float newValue /* src: GUESS (medium) */) {
 // sub_1402ffe90: compute float from object state (a2 vs int field at +0xe4), call sub_14016c1f0(this+0x70, v), store v to *(this+0x68)+0x24
 __int64 TESObjectREFR::SetRadius(float value /* src: GUESS (medium) */) {
     SKD_FN(1402ffe90);
-    Struct_1402ffe90_self* self /* src: GUESS (high) */ = (Struct_1402ffe90_self*)this;
+    TESObjectREFR* self /* src: GUESS (high) */ = (TESObjectREFR*)this;
     float stateValue = 0.0f;  // src: GUESS (medium)
     unsigned int flags = self->formFlags >> 13;  // src: GUESS (medium)
     if ((unsigned char)flags & 1)
         stateValue = value;
-    Struct_1402ffe90_owner* owner = (Struct_1402ffe90_owner*)self->baseObject;  // src: GUESS (medium)
+    Struct_1402ffe90_owner* owner = (Struct_1402ffe90_owner*)(*(void**)&self->data);  // src: GUESS (medium)
     char ownerType = owner->ownerType;  // src: GUESS (medium)
     if (ownerType == 0x1f) {
         float ownerValue = ((TESObjectLIGH*)owner)->data_E0.radius;  // src: GUESS (medium)
@@ -1315,8 +1274,8 @@ __int64 TESObjectREFR::SetRadius(float value /* src: GUESS (medium) */) {
 // Known callee name: BaseExtraList::GetExtraByType (comment only).
 float TESObjectREFR::GetTimeLeft() {
     SKD_FN(140300330);
-    Struct_140300330_self* self /* src: GUESS (low) */ = (Struct_140300330_self*)this;
-    Struct_140300330_form* form = (Struct_140300330_form*)self->form;  // src: GUESS (low) object at +0x40, type byte at +0x1a
+    TESObjectREFR* self /* src: GUESS (low) */ = (TESObjectREFR*)this;
+    Struct_140300330_form* form = (Struct_140300330_form*)(*(char**)&self->data);  // src: GUESS (low) object at +0x40, type byte at +0x1a
     if (form->formType != 0x1f)
         form = 0;
     if (!form)
@@ -1386,8 +1345,8 @@ void* TESObjectREFR::GetMultiBoundData() {
 // sub_140301e10: gated lookup via sub_14017ebe0, conditional int snapshot pushed to list at self+0x70, then refcount release of the handle.
 int TESObjectREFR::SetSpawnContainer(int* containerHandle /* src: GUESS (medium) */) {
     SKD_FN(140301e10);
-    Struct_140301e10_self* self = (Struct_140301e10_self*)this;
-    char* rec = self->baseForm;
+    TESObjectREFR* self = (TESObjectREFR*)this;
+    char* rec = (*(char**)&self->data);
     if (!TESContainer_ContainerCanHoldType(rec[0x1a]))
         return 0;
     TESObjectREFR* out = 0;

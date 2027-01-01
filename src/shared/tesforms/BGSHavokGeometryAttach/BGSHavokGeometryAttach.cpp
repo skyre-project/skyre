@@ -16,15 +16,11 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_1401f6c30  name: BGSHavokGeometryAttach::Attach  // src: LE_MAP (?Attach@BGSHavokGeometryAttach@@UAE_NABUAttachTechniqueInput@BSAttachTechniques@@@Z, matched by vtable slot 0x1 of BGSHavokGeometryAttach)
 // sub_1401f6c30: builds a BGSHavokGeometryAttach::AttachPolicy vtable-slot local and tail-calls through the DAT_1417fca40 function pointer.
-long long BGSHavokGeometryAttach::Attach_1401f6c30() {
+long long BGSHavokGeometryAttach::Attach_1401f6c30() noexcept {
     SKD_FN(1401f6c30);
     void** attachPolicyVtbl;  // src: GUESS (low)
-    try {
-        attachPolicyVtbl = (void**)BGSHavokGeometryAttach_AttachPolicy_vftable;
-        return BGSHavokGeometryAttach_AttachPolicy_vftable_slot1(&attachPolicyVtbl);
-    } catch (...) {
-        throw;
-    }
+    attachPolicyVtbl = (void**)BGSHavokGeometryAttach_AttachPolicy_vftable;
+    return BGSHavokGeometryAttach_AttachPolicy_vftable_slot1(&attachPolicyVtbl);
 }
 
 // sub_1401f6c60  name: BGSHavokGeometryAttach::Detach  // src: LE_MAP (?Detach@BGSHavokGeometryAttach@@UAE_NABUAttachTechniqueInput@BSAttachTechniques@@@Z, matched by vtable slot 0x2 of BGSHavokGeometryAttach)

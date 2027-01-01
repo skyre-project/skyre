@@ -39,13 +39,9 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // PathingRequestHide ctor: base ctor, vptr, member ctor at +0x100, set float 128.0 at +0x130, flag |= 2 at +0x82.
 PathingRequestHide* PathingRequestHide::Construct_1404f7b80() {
     SKD_FN(1404f7b80);
-    try {
-        this->Construct_1404e3260();
-        *(void**)this = PathingRequestHide_vftable;
-        BSPathingLocation_ctor_b65c0(&this->threatLocation[0]);
-    } catch (...) {
-        throw;
-    }
+    this->Construct_1404e3260();
+    *(void**)this = PathingRequestHide_vftable;
+    BSPathingLocation_ctor_b65c0(&this->threatLocation[0]);
     this->minHideDistance = 128.0f;
     // 0x82 lies in the header's undocumented padding; flag set kept as a raw byte op
     this->goal.location.flags |= 2;

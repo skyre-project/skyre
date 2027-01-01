@@ -379,16 +379,12 @@ BGSAttackDataMap* BGSAttackDataMap::Construct() {
 // sub_14044a0b0  name: BGSAttackDataMap::~BGSAttackDataMap  // src: FO4_PDB (order: between 14044a060 and 14044a1c0; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 56, here 77)
 void** BGSAttackDataMap::Destruct() {
     SKD_FN(14044a0b0);
-    try {
-        // first slot holds the vtable pointer for the object
-        *((void**)this) = BGSAttackDataMap_vftable;
-        BGSAttackDataMap_Clear(this);
-        BGSAttackDataMap_ReleaseEntries((char*)this + 0x18, (void (*)(void*, void*))EmptyFunction_4b170, true);
-        *((void**)this) = NiRefObject_vftable;
-        _InterlockedDecrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    } catch (...) {
-        throw;
-    }
+    // first slot holds the vtable pointer for the object
+    *((void**)this) = BGSAttackDataMap_vftable;
+    BGSAttackDataMap_Clear(this);
+    BGSAttackDataMap_ReleaseEntries((char*)this + 0x18, (void (*)(void*, void*))EmptyFunction_4b170, true);
+    *((void**)this) = NiRefObject_vftable;
+    _InterlockedDecrement(&(*(long*)&NiRefObject_ms_uiObjects));
     return (void**)NiRefObject_vftable;
 }
 

@@ -156,7 +156,7 @@ struct MovementAgentPathFollowerStandard {
     SKD_METHOD bool FindCapsuleHitOnPath(float* capsule /* src: GUESS (medium) */, float path_param /* src: GUESS (medium) */, float radius_a /* src: GUESS (low) */, char forward /* src: GUESS (high) */, float* out_param /* src: GUESS (medium) */, float* out_point /* src: GUESS (medium) */, float radius_b /* src: GUESS (low) */); // sub_1411db230
     SKD_METHOD char AdvanceAlongPathByDistance(float* state /* src: GUESS (medium) */, float t /* src: GUESS (medium) */, float maxLen /* src: GUESS (high) */); // sub_1411dbca0
     SKD_METHOD char GetMinTurningRadius(float* minRadius /* src: GUESS (high) */, float pathT /* src: GUESS (medium) */, float maxLen); // sub_1411dc040
-    static SKD_METHOD void* GetAgentType_1411cd050();   // sub_1411cd050
+    static __declspec(noinline) void* GetAgentType_1411cd050();   // sub_1411cd050
     SKD_METHOD unsigned long long Initialize(void* payload__p); // sub_1411d01c0
     SKD_METHOD unsigned long long EnterFollowPathState(char* followTarget /* src: GUESS (low) */, char* floatArg3 /* src: GUESS (low) */, char* floatArg4 /* src: GUESS (low) */); // sub_1411d0230
     SKD_METHOD unsigned long long BeginPathFollowing(char* target /* src: GUESS (low) */); // sub_1411d0320
@@ -164,7 +164,7 @@ struct MovementAgentPathFollowerStandard {
     SKD_METHOD unsigned long long StartWaitForPathUpdateState(char* target /* src: GUESS (low) */); // sub_1411d0590
     SKD_METHOD bool PickShortPathIdle();                // sub_1411d0d60
     SKD_METHOD unsigned char CanReachGoalAtRequestedSpeed(char* other /* src: GUESS (medium) */); // sub_1411d1740
-    SKD_METHOD void Reset();                            // sub_1411d26f0
+    __declspec(noinline) void Reset();                            // sub_1411d26f0
     SKD_METHOD void Reset_1411d2870();                  // sub_1411d2870
     SKD_METHOD float FindClosestPathPointDistance(float parameter /* src: GUESS (low) */, float maxLen /* src: GUESS (low) */, float arg4 /* src: GUESS (low) */, float arg5 /* src: GUESS (low) */, float arg6 /* src: GUESS (low) */, float arg7 /* src: GUESS (low) */); // sub_1411da150
     SKD_METHOD float ComputeFloatWithDefault(float lo /* src: GUESS (low) */, float hi /* src: GUESS (low) */); // sub_1411da1b0

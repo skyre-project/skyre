@@ -89,7 +89,7 @@ struct UI_homePage : public UI_page {
     SKD_METHOD void ProcessPendingInput(Struct_1415fd800* state /* src: GUESS (medium) */); // sub_1415fd800
     SKD_METHOD void Render();                           // sub_1415fdb30
     SKD_METHOD void UpdateLayout(float deltaTime /* src: GUESS (low) */); // sub_1415fdfb0
-    SKD_METHOD UI_homePage* Construct();                // sub_1415ffe00
+    __declspec(noinline) UI_homePage* Construct();                // sub_1415ffe00
     SKD_METHOD void Initialize(MenuPageHost* owner /* src: GUESS (low) */); // sub_1415ff4e0
     SKD_METHOD void SelectNextList();                   // sub_1415fe890
     SKD_METHOD void SetSelectedItem(unsigned index /* src: GUESS (high) */, int selection /* src: GUESS (high) */, bool updateScroll /* src: GUESS (medium) */); // sub_1415fee40

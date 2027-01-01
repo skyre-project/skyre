@@ -20,21 +20,17 @@ extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
 extern "C" void sub_141378ad0(Struct_141378ad0_self* self) noexcept {
-    try {
-        void (*function)(void*) = *(void (**)(void*))(&self->deleter);
-        if (function)
-            function(self->resource);
-        self->resource = nullptr;
-        void* buffer = self->begin;
-        if (buffer) {
-            if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(buffer);
-            self->begin = nullptr;
-            self->end = nullptr;
-            self->capacityEnd = nullptr;
-        }
-    } catch (...) {
-        throw;
+    void (*function)(void*) = *(void (**)(void*))(&self->deleter);
+    if (function)
+        function(self->resource);
+    self->resource = nullptr;
+    void* buffer = self->begin;
+    if (buffer) {
+        if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(buffer);
+        self->begin = nullptr;
+        self->end = nullptr;
+        self->capacityEnd = nullptr;
     }
     bnet_Request_dtor_283c0((char*)self);
 }

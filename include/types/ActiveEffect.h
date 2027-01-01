@@ -114,7 +114,7 @@ struct ActiveEffect {
     SKD_METHOD void Dispel(char force /* src: GUESS (medium) */); // sub_1405bb3b0
     SKD_METHOD void Adjust(float scale /* src: GUESS (medium) */, bool gate /* src: GUESS (low) */);                    // sub_1405bada0
     SKD_METHOD void Restart();                          // sub_1405bb120
-    SKD_METHOD char CheckDisplacementSpellOnTarget();   // sub_1405bb350
+    __declspec(noinline) char CheckDisplacementSpellOnTarget();   // sub_1405bb350
     SKD_METHOD bool ShouldUpdate();                     // sub_1405bb750
     SKD_METHOD void InstantiateHitEffects();            // sub_1405bb7f0
     SKD_METHOD void* ForEachHitEffect(void* visitor);     // sub_1405bca00

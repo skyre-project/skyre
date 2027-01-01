@@ -1,6 +1,7 @@
 // BGSProcedureSleep: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureSleep.h
 #include "types/ProcedureFactory.h"
+#include "types/BGSPackageDataList.h"
 #include "types/NiRefObject.h"
 #include "types/IBSTCreator.h"
 #include "types/IAITarget.h"
@@ -20,9 +21,6 @@
 #include "global_names.h"  // global names
 #include "array_element.h"
 #include "types/BGSProcessContext.h"
-
-namespace {
-}
 
 namespace {
 // Struct_140486670_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -112,7 +110,6 @@ extern "C" unsigned int* AIProcess_GetOccupiedFurniture(AIProcess* self, unsigne
 extern "C" void SitSleepIdleHandlerHelper_SetActorSitSleepState(char* self, char* actor, unsigned int flags, unsigned int* out, unsigned int arg5);  // 1407246a0
 extern "C" unsigned int DAT_14219e55c;
 extern "C" char DAT_1421a4280[];
-struct Struct_14044bcd0;
 namespace {
 
 struct HandleEntry {
@@ -164,7 +161,7 @@ struct RefGuard {
 };
 
 }
-extern "C" long long BGSProcedureBase_ParameterArray_GetParam(char* self, unsigned index, Struct_14044bcd0* ctx);  // 14045c380
+extern "C" long long BGSProcedureBase_ParameterArray_GetParam(char* self, unsigned index, BGSPackageDataList* ctx);  // 14045c380
 extern "C" void BGSVisitProceduresInitActorLocation_SetInitialTarget(char* a, char* b);  // 1404964f0
 extern "C" long long BGSProcedureSitSleepExecState_ProcessHigh(void* a, void* b);  // 140486dd0
 extern "C" long long BGSProcedureSitSleepExecState_ProcessLow(void* a, void* b);  // 1404871b0
@@ -307,7 +304,7 @@ void BGSProcedureSleep::InitExecState(Struct_1404865c0* arContext /* name src: F
     SKD_FN(1404865c0);
     Struct_140486200_ctxPair* state = (Struct_140486200_ctxPair*)arContext->execState;  // src: GUESS (medium) (inner object pointer taken from ctx[1])
     if (state->resolver == 0) {
-        Opaque_1404865c0_fetched* fetched = (Opaque_1404865c0_fetched*)BGSProcedureBase_ParameterArray_GetParam((char*)(&this->parameters), 0, (Struct_14044bcd0*)((Struct_1404865c0_unk00*)arContext->unk00)->packageData);  // src: GUESS (medium) (result of fetch call)
+        Opaque_1404865c0_fetched* fetched = (Opaque_1404865c0_fetched*)BGSProcedureBase_ParameterArray_GetParam((char*)(&this->parameters), 0, (BGSPackageDataList*)((Struct_1404865c0_unk00*)arContext->unk00)->packageData);  // src: GUESS (medium) (result of fetch call)
         if (fetched) {
             state->isSleeping = 1;
             state->resolver = (char*)fetched - 0x8;
@@ -323,7 +320,7 @@ void BGSProcedureSleep::InitExecState(Struct_1404865c0* arContext /* name src: F
 char* BGSProcedureSleep::InitActorLocation(void** arContext /* name src: FO4_PDB */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */) {
     SKD_FN(140486610);
     Struct_140486610_inner* inner = (Struct_140486610_inner*)*arContext;  // src: GUESS (low)
-    char* found = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (Struct_14044bcd0*)inner->packageData);  // src: GUESS (medium)
+    char* found = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (BGSPackageDataList*)inner->packageData);  // src: GUESS (medium)
     if (found) {
         char* base = found - 8;  // src: GUESS (low)
         if (base) {
@@ -340,7 +337,7 @@ long long BGSProcedureSleep::Process(long long* arContext /* name src: FO4_PDB *
     SKD_FN(140486670);
     BGSProcedureSitSleepExecState* slot = (BGSProcedureSitSleepExecState*)((BGSProcessContext*)arContext)->execState;  // src: GUESS (low)
     if (!slot->furniture) {
-        long long initResult = BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters.data, 0, (Struct_14044bcd0*)((Struct_140486670_arContext*)(*arContext))->packageData);  // src: GUESS (low)
+        long long initResult = BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters.data, 0, (BGSPackageDataList*)((Struct_140486670_arContext*)(*arContext))->packageData);  // src: GUESS (low)
         if (initResult)
             initResult -= 8;
         *(long long*)&slot->furniture = initResult;

@@ -8,14 +8,10 @@ extern "C" char DAT_1418022a0[];
 extern "C" void* DAT_1421a3f20;
 extern "C" char* DAT_1421a3f30;
 
-extern "C" void sub_1417424b0() {
-  try {
+extern "C" void sub_1417424b0() throw(...) {
     g_NiTMap_NiTexture_Ptr_bool = (void*)NiTMap_NiTexture_Ptr_bool_vftable;
     NiTMap_RemoveAll_168f0((char*)&g_NiTMap_NiTexture_Ptr_bool);
     g_NiTMap_NiTexture_Ptr_bool = (void*)NiTMapBase_DFALL_NiTMapItem_NiTexture_Ptr_bool_NiTexture_Ptr_bool_vftable;
     NiTMap_RemoveAll_168f0((char*)&g_NiTMap_NiTexture_Ptr_bool);
     crt_NiFree(tesforms_static_ptr);
-  } catch (...) {
-    throw;
-  }
 }

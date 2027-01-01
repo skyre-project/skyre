@@ -16,17 +16,13 @@ static_assert(sizeof(Struct_1408af320_self) == 0x410, "Struct_1408af320_self lay
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 
-extern "C" void sub_1408af320(Struct_1408af320_self* self /* src: GUESS (medium) */) {
-    try {
-        char* candidate = (char*)&self->entries;  // src: GUESS (low)
-        if (self->capacity >= 0)
-            candidate = (char*)self->entries;
-        if (candidate) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(self);
-            self->count = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&self->count);
-    } catch (...) {
-        throw;
+extern "C" void sub_1408af320(Struct_1408af320_self* self /* src: GUESS (medium) */) throw(...) {
+    char* candidate = (char*)&self->entries;  // src: GUESS (low)
+    if (self->capacity >= 0)
+        candidate = (char*)self->entries;
+    if (candidate) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(self);
+        self->count = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&self->count);
 }

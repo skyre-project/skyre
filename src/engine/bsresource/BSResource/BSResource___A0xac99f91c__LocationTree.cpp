@@ -33,14 +33,10 @@ BSResource___A0xac99f91c__LocationTree* BSResource___A0xac99f91c__LocationTree::
     SKD_FN(140ed0ce0);
     *(void**)this = vtbl_1417ff5b8;
     if (((char*)this)[8]) {
-        try {
-            ((void (*)(void*))vtbl_1417ff5b8[2])(this);
-        } catch (...) { throw; }
+        ((void (*)(void*))vtbl_1417ff5b8[2])(this);
     }
     if (flags & 1) {
-        try {
-            operator_delete_sized(this, 0x20);
-        } catch (...) { throw; }
+        operator_delete_sized(this, 0x20);
     }
     return this;
 }

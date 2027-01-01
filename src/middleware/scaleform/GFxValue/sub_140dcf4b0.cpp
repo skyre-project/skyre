@@ -3,7 +3,7 @@
 // sub_140dcf4b0: conditional TextSnapshot setup with a temp object (size 455).
 #include "types/GMemoryHeap.h"
 #include "types/GASEnvironment.h"
-#include "types/GVClass_141a2c670.h"
+#include "types/GASArrayObject.h"
 #include "types/GASFnCall.h"
 #include "types/GASGlobalContext.h"
 #include <stdint.h>
@@ -27,7 +27,7 @@ extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a8
 extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
 extern "C" void sub_140e0a7e0(char* a, void* b, unsigned long long c, unsigned long long d);
-extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* a, char* b);  // 140d6aaf0
+extern "C" GASArrayObject* GASArrayObject_ctor_6aaf0(char* a, char* b);  // 140d6aaf0
 extern "C" char DAT_141a37d20[];
 extern "C" char DAT_141a38140[];
 
@@ -47,7 +47,7 @@ struct Frame {
 extern "C" void sub_140dcf4b0(GASFnCall* fnCall) {
     if (GASFnCall_CheckThisPtr(fnCall, 0x2b)) {
         char* thisPtr = (char*)fnCall->ThisPtr;
-        GVClass_141a2c670* arrayObject = 0;
+        GASArrayObject* arrayObject = 0;
         Struct_140dcf4b0_v4* textSnapshot = (Struct_140dcf4b0_v4*)(thisPtr ? thisPtr - 0x20 : 0);
         if (textSnapshot && fnCall->NArgs >= 2) {
             char* beginArgument = GASFnCall_Arg((char*)fnCall, 0);

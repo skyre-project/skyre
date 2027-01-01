@@ -1,13 +1,12 @@
 // ImageSpaceEffectHDR: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ImageSpaceEffectHDR.h
 #include "polymorphic_object.h"
+struct ImageSpaceEffectParam;
 #include "types/ImageSpaceManager.h"
 #include "skd_ints.h"
-#include "types/Struct_14153d860.h"
 #include "types/Struct_141551b90.h"
-#include "types/Struct_14043c9d0.h"
 #include "types/MemoryManager.h"
-#include "types/Struct_141554f40.h"
+#include "types/ImageSpaceTexture.h"
 #include "types/ImageSpaceEffect.h"
 #include "types/ImageSpaceEffectHDR.h"
 #include "types/ImageSpaceShaderParam.h"
@@ -431,13 +430,13 @@ bool ImageSpaceEffectHDR::UpdateParams() {
     float expScale = fReinhardWhiteScale_Display * scale;  // src: GUESS (low)
     float lumScale = fFilmicWhiteScale_Display * scale;  // src: GUESS (low)
 
-    Struct_14153d860* group = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (medium) shader pass group
+    ImageSpaceEffectParam** group = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (medium) shader pass group
     ImageSpaceShaderParam* pass;
     if (c4_w > 0.0f) {
-        pass = (ImageSpaceShaderParam*)group->unk18;
+        pass = (ImageSpaceShaderParam*)group[3];
         pass->SetPixelConstant(4, state->data.modData.data[1], state->data.modData.data[2], state->data.modData.data[3], c4_w);
     } else {
-        pass = (ImageSpaceShaderParam*)group->unk10;
+        pass = (ImageSpaceShaderParam*)group[2];
     }
 
     pass->SetPixelConstant(0, 0.0f, 0.0f, 0.0f, 0.0f);

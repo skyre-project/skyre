@@ -4,16 +4,12 @@
 // MemoryManager and null the pointer.
 #include "mem_alloc_free.h"
 
-extern "C" void sub_140117ce0(void** first, void** last) {
+extern "C" void sub_140117ce0(void** first, void** last) throw(...) {
   if (first == last) return;
   do {
     void* p = *first;
     if (p) {
-      try {
         MMFree(p);
-      } catch (...) {
-        throw;
-      }
       *first = 0;
     }
     first += 2;

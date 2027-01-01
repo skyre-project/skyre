@@ -61,7 +61,7 @@ extern "C" char DAT_143350a10[];
 extern "C" long long DAT_143242328;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium) */) {
+extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium) */) throw(...) {
     Struct_1407a0e20_selfBytes* selfBytes = (Struct_1407a0e20_selfBytes*)self;  // src: GUESS (low)
     // ONE frame object at [rsp+0x28..0x80): the stream record {v47 name/vtable, v48, v49, v50} handed to
     // sub_1407a2010 / sub_1407a20d0 / the BSPathingStreamSimpleBufferWrite vfuncs as &v47, followed by the
@@ -82,13 +82,9 @@ extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium)
     static_assert(sizeof(F) == 0x58, "retail frame object [rsp+0x28..0x80)");
 
     *(int*)self = 0x80000000u;
-    try {
-        BSTArrayBase_ctor((char*)&selfBytes->arbiterCount);
-    } catch (...) { throw; }
+    BSTArrayBase_ctor((char*)&selfBytes->arbiterCount);
     selfBytes->agentCapacity = 0x80000000u;
-    try {
-        BSTArrayBase_ctor((char*)&selfBytes->agentCount);
-    } catch (...) { throw; }
+    BSTArrayBase_ctor((char*)&selfBytes->agentCount);
 
     char* subBuf = (char*)&selfBytes->unk520;  // src: GUESS (low)
     if (subBuf != 0)
@@ -97,9 +93,7 @@ extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium)
         g_Main_Shutdown_ptr = 0;
 
     F.v51 = 0x80000000u;
-    try {
-        BSTArrayBase_ctor((char*)F.v53);
-    } catch (...) { throw; }
+    BSTArrayBase_ctor((char*)F.v53);
 
     Opaque_1407a0e20_v3* agentType = (Opaque_1407a0e20_v3*)MovementHandlerAgentStairsHelper_GetAgentType_a6680();
     F.v47 = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
@@ -108,9 +102,7 @@ extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium)
     F.v47 = BSTArrayBase_IAllocatorFunctor_vftable;
     if (agentSlot != 0xFFFFFFFFu) {
         void** b = (F.v51 >= 0) ? (void**)F.v52[0] : (void**)F.v52;
-        try {
-            BSFixedString_ctor_b1040(&b[agentSlot], (void* const*)agentType);
-        } catch (...) { throw; }
+        BSFixedString_ctor_b1040(&b[agentSlot], (void* const*)agentType);
     }
 
     void* strafingController = StrafingController_GetSingleton();
@@ -120,9 +112,7 @@ extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium)
     F.v47 = BSTArrayBase_IAllocatorFunctor_vftable;
     if (strafingSlot != 0xFFFFFFFFu) {
         void** b = (F.v51 >= 0) ? (void**)F.v52[0] : (void**)F.v52;
-        try {
-            BSFixedString_ctor_b1040(&b[strafingSlot], (void* const*)strafingController);
-        } catch (...) { throw; }
+        BSFixedString_ctor_b1040(&b[strafingSlot], (void* const*)strafingController);
     }
 
     void* angleController = AngleController_GetSingleton();
@@ -132,9 +122,7 @@ extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium)
     F.v47 = BSTArrayBase_IAllocatorFunctor_vftable;
     if (angleSlot != 0xFFFFFFFFu) {
         void** b = (F.v51 >= 0) ? (void**)F.v52[0] : (void**)F.v52;
-        try {
-            BSFixedString_ctor_b1040(&b[angleSlot], (void* const*)angleController);
-        } catch (...) { throw; }
+        BSFixedString_ctor_b1040(&b[angleSlot], (void* const*)angleController);
     }
 
     void* controllerName = MovementHandlerAgentTranslationController_GetControllerName();
@@ -144,9 +132,7 @@ extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium)
     F.v47 = BSTArrayBase_IAllocatorFunctor_vftable;
     if (controllerSlot != 0xFFFFFFFFu) {
         void** b = (F.v51 >= 0) ? (void**)F.v52[0] : (void**)F.v52;
-        try {
-            BSFixedString_ctor_b1040(&b[controllerSlot], (void* const*)controllerName);
-        } catch (...) { throw; }
+        BSFixedString_ctor_b1040(&b[controllerSlot], (void* const*)controllerName);
     }
 
     F.v47 = BSPathingStreamSimpleBufferWrite_vftable;
@@ -168,171 +154,111 @@ extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium)
 
     {
         void* r = MovementPathManagerArbiter_GetStaticName();
-        try {
-            BSFixedString_ctor_b1040(&F.v47, (void* const*)r);
-        } catch (...) { throw; }
+        BSFixedString_ctor_b1040(&F.v47, (void* const*)r);
     }
-    try {
-        BSFixedString_ctor_b1040(&F.v48, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
-    } catch (...) { throw; }
+    BSFixedString_ctor_b1040(&F.v48, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
     F.v49 = str_Empty_6;
     F.v50 = 4;
-    try {
-        BSTArray_Add_a2010(self, &F.v47);
-    } catch (...) { throw; }
+    BSTArray_Add_a2010(self, &F.v47);
     BSFixedString_Release((clib::BSFixedString*)&F.v48);
     BSFixedString_Release((clib::BSFixedString*)&F.v47);
 
     {
         void* r = MovementPlannerArbiter_GetSingleton();
-        try {
-            BSFixedString_ctor_b1040(&F.v47, (void* const*)r);
-        } catch (...) { throw; }
+        BSFixedString_ctor_b1040(&F.v47, (void* const*)r);
     }
-    try {
-        BSFixedString_ctor_b1040(&F.v48, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
-    } catch (...) { throw; }
+    BSFixedString_ctor_b1040(&F.v48, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
     F.v49 = str_Empty_6;
     F.v50 = 4;
-    try {
-        BSTArray_Add_a2010(self, &F.v47);
-    } catch (...) { throw; }
+    BSTArray_Add_a2010(self, &F.v47);
     BSFixedString_Release((clib::BSFixedString*)&F.v48);
     BSFixedString_Release((clib::BSFixedString*)&F.v47);
 
     {
         void* r = MovementHandlerArbiter_GetSingleton();
-        try {
-            BSFixedString_ctor_b1040(&F.v47, (void* const*)r);
-        } catch (...) { throw; }
+        BSFixedString_ctor_b1040(&F.v47, (void* const*)r);
     }
-    try {
-        BSFixedString_ctor_b1040(&F.v48, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
-    } catch (...) { throw; }
+    BSFixedString_ctor_b1040(&F.v48, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
     F.v49 = subBuf;
     F.v50 = 0x100;
-    try {
-        BSTArray_Add_a2010(self, &F.v47);
-    } catch (...) { throw; }
+    BSTArray_Add_a2010(self, &F.v47);
     BSFixedString_Release((clib::BSFixedString*)&F.v48);
     BSFixedString_Release((clib::BSFixedString*)&F.v47);
 
     {
         void* r = MovementTweenerArbiter_GetSingleton();
-        try {
-            BSFixedString_ctor_b1040(&F.v47, (void* const*)r);
-        } catch (...) { throw; }
+        BSFixedString_ctor_b1040(&F.v47, (void* const*)r);
     }
-    try {
-        BSFixedString_ctor_b1040(&F.v48, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
-    } catch (...) { throw; }
+    BSFixedString_ctor_b1040(&F.v48, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
     F.v49 = str_Empty_6;
     F.v50 = 4;
-    try {
-        BSTArray_Add_a2010(self, &F.v47);
-    } catch (...) { throw; }
+    BSTArray_Add_a2010(self, &F.v47);
     BSFixedString_Release((clib::BSFixedString*)&F.v48);
     BSFixedString_Release((clib::BSFixedString*)&F.v47);
 
     {
         void* r = MovementPostUpdateArbiter_GetArbiterType_1b970();
-        try {
-            BSFixedString_ctor_b1040(&F.v47, (void* const*)r);
-        } catch (...) { throw; }
+        BSFixedString_ctor_b1040(&F.v47, (void* const*)r);
     }
-    try {
-        BSFixedString_ctor_b1040(&F.v48, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
-    } catch (...) { throw; }
+    BSFixedString_ctor_b1040(&F.v48, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
     F.v49 = str_Empty_6;
     F.v50 = 4;
-    try {
-        BSTArray_Add_a2010(self, &F.v47);
-    } catch (...) { throw; }
+    BSTArray_Add_a2010(self, &F.v47);
     BSFixedString_Release((clib::BSFixedString*)&F.v48);
     BSFixedString_Release((clib::BSFixedString*)&F.v47);
 
     {
         void* r = AngleController_GetSingleton();
-        try {
-            BSFixedString_ctor_b1040(&F.v47, (void* const*)r);
-        } catch (...) { throw; }
+        BSFixedString_ctor_b1040(&F.v47, (void* const*)r);
     }
-    try {
-        BSFixedString_ctor_b1040(&F.v48, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
-    } catch (...) { throw; }
+    BSFixedString_ctor_b1040(&F.v48, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
     F.v49 = str_Empty_6;
     F.v50 = 4;
-    try {
-        BSTArray_Add_a20d0(self->agents, &F.v47);
-    } catch (...) { throw; }
+    BSTArray_Add_a20d0(self->agents, &F.v47);
     BSFixedString_Release((clib::BSFixedString*)&F.v48);
     BSFixedString_Release((clib::BSFixedString*)&F.v47);
 
     {
         void* r = StrafingController_GetSingleton();
-        try {
-            BSFixedString_ctor_b1040(&F.v47, (void* const*)r);
-        } catch (...) { throw; }
+        BSFixedString_ctor_b1040(&F.v47, (void* const*)r);
     }
-    try {
-        BSFixedString_ctor_b1040(&F.v48, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
-    } catch (...) { throw; }
+    BSFixedString_ctor_b1040(&F.v48, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
     F.v49 = str_Empty_6;
     F.v50 = 4;
-    try {
-        BSTArray_Add_a20d0(self->agents, &F.v47);
-    } catch (...) { throw; }
+    BSTArray_Add_a20d0(self->agents, &F.v47);
     BSFixedString_Release((clib::BSFixedString*)&F.v48);
     BSFixedString_Release((clib::BSFixedString*)&F.v47);
 
     {
         void* r = MovementHandlerAgentTranslationController_GetControllerName();
-        try {
-            BSFixedString_ctor_b1040(&F.v47, (void* const*)r);
-        } catch (...) { throw; }
+        BSFixedString_ctor_b1040(&F.v47, (void* const*)r);
     }
-    try {
-        BSFixedString_ctor_b1040(&F.v48, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
-    } catch (...) { throw; }
+    BSFixedString_ctor_b1040(&F.v48, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
     F.v49 = str_Empty_6;
     F.v50 = 4;
-    try {
-        BSTArray_Add_a20d0(self->agents, &F.v47);
-    } catch (...) { throw; }
+    BSTArray_Add_a20d0(self->agents, &F.v47);
     BSFixedString_Release((clib::BSFixedString*)&F.v48);
     BSFixedString_Release((clib::BSFixedString*)&F.v47);
 
     {
         void* r = MovementPlannerAgentKeepOffset_GetAgentType_a8690();
-        try {
-            BSFixedString_ctor_b1040(&F.v47, (void* const*)r);
-        } catch (...) { throw; }
+        BSFixedString_ctor_b1040(&F.v47, (void* const*)r);
     }
-    try {
-        BSFixedString_ctor_b1040(&F.v48, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
-    } catch (...) { throw; }
+    BSFixedString_ctor_b1040(&F.v48, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
     F.v49 = str_Empty_6;
     F.v50 = 4;
-    try {
-        BSTArray_Add_a20d0(self->agents, &F.v47);
-    } catch (...) { throw; }
+    BSTArray_Add_a20d0(self->agents, &F.v47);
     BSFixedString_Release((clib::BSFixedString*)&F.v48);
     BSFixedString_Release((clib::BSFixedString*)&F.v47);
 
     {
         void* r = MovementHandlerAgentStairsHelper_GetAgentType_a6680();
-        try {
-            BSFixedString_ctor_b1040(&F.v47, (void* const*)r);
-        } catch (...) { throw; }
+        BSFixedString_ctor_b1040(&F.v47, (void* const*)r);
     }
-    try {
-        BSFixedString_ctor_b1040(&F.v48, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
-    } catch (...) { throw; }
+    BSFixedString_ctor_b1040(&F.v48, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
     F.v49 = str_Empty_6;
     F.v50 = 4;
-    try {
-        BSTArray_Add_a20d0(self->agents, &F.v47);
-    } catch (...) { throw; }
+    BSTArray_Add_a20d0(self->agents, &F.v47);
     BSFixedString_Release((clib::BSFixedString*)&F.v48);
     BSFixedString_Release((clib::BSFixedString*)&F.v47);
 
@@ -351,9 +277,7 @@ extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium)
             --n;
         } while (n);
     }
-    try {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(&F.v51);
-    } catch (...) { throw; }
+    BSTSmallArrayHeapAllocatorCore_Deallocate(&F.v51);
     F.v53[0] = 0;
 L33:
     BSTArrayBase_dtor_e0ca0(F.v53);

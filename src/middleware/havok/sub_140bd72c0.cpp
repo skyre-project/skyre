@@ -66,71 +66,67 @@ extern "C" unsigned long long* ScrapHeap_Allocate(char* heap, unsigned long long
 extern "C" unsigned hkbBehaviorGraph_getNumAttributes(unsigned long long a);  // 140acd730
 extern "C" void hkLifoAllocator_slowBlockFree(char* self, char* p, unsigned n);  // 140aa3430
 
-extern "C" char* sub_140bd72c0(Struct_140bd72c0_a1* self, hkbCharacter* character, unsigned long long behaviorGraph /* src: GUESS (medium) */, char* outputBuf /* src: GUESS (medium) */) {
-    try {
-        unsigned size = 0;
-        unsigned reloadedSize = 0;
-        char* p = (char*)character->ragdollDriver;
-        if (p && hkbRagdollDriver_getRagdoll(p)) {
-            char* q = (char*)character->ragdollDriver;
-            size = 0;
-            if (q) {
-                hkaRagdollInstance* r = (hkaRagdollInstance*)hkbRagdollDriver_getRagdoll(q);
-                hkaSkeleton* s = r->skeleton;
-                reloadedSize = s->bones.size;
-            } else {
-                Struct_140bd72c0_m* m = (Struct_140bd72c0_m*)*(char**)(unsigned long long)0x40;
-                reloadedSize = m->reloadedSize;
-            }
+extern "C" char* sub_140bd72c0(Struct_140bd72c0_a1* self, hkbCharacter* character, unsigned long long behaviorGraph /* src: GUESS (medium) */, char* outputBuf /* src: GUESS (medium) */) throw(...) {
+    unsigned size = 0;
+    unsigned reloadedSize = 0;
+    char* p = (char*)character->ragdollDriver;
+    if (p && hkbRagdollDriver_getRagdoll(p)) {
+        char* q = (char*)character->ragdollDriver;
+        size = 0;
+        if (q) {
+            hkaRagdollInstance* r = (hkaRagdollInstance*)hkbRagdollDriver_getRagdoll(q);
+            hkaSkeleton* s = r->skeleton;
+            reloadedSize = s->bones.size;
         } else {
-            size = 0;
-            reloadedSize = 0;
+            Struct_140bd72c0_m* m = (Struct_140bd72c0_m*)*(char**)(unsigned long long)0x40;
+            reloadedSize = m->reloadedSize;
         }
-
-        unsigned numAttributes = hkbBehaviorGraph_getNumAttributes(behaviorGraph);
-        unsigned r15 = 0;
-        hkbCharacterSetup* setup = character->setup;
-        if (setup) {
-            hkaSkeleton* animationSkeleton = setup->animationSkeleton;
-            if (animationSkeleton) {
-                size = animationSkeleton->bones.size;
-                r15 = animationSkeleton->floatSlots.size;
-            }
-        }
-
-        hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        char* current = (char*)Value->stack.cur;
-        unsigned long long newCurrent = (unsigned long long)current + 0x80;
-        if (Value->stack.slabSize < 0x80 || newCurrent > (unsigned long long)Value->stack.end)
-            current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)Value, 0x80);
-        else
-            Value->stack.cur = (char*)newCurrent;
-
-        hkbGeneratorOutput_InitTrackDescriptors(size, reloadedSize, numAttributes, 0LL, r15, 0x15, current);
-        int outputComputeSize = hkbGeneratorOutput_ComputeSize(0x15, current);
-
-        if (outputBuf) {
-            self->outputBuffer = outputBuf;
-            self->isExternalBuffer = 1;
-        } else {
-            self->isExternalBuffer = 0;
-            void* h = MemoryManager::Instance().GetThreadScrapHeap(0);
-            outputBuf = (char*)ScrapHeap_Allocate((char*)h, 0x10LL * (outputComputeSize >> 4), 0x10);
-            self->outputBuffer = outputBuf;
-        }
-
-        hkbGeneratorOutput_BuildHeader(outputComputeSize, 0x15, current, (unsigned*)outputBuf);
-
-        hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        if (memoryRouter->stack.slabSize < 0x80 ||
-            (unsigned long long)current + 0x80 != (unsigned long long)memoryRouter->stack.cur ||
-            (char*)memoryRouter->stack.firstNonLifoEnd == current)
-            hkLifoAllocator_slowBlockFree((char*)memoryRouter, current, 0x80);
-        else
-            memoryRouter->stack.cur = current;
-
-        return (char*)self;
-    } catch (...) {
-        throw;
+    } else {
+        size = 0;
+        reloadedSize = 0;
     }
+
+    unsigned numAttributes = hkbBehaviorGraph_getNumAttributes(behaviorGraph);
+    unsigned r15 = 0;
+    hkbCharacterSetup* setup = character->setup;
+    if (setup) {
+        hkaSkeleton* animationSkeleton = setup->animationSkeleton;
+        if (animationSkeleton) {
+            size = animationSkeleton->bones.size;
+            r15 = animationSkeleton->floatSlots.size;
+        }
+    }
+
+    hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    char* current = (char*)Value->stack.cur;
+    unsigned long long newCurrent = (unsigned long long)current + 0x80;
+    if (Value->stack.slabSize < 0x80 || newCurrent > (unsigned long long)Value->stack.end)
+        current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)Value, 0x80);
+    else
+        Value->stack.cur = (char*)newCurrent;
+
+    hkbGeneratorOutput_InitTrackDescriptors(size, reloadedSize, numAttributes, 0LL, r15, 0x15, current);
+    int outputComputeSize = hkbGeneratorOutput_ComputeSize(0x15, current);
+
+    if (outputBuf) {
+        self->outputBuffer = outputBuf;
+        self->isExternalBuffer = 1;
+    } else {
+        self->isExternalBuffer = 0;
+        void* h = MemoryManager::Instance().GetThreadScrapHeap(0);
+        outputBuf = (char*)ScrapHeap_Allocate((char*)h, 0x10LL * (outputComputeSize >> 4), 0x10);
+        self->outputBuffer = outputBuf;
+    }
+
+    hkbGeneratorOutput_BuildHeader(outputComputeSize, 0x15, current, (unsigned*)outputBuf);
+
+    hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    if (memoryRouter->stack.slabSize < 0x80 ||
+        (unsigned long long)current + 0x80 != (unsigned long long)memoryRouter->stack.cur ||
+        (char*)memoryRouter->stack.firstNonLifoEnd == current)
+        hkLifoAllocator_slowBlockFree((char*)memoryRouter, current, 0x80);
+    else
+        memoryRouter->stack.cur = current;
+
+    return (char*)self;
 }

@@ -2,7 +2,7 @@
 // sub_140757dc0: predicate on object at *a2 (type byte +0x1a, flags +0x19e), returns bool-like byte
 // sub_1401647c0 = BaseExtraList::IsWornFlagSet, sub_140228e90 = InventoryEntryData::HasQuestObjectAlias
 #include "types/InventoryEntryData.h"
-#include "types/Struct_140228200.h"
+#include "types/_nested.h"
 #include "types/BaseExtraList.h"
 #include "types/TESObjectWEAP.h"
 #include "types/ItemChange.h"
@@ -12,12 +12,12 @@ struct Opaque_140757dc0_unused;
 extern "C" unsigned char ExtraDataList_GetCanNotWear(void* extraList /* src: GUESS (low) */);  // 1401647c0
 
 extern "C" unsigned char sub_140757dc0(Opaque_140757dc0_unused* unused /* src: GUESS (low) */, InventoryEntryData* refPair /* src: GUESS (low) */) {
-    Struct_140228200* secondSlot /* src: GUESS (low) */ = (Struct_140228200*)refPair->extraLists;
+    clib::BSSimpleList<ExtraDataList*>* secondSlot /* src: GUESS (low) */ = (clib::BSSimpleList<ExtraDataList*>*)refPair->extraLists;
     TESBoundObject* form /* src: GUESS (medium) */ = refPair->object;
     unsigned char result /* src: GUESS (medium) */ = 1;
     BaseExtraList* target /* src: GUESS (low) */;
     if (secondSlot) {
-        target = (BaseExtraList*)secondSlot->extraList;
+        target = (BaseExtraList*)secondSlot->item;
     } else {
         target = 0;
     }

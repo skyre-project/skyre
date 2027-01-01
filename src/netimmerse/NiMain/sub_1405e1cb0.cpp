@@ -14,13 +14,9 @@ static_assert(sizeof(Struct_1405e1cb0_self) == 0xED8, "Struct_1405e1cb0_self lay
 // Release refcounted member at +0xED0 (vtbl[1] on last ref), then tail-call sub_1415355b0(this).
 extern "C" void* BSParticleShaderEmitter_dtor_355b0(BSParticleShaderEmitter* self /* src: GUESS (high) */);  // 1415355b0
 
-extern "C" long long sub_1405e1cb0(Struct_1405e1cb0_self* self /* src: GUESS (high) */) {
-    try {
-        NiRefObject* sharedRef = (NiRefObject*)self->sharedRef;  // src: GUESS (medium)
-        if (sharedRef && _InterlockedExchangeAdd((volatile long*)&sharedRef->_refCount, -1) == 1)
-            sharedRef->DeleteThis();
-    } catch (...) {
-        throw;
-    }
+extern "C" long long sub_1405e1cb0(Struct_1405e1cb0_self* self /* src: GUESS (high) */) noexcept {
+    NiRefObject* sharedRef = (NiRefObject*)self->sharedRef;  // src: GUESS (medium)
+    if (sharedRef && _InterlockedExchangeAdd((volatile long*)&sharedRef->_refCount, -1) == 1)
+        sharedRef->DeleteThis();
     return (long long)BSParticleShaderEmitter_dtor_355b0((BSParticleShaderEmitter*)self);
 }

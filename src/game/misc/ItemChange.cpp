@@ -1,7 +1,7 @@
 // ItemChange: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ItemChange.h
 #include "types/ItemChange.h"
-#include "types/Struct_140228200.h"
+#include "types/_nested.h"
 #include "types/InventoryEntryData.h"
 #include "mem_tag_ref20_rwlock_guards.h"
 #include "types/BaseExtraList.h"
@@ -10,7 +10,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/BSExtraData.h"
-#include "types/Struct_14022af40.h"
 #include "types/TESForm.h"
 #include "types/ExtraTextDisplayData.h"
 #include "types/MemoryManager.h"
@@ -82,15 +81,15 @@ struct Hdr {
 float ItemChange::GetItemCurrentCharge() {
     SKD_FN(140228860);
     InventoryEntryData* self = (InventoryEntryData*)this;
-    Struct_140228200* list = (Struct_140228200*)self->extraLists;  // src: GUESS (medium) extraLists as list head
-    if (list && list->extraList) {
-        float result = ExtraDataList_GetCurrentCharge(list->extraList);  // src: GUESS (medium) query result
+    clib::BSSimpleList<ExtraDataList*>* list = (clib::BSSimpleList<ExtraDataList*>*)self->extraLists;  // src: GUESS (medium) extraLists as list head
+    if (list && list->item) {
+        float result = ExtraDataList_GetCurrentCharge(list->item);  // src: GUESS (medium) query result
         if (result != -1.0f)
             return result;
     }
     // Re-read the list pointer; the call above may have changed state.
-    Struct_140228200* listAgain = (Struct_140228200*)self->extraLists;  // src: GUESS (medium) re-read of extraLists
-    BaseExtraList* head = (BaseExtraList*)(listAgain ? (void*)listAgain->extraList : (void*)0);  // src: GUESS (medium) first list entry
+    clib::BSSimpleList<ExtraDataList*>* listAgain = (clib::BSSimpleList<ExtraDataList*>*)self->extraLists;  // src: GUESS (medium) re-read of extraLists
+    BaseExtraList* head = (BaseExtraList*)(listAgain ? (void*)listAgain->item : (void*)0);  // src: GUESS (medium) first list entry
     unsigned enchantRaw = TESEnchantableForm_GetFormBaseCharge(self->object, head);  // src: GUESS (medium) raw enchantment charge (uint16)
     return (float)(int)(unsigned short)enchantRaw;
 }
@@ -99,13 +98,13 @@ float ItemChange::GetItemCurrentCharge() {
 char ItemChange::IsQuestObject() {
     SKD_FN(140228e90);
     InventoryEntryData* self = (InventoryEntryData*)this;
-    Struct_140228200* node = (Struct_140228200*)self->extraLists;  // src: GUESS (medium) list head at +0x08
+    clib::BSSimpleList<ExtraDataList*>* node = (clib::BSSimpleList<ExtraDataList*>*)self->extraLists;  // src: GUESS (medium) list head at +0x08
     char found = 0;  // src: GUESS (medium)
     if (node == 0) return 0;
     do {
-        if (node->next == nullptr && node->extraList == 0) return found;
+        if (node->next == nullptr && node->item == 0) return found;
         if (found != 0) return found;
-        char matched = ExtraDataList_HasQuestObjectAlias(node->extraList);  // src: GUESS (medium)
+        char matched = ExtraDataList_HasQuestObjectAlias(node->item);  // src: GUESS (medium)
         if (matched == 0)
             node = node->next;
         else
@@ -120,10 +119,10 @@ char* ItemChange::GetDisplayFullName() {
     InventoryEntryData* self = (InventoryEntryData*)this;
     BSExtraData* newDisplayData = 0;  // src: GUESS (medium) [retyped newDisplayData -> BSExtraData: GUESS (confidence: medium), read off the code]
     float nameScale = 1.0f;  // src: GUESS (medium)
-    Struct_140228200* extraList = (Struct_140228200*)self->extraLists;  // src: GUESS (medium)
+    clib::BSSimpleList<ExtraDataList*>* extraList = (clib::BSSimpleList<ExtraDataList*>*)self->extraLists;  // src: GUESS (medium)
     void** displayData = 0;  // src: GUESS (medium)
-    if (extraList != 0 && (extraList->next != nullptr || (displayData = 0, extraList->extraList != nullptr))) {
-        displayData = (void**)ExtraDataList_GetTextData((long long)extraList->extraList);
+    if (extraList != 0 && (extraList->next != nullptr || (displayData = 0, extraList->item != nullptr))) {
+        displayData = (void**)ExtraDataList_GetTextData((long long)extraList->item);
         char hasScaleFlag = ExtraDataList_HasExtra(*(long long*)self->extraLists, 0x25);  // src: GUESS (low)
         if (hasScaleFlag != '\0')
             nameScale = ExtraDataList_GetHealthPerc(*(long long*)self->extraLists);
@@ -200,9 +199,9 @@ void ItemChange::SetItemOwnership(TESForm* item /* src: GUESS (medium) */) {
         operator_delete_sized(payload, 0x20);
         return;
     }
-    Struct_140228200* head = (Struct_140228200*)self->extraLists;  // src: GUESS (medium) existing list header
-    if (head && head->extraList) {
-        ExtraDataList_SetOwnership((ExtraDataList*)(head->extraList), item);
+    clib::BSSimpleList<ExtraDataList*>* head = (clib::BSSimpleList<ExtraDataList*>*)self->extraLists;  // src: GUESS (medium) existing list header
+    if (head && head->item) {
+        ExtraDataList_SetOwnership((ExtraDataList*)(head->item), item);
         return;
     }
     ExtraDataList* obj = (ExtraDataList*)(new Payload);  // src: GUESS (medium) new payload object

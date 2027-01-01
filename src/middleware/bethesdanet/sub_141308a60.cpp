@@ -21,18 +21,14 @@ static_assert(sizeof(Struct_141308a60_p) == 0x808, "Struct_141308a60_p layout");
 }
 extern "C" void bnet_SharedMutex_lock_shared();  // 141382200
 extern "C" void bnet_SharedMutex_unlock_shared();  // 141382260
-extern "C" unsigned long long* sub_141308a60(Struct_141308a60_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */) {
+extern "C" unsigned long long* sub_141308a60(Struct_141308a60_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */) throw(...) {
     char* unk18 = (char*)&self->lock;
-    try {
-        if (unk18) ((void (*)(void*))bnet_SharedMutex_lock_shared)(unk18);
-        Struct_141308a60_p* p = (Struct_141308a60_p*)self->session;
-        if (p)
-            *out = p->unk800;
-        else
-            *out = 0;
-        if (unk18) ((void (*)(void*))bnet_SharedMutex_unlock_shared)(unk18);
-        return out;
-    } catch (...) {
-        throw;
-    }
+    if (unk18) ((void (*)(void*))bnet_SharedMutex_lock_shared)(unk18);
+    Struct_141308a60_p* p = (Struct_141308a60_p*)self->session;
+    if (p)
+        *out = p->unk800;
+    else
+        *out = 0;
+    if (unk18) ((void (*)(void*))bnet_SharedMutex_unlock_shared)(unk18);
+    return out;
 }

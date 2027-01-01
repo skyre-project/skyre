@@ -1,7 +1,7 @@
 // name: GRendererD3D1xImpl::PushRenderTarget  // src: SCALEFORM_SDK (slot 8 of the vtable 141ab7768, where the header GRenderer.h has GRenderer::PushRenderTarget)
 // sub_14118e0a0: pushes current render target / viewport state and configures new render target on D3D11 context
 #include "types/Struct_14118daa0.h"
-#include "types/GVClass_141ab7768.h"
+#include "types/GRendererD3D1xImpl.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
@@ -106,7 +106,7 @@ struct SavedState {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_14118e0a0(GVClass_141ab7768* renderer /* src: GUESS (low) */, float* viewRect /* src: GUESS (low) */, void* renderTarget /* src: GUESS (low) */) {
+extern "C" void sub_14118e0a0(GRendererD3D1xImpl* renderer /* src: GUESS (low) */, float* viewRect /* src: GUESS (low) */, void* renderTarget /* src: GUESS (low) */) {
     SavedState saved;
     float* matrixBase = &renderer->viewportScaleX;
     __m128 matrixRow = _mm_loadu_ps(matrixBase);

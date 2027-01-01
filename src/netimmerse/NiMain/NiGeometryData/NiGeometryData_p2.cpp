@@ -22,14 +22,6 @@ struct Struct_140efb5f0_block {
 };
 static_assert(sizeof(Struct_140efb5f0_block) == 0x20, "Struct_140efb5f0_block layout");
 }
-namespace {
-// Struct_140efb5f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140efb5f0_self {
-    Struct_140efb5f0_block* textures;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140efb5f0_self) == 0x8, "Struct_140efb5f0_self layout");
-}
-
 // sub_140efaa20  name: NiGeometryData::CreateNormals  // src: FO4_PDB (NiGeometryData::CreateNormals, Diaphora partial match (Local affinity, ratio 0.660) below 0.7, agrees with candidate rank 1+Haiku, and the LE name triangle closes (SE -> LE -> FO4 by Bethesda name))
 // sub_140efaa20: lazily allocates a 12-byte-per-entry table at obj+0x30 (sized by obj+0x10 and obj+0x16 flags), optionally zeroing it.
 unsigned long long NiGeometryData::CreateNormals(char zeroFill /* src: GUESS (medium) */) {
@@ -55,10 +47,10 @@ unsigned long long NiGeometryData::CreateNormals(char zeroFill /* src: GUESS (me
 // sub_140efb5f0 -- allocate n*8 bytes from the memory manager (align arg=a3, aligned=1); store ptr at *self; return self.
 void* NiGeometryData::AllocateTextures(unsigned count /* src: GUESS (medium) */, int alignment /* src: GUESS (medium) */) {
     SKD_FN(140efb5f0);
-    Struct_140efb5f0_self* self = (Struct_140efb5f0_self*)this;
+    NiGeometryData* self = (NiGeometryData*)this;
     unsigned byteSize = count * 8;  // src: GUESS (high) -- 8-byte elements
     // one-time init of the memory manager singleton (state 2 = ready)
     Struct_140efb5f0_block* block = (Struct_140efb5f0_block*)MemoryManager::Instance().Allocate(byteSize, alignment, true);  // src: GUESS (medium)
-    self->textures = block;
+    (*(Struct_140efb5f0_block**)self) = block;
     return self;
 }

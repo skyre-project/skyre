@@ -1,7 +1,7 @@
 // name: ModManagerMenu_ConfirmDelete  // src: GUESS (confidence: medium) (shows a message box whose callback deletes the mod of the object)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/IMessageBoxCallback.h"
-#include "types/Struct_140cf5a40.h"
+#include "types/GFxValue__ObjectInterface.h"
 #include "types/Struct_140571400.h"
 #include "types/ModManager__DeleteMod_ConfirmCallback.h"
 #include "types/MessageBoxData.h"
@@ -40,9 +40,9 @@ extern "C" unsigned int sub_1405b40a0(Struct_140571400* movieObject /* src: GUES
         void** unk10 = &modConfirmCallback->deleteModObjectInterface;
         *unk10 = 0;
         modConfirmCallback->deleteModType = (int)movieObject->typeFlags;
-        modConfirmCallback->unk20 = movieObject->payload;
+        modConfirmCallback->unk20 = (void*)movieObject->payload;
         if ((unsigned char)(movieObject->typeFlags >> 6) & 1) {
-            Struct_140cf5a40* unk00 = movieObject->objectInterface;
+            GFxValue__ObjectInterface* unk00 = movieObject->objectInterface;
             *unk10 = unk00;
             GFxValue_ObjectInterface_ObjectAddRef(unk00, (char*)unk10, (int*)movieObject->payload);
         }

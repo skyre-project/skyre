@@ -13,16 +13,12 @@ struct Struct_14071c320_self {
 static_assert(sizeof(Struct_14071c320_self) == 0x10, "Struct_14071c320_self layout");
 }
 
-extern "C" void sub_14071c320(Struct_14071c320_self* self /* src: GUESS (medium) */) {
-    try {
-        NiRefObject* obj = (NiRefObject*)self->refObject;  // src: GUESS (medium)
-        if (obj) {
-            // Refcount is the long at +8 of the object; the last release calls the vtbl's destructor slot.
-            if (_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1) {
-                obj->DeleteThis();
-            }
+extern "C" void sub_14071c320(Struct_14071c320_self* self /* src: GUESS (medium) */) noexcept {
+    NiRefObject* obj = (NiRefObject*)self->refObject;  // src: GUESS (medium)
+    if (obj) {
+        // Refcount is the long at +8 of the object; the last release calls the vtbl's destructor slot.
+        if (_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1) {
+            obj->DeleteThis();
         }
-    } catch (...) {
-        throw;
     }
 }

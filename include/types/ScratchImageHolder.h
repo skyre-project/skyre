@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct ScratchImageHolder {
-    SKD_METHOD void Destruct_141014980();               // sub_141014980
+    __declspec(noinline) void Destruct_141014980() noexcept;               // sub_141014980
 };

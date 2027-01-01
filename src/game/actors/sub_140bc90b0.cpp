@@ -2,7 +2,7 @@
 // sub_140bc90b0 -- state-machine step: acquire the slot's payload ref for states 1 / 5
 #include "types/Struct_140bc7980.h"
 #include "polymorphic_object.h"
-#include "types/BSResourceCacheEntry.h"
+#include "types/BSResourceEntry.h"
 #include <intrin.h>
 
 extern "C" {
@@ -34,7 +34,7 @@ __forceinline void release(RC* p) {
 }
 
 extern "C" unsigned sub_140bc90b0(Struct_140bc7980* owner /* src: GUESS (low) */,
-                                  BSResourceCacheEntry* slot /* src: GUESS (medium) */,
+                                  BSResourceEntry* slot /* src: GUESS (medium) */,
                                   int* outFlag /* src: GUESS (medium) */) {
     int state = slot->refCount;  // src: GUESS (medium) state word at slot+0xC
     RC* held = 0;  // src: GUESS (medium) ref we currently hold
@@ -53,8 +53,8 @@ extern "C" unsigned sub_140bc90b0(Struct_140bc7980* owner /* src: GUESS (low) */
         for (;;) {
             stateMask = state & 0x70000000;
             if (state != 1) break;
-            payload = (RC*)slot->stream;
-            cur = (RC*)_InterlockedCompareExchange64((volatile long long*)&slot->stream, (long long)payload, (long long)payload);
+            payload = (RC*)slot->resourceStream;
+            cur = (RC*)_InterlockedCompareExchange64((volatile long long*)&slot->resourceStream, (long long)payload, (long long)payload);
             if (cur != held) {
                 old = held;
                 if (cur) addref(cur);
@@ -62,7 +62,7 @@ extern "C" unsigned sub_140bc90b0(Struct_140bc7980* owner /* src: GUESS (low) */
                 if (old) release(old);
             }
             if (held == payload) {
-                latest = (RC*)slot->stream;
+                latest = (RC*)slot->resourceStream;
                 if (payload != latest) {
                     if (latest) addref(latest);
                     if (payload) release(payload);
@@ -97,8 +97,8 @@ extern "C" unsigned sub_140bc90b0(Struct_140bc7980* owner /* src: GUESS (low) */
         state = slot->refCount;
     }
     if (stateMask == 0x50000000) {
-        payload2 = (RC*)slot->stream;
-        cur = (RC*)_InterlockedCompareExchange64((volatile long long*)&slot->stream, (long long)payload2, (long long)payload2);
+        payload2 = (RC*)slot->resourceStream;
+        cur = (RC*)_InterlockedCompareExchange64((volatile long long*)&slot->resourceStream, (long long)payload2, (long long)payload2);
         if (cur != held) {
             old = held;
             if (cur) addref(cur);
@@ -106,7 +106,7 @@ extern "C" unsigned sub_140bc90b0(Struct_140bc7980* owner /* src: GUESS (low) */
             if (old) release(old);
         }
         if (held == payload2) {
-            latest = (RC*)slot->stream;
+            latest = (RC*)slot->resourceStream;
             if (payload2 != latest) {
                 if (latest) addref(latest);
                 if (payload2) release(payload2);

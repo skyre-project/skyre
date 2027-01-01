@@ -8,7 +8,6 @@
 #include "types/GASGlobalContext.h"
 #include "types/GASEnvironment.h"
 #include "types/GASObject.h"
-#include "types/Struct_140d67b60.h"
 #include "types/Struct_140d18dc0.h"
 #include "types/GMemoryHeap.h"
 #include <intrin.h>
@@ -86,7 +85,7 @@ inline void PushStr(long long arr, char* s) {
 
 // Interned string for text[0..len) (len <= 0 -> the env root's empty string node at +0x10).
 inline char* MakeStr(char* env, const char* text, int len) {
-    char* root = *(char**)&(Struct_140d67b60*)((GASEnvironment*)env)->StringContext_pContext;
+    char* root = *(char**)&(GASGlobalContext*)((GASEnvironment*)env)->StringContext_pContext;
     if (len <= 0) return ((Struct_MakeStr_root*)root)->unk10;
     return (char*)GASStringManager_CreateStringNode_0a130(((Struct_MakeStr_root*)root)->unk4F8, (char*)text, (unsigned long long)(long long)len);
 }

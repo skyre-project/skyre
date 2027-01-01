@@ -1,6 +1,5 @@
 // name: NiDumpAVObjectLine  // src: GUESS (confidence: medium) (writes one indented RTTI-name/address/node-name line to the NiDump-*.xls stream)
 // sub_140f02650: dumps a single NiAVObject node line to the NiDump stream
-#include "types/Struct_140ef51b0.h"
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
@@ -74,7 +73,7 @@ extern "C" void sub_140f02650(DumpContext* ctx /* src: GUESS (medium) */, NiAVOb
     SafeSprintf(ptrBuf, 0x10, " (0x%p) ", obj);
     ctx->stream->WriteStr(ptrBuf, strlen(ptrBuf));
 
-    const Struct_140ef51b0* name = (Struct_140ef51b0*)obj->m_kName;  // src: GUESS (high) (node name, falls back to ancestors)
+    const char* name = (const char*)obj->m_kName;  // src: GUESS (high) (node name, falls back to ancestors)
     if (name) {
         ctx->stream->WriteStr((const char*)name, strlen((const char*)name));
     } else {
@@ -83,7 +82,7 @@ extern "C" void sub_140f02650(DumpContext* ctx /* src: GUESS (medium) */, NiAVOb
             if (!parent) {
                 break;
             }
-            name = (Struct_140ef51b0*)parent->m_kName;
+            name = (const char*)parent->m_kName;
             parent = parent->m_pkParent;
         } while (!name);
 

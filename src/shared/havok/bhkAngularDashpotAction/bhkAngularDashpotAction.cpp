@@ -145,28 +145,24 @@ __int64 bhkAngularDashpotAction::Destruct(__int64 unused /* src: GUESS (high) */
 void** bhkAngularDashpotAction::CreateClone(long long context /* src: GUESS (low) */) {
     SKD_FN(1410bc980);
     void** result;  // src: GUESS (medium) new object, or null if allocation failed
-    try {
-        void** allocated = (void**)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (low)
-        result = allocated;
-        if (allocated) {
-            bhkRefObject_ctor(allocated);  // src: GUESS (low)
-            result[3] = 0;
-            *result = bhkAction_vftable;
-            ++bhkAction_iCount;
-            *result = bhkBinaryAction_vftable;
-            ++g_bhkAngularDashpotAction_ctor_count;
-            *result = bhkAngularDashpotAction_vftable;
-            ++g_bhkAngularDashpotAction_count;
-        } else {
-            result = nullptr;
-        }
-        SpinLock_Acquire();
-        // vfunc slot 0x35 (+0x1A8) on this, not yet named in the header
-        ((void (*)(char*, void**, long long))(*(const bhkAngularDashpotAction_vtbl**)this)->CopyMembers)((char*)this, result, context);
-        SpinLock_Release();
-    } catch (...) {
-        throw;
+    void** allocated = (void**)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (low)
+    result = allocated;
+    if (allocated) {
+        bhkRefObject_ctor(allocated);  // src: GUESS (low)
+        result[3] = 0;
+        *result = bhkAction_vftable;
+        ++bhkAction_iCount;
+        *result = bhkBinaryAction_vftable;
+        ++g_bhkAngularDashpotAction_ctor_count;
+        *result = bhkAngularDashpotAction_vftable;
+        ++g_bhkAngularDashpotAction_count;
+    } else {
+        result = nullptr;
     }
+    SpinLock_Acquire();
+    // vfunc slot 0x35 (+0x1A8) on this, not yet named in the header
+    ((void (*)(char*, void**, long long))(*(const bhkAngularDashpotAction_vtbl**)this)->CopyMembers)((char*)this, result, context);
+    SpinLock_Release();
     return result;
 }
 

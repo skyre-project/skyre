@@ -11,13 +11,9 @@ extern "C" char DAT_1420d90c8[];
 extern "C" void (*DAT_1417ff5c8)(void*);
 
 extern "C" void sub_1417c6720() noexcept {
-  try {
     g_BSResource_LooseFileLocation_2 = vftable_1417ff6e0;
     ((void (*)(void*))BSFixedString_Release)((void*)DAT_1420d90c8);
     g_BSResource_LooseFileLocation_2 = vftable_1417ff5b8;
     if (DAT_1420d90c0)
-      BSResource_Location_vftable_slot2(&g_BSResource_LooseFileLocation_2);
-  } catch (...) {
-    throw;
-  }
+  BSResource_Location_vftable_slot2(&g_BSResource_LooseFileLocation_2);
 }

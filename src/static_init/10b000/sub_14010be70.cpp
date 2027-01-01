@@ -10,12 +10,8 @@ extern "C" char DAT_14369ad08[];
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 
-extern "C" long long* sub_14010be70() {
-    try {
-        BSTArrayHeapAllocator_ctor(g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator);
-        BSTArrayBase_ctor(g_MemoryManager_Shutdown_bb9b0_BSTArrayBase);
-    } catch (...) {
-        throw;
-    }
+extern "C" long long* sub_14010be70() throw(...) {
+    BSTArrayHeapAllocator_ctor(g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator);
+    BSTArrayBase_ctor(g_MemoryManager_Shutdown_bb9b0_BSTArrayBase);
     return (long long*)g_UpdateFrameCounterAndCycleIndex_float;
 }

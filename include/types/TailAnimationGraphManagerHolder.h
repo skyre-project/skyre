@@ -53,8 +53,8 @@ struct TailAnimationGraphManagerHolder : public WeaponAnimationGraphManagerHolde
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TailAnimationGraphManagerHolder* Construct(char* src);           // sub_140556e70
-    SKD_METHOD void SetManagerAsDependent(void* queryObj /* src: GUESS (low) */);     // sub_140557000
-    SKD_METHOD void DetachWeaponManagerImpl(void* queryRef /* src: GUESS (medium) */); // sub_1405570b0
+    __declspec(noinline) void SetManagerAsDependent(void* queryObj /* src: GUESS (low) */);     // sub_140557000
+    __declspec(noinline) void DetachWeaponManagerImpl(void* queryRef /* src: GUESS (medium) */); // sub_1405570b0
     SKD_METHOD TailAnimationGraphManagerHolder* DeletingDtor(unsigned int flag /* src: GUESS (low) (bit 0 requests free) */);       // sub_140557240
     SKD_METHOD void Destruct();                         // sub_140556fa0
 };

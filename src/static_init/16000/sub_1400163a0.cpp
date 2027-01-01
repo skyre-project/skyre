@@ -1,13 +1,9 @@
 // name: FixedString_Frame_Duration_Init  // src: EXE (constructs the BSFixedString at 1431a5448 from "Frame Duration")
-// sub_1400163a0 -- static-initializer thunk: init(&DAT_1431a5448, desc); atexit(dtor).
-// Template family (src/e1b/tricks.md #1). VA 0x1400163a0, size 39; string-literal descriptor "Frame Duration".
-#include <stdlib.h>
+#include "static_object.h"
 
-extern "C" void BSFixedString_ctor_b0f90(void* obj, const char* desc);  // 140eb0f90
-extern "C" void BSFixedString_Release_On_45990(void);  // 141745990
 extern "C" char DAT_1431a5448[];
+extern "C" void BSFixedString_Release_On_45990();
 
-extern "C" void sub_1400163a0(void) {
-  BSFixedString_ctor_b0f90(DAT_1431a5448, "Frame Duration");
-  atexit((void (*)(void))BSFixedString_Release_On_45990);
+extern "C" void sub_1400163a0() {
+    static_object::String(DAT_1431a5448, "Frame Duration", BSFixedString_Release_On_45990);
 }

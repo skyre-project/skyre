@@ -1,5 +1,6 @@
 // CombatTargetSelector: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatTargetSelector.h
+#include "static_name_hash.h"
 #include <float.h>
 #include "combat_fighters.h"
 #include "types/BGSEncounterZone.h"
@@ -50,9 +51,6 @@ extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_143254b84;
 extern "C" unsigned DAT_143254b80;
 extern "C" char DAT_141955e38[];
-extern "C" unsigned BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" float DAT_14324430c;
 extern "C" float DAT_1420b9d90, DAT_1420b9d94, DAT_1420b9d98, DAT_1420b9d9c, DAT_1420b9da0, DAT_1420b9da4,
     DAT_1420b9da8, DAT_1420b9dac, DAT_1420b9db0, DAT_1420b9db4, DAT_1420b9db8, DAT_1420b9dbc, DAT_1420b9dc0;
@@ -113,21 +111,17 @@ extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...)
 // CombatTargetSelector ctor: sets NiRefObject/CombatTargetSelector vtables, fields, calls sub_140561900(target, this).
 CombatTargetSelector* CombatTargetSelector::Construct(long long target /* src: GUESS (medium) */, int aePriority /* name src: FO4_PDB */) {
     SKD_FN(140861ce0);
-    try {
-        // first vtable is the base NiRefObject one, replaced below by the derived one
-        *(void**)this = NiRefObject_vftable;
-        this->_refCount = 0;
-        _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-        *(void**)this = CombatTargetSelector_vftable;
-        *(long long*)&this->combatController = target;
-        this->target = 0;
-        this->priority = aePriority;
-        this->flags = 1;
-        // registers this selector with the target
-        CombatController_AddTargetSelector((char*)target, this);
-    } catch (...) {
-        throw;
-    }
+    // first vtable is the base NiRefObject one, replaced below by the derived one
+    *(void**)this = NiRefObject_vftable;
+    this->_refCount = 0;
+    _InterlockedIncrement(&NiRefObject_ms_uiObjects);
+    *(void**)this = CombatTargetSelector_vftable;
+    *(long long*)&this->combatController = target;
+    this->target = 0;
+    this->priority = aePriority;
+    this->flags = 1;
+    // registers this selector with the target
+    CombatController_AddTargetSelector((char*)target, this);
     return this;
 }
 
@@ -187,24 +181,10 @@ void CombatTargetSelector::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name 
 }
 
 // sub_140861f40  name: CombatTargetSelector::GetObjectType  // src: LE_MAP (?GetObjectType@CombatTargetSelector@@UBEIXZ, matched by vtable slot 0x2 of CombatTargetSelector)
-// sub_140861f40: magic-static init of a per-TLS-slot guarded unsigned (CombatTargetSelector id)
 unsigned CombatTargetSelector::GetTypeId() {
     SKD_FN(140861f40);
-    try {
-        unsigned tlsSlot = g_tls_index;  // src: GUESS (medium) TLS slot index for this module
-        // Per-thread block indexed by the slot; guard value lives at +0x2a08.
-        ModuleTlsBlock* threadLocal = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsSlot * 8);  // src: GUESS (medium) per-thread storage block
-        if (CombatTargetSelector_GetObjectType_guard <= threadLocal->initThreadEpoch)
-            return CombatTargetSelector_GetObjectType_static_int;
-        crt_Init_thread_header(&CombatTargetSelector_GetObjectType_guard);
-        if (CombatTargetSelector_GetObjectType_guard != -1)
-            return CombatTargetSelector_GetObjectType_static_int;
-        CombatTargetSelector_GetObjectType_static_int = BSCRC32_Hash(str_CombatTargetSelector);
-        crt_Init_thread_footer(&CombatTargetSelector_GetObjectType_guard);
-        return CombatTargetSelector_GetObjectType_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatTargetSelector");
+    return type;
 }
 
 namespace {

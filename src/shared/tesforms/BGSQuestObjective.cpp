@@ -284,18 +284,14 @@ struct RelGuard {
 // Runs base init, sets the default name from DAT_141b58020, then zeroes the objective's fields.
 BGSQuestObjective* BGSQuestObjective::Construct() {
     SKD_FN(14039ae80);
-    try {
-        BGSLocalizedString_ctor(this);
-        this->index = 0;
-        UpdateTaggedString(this, str_Empty_19);
-        *(unsigned short*)&this->initialized = 0;
-        this->ownerQuest = nullptr;
-        this->flags = 0;
-        this->numTargets = 0;
-        this->targets = nullptr;
-    } catch (...) {
-        throw;
-    }
+    BGSLocalizedString_ctor(this);
+    this->index = 0;
+    UpdateTaggedString(this, str_Empty_19);
+    *(unsigned short*)&this->initialized = 0;
+    this->ownerQuest = nullptr;
+    this->flags = 0;
+    this->numTargets = 0;
+    this->targets = nullptr;
     return this;
 }
 

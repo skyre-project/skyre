@@ -19,30 +19,26 @@ static_assert(sizeof(Struct_14108a2a0_base) == 0x18, "Struct_14108a2a0_base layo
 
 extern "C" unsigned int DAT_14369a278;
 
-extern "C" unsigned int sub_14108a2a0(bhkBvTreeShape* self /* src: GUESS (high) */) {
+extern "C" unsigned int sub_14108a2a0(bhkBvTreeShape* self /* src: GUESS (high) */) throw(...) {
     unsigned int savedTag;  // src: GUESS (low)
-    try {
-        // Per-thread tag slot, looked up via the TLS block; restored before returning.
-        unsigned int* threadTag = &tls_memContext;  // src: GUESS (medium)
-        savedTag = *threadTag;
-        *threadTag = MC_HAVOK_SHAPE;
-        hkReferencedObject* refObj = self->referencedObject;  // src: GUESS (low)
-        if (refObj) {
-            char* nativeObj = (*(char* (**)(void*))(*(char**)refObj + 0x20))(refObj);  // src: GUESS (low)
-            if (nativeObj) {
-                Struct_14108a2a0_base* base = (Struct_14108a2a0_base*)(nativeObj - 0x20);  // src: GUESS (low)
-                if (base) {
-                    NiRefObject* counted = (NiRefObject*)base->counted;  // src: GUESS (low)
-                    if (counted) {
-                        if (_InterlockedExchangeAdd((volatile long*)&counted->_refCount, -1) == 1)
-                            counted->DeleteThis();
-                    }
+    // Per-thread tag slot, looked up via the TLS block; restored before returning.
+    unsigned int* threadTag = &tls_memContext;  // src: GUESS (medium)
+    savedTag = *threadTag;
+    *threadTag = MC_HAVOK_SHAPE;
+    hkReferencedObject* refObj = self->referencedObject;  // src: GUESS (low)
+    if (refObj) {
+        char* nativeObj = (*(char* (**)(void*))(*(char**)refObj + 0x20))(refObj);  // src: GUESS (low)
+        if (nativeObj) {
+            Struct_14108a2a0_base* base = (Struct_14108a2a0_base*)(nativeObj - 0x20);  // src: GUESS (low)
+            if (base) {
+                NiRefObject* counted = (NiRefObject*)base->counted;  // src: GUESS (low)
+                if (counted) {
+                    if (_InterlockedExchangeAdd((volatile long*)&counted->_refCount, -1) == 1)
+                        counted->DeleteThis();
                 }
             }
         }
-        *threadTag = savedTag;
-    } catch (...) {
-        throw;
     }
+    *threadTag = savedTag;
     return savedTag;  // src: GUESS (low)
 }

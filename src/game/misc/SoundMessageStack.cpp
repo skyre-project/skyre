@@ -1,7 +1,6 @@
 // SoundMessageStack: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SoundMessageStack.h
 #include "types/SoundMessageStack.h"
-#include "types/Struct_140cd50a0.h"
 #include <windows.h>
 #include "mem_tag_scope_alloc_free.h"
 #include "types/Struct_140cd0040.h"
@@ -73,7 +72,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // Timed-out pending-entry release or push onto a0+8 list (sub_140cd50a0).
 void SoundMessageStack::Push(void* pending__p) {
     SKD_FN(140cd50a0);
-    Struct_140cd50a0* self /* src: GUESS (low) */ = (Struct_140cd50a0*)this;
+    SoundMessageStack* self /* src: GUESS (low) */ = (SoundMessageStack*)this;
     Struct_140cd50a0_pending* pending /* src: GUESS (medium) */ = (Struct_140cd50a0_pending*)pending__p;
     if (pending->message) {
         // Drop the entry if the list is busy and has waited over 1000 ms; otherwise push it onto the head.
@@ -98,7 +97,7 @@ void SoundMessageStack::Push(void* pending__p) {
 // allowed (+4 flag) allocate a fresh 0x40-byte zeroed node from the MemoryManager and stamp GetTickCount into +0x10.
 void* SoundMessageStack::Pop() {
     SKD_FN(140cd5130);
-    Struct_140cd50a0* self = (Struct_140cd50a0*)this;
+    SoundMessageStack* self = (SoundMessageStack*)this;
     PoolNode* head = (PoolNode*)self->top;  // src: GUESS (high) (comment: head at +8)
     if (head) {
         self->top = head->nextFree;
@@ -117,7 +116,7 @@ void* SoundMessageStack::Pop() {
 // Drains sub_140cd5130 nodes: releases each node's +0x18 ref, frees it (size 0x40), restores flag byte at +4.
 long long SoundMessageStack::DrainPendingNodes() {
     SKD_FN(140cd5210);
-    Struct_140cd50a0* self /* src: GUESS (medium) */ = (Struct_140cd50a0*)this;
+    SoundMessageStack* self /* src: GUESS (medium) */ = (SoundMessageStack*)this;
     char savedFlag = self->canAllocate;  // src: GUESS (low) flag byte at +4, restored after the drain
     self->canAllocate = 0;
     Struct_140cd0040* head = (Struct_140cd0040*)SoundMessageStack_Pop(self);  // src: GUESS (medium) first node from the pool walk

@@ -28,20 +28,16 @@ struct HkLifoEntry {
 };
 }  // namespace
 
-extern "C" void* sub_140bd8ea0(HkLifoEntry* self /* src: GUESS (high) */) {
-    try {
-        char* p = self->ptr;
-        int32_t sz = ((self->count << 6) + 0x7F) & ~0x7F;
-        hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int32_t alignedSz = (sz + 0xF) & ~0xF;
-        if (sz <= tls->stack.slabSize &&
-            p + (intptr_t)alignedSz == (char*)tls->stack.cur &&
-            (char*)tls->stack.firstNonLifoEnd != p) {
-            tls->stack.cur = p;
-            return tls;
-        }
-        return hkLifoAllocator_slowBlockFree(tls, p, alignedSz);
-    } catch (...) {
-        throw;
+extern "C" void* sub_140bd8ea0(HkLifoEntry* self /* src: GUESS (high) */) throw(...) {
+    char* p = self->ptr;
+    int32_t sz = ((self->count << 6) + 0x7F) & ~0x7F;
+    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int32_t alignedSz = (sz + 0xF) & ~0xF;
+    if (sz <= tls->stack.slabSize &&
+        p + (intptr_t)alignedSz == (char*)tls->stack.cur &&
+        (char*)tls->stack.firstNonLifoEnd != p) {
+        tls->stack.cur = p;
+        return tls;
     }
+    return hkLifoAllocator_slowBlockFree(tls, p, alignedSz);
 }

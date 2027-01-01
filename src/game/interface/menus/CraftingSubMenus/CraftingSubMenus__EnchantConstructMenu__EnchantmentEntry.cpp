@@ -35,22 +35,18 @@ __int64 CraftingSubMenus__EnchantConstructMenu__EnchantmentEntry::InitDisplayDat
         void* extra;  // src: GUESS (low)
     };
     Slot slot;  // src: GUESS (low)
-    try {
-        long long valueHandle = (long long)this->GetEntryName();  // src: GUESS (low)
-        slot.data = 0;
-        slot.flags = 4;
-        slot.extra = (void*)valueHandle;
-        GFxValue_ObjectInterface_SetMember(ctx->unk00, ctx->unk10, str_text, &slot.data,
-                                           (ctx->unk08 & 0x8F) == 8);
-        unsigned int releasedFlag = slot.flags >> 6;  // src: GUESS (medium)
-        // Release only when the lookup set bit 6 (the GFxValue owns a reference).
-        if ((slot.flags & 0x40) != 0) {
-            GFxValue_ObjectInterface_ObjectRelease(slot.data, &slot.data, slot.extra);
-        }
-        return releasedFlag;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    long long valueHandle = (long long)this->GetEntryName();  // src: GUESS (low)
+    slot.data = 0;
+    slot.flags = 4;
+    slot.extra = (void*)valueHandle;
+    GFxValue_ObjectInterface_SetMember(ctx->unk00, ctx->unk10, str_text, &slot.data,
+                                       (ctx->unk08 & 0x8F) == 8);
+    unsigned int releasedFlag = slot.flags >> 6;  // src: GUESS (medium)
+    // Release only when the lookup set bit 6 (the GFxValue owns a reference).
+    if ((slot.flags & 0x40) != 0) {
+        GFxValue_ObjectInterface_ObjectRelease(slot.data, &slot.data, slot.extra);
     }
+    return releasedFlag;  // src: GUESS (low)
 }
 
 // sub_140926b60  name: CraftingSubMenus::EnchantConstructMenu::EnchantmentEntry::Show3D  // src: LE_MAP (?Show3D@EnchantmentEntry@EnchantConstructMenu@CraftingSubMenus@@UAEX_N@Z, matched by vtable slot 0x2 of CraftingSubMenus::EnchantConstructMenu::EnchantmentEntry)

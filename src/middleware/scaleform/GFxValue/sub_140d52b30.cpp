@@ -5,7 +5,7 @@
 #include "types/GFxSprite.h"
 #include "types/GFxMovieRoot.h"
 #include <stdint.h>
-#include "types/GVClass_141a2c670.h"
+#include "types/GASArrayObject.h"
 #include "types/GFxValue.h"
 #include "types/GASEnvironment.h"
 
@@ -78,7 +78,7 @@ extern "C" char* GASValue_ToObject(char* self, char* environment);  // 140d0e3b0
 extern "C" unsigned char GASEnvironment_GetVariable(char* self, void* varname, unsigned char* presult, void* pwithStack, void* ppnewTarget, void* powner, int excludeFlags);  // 140d27e80
 extern "C" bool GASEnvironment_SetVariable(long long* self, long long*** path, long long value, long long* pwithStack, bool doDisplayErrors);  // 140d2e740
 extern "C" void GFxMovieRoot_AddStickyVariable(GFxMovieRoot* movieRoot, void** varPath, unsigned char* src, int setMode);  // 140d42a40
-extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* self, char* environment);  // 140d6aaf0
+extern "C" GASArrayObject* GASArrayObject_ctor_6aaf0(char* self, char* environment);  // 140d6aaf0
 extern "C" void GASArrayObject_Resize(char* self, int newLength);  // 140d6d6a0
 extern "C" void GASArrayObject_SetElement(char* self, int a2, unsigned char* src);  // 140d6d860
 

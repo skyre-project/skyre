@@ -12,17 +12,13 @@ struct Struct_1412fa020_self {
 };
 static_assert(sizeof(Struct_1412fa020_self) == 0x100, "Struct_1412fa020_self layout");
 }
-extern "C" void bnet_JobShard_dtor_f9f20(void* p);  // 1412f9f20
+extern "C" void bnet_JobShard_dtor_f9f20(void* p) throw(...);  // 1412f9f20
 extern "C" char DAT_141ae63e8[];
 extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
 
-extern "C" void sub_1412fa020(Struct_1412fa020_self* self) {
-    try {
-        CRT_EHVectorDestructorIterator(&self->jobShards, 0x40, 2, bnet_JobShard_dtor_f9f20);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1412fa020(Struct_1412fa020_self* self) noexcept {
+    CRT_EHVectorDestructorIterator(&self->jobShards, 0x40, 2, bnet_JobShard_dtor_f9f20);
     self->iProducerConsumerQueueJobVtbl = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
 }

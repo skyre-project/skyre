@@ -403,18 +403,14 @@ void BSParticleShader::SetupGeometry(uint8_t* a_pass /* src: GUESS (low) */) {
 // BSParticleShader ctor: sets vtables, clears global, runs two init calls, optional tail call on a2&1; returns this.
 BSParticleShader* BSParticleShader::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14157a870);
-    try {
-        (*(void**)this) = BSParticleShader_vftable;
-        (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = BSParticleShader_vftable_NiBoneMatrixSetterI;
-        this->__vftable_BSReloadShaderI_ = BSParticleShader_vftable_BSReloadShaderI;
-        g_BSParticleShader_ptr = nullptr;
-        this->DeleteShaders();
-        this->BSShader::Destruct();
-        if (flags & 1)  // bit 0 requests the extra init step
-            operator_delete_sized(this, 0x90);
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = BSParticleShader_vftable;
+    (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = BSParticleShader_vftable_NiBoneMatrixSetterI;
+    this->__vftable_BSReloadShaderI_ = BSParticleShader_vftable_BSReloadShaderI;
+    g_BSParticleShader_ptr = nullptr;
+    this->DeleteShaders();
+    this->BSShader::Destruct();
+    if (flags & 1)  // bit 0 requests the extra init step
+        operator_delete_sized(this, 0x90);
     return this;
 }
 

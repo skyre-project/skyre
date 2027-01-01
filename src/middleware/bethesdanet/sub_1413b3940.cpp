@@ -3,13 +3,9 @@
 extern "C" void bnet_Operation_dtor_03f90(void** self);  // 141303f90
 
 extern "C" void sub_1413b3940(void** self) noexcept {
-    try {
-        void (*f)(void*) = (void (*)(void*))self[6];
-        if (f)
-            f(self[5]);
-        self[5] = 0;
-    } catch (...) {
-        throw;
-    }
+    void (*f)(void*) = (void (*)(void*))self[6];
+    if (f)
+        f(self[5]);
+    self[5] = 0;
     bnet_Operation_dtor_03f90(self);
 }

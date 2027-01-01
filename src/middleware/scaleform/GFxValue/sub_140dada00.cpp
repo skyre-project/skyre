@@ -2,10 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dada00: builds/updates a Point-state record on a1 and releases it (refcount dec + tail release).
 #include "types/GASEnvironment.h"
-#include "types/Struct_140d67b60.h"
 #include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
-#include "types/GVClass_141a327d8.h"
+#include "types/GASPointObject.h"
 #include "global_names.h"  // global names
 #include "types/GASGlobalContext.h"
 
@@ -34,10 +33,10 @@ extern "C" char DAT_141a2d4dc[];
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140dada00(GASFnCall* fnCall) {
     char* obj = *(char**)&fnCall->Env->StringContext_pContext->pHeap;
-    GVClass_141a327d8* pointObject;
+    GASPointObject* pointObject;
     char* pointMemory = (*(char* (**)(char*, int))(*(char**)obj + 0x50))(obj, 0x68);
     if (pointMemory)
-        pointObject = (GVClass_141a327d8*)GASPointObject_ctor_ae910(pointMemory, (char*)fnCall->Env);
+        pointObject = (GASPointObject*)GASPointObject_ctor_ae910(pointMemory, (char*)fnCall->Env);
     else
         pointObject = 0;
     long long otherPoint = 0;
@@ -75,7 +74,7 @@ extern "C" void sub_140dada00(GASFnCall* fnCall) {
             g_StaticInit_CachedDoublePair_byte,
             &propertyFlags);
         (void)unk20;
-        Struct_140d67b60* unkF0 = (Struct_140d67b60*)environment->StringContext_pContext;
+        GASGlobalContext* unkF0 = (GASGlobalContext*)environment->StringContext_pContext;
         propertyFlags = 0;
         (*(void (**)(char*, char*, long long, char*, char*))((Struct_140dada00_unk20*)pointObject->objectInterface)->unk50)(
             (char*)&pointObject->objectInterface,

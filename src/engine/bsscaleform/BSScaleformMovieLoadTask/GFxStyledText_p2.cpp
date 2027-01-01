@@ -360,14 +360,6 @@ struct Struct_140e405e0_iter {
 };
 }
 struct IntervalRangeArray;
-namespace {
-// Struct_140e405e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e405e0_self {
-    unsigned char _pad_0[0x20];
-    unsigned char formatRanges[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e405e0_self) == 0x28, "Struct_140e405e0_self layout");
-}
 typedef long long ll;
 extern "C" unsigned long long* GRangeDataArray_GetIteratorByNearestIndex(IntervalRangeArray*, void*, void*);  // 140e40730
 struct StyledTextContextRecord;
@@ -747,13 +739,13 @@ void GFxStyledText::SetText(void* ctxA__p, void* ctxB__p) {
 // containing 'target' (or the following one) and set the current value.
 long long* GFxStyledText::GetIteratorAt(long long* iter /* src: GUESS (medium) */, long long target /* src: GUESS (medium) */) {
     SKD_FN(140e405e0);
-    Struct_140e405e0_self* self /* src: GUESS (medium) */ = (Struct_140e405e0_self*)this;
+    GFxStyledText* self /* src: GUESS (medium) */ = (GFxStyledText*)this;
     iter[0] = 0;
     *(ll*)&((Struct_140e405e0_a1*)iter)->unk08[0] = 0;
     *(ll*)&((Struct_140e405e0_a1*)iter)->unk10[0] = 0;
     *(ll*)&((Struct_140e405e0_a1*)iter)->unk18[0] = 0;
-    *(ll*)&((Struct_140e405e0_a1*)iter)->rangeList[0] = (ll)&self->formatRanges;
-    GRangeDataArray_GetIteratorByNearestIndex((IntervalRangeArray*)&self->formatRanges, iter + 5, (void*)target);  // src: GUESS (low)
+    *(ll*)&((Struct_140e405e0_a1*)iter)->rangeList[0] = (ll)&self->Paragraphs_Size;
+    GRangeDataArray_GetIteratorByNearestIndex((IntervalRangeArray*)&self->Paragraphs_Size, iter + 5, (void*)target);  // src: GUESS (low)
     *(ll*)&((Struct_140e405e0_a1*)iter)->owner[0] = (ll)self;
     *(ll*)&((Struct_140e405e0_a1*)iter)->position[0] = 0;
     unsigned long long rangeIdx = *(ll*)&((Struct_140e405e0_a1*)iter)->rangeIndex[0];  // src: GUESS (medium) current range index

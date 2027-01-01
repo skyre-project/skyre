@@ -1,6 +1,6 @@
 // name: ReleaseGlobalSubsystems  // src: GUESS (confidence: medium) (releases globals under TLS tag 0x3A)
 #include "polymorphic_object.h"
-#include "types/Struct_14054f690.h"
+#include "types/BGSSynchronizedAnimationManager.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -60,7 +60,7 @@ extern "C" long long sub_140549be0() {
         ((PolymorphicObject*)g_pBSSpeedSamplerDBManager)->DeletingDtor(0);
         g_pBSSpeedSamplerDBManager = 0;
     }
-    Struct_14054f690* savedGlobal = (Struct_14054f690*)BGSSynchronizedAnimationManager_pInstance;  // src: GUESS (medium) (global read before release)
+    BGSSynchronizedAnimationManager* savedGlobal = (BGSSynchronizedAnimationManager*)BGSSynchronizedAnimationManager_pInstance;  // src: GUESS (medium) (global read before release)
     if (savedGlobal) {
         sub_14054f700(savedGlobal);
         BGSSynchronizedAnimationManager_pInstance = 0;

@@ -26,23 +26,19 @@ static_assert(sizeof(Struct_140cd2840_self) == 0x48, "Struct_140cd2840_self layo
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 
-extern "C" void sub_140cd2840(Struct_140cd2840_self* self /* src: GUESS (low) */) {
-    try {
-        Struct_140cd2840_rec* rec = (Struct_140cd2840_rec*)&self->capacityAndFlags;  // src: GUESS (medium) record embedded at +0x30; no BSAudio member there
-        Opaque_140cd2840_payload* payload;  // src: GUESS (medium) pointer at +0x38, or the inline slot itself when tag is negative
-        if (self->capacityAndFlags >= 0)
-            payload = (Opaque_140cd2840_payload*)(self->entries);
-        else
-            payload = (Opaque_140cd2840_payload*)(&self->entries);
-        if (payload) {
-            // sub_140ce2900 is ReleaseOwnedBuffer; it releases the payload, then the record's counter is cleared.
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&rec->capacityAndFlags);
-            rec->count = 0;
-        } else {
-            // Callee takes an argument through a cast pointer; keep the call shape as-is.
-            BSTArrayBase_dtor_e0ca0(&self->count);
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_140cd2840(Struct_140cd2840_self* self /* src: GUESS (low) */) throw(...) {
+    Struct_140cd2840_rec* rec = (Struct_140cd2840_rec*)&self->capacityAndFlags;  // src: GUESS (medium) record embedded at +0x30; no BSAudio member there
+    Opaque_140cd2840_payload* payload;  // src: GUESS (medium) pointer at +0x38, or the inline slot itself when tag is negative
+    if (self->capacityAndFlags >= 0)
+        payload = (Opaque_140cd2840_payload*)(self->entries);
+    else
+        payload = (Opaque_140cd2840_payload*)(&self->entries);
+    if (payload) {
+        // sub_140ce2900 is ReleaseOwnedBuffer; it releases the payload, then the record's counter is cleared.
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&rec->capacityAndFlags);
+        rec->count = 0;
+    } else {
+        // Callee takes an argument through a cast pointer; keep the call shape as-is.
+        BSTArrayBase_dtor_e0ca0(&self->count);
     }
 }

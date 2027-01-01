@@ -58,7 +58,7 @@ struct Tmp {
 void* BGSProcedureUnlock::InitExecState(void* arContext /* name src: FO4_PDB */) {
     SKD_FN(140476cc0);
     BGSProcedureLockUnlockExecState* target = (BGSProcedureLockUnlockExecState*)((BGSProcessContext*)arContext)->execState;  // src: GUESS (medium) pointer stored at rec+8
-    void* ret = this->AllocateLocation((Struct_1404696e0*)arContext, 0, (s64*)&(*(uint8_t*)&target->location));  // src: GUESS (medium) callee result
+    void* ret = this->AllocateLocation((BGSProcessContext*)arContext, 0, (s64*)&(*(uint8_t*)&target->location));  // src: GUESS (medium) callee result
     target->lock[0] = 0;
     target->warnBeforeLocking = 0;
     return ret;  // src: GUESS (low)

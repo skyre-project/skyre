@@ -71,9 +71,9 @@ extern "C" unsigned char sub_140cd10d0(Struct_140cd10d0_table* table /* src: GUE
                                        char* buckets /* src: GUESS (medium) */,
                                        unsigned hashIn /* src: GUESS (medium) */,
                                        int* key /* src: GUESS (medium) */,
-                                       volatile long*** outCtl /* src: GUESS (medium) */) {
+                                       volatile long*** outCtl /* src: GUESS (medium) */) throw(...) {
     unsigned char found = 0;  // src: GUESS (medium)
-    try {
+    {
         if (!buckets) return found;
         uint64_t hashValue = (uint64_t)(unsigned)(table->capacity - 1);  // src: GUESS (medium)
         hashValue &= (uint64_t)hashIn;
@@ -122,7 +122,5 @@ extern "C" unsigned char sub_140cd10d0(Struct_140cd10d0_table* table /* src: GUE
         }
         ++table->freeCount;
         return found;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
 }

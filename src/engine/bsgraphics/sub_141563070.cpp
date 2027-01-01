@@ -1,7 +1,7 @@
 // name: FlushPendingEntryNodes  // src: GUESS (confidence: low) (walks a node list, unlinks hash-table entries matching a bucket index, frees each node, then publish)
 // sub_141563070: walk a singly linked list of nodes, unlink/free matching entries from each bucket table, then publish a3 through *a2.
 #include "record_of.h"
-#include "types/Struct_141562af0.h"
+#include "types/BSShaderPackageManager.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
@@ -60,7 +60,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" long long BSGraphics_Renderer_DestroyPixelShader(void* a, void* b);  // 141010250
 extern "C" char DAT_143331f40[];
 
-extern "C" void sub_141563070(Struct_141562af0* ctx /* src: GUESS (low) */, Struct_141563070_outHead* outHead /* src: GUESS (medium) */, s64* listHead /* src: GUESS (medium) */) {
+extern "C" void sub_141563070(BSShaderPackageManager* ctx /* src: GUESS (low) */, Struct_141563070_outHead* outHead /* src: GUESS (medium) */, s64* listHead /* src: GUESS (medium) */) {
     Struct_141563070_node* node;  // src: GUESS (medium)
     Struct_141563070_table* table;  // src: GUESS (medium)
     unsigned int** cur;  // src: GUESS (medium)

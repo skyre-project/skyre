@@ -148,43 +148,45 @@ bool CombatBehaviorTreeNode::TestChildCount() {
 }
 
 #include "game_heap_new.h"
+#include "new_object.h"
 namespace {
-// the flee node: 0x28 bytes, zeroed by `new` before the base constructor runs, then its own vtable
-struct FleeNodeBase_1408a5ed0 : GameHeapObject {
-    void* vtable;
-    u64 name, parent, children, childCount;
-    static void operator delete(void* node, size_t size) { operator_delete_sized(node, size); }
-    FleeNodeBase_1408a5ed0() {
-        CombatBehaviorTreeNode_ctor((CombatBehaviorTreeNode*)this);
-        vtable = CombatBehaviorTreeNodeObject_CombatBehaviorFlee_vftable;
-    }
-};
 // no constructor of its own, so that `new` zeroes the storage first
-struct FleeNode_1408a5ed0 : FleeNodeBase_1408a5ed0 {};
 }
+
+MADE_BY(CombatBehaviorTreeNode_Base, 0x28, 1408752f0);
+namespace made {
+namespace {
+// zeroed before its constructor runs
+struct CombatBehaviorTreeNode : CombatBehaviorTreeNode_Base {};
+}
+}  // namespace made
+namespace made {
+namespace {
+struct CombatBehaviorTreeNodeObject_CombatBehaviorFlee : CombatBehaviorTreeNode {
+    __forceinline CombatBehaviorTreeNodeObject_CombatBehaviorFlee() : CombatBehaviorTreeNode() { vtable = CombatBehaviorTreeNodeObject_CombatBehaviorFlee_vftable; }
+};
+}
+}  // namespace made
 
 // sub_1408a5ed0  name: CombatBehaviorTreeNode::Create  // src: GUESS (confidence: medium) (allocates 0x28 block, zeroes it, calls CombatBehaviorTreeNode::Ctor)
 // static
 // body: MUDCRAB (leaves/ZeroInitFactory.cpp)
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNode::Create() {
     SKD_FN(1408a5ed0);
-    return (CombatBehaviorTreeNodeObject*)new FleeNode_1408a5ed0();
+    return (CombatBehaviorTreeNodeObject*)new made::CombatBehaviorTreeNodeObject_CombatBehaviorFlee;
 }
 
 namespace {
-// the base class state, then the node's own vtable
-struct HideNodeBase : GameHeapObject {
-    void* vtable;
-    u64 name, parent, children, childCount;
-    static void operator delete(void* node, size_t size) { operator_delete_sized(node, size); }
-    HideNodeBase() {
-        CombatBehaviorTreeNode_ctor((CombatBehaviorTreeNode*)this);
-        vtable = CombatBehaviorTreeNodeObject_CombatBehaviorHide_vftable;
-    }
-};
 // no constructor of its own, so that `new HideNode()` zeroes the storage first
-struct HideNode : HideNodeBase {};
 }
+
+namespace made {
+namespace {
+struct CombatBehaviorTreeNodeObject_CombatBehaviorHide : CombatBehaviorTreeNode {
+    __forceinline CombatBehaviorTreeNodeObject_CombatBehaviorHide() : CombatBehaviorTreeNode() { vtable = CombatBehaviorTreeNodeObject_CombatBehaviorHide_vftable; }
+};
+}
+}  // namespace made
 
 // sub_1408a5ff0  name: CombatBehaviorTreeNode::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes via MemoryManager, zeroes fields, calls the named CombatBehaviorTreeNode::Ctor,)
 // sub_1408a5ff0: lazy-init allocate 0x28-byte object, zero fields, call base ctor, set vtable; returns obj or null
@@ -192,5 +194,5 @@ struct HideNode : HideNodeBase {};
 // body: MUDCRAB (leaves/ZeroInitFactory.cpp)
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNode::Create_1408a5ff0() {
     SKD_FN(1408a5ff0);
-    return (CombatBehaviorTreeNodeObject*)new HideNode();
+    return (CombatBehaviorTreeNodeObject*)new made::CombatBehaviorTreeNodeObject_CombatBehaviorHide;
 }

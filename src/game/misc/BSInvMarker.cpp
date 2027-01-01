@@ -103,15 +103,11 @@ void BSInvMarker::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
 BSInvMarker* BSInvMarker::Construct() {
     SKD_FN(140fff090);
     BSInvMarker* self = this;
-    try {
-        self->Construct_140ef9a70();
-        *(void**)self = BSInvMarker_vftable;
-        *(long long*)&self->zoom = 0x3F800000;
-        self->rotationZ = 0;
-        NiExtraData_SetName(self, g_strINV);
-    } catch (...) {
-        throw;
-    }
+    self->Construct_140ef9a70();
+    *(void**)self = BSInvMarker_vftable;
+    *(long long*)&self->zoom = 0x3F800000;
+    self->rotationZ = 0;
+    NiExtraData_SetName(self, g_strINV);
     return self;
 }
 

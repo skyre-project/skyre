@@ -2,7 +2,6 @@
 // Layout: types/PrecomputedNavmeshInfoPathMap.h
 #include "types/PrecomputedNavmeshInfoPathMap.h"
 #include "types/BSPathingLocation.h"
-#include "types/Struct_1411f0590.h"
 #include "types/TES.h"
 #include "types/TESDataHandler.h"
 #include "types/TESForm.h"
@@ -145,9 +144,9 @@ extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 
 // sub_1404c8360  name: PrecomputedNavmeshInfoPathMap::PrecomputedNavmeshInfoPathMap  // src: FO4_PDB (??0PrecomputedNavmeshInfoPathMap@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.8, 8.8 above the next one)
 // sub_1404c8360 -- calls sub_1411f0590(self) and returns self.
-Struct_1411f0590* PrecomputedNavmeshInfoPathMap::Construct_1404c8360() {
+PrecomputedNavmeshInfoPathMap* PrecomputedNavmeshInfoPathMap::Construct_1404c8360() {
     SKD_FN(1404c8360);
-    Struct_1411f0590* self = (Struct_1411f0590*)this;
+    PrecomputedNavmeshInfoPathMap* self = (PrecomputedNavmeshInfoPathMap*)this;
     sub_1411f0590(self);
     return self;
 }

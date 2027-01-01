@@ -883,88 +883,86 @@ unsigned BGSSaveLoadInitialData::SaveInitialData(BGSSaveGameBuffer* buf, TESForm
 TESObjectREFR* BGSSaveLoadInitialData::CreateReference(unsigned formId /* src: GUESS (medium) */, void* placement__p, TESObjectREFR* existingRef /* src: GUESS (medium) */) {
     SKD_FN(1406218e0);
     Struct_1406218e0_placement* placement /* src: GUESS (medium) */ = (Struct_1406218e0_placement*)placement__p;
-    try {
-        TESForm* ref = existingRef;  // src: GUESS (medium)
-        if (!existingRef)
-            ref = (TESForm*)((char* (*)(unsigned formId))TESForm_GetFormByNumericID)(formId);
-        TESForm* boundForm = (TESForm*)((char* (*)(unsigned formId))TESForm_GetFormByNumericID)(placement->boundObjectFormId);  // src: GUESS (medium)
-        TESObjectREFR* newRef = 0;  // src: GUESS (low) [retyped newRef -> TESObjectREFR: GUESS (confidence: medium), read off the code]
-        BGSProjectile* boundObject = (BGSProjectile*)RTDynamicCast_a97da(boundForm, 0, TESForm_TypeDescriptor, TESBoundObject_TypeDescriptor, 0);  // src: GUESS (high)
-        if (!boundObject) {
-            ((void (*)(const char* fmt, ...))SaveGameWarning)("Bound object %08X no longer exists.  Reference %08X will not be created.", placement->boundObjectFormId, formId);
-            return nullptr;
-        }
-        if (ref) {
-            TESObjectREFR* refFromVtbl = ((TESForm*)ref)->AsReference2();  // src: GUESS (medium)
-            bool dropRef = false;  // src: GUESS (medium)
-            if (!refFromVtbl) {
+    TESForm* ref = existingRef;  // src: GUESS (medium)
+    if (!existingRef)
+        ref = (TESForm*)((char* (*)(unsigned formId))TESForm_GetFormByNumericID)(formId);
+    TESForm* boundForm = (TESForm*)((char* (*)(unsigned formId))TESForm_GetFormByNumericID)(placement->boundObjectFormId);  // src: GUESS (medium)
+    TESObjectREFR* newRef = 0;  // src: GUESS (low) [retyped newRef -> TESObjectREFR: GUESS (confidence: medium), read off the code]
+    BGSProjectile* boundObject = (BGSProjectile*)RTDynamicCast_a97da(boundForm, 0, TESForm_TypeDescriptor, TESBoundObject_TypeDescriptor, 0);  // src: GUESS (high)
+    if (!boundObject) {
+        ((void (*)(const char* fmt, ...))SaveGameWarning)("Bound object %08X no longer exists.  Reference %08X will not be created.", placement->boundObjectFormId, formId);
+        return nullptr;
+    }
+    if (ref) {
+        TESObjectREFR* refFromVtbl = ((TESForm*)ref)->AsReference2();  // src: GUESS (medium)
+        bool dropRef = false;  // src: GUESS (medium)
+        if (!refFromVtbl) {
+            dropRef = true;
+        } else if (refFromVtbl->data.objectReference != boundObject) {
+            char* maybeRef = 0;  // src: GUESS (low)
+            if (refFromVtbl->formType == 0x3E)
+                maybeRef = (char*)refFromVtbl;
+            if (!maybeRef || ExtraDataList_GetLevCreaOriginalBase((char*)&refFromVtbl->extraList) != (char*)boundObject)
                 dropRef = true;
-            } else if (refFromVtbl->data.objectReference != boundObject) {
-                char* maybeRef = 0;  // src: GUESS (low)
-                if (refFromVtbl->formType == 0x3E)
-                    maybeRef = (char*)refFromVtbl;
-                if (!maybeRef || ExtraDataList_GetLevCreaOriginalBase((char*)&refFromVtbl->extraList) != (char*)boundObject)
-                    dropRef = true;
-            }
-            if (dropRef) {
-                BGSSaveLoadGame_ClearForm(qword_143223e18, (long long*)ref);
-                ref = 0;
-            }
         }
-        unsigned char refFlags = placement->refFlags;  // src: GUESS (medium)
-        if (!ref) {
-            Explosion* newRefOut = 0;  // src: GUESS (low)
-            char refType = 0x3D;  // src: GUESS (medium)
-            Explosion* ownedRef = 0;  // src: GUESS (medium)
-            unsigned char formType = boundObject->formType;  // src: GUESS (medium)
-            if (formType == 0x2B) {
-                refType = 0x3E;
-            } else if (formType == 0x32) {
-                refType = BGSProjectile_GetProjectileRefFormType((char*)boundObject);
-            } else if (formType == 0x33) {
-                refType = 0x46;
-            } else if (formType == 0x57) {
-                int handleTmp;  // src: GUESS (low)
-                Explosion* allocation = (Explosion*)MemoryManager_Allocate_0b9f0(0x148);  // src: GUESS (medium)
-                Explosion* refObj = (allocation ? allocation->Construct_1407e3be0() : 0);  // src: GUESS (medium)
-                ownedRef = 0;
-                if (refObj) {
-                    _InterlockedIncrement((volatile long*)&*(int*)&refObj->_refCount);
-                    newRef = refObj;
-                    newRefOut = refObj;
-                    ownedRef = refObj;
-                }
-                CreateRefHandle(&handleTmp, newRef);
-            }
-            if (refFlags & 4)
-                refType = 0x19;
-            if (refFlags & 3) {
-                if (!ownedRef) {
-                    s64 handle;  // src: GUESS (low)
-                    TESObjectREFR_CreateReference(&handle, refType, 1u);
-                    BSPointerHandleManagerInterface_GetSmartPointer(&handle, &newRefOut);
-                    newRef = newRefOut;
-                }
-                newRef->SetObjectReference(boundObject);
-                ((void (*)(char*, unsigned, unsigned long long))(*(TESObjectREFR_vtbl**)newRef)->SetFormID)((char*)newRef, formId, 1);
-                ref = newRef;
-                ownedRef = (Explosion*)newRef;
-            } else {
-                ((void (*)(const char* fmt, ...))SaveGameWarning)("Invalid created reference type %i for form %08X with bound object %08X in location %08X", refFlags, formId,
-                                                                  placement->boundObjectFormId, placement->locationFormId);
-            }
-            if (ownedRef && (_InterlockedDecrement(&ownedRef->_refCount) & 0x3FF) == 0)
-                static_cast<BSHandleRefObject&>(*ownedRef).DeleteThis();
-            if (!ref)
-                return (TESObjectREFR*)ref;
+        if (dropRef) {
+            BGSSaveLoadGame_ClearForm(qword_143223e18, (long long*)ref);
+            ref = 0;
         }
-        if (refFlags & 2) {
-            ((void (*)(char* ref, unsigned long long flag))TESObjectREFR_SetRefPersists)((char*)ref, 1);
-            TESForm_SetInGameFormFlags((unsigned short*)ref, 0x40, (refFlags & 8) != 0);
+    }
+    unsigned char refFlags = placement->refFlags;  // src: GUESS (medium)
+    if (!ref) {
+        Explosion* newRefOut = 0;  // src: GUESS (low)
+        char refType = 0x3D;  // src: GUESS (medium)
+        Explosion* ownedRef = 0;  // src: GUESS (medium)
+        unsigned char formType = boundObject->formType;  // src: GUESS (medium)
+        if (formType == 0x2B) {
+            refType = 0x3E;
+        } else if (formType == 0x32) {
+            refType = BGSProjectile_GetProjectileRefFormType((char*)boundObject);
+        } else if (formType == 0x33) {
+            refType = 0x46;
+        } else if (formType == 0x57) {
+            int handleTmp;  // src: GUESS (low)
+            Explosion* allocation = (Explosion*)MemoryManager_Allocate_0b9f0(0x148);  // src: GUESS (medium)
+            Explosion* refObj = (allocation ? allocation->Construct_1407e3be0() : 0);  // src: GUESS (medium)
+            ownedRef = 0;
+            if (refObj) {
+                _InterlockedIncrement((volatile long*)&*(int*)&refObj->_refCount);
+                newRef = refObj;
+                newRefOut = refObj;
+                ownedRef = refObj;
+            }
+            CreateRefHandle(&handleTmp, newRef);
         }
-        ref->formFlags |= 0x200000u;
-        return (TESObjectREFR*)ref;
-    } catch (...) { throw; }
+        if (refFlags & 4)
+            refType = 0x19;
+        if (refFlags & 3) {
+            if (!ownedRef) {
+                s64 handle;  // src: GUESS (low)
+                TESObjectREFR_CreateReference(&handle, refType, 1u);
+                BSPointerHandleManagerInterface_GetSmartPointer(&handle, &newRefOut);
+                newRef = newRefOut;
+            }
+            newRef->SetObjectReference(boundObject);
+            ((void (*)(char*, unsigned, unsigned long long))(*(TESObjectREFR_vtbl**)newRef)->SetFormID)((char*)newRef, formId, 1);
+            ref = newRef;
+            ownedRef = (Explosion*)newRef;
+        } else {
+            ((void (*)(const char* fmt, ...))SaveGameWarning)("Invalid created reference type %i for form %08X with bound object %08X in location %08X", refFlags, formId,
+                                                              placement->boundObjectFormId, placement->locationFormId);
+        }
+        if (ownedRef && (_InterlockedDecrement(&ownedRef->_refCount) & 0x3FF) == 0)
+            static_cast<BSHandleRefObject&>(*ownedRef).DeleteThis();
+        if (!ref)
+            return (TESObjectREFR*)ref;
+    }
+    if (refFlags & 2) {
+        ((void (*)(char* ref, unsigned long long flag))TESObjectREFR_SetRefPersists)((char*)ref, 1);
+        TESForm_SetInGameFormFlags((unsigned short*)ref, 0x40, (refFlags & 8) != 0);
+    }
+    ref->formFlags |= 0x200000u;
+    return (TESObjectREFR*)ref;
 }
 
 // sub_140620870  name: BGSSaveLoadInitialData::LoadInitialDataStruct  // src: LE_MAP (?LoadInitialDataStruct@BGSSaveLoadInitialData@@SAIPAVBGSLoadFormBuffer@@W4INITIAL_DATA_TYPE@@PAX@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.8, 7.6 above the next one)

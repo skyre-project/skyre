@@ -26,7 +26,7 @@ struct Vec {
 
 }  // namespace
 
-extern "C" Elem* sub_14140f700(Vec* list /* src: GUESS (medium) */, Elem* position /* src: GUESS (medium) */) {
+extern "C" Elem* sub_14140f700(Vec* list /* src: GUESS (medium) */, Elem* position /* src: GUESS (medium) */) throw(...) {
     Elem* where = position;
     intptr_t off = where - list->first;
     intptr_t old_size = list->last - list->first;
@@ -53,40 +53,36 @@ extern "C" Elem* sub_14140f700(Vec* list /* src: GUESS (medium) */, Elem* positi
     intptr_t byte_off = off * static_cast<intptr_t>(sizeof(Elem));
     char* constructed = new_vec + byte_off;
 
-    try {
-        crt_memset(constructed, 0, sizeof(Elem));
-        bnet_Messages_Message_InitMembers(constructed);
+    crt_memset(constructed, 0, sizeof(Elem));
+    bnet_Messages_Message_InitMembers(constructed);
 
-        Elem* cur_last = list->last;
-        if (where == cur_last) {
-            Elem* cur = list->first;
-            if (cur != cur_last) {
-                intptr_t delta = new_vec - reinterpret_cast<char*>(cur);
-                do {
-                    bnet_Messages_Message_Message_Move(reinterpret_cast<char*>(cur) + delta, cur);
-                    ++cur;
-                } while (cur != cur_last);
-            }
-        } else {
-            Elem* cur = list->first;
-            if (cur != where) {
-                intptr_t delta = new_vec - reinterpret_cast<char*>(cur);
-                do {
-                    bnet_Messages_Message_Message_Move(reinterpret_cast<char*>(cur) + delta, cur);
-                    ++cur;
-                } while (cur != where);
-                cur_last = list->last;
-            }
-            if (where != cur_last) {
-                intptr_t delta = (new_vec + byte_off - reinterpret_cast<char*>(where)) + static_cast<intptr_t>(sizeof(Elem));
-                do {
-                    bnet_Messages_Message_Message_Move(reinterpret_cast<char*>(where) + delta, where);
-                    ++where;
-                } while (where != cur_last);
-            }
+    Elem* cur_last = list->last;
+    if (where == cur_last) {
+        Elem* cur = list->first;
+        if (cur != cur_last) {
+            intptr_t delta = new_vec - reinterpret_cast<char*>(cur);
+            do {
+                bnet_Messages_Message_Message_Move(reinterpret_cast<char*>(cur) + delta, cur);
+                ++cur;
+            } while (cur != cur_last);
         }
-    } catch (...) {
-        throw;
+    } else {
+        Elem* cur = list->first;
+        if (cur != where) {
+            intptr_t delta = new_vec - reinterpret_cast<char*>(cur);
+            do {
+                bnet_Messages_Message_Message_Move(reinterpret_cast<char*>(cur) + delta, cur);
+                ++cur;
+            } while (cur != where);
+            cur_last = list->last;
+        }
+        if (where != cur_last) {
+            intptr_t delta = (new_vec + byte_off - reinterpret_cast<char*>(where)) + static_cast<intptr_t>(sizeof(Elem));
+            do {
+                bnet_Messages_Message_Message_Move(reinterpret_cast<char*>(where) + delta, where);
+                ++where;
+            } while (where != cur_last);
+        }
     }
 
     std_vector_Change_array_7e690(list, new_vec, new_size, new_cap);

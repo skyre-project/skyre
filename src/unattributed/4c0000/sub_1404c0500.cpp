@@ -21,22 +21,18 @@ struct Arr {
 };
 }
 
-extern "C" unsigned sub_1404c0500(Arr* array /* src: GUESS (medium) */, unsigned* record /* src: GUESS (medium) */) {
+extern "C" unsigned sub_1404c0500(Arr* array /* src: GUESS (medium) */, unsigned* record /* src: GUESS (medium) */) throw(...) {
     unsigned index;  // src: GUESS (medium)
-    try {
-        ArrF allocFunctor;  // src: GUESS (medium)
-        allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocFunctor.self = array;
-        index = BSTArrayBase_AddUninitialized(&array->size, &allocFunctor, array->count, 12);  // src: GUESS (low)
-        if (index != 0xFFFFFFFFu) {
-            u64 offset = (unsigned long long)index * 3;  // src: GUESS (low)
-            unsigned* records = (unsigned*)array->data;  // src: GUESS (medium)
-            records[offset] = record[0];
-            records[offset + 1] = record[1];
-            records[offset + 2] = record[2];
-        }
-    } catch (...) {
-        throw;
+    ArrF allocFunctor;  // src: GUESS (medium)
+    allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocFunctor.self = array;
+    index = BSTArrayBase_AddUninitialized(&array->size, &allocFunctor, array->count, 12);  // src: GUESS (low)
+    if (index != 0xFFFFFFFFu) {
+        u64 offset = (unsigned long long)index * 3;  // src: GUESS (low)
+        unsigned* records = (unsigned*)array->data;  // src: GUESS (medium)
+        records[offset] = record[0];
+        records[offset + 1] = record[1];
+        records[offset + 2] = record[2];
     }
     return index;  // src: GUESS (low)
 }

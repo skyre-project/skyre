@@ -11,7 +11,6 @@
 #include <string.h>
 #include <stddef.h>
 #include "types/Struct_14063b4b0.h"
-#include "types/Struct_140ce4c40.h"
 #include "types/IMemoryStoreBase.h"
 #include "types/CompactingStore__Store.h"
 #include "types/Struct_1415e3f40.h"
@@ -185,7 +184,7 @@ static_assert(sizeof(Struct_140cdd4f0_tlsBlock) == 0x6C0, "Struct_140cdd4f0_tlsB
 struct Opaque_140ce5570_a3;
 // Opaque_140ce5570_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ce5570_a2;
-extern "C" __int64 CompactingStore_Compact(Struct_140ce4c40* p, Opaque_140ce5570_a2* a, Opaque_140ce5570_a3* b, __int64 c, unsigned int d);
+extern "C" __int64 CompactingStore_Compact(CompactingStore__Store* p, Opaque_140ce5570_a2* a, Opaque_140ce5570_a3* b, __int64 c, unsigned int d);
 extern "C" int MemoryManager_ProcessMemoryProblemImpl(Struct_14063b4b0* self, IMemoryStoreBase* param_2, unsigned int curState, char* param_4);
 extern "C" void BSTEventSource_MemoryManagement_PMPEvent_Notify(void* o, void* arg);  // 140cdec60
 extern "C" void* BSTSingletonImplicit_MemoryManagement_PMPEventSource_QInstance(void);  // 140cdeea0
@@ -535,7 +534,7 @@ __int64 MemoryManager::AllocateCompactablePinned(__int64 a2 /* src: GUESS (low) 
     char guard = 0;  // src: GUESS (low)
     unsigned int lastValue = 0;  // src: GUESS (low)
     __int64 result;  // src: GUESS (high)
-    Struct_140ce4c40* handler = (Struct_140ce4c40*)self->unk438;  // src: GUESS (medium)
+    CompactingStore__Store* handler = (CompactingStore__Store*)self->unk438;  // src: GUESS (medium)
     if (!handler)
         return 0;
     result = CompactingStore_Compact(handler, 0, 0, a2, a3);
@@ -555,7 +554,7 @@ __int64 MemoryManager::AllocateCompactablePinned(__int64 a2 /* src: GUESS (low) 
         token = 1;
         BSTEventSource_MemoryManagement_PMPEvent_Notify(BSTSingletonImplicit_MemoryManagement_PMPEventSource_QInstance(), &token);
         lastValue = tlsBlock->passNumber;
-        result = CompactingStore_Compact((Struct_140ce4c40*)(self->unk438), 0, 0, a2, a3);
+        result = CompactingStore_Compact((CompactingStore__Store*)(self->unk438), 0, 0, a2, a3);
     } while (!result);
     return result;
 }

@@ -8,5 +8,5 @@
 
 struct CombatPathingGoalPolicyReturnToCombatArea {
     SKD_METHOD void* sub_1408c1950(void* src__p);       // sub_1408c1950
-    static SKD_METHOD int GetClassType();               // sub_1408c22c0
+    static __declspec(noinline) int GetClassType();               // sub_1408c22c0
 };

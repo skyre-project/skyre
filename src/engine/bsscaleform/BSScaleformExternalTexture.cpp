@@ -43,19 +43,15 @@ extern "C" unsigned long long BSScaleformExternalTexture_QGamebryoTexture(char* 
 long long BSScaleformExternalTexture::ReleaseRefs() {
     SKD_FN(14116f430);
     long long result;  // src: GUESS (low)
-    try {
-        this->ReleaseTexture();
-        // BSFixedString::Release on the string member at +0x10.
-        result = ((long long (*)(void*))BSFixedString_Release)(&this->filePath);
-        volatile Struct_14116f430_refObj* refObj = (Struct_14116f430_refObj*)((void**)this)[0];  // src: GUESS (medium)
-        if (refObj) {
-            result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);
-            // Last reference dropped: call the object's release slot (+8).
-            if ((int)result == 1)
-                return ((long long (*)(volatile int*))(*(const NiRefObject_vtbl**)&refObj->unk00)->DeleteThis)(&refObj->unk00);
-        }
-    } catch (...) {
-        throw;
+    this->ReleaseTexture();
+    // BSFixedString::Release on the string member at +0x10.
+    result = ((long long (*)(void*))BSFixedString_Release)(&this->filePath);
+    volatile Struct_14116f430_refObj* refObj = (Struct_14116f430_refObj*)((void**)this)[0];  // src: GUESS (medium)
+    if (refObj) {
+        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);
+        // Last reference dropped: call the object's release slot (+8).
+        if ((int)result == 1)
+            return ((long long (*)(volatile int*))(*(const NiRefObject_vtbl**)&refObj->unk00)->DeleteThis)(&refObj->unk00);
     }
     return result;
 }

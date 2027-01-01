@@ -50,14 +50,6 @@ struct Struct_1402a0e50_out3C {
 };
 static_assert(sizeof(Struct_1402a0e50_out3C) == 0x8, "Struct_1402a0e50_out3C layout");
 }
-namespace {
-// Struct_1402a0e50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402a0e50_self {
-    unsigned char _pad_0[0x10];
-    unsigned long long cellOrWorld;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402a0e50_self) == 0x18, "Struct_1402a0e50_self layout");
-}
 extern "C" TESObjectCELL* sub_1402a0cf0(long long);
 extern "C" unsigned char TES_IsCellLoaded(long long, TESObjectCELL* obj, unsigned char flag);
 extern "C" long long DAT_1432303b8;
@@ -104,16 +96,6 @@ struct Struct_1402a0cf0_node {
 };
 static_assert(sizeof(Struct_1402a0cf0_node) == 0x18, "Struct_1402a0cf0_node layout");
 }
-namespace {
-// Struct_1402a0cf0_pos: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402a0cf0_pos {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    void* worldSpaceOrCell;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402a0cf0_pos) == 0x18, "Struct_1402a0cf0_pos layout");
-}
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key) throw(...);
 extern "C" __declspec(thread) unsigned char tls_saveLoad;  // module TLS +0x5d8
 extern "C" void BSReadWriteLock_LockForRead(void* lock) throw(...);
@@ -129,15 +111,6 @@ struct LockGuard {
 }
 struct TES;
 struct TESObjectCELL;
-namespace {
-// Struct_1402a1070_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402a1070_src {
-    unsigned char _pad_0[0x10];
-    unsigned long long space;  // 10  // src: FO4_PDB (confidence: medium) (BGSWorldLocation::pSpace)
-};
-static_assert(sizeof(Struct_1402a1070_src) == 0x18, "Struct_1402a1070_src layout");
-}
-
 // sub_1402a10c0  name: BGSWorldLocation::LoadGame  // src: FO4_PDB (BGSWorldLocation::LoadGame, Diaphora partial match (Local affinity, ratio 0.824), agrees with candidate rank 1)
 TESForm* BGSWorldLocation::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1402a10c0);
@@ -166,7 +139,7 @@ TESForm* BGSWorldLocation::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium
 // Checks form at +0x10 for formType 0x47 or 0x3C and writes to the matching output slot.
 bool BGSWorldLocation::GetCellOrWorld(void* out3C__p, void* out47__p) {
     SKD_FN(1402a0e50);
-    const Struct_1402a0e50_self* self = (const Struct_1402a0e50_self*)this;
+    const BGSWorldLocation* self = (const BGSWorldLocation*)this;
     Struct_1402a0e50_out3C* out3C = (Struct_1402a0e50_out3C*)out3C__p;
     Struct_1402a0e50_out3C* out47 = (Struct_1402a0e50_out3C*)out47__p;
     void* form = (void* const)self->cellOrWorld;
@@ -262,8 +235,8 @@ static __forceinline int CellCoordinate(float value) {
 // body: MUDCRAB (unmapped/support/FreeFunction_2a0cf0.cpp)
 TESObjectCELL* BGSWorldLocation::FindCellAtPosition() {
     SKD_FN(1402a0cf0);
-    Struct_1402a0cf0_pos* pos /* src: GUESS (medium) */ = (Struct_1402a0cf0_pos*)this;
-    Struct_1402a0cf0_owner* owner = (Struct_1402a0cf0_owner*)pos->worldSpaceOrCell;  // src: GUESS (low)
+    BGSWorldLocation* pos /* src: GUESS (medium) */ = (BGSWorldLocation*)this;
+    Struct_1402a0cf0_owner* owner = (Struct_1402a0cf0_owner*)pos->cellOrWorld;  // src: GUESS (low)
     if (owner) {
         if (owner->formType == 0x3c)
             return (TESObjectCELL*)owner;
@@ -318,7 +291,7 @@ unsigned char BGSWorldLocation::IsLocationLoaded() {
 // then passes dst and the qword at src+0x10 to sub_140639b00.
 void BGSWorldLocation::SaveGame(BGSSaveGameBuffer* dst /* src: GUESS (medium) */) {
     SKD_FN(1402a1070);
-    Struct_1402a1070_src* src /* src: GUESS (medium) */ = (Struct_1402a1070_src*)this;
+    BGSWorldLocation* src /* src: GUESS (medium) */ = (BGSWorldLocation*)this;
     dst->SaveDataEndian(src, 12);
-    dst->WriteTag3(src->space);
+    dst->WriteTag3(src->cellOrWorld);
 }

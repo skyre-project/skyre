@@ -125,7 +125,7 @@ struct BSFrustumFOVController : public NiFloatInterpController {
     // flat union member was: const BSFrustumFOVController_vtbl* vtbl;      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSFrustumFOVController* CreateClone(Opaque_140f8d4e0_cloning* kCloning /* name src: FO4_PDB */); // sub_140f8d4e0
+    __declspec(noinline) BSFrustumFOVController* CreateClone(Opaque_140f8d4e0_cloning* kCloning /* name src: FO4_PDB */); // sub_140f8d4e0
     SKD_METHOD BSFrustumFOVController* Construct();           // sub_140f8d6c0
     SKD_METHOD void Update(float* time /* src: GUESS (medium) */);           // sub_140f8d6f0
     SKD_METHOD char InterpTargetIsCorrectType(void* pkTarget /* name src: FO4_PDB */);           // sub_140f8d840

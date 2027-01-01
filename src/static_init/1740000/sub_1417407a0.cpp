@@ -12,25 +12,21 @@ extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void* DAT_1421a3760;
 extern "C" unsigned int DAT_1421a3770;
 
-extern "C" void sub_1417407a0() {
-  try {
+extern "C" void sub_1417407a0() throw(...) {
     void** p = (void**)g_ParsePreloadedMasterList_BSTArrayHeapAllocator;
     if (p) {
-      unsigned int n = g_IsPreloadedMaster_BSTArrayBase;
-      if (n) {
-        unsigned int c = n;
-        do {
-          BSFixedString_Release((clib::BSFixedString*)p);
-          p += 1;
-          c -= 1;
-        } while (c);
-      }
-      BSTArrayHeapAllocator_Deallocate((void**)&g_ParsePreloadedMasterList_BSTArrayHeapAllocator);
-      g_IsPreloadedMaster_BSTArrayBase = 0;
-      BSTArrayBase_dtor_e0ca0(&g_IsPreloadedMaster_BSTArrayBase);
+  unsigned int n = g_IsPreloadedMaster_BSTArrayBase;
+  if (n) {
+    unsigned int c = n;
+    do {
+      BSFixedString_Release((clib::BSFixedString*)p);
+      p += 1;
+      c -= 1;
+    } while (c);
+  }
+  BSTArrayHeapAllocator_Deallocate((void**)&g_ParsePreloadedMasterList_BSTArrayHeapAllocator);
+  g_IsPreloadedMaster_BSTArrayBase = 0;
+  BSTArrayBase_dtor_e0ca0(&g_IsPreloadedMaster_BSTArrayBase);
     }
     BSTArrayHeapAllocator_dtor(&g_ParsePreloadedMasterList_BSTArrayHeapAllocator);
-  } catch (...) {
-    throw;
-  }
 }

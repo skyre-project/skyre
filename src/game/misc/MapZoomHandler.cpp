@@ -41,28 +41,24 @@ bool MapZoomHandler::CanProcess(InputEvent* event__p /* src: GUESS (high) */) {
 char MapZoomHandler::ProcessButton_140998ff0(ButtonEvent* src__p /* src: GUESS (medium) */) {
     ButtonEvent* src = src__p;
     SKD_FN(140998ff0);
-    try {
-        MapMenu* component = this->mapMenu;  // src: GUESS (medium)
-        if (component) {
-            RefCountImpl_AddRef(component);
-            float scaled;  // src: GUESS (medium)
-            if ((int)src->device == 1)
-                scaled = (fMapZoomMouseSpeed_MapMenu * src->value) * g_TweenMenuCameraState_Update_float;
-            else
-                scaled = g_TweenMenuCameraState_Update_float * src->value;
-            UserEvents* state = g_pUserEvents;  // src: GUESS (medium)
-            s64* vcallResult = (s64*)src->QUserEvent();  // src: GUESS (low)
-            // flip sign when the vcall result matches the state's stored id
-            if ((long long)state->zoomOut.data == *vcallResult)
-                scaled = -scaled;
-            TESCamera_AddZoomInput((char*)&component->camera, scaled);
-        }
-        if (this->mapMenu)
-            RefCountImpl_Release(this->mapMenu);
-        return 1;
-    } catch (...) {
-        throw;
+    MapMenu* component = this->mapMenu;  // src: GUESS (medium)
+    if (component) {
+        RefCountImpl_AddRef(component);
+        float scaled;  // src: GUESS (medium)
+        if ((int)src->device == 1)
+            scaled = (fMapZoomMouseSpeed_MapMenu * src->value) * g_TweenMenuCameraState_Update_float;
+        else
+            scaled = g_TweenMenuCameraState_Update_float * src->value;
+        UserEvents* state = g_pUserEvents;  // src: GUESS (medium)
+        s64* vcallResult = (s64*)src->QUserEvent();  // src: GUESS (low)
+        // flip sign when the vcall result matches the state's stored id
+        if ((long long)state->zoomOut.data == *vcallResult)
+            scaled = -scaled;
+        TESCamera_AddZoomInput((char*)&component->camera, scaled);
     }
+    if (this->mapMenu)
+        RefCountImpl_Release(this->mapMenu);
+    return 1;
 }
 
 // sub_14099f9f0  name: MapZoomHandler::~MapZoomHandler  // src: COMMONLIB (vtable slot 0x0: ~MapZoomHandler() override)

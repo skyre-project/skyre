@@ -1,5 +1,6 @@
 // MovementPathManagerAgentAvoidBox: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementPathManagerAgentAvoidBox.h
+#include "static_fixed_name.h"
 #include "types/IMovementState.h"
 #include "types/IMovementParameters.h"
 #include "polymorphic_object.h"
@@ -290,11 +291,6 @@ struct Guard2 {
     ~Guard2() {}
 };
 }
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void BSFixedString_Release_On_b7800(void);  // 1417b7800
 extern "C" unsigned long long DAT_143351150;
 extern "C" int DAT_143351158;
 extern "C" unsigned long DAT_14369a278;
@@ -304,28 +300,24 @@ extern "C" unsigned long DAT_14369a278;
 MovementPathManagerAgentAvoidBox* MovementPathManagerAgentAvoidBox::Construct() {
     SKD_FN(14122f370);
     __assume(this != nullptr);
-    try {
-        this->MovementPathManagerAgent::Construct();
-        _ReadWriteBarrier();
-        (*(void**)this) = vtbl_141ac9450;
-        this->__vftable_IMovementPathManagerAgent_ = vtbl_141ac94c0;
-        this->operationId = 0;
-        this->registerInterface = nullptr;
-        *(uint64_t*)&this->state = 0;
-        Struct_14122f370_sub38Ptr* sub38Ptr = (Struct_14122f370_sub38Ptr*)&this->avoidBoxQueryLocationX;  // src: GUESS (medium) embedded Sub38 member at 0x38
-        BSPathingLocation_ctor_b65c0(sub38Ptr);
-        sub38Ptr->unk30 = 0x7F7FFFFFu;
-        sub38Ptr->unk34 = 0x7F7FFFFFu;
-        sub38Ptr->unk38 = 0x7F7FFFFFu;
-        this->avoidBoxResultSignal = 0xFFFFFFFFu;
-        this->avoidBoxResultDoor = nullptr;
-        this->avoidBoxResultState = 0;
-        BSReadWriteLock_ctor((unsigned int*)&this->lock);
-        this->lastDoor = nullptr;
-        this->lockData = nullptr;
-    } catch (...) {
-        throw;
-    }
+    this->MovementPathManagerAgent::Construct();
+    _ReadWriteBarrier();
+    (*(void**)this) = vtbl_141ac9450;
+    this->__vftable_IMovementPathManagerAgent_ = vtbl_141ac94c0;
+    this->operationId = 0;
+    this->registerInterface = nullptr;
+    *(uint64_t*)&this->state = 0;
+    Struct_14122f370_sub38Ptr* sub38Ptr = (Struct_14122f370_sub38Ptr*)&this->avoidBoxQueryLocationX;  // src: GUESS (medium) embedded Sub38 member at 0x38
+    BSPathingLocation_ctor_b65c0(sub38Ptr);
+    sub38Ptr->unk30 = 0x7F7FFFFFu;
+    sub38Ptr->unk34 = 0x7F7FFFFFu;
+    sub38Ptr->unk38 = 0x7F7FFFFFu;
+    this->avoidBoxResultSignal = 0xFFFFFFFFu;
+    this->avoidBoxResultDoor = nullptr;
+    this->avoidBoxResultState = 0;
+    BSReadWriteLock_ctor((unsigned int*)&this->lock);
+    this->lastDoor = nullptr;
+    this->lockData = nullptr;
     return this;
 }
 
@@ -567,20 +559,9 @@ void MovementPathManagerAgentAvoidBox::Deactivate() {
 }
 
 // sub_14122f680  name: MovementPathManagerAgentAvoidBox::GetSingleton  // src: GUESS (confidence: medium) (lazy static init with "Avoid Box" string)
-// Thread-safe static accessor for the "Avoid Box" object at 0x143351150 (guard 0x143351158).
 // static
 unsigned long long* MovementPathManagerAgentAvoidBox::GetSingleton() {
     SKD_FN(14122f680);
-    Guard2 g;
-    unsigned long tlsIndex = g_tls_index;  // src: GUESS (medium) per-thread slot index
-    ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block table
-    Struct_14122f680_tlsBlock* tlsBlock = (Struct_14122f680_tlsBlock*)tlsBlocks[tlsIndex];  // src: GUESS (medium) this thread's block
-    // Fast path: already initialised once the guard passes its threshold.
-    if (MovementPathManagerAgentAvoidBox_GetSingleton_guard <= tlsBlock->initThreadEpoch) return &MovementPathManagerAgentAvoidBox_GetSingleton_static_data;
-    crt_Init_thread_header(&MovementPathManagerAgentAvoidBox_GetSingleton_guard);
-    if (MovementPathManagerAgentAvoidBox_GetSingleton_guard != -1) return &MovementPathManagerAgentAvoidBox_GetSingleton_static_data;
-    BSFixedString_ctor_b0f90(&MovementPathManagerAgentAvoidBox_GetSingleton_static_data, "Avoid Box");
-    crt_atexit(BSFixedString_Release_On_b7800);
-    crt_Init_thread_footer(&MovementPathManagerAgentAvoidBox_GetSingleton_guard);
-    return &MovementPathManagerAgentAvoidBox_GetSingleton_static_data;
+    static StaticFixedName name("Avoid Box");
+    return (unsigned long long*)&name;
 }

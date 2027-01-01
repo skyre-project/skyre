@@ -1,6 +1,6 @@
 // name: BSTAtomicSmartPointer::CompareExchange  // src: GUESS (confidence: medium) (CAS on self+0x20 swaps a refcounted pointer, adding/releasing refs on both sides)
 #include "types/BSResource__StreamBase.h"
-#include "types/BSResourceCacheEntry.h"
+#include "types/BSResourceEntry.h"
 #include "polymorphic_object.h"
 #include "task_msg_handle_lock_ref_helpers.h"
 
@@ -37,9 +37,9 @@ __forceinline void Release(BSResource__StreamBase* obj /* src: GUESS (high) */) 
     if ((next & 0xfffff000) == 0) ((PolymorphicObject*)obj)->DeletingDtor(1);
 }
 }
-extern "C" bool sub_1405569c0(BSResourceCacheEntry* self /* src: GUESS (high) */, Struct_1405569c0_expected* newp /* src: GUESS (medium) */, Struct_1405569c0_expected* expected /* src: GUESS (medium) */) {
-    char* old = (char*)self->stream;  // src: GUESS (medium)
-    Opaque_1405569c0_cur* cur = (Opaque_1405569c0_cur*)_InterlockedCompareExchange64((volatile long long*)&self->stream, (long long)newp->exp, (long long)old);  // src: GUESS (medium)
+extern "C" bool sub_1405569c0(BSResourceEntry* self /* src: GUESS (high) */, Struct_1405569c0_expected* newp /* src: GUESS (medium) */, Struct_1405569c0_expected* expected /* src: GUESS (medium) */) {
+    char* old = (char*)self->resourceStream;  // src: GUESS (medium)
+    Opaque_1405569c0_cur* cur = (Opaque_1405569c0_cur*)_InterlockedCompareExchange64((volatile long long*)&self->resourceStream, (long long)newp->exp, (long long)old);  // src: GUESS (medium)
     Opaque_1405569c0_cur* exp = (Opaque_1405569c0_cur*)expected->exp;  // src: GUESS (medium)
     if (cur != exp) {
         if (cur) AddRef((BSResource__StreamBase*)cur);

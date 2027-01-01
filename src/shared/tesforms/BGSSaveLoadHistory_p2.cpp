@@ -17,29 +17,25 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);
 long long BGSSaveLoadHistory::dtor() {
     SKD_FN(14061f7c0);
     clib::BSTArray<void>* array /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
-    try {
-        unsigned count = array->size;  // src: GUESS (medium)
-        void** first = count ? (void**)array->data : (void**)0;  // src: GUESS (medium)
-        void** last = count ? first + count : (void**)0;  // src: GUESS (medium)
-        while (first != last) {
-            Opaque_14061f7c0_element* element = (Opaque_14061f7c0_element*)*first;  // src: GUESS (medium)
-            // one-time init guard for the memory manager
-            MemoryManager::Instance().Deallocate(element, false);
-            ++first;
-        }
-        // first release pass
-        if (array->data) {
-            BSTArrayHeapAllocator_Deallocate(array);
-            array->size = 0;
-        }
-        // second release pass
-        if (array->data) {
-            BSTArrayHeapAllocator_Deallocate(array);
-            array->size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&array->size);
-        return ((long long (*)(char*))&BSTArrayHeapAllocator_dtor)((char*)array);
-    } catch (...) {
-        throw;
+    unsigned count = array->size;  // src: GUESS (medium)
+    void** first = count ? (void**)array->data : (void**)0;  // src: GUESS (medium)
+    void** last = count ? first + count : (void**)0;  // src: GUESS (medium)
+    while (first != last) {
+        Opaque_14061f7c0_element* element = (Opaque_14061f7c0_element*)*first;  // src: GUESS (medium)
+        // one-time init guard for the memory manager
+        MemoryManager::Instance().Deallocate(element, false);
+        ++first;
     }
+    // first release pass
+    if (array->data) {
+        BSTArrayHeapAllocator_Deallocate(array);
+        array->size = 0;
+    }
+    // second release pass
+    if (array->data) {
+        BSTArrayHeapAllocator_Deallocate(array);
+        array->size = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(&array->size);
+    return ((long long (*)(char*))&BSTArrayHeapAllocator_dtor)((char*)array);
 }

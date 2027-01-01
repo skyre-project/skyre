@@ -1,7 +1,7 @@
 // name: Scaleform::GFx::GFx_ExportLoader  // src: FO4_PDB (?GFx_ExportLoader@GFx@Scaleform@@YAXPEAVLoadProcess@12@AEBUTagInfo@12@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.2, gap 5.8)
 // sub_140e0c540: GFx export loop (count, per-entry id/name resolve, refcount release).
-#include "types/Struct_140cfe3d0.h"
-#include "types/Struct_140d271d0.h"
+#include "types/GStringDH.h"
+#include "types/GFxStream.h"
 #include "types/GFxLoadProcess.h"
 #include <windows.h>
 #include <intrin.h>
@@ -64,24 +64,24 @@ extern "C" void sub_140e0c540(GFxLoadProcess* self /* src: GUESS (medium) */) {
     if (count) {
         s64 remaining = count;  // src: GUESS (medium)
         do {
-            Struct_140d271d0* entry = (Struct_140d271d0*)self->pAltStream;  // src: GUESS (medium)
+            GFxStream* entry = (GFxStream*)self->pAltStream;  // src: GUESS (medium)
             if (!entry)
-                entry = (Struct_140d271d0*)self->ProcessInfo.Stream;
-            unsigned int readIdx = entry->bufferPosition;  // src: GUESS (low)
-            int avail = entry->bufferedSize - (int)readIdx;  // src: GUESS (low)
-            entry->unusedBitCount = 0;
+                entry = (GFxStream*)self->ProcessInfo.Stream;
+            unsigned int readIdx = entry->Pos;  // src: GUESS (low)
+            int avail = entry->DataSize - (int)readIdx;  // src: GUESS (low)
+            entry->UnusedBits = 0;
             if (avail < 2) {
                 GFxStream_PopulateBuffer(entry, 2);
-                readIdx = entry->bufferPosition;
+                readIdx = entry->Pos;
             }
-            char* buf = (char*)entry->buffer;  // src: GUESS (low)
+            char* buf = (char*)entry->pBuffer;  // src: GUESS (low)
             unsigned int hiByte = *(unsigned char*)(buf + (unsigned int)(readIdx + 1));  // src: GUESS (low)
             unsigned int loByte = *(unsigned char*)(buf + readIdx);  // src: GUESS (low)
-            entry->bufferPosition = readIdx + 2;
-            Struct_140cfe3d0 nodeRef;  // src: GUESS (medium) {node, heap @+8}: sub_140cfcc30 writes both [retyped nodeRef -> Struct_140cfe3d0: GUESS (confidence: low), read off the code]
-            unsigned long long& nodeRaw = nodeRef.unk00;  // src: GUESS (medium) tagged node pointer with low bits
+            entry->Pos = readIdx + 2;
+            GStringDH nodeRef;  // src: GUESS (medium) {node, heap @+8}: sub_140cfcc30 writes both [retyped nodeRef -> GStringDH: GUESS (confidence: low), read off the code]
+            unsigned long long& nodeRaw = nodeRef.HeapTypeBits;  // src: GUESS (medium) tagged node pointer with low bits
             GFxValue_ctor_fcc30(&nodeRef, self->pLoadData->pHeap);
-            Struct_140d271d0* ctx = (Struct_140d271d0*)sub_140dd8870(self);  // src: GUESS (low)
+            GFxStream* ctx = (GFxStream*)sub_140dd8870(self);  // src: GUESS (low)
             GFxStream_ReadString(ctx, &nodeRef);
             unsigned int key = loByte | (hiByte << 8);  // src: GUESS (medium)
             GFxLogBase_LogParse_2b8b0(&self->unk20, str_ExportIdDNameS, key, (char*)((nodeRaw & 0xFFFFFFFFFFFFFFFCull) + 0xC));

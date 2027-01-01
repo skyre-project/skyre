@@ -2,6 +2,7 @@
 // Layout: types/BGSProcedureSandboxExecState.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BGSProcedureSandboxExecState.cpp.
 #include "types/NiRefObject.h"
+struct TESObjectREFR;
 #include "types/Struct_14047da90.h"
 #include "types/AIProcess.h"
 #include "types/BGSProcedureSandboxExecState.h"
@@ -90,7 +91,7 @@ static_assert(sizeof(Struct_140480dd0_reservedActor) == 0xCC, "Struct_140480dd0_
 namespace {
 // Struct_14047e1a0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047e1a0_holder {
-    void* processingActor;  // 00  // src: FO4_PDB (confidence: high) (BGSProcessParams::rProcessingActor)
+    void* processingActor;  // 00  // src: FO4_PDB (confidence: high) (BGSPackageDataList::rProcessingActor)
 };
 static_assert(sizeof(Struct_14047e1a0_holder) == 0x8, "Struct_14047e1a0_holder layout");
 }
@@ -178,7 +179,6 @@ struct Struct_140481120_execState {
     unsigned char _pad_AF[0x1];
 };
 }
-struct Struct_14017be10;
 extern "C" bool Actor_CanChildUseObject(Actor* self, TESObjectREFR* refr);  // 1406a03d0
 namespace {
 __forceinline bool bit(unsigned v /* src: GUESS (low) */, int n /* src: GUESS (low) */) { return (unsigned char)(v >> n) & 1; }
@@ -203,7 +203,7 @@ namespace {
 struct RefGuard_140481120 {
     char* p;
     __forceinline RefGuard_140481120(unsigned* h) : p(nullptr) {
-        ((bool (*)(unsigned* handle, Struct_14017be10* out))BSPointerHandleManagerInterface_GetSmartPointer)(h, (Struct_14017be10*)&p);
+        ((bool (*)(unsigned* handle, TESObjectREFR** out))BSPointerHandleManagerInterface_GetSmartPointer)(h, (TESObjectREFR**)&p);
     }
     __forceinline ~RefGuard_140481120() {
         if (p) {

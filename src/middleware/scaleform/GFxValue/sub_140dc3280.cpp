@@ -109,7 +109,7 @@ extern "C" char sub_140dc3280(GASFnCall* fnCall) {
                 ++asCharacter->RefCount;
         }
         GASEnvironment* env = fnCall->Env;
-        if (*(unsigned char*)&((GASGlobalContext*)(Struct_140d67b60*)env->StringContext_pContext)->GFxExtensions == 1 && fnCall->NArgs >= 2) {
+        if (*(unsigned char*)&((GASGlobalContext*)env->StringContext_pContext)->GFxExtensions == 1 && fnCall->NArgs >= 2) {
             char* indexArgument = GASFnCall_Arg((char*)fnCall, 1);
             controllerIdx = ((unsigned long long (*)(char*, long long))GASValue_ToUInt32)(indexArgument, (long long)env);
         }

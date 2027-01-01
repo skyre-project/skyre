@@ -3,7 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "polymorphic_object.h"
-#include "types/Struct_141210960.h"
+#include "types/MovementAvoidBoxManager.h"
 #include <windows.h>
 #include <intrin.h>
 #include "types/NiRefObject.h"
@@ -58,7 +58,7 @@ extern "C" long long sub_141211450(void* p);
 extern "C" unsigned int DAT_14369a278;
 extern "C" long long DAT_143230010;
 
-extern "C" long long sub_141210960(Struct_141210960* self /* src: GUESS (medium) */) {
+extern "C" long long sub_141210960(MovementAvoidBoxManager* self /* src: GUESS (medium) */) {
     Struct_141210960_recursiveLock* recursiveLock = (Struct_141210960_recursiveLock*)&self->unk04;  // src: GUESS (medium) lock word at +4: owner thread id, then recount
     BSRecursiveLock_Lock(recursiveLock, 0);
     unsigned int slotIndex = 0;  // src: GUESS (high) loop index over slot count

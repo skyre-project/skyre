@@ -1,15 +1,7 @@
-// name: BGSRagdoll::GetFormFactory  // src: GUESS (confidence: medium) (registers form-type index 0x6a, sets a global factory slot, returns the IFormFactory vtable)
-// sub_14174b4e0: form-factory static init for BGSRagdoll (idx 0x6a), then return IFormFactory vtable.
-#include "global_names.h"  // global names
-extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx) throw(...);  // 1401e2e40
+// name: ConcreteFormFactory<BGSRagdoll, 106>::~ConcreteFormFactory  // src: EXE (the vtable it sets is the one of ConcreteFormFactory<BGSRagdoll, 106>, by its RTTI; called for the static object when the game ends)
+#include "form_factory.h"
+
 extern "C" char DAT_141857c18[];
-extern "C" char DAT_1417df350[];
-extern "C" void* DAT_14209a2e8;
+extern "C" form_factory::Factory<106, ConcreteFormFactory_BGSRagdoll_106_vftable> DAT_14209a2e8;
 
-#include "static_form_factory.h"
-
-extern "C" void sub_14174b4e0() {
-    StaticFormFactory<0x6a>* factory = (StaticFormFactory<0x6a>*)&g_ConcreteFormFactory_BGSRagdoll_106;
-    factory->vtbl = ConcreteFormFactory_BGSRagdoll_106_vftable;
-    factory->~StaticFormFactory();
-}
+extern "C" void sub_14174b4e0() throw(...) { g_ConcreteFormFactory_BGSRagdoll_106.~Factory(); }

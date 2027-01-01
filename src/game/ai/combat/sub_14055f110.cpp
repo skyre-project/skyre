@@ -4,7 +4,7 @@
 //   new_used = used + align4(n); if it exceeds capacity: grow to max(2*new_used, 16) bytes
 //   (MM alloc), copy `used` bytes of the old data, free the old block.
 //   Writes {self, old_used} to *out, sets used = new_used, returns out.
-#include "types/Struct_14055f110.h"
+#include "types/_nested.h"
 #include "mem_alloc_free_inline.h"
 #include "skd_ints.h"
 struct Opaque_14055f110_old;
@@ -24,7 +24,7 @@ extern "C" int crt_memmove_s_0c1d0(void* dst, unsigned long long dstSz, const vo
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSz, const void* src, unsigned long long srcSz);  // 14010c240: memcpy_s-style
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" Struct_14055f110* sub_14055f110(Struct_14055f110_self* self /* src: GUESS (high) */, Struct_14055f110* out /* src: GUESS (high) */, unsigned n /* src: GUESS (medium) */) {
+extern "C" clib::CombatBehaviorStack__ObjectPtr* sub_14055f110(Struct_14055f110_self* self /* src: GUESS (high) */, clib::CombatBehaviorStack__ObjectPtr* out /* src: GUESS (high) */, unsigned n /* src: GUESS (medium) */) {
     // align4(n) + used
     unsigned newUsed = ((n + 3) & ~3u) + self->used;  // src: GUESS (high)
     if (newUsed > self->capacity) {
@@ -43,8 +43,8 @@ extern "C" Struct_14055f110* sub_14055f110(Struct_14055f110_self* self /* src: G
             } catch (...) { throw; }
         }
     }
-    out->buffer = self;
-    out->offset = self->used;
+    out->stack = self;
+    out->pos = self->used;
     self->used = newUsed;
     return out;
 }

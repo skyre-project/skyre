@@ -269,57 +269,53 @@ L6:
 char PathingStreamMasterFileRead::DoRead(__int64 dst /* src: GUESS (medium) */) {
     SKD_FN(1404e3f70);
     PathingStreamMasterFileRead* const self_ = this;  // src: GUESS (medium) same object viewed as the stream's class
-    try {
-        unsigned int Size = 0;  // src: GUESS (medium) raw chunk size out-param from vfunc
-        unsigned int chunkSize;  // src: GUESS (medium) size read from stream
-        size_t copyLen;  // src: GUESS (medium) clamped to buffer capacity
-        char buf[272];  // src: GUESS (medium) bounded staging buffer
-        char* tmp;  // src: GUESS (low) temporary string
-        Opaque_1404e3f70_ret* ret;  // src: GUESS (medium) result of string ctor
+    unsigned int Size = 0;  // src: GUESS (medium) raw chunk size out-param from vfunc
+    unsigned int chunkSize;  // src: GUESS (medium) size read from stream
+    size_t copyLen;  // src: GUESS (medium) clamped to buffer capacity
+    char buf[272];  // src: GUESS (medium) bounded staging buffer
+    char* tmp;  // src: GUESS (low) temporary string
+    Opaque_1404e3f70_ret* ret;  // src: GUESS (medium) result of string ctor
 
-        // vfunc at slot 4 reads the chunk size into Size
-        this->DoRead_4(&Size);
-        chunkSize = Size;
-        if (chunkSize) {
-            copyLen = 0x103;
-            if (self_->pointer && chunkSize <= 0x103) {
-                crt_memcpy(buf, self_->pointer, chunkSize);
+    // vfunc at slot 4 reads the chunk size into Size
+    this->DoRead_4(&Size);
+    chunkSize = Size;
+    if (chunkSize) {
+        copyLen = 0x103;
+        if (self_->pointer && chunkSize <= 0x103) {
+            crt_memcpy(buf, self_->pointer, chunkSize);
+            goto LABEL_10;
+        }
+        crt_memset(buf, 0, 0x103);
+        if (self_->pointer) {
+            if (chunkSize <= 0x103)
                 goto LABEL_10;
-            }
-            crt_memset(buf, 0, 0x103);
-            if (self_->pointer) {
-                if (chunkSize <= 0x103)
-                    goto LABEL_10;
-                *_errno() = 0x22;
-            } else {
-                *_errno() = 0x16;
-            }
-            _invalid_parameter_noinfo();
-            chunkSize = Size;
-        LABEL_10:
-            copyLen = 0x103;
-            if (chunkSize < 0x103)
-                copyLen = chunkSize;
-            buf[copyLen] = 0;
-            *(char**)&self_->pointer = (char*)self_->pointer + chunkSize;
-            ret = (Opaque_1404e3f70_ret*)BSFixedString_ctor_b0f90(&tmp, buf);
-            BSFixedString_MoveAssign((char*)dst, (char*)ret);
-            BSFixedString_Release((clib::BSFixedString*)&tmp);
-            return 1;
+            *_errno() = 0x22;
+        } else {
+            *_errno() = 0x16;
         }
-        if (PathFollowerStatePlayIdle_LoadGame_guard > *(int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2a08)) {
-            crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-            if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-                BSFixedString_ctor_b0f90(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-                crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
-                crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-            }
-        }
-        BSFixedString_assign_b11e0((char**)dst, &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
+        _invalid_parameter_noinfo();
+        chunkSize = Size;
+    LABEL_10:
+        copyLen = 0x103;
+        if (chunkSize < 0x103)
+            copyLen = chunkSize;
+        buf[copyLen] = 0;
+        *(char**)&self_->pointer = (char*)self_->pointer + chunkSize;
+        ret = (Opaque_1404e3f70_ret*)BSFixedString_ctor_b0f90(&tmp, buf);
+        BSFixedString_MoveAssign((char*)dst, (char*)ret);
+        BSFixedString_Release((clib::BSFixedString*)&tmp);
         return 1;
-    } catch (...) {
-        throw;
     }
+    if (PathFollowerStatePlayIdle_LoadGame_guard > *(int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2a08)) {
+        crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
+        if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
+            BSFixedString_ctor_b0f90(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
+            crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
+            crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
+        }
+    }
+    BSFixedString_assign_b11e0((char**)dst, &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
+    return 1;
 }
 
 // sub_1404e3f60  name: PathingStreamMasterFileRead::DoReadNumericID  // src: FO4_PDB (order: between 1404e3ef0 and 1404e4700; same size, bytes nearly identical, no other candidate close, 1 direct neighbour paired; FO4 size 7, here 7)

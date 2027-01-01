@@ -1,6 +1,7 @@
 // BSTCommonLLMessageQueue: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTCommonLLMessageQueue.h
 #include "types/NiRefObject.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "polymorphic_object.h"
 #include "types/BSTStaticFreeList.h"
 #include <windows.h>
@@ -416,7 +417,7 @@ unsigned int BSTCommonLLMessageQueue::SerializeLockedNodeList(void* outCtx__p) {
                 blockB = (BSMemStorage*)stream->streamBuffer;
                 cursor = (Struct_1414c39f0_cursor*)blockB->streamBuffer;
                 *(char*)cursor = nodeFlag;
-                blockB->streamBuffer = (Struct_140ec2310*)((Struct_1414c39f0_cursor_2*)cursor)->unk01;
+                blockB->streamBuffer = (BSStorageDefs__StreamBuffer*)((Struct_1414c39f0_cursor_2*)cursor)->unk01;
             } else if (stream->Write(1, &nodeFlag)) {
                 goto LABEL_18;
             }
@@ -430,7 +431,7 @@ unsigned int BSTCommonLLMessageQueue::SerializeLockedNodeList(void* outCtx__p) {
                     cursor = (Struct_1414c39f0_cursor*)blockC->streamBuffer;
                     cursor->unk00 = value;
                     wroteByte = 1;
-                    blockC->streamBuffer = (Struct_140ec2310*)&cursor->unk04;
+                    blockC->streamBuffer = (BSStorageDefs__StreamBuffer*)&cursor->unk04;
                     goto LABEL_19;
                 }
             } else if (!stream->Write(4, &value)) {
@@ -449,7 +450,7 @@ unsigned int BSTCommonLLMessageQueue::SerializeLockedNodeList(void* outCtx__p) {
                         cursor = (Struct_1414c39f0_cursor*)block->streamBuffer;
                         *(bool*)cursor = flagValue;
                         childOk = 1;
-                        block->streamBuffer = (Struct_140ec2310*)((Struct_1414c39f0_cursor_2*)cursor)->unk01;
+                        block->streamBuffer = (BSStorageDefs__StreamBuffer*)((Struct_1414c39f0_cursor_2*)cursor)->unk01;
                         goto LABEL_27;
                     }
                 } else if (!stream->Write(1, &flagValue)) {

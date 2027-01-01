@@ -42,7 +42,7 @@ struct CombatTargetSelectorFixed : public CombatTargetSelector {
     SKD_METHOD int ResolveAndValidateTarget();          // sub_140862ad0
     __declspec(noinline) CombatTargetSelectorFixed* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) throw(...);       // sub_140862c30
     SKD_METHOD void* Construct_140862a40(char* selectorBuf /* src: GUESS (medium) */, TESObjectREFR* reference, unsigned flags /* src: GUESS (low) */); // sub_140862a40
-    SKD_METHOD unsigned GetObjectType_1408632b0();      // sub_1408632b0
+    __declspec(noinline) unsigned GetObjectType_1408632b0();      // sub_1408632b0
 };
 
 static_assert(sizeof(CombatTargetSelectorFixed) == 0x28, "CombatTargetSelectorFixed layout");

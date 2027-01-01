@@ -37,20 +37,16 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" float DAT_1419675c0;
 
-extern "C" char* sub_1408eeff0(Struct_1408eeff0_self* self /* src: GUESS (high) */) {
-    try {
-        self->unk00 = 0;
-        self->locationX = NiPoint3_ZERO;
-        self->locationY = g_HighProcessData_ctor_float;
-        self->locationZ = g_HighProcessData_ctor_float_2;
-        self->unk18 = 0;
-        self->unk20 = kFloat_Neg1_copy2;
-        *(uint64_t*)&self->unk24 = 0;
-        Struct_1408eeff0_subobj* subobj = (Struct_1408eeff0_subobj*)&self->unk30;  // src: GUESS (medium) (embedded sub-object at +0x30)
-        BSTArrayHeapAllocator_ctor(subobj);
-        BSTArrayBase_ctor(&subobj->count);
-        return (char*)self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+extern "C" char* sub_1408eeff0(Struct_1408eeff0_self* self /* src: GUESS (high) */) throw(...) {
+    self->unk00 = 0;
+    self->locationX = NiPoint3_ZERO;
+    self->locationY = g_HighProcessData_ctor_float;
+    self->locationZ = g_HighProcessData_ctor_float_2;
+    self->unk18 = 0;
+    self->unk20 = kFloat_Neg1_copy2;
+    *(uint64_t*)&self->unk24 = 0;
+    Struct_1408eeff0_subobj* subobj = (Struct_1408eeff0_subobj*)&self->unk30;  // src: GUESS (medium) (embedded sub-object at +0x30)
+    BSTArrayHeapAllocator_ctor(subobj);
+    BSTArrayBase_ctor(&subobj->count);
+    return (char*)self;  // src: GUESS (low)
 }

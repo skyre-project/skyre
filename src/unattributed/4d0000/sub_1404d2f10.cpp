@@ -11,13 +11,9 @@ struct Struct_1404d2f10_self {
 static_assert(sizeof(Struct_1404d2f10_self) == 0x10, "Struct_1404d2f10_self layout");
 }
 
-extern "C" void BSTScatterTableBase_KillTable_d1bf0(void* self, void* fn, bool flag);  // 1404d1bf0
-extern "C" void EmptyFunction_d45b0();  // 1404d45b0
+extern "C" void BSTScatterTableBase_KillTable_d1bf0(void* self, void* fn, bool flag) throw(...);  // 1404d1bf0
+extern "C" void EmptyFunction_d45b0() throw(...);  // 1404d45b0
 
-extern "C" void sub_1404d2f10(Struct_1404d2f10_self* self /* src: GUESS (medium) */) {
-    try {
-        BSTScatterTableBase_KillTable_d1bf0(&self->map, (void*)&EmptyFunction_d45b0, true);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1404d2f10(Struct_1404d2f10_self* self /* src: GUESS (medium) */) noexcept {
+    BSTScatterTableBase_KillTable_d1bf0(&self->map, (void*)&EmptyFunction_d45b0, true);
 }

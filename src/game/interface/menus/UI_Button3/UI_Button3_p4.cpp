@@ -52,12 +52,6 @@ extern "C" void UI_Button3_SetFromRgba(char* self, int v);  // 1415f1470
 extern "C" void UI_Text_SetColor(char* self, int v);  // 1415f51f0
 extern "C" float DAT_141b5be14;
 namespace {
-// Struct_1415f1470_owner: the part of the object this function uses; src: SHAPE (unk<offset>)
-struct Struct_1415f1470_owner {
-    unsigned char _pad_0[0x70];
-    void* colorBlock;  // 70
-};
-static_assert(sizeof(Struct_1415f1470_owner) == 0x78, "Struct_1415f1470_owner layout");
 
 // Struct_1415f1470_colorBlock: the float channels this function writes; src: SHAPE (unk<offset>)
 struct Struct_1415f1470_colorBlock {
@@ -227,6 +221,6 @@ void UI_Button3::SetRectCenter(float centerX /* src: GUESS (medium) */, float ce
 // body: MUDCRAB (skyrim/interface/UI_Label15f1470.cpp)
 void UI_Button3::SetFromRgba(unsigned int color /* src: GUESS (high) */) {
     SKD_FN(1415f1470);
-    Struct_1415f1470_colorBlock* block = (Struct_1415f1470_colorBlock*)((Struct_1415f1470_owner*)this)->colorBlock;
+    Struct_1415f1470_colorBlock* block = (Struct_1415f1470_colorBlock*)this->image3;
     block->SetColour(color);
 }

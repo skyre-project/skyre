@@ -1,7 +1,7 @@
 // ImageSpaceEffectBlur: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ImageSpaceEffectBlur.h
 #include "polymorphic_object.h"
-#include "types/Struct_14153d860.h"
+struct ImageSpaceEffectParam;
 #include "types/ImageSpaceManager.h"
 #include "types/ImageSpaceEffectBlur.h"
 #include "types/ImageSpaceEffect.h"
@@ -118,22 +118,22 @@ ImageSpaceEffectBlur* ImageSpaceEffectBlur::Construct() {
 __int64 ImageSpaceEffectBlur::Destruct() {
     SKD_FN(141583340);
     *(char**)this = ImageSpaceEffectBlur_vftable;
-    Struct_14153d860* holder = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (medium)
-    if (holder->unk00) {
-        void* ref = holder->unk00;  // src: GUESS (medium)
+    ImageSpaceEffectParam** holder = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (medium)
+    if (holder[0]) {
+        void* ref = holder[0];  // src: GUESS (medium)
         // Release the first held ref via its vtable slot 0.
         ((PolymorphicObject*)ref)->DeletingDtor(1);
-        Struct_14153d860* holderAgain = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (medium)
+        ImageSpaceEffectParam** holderAgain = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (medium)
         if (this->effectParams.freeIdx) {
-            if (holderAgain->unk00)
+            if (holderAgain[0])
                 this->effectParams.size += 0xffff;
         } else {
             this->effectParams.freeIdx = 1;
         }
-        holderAgain->unk00 = 0;
-        holder = (Struct_14153d860*)this->effectParams.data;
+        holderAgain[0] = 0;
+        holder = (ImageSpaceEffectParam**)this->effectParams.data;
     }
-    char* child = (char*)holder->unk08;  // src: GUESS (medium)
+    char* child = (char*)holder[1];  // src: GUESS (medium)
     if (child) {
         // Release the second held ref via its vtable slot 0.
         ((PolymorphicObject*)child)->DeletingDtor(1);
@@ -174,20 +174,20 @@ void ImageSpaceEffectBlur::Setup(ImageSpaceManager* srcTargets__p /* src: GUESS 
     if (!firstTarget) desc0 = 0;
     ImageSpaceShaderParam_AllocateConstantGroups(pass0, desc0->vertexConstantCount - 1, desc0->pixelConstantCount);
     ImageSpaceShaderParam_SetBlurClearMode(pass0);
-    Struct_14153d860* paramSlots;  // src: GUESS (low) effectParams slot pointer
+    ImageSpaceEffectParam** paramSlots;  // src: GUESS (low) effectParams slot pointer
     if (this->effectParams.freeIdx) {
-        paramSlots = (Struct_14153d860*)this->effectParams.data;
+        paramSlots = (ImageSpaceEffectParam**)this->effectParams.data;
         if (pass0) {
-            if (!paramSlots->unk00) ++this->effectParams.size;
-        } else if (paramSlots->unk00) {
+            if (!paramSlots[0]) ++this->effectParams.size;
+        } else if (paramSlots[0]) {
             --this->effectParams.size;
         }
     } else {
         this->effectParams.freeIdx = 1;
         if (pass0) ++this->effectParams.size;
-        paramSlots = (Struct_14153d860*)this->effectParams.data;
+        paramSlots = (ImageSpaceEffectParam**)this->effectParams.data;
     }
-    paramSlots->unk00 = pass0;
+    paramSlots[0] = (ImageSpaceEffectParam*)pass0;
     if (this->brightPass)
         this->SetEffectInputs(0, 1, 3, 0, 0);
     else
@@ -200,20 +200,20 @@ void ImageSpaceEffectBlur::Setup(ImageSpaceManager* srcTargets__p /* src: GUESS 
     if (!secondTarget) desc1 = 0;
     ImageSpaceShaderParam_AllocateConstantGroups(pass1, desc1->vertexConstantCount - 1, desc1->pixelConstantCount);
     ImageSpaceShaderParam_SetBlurClearMode(pass1);
-    Struct_14153d860* paramSlots1;  // src: GUESS (low) second effectParams slot
+    ImageSpaceEffectParam** paramSlots1;  // src: GUESS (low) second effectParams slot
     if (this->effectParams.freeIdx > 1) {
-        paramSlots1 = (Struct_14153d860*)*(long long*)&this->effectParams.data;
+        paramSlots1 = (ImageSpaceEffectParam**)*(long long*)&this->effectParams.data;
         if (pass1) {
-            if (!paramSlots1->unk08) ++this->effectParams.size;
-        } else if (paramSlots1->unk08) {
+            if (!paramSlots1[1]) ++this->effectParams.size;
+        } else if (paramSlots1[1]) {
             --this->effectParams.size;
         }
     } else {
         this->effectParams.freeIdx = 2;
         if (pass1) ++this->effectParams.size;
-        paramSlots1 = (Struct_14153d860*)*(long long*)&this->effectParams.data;
+        paramSlots1 = (ImageSpaceEffectParam**)*(long long*)&this->effectParams.data;
     }
-    paramSlots1->unk08 = pass1;
+    paramSlots1[1] = (ImageSpaceEffectParam*)pass1;
     this->SetEffectInputs(1, 2, 0);
     this->SetEffect(1, (__int64)(desc1 ? (void*)&desc1->imageSpaceEffect : (void*)0), (ImageSpaceShaderParam*)pass1, 0);
 }
@@ -266,8 +266,8 @@ char ImageSpaceEffectBlur::UpdateParams() {
         tapCenter += 5;
     }
 
-    Struct_14153d860* cbs = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (medium)
-    ImageSpaceShaderParam* firstBuffer = (ImageSpaceShaderParam*)(cbs->unk00);  // src: GUESS (medium)
+    ImageSpaceEffectParam** cbs = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (medium)
+    ImageSpaceShaderParam* firstBuffer = (ImageSpaceShaderParam*)(cbs[0]);  // src: GUESS (medium)
     int nextIdx;  // src: GUESS (medium)
     if (this->brightPass == 0) {
         ((bool (*)(char* constBuffer /* src: GUESS (low) */))ImageSpaceShaderParam_SetBlurClearMode)((char*)firstBuffer);
@@ -301,21 +301,21 @@ ImageSpaceEffectBlur* ImageSpaceEffectBlur::DeletingDtor(unsigned int freeFlags 
     SKD_FN(141584af0);
     ImageSpaceEffectBlur* self = this;  // object being destroyed; vtable is reset first so base calls see the base vtable
     *(void**)self = ImageSpaceEffectBlur_vftable;
-    Struct_14153d860* refs = (Struct_14153d860*)this->effectParams.data;  // held-reference block (src: GUESS (low))
-    if (refs->unk00) {
-        void* obj = refs->unk00;  // first held ref, released with flag 1 (src: GUESS (low))
+    ImageSpaceEffectParam** refs = (ImageSpaceEffectParam**)this->effectParams.data;  // held-reference block (src: GUESS (low))
+    if (refs[0]) {
+        void* obj = refs[0];  // first held ref, released with flag 1 (src: GUESS (low))
         ((PolymorphicObject*)obj)->DeletingDtor(1);
-        Struct_14153d860* refs2 = (Struct_14153d860*)this->effectParams.data;  // re-read after the release call (src: GUESS (low))
+        ImageSpaceEffectParam** refs2 = (ImageSpaceEffectParam**)this->effectParams.data;  // re-read after the release call (src: GUESS (low))
         if (this->effectParams.freeIdx) {
-            if (refs2->unk00)
+            if (refs2[0])
                 --this->effectParams.size;
         } else {
             this->effectParams.freeIdx = 1;
         }
-        refs2->unk00 = 0;
-        refs = (Struct_14153d860*)this->effectParams.data;
+        refs2[0] = 0;
+        refs = (ImageSpaceEffectParam**)this->effectParams.data;
     }
-    void** ref2 = (void**)refs->unk08;  // second held ref (src: GUESS (low))
+    void** ref2 = (void**)refs[1];  // second held ref (src: GUESS (low))
     if (ref2) {
         ((PolymorphicObject*)ref2)->DeletingDtor(1);
         if (this->effectParams.freeIdx > 1) {

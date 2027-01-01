@@ -491,38 +491,34 @@ unsigned long long ArrowProjectile::Handle3DLoaded_1407de270() {
     SKD_FN(1407de270);
     Obj* obj /* src: GUESS (high) */ = (Obj*)this;
     ArrowProjectile* self = (ArrowProjectile*)obj;  // src: GUESS (high) [retyped self -> ArrowProjectile: GUESS (confidence: medium), read off the code]
-    try {
-        MissileProjectile_Handle3DLoaded(obj);  // MissileProjectile::Handle3DLoaded (base call)
-        NiAVObject* loaded = this->Get3D2();  // src: GUESS (low) [retyped vcall ArrowProjectile: GUESS (confidence: medium), read off the code]
-        Struct_1407de270_found* found = 0;  // src: GUESS (medium)
-        if (loaded) {
-            unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
-            char* tlsBlock = ((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-            unsigned long tlsOffset = 0x2a08;  // src: GUESS (medium)
-            int initState = *(int*)(tlsBlock + tlsOffset);  // src: GUESS (medium)
-            if (StatsMenu_InitSkills_guard > initState)
-                goto init;
-        back:
-            // lookup on the loaded node; flag 1 set on a non-null result
-            found = (Struct_1407de270_found*)BSUtilities_GetObjectByName((Obj*)loaded, g_strArrowQuiver, true);  // src: GUESS (low)
-            if (found)
-                found->flags |= 1u;
-        }
-        // mark self as processed by this handler
-        self->flags |= 0x4000000u;
-        return (unsigned long long)found;  // src: GUESS (low)
-    init:
-        // one-time init guarded by DAT_14219e520 (-1 means initialised)
-        crt_Init_thread_header(&StatsMenu_InitSkills_guard);
-        if (StatsMenu_InitSkills_guard == -1) {
-            FixedStrings_ctor(g_FixedStrings);
-            crt_atexit(AtExit_FixedStrings);
-            crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
-        }
-        goto back;
-    } catch (...) {
-        throw;
+    MissileProjectile_Handle3DLoaded(obj);  // MissileProjectile::Handle3DLoaded (base call)
+    NiAVObject* loaded = this->Get3D2();  // src: GUESS (low) [retyped vcall ArrowProjectile: GUESS (confidence: medium), read off the code]
+    Struct_1407de270_found* found = 0;  // src: GUESS (medium)
+    if (loaded) {
+        unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
+        char* tlsBlock = ((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
+        unsigned long tlsOffset = 0x2a08;  // src: GUESS (medium)
+        int initState = *(int*)(tlsBlock + tlsOffset);  // src: GUESS (medium)
+        if (StatsMenu_InitSkills_guard > initState)
+            goto init;
+    back:
+        // lookup on the loaded node; flag 1 set on a non-null result
+        found = (Struct_1407de270_found*)BSUtilities_GetObjectByName((Obj*)loaded, g_strArrowQuiver, true);  // src: GUESS (low)
+        if (found)
+            found->flags |= 1u;
     }
+    // mark self as processed by this handler
+    self->flags |= 0x4000000u;
+    return (unsigned long long)found;  // src: GUESS (low)
+    init:
+    // one-time init guarded by DAT_14219e520 (-1 means initialised)
+    crt_Init_thread_header(&StatsMenu_InitSkills_guard);
+    if (StatsMenu_InitSkills_guard == -1) {
+        FixedStrings_ctor(g_FixedStrings);
+        crt_atexit(AtExit_FixedStrings);
+        crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
+    }
+    goto back;
 }
 
 // sub_1407de340  name: ArrowProjectile::AddImpact  // src: COMMONLIB (vtable slot 0xbd: void AddImpact(TESObjectREFR* a_ref, const NiPoint3& a_targetLoc, const NiPoint3& a_velocity, hkpCollidable* a_collidable, std::int32_t a_arg6, std::uint32_t a_arg7) override)

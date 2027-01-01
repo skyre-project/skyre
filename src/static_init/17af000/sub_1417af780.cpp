@@ -1,19 +1,7 @@
-// name: InitForceAddRemoveRagdollFunctorFactory  // src: GUESS (confidence: medium) (stores vtable into global, calls sub_1409b29d016 and sub_1409b28f0&global; a static init for a facto)
-// sub_1417af780: init ForceAddRemoveRagdollFunctor delay factory global (vtbl store, sub_1409b29d0(16), sub_1409b28f0(&g))
-#include <windows.h>
-#include "global_names.h"  // global names
+// name: SkyrimScript::ConcreteDelayFunctorFactory<ForceAddRemoveRagdollFunctor, 16>::~ConcreteDelayFunctorFactory  // src: EXE (the vtable it sets is the one of SkyrimScript::ConcreteDelayFunctorFactory<ForceAddRemoveRagdollFunctor, 16>, by its RTTI; called for the static object when the game ends)
+#include "delay_functor_factory.h"
 
-extern "C" void SkyrimScript_DelayFunctorFactory_dtor(void** a);  // 1409b28f0
-extern "C" void SkyrimScript_DelayFunctorFactory_UnregisterFactory(int i);  // 1409b29d0
 extern "C" char DAT_1419a8408[];
-extern "C" void* DAT_1420bcc80;
+extern "C" delay_functor_factory::Factory<16, SkyrimScript_SkyrimScript_ForceAddRemoveRagdollFunctor_16_vftable> DAT_1420bcc80;
 
-extern "C" void sub_1417af780() {
-  try {
-    g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_ForceAddRemoveRagdollFunctor_16 = (void*)SkyrimScript_SkyrimScript_ForceAddRemoveRagdollFunctor_16_vftable;
-    SkyrimScript_DelayFunctorFactory_UnregisterFactory(0x10);
-    SkyrimScript_DelayFunctorFactory_dtor((void**)&g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_ForceAddRemoveRagdollFunctor_16);
-  } catch (...) {
-    throw;
-  }
-}
+extern "C" void sub_1417af780() throw(...) { g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_ForceAddRemoveRagdollFunctor_16.DestroyStatic(); }

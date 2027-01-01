@@ -112,7 +112,7 @@ struct bhkRefObject : public NiObject {
     __declspec(noinline) void SetPosition(void* arg /* src: GUESS (low) (value forwarded to SetPosition) */); // sub_141087480
     SKD_METHOD void* GetTransform(float* dst /* src: GUESS (medium) */); // sub_1410b1940
     SKD_METHOD void ExportTransformToWorld(float* out /* src: GUESS (high) */); // sub_140805070
-    SKD_METHOD void** Destruct_141082540();             // sub_141082540
+    __declspec(noinline) void** Destruct_141082540();             // sub_141082540
     static SKD_METHOD void** Create();                  // sub_1410b8af0
 };
 

@@ -1,5 +1,6 @@
 // NiPSysAirFieldInheritVelocityCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysAirFieldInheritVelocityCtlr.h
+#include "ni_target_modifier.h"
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiObjectNET.h"
@@ -15,14 +16,6 @@
 namespace {
 struct Struct_140fa47d0_listNode;
 }
-namespace {
-// Struct_140fa47d0_candidate: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fa47d0_candidate {
-    unsigned char _pad_0[0x168];
-    Struct_140fa47d0_listNode* modifierList;  // 168  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fa47d0_candidate) == 0x170, "Struct_140fa47d0_candidate layout");
-}
 
 namespace {
 // Struct_140fa47d0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -31,15 +24,6 @@ struct Struct_140fa47d0_unk00 {
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140fa47d0_unk00) == 0x18, "Struct_140fa47d0_unk00 layout");
-}
-
-namespace {
-// Struct_140fa47d0_chain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fa47d0_chain {
-    unsigned char _pad_0[0x8];
-    Struct_140fa47d0_chain* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fa47d0_chain) == 0x10, "Struct_140fa47d0_chain layout");
 }
 
 namespace {
@@ -93,18 +77,10 @@ extern "C" unsigned int DAT_14369a278;
 // sub_140fa4590: TLS-tagged allocate+construct NiPSysInitialRotAngleCtlr (0x60 bytes), call helper, restore tag.
 void** NiPSysAirFieldInheritVelocityCtlr::CreateClone(NiCloningProcess* extra /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fa4590);
-    AutoMemContext g(MC_GB_PARTICLES);  // src: GUESS (low) (RAII restore of TLS alloc tag)
-    NiPSysModifierFloatCtlr* obj = (NiPSysModifierFloatCtlr*)MemoryManager::Instance().Allocate(0x60ULL, 0, false);  // src: GUESS (medium) [retyped obj -> NiPSysModifierFloatCtlr: GUESS (confidence: medium), read off the code]
-    void** result;  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct();
-        *(void**)obj = NiPSysAirFieldInheritVelocityCtlr_vftable;
-        result = (void**)obj;
-    } else {
-        result = nullptr;
-    }
-    ((void (*)(char*, void*, void*))NiPSysModifierFloatCtlr_CopyMembers)((char*)this, result, extra);
-    return result;
+    AutoMemContext context(MC_GB_PARTICLES);
+    void** clone = (void**)new made::NiPSysAirFieldInheritVelocityCtlr;
+    ((void (*)(char*, void*, void*))NiPSysModifierFloatCtlr_CopyMembers)((char*)this, clone, extra);
+    return clone;
 }
 
 // sub_140fa4770  name: NiPSysAirFieldInheritVelocityCtlr::NiPSysAirFieldInheritVelocityCtlr  // src: FO4_PDB (order: between 140fa4590 and 140fa47d0; same size, bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 33, here 33)
@@ -126,33 +102,9 @@ NiPSysAirFieldInheritVelocityCtlr* NiPSysAirFieldInheritVelocityCtlr::Construct_
 }
 
 // sub_140fa47d0  name: NiPSysAirFieldInheritVelocityCtlr::InterpTargetIsCorrectType  // src: FNV_XBOX_PDB (vtable slot 0x3c of NiPSysAirFieldInheritVelocityCtlr, by order between named slots)
-// sub_140fa47d0: guarded list lookup over a2+0x168 keyed on a1+0x50; returns bool membership in DAT_14331f228 chain
 bool NiPSysAirFieldInheritVelocityCtlr::InterpTargetIsCorrectType(NiObjectNET* candidate /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fa47d0);
-    Struct_140fa47d0_listNode* listNode;  // src: GUESS (medium)
-    Struct_140fa47d0_entry* entry;  // src: GUESS (medium)
-    Struct_140fa47d0_chain* chain;  // src: GUESS (low)
-    if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)candidate)) goto L6;
-    listNode = ((Struct_140fa47d0_candidate*)candidate)->modifierList;
-    if (!listNode) goto L6;
-    for (;;) {
-        entry = listNode->modifier;
-        listNode = listNode->next;
-        if (entry) {
-            if ((char*)entry->name == (char*)(*(void**)&this->modifierName)) break;
-        }
-        if (!listNode) goto L6;
-    }
-    chain = (Struct_140fa47d0_chain*)(*(void* (**)(void*))(entry->vtbl)->unk10)(entry);
-    if (chain) {
-        while ((char*)chain != (char*)NiPSysAirFieldModifier_ms_RTTI) {
-            chain = chain->next;
-            if (!chain) return 0;
-        }
-        return 1;
-    }
-L6:
-    return 0;
+    return modifier_ctlr::TargetHasModifier(this, candidate, NiPSysAirFieldModifier_ms_RTTI);
 }
 
 // sub_140fa4950  name: NiPSysAirFieldInheritVelocityCtlr::~NiPSysAirFieldInheritVelocityCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysAirFieldInheritVelocityCtlr, by order between named slots)

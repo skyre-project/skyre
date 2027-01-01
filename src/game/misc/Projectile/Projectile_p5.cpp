@@ -709,14 +709,6 @@ static_assert(sizeof(Struct_1407eaf20_self) == 0x1E8, "Struct_1407eaf20_self lay
 }
 extern "C" void Projectile_SpawnMuzzleFlash(void*);  // 140802230
 // sub_1407fc290: clears flag bit 0x10 at +0x1d4 and tail-calls vfunc +0x548 if it was set.
-namespace {
-// Struct_1407fc290_a1: a record only this function uses, as far as it is known; src: SHAPE (used as Projectile by the code it comes from or goes to, field names from there)
-struct Struct_1407fc290_a1 {
-    unsigned char _pad_0[0x1D4];
-    unsigned int flags;  // 1D4
-};
-static_assert(sizeof(Struct_1407fc290_a1) == 0x1D8, "Struct_1407fc290_a1 layout");
-}
 // sub_140803900: if (*(a1+0x40))->[+0x80] bit 3 is set, return (int)sub_140eb1380(obj+0x110) != 0; else false
 namespace {
 // Struct_140803900_inner_3: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -736,14 +728,6 @@ static_assert(sizeof(Struct_140803900_inner_2) == 0x84, "Struct_140803900_inner_
 }
 namespace {
 struct Struct_140803900_inner;
-}
-namespace {
-// Struct_140803900_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140803900_obj {
-    unsigned char _pad_0[0x40];
-    Struct_140803900_inner* baseObject;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140803900_obj) == 0x48, "Struct_140803900_obj layout");
 }
 extern "C" long long BSFixedString_length(void* self);  // 140eb1380
 
@@ -1743,7 +1727,7 @@ void Projectile::ClearHitList() {
 // sub_1407fc290: clears flag bit 0x10 at +0x1d4 and tail-calls vfunc +0x548 if it was set.
 void Projectile::TurnOffTracer() {
     SKD_FN(1407fc290);
-    Struct_1407fc290_a1* self = (Struct_1407fc290_a1*)this;
+    Projectile* self = (Projectile*)this;
     unsigned int flags = self->flags;
     if ((unsigned char)(flags >> 4) & 1) {
         self->flags = flags & ~0x10u;
@@ -1755,8 +1739,8 @@ void Projectile::TurnOffTracer() {
 // sub_140803900: if (*(a1+0x40))->[+0x80] bit 3 is set, return (int)sub_140eb1380(obj+0x110) != 0; else false
 bool Projectile::HasMuzzleFlash() {
     SKD_FN(140803900);
-    Struct_140803900_obj* obj /* src: GUESS (medium) */ = (Struct_140803900_obj*)this;
-    Struct_140803900_inner_2* inner = (Struct_140803900_inner_2*)obj->baseObject;  // src: GUESS (medium) pointer stored at obj+0x40
+    Projectile* obj /* src: GUESS (medium) */ = (Projectile*)this;
+    Struct_140803900_inner_2* inner = (Struct_140803900_inner_2*)(*(Struct_140803900_inner**)&obj->data);  // src: GUESS (medium) pointer stored at obj+0x40
     if (((inner->flags) >> 3) & 1) {  // flag bit 3 gates the check
         if ((unsigned int)BSFixedString_length(((Struct_140803900_inner_3*)inner)->muzzleFlashModel))
             return true;

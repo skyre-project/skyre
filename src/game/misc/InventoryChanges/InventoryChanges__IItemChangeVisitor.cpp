@@ -92,36 +92,28 @@ void** InventoryChanges__IItemChangeVisitor::Destruct_1403cb660() {
 // sub_1405d5df0: conditional scrap-array teardown + zero dword at +0x30, call helper, set vtable at [this]
 void** InventoryChanges__IItemChangeVisitor::Destruct_1405d5df0() {
     SKD_FN(1405d5df0);
-    try {
-        // +0x20 is a pointer; when set, tear down the scrap array at +0x18 and clear the dword at +0x30
-        if (((Struct_1405d5df0_this*)this)->entries) {
-            BSScrapArrayAllocator_Deallocate(((Struct_1405d5df0_this*)this)->allocator);
-            ((Struct_1405d5df0_this*)this)->entryCount = 0;
-        }
-        BSTArrayBase_dtor_e0ca0();
-        *(void**)this = InventoryChanges_IItemChangeVisitor_vftable;
-        return (void**)InventoryChanges_IItemChangeVisitor_vftable;
-    } catch (...) {
-        throw;
+    // +0x20 is a pointer; when set, tear down the scrap array at +0x18 and clear the dword at +0x30
+    if (((Struct_1405d5df0_this*)this)->entries) {
+        BSScrapArrayAllocator_Deallocate(((Struct_1405d5df0_this*)this)->allocator);
+        ((Struct_1405d5df0_this*)this)->entryCount = 0;
     }
+    BSTArrayBase_dtor_e0ca0();
+    *(void**)this = InventoryChanges_IItemChangeVisitor_vftable;
+    return (void**)InventoryChanges_IItemChangeVisitor_vftable;
 }
 
 // sub_14073aa20  name: IItemChangeVisitor::Reset  // src: GUESS (confidence: medium) (conditionally tears down the scrap array at visitor+0x20, zeroes a field, then stores the vtable wit)
 // sub_14073aa20: IItemChangeVisitor reset; conditional array teardown, then vtable store, returns vtable.
 void** InventoryChanges__IItemChangeVisitor::Reset() {
     SKD_FN(14073aa20);
-    try {
-        // Tear down the scrap array only if its list head is set.
-        if (((Struct_14073aa20_this*)this)->entries) {
-            BSScrapArrayAllocator_Deallocate(((Struct_14073aa20_this*)this)->allocator);
-            ((Struct_14073aa20_this*)this)->entryCount = 0;
-        }
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&((Struct_14073aa20_this*)this)->entryCount);
-        *(void**)this = InventoryChanges_IItemChangeVisitor_vftable;
-        return (void**)InventoryChanges_IItemChangeVisitor_vftable;
-    } catch (...) {
-        throw;
+    // Tear down the scrap array only if its list head is set.
+    if (((Struct_14073aa20_this*)this)->entries) {
+        BSScrapArrayAllocator_Deallocate(((Struct_14073aa20_this*)this)->allocator);
+        ((Struct_14073aa20_this*)this)->entryCount = 0;
     }
+    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&((Struct_14073aa20_this*)this)->entryCount);
+    *(void**)this = InventoryChanges_IItemChangeVisitor_vftable;
+    return (void**)InventoryChanges_IItemChangeVisitor_vftable;
 }
 
 // sub_140955bf0  name: InventoryChanges::~InventoryChanges  // src: GUESS (confidence: medium) (writes the vtable of this class and doesn't return this, so a destructor)

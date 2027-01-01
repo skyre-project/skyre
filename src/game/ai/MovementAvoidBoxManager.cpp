@@ -4,7 +4,6 @@
 #include "types/MovementAvoidBoxManager.h"
 #include "bs_spin_lock.h"
 #include "polymorphic_object.h"
-#include "types/Struct_141210960.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -316,7 +315,7 @@ bool MovementAvoidBoxManager::RemoveOperation(int id) {
 // sub_141210df0: clears array elements, releases ref-counted sub-objects, and frees array buffer under lock
 void MovementAvoidBoxManager::RemoveAllPendingOperations(int aeResultToSend /* name src: FO4_PDB */) {
     SKD_FN(141210df0);
-    Struct_141210960* self = (Struct_141210960*)this;
+    MovementAvoidBoxManager* self = (MovementAvoidBoxManager*)this;
     LockGuard guard((unsigned*)&self->unk04);  // src: GUESS (medium) RAII lock over self+4
 
     unsigned int count = self->pendingOperationCount;  // src: GUESS (medium) element count

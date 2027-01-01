@@ -12,7 +12,6 @@
 #include <stdint.h>
 #include "types/CombatController.h"
 #include "global_names.h"  // global names
-#include "types/Struct_140877130.h"
 #include <windows.h>
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
@@ -101,8 +100,6 @@ struct Struct_140884660_ctx {
 static_assert(sizeof(Struct_140884660_ctx) == 0x160, "Struct_140884660_ctx layout");
 }
 namespace {
-}
-namespace {
 // Struct_140884660_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140884660_mgr {
     unsigned char _pad_0[0x28];
@@ -154,28 +151,10 @@ struct RefGuard_140884660 {
 
 }
 struct BGSSaveGameBuffer;
-namespace {
-// Struct_140884960_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140884960_self {
-    void* path;                        // 00  src: GUESS (low)
-    float fallbackTimer;                        // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140884960_self) == 0x10, "Struct_140884960_self layout");
-}
 struct VObj;
 extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 140736e90
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 struct BGSLoadGameBuffer;
-namespace {
-// Struct_1408849a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408849a0_self {
-    void* aimController;                        // 00  src: GUESS (low)
-    float timer;                        // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408849a0_self) == 0x10, "Struct_1408849a0_self layout");
-}
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
@@ -341,7 +320,7 @@ void CombatBehaviorFallbackToRanged::Update() {
             // distance check: only proceed when the target has moved beyond the scaled bound radius
             float r = Actor_GetBoundRadius(firstCoords) * kFloat_1p5;  // src: GUESS (medium) bound radius scaled
             if ((dx * dx + dy * dy + dz * dz) > (r * r)) {
-                Struct_140877130* mgr2 = (Struct_140877130*)*(char**)(((Struct_140884660_ctx*)tls_currentThread)->controller + 0x20);  // src: GUESS (medium)
+                CombatController* mgr2 = (CombatController*)*(char**)(((Struct_140884660_ctx*)tls_currentThread)->controller + 0x20);  // src: GUESS (medium)
                 HandlePair_140884660 secondPair;  // src: GUESS (low)
                 Struct_140884660_p2* secondActor;  // src: GUESS (medium)
                 unsigned secondId;  // src: GUESS (medium)
@@ -383,25 +362,25 @@ void CombatBehaviorFallbackToRanged::Update() {
 // sub_140884960: calls sub_140854fa0(stream, *self) then tail-jumps sub_140736e90(self+8, stream).
 void CombatBehaviorFallbackToRanged::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140884960);
-    Struct_140884960_self* self /* src: GUESS (medium) */ = (Struct_140884960_self*)this;
+    CombatBehaviorFallbackToRanged* self /* src: GUESS (medium) */ = (CombatBehaviorFallbackToRanged*)this;
     // self holds a VObj* in its first slot; the second call uses the field at +8.
     CombatObject_Save(stream, self->path);
-    AITimer_SaveGame(&self->fallbackTimer, stream);
+    AITimer_SaveGame(&self->checkPathTimer.startTime, stream);
 }
 
 // sub_1408849a0  name: CombatBehaviorFallbackToRanged::LoadGame  // src: FO4_PDB (order: between 140884960 and 1408871a0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 83, here 92)
 void CombatBehaviorFallbackToRanged::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408849a0);
-    Struct_1408849a0_self* self /* src: GUESS (medium) */ = (Struct_1408849a0_self*)this;
+    CombatBehaviorFallbackToRanged* self /* src: GUESS (medium) */ = (CombatBehaviorFallbackToRanged*)this;
     CombatProjectileAimController* resolved = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
-    NiRefObject* oldRef = (NiRefObject*)self->aimController;  // src: GUESS (medium)
-    if ((char*)self->aimController != (char*)resolved) {
+    NiRefObject* oldRef = (NiRefObject*)self->path;  // src: GUESS (medium)
+    if ((char*)self->path != (char*)resolved) {
         if (resolved)
             _InterlockedIncrement((volatile long*)&resolved->_refCount);
-        self->aimController = resolved;
+        self->path = resolved;
         // release the old object; the last reference frees it through its vtable
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             oldRef->DeleteThis();
     }
-    AITimer_LoadGame(&self->timer, stream);
+    AITimer_LoadGame(&self->checkPathTimer.startTime, stream);
 }

@@ -16,22 +16,18 @@ static_assert(sizeof(Struct_1408ba2d0_rec) == 0x410, "Struct_1408ba2d0_rec layou
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 
-extern "C" void sub_1408ba2d0(Struct_1408ba2d0_rec* rec /* src: GUESS (medium) */) {
-    try {
-        // Pick the list head: inline at +8, or a pointer stored there when the flag at +0 is non-negative.
-        char* listHead = (char*)&rec->listHead;  // src: GUESS (medium)
-        if (rec->allocFlags >= 0)
-            listHead = (char*)rec->listHead;
-        char* countSlot;  // src: GUESS (low)
-        if (listHead) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(rec);
-            countSlot = (char*)&rec->count;
-            rec->count = 0;
-        } else {
-            countSlot = (char*)&rec->count;
-        }
-        BSTArrayBase_dtor_e0ca0(countSlot);
-    } catch (...) {
-        throw;
+extern "C" void sub_1408ba2d0(Struct_1408ba2d0_rec* rec /* src: GUESS (medium) */) throw(...) {
+    // Pick the list head: inline at +8, or a pointer stored there when the flag at +0 is non-negative.
+    char* listHead = (char*)&rec->listHead;  // src: GUESS (medium)
+    if (rec->allocFlags >= 0)
+        listHead = (char*)rec->listHead;
+    char* countSlot;  // src: GUESS (low)
+    if (listHead) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(rec);
+        countSlot = (char*)&rec->count;
+        rec->count = 0;
+    } else {
+        countSlot = (char*)&rec->count;
     }
+    BSTArrayBase_dtor_e0ca0(countSlot);
 }

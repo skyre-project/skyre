@@ -128,9 +128,9 @@ struct BGSArtObject : public TESBoundObject, public TESModelTextureSwap {
     uint32_t pad6C;                           // 6C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSArtObject* Construct();               // sub_14025cd90
+    __declspec(noinline) BGSArtObject* Construct();               // sub_14025cd90
     SKD_METHOD void Destruct();                         // sub_14025cdf0
-    SKD_METHOD BGSArtObject* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14025d700
+    __declspec(noinline) BGSArtObject* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14025d700
 };
 
 static_assert(sizeof(BGSArtObject) == 0x70, "BGSArtObject layout");

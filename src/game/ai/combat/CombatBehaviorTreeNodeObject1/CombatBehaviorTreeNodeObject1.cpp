@@ -1,6 +1,7 @@
 // CombatBehaviorTreeNodeObject1: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorTreeNodeObject1.h
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "types/_nested.h"
 #include "stored_function.h"
 #include "types/CombatChildThreadSlot.h"
 #include "types/CombatBehaviorTreeNode.h"
@@ -282,9 +283,8 @@ struct Struct_140879080_dst {
 };
 static_assert(sizeof(Struct_140879080_dst) == 0x30, "Struct_140879080_dst layout");
 }
-struct Struct_14055f110;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" Struct_14055f110* ByteBuffer_ReserveAdvance(void** self, Struct_14055f110* out, unsigned n);
+extern "C" clib::CombatBehaviorStack__ObjectPtr* ByteBuffer_ReserveAdvance(void** self, clib::CombatBehaviorStack__ObjectPtr* out, unsigned n);
 extern "C" void* sub_140871190(void* self, float a2);
 extern "C" __int64 CombatBehaviorAcquireItem_Enter(void* p);  // 140877130
 extern "C" unsigned int DAT_14369a278;
@@ -340,7 +340,7 @@ long long CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorIdle_Float(unsigned
         unsigned scratchHi;  // src: GUESS (low)
     };
     L scratch;  // src: GUESS (medium) 8-byte scratch filled by ReserveAdvance
-    ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)&scratch, 8);
+    ByteBuffer_ReserveAdvance((void**)apThread, (clib::CombatBehaviorStack__ObjectPtr*)&scratch, 8);
     return ((long long)sub_140871190((void*)(scratch.scratchHi + *apThread), ((Struct_14055f3e0_this*)this)->idleDuration));  // +0x28 is past the header's known members
 }
 
@@ -378,7 +378,7 @@ CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_Comba
 __int64 CombatBehaviorTreeNodeObject1::FillCombatTargetRecord(char* src /* src: GUESS (medium) */) {
     SKD_FN(140879080);
     __m128i tmp;  // src: GUESS (low)
-    ByteBuffer_ReserveAdvance((void**)src, (Struct_14055f110*)&tmp, 0x30);
+    ByteBuffer_ReserveAdvance((void**)src, (clib::CombatBehaviorStack__ObjectPtr*)&tmp, 0x30);
     Struct_140879080_dst* dst = (Struct_140879080_dst*)(*(char**)src + *(unsigned int*)((char*)&tmp + 8));  // src: GUESS (medium)
 
     // Per-thread block lookup via TLS index.
@@ -423,7 +423,7 @@ void CombatBehaviorTreeNodeObject1::ProcessNode(char* ctx /* src: GUESS (low) */
 void CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorRepeat(void** apThread /* name src: FO4_PDB */) {
     SKD_FN(1408791b0);
     char reserved[16];  // src: GUESS (medium) (scratch buffer filled by ByteBuffer::ReserveAdvance)
-    ByteBuffer_ReserveAdvance(apThread, (Struct_14055f110*)reserved, 0x10);
+    ByteBuffer_ReserveAdvance(apThread, (clib::CombatBehaviorStack__ObjectPtr*)reserved, 0x10);
     unsigned int offset /* src: GUESS (medium) */ = ((Struct_1408791b0_reserved*)reserved)->offset;
     Struct_1408791b0_entry* entry /* src: GUESS (medium) */ = (Struct_1408791b0_entry*)((char*)*apThread + offset);
     // (char*)&((Struct_14055f3e0_this*)this)->idleDuration is a float field copied into the entry's second dword
@@ -455,7 +455,7 @@ char* CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorWatchTarget(void** apTh
         unsigned offset;  // src: GUESS (low)
     };
     Local s;  // src: GUESS (low)
-    ByteBuffer_ReserveAdvance(apThread, (Struct_14055f110*)&s, 0x10);
+    ByteBuffer_ReserveAdvance(apThread, (clib::CombatBehaviorStack__ObjectPtr*)&s, 0x10);
     unsigned long long chunkOffset = s.offset;  // src: GUESS (low)
     return CombatBehaviorWatchTarget_ctor((char*)(chunkOffset + *(unsigned long long*)apThread), ((Struct_14055f3e0_this*)this)->idleDuration, kFloat_Max, 0);
 }
@@ -484,7 +484,7 @@ CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_Comba
 char* CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorEnableBlackboardFlag(char* apThread /* name src: FO4_PDB */) {
     SKD_FN(1408a71d0);
     char recBuf[16];  // src: GUESS (medium) — sub_14055f110 writes {ptr; u32 @+8} (0xc)
-    ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)recBuf, 8);
+    ByteBuffer_ReserveAdvance((void**)apThread, (clib::CombatBehaviorStack__ObjectPtr*)recBuf, 8);
     unsigned recOffset = ((Struct_1408791b0_reserved*)recBuf)->offset;  // src: GUESS (medium) — retail reads the offset the callee stores at +8
     CombatBehaviorEnableBlackboardFlag_ctor(*(char**)apThread + recOffset, ((Struct_1408a71d0_this*)this)->blackboardFlag);
     return CombatBehaviorEnableBlackboardFlag_Enter(*(char**)apThread + ((Struct_140879080_src*)apThread)->stackPos);
@@ -498,7 +498,7 @@ long long CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorFlee(void** apThrea
         long long pad;
         unsigned int off;
     } local;
-    ByteBuffer_ReserveAdvance(apThread, (Struct_14055f110*)&local, 0x10);
+    ByteBuffer_ReserveAdvance(apThread, (clib::CombatBehaviorStack__ObjectPtr*)&local, 0x10);
     int field28 = *(int*)((char*)this + 0x28);  // this: GUESS (low)
     Struct_1408a7220_dest* dest = (Struct_1408a7220_dest*)((char*)*apThread + local.off);  // this: GUESS (medium)
     dest->unk00 = 0;
@@ -542,7 +542,7 @@ CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_Comba
 void CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorDynamicSelector(char* apThread /* name src: FO4_PDB */) {
     SKD_FN(1408b0230);
     char record[0x20];  // src: GUESS (medium) -- 0x20-byte scratch record filled by sub_14055f110
-    ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)record, 0x20);
+    ByteBuffer_ReserveAdvance((void**)apThread, (clib::CombatBehaviorStack__ObjectPtr*)record, 0x20);
     float f = ((Struct_14055f3e0_this*)this)->idleDuration;  // src: GUESS (low)
     unsigned entryOffset = ((Struct_1408791b0_reserved*)record)->offset;  // src: GUESS (low)
     Struct_1408b0230_p* p = (Struct_1408b0230_p*)(*(char**)apThread + entryOffset);  // src: GUESS (low)
@@ -573,7 +573,7 @@ void CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorDynamicSelector(char* ap
 long long CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorLand(char* apThread /* name src: FO4_PDB */) {
     SKD_FN(1408b0320);
     unsigned char record[0x18];  // src: GUESS (medium) 0x18-byte record written into owner's buffer
-    ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)record, 0x18);
+    ByteBuffer_ReserveAdvance((void**)apThread, (clib::CombatBehaviorStack__ObjectPtr*)record, 0x18);
     float value = ((Struct_14055f3e0_this*)this)->idleDuration;  // src: GUESS (medium) float taken from this+0x28
     unsigned offset = ((Struct_1408791b0_reserved*)record)->offset;  // src: GUESS (medium) offset returned by the call above
     Struct_1408b0320_dest* dest = (Struct_1408b0320_dest*)(*(char**)apThread + offset);  // src: GUESS (medium) write position inside owner's buffer
@@ -590,7 +590,7 @@ void* CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorLandNearby(void* apThre
     SKD_FN(1408b0380);
     // sub_14055f110 is ByteBuffer::ReserveAdvance: reserves 0x18 bytes into scratch
     void* scratch[3];  // src: GUESS (medium) 0x18-byte buffer filled by sub_14055f110
-    ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)scratch, 0x18);
+    ByteBuffer_ReserveAdvance((void**)apThread, (clib::CombatBehaviorStack__ObjectPtr*)scratch, 0x18);
     float value = ((Struct_14055f3e0_this*)this)->idleDuration;  // src: GUESS (low)
     unsigned slotOffset = ((Struct_1408791b0_reserved*)scratch)->offset;  // src: GUESS (medium)
     Struct_1408b0320_dest* slot = (Struct_1408b0320_dest*)(*(char**)apThread + slotOffset);  // src: GUESS (medium)
@@ -630,7 +630,7 @@ char CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorCastConcentrationSpell(v
     SKD_FN(1408b6d00);
     OutRec out;  // src: GUESS (medium)
     // reserve 12 bytes: 8-byte zero slot plus 1 flag byte (padded)
-    ByteBuffer_ReserveAdvance(apThread, (Struct_14055f110*)&out, 0xC);
+    ByteBuffer_ReserveAdvance(apThread, (clib::CombatBehaviorStack__ObjectPtr*)&out, 0xC);
     char byte28 = ((Struct_1408b6d00_this*)this)->isDualCast;  // src: GUESS (low)
     Struct_1408b6d00_dst* dst = (Struct_1408b6d00_dst*)((char*)*apThread + out.v8);  // src: GUESS (medium)
     dst->unk00 = 0;
@@ -643,7 +643,7 @@ char CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorCastConcentrationSpell(v
 char CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorCastImmediateSpell(void** apThread /* name src: FO4_PDB */) {
     SKD_FN(1408b6d50);
     unsigned char rec[16];  // src: GUESS (medium) 12-byte record filled by sub_14055f110
-    ByteBuffer_ReserveAdvance(apThread, (Struct_14055f110*)rec, 0xC);
+    ByteBuffer_ReserveAdvance(apThread, (clib::CombatBehaviorStack__ObjectPtr*)rec, 0xC);
     char flag = *((char*)this + 0x28);  // src: GUESS (medium) byte at (void*)this+0x28
     Struct_1408b6d50_dst* dst = (Struct_1408b6d50_dst*)((char*)*apThread + ((Struct_1408791b0_reserved*)rec)->offset);  // src: GUESS (medium) destination inside *base
     // zero the 8-byte slot at dst, then store the flag byte right after it
@@ -711,7 +711,7 @@ __int64 CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorIdle_GameSettingColle
         unsigned char v7[8];
         unsigned v8;
     } scratch;  // src: GUESS (medium) scratch buffer filled by sub_14055f110
-    ByteBuffer_ReserveAdvance(apThread, (Struct_14055f110*)scratch.v7, 8);
+    ByteBuffer_ReserveAdvance(apThread, (clib::CombatBehaviorStack__ObjectPtr*)scratch.v7, 8);
     __int64 combined = (__int64)(unsigned long long)scratch.v8 + (__int64)*apThread;  // src: GUESS (medium) sum of fill count and first word
     float value = (*(FunctionPointer<float(void*)>*)(((Struct_1408cf160_this*)this)->valueFunction))(((Struct_1408cf160_this*)this)->setting);  // src: GUESS (low) callback result
     return ((__int64)sub_140871190((void*)combined, value));
@@ -724,7 +724,7 @@ void CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorSearch(char* owner /* sr
         unsigned long long lo;
         unsigned hi;
     } rec;  // src: GUESS (medium) 16-byte record copied from owner
-    ByteBuffer_ReserveAdvance((void**)owner, (Struct_14055f110*)&rec, 0x10);
+    ByteBuffer_ReserveAdvance((void**)owner, (clib::CombatBehaviorStack__ObjectPtr*)&rec, 0x10);
     // owner's base plus record offset; this+0x28 supplies the value
     sub_1408ce340((char*)*(void**)owner + rec.hi, ((Struct_1408cf1b0_this*)this)->searchPriority);
     // owner's base plus the field at +0x120
@@ -736,7 +736,7 @@ void CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorSearch(char* owner /* sr
 __int64 CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorSearchCenter(void* pair /* src: GUESS (medium) */) {
     SKD_FN(1408cf200);
     __m128i pairBuf;  // src: GUESS (medium) scratch copy of the pair header
-    ByteBuffer_ReserveAdvance((void**)pair, (Struct_14055f110*)&pairBuf, 8);
+    ByteBuffer_ReserveAdvance((void**)pair, (clib::CombatBehaviorStack__ObjectPtr*)&pairBuf, 8);
     u64* slotPtr = (u64*)(*(char**)pair + ((unsigned*)&pairBuf)[2]);  // src: GUESS (medium) slot to zero
     int srcValue = ((Struct_1408cf200_this*)this)->searchPriority;  // src: GUESS (medium) value copied into target
     Struct_140879080_tls* tlsBlock = (Struct_140879080_tls*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) per-thread block
@@ -758,7 +758,7 @@ __int64 CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorSearchLocation(void* 
     SKD_FN(1408cf290);
     char buf[16];  // src: GUESS (medium) sub_14055f110 writes {ptr; u32 @+8} (0xc)
     unsigned& offset = ((Struct_1408791b0_reserved*)buf)->offset;  // src: GUESS (medium) retail reads the offset the callee stores at +8
-    ByteBuffer_ReserveAdvance((void**)owner, (Struct_14055f110*)buf, 0x58);
+    ByteBuffer_ReserveAdvance((void**)owner, (clib::CombatBehaviorStack__ObjectPtr*)buf, 0x58);
     sub_1408ce3b0((char*)*(void**)owner + offset, ((Struct_1408cf1b0_this*)this)->searchPriority);
     return CombatBehaviorSearchLocation_Enter((char*)*(void**)owner + ((Struct_140879080_src*)owner)->stackPos);
 }
@@ -768,7 +768,7 @@ __int64 CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorSearchLocation(void* 
 __int64 CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorSearchWander(char* handle /* src: GUESS (low) */) {
     SKD_FN(1408cf2e0);
     __m128i pair;  // src: GUESS (medium)
-    ByteBuffer_ReserveAdvance((void**)handle, (Struct_14055f110*)&pair, 8);
+    ByteBuffer_ReserveAdvance((void**)handle, (clib::CombatBehaviorStack__ObjectPtr*)&pair, 8);
     u64* dst = (u64*)(*(uint64_t*)handle + ((unsigned*)&pair)[2]);  // src: GUESS (low)
     unsigned value = ((Struct_1408cf1b0_this*)this)->searchPriority;  // src: GUESS (medium)
     char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (low)

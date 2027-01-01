@@ -115,7 +115,7 @@ struct bhkWorldM : public bhkWorld {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkWorldM* Construct(char* base /* src: GUESS (medium) */, void* settingsA__p, void* settingsB__p);           // sub_141082060
-    SKD_METHOD bhkWorldM* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141082390
+    __declspec(noinline) bhkWorldM* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141082390
 };
 
 static_assert(sizeof(bhkWorldM) == 0xC740, "bhkWorldM layout");

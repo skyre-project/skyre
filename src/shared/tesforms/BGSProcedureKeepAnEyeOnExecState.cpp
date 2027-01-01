@@ -157,73 +157,69 @@ void BGSProcedureKeepAnEyeOnExecState::LoadGame(BGSLoadGameBuffer* stream /* src
     unsigned int hashKey;  // src: GUESS (medium)
     unsigned long long scratch[6];  // src: GUESS (low)
     char* resolvedRef;  // src: GUESS (medium)
-    try {
-        scratch[1] = 0xFFFFFFFFFFFFFFFEULL;
-        // Pre-0x29 saves carry three extra legacy bytes before the flags.
-        if (stream->GetVersion() < 0x29) {
-            stream->LoadDataEndian(&legacy0, 1);
-            stream->LoadDataEndian(&legacy1, 1);
-            stream->LoadDataEndian(&legacy2, 1);
-        }
-        stream->LoadDataEndian(&hasFirstRef, 1);
+    scratch[1] = 0xFFFFFFFFFFFFFFFEULL;
+    // Pre-0x29 saves carry three extra legacy bytes before the flags.
+    if (stream->GetVersion() < 0x29) {
+        stream->LoadDataEndian(&legacy0, 1);
+        stream->LoadDataEndian(&legacy1, 1);
+        stream->LoadDataEndian(&legacy2, 1);
+    }
+    stream->LoadDataEndian(&hasFirstRef, 1);
+    resolvedRef = nullptr;
+    if (hasFirstRef) {
+        scratch[0] = 0;
+        stream->LoadStringA_140637c30(&scratch[0]);
+        Struct_1404764d0_refMap* refMap = (Struct_1404764d0_refMap*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        BSCRC32_CRC_8Bytes(&hashKey, scratch[0]);
         resolvedRef = nullptr;
-        if (hasFirstRef) {
-            scratch[0] = 0;
-            stream->LoadStringA_140637c30(&scratch[0]);
-            Struct_1404764d0_refMap* refMap = (Struct_1404764d0_refMap*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
-            BSCRC32_CRC_8Bytes(&hashKey, scratch[0]);
-            resolvedRef = nullptr;
-            char* buckets = refMap->buckets;  // src: GUESS (low)
-            if (buckets) {
-                // Bucket walk: match the stored key, then take the entry's handle.
-                Struct_1404764d0_entry* entry = (Struct_1404764d0_entry*)(buckets + 0x18 * ((size_t)(refMap->capacity - 1) & hashKey));  // src: GUESS (low)
-                if (entry->next) {
-                    while (*(unsigned long long*)entry != scratch[0]) {
-                        entry = (Struct_1404764d0_entry*)*(char**)&entry->next;
-                        if ((char*)entry == refMap->sentinel) goto L11;
-                    }
-                    {
-                        IBSTCreator* handle = (IBSTCreator*)entry->creator;  // src: GUESS (low)
-                        if (handle) resolvedRef = (char*)handle->CreateImpl();
-                    }
+        char* buckets = refMap->buckets;  // src: GUESS (low)
+        if (buckets) {
+            // Bucket walk: match the stored key, then take the entry's handle.
+            Struct_1404764d0_entry* entry = (Struct_1404764d0_entry*)(buckets + 0x18 * ((size_t)(refMap->capacity - 1) & hashKey));  // src: GUESS (low)
+            if (entry->next) {
+                while (*(unsigned long long*)entry != scratch[0]) {
+                    entry = (Struct_1404764d0_entry*)*(char**)&entry->next;
+                    if ((char*)entry == refMap->sentinel) goto L11;
+                }
+                {
+                    IBSTCreator* handle = (IBSTCreator*)entry->creator;  // src: GUESS (low)
+                    if (handle) resolvedRef = (char*)handle->CreateImpl();
                 }
             }
-        L11:
-            (*(void (**)(void*, void*))(*(char**)resolvedRef + 0xa8))(resolvedRef, stream);
-            *(char**)&this->observationLoc = resolvedRef;
-            // Release the fixed-string key once the ref is stored.
-            BSFixedString_Release((clib::BSFixedString*)scratch);
         }
-        stream->LoadDataEndian(&hasSecondRef, 1);
+    L11:
+        (*(void (**)(void*, void*))(*(char**)resolvedRef + 0xa8))(resolvedRef, stream);
+        *(char**)&this->observationLoc = resolvedRef;
+        // Release the fixed-string key once the ref is stored.
+        BSFixedString_Release((clib::BSFixedString*)scratch);
+    }
+    stream->LoadDataEndian(&hasSecondRef, 1);
+    resolvedRef = nullptr;
+    if (hasSecondRef) {
+        scratch[0] = 0;
+        stream->LoadStringA_140637c30(&scratch[0]);
+        Struct_1404764d0_refMap* refMap = (Struct_1404764d0_refMap*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        BSCRC32_CRC_8Bytes(&hashKey, scratch[0]);
         resolvedRef = nullptr;
-        if (hasSecondRef) {
-            scratch[0] = 0;
-            stream->LoadStringA_140637c30(&scratch[0]);
-            Struct_1404764d0_refMap* refMap = (Struct_1404764d0_refMap*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
-            BSCRC32_CRC_8Bytes(&hashKey, scratch[0]);
-            resolvedRef = nullptr;
-            char* buckets = refMap->buckets;  // src: GUESS (low)
-            if (buckets) {
-                // Bucket walk: match the stored key, then take the entry's handle.
-                Struct_1404764d0_entry* entry = (Struct_1404764d0_entry*)(buckets + 0x18 * ((size_t)(refMap->capacity - 1) & hashKey));  // src: GUESS (low)
-                if (entry->next) {
-                    while (*(unsigned long long*)entry != scratch[0]) {
-                        entry = (Struct_1404764d0_entry*)*(char**)&entry->next;
-                        if ((char*)entry == refMap->sentinel) goto L21;
-                    }
-                    {
-                        IBSTCreator* handle = (IBSTCreator*)entry->creator;  // src: GUESS (low)
-                        if (handle) resolvedRef = (char*)handle->CreateImpl();
-                    }
+        char* buckets = refMap->buckets;  // src: GUESS (low)
+        if (buckets) {
+            // Bucket walk: match the stored key, then take the entry's handle.
+            Struct_1404764d0_entry* entry = (Struct_1404764d0_entry*)(buckets + 0x18 * ((size_t)(refMap->capacity - 1) & hashKey));  // src: GUESS (low)
+            if (entry->next) {
+                while (*(unsigned long long*)entry != scratch[0]) {
+                    entry = (Struct_1404764d0_entry*)*(char**)&entry->next;
+                    if ((char*)entry == refMap->sentinel) goto L21;
+                }
+                {
+                    IBSTCreator* handle = (IBSTCreator*)entry->creator;  // src: GUESS (low)
+                    if (handle) resolvedRef = (char*)handle->CreateImpl();
                 }
             }
-        L21:
-            (*(void (**)(void*, void*))(*(char**)resolvedRef + 0xa8))(resolvedRef, stream);
-            *(char**)&this->endPursuitLoc = resolvedRef;
-            // Release the fixed-string key once the ref is stored.
-            BSFixedString_Release((clib::BSFixedString*)scratch);
         }
-    } catch (...) {
-        throw;
+    L21:
+        (*(void (**)(void*, void*))(*(char**)resolvedRef + 0xa8))(resolvedRef, stream);
+        *(char**)&this->endPursuitLoc = resolvedRef;
+        // Release the fixed-string key once the ref is stored.
+        BSFixedString_Release((clib::BSFixedString*)scratch);
     }
 }

@@ -2,7 +2,7 @@
 // sub_1408512d0: TLS-tagged init of a 0x30+ byte object: allocates sub-objects via MM, fills fields at +0x20..+0x40, lazily inits two globals.
 #include "mem_context.h"
 #include "types/MemoryManager.h"
-#include "types/Struct_14085bd20.h"
+#include "types/CombatTargetMap.h"
 #include "types/CombatThreat.h"
 #include "types/CombatCoverMap.h"
 #include <intrin.h>
@@ -91,7 +91,7 @@ extern "C" void* sub_1408512d0(void** self /* src: GUESS (medium) */) {
     ((Struct_1408512d0_self*)self)->threatMap = subObj;
 
     {
-        Struct_14085bd20* alloc2 = (Struct_14085bd20*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
+        CombatTargetMap* alloc2 = (CombatTargetMap*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         if (alloc2)
             subObj = CombatTargetMap_ctor(alloc2);
         else

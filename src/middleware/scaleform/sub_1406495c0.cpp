@@ -1,7 +1,7 @@
 // name: PlatformConnection_Stop  // src: GUESS (confidence: low) (cancels the kept request handle, releases the callbacks and returns a state)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Resets cached handles and releases owned objects in an object at a1 (sub_1406495c0).
-#include "types/Struct_140648d70.h"
+#include "types/ContentUpdater.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -18,9 +18,9 @@ static_assert(sizeof(Struct_1406495c0_v5) == 0x80, "Struct_1406495c0_v5 layout")
 extern "C" char* DAT_1431e0138;
 extern "C" void BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(char* a, char* b);  // 141257f70
 extern "C" void FileStreamRequests_Cancel(void* a);  // 1405fe6a0
-extern "C" void CancelContentUpdates(Struct_140648d70* a);  // 14064a4f0
+extern "C" void CancelContentUpdates(ContentUpdater* a);  // 14064a4f0
 
-extern "C" unsigned int sub_1406495c0(Struct_140648d70* object /* src: GUESS (low) */) {
+extern "C" unsigned int sub_1406495c0(ContentUpdater* object /* src: GUESS (low) */) {
     unsigned int result = 3;
     long long unkC8 = object->queryHandle;
     if (unkC8 != -1) {

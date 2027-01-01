@@ -25,7 +25,8 @@ struct BSScaleformImageLoader {
 
     // flat union member was: const BSScaleformImageLoader_vtbl* vtbl;      // classhdr: vtable access
 
-    unsigned char _pad_8[0x8];
+    int refCount;                             // 08  src: GUESS (medium)
+    unsigned char _pad_C[0x4];
     uint32_t stateType;                       // 10  StateType
     uint32_t pad14;                           // 14  std::uint32_t
     clib::BSTScatterTable textures;           // 18  BSTHashMap<std::uint32_t, TextureEntry>

@@ -25,28 +25,24 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void UI_element_dtor(long long* self);  // 1415e7980
 extern "C" __declspec(dllimport) __declspec(noreturn) void __cdecl _invalid_parameter_noinfo_noreturn(void);
 
-extern "C" void sub_140135960(Struct_140135960_self* self) {
-    try {
-        if (self->entries) {
-            BSTArrayHeapAllocator_Deallocate((void**)&self->entries);
-            self->entryCount = 0;
-        }
-        BSTArrayBase_dtor_e0ca0((char*)&self->entryCount);
-        BSTArrayHeapAllocator_dtor((char*)&self->entries);
-        char* v = self->itemsBegin;
-        if (v) {
-            if (((self->itemsCapacityEnd - (uint64_t)v) & ~(uint64_t)3) >= 0x1000) {
-                if ((uint64_t)((uintptr_t)v - *(uintptr_t*)(v - 8) - 8) > 0x1F)
-                    _invalid_parameter_noinfo_noreturn();
-                v = *(char**)(v - 8);
-            }
-            ((void (*)(char*))operator_delete_sized)(v);
-            self->itemsBegin = 0;
-            self->itemsEnd = 0;
-            *(void**)&self->itemsCapacityEnd = 0;
-        }
-        UI_element_dtor((long long*)self);
-    } catch (...) {
-        throw;
+extern "C" void sub_140135960(Struct_140135960_self* self) throw(...) {
+    if (self->entries) {
+        BSTArrayHeapAllocator_Deallocate((void**)&self->entries);
+        self->entryCount = 0;
     }
+    BSTArrayBase_dtor_e0ca0((char*)&self->entryCount);
+    BSTArrayHeapAllocator_dtor((char*)&self->entries);
+    char* v = self->itemsBegin;
+    if (v) {
+        if (((self->itemsCapacityEnd - (uint64_t)v) & ~(uint64_t)3) >= 0x1000) {
+            if ((uint64_t)((uintptr_t)v - *(uintptr_t*)(v - 8) - 8) > 0x1F)
+                _invalid_parameter_noinfo_noreturn();
+            v = *(char**)(v - 8);
+        }
+        ((void (*)(char*))operator_delete_sized)(v);
+        self->itemsBegin = 0;
+        self->itemsEnd = 0;
+        *(void**)&self->itemsCapacityEnd = 0;
+    }
+    UI_element_dtor((long long*)self);
 }

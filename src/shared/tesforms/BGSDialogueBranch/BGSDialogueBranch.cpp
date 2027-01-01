@@ -188,25 +188,21 @@ unsigned int BGSDialogueBranch::InitItemImpl_14038cd70() {
 // BGSDialogueBranch scalar deleting destructor (sub_14038cf60)
 BGSDialogueBranch* BGSDialogueBranch::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14038cf60);
-    try {
-        // install this class's vtable before tearing down the sub-objects
-        (*(void**)this) = BGSDialogueBranch_vftable;
-        TESTopic* topic = this->startingTopic;  // src: GUESS (medium)
-        if (topic) {
-            if (topic->ownerQuest) {
-                TESQuest_RemoveBranch(topic->ownerQuest, this->type, (unsigned long long)this);
-                topic = this->startingTopic;
-            }
-            if ((void**)topic->ownerBranch == (void**)this)
-                TESTopic_SetOwnerBranch((char*)topic, nullptr);
+    // install this class's vtable before tearing down the sub-objects
+    (*(void**)this) = BGSDialogueBranch_vftable;
+    TESTopic* topic = this->startingTopic;  // src: GUESS (medium)
+    if (topic) {
+        if (topic->ownerQuest) {
+            TESQuest_RemoveBranch(topic->ownerQuest, this->type, (unsigned long long)this);
+            topic = this->startingTopic;
         }
-        this->InitializeData();
-        this->TESForm::Destruct();
-        if ((flags & 1) != 0)
-            ((void (*)(void*, unsigned int))operator_delete_sized)(this, 0x40);
-    } catch (...) {
-        throw;
+        if ((void**)topic->ownerBranch == (void**)this)
+            TESTopic_SetOwnerBranch((char*)topic, nullptr);
     }
+    this->InitializeData();
+    this->TESForm::Destruct();
+    if ((flags & 1) != 0)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(this, 0x40);
     return this;
 }
 

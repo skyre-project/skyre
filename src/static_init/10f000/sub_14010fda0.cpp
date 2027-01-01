@@ -15,9 +15,9 @@ struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" char DAT_141b58020[];
 
-extern "C" bool sub_14010fda0(char** arrayBase /* src: GUESS (medium) */, unsigned startIndex /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
+extern "C" bool sub_14010fda0(char** arrayBase /* src: GUESS (medium) */, unsigned startIndex /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) throw(...) {
     bool result;
-    try {
+    {
         if (count) {
             Struct_14010fda0_p* p = (Struct_14010fda0_p*)(*arrayBase + ((unsigned long long)startIndex << 4));
             unsigned n = count;
@@ -30,7 +30,5 @@ extern "C" bool sub_14010fda0(char** arrayBase /* src: GUESS (medium) */, unsign
             } while (n);
         }
         return result;
-    } catch (...) {
-        throw;
     }
 }

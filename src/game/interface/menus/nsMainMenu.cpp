@@ -1,7 +1,7 @@
 // nsMainMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/nsMainMenu.h
 #include "types/nsMainMenu.h"
-#include "types/Struct_140be0b90.h"
+#include "types/BSStaticStringT260.h"
 #include "types/BSResource__ID.h"
 #include "types/BSAudioManager.h"
 #include <stddef.h>

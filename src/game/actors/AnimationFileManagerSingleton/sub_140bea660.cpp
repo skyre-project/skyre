@@ -35,13 +35,9 @@ struct Functor {
     __forceinline ~Functor() { vtbl = vtbl_1417e1408; }
 };
 }
-extern "C" long long* sub_140bea660(long long* self, Struct_140be7410* src /* src: GUESS (medium) */) {
-    try {
-        BSTArrayHeapAllocator_ctor(self);
-    } catch (...) { throw; }
-    try {
-        BSTArrayBase_ctor(self + 2);
-    } catch (...) { throw; }
+extern "C" long long* sub_140bea660(long long* self, Struct_140be7410* src /* src: GUESS (medium) */) throw(...) {
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor(self + 2);
     {
         Functor allocator(self);  // src: GUESS (medium)
         BSTArrayBase_InitialReserve(self + 2, &allocator, src->count, 0xc);

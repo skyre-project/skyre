@@ -342,19 +342,15 @@ struct RefTmp {
 // MountInteraction ctor: base init, vptr, two member inits, BSTArray init with heap allocator functor.
 MountInteraction* MountInteraction::Construct_14073c970() {
     SKD_FN(14073c970);
-    try {
-        RefrInteraction_ctor_8c540((char*)this);
-        *(char**)this = MountInteraction_vftable;
-        BSTArrayHeapAllocator_ctor(&this->copyOnMountChannelA);
-        BSTArrayBase_ctor(&this->copyOnMountChannelA.size);
-        void** allocFunctor[4];  // src: GUESS (medium) (array of pointers passed to the BSTArray init as its allocator functor)
-        allocFunctor[0] = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocFunctor[1] = (void**)&this->copyOnMountChannelA;
-        BSTArrayBase_InitialReserve(&this->copyOnMountChannelA.size, allocFunctor, 2, 8);
-        return this;
-    } catch (...) {
-        throw;
-    }
+    RefrInteraction_ctor_8c540((char*)this);
+    *(char**)this = MountInteraction_vftable;
+    BSTArrayHeapAllocator_ctor(&this->copyOnMountChannelA);
+    BSTArrayBase_ctor(&this->copyOnMountChannelA.size);
+    void** allocFunctor[4];  // src: GUESS (medium) (array of pointers passed to the BSTArray init as its allocator functor)
+    allocFunctor[0] = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocFunctor[1] = (void**)&this->copyOnMountChannelA;
+    BSTArrayBase_InitialReserve(&this->copyOnMountChannelA.size, allocFunctor, 2, 8);
+    return this;
 }
 
 // sub_14073ca00  name: MountInteraction::MountInteraction  // src: FO4_PDB (order: between 14073c8e0 and 14073cad0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 114, here 137)

@@ -20,15 +20,6 @@ struct Struct_Node_base2_el {
 };
 }
 
-namespace {
-// Struct_14019a310_Node_queue: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14019a310_Node_queue {
-    unsigned char _pad_0[0x20];
-    char* unk20;  // 20
-};
-static_assert(sizeof(Struct_14019a310_Node_queue) == 0x28, "Struct_14019a310_Node_queue layout");
-}
-
 // Opaque_14019b100_allocBlock: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14019b100_allocBlock;
 
@@ -99,12 +90,12 @@ struct Node {
     static void operator delete(void*, size_t) noexcept {}
 
     // queue table at +0x20 supplies the two slots for this index
-    __forceinline Node(Struct_14019a310_Node_queue* queue /* src: GUESS (medium) */, int index /* src: GUESS (medium) */) {
+    __forceinline Node(SynchronizedQueue* queue /* src: GUESS (medium) */, int index /* src: GUESS (medium) */) {
         unsigned int idx = index * 2;
         unsigned int idx1 = idx + 1;
-        char* base1 = queue->unk20;
+        char* base1 = (char*)queue->interfaceSlots;
         void* p2 = (char*)&((Struct_Node_base2_el*)base1)[(unsigned long long)idx1];
-        char* base2 = queue->unk20;
+        char* base2 = (char*)queue->interfaceSlots;
         void* p1 = (char*)&((Struct_Node_base2_el*)base2)[(unsigned long long)idx];
         owner = queue;
         first = p1;
@@ -227,7 +218,7 @@ SynchronizedQueue* SynchronizedQueue::DeletingDtor_IOTask(unsigned int flags /* 
 void* SynchronizedQueue::CreatePairIterator(int index /* src: GUESS (medium) */) {
     SKD_FN(14019c630);
     AutoMemContext scope(MC_CORE_TASK);
-    return new Node((Struct_14019a310_Node_queue*)this, index);
+    return new Node((SynchronizedQueue*)this, index);
 }
 
 // sub_14019c710  name: SynchronizedQueue<NiPointer<IOTask> >::AllocateInterface  // src: GUESS (confidence: medium) (by vtable slot: slot 0x1 of InterfacedClass; 1 of 1 other sourced functions in this slot have the name)

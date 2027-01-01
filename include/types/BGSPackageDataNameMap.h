@@ -10,7 +10,7 @@
 struct TESCustomPackageData;  // classhdr: method type
 struct TESFile;  // classhdr: method type
 struct BGSPackageDataNameMap {
-    SKD_METHOD TESCustomPackageData* Construct();           // sub_14049fcf0
+    __declspec(noinline) TESCustomPackageData* Construct();           // sub_14049fcf0
     SKD_METHOD bool Compare(uint8_t key /* src: GUESS (high) */); // sub_14044caa0
     SKD_METHOD __int64 Copy(void* src__p);              // sub_14044cc70
     SKD_METHOD unsigned long long* SetName(char key /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */); // sub_14044cf40

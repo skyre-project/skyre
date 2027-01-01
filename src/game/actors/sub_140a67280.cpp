@@ -5,7 +5,7 @@
 #include "types/Struct_140a670e0.h"
 #include <stdint.h>
 #include <string.h>
-#include "types/Struct_1406de5c0.h"
+#include "types/ActorEquipManager.h"
 #include "types/BGSEquipSlot.h"
 #include "global_names.h"  // global names
 
@@ -23,7 +23,7 @@ struct Actor;
 
 extern "C" void* BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
 extern "C" void* BGSEquipSlot_GetRightHandSlot();  // 14038fa40
-extern "C" void ActorEquipManager_UnequipSlot(Struct_1406de5c0* self, Actor* actor, BGSEquipSlot* x, bool flag);  // 1406dce50
+extern "C" void ActorEquipManager_UnequipSlot(ActorEquipManager* self, Actor* actor, BGSEquipSlot* x, bool flag);  // 1406dce50
 extern "C" unsigned char GetUserEventIndex(void* str);  // 14092cef0
 extern "C" bool FavoritesMenu_UseHotkeyItem(unsigned char a1, long long a2);  // 14092d0d0
 extern "C" void Menu_SendUserEvent(Struct_140a670e0* a1, unsigned char flag);  // 14098e7b0
@@ -112,12 +112,12 @@ extern "C" void sub_140a67280(void* a1, Struct_140a670e0* userEvent /* src: GUES
             FixedStr rightStr(sep + 1);
 
             Actor* player = g_pPlayer;
-            Struct_1406de5c0* equipMgr = (Struct_1406de5c0*)ActorEquipManager_pInstance;
+            ActorEquipManager* equipMgr = (ActorEquipManager*)ActorEquipManager_pInstance;
             BGSEquipSlot* rightSlot = (BGSEquipSlot*)BGSEquipSlot_GetRightHandSlot();
             ActorEquipManager_UnequipSlot(equipMgr, player, rightSlot, false);
 
             Actor* player2 = g_pPlayer;
-            Struct_1406de5c0* equipMgr2 = (Struct_1406de5c0*)ActorEquipManager_pInstance;
+            ActorEquipManager* equipMgr2 = (ActorEquipManager*)ActorEquipManager_pInstance;
             BGSEquipSlot* leftSlot = (BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot();
             ActorEquipManager_UnequipSlot(equipMgr2, player2, leftSlot, false);
 
@@ -147,12 +147,12 @@ extern "C" void sub_140a67280(void* a1, Struct_140a670e0* userEvent /* src: GUES
             } else if (cmd == g_strUseDualHotkey) {
                 ActorEquipManager_pInstance[1] = 0;
                 Actor* player = g_pPlayer;
-                Struct_1406de5c0* equipMgr = (Struct_1406de5c0*)ActorEquipManager_pInstance;
+                ActorEquipManager* equipMgr = (ActorEquipManager*)ActorEquipManager_pInstance;
                 BGSEquipSlot* rightSlot = (BGSEquipSlot*)BGSEquipSlot_GetRightHandSlot();
                 ActorEquipManager_UnequipSlot(equipMgr, player, rightSlot, false);
 
                 Actor* player2 = g_pPlayer;
-                Struct_1406de5c0* equipMgr2 = (Struct_1406de5c0*)ActorEquipManager_pInstance;
+                ActorEquipManager* equipMgr2 = (ActorEquipManager*)ActorEquipManager_pInstance;
                 BGSEquipSlot* leftSlot = (BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot();
                 ActorEquipManager_UnequipSlot(equipMgr2, player2, leftSlot, false);
 

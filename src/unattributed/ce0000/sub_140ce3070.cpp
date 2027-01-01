@@ -7,7 +7,7 @@ struct IAllocatorFunctor;
 
 extern "C" char DAT_141974168[];
 
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 
 namespace {
 struct AllocFunctor {
@@ -18,11 +18,7 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_140ce3070(unsigned* array /* src: GUESS (medium) */) {
-    try {
-        AllocFunctor allocator(array);  // src: GUESS (medium)
-        return BSTArrayBase_AddUninitialized(array + 6, &allocator, *array & 0x7FFFFFFFu, 4u);
-    } catch (...) {
-        throw;
-    }
+extern "C" unsigned sub_140ce3070(unsigned* array /* src: GUESS (medium) */) noexcept {
+    AllocFunctor allocator(array);  // src: GUESS (medium)
+    return BSTArrayBase_AddUninitialized(array + 6, &allocator, *array & 0x7FFFFFFFu, 4u);
 }

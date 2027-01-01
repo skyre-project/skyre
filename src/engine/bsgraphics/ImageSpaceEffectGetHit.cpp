@@ -1,10 +1,10 @@
 // ImageSpaceEffectGetHit: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ImageSpaceEffectGetHit.h
 #include "polymorphic_object.h"
-#include "types/Struct_141554f40.h"
+struct ImageSpaceEffectParam;
+#include "types/ImageSpaceTexture.h"
 #include "types/Struct_141582a80.h"
 #include "types/Struct_14153ca00.h"
-#include "types/Struct_14153d860.h"
 #include "types/ImageSpaceEffectTextureSlotBlock.h"
 #include "types/ImageSpaceManager.h"
 #include "types/ImageSpaceEffect.h"
@@ -208,14 +208,14 @@ void ImageSpaceEffectGetHit::ReleaseMembers() {
     void* objRef = holder3->unk08;  // src: GUESS (medium)
     if (objRef) {
         ((PolymorphicObject*)objRef)->DeletingDtor(1);
-        Struct_14153d860* holderAgain3 = (Struct_14153d860*)*(char**)&base->effectParams.data;  // src: GUESS (medium)
+        ImageSpaceEffectParam** holderAgain3 = (ImageSpaceEffectParam**)*(char**)&base->effectParams.data;  // src: GUESS (medium)
         if (base->effectParams.freeIdx > 1) {
-            if (holderAgain3->unk08)
+            if (holderAgain3[1])
                 --base->effectParams.size;
         } else {
             base->effectParams.freeIdx = 2;
         }
-        holderAgain3->unk08 = 0;
+        holderAgain3[1] = 0;
     }
     Struct_14153ca00* holder4 = (Struct_14153ca00*)*(char**)&base->effectParams.data;  // src: GUESS (medium)
     void* objRef2 = holder4->unk18;  // src: GUESS (medium)
@@ -276,14 +276,14 @@ void ImageSpaceEffectGetHit::Setup(ImageSpaceManager* mgr__p /* src: GUESS (medi
             ((Struct_141582c10_pass*)pass)->pixelConstantGroupSize = countB;
         }
     }
-    Struct_14153d860* paramData = (Struct_14153d860*)self->effectParams.data;  // src: GUESS (high)
+    ImageSpaceEffectParam** paramData = (ImageSpaceEffectParam**)self->effectParams.data;  // src: GUESS (high)
     if (self->effectParams.freeIdx > 3) {
-        if (!paramData->unk18) ++self->effectParams.size;
+        if (!paramData[3]) ++self->effectParams.size;
     } else {
         self->effectParams.freeIdx = 4;
         ++self->effectParams.size;
     }
-    paramData->unk18 = pass;
+    paramData[3] = (ImageSpaceEffectParam*)pass;
     self->SetEffectInputs(3, 1, 2, 0, 0);
     self->SetEffect(3, (__int64)(entry ? (void*)&entry->effect : (void*)0), (ImageSpaceShaderParam*)pass, 0);
 }
@@ -292,7 +292,7 @@ void ImageSpaceEffectGetHit::Setup(ImageSpaceManager* mgr__p /* src: GUESS (medi
 // sub_141582fc0: update three linked-slot pointers in the record at [this+0x48] with 16-bit count tracking.
 void ImageSpaceEffectGetHit::BorrowTextures(ImageSpaceEffectParam* param) {
     SKD_FN(141582fc0);
-    Struct_141554f40* slot = (Struct_141554f40*)&this->buffers[0];  // src: GUESS (medium) [retyped slot -> Struct_141554f40: GUESS (confidence: low), read off the code]
+    ImageSpaceTexture* slot = (ImageSpaceTexture*)&this->buffers[0];  // src: GUESS (medium) [retyped slot -> ImageSpaceTexture: GUESS (confidence: low), read off the code]
     ImageSpaceTexture_SetTextureRenderTarget(slot, 0x13);  // BSTextureRef::Reset on the slot before relinking
     ImageSpaceEffectTextureSlotBlock* data;  // src: GUESS (medium)
     if (this->effectTextures.freeIdx > 2) {
@@ -310,7 +310,7 @@ void ImageSpaceEffectGetHit::BorrowTextures(ImageSpaceEffectParam* param) {
     }
     data->data = slot;
 
-    slot = (Struct_141554f40*)&this->buffers[1];
+    slot = (ImageSpaceTexture*)&this->buffers[1];
     ImageSpaceTexture_SetTextureRenderTarget(slot, 0x13);
     if (this->effectTextures.freeIdx > 3) {
         char* linked = ((Struct_141582fc0_data*)this->effectTextures.data)->secondBuffer;  // src: GUESS (low)
@@ -325,7 +325,7 @@ void ImageSpaceEffectGetHit::BorrowTextures(ImageSpaceEffectParam* param) {
     }
     ((Struct_141582fc0_data*)this->effectTextures.data)->secondBuffer = (char*)slot;
 
-    slot = (Struct_141554f40*)&this->buffers[2];
+    slot = (ImageSpaceTexture*)&this->buffers[2];
     ImageSpaceTexture_SetTextureRenderTarget(slot, 0x14);
     if (this->effectTextures.freeIdx > 4) {
         char* linked = ((Struct_141582fc0_data*)this->effectTextures.data)->thirdBuffer;  // src: GUESS (low)

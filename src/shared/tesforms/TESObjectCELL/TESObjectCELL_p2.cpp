@@ -2,6 +2,7 @@
 // Layout: types/TESObjectCELL.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESObjectCELL.cpp.
 #include "mem_context.h"
+struct NiAVObject;
 #include "mem_context.h"
 #include "types/TESObjectCELL__IDecalRefFunctor.h"
 #include "tes_sub_record.h"
@@ -17,7 +18,6 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_1406cd850.h"
 #include "types/LOADED_CELL_DATA.h"
-#include "types/Struct_1401eeb10.h"
 #include "types/Struct_1401ace20.h"
 #include "types/bhkWorld.h"
 #include "types/Struct_140528cd0.h"
@@ -5434,8 +5434,8 @@ void TESObjectCELL::AttachMultiBoundNodes() {
         return;
     if (cell->children.size <= 7)
         return;
-    Struct_1401eeb10* sub = (Struct_1401eeb10*)*(char**)&cell->children.data;  // src: GUESS (low)
-    NiNode* mgr = (NiNode*)sub->unk38;  // src: GUESS (low)
+    NiAVObject** sub = (NiAVObject**)*(char**)&cell->children.data;  // src: GUESS (low)
+    NiNode* mgr = (NiNode*)sub[7];  // src: GUESS (low)
     if (!mgr)
         return;
     LOADED_CELL_DATA* container = this->loadedData;  // src: GUESS (medium)

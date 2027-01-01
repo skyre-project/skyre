@@ -12,10 +12,6 @@ extern "C" char DAT_1420bce08[];
 // sub_1403fe2d0: calls sub_140aa66b0(this, &DAT_1420bce08) then sub_140aa6510(this) under an EH frame.
 void HavokError::Construct_1403fe2d0() {
     SKD_FN(1403fe2d0);
-    try {
-        hkMapBase_clearAndDeallocate_a66b0(this, hkContainerHeapAllocator_s_alloc);
-        hkMapBase_dtor(this);
-    } catch (...) {
-        throw;
-    }
+    hkMapBase_clearAndDeallocate_a66b0(this, hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor(this);
 }

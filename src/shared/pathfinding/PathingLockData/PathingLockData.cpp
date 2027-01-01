@@ -127,20 +127,6 @@ extern "C" char DAT_1418dd7e0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 // Opaque_140268210_owner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140268210_owner;
-namespace {
-// Struct_140268210_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140268210_self {
-    void* objectReference;                        // 00  src: GUESS (medium)
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    unsigned short unk20;               // 20
-    char isAlarmed;                         // 22  src: GUESS (medium)
-    char actorFlag;                         // 23  src: GUESS (low)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_140268210_self) == 0x28, "Struct_140268210_self layout");
-}
 extern "C" unsigned char Actor_IsAlarmed(Actor*);  // 140681d60
 extern "C" void* ExtraDataList_GetInventoryChanges(void*);  // 140164c20
 extern "C" void sub_140234840(void*, void*);
@@ -191,24 +177,20 @@ unsigned int PathingLockData::GetTypeID() {
 // sub_1404e25f0: allocate and initialise a PathingLockData (0x48 bytes) copying fields from a1.
 PathingLockData* PathingLockData::Clone() {
     SKD_FN(1404e25f0);
-    try {
-        PathingLockData* obj = (PathingLockData*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
-        if (obj) {
-            obj->_refCount = 0;
-            (*(const PathingLockData_vtbl**)(obj)) = (const PathingLockData_vtbl*)PathingLockData_vftable;  // vtable install
-            obj->actorHandle = 0;
-            ActorLockData_ctor_68110((char*)&obj->lockData);
-            obj->respectMinUse = 1;
-        } else {
-            obj = 0;
-        }
-        // copy unk10 and the PathRecord at +0x18 from the source object
-        obj->actorHandle = (int)this->actorHandle;
-        ActorLockData_assign((long long*)&obj->lockData, (long long*)&this->lockData);
-        return obj;
-    } catch (...) {
-        throw;
+    PathingLockData* obj = (PathingLockData*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
+    if (obj) {
+        obj->_refCount = 0;
+        (*(const PathingLockData_vtbl**)(obj)) = (const PathingLockData_vtbl*)PathingLockData_vftable;  // vtable install
+        obj->actorHandle = 0;
+        ActorLockData_ctor_68110((char*)&obj->lockData);
+        obj->respectMinUse = 1;
+    } else {
+        obj = 0;
     }
+    // copy unk10 and the PathRecord at +0x18 from the source object
+    obj->actorHandle = (int)this->actorHandle;
+    ActorLockData_assign((long long*)&obj->lockData, (long long*)&this->lockData);
+    return obj;
 }
 
 // sub_1404e26a0  name: PathingLockData::CanTraverse  // src: LE_MAP (?CanTraverse@PathingLockData@@UBE_NABV?$BSTSmartPointer@VBSPathingDoor@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched by vtable slot 0x3 of PathingLockData +1 more)
@@ -353,11 +335,11 @@ unsigned int PathingLockData::GetClassType() {
 // sub_140268210 -- snapshot ctor from a source object, register with its owner if present
 void* PathingLockData::Construct_140268210(Actor* src) {
     SKD_FN(140268210);
-    Struct_140268210_self* self = (Struct_140268210_self*)this;
-    self->objectReference = src->data.objectReference;
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk18 = 0;
+    PathingLockData* self = (PathingLockData*)this;
+    (*(void**)self) = src->data.objectReference;
+    (*(long long*)&self->_refCount) = 0;
+    (*(long long*)&self->actorHandle) = 0;
+    (*(long long*)&self->lockData) = 0;
     self->unk20 = 0;
     self->isAlarmed = Actor_IsAlarmed(src);
     self->actorFlag = (src->boolBits >> 0x1e) & 1;

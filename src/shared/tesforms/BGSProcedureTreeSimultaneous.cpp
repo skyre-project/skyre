@@ -1,9 +1,10 @@
 // BGSProcedureTreeSimultaneous: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureTreeSimultaneous.h
 #include "mem_context.h"
+#include "types/BGSPackageDataList.h"
 #include "types/IProcedureTreeItem.h"
 #include "types/PackageProcedureNodeState.h"
-#include "types/Struct_14045c650.h"
+#include "types/BGSProcessParams.h"
 #include "types/MemoryManager.h"
 #include "types/BGSProcedureTreeSimultaneous.h"
 #include <stdint.h>
@@ -206,7 +207,7 @@ __forceinline void UpdateChildren(BGSProcedureTreeSimultaneous* self, NodeContex
     conditionContext.subject = context->shared->actor;
     ConditionCheckParams_InitFromForm((char*)&conditionContext, ((Struct_140459120_UpdateChildren_package*)context->shared->package)->unk08);
     conditionContext.packageActor = context->shared->actor;
-    conditionContext.packageData = (Struct_14044bcd0*)context->shared->quest;
+    conditionContext.packageData = (BGSPackageDataList*)context->shared->quest;
 
     for (unsigned i = 0, count = self->childItems.size; i < count; ++i) {
         TreeItem* child = ((TreeItem**)self->childItems.data)[i];

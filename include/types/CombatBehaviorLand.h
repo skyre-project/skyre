@@ -10,7 +10,7 @@ struct BGSSaveGameBuffer;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct CombatBehaviorLand {
     SKD_METHOD void Enter();                            // sub_1408ab2d0
-    SKD_METHOD long long Update();                      // sub_1408ab630
+    __declspec(noinline) long long Update();                      // sub_1408ab630
     SKD_METHOD void* SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_1408ab7b0
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408ab810
 

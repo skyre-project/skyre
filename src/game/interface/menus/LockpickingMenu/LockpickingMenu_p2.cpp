@@ -15,7 +15,6 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <string.h>
-#include "types/Struct_140152b50.h"
 #include <windows.h>
 #include "types/UIMessageQueue.h"
 #include "types/TESForm.h"
@@ -691,12 +690,12 @@ void LockpickingMenu::CleanupMenu() {
         UI3DSceneManager_pInstance->PopLightScheme(7);
         UIBlurManager_DecrementBlurCount((char*)g_pUIBlurManager);
         LockpickingMenu_eLockLevel_S = 6;
-        Struct_140152b50* node50Release = (Struct_140152b50*)*(char**)&this->pickModel.entry;  // src: GUESS (low) (second read of +0x50 for release)
+        BSResourceEntry* node50Release = (BSResourceEntry*)*(char**)&this->pickModel.entry;  // src: GUESS (low) (second read of +0x50 for release)
         if (node50Release) {
             this->pickModel.entry = nullptr;
             BSModelDB_ReleaseEntry((char*)node50Release);
         }
-        Struct_140152b50* node48Release = (Struct_140152b50*)*(char**)&this->lockModel.entry;  // src: GUESS (low) (second read of +0x48 for release)
+        BSResourceEntry* node48Release = (BSResourceEntry*)*(char**)&this->lockModel.entry;  // src: GUESS (low) (second read of +0x48 for release)
         if (node48Release) {
             this->lockModel.entry = nullptr;
             BSModelDB_ReleaseEntry((char*)node48Release);
@@ -1260,17 +1259,17 @@ int LockpickingMenu::QueueLockpickMeshes() {
 void LockpickingMenu::ReleaseNodes() {
     SKD_FN(14094dbf0);
     // Clear each global slot before releasing its node.
-    Struct_140152b50* firstNode = (Struct_140152b50*)(*(char**)&g_LockpickingMenu_data);  // src: GUESS (low)
+    BSResourceEntry* firstNode = (BSResourceEntry*)(*(char**)&g_LockpickingMenu_data);  // src: GUESS (low)
     if (firstNode) {
         (*(char**)&g_LockpickingMenu_data) = 0;
         ((void (*)(void* node))BSModelDB_ReleaseEntry)(firstNode);
     }
-    Struct_140152b50* secondNode = (Struct_140152b50*)(*(char**)&g_LockpickingMenu_data_2);  // src: GUESS (low)
+    BSResourceEntry* secondNode = (BSResourceEntry*)(*(char**)&g_LockpickingMenu_data_2);  // src: GUESS (low)
     if (secondNode) {
         (*(char**)&g_LockpickingMenu_data_2) = 0;
         ((void (*)(void* node))BSModelDB_ReleaseEntry)(secondNode);
     }
-    Struct_140152b50* thirdNode = (Struct_140152b50*)(*(char**)&g_LockpickingMenu_data_3);  // src: GUESS (low)
+    BSResourceEntry* thirdNode = (BSResourceEntry*)(*(char**)&g_LockpickingMenu_data_3);  // src: GUESS (low)
     if (thirdNode) {
         (*(char**)&g_LockpickingMenu_data_3) = 0;
         ((void (*)(void* node))BSModelDB_ReleaseEntry)(thirdNode);

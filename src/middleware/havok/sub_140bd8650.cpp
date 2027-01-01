@@ -5,7 +5,7 @@
 
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_140bd8650(clib::hkArray* self) {
+extern "C" void sub_140bd8650(clib::hkArray* self) throw(...) {
     self->size = 0;
     int unk0C = self->capacityAndFlags;
     if (unk0C < 0) {
@@ -13,13 +13,9 @@ extern "C" void sub_140bd8650(clib::hkArray* self) {
         self->capacityAndFlags = 0x80000000u;
         return;
     }
-    try {
-        unsigned n = (unsigned)unk0C & 0x3fffffffu;
-        n <<= 2;
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->data, n);
-    } catch (...) {
-        throw;
-    }
+    unsigned n = (unsigned)unk0C & 0x3fffffffu;
+    n <<= 2;
+    ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->data, n);
     self->data = 0;
     self->capacityAndFlags = 0x80000000u;
 }

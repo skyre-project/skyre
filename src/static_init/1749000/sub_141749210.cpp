@@ -8,14 +8,10 @@ extern "C" char DAT_1418250f8[];
 extern "C" void* DAT_14207bb60;
 extern "C" void* DAT_14207bb70;
 
-extern "C" void sub_141749210() {
-    try {
-        g_NiTMapBase_Ptr_QUEUED_ATTACH = (void*)NiTMap_NiAVObject_Ptr_QUEUED_ATTACH_vftable;
-        NiTMapBase_RemoveAll_dcf20((char*)&g_NiTMapBase_Ptr_QUEUED_ATTACH);
-        g_NiTMapBase_Ptr_QUEUED_ATTACH = (void*)NiTMapBase_Ptr_QUEUED_ATTACH_vftable;
-        NiTMapBase_RemoveAll_dcf20((char*)&g_NiTMapBase_Ptr_QUEUED_ATTACH);
-        crt_NiFree((char*)GetQueuedAttachMap_static_pMapItem);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_141749210() throw(...) {
+    g_NiTMapBase_Ptr_QUEUED_ATTACH = (void*)NiTMap_NiAVObject_Ptr_QUEUED_ATTACH_vftable;
+    NiTMapBase_RemoveAll_dcf20((char*)&g_NiTMapBase_Ptr_QUEUED_ATTACH);
+    g_NiTMapBase_Ptr_QUEUED_ATTACH = (void*)NiTMapBase_Ptr_QUEUED_ATTACH_vftable;
+    NiTMapBase_RemoveAll_dcf20((char*)&g_NiTMapBase_Ptr_QUEUED_ATTACH);
+    crt_NiFree((char*)GetQueuedAttachMap_static_pMapItem);
 }

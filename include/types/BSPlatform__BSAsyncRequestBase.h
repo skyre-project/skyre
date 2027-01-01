@@ -38,8 +38,8 @@ struct BSPlatform__BSAsyncRequestBase {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSPlatform__BSAsyncRequestBase* BSAsyncRequestBase(void** initArg /* src: GUESS (low) */); // sub_1412b1fc0
     SKD_METHOD BSPlatform__BSAsyncRequestBase* BSAsyncFileRequest(void* srcObj /* src: GUESS (medium) */); // sub_1412b2020
-    SKD_METHOD __int64 Destruct_1412b2090();            // sub_1412b2090
-    SKD_METHOD void Destruct_1412b3560(long long unused /* src: GUESS (low) */); // sub_1412b3560
+    __declspec(noinline) __int64 Destruct_1412b2090();            // sub_1412b2090
+    __declspec(noinline) void Destruct_1412b3560(long long unused /* src: GUESS (low) */); // sub_1412b3560
     SKD_METHOD void Destruct_1412b35d0(long long unusedArg /* src: GUESS (low) */); // sub_1412b35d0
     SKD_METHOD BSPlatform__BSAsyncRequestBase* Destruct_1412b3860(unsigned char flags /* src: GUESS (medium) (deleting-dtor flag bit 0 frees memory) */); // sub_1412b3860
 };

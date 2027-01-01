@@ -7,7 +7,7 @@
 #include "skd.h"
 
 struct BSResourceRefHolder {
-    SKD_METHOD void Destruct_14042a6a0();               // sub_14042a6a0
+    __declspec(noinline) void Destruct_14042a6a0() noexcept;               // sub_14042a6a0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* unk00;                             // 00

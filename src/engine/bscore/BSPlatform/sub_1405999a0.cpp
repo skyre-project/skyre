@@ -1,7 +1,7 @@
 // name: ResolveNamedObject  // src: GUESS (confidence: low) (looks up self via sub-helpers, falls back to manager 0xFB by name, then cleans up self)
 // Resolves a named object via sub_140584b00/sub_14059b400/sub_1405869a0 with 0xFB manager fallback, then runs sub_14125ad10 cleanup.
 #include "types/MarketplaceContent.h"
-#include "types/Struct_1405869a0.h"
+#include "types/BSPlatform__ContentId.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 struct MarketplaceContent;
@@ -32,7 +32,7 @@ extern "C" char* DAT_1432049c0;
 extern "C" char DAT_141b58020[];
 
 }  // namespace
-extern "C" void* sub_1405999a0(Struct_1405869a0* self /* src: GUESS (medium) */) {
+extern "C" void* sub_1405999a0(BSPlatform__ContentId* self /* src: GUESS (medium) */) {
     Rec copy;  // src: GUESS (medium) scratch copy passed to sub_140584b00
     Opaque_1405999a0_ret* result;  // src: GUESS (medium) return value of the lookup path
     MarketplaceContent* entry;  // src: GUESS (medium) object found by sub_1405869a0

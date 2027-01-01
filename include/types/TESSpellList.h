@@ -39,14 +39,14 @@ struct TESSpellList : public BaseFormComponent {
     Struct_1401f1440* actorEffects;           // 08  SpellData*  (retail code: Struct_1401f1440)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** Destruct();                       // sub_1401f0a90
+    __declspec(noinline) void** Destruct();                       // sub_1401f0a90
     SKD_METHOD void InitComponent(TESForm* form);       // sub_1401f0e80
     SKD_METHOD void* ReleaseHandleBlock();              // sub_1401f1440
     SKD_METHOD bool AddSpell_1401f1530(void* elem /* src: GUESS (medium) */); // sub_1401f1530
     SKD_METHOD bool AddSpell(TESShout* item /* src: GUESS (high) */);      // sub_1401f18e0
     SKD_METHOD char AddSpellOrShoutForm(void* form /* src: GUESS (medium) */); // sub_1401f1ab0
     SKD_METHOD void SaveGame(char* saveBuffer /* src: GUESS (medium) save buffer the writers append to */);            // sub_1401f2140
-    SKD_METHOD TESSpellList* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1401f2830
+    __declspec(noinline) TESSpellList* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1401f2830
     SKD_METHOD void RemoveSpell(TESForm* form /* src: GUESS (high) */, bool preserveOrder /* src: GUESS (medium) */); // sub_1401f1dc0
     SKD_METHOD bool AddSpell_1401f1740(void* item__p);  // sub_1401f1740
     SKD_METHOD void RemoveSpell_1401f1bb0(void* val__p, bool keepOrder /* src: GUESS (medium) */); // sub_1401f1bb0

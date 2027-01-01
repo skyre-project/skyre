@@ -15,8 +15,8 @@ struct CombatPathingGoalPolicySearch {
     SKD_METHOD void* SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */); // sub_1408c9a50
     SKD_METHOD void* LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */); // sub_1408c9b10
     SKD_METHOD long long sub_1408c9bc0(void* arPolicy__p); // sub_1408c9bc0
-    SKD_METHOD void Destruct_1408ce7d0();               // sub_1408ce7d0
-    static SKD_METHOD int GetClassType();               // sub_1408cfa70
+    __declspec(noinline) void Destruct_1408ce7d0();               // sub_1408ce7d0
+    static __declspec(noinline) int GetClassType();               // sub_1408cfa70
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint32_t actorHandle;                    // 00  // src: FO4_PDB (confidence: high) CombatPathingGoalPolicySearch::hActor (handle written first in SaveGame in both games)

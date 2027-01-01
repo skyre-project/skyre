@@ -21,16 +21,12 @@ int CombatPathingGoalPolicyFindCover::GetClassType() {
     // Fast path: guard already initialised for this thread.
     if (CombatPathingGoalPolicyFindCover_GetClassType_guard <= tlsBlocks[g_tls_index]->initThreadEpoch)
         return CombatPathingGoalPolicyFindCover_GetClassType_static_int;
-    try {
-        crt_Init_thread_header(&CombatPathingGoalPolicyFindCover_GetClassType_guard);
-        if (CombatPathingGoalPolicyFindCover_GetClassType_guard != -1)
-            return CombatPathingGoalPolicyFindCover_GetClassType_static_int;
-        unsigned cachedId = 0;  // src: GUESS (high) (written by sub_140ce2240, stored to DAT_14325582c)
-        BSCRC32_GenerateCRC_e2240(&cachedId, "CombatPathingGoalPolicyFindCover", 0);
-        CombatPathingGoalPolicyFindCover_GetClassType_static_int = cachedId;
-        crt_Init_thread_footer(&CombatPathingGoalPolicyFindCover_GetClassType_guard);
-    } catch (...) {
-        throw;
-    }
+    crt_Init_thread_header(&CombatPathingGoalPolicyFindCover_GetClassType_guard);
+    if (CombatPathingGoalPolicyFindCover_GetClassType_guard != -1)
+        return CombatPathingGoalPolicyFindCover_GetClassType_static_int;
+    unsigned cachedId = 0;  // src: GUESS (high) (written by sub_140ce2240, stored to DAT_14325582c)
+    BSCRC32_GenerateCRC_e2240(&cachedId, "CombatPathingGoalPolicyFindCover", 0);
+    CombatPathingGoalPolicyFindCover_GetClassType_static_int = cachedId;
+    crt_Init_thread_footer(&CombatPathingGoalPolicyFindCover_GetClassType_guard);
     return CombatPathingGoalPolicyFindCover_GetClassType_static_int;
 }

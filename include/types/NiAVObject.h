@@ -156,7 +156,7 @@ struct NiAVObject : public NiObjectNET {
     SKD_METHOD unsigned RemoveDecals(void* arg);        // sub_14021e870
     SKD_METHOD void* FindMultiTargetControllerRecursive(); // sub_1402241a0
     SKD_METHOD unsigned long long UpdateEditorMarkerVisibility(void* context /* src: GUESS (low) */); // sub_140226790
-    SKD_METHOD int QueueParticleUpdate();                     // sub_1402d55d0
+    __declspec(noinline) int QueueParticleUpdate();                     // sub_1402d55d0
     SKD_METHOD void sub_1402f7090(NiAVObject* nodeRef /* src: GUESS (medium) */, float* outDelta /* src: GUESS (medium) */, char notify /* src: GUESS (medium) */); // sub_1402f7090
     SKD_METHOD unsigned long long FindCollisionObjectByLayer(unsigned int* query /* src: GUESS (low) */); // sub_1402f7700
     SKD_METHOD void RemoveHavokFromSceneGraph();                    // sub_140404ff0

@@ -44,17 +44,15 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_141243c90(PathSmootherAddNodeForWaterPath* obj /* src: GUESS (medium) */, Struct_141243c90_record* record /* src: GUESS (medium) */) {
+extern "C" unsigned sub_141243c90(PathSmootherAddNodeForWaterPath* obj /* src: GUESS (medium) */, Struct_141243c90_record* record /* src: GUESS (medium) */) throw(...) {
     clib::BSScrapArray<void>* self = (clib::BSScrapArray<void>*)obj;  // src: GUESS (medium) scrap array object the function works on
     Struct_141243c90_record* src = record;  // src: GUESS (medium) record being copied
     unsigned slot;  // src: GUESS (medium) slot index returned by the allocator
-    try {
-        AllocFunctor f;  // src: GUESS (medium) allocator functor passed to sub_140ce0a20
-        f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        f.owner = obj;
-        slot = BSTArrayBase_AddUninitialized(&self->size, &f,  // src: GUESS (low)
-                                             self->capacity, 0x28u);
-    } catch (...) { throw; }
+    AllocFunctor f;  // src: GUESS (medium) allocator functor passed to sub_140ce0a20
+    f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    f.owner = obj;
+    slot = BSTArrayBase_AddUninitialized(&self->size, &f,  // src: GUESS (low)
+                                         self->capacity, 0x28u);
     if (slot != 0xFFFFFFFFu) {
         unsigned long long slotOffset = 5ULL * (unsigned long long)slot;  // src: GUESS (low) 40-byte entry stride in 8-byte units
         char* entries = (char*)self->data;  // src: GUESS (medium) base of the scrap entry array

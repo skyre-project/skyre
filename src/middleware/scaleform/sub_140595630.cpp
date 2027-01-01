@@ -9,17 +9,13 @@ extern "C" long long BSPlatform_BSBethesdaPlatform_QuerySubscribed_556f0(void* s
 extern "C" void* DAT_1432049c0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140595630(void* unusedArg /* src: GUESS (low) */, void** requestSlot /* src: GUESS (medium) */) {
+extern "C" void sub_140595630(void* unusedArg /* src: GUESS (low) */, void** requestSlot /* src: GUESS (medium) */) throw(...) {
     struct {
         void* fn;
         int v;
     } subscribedQuery;
     subscribedQuery.fn = (void*)BSPlatform_BSBethesdaPlatform_QuerySubscribed_556f0;
     subscribedQuery.v = 0;
-    try {
-        BNETRequester_StartRequest_f50c0((long long)g_pRequester, 9, (char*)&subscribedQuery, *(unsigned int*)requestSlot);
-    } catch (...) {
-        throw;
-    }
+    BNETRequester_StartRequest_f50c0((long long)g_pRequester, 9, (char*)&subscribedQuery, *(unsigned int*)requestSlot);
     FreeBlockAndNull(requestSlot + 1);
 }

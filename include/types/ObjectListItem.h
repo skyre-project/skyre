@@ -67,7 +67,7 @@ struct ObjectListItem : public IAITarget {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD __int64 AllocateLocation(__int64* handleSlot /* src: GUESS (medium) */);  // sub_140450e00
     SKD_METHOD unsigned int IsRefAtLocation(void** fallbackPtr /* src: GUESS (low) */, TESObjectREFR* ctx /* src: GUESS (low) */);         // sub_140450f40
-    SKD_METHOD __int64 GetAcquireType(__int64 context /* src: GUESS (low) */); // sub_140451080
+    __declspec(noinline) __int64 GetAcquireType(__int64 context /* src: GUESS (low) */); // sub_140451080
     SKD_METHOD bool IsValidTarget(Opaque_140451110_context* context /* src: GUESS (low) */, ObjectListItem* candidate /* src: GUESS (low) */); // sub_140451110
     SKD_METHOD ObjectListItem* Construct();             // sub_1404511d0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_140451420

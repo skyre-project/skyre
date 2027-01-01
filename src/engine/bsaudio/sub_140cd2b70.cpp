@@ -16,16 +16,12 @@ static_assert(sizeof(Struct_140cd2b70_self) == 0x1C, "Struct_140cd2b70_self layo
 struct IAllocatorFunctor;
 extern "C" char DAT_1417efb40[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-extern "C" unsigned sub_140cd2b70(BSAudio* self /* src: GUESS (high) */, unsigned* value /* src: GUESS (medium) */) {
+extern "C" unsigned sub_140cd2b70(BSAudio* self /* src: GUESS (high) */, unsigned* value /* src: GUESS (medium) */) throw(...) {
     unsigned index;  // src: GUESS (medium)
     void* allocFunctor[2];  // src: GUESS (medium)
-    try {
-        allocFunctor[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        allocFunctor[1] = self;
-        index = BSTArrayBase_AddUninitialized(&((Struct_140cd2b70_self*)self)->count, allocFunctor, *(unsigned*)&self->audioListener, 4);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    allocFunctor[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    allocFunctor[1] = self;
+    index = BSTArrayBase_AddUninitialized(&((Struct_140cd2b70_self*)self)->count, allocFunctor, *(unsigned*)&self->audioListener, 4);  // src: GUESS (low)
     if (index != 0xFFFFFFFFu) {
         unsigned* slots = (unsigned int*)self->unk08;  // src: GUESS (low)
         slots[index] = *value;

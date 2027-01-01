@@ -17,7 +17,7 @@
 #include "field_vcall_dyn_cast.h"
 #include <stdlib.h>
 #include "types/_nested.h"
-#include "types/Struct_1403ba390.h"
+#include "types/ConditionCheckParams.h"
 #include "types/TESQuest.h"
 #include "types/TESForm.h"
 #include "types/TESFile.h"
@@ -102,7 +102,7 @@ extern "C" void dtor_14173f640(void);
 struct ConditionEvalContext;
 struct TESCondition;
 struct TESPackage;
-extern "C" Struct_1403ba390* ConditionCheckParams_ctor_a6660(Struct_1403ba390* self, Actor* first, Actor* second, TESPackage* package);  // 1404a6660
+extern "C" ConditionCheckParams* ConditionCheckParams_ctor_a6660(ConditionCheckParams* self, Actor* first, Actor* second, TESPackage* package);  // 1404a6660
 extern "C" char sub_14075c610(long long, long long);
 extern "C" void MersenneTwister_ctor(void*);  // 140ce4400
 extern "C" unsigned BSRandom_UnsignedInt(void*, unsigned);  // 140ce44e0
@@ -261,17 +261,6 @@ struct Struct_1403f0420_src {
 };
 static_assert(sizeof(Struct_1403f0420_src) == 0x20, "Struct_1403f0420_src layout");
 }
-namespace {
-// Struct_1403f0420_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403f0420_array {
-    unsigned char _pad_0[0x48];
-    void* topicInfosA;                  // 48  // src: FO4_PDB (confidence: medium) (TESTopic::pTopicInfosA)
-    unsigned int numTopicInfos;                 // 50  src: GUESS (low) (field of TESTopic)
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_1403f0420_array) == 0x58, "Struct_1403f0420_array layout");
-}
-
 // sub_1403ee490  name: TESTopic::ResetInfoIndexes  // src: FO4_PDB (TESTopic::ResetInfoIndexes, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.862), agrees with candidate rank 1)
 void TESTopic::ResetInfoIndexes() {
     SKD_FN(1403ee490);
@@ -481,7 +470,7 @@ __forceinline bool CanTalkAbout(TESQuest* quest, Actor* speaker, Actor* listener
     const signed char kEnabled = 1 << 0;  // and 1 << 7: src: GUESS (medium)
     if (!(flags & kEnabled) || flags < 0 || quest->promoteTask) return false;
     alignas(8) char context[96];
-    ConditionCheckParams_ctor_a6660((Struct_1403ba390*)context, speaker, listener, (TESPackage*)quest);
+    ConditionCheckParams_ctor_a6660((ConditionCheckParams*)context, speaker, listener, (TESPackage*)quest);
     return ((TESCondition*)quest->QConditions())->IsTrue((ConditionEvalContext*)context);
 }
 
@@ -583,7 +572,7 @@ bool TESTopic::GetValidTopicInfos(clib::BSTArray<void>* outArr /* src: GUESS (me
     if ((this->formFlags & 0x20) == 0) {
         TESQuest* ownerQuest = this->ownerQuest;
         char buf[88];
-        ConditionCheckParams_ctor_a6660((Struct_1403ba390*)buf, viewerActor, speakerActor, (TESPackage*)ownerQuest);
+        ConditionCheckParams_ctor_a6660((ConditionCheckParams*)buf, viewerActor, speakerActor, (TESPackage*)ownerQuest);
         Opaque_1403ef8f0_conds* conds /* src: GUESS (medium) */ = (Opaque_1403ef8f0_conds*)ownerQuest->QConditions();
         if (((TESCondition*)conds)->IsTrue((ConditionEvalContext*)buf)) {
             unsigned i = 0;
@@ -928,7 +917,7 @@ void TESTopic::InsertTopicInfosAt(unsigned int keepCount /* src: GUESS (low) */,
     Struct_1403f0420_src* src /* src: GUESS (medium) */ = (Struct_1403f0420_src*)src__p;
     unsigned int srcCount = src->count;  // src: GUESS (medium)
     if (srcCount) {
-        unsigned int newCount = srcCount + ((Struct_1403f0420_array*)this)->numTopicInfos;  // src: GUESS (medium)
+        unsigned int newCount = srcCount + this->numTopicInfos;  // src: GUESS (medium)
         u64 hi;  // src: GUESS (high)
         unsigned long long lo = _umul128(8ULL, newCount, &hi);
         u64 size = hi ? 0xFFFFFFFFFFFFFFFFULL : lo;  // src: GUESS (medium)
@@ -938,7 +927,7 @@ void TESTopic::InsertTopicInfosAt(unsigned int keepCount /* src: GUESS (low) */,
             u64 byteOff = 0;  // src: GUESS (medium)
             u64 remaining = keepCount;  // src: GUESS (medium)
             do {
-                *(unsigned long long*)(newData + byteOff) = *(unsigned long long*)((char*)((Struct_1403f0420_array*)this)->topicInfosA + byteOff);
+                *(unsigned long long*)(newData + byteOff) = *(unsigned long long*)((char*)this->topicInfos + byteOff);
                 byteOff += 8;
                 --remaining;
             } while (remaining);
@@ -950,12 +939,12 @@ void TESTopic::InsertTopicInfosAt(unsigned int keepCount /* src: GUESS (low) */,
                 ++idx;
             } while (idx < src->count);
         }
-        for (idx = keepCount; idx < ((Struct_1403f0420_array*)this)->numTopicInfos; ++idx)
+        for (idx = keepCount; idx < this->numTopicInfos; ++idx)
             *(unsigned long long*)(newData + 8ULL * (unsigned int)(keepCount + idx + src->count)) =
-                ((unsigned long long*)(((Struct_1403f0420_array*)this)->topicInfosA))[idx];
-        Opaque_1403f0420_newData* oldData = (Opaque_1403f0420_newData*)((Struct_1403f0420_array*)this)->topicInfosA;  // src: GUESS (medium)
+                ((unsigned long long*)(this->topicInfos))[idx];
+        Opaque_1403f0420_newData* oldData = (Opaque_1403f0420_newData*)this->topicInfos;  // src: GUESS (medium)
         MemoryManager::Instance().Deallocate(oldData, false);
-        ((Struct_1403f0420_array*)this)->topicInfosA = newData;
-        ((Struct_1403f0420_array*)this)->numTopicInfos += src->count;
+        this->topicInfos = (TESTopicInfo**)newData;
+        this->numTopicInfos += src->count;
     }
 }

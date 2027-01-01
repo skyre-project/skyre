@@ -407,14 +407,6 @@ struct Node {
 }
 // sub_1401cc390 (SkyrimSE.exe 1.7.104.0): scan list at self+0x440 for a node whose string matches (_stricmp); return 1 if found, else 0 (masked tail pointer)
 namespace {
-// Struct_1401cc390_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401cc390_self {
-    unsigned char _pad_0[0x440];
-    unsigned char listMasters[0x8];  // 440  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (TESFile::listMasters)
-};
-static_assert(sizeof(Struct_1401cc390_self) == 0x448, "Struct_1401cc390_self layout");
-}
-namespace {
 // Struct_1401cc390_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401cc390_node {
     void* masterName;                        // 00  src: GUESS (medium)
@@ -489,18 +481,6 @@ struct Struct_1401d01c0_node {
 };
 static_assert(sizeof(Struct_1401d01c0_node) == 0x18, "Struct_1401d01c0_node layout");
 }
-namespace {
-// Struct_1401ceb70_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401ceb70_state {
-    unsigned long long begin;           // 00  src: GUESS (medium)
-    unsigned long long current;           // 08  src: GUESS (medium)
-    unsigned long long end;           // 10  src: GUESS (medium)
-    unsigned short unk18;               // 18
-    unsigned char _pad_1A[0x6];
-};
-static_assert(sizeof(Struct_1401ceb70_state) == 0x20, "Struct_1401ceb70_state layout");
-}
-
 // sub_14017a260  name: TESFile::ReadUInt16  // src: GUESS (confidence: medium) (reads 2 bytes via TESFile::ReadData, byte-swaps if big-endian flag at +0x2E9)
 // sub_14017a260: call sub_1401cdd10(s,dst,2); if s[0x2E9] then byte-swap the word at dst; return the call result
 bool TESFile::ReadUInt16(unsigned short* value /* src: GUESS (medium) */) {
@@ -1207,8 +1187,8 @@ bool TESFile::AddMasters(void* list__p) {
 // sub_1401cc390 (SkyrimSE.exe 1.7.104.0): scan list at self+0x440 for a node whose string matches (_stricmp); return 1 if found, else 0 (masked tail pointer)
 unsigned long long TESFile::DependsOnMaster(const char* target /* src: GUESS (medium) */) {
     SKD_FN(1401cc390);
-    Struct_1401cc390_self* self = (Struct_1401cc390_self*)this;
-    Struct_1401cc390_node* node = (Struct_1401cc390_node*)&self->listMasters;  // src: GUESS (medium) list cursor
+    TESFile* self = (TESFile*)this;
+    Struct_1401cc390_node* node = (Struct_1401cc390_node*)&self->masters;  // src: GUESS (medium) list cursor
     if (node == 0) return 0;
     do {
         if (node->next == 0 && node->masterName == 0) break;
@@ -1374,11 +1354,11 @@ unsigned long long TESFile::GetFileForTempID(unsigned int key /* src: GUESS (med
 // sub_1401ceb70: initializes a 0x1A-byte iterator/range state structure
 void* TESFile::InitRangeIterator(u64 begin /* src: GUESS (low) */, u64 end /* src: GUESS (low) */) {
     SKD_FN(1401ceb70);
-    Struct_1401ceb70_state* state /* src: GUESS (medium) */ = (Struct_1401ceb70_state*)this;
-    state->begin = begin;
-    state->current = begin;
-    state->end = end;
-    state->unk18 = 0;
+    TESFile* state /* src: GUESS (medium) */ = (TESFile*)this;
+    (*(unsigned long long*)&state->lastError) = begin;
+    (*(unsigned long long*)&state->threadSafeParent) = begin;
+    (*(unsigned long long*)&state->threadSafeFileMap) = end;
+    (*(unsigned short*)&state->memoryBuffer) = 0;
     return state;  // src: GUESS (low)
 }
 

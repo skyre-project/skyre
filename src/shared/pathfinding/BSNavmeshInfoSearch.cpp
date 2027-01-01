@@ -1,6 +1,6 @@
 // BSNavmeshInfoSearch: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSNavmeshInfoSearch.h
-#include "types/Struct_14021fd70.h"
+#include "types/BSTObjectArena.h"
 #include "types/AStarSearch.h"
 #include "types/BSPathingDoor.h"
 #include "ni_math.h"
@@ -209,14 +209,14 @@ struct AStarBase {
     __forceinline AStarBase() {
         AStarSearch* p = (AStarSearch*)this;
         *(void**)p = vtbl_141abcd38;
-        Struct_14021fd70* q = (Struct_14021fd70*)&p->nodeHeap;
+        BSTObjectArena* q = (BSTObjectArena*)&p->nodeHeap;
         *(uint64_t*)q = 0;
-        q->pageTailLink = q;
-        q->lastPage = nullptr;
-        q->freePages = nullptr;
-        q->nextFreeSlot = nullptr;
-        q->firstElement = nullptr;
-        q->elementCount = 0;
+        q->tail = q;
+        q->current = nullptr;
+        q->available = nullptr;
+        q->currentAddPos = nullptr;
+        q->currentHeadPos = nullptr;
+        q->size = 0;
         *(uint64_t*)&p->nodeMapCapacity = 0;
         p->nodeMapGood = 0;
         *(void**)&p->nodeMapSentinel = g_BSNavmeshInfoSearch_ctor_data;
@@ -258,10 +258,9 @@ struct BSNavmeshInfoSearchObj {
 }
 extern "C" char DAT_1420d3dc8[];
 extern "C" char DAT_141abcd98[];
-struct Struct_14021fd70;
 extern "C" void* DAT_1431ecc58;
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" long long sub_1411ca220(Struct_14021fd70* pool);
+extern "C" long long sub_1411ca220(BSTObjectArena* pool);
 extern "C" bool BSTScatterTable_u64_u64_InsertOrAssign_c8f90(void* m, const unsigned long long* key, const void* val, char* out);  // 1411c8f90
 extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" bool BSPathingLocation_ResolveNavMeshInfo_b70b0(void* a);  // 1411b70b0
@@ -349,7 +348,7 @@ __forceinline a_star::Reached Reach(MeshSearch* search, MeshInfo* mesh, float co
     unsigned hash;
     BSCRC32_CRC_8Bytes(&hash, key);
     if ((*node = search->nodes.Find(key, hash)) != nullptr) return a_star::ReachAgain(*node, cost);
-    *node = (MeshNode*)sub_1411ca220((Struct_14021fd70*)search->nodeHeap);
+    *node = (MeshNode*)sub_1411ca220((BSTObjectArena*)search->nodeHeap);
     (*node)->Clear(key, cost);
     (*node)->link = nullptr;
     fill(*node);

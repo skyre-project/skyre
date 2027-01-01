@@ -13,16 +13,16 @@
 #include <stdint.h>
 #include <string.h>
 #include <stddef.h>
-#include "types/Struct_140185180.h"
+#include "types/ExtraFriendHits.h"
 #include "types/ExtraLight.h"
-#include "types/Struct_1402ddd00.h"
+#include "types/REFR_LIGHT.h"
 #include "types/ExtraTeleport.h"
 #include "types/ExtraGhost.h"
 #include "types/ExtraSoul.h"
 #include "types/ExtraTresPassPackage.h"
 #include "types/TrespassPackage.h"
 #include "types/ExtraPlayerCrimeList.h"
-#include "types/Struct_140339670.h"
+#include "types/_nested.h"
 #include "types/Struct_1401650a0.h"
 #include "types/ExtraRunOncePacks.h"
 #include "types/TESPackage.h"
@@ -84,7 +84,7 @@ struct LockGuard {
     }
 };
 }
-extern "C" void* ExtraFriendHits_GetHitCount(Struct_140185180* p);  // 140185260
+extern "C" void* ExtraFriendHits_GetHitCount(ExtraFriendHits* p);  // 140185260
 namespace {
 // Struct_140164a40_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140164a40_out {
@@ -199,17 +199,17 @@ bool ExtraDataList::GetTransCellCount() {
 void* ExtraDataList::GetFriendHitCount() {
     SKD_FN(140163df0);
     BaseExtraList* self = (BaseExtraList*)this;
-    Struct_140185180* entry = (Struct_140185180*)self->GetExtraByType(0x44);  // src: GUESS (low) (lookup result for id 0x44)
+    ExtraFriendHits* entry = (ExtraFriendHits*)self->GetExtraByType(0x44);  // src: GUESS (low) (lookup result for id 0x44)
     if (entry) return ExtraFriendHits_GetHitCount(entry);
     return 0;
 }
 
 // sub_140164450  name: ExtraDataList::GetLight  // src: LE_MAP (?GetLight@ExtraDataList@@QAEPAUREFR_LIGHT@@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-Struct_1402ddd00* ExtraDataList::GetLight() {
+REFR_LIGHT* ExtraDataList::GetLight() {
     SKD_FN(140164450);
     BaseExtraList* self = (BaseExtraList*)this;
     ExtraLight* entry = (ExtraLight*)self->GetExtraByType(0x29);  // src: GUESS (low) lookup result record
-    if (entry) return (Struct_1402ddd00*)(entry->lightData);
+    if (entry) return (REFR_LIGHT*)(entry->lightData);
     return nullptr;
 }
 
@@ -313,11 +313,11 @@ TrespassPackage* ExtraDataList::GetTrespassPackage() {
 }
 
 // sub_140164df0  name: ExtraDataList::GetPlayerCrimeList  // src: FO4_PDB (order: between 140164db0 and 140164e50; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 30, here 33)
-Struct_140339670* ExtraDataList::GetPlayerCrimeList() {
+clib::BSSimpleList<void*>* ExtraDataList::GetPlayerCrimeList() {
     SKD_FN(140164df0);
     BaseExtraList* self = (BaseExtraList*)this;
     ExtraPlayerCrimeList* entry = (ExtraPlayerCrimeList*)self->GetExtraByType(0x34);  // src: GUESS (low) lookup result record
-    if (entry) return (Struct_140339670*)(entry->crimes);  // record +0x10 holds the stored pointer
+    if (entry) return (clib::BSSimpleList<void*>*)(entry->crimes);  // record +0x10 holds the stored pointer
     return nullptr;
 }
 

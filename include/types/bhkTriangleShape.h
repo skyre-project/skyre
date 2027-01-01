@@ -117,7 +117,7 @@ struct bhkTriangleShape : public bhkConvexShape {
     // flat union member was: const bhkTriangleShape_vtbl* vtbl;            // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** Destruct(__int64 flags /* src: GUESS (medium) */);           // sub_1410b1c40
+    __declspec(noinline) void** Destruct(__int64 flags /* src: GUESS (medium) */);           // sub_1410b1c40
     SKD_METHOD bhkTriangleShape* Clone(void* cloning /* src: GUESS (low) */); // sub_1410b1d20
     SKD_METHOD __int64 GetScaledTransform(bhkShape* unusedArg /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */); // sub_1410b1df0
     __declspec(noinline) void KillCinfo(bool teardown /* src: GUESS (low) */);           // sub_1410b1f80

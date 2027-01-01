@@ -6,7 +6,7 @@
 // with sub_140cfda50(this, DAT, len, flag, chars, len).  Returns this.
 #include "types/GString__DataDesc.h"
 #include "types/GString.h"
-#include "types/Struct_140cfe3d0.h"
+#include "types/GStringDH.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -16,15 +16,15 @@ struct PoolObj {
 extern "C" PoolObj* DAT_143275ae0;
 extern "C" unsigned long long GString_AllocDataCopy1(void*, void*, unsigned long long, unsigned long long, const void*, unsigned long long);  // 140cfda50
 
-extern "C" unsigned long long* sub_140cfc640(GString* self, Struct_140cfe3d0* src) {
+extern "C" unsigned long long* sub_140cfc640(GString* self, GStringDH* src) {
     PoolObj* pool = 0;
-    unsigned long long handle = src->unk00;  // src: GUESS (high) (handle word from the header comment)
+    unsigned long long handle = src->HeapTypeBits;  // src: GUESS (high) (handle word from the header comment)
     GString__DataDesc* entry = (GString__DataDesc*)(handle & ~3ull);  // src: GUESS (high) (masked entry pointer)
     unsigned tag = (unsigned)handle & 3;  // src: GUESS (high) (low 2 bits of handle)
     if (tag != 0) {
         switch (tag) {
         case 1: pool = ((PoolObj * (*)(PoolObj*, void*)) GMemory_pGlobalHeap->vtbl[0x78 / 8])(GMemory_pGlobalHeap, src); break;
-        case 2: pool = (PoolObj*)src->unk08; break;
+        case 2: pool = (PoolObj*)(*(unsigned long long*)&src->pHeap); break;
         }
         if (pool != GMemory_pGlobalHeap) {
             // Foreign pool: re-intern the string into the default pool.

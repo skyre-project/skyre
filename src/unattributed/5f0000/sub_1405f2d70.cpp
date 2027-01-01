@@ -25,21 +25,17 @@ static_assert(sizeof(Struct_1405f2d70_rec) == 0x48, "Struct_1405f2d70_rec layout
 struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 
-extern "C" void* sub_1405f2d70(Struct_1405f2d70_rec* self, int id /* src: GUESS (medium) */, const char* firstStr /* src: GUESS (medium) */, int value /* src: GUESS (low) */, const char* secondStr /* src: GUESS (medium) */) {
+extern "C" void* sub_1405f2d70(Struct_1405f2d70_rec* self, int id /* src: GUESS (medium) */, const char* firstStr /* src: GUESS (medium) */, int value /* src: GUESS (low) */, const char* secondStr /* src: GUESS (medium) */) throw(...) {
     Struct_1405f2d70_rec* rec = self;  // src: GUESS (medium)
-    try {
-        rec->entryId = id;
-        rec->primaryText = 0;
-        rec->unk10 = 0;
-        BSString_Set_0d710(&rec->primaryText, firstStr, 0);
-        rec->unk18 = value;
-        rec->unk28 = 0;
-        rec->unk30 = 0;
-        rec->secondaryText = 0;
-        rec->unk40 = 0;
-        BSString_Set_0d710(&rec->secondaryText, secondStr, 0);
-    } catch (...) {
-        throw;
-    }
+    rec->entryId = id;
+    rec->primaryText = 0;
+    rec->unk10 = 0;
+    BSString_Set_0d710(&rec->primaryText, firstStr, 0);
+    rec->unk18 = value;
+    rec->unk28 = 0;
+    rec->unk30 = 0;
+    rec->secondaryText = 0;
+    rec->unk40 = 0;
+    BSString_Set_0d710(&rec->secondaryText, secondStr, 0);
     return self;
 }

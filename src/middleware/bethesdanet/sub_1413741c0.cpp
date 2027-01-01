@@ -36,22 +36,18 @@ extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 
 // Dispatches a virtual vfunc+0x20 on a1 or moves the slot at a1+0x23028 into a2.
-extern "C" void* sub_1413741c0(Struct_1413741c0_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, Struct_1413741c0_a3* object /* src: GUESS (low) */) {
-    try {
-        bnet_Request_KeepResponse_4ae70(self, object);
-        void* errorCode = bnet_CommerceResultFromHttpStatus(object->httpStatus, object->errorCode, object->errorBody);
-        if (bnet_HttpResponse_HasError((char*)object)) {
-            (*(void (**)(void*, void*, void*))(*(char**)self + 0x20))(self, out, errorCode);
-        } else {
-            Struct_1413741c0_p* p = (Struct_1413741c0_p*)self->callback;
-            p->unk88 = 0;
-            void* unk23028 = self->callback;
-            self->callback = 0;
-            *(void**)out = unk23028;
-            ((void**)out)[1] = (void*)bnet_DeleteObject_09e30;
-        }
-    } catch (...) {
-        throw;
+extern "C" void* sub_1413741c0(Struct_1413741c0_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, Struct_1413741c0_a3* object /* src: GUESS (low) */) throw(...) {
+    bnet_Request_KeepResponse_4ae70(self, object);
+    void* errorCode = bnet_CommerceResultFromHttpStatus(object->httpStatus, object->errorCode, object->errorBody);
+    if (bnet_HttpResponse_HasError((char*)object)) {
+        (*(void (**)(void*, void*, void*))(*(char**)self + 0x20))(self, out, errorCode);
+    } else {
+        Struct_1413741c0_p* p = (Struct_1413741c0_p*)self->callback;
+        p->unk88 = 0;
+        void* unk23028 = self->callback;
+        self->callback = 0;
+        *(void**)out = unk23028;
+        ((void**)out)[1] = (void*)bnet_DeleteObject_09e30;
     }
     return out;
 }

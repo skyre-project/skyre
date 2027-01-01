@@ -9,14 +9,10 @@ extern "C" int DAT_1420bb138;
 extern "C" long long DAT_1420bb140;
 extern "C" int DAT_1420bb168;
 
-extern "C" void sub_1417a7d40() {
-  try {
+extern "C" void sub_1417a7d40() throw(...) {
     if (g_MagicMenu_data < 0 || g_MagicMenu_data_2) {
-      BSTSmallArrayHeapAllocatorCore_Deallocate(&g_MagicMenu_data);
-      g_MagicMenu_SaveIndices_BSTArrayBase = 0;
+  BSTSmallArrayHeapAllocatorCore_Deallocate(&g_MagicMenu_data);
+  g_MagicMenu_SaveIndices_BSTArrayBase = 0;
     }
     BSTArrayBase_dtor_e0ca0();
-  } catch (...) {
-    throw;
-  }
 }

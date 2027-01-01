@@ -10,40 +10,10 @@
 #include <stdint.h>
 #include <string.h>
 #include "skd_ints.h"
-namespace {
-// Struct_141117570_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141117570_self {
-    unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10[0x18];          // 10
-    unsigned char unk28[0x18];          // 28
-    unsigned int unk40;                 // 40
-    unsigned int unk44;                 // 44
-    unsigned int unk48;                 // 48
-    unsigned char _pad_4C[0x4];
-    float unk50;  // 50
-    unsigned char _pad_54[0xC];
-    unsigned int unk60;                 // 60
-    unsigned char unk64;                // 64
-    unsigned char _pad_65[0x3];
-};
-static_assert(sizeof(Struct_141117570_self) == 0x68, "Struct_141117570_self layout");
-}
 extern "C" void InitPresetParameterBlock(char* a, int b);
 extern "C" char* sub_1411173e0(char* a);
 extern "C" char DAT_141a97230[];
 // sub_141117670: vfunc(+0x20) on a2 plus field +0x14, then scaled by 0x108 (or 0x1000 if flag +0x24) + 0x14 * v3
-namespace {
-// Struct_141117670_bytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141117670_bytes {
-    unsigned char _pad_0[0x14];
-    int unk14;  // 14
-    unsigned char _pad_18[0xC];
-    char isFixedSize;  // 24  src: GUESS (low)
-    unsigned char _pad_25[0x3];
-};
-static_assert(sizeof(Struct_141117670_bytes) == 0x28, "Struct_141117670_bytes layout");
-}
 namespace {
 // Struct_1411176b0_vftable: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411176b0_vftable {
@@ -166,18 +136,18 @@ extern "C" void** hkpMoppDefaultAssembler_dtor_2b650(char* self);
 // Initialises the sub-objects at +0x10 and +0x28, then sets default float and flag fields.
 char* hkpMoppCompiler::Construct_141117570(int value /* src: GUESS (low) */) {
     SKD_FN(141117570);
-    Struct_141117570_self* self /* src: GUESS (medium) */ = (Struct_141117570_self*)this;
-    InitPresetParameterBlock((char*)&self->unk10, value);  // src: GUESS (low)
-    ((char* (*)(char*, int))sub_1411173e0)((char*)&self->unk28, value);
+    hkpMoppCompiler* self /* src: GUESS (medium) */ = (hkpMoppCompiler*)this;
+    InitPresetParameterBlock((char*)&self->splitterParams, value);  // src: GUESS (low)
+    ((char* (*)(char*, int))sub_1411173e0)((char*)&self->costSetup, value);
     // 16-byte constant copied from DAT_141a97230 into the block at +0x50.
     _mm_store_ps(&self->unk50, _mm_load_ps((const float*)kVec4_0p2_0p2_0p05_0));
     // Float defaults: 0.5f, 0.2f, 1.0f (stored as raw bits).
-    self->unk40 = 0x3F000000u;
+    (*(unsigned int*)&self->assemblerParams) = 0x3F000000u;
     self->unk44 = 0x3E4CCCCDu;
     self->unk48 = 0x3F800000u;
     self->unk60 = 5u;
     self->unk64 = 1;
-    self->unk08 = 0;
+    (*(unsigned long long*)&self->chunkInfo) = 0;
     return (char*)self;  // src: GUESS (low)
 }
 
@@ -185,9 +155,9 @@ char* hkpMoppCompiler::Construct_141117570(int value /* src: GUESS (low) */) {
 // sub_141117670: vfunc(+0x20) on a2 plus field +0x14, then scaled by 0x108 (or 0x1000 if flag +0x24) + 0x14 * v3
 unsigned int hkpMoppCompiler::calculateRequiredBufferSize(void* arg /* src: GUESS (low) */) {
     SKD_FN(141117670);
-    Struct_141117670_bytes* self /* src: GUESS (medium) */ = (Struct_141117670_bytes*)this;
-    Struct_141117670_bytes* bytes = self;  // byte-offset view of self, for the +0x14 and +0x24 fields (src: GUESS (low))
-    int entryIndex = (*(int (**)(void*))(*(char**)arg + 0x20))(arg) + bytes->unk14;  // src: GUESS (low)
+    hkpMoppCompiler* self /* src: GUESS (medium) */ = (hkpMoppCompiler*)this;
+    hkpMoppCompiler* bytes = self;  // byte-offset view of self, for the +0x14 and +0x24 fields (src: GUESS (low))
+    int entryIndex = (*(int (**)(void*))(*(char**)arg + 0x20))(arg) + bytes->extraCount;  // src: GUESS (low)
     int scaleIndex = entryIndex;  // index used for the stride term, may be overridden by the flag (src: GUESS (low))
     if (bytes->isFixedSize)
         scaleIndex = 0x1000;

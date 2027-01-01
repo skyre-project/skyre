@@ -30,30 +30,26 @@ extern "C" char DAT_141b11ed8[];
 extern "C" long long Subscription_ctor(long long self, long long* session, long long counter, short system, short message, short version);  // 141417c50
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long* sub_141417aa0(long long* out /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */, long long* a3, long long counter /* src: GUESS (medium) */, unsigned short* system /* src: GUESS (medium) */, short* message /* src: GUESS (medium) */, short* version /* src: GUESS (medium) */) {
-    try {
-        Struct_141417aa0_v10* newBlock = (Struct_141417aa0_v10*)g_bnet_ModDetails_dtor_pItem(0x30);
-        newBlock->useCount = 1;
-        newBlock->weakCount = 1;
-        newBlock->unk00 = DAT_141b11ed8;
-        char* unk10 = (char*)&newBlock->subscription;
-        ((void**)unk10)[0] = 0;
-        ((void**)unk10)[1] = 0;
-        ((void**)unk10)[2] = 0;
-        ((void**)unk10)[3] = 0;
-        Struct_141417aa0_v12* controlBlock = (Struct_141417aa0_v12*)a3[1];
-        if (controlBlock) {
-            _InterlockedIncrement((volatile long*)&controlBlock->useCount);
-            controlBlock = (Struct_141417aa0_v12*)a3[1];
-        }
-        long long session[2];
-        session[0] = a3[0];
-        session[1] = (long long)controlBlock;
-        Subscription_ctor((long long)unk10, session, counter, *system, *message, *version);
-        out[0] = (long long)unk10;
-        out[1] = (long long)newBlock;
-        return out;
-    } catch (...) {
-        throw;
+extern "C" long long* sub_141417aa0(long long* out /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */, long long* a3, long long counter /* src: GUESS (medium) */, unsigned short* system /* src: GUESS (medium) */, short* message /* src: GUESS (medium) */, short* version /* src: GUESS (medium) */) throw(...) {
+    Struct_141417aa0_v10* newBlock = (Struct_141417aa0_v10*)g_bnet_ModDetails_dtor_pItem(0x30);
+    newBlock->useCount = 1;
+    newBlock->weakCount = 1;
+    newBlock->unk00 = DAT_141b11ed8;
+    char* unk10 = (char*)&newBlock->subscription;
+    ((void**)unk10)[0] = 0;
+    ((void**)unk10)[1] = 0;
+    ((void**)unk10)[2] = 0;
+    ((void**)unk10)[3] = 0;
+    Struct_141417aa0_v12* controlBlock = (Struct_141417aa0_v12*)a3[1];
+    if (controlBlock) {
+        _InterlockedIncrement((volatile long*)&controlBlock->useCount);
+        controlBlock = (Struct_141417aa0_v12*)a3[1];
     }
+    long long session[2];
+    session[0] = a3[0];
+    session[1] = (long long)controlBlock;
+    Subscription_ctor((long long)unk10, session, counter, *system, *message, *version);
+    out[0] = (long long)unk10;
+    out[1] = (long long)newBlock;
+    return out;
 }

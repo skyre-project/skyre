@@ -24,26 +24,22 @@ extern "C" unsigned long long BSPlatform_Mods_UpdateContentPreference_c46f0(char
 extern "C" char DAT_141adff80[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned sub_1412c4630(Struct_1412c4630_a1* self /* src: GUESS (medium) */, void* object /* src: GUESS (low) */) {
+extern "C" unsigned sub_1412c4630(Struct_1412c4630_a1* self /* src: GUESS (medium) */, void* object /* src: GUESS (low) */) throw(...) {
     unsigned result;
     int status = 2;
-    try {
-        if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->platform)) {
-            unsigned char buffer[40];
-            unsigned long long callbackStorage[11];
-            callbackStorage[0] = (unsigned long long)std_Func_impl_no_alloc_lambda_bfb1ab4e1b67fe4917494ce948904dda_void_BSPlatform_BNetResult_unsigned_int64_vftab;
-            callbackStorage[1] = (unsigned long long)(&status);
-            callbackStorage[7] = (unsigned long long)callbackStorage;
-            Rec* copy = BSPlatform_ContentId_ContentId_Copy((Rec*)buffer, (const Rec*)object);
-            unsigned long long key = BSPlatform_Mods_UpdateContentPreference_c46f0((char*)self, copy, callbackStorage);
-            BSPlatform_BSAsyncRequestMap_Wait(key);
-            result = status;
-        } else {
-            result = 5;
-            status = 5;
-        }
-    } catch (...) {
-        throw;
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->platform)) {
+        unsigned char buffer[40];
+        unsigned long long callbackStorage[11];
+        callbackStorage[0] = (unsigned long long)std_Func_impl_no_alloc_lambda_bfb1ab4e1b67fe4917494ce948904dda_void_BSPlatform_BNetResult_unsigned_int64_vftab;
+        callbackStorage[1] = (unsigned long long)(&status);
+        callbackStorage[7] = (unsigned long long)callbackStorage;
+        Rec* copy = BSPlatform_ContentId_ContentId_Copy((Rec*)buffer, (const Rec*)object);
+        unsigned long long key = BSPlatform_Mods_UpdateContentPreference_c46f0((char*)self, copy, callbackStorage);
+        BSPlatform_BSAsyncRequestMap_Wait(key);
+        result = status;
+    } else {
+        result = 5;
+        status = 5;
     }
     BSPlatform_ContentId_dtor((char*)object);
     return result;

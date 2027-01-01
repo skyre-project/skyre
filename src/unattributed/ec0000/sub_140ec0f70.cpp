@@ -1,7 +1,7 @@
 // name: SplitPathAtLastSeparator  // src: GUESS (confidence: medium) (finds last separator index, copies prefix to head buffer and remainder to tail, resets buffers when )
 // sub_140ec0f70 -- split a path at an index; reset BSString-style buffers (cap @+0x112,
 //   data-ptr @+0x108, len @+0x110; default buffer when cap==0 points back at the object).
-#include "types/Struct_140be0b90.h"
+#include "types/BSStaticStringT260.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -58,30 +58,30 @@ __forceinline void reset_buf(char* objArg /* src: GUESS (medium) */) {
 }
 
 extern "C" unsigned short sub_140ec0f70(long long path /* src: GUESS (medium) */,
-                                        Struct_140be0b90* headBuf /* src: GUESS (low) */,
+                                        BSStaticStringT260* headBuf /* src: GUESS (low) */,
                                         char* tailBuf /* src: GUESS (low) */) {
     unsigned int sepIndex = FindLastPathSeparator(path);  // src: GUESS (medium)
     if (sepIndex == 0xffffffff) {
         BSString_Assign_9ebc0(tailBuf, path, 0);
-        short cap = ((headBuf->pathCapacity));  // src: GUESS (medium)
+        short cap = ((headBuf->maxLength));  // src: GUESS (medium)
         char* buf;  // src: GUESS (medium)
         if (cap == 0) {
             cap = 0x104;
-            headBuf->pathText = headBuf;
-            headBuf->pathCapacity = 0x104;
+            headBuf->text = headBuf;
+            headBuf->maxLength = 0x104;
             buf = (char*)headBuf;
         } else {
-            buf = (char*)headBuf->pathText;
+            buf = (char*)headBuf->text;
         }
         if (buf == 0) return 0;
         if (cap != 0) {
             if (buf != &str_Empty_16[0]) {
                 crt_memcpy_s_0c240(buf, cap, &str_Empty_16[0], 0);
-                buf = (char*)headBuf->pathText;
+                buf = (char*)headBuf->text;
             }
             *buf = 0;
         }
-        headBuf->pathLength = 0;
+        headBuf->length = 0;
         return 0;
     }
     BSString_Assign_9ebc0(headBuf, path, sepIndex);

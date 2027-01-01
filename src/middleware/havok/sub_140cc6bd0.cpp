@@ -4,7 +4,7 @@
 #include "types/hkError.h"
 #include <windows.h>
 #include <intrin.h>
-#include "types/Struct_140aaf000.h"
+#include "types/hkOstream.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140cc6bd0_v8) == 0x18, "Struct_140cc6bd0_v8 layout")
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char* s);  // 140aaf000
-extern "C" Struct_140aaf000* hkOstream_write_hkStringPtr_const(char* ostream, unsigned long long* text);  // 140aaf270
+extern "C" hkOstream* hkOstream_write_hkStringPtr_const(char* ostream, unsigned long long* text);  // 140aaf270
 extern "C" void* sub_140cc6fb0(char* a, char* b);
 extern "C" void* DAT_14325a898;
 

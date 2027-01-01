@@ -26,27 +26,23 @@ struct ScrapArray;
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 
-extern "C" void sub_141068dc0(Struct_141068dc0_self* self /* src: GUESS (medium) */) {
-    try {
-        volatile long** entries = *(volatile long***)&self->entries;  // src: GUESS (medium)
-        unsigned int* count = &((Struct_141068dc0_self_2*)self)->count;  // src: GUESS (medium)
-        if (entries) {
-            if (*count) {
-                unsigned long long remaining = *count;  // src: GUESS (medium)
-                do {
-                    NiRefObject* entry = (NiRefObject*)*entries;  // src: GUESS (medium)
-                    // Drop one reference; the last owner (old value 1) destroys the entry via its vtable slot 1.
-                    if (entry && _InterlockedExchangeAdd((volatile long*)&entry->_refCount, -1) == 1)
-                        entry->DeleteThis();
-                    ++entries;
-                    --remaining;
-                } while (remaining);
-            }
-            BSScrapArrayAllocator_Deallocate(self);
-            *count = 0;
+extern "C" void sub_141068dc0(Struct_141068dc0_self* self /* src: GUESS (medium) */) throw(...) {
+    volatile long** entries = *(volatile long***)&self->entries;  // src: GUESS (medium)
+    unsigned int* count = &((Struct_141068dc0_self_2*)self)->count;  // src: GUESS (medium)
+    if (entries) {
+        if (*count) {
+            unsigned long long remaining = *count;  // src: GUESS (medium)
+            do {
+                NiRefObject* entry = (NiRefObject*)*entries;  // src: GUESS (medium)
+                // Drop one reference; the last owner (old value 1) destroys the entry via its vtable slot 1.
+                if (entry && _InterlockedExchangeAdd((volatile long*)&entry->_refCount, -1) == 1)
+                    entry->DeleteThis();
+                ++entries;
+                --remaining;
+            } while (remaining);
         }
-    } catch (...) {
-        throw;
+        BSScrapArrayAllocator_Deallocate(self);
+        *count = 0;
     }
     // Tail cleanup on the count field, run even when the entry list was empty.
     BSTArrayBase_dtor_e0ca0(&((Struct_141068dc0_self_2*)self)->count);

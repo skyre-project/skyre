@@ -2,6 +2,8 @@
 // Layout: types/BGSLargeRefData.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSLargeRefData.cpp.
 #include "types/BGSLargeRefData.h"
+struct NiAVObject;
+struct BipedAnim;
 #include "types/NiRefObject.h"
 #include "polymorphic_object.h"
 #include "types/TESObject.h"
@@ -9,7 +11,6 @@
 #include "types/MemoryManager.h"
 #include "types/TES.h"
 #include "types/ShadowSceneNode.h"
-#include "types/Struct_1401eeb10.h"
 #include "types/Struct_1401d5130.h"
 #include "types/Struct_1402e1700.h"
 #include "types/BSExtraData.h"
@@ -45,7 +46,6 @@
 #include "types/ScriptEventSourceHolder.h"
 #include "types/Struct_1407e16e0.h"
 #include "types/Struct_1402cdb80.h"
-#include "types/Struct_1402dd7d0.h"
 #include "types/BGSSaveLoadGame.h"
 #include "types/TESTopic.h"
 #include "types/ExtraDismemberedLimbs.h"
@@ -59,10 +59,10 @@
 #include "types/NiControllerSequence.h"
 #include "types/BSDismemberSkinInstance.h"
 #include "types/NiControllerManager.h"
-#include "types/Struct_140667100.h"
+#include "types/TaskQueueInterface.h"
 #include "types/bhkWorld.h"
 #include <string.h>
-#include "types/Struct_1402ddd00.h"
+#include "types/REFR_LIGHT.h"
 #include "field_vcall_fixed_strings_ref.h"
 #include "types/BaseExtraList.h"
 #include "types/TESWorldSpace.h"
@@ -75,7 +75,6 @@
 #include "types/SpellItem.h"
 #include "types/EffectSetting.h"
 #include "types/AnimationUpdateData.h"
-#include "types/Struct_14021f3b0.h"
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* self, unsigned int id);

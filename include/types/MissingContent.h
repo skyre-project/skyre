@@ -83,7 +83,7 @@ struct MissingContent : public UI_page {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Update(float dt /* src: GUESS (low) */); // sub_1416214b0
     SKD_METHOD __int64 Shutdown();                      // sub_141621720
-    SKD_METHOD void Destruct();                         // sub_141621be0
+    __declspec(noinline) void Destruct();                         // sub_141621be0
     SKD_METHOD void* Construct();                       // sub_1416225f0
     SKD_METHOD void PopulateList(void* a2, Opaque_141621a00_a3__p* a3__p, int a4); // sub_141621a00
     SKD_METHOD void SetupUI(MenuPageHost* parent /* src: GUESS (low) */); // sub_141621fb0

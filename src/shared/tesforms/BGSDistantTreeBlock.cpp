@@ -845,19 +845,15 @@ void BGSDistantTreeBlock::AllocateStaticData(TESForm* form /* src: GUESS (high) 
 void BGSDistantTreeBlock::Destruct_14050ac70() {
     SKD_FN(14050ac70);
     clib::BSTArray<void>* self = (clib::BSTArray<void>*)this;
-    try {
-        BSResourceEntryArray_Clear_0d310(((Struct_14050ac70_self*)self)->unk50);
-        BSResource_EntryArray_Clear_0d250(((Struct_14050ac70_self*)self)->unk20);
-        if (self->data) {
-            // release the holder at offset 0, then reset the count
-            ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(self);
-            self->size = 0;
-        }
-        ((void (*)(void* self))BSTArrayBase_dtor_e0ca0)(&self->size);
-        ((void (*)(void* self))BSTArrayHeapAllocator_dtor)(self);
-    } catch (...) {
-        throw;
+    BSResourceEntryArray_Clear_0d310(((Struct_14050ac70_self*)self)->unk50);
+    BSResource_EntryArray_Clear_0d250(((Struct_14050ac70_self*)self)->unk20);
+    if (self->data) {
+        // release the holder at offset 0, then reset the count
+        ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(self);
+        self->size = 0;
     }
+    ((void (*)(void* self))BSTArrayBase_dtor_e0ca0)(&self->size);
+    ((void (*)(void* self))BSTArrayHeapAllocator_dtor)(self);
 }
 
 // sub_14050b8b0  name: BGSDistantTreeBlock::ReadTypes  // src: FO4_PDB (order: between 14050b2b0 and 14050bc00; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 706, here 841)

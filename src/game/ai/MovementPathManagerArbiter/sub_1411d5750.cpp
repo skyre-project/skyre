@@ -26,26 +26,22 @@ extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 
-extern "C" void sub_1411d5750(Struct_1411d5750_self* self /* src: GUESS (low) */) {
-    try {
-        // array of 0x40-byte entries at +0x8; header lacks these fields, so kept as raw bytes
-        Struct_1411d5750_entries* entries = (Struct_1411d5750_entries*)self->entries;  // src: GUESS (medium)
-        unsigned* entryCount = &self->count;  // src: GUESS (medium)
-        if (entries) {
-            if (*entryCount) {
-                char* entry = (char*)&entries->location;  // src: GUESS (medium)
-                unsigned long long remaining = *entryCount;  // src: GUESS (high)
-                do {
-                    BSPathingLocation_dtor_b6ab0(entry);
-                    entry += 0x40;
-                    --remaining;
-                } while (remaining);
-            }
-            BSScrapArrayAllocator_Deallocate(self);
-            self->count = 0;
+extern "C" void sub_1411d5750(Struct_1411d5750_self* self /* src: GUESS (low) */) throw(...) {
+    // array of 0x40-byte entries at +0x8; header lacks these fields, so kept as raw bytes
+    Struct_1411d5750_entries* entries = (Struct_1411d5750_entries*)self->entries;  // src: GUESS (medium)
+    unsigned* entryCount = &self->count;  // src: GUESS (medium)
+    if (entries) {
+        if (*entryCount) {
+            char* entry = (char*)&entries->location;  // src: GUESS (medium)
+            unsigned long long remaining = *entryCount;  // src: GUESS (high)
+            do {
+                BSPathingLocation_dtor_b6ab0(entry);
+                entry += 0x40;
+                --remaining;
+            } while (remaining);
         }
-    } catch (...) {
-        throw;
+        BSScrapArrayAllocator_Deallocate(self);
+        self->count = 0;
     }
     BSTArrayBase_dtor_e0ca0();
 }

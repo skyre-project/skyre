@@ -69,7 +69,7 @@ struct UI_Button3 : public UI_element {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void SetTextElement(UI_Text3* newObj /* src: GUESS (medium) */); // sub_1415f1c60
     SKD_METHOD void SetState(int mode /* src: GUESS (high) */); // sub_1415f1f60
-    SKD_METHOD UI_Button3* Construct(void* menu /* src: GUESS (low) */, void* extra /* src: GUESS (low) */, void* rect__p);           // sub_1415f2370
+    __declspec(noinline) UI_Button3* Construct(void* menu /* src: GUESS (low) */, void* extra /* src: GUESS (low) */, void* rect__p);           // sub_1415f2370
     SKD_METHOD char TestPoint(float* point /* src: GUESS (high) */, Struct_1415f13a0* hit /* src: GUESS (medium) */); // sub_1415f13a0
     SKD_METHOD float GetLayoutHeight();                 // sub_1415f15c0
     SKD_METHOD float sub_1415f16a0();                   // sub_1415f16a0

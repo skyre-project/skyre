@@ -21,7 +21,7 @@
 #include "types/NiRefObject.h"
 #include "types/ActorKnowledge.h"
 #include "field_ref_guard_lock_release.h"
-#include "types/Struct_14068ddc0.h"
+#include "types/DialogueResponse.h"
 #include "types/DialogueItem.h"
 #include <intrin.h>
 #include "types/PlayerCharacter.h"
@@ -154,7 +154,7 @@ extern "C" bool BSSoundHandle_IsValid(int* self);  // 140cc9730
 extern "C" int BSSoundHandle_GetDuration(int* p);  // 140cc9990
 extern "C" bool Actor_IsTalking(Actor* self);  // 1406754b0
 extern "C" unsigned char AIProcess_GetLipFileFailed(AIProcess* self);  // 1406f6030
-extern "C" Struct_14068ddc0* DialogueItem_GetCurrentResponse(char* self);  // 1405ec790
+extern "C" DialogueResponse* DialogueItem_GetCurrentResponse(char* self);  // 1405ec790
 extern "C" void AIProcess_PlayQueuedGreeting(AIProcess* self, char* actor);  // 1406f49f0
 extern "C" void DialogueItem_dtor(char* self);  // 1405ec640
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c

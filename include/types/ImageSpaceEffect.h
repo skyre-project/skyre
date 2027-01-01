@@ -61,7 +61,7 @@ struct ImageSpaceEffect {
     uint32_t pad8C;                           // 8C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ImageSpaceEffect* Construct();           // sub_141553950
+    __declspec(noinline) ImageSpaceEffect* Construct();           // sub_141553950
     SKD_METHOD void ApplyEffectTextures(unsigned int slot /* src: GUESS (medium) */);         // sub_141553cb0
     SKD_METHOD long long SetEffectCount(unsigned n);  // sub_141553df0
     SKD_METHOD __int64 SetEffect(unsigned int slot /* src: GUESS (medium) */, __int64 effect /* src: GUESS (low) */, ImageSpaceShaderParam* effectParam /* src: GUESS (low) */, unsigned int value /* src: GUESS (low) */);     // sub_141554150

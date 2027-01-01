@@ -1,9 +1,9 @@
 // name: BSPlatform::HandlePlatformMessage  // src: GUESS (confidence: low) (switch dispatcher on message id 0xA-0x1F, routes to helpers, sets a flag, returns handled bool)
 // sub_140596ba0: switch dispatcher on message id (0xA..0x1F); calls helpers, sets DAT_143210fc4 flag, returns handled bool.
 #include "types/Struct_140588f30.h"
-#include "types/Struct_1405869a0.h"
+#include "types/BSPlatform__ContentId.h"
 #include "global_names.h"  // global names
-extern "C" long long sub_1405999a0(Struct_1405869a0* x);
+extern "C" long long sub_1405999a0(BSPlatform__ContentId* x);
 extern "C" long long BSPlatform_BSUserContent_dtor_99c40(void* x);  // 140599c40
 extern "C" unsigned long long sub_140599ee0(void* x);
 extern "C" long long sub_140599a80(void* x);
@@ -33,7 +33,7 @@ extern "C" char sub_140596ba0(int msgId /* src: GUESS (medium) */, Struct_140588
         if (ContentIdVector_GetFirst(arg, s.buf)) {
             char copy[56];  // src: GUESS (low)
             // Rec_CopyConstruct: copies the platform string into a local buffer
-            Struct_1405869a0* str = (Struct_1405869a0*)BSPlatform_ContentId_ContentId_Copy(copy, s.buf);  // src: GUESS (low)
+            BSPlatform__ContentId* str = (BSPlatform__ContentId*)BSPlatform_ContentId_ContentId_Copy(copy, s.buf);  // src: GUESS (low)
             // ResolveNamedObject on the copied string
             dispatchResult = sub_1405999a0(str);
             goto L10;

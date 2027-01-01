@@ -41,14 +41,14 @@ struct BGSPerkRankArray : public BaseFormComponent {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* Destruct();                        // sub_1401db0c0
+    __declspec(noinline) void* Destruct();                        // sub_1401db0c0
     SKD_METHOD BGSPerkRankArray* CopyComponent_1401db120(BaseFormComponent* rhs); // sub_1401db120
     SKD_METHOD char Load(TESFile* file /* src: GUESS (medium) */);           // sub_1401db1d0
     SKD_METHOD void InitItem(TESNPC* context /* src: GUESS (medium) */);     // sub_1401db360
     SKD_METHOD void ForEachPerk(void** arVisitor /* name src: FO4_PDB */); // sub_1401db3d0
     SKD_METHOD void* ClearPerks();                      // sub_1401db450
     SKD_METHOD void* AllocatePerkRankArray(unsigned int auiCount /* name src: FO4_PDB */); // sub_1401db500
-    SKD_METHOD BGSPerkRankArray* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401db650
+    __declspec(noinline) BGSPerkRankArray* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401db650
 };
 
 static_assert(sizeof(BGSPerkRankArray) == 0x18, "BGSPerkRankArray layout");

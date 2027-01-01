@@ -318,14 +318,10 @@ unsigned char BSScript__Internal__ReadableTypeTable::BuildTypeIndexArrayRecursiv
 void BSScript__Internal__ReadableTypeTable::Clear() {
     SKD_FN(1414ac200);
     BSScript__Internal__ReadableTypeTable* slot /* src: GUESS (medium) */ = this;
-    try {
-        Struct_1414ac200_block* block = (Struct_1414ac200_block*)slot->saveTypeInfo;  // src: GUESS (medium)
-        if (block) {
-            BSScrapHashMap_Clear_ae460(&block->hashMap);
-            ScrapHeap_Deallocate((ScrapHeap*)*(char**)((char*)block - 8), (char*)block - 8);
-            slot->saveTypeInfo = 0;
-        }
-    } catch (...) {
-        throw;
+    Struct_1414ac200_block* block = (Struct_1414ac200_block*)slot->saveTypeInfo;  // src: GUESS (medium)
+    if (block) {
+        BSScrapHashMap_Clear_ae460(&block->hashMap);
+        ScrapHeap_Deallocate((ScrapHeap*)*(char**)((char*)block - 8), (char*)block - 8);
+        slot->saveTypeInfo = 0;
     }
 }

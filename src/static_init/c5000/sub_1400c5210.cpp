@@ -1,22 +1,10 @@
-// name: StaticInit_RegisterDescriptor_Slot0A  // src: GUESS (confidence: medium) (registers desc_1420bcb80 at slot 0xa, then atexit-schedules its teardown; static-initializer shape)
-// VA 0x1400c5210 (47 bytes), SkyrimSE.exe 1.7.104.0 -- compiler-generated static-initializer thunk.
-// Registers the static descriptor at 0x1420bcb80 under slot index 0xa (sub_1409b2970), then
-// schedules teardown (0x1417ae410) with atexit.  try/catch(...){dtor; throw;} reproduces the
-// retail -2 EH frame; compiled -EHs.
-extern "C" {
-int atexit(void (*)());
-void dtor_1417ae410();
-extern char desc_1420bcb80[];
-void SkyrimScript_DelayFunctorFactory_RegisterFactory(int index, const void* desc);
-}
+// name: SkyrimScript::ConcreteDelayFunctorFactory<MoveToPackLocFunctor, 10>::StaticInit  // src: EXE (the object it constructs is the static one of SkyrimScript::ConcreteDelayFunctorFactory<MoveToPackLocFunctor, 10>, by its RTTI)
+#include "delay_functor_factory.h"
 
-extern "C" void sub_1400c5210()
-{
-    try {
-        SkyrimScript_DelayFunctorFactory_RegisterFactory(0xa, desc_1420bcb80);
-    } catch (...) {
-        dtor_1417ae410();   // exception path
-        throw;
-    }
-    atexit(dtor_1417ae410);
+extern "C" char DAT_141993cf8[];
+extern "C" delay_functor_factory::Factory<10, SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_MoveToPackLocFunctor_10_vftable> DAT_1420bcb80;
+extern "C" void SkyrimScript_ConcreteDelayFunctorFactory_dtor_ae410();  // 1417ae410
+
+extern "C" void sub_1400c5210() {
+    g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_MoveToPackLocFunctor_10.ConstructStatic(SkyrimScript_ConcreteDelayFunctorFactory_dtor_ae410);
 }

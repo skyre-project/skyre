@@ -71,7 +71,7 @@ struct MovementStateFollowPath : public MovementAgent, public IMovementState {
     SKD_METHOD void DoGetLookingHeight_141234930();     // sub_141234930
     SKD_METHOD void DoGetDefaultMovementParameters_141234970(); // sub_141234970
     SKD_METHOD void DoGetCharacterState_1412349b0();    // sub_1412349b0
-    static SKD_METHOD void* GetStateName();             // sub_1412340c0
+    static __declspec(noinline) void* GetStateName();             // sub_1412340c0
 };
 
 static_assert(sizeof(MovementStateFollowPath) == 0x28, "MovementStateFollowPath layout");

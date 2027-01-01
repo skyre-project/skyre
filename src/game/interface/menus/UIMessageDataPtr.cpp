@@ -23,23 +23,19 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 // sub_1409925d0: IUIMessageData dtor body (release payload at +0x10, set vtable, optional free when a2&1)
 void* UIMessageDataPtr::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409925d0);
-    try {
-        UIMessageDataPtr* self = this;  // src: GUESS (medium) (alias of the message object)
-        Struct_1409925d0_payload* payload = (Struct_1409925d0_payload*)this->actor;  // src: GUESS (medium) (refcounted payload at +0x10)
-        if (payload) {
-            volatile long* refCount = (volatile long*)&payload->refCount;  // src: GUESS (medium) (refcount field)
-            long oldCount = _InterlockedExchangeAdd(refCount, -1);  // src: GUESS (low)
-            if ((((unsigned)oldCount - 1) & 0x3ff) == 0) {
-                // last reference released: destroy the nested object via its vslot 1
-                void* innerObj = &payload->handleRefObject;  // src: GUESS (low) (embedded sub-object)
-                ((NiRefObject*)innerObj)->DeleteThis();
-            }
+    UIMessageDataPtr* self = this;  // src: GUESS (medium) (alias of the message object)
+    Struct_1409925d0_payload* payload = (Struct_1409925d0_payload*)this->actor;  // src: GUESS (medium) (refcounted payload at +0x10)
+    if (payload) {
+        volatile long* refCount = (volatile long*)&payload->refCount;  // src: GUESS (medium) (refcount field)
+        long oldCount = _InterlockedExchangeAdd(refCount, -1);  // src: GUESS (low)
+        if ((((unsigned)oldCount - 1) & 0x3ff) == 0) {
+            // last reference released: destroy the nested object via its vslot 1
+            void* innerObj = &payload->handleRefObject;  // src: GUESS (low) (embedded sub-object)
+            ((NiRefObject*)innerObj)->DeleteThis();
         }
-        *(void**)self = IUIMessageData_vftable;
-        if (flags & 1)
-            operator_delete_sized(this, 0x18);  // delete-on-dtor flag
-        return self;
-    } catch (...) {
-        throw;
     }
+    *(void**)self = IUIMessageData_vftable;
+    if (flags & 1)
+        operator_delete_sized(this, 0x18);  // delete-on-dtor flag
+    return self;
 }

@@ -33,7 +33,7 @@ struct BSAttachTechniques__AttachTechniqueInput {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void SetAttachedArt(volatile long* newObj /* src: GUESS (medium) */); // sub_1401f8bc0
     SKD_METHOD BSAttachTechniques__AttachTechniqueInput* Destruct_1405c2a40(unsigned int freeFlag /* src: GUESS (medium) */); // sub_1405c2a40
-    SKD_METHOD void Destruct_140fe0170();               // sub_140fe0170
+    __declspec(noinline) void Destruct_140fe0170();               // sub_140fe0170
     SKD_METHOD void SetRoot(NiNode* newRoot /* src: GUESS (medium) */); // sub_1405c3130
 };
 

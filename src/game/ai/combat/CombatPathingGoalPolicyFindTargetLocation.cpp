@@ -327,23 +327,19 @@ long long CombatPathingGoalPolicyFindTargetLocation::LoadGame(BGSLoadGameBuffer*
 // static
 int CombatPathingGoalPolicyFindTargetLocation::GetClassType() {
     SKD_FN(1408610a0);
-    try {
-        unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
-        ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium)
-        if (CombatPathingGoalPolicyFindTargetLocation_GetClassType_guard <= tlsBlock->initThreadEpoch)
-            return CombatPathingGoalPolicyFindTargetLocation_GetClassType_static_int;
-        crt_Init_thread_header(&CombatPathingGoalPolicyFindTargetLocation_GetClassType_guard);
-        if (CombatPathingGoalPolicyFindTargetLocation_GetClassType_guard != -1)
-            return CombatPathingGoalPolicyFindTargetLocation_GetClassType_static_int;
-        // Guard acquired: resolve the cached value once.
-        unsigned cachedValue = 0;  // src: GUESS (medium)
-        BSCRC32_GenerateCRC_e2240(&cachedValue, "CombatPathingGoalPolicyFindTargetLocation", 0);
-        CombatPathingGoalPolicyFindTargetLocation_GetClassType_static_int = cachedValue;
-        crt_Init_thread_footer(&CombatPathingGoalPolicyFindTargetLocation_GetClassType_guard);
+    unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
+    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium)
+    if (CombatPathingGoalPolicyFindTargetLocation_GetClassType_guard <= tlsBlock->initThreadEpoch)
         return CombatPathingGoalPolicyFindTargetLocation_GetClassType_static_int;
-    } catch (...) {
-        throw;
-    }
+    crt_Init_thread_header(&CombatPathingGoalPolicyFindTargetLocation_GetClassType_guard);
+    if (CombatPathingGoalPolicyFindTargetLocation_GetClassType_guard != -1)
+        return CombatPathingGoalPolicyFindTargetLocation_GetClassType_static_int;
+    // Guard acquired: resolve the cached value once.
+    unsigned cachedValue = 0;  // src: GUESS (medium)
+    BSCRC32_GenerateCRC_e2240(&cachedValue, "CombatPathingGoalPolicyFindTargetLocation", 0);
+    CombatPathingGoalPolicyFindTargetLocation_GetClassType_static_int = cachedValue;
+    crt_Init_thread_footer(&CombatPathingGoalPolicyFindTargetLocation_GetClassType_guard);
+    return CombatPathingGoalPolicyFindTargetLocation_GetClassType_static_int;
 }
 
 // sub_14085d150  name: CombatPathingGoalPolicyFindTargetLocation::IsGoal  // src: FO4_PDB (order: between 14085a9d0 and 14085d260; same size, bytes alike, no other candidate close; FO4 size 45, here 45)

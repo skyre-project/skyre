@@ -3,7 +3,7 @@
 #include "types/GFxTextFormatRecord.h"
 #include "types/BSScaleformTextFieldData.h"
 #include "types/GFxDrawTextImpl.h"
-#include "types/Struct_140d4fb80.h"
+#include "types/GFxFontHandle.h"
 #include <intrin.h>
 #include "types/Struct_141183570.h"
 #include "global_names.h"  // global names
@@ -94,7 +94,7 @@ extern "C" long long sub_141184bd0(GFxDrawTextImpl* self, unsigned char mode /* 
     long long tmpNodeA = ((Struct_141184bd0_o70*)b.o70)->unk08;  // src: GUESS (low)
     long long tmpRefB = ((Struct_141184bd0_o70*)b.o70)->unk18;  // src: GUESS (low)
     char* tmpPtrC = (char*)((Struct_141184bd0_o70*)b.o70)->unk28;  // src: GUESS (low)
-    Struct_140d4fb80* tmpPtrD = (Struct_140d4fb80*)((Struct_141184bd0_o70*)b.o70)->fontHandle;  // src: GUESS (low)
+    GFxFontHandle* tmpPtrD = (GFxFontHandle*)((Struct_141184bd0_o70*)b.o70)->fontHandle;  // src: GUESS (low)
     if (tmpPtrD)
         GFxFontHandle_Release((int*)tmpPtrD);
     if (tmpPtrC)

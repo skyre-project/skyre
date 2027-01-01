@@ -6,7 +6,7 @@
 // the scrap array are removed from a2+0 (back to front, after sorting).
 #include "types/BSNavmesh.h"
 #include "types/BSNavmeshObstacleUndoData.h"
-#include "types/Struct_14124b080.h"
+#include "types/BSNavmeshObstacleCutter.h"
 #include "types/_nested.h"
 
 namespace {
@@ -153,7 +153,7 @@ __forceinline void pushRec(char* arr, unsigned short id, unsigned val) {
 }
 }
 
-extern "C" void sub_14124eef0(Struct_14124b080* self /* src: GUESS (medium) */, clib::BSTArray<void>* outArrays /* src: GUESS (medium) */) {
+extern "C" void sub_14124eef0(BSNavmeshObstacleCutter* self /* src: GUESS (medium) */, clib::BSTArray<void>* outArrays /* src: GUESS (medium) */) {
     Scrap sc;
     sc.alloc = 0;
     sc.data = 0;

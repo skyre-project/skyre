@@ -14,17 +14,13 @@ struct Struct_140ed2300_fn {
     void* vtbl;                         // 00
     clib::BSTArray<void>* owner;        // 08
 };
-extern "C" unsigned char sub_140ed2300(clib::BSTArray<void>* array /* src: GUESS (medium) */, unsigned index /* src: GUESS (high) */, void** src /* src: GUESS (medium) */) {
-    try {
-        Struct_140ed2300_fn allocInfo;  // src: GUESS (low) (allocator pair: static vtable-like global + array self)
-        allocInfo.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocInfo.owner = array;
-        // sub_140ce0ab0 is BSTArrayBase::InsertSlot: claims a slot, growing storage through the allocator if needed
-        unsigned char claimed = BSTArrayBase_InsertUninitialized(&array->size, &allocInfo, array->data, array->capacity, index, 8);  // src: GUESS (medium)
-        if (claimed)
-            BSFixedString_ctor_b1040(((void**)array->data) + (uint64_t)index, src);
-        return claimed;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+extern "C" unsigned char sub_140ed2300(clib::BSTArray<void>* array /* src: GUESS (medium) */, unsigned index /* src: GUESS (high) */, void** src /* src: GUESS (medium) */) throw(...) {
+    Struct_140ed2300_fn allocInfo;  // src: GUESS (low) (allocator pair: static vtable-like global + array self)
+    allocInfo.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocInfo.owner = array;
+    // sub_140ce0ab0 is BSTArrayBase::InsertSlot: claims a slot, growing storage through the allocator if needed
+    unsigned char claimed = BSTArrayBase_InsertUninitialized(&array->size, &allocInfo, array->data, array->capacity, index, 8);  // src: GUESS (medium)
+    if (claimed)
+        BSFixedString_ctor_b1040(((void**)array->data) + (uint64_t)index, src);
+    return claimed;  // src: GUESS (low)
 }

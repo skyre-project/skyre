@@ -1,5 +1,11 @@
-// name: StaticInit_FormFactory_0x81  // src: GUESS (confidence: low) (M1C_FAC macro registers factory id 0x81 with ctor sub_14173c0e0 and vtable; thunk only)
-// 0x140007c00: form-factory static-init thunk (see static_init_form_factory.h)
-#include "static_init_form_factory.h"
-#include "global_names.h"
-M1C_FAC(sub_140007c00, g_ConcreteFormFactory_BGSDualCastData_129, InitBGSDualCastDataFormFactory, 0x81, vtbl_1417dfb18)
+// name: ConcreteFormFactory<BGSDualCastData, 129>::StaticInit  // src: EXE (the object it constructs is the static one of ConcreteFormFactory<BGSDualCastData, 129>, by its RTTI)
+#include "form_factory.h"
+
+extern "C" char DAT_1417dfad8[];
+extern "C" char vtbl_1417dfb18[];
+extern "C" form_factory::Factory<129, ConcreteFormFactory_BGSDualCastData_129_vftable> DAT_142076010;
+extern "C" void ConcreteFormFactory_BGSDualCastData_129_dtor();  // 14173c0e0
+
+extern "C" void sub_140007c00() {
+    g_ConcreteFormFactory_BGSDualCastData_129.ConstructStatic(vtbl_1417dfb18, ConcreteFormFactory_BGSDualCastData_129_dtor);
+}

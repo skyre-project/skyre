@@ -163,22 +163,18 @@ static_assert(sizeof(Struct_14031e7a0_entryRef) == 0x30, "Struct_14031e7a0_entry
 // sub_14031e120  name: BGSImpactDataSet::BGSImpactDataSet  // src: FO4_PDB (BGSImpactDataSet::BGSImpactDataSet, name bridge: our GUESS name, sim 0.78, call graph consistent)
 BGSImpactDataSet* BGSImpactDataSet::Construct() {
     SKD_FN(14031e120);
-    try {
-        // TESForm base constructor runs first
-        this->TESForm::Construct();
-        *(void**)this = BGSImpactDataSet_vftable;
-        (*(void**)&static_cast<BGSPreloadable&>(*this)) = BGSImpactDataSet_vftable_BGSPreloadable;
-        *(long long*)&this->impactMap.capacity = 0;
-        this->impactMap.good = 0;
-        this->impactMap.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_5;
-        this->impactMap.entries = nullptr;
-        // 0x65 is the ImpactDataSet form type tag
-        this->formType = 0x65;
-        // finalize step, called with this
-        reinterpret_cast<void (*)(void*)>(TESForm_InitializeData)(this);
-    } catch (...) {
-        throw;
-    }
+    // TESForm base constructor runs first
+    this->TESForm::Construct();
+    *(void**)this = BGSImpactDataSet_vftable;
+    (*(void**)&static_cast<BGSPreloadable&>(*this)) = BGSImpactDataSet_vftable_BGSPreloadable;
+    *(long long*)&this->impactMap.capacity = 0;
+    this->impactMap.good = 0;
+    this->impactMap.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_5;
+    this->impactMap.entries = nullptr;
+    // 0x65 is the ImpactDataSet form type tag
+    this->formType = 0x65;
+    // finalize step, called with this
+    reinterpret_cast<void (*)(void*)>(TESForm_InitializeData)(this);
     return this;
 }
 

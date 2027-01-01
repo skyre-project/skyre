@@ -361,11 +361,7 @@ static_assert(sizeof(Struct_1401f1d10_self) == 0x10, "Struct_1401f1d10_self layo
 void** TESSpellList::Destruct() {
     SKD_FN(1401f0a90);
     *((void**)this) = TESSpellList_vftable;
-    try {
-        this->ReleaseHandleBlock();
-    } catch (...) {
-        throw;
-    }
+    this->ReleaseHandleBlock();
     *((void**)this) = BaseFormComponent_vftable;
     return (void**)BaseFormComponent_vftable;
 }
@@ -777,19 +773,15 @@ void TESSpellList::SaveGame(char* saveBuffer /* src: GUESS (medium) save buffer 
 // sub_1401f2830: TESSpellList scalar deleting dtor (vptr reset, base dtor, optional sized delete 0x10)
 TESSpellList* TESSpellList::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1401f2830);
-    try {
-        // vptr is set to the derived vtable first, then the base dtor runs
-        *(void**)this = TESSpellList_vftable;
-        this->ReleaseHandleBlock();  // src: GUESS (low)
-        // vptr is reset to the TESSpellList vtable after the base dtor
-        *(void**)this = BaseFormComponent_vftable;
-        // bit 0 requests the operator delete path (size 0x10)
-        if (deleteFlags & 1)
-            operator_delete_sized(this, 0x10);
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // vptr is set to the derived vtable first, then the base dtor runs
+    *(void**)this = TESSpellList_vftable;
+    this->ReleaseHandleBlock();  // src: GUESS (low)
+    // vptr is reset to the TESSpellList vtable after the base dtor
+    *(void**)this = BaseFormComponent_vftable;
+    // bit 0 requests the operator delete path (size 0x10)
+    if (deleteFlags & 1)
+        operator_delete_sized(this, 0x10);
+    return this;  // src: GUESS (low)
 }
 
 // sub_1401f1740  name: TESSpellList::AddSpell  // src: FO4_PDB (order: between 1401f0e80 and 1401f1ab0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 411, here 395)

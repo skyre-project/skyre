@@ -6,15 +6,11 @@
 
 extern "C" void* DAT_143436008;
 
-extern "C" void sub_1417c2cb0() {
-    try {
-        NiRefObject* obj = (NiRefObject*)NiTObjectArray_AddFirstEmpty_static_pRefObj;  // src: GUESS (confidence: low) (read off the code: obj -> NiRefObject)
-        if (obj) {
-            if (_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1) {
-                obj->DeleteThis();
-            }
+extern "C" void sub_1417c2cb0() noexcept {
+    NiRefObject* obj = (NiRefObject*)NiTObjectArray_AddFirstEmpty_static_pRefObj;  // src: GUESS (confidence: low) (read off the code: obj -> NiRefObject)
+    if (obj) {
+        if (_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1) {
+            obj->DeleteThis();
         }
-    } catch (...) {
-        throw;
     }
 }

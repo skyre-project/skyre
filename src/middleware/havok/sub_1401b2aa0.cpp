@@ -7,7 +7,7 @@
 
 extern "C" char DAT_1420bce08[];
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" __int64 sub_1401b2aa0(clib::hkArray* p) {
+extern "C" __int64 sub_1401b2aa0(clib::hkArray* p) throw(...) {
     clib::hkArray* array = p;
     array->size = 0;
     unsigned int cap = array->capacityAndFlags;
@@ -16,12 +16,8 @@ extern "C" __int64 sub_1401b2aa0(clib::hkArray* p) {
         array->data = 0;
         array->capacityAndFlags = 0x80000000;
     } else {
-        try {
-            unsigned int sz = 0x30 * (cap & 0x3fffffff);
-            result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, array->data, sz);
-        } catch (...) {
-            throw;
-        }
+        unsigned int sz = 0x30 * (cap & 0x3fffffff);
+        result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, array->data, sz);
         array->data = 0;
         array->capacityAndFlags = 0x80000000;
     }

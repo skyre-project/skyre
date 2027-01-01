@@ -8,12 +8,8 @@ extern "C" void sub_1417b2070(void);
 extern "C" char DAT_14331dc98[];
 extern "C" char DAT_14331dca8[];
 
-extern "C" int sub_1400e5960() {
-  try {
+extern "C" int sub_1400e5960() throw(...) {
     BSTArrayHeapAllocator_ctor(g_NiCollision_RegisterGlobalObject_BSTArrayHeapAllocator);
     BSTArrayBase_ctor(g_RemoveFromGlobalRefArray_BSTArrayBase);
     return crt_atexit(sub_1417b2070);
-  } catch (...) {
-    throw;
-  }
 }

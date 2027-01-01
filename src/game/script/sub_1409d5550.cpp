@@ -19,21 +19,17 @@ struct Struct_1409d5550_container {
 static_assert(sizeof(Struct_1409d5550_container) == 0x10, "Struct_1409d5550_container layout");
 }
 struct Variant;
-extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
+extern "C" void BSScript_Variable_Cleanup(void* v) throw(...);  // 141491a00
 
 // Clears `count` consecutive 16-byte Variant entries starting at startIndex.
 extern "C" void sub_1409d5550(Struct_1409d5550_container* container /* src: GUESS (low) */, unsigned int startIndex /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) noexcept {
     if (count) {
-        try {
-            Variant* entry = (Variant*)((char*)container->variables + ((unsigned long long)startIndex << 4));  // src: GUESS (medium) 16-byte stride
-            u64 remaining = count;  // src: GUESS (medium)
-            do {
-                BSScript_Variable_Cleanup(entry);
-                entry = (Variant*)((Struct_1409d5550_entry*)entry)->unk10;
-                --remaining;
-            } while (remaining);
-        } catch (...) {
-            throw;
-        }
+        Variant* entry = (Variant*)((char*)container->variables + ((unsigned long long)startIndex << 4));  // src: GUESS (medium) 16-byte stride
+        u64 remaining = count;  // src: GUESS (medium)
+        do {
+            BSScript_Variable_Cleanup(entry);
+            entry = (Variant*)((Struct_1409d5550_entry*)entry)->unk10;
+            --remaining;
+        } while (remaining);
     }
 }

@@ -21,26 +21,22 @@ struct Rec {
 };
 }
 
-extern "C" bool sub_14057c7a0(int platformError /* src: GUESS (medium) */) {
-    try {
-        Rec r;
-        r.a = 0;
-        r.b = 4;
-        r.c = "BNET_UNKNOWN_ERROR";
-        g_BNetAccountMenu_OnLoginPlatformError_int = platformError;
-        if (platformError) {
-            unsigned int valueType = g_LoginMenu_ResetGlobals_int & 0x8f;
-            if (valueType >= 2) {
-                GFxValue_ObjectInterface_Invoke((void**)g_LoginMenu_ResetGlobals_pGFxValue, (char*)g_pVObj, 0,
-                                                "ShowLoginScreen_AfterFailure", (char*)&r, 1,
-                                                valueType == 8);
-            }
+extern "C" bool sub_14057c7a0(int platformError /* src: GUESS (medium) */) throw(...) {
+    Rec r;
+    r.a = 0;
+    r.b = 4;
+    r.c = "BNET_UNKNOWN_ERROR";
+    g_BNetAccountMenu_OnLoginPlatformError_int = platformError;
+    if (platformError) {
+        unsigned int valueType = g_LoginMenu_ResetGlobals_int & 0x8f;
+        if (valueType >= 2) {
+            GFxValue_ObjectInterface_Invoke((void**)g_LoginMenu_ResetGlobals_pGFxValue, (char*)g_pVObj, 0,
+                                            "ShowLoginScreen_AfterFailure", (char*)&r, 1,
+                                            valueType == 8);
         }
-        bool res = g_BNetAccountMenu_OnLoginPlatformError_int == 0;
-        if ((unsigned char)(r.b >> 6) & 1)
-            GFxValue_ObjectInterface_ObjectRelease((void*)r.a, (char*)&r, (int*)r.c);
-        return res;
-    } catch (...) {
-        throw;
     }
+    bool res = g_BNetAccountMenu_OnLoginPlatformError_int == 0;
+    if ((unsigned char)(r.b >> 6) & 1)
+        GFxValue_ObjectInterface_ObjectRelease((void*)r.a, (char*)&r, (int*)r.c);
+    return res;
 }

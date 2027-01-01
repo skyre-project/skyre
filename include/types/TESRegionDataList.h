@@ -16,7 +16,7 @@ struct TESRegionDataList {
     SKD_METHOD char Validate();                         // sub_140251470
     SKD_METHOD long long Initialize(long long apRegion /* name src: FO4_PDB */); // sub_1402514b0
     SKD_METHOD Struct_140250f40* Copy(void* apCopyIntoList__p); // sub_140251310
-    SKD_METHOD char RemoveItem(TESRegionData* apData /* name src: FO4_PDB */); // sub_140251000
+    __declspec(noinline) char RemoveItem(TESRegionData* apData /* name src: FO4_PDB */); // sub_140251000
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     TESRegionData* item;                     // 00  // src: FO4_PDB (confidence: high) (the class is a BSSimpleList<TESRegionData*> with one member)

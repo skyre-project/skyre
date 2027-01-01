@@ -6,12 +6,8 @@ extern "C" void* DAT_1420cecb8;
 extern "C" char DAT_1420cecc0;
 extern "C" void BSResource_Location_DoUnmount();  // 14020bd10
 
-extern "C" void sub_1417b1be0() {
-  try {
+extern "C" void sub_1417b1be0() throw(...) {
     g_BSResource_LocationTree = BSResource_Location_vftable;
     if (DAT_1420cecc0)
-      ((void (*)(void*))BSResource_Location_DoUnmount)(&g_BSResource_LocationTree);
-  } catch (...) {
-    throw;
-  }
+  ((void (*)(void*))BSResource_Location_DoUnmount)(&g_BSResource_LocationTree);
 }

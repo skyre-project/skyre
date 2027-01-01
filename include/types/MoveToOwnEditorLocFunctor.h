@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct MoveToOwnEditorLocFunctor {
-    SKD_METHOD void Destruct_140a54b80();               // sub_140a54b80
+    __declspec(noinline) void Destruct_140a54b80() noexcept;               // sub_140a54b80
 };

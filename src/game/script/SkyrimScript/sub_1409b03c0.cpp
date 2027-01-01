@@ -1,7 +1,7 @@
 // name: ScriptRuleSet::Serialize  // src: GUESS (confidence: low) (walks 0x18-byte entries, writes a u32 to a stream with optional byteswap, stores status byte to stat)
 // sub_1409b03c0: walk non-empty 0x18-byte entry ranges of a1 against a2 stream/state; write result byte to *a2.
 #include "types/SkyrimScript__SaveFileHandleReaderWriter.h"
-#include "types/Struct_140ec2310.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/SkyrimScript__Internal__CallbackList.h"
 #include "types/BSMemStorage.h"
 #include <windows.h>
@@ -99,7 +99,7 @@ extern "C" unsigned long long sub_1409b03c0(Struct_1409b03c0_ownerBytes* owner /
             if (*(char*)&stream->swapBytes != 0) value = _byteswap_ulong(value);
             if (stream->useStreamBuffer && stream->streamBuffer) {
                 if (BSStorage_PrepareStreamBuffer(stream, 4)) goto fail;
-                Struct_140ec2310* writer = stream->streamBuffer;  // src: GUESS (medium)
+                BSStorageDefs__StreamBuffer* writer = stream->streamBuffer;  // src: GUESS (medium)
                 unsigned int* out = (unsigned int*)writer->head;  // src: GUESS (medium)
                 *out = value;
                 *(unsigned long long*)&writer->head += 4;

@@ -333,20 +333,16 @@ void* bhkRagdollTemplateData::Construct_14109ccd0(char** src /* src: GUESS (low)
 // bhkRagdollTemplateData ctor: base ctor, vtable store, two member-pair inits; returns this (EH frame).
 bhkRagdollTemplateData* bhkRagdollTemplateData::Construct_14109e070() {
     SKD_FN(14109e070);
-    try {
-        // base-class init runs before the derived vtable is installed
-        NiObject_ctor(this);
-        *(char**)this = bhkRagdollTemplateData_vftable;
-        this->name.data = nullptr;
-        Struct_14109e070_pair* pair = (Struct_14109e070_pair*)&this->constraintCinfos;  // src: GUESS (low) first member pair at +0x18
-        BSTArrayHeapAllocator_ctor((char*)pair);
-        BSTArrayBase_ctor((char*)&pair->unk10);
-        pair = (Struct_14109e070_pair*)&this->constraintTypes;  // second member pair at +0x30
-        BSTArrayHeapAllocator_ctor((char*)pair);
-        BSTArrayBase_ctor((char*)&pair->unk10);
-    } catch (...) {
-        throw;
-    }
+    // base-class init runs before the derived vtable is installed
+    NiObject_ctor(this);
+    *(char**)this = bhkRagdollTemplateData_vftable;
+    this->name.data = nullptr;
+    Struct_14109e070_pair* pair = (Struct_14109e070_pair*)&this->constraintCinfos;  // src: GUESS (low) first member pair at +0x18
+    BSTArrayHeapAllocator_ctor((char*)pair);
+    BSTArrayBase_ctor((char*)&pair->unk10);
+    pair = (Struct_14109e070_pair*)&this->constraintTypes;  // second member pair at +0x30
+    BSTArrayHeapAllocator_ctor((char*)pair);
+    BSTArrayBase_ctor((char*)&pair->unk10);
     return this;
 }
 

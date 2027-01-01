@@ -69,37 +69,35 @@ struct Holder {
 };
 }
 
-extern "C" void** sub_14147c000(void*** state /* src: GUESS (low) */, void** object /* src: GUESS (low) */, void* argument /* src: GUESS (low) */, void** callbackRef /* src: GUESS (low) */, void* factory /* src: GUESS (low) */) {
-    try {
-        Struct_14147c000_v8* openSocket = (Struct_14147c000_v8*)**state;
-        if (openSocket) {
-            (void)*(volatile unsigned char*)&openSocket->unk1D0;
-            openSocket = (Struct_14147c000_v8*)**state;
-        }
-        (void)*(volatile unsigned char*)&openSocket->unk1D1;
-        Struct_14147c000_v12* ptr = (Struct_14147c000_v12*)g_bnet_ModDetails_dtor_pItem(0x80);
-        char* unk1A0 = openSocket->socket;
-        ptr->vtbl = bnet_Job_vftable;
-        ptr->unk08 = 0;
-        ptr->unk10 = 0;
-        bnet_Subscription_ctor(&ptr->subscription);
-        ptr->vtbl = bnet_Socket_SendOperation_vftable;
-        ptr->subscription = bnet_Socket_SendOperation_vftable_for_Observable;
-        ptr->socket = unk1A0;
-        (*(void (**)(void*, void*))(*(char**)factory + 0x20))(factory, &ptr->unk48);
-        ptr->callback = *callbackRef;
-        ptr->unk60 = 0;
-        _mm_storeu_ps((float*)&ptr->buffer, _mm_loadu_ps((float*)argument));
-        ptr->sentCount = 0;
-        ptr->unk48->unk78 = ptr->unk20;
-        Holder h1;
-        h1.ptr = ptr;
-        h1.fn = (void*)bnet_DeleteObject_79020;
-        bnet_AsyncOperationProxy_ctor_ed4b0(object, (Op*)&ptr->subscription);
-        Holder holder = h1;
-        h1.ptr = 0;
-        h1.fn = 0;
-        (*(void (**)(void*, void*))(openSocket->jobCollection))(&openSocket->jobCollection, &holder);
-        return object;
-    } catch (...) { throw; }
+extern "C" void** sub_14147c000(void*** state /* src: GUESS (low) */, void** object /* src: GUESS (low) */, void* argument /* src: GUESS (low) */, void** callbackRef /* src: GUESS (low) */, void* factory /* src: GUESS (low) */) throw(...) {
+    Struct_14147c000_v8* openSocket = (Struct_14147c000_v8*)**state;
+    if (openSocket) {
+        (void)*(volatile unsigned char*)&openSocket->unk1D0;
+        openSocket = (Struct_14147c000_v8*)**state;
+    }
+    (void)*(volatile unsigned char*)&openSocket->unk1D1;
+    Struct_14147c000_v12* ptr = (Struct_14147c000_v12*)g_bnet_ModDetails_dtor_pItem(0x80);
+    char* unk1A0 = openSocket->socket;
+    ptr->vtbl = bnet_Job_vftable;
+    ptr->unk08 = 0;
+    ptr->unk10 = 0;
+    bnet_Subscription_ctor(&ptr->subscription);
+    ptr->vtbl = bnet_Socket_SendOperation_vftable;
+    ptr->subscription = bnet_Socket_SendOperation_vftable_for_Observable;
+    ptr->socket = unk1A0;
+    (*(void (**)(void*, void*))(*(char**)factory + 0x20))(factory, &ptr->unk48);
+    ptr->callback = *callbackRef;
+    ptr->unk60 = 0;
+    _mm_storeu_ps((float*)&ptr->buffer, _mm_loadu_ps((float*)argument));
+    ptr->sentCount = 0;
+    ptr->unk48->unk78 = ptr->unk20;
+    Holder h1;
+    h1.ptr = ptr;
+    h1.fn = (void*)bnet_DeleteObject_79020;
+    bnet_AsyncOperationProxy_ctor_ed4b0(object, (Op*)&ptr->subscription);
+    Holder holder = h1;
+    h1.ptr = 0;
+    h1.fn = 0;
+    (*(void (**)(void*, void*))(openSocket->jobCollection))(&openSocket->jobCollection, &holder);
+    return object;
 }

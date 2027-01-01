@@ -1,5 +1,6 @@
 // CombatMagicCasterLight: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatMagicCasterLight.h
+#include "static_name_hash.h"
 #include "types/CombatInventoryItemMagic.h"
 #include "types/CombatMagicCasterLight.h"
 #include "types/NiRefObject.h"
@@ -44,9 +45,6 @@ struct RefGuard {
     }
 };
 }
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" int DAT_143254704;
 extern "C" unsigned DAT_143254700;
 extern "C" unsigned DAT_14369a278;
@@ -125,20 +123,6 @@ bool CombatMagicCasterLight::CheckShouldEquip(CombatController* self /* src: GUE
 // sub_140850a70  name: CombatMagicCasterLight::GetObjectType  // src: LE_MAP (?GetObjectType@CombatMagicCasterLight@@UBEIXZ, LE matcher vtable pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 3)
 unsigned CombatMagicCasterLight::GetObjectType_140850a70() {
     SKD_FN(140850a70);
-    try {
-        unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index for this module
-        ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium) per-thread data block
-        // Fast path: the per-thread counter at +0x2a08 has already passed the guard, so the cached value is valid.
-        if (CombatMagicCasterLight_GetObjectType_50a70_guard <= tlsBlock->initThreadEpoch)
-            return CombatMagicCasterLight_GetObjectType_50a70_static_int;
-        crt_Init_thread_header(&CombatMagicCasterLight_GetObjectType_50a70_guard);
-        // Another thread finished the one-time init while we waited.
-        if (CombatMagicCasterLight_GetObjectType_50a70_guard != -1)
-            return CombatMagicCasterLight_GetObjectType_50a70_static_int;
-        CombatMagicCasterLight_GetObjectType_50a70_static_int = BSCRC32_Hash(str_CombatMagicCasterLight);
-        crt_Init_thread_footer(&CombatMagicCasterLight_GetObjectType_50a70_guard);
-        return CombatMagicCasterLight_GetObjectType_50a70_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatMagicCasterLight");
+    return type;
 }

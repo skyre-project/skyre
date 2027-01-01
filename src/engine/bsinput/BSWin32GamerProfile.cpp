@@ -36,26 +36,14 @@ long long* BSWin32GamerProfile::GetSingleton() {
     // Fast path: the guard is already past init for this thread's TLS slot.
     if (BSWin32GamerProfile_GetSingleton_guard <= *(int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned)g_tls_index * 8) + 0x2a08))
         return (long long*)&g_BSWin32GamerProfile;
-    try {
-        try {
-            crt_Init_thread_header(&BSWin32GamerProfile_GetSingleton_guard);
-        } catch (...) { throw; }
-        // Another thread finished initialising while we waited on the guard.
-        if (BSWin32GamerProfile_GetSingleton_guard != -1)
-            return (long long*)&g_BSWin32GamerProfile;
-        try {
-            BSGamerProfile_ctor(&g_BSWin32GamerProfile);
-        } catch (...) { throw; }
-        *(void**)&g_BSWin32GamerProfile = BSWin32GamerProfile_vftable;
-        // Register the destructor with atexit before releasing the guard.
-        try {
-            crt_atexit(BSWin32GamerProfile_dtor_b1330);
-        } catch (...) { throw; }
-        try {
-            crt_Init_thread_footer(&BSWin32GamerProfile_GetSingleton_guard);
-        } catch (...) { throw; }
-    } catch (...) {
-        throw;
-    }
+    crt_Init_thread_header(&BSWin32GamerProfile_GetSingleton_guard);
+    // Another thread finished initialising while we waited on the guard.
+    if (BSWin32GamerProfile_GetSingleton_guard != -1)
+        return (long long*)&g_BSWin32GamerProfile;
+    BSGamerProfile_ctor(&g_BSWin32GamerProfile);
+    *(void**)&g_BSWin32GamerProfile = BSWin32GamerProfile_vftable;
+    // Register the destructor with atexit before releasing the guard.
+    crt_atexit(BSWin32GamerProfile_dtor_b1330);
+    crt_Init_thread_footer(&BSWin32GamerProfile_GetSingleton_guard);
     return (long long*)&g_BSWin32GamerProfile;
 }

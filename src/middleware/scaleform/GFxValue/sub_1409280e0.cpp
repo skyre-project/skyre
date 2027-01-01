@@ -35,60 +35,58 @@ inline void setMember(V& obj, const char* name, V& val) {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1409280e0(CraftingSubMenus__EnchantConstructMenu* self /* src: GUESS (medium) */) {
+extern "C" void sub_1409280e0(CraftingSubMenus__EnchantConstructMenu* self /* src: GUESS (medium) */) throw(...) {
     V arr;
-    try {
-        arr.ifc = 0;
-        arr.type = 0;
-        void* host = self->view;
-        (*(void (**)(void*, V*))(*(char**)host + 0x70))(host, &arr);
-        char* item = (char*)self->selected.item;
-        const char* itemName = item ? (*(const char* (**)(void*))(*(char**)item + 0x18))(item) : sItem_value;
-        CraftingSubMenus_CraftingSubMenu_AddRequirement(self, &arr, itemName, 1, item != 0);
-        unsigned size = self->selected.effects.size;
-        for (unsigned i = 0; i < self->selected.numEnchantmentsAllowed; ++i) {
-            char* ingredient;
-            const char* ingredientName;
-            if (i >= size) {
-                ingredient = 0;
+    arr.ifc = 0;
+    arr.type = 0;
+    void* host = self->view;
+    (*(void (**)(void*, V*))(*(char**)host + 0x70))(host, &arr);
+    char* item = (char*)self->selected.item;
+    const char* itemName = item ? (*(const char* (**)(void*))(*(char**)item + 0x18))(item) : sItem_value;
+    CraftingSubMenus_CraftingSubMenu_AddRequirement(self, &arr, itemName, 1, item != 0);
+    unsigned size = self->selected.effects.size;
+    for (unsigned i = 0; i < self->selected.numEnchantmentsAllowed; ++i) {
+        char* ingredient;
+        const char* ingredientName;
+        if (i >= size) {
+            ingredient = 0;
+            ingredientName = sEnchantment;
+        } else {
+            char* base = (char*)self->selected.effects.data;
+            ingredient = ((char**)base)[i];
+            if (ingredient)
+                ingredientName = (*(const char* (**)(void*))(*(char**)ingredient + 0x18))(ingredient);
+            else
                 ingredientName = sEnchantment;
-            } else {
-                char* base = (char*)self->selected.effects.data;
-                ingredient = ((char**)base)[i];
-                if (ingredient)
-                    ingredientName = (*(const char* (**)(void*))(*(char**)ingredient + 0x18))(ingredient);
-                else
-                    ingredientName = sEnchantment;
-            }
-            void* h = self->view;
-            if (h && (arr.type & 0x8F) == 7) {
-                V o;
-                o.ifc = 0;
-                o.type = 0;
-                (*(void (**)(void*, V*, int, int, int))(*(char**)h + 0x68))(h, &o, 0, 0, 0);
-                V t;
-                t.ifc = 0;
-                t.type = 4;
-                t.u.s = ingredientName;
-                setMember(o, "Name", t);
-                t.ifc = 0;
-                t.type = 3;
-                t.u.d = 1.0;
-                setMember(o, "RequiredCount", t);
-                t.ifc = 0;
-                t.type = 3;
-                t.u.d = ingredient != 0;
-                setMember(o, "PlayerCount", t);
-                GFxValue_ObjectInterface_PushBack(arr.ifc, arr.u.p, &o);
-                if (o.type & 0x40)
-                    GFxValue_ObjectInterface_ObjectRelease(o.ifc, &o, o.u.p);
-            }
         }
-        char* soulGem = (char*)self->selected.soulGem;
-        const char* soulGemName = soulGem ? (*(const char* (**)(void*))(*(char**)soulGem + 0x18))(soulGem) : sSoulGem;
-        CraftingSubMenus_CraftingSubMenu_AddRequirement(self, &arr, soulGemName, 1, soulGem != 0);
-        CraftingSubMenus_CraftingSubMenu_UpdateIngredients(self, sRequirementsText, &arr, 0);
-        if (arr.type & 0x40)
-            GFxValue_ObjectInterface_ObjectRelease(arr.ifc, &arr, arr.u.p);
-    } catch (...) { throw; }
+        void* h = self->view;
+        if (h && (arr.type & 0x8F) == 7) {
+            V o;
+            o.ifc = 0;
+            o.type = 0;
+            (*(void (**)(void*, V*, int, int, int))(*(char**)h + 0x68))(h, &o, 0, 0, 0);
+            V t;
+            t.ifc = 0;
+            t.type = 4;
+            t.u.s = ingredientName;
+            setMember(o, "Name", t);
+            t.ifc = 0;
+            t.type = 3;
+            t.u.d = 1.0;
+            setMember(o, "RequiredCount", t);
+            t.ifc = 0;
+            t.type = 3;
+            t.u.d = ingredient != 0;
+            setMember(o, "PlayerCount", t);
+            GFxValue_ObjectInterface_PushBack(arr.ifc, arr.u.p, &o);
+            if (o.type & 0x40)
+                GFxValue_ObjectInterface_ObjectRelease(o.ifc, &o, o.u.p);
+        }
+    }
+    char* soulGem = (char*)self->selected.soulGem;
+    const char* soulGemName = soulGem ? (*(const char* (**)(void*))(*(char**)soulGem + 0x18))(soulGem) : sSoulGem;
+    CraftingSubMenus_CraftingSubMenu_AddRequirement(self, &arr, soulGemName, 1, soulGem != 0);
+    CraftingSubMenus_CraftingSubMenu_UpdateIngredients(self, sRequirementsText, &arr, 0);
+    if (arr.type & 0x40)
+        GFxValue_ObjectInterface_ObjectRelease(arr.ifc, &arr, arr.u.p);
 }

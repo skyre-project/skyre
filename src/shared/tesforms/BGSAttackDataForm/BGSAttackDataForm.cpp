@@ -151,7 +151,7 @@ long long BGSAttackDataForm::InitItem(TESRace* race /* src: GUESS (medium) */) {
     NiRefObject* altRef = 0;  // src: GUESS (low)
     long long ret;  // src: GUESS (medium)
     int holdFlags;  // src: GUESS (medium)
-    try {
+    {
         // A non-null holder->+8 short-circuits into a tail call.
         if (this->attackDataMap) return BGSAttackDataMap_InitItem((long long)this->attackDataMap, race);
         ret = race->formType;
@@ -190,8 +190,6 @@ long long BGSAttackDataForm::InitItem(TESRace* race /* src: GUESS (medium) */) {
             }
         }
         return ret;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
 }
 

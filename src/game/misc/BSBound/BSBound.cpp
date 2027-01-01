@@ -149,26 +149,22 @@ unsigned long long BSBound::CopyMembers(int* pDest /* name src: FO4_PDB */, ptrd
 BSBound* BSBound::Create() {
     SKD_FN(140ff1900);
     BSBound* bound = 0;  // src: GUESS (medium)
-    try {
-        // one-time init of the memory manager, guarded by the flag value 2
-        bound = (BSBound*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (low)
-        if (bound) {
-            bound->Construct_140ef9aa0(BSBound_TagS);  // src: GUESS (low)
-            (*(void**)bound) = BSBound_vftable;
-            // center and extents start zeroed
-            *(unsigned long long*)&bound->center.x = 0;
-            *(unsigned long long*)&bound->center.z = 0;
-            *(unsigned long long*)&bound->extents.y = 0;
-            // center (0x18) and extents (0x24) get their default float values
-            bound->center.x = NiPoint3_ZERO;
-            bound->center.y = g_HighProcessData_ctor_float;
-            bound->center.z = g_HighProcessData_ctor_float_2;
-            bound->extents.x = NiPoint3_ZERO;
-            bound->extents.y = g_HighProcessData_ctor_float;
-            bound->extents.z = g_HighProcessData_ctor_float_2;
-        }
-    } catch (...) {
-        throw;
+    // one-time init of the memory manager, guarded by the flag value 2
+    bound = (BSBound*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (low)
+    if (bound) {
+        bound->Construct_140ef9aa0(BSBound_TagS);  // src: GUESS (low)
+        (*(void**)bound) = BSBound_vftable;
+        // center and extents start zeroed
+        *(unsigned long long*)&bound->center.x = 0;
+        *(unsigned long long*)&bound->center.z = 0;
+        *(unsigned long long*)&bound->extents.y = 0;
+        // center (0x18) and extents (0x24) get their default float values
+        bound->center.x = NiPoint3_ZERO;
+        bound->center.y = g_HighProcessData_ctor_float;
+        bound->center.z = g_HighProcessData_ctor_float_2;
+        bound->extents.x = NiPoint3_ZERO;
+        bound->extents.y = g_HighProcessData_ctor_float;
+        bound->extents.z = g_HighProcessData_ctor_float_2;
     }
     NiExtraData_SetName(bound, g_EmptyFS);  // src: GUESS (low)
     return bound;  // src: GUESS (low)

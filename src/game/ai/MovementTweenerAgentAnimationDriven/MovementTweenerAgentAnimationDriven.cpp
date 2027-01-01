@@ -1,5 +1,6 @@
 // MovementTweenerAgentAnimationDriven: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementTweenerAgentAnimationDriven.h
+#include "static_fixed_name.h"
 #include "types/IMovementState.h"
 #include "types/NiRefObject.h"
 #include "types/BSHandleRefObject.h"
@@ -69,11 +70,6 @@ struct RefHold {
 };
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void BSFixedString_Release_On_9e1f0(void);  // 14179e1f0
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14324fe90;
 extern "C" char DAT_14324fe88[];
@@ -102,32 +98,28 @@ MovementTweenerAgentAnimationDriven* MovementTweenerAgentAnimationDriven::Constr
 // sub_1407aab80  name: MovementTweenerAgentAnimationDriven::Activate  // src: LE_MAP (?Activate@MovementTweenerAgentAnimationDriven@@UAEXXZ, matched by vtable slot 0x6 of MovementTweenerAgentAnimationDriven)
 __int64 MovementTweenerAgentAnimationDriven::ResolveTargetForm() {
     SKD_FN(1407aab80);
-    try {
-        IMovementState* obj = (IMovementState*)this->movementState;  // src: GUESS (medium)
-        unsigned formId = obj->DoGetNumericID();  // src: GUESS (medium)
-        this->actorFormID = formId;
-        this->isTweening = 0;
-        __int64 result = (__int64)TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
-        Actor* target = (Actor*)result;  // src: GUESS (medium)
-        // 0x3E is the expected form type for this lookup
-        if (result && ((TESForm*)result)->formType == 0x3E) {
-            int outVal;  // src: GUESS (low)
-            // pin the object's refcount while it is in use
-            _InterlockedIncrement((volatile long*)&((Struct_VATS_target*)result)->unk28[0]);
-            this->refHandle = *Actor_GetActorHandle((char*)result, (unsigned*)&outVal);
-            Actor_FreezeGraphLocomotionChannel(target, true);
-            this->isTweening = 1;
-            long prevRefs = _InterlockedExchangeAdd((volatile long*)&target->_refCount, -1);  // src: GUESS (medium)
-            unsigned newRefCount = prevRefs - 1;  // src: GUESS (medium)
-            result = newRefCount;
-            // last reference dropped: release the sub-object
-            if ((newRefCount & 0x3FF) == 0)
-                return ((long long (*)(void*))(*(const BSHandleRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*target))->DeleteThis)(&static_cast<BSHandleRefObject&>(*target));
-        }
-        return result;
-    } catch (...) {
-        throw;
+    IMovementState* obj = (IMovementState*)this->movementState;  // src: GUESS (medium)
+    unsigned formId = obj->DoGetNumericID();  // src: GUESS (medium)
+    this->actorFormID = formId;
+    this->isTweening = 0;
+    __int64 result = (__int64)TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
+    Actor* target = (Actor*)result;  // src: GUESS (medium)
+    // 0x3E is the expected form type for this lookup
+    if (result && ((TESForm*)result)->formType == 0x3E) {
+        int outVal;  // src: GUESS (low)
+        // pin the object's refcount while it is in use
+        _InterlockedIncrement((volatile long*)&((Struct_VATS_target*)result)->unk28[0]);
+        this->refHandle = *Actor_GetActorHandle((char*)result, (unsigned*)&outVal);
+        Actor_FreezeGraphLocomotionChannel(target, true);
+        this->isTweening = 1;
+        long prevRefs = _InterlockedExchangeAdd((volatile long*)&target->_refCount, -1);  // src: GUESS (medium)
+        unsigned newRefCount = prevRefs - 1;  // src: GUESS (medium)
+        result = newRefCount;
+        // last reference dropped: release the sub-object
+        if ((newRefCount & 0x3FF) == 0)
+            return ((long long (*)(void*))(*(const BSHandleRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*target))->DeleteThis)(&static_cast<BSHandleRefObject&>(*target));
     }
+    return result;
 }
 
 // sub_1407aac20  name: MovementTweenerAgentAnimationDriven::Deactivate  // src: LE_MAP (?Deactivate@MovementTweenerAgentAnimationDriven@@UAEXXZ, matched by vtable slot 0x9 of MovementTweenerAgentAnimationDriven)
@@ -200,27 +192,10 @@ void MovementTweenerAgentAnimationDriven::RegisterWithController_1407aacc0(unsig
 }
 
 // sub_1407aad00  name: MovementTweenerAgentAnimationDriven::GetAgentType  // src: LE_MAP (?GetAgentType@MovementTweenerAgentAnimationDriven@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x1 of MovementTweenerAgentAnimationDriven)
-// sub_1407aad00: thread-local-guarded magic-static getter for "Animation Driven" object
 void* MovementTweenerAgentAnimationDriven::GetAgentType_1407aad00() {
     SKD_FN(1407aad00);
-    EhGuard g;
-    g.pad = 0;
-    unsigned int tlsSlot = g_tls_index;  // src: GUESS (medium) TLS index for this module
-    ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) thread's TLS block array
-    char* tlsBlock = (char*)tlsArray[tlsSlot];  // src: GUESS (medium) per-thread block for this module
-    unsigned long long tlsOffset = 0x2a08;  // src: GUESS (medium) offset of the guard's slot in the block
-    // fast path: per-thread check against the guard, then the global guard under lock
-    _ReadWriteBarrier();
-    if (MovementTweenerAgentAnimationDriven_GetAgentType_aad00_guard <= *(int*)(tlsBlock + tlsOffset))
-        return MovementTweenerAgentAnimationDriven_GetAgentType_aad00_static_data;
-    crt_Init_thread_header(&MovementTweenerAgentAnimationDriven_GetAgentType_aad00_guard);
-    if (MovementTweenerAgentAnimationDriven_GetAgentType_aad00_guard != -1)
-        return MovementTweenerAgentAnimationDriven_GetAgentType_aad00_static_data;
-    char* cached = MovementTweenerAgentAnimationDriven_GetAgentType_aad00_static_data;  // src: GUESS (low) static object being constructed
-    BSFixedString_ctor_b0f90(cached, "Animation Driven");  // detail::BSFixedString::ctor8 (src: GUESS (low))
-    crt_atexit(BSFixedString_Release_On_9e1f0);
-    crt_Init_thread_footer(&MovementTweenerAgentAnimationDriven_GetAgentType_aad00_guard);
-    return cached;  // src: GUESS (low)
+    static StaticFixedName name("Animation Driven");
+    return (void*)&name;
 }
 
 // sub_1407ab140  name: MovementTweenerAgentAnimationDriven::SaveGame  // src: LE_MAP (?SaveGame@MovementTweenerAgentAnimationDriven@@UBEXAAVBSPathingStreamWrite@@@Z, matched by vtable slot 0xb of MovementTweenerAgentAnimationDriven)

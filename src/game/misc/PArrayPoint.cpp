@@ -29,18 +29,14 @@ PArrayPoint* PArrayPoint::DeletingDtor(unsigned int flags /* src: GUESS (medium)
 NiExtraData* PArrayPoint::CreateObject_140fe08d0() {
     SKD_FN(140fe08d0);
     NiExtraData* result;  // src: GUESS (medium)
-    try {
-        PArrayPoint* obj = (PArrayPoint*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
-        result = obj;
-        if (obj) {
-            obj->Construct_140ef9aa0(g_strPAP);
-            (*(void**)obj) = PArrayPoint_vftable;  // vtable pointer set after ctor
-        } else {
-            result = nullptr;
-        }
-        NiExtraData_SetName(result, g_EmptyFS);
-    } catch (...) {
-        throw;
+    PArrayPoint* obj = (PArrayPoint*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
+    result = obj;
+    if (obj) {
+        obj->Construct_140ef9aa0(g_strPAP);
+        (*(void**)obj) = PArrayPoint_vftable;  // vtable pointer set after ctor
+    } else {
+        result = nullptr;
     }
+    NiExtraData_SetName(result, g_EmptyFS);
     return result;
 }

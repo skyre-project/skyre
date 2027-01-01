@@ -15,13 +15,9 @@ struct Opaque_14042a740_self;
 extern "C" long long BSResource_EntryDB_Clear(void* self, void* out, char flag);  // 1404297f0
 extern "C" long long BSResource_ClearEntryArray_2a470(void* self);  // 14042a470
 
-extern "C" long long sub_14042a740(Opaque_14042a740_self* self /* src: GUESS (medium) */) {
-    try {
-        char* inner = (char*)((Struct_14042a740_self*)self)->entryDatabase;  // src: GUESS (medium) sub-object at offset 8
-        char outByte;  // src: GUESS (low) out-param for sub_1404297f0, value unused
-        BSResource_EntryDB_Clear(inner, &outByte, 0);
-        return BSResource_ClearEntryArray_2a470(inner);
-    } catch (...) {
-        throw;
-    }
+extern "C" long long sub_14042a740(Opaque_14042a740_self* self /* src: GUESS (medium) */) throw(...) {
+    char* inner = (char*)((Struct_14042a740_self*)self)->entryDatabase;  // src: GUESS (medium) sub-object at offset 8
+    char outByte;  // src: GUESS (low) out-param for sub_1404297f0, value unused
+    BSResource_EntryDB_Clear(inner, &outByte, 0);
+    return BSResource_ClearEntryArray_2a470(inner);
 }

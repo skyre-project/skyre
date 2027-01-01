@@ -25,7 +25,7 @@ extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);
 NiFormArray* IDLE_ANIM_ROOT::Construct(void* src /* src: GUESS (medium) */) {
     SKD_FN(1403b82f0);
     NiFormArray* self = (NiFormArray*)this;
-    try {
+    {
         // 8-byte stores zero the paired _capacity/_freeIdx fields at once
         *(void**)&self->_capacity = 0;
         self->_growthSize = 1;
@@ -44,7 +44,5 @@ NiFormArray* IDLE_ANIM_ROOT::Construct(void* src /* src: GUESS (medium) */) {
         NiTLargeArray_SetSize_4afc0(second, 1u);
         ((Struct_1403b82f0_this*)self)->unk3C = 1;
         return self;
-    } catch (...) {
-        throw;
     }
 }

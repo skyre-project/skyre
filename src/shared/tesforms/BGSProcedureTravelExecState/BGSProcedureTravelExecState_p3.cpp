@@ -3,7 +3,7 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BGSProcedureTravelExecState.cpp.
 #include "types/BGSProcedureTravelExecState.h"
 #include "types/BGSAIWorldLocationRefRadius.h"
-#include "types/Struct_1404696e0.h"
+#include "types/BGSProcessContext.h"
 #include "types/Actor.h"
 namespace {
 // Struct_1404884f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -35,7 +35,7 @@ long long BGSProcedureTravelExecState::Init(BGSAIWorldLocationRefRadius* apDesti
 // sub_140488530  name: BGSProcedureTravelExecState::Process  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BGSProcedureTravelExecState::Process: in the exe before ProcessHigh as in the .obj; calls the part for the actor's process level)
 // sub_140488530: dispatch on *(**a2 + 0xF8) and sub_1406af250 result to one of three handlers.
 // body: MUDCRAB (unmapped/support/FreeFunction_488530.cpp)
-void BGSProcedureTravelExecState::Process(Struct_1404696e0* arContext /* name src: FO4_PDB */, unsigned char abRideHorse /* name src: FO4_PDB */) {
+void BGSProcedureTravelExecState::Process(BGSProcessContext* arContext /* name src: FO4_PDB */, unsigned char abRideHorse /* name src: FO4_PDB */) {
     SKD_FN(140488530);
     Actor* actor = (Actor*)(*(long long*)arContext->params);  // src: GUESS (medium) actor pulled from holder
     // Only dispatch when the actor has an AI process attached.

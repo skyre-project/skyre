@@ -7,7 +7,6 @@
 #include "global_names.h"  // global names
 #include "types/_nested.h"
 #include "skd_ints.h"
-#include "types/Struct_141140bb0.h"
 #include <stdint.h>
 #include "types/hkgpMesh.h"
 #include "havok_b_delete.h"
@@ -106,8 +105,8 @@ int* hkgpMesh::fetchPositions(void*** alloc /* src: GUESS (medium) */, int index
 // sub_141140160: checks whether all nodes in list at +0x30 have non-zero (masked by ~3) entries at +0x28..+0x38
 bool hkgpMesh::isClosedManifold() {
     SKD_FN(141140160);
-    Struct_141140bb0* self = (Struct_141140bb0*)this;
-    for (Node141140160* node = (Node141140160*)self->triangleHead; node; node = node->next) {
+    hkgpMesh* self = (hkgpMesh*)this;
+    for (Node141140160* node = (Node141140160*)self->firstFace; node; node = node->next) {
         for (int i = 0; i < 3; ++i) {
             if ((node->values[i] & ~3ULL) == 0) {
                 return false;

@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "havok_stack_memory.h"
 #include "havok_timer.h"
-#include "types/Struct_140acbb50.h"
+#include "types/_nested.h"
 #include "types/hkbBehaviorGraph.h"
 #include "types/hkbNode.h"
 #include "global_names.h"  // global names

@@ -78,9 +78,7 @@ void BSTEventSource::Notify_6d890(char* other /* src: GUESS (low) */) {
     // BSAutoLock guard; the lock word lives at this+0x48
     Struct_14076d890_lockRec* guard = 0;  // src: GUESS (high)
     char* callbackArg = other;  // src: GUESS (medium)
-    try {
-        BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&this->lock);
-    } catch (...) { throw; }
+    BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&this->lock);
     unsigned char prevBusy = *(unsigned char*)&this->notifying;  // src: GUESS (medium)
     *(unsigned char*)&this->notifying = 1;
 

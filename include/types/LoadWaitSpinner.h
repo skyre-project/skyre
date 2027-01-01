@@ -56,12 +56,12 @@ struct LoadWaitSpinner : public IMenu, public BSTEventSinkT<BSSystemEvent>, publ
     uint16_t pad66;                           // 66  std::uint16_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD LoadWaitSpinner* Construct();            // sub_1405b8c40
+    __declspec(noinline) LoadWaitSpinner* Construct();            // sub_1405b8c40
     SKD_METHOD unsigned int ProcessMessage_1405b8e50(UIMessage* message /* src: GUESS (medium) */); // sub_1405b8e50
     virtual SKD_METHOD BSEventNotifyControl ProcessEvent(const BSSystemEvent* event_ /* src: GUESS (medium) */, BSTEventSourceT<BSSystemEvent>* a_eventSource) override; // base BSTEventSink<BSSystemEvent> at 30, slot 001  sub_1405b9020
     SKD_METHOD BSEventNotifyControl ProcessEvent_b9090(Opaque_1405b9090_form* form /* src: GUESS (medium) */); // sub_1405b9090
     SKD_METHOD BSEventNotifyControl ProcessEvent_b9100(Struct_1405b9100* info /* src: GUESS (medium) */); // sub_1405b9100
-    SKD_METHOD LoadWaitSpinner* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405b9290
+    __declspec(noinline) LoadWaitSpinner* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405b9290
     SKD_METHOD void Destruct_1405b8d40();               // sub_1405b8d40
     SKD_METHOD void AddRef();                           // sub_1405b9170
     SKD_METHOD void DecRefCount();                      // sub_1405b91b0

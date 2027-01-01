@@ -60,7 +60,7 @@ struct BGSProcedureShoutExecState : public BGSTypedItem, public BSTEventSinkT<TE
     unsigned char _pad_44[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSProcedureShoutExecState* Construct();           // sub_1404848a0
+    __declspec(noinline) BGSProcedureShoutExecState* Construct();           // sub_1404848a0
     SKD_METHOD __int64 ProcessEvent(TESSpellCastEvent* ctx /* src: GUESS (low) */);           // sub_140484a40
     SKD_METHOD long long CleanUp(unsigned long long* holder /* src: GUESS (medium) */);   // sub_140484b00
     SKD_METHOD void RecycleChildren();                  // sub_140484b80

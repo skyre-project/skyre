@@ -42,7 +42,7 @@ struct PathingRequest : public BSPathingRequest {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD PathingRequest* Construct_1404e3260();   // sub_1404e3260
-    SKD_METHOD PathingRequest* Construct_1404e32b0(void* aRequest /* name src: FO4_PDB */);        // sub_1404e32b0
+    __declspec(noinline) PathingRequest* Construct_1404e32b0(void* aRequest /* name src: FO4_PDB */);        // sub_1404e32b0
     SKD_METHOD unsigned DeleteThis();                   // sub_1404e3300
     SKD_METHOD PathingRequest* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404e35f0
     static SKD_METHOD int GetClassType_1404e3340();     // sub_1404e3340

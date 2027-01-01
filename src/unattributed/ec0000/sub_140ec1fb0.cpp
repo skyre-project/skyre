@@ -16,14 +16,10 @@ struct Opaque_140ec1fb0_obj;
 
 
 extern "C" void sub_140ec1fb0(Struct_140ec1fb0_slot* slot /* src: GUESS (medium) */) noexcept {
-    try {
-        Opaque_140ec1fb0_obj* obj = (Opaque_140ec1fb0_obj*)slot->unk00;  // src: GUESS (medium)
-        if (obj) {
-            // Lazily initialise the MM singleton before first use.
-            MemoryManager::Instance().Deallocate(obj, false);
-            slot->unk00 = nullptr;
-        }
-    } catch (...) {
-        throw;
+    Opaque_140ec1fb0_obj* obj = (Opaque_140ec1fb0_obj*)slot->unk00;  // src: GUESS (medium)
+    if (obj) {
+        // Lazily initialise the MM singleton before first use.
+        MemoryManager::Instance().Deallocate(obj, false);
+        slot->unk00 = nullptr;
     }
 }

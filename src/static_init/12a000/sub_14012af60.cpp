@@ -37,44 +37,39 @@ extern "C" void RegisterEventCallbackIfReady(int key, Func* fn, int prio, Handle
 typedef Callable* (*CloneFn)(Callable*, void*);
 typedef void (*DestroyFn)(Callable*, bool);
 
-extern "C" ControlBlock* sub_14012af60(ControlBlock* cb, int* key, Func* src, int* prio)
-{
-    try {
-        cb->uses = 1;
-        cb->weaks = 1;
-        cb->vtbl = vtbl_141b59768;
-        Handler* h = &cb->obj;
+extern "C" ControlBlock* sub_14012af60(ControlBlock* cb, int* key, Func* src, int* prio) throw(...) {
+    cb->uses = 1;
+    cb->weaks = 1;
+    cb->vtbl = vtbl_141b59768;
+    Handler* h = &cb->obj;
 
-        Func t1;
-        t1.impl = 0;
-        if (src->impl != 0)
-            t1.impl = ((CloneFn)src->impl->vtbl[0])(src->impl, t1.inl);
+    Func t1;
+    t1.impl = 0;
+    if (src->impl != 0)
+        t1.impl = ((CloneFn)src->impl->vtbl[0])(src->impl, t1.inl);
 
-        int p = *prio;
-        int k = *key;
+    int p = *prio;
+    int k = *key;
 
-        Func t2;
-        t2.impl = 0;
-        if (t1.impl != 0)
-            t2.impl = ((CloneFn)t1.impl->vtbl[0])(t1.impl, t2.inl);
+    Func t2;
+    t2.impl = 0;
+    if (t1.impl != 0)
+        t2.impl = ((CloneFn)t1.impl->vtbl[0])(t1.impl, t2.inl);
 
-        h->key = k;
-        h->fn.impl = 0;
-        if (t2.impl != 0)
-            h->fn.impl = ((CloneFn)t2.impl->vtbl[0])(t2.impl, h->fn.inl);
+    h->key = k;
+    h->fn.impl = 0;
+    if (t2.impl != 0)
+        h->fn.impl = ((CloneFn)t2.impl->vtbl[0])(t2.impl, h->fn.inl);
 
-        Func t3;
-        t3.impl = 0;
-        if (h->fn.impl != 0)
-            t3.impl = ((CloneFn)h->fn.impl->vtbl[0])(h->fn.impl, t3.inl);
-        RegisterEventCallbackIfReady(h->key, &t3, p, h);
+    Func t3;
+    t3.impl = 0;
+    if (h->fn.impl != 0)
+        t3.impl = ((CloneFn)h->fn.impl->vtbl[0])(h->fn.impl, t3.inl);
+    RegisterEventCallbackIfReady(h->key, &t3, p, h);
 
-        if (t2.impl != 0)
-            ((DestroyFn)t2.impl->vtbl[4])(t2.impl, t2.impl != (Callable*)t2.inl);
-        if (t1.impl != 0)
-            ((DestroyFn)t1.impl->vtbl[4])(t1.impl, t1.impl != (Callable*)t1.inl);
-        return cb;
-    } catch (...) {
-        throw;
-    }
+    if (t2.impl != 0)
+        ((DestroyFn)t2.impl->vtbl[4])(t2.impl, t2.impl != (Callable*)t2.inl);
+    if (t1.impl != 0)
+        ((DestroyFn)t1.impl->vtbl[4])(t1.impl, t1.impl != (Callable*)t1.inl);
+    return cb;
 }

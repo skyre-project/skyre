@@ -24,18 +24,14 @@ static_assert(sizeof(Struct_1409ed820_owner) == 0x10, "Struct_1409ed820_owner la
 
 extern "C" void BSScript_IFunctionArguments_dtor(void* owner /* src: GUESS (medium) */);  // 141496cd0
 
-extern "C" void sub_1409ed820(Struct_1409ed820_owner* owner /* src: GUESS (medium) */) {
-    try {
-        Struct_1409ed820_holder* holder = (Struct_1409ed820_holder*)owner->reference;  // src: GUESS (medium)
-        if (holder) {
-            NiRefObject* refObj = (NiRefObject*)&holder->handleRefObject;  // src: GUESS (medium)
-            // Refcount lives at +8 of the sub-object; the old value decides when to call vtbl[1].
-            long prevCount = _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1);  // src: GUESS (medium)
-            if (((unsigned)(prevCount - 1) & 0x3ff) == 0)
-                refObj->DeleteThis();
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_1409ed820(Struct_1409ed820_owner* owner /* src: GUESS (medium) */) noexcept {
+    Struct_1409ed820_holder* holder = (Struct_1409ed820_holder*)owner->reference;  // src: GUESS (medium)
+    if (holder) {
+        NiRefObject* refObj = (NiRefObject*)&holder->handleRefObject;  // src: GUESS (medium)
+        // Refcount lives at +8 of the sub-object; the old value decides when to call vtbl[1].
+        long prevCount = _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1);  // src: GUESS (medium)
+        if (((unsigned)(prevCount - 1) & 0x3ff) == 0)
+            refObj->DeleteThis();
     }
     BSScript_IFunctionArguments_dtor(owner);
 }

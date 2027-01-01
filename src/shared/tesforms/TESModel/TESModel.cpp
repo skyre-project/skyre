@@ -1,6 +1,7 @@
 // TESModel: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESModel.h
 #include "mem_context.h"
+struct BipedAnim;
 #include "mem_context.h"
 #include "types/NiNode.h"
 #include "slot_call.h"
@@ -37,7 +38,6 @@
 #include "types/PlayerCharacter.h"
 #include "types/TESSound.h"
 #include "types/Struct_14021b950.h"
-#include "types/Struct_1401944d0.h"
 #include "types/Struct_140559d00.h"
 #include "types/TESBipedModelForm.h"
 #include "types/ExtraMissingRefIDs.h"
@@ -70,7 +70,6 @@
 #include "types/ExtraReservedMarkers.h"
 #include "types/Struct_1401820a0.h"
 #include "types/Actor.h"
-#include "types/Struct_1406e66a0.h"
 #include "types/ConsoleLog.h"
 #include "types/TESFurniture.h"
 #include <math.h>

@@ -9,12 +9,10 @@ struct Holder {
     void (*d)(void*);
 };
 }
-extern "C" void sub_141382d60(char* thisAdj, Holder* h) {
-    try {
-        void** base = (void**)(thisAdj - 0x18);
-        void** o = ((void** (*)(void*))(*(void***)base)[0x48 / 8])(base);
-        ((void (*)(void*, void*))(*(void***)o)[0x18 / 8])(o, h);
-    } catch (...) { throw; }
+extern "C" void sub_141382d60(char* thisAdj, Holder* h) throw(...) {
+    void** base = (void**)(thisAdj - 0x18);
+    void** o = ((void** (*)(void*))(*(void***)base)[0x48 / 8])(base);
+    ((void (*)(void*, void*))(*(void***)o)[0x18 / 8])(o, h);
     if (h->d) h->d(h->p);
     h->p = 0;
 }

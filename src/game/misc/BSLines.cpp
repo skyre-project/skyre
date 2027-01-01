@@ -54,17 +54,13 @@ BSLines* BSLines::Construct_141570c10() {
 // BSLines::~BSLines (vtable reset, release +0x138 via global vfunc +0xb8, tail-call base dtor)
 void BSLines::Destruct() {
     SKD_FN(141570c50);
-    try {
-        *(char**)this = BSLines_vftable;
-        if (this->rendererData) {
-            BSShaderResourceManager* obj = (BSShaderResourceManager*)IRendererResourceManager_pInstance;  // src: GUESS (medium) global manager object, class not in headers
-            ((void (*)(void*, void*))(*(BSShaderResourceManager_vtbl**)(obj))->vf17)(obj, this->rendererData);  // retail: rdx = the +0x138 handle
-            this->rendererData = 0;
-        }
-        this->BSGeometry::Destruct();
-    } catch (...) {
-        throw;
+    *(char**)this = BSLines_vftable;
+    if (this->rendererData) {
+        BSShaderResourceManager* obj = (BSShaderResourceManager*)IRendererResourceManager_pInstance;  // src: GUESS (medium) global manager object, class not in headers
+        ((void (*)(void*, void*))(*(BSShaderResourceManager_vtbl**)(obj))->vf17)(obj, this->rendererData);  // retail: rdx = the +0x138 handle
+        this->rendererData = 0;
     }
+    this->BSGeometry::Destruct();
 }
 
 // sub_141570cb0  name: BSLines::`scalar deleting destructor'  // src: FO4_PDB (BSLines::`scalar deleting destructor', vtinherit sim 0.62)

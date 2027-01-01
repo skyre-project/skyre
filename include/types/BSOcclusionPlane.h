@@ -110,7 +110,7 @@ struct BSOcclusionPlane : public BSOcclusionShape {
     SKD_METHOD bool CompletelyWithinFrustum(char* frustum /* src: GUESS (medium) */); // sub_140fe93c0
     SKD_METHOD bool TestIntersection(float* point /* src: GUESS (medium) */); // sub_140fe9860
     SKD_METHOD BSOcclusionPlane* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fe9bd0
-    SKD_METHOD BSOcclusionPlane* Construct_140fe8510(); // sub_140fe8510
+    __declspec(noinline) BSOcclusionPlane* Construct_140fe8510(); // sub_140fe8510
     SKD_METHOD void GetVertices(unsigned long long* out /* src: GUESS (medium) */); // sub_140fe88c0
     SKD_METHOD char WithinFrustum(Struct_140fdb980* query /* src: GUESS (medium) */, char flag /* src: GUESS (medium) */, float* pt /* src: GUESS (medium) */); // sub_140fe8e60
     SKD_METHOD bool WithinFrustumFullTest(void* frustum__p); // sub_140fe9120

@@ -2,15 +2,11 @@
 // Release the ref-counted object in *slot (if any) and null the slot.
 struct RefObj;
 // hkReferencedObject::RemoveReference
-extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj) throw(...);  // 140aa2770
 
-extern "C" void sub_141069080(RefObj** slot /* src: GUESS (high) */) {
-    try {
-        RefObj* obj = *slot;  // src: GUESS (high)
-        if (obj)
-            hkReferencedObject_RemoveReference(obj);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_141069080(RefObj** slot /* src: GUESS (high) */) noexcept {
+    RefObj* obj = *slot;  // src: GUESS (high)
+    if (obj)
+        hkReferencedObject_RemoveReference(obj);
     *slot = 0;
 }

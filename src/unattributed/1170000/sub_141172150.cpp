@@ -4,14 +4,10 @@
 
 extern "C" __int64 RefCountImpl_Release(__int64 p);  // 140cf3250
 
-extern "C" __int64 sub_141172150(s64* slot /* src: GUESS (low) */) {
-    try {
-        __int64 value = *slot;  // src: GUESS (medium)
-        if (value)
-            return RefCountImpl_Release(value);
-    } catch (...) {
-        throw;
-    }
+extern "C" __int64 sub_141172150(s64* slot /* src: GUESS (low) */) throw(...) {
+    __int64 value = *slot;  // src: GUESS (medium)
+    if (value)
+        return RefCountImpl_Release(value);
     s64 uninit_result;  // src: GUESS (low)  // never assigned on the fall-through path
     return uninit_result;  // src: GUESS (low)
 }

@@ -5,27 +5,30 @@
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" char DAT_14195ab28[];
 struct CombatBehaviorTreeNode;
 struct MemoryManager;
-extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* a);
+
+MADE_BY(CombatBehaviorTreeNode_Base, 0x28, 1408752f0);
+namespace made {
+namespace {
+// zeroed before its constructor runs
+struct CombatBehaviorTreeNode : CombatBehaviorTreeNode_Base {};
+}
+}  // namespace made
+namespace made {
+namespace {
+struct CombatBehaviorTreeNodeObject_CombatBehaviorTreeNodeObject_CombatBehaviorChildSelector_Condition : CombatBehaviorTreeNode {
+    __forceinline CombatBehaviorTreeNodeObject_CombatBehaviorTreeNodeObject_CombatBehaviorChildSelector_Condition() : CombatBehaviorTreeNode() { vtable = CombatBehaviorTreeNodeObject_CombatBehaviorTreeNodeObject_CombatBehaviorChildSelector_Condition_vftable; }
+};
+}
+}  // namespace made
 
 // sub_1408c5860  name: CombatBehaviorChildSelector::Create  // src: GUESS (confidence: medium) (allocates 0x28-byte child selector node)
 // Lazy-init MemoryManager allocation of a 0x28-byte CombatBehaviorChildSelector node; zero-init, init helper, vtable store.
 // static
 CombatBehaviorTreeNodeObject* CombatBehaviorChildSelector::Create() {
     SKD_FN(1408c5860);
-    // one-time init of the memory manager
-    CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) (child selector node allocated from MemoryManager)
-    if (!node)
-        return nullptr;
-    ((unsigned long long*)node)[0] = 0;
-    node->name.data = 0;
-    node->parent = 0;
-    node->children = 0;
-    *(unsigned long long*)&node->childCount = 0;
-    CombatBehaviorTreeNode_ctor(node);  // src: GUESS (low)
-    // store vtable pointer after base init (overwrites slot 0 of the node)
-    *(void**)node = CombatBehaviorTreeNodeObject_CombatBehaviorTreeNodeObject_CombatBehaviorChildSelector_Condition_vftable;
-    return node;  // src: GUESS (low)
+    return (CombatBehaviorTreeNodeObject*)new made::CombatBehaviorTreeNodeObject_CombatBehaviorTreeNodeObject_CombatBehaviorChildSelector_Condition;
 }

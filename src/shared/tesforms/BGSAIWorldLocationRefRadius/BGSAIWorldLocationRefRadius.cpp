@@ -443,18 +443,14 @@ long long BGSAIWorldLocationRefRadius::GetParentCell() {
     SKD_FN(1404483c0);
     long long result = 0;  // src: GUESS (high)
     TESObjectREFR* object = 0;  // src: GUESS (medium)
-    try {
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&this->ref, (char**)&object);
-        if (object) {
-            result = (long long)object->parentCell;
-            BSHandleRefObject* subObject = &static_cast<BSHandleRefObject&>(*object);  // src: GUESS (low)
-            unsigned prevCount = _InterlockedExchangeAdd((volatile long*)&object->_refCount, -1);  // src: GUESS (medium)
-            // release only when the low refcount bits reach zero
-            if (((prevCount - 1) & 0x3FF) == 0)
-                subObject->DeleteThis();
-        }
-    } catch (...) {
-        throw;
+    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&this->ref, (char**)&object);
+    if (object) {
+        result = (long long)object->parentCell;
+        BSHandleRefObject* subObject = &static_cast<BSHandleRefObject&>(*object);  // src: GUESS (low)
+        unsigned prevCount = _InterlockedExchangeAdd((volatile long*)&object->_refCount, -1);  // src: GUESS (medium)
+        // release only when the low refcount bits reach zero
+        if (((prevCount - 1) & 0x3FF) == 0)
+            subObject->DeleteThis();
     }
     return result;
 }

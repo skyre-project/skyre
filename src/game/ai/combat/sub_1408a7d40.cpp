@@ -22,21 +22,17 @@ extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  /
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
-extern "C" int sub_1408a7d40() {
-    try {
-        unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index for this module
-        Struct_1408a7d40_tlsBlock* tlsBlock = (Struct_1408a7d40_tlsBlock*)*((char**)__readgsqword(0x58) + tlsIndex);  // src: GUESS (medium) per-thread block
-        if (CombatPathingGoalPolicyFindHideCover_StaticInit_guard <= tlsBlock->initThreadEpoch)
-            return CombatPathingGoalPolicyFindHideCover_StaticInit_static_int;
-        crt_Init_thread_header(&CombatPathingGoalPolicyFindHideCover_StaticInit_guard);
-        if (CombatPathingGoalPolicyFindHideCover_StaticInit_guard != -1)
-            return CombatPathingGoalPolicyFindHideCover_StaticInit_static_int;
-        unsigned policyId = 0;  // src: GUESS (medium) id resolved from the name string
-        BSCRC32_GenerateCRC_e2240(&policyId, "CombatPathingGoalPolicyFindHideCover", 0);
-        CombatPathingGoalPolicyFindHideCover_StaticInit_static_int = policyId;
-        crt_Init_thread_footer(&CombatPathingGoalPolicyFindHideCover_StaticInit_guard);
+extern "C" int sub_1408a7d40() throw(...) {
+    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index for this module
+    Struct_1408a7d40_tlsBlock* tlsBlock = (Struct_1408a7d40_tlsBlock*)*((char**)__readgsqword(0x58) + tlsIndex);  // src: GUESS (medium) per-thread block
+    if (CombatPathingGoalPolicyFindHideCover_StaticInit_guard <= tlsBlock->initThreadEpoch)
         return CombatPathingGoalPolicyFindHideCover_StaticInit_static_int;
-    } catch (...) {
-        throw;
-    }
+    crt_Init_thread_header(&CombatPathingGoalPolicyFindHideCover_StaticInit_guard);
+    if (CombatPathingGoalPolicyFindHideCover_StaticInit_guard != -1)
+        return CombatPathingGoalPolicyFindHideCover_StaticInit_static_int;
+    unsigned policyId = 0;  // src: GUESS (medium) id resolved from the name string
+    BSCRC32_GenerateCRC_e2240(&policyId, "CombatPathingGoalPolicyFindHideCover", 0);
+    CombatPathingGoalPolicyFindHideCover_StaticInit_static_int = policyId;
+    crt_Init_thread_footer(&CombatPathingGoalPolicyFindHideCover_StaticInit_guard);
+    return CombatPathingGoalPolicyFindHideCover_StaticInit_static_int;
 }

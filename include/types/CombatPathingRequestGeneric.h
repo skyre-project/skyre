@@ -63,7 +63,7 @@ struct CombatPathingRequestGeneric : public CombatPathingRequest {
     SKD_METHOD CombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyFindTargetLocation(unsigned int freeFlag /* src: GUESS (medium) */); // sub_14085ef60
     SKD_METHOD CombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyRetreat(unsigned int flags /* src: GUESS (high) */); // sub_140888710
     SKD_METHOD __int64 CopyTo_CombatPathingGoalPolicyRetreat(CombatPathingRequestGeneric* dstObj /* src: GUESS (medium) */); // sub_140888cc0
-    SKD_METHOD unsigned GetType_CombatPathingGoalPolicyRetreat(); // sub_14088b5f0
+    __declspec(noinline) unsigned GetType_CombatPathingGoalPolicyRetreat(); // sub_14088b5f0
     SKD_METHOD void LoadGame_CombatPathingGoalPolicyRetreat(BGSLoadGameBuffer* ctx /* src: GUESS (low) */); // sub_14088bec0
     SKD_METHOD long long SaveGame_CombatPathingGoalPolicyRetreat(BGSSaveGameBuffer* ctx /* src: GUESS (low) */); // sub_14088c290
     SKD_METHOD unsigned int SetupSearch_CombatPathingGoalPolicyRetreat(void** requestObj /* src: GUESS (low) */); // sub_14088c5d0
@@ -71,7 +71,7 @@ struct CombatPathingRequestGeneric : public CombatPathingRequest {
     SKD_METHOD __int64 CopyTo_CombatPathingGoalPolicyFindAttackLocation(char* dst /* src: GUESS (high) */); // sub_140890d50
     SKD_METHOD long long SaveGame_CombatPathingGoalPolicyFindAttackLocation(void* stream /* src: GUESS (medium) */); // sub_140890e00
     SKD_METHOD void LoadGame_CombatPathingGoalPolicyFindAttackLocation(BGSLoadGameBuffer* request /* src: GUESS (low) */); // sub_140890e80
-    SKD_METHOD CombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyFindAttackLocation(unsigned int flags /* src: GUESS (high) */); // sub_140890ec0
+    __declspec(noinline) CombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyFindAttackLocation(unsigned int flags /* src: GUESS (high) */); // sub_140890ec0
     SKD_METHOD unsigned int SetupSearch_CombatPathingGoalPolicyFlankDistant(void** factory /* src: GUESS (medium) */); // sub_140894510
     SKD_METHOD unsigned int CopyTo_CombatPathingGoalPolicyFlankDistant(char* dst /* src: GUESS (medium) */); // sub_1408945e0
     SKD_METHOD long long SaveGame_CombatPathingGoalPolicyFlankDistant(long long saveCtx /* src: GUESS (low) */); // sub_140894680

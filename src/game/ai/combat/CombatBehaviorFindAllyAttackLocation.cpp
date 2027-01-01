@@ -1,6 +1,7 @@
 // CombatBehaviorFindAllyAttackLocation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorFindAllyAttackLocation.h
 #include "types/CombatBehaviorFindAllyAttackLocation.h"
+#include "types/CombatSearchLocation.h"
 #include "types/CombatPath.h"
 #include "types/NiRefObject.h"
 #include "types/TESObjectREFR.h"
@@ -67,8 +68,6 @@ struct Struct_14088e5b0_ctxChain {
     Struct_14088e5b0_unk10* unk10;          // 10
 };
 static_assert(sizeof(Struct_14088e5b0_ctxChain) == 0x18, "Struct_14088e5b0_ctxChain layout");
-}
-namespace {
 }
 namespace {
 // Struct_14088e5b0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -315,7 +314,7 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
                             if ((candidateRef->combatController != nullptr && ((char*)ctxChain->unk08)[9] != 0) ||
                                 Actor_Request360LOS(candidateRef, secondaryRef_copy, 1) != 0) {
                                 CombatController* cur_ctx = (CombatController*)(*(char**)(((Struct_14088e5b0_unk6A0*)tls_base->currentThread)->behaviorContext + 0x20));  // src: GUESS (medium)
-                                if (cur_ctx->CheckMovement((Struct_1408c78c0*)&item_pos, 0.0f) != 0) {
+                                if (cur_ctx->CheckMovement((CombatSearchLocation*)&item_pos, 0.0f) != 0) {
                                     float bonus = fCombatFindAllyAttackLocationAllyRadius;  // src: GUESS (low)
                                     float ix = *(float*)&item_pos.coords[0];  // src: GUESS (low)
                                     float iy = *(float*)&item_pos.coords[1];  // src: GUESS (low)

@@ -127,7 +127,7 @@ struct NiPSysModifierActiveCtlr : public NiPSysModifierBoolCtlr {
     // flat union member was: const NiPSysModifierActiveCtlr_vtbl* vtbl;    // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiPSysModifierActiveCtlr* CreateClone(NiCloningProcess* userData /* src: FO4_PDB */ /* src: GUESS (low) */);            // sub_140fb5500
+    __declspec(noinline) NiPSysModifierActiveCtlr* CreateClone(NiCloningProcess* userData /* src: FO4_PDB */ /* src: GUESS (low) */);            // sub_140fb5500
     SKD_METHOD NiPSysModifierActiveCtlr* Construct_140fb56e0(const char* name /* src: GUESS (low) */); // sub_140fb56e0
     SKD_METHOD NiPSysModifierActiveCtlr* Construct_140fb5710(); // sub_140fb5710
     SKD_METHOD char InterpTargetIsCorrectType(char* owner /* src: GUESS (low) */);           // sub_140fb5740

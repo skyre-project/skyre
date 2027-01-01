@@ -25,23 +25,19 @@ extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 
 extern "C" void* sub_141342e80(Struct_141342e80_a1* self, void** out, void* context);
 
-extern "C" void* sub_141342e80(Struct_141342e80_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* context /* src: GUESS (medium) */) {
+extern "C" void* sub_141342e80(Struct_141342e80_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* context /* src: GUESS (medium) */) throw(...) {
     struct Pair {
         char* p;
         void (*f)(void*);
     } tmp;
-    try {
-        char* obj = self->callback;
-        (*(void (**)(void*, void*))(*(char**)obj + 0x18))(obj, &tmp);
-        ((Struct_141342e80_p*)tmp.p)->context = context;
-        char* r = tmp.p;
-        tmp.p = 0;
-        out[0] = r;
-        out[1] = (void*)bnet_DeleteObject_09e30;
-        if (tmp.f)
-            tmp.f(0);
-    } catch (...) {
-        throw;
-    }
+    char* obj = self->callback;
+    (*(void (**)(void*, void*))(*(char**)obj + 0x18))(obj, &tmp);
+    ((Struct_141342e80_p*)tmp.p)->context = context;
+    char* r = tmp.p;
+    tmp.p = 0;
+    out[0] = r;
+    out[1] = (void*)bnet_DeleteObject_09e30;
+    if (tmp.f)
+        tmp.f(0);
     return out;
 }

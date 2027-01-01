@@ -4,7 +4,7 @@
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
 #include "types/DialogueResponseNode.h"
-#include "types/Struct_1402e6e50.h"
+#include "types/ExtraSayToTopicInfo.h"
 #include "types/MenuTopicManager.h"
 #include "types/TESTopicInfo.h"
 #include <windows.h>
@@ -95,7 +95,7 @@ void MenuTopicManager::ProcessCurrentTopic(char skipOwner /* src: GUESS (low) */
     DialogueResponseNode* ownerNode = 0;  // src: GUESS (low) owner link target
     DialogueResponseNode* selNodeObj = 0;  // src: GUESS (low) second read of the node
     DialogueResponseNode* selNodePtr2;  // src: GUESS (low) re-read of the node pointer
-    Struct_1402e6e50* handleTarget;  // src: GUESS (low) result of sub_1401692e0
+    ExtraSayToTopicInfo* handleTarget;  // src: GUESS (low) result of sub_1401692e0
     char* handleSlot;  // src: GUESS (low) handleTarget + 0x28
     unsigned speakerHandle;  // src: GUESS (medium) copy of speaker for the call
     char* handleOut = nullptr;  // src: GUESS (medium) out-param of sub_14017ebe0
@@ -166,10 +166,10 @@ void MenuTopicManager::ProcessCurrentTopic(char skipOwner /* src: GUESS (low) */
                         if (!Actor_IsTalking(refObj))
                             goto LABEL_33;
                     } else {
-                        handleTarget = (Struct_1402e6e50*)ExtraDataList_GetExtraDataByType(&((TESObjectREFR*)infoObj)->extraList);
+                        handleTarget = (ExtraSayToTopicInfo*)ExtraDataList_GetExtraDataByType(&((TESObjectREFR*)infoObj)->extraList);
                         if (!handleTarget)
                             goto LABEL_33;
-                        handleSlot = (char*)&handleTarget->soundId;
+                        handleSlot = (char*)&handleTarget->sound.soundID;
                         if (!BSSoundHandle_IsValid(handleSlot) || !BSSoundHandle_IsPlaying(handleSlot))
                             goto LABEL_33;
                     }

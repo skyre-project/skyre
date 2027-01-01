@@ -41,11 +41,11 @@ struct BGSSaveGameBuffer {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long sub_140442410();           // sub_140442410
     SKD_METHOD void WriteEntryTable();                  // sub_14061dda0
-    SKD_METHOD void Destruct();                         // sub_140639920
+    __declspec(noinline) void Destruct() noexcept;                         // sub_140639920
     SKD_METHOD void SaveDataEndian(const void* src /* src: GUESS (medium) */, unsigned n /* src: GUESS (medium) */, unsigned elementSize /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */); // sub_140639f00
     // one value: the element size is the size itself; more than 8 bytes: an array of 4-byte elements
     __forceinline void SaveDataEndian(const void* src, unsigned n) { SaveDataEndian(src, n, n <= 8 ? n : 4, 0); }
-    SKD_METHOD BGSSaveGameBuffer* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14063a250
+    __declspec(noinline) BGSSaveGameBuffer* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14063a250
     SKD_METHOD void SaveFormID(unsigned* handle /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */);     // sub_14064c5d0
     SKD_METHOD long long ConditionedSaveGameArray(Opaque_14078bf40_container__p* container__p /* src: GUESS (low) */); // sub_14078bf40
     SKD_METHOD void* GlobalSaveGame();                   // sub_1407d9c60

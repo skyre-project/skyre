@@ -14,16 +14,14 @@ extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" char DAT_14194fc50[];
 
-extern "C" unsigned int sub_14084e290() {
+extern "C" unsigned int sub_14084e290() throw(...) {
     // Guard-variable pattern: the hash is computed once, on first call.
     if (CombatInventoryItemMagicT_GetObjectType_4e290_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&CombatInventoryItemMagicT_GetObjectType_4e290_guard);
         if (CombatInventoryItemMagicT_GetObjectType_4e290_guard == -1) {
-            try {
-                unsigned int nameHash = BSCRC32_Hash(str_CombatInventoryItemMagicT);  // src: GUESS (medium)
-                unsigned int mixed = CombatInventoryItemMagic_GetClassType() ^ nameHash;  // src: GUESS (low)
-                CombatInventoryItemMagicT_GetObjectType_4e290_static_int = mixed ^ CombatMagicCasterTargetEffect_GetObjectType_50e70();
-            } catch (...) { throw; }
+            unsigned int nameHash = BSCRC32_Hash(str_CombatInventoryItemMagicT);  // src: GUESS (medium)
+            unsigned int mixed = CombatInventoryItemMagic_GetClassType() ^ nameHash;  // src: GUESS (low)
+            CombatInventoryItemMagicT_GetObjectType_4e290_static_int = mixed ^ CombatMagicCasterTargetEffect_GetObjectType_50e70();
             crt_Init_thread_footer(&CombatInventoryItemMagicT_GetObjectType_4e290_guard);
         }
     }

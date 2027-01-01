@@ -97,21 +97,17 @@ __int64 TESUseItemPackageData::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (me
 // sub_1404a15a0: if flag byte from sub_140637e70 is set, allocate 0x18-byte object via pool, init it, store at a1+8, then call sub_1404a5460.
 void TESUseItemPackageData::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1404a15a0);
-    try {
-        // Read a flag byte from the load buffer; the object is only built when it is set.
-        char bhasLocation /* name src: FO4_PDB */ = 0;  // name was: flag (GUESS high)
-        buf->LoadDataEndian(&bhasLocation, 1);
-        if (bhasLocation) {
-            PackageLocation* object = (PackageLocation*)(MemoryManager::Instance().Allocate(0x18, 0, 0));  // src: GUESS (medium)
-            void* volatile keepAlive = object;  // src: GUESS (low)
-            if (object)
-                object = (PackageLocation*)(PackageLocation_ctor_a3370((char*)object));
-            *(void**)&this->searchLocation = object;
-            // Second stage of loading: sub_1404a5460 is PackageTarget::LoadGame.
-            PackageLocation_LoadGame(object, buf);
-        }
-    } catch (...) {
-        throw;
+    // Read a flag byte from the load buffer; the object is only built when it is set.
+    char bhasLocation /* name src: FO4_PDB */ = 0;  // name was: flag (GUESS high)
+    buf->LoadDataEndian(&bhasLocation, 1);
+    if (bhasLocation) {
+        PackageLocation* object = (PackageLocation*)(MemoryManager::Instance().Allocate(0x18, 0, 0));  // src: GUESS (medium)
+        void* volatile keepAlive = object;  // src: GUESS (low)
+        if (object)
+            object = (PackageLocation*)(PackageLocation_ctor_a3370((char*)object));
+        *(void**)&this->searchLocation = object;
+        // Second stage of loading: sub_1404a5460 is PackageTarget::LoadGame.
+        PackageLocation_LoadGame(object, buf);
     }
 }
 

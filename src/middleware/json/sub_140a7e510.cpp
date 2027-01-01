@@ -14,15 +14,11 @@ static_assert(sizeof(Struct_140a7e510_r) == 0x20, "Struct_140a7e510_r layout");
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 
-extern "C" void* sub_140a7e510() {
-    try {
-        Struct_140a7e510_r* r = (Struct_140a7e510_r*)MemoryManager_Allocate_0b9f0(0x40);
-        r->left = r;
-        r->parent = r;
-        r->right = r;
-        r->colorAndIsNil = 0x101;
-        return r;
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_140a7e510() throw(...) {
+    Struct_140a7e510_r* r = (Struct_140a7e510_r*)MemoryManager_Allocate_0b9f0(0x40);
+    r->left = r;
+    r->parent = r;
+    r->right = r;
+    r->colorAndIsNil = 0x101;
+    return r;
 }

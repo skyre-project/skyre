@@ -1,5 +1,5 @@
 // name: SemaphoreHolder::Release  // src: GUESS (confidence: medium) (ReleaseSemaphore, then interlocked count bump on success)
-#include "types/Struct_140667100.h"
+#include "types/TaskQueueInterface.h"
 #include <windows.h>
 #include <intrin.h>
 
@@ -13,7 +13,7 @@ struct Struct_1406670a0_owner {
 static_assert(sizeof(Struct_1406670a0_owner) == 0x38, "Struct_1406670a0_owner layout");
 }
 
-extern "C" int sub_1406670a0(Struct_140667100* self /* src: GUESS (high) */) {
+extern "C" int sub_1406670a0(TaskQueueInterface* self /* src: GUESS (high) */) {
     Struct_1406670a0_owner* owner = (Struct_1406670a0_owner*)self->secondaryQueue;  // src: GUESS (medium)
     BOOL released = ReleaseSemaphore(*(HANDLE*)&owner->semaphore, 1, nullptr);  // src: GUESS (medium)
     if (released)

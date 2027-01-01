@@ -8,7 +8,7 @@ extern "C" void* DAT_142078fb8;
 struct Setting;
 extern "C" void* GameSettingCollection_GetSingleton(void);  // 1401499e0
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_141740f60(void) {
+extern "C" void sub_141740f60(void) throw(...) {
     try {
         fSpecialLootMaxPCLevelMult_Setting = (void*)desc_1417e0360;
         GameSettingCollection* settingCollection = (GameSettingCollection*)GameSettingCollection_GetSingleton();

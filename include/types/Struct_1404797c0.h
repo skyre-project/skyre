@@ -8,10 +8,10 @@
 #include <stdint.h>
 #include "types/_nested.h"
 
-struct Struct_140479f20;
+struct BGSProcessParams;
 
 struct Struct_1404797c0 {
-    Struct_140479f20* params;                 // 00  // src: FO4_PDB (confidence: high) BGSProcessContext::rParams (old: unk00)
+    BGSProcessParams* params;                 // 00  // src: FO4_PDB (confidence: high) BGSProcessContext::rParams (old: unk00)
     void* execState;                          // 08  // src: FO4_PDB (confidence: high) BGSProcessContext::rExecState (old: unk08)
     char unk10;                               // 10
     unsigned char _pad_11[0x7];

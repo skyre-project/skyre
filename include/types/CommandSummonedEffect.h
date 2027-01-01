@@ -57,7 +57,7 @@ struct CommandSummonedEffect : public ActiveEffect {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~CommandSummonedEffect();            // slot 000
     virtual void* vecDelDtor_13(unsigned int flags) override; // slot 013  retail: sub_1405c5100
-    virtual SKD_METHOD void Start() override;           // slot 014  sub_1405c4fb0
+    virtual __declspec(noinline) void Start() override;           // slot 014  sub_1405c4fb0
 
     // flat union member was: const CommandSummonedEffect_vtbl* vtbl;       // classhdr: vtable access
 

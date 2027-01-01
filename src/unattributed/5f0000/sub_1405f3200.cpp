@@ -54,43 +54,39 @@ extern "C" void* BSPlatform_BSLegalDocument_ctor(void* dst, const void* src);  /
 
 extern "C" char* sub_1405f3200(Struct_1405f3200_record* record /* src: GUESS (medium) */, int id /* src: GUESS (medium) */,
                                const char* name /* src: GUESS (medium) */, int flags /* src: GUESS (low) */,
-                               Struct_1405f3200_srcArray* srcArray /* src: GUESS (medium) */) {
-    try {
-        record->entryId = id;
-        Struct_1405f3200_nameField* nameField = (Struct_1405f3200_nameField*)&record->name;  // src: GUESS (low) (string field at +8)
-        nameField->text = 0;
-        nameField->unk08 = 0;
-        BSString_Set_0d710(nameField, name, 0);  // BSString::Set
-        record->flags = flags;
-        record->unk28 = 0;
-        record->unk30 = 0;
-        BSTArrayHeapAllocator_ctor(&record->documents);  // src: GUESS (low)
-        BSTArrayBase_ctor(&record->documentCount);  // src: GUESS (low)
-        void* ctorArgs[2];  // src: GUESS (low) (argument pair for array init)
-        ctorArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        ctorArgs[1] = &record->documents;
-        BSTArrayBase_InitialReserve(&record->documentCount, ctorArgs, srcArray->count, 0x40);  // src: GUESS (low)
-        ctorArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-        unsigned srcCount = srcArray->count;  // src: GUESS (medium) (entry count)
-        if (srcCount) {
-            char* srcCur = (char*)srcArray->entries;  // src: GUESS (medium) (first entry)
-            char* srcEnd = srcCur + ((unsigned long long)srcCount << 6);  // src: GUESS (medium) (one past last)
-            if (srcCur != srcEnd) {
-                do {
-                    void* addArgs[2];  // src: GUESS (low) (argument pair for append)
-                    addArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                    addArgs[1] = &record->documents;
-                    unsigned slot = BSTArrayBase_AddUninitialized(&record->documentCount, addArgs,  // BSTArrayBase::ReserveSlot
-                                                                  record->documentCapacity, 0x40);  // src: GUESS (medium) (returned index)
-                    addArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-                    if (slot != 0xFFFFFFFF)
-                        BSPlatform_BSLegalDocument_ctor((char*)record->documents + ((unsigned long long)slot << 6), srcCur);  // src: GUESS (low)
-                    srcCur += 0x40;
-                } while (srcCur != srcEnd);
-            }
+                               Struct_1405f3200_srcArray* srcArray /* src: GUESS (medium) */) throw(...) {
+    record->entryId = id;
+    Struct_1405f3200_nameField* nameField = (Struct_1405f3200_nameField*)&record->name;  // src: GUESS (low) (string field at +8)
+    nameField->text = 0;
+    nameField->unk08 = 0;
+    BSString_Set_0d710(nameField, name, 0);  // BSString::Set
+    record->flags = flags;
+    record->unk28 = 0;
+    record->unk30 = 0;
+    BSTArrayHeapAllocator_ctor(&record->documents);  // src: GUESS (low)
+    BSTArrayBase_ctor(&record->documentCount);  // src: GUESS (low)
+    void* ctorArgs[2];  // src: GUESS (low) (argument pair for array init)
+    ctorArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    ctorArgs[1] = &record->documents;
+    BSTArrayBase_InitialReserve(&record->documentCount, ctorArgs, srcArray->count, 0x40);  // src: GUESS (low)
+    ctorArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
+    unsigned srcCount = srcArray->count;  // src: GUESS (medium) (entry count)
+    if (srcCount) {
+        char* srcCur = (char*)srcArray->entries;  // src: GUESS (medium) (first entry)
+        char* srcEnd = srcCur + ((unsigned long long)srcCount << 6);  // src: GUESS (medium) (one past last)
+        if (srcCur != srcEnd) {
+            do {
+                void* addArgs[2];  // src: GUESS (low) (argument pair for append)
+                addArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+                addArgs[1] = &record->documents;
+                unsigned slot = BSTArrayBase_AddUninitialized(&record->documentCount, addArgs,  // BSTArrayBase::ReserveSlot
+                                                              record->documentCapacity, 0x40);  // src: GUESS (medium) (returned index)
+                addArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
+                if (slot != 0xFFFFFFFF)
+                    BSPlatform_BSLegalDocument_ctor((char*)record->documents + ((unsigned long long)slot << 6), srcCur);  // src: GUESS (low)
+                srcCur += 0x40;
+            } while (srcCur != srcEnd);
         }
-        return (char*)record;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    return (char*)record;  // src: GUESS (low)
 }

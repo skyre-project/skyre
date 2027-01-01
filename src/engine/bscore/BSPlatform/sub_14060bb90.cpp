@@ -1,7 +1,7 @@
 // name: BSPlatform::IterateDataDirectory  // src: GUESS (confidence: medium) (builds "<game>/data" path, opens directory iterator, calls per-entry callback until status changes)
 // sub_14060bb90: iterate files in data directory and invoke sub_14060cfd0 on each
 #include "types/BSGameDataSystemUtility.h"
-#include "types/Struct_140ec0af0.h"
+#include "types/BSSystemDir.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 

@@ -8,5 +8,5 @@
 
 struct CombatBehaviorTreeNode;  // classhdr: method type
 struct CombatBehaviorFallbackSelector {
-    static SKD_METHOD CombatBehaviorTreeNode* Create(); // sub_1408879b0
+    static __declspec(noinline) CombatBehaviorTreeNode* Create(); // sub_1408879b0
 };

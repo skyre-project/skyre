@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct BSRayCastPathRequest {
-    SKD_METHOD void Destruct();                         // sub_1408e3420
+    __declspec(noinline) void Destruct();                         // sub_1408e3420
 };

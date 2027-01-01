@@ -11,13 +11,9 @@ extern "C" char DAT_1420d6ba0;
 extern "C" void* DAT_1420d6b98;
 
 extern "C" void sub_1417c1790(void) noexcept {
-    try {
-        g_BSResource_LooseFileLocation = (void*)vtbl_1417ff6e0;
-        ((void (*)(void*))BSFixedString_Release)((void*)BSShaderCache_WriteEntryKeys_static_BSFixedString);
-        g_BSResource_LooseFileLocation = (void*)vtbl_1417ff5b8;
-        if (DAT_1420d6ba0)
-            (*(void (**)(void*))BSResource_Location_vftable_slot2)((void*)&g_BSResource_LooseFileLocation);
-    } catch (...) {
-        throw;
-    }
+    g_BSResource_LooseFileLocation = (void*)vtbl_1417ff6e0;
+    ((void (*)(void*))BSFixedString_Release)((void*)BSShaderCache_WriteEntryKeys_static_BSFixedString);
+    g_BSResource_LooseFileLocation = (void*)vtbl_1417ff5b8;
+    if (DAT_1420d6ba0)
+        (*(void (**)(void*))BSResource_Location_vftable_slot2)((void*)&g_BSResource_LooseFileLocation);
 }

@@ -15,6 +15,7 @@
 #include "types/BSXAudio2GameSound.h"
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 
 namespace {
 // Struct_g_pMonitorAPO_el: the fields this code uses; src: SHAPE (5 accesses, class not known)
@@ -112,7 +113,6 @@ struct Struct_140cd7cc0_endpoint {
 static_assert(sizeof(Struct_140cd7cc0_endpoint) == 0x8, "Struct_140cd7cc0_endpoint layout");
 }
 
-extern "C" unsigned DAT_14369a278;
 extern "C" char* BSAudio_ctor(char* a);  // 140cd4bb0
 extern "C" char DAT_141a20ca0[];
 extern "C" __declspec(dllimport) void __stdcall CoUninitialize(void);
@@ -214,33 +214,12 @@ __forceinline void** GetTable() noexcept {
 extern "C" void* DAT_1420cc310;
 extern "C" char DAT_141a204c8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_140cd8360_Creator_DAT_1432739d8: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_140cd8360_Creator_DAT_1432739d8 {
-    unsigned char _pad_0[0x4];
-    unsigned char unk04[0x8];           // 04
-    unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
-    unsigned char _pad_18[0xC0];
-    unsigned long long unkD8;  // D8
-};
-static_assert(sizeof(Struct_140cd8360_Creator_DAT_1432739d8) == 0xE0, "Struct_140cd8360_Creator_DAT_1432739d8 layout");
-}
 struct MemoryManager;
 extern "C" void BucketHashTable_Insert(void* table, void* key, void* creatorRef);  // 140cd6440
 extern "C" void* vtbl_141a20de0[];
 extern "C" void* vtbl_141a20e00[];
-extern "C" char DAT_1432739d8[];
-extern "C" int DAT_143273ab8;
 extern "C" char DAT_143273af0[];
 extern "C" void* DAT_143273b00;
-extern "C" char DAT_1420cc30c[];
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" void crt_Init_thread_header(void*);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(void*);  // 1415a7cac
-extern "C" int crt_atexit(void (*)());  // 1415a7930
-extern "C" void BSAudio_ClearEntryArray_On();  // 1417b0e40
-extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
 // 1415a97f8
 namespace {
 struct Creator {
@@ -251,20 +230,9 @@ struct Creator {
     static void operator delete(void* p) { ((void (*)(void*, unsigned long long))operator_delete_sized)(p, 8); }
     Creator() {
         vt = vtbl_141a20de0;
-        if (BSXAudio2Audio_InitSDM_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&BSXAudio2Audio_InitSDM_guard);
-            if (BSXAudio2Audio_InitSDM_guard == -1) {
-                crt_memset(BSXAudio2Audio_InitSDM_static_data_2, 0, 0xe0);
-                *(unsigned long long*)&((Struct_140cd8360_Creator_DAT_1432739d8*)BSXAudio2Audio_InitSDM_static_data_2)->unk04[0] = 0;
-                ((Struct_140cd8360_Creator_DAT_1432739d8*)BSXAudio2Audio_InitSDM_static_data_2)->unk0C = 0;
-                ((Struct_140cd8360_Creator_DAT_1432739d8*)BSXAudio2Audio_InitSDM_static_data_2)->unk10 = BSXAudio2Audio_InitSDM_static_data;
-                ((Struct_140cd8360_Creator_DAT_1432739d8*)BSXAudio2Audio_InitSDM_static_data_2)->unkD8 = 0;
-                crt_atexit(BSAudio_ClearEntryArray_On);
-                crt_Init_thread_footer(&BSXAudio2Audio_InitSDM_guard);
-            }
-        }
+        creator_managers::AudioImplementations* audioImplementations = creator_managers::AudioImplementations::GetSingleton();
         Creator* ref = this;
-        BucketHashTable_Insert(BSXAudio2Audio_InitSDM_static_data_2, g_strXAudio2, &ref);
+        BucketHashTable_Insert(&audioImplementations->creators, g_strXAudio2, &ref);
         vt = vtbl_141a20e00;
     }
 };

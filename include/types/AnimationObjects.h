@@ -20,7 +20,7 @@ struct AnimationObjects {
     SKD_METHOD void ReleaseAnimationObjects();          // sub_1407d8420
     SKD_METHOD volatile long* ShowDebugText(void* logger__p, int* filterType /* src: GUESS (low) */); // sub_1407d8b60
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1407d8da0
-    SKD_METHOD void Destruct_1407d7d40();               // sub_1407d7d40
+    __declspec(noinline) void Destruct_1407d7d40();               // sub_1407d7d40
     SKD_METHOD bool GetUsingAnimationObject(unsigned int* key /* src: GUESS (medium) */); // sub_1407d84f0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known

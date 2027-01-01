@@ -5,14 +5,14 @@
 #include "types/hkClassNameRegistry.h"
 #include "types/hkBuiltinTypeRegistry.h"
 #include "types/hkReferencedObject.h"
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 #include "global_names.h"  // global names
 
 struct RefObj;
 extern "C" char DAT_141a1b990[];
 extern "C" void* DAT_143260f70;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 
 extern "C" char* sub_140cbf540(hkPackfileData* self) {
     (*(void**)self) = hkPackfileData_vftable;

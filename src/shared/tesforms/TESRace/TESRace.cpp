@@ -1132,14 +1132,6 @@ static_assert(sizeof(Struct_1403e9510_self) == 0x460, "Struct_1403e9510_self lay
 }
 #pragma optimize("t", on)
 namespace {
-// Struct_1403e35f0_a1: a record only this function uses, as far as it is known; src: SHAPE (used as TESRace by the code it comes from or goes to, field names from there)
-struct Struct_1403e35f0_a1 {
-    unsigned char _pad_0[0x98];
-    unsigned char skeletonModels[0x8];  // 98  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403e35f0_a1) == 0xA0, "Struct_1403e35f0_a1 layout");
-}
-namespace {
 // Struct_1403e35f0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e35f0_v3 {
     unsigned char _pad_0[0x8];
@@ -1200,15 +1192,6 @@ struct Struct_1403e6b80_slot {
 static_assert(sizeof(Struct_1403e6b80_slot) == 0x4B0, "Struct_1403e6b80_slot layout");
 }
 extern "C" long long BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Remove(void* list, int idx, int flag);  // 140391110
-namespace {
-// Struct_1403e8300_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1403e8300_a1 {
-    unsigned char _pad_0[0x428];
-    signed char validEquipTypes;  // 428  src: GUESS (low) (field of TESRace)
-};
-static_assert(sizeof(Struct_1403e8300_a1) == 0x429, "Struct_1403e8300_a1 layout");
-}
-
 // sub_1401c50d0  name: `anonymous namespace'::SortRaceArray  // src: FO4_PDB (order: between 1401c0c10 and 1401c6fc0; same size, bytes alike, no other candidate close; FO4 size 92, here 92)
 int TESRace::CompareEditorID(TESRace* rhs /* src: GUESS (medium) */) {
     SKD_FN(1401c50d0);
@@ -2347,7 +2330,7 @@ bool TESRace::GetPlayable() {
 // locals: src: GUESS (confidence: medium) (named from their use)
 long long TESRace::GetModelLength(int modelIndex /* src: GUESS (medium) */) {
     SKD_FN(1403e35f0);
-    Struct_1403e35f0_a1* racePtr = (Struct_1403e35f0_a1*)this;
+    TESRace* racePtr = (TESRace*)this;
     s64 idx = modelIndex;
     Struct_1403e35f0_v3* modelSlot = (Struct_1403e35f0_v3*)((char*)racePtr + 8 * (idx * 5 + 0x13));
     if (!(unsigned)((long long (*)(void* self))BSFixedString_length)(&modelSlot->modelPath))
@@ -2430,6 +2413,6 @@ __int64 TESRace::RemoveDefaultHeadPart(int slotIndex /* src: GUESS (medium) */, 
 // sub_1403e8300: checks if any of bits 1..6 in byte at +0x428 are set
 bool TESRace::QCanUseMeleeWeapons() {
     SKD_FN(1403e8300);
-    Struct_1403e8300_a1* racePtr = (Struct_1403e8300_a1*)this;
+    TESRace* racePtr = (TESRace*)this;
     return (static_cast<uint8_t>(racePtr->validEquipTypes) & 0x7Eu) > 0;
 }

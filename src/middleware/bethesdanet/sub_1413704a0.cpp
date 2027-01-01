@@ -1,6 +1,6 @@
 // name: bnet::Mods::UploadPartRequest::OnResponse  // src: GUESS (confidence: medium) (slot 3 of its vtable, the answer handler: keeps the answer, checks the status and reads the JSON or fails; class from the error texts of its answer handler)
 // sub_1413704a0: handles UploadPartRequest JSON response and populates result or error
-#include "types/Struct_14134a900.h"
+#include "bnet_http_response.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
@@ -64,10 +64,10 @@ struct ErrorBuf {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void** sub_1413704a0(void** client /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14134a900* reply /* src: GUESS (medium) */) {
+extern "C" void** sub_1413704a0(void** client /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     void* resp_node = out;
     sub_1413709f0(client, reply);
-    long long mappedError = bnet_Mods_MapError(reply->status, reply->errorCode, reply->errorContext);
+    long long mappedError = bnet_Mods_MapError(reply->status, reply->code, reply->context);
     if (bnet_HttpResponse_HasError((char*)reply)) {
         (*(void (**)(void*, void*, long long))(*(char**)client + 0x20))(client, out, mappedError);
     } else {

@@ -83,14 +83,6 @@ struct Elem {
 };
 }
 // sub_140f8fa70: calls sub_140ef8a30(this+4, 0.0f, 0.0f, 0.0f, 0.0f) and returns this.
-namespace {
-// Struct_140f8fa70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f8fa70_self {
-    unsigned char _pad_0[0x4];
-    unsigned char rotation[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f8fa70_self) == 0x8, "Struct_140f8fa70_self layout");
-}
 extern "C" char* NiQuaternion_ctor_f8a30(void* a, float b, float c, float d, float e);  // 140ef8a30
 
 // sub_140f8f440  name: NiBezRotKey::CreateFromStream  // src: FO4_PDB (?CreateFromStream@NiBezRotKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.4, 2.6 above the next one)
@@ -147,26 +139,22 @@ long long NiBezRotKey::SaveToStream(NiStream* obj /* src: GUESS (medium) */, cha
 // static
 unsigned long long* NiBezRotKey::CreateArray(unsigned int count /* src: GUESS (high) */) {
     SKD_FN(140f8f5d0);
-    try {
-        u64 count64 = count;  // src: GUESS (medium)
-        u64 product_hi;  // src: GUESS (medium)
-        unsigned long long product_lo = _umul128(0x24ull, count, &product_hi);  // src: GUESS (medium)
-        // Saturate the byte size if the 128-bit product overflowed.
-        u64 byte_size = product_hi ? 0xFFFFFFFFFFFFFFFFull : product_lo;  // src: GUESS (medium)
-        u64 alloc_size = byte_size + 8;  // src: GUESS (medium)
-        if (alloc_size < byte_size)
-            alloc_size = 0xFFFFFFFFFFFFFFFFull;
-        unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(alloc_size, 0, false);  // src: GUESS (medium)
-        if (!block)
-            return nullptr;
-        // Header slot holds the element count.
-        *block = count64;
-        unsigned long long* elements = block + 1;  // src: GUESS (high)
-        EHVectorConstructorIterator(block + 1, 0x24, count64, (void(__cdecl*)(void*))NiBezRotKey_ctor, EmptyFunction_8faa0);
-        return elements;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    u64 count64 = count;  // src: GUESS (medium)
+    u64 product_hi;  // src: GUESS (medium)
+    unsigned long long product_lo = _umul128(0x24ull, count, &product_hi);  // src: GUESS (medium)
+    // Saturate the byte size if the 128-bit product overflowed.
+    u64 byte_size = product_hi ? 0xFFFFFFFFFFFFFFFFull : product_lo;  // src: GUESS (medium)
+    u64 alloc_size = byte_size + 8;  // src: GUESS (medium)
+    if (alloc_size < byte_size)
+        alloc_size = 0xFFFFFFFFFFFFFFFFull;
+    unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(alloc_size, 0, false);  // src: GUESS (medium)
+    if (!block)
+        return nullptr;
+    // Header slot holds the element count.
+    *block = count64;
+    unsigned long long* elements = block + 1;  // src: GUESS (high)
+    EHVectorConstructorIterator(block + 1, 0x24, count64, (void(__cdecl*)(void*))NiBezRotKey_ctor, EmptyFunction_8faa0);
+    return elements;  // src: GUESS (low)
 }
 
 // sub_140f8f6e0  name: NiBezRotKey::Insert  // src: FO4_PDB (?Insert@NiBezRotKey@@KA_NMAEAPEAVNiAnimationKey@@AEAI@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
@@ -273,7 +261,7 @@ void NiBezRotKey::FillDerivedVals(void* a1__p, unsigned int elemCount /* src: GU
 // sub_140f8fa70: calls sub_140ef8a30(this+4, 0.0f, 0.0f, 0.0f, 0.0f) and returns this.
 char* NiBezRotKey::Construct_140f8fa70() {
     SKD_FN(140f8fa70);
-    Struct_140f8fa70_self* self /* src: GUESS (high) */ = (Struct_140f8fa70_self*)this;
+    NiBezRotKey* self /* src: GUESS (high) */ = (NiBezRotKey*)this;
     // Zero the four floats at offset 4 of the object; the object itself is returned.
     NiQuaternion_ctor_f8a30(&self->rotation, 0.0f, 0.0f, 0.0f, 0.0f);  // src: GUESS (low)
     return (char*)self;  // src: GUESS (low)

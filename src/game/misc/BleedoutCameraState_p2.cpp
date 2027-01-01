@@ -86,8 +86,6 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" __declspec(thread) int _Init_thread_epoch;
-namespace {
-}
 // 140ef9110
 namespace {
 struct RefRelease {
@@ -103,15 +101,8 @@ struct RefRelease {
 }
 struct Actor;
 namespace {
-// Struct_1408f4370_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// BleedoutCameraState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BleedoutCameraState at the same offsets
-struct Struct_1408f4370_self {
-    unsigned char _pad_0[0x10];
-    void* camera;  // 10  src: GUESS (low) (field of BleedoutCameraState)
-    unsigned char _pad_18[0x108];
-    void* animatedBone;  // 120
-};
-static_assert(sizeof(Struct_1408f4370_self) == 0x128, "Struct_1408f4370_self layout");
 }
 namespace {
 // Struct_1408f4370_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -280,7 +271,7 @@ void BleedoutCameraState::UpdateRotation_1408f4450(float* q /* src: GUESS (low) 
 // sub_1408f4370  name: BleedoutCameraState::GetTargetPos  // src: FO4_PDB (BleedoutCameraState::GetTargetPos, Diaphora partial match (Local affinity, ratio 0.719), agrees with candidate rank 1)
 long long BleedoutCameraState::GetTargetPos(float* outVec /* src: GUESS (medium) */) {
     SKD_FN(1408f4370);
-    Struct_1408f4370_self* self = (Struct_1408f4370_self*)this;
+    BleedoutCameraState* self = (BleedoutCameraState*)this;
     Actor* ref = nullptr;  // src: GUESS (medium) out-param filled by sub_1408fb240, released at end
     if (((unsigned char (*)(char*, char**))PlayerCamera_GetCameraTarget)((char*)self->camera, (char**)&ref)) {
         Struct_1408f4370_src* src = (Struct_1408f4370_src*)self->animatedBone;  // src: GUESS (medium) cached vector holder

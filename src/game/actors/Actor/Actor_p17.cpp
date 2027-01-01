@@ -2,6 +2,7 @@
 // Layout: types/Actor.h
 // Part 17: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "types/MagicTarget.h"
+struct BipedAnim;
 #include "types/InventoryChanges.h"
 #include "types/IMovementQueryDeltas.h"
 #include "types/IMovementControllerRegisterInterface.h"
@@ -15,7 +16,7 @@
 #include "types/TESBoundObject.h"
 #include "skd_ints.h"
 #include <windows.h>
-#include "types/Struct_140547a50.h"
+#include "types/_nested.h"
 #include "types/TESIdleForm.h"
 #include <stddef.h>
 #include <string.h>
@@ -31,8 +32,7 @@
 #include "types/NiAVObject.h"
 #include "types/FixedStrings.h"
 #include "types/NiCamera.h"
-#include "types/Struct_1401944d0.h"
-#include "types/Struct_140195980.h"
+#include "types/ModelLoader.h"
 #include "types/TESForm.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -54,7 +54,6 @@
 #include "types/ActorState.h"
 #include "global_names.h"  // global names
 #include "types/ItemChange.h"
-#include "types/Struct_140339670.h"
 #include "types/TESFaction.h"
 
 namespace {
@@ -597,7 +596,7 @@ void Actor::ReleaseEquippedHandle(unsigned int slot /* src: GUESS (low) */, s64*
 
 // sub_1403b98d0  name: Actor::MatchScrapName  // src: GUESS (confidence: low) (builds a one-entry BSScrapArray from source+0x50 name field, then forwards to sub_140547910 matcher)
 // Builds a one-element scrap string array from a source's name field and forwards it to the matcher.
-unsigned char Actor::MatchScrapName(TESIdleForm* source /* src: GUESS (medium) */, Struct_140547a50* ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {
+unsigned char Actor::MatchScrapName(TESIdleForm* source /* src: GUESS (medium) */, clib::BSScrapArray<void>* ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {
     SKD_FN(1403b98d0);
     Pair scrap;  // src: GUESS (medium) â€” one-element scrap string array
     Grow(&scrap.h, AF(&scrap.a));
@@ -618,7 +617,7 @@ float Actor::GetScaledValue(float arg /* src: GUESS (low) */) {
 // sub_140547910  name: AnimationSystemUtils::GetClipInfoFromEvent  // src: GUESS (confidence: high) (TESObjectREFR overload: fetches the graph manager and forwards to the manager overload of the same name)
 // sub_140547910 -- fetch a counted object through the provider at +0x38 (virtual +0x10 fills an out ref), and if present
 // run sub_140547a50(obj, id, a, b) on it; the ref is released on exit. Returns the result (0 when nothing fetched).
-unsigned char Actor::GetClipInfoFromEvent(void* ctx__p, unsigned id /* src: GUESS (low) id forwarded to callee */, Struct_140547a50* extra /* src: GUESS (low) passed through to callee */) {
+unsigned char Actor::GetClipInfoFromEvent(void* ctx__p, unsigned id /* src: GUESS (low) id forwarded to callee */, clib::BSScrapArray<void>* extra /* src: GUESS (low) passed through to callee */) {
     SKD_FN(140547910);
     Opaque_140547910_ctx* ctx /* src: GUESS (low) passed through to callee */ = (Opaque_140547910_ctx*)ctx__p;
     unsigned char result = 0;  // src: GUESS (medium) 0 when nothing was fetched
@@ -876,9 +875,9 @@ char Actor::UpdateSkyCellSkin() {
         ref->AddObjectToContainer(itemForm, nullptr, 1, nullptr);
     if (ref->Get3D2()) {
         TESNPC* objRefAgain = (TESNPC*)(self->data.objectReference);  // src: GUESS (low)
-        Struct_1401944d0* biped = (Struct_1401944d0*)ref->GetBiped2();  // src: GUESS (medium)
+        BipedAnim** biped = (BipedAnim**)ref->GetBiped2();  // src: GUESS (medium)
         objRefAgain->InitParts(ref, (Opaque_1403c2ae0_biped__p*)biped, true);
-        Struct_140195980* handle = (Struct_140195980*)ModelLoader_pInstance;  // src: GUESS (low)
+        ModelLoader* handle = (ModelLoader*)ModelLoader_pInstance;  // src: GUESS (low)
         unsigned slot = g_tes->GetCellPriority(self->parentCell, nullptr);  // src: GUESS (low)
         ModelLoader_QueueReference((long long)handle, ref, slot, 1);
         AIProcess_Set3DUpdateFlag((char*)self->currentProcess, (char*)0x81);
@@ -902,9 +901,9 @@ void Actor::RemoveFarSkinObject() {
         if (linkedChild != 0) {
             long long obj3D = (long long)this->Get3D2();  // src: GUESS (medium) result of vcall 0x380 (Get3D2-like)
             if (obj3D != 0) {
-                Struct_140195980* modelQueue = (Struct_140195980*)ModelLoader_pInstance;  // src: GUESS (medium) first arg to FindOrCreateQueuedModel
+                ModelLoader* modelQueue = (ModelLoader*)ModelLoader_pInstance;  // src: GUESS (medium) first arg to FindOrCreateQueuedModel
                 unsigned bucket = g_tes->GetCellPriority((TESObjectCELL*)(long long)this->parentCell, 0);  // src: GUESS (medium) grid distance bucket of parent cell
-                ((void (*)(Struct_140195980* g, TESObjectREFR* self, unsigned a, bool b))ModelLoader_QueueReference)(modelQueue, this, bucket, 1);
+                ((void (*)(ModelLoader* g, TESObjectREFR* self, unsigned a, bool b))ModelLoader_QueueReference)(modelQueue, this, bucket, 1);
                 ((void (*)(void* p, int a))AIProcess_Set3DUpdateFlag)(this->currentProcess, 0xC1);
             }
         }
@@ -1611,7 +1610,7 @@ bool Actor::IsAngryWithPlayer() {
                 if (process) {
                     TESPackage* packageRecord = process->currentPackage.package;  // src: GUESS (medium) (current package)
                     if (!packageRecord || (unsigned char)((char)packageRecord->packData.packType - 0x22) > 1) {
-                        Struct_140339670* itemNode = (Struct_140339670*)ExtraDataList_GetPlayerCrimeList(&this->extraList);  // src: GUESS (medium) (inventory list head)
+                        clib::BSSimpleList<void*>* itemNode = (clib::BSSimpleList<void*>*)ExtraDataList_GetPlayerCrimeList(&this->extraList);  // src: GUESS (medium) (inventory list head)
                         int valueSum = 0;  // src: GUESS (high) (summed item values)
                         unsigned handle;  // src: GUESS (medium) (owner handle)
                         if (this->_refCount & 0x3ff) {

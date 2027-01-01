@@ -107,18 +107,14 @@ void ModManager__ReportMod_ConfirmCallback::Execute(char mode /* src: GUESS (med
 // Teardown for IMessageBoxCallback: releases member at +0x10 if flag 0x40, resets vptr, optionally frees (size 0x28).
 ModManager__ReportMod_ConfirmCallback* ModManager__ReportMod_ConfirmCallback::Destruct_1405b7ef0(char freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1405b7ef0);
-    try {
-        // flag 0x40 in reportModType marks an owned reportModObjectInterface that must be released first
-        if ((this->reportModType & 0x40) != 0) {
-            GFxValue_ObjectInterface_ObjectRelease(this->reportModObjectInterface, &this->reportModObjectInterface, this->reportModValue);
-            this->reportModObjectInterface = 0;
-        }
-        *(void**)this = IMessageBoxCallback_vftable;
-        // bit 0 requests the deallocation of the 0x28-byte object
-        if ((freeFlag & 1) != 0)
-            operator_delete_sized(this, 0x28);
-        return this;
-    } catch (...) {
-        throw;
+    // flag 0x40 in reportModType marks an owned reportModObjectInterface that must be released first
+    if ((this->reportModType & 0x40) != 0) {
+        GFxValue_ObjectInterface_ObjectRelease(this->reportModObjectInterface, &this->reportModObjectInterface, this->reportModValue);
+        this->reportModObjectInterface = 0;
     }
+    *(void**)this = IMessageBoxCallback_vftable;
+    // bit 0 requests the deallocation of the 0x28-byte object
+    if ((freeFlag & 1) != 0)
+        operator_delete_sized(this, 0x28);
+    return this;
 }

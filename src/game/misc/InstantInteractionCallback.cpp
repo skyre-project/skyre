@@ -9,15 +9,6 @@
 struct AIProcess;
 struct Actor;
 
-namespace {
-// Struct_14071d1d0_p: a record only this function uses, as far as it is known; src: SHAPE (used as InstantInteractionCallback by the code it comes from or goes to, field names from there)
-struct Struct_14071d1d0_p {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x10];
-    unsigned char animationEvent[0x8];  // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14071d1d0_p) == 0x20, "Struct_14071d1d0_p layout");
-}
 extern "C" char DAT_1419215a0[];
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void ReturnObjectArrayToPool(void* self, char flag);  // 1406bd610
@@ -30,14 +21,10 @@ extern "C" char DAT_14191c118[];
 // Constructs InstantInteractionCallback at self: flag=0, vptr, payload, embedded sub-object via sub_140eb1040.
 InstantInteractionCallback* InstantInteractionCallback::Construct(Actor* payload /* src: GUESS (medium) */, void* const* src /* src: GUESS (medium) */) {
     SKD_FN(14071a730);
-    try {
-        this->BSIntrusiveRefCounted::_refCount = 0;
-        (*(void**)this) = InstantInteractionCallback_vftable;
-        this->actor = payload;
-        BSFixedString_ctor_b1040(&this->animationEvent, (void*)src);
-    } catch (...) {
-        throw;
-    }
+    this->BSIntrusiveRefCounted::_refCount = 0;
+    (*(void**)this) = InstantInteractionCallback_vftable;
+    this->actor = payload;
+    BSFixedString_ctor_b1040(&this->animationEvent, (void*)src);
     return this;
 }
 
@@ -67,9 +54,9 @@ void InstantInteractionCallback::DoAnimationSetLoadedCallback(unsigned int idx /
 // sub_14071d1d0: scalar deleting dtor for IAnimationSetCallbackFunctor (member dtor at +0x18, vptr, optional sized free)
 void* InstantInteractionCallback::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14071d1d0);
-    Struct_14071d1d0_p* p = (Struct_14071d1d0_p*)this;
+    InstantInteractionCallback* p = (InstantInteractionCallback*)this;
     BSFixedString_Release(&p->animationEvent);
-    p->vtbl = IAnimationSetCallbackFunctor_vftable;
+    (*(void**)p) = IAnimationSetCallbackFunctor_vftable;
     if (deleteFlags & 1)
         ((void (*)(void*, unsigned int))operator_delete_sized)(p, 0x20);
     return p;

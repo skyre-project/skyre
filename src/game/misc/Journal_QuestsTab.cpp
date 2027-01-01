@@ -127,19 +127,15 @@ extern "C" unsigned DAT_143230774;
 Journal_QuestsTab* Journal_QuestsTab::Construct() {
     SKD_FN(1409a1450);
     Journal_QuestsTab* self /* src: GUESS (medium) */ = this;
-    try {
-        // first vptr, then refcount=1 at +0x8
-        *(void**)self = GRefCountImplCore_vftable;
-        this->_refCount = 1;
-        this->view = 0;
-        // final vptr for this class
-        *(void**)self = Journal_QuestsTab_vftable;
-        this->titleList.objectInterface = 0;
-        this->titleList.type = 0;
-        *(char*)&self->ownsPlayerMarker = MapMarker_CreatePlayerMarker();  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // first vptr, then refcount=1 at +0x8
+    *(void**)self = GRefCountImplCore_vftable;
+    this->_refCount = 1;
+    this->view = 0;
+    // final vptr for this class
+    *(void**)self = Journal_QuestsTab_vftable;
+    this->titleList.objectInterface = 0;
+    this->titleList.type = 0;
+    *(char*)&self->ownsPlayerMarker = MapMarker_CreatePlayerMarker();  // src: GUESS (low)
     return self;  // src: GUESS (low)
 }
 
@@ -149,23 +145,19 @@ void Journal_QuestsTab::Destruct() {
     SKD_FN(1409a14b0);
     Journal_QuestsTab* const self_ = this;
     Journal_QuestsTab* self = this;
-    try {
-        *(void**)self = Journal_QuestsTab_vftable;
-        if (self->ownsPlayerMarker)
-            MapMarker_DeletePlayerMarker();
-        // flag 0x40 marks an owned GFxValue; release it before clearing the slot
-        if ((int)self->titleList.type & 0x40) {
-            GFxValue_ObjectInterface_ObjectRelease(self->titleList.objectInterface, &self->titleList, (int*)self->titleList.value);
-            self->titleList.objectInterface = 0;
-        }
-        *(void**)self = JournalTab_vftable;
-        void* child = self_->view;  // src: GUESS (medium)
-        if (child)
-            ((GFxMovieView*)child)->vtbl->Release((GFxMovieView*)child);
-        *(void**)self = FxDelegateHandler_vftable;
-    } catch (...) {
-        throw;
+    *(void**)self = Journal_QuestsTab_vftable;
+    if (self->ownsPlayerMarker)
+        MapMarker_DeletePlayerMarker();
+    // flag 0x40 marks an owned GFxValue; release it before clearing the slot
+    if ((int)self->titleList.type & 0x40) {
+        GFxValue_ObjectInterface_ObjectRelease(self->titleList.objectInterface, &self->titleList, (int*)self->titleList.value);
+        self->titleList.objectInterface = 0;
     }
+    *(void**)self = JournalTab_vftable;
+    void* child = self_->view;  // src: GUESS (medium)
+    if (child)
+        ((GFxMovieView*)child)->vtbl->Release((GFxMovieView*)child);
+    *(void**)self = FxDelegateHandler_vftable;
     GRefCountImplCore_dtor_f3100(this);
 }
 

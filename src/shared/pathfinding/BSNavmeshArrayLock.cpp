@@ -6,8 +6,6 @@
 #include "skd_ints.h"
 #include "ref28_spin_guards.h"
 namespace {
-}
-namespace {
 // Struct_1411ead60_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411ead60_obj {
     unsigned char _pad_0[0x28];
@@ -35,15 +33,6 @@ __forceinline void DecRef(long long* p) {
     if (_InterlockedExchangeAdd((long*)(p + 1), -1) == 1)
         ((PolymorphicObject*)p)->DeletingDtor(1);
 }
-}
-namespace {
-// Struct_1411eb3c0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411eb3c0_arr {
-    unsigned int hdr;  // 00  src: GUESS (low)
-    unsigned char _pad_4[0x104];
-    unsigned int count;  // 108  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411eb3c0_arr) == 0x10C, "Struct_1411eb3c0_arr layout");
 }
 extern "C" bool BSTSmallArrayHeapAllocatorCore_Allocate(void*, unsigned int, unsigned int, unsigned int);
 extern "C" bool BSTSmallArrayHeapAllocatorCore_Reallocate(void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
@@ -93,7 +82,7 @@ int* BSNavmeshArrayLock::Construct_1411ead60(void* src__p) {
 // through the shared grow routines; shrinking releases the tail (sub_1411eafe0). Stores the new count at +0x108.
 char BSNavmeshArrayLock::SetSize(unsigned newCount /* src: GUESS (high) */) {
     SKD_FN(1411eb3c0);
-    Struct_1411eb3c0_arr* arr /* src: GUESS (high) */ = (Struct_1411eb3c0_arr*)this;
+    BSNavmeshArrayLock* arr /* src: GUESS (high) */ = (BSNavmeshArrayLock*)this;
     char ok = 1;  // src: GUESS (medium)
     if (newCount == 0) {
         unsigned* slots = (unsigned*)arr + 2;  // src: GUESS (medium) element storage base

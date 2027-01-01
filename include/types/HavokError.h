@@ -68,7 +68,7 @@ struct HavokError {
     SKD_METHOD HavokError* Construct_1403fdfb0();       // sub_1403fdfb0
     __declspec(noinline) HavokError* DeletingDtor(unsigned flags /* src: GUESS (medium) (free flags bitmask) */) noexcept;       // sub_1403fe3e0
     SKD_METHOD unsigned long long setEnabled(int key /* src: GUESS (medium) */, char erase /* src: GUESS (medium) */);         // sub_1403ff2b0
-    SKD_METHOD void Construct_1403fe2d0();              // sub_1403fe2d0
+    __declspec(noinline) void Construct_1403fe2d0();              // sub_1403fe2d0
 };
 
 static_assert(sizeof(HavokError) == 0x38, "HavokError layout");

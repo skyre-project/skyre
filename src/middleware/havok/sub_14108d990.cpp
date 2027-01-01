@@ -9,12 +9,8 @@ extern "C" char DAT_141a85478[];
 extern "C" hkpAabbPhantom* hkpAabbPhantom_ctor_4e380(char* self, const float* aabb, int v);  // 140b4e380
 extern "C" void hkAvoidBox_CreateBody(char* self);  // 14108e4e0
 
-extern "C" char* sub_14108d990(hkAvoidBox* avoidBox /* src: GUESS (medium) */, unsigned int* aabbSrc /* src: GUESS (medium) */) {
-    try {
-        hkpAabbPhantom_ctor_4e380((char*)avoidBox, (const float*)(aabbSrc + 0xC), *aabbSrc);
-    } catch (...) {
-        throw;
-    }
+extern "C" char* sub_14108d990(hkAvoidBox* avoidBox /* src: GUESS (medium) */, unsigned int* aabbSrc /* src: GUESS (medium) */) throw(...) {
+    hkpAabbPhantom_ctor_4e380((char*)avoidBox, (const float*)(aabbSrc + 0xC), *aabbSrc);
     (*(void**)avoidBox) = hkAvoidBox_vftable;
     avoidBox->collidableAreas = 0;
     avoidBox->collidableAreaCount = 0;

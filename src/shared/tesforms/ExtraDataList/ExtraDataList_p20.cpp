@@ -1514,19 +1514,15 @@ unsigned int* ExtraDataList::GetHeadTrackTargetExtra(unsigned int* out /* src: G
 void ExtraDataList::RemoveOriginalReferenceExtra() {
     SKD_FN(140164230);
     char* self /* src: GUESS (high) */ = (char*)this;
-    try {
-        // 0x20-byte block passed to sub_140156ea0 as the extra data
-        BSExtraData* block = ((BSExtraData * (*)(void* param_1, unsigned long long param_2)) BaseExtraList_GetExtraByType)(self, 0x20);  // src: GUESS (medium) [retyped block -> BSExtraData: GUESS (confidence: low), read off the code]
-        // BSReadWriteLock::LockForWrite on self+0x18
-        BSReadWriteLock_LockForWrite((char*)&((ExtraDataList*)self)->_lock._writerThread);
-        BaseExtraList_Remove((BaseExtraList*)self, block, true);
-        char* lock = (char*)&((ExtraDataList*)self)->_lock._writerThread;  // src: GUESS (high)
-        if (lock)
-            // BSReadWriteLock::UnlockForWrite on self+0x18
-            BSReadWriteLock_UnlockForWrite(lock);
-    } catch (...) {
-        throw;
-    }
+    // 0x20-byte block passed to sub_140156ea0 as the extra data
+    BSExtraData* block = ((BSExtraData * (*)(void* param_1, unsigned long long param_2)) BaseExtraList_GetExtraByType)(self, 0x20);  // src: GUESS (medium) [retyped block -> BSExtraData: GUESS (confidence: low), read off the code]
+    // BSReadWriteLock::LockForWrite on self+0x18
+    BSReadWriteLock_LockForWrite((char*)&((ExtraDataList*)self)->_lock._writerThread);
+    BaseExtraList_Remove((BaseExtraList*)self, block, true);
+    char* lock = (char*)&((ExtraDataList*)self)->_lock._writerThread;  // src: GUESS (high)
+    if (lock)
+        // BSReadWriteLock::UnlockForWrite on self+0x18
+        BSReadWriteLock_UnlockForWrite(lock);
 }
 
 // sub_140164ae0  name: ExtraDataList::GetCreatureMovementSound  // src: FO4_PDB (?GetCreatureMovementSound@ExtraDataList@@QEBAXAEAVBSSoundHandle@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 6.1)

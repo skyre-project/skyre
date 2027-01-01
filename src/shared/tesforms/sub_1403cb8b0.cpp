@@ -24,7 +24,7 @@ struct AllocFunctor19b {
     void* vt;
     void* arr;
 };
-extern "C" int sub_1403cb8b0(long long* ctx /* src: GUESS (high) */, BGSHeadPart* node /* src: GUESS (high) */) {
+extern "C" int sub_1403cb8b0(long long* ctx /* src: GUESS (high) */, BGSHeadPart* node /* src: GUESS (high) */) throw(...) {
     if (node == 0) return 1;
     unsigned id = node->type;  // src: GUESS (medium) node id
     unsigned bits = *(unsigned*)((Struct_1403cb8b0*)ctx)->usedTypesMask;  // src: GUESS (medium) visited mask
@@ -49,9 +49,7 @@ extern "C" int sub_1403cb8b0(long long* ctx /* src: GUESS (high) */, BGSHeadPart
         allocFunctor.vt = vtbl_1417efb40;
         allocFunctor.arr = workArr;
         unsigned newIdx;  // src: GUESS (medium) slot returned by the allocator
-        try {
-            newIdx = BSTArrayBase_AddUninitialized(&workArr->count, &allocFunctor, workArr->capacity, 8);
-        } catch (...) { throw; }
+        newIdx = BSTArrayBase_AddUninitialized(&workArr->count, &allocFunctor, workArr->capacity, 8);
         if (newIdx != 0xffffffffu) ((char**)workArr->entries)[(unsigned long long)newIdx] = (char*)node;
     }
     *(unsigned*)((Struct_1403cb8b0*)ctx)->usedTypesMask = *(unsigned*)((Struct_1403cb8b0*)ctx)->usedTypesMask | (1u << (node->type & 0x1f));  // mark node visited

@@ -1,16 +1,7 @@
-// name: RegisterTESClimateFactory  // src: GUESS (confidence: medium) (sets the factory vtable slot, registers form type 0x37 via sub_1401e2e40, then restores the IFormFac)
-// sub_141748060: set off_14207B7B0 to ConcreteFormFactory<TESClimate,55> vtbl, register idx 0x37, restore IFormFactory vtbl and return it.
-#include <windows.h>
-#include "global_names.h"  // global names
-extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx) throw(...);  // 1401e2e40
-extern "C" void* DAT_14207b7b0;
+// name: ConcreteFormFactory<TESClimate, 55>::~ConcreteFormFactory  // src: EXE (the vtable it sets is the one of ConcreteFormFactory<TESClimate, 55>, by its RTTI; called for the static object when the game ends)
+#include "form_factory.h"
+
 extern "C" char DAT_14181ee58[];
-extern "C" char DAT_1417df350[];
+extern "C" form_factory::Factory<55, ConcreteFormFactory_TESClimate_55_vftable> DAT_14207b7b0;
 
-#include "static_form_factory.h"
-
-extern "C" void sub_141748060() {
-    StaticFormFactory<0x37>* factory = (StaticFormFactory<0x37>*)&g_ConcreteFormFactory_TESClimate_55;
-    factory->vtbl = ConcreteFormFactory_TESClimate_55_vftable;
-    factory->~StaticFormFactory();
-}
+extern "C" void sub_141748060() throw(...) { g_ConcreteFormFactory_TESClimate_55.~Factory(); }

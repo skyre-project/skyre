@@ -547,20 +547,16 @@ void BGSDecalManager::AddDecalEmitter(void* entry__p) {
     Opaque_1401ff090_entry* entry /* src: GUESS (medium) */ = (Opaque_1401ff090_entry*)entry__p;
     if (!entry)
         return;
-    try {
-        BGSDecalManager* base = self;  // src: GUESS (medium)
-        AllocFunctorLocal allocator;  // src: GUESS (medium)
-        allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocator.p = &base->decalEmitters;
-        // Reserve a slot in the array at +0x30; capacity is stored at +0x38.
-        unsigned slot /* src: GUESS (medium) */ = BSTArrayBase_AddUninitialized(&base->decalEmitters.size, &allocator,  // reserved index
-                                                                                base->decalEmitters.capacity, 8);  // src: GUESS (medium)
-        if (slot != 0xFFFFFFFFu) {
-            void** items = (void**)base->decalEmitters.data;  // src: GUESS (medium)
-            items[slot] = entry;
-        }
-    } catch (...) {
-        throw;
+    BGSDecalManager* base = self;  // src: GUESS (medium)
+    AllocFunctorLocal allocator;  // src: GUESS (medium)
+    allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocator.p = &base->decalEmitters;
+    // Reserve a slot in the array at +0x30; capacity is stored at +0x38.
+    unsigned slot /* src: GUESS (medium) */ = BSTArrayBase_AddUninitialized(&base->decalEmitters.size, &allocator,  // reserved index
+                                                                            base->decalEmitters.capacity, 8);  // src: GUESS (medium)
+    if (slot != 0xFFFFFFFFu) {
+        void** items = (void**)base->decalEmitters.data;  // src: GUESS (medium)
+        items[slot] = entry;
     }
 }
 

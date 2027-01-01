@@ -149,15 +149,11 @@ struct HkObj {
 
 // sub_1410b1190  name: bhkPlaneShape::~bhkPlaneShape  // src: GUESS (confidence: high) (vptr set, base dtor, counter dec)
 // bhkPlaneShape dtor: set vptr, base dtor, dec global counter, tail-call sub_1410ec530.
-long long bhkPlaneShape::DeletingDtor_1410b1190(long long flags /* src: GUESS (low) */) {
+long long bhkPlaneShape::DeletingDtor_1410b1190(long long flags /* src: GUESS (low) */) noexcept {
     SKD_FN(1410b1190);
     // vptr is set to this class before the base dtor runs
     (*(void**)this) = bhkPlaneShape_vftable;
-    try {
-        this->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    this->bhkSerializable::Kill();
     --g_bhkPlaneShape_count;
     return (long long)this->Destruct_1410ec530();
 }

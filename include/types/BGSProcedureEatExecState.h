@@ -17,7 +17,7 @@ struct BGSProcedureEatExecState;
 
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
-struct Struct_14045c070;  // classhdr: method type
+struct BGSProcessContext;
 struct BGSProcedureEatExecState_vtbl {
     /* 000 */ void* vf0;
     /* 001 */ void* vf1;
@@ -54,7 +54,7 @@ struct BGSProcedureEatExecState : public BGSTypedItem {
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_140464ba0
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (medium) */); // sub_140464c30
     SKD_METHOD void ProcessHigh(char** ctxPtr /* src: GUESS (low) */); // sub_140464cf0
-    SKD_METHOD long long Process(Struct_14045c070* arContext /* name src: FO4_PDB */); // sub_140464a40
+    SKD_METHOD long long Process(BGSProcessContext* arContext /* name src: FO4_PDB */); // sub_140464a40
     SKD_METHOD void RecycleChildren();                  // sub_140464a10
     static SKD_METHOD unsigned int FindValidItem(char* obj /* src: GUESS (medium) */, void*** slot /* src: GUESS (low) */); // sub_140464aa0
 };

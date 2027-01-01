@@ -17,6 +17,7 @@
 #include <new>
 #include "types/NiStream.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1410bf990_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -145,17 +146,13 @@ static_assert(sizeof(Struct_1410bff80_threadLocal) == 0x60, "Struct_1410bff80_th
 long long bhkMotorAction::DeletingDtor_1410bf760(long long deleteFlags /* src: GUESS (low) */) {
     SKD_FN(1410bf760);
     long long flags;  // src: GUESS (low) uninitialised, passed through to the free helper
-    try {
-        (*(void**)this) = bhkMotorAction_vftable;
-        // sub_141082b90 is bhkSerializable::Unk_30 (base dtor)
-        this->bhkSerializable::Kill();
-        // global object counter, decremented on destruction
-        --g_bhkMotorAction_count;
-        // sub_141090bb0 is bhkUnaryAction::~bhkUnaryAction (tail call, passes flags through)
-        return this->DeletingDtor_141090bb0(flags);
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = bhkMotorAction_vftable;
+    // sub_141082b90 is bhkSerializable::Unk_30 (base dtor)
+    this->bhkSerializable::Kill();
+    // global object counter, decremented on destruction
+    --g_bhkMotorAction_count;
+    // sub_141090bb0 is bhkUnaryAction::~bhkUnaryAction (tail call, passes flags through)
+    return this->DeletingDtor_141090bb0(flags);
 }
 
 // sub_1410bf880  name: bhkMotorAction::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
@@ -369,16 +366,12 @@ bhkMotorAction* bhkMotorAction::Create_1410bf7a0() {
     return (bhkMotorAction*)obj;  // src: GUESS (low)
 }
 
-// sub_1410bfea0  name: bhkMotorAction::Create  // src: GUESS (confidence: medium) (allocates 0x20-byte object via MemoryManager, calls bhkRefObject ctor, sets vtables, returns pointer)
-// sub_1410bfea0: allocate and construct bhkMotorAction (bhkAction -> bhkUnaryAction -> bhkMotorAction), restoring TLS tag 0x768.
-// static
-bhkMotorAction* bhkMotorAction::Create_1410bfea0() {
-    SKD_FN(1410bfea0);
-    unsigned* slot = &tls_memContext;  // src: GUESS (medium) TLS slot for tag
-    AutoMemContext tag(MC_HAVOK_ACTION);  // src: GUESS (medium) scope guard restoring the tag
-    bhkMotorAction* motor = (bhkMotorAction*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) freshly allocated bhkMotorAction
-    if (motor) {
-        motor->Construct();  // src: GUESS (low) base ctor runs first
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkMotorAction : bhkRefObject {
+    __forceinline bhkMotorAction() {
+        ::bhkMotorAction* motor = (::bhkMotorAction*)this;
         motor->serializable = nullptr;
         (*(void**)motor) = bhkAction_vftable;  // vtable stage 1
         ++bhkAction_iCount;
@@ -386,26 +379,30 @@ bhkMotorAction* bhkMotorAction::Create_1410bfea0() {
         ++bhkUnaryAction_iCount;
         (*(void**)motor) = bhkMotorAction_vftable;  // final vtable
         ++g_bhkMotorAction_count;
-    } else {
-        motor = nullptr;
     }
-    return motor;  // src: GUESS (low) returns the constructed object, or null
+};
+}
+}  // namespace made
+
+// sub_1410bfea0  name: bhkMotorAction::Create  // src: GUESS (confidence: medium) (allocates 0x20-byte object via MemoryManager, calls bhkRefObject ctor, sets vtables, returns pointer)
+// sub_1410bfea0: allocate and construct bhkMotorAction (bhkAction -> bhkUnaryAction -> bhkMotorAction), restoring TLS tag 0x768.
+// static
+bhkMotorAction* bhkMotorAction::Create_1410bfea0() {
+    SKD_FN(1410bfea0);
+    AutoMemContext context(MC_HAVOK_ACTION);
+    return (bhkMotorAction*)new made::bhkMotorAction;
 }
 
 // sub_1410bff80  name: bhkMotorAction::CopyCinfo  // src: LE_MAP (?CopyCinfo@bhkMotorAction@@IAEXAAUhkMotorActionCinfo@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.9, 2.2 above the next one)
 // sub_1410bff80: TLS-fetched object vtable dispatch with word-at-+8 override of a2 (0xFFFF = keep a2)
 long long bhkMotorAction::CopyCinfo(unsigned int defaultValue /* src: GUESS (low) */) {
     SKD_FN(1410bff80);
-    try {
-        // A word at +8 overrides the default unless it is the 0xFFFF sentinel.
-        unsigned short wordAt8 = *(unsigned short*)&this->_refCount;  // src: GUESS (medium)
-        unsigned int wordValue = wordAt8;  // src: GUESS (medium)
-        hkMemoryRouter* threadLocal = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
-        hkMemoryAllocator* manager = threadLocal->heap;  // src: GUESS (low)
-        if (wordAt8 != 0xFFFF)
-            defaultValue = wordValue;
-        return ((long long (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)manager)->blockFree)(manager, this, defaultValue);
-    } catch (...) {
-        throw;
-    }
+    // A word at +8 overrides the default unless it is the 0xFFFF sentinel.
+    unsigned short wordAt8 = *(unsigned short*)&this->_refCount;  // src: GUESS (medium)
+    unsigned int wordValue = wordAt8;  // src: GUESS (medium)
+    hkMemoryRouter* threadLocal = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
+    hkMemoryAllocator* manager = threadLocal->heap;  // src: GUESS (low)
+    if (wordAt8 != 0xFFFF)
+        defaultValue = wordValue;
+    return ((long long (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)manager)->blockFree)(manager, this, defaultValue);
 }

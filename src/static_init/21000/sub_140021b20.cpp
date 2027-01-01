@@ -1,15 +1,11 @@
-#include "global_names.h"
 // name: FixedString_QuestStage_Init  // src: EXE (constructs the BSFixedString at 1431e0978 from "QuestStage")
-// Static-initializer thunk (init(&g,desc) form): sub_140eb0f90(&global, descriptor), then queues the dtor via atexit.
-// try/catch(...){throw;} reproduces the retail -2 EH frame + NOP.
-// VA 0x140021b20, 49 bytes.
-extern "C" void BSFixedString_ctor_b0f90(void* obj, const char* desc);  // 140eb0f90
-extern "C" int crt_atexit(void (*)());  // 1415a7930: atexit
-extern "C" void BSFixedString_Release_On_4ca30();  // 14174ca30
+#include "static_object.h"
+#include "global_names.h"  // global names
+
 extern "C" void* DAT_1431e0978;
 extern "C" const char DAT_141860d08[];
+extern "C" void BSFixedString_Release_On_4ca30();
 
 extern "C" void sub_140021b20() {
-  try { BSFixedString_ctor_b0f90(&DAT_1431e0978, str_QuestStage); } catch (...) { throw; }
-  crt_atexit(BSFixedString_Release_On_4ca30);
+    static_object::StringNoexcept(&DAT_1431e0978, str_QuestStage, BSFixedString_Release_On_4ca30);
 }

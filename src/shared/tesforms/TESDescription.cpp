@@ -69,13 +69,9 @@ struct ScrapBuf {
 // TESDescription-style ctor: set vptr, construct sub-object at +0xC, zero +8, return this.
 TESDescription* TESDescription::Construct() {
     SKD_FN(1401e1200);
-    try {
-        (*(void**)this) = TESDescription_vftable;
-        BGSLocalizedStringDL_ctor(&this->descriptionText);
-        this->fileOffset = 0;
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = TESDescription_vftable;
+    BGSLocalizedStringDL_ctor(&this->descriptionText);
+    this->fileOffset = 0;
     return this;
 }
 

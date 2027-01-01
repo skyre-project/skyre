@@ -14,7 +14,7 @@ struct CombatPathingGoalPolicySearchWander {
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (low) */); // sub_1408ca110
     SKD_METHOD long long Destruct_1408ce880();          // sub_1408ce880
     SKD_METHOD char* sub_1408ce940(void* src__p);       // sub_1408ce940
-    static SKD_METHOD int GetClassType();               // sub_1408cfb00
+    static __declspec(noinline) int GetClassType();               // sub_1408cfb00
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     int32_t unk00;                           // 00

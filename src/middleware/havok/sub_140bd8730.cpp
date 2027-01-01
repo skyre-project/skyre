@@ -15,7 +15,7 @@ struct Buf {
 }
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" __int64 sub_140bd8730(Buf* self /* src: GUESS (high) */) {
+extern "C" __int64 sub_140bd8730(Buf* self /* src: GUESS (high) */) throw(...) {
     __int64 result = 0;
     self->z = 0;
     int capacityAndFlags = self->cap;
@@ -23,11 +23,7 @@ extern "C" __int64 sub_140bd8730(Buf* self /* src: GUESS (high) */) {
         self->p = 0;
         self->cap = 0x80000000;
     } else {
-        try {
-            result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->p, 8 * (capacityAndFlags & 0x3fffffff));
-        } catch (...) {
-            throw;
-        }
+        result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->p, 8 * (capacityAndFlags & 0x3fffffff));
         self->p = 0;
         self->cap = 0x80000000;
     }

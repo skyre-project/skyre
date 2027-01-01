@@ -1,6 +1,7 @@
 // BSWin32SaveDataSystemUtility: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSWin32SaveDataSystemUtility.h
 #include "types/BSSaveDataSystemUtility__Entry.h"
+#include "types/BSSystemFile.h"
 #include "polymorphic_object.h"
 #include "types/BSSaveDataSystemUtilityFile.h"
 #include "types/MemoryManager.h"
@@ -66,9 +67,8 @@ struct Closer {
 };
 }
 extern "C" void BSFile_Close_bebb0(char* self);  // 140ebebb0
-struct Struct_140ec01e0;
 extern "C" unsigned* BSSystemFile_ctor_bfd70(unsigned* self, void* a2, void* a3, void* a4, bool flag, void* a6);  // 140ebfd70
-extern "C" void BSSystemFile_dtor(Struct_140ec01e0* self);  // 140ebfdc0
+extern "C" void BSSystemFile_dtor(BSSystemFile* self);  // 140ebfdc0
 extern "C" int BSSystemFile_DoWrite(int* f, const void* buf, unsigned long n, unsigned long long* written);  // 140ec0600
 extern "C" void sub_14159b4c0(char* a);
 extern "C" void BSSaveDataRequest_ctor(void* out, void* a, unsigned short v, int z, void* p);  // 14159b480
@@ -76,7 +76,7 @@ extern "C" void BSTEventSource_SendEvent_9d450(BSWin32SaveDataSystemUtility* a1,
 namespace {
 struct FmtBuf {
     unsigned v[4];
-    ~FmtBuf() { BSSystemFile_dtor((Struct_140ec01e0*)this); }
+    ~FmtBuf() { BSSystemFile_dtor((BSSystemFile*)this); }
 };
 struct Obj14 {
     void* v[5];
@@ -370,7 +370,7 @@ void BSWin32SaveDataSystemUtility::Unk_0D(long long* handle /* src: GUESS (low) 
     buf[0] = (unsigned)rc | (buf[0] & 0xA0000000u);
     if (rc)
         status = 2;
-    BSSystemFile_dtor((Struct_140ec01e0*)buf);
+    BSSystemFile_dtor((BSSystemFile*)buf);
     void* msg[5];  // src: GUESS (low)
     ((void (*)(void* out, void* a3, unsigned short t, unsigned z, void* a2))BSSaveDataRequest_ctor)(msg, ctx, status, 0u, handle);
     BSTEventSource_SendEvent_9d450((BSWin32SaveDataSystemUtility*)&this->sinks, msg);

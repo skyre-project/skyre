@@ -102,7 +102,7 @@ struct NiSkinPartition : public NiObject {
     SKD_METHOD char Render(void** ctx /* src: GUESS (low) */, unsigned int recIndex /* src: GUESS (medium) */); // sub_140f084c0
     SKD_METHOD NiSkinPartition* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140f090f0
     SKD_METHOD void** Destruct();                       // sub_140f08300
-    SKD_METHOD void SetPartitions(void* newPartitions /* src: GUESS (medium) */, int newCount /* src: GUESS (medium) */); // sub_140f08380
+    __declspec(noinline) void SetPartitions(void* newPartitions /* src: GUESS (medium) */, int newCount /* src: GUESS (medium) */); // sub_140f08380
     SKD_METHOD __int64 RenderPartitions(__int64 context /* src: GUESS (low) */);  // sub_140f08460
     SKD_METHOD bool GetLevelActive(unsigned a, unsigned b); // sub_140f085b0
     static __declspec(noinline) void* CreateObject();             // sub_140f073d0

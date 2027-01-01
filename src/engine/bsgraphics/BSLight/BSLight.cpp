@@ -177,7 +177,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* p);  // 140ce0f30
 extern "C" void BSShaderPropertyLightData_RemoveLight(void* self, BSLight* arg);  // 141569260
-extern "C" void NiTListBase_RemoveAll(void* p);  // 141578890
+extern "C" void NiTListBase_RemoveAll(void* p) throw(...);  // 141578890
 extern "C" void BSLight_dtor_787b0(void* p);  // 1415787b0
 #define CALL1(x) try { x; } catch (...) { throw; }
 #define DROP_ARRAY(OFF) do {     char* m = self + (OFF);     if (*(void**)m) {         CALL1(BSTArrayHeapAllocator_Deallocate(m));         ((clib::BSTArray<void>*)m)->size = 0;     } } while (0)
@@ -904,29 +904,21 @@ long long BSLight::Destruct_1415787b0() {
     Struct_1415787b0* self /* src: GUESS (medium) */ = (Struct_1415787b0*)this;
     Struct_1415787b0_holder* holder;          // src: GUESS (medium) -- sub-object at self+0x18, freed below
     NiRefObject* refCounted;  // src: GUESS (medium) -- refcounted ptr at holder+0x10
-    try {
-        holder = (Struct_1415787b0_holder*)self->unk18;
-        refCounted = (NiRefObject*)holder->refCounted;
-        if (refCounted) {
-            // clear the slot first, then drop one reference; destroy on last release
-            holder->refCounted = 0;
-            if (_InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
-                refCounted->DeleteThis();
-        }
-        ((void (*)(void* block, unsigned long long size))operator_delete_sized)(holder, 0x18);
-        return ((long long (*)(void* a1))NiTListBase_RemoveAll)(self);
-    } catch (...) {
-        throw;
+    holder = (Struct_1415787b0_holder*)self->unk18;
+    refCounted = (NiRefObject*)holder->refCounted;
+    if (refCounted) {
+        // clear the slot first, then drop one reference; destroy on last release
+        holder->refCounted = 0;
+        if (_InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
+            refCounted->DeleteThis();
     }
+    ((void (*)(void* block, unsigned long long size))operator_delete_sized)(holder, 0x18);
+    return ((long long (*)(void* a1))NiTListBase_RemoveAll)(self);
 }
 
 // sub_141578820  name: BSLight::ClearNodeList  // src: GUESS (confidence: medium) (ClearRefcountedNodeList on the light)
 // sub_141578820: forwards a1 to sub_141578890 under an EH frame (leaf thunk).
-long long BSLight::ClearNodeList() {
+long long BSLight::ClearNodeList() noexcept {
     SKD_FN(141578820);
-  try {
     return ((long long (*)(void* p))NiTListBase_RemoveAll)(this);
-  } catch (...) {
-    throw;
-  }
 }

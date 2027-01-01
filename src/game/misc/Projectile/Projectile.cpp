@@ -1,6 +1,7 @@
 // Projectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Projectile.h
 #include "mem_context.h"
+struct TESObjectREFR;
 #include "types/hkMemoryAllocator.h"
 #include "types/hkpShape.h"
 #include "types/bhkNiCollisionObject.h"
@@ -752,7 +753,6 @@ struct Struct_1408030b0_v12 {
 static_assert(sizeof(Struct_1408030b0_v12) == 0x78, "Struct_1408030b0_v12 layout");
 }
 struct Projectile__Manager;
-struct Struct_14017be10;
 struct Struct_140560f80;
 extern "C" void* TESObjectREFR_ctor(void* self, void* param_2, void* param_3, void* param_4);  // 1402dd7d0
 extern "C" void Projectile_AddUniqueHandleToHitList(Projectile__Manager* self, TESObjectREFR* ref);  // 1407f7ab0
@@ -1210,7 +1210,7 @@ struct UpdateParams {
 extern "C" char vtbl_1419430f8[];
 extern "C" char* DAT_143242650;
 extern "C" char* DAT_143230778;
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);  // 14017ebe0
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, TESObjectREFR** out);  // 14017ebe0
 extern "C" char* TESObjectREFR_Get3D2(char* ref);  // 1402ebce0
 extern "C" char Projectile_CombatHit(Projectile* self, char* a2);  // 140802f40
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
@@ -2239,7 +2239,7 @@ unsigned int Projectile::ProcessImpacts() {
         Projectile__ImpactData* const impact = *(Projectile__ImpactData* const*)&node->item;
         node = (const clib::BSSimpleList<void*>*)node->next;
         refhandle::ReferencePointer target;
-        BSPointerHandleManagerInterface_GetSmartPointer(&impact->collidee, (Struct_14017be10*)&target.object);
+        BSPointerHandleManagerInterface_GetSmartPointer(&impact->collidee, (TESObjectREFR**)&target.object);
         const bool doesSomething = this->weaponDamage > 0.0f || this->spell;
         const bool hasModelChanged = target.object && doesSomething && ApplyHit(this, impact, target.object);
         if (!target.object || !(target.object->formFlags & kDeleted)) ShowHit(this, impact, target.object, hasModelChanged);
@@ -2354,7 +2354,7 @@ void Projectile::FinishLoadGame(BGSLoadFormBuffer* buf__p /* src: GUESS (medium)
             Struct_1407fbb70_entry* entry = (Struct_1407fbb70_entry*)listNode->unk00;  // src: GUESS (medium) list payload
             if (entry && entry->entryType && entry->entryIndex != -1) {
                 TESObjectREFR* resolved = 0;  // src: GUESS (low)
-                BSPointerHandleManagerInterface_GetSmartPointer(&entry->refHandle, (Struct_14017be10*)(&resolved));
+                BSPointerHandleManagerInterface_GetSmartPointer(&entry->refHandle, (TESObjectREFR**)(&resolved));
                 TESObjectREFR* refObj = resolved;  // src: GUESS (low) resolved reference object
                 if (refObj) {
                     NiNode* refBase = (NiNode*)refObj->Get3D2();  // src: GUESS (low)
@@ -3176,7 +3176,7 @@ void SetToTarget(Projectile__ImpactData* impact, Projectile* projectile) {
     impact->collidee = projectile->desiredTarget;
     impact->colObj = nullptr;
     refhandle::ReferencePointer target;
-    BSPointerHandleManagerInterface_GetSmartPointer(&projectile->desiredTarget, (Struct_14017be10*)&target.object);
+    BSPointerHandleManagerInterface_GetSmartPointer(&projectile->desiredTarget, (TESObjectREFR**)&target.object);
     impact->location = target.object ? target.object->data.location : *(const clib::NiPoint3*)&NiPoint3_ZERO;
     const clib::NiPoint3& velocity = projectile->velocity;
     impact->normal = {-velocity.x, -velocity.y, -velocity.z};
@@ -3547,7 +3547,7 @@ char* Projectile::CheckExplosion(float deltaTime /* src: GUESS (high) */) {
     TESObjectREFR* target = nullptr;
     if (impact) {
         refhandle::ReferencePointer touched;
-        BSPointerHandleManagerInterface_GetSmartPointer(&impact->collidee, (Struct_14017be10*)&touched.object);
+        BSPointerHandleManagerInterface_GetSmartPointer(&impact->collidee, (TESObjectREFR**)&touched.object);
         target = AsActor(touched.object);
     }
     ExplosionStart start;

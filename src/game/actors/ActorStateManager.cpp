@@ -19,7 +19,6 @@
 #include "types/AIProcess.h"
 #include "types/FixedStrings.h"
 #include "types/TESObjectWEAP.h"
-#include "types/Struct_1401bb0c0.h"
 #include "global_names.h"  // global names
 namespace {
 struct IAllocatorFunctor {
@@ -315,7 +314,7 @@ extern "C" unsigned long long ActorStateManager_SetStates(Actor* a, TESActionDat
 extern "C" char Actor_FightsInWater(void* a);  // 140673b60
 extern "C" char Actor_IsFalling(void* a);  // 140674890
 extern "C" void HUDMenu_FlashMeter(int a);  // 14098dbe0
-extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, Struct_1401bb0c0* ctx, bool dedupe);  // 140991a30
+extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, const char* ctx, bool dedupe);  // 140991a30
 struct BGSAttackData;
 namespace {
 // Struct_1406e2110_actor_2: the part of an object this function uses; src: SHAPE (a view, class not known)

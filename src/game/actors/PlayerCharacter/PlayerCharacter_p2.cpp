@@ -16,9 +16,8 @@
 #include "types/Struct_1401a4170.h"
 #include "types/NiCollisionObject.h"
 #include "types/BSAnimationGraphManager.h"
-#include "types/Struct_140378e80.h"
 #include "types/Struct_140765930.h"
-#include "types/Struct_14074cec0.h"
+#include "types/Crime.h"
 #include "types/Struct_1407420f0.h"
 #include "types/Struct_1403d0aa0.h"
 #include "types/CombatGroupRecord.h"
@@ -2538,7 +2537,7 @@ void PlayerCharacter::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     BGSSaveGameBuffer_SaveDataEndian(buf, &flag, 1u, 1u, 0u);
 
     uint8_t tagB18 = 0xFF;
-    Struct_14074cec0* ptrB18 = (Struct_14074cec0*)this->resistArrestCrime;
+    Crime* ptrB18 = (Crime*)this->resistArrestCrime;
     if (ptrB18) {
         tagB18 = ptrB18->crimeType;
         uint16_t resB18 = ProcessLists_GetCrimeIndex(ProcessLists_pInstance, ptrB18->crimeType, ptrB18);

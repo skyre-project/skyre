@@ -104,18 +104,14 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 char* BGSSaveLoadHistory::Construct_14061f740() {
     SKD_FN(14061f740);
     clib::BSTArray<void>* self /* src: GUESS (high) */ = (clib::BSTArray<void>*)this;
-    try {
-        BSTArrayHeapAllocator_ctor(self);
-        BSTArrayBase_ctor(&self->size);
-        if (bUseSaveGameHistory_SaveGame) {
-            // allocator functor: vtable slot, owner pointer; passed to the grow routine below
-            void* allocFunctor[4];  // src: GUESS (medium)
-            allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            allocFunctor[1] = self;
-            BSTArrayBase_SetAllocSize(&self->size, allocFunctor, self->capacity, 0x40, 8);
-        }
-    } catch (...) {
-        throw;
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor(&self->size);
+    if (bUseSaveGameHistory_SaveGame) {
+        // allocator functor: vtable slot, owner pointer; passed to the grow routine below
+        void* allocFunctor[4];  // src: GUESS (medium)
+        allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        allocFunctor[1] = self;
+        BSTArrayBase_SetAllocSize(&self->size, allocFunctor, self->capacity, 0x40, 8);
     }
     return ((char*)self);
 }
@@ -260,28 +256,24 @@ int BGSSaveLoadHistory::AddNote(const char* fmt /* src: GUESS (high) */, ...) {
     char Buffer[1048];  // src: GUESS (medium) (vsprintf output buffer on stack)
     void* allocArgs[4];  // src: GUESS (medium) (only [0] and [1] used)
     int result = 0;  // src: GUESS (medium) (vsprintf return, returned at end)
-    try {
-        if (bUseSaveGameHistory_SaveGame) {
-            u64* flagsPtr = (u64*)crt_local_stdio_printf_options();  // src: GUESS (low) (ORed with 1 before vsprintf)
-            result = ((int (*)(unsigned long long, char*, size_t, const char*, void*, char*))__stdio_common_vsprintf)(*flagsPtr | 1, Buffer, -1, fmt, nullptr, vaList);
-            int len = result;  // src: GUESS (medium) (clamped length)
-            if (result < 0)
-                len = -1;
-            if (len > 0) {
-                char* str = (char*)MemoryManager::Instance().Allocate((unsigned long long)(long long)(len + 1), 0, false);  // src: GUESS (medium) (heap copy of formatted text)
-                strcpy_s(str, len + 1, Buffer);
-                allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                allocArgs[1] = stringList;
-                result = BSTArrayBase_AddUninitialized((char*)stringList + 0x10, allocArgs, stringList->capacity, 8);
-                if (result != -1) {
-                    u64 index = (unsigned)result;  // src: GUESS (medium) (slot index returned by allocator)
-                    char** arr = (char**)stringList->data;  // src: GUESS (medium) (backing array of the string list)
-                    arr[index] = str;
-                }
+    if (bUseSaveGameHistory_SaveGame) {
+        u64* flagsPtr = (u64*)crt_local_stdio_printf_options();  // src: GUESS (low) (ORed with 1 before vsprintf)
+        result = ((int (*)(unsigned long long, char*, size_t, const char*, void*, char*))__stdio_common_vsprintf)(*flagsPtr | 1, Buffer, -1, fmt, nullptr, vaList);
+        int len = result;  // src: GUESS (medium) (clamped length)
+        if (result < 0)
+            len = -1;
+        if (len > 0) {
+            char* str = (char*)MemoryManager::Instance().Allocate((unsigned long long)(long long)(len + 1), 0, false);  // src: GUESS (medium) (heap copy of formatted text)
+            strcpy_s(str, len + 1, Buffer);
+            allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+            allocArgs[1] = stringList;
+            result = BSTArrayBase_AddUninitialized((char*)stringList + 0x10, allocArgs, stringList->capacity, 8);
+            if (result != -1) {
+                u64 index = (unsigned)result;  // src: GUESS (medium) (slot index returned by allocator)
+                char** arr = (char**)stringList->data;  // src: GUESS (medium) (backing array of the string list)
+                arr[index] = str;
             }
         }
-    } catch (...) {
-        throw;
     }
     return result;
 }
@@ -312,17 +304,13 @@ void BGSSaveLoadHistory::SwapEntries(void* a2__p) {
 void BGSSaveLoadHistory::Destruct_140620040() {
     SKD_FN(140620040);
     clib::BSTArray<void>* holder /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
-    try {
-        // Release the owned pointer at +0x10 only when the first slot is set.
-        if (holder->data) {
-            BSTArrayHeapAllocator_Deallocate(holder);
-            holder->size = 0;
-            BSTArrayBase_dtor_e0ca0(&holder->size);
-        } else {
-            BSTArrayBase_dtor_e0ca0(&holder->size);
-        }
-        BSTArrayHeapAllocator_dtor(holder);
-    } catch (...) {
-        throw;
+    // Release the owned pointer at +0x10 only when the first slot is set.
+    if (holder->data) {
+        BSTArrayHeapAllocator_Deallocate(holder);
+        holder->size = 0;
+        BSTArrayBase_dtor_e0ca0(&holder->size);
+    } else {
+        BSTArrayBase_dtor_e0ca0(&holder->size);
     }
+    BSTArrayHeapAllocator_dtor(holder);
 }

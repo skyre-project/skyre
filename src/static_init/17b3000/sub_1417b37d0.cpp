@@ -9,11 +9,7 @@ extern "C" char DAT_143336578[];
 extern "C" char DAT_143336550[];
 extern "C" __declspec(dllimport) void DeleteCriticalSection(void* cs);
 
-extern "C" void sub_1417b37d0() {
-    try {
-        CRT_EHVectorDestructorIterator(g_InitStaticCriticalSectionAndTable_data_2, 0x10, 0x10, dtor_141050fe0);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1417b37d0() throw(...) {
+    CRT_EHVectorDestructorIterator(g_InitStaticCriticalSectionAndTable_data_2, 0x10, 0x10, dtor_141050fe0);
     DeleteCriticalSection(g_InitStaticCriticalSectionAndTable_data);
 }

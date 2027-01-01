@@ -1,20 +1,10 @@
 // name: ShutdownGlobalObject  // src: GUESS (confidence: medium) (frees global DAT_143210f50 via MemoryManager::Deallocate, once-init guarded, then nulls it)
-// sub_141791670: release global object at DAT_143210f50 via MM (once-init guarded), then clear it
-#include "types/MemoryManager.h"
-#include <windows.h>
+// Runs when the game ends: frees the block the global holds.
+#include "free_global_block.h"
 #include "global_names.h"  // global names
-struct Opaque_141791670_v;
 
 extern "C" void* DAT_143210f50;
 
 extern "C" void sub_141791670() {
-  try {
-    Opaque_141791670_v* v = (Opaque_141791670_v*)(g_InitializeGlobalState_data);
-    if (v) {
-      MemoryManager::Instance().Deallocate(v, false);
-      g_InitializeGlobalState_data = nullptr;
-    }
-  } catch (...) {
-    throw;
-  }
+    FreeGlobalBlock(g_InitializeGlobalState_data);
 }

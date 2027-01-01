@@ -34,36 +34,32 @@ extern "C" void sub_140fd7110(char* self);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" long long ClearEntryArray_d6fd0(char* self);  // 140fd6fd0
 
-extern "C" long long sub_140fd7060(clib::BSTScatterTable* self /* src: GUESS (medium) */) {
-    try {
-        Struct_140fd7060_entries* entries = (Struct_140fd7060_entries*)*(char**)&self->entries;  // src: GUESS (medium) entry array at +0x28
-        int count;  // src: GUESS (medium) entry count at +0xc
-        if (entries) {
-            count = self->capacity;
-            if (count) {
-                char* entry = (char*)&entries->next;  // src: GUESS (medium) 0x18-byte entry stride
-                do {
-                    --count;
-                    if (*(long long*)entry) {
-                        Opaque_140fd7060_payload* payload = (Opaque_140fd7060_payload*)((Struct_140fd7060_entry*)entry)[-1].payload;  // src: GUESS (medium) 0x38-byte payload
-                        if (payload) {
-                            sub_140fd7110((char*)payload);
-                            operator_delete_sized(payload, 0x38);
-                        }
-                        *(long long*)entry = 0;
+extern "C" long long sub_140fd7060(clib::BSTScatterTable* self /* src: GUESS (medium) */) throw(...) {
+    Struct_140fd7060_entries* entries = (Struct_140fd7060_entries*)*(char**)&self->entries;  // src: GUESS (medium) entry array at +0x28
+    int count;  // src: GUESS (medium) entry count at +0xc
+    if (entries) {
+        count = self->capacity;
+        if (count) {
+            char* entry = (char*)&entries->next;  // src: GUESS (medium) 0x18-byte entry stride
+            do {
+                --count;
+                if (*(long long*)entry) {
+                    Opaque_140fd7060_payload* payload = (Opaque_140fd7060_payload*)((Struct_140fd7060_entry*)entry)[-1].payload;  // src: GUESS (medium) 0x38-byte payload
+                    if (payload) {
+                        sub_140fd7110((char*)payload);
+                        operator_delete_sized(payload, 0x38);
                     }
-                    entry += 0x18;
-                } while (count);
-                count = self->capacity;
-            }
-        } else {
-            self->capacity = 0;
-            count = 0;
+                    *(long long*)entry = 0;
+                }
+                entry += 0x18;
+            } while (count);
+            count = self->capacity;
         }
-        self->free = count;
-        self->good = count;
-    } catch (...) {
-        throw;
+    } else {
+        self->capacity = 0;
+        count = 0;
     }
+    self->free = count;
+    self->good = count;
     return ClearEntryArray_d6fd0((char*)((Struct_140fd7060_self*)self)->entryArray);
 }

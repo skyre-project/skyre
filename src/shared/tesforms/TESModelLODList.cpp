@@ -49,34 +49,26 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // ctor: TESModelLODList vtable store, member ctors at +0x8 and +0x18, returns this
 TESModelLODList* TESModelLODList::Construct() {
     SKD_FN(1401ec530);
-    try {
-        (*(void**)this) = TESModelLODList_vftable;  // vtable pointer store at offset 0x0
-        Struct_1401ec530_member8* member8 = (Struct_1401ec530_member8*)&this->lodModels;  // src: GUESS (medium) sub-object at +0x8, constructed first
-        BSTArrayHeapAllocator_ctor((char*)member8);
-        BSTArrayBase_ctor((char*)&member8->count);
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = TESModelLODList_vftable;  // vtable pointer store at offset 0x0
+    Struct_1401ec530_member8* member8 = (Struct_1401ec530_member8*)&this->lodModels;  // src: GUESS (medium) sub-object at +0x8, constructed first
+    BSTArrayHeapAllocator_ctor((char*)member8);
+    BSTArrayBase_ctor((char*)&member8->count);
     return this;
 }
 
 // sub_1401ec590  name: TESModelLODList::~TESModelLODList  // src: GUESS (confidence: medium) (teardown sets vptr, releases members at +8 and +0x18)
 void** TESModelLODList::Destruct() {
     SKD_FN(1401ec590);
-    try {
-        *(void**)this = TESModelLODList_vftable;
-        this->Clear();
-        if (*(void**)&this->lodModels) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->lodModels);
-            this->lodModels.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->lodModels.size);
-        BSTArrayHeapAllocator_dtor(&this->lodModels);
-        *(void**)this = BaseFormComponent_vftable;
-        return (void**)BaseFormComponent_vftable;
-    } catch (...) {
-        throw;
+    *(void**)this = TESModelLODList_vftable;
+    this->Clear();
+    if (*(void**)&this->lodModels) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->lodModels);
+        this->lodModels.size = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&this->lodModels.size);
+    BSTArrayHeapAllocator_dtor(&this->lodModels);
+    *(void**)this = BaseFormComponent_vftable;
+    return (void**)BaseFormComponent_vftable;
 }
 
 // sub_1401ec8e0  name: TESModelLODList::CopyComponent  // src: GUESS (confidence: high) (by vtable slot: slot 0x3 of BaseFormComponent; 32 of 32 other sourced functions in this slot have the name)

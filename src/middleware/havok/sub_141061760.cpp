@@ -11,19 +11,15 @@ extern "C" char DAT_1417fde30[];
 extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_141061760(hkpAllRayHitCollector* self) noexcept {
-    try {
-        (*(void**)self) = hkpAllRayHitCollector_vftable;
-        self->hits.size = 0;
-        int v = self->hits.capacityAndFlags;
-        if (v >= 0) {
-            unsigned int sz = 0x60u * ((unsigned int)v & 0x3FFFFFFFu);
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->hits.data, sz);
-        }
-        self->hits.data = 0;
-        self->hits.capacityAndFlags = 0x80000000u;
-        (*(void**)self) = hkpRayHitCollector_vftable;
-        return (void**)hkpRayHitCollector_vftable;
-    } catch (...) {
-        throw;
+    (*(void**)self) = hkpAllRayHitCollector_vftable;
+    self->hits.size = 0;
+    int v = self->hits.capacityAndFlags;
+    if (v >= 0) {
+        unsigned int sz = 0x60u * ((unsigned int)v & 0x3FFFFFFFu);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->hits.data, sz);
     }
+    self->hits.data = 0;
+    self->hits.capacityAndFlags = 0x80000000u;
+    (*(void**)self) = hkpRayHitCollector_vftable;
+    return (void**)hkpRayHitCollector_vftable;
 }

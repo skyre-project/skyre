@@ -9,7 +9,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "types/BSScript__IVMSaveLoadInterface.h"
-#include "types/Struct_1414aafe0.h"
+#include "types/BSScript__Internal__WritableStringTable.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/BSMemStorage.h"
 #include "types/SaveStorageWrapper.h"
@@ -241,7 +241,7 @@ void BSScript__Array::PreSave(BSScript__IVMSaveLoadInterface* context /* src: GU
         unsigned long long ptrBits = *(unsigned long long*)&self->elementType;  // src: GUESS (medium) (same word as flags, untagged)
         if (!(ptrBits & 1)) {
             if (ptrBits) {
-                Struct_1414aafe0* owner = (Struct_1414aafe0*)((void* (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)context)->GetWritableStringTable2)(context);  // src: GUESS (low) (result of vcall on context)
+                BSScript__Internal__WritableStringTable* owner = (BSScript__Internal__WritableStringTable*)((void* (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)context)->GetWritableStringTable2)(context);  // src: GUESS (low) (result of vcall on context)
                 BSScript_Internal_WritableStringTable_AddToStringTableCI(owner, (void*)(ptrBits + 8));
             }
         }

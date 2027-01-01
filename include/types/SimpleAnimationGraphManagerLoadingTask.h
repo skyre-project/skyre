@@ -53,7 +53,7 @@ struct SimpleAnimationGraphManagerLoadingTask : public IAnimationGraphManagerLoa
     unsigned char _pad_2D0[0x8];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* Destruct();                        // sub_140556780
+    __declspec(noinline) void* Destruct();                        // sub_140556780
     SKD_METHOD SimpleAnimationGraphManagerLoadingTask* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140556920
 };
 

@@ -6,7 +6,6 @@
 #include "types/Actor.h"
 #include "types/Struct_1407f2310.h"
 #include "types/MissileImpactRecord.h"
-#include "types/Struct_14067d590.h"
 #include "types/BGSCameraShot.h"
 #include "types/NiRefObject.h"
 #include "types/MissileProjectile.h"
@@ -123,19 +122,6 @@ struct Struct_1407f5090_obj {
     float gravity;  // 84  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407f5090_obj) == 0x88, "Struct_1407f5090_obj layout");
-}
-
-namespace {
-// Struct_1407f2020_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407f2020_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    void* unk20;  // 20
-    unsigned char _pad_28[0x8];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
-};
-static_assert(sizeof(Struct_1407f2020_self) == 0x40, "Struct_1407f2020_self layout");
 }
 
 namespace {
@@ -390,14 +376,14 @@ MissileProjectile* MissileProjectile::Construct_1407f1fc0() {
 // sub_1407f2020 -- MissileProjectile constructor.
 MissileProjectile* MissileProjectile::Construct_1407f2020(Struct_1407dfe20* initData /* src: GUESS (low) */) {
     SKD_FN(1407f2020);
-    Struct_1407f2020_self* self /* src: GUESS (high) */ = (Struct_1407f2020_self*)this;
+    MissileProjectile* self /* src: GUESS (high) */ = (MissileProjectile*)this;
     // base constructor runs first, then the derived vtables are installed
     Projectile_ctor_f8a50(self, initData);  // src: GUESS (low)
     this->formType = 0x3f;
-    self->vtbl = vtbl_141940e58;
-    self->unk20 = vtbl_141941480;
-    self->unk30 = vtbl_141941498;
-    self->unk38 = vtbl_1419414b0;
+    (*(void**)self) = vtbl_141940e58;
+    self->__vftable_BSHandleRefObject_ = vtbl_141941480;
+    self->__vftable_BSTEventSink_ = vtbl_141941498;
+    self->__vftable_IAnimationGraphManagerHolder_ = vtbl_1419414b0;
     this->impactResult = 0;
     *(char*)&this->waitingToInitialize3D = 0;
     return (MissileProjectile*)self;  // src: GUESS (low)
@@ -640,10 +626,10 @@ void MissileProjectile::UpdateImpl(float dt) {
                 float dz = aimPoint[2] - az;
                 float dy = aimPoint[1] - ay;
                 float dx = aimPoint[0] - this->data.location.x;
-                Struct_14067d590* mgr = (Struct_14067d590*)VATS_pInstance;
+                VATS* mgr = (VATS*)VATS_pInstance;
                 unsigned char isReorientAllowed = 1;
                 int st = mgr->mode;
-                if (st != 0 && st == 4 && (self == (char*)mgr->unk48 || self == (char*)mgr->unk50)) {
+                if (st != 0 && st == 4 && (self == (char*)(*(void**)&mgr->firstProjectile) || self == (char*)(*(void**)&mgr->lastProjectile))) {
                     BGSCameraShot* cameraShot = (BGSCameraShot*)mgr->cameraShot;
                     unsigned projectileFlags = this->flags;
                     if (!((projectileFlags >> 0x18) & 1)) {
@@ -655,7 +641,7 @@ void MissileProjectile::UpdateImpl(float dt) {
                                 this->flags = projectileFlags;
                                 az = this->data.location.z;
                                 ay = this->data.location.y;
-                                mgr = (Struct_14067d590*)VATS_pInstance;
+                                mgr = (VATS*)VATS_pInstance;
                             }
                         }
                     }

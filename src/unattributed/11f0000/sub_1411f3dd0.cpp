@@ -2,7 +2,7 @@
 // Locked hash-table lookup by key: addref entry value, replace its slot with a3, release old value and lock.
 #include "polymorphic_object.h"
 #include "types/CombatPathBuilderT.h"
-#include "types/Struct_1411f2e50.h"
+#include "types/BSPathManager.h"
 #include "types/Struct_140ec3aa0.h"
 #include <intrin.h>
 #include "skd_ints.h"
@@ -66,7 +66,7 @@ struct RefGuard {
 };
 }
 
-extern "C" void sub_1411f3dd0(Struct_1411f2e50* owner /* src: GUESS (low) */, u64* keyPtr /* src: GUESS (medium) */, CombatPathBuilderT* newValue /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: newValue -> CombatPathBuilderT)
+extern "C" void sub_1411f3dd0(BSPathManager* owner /* src: GUESS (low) */, u64* keyPtr /* src: GUESS (medium) */, CombatPathBuilderT* newValue /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: newValue -> CombatPathBuilderT)
     Struct_140ec3aa0* self = (Struct_140ec3aa0*)owner->impl;  // src: GUESS (medium) (object the lock and table live in)
     LockGuard lk((char*)&self->requestMapLock[0]);  // src: GUESS (medium) (scope lock on table)
     {

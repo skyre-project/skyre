@@ -7,7 +7,7 @@
 #include "types/hkMemoryRouter.h"
 #include "types/hkDataObjectImpl.h"
 #include <windows.h>
-#include "types/Struct_140aaf000.h"
+#include "types/hkOstream.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140c65980_obj) == 0x28, "Struct_140c65980_obj layout
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, char* s);  // 140aaf000
-extern "C" Struct_140aaf000* hkOstream_write_void_const(void* self, void* p);  // 140aaef40
+extern "C" hkOstream* hkOstream_write_void_const(void* self, void* p);  // 140aaef40
 extern "C" char* sub_140ab05b0(char* a, char* b);
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
 
@@ -59,7 +59,7 @@ extern "C" hkDataObjectImpl* sub_140c65980(hkVariant* object /* src: GUESS (low)
             hkErrStream_ctor(errorStream, buffer, 0x200);
             char* classNameStr = (char*)hkClass_getName((char*)(void*)object->class_);
             void* afterPrefix = hkOstream_write_char_const((char*)errorStream, str_IgnoreObjectAt0x);
-            Struct_140aaf000* afterObject = hkOstream_write_void_const(afterPrefix, object->object);
+            hkOstream* afterObject = hkOstream_write_void_const(afterPrefix, object->object);
             void* afterMiddle = hkOstream_write_char_const((char*)afterObject, str_Class);
             void* afterClass = hkOstream_write_char_const((char*)afterMiddle, classNameStr);
             hkOstream_write_char_const((char*)afterClass, str_isNotRegisteredInTheProvided);

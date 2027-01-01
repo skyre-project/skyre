@@ -3,7 +3,6 @@
 #include "types/GASGlobalContext.h"
 #include "types/GASValue.h"
 #include "types/GASEnvironment.h"
-#include "types/Struct_140d67b60.h"
 #include "types/GASFnCall.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -96,7 +95,7 @@ extern "C" void sub_140dcb540(GASFnCall* fnCall /* src: GUESS (high) */) {
     char* t = (char*)&target->objectInterface;
     (*(void(__fastcall**)(char*, char*, Visitor*, uint64_t, uint64_t))(*(uint64_t*)t + 0x40))(
         t,
-        (char*)&(Struct_140d67b60*)vm->StringContext_pContext,
+        (char*)&(GASGlobalContext*)vm->StringContext_pContext,
         &vis,
         0,
         0);

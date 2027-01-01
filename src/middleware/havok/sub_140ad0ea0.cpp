@@ -2,7 +2,7 @@
 // sub_140ad0ea0: walks the 0x90-byte nodes at (*(a1+0x98)) from the second-to-last down to 0, deriving each node's
 // time value out[i] (a3[i]) from its parent's out value (a3[parent]) and the node's cycle/period data; the last slot
 // is seeded with a2.
-#include "types/Struct_140acbb50.h"
+#include "types/_nested.h"
 #include "types/hkbBehaviorGraph.h"
 #include "global_names.h"  // global names
 
@@ -62,8 +62,8 @@ extern "C" float DAT_141829404;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140ad0ea0(hkbBehaviorGraph* graph /* src: GUESS (low) */, float seconds /* src: GUESS (low) */, float* outTimes /* src: GUESS (medium) */) {
-    Struct_140acbb50* arr = graph->activeNodes;
-    int size = arr->count;
+    clib::hkArray* arr = graph->activeNodes;
+    int size = arr->size;
     long long last = size - 1;
     outTimes[last] = seconds;
     int idx = size - 2;
@@ -77,13 +77,13 @@ extern "C" void sub_140ad0ea0(hkbBehaviorGraph* graph /* src: GUESS (low) */, fl
             outTimes[i] = 0.0f;
             continue;
         }
-        Struct_140ad0ea0_node* node = (Struct_140ad0ea0_node*)((char*)arr->nodes + off);
+        Struct_140ad0ea0_node* node = (Struct_140ad0ea0_node*)((char*)arr->data + off);
         if (node->isInactive) {
             outTimes[i] = 0.0f;
             continue;
         }
         long long p = node->parentIndex;
-        Struct_140ad0ea0_par* par = (Struct_140ad0ea0_par*)&((Struct_140acbb50_unk00_el*)arr->nodes)[p];
+        Struct_140ad0ea0_par* par = (Struct_140ad0ea0_par*)&((Struct_140acbb50_unk00_el*)arr->data)[p];
         if (((char*)par)[0x89])
             par = (Struct_140ad0ea0_par*)&((Struct_140acbb50_unk00_el*)(*(char**)graph->activeNodes))[par->leaderIndex];
         Struct_140ad0ea0_src* src;

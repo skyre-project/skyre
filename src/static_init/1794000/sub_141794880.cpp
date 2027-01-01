@@ -16,17 +16,13 @@ static_assert(sizeof(Struct_141794880_p) == 0xC, "Struct_141794880_p layout");
 extern "C" void* DAT_143230750;
 
 // Release-if-last helper for global refcounted object; returns callee result or refcount.
-extern "C" unsigned long long sub_141794880() {
-    try {
-        unsigned r;
-        Struct_141794880_p* p = (Struct_141794880_p*)Main_sp3DMenuRoot;
-        if (p) {
-            r = (unsigned)_InterlockedExchangeAdd((volatile long*)&p->refCount, -1);
-            if (r == 1)
-                return ((unsigned long long (*)(void *))(*(const NiRefObject_vtbl**)p)->DeleteThis)(p);
-        }
-        return r;
-    } catch (...) {
-        throw;
+extern "C" unsigned long long sub_141794880() throw(...) {
+    unsigned r;
+    Struct_141794880_p* p = (Struct_141794880_p*)Main_sp3DMenuRoot;
+    if (p) {
+        r = (unsigned)_InterlockedExchangeAdd((volatile long*)&p->refCount, -1);
+        if (r == 1)
+            return ((unsigned long long (*)(void *))(*(const NiRefObject_vtbl**)p)->DeleteThis)(p);
     }
+    return r;
 }

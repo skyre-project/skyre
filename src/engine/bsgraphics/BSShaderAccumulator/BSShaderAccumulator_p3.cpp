@@ -8,7 +8,7 @@
 #include "types/BSBatchRenderer.h"
 #include <stdint.h>
 #include "types/ImageSpaceManager.h"
-#include "types/Struct_14101e4e0.h"
+#include "types/TemporalAAPass.h"
 #include "types/Struct_14155dec0.h"
 #include "types/NiCamera.h"
 #include "types/TESWaterSystem.h"
@@ -351,7 +351,7 @@ long long BSShaderAccumulator::RenderPostComposite(unsigned passFlags /* src: GU
     SetAlphaBlendMode(0);
     if (GetGlobal_15560() == 1) SetRenderTarget(0, 1, 5);
 
-    const Struct_14101e4e0* const temporalAA = (const Struct_14101e4e0*)(const void*)ImageSpaceManager_pInstance->BSImagespaceShaderISTemporalAA;
+    const TemporalAAPass* const temporalAA = (const TemporalAAPass*)(const void*)ImageSpaceManager_pInstance->BSImagespaceShaderISTemporalAA;
     const bool blendsWaterOverTime = !temporalAA->usesWaterHistory && (int)temporalAA->renderMode == 1 && (passFlags & 0x280) == 0 && isMainView && g_TESWaterSystem_UpdateWaterSystem_int != 2 && (g_TESWaterSystem_UpdateWaterSystem_int != 1 || TESWaterSystem_pInstance->underwaterHeight < this->camera->world.translate.z) && !BSShaderAccumulator_bSimpleWaterMode[0];
     g_BSShaderAccumulator_RenderPostComposite_flag[0] = blendsWaterOverTime;
     RenderGroup(this, 10, passFlags);

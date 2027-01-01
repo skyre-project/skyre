@@ -15,16 +15,12 @@ static_assert(sizeof(Struct_14130a2e0_a1) == 0xF8, "Struct_14130a2e0_a1 layout")
 }
 
 extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
-extern "C" void std_vector_dtor_0a340(void* self);  // 14130a340
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
+extern "C" void std_vector_dtor_0a340(void* self) throw(...);  // 14130a340
 extern "C" char DAT_141ae63e8[];
 
-extern "C" void sub_14130a2e0(Struct_14130a2e0_a1* self /* src: GUESS (medium) */) {
-    try {
-        CRT_EHVectorDestructorIterator(&self->jobShards, 0x18, 2, std_vector_dtor_0a340);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_14130a2e0(Struct_14130a2e0_a1* self /* src: GUESS (medium) */) noexcept {
+    CRT_EHVectorDestructorIterator(&self->jobShards, 0x18, 2, std_vector_dtor_0a340);
     self->iProducerConsumerQueueJobVtbl = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
 }

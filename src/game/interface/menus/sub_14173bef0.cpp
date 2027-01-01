@@ -5,13 +5,9 @@
 extern "C" long long RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void* DAT_14369ae18;
 
-extern "C" long long sub_14173bef0() {
+extern "C" long long sub_14173bef0() throw(...) {
     s64 result;
-    try {
-        if (g_pGRenderer)
-            return RefCountImpl_Release(g_pGRenderer);
-    } catch (...) {
-        throw;
-    }
+    if (g_pGRenderer)
+        return RefCountImpl_Release(g_pGRenderer);
     return result;
 }

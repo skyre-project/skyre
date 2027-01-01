@@ -3,9 +3,9 @@
 #include "types/BSLookAtModifierUtils.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/HavokError.h"
-#include "types/Struct_140aa0a10.h"
+#include "types/hkaPose.h"
 #include "types/Struct_140bbeab0.h"
-#include "types/Struct_140ad84b0.h"
+#include "types/hkbGeneratorOutput__Tracks.h"
 #include "types/BSLookAtModifier.h"
 #include <windows.h>
 #include <intrin.h>
@@ -231,7 +231,7 @@ struct HashTable;
 struct RingBuf;
 }
 extern "C" void* hkaPose_getSyncedPoseLocalSpace(void* pose);
-extern "C" Xf* hkaPose_calculateBoneModelSpace(Struct_140aa0a10* self, int idx);
+extern "C" Xf* hkaPose_calculateBoneModelSpace(hkaPose* self, int idx);
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);
 extern "C" void hkQuaternion_setAxisAngle(float* out, const __m128* axis, float angle);
 extern "C" void hkString_memCpy(char* a, char* b, char* c);
@@ -272,7 +272,7 @@ extern "C" char str_141a050c0[];
 // THAT from the remaining budget (`call sub_140bbf5c0 ... subss xmm6,xmm0`); the draft declared it void and
 // subtracted the requested maxGain instead.
 // static
-void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* src: GUESS (medium) */, Struct_140aa0a10* pose /* src: GUESS (medium) */, Struct_140ad84b0** outputHandle /* src: GUESS (medium) */, Struct_140bbeab0* context /* src: GUESS (medium) */) {
+void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* src: GUESS (medium) */, hkaPose* pose /* src: GUESS (medium) */, hkbGeneratorOutput__Tracks** outputHandle /* src: GUESS (medium) */, Struct_140bbeab0* context /* src: GUESS (medium) */) {
     SKD_FN(140bbeab0);
     Struct_140bbeab0_tls0* tls0 = (Struct_140bbeab0_tls0*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140bbeab0_cur0* cur0 = (Struct_140bbeab0_cur0*)tls0->writeCursor;
@@ -282,7 +282,7 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
         tls0->writeCursor = (uint64_t)cur0 + 0x10;
     }
 
-    Struct_140ad84b0* generatorOutput = *outputHandle;
+    hkbGeneratorOutput__Tracks* generatorOutput = *outputHandle;
     int numBones = 0;
     if (generatorOutput->trackCount > 2) {
         numBones = (int16_t)(unsigned short)generatorOutput->boneCount;
@@ -354,7 +354,7 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
             __m128 invLen = _mm_andnot_ps(isZero, nr);
             __m128 worldFwd = _mm_mul_ps(rotFwd, _mm_shuffle_ps(invLen, invLen, 0));
 
-            Struct_140ad84b0* base3 = *outputHandle;
+            hkbGeneratorOutput__Tracks* base3 = *outputHandle;
             hkQuaternion_RotatePointAboutAxis(&localDir, (V4*)((char*)base3 + (int16_t)(short)base3->worldTransformOffset), &targetPos);
 
             __m128 diff = _mm_sub_ps(localDir.v, boneXf->pos);
@@ -443,7 +443,7 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
 
         after_event:
             if (!lookAtModifier->targetOutsideLimits || lookAtModifier->continueLookOutsideOfLimit) {
-                Struct_140ad84b0* base3b = *outputHandle;
+                hkbGeneratorOutput__Tracks* base3b = *outputHandle;
                 hkQuaternion_RotatePointAboutAxis(&worldTarget, (V4*)((char*)base3b + (int16_t)(short)base3b->worldTransformOffset), &targetPos);
                 if (lookAtModifier->targetOutsideLimits && lookAtModifier->continueLookOutsideOfLimit) {
                     __m128 upAxis = kVec4_0_0_1_0;
@@ -594,10 +594,10 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
         }
 
         Struct_140bbeab0_posePtr* posePtr = (Struct_140bbeab0_posePtr*)hkaPose_getSyncedPoseLocalSpace(pose);
-        Struct_140ad84b0* outPose = *outputHandle;
+        hkbGeneratorOutput__Tracks* outPose = *outputHandle;
         hkString_memCpy((char*)outPose + (int16_t)(short)outPose->poseOffset, (char*)posePtr->transforms, (char*)(int64_t)(numBones * 0x30));
 
-        Struct_140ad84b0* outPose2 = *outputHandle;
+        hkbGeneratorOutput__Tracks* outPose2 = *outputHandle;
         int dwords = (numBones + 0x20) >> 5;
         uint32_t flags = (uint32_t)dwords | 0x80000000u;
         uint32_t* maskPtr = (uint32_t*)&((float(*)[12])((char*)outPose2 + (int16_t)(short)outPose2->poseOffset))[(int64_t)numBones];

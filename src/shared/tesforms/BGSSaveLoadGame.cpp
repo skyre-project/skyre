@@ -66,15 +66,6 @@ static_assert(sizeof(Struct_140619cd0_rec_2) == 0x28, "Struct_140619cd0_rec_2 la
 }
 
 namespace {
-// Struct_140619cd0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140619cd0_this {
-    unsigned char _pad_0[0xF8];
-    unsigned char unkF8[0x8];  // F8  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140619cd0_this) == 0x100, "Struct_140619cd0_this layout");
-}
-
-namespace {
 // Struct_140619cd0_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140619cd0_cand {
     unsigned char _pad_0[0x1A];
@@ -1061,7 +1052,7 @@ unsigned BGSSaveLoadGame::CheckInitialData(NiBinaryStream* readCtx /* src: GUESS
         if (owner && (keepRef || (char*)owner == g_pPlayer)) return consumed;
         bool skipQueue = false;  // src: GUESS (high)
         if (cell && ((*(unsigned char*)&cell->cellFlags & 1) || ((cell->formFlags >> 13) & 1))) {
-            sub_1406314b0((char*)((Struct_140619cd0_this*)this)->unkF8, locInfo.cell, formId);
+            sub_1406314b0((char*)this->references.cellReferences, locInfo.cell, formId);
         } else if (!slot37.p) {
             SaveGameWarning(
                 "CELLS: Worldspace or Cell %08X could not be found while loading a %s reference.  Its loading will be skipped.",
@@ -1105,16 +1096,12 @@ unsigned BGSSaveLoadGame::CheckInitialData(NiBinaryStream* readCtx /* src: GUESS
 void BGSSaveLoadGame::Create() {
     SKD_FN(140615500);
     BGSSaveLoadGame* instance;  // src: GUESS (medium) allocated object, stored to DAT_143223e18
-    try {
-        // Once-flag value 2 means the MM singleton is already initialised.
-        instance = (BGSSaveLoadGame*)MemoryManager::Instance().Allocate(0x348, 0, false);
-        // Only construct when the allocation succeeded.
-        if (instance)
-            instance = BGSSaveLoadGame_ctor(instance);
-        pSaveLoadGame = instance;
-    } catch (...) {
-        throw;
-    }
+    // Once-flag value 2 means the MM singleton is already initialised.
+    instance = (BGSSaveLoadGame*)MemoryManager::Instance().Allocate(0x348, 0, false);
+    // Only construct when the allocation succeeded.
+    if (instance)
+        instance = BGSSaveLoadGame_ctor(instance);
+    pSaveLoadGame = instance;
     BGSSaveLoadFormInfo_InitSaveGameFormTypes();
 }
 

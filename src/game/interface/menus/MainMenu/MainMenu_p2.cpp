@@ -25,6 +25,7 @@
 #include "types/GRefCountImplCore.h"
 #include "types/MessageBoxData.h"
 #include "types/MemoryManager.h"
+#include "creator_managers.h"
 
 namespace {
 // Struct_14095b130_self: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -76,25 +77,15 @@ static_assert(sizeof(Struct_140958340_img) == 0x10, "Struct_140958340_img layout
 }
 
 extern "C" {
-extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern const char* DAT_1420bb318;
 extern char* DAT_1421a05c0;
 extern char* DAT_1421a05c8;
-extern char DAT_1431dff88[];
-extern unsigned long long DAT_1431dff8c;
-extern unsigned int DAT_1431dff94;
-extern void* DAT_1431dff98;
-extern char* DAT_1431e0120;
-extern int DAT_1431e0128;
 extern char* DAT_143258240;
 extern char DAT_143331f40[];
-extern char DAT_14207e584[];
 
 void UIMessageQueue_AddMessage(char* self, void* src, int type, void* data);
 unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);
-char** BSFixedString_ctor_b0f90(char** out, const char* str);
-void BSFixedString_Release(void* self);
 char** BSFixedString_assign_b11e0(char** self, char** other);
 void* NiSourceTexture_Create_f3b40(void* arg);
 void* BSGraphics_Renderer_CreateTextureFromBuffer(void*, int width, unsigned height, long long data, int kind, unsigned fmt, char dynamic);
@@ -104,8 +95,6 @@ void* BSWin32SystemUtility_func(void);
 unsigned char BSSystemUtility_CallVirtualSlot8(void* a);
 void sub_1415993f0(void* a);
 int crt_atexit(void (*func)(void));
-void crt_Init_thread_footer(int* guard);
-void crt_Init_thread_header(int* guard);
 void BSTScatterTable_Clear_On(void);
 }
 namespace {
@@ -132,8 +121,6 @@ extern "C" long long ControlMap_SetTextEntryMode(char* obj, char flag);  // 140c
 extern "C" unsigned long long BSInputDeviceManager_QVkeyboard(char* a);  // 140cf98b0
 extern "C" bool MainMenu_SetKeyboardText(void* a1, const char* src);  // 14095dfb0
 extern "C" char DAT_143258258[];
-extern "C" char DAT_143258260[];
-extern "C" char DAT_143258268[];
 extern "C" char DAT_143258270[];
 extern "C" char DAT_143258278[];
 extern "C" char DAT_143258280[];
@@ -373,26 +360,15 @@ BSEventNotifyControl MainMenu::ProcessEvent(const BSSystemEvent* event_ /* src: 
 
     {
         FixedStr name("BSUIMessageData");  // src: GUESS (medium)
-        if (MenuManager_FindOrCreateMenuRecord_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&MenuManager_FindOrCreateMenuRecord_guard);
-            if (MenuManager_FindOrCreateMenuRecord_guard == -1) {
-                memset(MenuManager_FindOrCreateMenuRecord_static_data_2, 0, 0x1A0);
-                MenuManager_FindOrCreateMenuRecord_static_qword = 0;
-                MenuManager_FindOrCreateMenuRecord_static_int = 0;
-                MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry = MenuManager_FindOrCreateMenuRecord_static_data;
-                MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry_2 = nullptr;
-                crt_atexit(BSTScatterTable_Clear_On);
-                crt_Init_thread_footer(&MenuManager_FindOrCreateMenuRecord_guard);
-            }
-        }
+        creator_managers::UIMessageData* messageData = creator_managers::UIMessageData::GetSingleton();
 
         unsigned int hash;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)name.data);
-        if (MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry_2) {
-            FactoryEntry* entry = (FactoryEntry*)(MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry_2 + 0x18ULL * (hash & ((unsigned int)MenuManager_FindOrCreateMenuRecord_static_qword - 1)));  // src: GUESS (medium)
+        if (((char*)messageData->creators.entries)) {
+            FactoryEntry* entry = (FactoryEntry*)(((char*)messageData->creators.entries) + 0x18ULL * (hash & (messageData->creators.capacity - 1)));  // src: GUESS (medium)
             if (entry->next) {
                 u64 target = (unsigned long long)name.data;  // src: GUESS (medium)
-                FactoryEntry* sentinel = (FactoryEntry*)MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry;  // src: GUESS (medium)
+                FactoryEntry* sentinel = (FactoryEntry*)((void*)messageData->creators.sentinel);  // src: GUESS (medium)
                 while (entry->key != target) {
                     entry = entry->next;
                     if (entry == sentinel)
@@ -425,66 +401,62 @@ long long MainMenu::Call(Struct_14095b130* params /* src: GUESS (medium) */) {
     SKD_FN(14095b130);
     char* self /* src: GUESS (medium) */ = (char*)this;
     int msgType = params->unk30;  // src: GUESS (medium) -- dispatch key at params+0x30
-    try {
-        switch (msgType) {
-        case 0: {
-            char* args = (char*)params->arguments;  // src: GUESS (medium) -- args array
-            assignGlobal(g_MainMenu_dtor_57fd0_data, args);
-            assignGlobal(g_MainMenu_dtor_57fd0_data_2, args + 0x18);
-            {
-                LocalVal tmpVal;  // src: GUESS (medium)
-                tmpVal.ptr = 0;
-                tmpVal.flags = 2;
-                *(unsigned char*)&tmpVal.data = 1;
-                GFxValue_ObjectInterface_SetMember(*(void***)g_MainMenu_dtor_57fd0_data_2, *(char**)g_MainMenu_Call_ptr_2, str_UseSkipInsteadOfCancel, &tmpVal,
-                                                   (*(unsigned*)g_MainMenu_dtor_57fd0_int_2 & 0x8F) == 8);
-            }
-            char* menuObj = ((Struct_14095b130_self*)self)[-1].movieView;  // src: GUESS (medium) -- menu object at self-0x30
-            if (menuObj) {
-                RefCountImpl_AddRef(menuObj);
-                menuObj = ((Struct_14095b130_self*)self)[-1].movieView;
-            }
-            char* ownerArg = menuObj;  // src: GUESS (low)
-            return SetMessageOfTheDayReceiver((char*)params->arguments, (void**)&ownerArg);
+    switch (msgType) {
+    case 0: {
+        char* args = (char*)params->arguments;  // src: GUESS (medium) -- args array
+        assignGlobal(g_MainMenu_dtor_57fd0_data, args);
+        assignGlobal(g_MainMenu_dtor_57fd0_data_2, args + 0x18);
+        {
+            LocalVal tmpVal;  // src: GUESS (medium)
+            tmpVal.ptr = 0;
+            tmpVal.flags = 2;
+            *(unsigned char*)&tmpVal.data = 1;
+            GFxValue_ObjectInterface_SetMember(*(void***)g_MainMenu_dtor_57fd0_data_2, *(char**)g_MainMenu_Call_ptr_2, str_UseSkipInsteadOfCancel, &tmpVal,
+                                               (*(unsigned*)g_MainMenu_dtor_57fd0_int_2 & 0x8F) == 8);
         }
-        case 2: {
-            ControlMap_SetTextEntryMode(ControlMap_pInstance, 1);
-            Msg m;
-            m.a = 0;
-            m.d = 0;
-            m.c = 0;
-            *(unsigned short*)&m.b0 = 0;
-            unsigned argCount = params->unk28;  // src: GUESS (medium)
-            if (argCount) {
-                GFxCallArgList* firstEntry = (GFxCallArgList*)params->arguments;  // src: GUESS (medium)
-                unsigned arg0Flags = firstEntry->count;  // src: GUESS (medium)
-                if ((arg0Flags & 0x8F) == 4) {
-                    if ((arg0Flags & 0x40) != 0)
-                        m.a = *(void**)firstEntry->data;
-                    else
-                        m.a = firstEntry->data;
-                }
-            }
-            if (argCount >= 2) {
-                GFxCallArgList* secondEntry = (GFxCallArgList*)params->arguments;  // src: GUESS (medium)
-                if ((secondEntry->unk20 & 0x8F) == 2) m.b1 = secondEntry->flags;
-            }
-            m.flags = 0x40;
-            m.fn = (void*)MainMenu_SetKeyboardText;
-            BSVirtualKeyboardDevice* iface = (BSVirtualKeyboardDevice*)BSInputDeviceManager_QVkeyboard(g_Main_ctor_ptr);  // src: GUESS (medium) -- interface singleton
-            return ((long long (*)(char*, Msg*))(*(const BSVirtualKeyboardDevice_vtbl**)iface)->Start)((char*)iface, &m);
+        char* menuObj = ((Struct_14095b130_self*)self)[-1].movieView;  // src: GUESS (medium) -- menu object at self-0x30
+        if (menuObj) {
+            RefCountImpl_AddRef(menuObj);
+            menuObj = ((Struct_14095b130_self*)self)[-1].movieView;
         }
-        case 3:
-            return ControlMap_SetTextEntryMode(ControlMap_pInstance, 0);
-        case 10:
-            return BNetLogin_StartWithoutCallback_0f4f0();
-        case 12:
-            return sub_14095ce80();
-        default:
-            break;
+        char* ownerArg = menuObj;  // src: GUESS (low)
+        return SetMessageOfTheDayReceiver((char*)params->arguments, (void**)&ownerArg);
+    }
+    case 2: {
+        ControlMap_SetTextEntryMode(ControlMap_pInstance, 1);
+        Msg m;
+        m.a = 0;
+        m.d = 0;
+        m.c = 0;
+        *(unsigned short*)&m.b0 = 0;
+        unsigned argCount = params->unk28;  // src: GUESS (medium)
+        if (argCount) {
+            GFxCallArgList* firstEntry = (GFxCallArgList*)params->arguments;  // src: GUESS (medium)
+            unsigned arg0Flags = firstEntry->count;  // src: GUESS (medium)
+            if ((arg0Flags & 0x8F) == 4) {
+                if ((arg0Flags & 0x40) != 0)
+                    m.a = *(void**)firstEntry->data;
+                else
+                    m.a = firstEntry->data;
+            }
         }
-    } catch (...) {
-        throw;
+        if (argCount >= 2) {
+            GFxCallArgList* secondEntry = (GFxCallArgList*)params->arguments;  // src: GUESS (medium)
+            if ((secondEntry->unk20 & 0x8F) == 2) m.b1 = secondEntry->flags;
+        }
+        m.flags = 0x40;
+        m.fn = (void*)MainMenu_SetKeyboardText;
+        BSVirtualKeyboardDevice* iface = (BSVirtualKeyboardDevice*)BSInputDeviceManager_QVkeyboard(g_Main_ctor_ptr);  // src: GUESS (medium) -- interface singleton
+        return ((long long (*)(char*, Msg*))(*(const BSVirtualKeyboardDevice_vtbl**)iface)->Start)((char*)iface, &m);
+    }
+    case 3:
+        return ControlMap_SetTextEntryMode(ControlMap_pInstance, 0);
+    case 10:
+        return BNetLogin_StartWithoutCallback_0f4f0();
+    case 12:
+        return sub_14095ce80();
+    default:
+        break;
     }
     return msgType;
 }

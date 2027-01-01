@@ -34,28 +34,24 @@ struct BSStringPool__Entry;
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
-extern "C" void* sub_140bc37c0(Struct_140bc37c0_arr_2* arr /* src: GUESS (medium) raw byte base of the array object */) {
+extern "C" void* sub_140bc37c0(Struct_140bc37c0_arr_2* arr /* src: GUESS (medium) raw byte base of the array object */) throw(...) {
     char* entry;  // src: GUESS (medium) current 0x10-byte entry
     unsigned int* count;  // src: GUESS (high) count at offset 0x18, zeroed at the end
-    try {
-        entry = arr->entries;
-        count = &((Struct_140bc37c0_arr_3*)arr)->count;
-        if (entry) {
-            if (*count) {
-                unsigned int remaining = *count;  // src: GUESS (high) loop counter
-                do {
-                    // each entry holds two sub-objects, released in pairs
-                    BSFixedString_Release(entry + 0x8);
-                    BSFixedString_Release(entry);
-                    entry += 0x10;
-                    --remaining;
-                } while (remaining);
-            }
-            BSScrapArrayAllocator_Deallocate(arr);
-            *count = 0;
+    entry = arr->entries;
+    count = &((Struct_140bc37c0_arr_3*)arr)->count;
+    if (entry) {
+        if (*count) {
+            unsigned int remaining = *count;  // src: GUESS (high) loop counter
+            do {
+                // each entry holds two sub-objects, released in pairs
+                BSFixedString_Release(entry + 0x8);
+                BSFixedString_Release(entry);
+                entry += 0x10;
+                --remaining;
+            } while (remaining);
         }
-    } catch (...) {
-        throw;
+        BSScrapArrayAllocator_Deallocate(arr);
+        *count = 0;
     }
     return ((void* (*)(void*))BSTArrayBase_dtor_e0ca0)(count);
 }

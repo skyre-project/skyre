@@ -1,6 +1,6 @@
 // sub_140a9a030: zlib deflate_rle (run-length encoding compression)
 // name: deflate_rle  // src: GUESS (confidence: high) (zlib deflate_rle comment in header)
-#include "types/Struct_140a97980.h"
+#include "types/deflate_state.h"
 #include <stdint.h>
 #include <string.h>
 #include "global_names.h"  // global names
@@ -53,7 +53,7 @@ extern "C" void crt_tr_flush_block(void* s, void* buf, unsigned int stored_len, 
 extern "C" unsigned char DAT_1419b9760[];
 extern "C" unsigned char DAT_1419b9860;
 
-extern "C" int sub_140a9a030(Struct_140a97980* self, int flush) {
+extern "C" int sub_140a9a030(deflate_state* self, int flush) {
     for (;;) {
         u32 lookahead = self->lookahead;
         if (lookahead <= 0x102) {

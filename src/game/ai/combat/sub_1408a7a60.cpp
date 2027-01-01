@@ -17,13 +17,13 @@ extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" unsigned GetCombatPathDestinationNoneID(void);  // 1408a7cc0
 extern "C" unsigned CombatPathingGoalPolicyFlee_GetClassType(void);  // 1408a7dd0
 
-extern "C" unsigned sub_1408a7a60(void) {
+extern "C" unsigned sub_1408a7a60(void) throw(...) {
     unsigned tlsSlot = g_tls_index;  // src: GUESS (low) (index into TLS pointer array)
     char* tls = (char*)__readgsqword(0x58);
     int* localGeneration = (int*)(*(char**)(tls + (unsigned long long)tlsSlot * 8) + 0x2a08);  // src: GUESS (medium) (per-thread generation at +0x2a08)
     if (CombatPathT_GetObjectType_a7a60_guard <= *localGeneration)
         return g_CombatPathT_GetObjectType_a7a60_int;
-    try {
+    {
         crt_Init_thread_header(&CombatPathT_GetObjectType_a7a60_guard);
         if (CombatPathT_GetObjectType_a7a60_guard != -1)
             return g_CombatPathT_GetObjectType_a7a60_int;
@@ -46,7 +46,5 @@ extern "C" unsigned sub_1408a7a60(void) {
         g_CombatPathT_GetObjectType_a7a60_int = (unsigned)hoverHash ^ GetCombatPathDestinationNoneID() ^ pathNameHash;
         crt_Init_thread_footer(&CombatPathT_GetObjectType_a7a60_guard);
         return g_CombatPathT_GetObjectType_a7a60_int;
-    } catch (...) {
-        throw;
     }
 }

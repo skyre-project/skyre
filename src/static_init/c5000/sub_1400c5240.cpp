@@ -1,22 +1,10 @@
-// name: StaticInit_RegisterDescriptor_Slot15  // src: GUESS (confidence: low) (compiler-generated initializer; registers desc_1420bcb78 at index 0x15, then atexit teardown)
-// VA 0x1400c5240 (47 bytes), SkyrimSE.exe 1.7.104.0 -- compiler-generated static-initializer thunk.
-// Registers the static descriptor at 0x1420bcb78 under slot index 0x15 (sub_1409b2970), then
-// schedules teardown (0x1417ae450) with atexit.  try/catch(...){dtor; throw;} reproduces the
-// retail -2 EH frame; compiled -EHs.
-extern "C" {
-int atexit(void (*)());
-void dtor_1417ae450();
-extern char desc_1420bcb78[];
-void SkyrimScript_DelayFunctorFactory_RegisterFactory(int index, const void* desc);
-}
+// name: SkyrimScript::ConcreteDelayFunctorFactory<ResurrectFunctor, 21>::StaticInit  // src: EXE (the object it constructs is the static one of SkyrimScript::ConcreteDelayFunctorFactory<ResurrectFunctor, 21>, by its RTTI)
+#include "delay_functor_factory.h"
 
-extern "C" void sub_1400c5240()
-{
-    try {
-        SkyrimScript_DelayFunctorFactory_RegisterFactory(0x15, desc_1420bcb78);
-    } catch (...) {
-        dtor_1417ae450();   // exception path
-        throw;
-    }
-    atexit(dtor_1417ae450);
+extern "C" char DAT_141993c98[];
+extern "C" delay_functor_factory::Factory<21, SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_ResurrectFunctor_21_vftable> DAT_1420bcb78;
+extern "C" void SkyrimScript_ConcreteDelayFunctorFactory_dtor_ae450();  // 1417ae450
+
+extern "C" void sub_1400c5240() {
+    g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_ResurrectFunctor_21.ConstructStatic(SkyrimScript_ConcreteDelayFunctorFactory_dtor_ae450);
 }

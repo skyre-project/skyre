@@ -15,16 +15,12 @@ struct Struct_1409c5560_self {
 static_assert(sizeof(Struct_1409c5560_self) == 0x30, "Struct_1409c5560_self layout");
 }
 struct Variant;
-extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" void BSScript_Variable_Cleanup(void* variant);  // 141491a00
+extern "C" void BSFixedString_Release(void* str) throw(...);  // 140eb1100
+extern "C" void BSScript_Variable_Cleanup(void* variant) throw(...);  // 141491a00
 
 extern "C" long long sub_1409c5560(Struct_1409c5560_self* self /* src: GUESS (medium) */) noexcept {
-    try {
-        BSFixedString_Release(&self->unk28);
-        BSFixedString_Release(&self->unk20);
-        BSFixedString_Release(&self->unk18);
-        return ((long long (*)(char*))BSScript_Variable_Cleanup)((char*)&self->scriptVariable);
-    } catch (...) {
-        throw;
-    }
+    BSFixedString_Release(&self->unk28);
+    BSFixedString_Release(&self->unk20);
+    BSFixedString_Release(&self->unk18);
+    return ((long long (*)(char*))BSScript_Variable_Cleanup)((char*)&self->scriptVariable);
 }

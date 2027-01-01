@@ -23,34 +23,30 @@ static_assert(sizeof(Struct_14144aca0_q) == 0x21, "Struct_14144aca0_q layout");
 
 extern "C" void FixedString_Append_702c0(unsigned long long* self, const char* text, unsigned long long length);  // 1412702c0
 
-extern "C" void* sub_14144aca0(void* self, void* other /* src: GUESS (medium) */) {
-    try {
-        Struct_14144aca0_p* p = (Struct_14144aca0_p*)self;
-        Struct_14144aca0_q* q = (Struct_14144aca0_q*)other;
-        ((unsigned long long*)p)[0] = 0;
-        ((unsigned long long*)p)[1] = 0;
-        ((unsigned long long*)p)[2] = 0;
-        ((unsigned long long*)p)[3] = 0;
-        p->inlineBuffer = 0;
-        ((unsigned long long*)p)[1] = ((unsigned long long*)p)[0];
-        if (((unsigned long long*)q)[2] == ((unsigned long long*)q)[0]) {
-            FixedString_Append_702c0((unsigned long long*)p, (const char*)&q->inlineBuffer, ((unsigned long long*)q)[3]);
-        } else {
-            if ((unsigned long long*)p != (unsigned long long*)q) {
-                ((unsigned long long*)p)[0] = ((unsigned long long*)q)[0];
-                ((unsigned long long*)p)[1] = ((unsigned long long*)q)[1];
-                ((unsigned long long*)p)[2] = ((unsigned long long*)q)[2];
-                ((unsigned long long*)q)[0] = 0;
-                ((unsigned long long*)q)[1] = 0;
-                ((unsigned long long*)q)[2] = 0;
-            }
-            ((unsigned long long*)p)[3] = ((unsigned long long*)q)[3];
+extern "C" void* sub_14144aca0(void* self, void* other /* src: GUESS (medium) */) throw(...) {
+    Struct_14144aca0_p* p = (Struct_14144aca0_p*)self;
+    Struct_14144aca0_q* q = (Struct_14144aca0_q*)other;
+    ((unsigned long long*)p)[0] = 0;
+    ((unsigned long long*)p)[1] = 0;
+    ((unsigned long long*)p)[2] = 0;
+    ((unsigned long long*)p)[3] = 0;
+    p->inlineBuffer = 0;
+    ((unsigned long long*)p)[1] = ((unsigned long long*)p)[0];
+    if (((unsigned long long*)q)[2] == ((unsigned long long*)q)[0]) {
+        FixedString_Append_702c0((unsigned long long*)p, (const char*)&q->inlineBuffer, ((unsigned long long*)q)[3]);
+    } else {
+        if ((unsigned long long*)p != (unsigned long long*)q) {
+            ((unsigned long long*)p)[0] = ((unsigned long long*)q)[0];
+            ((unsigned long long*)p)[1] = ((unsigned long long*)q)[1];
+            ((unsigned long long*)p)[2] = ((unsigned long long*)q)[2];
+            ((unsigned long long*)q)[0] = 0;
+            ((unsigned long long*)q)[1] = 0;
+            ((unsigned long long*)q)[2] = 0;
         }
-        ((unsigned long long*)q)[3] = 0;
-        q->inlineBuffer = 0;
-        ((unsigned long long*)q)[1] = ((unsigned long long*)q)[0];
-        return self;
-    } catch (...) {
-        throw;
+        ((unsigned long long*)p)[3] = ((unsigned long long*)q)[3];
     }
+    ((unsigned long long*)q)[3] = 0;
+    q->inlineBuffer = 0;
+    ((unsigned long long*)q)[1] = ((unsigned long long*)q)[0];
+    return self;
 }

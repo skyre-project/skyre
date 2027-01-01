@@ -53,66 +53,62 @@ extern "C" void FixedStringW_48_Append(int64_t* self, const uint16_t* src, uint6
 extern "C" void FixedStringW_Append(int64_t* self, const uint16_t* src, uint64_t n);  // 1412ddef0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_1412dbfa0(void* dest /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
-    try {
-        Struct_1412dbfa0_a1* destString = (Struct_1412dbfa0_a1*)dest;
-        Struct_1412dbfa0_a2* source = (Struct_1412dbfa0_a2*)other;
-        Struct_1412dbfa0_v4* sourceTail;
-        char* destTail;
+extern "C" void* sub_1412dbfa0(void* dest /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) throw(...) {
+    Struct_1412dbfa0_a1* destString = (Struct_1412dbfa0_a1*)dest;
+    Struct_1412dbfa0_a2* source = (Struct_1412dbfa0_a2*)other;
+    Struct_1412dbfa0_v4* sourceTail;
+    char* destTail;
 
-        destString->textBegin = 0;
-        destString->textEnd = 0;
-        destString->textLimit = 0;
-        destString->textLength = 0;
-        destString->textChars = 0;
-        _ReadWriteBarrier();
-        destString->textEnd = destString->textBegin;
-        _ReadWriteBarrier();
-        if (((int64_t)(source->textLimit - source->textBegin)) >> 1) {
-            if ((char*)destString != (char*)source) {
-                destString->textBegin = source->textBegin;
-                destString->textEnd = source->textEnd;
-                destString->textLimit = source->textLimit;
-                source->textBegin = 0;
-                source->textEnd = 0;
-                source->textLimit = 0;
-            }
-            destString->textLength = source->textLength;
-        } else {
-            FixedStringW_48_Append((int64_t*)destString, &source->textChars, source->textLength);
+    destString->textBegin = 0;
+    destString->textEnd = 0;
+    destString->textLimit = 0;
+    destString->textLength = 0;
+    destString->textChars = 0;
+    _ReadWriteBarrier();
+    destString->textEnd = destString->textBegin;
+    _ReadWriteBarrier();
+    if (((int64_t)(source->textLimit - source->textBegin)) >> 1) {
+        if ((char*)destString != (char*)source) {
+            destString->textBegin = source->textBegin;
+            destString->textEnd = source->textEnd;
+            destString->textLimit = source->textLimit;
+            source->textBegin = 0;
+            source->textEnd = 0;
+            source->textLimit = 0;
         }
-        source->textLength = 0;
-        source->textChars = 0;
-        source->textEnd = source->textBegin;
-
-        sourceTail = (Struct_1412dbfa0_v4*)&source->secondText;
-        destTail = (char*)&destString->secondTextBegin;
-        destString->secondTextBegin = 0;
-        destString->secondTextEnd = 0;
-        destString->secondTextLimit = 0;
-        destString->secondTextLength = 0;
-        destString->secondTextChars = 0;
-        _ReadWriteBarrier();
-        destString->secondTextEnd = destString->secondTextBegin;
-        _ReadWriteBarrier();
-        if (((int64_t)(sourceTail->textLimit - sourceTail->textBegin)) >> 1) {
-            if (destTail != (char*)sourceTail) {
-                *(uint64_t*)destTail = sourceTail->textBegin;
-                destString->secondTextEnd = sourceTail->textEnd;
-                destString->secondTextLimit = sourceTail->textLimit;
-                sourceTail->textBegin = 0;
-                sourceTail->textEnd = 0;
-                sourceTail->textLimit = 0;
-            }
-            destString->secondTextLength = sourceTail->textLength;
-        } else {
-            FixedStringW_Append((int64_t*)&destString->secondTextBegin, &sourceTail->textChars, sourceTail->textLength);
-        }
-        sourceTail->textLength = 0;
-        sourceTail->textChars = 0;
-        sourceTail->textEnd = sourceTail->textBegin;
-        return destString;
-    } catch (...) {
-        throw;
+        destString->textLength = source->textLength;
+    } else {
+        FixedStringW_48_Append((int64_t*)destString, &source->textChars, source->textLength);
     }
+    source->textLength = 0;
+    source->textChars = 0;
+    source->textEnd = source->textBegin;
+
+    sourceTail = (Struct_1412dbfa0_v4*)&source->secondText;
+    destTail = (char*)&destString->secondTextBegin;
+    destString->secondTextBegin = 0;
+    destString->secondTextEnd = 0;
+    destString->secondTextLimit = 0;
+    destString->secondTextLength = 0;
+    destString->secondTextChars = 0;
+    _ReadWriteBarrier();
+    destString->secondTextEnd = destString->secondTextBegin;
+    _ReadWriteBarrier();
+    if (((int64_t)(sourceTail->textLimit - sourceTail->textBegin)) >> 1) {
+        if (destTail != (char*)sourceTail) {
+            *(uint64_t*)destTail = sourceTail->textBegin;
+            destString->secondTextEnd = sourceTail->textEnd;
+            destString->secondTextLimit = sourceTail->textLimit;
+            sourceTail->textBegin = 0;
+            sourceTail->textEnd = 0;
+            sourceTail->textLimit = 0;
+        }
+        destString->secondTextLength = sourceTail->textLength;
+    } else {
+        FixedStringW_Append((int64_t*)&destString->secondTextBegin, &sourceTail->textChars, sourceTail->textLength);
+    }
+    sourceTail->textLength = 0;
+    sourceTail->textChars = 0;
+    sourceTail->textEnd = sourceTail->textBegin;
+    return destString;
 }

@@ -10,15 +10,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140270520_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140270520_this {
-    unsigned char _pad_0[0x6C];
-    unsigned int colorRange;  // 6C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140270520_this) == 0x70, "Struct_140270520_this layout");
-}
-
 // Opaque_140270520_editorID: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140270520_editorID;
 extern "C" TESModel* TESModel_ctor(void** self);  // 1401ea8e0
@@ -127,7 +118,7 @@ bool TESGrass::Load(TESFile* mod) {
                 this->data.underwater = _byteswap_ulong(this->data.underwater);
                 *(uint32_t*)&this->data.positionRange = _byteswap_ulong((*(uint32_t*)&this->data.positionRange));
                 *(uint32_t*)&this->data.heightRange = _byteswap_ulong((*(uint32_t*)&this->data.heightRange));
-                ((Struct_140270520_this*)this)->colorRange = _byteswap_ulong((*(uint32_t*)&this->data.colorRange));
+                (*(unsigned int*)&this->data.colorRange) = _byteswap_ulong((*(uint32_t*)&this->data.colorRange));
                 *(uint32_t*)&this->data.wavePeriod = _byteswap_ulong(*(uint32_t*)((char*)this + offsetof(TESGrass, data.wavePeriod)));
             }
             break;

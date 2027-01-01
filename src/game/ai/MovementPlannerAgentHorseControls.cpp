@@ -1,5 +1,6 @@
 // MovementPlannerAgentHorseControls: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementPlannerAgentHorseControls.h
+#include "static_fixed_name.h"
 #include "types/MovementPlannerAgent.h"
 #include "types/MovementPlannerAgentHorseControls.h"
 #include <intrin.h>
@@ -9,11 +10,7 @@
 extern "C" char DAT_141931508[];
 extern "C" char DAT_141931578[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" int crt_atexit(void (*func)(void));
 extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
-extern "C" void BSFixedString_Release_On_9df40(void);
 extern "C" char DAT_14324fe30[];
 extern "C" int DAT_14324fe38;
 extern "C" unsigned int DAT_14369a278;
@@ -72,24 +69,10 @@ void MovementPlannerAgentHorseControls::RegisterWithController_1407a7f60(unsigne
 }
 
 // sub_1407a7fa0  name: MovementPlannerAgentHorseControls::GetAgentType  // src: LE_MAP (?GetAgentType@MovementPlannerAgentHorseControls@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x1 of MovementPlannerAgentHorseControls)
-// Function-local static init guard (thread-local fast path); returns &static object at 0x14324fe30.
 void* MovementPlannerAgentHorseControls::GetAgentType_1407a7fa0() {
     SKD_FN(1407a7fa0);
-    // Per-thread value read from the TLS block; compared against the guard's state.
-    int tlsGen = *(int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2a08);  // src: GUESS (low)
-    if (MovementPlannerAgentHorseControls_GetAgentType_a7fa0_guard <= tlsGen)
-        return MovementPlannerAgentHorseControls_GetAgentType_a7fa0_static_data;
-    crt_Init_thread_header(&MovementPlannerAgentHorseControls_GetAgentType_a7fa0_guard);
-    if (MovementPlannerAgentHorseControls_GetAgentType_a7fa0_guard != -1)
-        return MovementPlannerAgentHorseControls_GetAgentType_a7fa0_static_data;
-    BSFixedString_ctor_b0f90(MovementPlannerAgentHorseControls_GetAgentType_a7fa0_static_data, "Planner Horse Controls");
-    try {
-        crt_atexit(BSFixedString_Release_On_9df40);
-    } catch (...) { throw; }
-    {
-        InitFooter f{&MovementPlannerAgentHorseControls_GetAgentType_a7fa0_guard};
-    }
-    return MovementPlannerAgentHorseControls_GetAgentType_a7fa0_static_data;
+    static StaticFixedName name("Planner Horse Controls");
+    return (void*)&name;
 }
 
 // sub_1407a8060  name: MovementPlannerAgentHorseControls::UpdateSmallDelta  // src: LE_MAP (?UpdateSmallDelta@MovementPlannerAgentHorseControls@@UAEXABUMovementPlannerUpdateDataSmallDelta@@AAVMovementPlannerAgentReturnDataSmallDelta@@@Z, matched by vtable slot 0x2 of MovementPlannerAgentHorseControls (+0x18))

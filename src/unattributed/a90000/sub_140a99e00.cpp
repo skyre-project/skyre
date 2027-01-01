@@ -3,7 +3,7 @@
 // block whenever the symbol buffer fills, then performs the final/partial block flush for flush mode a2.
 #include "types/Struct_140a99e00.h"
 #include "types/Struct_140a985b0.h"
-#include "types/Struct_140a97980.h"
+#include "types/deflate_state.h"
 #include "mem_tag_field_ref_release.h"
 #include <string.h>
 
@@ -31,7 +31,7 @@ void crt_tr_flush_block(void* s, void* buf, int len, unsigned last);
 void bi_flush_Thunk(void* bs);
 void zlib_flush_pending(void* strm);
 }
-extern "C" int sub_140a99e00(Struct_140a97980* self, int flush) {
+extern "C" int sub_140a99e00(deflate_state* self, int flush) {
     char* pendingBuf = 0;  // src: GUESS (low)
     for (;;) {
         if (!(self->lookahead)) {

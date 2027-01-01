@@ -1,6 +1,6 @@
 // name: DirectX::_Capture  // src: FO4_PDB (DirectX::_Capture, confidence: high; stands at the same place in 1 paired function; 3 neighbours of the same source file paired; size 1.11; callees same 1, other 0)
 // sub_14102a700: copies mapped D3D11 staging texture subresources into a DirectX::ScratchImage
-#include "types/Struct_141020b60.h"
+#include "types/DirectX__ScratchImage.h"
 #include <stdint.h>
 #include <stddef.h>
 
@@ -39,7 +39,7 @@ struct Image {
 };
 }  // namespace
 
-extern "C" int32_t sub_14102a700(void* context /* src: GUESS (medium) D3D11 device context */, Opaque_14102a700_resource* resource /* src: GUESS (medium) mapped staging texture */, const TexMetadata* metadata /* src: GUESS (high) TexMetadata shape */, Struct_141020b60* scratchImage /* src: GUESS (medium) DirectX::ScratchImage */) {
+extern "C" int32_t sub_14102a700(void* context /* src: GUESS (medium) D3D11 device context */, Opaque_14102a700_resource* resource /* src: GUESS (medium) mapped staging texture */, const TexMetadata* metadata /* src: GUESS (high) TexMetadata shape */, DirectX__ScratchImage* scratchImage /* src: GUESS (medium) DirectX::ScratchImage */) {
     if (!context || !resource || !scratchImage->unk50)
         return 0x80004003;
 

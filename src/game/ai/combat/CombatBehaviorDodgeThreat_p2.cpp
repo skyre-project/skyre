@@ -45,17 +45,6 @@ struct Struct_14087dcb0_unk6A0 {
 };
 static_assert(sizeof(Struct_14087dcb0_unk6A0) == 0x160, "Struct_14087dcb0_unk6A0 layout");
 }
-namespace {
-// Struct_14087dcb0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14087dcb0_a1 {
-    unsigned char _pad_0[0x20];
-    float waitStartTime;                        // 20  src: GUESS (medium)
-    unsigned int waitDuration;                 // 24  src: GUESS (medium)
-    float threatCheckStartTime;                        // 28  src: GUESS (medium)
-    unsigned int threatCheckDuration;                 // 2C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14087dcb0_a1) == 0x30, "Struct_14087dcb0_a1 layout");
-}
 // CombatController in sub_14087dcb0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_14087dcb0_curTlsObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -263,10 +252,10 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
     if (combatSub->threatCount != 0) {
         float maxScore = combatSub->maxScore;
         RefObj* newTarget = *(RefObj**)combatSub->threats;
-        AssignRefObj((RefObj**)&((uint64_t*)((Struct_14087dcb0_a1*)this))[3], newTarget);
+        AssignRefObj((RefObj**)&((uint64_t*)((CombatBehaviorDodgeThreat*)this))[3], newTarget);
 
         if (Actor_IsPathing(actor)) {
-            Actor_GetCurrentPathingRequest(actor, &((uint64_t*)((Struct_14087dcb0_a1*)this))[1]);
+            Actor_GetCurrentPathingRequest(actor, &((uint64_t*)((CombatBehaviorDodgeThreat*)this))[1]);
             {
                 ScrapRefArray arr1;
                 char* pathMgr = ((Struct_14087dcb0_DAT_143254a78*)pCombatManager)->threatMap;
@@ -281,19 +270,19 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
         if (!success) {
             ScrapRefArray arr2;
             float* actorPos = (float*)(actor + 0x54);
-            float distThreshold = (((uint64_t*)((Struct_14087dcb0_a1*)this))[1] != 0) ? fCombatDodgeMovingReactionTime : fCombatDodgeReactionTime;
+            float distThreshold = (((uint64_t*)((CombatBehaviorDodgeThreat*)this))[1] != 0) ? fCombatDodgeMovingReactionTime : fCombatDodgeReactionTime;
             char* pathMgr = ((Struct_14087dcb0_DAT_143254a78*)pCombatManager)->threatMap;
             double dScore = CombatThreatMap_FindThreats(pathMgr, actor, actorPos, distThreshold, (char*)&arr2);
             float baseScore = *(float*)&dScore;
 
             if (baseScore < maxScore) {
-                unsigned int targetHandle = *(unsigned int*)(((uint64_t*)((Struct_14087dcb0_a1*)this))[3] + 0x14);
+                unsigned int targetHandle = *(unsigned int*)(((uint64_t*)((CombatBehaviorDodgeThreat*)this))[3] + 0x14);
                 HandleRefGuard targetGuard;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&targetHandle, &targetGuard.p);
                 char* target = targetGuard.p;
                 if (target) {
                     float radius = Actor_GetActorWidthOrRefDiameter(actor);
-                    float* tData = (float*)((uint64_t*)((Struct_14087dcb0_a1*)this))[3];
+                    float* tData = (float*)((uint64_t*)((CombatBehaviorDodgeThreat*)this))[3];
                     float dirX = tData[0x58 / 4];
                     float dirY = tData[0x5C / 4];
                     float dirLen = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dirY * dirY + dirX * dirX)));
@@ -330,7 +319,7 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
                     uint8_t side;
                     if (absLat <= radius * kFloat_0p5_copy3) {
                         side = RollRandomChance(kFloat_0p5_copy3) ? 1 : 0;
-                        tData = (float*)((uint64_t*)((Struct_14087dcb0_a1*)this))[3];
+                        tData = (float*)((uint64_t*)((CombatBehaviorDodgeThreat*)this))[3];
                         aPosY = actorPos[1];
                         aPosX = actorPos[0];
                         scale = g_BSCubeMapCamera_SetFace_float_8;
@@ -415,9 +404,9 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
 
                     if (bestSide != -1) {
                         RefObj* req = (RefObj*)CombatPathUtilities_CreateStraightPath(actor, (int*)&candPos[bestSide * 3], kFloat_Neg1_copy2, 3);
-                        AssignRefObj((RefObj**)&((uint64_t*)((Struct_14087dcb0_a1*)this))[0], req);
-                        CombatPath_SetAccelerationDecelerationMult((int*)((uint64_t*)((Struct_14087dcb0_a1*)this))[0], fCombatDodgeAccelerationMult, fCombatDodgeDecelerationMult);
-                        CombatPath_Start((long long*)((uint64_t*)((Struct_14087dcb0_a1*)this))[0]);
+                        AssignRefObj((RefObj**)&((uint64_t*)((CombatBehaviorDodgeThreat*)this))[0], req);
+                        CombatPath_SetAccelerationDecelerationMult((int*)((uint64_t*)((CombatBehaviorDodgeThreat*)this))[0], fCombatDodgeAccelerationMult, fCombatDodgeDecelerationMult);
+                        CombatPath_Start((long long*)((uint64_t*)((CombatBehaviorDodgeThreat*)this))[0]);
 
                         Struct_140809ee0* mem = (Struct_140809ee0*)MemoryManager::Instance().Allocate(0x48, 0, false);
                         RefObj* newGoal = nullptr;
@@ -425,27 +414,27 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
                             CombatController* aimOwner = (CombatController*)*(char**)(((Struct_14087dcb0_unk6A0*)tls->currentThread)->behaviorController + 0x20);
                             newGoal = (RefObj*)CombatAimController_ctor_09ee0(mem, aimOwner, 1);
                         }
-                        AssignRefObj((RefObj**)&((uint64_t*)((Struct_14087dcb0_a1*)this))[2], newGoal);
-                        CombatAimController_SetAim((void*)((uint64_t*)((Struct_14087dcb0_a1*)this))[2], targetPos);
+                        AssignRefObj((RefObj**)&((uint64_t*)((CombatBehaviorDodgeThreat*)this))[2], newGoal);
+                        CombatAimController_SetAim((void*)((uint64_t*)((CombatBehaviorDodgeThreat*)this))[2], targetPos);
                         success = true;
                     }
                 }
             }
         }
 
-        ((Struct_14087dcb0_a1*)this)->waitStartTime = AITimer_fTimer;
-        ((Struct_14087dcb0_a1*)this)->waitDuration = 0x3F800000;
-        ((Struct_14087dcb0_a1*)this)->threatCheckStartTime = AITimer_fTimer;
-        ((Struct_14087dcb0_a1*)this)->threatCheckDuration = 0x3DCCCCCD;
+        (*(float*)&this->waitTimer.startTime) = AITimer_fTimer;
+        (*(unsigned int*)&this->waitTimer.targetTime) = 0x3F800000;
+        (*(float*)&this->checkThreatTimer.startTime) = AITimer_fTimer;
+        (*(unsigned int*)&this->checkThreatTimer.targetTime) = 0x3DCCCCCD;
 
         if (success) {
             return;
         }
     }
 
-    RefObj* subObj = (RefObj*)((uint64_t*)((Struct_14087dcb0_a1*)this))[1];
+    RefObj* subObj = (RefObj*)((uint64_t*)((CombatBehaviorDodgeThreat*)this))[1];
     if (subObj) {
-        ((uint64_t*)((Struct_14087dcb0_a1*)this))[1] = 0;
+        ((uint64_t*)((CombatBehaviorDodgeThreat*)this))[1] = 0;
         if (_InterlockedExchangeAdd(&subObj->refCount, -1) == 1) {
             ((void(__fastcall*)(RefObj*, unsigned int))subObj->vtbl[0])(subObj, 1);
         }

@@ -6,7 +6,7 @@
 #include "types/_nested.h"
 #include <windows.h>
 #include <new>
-#include "types/Struct_1407a9f20.h"
+#include "types/RefCountedArray.h"
 #include "field_vcall_fixed_strings_ref.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
@@ -329,7 +329,7 @@ void* BSTArray::Construct_140314200() {
 // sub_140ce0ca0(&count); sub_140ce0f30(this).
 void BSTArray::Destruct_14046cf60() {
     SKD_FN(14046cf60);
-    Struct_1407a9f20* self = (Struct_1407a9f20*)this;
+    RefCountedArray* self = (RefCountedArray*)this;
   long long data = (long long)self->entries;  // src: GUESS (medium)
   unsigned* count;  // src: GUESS (medium)
   if (data == 0) {

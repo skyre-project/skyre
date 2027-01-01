@@ -1,6 +1,6 @@
 // name: bnet::Mods::BundleRequest::OnResponse  // src: GUESS (confidence: medium) (slot 3 of its vtable, the answer handler: keeps the answer, checks the status and reads the JSON or fails; class as in its named functions)
 // sub_141354980: GetContentRequest JSON response handler
-#include "types/Struct_14134a900.h"
+#include "bnet_http_response.h"
 #include <stdint.h>
 #include <string.h>
 #include "global_names.h"  // global names
@@ -105,10 +105,10 @@ struct ErrBuf {
 
 }  // namespace
 
-extern "C" void** sub_141354980(Struct_141354980_a1* client /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14134a900* reply /* src: GUESS (medium) */) {
+extern "C" void** sub_141354980(Struct_141354980_a1* client /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     void* jsonNode = out;
     sub_141354d90(client, reply);
-    long long status = bnet_Mods_MapError(reply->status, reply->errorCode, reply->errorContext);
+    long long status = bnet_Mods_MapError(reply->status, reply->code, reply->context);
     if (bnet_HttpResponse_HasError((char*)reply)) {
         (*(void (**)(char*, void**, long long))(*(char**)client + 0x20))((char*)client, out, status);
     } else {

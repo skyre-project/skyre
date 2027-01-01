@@ -58,7 +58,7 @@ struct CombatInventoryItemPotion : public CombatInventoryItemMagic {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14083bd60
-    static SKD_METHOD unsigned GetClassType_1408505f0(); // sub_1408505f0
+    static __declspec(noinline) unsigned GetClassType_1408505f0(); // sub_1408505f0
 };
 
 static_assert(sizeof(CombatInventoryItemPotion) == 0x50, "CombatInventoryItemPotion layout");

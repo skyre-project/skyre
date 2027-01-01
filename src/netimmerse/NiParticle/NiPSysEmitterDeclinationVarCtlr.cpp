@@ -1,5 +1,6 @@
 // NiPSysEmitterDeclinationVarCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysEmitterDeclinationVarCtlr.h
+#include "ni_target_modifier.h"
 #include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/NiCloningProcess.h"
@@ -12,33 +13,7 @@
 #include <windows.h>
 
 namespace {
-// Struct_140fae220_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fae220_unk00 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140fae220_unk00) == 0x18, "Struct_140fae220_unk00 layout");
-}
-
-namespace {
-// Struct_140fae220_chainPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fae220_chainPtr {
-    unsigned char _pad_0[0x8];
-    Struct_140fae220_chainPtr* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fae220_chainPtr) == 0x10, "Struct_140fae220_chainPtr layout");
-}
-
-namespace {
 struct Struct_140fae220_entry;
-}
-namespace {
-// Struct_140fae220_listOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fae220_listOwner {
-    unsigned char _pad_0[0x168];
-    Struct_140fae220_entry* modifierListHead;  // 168  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fae220_listOwner) == 0x170, "Struct_140fae220_listOwner layout");
 }
 
 namespace {
@@ -66,14 +41,6 @@ struct NiPSysEmitterDeclinationVarCtlr : NiPSysModifierFloatCtlr {
 }  // namespace made
 extern "C" char DAT_141a632d0[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" char DAT_14331f1a0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
@@ -82,18 +49,10 @@ struct MemoryManager;
 // Allocates a 0x60-byte NiPSysEmitterDeclinationVarCtlr under a TLS tag scope and hands it to sub_140fc0920.
 NiPSysEmitterDeclinationVarCtlr* NiPSysEmitterDeclinationVarCtlr::CreateClone(NiCloningProcess* arg /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fadfe0);
-    TagScope tagScope((unsigned*)&tls_memContext, 0x42);  // src: GUESS (low)
-    NiPSysEmitterDeclinationVarCtlr* obj = (NiPSysEmitterDeclinationVarCtlr*)MemoryManager::Instance().Allocate(0x60ULL, 0u, false);  // src: GUESS (medium)
-    NiPSysEmitterDeclinationVarCtlr* result;  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct();  // base-class constructor
-        (*(void**)(obj)) = NiPSysEmitterDeclinationVarCtlr_vftable;  // install this class's vtable
-        result = obj;
-    } else {
-        result = nullptr;
-    }
-    ((void (*)(void*, void*, void*))NiPSysModifierFloatCtlr_CopyMembers)(this, result, arg);  // hand the new object to the callback
-    return result;
+    AutoMemContext context(MC_GB_PARTICLES);
+    NiPSysEmitterDeclinationVarCtlr* clone = (NiPSysEmitterDeclinationVarCtlr*)new made::NiPSysEmitterDeclinationVarCtlr;
+    ((void (*)(void*, void*, void*))NiPSysModifierFloatCtlr_CopyMembers)(this, clone, arg);  // hand the new object to the callback
+    return clone;
 }
 
 // sub_140fae1c0  name: NiPSysEmitterDeclinationVarCtlr::NiPSysEmitterDeclinationVarCtlr  // src: FO4_PDB (order: between 140fadfe0 and 140fae220; same size, bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 33, here 33)
@@ -117,34 +76,9 @@ NiPSysEmitterDeclinationVarCtlr* NiPSysEmitterDeclinationVarCtlr::Construct_140f
 }
 
 // sub_140fae220  name: NiPSysEmitterDeclinationVarCtlr::InterpTargetIsCorrectType  // src: FNV_XBOX_PDB (vtable slot 0x3c of NiPSysEmitterDeclinationVarCtlr, by order between named slots)
-// Scans listOwner's linked list for an entry whose data matches self->unk50, calls its vfunc+0x10, then walks a chain to DAT_14331f1a0.
 bool NiPSysEmitterDeclinationVarCtlr::InterpTargetIsCorrectType(NiObjectNET* listOwner__p /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fae220);
-    Struct_140fae220_listOwner* listOwner = (Struct_140fae220_listOwner*)listOwner__p;
-    Struct_140fae220_entry* node;  // src: GUESS (medium) list cursor
-    Struct_140fae220_entry* entry;  // src: GUESS (medium) list entry whose data matches this->unk50
-    Struct_140fae220_chainPtr* chainPtr;  // src: GUESS (low) result of entry vfunc, walked down a chain
-    if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)listOwner)) goto fail;
-    node = listOwner->modifierListHead;
-    if (!node) goto fail;
-    for (;;) {
-        entry = node->unk10;
-        node = (Struct_140fae220_entry*)node->next;
-        if (entry) {
-            if ((char*)entry->unk10 == (char*)(*(void**)&this->modifierName)) break;
-        }
-        if (!node) goto fail;
-    }
-    chainPtr = (Struct_140fae220_chainPtr*)(*(char* (**)(void*))((Struct_140fae220_unk00*)entry->next)->unk10)(entry);
-    if (chainPtr) {
-        while ((char*)chainPtr != NiPSysEmitter_ms_RTTI) {
-            chainPtr = chainPtr->next;
-            if (!chainPtr) return 0;
-        }
-        return 1;
-    }
-fail:
-    return 0;
+    return modifier_ctlr::TargetHasModifier(this, listOwner__p, NiPSysEmitter_ms_RTTI);
 }
 
 // sub_140fae390  name: NiPSysEmitterDeclinationVarCtlr::~NiPSysEmitterDeclinationVarCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysEmitterDeclinationVarCtlr, by order between named slots)

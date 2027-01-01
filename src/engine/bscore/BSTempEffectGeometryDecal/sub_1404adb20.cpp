@@ -3,11 +3,7 @@
 #include "types/ScrapHeap.h"
 #include "global_names.h"  // global names
 typedef unsigned long long u64;
-extern "C" void sub_1404adb20(u64* blockPtr /* src: GUESS (low) */) {
-    try {
-        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium) (global heap handle)
-        heap->Deallocate(*blockPtr);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1404adb20(u64* blockPtr /* src: GUESS (low) */) throw(...) {
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium) (global heap handle)
+    heap->Deallocate(*blockPtr);
 }

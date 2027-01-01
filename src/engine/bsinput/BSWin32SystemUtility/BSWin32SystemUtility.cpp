@@ -6,7 +6,7 @@
 #include "types/BSSystemUtility.h"
 #include <windows.h>
 #include "global_names.h"  // global names
-#include "types/Struct_1405f3c30.h"
+#include "types/BNETRequester.h"
 
 namespace {
 // Struct_14159e300_this: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -464,7 +464,7 @@ int BSWin32SystemUtility::Unk_09(char* buffer /* src: GUESS (high) */, unsigned 
 // sub_1405f58a0: if sub_141598ef0()->+0x11f is clear, report error 0x30; else build a no-alloc functor and dispatch via sub_141255d90 / sub_1405f7250.
 long long BSWin32SystemUtility::DispatchGatedRequest(unsigned requestId /* src: GUESS (low) */, long long dispatchArg3 /* src: GUESS (low) */, long long dispatchArg4 /* src: GUESS (low) */, long long dispatchArg5 /* src: GUESS (low) */, unsigned requestFlags /* src: GUESS (low) */) {
     SKD_FN(1405f58a0);
-    Struct_1405f3c30* requestBlock /* src: GUESS (low) */ = (Struct_1405f3c30*)this;
+    BNETRequester* requestBlock /* src: GUESS (low) */ = (BNETRequester*)this;
     void* functor[9];  // src: GUESS (medium) no-alloc functor built on stack
     // 0x11f is the last byte of the unk060 array in the header, so it is read as a raw byte
     if (!((unsigned char*)BSWin32SystemUtility_func())[0x11f]) {

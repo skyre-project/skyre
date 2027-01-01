@@ -336,30 +336,26 @@ long long BookMenu::PreDisplay_140907130() {
         unsigned pad;
         double number;
     } arg;  // src: GUESS (high) GFxValue
-    try {
-        if (this->book) {
-            if (this->pageTexture) {
-                for (pageIndex = 0; pageIndex < this->numRenderTargets; ++pageIndex) {
-                    sub_1414ee590(ImageSpaceManager_pInstance, 0x22, this->pageTexture, pageIndex + 0x69, 0LL);
-                    arg.objectInterface = 0;
-                    arg.type = 3;
-                    arg.number = (double)(unsigned int)pageIndex;
-                    GFxMovieView_InvokeNoReturn(this->book, "BookMenu.BookMenuInstance.ShowPageAtOffset", &arg, 1);  // src: GUESS (low)
-                    BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, pageIndex + 0x69, 3, 1);
-                    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, 9, 0, pageIndex, 0);
-                    BSGraphics_Renderer_ApplyState((long long)&BSGraphics_gRenderer, 0);
-                    {
-                        void* obj = this->book;
-                        (*(void (**)(void*))(*(char**)obj + 0x130))(obj);
-                    }
-                    retVal = arg.type >> 6;
-                    if (arg.type & 0x40)
-                        GFxValue_ObjectInterface_ObjectRelease(arg.objectInterface, (char*)&arg, *(int**)&arg.number);  // src: GUESS (low)
+    if (this->book) {
+        if (this->pageTexture) {
+            for (pageIndex = 0; pageIndex < this->numRenderTargets; ++pageIndex) {
+                sub_1414ee590(ImageSpaceManager_pInstance, 0x22, this->pageTexture, pageIndex + 0x69, 0LL);
+                arg.objectInterface = 0;
+                arg.type = 3;
+                arg.number = (double)(unsigned int)pageIndex;
+                GFxMovieView_InvokeNoReturn(this->book, "BookMenu.BookMenuInstance.ShowPageAtOffset", &arg, 1);  // src: GUESS (low)
+                BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, pageIndex + 0x69, 3, 1);
+                BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, 9, 0, pageIndex, 0);
+                BSGraphics_Renderer_ApplyState((long long)&BSGraphics_gRenderer, 0);
+                {
+                    void* obj = this->book;
+                    (*(void (**)(void*))(*(char**)obj + 0x130))(obj);
                 }
+                retVal = arg.type >> 6;
+                if (arg.type & 0x40)
+                    GFxValue_ObjectInterface_ObjectRelease(arg.objectInterface, (char*)&arg, *(int**)&arg.number);  // src: GUESS (low)
             }
         }
-    } catch (...) {
-        throw;
     }
     return retVal;  // src: GUESS (low)
 }

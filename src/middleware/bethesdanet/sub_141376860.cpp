@@ -3,16 +3,12 @@
 #include <windows.h>
 extern "C" void sub_1413762f0(void* dst, void* src);
 
-extern "C" void* sub_141376860(void* unusedArg /* src: GUESS (low) */, char* cursor /* src: GUESS (medium) */, char* end /* src: GUESS (medium) */, char* dest /* src: GUESS (medium) */) {
+extern "C" void* sub_141376860(void* unusedArg /* src: GUESS (low) */, char* cursor /* src: GUESS (medium) */, char* end /* src: GUESS (medium) */, char* dest /* src: GUESS (medium) */) throw(...) {
     char* i = cursor;
     char* d = dest;
-    try {
-        for (i = cursor; i != end; i += 0x2040) {
-            sub_1413762f0(d, i);
-            d += 0x2040;
-        }
-    } catch (...) {
-        throw;
+    for (i = cursor; i != end; i += 0x2040) {
+        sub_1413762f0(d, i);
+        d += 0x2040;
     }
     return d;
 }

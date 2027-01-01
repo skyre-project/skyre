@@ -6,7 +6,7 @@
 #include "types/IMovementSetPathFollowing.h"
 #include "types/IMovementPlannerSetArbitration.h"
 #include "types/IMovementControllerRegisterInterface.h"
-#include "types/Struct_140650a90.h"
+#include "types/BSPathManager.h"
 #include "types/PathingRequest.h"
 #include "types/MovementPathManagerArbiter.h"
 #include <stdint.h>
@@ -22,7 +22,7 @@ struct Rec {
     __forceinline ~Rec();
 };
 
-extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
+extern "C" BSPathManager* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0

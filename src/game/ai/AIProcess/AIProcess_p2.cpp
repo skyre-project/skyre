@@ -22,8 +22,7 @@
 #include "types/Pathing.h"
 #include "types/PathingLockData.h"
 #include "types/PathingRequest.h"
-#include "types/Struct_1411f2e50.h"
-#include "types/Struct_140650a90.h"
+#include "types/BSPathManager.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -189,7 +188,7 @@ extern "C" float DAT_14209fe78;
 extern "C" float DAT_14209fea8;
 extern "C" float DAT_1419216d0;
 extern "C" int TESPackage_GetEscortFollowDistance(TESPackage*);  // 14049cf90
-extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
+extern "C" BSPathManager* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" void* Pathing_MakePathingLocation_d71a0(void* self, void* out, char* key);  // 1404d71a0
 extern "C" float Actor_GetBoundRadius(char* obj);  // 140685900
 extern "C" unsigned char Actor_IsPathing(char* obj);  // 1406a6980
@@ -203,7 +202,7 @@ extern "C" float BSPathingSolution_ComputeTotalPathLength(char* p);  // 1411d833
 extern "C" char* MovementAvoidBoxResult_Init(char* a);  // 1411f29d0
 extern "C" char BSActorPathingMessageQueue_Push(char* self, void* p);  // 1411f2ab0
 extern "C" bool BSActorPathingMessageQueue_TryPop(char* self, void* arg);  // 1411f2cc0
-extern "C" bool BSPathManager_BuildPath(Struct_1411f2e50* self, char** src, char** dst, bool immediate);  // 1411f30e0
+extern "C" bool BSPathManager_BuildPath(BSPathManager* self, char** src, char** dst, bool immediate);  // 1411f30e0
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
 // 1415a743c
 namespace {
@@ -326,7 +325,7 @@ __forceinline void AskForPath(AIProcess* process, Walker who, TESObjectREFR* wal
     }
     Assign(QueriesOf(process).answers[who], MakeAnswer());
     Queries& queries = QueriesOf(process);
-    BSPathManager_BuildPath((Struct_1411f2e50*)BSPathManager_GetSingleton(), (char**)&queries.requests[who], (char**)&queries.answers[who], true);
+    BSPathManager_BuildPath((BSPathManager*)BSPathManager_GetSingleton(), (char**)&queries.requests[who], (char**)&queries.answers[who], true);
 }
 
 __forceinline void AskForPaths(AIProcess* process, TESObjectREFR* guide, TESObjectREFR* follower, const void* destination) {

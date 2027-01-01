@@ -76,7 +76,7 @@ struct MagicTarget {
     SKD_METHOD unsigned char IsSpellTypeTarget(int typeId /* src: GUESS (medium) */);     // sub_1405d14f0
     SKD_METHOD bool HasMagicEffect(EffectSetting* apSetting /* name src: FO4_PDB */); // sub_1405d16d0
     SKD_METHOD bool HasMagicEffectWithKeyword(BGSKeyword* keyword /* src: GUESS (medium) */, void** outResult /* src: GUESS (medium) */); // sub_1405d1760
-    SKD_METHOD void UpdateTarget(float delta);          // sub_1405d2080
+    __declspec(noinline) void UpdateTarget(float delta);          // sub_1405d2080
     SKD_METHOD bool CheckAddiction(char* spell /* src: GUESS (medium) */);         // sub_1405d2750
     SKD_METHOD unsigned int GetMagicTargetFormID();     // sub_1405d2e40
     SKD_METHOD void VisitEffects(SkyrimVM__EffectEventRelayFunctor* visitor); // sub_1405d2ed0

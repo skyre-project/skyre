@@ -10,8 +10,8 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
-
 
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_143337a68;
@@ -19,27 +19,23 @@ extern "C" int DAT_143337a20;
 extern "C" char DAT_141864f78[];
 extern "C" char DAT_141a82c38[];
 
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
 namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    __forceinline TagScope(int* s) : slot(s), old(*s) { *s = 0x32; }
-    __forceinline ~TagScope() { *slot = old; }
-};
-}
-
-extern "C" bhkLimitedHingeConstraint* sub_14108f880() {
-    TagScope tag((int*)&tls_memContext);  // src: GUESS (low) RAII tag-slot scope
-    bhkConstraint* obj = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) allocated object, returned to caller
-    if (obj) {
-        obj->Construct();  // src: GUESS (low)
+struct bhkLimitedHingeConstraint : bhkRefObject {
+    __forceinline bhkLimitedHingeConstraint() {
+        bhkConstraint* obj = (bhkConstraint*)this;
         ((void**)obj)[3] = nullptr;
         *(void**)obj = bhkConstraint_vftable;  // vtable pointer
         ++bhkConstraint_iCount;
         *(void**)obj = bhkLimitedHingeConstraint_vftable;  // final vtable pointer
         ++g_WeaponObject_Constrain_count;
-    } else {
-        obj = nullptr;
     }
-    return (bhkLimitedHingeConstraint*)obj;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+extern "C" bhkLimitedHingeConstraint* sub_14108f880() throw(...) {
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
+    return (bhkLimitedHingeConstraint*)new made::bhkLimitedHingeConstraint;
 }

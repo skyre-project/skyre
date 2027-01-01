@@ -23,23 +23,19 @@ struct Frame {
 };
 }
 
-extern "C" unsigned char sub_14022b460(Node** head /* src: GUESS (medium) */, Opaque_14022b460_userData* userData /* src: GUESS (low) */) {
-    try {
-        Frame frame;  // src: GUESS (medium) visitor on the stack
-        frame.v.vt = (void**)InventoryUtils_IsFavoriteVisitor_vftable;
-        frame.v.userData = userData;
-        frame.flag = 0;
-        Node* cur = *head;  // src: GUESS (high) walks the list from the head
-        while (cur) {
-            if (!cur->data)
-                break;
-            cur = cur->next;
-            // Visitor slot 1 is operator(); stop unless it returns 1.
-            if ((*(int (**)(void*))(*(char**)&frame.v + 8))(&frame.v) != 1)
-                break;
-        }
-        return frame.flag;
-    } catch (...) {
-        throw;
+extern "C" unsigned char sub_14022b460(Node** head /* src: GUESS (medium) */, Opaque_14022b460_userData* userData /* src: GUESS (low) */) throw(...) {
+    Frame frame;  // src: GUESS (medium) visitor on the stack
+    frame.v.vt = (void**)InventoryUtils_IsFavoriteVisitor_vftable;
+    frame.v.userData = userData;
+    frame.flag = 0;
+    Node* cur = *head;  // src: GUESS (high) walks the list from the head
+    while (cur) {
+        if (!cur->data)
+            break;
+        cur = cur->next;
+        // Visitor slot 1 is operator(); stop unless it returns 1.
+        if ((*(int (**)(void*))(*(char**)&frame.v + 8))(&frame.v) != 1)
+            break;
     }
+    return frame.flag;
 }

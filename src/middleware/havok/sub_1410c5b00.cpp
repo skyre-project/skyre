@@ -1,7 +1,7 @@
 // name: hkaRagdollUtils::reorderForRagdoll  // src: LE_MAP (?reorderForRagdoll@hkaRagdollUtils@@SA?AW4hkResult@@AAV?$hkArray@PAVhkpRigidBody@@UhkContainerHeapAllocator@@@@AAV?$hkArray@PAVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@@Z, matched by unique string ". Can't create rag doll")
 #include "types/hkMemoryAllocator.h"
 #include "types/hkError.h"
-#include "types/Struct_140aaf000.h"
+#include "types/hkOstream.h"
 #include "global_names.h"  // global names
 // sub_1410c5b00 -- hkaRagdollUtils: sort the bodies (a1) and constraints (a2) of a ragdoll into
 // parent-before-child order.  a1/a2 are hkArray<void*> {data, size, capacityAndFlags}.
@@ -21,7 +21,7 @@ extern "C" void* DAT_14325a898;  // hkError singleton pointer
 
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void* hkOstream_write_char_const(char* self, const char* a2);  // 140aaf000
-extern "C" Struct_140aaf000* hkOstream_write_int(char* self, unsigned arg);  // 140aaf0d0
+extern "C" hkOstream* hkOstream_write_int(char* self, unsigned arg);  // 140aaf0d0
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 
 namespace {

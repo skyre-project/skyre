@@ -34,17 +34,13 @@ extern "C" long long NiSingleInterpController_CopyMembers(void*, void*, void*); 
 // sub_140f97f30: vtbl+0x1e8 float query, lazy MM init, alloc 0x30 bytes, then sub_140f61650(alloc, value) or 0.
 NiInterpolator* NiFloatInterpController::CreatePoseInterpolator(uint16_t index) {
     SKD_FN(140f97f30);
-    try {
-        float value;  // src: GUESS (medium) -- float filled by the vf3D query
-        // vtbl+0x1e8 is slot 0x3D (vf3D), which has no named signature in the header
-        ((void (*)(void*, float*))(*(const NiFloatInterpController_vtbl**)this)->GetTargetFloatValue)(this, &value);
-        NiFloatInterpolator* alloc = (NiFloatInterpolator*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) -- 0x30-byte object
-        if (alloc)
-            return alloc->Construct_140f61650(value);
-        return nullptr;
-    } catch (...) {
-        throw;
-    }
+    float value;  // src: GUESS (medium) -- float filled by the vf3D query
+    // vtbl+0x1e8 is slot 0x3D (vf3D), which has no named signature in the header
+    ((void (*)(void*, float*))(*(const NiFloatInterpController_vtbl**)this)->GetTargetFloatValue)(this, &value);
+    NiFloatInterpolator* alloc = (NiFloatInterpolator*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) -- 0x30-byte object
+    if (alloc)
+        return alloc->Construct_140f61650(value);
+    return nullptr;
 }
 
 // sub_140f97fb0  name: NiFloatInterpController::SynchronizePoseInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x38 of NiFloatInterpController, by order between named slots)
@@ -83,15 +79,11 @@ void NiFloatInterpController::SynchronizePoseInterpolator(NiInterpolator* interp
 // sub_140f98040: lazily init MM singleton, allocate 0x50 bytes, and forward to sub_140f689d0 (returns 0 on alloc failure).
 NiBlendInterpolator* NiFloatInterpController::CreateBlendInterpolator(uint16_t unusedArg2 /* src: GUESS (low) */, bool managerControlled /* src: GUESS (medium) */, bool unusedArg4 /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (medium) */) {
     SKD_FN(140f98040);
-    try {
-        // one-time init of the memory manager singleton before allocating
-        NiBlendFloatInterpolator* blend = (NiBlendFloatInterpolator*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (high)
-        if (blend)
-            return blend->Construct_140f689d0(managerControlled, weightThreshold, arraySize);
-        return nullptr;
-    } catch (...) {
-        throw;
-    }
+    // one-time init of the memory manager singleton before allocating
+    NiBlendFloatInterpolator* blend = (NiBlendFloatInterpolator*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (high)
+    if (blend)
+        return blend->Construct_140f689d0(managerControlled, weightThreshold, arraySize);
+    return nullptr;
 }
 
 // sub_140f980c0  name: NiFloatInterpController::NiFloatInterpController  // src: LE_MAP (??0NiFloatInterpController@@IAE@XZ, matched by the vtables it references: NiFloatInterpController)

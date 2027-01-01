@@ -99,8 +99,8 @@ struct NiPSysPositionModifier : public NiPSysModifier {
     // flat union member was: const NiPSysPositionModifier_vtbl* vtbl;      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* Create(void* arg /* src: GUESS (low) */); // sub_140fb7280
-    SKD_METHOD NiPSysPositionModifier* NiPSysModifierSubclass(const char* str /* src: GUESS (high) */); // sub_140fb7460
+    __declspec(noinline) void* Create(void* arg /* src: GUESS (low) */); // sub_140fb7280
+    __declspec(noinline) NiPSysPositionModifier* NiPSysModifierSubclass(const char* str /* src: GUESS (high) */); // sub_140fb7460
     SKD_METHOD char Update(float time /* src: GUESS (medium) */, NiPSysData* particleData /* src: GUESS (medium) */, char* position /* src: GUESS (medium) */);                  // sub_140fb74c0
     SKD_METHOD NiPSysPositionModifier* Construct_140fb7580(); // sub_140fb7580
     SKD_METHOD NiPSysPositionModifier* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_140fb7660

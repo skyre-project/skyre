@@ -1,6 +1,6 @@
 // name: TryIdleSelectionPath  // src: GUESS (confidence: low) (builds a query context, calls handler vtable slots for query, success, and failure, returns whether )
 // Idle selection path query and evaluation helper
-#include "types/Struct_14121c9e0.h"
+#include "types/MovementManager.h"
 #include "types/MovementAgentPathFollowerStandard.h"
 #include <stdint.h>
 #include <string.h>
@@ -72,7 +72,7 @@ extern "C" bool sub_141234f40(void* queryRoot /* src: GUESS (low) */,
     ctx[3] = (long long)outC;
     ctx[4] = (long long)outD;
 
-    Struct_14121c9e0* idleBase = (Struct_14121c9e0*)MovementManager_pInstance;  // src: GUESS (low)
+    MovementManager* idleBase = (MovementManager*)MovementManager_pInstance;  // src: GUESS (low)
 
     // ONE retail object at rsp0-0x108: obj50 (0x58) directly followed by obj20; obj50's ctor sub_1411d25d0
     // initialises the BSFixedString at +0x58, which is obj20.str[0]
@@ -98,7 +98,7 @@ extern "C" bool sub_141234f40(void* queryRoot /* src: GUESS (low) */,
         if ((*(bool (**)(void*, OutStruct*, long long*, void**))(*(char**)handler + 0x8))(handler, &out, (long long*)cdata, obj50.data)) {
             res = MovementSelectIdleUtils_LargeDeltaIdleSelectorControls_BuildCorrectionData(ctx, obj50.data, obj20.data) != 0;
             if (res) {
-                (*(void (**)(void*, char**, char*, char*))(*(char**)handler + 0x18))(handler, obj20.str, obj20.data, (char*)&idleBase->idleResult);
+                (*(void (**)(void*, char**, char*, char*))(*(char**)handler + 0x18))(handler, obj20.str, obj20.data, (char*)&idleBase->nullPlayIdleResult);
             } else {
                 (*(void (**)(void*))(*(char**)handler + 0x20))(handler);
             }

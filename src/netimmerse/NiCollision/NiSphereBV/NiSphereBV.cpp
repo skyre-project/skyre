@@ -16,6 +16,7 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140f3c1c0_sphere: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -145,25 +146,30 @@ NiSphereBV* NiSphereBV::DeletingDtor(unsigned int flags /* src: GUESS (medium) *
     return this;  // src: GUESS (low)
 }
 
-// sub_140f3d240  name: NiSphereBV::Create  // src: FO4_PDB (NiSphereBV::Create, vtable sim 0.98)
-// sub_140f3d240: lazy-init MM, allocate 0x18 bytes, construct NiSphereBV (vtable + center/radius floats), return ptr or null.
-NiSphereBV* NiSphereBV::Create_140f3d240() {
-    SKD_FN(140f3d240);
-    NiSphereBV* sphere = (NiSphereBV*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (high) (allocated 0x18-byte BV object)
-    if (sphere) {
+namespace made {
+namespace {
+struct NiSphereBV : NewObject<0x18> {
+    __forceinline NiSphereBV() {
+        ::NiSphereBV* sphere = (::NiSphereBV*)this;
         (*(const NiSphereBV_vtbl**)(sphere)) = (const NiSphereBV_vtbl*)NiSphereBV_vftable;
-        // floats at +0x8..+0x10 and int at +0x14 are not in the inferred header yet
         sphere->sphereCenterX = NiPoint3_ZERO;
         *(float*)&sphere->sphereCenterY = g_HighProcessData_ctor_float;
         *(float*)&sphere->sphereCenterZ = g_HighProcessData_ctor_float_2;
         sphere->sphereRadius = 0;
-        // second pass re-stores the same floats; 0x3f800000 is 1.0f
         sphere->sphereCenterX = NiPoint3_ZERO;
         *(float*)&sphere->sphereCenterY = g_HighProcessData_ctor_float;
         *(float*)&sphere->sphereCenterZ = g_HighProcessData_ctor_float_2;
         sphere->sphereRadius = 0x3f800000;
     }
-    return sphere;
+};
+}
+}  // namespace made
+
+// sub_140f3d240  name: NiSphereBV::Create  // src: FO4_PDB (NiSphereBV::Create, vtable sim 0.98)
+// sub_140f3d240: lazy-init MM, allocate 0x18 bytes, construct NiSphereBV (vtable + center/radius floats), return ptr or null.
+NiSphereBV* NiSphereBV::Create_140f3d240() {
+    SKD_FN(140f3d240);
+    return (NiSphereBV*)new made::NiSphereBV;
 }
 
 // sub_140f3bd60  name: NiSphereBV::CreateFromStream  // src: FO4_PDB (NiSphereBV::CreateFromStream, Diaphora partial match (Same rare KOKA hash, ratio 0.872), agrees with candidate rank 1)

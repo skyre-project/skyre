@@ -58,7 +58,7 @@ struct CombatInventoryItemShield : public CombatInventoryItem {
     virtual int64_t GetType() override;                 // slot 009  retail: sub_14082dcb0
     virtual void GetCategory() override;                // slot 00B  retail: sub_14082dcc0
     virtual SKD_METHOD float CalculateScore(void* apCombatController /* name src: FO4_PDB */) override; // slot 00C  sub_14082dcd0
-    virtual SKD_METHOD CombatInventoryItem* Clone() override; // slot 00D  sub_14082dec0
+    virtual __declspec(noinline) CombatInventoryItem* Clone() override; // slot 00D  sub_14082dec0
     virtual bool CheckBusy(void* controller) override;  // slot 00E  retail: sub_14082df60
 
     // flat union member was: const CombatInventoryItemShield_vtbl* vtbl;   // classhdr: vtable access
@@ -71,7 +71,7 @@ struct CombatInventoryItemShield : public CombatInventoryItem {
     SKD_METHOD unsigned int CheckBusy(CombatController* apCombatController /* name src: FO4_PDB */);        // sub_14082df60
     SKD_METHOD CombatInventoryItemShield* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14082f2a0
     static SKD_METHOD float CalculateScore(CombatController* self, TESObjectARMO* controller /* src: GUESS (medium) */);           // sub_14082ddd0
-    SKD_METHOD unsigned GetObjectType_14082fc50();      // sub_14082fc50
+    __declspec(noinline) unsigned GetObjectType_14082fc50();      // sub_14082fc50
 };
 
 static_assert(sizeof(CombatInventoryItemShield) == 0x38, "CombatInventoryItemShield layout");

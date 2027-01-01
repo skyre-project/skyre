@@ -26,7 +26,7 @@ struct JobListManager {
     static SKD_METHOD int ActorUpdate();                // sub_1406e5040
     static SKD_METHOD __int64 ActorAnimation();         // sub_1406e5170
     static SKD_METHOD long long PlayerAnimation();      // sub_1406e5280
-    static SKD_METHOD int CombatAndMagic();             // sub_1406e5420
+    static __declspec(noinline) int CombatAndMagic();             // sub_1406e5420
     static SKD_METHOD int RagdollPostPhysics();         // sub_1406e55a0
     static SKD_METHOD long long BoundsManager();        // sub_1406e5b10
     static SKD_METHOD int HavokReset();                 // sub_1406e5cd0
@@ -34,6 +34,6 @@ struct JobListManager {
     static SKD_METHOD void PathingAndNavMesh();         // sub_1406e5fc0
     static SKD_METHOD int PostProcess();                // sub_1406e6050
     static SKD_METHOD void FaceMorphing();              // sub_1406e6250
-    static SKD_METHOD void AnimatedCellObjectUpdate(void* self__p); // sub_1406e6310
+    static __declspec(noinline) void AnimatedCellObjectUpdate(void* self__p); // sub_1406e6310
     static SKD_METHOD void ActorMovement();             // sub_1406e5100
 };

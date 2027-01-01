@@ -9,7 +9,7 @@
 #include <emmintrin.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-#include "types/Struct_140acbb50.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_140acd1d0_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -107,7 +107,7 @@ extern "C" long long sub_140acd1d0(hkbBehaviorGraph* graph /* src: GUESS (low) *
         blk = (Struct_140acd1d0_blk*)hkLifoAllocator_allocateFromNewSlab(sa, 0x80);
     else
         sa->stack.cur = &blk->unk80;
-    int cnt = *(int*)&graph->activeNodes->count;
+    int cnt = *(int*)&graph->activeNodes->size;
     f.a.ptr = (char*)blk;
     f.a.cap = 0x8000000Au;
     f.a.ptr2 = (char*)blk;
@@ -153,7 +153,7 @@ extern "C" long long sub_140acd1d0(hkbBehaviorGraph* graph /* src: GUESS (low) *
         arr = f.b.ptr2;
     }
     f.b.size = n;
-    hkString_memSet(arr, 0, 8 * *(int*)&graph->activeNodes->count);
+    hkString_memSet(arr, 0, 8 * *(int*)&graph->activeNodes->size);
     *(char*)&f.flags = genFlag;
     hkbBehaviorGraph_preGenerate(graph, &f, preFlag, 1);
 

@@ -94,7 +94,7 @@ struct BGSAddonNodeSoundHandleExtra : public NiExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSAddonNodeSoundHandleExtra* Construct();           // sub_14025be30
-    SKD_METHOD void Destruct();                         // sub_14025be70
+    __declspec(noinline) void Destruct() noexcept;                         // sub_14025be70
     __declspec(noinline) BGSAddonNodeSoundHandleExtra* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) noexcept;       // sub_14025c170
 };
 

@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 
 namespace {
 // Struct_14079af60_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -104,19 +105,6 @@ struct ArrayHeader {
 };
 }
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
-extern "C" void dtor_14178dcd0(void);
-extern "C" int DAT_1431ed2e8;
-extern "C" unsigned int DAT_14369a278;
-extern "C" unsigned long long DAT_1431ecccc;
-extern "C" char DAT_1431eccc8[];
-extern "C" char* DAT_1431eccd8;
-extern "C" unsigned int DAT_1431eccd4;
-extern "C" char* DAT_1431ed2e0;
-extern "C" char DAT_1420b32ac[];
 struct ScrapArr;
 extern "C" bool BSScrapArrayAllocator_Allocate(ScrapArr* a, int count, int elemSize);  // 140ce1010
 extern "C" bool BSScrapArrayAllocator_Reallocate(ScrapArr* a, unsigned minCap, unsigned n1, unsigned gap, unsigned n2, unsigned elemSize);  // 140ce10a0
@@ -215,31 +203,20 @@ char BSPathingStreamRead::Read_b8ac0(void** slot /* src: GUESS (medium) */) {
     if (key) {
         found = 0;
         // lazy init of the table, guarded by the global at DAT_1431ed2e8
-        if (BSTPathingFactoryManager_BSPathingCell_BSTSmartPointerIntrusiveRefCount_64_Read_guard > *(int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2a08)) {
-            crt_Init_thread_header(&BSTPathingFactoryManager_BSPathingCell_BSTSmartPointerIntrusiveRefCount_64_Read_guard);
-            if (BSTPathingFactoryManager_BSPathingCell_BSTSmartPointerIntrusiveRefCount_64_Read_guard == -1) {
-                crt_memset(BSTPathingFactoryManager_BSPathingCell_BSTSmartPointerIntrusiveRefCount_64_Read_static_data_2, 0, 0x620);
-                BSTPathingFactoryManager_BSPathingCell_BSTSmartPointerIntrusiveRefCount_64_Read_static_qword = 0;
-                BSTPathingFactoryManager_BSPathingCell_BSTSmartPointerIntrusiveRefCount_64_Read_static_ptr = BSTPathingFactoryManager_BSPathingCell_BSTSmartPointerIntrusiveRefCount_64_Read_static_data;
-                BSTPathingFactoryManager_BSPathingCell_BSTSmartPointerIntrusiveRefCount_64_Read_static_int = 0;
-                BSTPathingFactoryManager_BSPathingCell_BSTSmartPointerIntrusiveRefCount_64_Read_static_ptr_2 = 0;
-                crt_atexit(dtor_14178dcd0);
-                crt_Init_thread_footer(&BSTPathingFactoryManager_BSPathingCell_BSTSmartPointerIntrusiveRefCount_64_Read_guard);
-            }
-        }
+        creator_managers::PathingCells* pathingCells = creator_managers::PathingCells::GetSingleton();
         BSCRC32_CRC_4Bytes(&hash, (unsigned)key);
-        if (BSTPathingFactoryManager_BSPathingCell_BSTSmartPointerIntrusiveRefCount_64_Read_static_ptr_2) {
-            unsigned long long bucket = (unsigned)(BSTPathingFactoryManager_BSPathingCell_BSTSmartPointerIntrusiveRefCount_64_Read_static_qword - 1) & (unsigned long long)hash;  // src: GUESS (medium) (masked hash index)
-            entry = &((Struct_1411b8ac0_entry*)BSTPathingFactoryManager_BSPathingCell_BSTSmartPointerIntrusiveRefCount_64_Read_static_ptr_2)[bucket];
+        if (((char*)pathingCells->creators.entries)) {
+            unsigned long long bucket = (unsigned)((*(unsigned long long*)&pathingCells->creators.capacity) - 1) & (unsigned long long)hash;  // src: GUESS (medium) (masked hash index)
+            entry = &((Struct_1411b8ac0_entry*)((char*)pathingCells->creators.entries))[bucket];
             if (entry->next) {
                 while (entry->typeKey != key) {
                     entry = (Struct_1411b8ac0_entry*)entry->next;
-                    if ((char*)entry == BSTPathingFactoryManager_BSPathingCell_BSTSmartPointerIntrusiveRefCount_64_Read_static_ptr)
+                    if ((char*)entry == ((char*)pathingCells->creators.sentinel))
                         goto LABEL_10;
                 }
                 foundObj = (IBSTCreator*)entry->foundObj;
                 if (foundObj)
-                    found = (Struct_1411b8ac0_found*)((char* (*)(char*, char*))(*(const IBSTCreator_vtbl**)foundObj)->CreateImpl)((char*)foundObj, BSTPathingFactoryManager_BSPathingCell_BSTSmartPointerIntrusiveRefCount_64_Read_static_ptr);
+                    found = (Struct_1411b8ac0_found*)((char* (*)(char*, char*))(*(const IBSTCreator_vtbl**)foundObj)->CreateImpl)((char*)foundObj, ((char*)pathingCells->creators.sentinel));
             }
         }
     LABEL_10:

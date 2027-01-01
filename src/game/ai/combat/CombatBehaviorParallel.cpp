@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include <intrin.h>
+#include "new_object.h"
 extern "C" void CombatBehaviorThread_dtor(void* self);
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
@@ -24,7 +25,6 @@ struct Struct_1408a6080_node {
 };
 static_assert(sizeof(Struct_1408a6080_node) == 0x8, "Struct_1408a6080_node layout");
 }
-extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* node /* src: GUESS (high) */);
 struct CombatBehaviorThread;
 namespace {
 struct Struct_140870250_combatData;
@@ -95,26 +95,27 @@ long long CombatBehaviorParallel::Destruct_1408701a0() {
     return ((long long (*)(void*))BSTArrayHeapAllocator_dtor)(owner);
 }
 
+MADE_BY(CombatBehaviorTreeNode_Base, 0x28, 1408752f0);
+namespace made {
+namespace {
+// zeroed before its constructor runs
+struct CombatBehaviorTreeNode : CombatBehaviorTreeNode_Base {};
+}
+}  // namespace made
+namespace made {
+namespace {
+struct CombatBehaviorTreeNodeObject_CombatBehaviorParallel : CombatBehaviorTreeNode {
+    __forceinline CombatBehaviorTreeNodeObject_CombatBehaviorParallel() : CombatBehaviorTreeNode() { vtable = CombatBehaviorTreeNodeObject_CombatBehaviorParallel_vftable; }
+};
+}
+}  // namespace made
+
 // sub_1408a6080  name: CombatBehaviorParallel::Create  // src: GUESS (confidence: medium) (allocates 0x28-byte node and runs ctor)
 // Allocates and constructs a CombatBehaviorParallel tree node (0x28 bytes); returns null on alloc failure.
 // static
 CombatBehaviorTreeNodeObject* CombatBehaviorParallel::Create() {
     SKD_FN(1408a6080);
-    try {
-        CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-        if (!node)
-            return nullptr;
-        ((Struct_1408a6080_node*)node)->unk00 = 0;
-        node->name.data = 0;
-        node->parent = 0;
-        node->children = 0;
-        *(unsigned long long*)&node->childCount = 0;
-        CombatBehaviorTreeNode_ctor(node);  // CombatBehaviorTreeNode::Ctor  // src: GUESS (low)
-        *(char**)node = CombatBehaviorTreeNodeObject_CombatBehaviorParallel_vftable;  // vtable pointer for the node
-        return node;
-    } catch (...) {
-        throw;
-    }
+    return (CombatBehaviorTreeNodeObject*)new made::CombatBehaviorTreeNodeObject_CombatBehaviorParallel;
 }
 
 // sub_140870250  name: CombatBehaviorParallel::Enter  // src: FO4_PDB (order: between 1408701a0 and 1408706b0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 284, here 292)

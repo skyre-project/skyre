@@ -41,29 +41,27 @@ inline void init(Str* s) {
 }
 }
 
-extern "C" Str* sub_1413d69e0(Struct_1413d69e0_a1* self /* src: GUESS (medium) */, Str* object /* src: GUESS (low) */) {
-    try {
-        if (((char*)self)[0xB0]) {
-            char* unk10 = self->begin;
-            _ReadWriteBarrier();
-            if (self->capacityEnd == unk10)
-                unk10 = (char*)&self->inlineText;
-            init(object);
-            unsigned long long stringLength = bnet_StringLength(unk10);
-            FixedStringW_Assign_84e20(object, unk10, stringLength + 1);
-            return object;
-        }
-        void** unk168 = (void**)self->pathProvider;
-        if (unk168 && ((char*)self)[0xC]) {
-            long long* pathText = ((long long* (*)(void*, unsigned))((void**)*unk168)[1])(unk168, self->pathId);
-            init(object);
-            long long textStart = pathText[0];
-            if (!((pathText[2] - pathText[0]) >> 1))
-                textStart = (long long)(pathText + 4);
-            FixedString_Append_84710(object, (void*)textStart, pathText[3]);
-            return object;
-        }
+extern "C" Str* sub_1413d69e0(Struct_1413d69e0_a1* self /* src: GUESS (medium) */, Str* object /* src: GUESS (low) */) throw(...) {
+    if (((char*)self)[0xB0]) {
+        char* unk10 = self->begin;
+        _ReadWriteBarrier();
+        if (self->capacityEnd == unk10)
+            unk10 = (char*)&self->inlineText;
         init(object);
+        unsigned long long stringLength = bnet_StringLength(unk10);
+        FixedStringW_Assign_84e20(object, unk10, stringLength + 1);
         return object;
-    } catch (...) { throw; }
+    }
+    void** unk168 = (void**)self->pathProvider;
+    if (unk168 && ((char*)self)[0xC]) {
+        long long* pathText = ((long long* (*)(void*, unsigned))((void**)*unk168)[1])(unk168, self->pathId);
+        init(object);
+        long long textStart = pathText[0];
+        if (!((pathText[2] - pathText[0]) >> 1))
+            textStart = (long long)(pathText + 4);
+        FixedString_Append_84710(object, (void*)textStart, pathText[3]);
+        return object;
+    }
+    init(object);
+    return object;
 }

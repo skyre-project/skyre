@@ -535,44 +535,42 @@ void BaseExtraList::RemoveExtraByType(unsigned long long type /* src: GUESS (med
 // when param_3 set): forward each live target, releasing the NiPointer locals.
 void BaseExtraList::NotifyLinkedRefsOnDestroy(TESObjectREFR* ctx /* src: GUESS (low) */, s64 notifyRefs /* src: GUESS (medium) */, long long param4 /* src: GUESS (low) */) {
     SKD_FN(140167990);
-    try {
-        Struct_140167990_pairs* pairs = (Struct_140167990_pairs*)this->GetExtraByType(0x50);  // src: GUESS (medium)
-        if (pairs != 0 && pairs->count != 0) {
-            long long* it = (long long*)&pairs->storage[0];  // src: GUESS (medium)
-            if (pairs->capacity >= 0) it = *(long long**)it;
-            long long* pairEnd = it + (unsigned long long)pairs->count * 2;  // src: GUESS (medium)
-            for (; it != pairEnd; it += 2) {
-                s64 target = ((Struct_140167990_it*)it)->linkedRef;  // src: GUESS (medium)
-                if (target != 0) {
-                    char buf[16];
-                    void* handle = ctx->GetHandle((unsigned*)buf);  // src: GUESS (low)
-                    BaseExtraList_RemoveLinkedRefChild(target + 0x70, handle);
-                }
+    Struct_140167990_pairs* pairs = (Struct_140167990_pairs*)this->GetExtraByType(0x50);  // src: GUESS (medium)
+    if (pairs != 0 && pairs->count != 0) {
+        long long* it = (long long*)&pairs->storage[0];  // src: GUESS (medium)
+        if (pairs->capacity >= 0) it = *(long long**)it;
+        long long* pairEnd = it + (unsigned long long)pairs->count * 2;  // src: GUESS (medium)
+        for (; it != pairEnd; it += 2) {
+            s64 target = ((Struct_140167990_it*)it)->linkedRef;  // src: GUESS (medium)
+            if (target != 0) {
+                char buf[16];
+                void* handle = ctx->GetHandle((unsigned*)buf);  // src: GUESS (low)
+                BaseExtraList_RemoveLinkedRefChild(target + 0x70, handle);
             }
         }
-        if ((char)notifyRefs != 0) {
-            Struct_140167990_pairs* pairs2 = (Struct_140167990_pairs*)this->GetExtraByType(0x51);  // src: GUESS (medium)
-            if (pairs2 != 0 && pairs2->count != 0) {
-                long long* entry = (long long*)&pairs2->storage[0];  // src: GUESS (medium)
-                if (pairs2->capacity >= 0) entry = *(long long**)entry;
-                long long* pairEnd2 = entry + (unsigned long long)pairs2->count * 2;  // src: GUESS (medium)
-                for (; entry != pairEnd2; entry += 2) {
-                    long long refObj = 0;  // src: GUESS (medium)
-                    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(entry + 1, &refObj);
-                    if (refObj != 0) {
-                        ExtraDataList_SetLinkedRef(refObj + 0x70, 0, *entry);
-                        Struct_140167990_refBase* refBase = (Struct_140167990_refBase*)(refObj + 0x20);  // src: GUESS (medium)
-                        // release the smart-pointer ref held on the target
-                        long oldRefCount = _InterlockedExchangeAdd((long*)&refBase->refCount, -1);  // src: GUESS (medium)
-                        if (((oldRefCount - 1) & 0x3ff) == 0) {
-                            void** vtbl = (void**)refBase->unk00;  // src: GUESS (medium)
-                            ((NiRefObject*)refBase)->DeleteThis();
-                        }
+    }
+    if ((char)notifyRefs != 0) {
+        Struct_140167990_pairs* pairs2 = (Struct_140167990_pairs*)this->GetExtraByType(0x51);  // src: GUESS (medium)
+        if (pairs2 != 0 && pairs2->count != 0) {
+            long long* entry = (long long*)&pairs2->storage[0];  // src: GUESS (medium)
+            if (pairs2->capacity >= 0) entry = *(long long**)entry;
+            long long* pairEnd2 = entry + (unsigned long long)pairs2->count * 2;  // src: GUESS (medium)
+            for (; entry != pairEnd2; entry += 2) {
+                long long refObj = 0;  // src: GUESS (medium)
+                BSPointerHandleManagerInterface_GetSmartPointer_7ed00(entry + 1, &refObj);
+                if (refObj != 0) {
+                    ExtraDataList_SetLinkedRef(refObj + 0x70, 0, *entry);
+                    Struct_140167990_refBase* refBase = (Struct_140167990_refBase*)(refObj + 0x20);  // src: GUESS (medium)
+                    // release the smart-pointer ref held on the target
+                    long oldRefCount = _InterlockedExchangeAdd((long*)&refBase->refCount, -1);  // src: GUESS (medium)
+                    if (((oldRefCount - 1) & 0x3ff) == 0) {
+                        void** vtbl = (void**)refBase->unk00;  // src: GUESS (medium)
+                        ((NiRefObject*)refBase)->DeleteThis();
                     }
                 }
             }
         }
-    } catch (...) { throw; }
+    }
 }
 
 // sub_140167cf0  name: BaseExtraList::AddChildPair  // src: GUESS (confidence: medium) (adds key/value pair to holder 0x51 array)

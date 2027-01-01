@@ -45,7 +45,7 @@ struct MovementMessagePlayIdle : public MovementMessage {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct_14121a790();             // sub_14121a790
     SKD_METHOD MovementMessagePlayIdle* Construct_14121a870(void* const* src /* src: GUESS (medium) */, Opaque_14121a870_src2* src2 /* src: GUESS (low) */, void** target /* src: GUESS (medium) */); // sub_14121a870
-    SKD_METHOD void Destruct();                         // sub_14121a900
+    __declspec(noinline) void Destruct();                         // sub_14121a900
     SKD_METHOD unsigned GetType_14121a980();            // sub_14121a980
     SKD_METHOD long long Write(PathingStreamSaveGame* target /* src: GUESS (low) */);    // sub_14121aa00
     SKD_METHOD __int64 Read(PathingStreamLoadGame* reader /* src: GUESS (low) */); // sub_14121aa70

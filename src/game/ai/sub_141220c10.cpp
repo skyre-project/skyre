@@ -27,33 +27,29 @@ static_assert(sizeof(Struct_141220c10_payload) == 0x18, "Struct_141220c10_payloa
 extern "C" void EmptyFunction_20cf0(void*, void*);  // 141220cf0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
-extern "C" void sub_141220c10(Struct_141220c10_self* owner /* src: GUESS (medium) (object whose entry array is released) */) {
+extern "C" void sub_141220c10(Struct_141220c10_self* owner /* src: GUESS (medium) (object whose entry array is released) */) throw(...) {
     Struct_141220c10_self* self = owner;  // src: GUESS (high) (the object the function works on)
-    try {
-        char* entries = (char*)self->entries;  // src: GUESS (medium) (array base at +0xd8)
-        if (entries) {
-            unsigned remaining = self->capacity;  // src: GUESS (medium) (entry count at +0x4)
-            if (remaining) {
-                Struct_141220c10_payload* payload = (Struct_141220c10_payload*)(entries + 8);  // src: GUESS (low) (per-entry field past the first 8 bytes)
-                do {
-                    --remaining;
-                    if (payload->next) {
-                        EmptyFunction_20cf0(entries, payload);
-                        payload->next = 0;
-                        BSFixedString_Release(payload);
-                    }
-                    entries += 0x18;
-                    ++payload;
-                } while (remaining);
-            }
-            *(long long*)&self->capacity = 0;
-            self->entries = 0;
-            self->unk0C = 0;
-        } else {
-            *(long long*)&self->capacity = 0;
-            self->unk0C = 0;
+    char* entries = (char*)self->entries;  // src: GUESS (medium) (array base at +0xd8)
+    if (entries) {
+        unsigned remaining = self->capacity;  // src: GUESS (medium) (entry count at +0x4)
+        if (remaining) {
+            Struct_141220c10_payload* payload = (Struct_141220c10_payload*)(entries + 8);  // src: GUESS (low) (per-entry field past the first 8 bytes)
+            do {
+                --remaining;
+                if (payload->next) {
+                    EmptyFunction_20cf0(entries, payload);
+                    payload->next = 0;
+                    BSFixedString_Release(payload);
+                }
+                entries += 0x18;
+                ++payload;
+            } while (remaining);
         }
-    } catch (...) {
-        throw;
+        *(long long*)&self->capacity = 0;
+        self->entries = 0;
+        self->unk0C = 0;
+    } else {
+        *(long long*)&self->capacity = 0;
+        self->unk0C = 0;
     }
 }

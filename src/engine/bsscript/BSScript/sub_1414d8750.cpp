@@ -1,7 +1,7 @@
 // name: BSScript::UnlinkedTypes::InstructionStream::ReadFromStorage  // src: LE_MAP (?ReadFromStorage@InstructionStream@UnlinkedTypes@BSScript@@QAE_NABVReadableStringTable@Internal@3@ABVBSStorage@@EE_NPBDAAVErrorLogger@3@@Z, matched by unique string "Function call has %u parameters, and we only sup...")
 #include "mem_context.h"
 #include "types/BSScript__IStore.h"
-#include "types/Struct_141499f20.h"
+#include "types/BSScript__ErrorLogger.h"
 #include "types/CompiledScriptStringTable.h"
 #include "types/BSScript__UnlinkedTypes__InstructionStream.h"
 #include <stddef.h>
@@ -90,7 +90,7 @@ struct Store {
 }
 
 extern "C" bool sub_1414d8750(BSScript__UnlinkedTypes__InstructionStream* stream, CompiledScriptStringTable* strtab, Store* store, unsigned char major, unsigned char minor, char flag,
-                              const char* name, Struct_141499f20* logger) {
+                              const char* name, BSScript__ErrorLogger* logger) {
     char dest[1024];
     char buf[1088];
     AutoMemContext tag(MC_VM_TYPES);

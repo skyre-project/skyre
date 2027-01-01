@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include "global_names.h"  // global names
-extern "C" void MoviePlaybackEntry_Shutdown(MoviePlaybackEntry* self);  // 1411b22e0
+extern "C" void MoviePlaybackEntry_Shutdown(MoviePlaybackEntry* self) throw(...);  // 1411b22e0
 namespace {
 // Struct_1411b22e0_Fin_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411b22e0_Fin_p {
@@ -66,13 +66,9 @@ struct Fin {
 
 // sub_1411b3950  name: MoviePlaybackEntry::~MoviePlaybackEntry  // src: GUESS (confidence: medium) (calls BinkPlayer::Shutdown)
 // sub_1411b3950: forwards its single pointer argument to sub_1411b22e0 (EH-state thunk).
-void MoviePlaybackEntry::Destruct_1411b3950() {
+void MoviePlaybackEntry::Destruct_1411b3950() noexcept {
     SKD_FN(1411b3950);
-    try {
-        MoviePlaybackEntry_Shutdown(this);
-    } catch (...) {
-        throw;
-    }
+    MoviePlaybackEntry_Shutdown(this);
 }
 
 // sub_1411b22e0  name: MoviePlaybackEntry::Shutdown  // src: GUESS (confidence: medium) (calls BinkClose, releases refcounted arrays and sub-objects, deallocates state, zeroes the struct)

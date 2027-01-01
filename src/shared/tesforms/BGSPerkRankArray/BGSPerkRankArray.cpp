@@ -121,16 +121,12 @@ void* BGSPerkRankArray::Destruct() {
     SKD_FN(1401db0c0);
     BGSPerkRankArray* self = this;
     BGSPerkRankArray* obj = self;  // src: GUESS (medium) object whose first word is the vtable pointer
-    try {
-        // Derived vtable first, so the teardown call dispatches as the derived type.
-        *(void**)obj = BGSPerkRankArray_vftable;
-        // Teardown (BGSPerkRankArray::ClearPerks per known names), flag 0.
-        BGSPerkRankArray_ClearPerks(obj, 0);
-        // Reset to the base vtable once the derived part is torn down.
-        *(void**)obj = BaseFormComponent_vftable;
-    } catch (...) {
-        throw;
-    }
+    // Derived vtable first, so the teardown call dispatches as the derived type.
+    *(void**)obj = BGSPerkRankArray_vftable;
+    // Teardown (BGSPerkRankArray::ClearPerks per known names), flag 0.
+    BGSPerkRankArray_ClearPerks(obj, 0);
+    // Reset to the base vtable once the derived part is torn down.
+    *(void**)obj = BaseFormComponent_vftable;
     return BaseFormComponent_vftable;
 }
 
@@ -316,15 +312,11 @@ void* BGSPerkRankArray::AllocatePerkRankArray(unsigned int auiCount /* name src:
 // sub_1401db650: scalar deleting dtor for BGSPerkRankArray/BaseFormComponent (vptr reset, base dtor, optional sized delete 0x18)
 BGSPerkRankArray* BGSPerkRankArray::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401db650);
-    try {
-        *(void**)this = BGSPerkRankArray_vftable;
-        ((void (*)(BGSPerkRankArray*, int))BGSPerkRankArray_ClearPerks)(this, 0);  // src: GUESS (low)
-        *(void**)this = BaseFormComponent_vftable;
-        // bit 0 of flags: free the storage after destruction
-        if (flags & 1)
-            operator_delete_sized(this, 0x18);
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = BGSPerkRankArray_vftable;
+    ((void (*)(BGSPerkRankArray*, int))BGSPerkRankArray_ClearPerks)(this, 0);  // src: GUESS (low)
+    *(void**)this = BaseFormComponent_vftable;
+    // bit 0 of flags: free the storage after destruction
+    if (flags & 1)
+        operator_delete_sized(this, 0x18);
     return this;  // src: GUESS (low)
 }

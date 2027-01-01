@@ -470,16 +470,12 @@ void* NiCollisionData::CreateObject() {
 // sub_140f23920: once-guarded release of this->[0x60] via MM helper; clears [0x60] and [0x70]
 void NiCollisionData::DestroyWorldVertices() {
     SKD_FN(140f23920);
-    try {
-        Opaque_140f23800_buf60* block = (Opaque_140f23800_buf60*)this->worldVertex;  // src: GUESS (medium) (value of unk60 being freed)
-        // MemoryManager::Deallocate, not aligned
-        MemoryManager::Instance().Deallocate(block, false);
-        this->worldVertex = 0;
-        // byte store: only the low byte of unk70 is cleared
-        *(unsigned char*)&this->worldVerticesNeedUpdate = 0;
-    } catch (...) {
-        throw;
-    }
+    Opaque_140f23800_buf60* block = (Opaque_140f23800_buf60*)this->worldVertex;  // src: GUESS (medium) (value of unk60 being freed)
+    // MemoryManager::Deallocate, not aligned
+    MemoryManager::Instance().Deallocate(block, false);
+    this->worldVertex = 0;
+    // byte store: only the low byte of unk70 is cleared
+    *(unsigned char*)&this->worldVerticesNeedUpdate = 0;
 }
 
 // sub_140f239b0  name: NiCollisionData::DestroyWorldNormals  // src: FO4_PDB (NiCollisionData::DestroyWorldNormals, grow rv6 G1)

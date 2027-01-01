@@ -102,22 +102,18 @@ long long SpawnHazardEffect::Finish_140666c00() {
 // SpawnHazardEffect scalar deleting dtor: reset vptr, release +0x90 ptr, base dtor, conditional delete.
 SpawnHazardEffect* SpawnHazardEffect::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140666c80);
-    try {
-        (*(void**)this) = SpawnHazardEffect_vftable;
-        ActorCause* cause = this->actorCause;  // src: GUESS (medium)
-        if (cause) {
-            this->actorCause = 0;
-            cause->DecRefCount();
-            cause = this->actorCause;
-        }
-        if (cause)
-            cause->DecRefCount();
-        this->Destruct_1405bccd0();
-        if (deleteFlags & 1)
-            operator_delete_sized((void**)this, 0xa0);
-    } catch (...) {
-        throw;
+    (*(void**)this) = SpawnHazardEffect_vftable;
+    ActorCause* cause = this->actorCause;  // src: GUESS (medium)
+    if (cause) {
+        this->actorCause = 0;
+        cause->DecRefCount();
+        cause = this->actorCause;
     }
+    if (cause)
+        cause->DecRefCount();
+    this->Destruct_1405bccd0();
+    if (deleteFlags & 1)
+        operator_delete_sized((void**)this, 0xa0);
     return this;
 }
 

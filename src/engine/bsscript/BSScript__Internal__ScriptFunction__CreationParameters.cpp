@@ -28,20 +28,16 @@ extern "C" void BSScript_Internal_VDescTable_RemoveTable(void* member /* src: GU
 void BSScript__Internal__ScriptFunction__CreationParameters::Destruct_1414dc6f0() {
     SKD_FN(1414dc6f0);
     BSScript__Internal__ScriptFunction__CreationParameters* base /* src: GUESS (medium) byte view of self for fixed-offset member access */ = this;
-    try {
-        // release the ScrapArray at +0x60 only when the pointer at +0x68 is set
-        if (base->lineNumbers.data) {
-            BSScrapArrayAllocator_Deallocate(((unsigned char*)&((BSScript__Internal__ScriptFunction__CreationParameters*)base)->unk60));
-            base->lineNumbers.size = 0;
-        }
-        BSFixedString_Release(((unsigned char*)&((BSScript__Internal__ScriptFunction__CreationParameters*)base)->unk58));
-        BSScript_ByteCode_PackedInstructionStream_dtor((BSScript__ByteCode__PackedInstructionStream*)((unsigned char*)&((BSScript__Internal__ScriptFunction__CreationParameters*)base)->unk48));
-        BSFixedString_Release(((unsigned char*)&((BSScript__Internal__ScriptFunction__CreationParameters*)base)->unk40));
-        BSScript_Internal_VDescTable_RemoveTable(&((BSScript__Internal__ScriptFunction__CreationParameters*)base)->unk20);
-        BSFixedString_Release(((unsigned char*)&((BSScript__Internal__ScriptFunction__CreationParameters*)base)->unk10));
-        BSFixedString_Release(((unsigned char*)&((BSScript__Internal__ScriptFunction__CreationParameters*)base)->unk08));
-        BSFixedString_Release(base);
-    } catch (...) {
-        throw;
+    // release the ScrapArray at +0x60 only when the pointer at +0x68 is set
+    if (base->lineNumbers.data) {
+        BSScrapArrayAllocator_Deallocate(((unsigned char*)&((BSScript__Internal__ScriptFunction__CreationParameters*)base)->unk60));
+        base->lineNumbers.size = 0;
     }
+    BSFixedString_Release(((unsigned char*)&((BSScript__Internal__ScriptFunction__CreationParameters*)base)->unk58));
+    BSScript_ByteCode_PackedInstructionStream_dtor((BSScript__ByteCode__PackedInstructionStream*)((unsigned char*)&((BSScript__Internal__ScriptFunction__CreationParameters*)base)->unk48));
+    BSFixedString_Release(((unsigned char*)&((BSScript__Internal__ScriptFunction__CreationParameters*)base)->unk40));
+    BSScript_Internal_VDescTable_RemoveTable(&((BSScript__Internal__ScriptFunction__CreationParameters*)base)->unk20);
+    BSFixedString_Release(((unsigned char*)&((BSScript__Internal__ScriptFunction__CreationParameters*)base)->unk10));
+    BSFixedString_Release(((unsigned char*)&((BSScript__Internal__ScriptFunction__CreationParameters*)base)->unk08));
+    BSFixedString_Release(base);
 }

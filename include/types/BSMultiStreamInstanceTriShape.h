@@ -145,9 +145,9 @@ struct BSMultiStreamInstanceTriShape : public BSInstanceTriShape {
     unsigned char _pad_19C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char* Construct_140fe2380();             // sub_140fe2380
+    __declspec(noinline) char* Construct_140fe2380();             // sub_140fe2380
     SKD_METHOD BSMultiStreamInstanceTriShape* Construct_140fe2410(BSTriShape* source /* src: GUESS (low) */, unsigned int instanceFlags /* src: GUESS (low) */); // sub_140fe2410
-    SKD_METHOD BSMultiStreamInstanceTriShape* Construct_140fe2570(long long arg2 /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */, unsigned int arg5 /* src: GUESS (low) */, unsigned int arg6 /* src: GUESS (low) */); // sub_140fe2570
+    __declspec(noinline) BSMultiStreamInstanceTriShape* Construct_140fe2570(long long arg2 /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */, unsigned int arg5 /* src: GUESS (low) */, unsigned int arg6 /* src: GUESS (low) */); // sub_140fe2570
     SKD_METHOD long long RemoveGroup_140fe37a0(unsigned int numInstance /* src: GUESS (high) */);           // sub_140fe37a0
     SKD_METHOD void* OnVisible(NiCullingProcess* proc, unsigned flags /* src: GUESS (medium) */);           // sub_140fe3940
     SKD_METHOD unsigned int CopyMembers(BSMultiStreamInstanceTriShape* dst /* src: GUESS (medium) */, NiCloningProcess* cloning /* src: GUESS (low) */); // sub_140fe2330

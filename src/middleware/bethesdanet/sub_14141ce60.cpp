@@ -58,43 +58,39 @@ static_assert(sizeof(Struct_14141ce60_a2) == 0x2C0, "Struct_14141ce60_a2 layout"
 extern "C" void FixedString_Append_71060(long long* dst, char* src, unsigned long long n);  // 141271060
 extern "C" void FixedString_FixedString_Move_86720(void* dst, void* src);  // 141386720
 
-extern "C" void* sub_14141ce60(void* self, Struct_14141ce60_a2* sourceMessage) {
+extern "C" void* sub_14141ce60(void* self, Struct_14141ce60_a2* sourceMessage) throw(...) {
     Struct_14141ce60_a1* callbackParams = (Struct_14141ce60_a1*)self;
-    try {
-        callbackParams->unk00 = sourceMessage->unk00;
-        callbackParams->unk08 = sourceMessage->unk08;
-        callbackParams->unk10 = sourceMessage->unk10;
-        callbackParams->unk18 = sourceMessage->unk18;
-        Struct_14141ce60_v4* unk20 = (Struct_14141ce60_v4*)&callbackParams->text;
-        Struct_14141ce60_v5* sourceText = (Struct_14141ce60_v5*)&sourceMessage->text;
-        ((long long*)unk20)[0] = 0;
-        ((long long*)unk20)[1] = 0;
-        ((long long*)unk20)[2] = 0;
-        ((long long*)unk20)[3] = 0;
-        unk20->inlineText = 0;
-        _ReadWriteBarrier();
-        ((long long*)unk20)[1] = ((long long*)unk20)[0];
-        if (((long long*)sourceText)[2] != ((long long*)sourceText)[0]) {
-            if ((long long*)unk20 != (long long*)sourceText) {
-                ((long long*)unk20)[0] = ((long long*)sourceText)[0];
-                ((long long*)unk20)[1] = ((long long*)sourceText)[1];
-                ((long long*)unk20)[2] = ((long long*)sourceText)[2];
-                ((long long*)sourceText)[0] = 0;
-                ((long long*)sourceText)[1] = 0;
-                ((long long*)sourceText)[2] = 0;
-            }
-            ((long long*)unk20)[3] = ((long long*)sourceText)[3];
-        } else {
-            FixedString_Append_71060((long long*)unk20, &sourceText->inlineText, ((long long*)sourceText)[3]);
+    callbackParams->unk00 = sourceMessage->unk00;
+    callbackParams->unk08 = sourceMessage->unk08;
+    callbackParams->unk10 = sourceMessage->unk10;
+    callbackParams->unk18 = sourceMessage->unk18;
+    Struct_14141ce60_v4* unk20 = (Struct_14141ce60_v4*)&callbackParams->text;
+    Struct_14141ce60_v5* sourceText = (Struct_14141ce60_v5*)&sourceMessage->text;
+    ((long long*)unk20)[0] = 0;
+    ((long long*)unk20)[1] = 0;
+    ((long long*)unk20)[2] = 0;
+    ((long long*)unk20)[3] = 0;
+    unk20->inlineText = 0;
+    _ReadWriteBarrier();
+    ((long long*)unk20)[1] = ((long long*)unk20)[0];
+    if (((long long*)sourceText)[2] != ((long long*)sourceText)[0]) {
+        if ((long long*)unk20 != (long long*)sourceText) {
+            ((long long*)unk20)[0] = ((long long*)sourceText)[0];
+            ((long long*)unk20)[1] = ((long long*)sourceText)[1];
+            ((long long*)unk20)[2] = ((long long*)sourceText)[2];
+            ((long long*)sourceText)[0] = 0;
+            ((long long*)sourceText)[1] = 0;
+            ((long long*)sourceText)[2] = 0;
         }
-        ((long long*)sourceText)[3] = 0;
-        sourceText->inlineText = 0;
-        ((long long*)sourceText)[1] = ((long long*)sourceText)[0];
-        callbackParams->unk90 = sourceMessage->unk90;
-        FixedString_FixedString_Move_86720(&callbackParams->unk98, &sourceMessage->unk98);
-        callbackParams->unk2B8 = sourceMessage->unk2B8;
-    } catch (...) {
-        throw;
+        ((long long*)unk20)[3] = ((long long*)sourceText)[3];
+    } else {
+        FixedString_Append_71060((long long*)unk20, &sourceText->inlineText, ((long long*)sourceText)[3]);
     }
+    ((long long*)sourceText)[3] = 0;
+    sourceText->inlineText = 0;
+    ((long long*)sourceText)[1] = ((long long*)sourceText)[0];
+    callbackParams->unk90 = sourceMessage->unk90;
+    FixedString_FixedString_Move_86720(&callbackParams->unk98, &sourceMessage->unk98);
+    callbackParams->unk2B8 = sourceMessage->unk2B8;
     return self;
 }

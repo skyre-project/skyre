@@ -1,6 +1,7 @@
 // AIProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AIProcess.h
 #include "mem_context.h"
+#include "types/ActorPackage.h"
 #include "polymorphic_object.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include "types/BSHandleRefObject.h"
@@ -306,9 +307,6 @@ static_assert(sizeof(Struct_14072c6b0_v39) == 0x10, "Struct_14072c6b0_v39 layout
 struct TESPackage;
 extern "C" TESPackage* ExtraDataList_GetPackageExtra(void* self);  // 140164cc0
 extern "C" int ExtraDataList_GetPackageExtraIndex(void* self);  // 140164d80
-struct Struct_14017be10;
-struct Struct_1406e01d0;
-struct Struct_1406e8240;
 extern "C" int* ExtraDataList_GetPackageExtraTarget(void* list, void* out);  // 140164db0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00

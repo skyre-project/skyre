@@ -68,7 +68,7 @@ struct CombatMagicCasterRestore : public CombatMagicCaster {
     SKD_METHOD long long Unequip(Struct_140835370* combatController /* src: GUESS (low) */);             // sub_140835370
     static SKD_METHOD bool CheckRestoreTarget(CombatController* owner /* src: GUESS (low) */, Actor* target /* src: GUESS (medium) */, unsigned kind /* src: GUESS (medium) */, char useBonus /* src: GUESS (medium) */); // sub_140835240
     SKD_METHOD void CheckTotalMagnitude(CombatController* controller /* src: GUESS (medium) */, float magnitude /* src: GUESS (medium) */); // sub_1408354c0
-    SKD_METHOD unsigned GetObjectType_140850c70();      // sub_140850c70
+    __declspec(noinline) unsigned GetObjectType_140850c70();      // sub_140850c70
     static SKD_METHOD bool CheckShouldEquip(CombatController* apCombatController /* name src: FO4_PDB */, CombatInventoryItemMagicT* apMagicItem /* name src: FO4_PDB */); // sub_140834cb0
 };
 

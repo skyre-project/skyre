@@ -20,13 +20,9 @@ struct Opaque_140ebfb40_ptr;
 
 
 // MemoryManager::Deallocate is sub_140cde6a0; the once-guard is checked before the call.
-extern "C" void sub_140ebfb40(Opaque_140ebfb40_mmUnused* mmUnused /* src: GUESS (low) */, Struct_140ebfb40_slot* slot /* src: GUESS (medium) */) {
-    try {
-        Opaque_140ebfb40_ptr* ptr = (Opaque_140ebfb40_ptr*)slot->unk00;  // src: GUESS (medium)
-        // once-guard: value 2 means MM singleton is already initialised
-        MemoryManager::Instance().Deallocate(ptr, false);
-        slot->unk00 = nullptr;
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_140ebfb40(Opaque_140ebfb40_mmUnused* mmUnused /* src: GUESS (low) */, Struct_140ebfb40_slot* slot /* src: GUESS (medium) */) throw(...) {
+    Opaque_140ebfb40_ptr* ptr = (Opaque_140ebfb40_ptr*)slot->unk00;  // src: GUESS (medium)
+    // once-guard: value 2 means MM singleton is already initialised
+    MemoryManager::Instance().Deallocate(ptr, false);
+    slot->unk00 = nullptr;
 }

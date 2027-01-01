@@ -121,7 +121,7 @@ struct SpectatorPackage : public TESPackage {
     Struct_1407c0990* debugGeometry;          // 118  (retail code: Struct_1407c0990)  // src: FNV_XBOX_PDB +0x118 (old: unk118)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD SpectatorPackage* Construct();           // sub_1407c08a0
+    __declspec(noinline) SpectatorPackage* Construct();           // sub_1407c08a0
     SKD_METHOD void** Destruct_1407c0990();             // sub_1407c0990
     SKD_METHOD void RemoveActorAsThreatSourceOrTarget(char* target /* src: GUESS (medium) */); // sub_1407c1890
     SKD_METHOD long long LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */);           // sub_1407c2210
@@ -132,7 +132,7 @@ struct SpectatorPackage : public TESPackage {
     SKD_METHOD void AddThreatFromActorToCombatTarget(Actor* actor /* src: GUESS (medium) */); // sub_1407c1530
     SKD_METHOD void* CreateAvoidNodeArray();            // sub_1407c1aa0
     SKD_METHOD void ComputeCenterPoint();               // sub_1407c23f0
-    SKD_METHOD long long Destruct_1407c29f0();          // sub_1407c29f0
+    __declspec(noinline) long long Destruct_1407c29f0();          // sub_1407c29f0
     SKD_METHOD void ClearEntries(unsigned idx /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */); // sub_1407c2c20
     SKD_METHOD void AddThreatFromObject(unsigned int* src /* src: GUESS (medium) */); // sub_1407c17d0
     SKD_METHOD float GetEventRadius();                  // sub_1407c1f30

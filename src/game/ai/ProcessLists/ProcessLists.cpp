@@ -22,8 +22,7 @@
 #include "skd_ints.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
-#include "types/Struct_14077be80.h"
-#include "types/Struct_14074cec0.h"
+#include "types/Crime.h"
 #include "types/TESObjectCELL.h"
 #include "types/BSTempEffect.h"
 #include "types/IMovementState.h"
@@ -622,7 +621,7 @@ struct TagScope_1402841d0 {
     ~TagScope_1402841d0() { *slot = old; }
 };
 }
-extern "C" void ProcessLists_DoUpdateLowList(Struct_14077be80* self, char v);
+extern "C" void ProcessLists_DoUpdateLowList(ProcessLists* self, char v);
 extern "C" int DAT_14323042c;
 extern "C" char DAT_143245519;
 extern "C" unsigned int DAT_14324e9b8;
@@ -2103,10 +2102,10 @@ unsigned ProcessLists::StopAllActorsCombatAndMovement() {
 // sub_14077c1e0  name: ProcessLists::UpdateLowListHelp  // src: FO4_PDB (matched by hand, confidence: medium: body, callers; ProcessLists::UpdateLowListHelp: the three jobs "Update low list helper" jump to it; takes the next part of the low list as long as there is one)
 int ProcessLists::UpdateLowListHelp(char flag /* src: GUESS (low) */) {
     SKD_FN(14077c1e0);
-    Struct_14077be80* self /* src: GUESS (medium) */ = (Struct_14077be80*)this;
+    ProcessLists* self /* src: GUESS (medium) */ = (ProcessLists*)this;
     int limit;  // src: GUESS (low)
     // Gate: actor byte at 0x1e4 set, and both global busy flags clear.
-    if (self->unk1E4 && !Main_iSceneIsComplex && !LowListIndex_bTimeout) {
+    if ((*(char*)&self->runSchedules) && !Main_iSceneIsComplex && !LowListIndex_bTimeout) {
         limit = (int)g_ProcessLists_UpdateNonHighActors_int;
         if (BSTWrappingIndex_unsigned_int_LowListIndex_Wrapper < (unsigned int)limit) {
             {
@@ -2142,7 +2141,7 @@ uint16_t ProcessLists::GetCrimeIndex(int listSlot /* src: GUESS (high) */, void*
 
 // sub_1407828c0  name: ProcessLists::GetCrimeByIndex  // src: FO4_PDB (order: between 1407820d0 and 140782900; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 58, here 58)
 // Linked list bucket lookup by 16-bit index at offset +0xB0
-Struct_14074cec0* ProcessLists::GetCrimeByIndex(int bucket, uint16_t index) {
+Crime* ProcessLists::GetCrimeByIndex(int bucket, uint16_t index) {
     SKD_FN(1407828c0);
     char* self = (char*)this;
     uint16_t count = 0;
@@ -2152,7 +2151,7 @@ Struct_14074cec0* ProcessLists::GetCrimeByIndex(int bucket, uint16_t index) {
         if (!next && !node->item)
             break;
         if (count == index)
-            return (Struct_14074cec0*)node->item;
+            return (Crime*)node->item;
         ++count;
         node = next;
     }

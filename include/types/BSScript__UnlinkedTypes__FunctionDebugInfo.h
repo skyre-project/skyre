@@ -7,7 +7,7 @@
 #include "skd.h"
 
 struct BSScript__UnlinkedTypes__FunctionDebugInfo {
-    SKD_METHOD void Destruct_1414a8490();               // sub_1414a8490
+    __declspec(noinline) void Destruct_1414a8490();               // sub_1414a8490
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];

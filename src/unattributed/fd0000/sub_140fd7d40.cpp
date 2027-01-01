@@ -1,29 +1,9 @@
 // name: MemoryManager::DeallocateTagged  // src: GUESS (confidence: medium) (sets a TLS tag word, runs once-init, calls MemoryManager::Deallocate with the pointer, restores tag)
-// sub_140fd7d40: set TLS tag word (+0x768) to 0xC around a once-guarded init and a mm call, then restore.
+// Frees a block with the memory context MC_FILE_RESOURCE.
 #include "mem_context.h"
 #include "types/MemoryManager.h"
-#include <windows.h>
-#include <intrin.h>
-#include "global_names.h"  // global names
 
-// Opaque_140fd7d40_p: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140fd7d40_p;
-
-extern "C" unsigned int DAT_14369a278;
-
-extern "C" void sub_140fd7d40(Opaque_140fd7d40_p* p /* src: GUESS (low) */) {
-    int* tlsTag;  // src: GUESS (medium) TLS slot word at +0x768, set to 0xC during the call
-    int savedTag;  // src: GUESS (high) previous value of the tag, restored on exit and on throw
-    tlsTag = (int*)&tls_memContext;
-    savedTag = *tlsTag;
-    *tlsTag = 0xC;
-    try {
-        // run the one-time init only until the guard word reaches 2
-        MemoryManager::Instance().Deallocate(p, false);
-    } catch (...) {
-        // restore the tag before rethrowing so the caller sees the old value
-        *tlsTag = savedTag;
-        throw;
-    }
-    *tlsTag = savedTag;
+extern "C" void sub_140fd7d40(void* block) throw(...) {
+    AutoMemContext context(MC_FILE_RESOURCE);
+    MemoryManager::Instance().Deallocate(block, false);
 }

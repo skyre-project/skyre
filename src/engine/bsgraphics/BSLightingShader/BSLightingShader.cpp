@@ -647,11 +647,7 @@ static_assert(sizeof(Struct_14154c400_light) == 0x170, "Struct_14154c400_light l
 // lighting shader's technique caches, registers itself in the global shader slot and refreshes three float globals.
 BSLightingShader* BSLightingShader::Construct() {
     SKD_FN(141547210);
-    try {
-        this->BSShader::Construct(str_Lighting);
-    } catch (...) {
-        throw;
-    }
+    this->BSShader::Construct(str_Lighting);
     *(void**)this = vtbl_141b47420;
     *(void**)&static_cast<NiBoneMatrixSetterI&>(*this) = vtbl_141b47478;
     this->__vftable_BSReloadShaderI_ = vtbl_141b47490;

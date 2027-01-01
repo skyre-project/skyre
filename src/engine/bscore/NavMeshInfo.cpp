@@ -1,9 +1,9 @@
 // NavMeshInfo: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NavMeshInfo.h
 #include "types/NavMeshInfo.h"
-#include "types/Struct_1404c3b90.h"
+#include "types/BSNavmeshInfo.h"
 #include "types/MemoryManager.h"
-#include "types/Struct_1411ecb00.h"
+#include "types/BSCompressedNavmeshBounds.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -14,7 +14,7 @@
 #include <string.h>
 #include "ref_release.h"
 #include "global_names.h"  // global names
-extern "C" Struct_1404c3b90* NavMeshInfo_ctor_ea020(Struct_1404c3b90* self);  // 1411ea020
+extern "C" BSNavmeshInfo* NavMeshInfo_ctor_ea020(BSNavmeshInfo* self);  // 1411ea020
 struct MemoryManager;
 struct Opaque_1404c28c0_floatArr;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
@@ -141,31 +141,12 @@ inline void MoveDown(void* dst /* src: GUESS (medium) */, void* src /* src: GUES
     }
 }
 }
-namespace {
-// Struct_1411ea020_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411ea020_self {
-    unsigned int formID;                 // 00  src: GUESS (medium)
-    float centerX;                        // 04  src: GUESS (medium)
-    float centerY;                        // 08  src: GUESS (medium)
-    float centerZ;                        // 0C  src: GUESS (medium)
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
-    unsigned short unk40;               // 40
-    char unk42;                         // 42
-    unsigned char _pad_43[0x5];
-};
-static_assert(sizeof(Struct_1411ea020_self) == 0x48, "Struct_1411ea020_self layout");
-}
 extern "C" float DAT_14331c458[3];  // x, y, z defaults of the NavMeshInfo constructor body
 
 // sub_1404c2880  name: NavMeshInfo::NavMeshInfo  // src: LE_MAP (??0NavMeshInfo@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void* NavMeshInfo::Construct_1404c2880() {
     SKD_FN(1404c2880);
-    Struct_1404c3b90* self /* src: GUESS (low) */ = (Struct_1404c3b90*)this;
+    BSNavmeshInfo* self /* src: GUESS (low) */ = (BSNavmeshInfo*)this;
     NavMeshInfo_ctor_ea020(self);
     return self;
 }
@@ -366,9 +347,9 @@ inline void CopyZeroPoint_1411ea020(float* dst) {
 // sub_1411ea020 -- NavMeshInfo ctor body: formID 0, center = the zero point (DAT_14331c458..), all pointers /
 // counts cleared, +0x40 u16 and +0x42 flags 0.
 // body: MUDCRAB (unmapped/support/FreeFunction_11ea020.cpp)
-Struct_1404c3b90* NavMeshInfo::Construct_1411ea020() {
+BSNavmeshInfo* NavMeshInfo::Construct_1411ea020() {
     SKD_FN(1411ea020);
-    Struct_1411ea020_self* self = (Struct_1411ea020_self*)this;
+    NavMeshInfo* self = (NavMeshInfo*)this;
     self->formID = 0;
     CopyZeroPoint_1411ea020(&self->centerX);
     self->unk10 = 0;
@@ -379,5 +360,5 @@ Struct_1404c3b90* NavMeshInfo::Construct_1411ea020() {
     self->unk38 = 0;
     self->unk40 = 0;
     self->unk42 = 0;
-    return (Struct_1404c3b90*)this;
+    return (BSNavmeshInfo*)this;
 }

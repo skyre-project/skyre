@@ -34,7 +34,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/Actor.h"
 #include "types/BGSListForm.h"
-#include "types/Struct_140be0b90.h"
+#include "types/BSStaticStringT260.h"
 #include "global_names.h"  // global names
 #include "types/MenuOpenCloseEvent.h"
 #include "types/BGSSoundDescriptorForm.h"
@@ -722,7 +722,7 @@ extern "C" char DAT_1417e1430[];
 struct SStr;
 extern "C" bool BSString_Assign_9ebc0(char* self, const char* src, unsigned int want);  // 14019ebc0
 extern "C" const char* TESModel_GetModel_eb3f0(TESForm* form);  // 1401eb3f0
-extern "C" Struct_140be0b90* BSString_Append_bacf0(char* self, const char* src);  // 1403bacf0
+extern "C" BSStaticStringT260* BSString_Append_bacf0(char* self, const char* src);  // 1403bacf0
 extern "C" void TESNPC_GetBehaviorGraphName(TESNPC* self, char** out);  // 1403be2e0
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" bool SplitPathExtension(const char* path, SStr* out1, SStr* out2);  // 140ec10e0

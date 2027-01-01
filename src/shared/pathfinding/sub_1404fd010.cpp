@@ -3,7 +3,7 @@
 // sub_1404fd010: flight path builder step: for each start point and landing offset, snap to the ground height, check the path (sub_140501a40) and append the path nodes; debug lines when the actor is selected (asm-checked block by block).
 #include "types/BSPathingLocation.h"
 #include "types/BSPathingLocation.h"
-#include "types/Struct_140502030.h"
+#include "types/BSPathingSolution.h"
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
 #include "types/_nested.h"
@@ -395,9 +395,9 @@ static __forceinline float neg_flt_max() {
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS (low) */, Struct_140502030** pathOut /* src: GUESS (low) */) {
+extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS (low) */, BSPathingSolution** pathOut /* src: GUESS (low) */) {
     EHGuard eh_guard;
-    Struct_140502030** pathSlot = pathOut;
+    BSPathingSolution** pathSlot = pathOut;
     Struct_1404fd010_a1* curObject = object;
 
     char* refObj = nullptr;
@@ -620,13 +620,13 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                     actionAllocator.vtbl = vtbl_1417e1408;
                 }
                 {
-                    Struct_140502030* outputPath = *pathSlot;
+                    BSPathingSolution* outputPath = *pathSlot;
                     Rec tmp162;
                     BSPathingLocation* pathingLocation = (BSPathingLocation*)BSPathingLocation_ctor_b6600(&tmp162, &curObject->request->unk10);
                     float originX = NiPoint3_ZERO;
                     float originY = g_HighProcessData_ctor_float;
                     float originZ = g_HighProcessData_ctor_float_2;
-                    Struct_1404fd010_v50* unk90 = (Struct_1404fd010_v50*)&outputPath->pathPoints;
+                    Struct_1404fd010_v50* unk90 = (Struct_1404fd010_v50*)&outputPath->currentPathingNodes.data;
                     IAllocatorFunctor builderAllocator;
                     builderAllocator.vtbl = vtbl_1417e16e8;
                     builderAllocator.alloc = unk90;
@@ -649,13 +649,13 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                     Opaque_1404fd010_v56* startCell = (Opaque_1404fd010_v56*)BSPathingLocation_GetCell((char*)&object->request->unk10);
                     Rec tmp166;
                     void* locationPtr = BSPathingLocation_ctor_b6810((unsigned*)&tmp166, (unsigned*)(data + 0xCULL * i), (char**)startCell);
-                    Struct_140502030* targetPath = *pathOut;
+                    BSPathingSolution* targetPath = *pathOut;
                     Rec tmp164;
                     BSPathingLocation* pathingLocation = (BSPathingLocation*)BSPathingLocation_ctor_b6600(&tmp164, locationPtr);
                     float originX = NiPoint3_ZERO;
                     float originY = g_HighProcessData_ctor_float;
                     float originZ = g_HighProcessData_ctor_float_2;
-                    Struct_1404fd010_v63* unk90 = (Struct_1404fd010_v63*)&targetPath->pathPoints;
+                    Struct_1404fd010_v63* unk90 = (Struct_1404fd010_v63*)&targetPath->currentPathingNodes.data;
                     IAllocatorFunctor pointAllocator;
                     pointAllocator.vtbl = vtbl_1417e16e8;
                     pointAllocator.alloc = unk90;
@@ -676,13 +676,13 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                 }
                 curObject = object;
                 {
-                    Struct_140502030* finalPath = *pathOut;
+                    BSPathingSolution* finalPath = *pathOut;
                     Rec tmp167;
                     BSPathingLocation* pathingLocation = (BSPathingLocation*)BSPathingLocation_ctor_b6600(&tmp167, &curObject->request->unk58);
                     float originX = NiPoint3_ZERO;
                     float originY = g_HighProcessData_ctor_float;
                     float originZ = g_HighProcessData_ctor_float_2;
-                    Struct_1404fd010_v72* unk90 = (Struct_1404fd010_v72*)&finalPath->pathPoints;
+                    Struct_1404fd010_v72* unk90 = (Struct_1404fd010_v72*)&finalPath->currentPathingNodes.data;
                     IAllocatorFunctor trailAllocator;
                     trailAllocator.vtbl = vtbl_1417e16e8;
                     trailAllocator.alloc = unk90;

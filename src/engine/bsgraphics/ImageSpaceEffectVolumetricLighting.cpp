@@ -1,11 +1,11 @@
 // ImageSpaceEffectVolumetricLighting: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ImageSpaceEffectVolumetricLighting.h
 #include "mem_context.h"
+struct ImageSpaceEffectParam;
 #include "polymorphic_object.h"
 #include "types/Struct_141550010.h"
 #include "types/ImageSpaceEffectParam.h"
 #include "types/ImageSpaceManager.h"
-#include "types/Struct_14153d860.h"
 #include "types/MemoryManager.h"
 #include "types/ImageSpaceEffect.h"
 #include "types/ImageSpaceEffectVolumetricLighting.h"
@@ -202,19 +202,19 @@ void ImageSpaceEffectVolumetricLighting::Teardown() {
     SKD_FN(14154fb50);
     // Reset the vtable pointer before releasing the held object.
     *(char**)this = ImageSpaceEffectVolumetricLighting_vftable;
-    Struct_14153d860* holder = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (medium)
-    char* held = (char*)holder->unk00;  // src: GUESS (medium)
+    ImageSpaceEffectParam** holder = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (medium)
+    char* held = (char*)holder[0];  // src: GUESS (medium)
     if (held) {
         ((PolymorphicObject*)held)->DeletingDtor(1);
-        Struct_14153d860* holderAgain = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (medium)
+        ImageSpaceEffectParam** holderAgain = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (medium)
         // Refcount-style counter: decrement only while the slot is still set.
         if (this->effectParams.freeIdx) {
-            if (holderAgain->unk00)
+            if (holderAgain[0])
                 --this->effectParams.size;
         } else {
             this->effectParams.freeIdx = 1;
         }
-        holderAgain->unk00 = 0;
+        holderAgain[0] = 0;
     }
     this->ImageSpaceEffect::Destruct();
 }
@@ -265,14 +265,14 @@ __int64 ImageSpaceEffectVolumetricLighting::Init(char* ctx__p /* src: GUESS (low
         }
     }
 
-    Struct_14153d860* dst = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (medium)
+    ImageSpaceEffectParam** dst = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (medium)
     if (this->effectParams.freeIdx == 0) {
         this->effectParams.freeIdx = 1;
         ++this->effectParams.size;
-    } else if (dst->unk00 == nullptr) {
+    } else if (dst[0] == nullptr) {
         ++this->effectParams.size;
     }
-    dst->unk00 = buf;
+    dst[0] = buf;
 
     this->SetEffectInputs(0, 1, 2, 0, 0);
     __int64 nodeBase = node ? (__int64)&node->imageSpaceEffect : 0;  // src: GUESS (low)

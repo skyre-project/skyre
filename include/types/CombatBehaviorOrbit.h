@@ -13,7 +13,7 @@ struct BGSLoadGameBuffer;  // classhdr: method type
 struct CombatBehaviorOrbit {
     SKD_METHOD void Enter();                            // sub_1408aa590
     SKD_METHOD int Update();                            // sub_1408aa760
-    static SKD_METHOD CombatBehaviorTreeNodeObject* Create(); // sub_1408aecd0
+    static __declspec(noinline) CombatBehaviorTreeNodeObject* Create(); // sub_1408aecd0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_1408aa8a0
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream); // sub_1408aa8e0
 

@@ -4,11 +4,7 @@
 // Forwards its argument to virtual slot +0x60 of the global object DAT_143275ae0.
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long sub_141172290(long long value /* src: GUESS (low) */) {
-    try {
-        GMemoryHeap* obj = GMemory_pGlobalHeap;
-        return ((long long (*)(void*, long long))obj->vtbl->Free)(obj, value);
-    } catch (...) {
-        throw;
-    }
+extern "C" long long sub_141172290(long long value /* src: GUESS (low) */) noexcept {
+    GMemoryHeap* obj = GMemory_pGlobalHeap;
+    return ((long long (*)(void*, long long))obj->vtbl->Free)(obj, value);
 }

@@ -8,13 +8,13 @@
 #include "types/BGSEquipSlot.h"
 #include "types/BGSEquipType.h"
 #include "types/PlayerCharacter.h"
-#include "types/Struct_1406de5c0.h"
+#include "types/ActorEquipManager.h"
 #include "types/TESBoundObject.h"
 #include "types/TESForm.h"
 #include "global_names.h"  // global names
 
 namespace {
-typedef Struct_1406de5c0 EquipManager;  // ActorEquipManager
+typedef ActorEquipManager EquipManager;  // ActorEquipManager
 
 struct EquipRequest {
     BGSEquipSlot* slot;                 // 00  null: the first slot that fits; the slot used comes back here

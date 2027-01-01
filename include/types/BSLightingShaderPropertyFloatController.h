@@ -128,7 +128,7 @@ struct BSLightingShaderPropertyFloatController : public NiFloatInterpController 
     unsigned char _pad_54[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long LinkObject(BSStream* kStream /* name src: FO4_PDB */ /* src: GUESS (low) */);   // sub_14157aa60
+    __declspec(noinline) long long LinkObject(BSStream* kStream /* name src: FO4_PDB */ /* src: GUESS (low) */);   // sub_14157aa60
     SKD_METHOD void LoadBinary_14157aad0(NiStream* stream /* src: GUESS (low) */); // sub_14157aad0
     SKD_METHOD BSLightingShaderPropertyFloatController* Construct();           // sub_14157abf0
     SKD_METHOD char InterpTargetIsCorrectType(void* src /* src: GUESS (low) */); // sub_14157aed0

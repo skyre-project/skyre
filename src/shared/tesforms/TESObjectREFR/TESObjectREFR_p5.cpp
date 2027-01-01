@@ -2,6 +2,8 @@
 // Layout: types/TESObjectREFR.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with TESObjectREFR.cpp.
 #include "mem_context.h"
+struct NiAVObject;
+struct BipedAnim;
 #include "types/NiRefObject.h"
 #include "polymorphic_object.h"
 #include "types/TESObject.h"
@@ -9,7 +11,6 @@
 #include "types/MemoryManager.h"
 #include "types/TES.h"
 #include "types/ShadowSceneNode.h"
-#include "types/Struct_1401eeb10.h"
 #include "types/Struct_1401d5130.h"
 #include "types/Struct_1402e1700.h"
 #include "types/BSExtraData.h"
@@ -59,10 +60,10 @@
 #include "types/NiControllerSequence.h"
 #include "types/BSDismemberSkinInstance.h"
 #include "types/NiControllerManager.h"
-#include "types/Struct_140667100.h"
+#include "types/TaskQueueInterface.h"
 #include "types/bhkWorld.h"
 #include <string.h>
-#include "types/Struct_1402ddd00.h"
+#include "types/REFR_LIGHT.h"
 #include "field_vcall_fixed_strings_ref.h"
 #include "types/BaseExtraList.h"
 #include "types/TESWorldSpace.h"
@@ -75,7 +76,6 @@
 #include "types/SpellItem.h"
 #include "types/EffectSetting.h"
 #include "types/AnimationUpdateData.h"
-#include "types/Struct_14021f3b0.h"
 
 namespace {
 // Struct_1402dd6e0_a0: the fields this code uses; src: SHAPE (6 accesses, class not known)
@@ -765,7 +765,7 @@ struct RefGuard {
     }
 };
 }
-extern "C" Struct_1402ddd00* ExtraDataList_GetLight(void* q);  // 140164450
+extern "C" REFR_LIGHT* ExtraDataList_GetLight(void* q);  // 140164450
 extern "C" void EmptyFunction_ecc70(void);  // 1414ecc70
 namespace {
 // Struct_1402e4b20_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1829,7 +1829,7 @@ bool TESObjectREFR::SetSequencePosition(NiControllerManager* ctrlMgr /* src: GUE
             NiAVObject* root3D = this->Get3D2();  // src: GUESS (medium) 3D root of the reference
             bhkWorld_Activate(root3D, 1, 1, 1);
             if (TaskQueueInterface_ShouldUseTaskQueue()) {
-                Struct_140667100* mapHandle = (Struct_140667100*)TaskQueueInterface_pInstance;  // src: GUESS (low) global passed to sub_1406684c0
+                TaskQueueInterface* mapHandle = (TaskQueueInterface*)TaskQueueInterface_pInstance;  // src: GUESS (low) global passed to sub_1406684c0
                 NiAVObject* obj3D = this->Get3D2();  // src: GUESS (medium) 3D object for the update
                 TaskQueueInterface_QueueHavokMotionChange(mapHandle, (char*)obj3D, 1, 0);
             } else {
@@ -1907,7 +1907,7 @@ void TESObjectREFR::SetLightOff(unsigned char flag /* src: GUESS (medium) */) {
     unsigned int withBit = flags | 0x200u;  // src: GUESS (medium)
     unsigned int withoutBit = flags & ~0x200u;  // src: GUESS (medium)
     unsigned int newFlags = (flag == 0) ? withoutBit : withBit;  // src: GUESS (high)
-    Struct_1402ddd00* extra = ExtraDataList_GetLight(&this->extraList);  // src: GUESS (medium)
+    REFR_LIGHT* extra = ExtraDataList_GetLight(&this->extraList);  // src: GUESS (medium)
     if (extra && flag == 0)
         EmptyFunction_ecc70();
     this->formFlags = newFlags;
@@ -2334,15 +2334,15 @@ AnimationUpdateData* TESObjectREFR::SetupAnimationUpdateDataForReference(Animati
 // sub_1402fd480  name: TESObjectREFR::UpdateWeaponAnimations  // src: FO4_PDB (?UpdateWeaponAnimations@TESObjectREFR@@IEAA_NAEBV?$BSTSmartPointer@VBipedAnim@@UBSTSmartPointerIntrusiveRefCount@@@@AEBUBSAnimationUpdateData@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.1, gap 11.1)
 // sub_1402fd480 -- if (*p2 == 0) return true; buf = sub_140217bd0(p3); then for i in 0..0x2a while the previous
 // result is true: call sub_140217be0(buf, (*p2) + 0x10 + i*0x78). Always returns true.
-bool TESObjectREFR::UpdateWeaponAnimations(Struct_14021f3b0* blockPtr /* src: GUESS (low) */, void* srcArg__p) {
+bool TESObjectREFR::UpdateWeaponAnimations(BipedAnim** blockPtr /* src: GUESS (low) */, void* srcArg__p) {
     SKD_FN(1402fd480);
     Opaque_1402fd480_srcArg* srcArg /* src: GUESS (low) */ = (Opaque_1402fd480_srcArg*)srcArg__p;
     (void)((void*)this);
-    if (!blockPtr->ptr)
+    if (!*blockPtr)
         return true;
     unsigned char buf[24];  // src: GUESS (low) scratch buffer filled by sub_140217bd0
     UpdateAnimationBIPObjectVisitor_ctor(buf, srcArg);
-    char* base = (char*)blockPtr->ptr;  // src: GUESS (medium) block base, elements at +0x10 with stride 0x78
+    char* base = (char*)*blockPtr;  // src: GUESS (medium) block base, elements at +0x10 with stride 0x78
     bool keepGoing = true;  // src: GUESS (high) loop continues while the last call returned true
     for (unsigned int i = 0; i < 0x2a && keepGoing; i++)  // src: GUESS (high) element index
         keepGoing = UpdateAnimationBIPObjectVisitor_call(buf, (char*)&((Struct_14021f3b0_unk00_el*)base)[(size_t)i].unk10[0]);

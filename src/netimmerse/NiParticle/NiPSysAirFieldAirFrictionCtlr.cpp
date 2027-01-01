@@ -1,5 +1,6 @@
 // NiPSysAirFieldAirFrictionCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysAirFieldAirFrictionCtlr.h
+#include "ni_target_modifier.h"
 #include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/NiCloningProcess.h"
@@ -10,15 +11,6 @@
 #include "types/NiPSysModifierCtlr.h"
 #include <intrin.h>
 #include <stddef.h>
-
-namespace {
-// Struct_140fa43c0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fa43c0_unk00 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140fa43c0_unk00) == 0x18, "Struct_140fa43c0_unk00 layout");
-}
 
 namespace {
 struct Struct_140fa43c0_chainRoot;
@@ -35,14 +27,6 @@ static_assert(sizeof(Struct_140fa43c0_chainRoot) == 0x10, "Struct_140fa43c0_chai
 
 namespace {
 struct Struct_140fa43c0_candidate;
-}
-namespace {
-// Struct_140fa43c0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fa43c0_owner {
-    unsigned char _pad_0[0x168];
-    Struct_140fa43c0_candidate* modifierListHead;  // 168  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fa43c0_owner) == 0x170, "Struct_140fa43c0_owner layout");
 }
 
 namespace {
@@ -69,7 +53,6 @@ struct NiPSysAirFieldAirFrictionCtlr : NiPSysModifierFloatCtlr {
 }  // namespace made
 extern "C" char DAT_141a61228[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
-extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
 extern "C" char DAT_14331f228[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" unsigned long DAT_14369a278;
@@ -89,18 +72,10 @@ static_assert(sizeof(Struct_140fa4470_p) == 0x7C, "Struct_140fa4470_p layout");
 // sub_140fa4180: TLS-tagged allocate+construct NiPSysInitialRotAngleCtlr (0x60 bytes), call helper, restore tag.
 void** NiPSysAirFieldAirFrictionCtlr::CreateClone(NiCloningProcess* kCloning /* src: FO4_PDB */ /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fa4180);
-    AutoMemContext g(MC_GB_PARTICLES);
-    void** block = (void**)MemoryManager::Instance().Allocate(0x60ULL, 0, false);  // src: GUESS (medium)
-    void** obj;  // src: GUESS (medium)
-    if (block) {
-        ::NiPSysModifierFloatCtlr_ctor(block);
-        *block = NiPSysAirFieldAirFrictionCtlr_vftable;
-        obj = block;
-    } else {
-        obj = nullptr;
-    }
-    ((void (*)(char*, void*, void*))NiPSysModifierFloatCtlr_CopyMembers)((char*)this, obj, kCloning);
-    return obj;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    void** clone = (void**)new made::NiPSysAirFieldAirFrictionCtlr;
+    ((void (*)(char*, void*, void*))NiPSysModifierFloatCtlr_CopyMembers)((char*)this, clone, kCloning);
+    return clone;
 }
 
 // sub_140fa4360  name: NiPSysAirFieldAirFrictionCtlr::NiPSysAirFieldAirFrictionCtlr  // src: FO4_PDB (order: between 140fa4180 and 140fa43c0; same size, bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 33, here 33)
@@ -122,36 +97,9 @@ NiPSysAirFieldAirFrictionCtlr* NiPSysAirFieldAirFrictionCtlr::Construct_140fa439
 }
 
 // sub_140fa43c0  name: NiPSysAirFieldAirFrictionCtlr::InterpTargetIsCorrectType  // src: FNV_XBOX_PDB (vtable slot 0x3c of NiPSysAirFieldAirFrictionCtlr, by order between named slots)
-// Walks owner's +0x168 list for an entry whose vcall result chain reaches DAT_14331f228.
 bool NiPSysAirFieldAirFrictionCtlr::InterpTargetIsCorrectType(NiObjectNET* owner__p /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fa43c0);
-    Struct_140fa43c0_owner* owner = (Struct_140fa43c0_owner*)owner__p;
-    if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)owner))
-        return 0;
-    Struct_140fa43c0_candidate* cursor = owner->modifierListHead;  // list head at owner+0x168 (src: GUESS (low))
-    if (!cursor)
-        return 0;
-    Struct_140fa43c0_candidate* candidate;  // src: GUESS (low)
-    for (;;) {
-        candidate = cursor->unk10;
-        cursor = (Struct_140fa43c0_candidate*)cursor->next;
-        if (candidate) {
-            if ((char*)candidate->unk10 == (char*)(*(void**)&this->modifierName))
-                break;
-        }
-        if (!cursor)
-            return 0;
-    }
-    Struct_140fa43c0_chainRoot* chainRoot = (Struct_140fa43c0_chainRoot*)(*(void* (**)(void*))((Struct_140fa43c0_unk00*)candidate->next)->unk10)(candidate);  // vcall slot 2 (src: GUESS (low))
-    if (chainRoot) {
-        while ((char*)chainRoot != NiPSysAirFieldModifier_ms_RTTI) {
-            chainRoot = chainRoot->next;
-            if (!chainRoot)
-                return 0;
-        }
-        return 1;
-    }
-    return 0;
+    return modifier_ctlr::TargetHasModifier(this, owner__p, NiPSysAirFieldModifier_ms_RTTI);
 }
 
 // sub_140fa4540  name: NiPSysAirFieldAirFrictionCtlr::~NiPSysAirFieldAirFrictionCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysAirFieldAirFrictionCtlr, by order between named slots)

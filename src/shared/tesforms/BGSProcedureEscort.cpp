@@ -1,6 +1,8 @@
 // BGSProcedureEscort: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureEscort.h
 #include "types/ProcedureFactory.h"
+#include "types/BGSProcessContext.h"
+#include "types/BGSPackageDataList.h"
 #include "mem_context.h"
 #include "types/IAIWorldLocation.h"
 #include "types/ObjectListIterInterface.h"
@@ -21,7 +23,7 @@
 #include "polymorphic_object.h"
 #include "types/BSPathingRequest.h"
 #include "types/NiPoint3.h"
-#include "types/Struct_14045c650.h"
+#include "types/BGSProcessParams.h"
 #include "types/PackageProcedureNodeState.h"
 #include "types/NiRefObject.h"
 #include "types/TESObjectCELL.h"
@@ -114,8 +116,7 @@ struct Struct_1404655e0_ctx {
 static_assert(sizeof(Struct_1404655e0_ctx) == 0x10, "Struct_1404655e0_ctx layout");
 }
 extern "C" long long* BGSProcedureEscort_InitExecState(BGSProcedureEscort* self /* src: GUESS (high) */, long long** a2 /* src: GUESS (medium) */);  // 1404654d0
-struct Struct_14044bcd0;
-extern "C" long long BGSProcedureBase_ParameterArray_GetParam(void* self, unsigned index, Struct_14044bcd0* ctx);  // 14045c380
+extern "C" long long BGSProcedureBase_ParameterArray_GetParam(void* self, unsigned index, BGSPackageDataList* ctx);  // 14045c380
 extern "C" void* BGSProcedureEscort_InitFollowers(long long self /* src: GUESS (medium) */, void* a2 /* src: GUESS (low) */);  // 140466c20
 extern "C" void BGSProcessContext_SetNodeFailed(char* data /* src: GUESS (low) */);  // 140496600
 extern "C" void Actor_IsPathingComplete();  // 1406a6940
@@ -478,10 +479,10 @@ long long* BGSProcedureEscort::InitExecState(long long** arContext /* name src: 
         Struct_140466c20* state = (Struct_140466c20*)arContext[1];  // src: GUESS (low) (flag at +0x34, state at +0x35)
         if (!state->unk34) {
             IAIWorldLocation* subObj = (IAIWorldLocation*)state->execState;  // src: GUESS (low) (sub-object at +0x8)
-            if ((subObj && subObj->IsValid()) || (this->AllocateLocation((Struct_1404696e0*)arContext, 2u, (s64*)&state->execState),
+            if ((subObj && subObj->IsValid()) || (this->AllocateLocation((BGSProcessContext*)arContext, 2u, (s64*)&state->execState),
                                                   state->execState != nullptr &&
                                                       ((IAIWorldLocation*)state->execState)->IsValid())) {
-                char* hit = (char*)BGSProcedureBase_ParameterArray_GetParam((void*)&this->parameters.data, 7u, (Struct_14044bcd0*)(*arContext)[2]);  // src: GUESS (low)
+                char* hit = (char*)BGSProcedureBase_ParameterArray_GetParam((void*)&this->parameters.data, 7u, (BGSPackageDataList*)(*arContext)[2]);  // src: GUESS (low)
                 bool stateFlag;  // src: GUESS (low) (stored to state+0x35)
                 if (hit)
                     stateFlag = (hit[8] & 2) != 0;
@@ -541,7 +542,7 @@ char BGSProcedureEscort::InitActorAnimPose(void** arContext /* name src: FO4_PDB
     SKD_FN(140465660);
     ProcessContext_140465660* ctx = (ProcessContext_140465660*)arContext;
     void* packageData = ctx->rParams->PackageData;
-    char* record = (char*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 6, (Struct_14044bcd0*)packageData);  // src: GUESS (medium)
+    char* record = (char*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 6, (BGSPackageDataList*)packageData);  // src: GUESS (medium)
     char result = 0;  // src: GUESS (high)
     if (record) {
         // flag byte at record+8; bit 0 of (flags >> 1) gates the target handling
@@ -597,13 +598,13 @@ void BGSProcedureEscort::InitFollowers(char*** pkgData /* src: GUESS (low) */) {
     long long pathData /* src: GUESS (low) */ = (long long)currentProcess->GetPackageThatIsRunning();
     Struct_140466c20* listData /* src: GUESS (low) */ = (Struct_140466c20*)(pkgData[1]);
     char* inputs = (char*)&escort->parameters;
-    char* targetSlot = (char*)BGSProcedureBase_ParameterArray_GetParam(inputs, 0, (Struct_14044bcd0*)(*pkgData)[2]);
+    char* targetSlot = (char*)BGSProcedureBase_ParameterArray_GetParam(inputs, 0, (BGSPackageDataList*)(*pkgData)[2]);
     char* targetLocation = targetSlot ? (targetSlot - 8) : nullptr;
     int limit /* src: GUESS (low) */ = 1;
-    Struct_140466c20_v13* limitInput = (Struct_140466c20_v13*)BGSProcedureBase_ParameterArray_GetParam(inputs, 1u, (Struct_14044bcd0*)(*pkgData)[2]);
+    Struct_140466c20_v13* limitInput = (Struct_140466c20_v13*)BGSProcedureBase_ParameterArray_GetParam(inputs, 1u, (BGSPackageDataList*)(*pkgData)[2]);
 
     float radiusA /* src: GUESS (low) */;
-    Struct_140466c20_v14* radiusInput = (Struct_140466c20_v14*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 4u, (Struct_14044bcd0*)(*pkgData)[2]);
+    Struct_140466c20_v14* radiusInput = (Struct_140466c20_v14*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 4u, (BGSPackageDataList*)(*pkgData)[2]);
     if (radiusInput) {
         radiusA = radiusInput->radius;
     } else {
@@ -611,7 +612,7 @@ void BGSProcedureEscort::InitFollowers(char*** pkgData /* src: GUESS (low) */) {
     }
 
     float radiusB /* src: GUESS (low) */;
-    Struct_140466c20_v14* heightInput = (Struct_140466c20_v14*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 5u, (Struct_14044bcd0*)(*pkgData)[2]);
+    Struct_140466c20_v14* heightInput = (Struct_140466c20_v14*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 5u, (BGSPackageDataList*)(*pkgData)[2]);
     if (heightInput) {
         radiusB = heightInput->radius;
     } else {
@@ -666,9 +667,9 @@ void BGSProcedureEscort::InitFollowers(char*** pkgData /* src: GUESS (low) */) {
                                 lastHandle = handle;
                                 AIProcess_SetEscortingPlayer((char*)currentProcess, 1);
                             } else {
-                                char* followSlot = (char*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 2u, (Struct_14044bcd0*)(*pkgData)[2]);
+                                char* followSlot = (char*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 2u, (BGSPackageDataList*)(*pkgData)[2]);
                                 BGSPackageDataLocation* followLocation = (BGSPackageDataLocation*)(followSlot ? (followSlot - 8) : nullptr);
-                                Struct_140466c20_v33* mountInput = (Struct_140466c20_v33*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 6u, (Struct_14044bcd0*)(*pkgData)[2]);
+                                Struct_140466c20_v33* mountInput = (Struct_140466c20_v33*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 6u, (BGSPackageDataList*)(*pkgData)[2]);
                                 unsigned char flag /* src: GUESS (low) */ = mountInput ? ((mountInput->flags >> 1) & 1) : 0;
                                 this->CreateFollower((Actor*)target, actor, followLocation, (TESPackage*)pathData, radiusA, radiusB, flag);
                                 if (lastHandle == BSUntypedPointerHandle_16_10_hNull)
@@ -900,10 +901,10 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
         IAIWorldLocation* c5_1 = (IAIWorldLocation*)aiData->location;
         if (c5_1->IsRefAt(actor)) {
             if (!aiData->shouldWait) {
-                Struct_14045c650* ctxState = (Struct_14045c650*)*targetCtx;
+                BGSProcessParams* ctxState = (BGSProcessParams*)*targetCtx;
                 void* cleanupPair[2];
-                cleanupPair[0] = ctxState->actor;
-                cleanupPair[1] = ctxState->unk18;
+                cleanupPair[0] = ctxState->processingActor;
+                cleanupPair[1] = ctxState->actorPackage;
                 ((void (*)(void*, void*))(*(const IProcedureTreeExecState_vtbl**)aiData)->CleanUp)(aiData, cleanupPair);  // class: GUESS (confidence: medium) (read, not recorded)
                 AIProcess_SetCurrentActionComplete(process, 1);
                 BGSProcessContext_SetNodeSucceeded(targetCtx);
@@ -1215,10 +1216,10 @@ void BGSProcedureEscort::ProcessLow(char*** object /* src: GUESS (low) */) {
                         ((void (*)(AIProcess* a1, bool a2))AIProcess_SetCurrentActionComplete)(process, true);
                         ((Call6a6050Fn)Actor_StopMoving)((long long)actor, kFloat_1_copy10);
                         BGSProcessContext_SetNodeSucceeded(object);
-                        Struct_14045c650* procCtx = (Struct_14045c650*)*object;
+                        BGSProcessParams* procCtx = (BGSProcessParams*)*object;
                         char* pair[2];
-                        pair[0] = (char*)procCtx->actor;
-                        pair[1] = (char*)procCtx->unk18;
+                        pair[0] = (char*)procCtx->processingActor;
+                        pair[1] = (char*)procCtx->actorPackage;
                         ((void (*)(char*, char**))(*(const IProcedureTreeExecState_vtbl**)state)->CleanUp)((char*)state, pair);  // class: GUESS (confidence: medium) (read, not recorded)
                     }
                     return;

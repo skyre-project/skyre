@@ -11,17 +11,13 @@ extern "C" char DAT_141a47b00[];
 extern "C" void* DAT_1420cee08;
 extern "C" void* DAT_1420cee10;
 
-extern "C" void* sub_1417b1de0() {
-  try {
+extern "C" void* sub_1417b1de0() throw(...) {
     g_NiTObjectArray_NiPointer_NiRefObject = NiTArray_NiPointer_NiRefObject_NiTNewInterface_NiPointer_NiRefObject_vftable;
     char* p = (char*)g_RefHandleTable_BindSlotRef_pRefObj;
     if (p) {
-      unsigned long long* v = (unsigned long long*)(p - 8);
-      CRT_EHVectorDestructorIterator(p, 8, *v, BSTSmartPointer_Release_4da90);
-      return ((void* (*)(void*, unsigned long long))operator_delete_array_sized)(v, 8 + 8 * *v);
+  unsigned long long* v = (unsigned long long*)(p - 8);
+  CRT_EHVectorDestructorIterator(p, 8, *v, BSTSmartPointer_Release_4da90);
+  return ((void* (*)(void*, unsigned long long))operator_delete_array_sized)(v, 8 + 8 * *v);
     }
     return (void*)NiTArray_NiPointer_NiRefObject_NiTNewInterface_NiPointer_NiRefObject_vftable;
-  } catch (...) {
-    throw;
-  }
 }

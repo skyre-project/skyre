@@ -1,10 +1,14 @@
 // name: DestroyStaticEventSource_143245190  // src: GUESS (confidence: medium) (destroys the three sink lists of the static that sub_14076f510 builds)
-// Runs at exit: destroys the static event source that sub_14076f510 creates.
-#include "bst_event_source_destroy.h"
+// Runs when the game ends: destroys a static event source.
+#include "event_source_at_exit.h"
 #include "global_names.h"  // global names
 
-extern "C" clib::BSTEventSource DAT_143245190;
+extern "C" event_source::SourceAtExit DAT_143245190;
 
 extern "C" void sub_14179bae0() {
-    bsevent::Destroy(Actor_GetSingletonInstance_static_data);
+    try {
+        event_source::DestroyAtExit(Actor_GetSingletonInstance_static_data);
+    } catch (...) {
+        throw;
+    }
 }

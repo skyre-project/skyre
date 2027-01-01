@@ -18,12 +18,8 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void bnet_JobShard_dtor_46a30(void* p);  // 141346a30
 extern "C" char DAT_141af1a90[];
 
-extern "C" void* sub_1413464c0(Struct_1413464c0_self* self) {
-    try {
-        CRT_EHVectorDestructorIterator(&self->jobShards, 0x40, 2, bnet_JobShard_dtor_46a30);
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_1413464c0(Struct_1413464c0_self* self) throw(...) {
+    CRT_EHVectorDestructorIterator(&self->jobShards, 0x40, 2, bnet_JobShard_dtor_46a30);
     self->vtbl = bnet_IProducerConsumerQueue_BaseCallback_vftable;
     return bnet_IProducerConsumerQueue_BaseCallback_vftable;
 }

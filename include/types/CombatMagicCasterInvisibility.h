@@ -54,9 +54,9 @@ struct CombatMagicCasterInvisibility : public CombatMagicCaster {
     SKD_METHOD unsigned int CheckStartCast_140836b40(CombatController* apCombatController /* name src: FO4_PDB */); // sub_140836b40
     SKD_METHOD CombatMagicCasterInvisibility* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14083f9a0
     static SKD_METHOD bool CheckShouldEquip(CombatController* apCombatController /* name src: FO4_PDB */, CombatInventoryItemMagicT* apMagicItem /* name src: FO4_PDB */); // sub_140836960
-    SKD_METHOD unsigned GetObjectType_1408509f0();      // sub_1408509f0
+    __declspec(noinline) unsigned GetObjectType_1408509f0();      // sub_1408509f0
     SKD_METHOD void* Construct_14084b0c0();             // sub_14084b0c0
-    SKD_METHOD Struct_14084c990* Construct_14084c990(CombatInventoryItemMagic* item /* src: GUESS (low) */); // sub_14084c990
+    __declspec(noinline) Struct_14084c990* Construct_14084c990(CombatInventoryItemMagic* item /* src: GUESS (low) */); // sub_14084c990
 };
 
 static_assert(sizeof(CombatMagicCasterInvisibility) == 0x20, "CombatMagicCasterInvisibility layout");

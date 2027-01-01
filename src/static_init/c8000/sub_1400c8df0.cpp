@@ -1,18 +1,10 @@
-// name: ConcreteDelayFunctorFactory_ResetFunctor_Init  // src: GUESS (confidence: medium) (registers atexit dtor sub_1417af8c0, whose comment names ConcreteDelayFunctorFactory<ResetFunctor,18>)
-// sub_1400c8df0 -- static-initializer thunk: one-shot init helper call(s) on a global, then register the
-// global's atexit destructor. -2 EH frame modelled as try/catch(...){throw;} (small leaf thunk).
-#include <stdlib.h>
-#include "global_names.h"
+// name: SkyrimScript::ConcreteDelayFunctorFactory<ResetFunctor, 18>::StaticInit  // src: EXE (the object it constructs is the static one of SkyrimScript::ConcreteDelayFunctorFactory<ResetFunctor, 18>, by its RTTI)
+#include "delay_functor_factory.h"
 
-extern "C" void SkyrimScript_DelayFunctorFactory_RegisterFactory(unsigned int n, void* desc);  // 1409b2970
-extern "C" void dtor_1417af8c0(void);
-extern "C" char DAT_1420bcc90[];
+extern "C" char DAT_1419a84c8[];
+extern "C" delay_functor_factory::Factory<18, SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_ResetFunctor_18_vftable> DAT_1420bcc90;
+extern "C" void SkyrimScript_ConcreteDelayFunctorFactory_ResetFunctor_18_dtor();  // 1417af8c0
 
-extern "C" void sub_1400c8df0(void) {
-  try {
-    SkyrimScript_DelayFunctorFactory_RegisterFactory(0x12, g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_ResetFunctor_18);
-  } catch (...) {
-    throw;
-  }
-  atexit(dtor_1417af8c0);
+extern "C" void sub_1400c8df0() {
+    g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_ResetFunctor_18.ConstructStatic(SkyrimScript_ConcreteDelayFunctorFactory_ResetFunctor_18_dtor);
 }

@@ -39,7 +39,7 @@ struct BSResource__IEntryDB {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSResource__IEntryDB* IEntryDB();        // sub_140ecd450
-    SKD_METHOD void Destruct_140ecd4c0();               // sub_140ecd4c0
+    __declspec(noinline) void Destruct_140ecd4c0() noexcept;               // sub_140ecd4c0
     SKD_METHOD void FlushLoads(unsigned int count /* src: GUESS (low) */, unsigned int floor /* src: GUESS (low) */); // sub_140ecd7c0
     SKD_METHOD BSResource__IEntryDB* Destruct_140ecddb0(unsigned flags /* src: GUESS (medium) */) noexcept; // sub_140ecddb0
     SKD_METHOD int ProcessDeferredJobs(long long context /* src: GUESS (medium) */, long long param_3 /* src: GUESS (low) */, long long extra /* src: GUESS (low) */); // sub_140ecd910

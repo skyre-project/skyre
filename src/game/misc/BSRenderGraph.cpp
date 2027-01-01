@@ -3,7 +3,7 @@
 #include "types/BSRenderGraph.h"
 #include "types/QueuedFile.h"
 #include "polymorphic_object.h"
-#include "types/Struct_140195980.h"
+#include "types/ModelLoader.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 #include "types/SynchronizedQueue.h"
@@ -71,7 +71,7 @@ struct LockGuard {
 bool BSRenderGraph::ProcessPendingTasks() {
     SKD_FN(140199410);
     SmartPtr pendingTask;  // src: GUESS (medium) item popped from the queue
-    Struct_140195980* graphMgr = (Struct_140195980*)ModelLoader_pInstance;  // src: GUESS (low) global manager pointer
+    ModelLoader* graphMgr = (ModelLoader*)ModelLoader_pInstance;  // src: GUESS (low) global manager pointer
     {
         char* renderGraph = (char*)graphMgr->taskQueue;  // src: GUESS (medium) graph object at +0xa8
         LockGuard lockGuard((volatile unsigned long*)&((SynchronizedQueue*)renderGraph)->queueLock);  // src: GUESS (medium) queue lock

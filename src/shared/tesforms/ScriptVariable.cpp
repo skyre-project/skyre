@@ -65,25 +65,21 @@ void* ScriptVariable::Construct_1403874b0(void* other__p) {
     SKD_FN(1403874b0);
     Struct_1403874b0_dst* self /* src: GUESS (medium) */ = (Struct_1403874b0_dst*)this;
     Struct_1403874b0_in* other /* src: GUESS (medium) */ = (Struct_1403874b0_in*)other__p;
-    try {
-        Struct_1403874b0_dst* dst = self;  // src: GUESS (medium)
-        Struct_1403874b0_in* in = other;  // src: GUESS (medium)
-        dst->variableID = 0;
-        dst->storedValue = 0;
-        dst->unk10 = 0;
-        Struct_1403874b0_text* text = (Struct_1403874b0_text*)&dst->nameString;  // src: GUESS (medium)
-        text->chars = 0;
-        text->length = 0;
-        dst->variableID = in->variableID;
-        dst->storedValue = in->storedValue;
-        dst->unk10 = in->unk10;
-        const char* srcText = (char*)in->text;  // src: GUESS (medium)
-        const char* src = str_Empty_19;
-        if (srcText)
-            src = srcText;
-        BSString_Set_0d710(text, src, 0);
-    } catch (...) {
-        throw;
-    }
+    Struct_1403874b0_dst* dst = self;  // src: GUESS (medium)
+    Struct_1403874b0_in* in = other;  // src: GUESS (medium)
+    dst->variableID = 0;
+    dst->storedValue = 0;
+    dst->unk10 = 0;
+    Struct_1403874b0_text* text = (Struct_1403874b0_text*)&dst->nameString;  // src: GUESS (medium)
+    text->chars = 0;
+    text->length = 0;
+    dst->variableID = in->variableID;
+    dst->storedValue = in->storedValue;
+    dst->unk10 = in->unk10;
+    const char* srcText = (char*)in->text;  // src: GUESS (medium)
+    const char* src = str_Empty_19;
+    if (srcText)
+        src = srcText;
+    BSString_Set_0d710(text, src, 0);
     return self;
 }

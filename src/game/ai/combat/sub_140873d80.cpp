@@ -2,7 +2,7 @@
 // sub_140873d80: builds BSTArrayAllocatorFunctor on stack, forwards to sub_140ce0a20(a1+0x42 dwords, functor, *a1&0x7FFFFFFF, 0x10)
 #include "global_names.h"  // global names
 struct IAllocatorFunctor;
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 extern "C" char DAT_14192fb58[];
 
 namespace {
@@ -13,13 +13,9 @@ struct Functor {
 }
 
 // a1[0] holds the masked capacity; the array sits at +0x108 (dword index 0x42)
-extern "C" unsigned sub_140873d80(unsigned* arrayHeader /* src: GUESS (low) */) {
+extern "C" unsigned sub_140873d80(unsigned* arrayHeader /* src: GUESS (low) */) noexcept {
     Functor f;
-    try {
-        f.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_vftable;
-        f.p = arrayHeader;
-        return BSTArrayBase_AddUninitialized(arrayHeader + 0x42, &f, *arrayHeader & 0x7FFFFFFFu, 0x10);
-    } catch (...) {
-        throw;
-    }
+    f.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_vftable;
+    f.p = arrayHeader;
+    return BSTArrayBase_AddUninitialized(arrayHeader + 0x42, &f, *arrayHeader & 0x7FFFFFFFu, 0x10);
 }

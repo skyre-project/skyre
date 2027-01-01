@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/hkClass.h"
 #include "types/hkClassNameRegistry.h"
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 #include "global_names.h"
 
 namespace {
@@ -18,7 +18,7 @@ struct RefObj;
 struct Tab140ab5b10;
 extern "C" char DAT_1419e58f0[];
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void* out, unsigned char flag);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(void* out, unsigned char flag);  // 140ab5560
 extern "C" void hkCachedHashMap_dtor_b55b0(char* a);  // 140ab55b0
 extern "C" char* hkCachedHashMap_getIterator_b59a0(char* a);  // 140ab59a0
 extern "C" char* hkCachedHashMap_getKey(char* a, char* b);  // 140ab59d0

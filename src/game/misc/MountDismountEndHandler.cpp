@@ -13,19 +13,15 @@ extern "C" char DAT_141937e30[];
 char MountDismountEndHandler::executeHandler(Actor* actor /* src: GUESS (medium) */) {
     SKD_FN(1407ced60);
     Actor* spmount /* name src: FO4_PDB */ = 0;  // name was: mount (GUESS medium)
-    try {
-        if (actor->GetMount((char**)&spmount)) {
-            Actor_SetMountDismount(actor, 0);
-            Actor_SetMountDismount(spmount, 0);
-        }
-        if (spmount) {
-            BSHandleRefObject* refSub = &static_cast<BSHandleRefObject&>(*spmount);  // src: GUESS (medium)
-            // Refcount lives at +0x28; the last release destroys the sub-object via its vtable.
-            if ((_InterlockedDecrement((volatile long*)&spmount->_refCount) & 0x3FF) == 0)
-                refSub->DeleteThis();  // src: COMMONLIB (NiRefObject::DeleteThis, slot 1)
-        }
-    } catch (...) {
-        throw;
+    if (actor->GetMount((char**)&spmount)) {
+        Actor_SetMountDismount(actor, 0);
+        Actor_SetMountDismount(spmount, 0);
+    }
+    if (spmount) {
+        BSHandleRefObject* refSub = &static_cast<BSHandleRefObject&>(*spmount);  // src: GUESS (medium)
+        // Refcount lives at +0x28; the last release destroys the sub-object via its vtable.
+        if ((_InterlockedDecrement((volatile long*)&spmount->_refCount) & 0x3FF) == 0)
+            refSub->DeleteThis();  // src: COMMONLIB (NiRefObject::DeleteThis, slot 1)
     }
     return 1;
 }

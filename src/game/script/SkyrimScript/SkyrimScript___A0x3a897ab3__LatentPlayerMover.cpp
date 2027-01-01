@@ -61,37 +61,33 @@ SkyrimScript___A0x3a897ab3__LatentPlayerMover* SkyrimScript___A0x3a897ab3__Laten
 BSEventNotifyControl SkyrimScript___A0x3a897ab3__LatentPlayerMover::Stop(BGSActorCellEvent* state /* src: GUESS (medium) */, BSTEventSource* ref /* src: GUESS (medium) */) {
     SKD_FN(140a227b0);
     SkyrimScript___A0x3a897ab3__LatentPlayerMover* const self_ = this;
-    try {
-        SkyrimScript___A0x3a897ab3__LatentPlayerMover* self = this;
-        if ((state->type) == 0) {
-            if (ref)
-                BSTEventSource_RemoveEventSink_eba40(ref, this);
-            void* heldRef = self_->vm;  // src: GUESS (low)
-            if (heldRef) {
-                Variant msg;  // src: GUESS (low)
-                long long elapsed = BSPrecisionTimer_GetTimer() - self_->timer;  // src: GUESS (low)
-                float scaled = ((float)elapsed * *(float*)BSPrecisionTimer_fFrequencyMSRecip) * *(float*)kFloat_0p001;  // src: GUESS (low)
-                u64 tmp = 0;  // src: GUESS (low) // variant type tag = 4 (float)
-                *(unsigned int*)&tmp = 4;
-                msg.d[0] = tmp;
-                unsigned int floatBits = *(unsigned int*)&scaled;  // src: GUESS (low)
-                msg.d[1] = floatBits;
-                (*(void (**)(void*, unsigned int, Variant*))(*(char**)heldRef + 0x158))(
-                    heldRef, self_->stackID, &msg);
-                BSScript_Variable_Cleanup(&msg);
-            }
-            Struct_140a227b0_heldRefToRelease* heldRefToRelease = (Struct_140a227b0_heldRefToRelease*)self_->vm;  // src: GUESS (low)
-            if (heldRefToRelease) {
-                // drop our reference; free the held object when the count hits zero
-                self_->vm = 0;
-                if (_InterlockedExchangeAdd((volatile long*)&heldRefToRelease->refCount, -1) == 1)
-                    ((PolymorphicObject*)heldRefToRelease)->DeletingDtor(1);
-            }
-            self_->stackID = 0;
-            self_->unk24 = 0;
+    SkyrimScript___A0x3a897ab3__LatentPlayerMover* self = this;
+    if ((state->type) == 0) {
+        if (ref)
+            BSTEventSource_RemoveEventSink_eba40(ref, this);
+        void* heldRef = self_->vm;  // src: GUESS (low)
+        if (heldRef) {
+            Variant msg;  // src: GUESS (low)
+            long long elapsed = BSPrecisionTimer_GetTimer() - self_->timer;  // src: GUESS (low)
+            float scaled = ((float)elapsed * *(float*)BSPrecisionTimer_fFrequencyMSRecip) * *(float*)kFloat_0p001;  // src: GUESS (low)
+            u64 tmp = 0;  // src: GUESS (low) // variant type tag = 4 (float)
+            *(unsigned int*)&tmp = 4;
+            msg.d[0] = tmp;
+            unsigned int floatBits = *(unsigned int*)&scaled;  // src: GUESS (low)
+            msg.d[1] = floatBits;
+            (*(void (**)(void*, unsigned int, Variant*))(*(char**)heldRef + 0x158))(
+                heldRef, self_->stackID, &msg);
+            BSScript_Variable_Cleanup(&msg);
         }
-        return BSEventNotifyControl::kContinue;
-    } catch (...) {
-        throw;
+        Struct_140a227b0_heldRefToRelease* heldRefToRelease = (Struct_140a227b0_heldRefToRelease*)self_->vm;  // src: GUESS (low)
+        if (heldRefToRelease) {
+            // drop our reference; free the held object when the count hits zero
+            self_->vm = 0;
+            if (_InterlockedExchangeAdd((volatile long*)&heldRefToRelease->refCount, -1) == 1)
+                ((PolymorphicObject*)heldRefToRelease)->DeletingDtor(1);
+        }
+        self_->stackID = 0;
+        self_->unk24 = 0;
     }
+    return BSEventNotifyControl::kContinue;
 }

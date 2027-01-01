@@ -16,17 +16,13 @@ struct FunctorObj {
 };
 }
 
-extern "C" __int64 sub_14012aaf0(__int64 array /* src: GUESS (medium) */, unsigned long long* element /* src: GUESS (medium) */) {
-    try {
-        FunctorObj functorObj;
-        functorObj.vt = (void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functorObj.data = (void**)&g_pEntry_3;
-        unsigned r = BSTArrayBase_AddUninitialized(&g_TESFileContainer_KillAll_BSTArrayBase, (IAllocatorFunctor*)&functorObj, DAT_14369ae80, 8);
-        if (r != 0xFFFFFFFFu) {
-            *((unsigned long long*)g_pEntry_3 + r) = *element;
-        }
-        return (__int64)r;
-    } catch (...) {
-        throw;
+extern "C" __int64 sub_14012aaf0(__int64 array /* src: GUESS (medium) */, unsigned long long* element /* src: GUESS (medium) */) throw(...) {
+    FunctorObj functorObj;
+    functorObj.vt = (void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    functorObj.data = (void**)&g_pEntry_3;
+    unsigned r = BSTArrayBase_AddUninitialized(&g_TESFileContainer_KillAll_BSTArrayBase, (IAllocatorFunctor*)&functorObj, DAT_14369ae80, 8);
+    if (r != 0xFFFFFFFFu) {
+        *((unsigned long long*)g_pEntry_3 + r) = *element;
     }
+    return (__int64)r;
 }

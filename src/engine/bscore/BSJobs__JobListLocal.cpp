@@ -7,7 +7,6 @@
 #include "skd_ints.h"
 #include <intrin.h>
 #include <windows.h>
-#include "types/Struct_140ebc070.h"
 #include "global_names.h"  // global names
 #include "types/BSJobs__JobThread.h"
 
@@ -397,12 +396,12 @@ void* BSJobs__JobListLocal::JobListLocal(void* internName /* src: GUESS (medium)
 // word and sets the idle bits (flags = (flags & ~4) | 3).
 unsigned BSJobs__JobListLocal::Reset() {
     SKD_FN(140ebe4f0);
-    Struct_140ebc070* self = (Struct_140ebc070*)this;
-    if ((unsigned char)(self->jobListFlags >> 4) & 1) {
-        BSTArray_Assign_bcb40(&self->unk30[0], &self->syncCounters);
-        unsigned slotCount = self->unk58;  // src: GUESS (medium) element count of slot array
+    BSJobs__JobListLocal* self = (BSJobs__JobListLocal*)this;
+    if ((unsigned char)(self->flags >> 4) & 1) {
+        BSTArray_Assign_bcb40(&self->signalJobCountAStaticBuffer[0], &(*(uint64_t*)&self->signalJobCountsBuffer));
+        unsigned slotCount = (*(uint32_t*)&self->stalledJobCountsSize);  // src: GUESS (medium) element count of slot array
         if (slotCount) {
-            unsigned* slot = (unsigned int*)self->unk48;  // src: GUESS (medium) per-slot dword array
+            unsigned* slot = (unsigned int*)(*(uint64_t*)&self->stalledJobCountsBuffer);  // src: GUESS (medium) per-slot dword array
             unsigned* slotEnd = slot + slotCount;  // src: GUESS (medium) one past last slot
             for (; slot != slotEnd; ++slot) {
                 *slot = 0;
@@ -411,19 +410,19 @@ unsigned BSJobs__JobListLocal::Reset() {
         }
     } else {
         _ReadWriteBarrier();
-        if (self->unk00) self->jobCount = 0;
-        if (self->syncCounters) self->syncCounterCount = 0;
-        if (self->unk48) self->unk58 = 0;
-        self->jobListFlags &= ~8u;
-        self->unkA8 = 0;
-        self->unkB8 = 0;
-        self->unkC4 = 0;
+        if ((*(uint64_t*)&self->jobs.data)) self->jobs.size = 0;
+        if ((*(uint64_t*)&self->signalJobCountsBuffer)) (*(uint32_t*)&self->signalJobCountsSize) = 0;
+        if ((*(uint64_t*)&self->stalledJobCountsBuffer)) (*(uint32_t*)&self->stalledJobCountsSize) = 0;
+        self->flags &= ~8u;
+        self->waitForGuard = 0;
+        self->numSyncs = 0;
+        self->lastSignalJob = 0;
     }
     ResetEvent((HANDLE)self->threadSignOffEvent);
-    unsigned flags = self->jobListFlags & 0xfffffffbu;  // src: GUESS (high) flags word with bit 2 cleared
+    unsigned flags = self->flags & 0xfffffffbu;  // src: GUESS (high) flags word with bit 2 cleared
     self->unkC8 = 0;
     flags |= 3;
-    self->jobListFlags = flags;
+    self->flags = flags;
     return flags;  // src: GUESS (low)
 }
 
@@ -504,9 +503,9 @@ void BSJobs__JobListLocal::Kick(void* sibling__p, char wait /* src: GUESS (mediu
 // until the pending count (+0x98) clears and run the completion routine sub_140ebe4f0. Finally mark finished.
 void BSJobs__JobListLocal::Wait() {
     SKD_FN(140ebc070);
-    Struct_140ebc070* self = (Struct_140ebc070*)this;
-    if (self->jobCount != 0) {
-        if ((self->jobListFlags & 2) != 0 || self->syncCounterCount == 0) return;
+    BSJobs__JobListLocal* self = (BSJobs__JobListLocal*)this;
+    if (self->jobs.size != 0) {
+        if ((self->flags & 2) != 0 || (*(uint32_t*)&self->signalJobCountsSize) == 0) return;
         unsigned int tid = BSJobs_GetThreadIndexForId(GetCurrentThreadId());  // src: GUESS (medium) thread index from TLS id
         BSJobs__JobThread* slot;  // src: GUESS (medium) per-thread worker slot, null when index out of range
         if (tid >= g_InitJobThreads_int)
@@ -514,18 +513,18 @@ void BSJobs__JobListLocal::Wait() {
         else
             slot = &((BSJobs__JobThread*)g_BSJobs_JobThread)[tid];
         for (;;) {
-            unsigned int cnt = self->syncCounterCount;  // src: GUESS (high) queue entry count
-            s64* q = cnt ? (long long*)&((void**)self->syncCounters)[(cnt - 1)] : 0;  // src: GUESS (medium) last queued counter
+            unsigned int cnt = (*(uint32_t*)&self->signalJobCountsSize);  // src: GUESS (high) queue entry count
+            s64* q = cnt ? (long long*)&((void**)(*(uint64_t*)&self->signalJobCountsBuffer))[(cnt - 1)] : 0;  // src: GUESS (medium) last queued counter
             if (*q <= 0) break;
             if (slot && bJoblistActiveWait_General)
                 slot->ProcessJobQueue((char*)self);
             else
                 SwitchToThread();
         }
-        _InterlockedIncrement64((volatile long long*)&self->unkA0);
-        while (*(long long*)&self->unk98 > 0)
+        _InterlockedIncrement64((volatile long long*)&self->version);
+        while (*(long long*)&self->numThreadsSignedUp > 0)
             WaitForSingleObjectEx((void*)self->threadSignOffEvent, 0xFFFFFFFFu, 0);
-        ((void (*)(Struct_140ebc070*))BSJobs_JobListLocal_Reset)(self);
+        ((void (*)(BSJobs__JobListLocal*))BSJobs_JobListLocal_Reset)(self);
     }
-    self->jobListFlags |= 2u;
+    self->flags |= 2u;
 }

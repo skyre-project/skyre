@@ -67,15 +67,11 @@ bhkLimitedHingeConstraint* bhkLimitedHingeConstraint::DeletingDtor_141080d80(uns
 // bhkLimitedHingeConstraint scalar dtor: set vftable, base dtor, --counter, tail-call free.
 long long bhkLimitedHingeConstraint::DeletingDtor_14108f840(long long unusedArg /* src: GUESS (low) */) {
     SKD_FN(14108f840);
-    try {
-        // Install the hinge-constraint vftable before running the base destructor.
-        (*(void**)this) = bhkLimitedHingeConstraint_vftable;
-        // sub_141082b90 is bhkSerializable::Unk_30 (base cleanup).
-        this->bhkSerializable::Kill();
-        --g_WeaponObject_Constrain_count;
-    } catch (...) {
-        throw;
-    }
+    // Install the hinge-constraint vftable before running the base destructor.
+    (*(void**)this) = bhkLimitedHingeConstraint_vftable;
+    // sub_141082b90 is bhkSerializable::Unk_30 (base cleanup).
+    this->bhkSerializable::Kill();
+    --g_WeaponObject_Constrain_count;
     return (long long)bhkConstraint_dtor_91830(this);
 }
 

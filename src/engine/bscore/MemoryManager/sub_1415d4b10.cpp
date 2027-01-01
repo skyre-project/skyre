@@ -50,61 +50,57 @@ extern "C" char DAT_1420db8b0[];
 extern "C" char DAT_1420db8c0[];
 extern "C" char DAT_14369acb8[];
 
-extern "C" void* sub_1415d4b10(long long unusedCtx /* src: GUESS (low) */, Struct_1415d4b10_initParams* initParams /* src: GUESS (medium) */) {
-    try {
-        long long heapPtr = 0;  // src: GUESS (medium)
-        *(long long*)g_MenuControls_UpdateInputFlagsFromAction_flag = 0;
-        *(long long*)g_MenuControls_UpdateInputFlagsFromAction_flag_10 = 0;
-        *(char*)g_MenuControls_UpdateInputFlagsFromAction_flag_9 = 0;
-        *(int*)g_MenuControls_UpdateInputFlagsFromAction_flag_19 = 0;
-        *(short*)g_MenuControls_UpdateInputFlagsFromAction_flag_18 = 0;
-        *(long long*)g_MenuControls_UpdateInputFlagsFromAction_float = 0;
-        *(long long*)g_UpdateFrameCounterAndCycleIndex_float = 0;
-        *(int*)g_UpdateFrameCounterAndCycleIndex_int_2 = 0;
-        __m128 zeroVec = _mm_setzero_ps();  // src: GUESS (medium)
-        float widthF = initParams->widthF;  // src: GUESS (medium)
-        int widthI = widthF;  // src: GUESS (medium)
-        int heightI = initParams->heightI;  // src: GUESS (medium)
-        int vecInitA[4] = {widthI, heightI, 0, 0};  // src: GUESS (low)
-        int vecInitB[4] = {widthI, heightI, 0, 0};  // src: GUESS (low)
-        *(int*)g_MenuManager_UpdateViewportLayout_int_6 = 0;
-        __m128 xmmLo = *(__m128*)vecInitA;  // src: GUESS (low)
-        *(__m128*)g_MenuManager_UpdateViewportLayout_vector = xmmLo;
-        __m128 xmmHi = *(__m128*)vecInitB;  // src: GUESS (low)
-        *(__m128*)g_MenuManager_UpdateViewportLayout_vector_2 = xmmHi;
-        __m128 shufA = _mm_shuffle_ps(zeroVec, zeroVec, 0x93);  // src: GUESS (low)
-        shufA.m128_f32[0] = 1.0f;
-        __m128 shufB = _mm_shuffle_ps(shufA, shufA, 0x27);  // src: GUESS (low)
-        shufB.m128_f32[0] = widthF * 0.00026041668f;
-        __m128 shufC = _mm_shuffle_ps(shufB, shufB, 0xC9);  // src: GUESS (low)
+extern "C" void* sub_1415d4b10(long long unusedCtx /* src: GUESS (low) */, Struct_1415d4b10_initParams* initParams /* src: GUESS (medium) */) throw(...) {
+    long long heapPtr = 0;  // src: GUESS (medium)
+    *(long long*)g_MenuControls_UpdateInputFlagsFromAction_flag = 0;
+    *(long long*)g_MenuControls_UpdateInputFlagsFromAction_flag_10 = 0;
+    *(char*)g_MenuControls_UpdateInputFlagsFromAction_flag_9 = 0;
+    *(int*)g_MenuControls_UpdateInputFlagsFromAction_flag_19 = 0;
+    *(short*)g_MenuControls_UpdateInputFlagsFromAction_flag_18 = 0;
+    *(long long*)g_MenuControls_UpdateInputFlagsFromAction_float = 0;
+    *(long long*)g_UpdateFrameCounterAndCycleIndex_float = 0;
+    *(int*)g_UpdateFrameCounterAndCycleIndex_int_2 = 0;
+    __m128 zeroVec = _mm_setzero_ps();  // src: GUESS (medium)
+    float widthF = initParams->widthF;  // src: GUESS (medium)
+    int widthI = widthF;  // src: GUESS (medium)
+    int heightI = initParams->heightI;  // src: GUESS (medium)
+    int vecInitA[4] = {widthI, heightI, 0, 0};  // src: GUESS (low)
+    int vecInitB[4] = {widthI, heightI, 0, 0};  // src: GUESS (low)
+    *(int*)g_MenuManager_UpdateViewportLayout_int_6 = 0;
+    __m128 xmmLo = *(__m128*)vecInitA;  // src: GUESS (low)
+    *(__m128*)g_MenuManager_UpdateViewportLayout_vector = xmmLo;
+    __m128 xmmHi = *(__m128*)vecInitB;  // src: GUESS (low)
+    *(__m128*)g_MenuManager_UpdateViewportLayout_vector_2 = xmmHi;
+    __m128 shufA = _mm_shuffle_ps(zeroVec, zeroVec, 0x93);  // src: GUESS (low)
+    shufA.m128_f32[0] = 1.0f;
+    __m128 shufB = _mm_shuffle_ps(shufA, shufA, 0x27);  // src: GUESS (low)
+    shufB.m128_f32[0] = widthF * 0.00026041668f;
+    __m128 shufC = _mm_shuffle_ps(shufB, shufB, 0xC9);  // src: GUESS (low)
+    *(__m128*)g_MenuManager_UpdateViewportLayout_vector_3 = shufC;
+    *(int*)g_MenuManager_UpdateViewportLayout_int = 0;
+    if ((float)((int)widthF / heightI) >= 2.0f) {
+        *(int*)g_MenuManager_UpdateViewportLayout_vector_2 = (int)(float)((float)heightI * 1.7777778f);
+        ((Struct_1415d4b10_DAT_1420db6f0*)g_MenuManager_UpdateViewportLayout_vector)->offsetX = 0;
+        __m128 shufD = _mm_shuffle_ps(shufC, shufC, 0xD2);  // src: GUESS (low)
+        shufD.m128_f32[0] = (float)(*(int*)g_MenuManager_UpdateViewportLayout_vector_2) * 0.00026041668f;
+        __m128 shufE = _mm_shuffle_ps(shufD, shufD, 0x27);  // src: GUESS (low)
+        shufE.m128_f32[0] = (float)heightI * 0.00046296295f;
+        shufC = _mm_shuffle_ps(shufE, shufE, 0x39);
         *(__m128*)g_MenuManager_UpdateViewportLayout_vector_3 = shufC;
-        *(int*)g_MenuManager_UpdateViewportLayout_int = 0;
-        if ((float)((int)widthF / heightI) >= 2.0f) {
-            *(int*)g_MenuManager_UpdateViewportLayout_vector_2 = (int)(float)((float)heightI * 1.7777778f);
-            ((Struct_1415d4b10_DAT_1420db6f0*)g_MenuManager_UpdateViewportLayout_vector)->offsetX = 0;
-            __m128 shufD = _mm_shuffle_ps(shufC, shufC, 0xD2);  // src: GUESS (low)
-            shufD.m128_f32[0] = (float)(*(int*)g_MenuManager_UpdateViewportLayout_vector_2) * 0.00026041668f;
-            __m128 shufE = _mm_shuffle_ps(shufD, shufD, 0x27);  // src: GUESS (low)
-            shufE.m128_f32[0] = (float)heightI * 0.00046296295f;
-            shufC = _mm_shuffle_ps(shufE, shufE, 0x39);
-            *(__m128*)g_MenuManager_UpdateViewportLayout_vector_3 = shufC;
-            xmmHi = *(__m128*)g_MenuManager_UpdateViewportLayout_vector_2;
-            xmmLo = *(__m128*)g_MenuManager_UpdateViewportLayout_vector;
-        }
-        *(__m128*)g_MenuManager_UpdateViewportLayout_vector_4 = xmmLo;
-        *(__m128*)g_MenuManager_UpdateViewportLayout_vector_5 = xmmHi;
-        *(__m128*)g_MenuManager_UpdateViewportLayout_vector_6 = shufC;
-        *(int*)g_MenuManager_UpdateViewportLayout_int_4 = 0;
-        void* allocObj = MemoryManager::Instance().Allocate(0xE8u, 0, false);  // src: GUESS (medium) (0xE8 UI object from MM)
-        if (allocObj) {
-            allocObj = UI_Manager_ctor(allocObj, initParams->uiMode);  // src: GUESS (low)
-            heapPtr = (long long)allocObj;
-        }
-        *(long long*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr = heapPtr;
-        if ((int)initParams->uiMode == 2)
-            return (void*)UIManager_Refresh();
-        return allocObj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+        xmmHi = *(__m128*)g_MenuManager_UpdateViewportLayout_vector_2;
+        xmmLo = *(__m128*)g_MenuManager_UpdateViewportLayout_vector;
     }
+    *(__m128*)g_MenuManager_UpdateViewportLayout_vector_4 = xmmLo;
+    *(__m128*)g_MenuManager_UpdateViewportLayout_vector_5 = xmmHi;
+    *(__m128*)g_MenuManager_UpdateViewportLayout_vector_6 = shufC;
+    *(int*)g_MenuManager_UpdateViewportLayout_int_4 = 0;
+    void* allocObj = MemoryManager::Instance().Allocate(0xE8u, 0, false);  // src: GUESS (medium) (0xE8 UI object from MM)
+    if (allocObj) {
+        allocObj = UI_Manager_ctor(allocObj, initParams->uiMode);  // src: GUESS (low)
+        heapPtr = (long long)allocObj;
+    }
+    *(long long*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr = heapPtr;
+    if ((int)initParams->uiMode == 2)
+        return (void*)UIManager_Refresh();
+    return allocObj;  // src: GUESS (low)
 }

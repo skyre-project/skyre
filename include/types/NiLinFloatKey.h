@@ -1,4 +1,4 @@
-// NiLinFloatKey -- the class owns functions of the original (names from its link map / debug information); its members are not known yet.
+// NiLinFloatKey -- the class owns functions of the original (names from its link map / debug information); its members are known in part (below).
 // Declares the methods of src/netimmerse/NiLinFloatKey.cpp;
 // keep it in step with the class file.
 #pragma once
@@ -14,4 +14,9 @@ struct NiLinFloatKey {
     static SKD_METHOD unsigned long long* CreateArray(unsigned int count /* src: GUESS (medium) */); // sub_140f909e0
     static SKD_METHOD bool Insert(float keyTime /* src: GUESS (high) */, void* keysPtr__p, unsigned int* keyCount /* src: GUESS (high) */); // sub_140f90af0
     SKD_METHOD char* Construct_1402a8af0();             // sub_1402a8af0
+
+    // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
+    unsigned char _pad_0[0x4];
+    unsigned int unk04;                       // 04
 };
+static_assert(offsetof(NiLinFloatKey, unk04) == 0x04, "NiLinFloatKey layout");

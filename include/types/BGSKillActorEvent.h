@@ -16,5 +16,5 @@ struct BGSKillActorEvent {
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
     SKD_METHOD unsigned long long* Construct_14052fce0(TESObjectREFR* firstRef /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (medium) */, BGSLocation* extra /* src: GUESS (low) */, unsigned value1 /* src: GUESS (low) */, unsigned value2 /* src: GUESS (low) */); // sub_14052fce0
-    static SKD_METHOD unsigned long long CreateMembers(); // sub_140530140
+    static __declspec(noinline) unsigned long long CreateMembers(); // sub_140530140
 };

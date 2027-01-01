@@ -1,6 +1,6 @@
 // name: GRendererD3D1xImpl::DrawColorMatrixRect  // src: SCALEFORM_SDK (slot 45 of the vtable 141ab7768, where the header GRenderer.h has GRenderer::DrawColorMatrixRect)
 // sub_14118ae70: D3D11 quad draw and shader/blend state setup
-#include "types/GVClass_141ab7768.h"
+#include "types/GRendererD3D1xImpl.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -66,7 +66,7 @@ extern "C" int DAT_141aafc58[];
 extern "C" int* DAT_1420d35e8;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_14118ae70(GVClass_141ab7768* renderer /* src: GUESS (medium) */, Struct_14118ae70_a2* textureInfo /* src: GUESS (medium) */, const float* uvRect /* src: GUESS (medium) */, const float* destRect /* src: GUESS (medium) */, const __m128* cbSource /* src: GUESS (medium) */) {
+extern "C" void sub_14118ae70(GRendererD3D1xImpl* renderer /* src: GUESS (medium) */, Struct_14118ae70_a2* textureInfo /* src: GUESS (medium) */, const float* uvRect /* src: GUESS (medium) */, const float* destRect /* src: GUESS (medium) */, const __m128* cbSource /* src: GUESS (medium) */) {
     int prevMode = renderer->inputLayoutIndex;
     *(uint64_t*)&renderer->vertexShaderIndex = 0;
     if (prevMode != 5) {

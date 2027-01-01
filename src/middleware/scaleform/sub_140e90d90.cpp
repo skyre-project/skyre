@@ -1,4 +1,4 @@
-#include "types/Struct_140e8db10.h"
+#include "types/GTessellator.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 // name: GTessellator::decomposePath  // src: GUESS (confidence: medium) (cuts a path into chains that only rise or fall and adds a record for each)
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -17,7 +17,7 @@ extern "C" long long GTessellator_buildEdgeList(long long* self, unsigned start,
 
 namespace {
 inline float Y(char* a1, int i) {
-    char** pages = *(char***)&((Struct_140e8db10*)a1)->vertexPages;
+    char** pages = *(char***)&((GTessellator*)a1)->Vertices_Pages;
     return ((Struct_Y_i_el*)(pages[(unsigned long long)(long long)i >> 10]))[(i & 0x3FF)].unk04;
 }
 }  // namespace

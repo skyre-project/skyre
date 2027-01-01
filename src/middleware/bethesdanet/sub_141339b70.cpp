@@ -23,19 +23,15 @@ struct Tmp {
 };
 }
 
-extern "C" long long* sub_141339b70(Struct_141339b70_self* self, long long* out, void** buffer /* src: GUESS (medium) */, size_t room /* src: GUESS (medium) */) {
-    try {
-        Tmp t;
-        Pair16 in = *(Pair16*)&self->capturedState;
-        long long* r = (long long*)bnet_std_Functional_ctor_32df0(&t, &in, buffer, room);
-        out[0] = r[0];
-        out[1] = r[1];
-        r[0] = 0;
-        r[1] = 0;
-        if (t.fn)
-            t.fn(t.a);
-        return out;
-    } catch (...) {
-        throw;
-    }
+extern "C" long long* sub_141339b70(Struct_141339b70_self* self, long long* out, void** buffer /* src: GUESS (medium) */, size_t room /* src: GUESS (medium) */) throw(...) {
+    Tmp t;
+    Pair16 in = *(Pair16*)&self->capturedState;
+    long long* r = (long long*)bnet_std_Functional_ctor_32df0(&t, &in, buffer, room);
+    out[0] = r[0];
+    out[1] = r[1];
+    r[0] = 0;
+    r[1] = 0;
+    if (t.fn)
+        t.fn(t.a);
+    return out;
 }

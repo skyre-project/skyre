@@ -3,7 +3,7 @@
 // sub_140d6bc40: allocate/init a 0x98 object via vtable factory, run two hook calls, release temporaries, return low byte of refcount.
 #include "types/GASArrayCtorFunction.h"
 #include "types/Struct_140d6c540.h"
-#include "types/GVClass_141a2c670.h"
+#include "types/GASArrayObject.h"
 #include "types/GFxValueTaggedSlot.h"
 
 namespace {
@@ -82,7 +82,7 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" unsigned char* GASValue_ctor_0baa0(unsigned char* self, long long* src);  // 140d0baa0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
-extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* obj, char* environment);  // 140d6aaf0
+extern "C" GASArrayObject* GASArrayObject_ctor_6aaf0(char* obj, char* environment);  // 140d6aaf0
 extern "C" void GASArrayObject_InitArray(char* a, GASArrayCtorFunction* b);  // 140d6c760
 extern "C" void GASEnvironment_GetConstructor(char* a, void* b, int c);  // 140d27800
 
@@ -90,7 +90,7 @@ extern "C" void GASEnvironment_GetConstructor(char* a, void* b, int c);  // 140d
 extern "C" char sub_140d6bc40(GASArrayCtorFunction* object /* src: GUESS (low) */) {
     char* contextHeap = ((Struct_140d6bc40_unkF0_b*)(((Struct_140d6bc40_unk30*)object->pProto)->globalContext))->heap;
     char* arrayMemory = (*(char* (**)(char*, unsigned, long long))(*(char**)contextHeap + 0x50))(contextHeap, 0x98, 0);
-    GVClass_141a2c670* arrayObject;
+    GASArrayObject* arrayObject;
     if (arrayMemory)
         arrayObject = GASArrayObject_ctor_6aaf0(arrayMemory, (char*)object->pProto);
     else

@@ -14,17 +14,6 @@ struct Struct_1408da800_owner {
 };
 static_assert(sizeof(Struct_1408da800_owner) == 0x120, "Struct_1408da800_owner layout");
 }
-namespace {
-// Struct_1408da800_job: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408da800_job {
-    void* request;                        // 00  src: GUESS (medium)
-    void* weights;                        // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned int weightCount;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_1408da800_job) == 0x20, "Struct_1408da800_job layout");
-}
 struct PathingStreamSaveGame;
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);
 extern "C" PathingStreamSaveGame* PathingStreamSaveGame_ctor(void* a, void* b);
@@ -43,7 +32,7 @@ struct Slot6 {
 // (*a)+0x118, field +0x38. Leaf, from the retail asm (the +0x118 pointer is reloaded every iteration).
 void CombatPathRequestWeightedMultiGoal::SetupRequest() {
     SKD_FN(1408da800);
-    Struct_1408da800_job* job /* src: GUESS (low) */ = (Struct_1408da800_job*)this;
+    CombatPathRequestWeightedMultiGoal* job /* src: GUESS (low) */ = (CombatPathRequestWeightedMultiGoal*)this;
     Struct_1408da800_owner* owner = (Struct_1408da800_owner*)job->request;
     for (uint32_t i = 0; i < job->weightCount; ++i) {  // src: GUESS (high)
         uint32_t v = (((uint32_t*)job->weights))[i];  // src: GUESS (medium)

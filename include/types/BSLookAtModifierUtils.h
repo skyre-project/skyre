@@ -7,9 +7,9 @@
 #include "skd.h"
 
 struct BSLookAtModifier;  // classhdr: method type
-struct Struct_140aa0a10;  // classhdr: method type
-struct Struct_140ad84b0;  // classhdr: method type
+struct hkaPose;
+struct hkbGeneratorOutput__Tracks;
 struct Struct_140bbeab0;  // classhdr: method type
 struct BSLookAtModifierUtils {
-    static SKD_METHOD void modifyInternal(BSLookAtModifier* lookAtModifier /* src: GUESS (medium) */, Struct_140aa0a10* pose /* src: GUESS (medium) */, Struct_140ad84b0** outputHandle /* src: GUESS (medium) */, Struct_140bbeab0* context /* src: GUESS (medium) */); // sub_140bbeab0
+    static SKD_METHOD void modifyInternal(BSLookAtModifier* lookAtModifier /* src: GUESS (medium) */, hkaPose* pose /* src: GUESS (medium) */, hkbGeneratorOutput__Tracks** outputHandle /* src: GUESS (medium) */, Struct_140bbeab0* context /* src: GUESS (medium) */); // sub_140bbeab0
 };

@@ -19,6 +19,7 @@
 #include "types/CombatProjectileAimController.h"
 #include "types/CombatBehaviorTreeNodeObject.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1408a05f0_g_tls_index: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -264,7 +265,6 @@ __forceinline void RefSwap(char** slot /* src: GUESS (medium) */, char* nv /* sr
 extern "C" char DAT_14195f3b8[];
 struct CombatBehaviorTreeNode;
 struct MemoryManager;
-extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* node /* src: GUESS (medium) */);  // 1408752f0
 
 // sub_1408a01f0  name: CombatBehaviorFleeToCover::Enter  // src: LE_MAP (?Enter@CombatBehaviorFleeToCover@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -455,23 +455,25 @@ CombatProjectileAimController* CombatBehaviorFleeToCover::LoadGame(BGSLoadGameBu
     return result;
 }
 
+MADE_BY(CombatBehaviorTreeNode_Base, 0x28, 1408752f0);
+namespace made {
+namespace {
+// zeroed before its constructor runs
+struct CombatBehaviorTreeNode : CombatBehaviorTreeNode_Base {};
+}
+}  // namespace made
+namespace made {
+namespace {
+struct CombatBehaviorTreeNodeObject_CombatBehaviorFleeToCover : CombatBehaviorTreeNode {
+    __forceinline CombatBehaviorTreeNodeObject_CombatBehaviorFleeToCover() : CombatBehaviorTreeNode() { vtable = CombatBehaviorTreeNodeObject_CombatBehaviorFleeToCover_vftable; }
+};
+}
+}  // namespace made
+
 // sub_1408a5f60  name: CombatBehaviorFleeToCover::Create  // src: GUESS (confidence: medium) (allocates 0x28-byte node from MemoryManager, zeroes fields, runs base ctor, sets FleeToCover vtable)
 // sub_1408a5f60: CombatBehaviorFleeToCover node factory (MM alloc 0x28, zero fields, base ctor, set vtable).
 // static
 CombatBehaviorTreeNodeObject* CombatBehaviorFleeToCover::Create() {
     SKD_FN(1408a5f60);
-    CombatBehaviorTreeNodeObject* node;  // src: GUESS (medium)
-    node = (CombatBehaviorTreeNodeObject*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (low)
-    if (!node)
-        return nullptr;
-    // zero the node's five pointer fields before the base ctor runs
-    (*(void**)node) = 0;
-    node->name.data = 0;
-    node->parent = 0;
-    node->children = 0;
-    *(void**)&node->childCount = 0;
-    CombatBehaviorTreeNode_ctor(node);  // src: GUESS (low)
-    // install the FleeToCover vtable
-    *(void**)node = CombatBehaviorTreeNodeObject_CombatBehaviorFleeToCover_vftable;
-    return node;  // src: GUESS (low)
+    return (CombatBehaviorTreeNodeObject*)new made::CombatBehaviorTreeNodeObject_CombatBehaviorFleeToCover;
 }

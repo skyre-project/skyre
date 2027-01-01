@@ -28,17 +28,13 @@ extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void FormatString_27190(void* a, void* b, void* c, void* d);  // 140127190
 
-extern "C" void sub_140ce7c10(Struct_140ce7c10_self* self /* src: GUESS (medium) */, int value /* src: GUESS (medium) */, Struct_140ce7c10_srcRef* srcRef /* src: GUESS (medium) */) {
-    try {
-        const char* text = str_Empty_19;  // src: GUESS (medium) default string
-        if (srcRef->text)
-            text = (char*)srcRef->text;
-        *(int*)self = -1;  // sentinel before the buffer is rebuilt
-        FormatString_27190(self->text, str_D_2, 0, 0);
-        BSString_Set_0d710(self->text, text, 0);
-        *(int*)self = value;
-        FreeBlockAndNull(srcRef);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_140ce7c10(Struct_140ce7c10_self* self /* src: GUESS (medium) */, int value /* src: GUESS (medium) */, Struct_140ce7c10_srcRef* srcRef /* src: GUESS (medium) */) throw(...) {
+    const char* text = str_Empty_19;  // src: GUESS (medium) default string
+    if (srcRef->text)
+        text = (char*)srcRef->text;
+    *(int*)self = -1;  // sentinel before the buffer is rebuilt
+    FormatString_27190(self->text, str_D_2, 0, 0);
+    BSString_Set_0d710(self->text, text, 0);
+    *(int*)self = value;
+    FreeBlockAndNull(srcRef);
 }

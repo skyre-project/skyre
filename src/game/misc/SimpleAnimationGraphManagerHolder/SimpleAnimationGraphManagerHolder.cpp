@@ -153,81 +153,73 @@ bool SimpleAnimationGraphManagerHolder::SetAnimationGraphManagerImpl(void* arspA
 bool SimpleAnimationGraphManagerHolder::ConstructAnimationGraph(void* out__p /* src: GUESS (high) */) {
     SKD_FN(1405566c0);
     Struct_140556610_a_out* out = (Struct_140556610_a_out*)out__p;
-    try {
-        BShkbAnimationGraph* graph = (BShkbAnimationGraph*)MemoryManager::Instance().Allocate(0x250, 0x10, true);  // src: GUESS (medium) allocated graph object
+    BShkbAnimationGraph* graph = (BShkbAnimationGraph*)MemoryManager::Instance().Allocate(0x250, 0x10, true);  // src: GUESS (medium) allocated graph object
+    if (graph)
+        graph = graph->Construct(0, 0);
+    void* oldGraph = out->ptr;  // src: GUESS (high) previous value of *out
+    if (graph != oldGraph) {
+        // +8 holds the refcount
         if (graph)
-            graph = graph->Construct(0, 0);
-        void* oldGraph = out->ptr;  // src: GUESS (high) previous value of *out
-        if (graph != oldGraph) {
-            // +8 holds the refcount
-            if (graph)
-                _InterlockedIncrement((volatile long*)&graph->_refCount);
-            out->ptr = graph;
-            // release the previous reference; last owner destroys it
-            if (oldGraph && _InterlockedExchangeAdd((volatile long*)((Struct_1405566c0_oldGraph*)oldGraph)->refCount, -1) == 1)
-                ((PolymorphicObject*)oldGraph)->DeletingDtor(1);
-        }
-        return out->ptr != 0;
-    } catch (...) {
-        throw;
+            _InterlockedIncrement((volatile long*)&graph->_refCount);
+        out->ptr = graph;
+        // release the previous reference; last owner destroys it
+        if (oldGraph && _InterlockedExchangeAdd((volatile long*)((Struct_1405566c0_oldGraph*)oldGraph)->refCount, -1) == 1)
+            ((PolymorphicObject*)oldGraph)->DeletingDtor(1);
     }
+    return out->ptr != 0;
 }
 
 // sub_1405567d0  name: SimpleAnimationGraphManagerHolder::~SimpleAnimationGraphManagerHolder  // src: COMMONLIB (vtable slot 0x0: virtual ~IAnimationGraphManagerHolder())
 // SimpleAnimationGraphManagerHolder dtor body: vtbl store, spin-wait, release refs, optional free (freeMemory&1).
 SimpleAnimationGraphManagerHolder* SimpleAnimationGraphManagerHolder::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1405567d0);
-    try {
-        (*(void**)this) = SimpleAnimationGraphManagerHolder_vftable;
-        SimpleAnimationGraphManagerLoadingTask* task = this->loadingTask;  // src: GUESS (low)
-        if (task) {
-            SimpleAnimationGraphManagerLoadingTask* runningTask = task;  // src: GUESS (medium)
-            if (runningTask->loadState != 3) {
-                runningTask->CancelLoadingTask();
-                runningTask = this->loadingTask;
-            }
-            int state = runningTask->loadState;  // src: GUESS (medium)
-            task = runningTask;
-            if (state != 4) {
-                unsigned spinCount = 0;  // src: GUESS (medium)
-                if (state != 3) {
-                    do {
-                        DWORD sleepMs;  // src: GUESS (medium)
-                        if (spinCount >= 0x2710) {
-                            sleepMs = 1;
-                        } else {
-                            ++spinCount;
-                            sleepMs = 0;
-                        }
-                        Sleep(sleepMs);
-                        task = this->loadingTask;
-                    } while (task->loadState != 3);
-                }
+    (*(void**)this) = SimpleAnimationGraphManagerHolder_vftable;
+    SimpleAnimationGraphManagerLoadingTask* task = this->loadingTask;  // src: GUESS (low)
+    if (task) {
+        SimpleAnimationGraphManagerLoadingTask* runningTask = task;  // src: GUESS (medium)
+        if (runningTask->loadState != 3) {
+            runningTask->CancelLoadingTask();
+            runningTask = this->loadingTask;
+        }
+        int state = runningTask->loadState;  // src: GUESS (medium)
+        task = runningTask;
+        if (state != 4) {
+            unsigned spinCount = 0;  // src: GUESS (medium)
+            if (state != 3) {
+                do {
+                    DWORD sleepMs;  // src: GUESS (medium)
+                    if (spinCount >= 0x2710) {
+                        sleepMs = 1;
+                    } else {
+                        ++spinCount;
+                        sleepMs = 0;
+                    }
+                    Sleep(sleepMs);
+                    task = this->loadingTask;
+                } while (task->loadState != 3);
             }
         }
-        if (task) {
-            this->loadingTask = 0;
-            if (_InterlockedExchangeAdd((volatile long*)&task->refCount, -1) == 1)
-                ((void (*)(void*, int))(*(SimpleAnimationGraphManagerLoadingTask_vtbl**)(task))->__vecDelDtor)(task, 1);
-        }
-        BSAnimationGraphManager* manager = this->animationGraphManager;  // src: GUESS (low)
-        if (manager) {
-            this->animationGraphManager = 0;
-            if (_InterlockedExchangeAdd((volatile long*)&manager->_refCount, -1) == 1)
-                ((void (*)(void*, int))(*(BSAnimationGraphManager_vtbl**)(manager))->__vecDelDtor)(manager, 1);
-        }
-        SimpleAnimationGraphManagerLoadingTask* taskReload = this->loadingTask;  // src: GUESS (low)
-        if (taskReload && _InterlockedExchangeAdd((volatile long*)&taskReload->refCount, -1) == 1)
-            ((void (*)(void*, int))(*(SimpleAnimationGraphManagerLoadingTask_vtbl**)(taskReload))->__vecDelDtor)(taskReload, 1);
-        BSAnimationGraphManager* managerReload = this->animationGraphManager;  // src: GUESS (low)
-        if (managerReload && _InterlockedExchangeAdd((volatile long*)&managerReload->_refCount, -1) == 1)
-            ((void (*)(void*, int))(*(BSAnimationGraphManager_vtbl**)(managerReload))->__vecDelDtor)(managerReload, 1);
-        IAnimationGraphManagerHolder_dtor_53600((void**)this);
-        if ((freeMemory & 1) != 0)
-            operator_delete_sized(this, 0x18);
-    } catch (...) {
-        throw;
     }
+    if (task) {
+        this->loadingTask = 0;
+        if (_InterlockedExchangeAdd((volatile long*)&task->refCount, -1) == 1)
+            ((void (*)(void*, int))(*(SimpleAnimationGraphManagerLoadingTask_vtbl**)(task))->__vecDelDtor)(task, 1);
+    }
+    BSAnimationGraphManager* manager = this->animationGraphManager;  // src: GUESS (low)
+    if (manager) {
+        this->animationGraphManager = 0;
+        if (_InterlockedExchangeAdd((volatile long*)&manager->_refCount, -1) == 1)
+            ((void (*)(void*, int))(*(BSAnimationGraphManager_vtbl**)(manager))->__vecDelDtor)(manager, 1);
+    }
+    SimpleAnimationGraphManagerLoadingTask* taskReload = this->loadingTask;  // src: GUESS (low)
+    if (taskReload && _InterlockedExchangeAdd((volatile long*)&taskReload->refCount, -1) == 1)
+        ((void (*)(void*, int))(*(SimpleAnimationGraphManagerLoadingTask_vtbl**)(taskReload))->__vecDelDtor)(taskReload, 1);
+    BSAnimationGraphManager* managerReload = this->animationGraphManager;  // src: GUESS (low)
+    if (managerReload && _InterlockedExchangeAdd((volatile long*)&managerReload->_refCount, -1) == 1)
+        ((void (*)(void*, int))(*(BSAnimationGraphManager_vtbl**)(managerReload))->__vecDelDtor)(managerReload, 1);
+    IAnimationGraphManagerHolder_dtor_53600((void**)this);
+    if ((freeMemory & 1) != 0)
+        operator_delete_sized(this, 0x18);
     return this;
 }
 

@@ -6,7 +6,7 @@
 #include "types/Actor.h"
 #include "types/Struct_1407ea750.h"
 #include "types/BGSSaveFormBuffer.h"  // sigunify retype: slot parameter type
-#include "types/Struct_14067d590.h"
+#include "types/VATS.h"
 #include "types/NiUpdateData.h"
 #include "types/NiAVObject.h"
 #include "types/FlameProjectile.h"
@@ -581,11 +581,11 @@ long long FlameProjectile::Revert(BGSLoadGameBuffer* a_buf /* src: COMMONLIB (vt
 bool FlameProjectile::ShouldUseDesiredTarget() {
     SKD_FN(1407eb450);
     FlameProjectile* self = this;
-    Struct_14067d590* globals = (Struct_14067d590*)VATS_pInstance;  // src: GUESS (low)
+    VATS* globals = (VATS*)VATS_pInstance;  // src: GUESS (low)
     if (globals->mode != 4)
         return 0;
-    if (((char*)self) != (char*)globals->unk48) {
-        if (((char*)self) != (char*)globals->unk50)
+    if (((char*)self) != (char*)(*(void**)&globals->firstProjectile)) {
+        if (((char*)self) != (char*)(*(void**)&globals->lastProjectile))
             return 0;
     }
     uint32_t shooterHandle = self->shooter;  // src: GUESS (high) (passed to handle-to-pointer lookup)

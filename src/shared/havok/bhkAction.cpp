@@ -51,13 +51,11 @@ bhkAction* bhkAction::DeletingDtor_1403f9250(unsigned int flags /* src: GUESS (m
 
 // sub_141093160  name: bhkAction::~bhkAction  // src: LE_MAP (??1bhkAction@@UAE@XZ, matched by the vtables it references: bhkAction)
 // bhkAction deleting-dtor thunk: set vtbl, base dtor, --counter, tail-call free helper.
-void** bhkAction::DeletingDtor_141093160(long long deleteFlags /* src: GUESS (low) */) {
+void** bhkAction::DeletingDtor_141093160(long long deleteFlags /* src: GUESS (low) */) noexcept {
     SKD_FN(141093160);
     *((void**)this) = bhkAction_vftable;
     // The try/catch only rethrows; kept so the EH codegen stays identical.
-    try {
-        this->bhkSerializable::Kill();
-    } catch (...) { throw; }
+    this->bhkSerializable::Kill();
     --bhkAction_iCount;
     return this->Destruct();
 }

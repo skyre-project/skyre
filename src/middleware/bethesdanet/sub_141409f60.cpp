@@ -31,17 +31,13 @@ extern "C" char DAT_141b105e8[];
 extern "C" void* bnet_DeleteObject_08bf0(void* p);  // 141408bf0
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" void** sub_141409f60(Struct_141409f60_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
-    try {
-        Struct_141409f60_p* p = (Struct_141409f60_p*)g_bnet_ModDetails_dtor_pItem(0x18);
-        p->vtbl = bnet_CustomData_Value_vftable;
-        p->unk08 = self->unk08;
-        p->vtbl = bnet_CustomData_Int32Value_vftable;
-        p->number = self->number;
-        *out = p;
-        out[1] = (void*)bnet_DeleteObject_08bf0;
-        return out;
-    } catch (...) {
-        throw;
-    }
+extern "C" void** sub_141409f60(Struct_141409f60_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) throw(...) {
+    Struct_141409f60_p* p = (Struct_141409f60_p*)g_bnet_ModDetails_dtor_pItem(0x18);
+    p->vtbl = bnet_CustomData_Value_vftable;
+    p->unk08 = self->unk08;
+    p->vtbl = bnet_CustomData_Int32Value_vftable;
+    p->number = self->number;
+    *out = p;
+    out[1] = (void*)bnet_DeleteObject_08bf0;
+    return out;
 }

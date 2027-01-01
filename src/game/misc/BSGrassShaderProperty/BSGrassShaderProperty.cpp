@@ -206,38 +206,34 @@ void* BSGrassShaderProperty::GetRenderDepthPass(BSGeometry* geometry) {
 // BSGrassShaderProperty teardown (scalar-deleting style): vtable reset, member release, optional free(0x1d0).
 BSGrassShaderProperty* BSGrassShaderProperty::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14151dd60);
-    try {
-        // reset vtable to the base-class state before releasing members
-        *(void**)this = BSGrassShaderProperty_vftable;
-        // release the two render-pass arrays (grassShadowPasses, then the same slot again)
-        BSShaderProperty_RenderPassArray_Clear((s64*)&this->grassShadowPasses);
-        BSShaderProperty_RenderPassArray_Clear((s64*)&this->grassShadowPasses);
-        // grassLightData: free the buffer if present, otherwise just reset the holder
-        if (this->grassLightData.lights.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->grassLightData);
-            this->grassLightData.lights.size = 0;
-        } else {
-            ((FnArg1)&BSTArrayBase_dtor_e0ca0)(&this->grassLightData.lights.size);
-            ((FnArg1)&BSTArrayHeapAllocator_dtor)(&this->grassLightData);
-        }
-        // name string
-        ((FnArg1)&BSFixedString_Release)(&this->textureFilename);
-        // fadeAlphas array: free buffer if present, otherwise reset the holder
-        if (this->fadeAlphas.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->fadeAlphas);
-            this->fadeAlphas.size = 0;
-        } else {
-            ((FnArg1)&BSTArrayBase_dtor_e0ca0)(&this->fadeAlphas.size);
-            ((FnArg1)&BSTArrayHeapAllocator_dtor)(&this->fadeAlphas);
-        }
-        // base class teardown
-        this->BSLightingShaderProperty::Destruct();
-        // bit 0 requests the scalar-deleting free of the 0x1d0-byte object
-        if (freeFlags & 1)
-            ((FnArg2)&operator_delete_sized)(this, 0x1d0);
-    } catch (...) {
-        throw;
+    // reset vtable to the base-class state before releasing members
+    *(void**)this = BSGrassShaderProperty_vftable;
+    // release the two render-pass arrays (grassShadowPasses, then the same slot again)
+    BSShaderProperty_RenderPassArray_Clear((s64*)&this->grassShadowPasses);
+    BSShaderProperty_RenderPassArray_Clear((s64*)&this->grassShadowPasses);
+    // grassLightData: free the buffer if present, otherwise just reset the holder
+    if (this->grassLightData.lights.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->grassLightData);
+        this->grassLightData.lights.size = 0;
+    } else {
+        ((FnArg1)&BSTArrayBase_dtor_e0ca0)(&this->grassLightData.lights.size);
+        ((FnArg1)&BSTArrayHeapAllocator_dtor)(&this->grassLightData);
     }
+    // name string
+    ((FnArg1)&BSFixedString_Release)(&this->textureFilename);
+    // fadeAlphas array: free buffer if present, otherwise reset the holder
+    if (this->fadeAlphas.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->fadeAlphas);
+        this->fadeAlphas.size = 0;
+    } else {
+        ((FnArg1)&BSTArrayBase_dtor_e0ca0)(&this->fadeAlphas.size);
+        ((FnArg1)&BSTArrayHeapAllocator_dtor)(&this->fadeAlphas);
+    }
+    // base class teardown
+    this->BSLightingShaderProperty::Destruct();
+    // bit 0 requests the scalar-deleting free of the 0x1d0-byte object
+    if (freeFlags & 1)
+        ((FnArg2)&operator_delete_sized)(this, 0x1d0);
     return this;
 }
 

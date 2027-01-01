@@ -6,23 +6,19 @@
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" void sub_1413c3bf0(void** self /* src: GUESS (high) */) {
+extern "C" void sub_1413c3bf0(void** self /* src: GUESS (high) */) throw(...) {
     if (!self)
         return;
-    try {
-        void* v = self[0];
-        if (v) {
-            if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-                g_bnet_ModDetails_dtor_ptr(v);
-            self[0] = 0;
-            self[1] = 0;
-            self[2] = 0;
-        }
-        if (g_bnet_ModDetails_dtor_pItem) {
-            if (g_bnet_ModDetails_dtor_ptr)
-                g_bnet_ModDetails_dtor_ptr(self);
-        }
-    } catch (...) {
-        throw;
+    void* v = self[0];
+    if (v) {
+        if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+            g_bnet_ModDetails_dtor_ptr(v);
+        self[0] = 0;
+        self[1] = 0;
+        self[2] = 0;
+    }
+    if (g_bnet_ModDetails_dtor_pItem) {
+        if (g_bnet_ModDetails_dtor_ptr)
+            g_bnet_ModDetails_dtor_ptr(self);
     }
 }

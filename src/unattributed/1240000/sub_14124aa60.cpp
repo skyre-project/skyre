@@ -29,14 +29,12 @@ struct AllocFunctor {
 extern "C" char DAT_141ac7468[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* sizeField, void* alloc, unsigned int cap, unsigned int elemSize);  // 140ce0a20
 
-extern "C" unsigned sub_14124aa60(Struct_14124aa60_self* self /* src: GUESS (high) */, unsigned* record /* src: GUESS (high) */) {
+extern "C" unsigned sub_14124aa60(Struct_14124aa60_self* self /* src: GUESS (high) */, unsigned* record /* src: GUESS (high) */) throw(...) {
     AllocFunctor allocator;  // src: GUESS (medium)
     allocator.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable;
     allocator.self = self;
     unsigned slotIndex;  // src: GUESS (medium)
-    try {
-        slotIndex = BSTArrayBase_AddUninitialized(&self->count, &allocator, self->capacityFlags & 0x7FFFFFFFu, 0xCu);
-    } catch (...) { throw; }
+    slotIndex = BSTArrayBase_AddUninitialized(&self->count, &allocator, self->capacityFlags & 0x7FFFFFFFu, 0xCu);
     if (slotIndex != 0xFFFFFFFFu) {
         char* records;  // src: GUESS (medium)
         // high bit of the count word selects inline storage vs. heap pointer

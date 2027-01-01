@@ -9,7 +9,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
 
 // Guarded reset of DAT_1420baee8 then nullsub tail call (C++ EH frame).
-extern "C" void sub_1417a7140() {
+extern "C" void sub_1417a7140() throw(...) {
     try {
         if (g_InventoryMenu_data < 0 || g_InventoryMenu_data_2) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(&g_InventoryMenu_data);

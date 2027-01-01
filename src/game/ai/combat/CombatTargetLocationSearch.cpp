@@ -1,5 +1,6 @@
 // CombatTargetLocationSearch: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatTargetLocationSearch.h
+#include "static_name_hash.h"
 #include "types/TESObjectREFR.h"
 #include "types/BSPathingLocation.h"
 #include "types/Actor.h"
@@ -633,23 +634,10 @@ struct LockGuard_140859e80 {
     }
 };
 }
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_143254b44;
 extern "C" unsigned DAT_143254b40;
 extern "C" char DAT_1419558c0[];
-namespace {
-// Struct_140859fe0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatTargetLocationSearch by the code it comes from or goes to, field names from there)
-struct Struct_140859fe0_self {
-    unsigned char _pad_0[0x10];
-    void* targetLocationSearchResult;  // 10
-    unsigned char _pad_18[0x58];
-    unsigned char resultLock[0x8];  // 70  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140859fe0_self) == 0x78, "Struct_140859fe0_self layout");
-}
 namespace {
 // Struct_140859fe0_guardRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140859fe0_guardRecord {
@@ -1446,29 +1434,17 @@ bool CombatTargetLocationSearch::ReserveGoalLocation(unsigned int nodeIndex /* s
 }
 
 // sub_140861240  name: CombatTargetLocationSearch::GetObjectType  // src: LE_MAP (?GetObjectType@CombatTargetLocationSearch@@UBEIXZ, LE matcher vtable pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 2)
-// Lazy TLS-indexed id lookup for "CombatTargetLocationSearch" (magic-static guard with EH frame).
 unsigned CombatTargetLocationSearch::GetObjectType_140861240() {
     SKD_FN(140861240);
-    try {
-        // Fast path: the guard is already initialised for this thread's TLS slot.
-        if (CombatTargetLocationSearch_GetObjectType_61240_guard <= *(int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2a08))
-            return CombatTargetLocationSearch_GetObjectType_61240_static_int;
-        crt_Init_thread_header(&CombatTargetLocationSearch_GetObjectType_61240_guard);
-        if (CombatTargetLocationSearch_GetObjectType_61240_guard != -1)
-            return CombatTargetLocationSearch_GetObjectType_61240_static_int;
-        CombatTargetLocationSearch_GetObjectType_61240_static_int = BSCRC32_Hash(str_CombatTargetLocationSearch);
-        crt_Init_thread_footer(&CombatTargetLocationSearch_GetObjectType_61240_guard);
-        return CombatTargetLocationSearch_GetObjectType_61240_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatTargetLocationSearch");
+    return type;
 }
 
 // sub_140859fe0  name: CombatTargetLocationSearch::ClearSearchResult  // src: FO4_PDB (order: between 140858d30 and 14085a0f0; position, no other candidate close, 1 direct neighbour paired; FO4 size 84, here 103)
 // sub_140859fe0: recursive lock release keyed on GetCurrentThreadId (guard from sub_140199fa0).
 unsigned long CombatTargetLocationSearch::ClearSearchResult() {
     SKD_FN(140859fe0);
-    Struct_140859fe0_self* self /* src: GUESS (high) object at lock base; lock is at +0x70 */ = (Struct_140859fe0_self*)this;
+    CombatTargetLocationSearch* self /* src: GUESS (high) object at lock base; lock is at +0x70 */ = (CombatTargetLocationSearch*)this;
     Struct_140859fe0_guardRecord* guardRecord;  // src: GUESS (medium) lock-owner record filled by the BSAutoLock guard
     unsigned long lockResult = (unsigned long)(unsigned long long)BSAutoLock_BSSpinLock_ctor(&guardRecord, &self->resultLock);  // src: GUESS (low)
     self->targetLocationSearchResult = 0;

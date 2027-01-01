@@ -14,6 +14,7 @@
 #include "types/NiBinaryStream.h"
 #include "global_names.h"  // global names
 #include "types/NiRefObject.h"
+#include "new_object.h"
 extern "C" char DAT_141b3fe60[];
 extern "C" void BSLightingShaderMaterialBase_CopyMembers(long long self, long long param_2);  // 1415237e0
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
@@ -79,23 +80,26 @@ void BSLightingShaderMaterialEnvmap::Destruct() {
     this->BSLightingShaderMaterialBase::Destruct();  // tail-call to base dtor
 }
 
-// sub_141524b80  name: BSLightingShaderMaterialEnvmap::Create  // src: COMMONLIB (vtable slot 0x1: BSShaderMaterial* Create() override)
-// Allocates and initializes a BSLightingShaderMaterialEnvmap (0xB8 bytes) via the MM singleton.
-void* BSLightingShaderMaterialEnvmap::Create() {
-    SKD_FN(141524b80);
-    try {
-        BSLightingShaderMaterialEnvmap* p = (BSLightingShaderMaterialEnvmap*)MemoryManager::Instance().Allocate(0xB8, 0, false);
-        if (!p)
-            return nullptr;
-        p->BSLightingShaderMaterialBase::Construct();
+MADE_BY(BSLightingShaderMaterialBase, 0xB8, 1415235f0);
+namespace made {
+namespace {
+struct BSLightingShaderMaterialEnvmap : BSLightingShaderMaterialBase {
+    __forceinline BSLightingShaderMaterialEnvmap() {
+        ::BSLightingShaderMaterialEnvmap* p = (::BSLightingShaderMaterialEnvmap*)this;
         *(void**)p = BSLightingShaderMaterialEnvmap_vftable;
         p->envTexture = 0;
         p->envMaskTexture = 0;
         p->envMapScale = 1.0f;
-        return p;
-    } catch (...) {
-        throw;
     }
+};
+}
+}  // namespace made
+
+// sub_141524b80  name: BSLightingShaderMaterialEnvmap::Create  // src: COMMONLIB (vtable slot 0x1: BSShaderMaterial* Create() override)
+// Allocates and initializes a BSLightingShaderMaterialEnvmap (0xB8 bytes) via the MM singleton.
+void* BSLightingShaderMaterialEnvmap::Create() {
+    SKD_FN(141524b80);
+    return new made::BSLightingShaderMaterialEnvmap;
 }
 
 // sub_141524c20  name: BSLightingShaderMaterialEnvmap::CopyMembers  // src: COMMONLIB (vtable slot 0x2: void CopyMembers(BSShaderMaterial* a_other) override)

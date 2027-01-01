@@ -14,19 +14,15 @@ extern "C" void ModManagerMenu_ReportObject(void* pargs, unsigned int kind);
 // IMessageBoxCallback scalar deleting-dtor body: release owned member, reset vptr, optional delete(this,0x28).
 ModManager__ReportMod_CategoryCallback* ModManager__ReportMod_CategoryCallback::Destruct_1405b7e70(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1405b7e70);
-    try {
-        // reportModType bit 0x40: owned object at reportModObjectInterface needs release
-        if ((this->reportModType & 0x40) != 0) {
-            GFxValue_ObjectInterface_ObjectRelease(this->reportModObjectInterface, &this->reportModObjectInterface, this->unk20);
-            this->reportModObjectInterface = 0;
-        }
-        *(void**)this = IMessageBoxCallback_vftable;
-        // bit 0 of the flags requests deleting the object (size 0x28)
-        if (deleteFlags & 1)
-            operator_delete_sized(this, 0x28);
-    } catch (...) {
-        throw;
+    // reportModType bit 0x40: owned object at reportModObjectInterface needs release
+    if ((this->reportModType & 0x40) != 0) {
+        GFxValue_ObjectInterface_ObjectRelease(this->reportModObjectInterface, &this->reportModObjectInterface, this->unk20);
+        this->reportModObjectInterface = 0;
     }
+    *(void**)this = IMessageBoxCallback_vftable;
+    // bit 0 of the flags requests deleting the object (size 0x28)
+    if (deleteFlags & 1)
+        operator_delete_sized(this, 0x28);
     return this;
 }
 

@@ -32,7 +32,9 @@ struct NavMeshSearchHide : public BSNavmeshSearch {
     // flat union member was: const NavMeshSearchHide_vtbl* vtbl;           // classhdr: vtable access
 
     void* currentHideRequest;                 // 1B0  // src: FO4_PDB (confidence: high) NavMeshSearchHide::rCurrentHideRequest (old: unk1B0)
-    unsigned char _pad_1B8[0x10];
+    void* navmesh;                            // 1B8  src: GUESS (medium)
+    unsigned short triIndex;                  // 1C0  src: GUESS (medium)
+    unsigned char _pad_1C2[0x6];
     uint64_t startNodeLocation;               // 1C8  std::uint64_t  // src: FO4_PDB (confidence: medium) NavMeshSearchHide::StartNode.Location (sits just before the bad node array, where Fallout 4 has the start node location)
     uint32_t startNodeLocationZ;              // 1D0  std::uint32_t  // src: FO4_PDB (confidence: medium) NavMeshSearchHide::StartNode.Location.z (third float of the start node location in the same run)
     unsigned char _pad_1D4[0x4];
@@ -40,7 +42,7 @@ struct NavMeshSearchHide : public BSNavmeshSearch {
     uint64_t highLevelSolution;               // 1E0  std::uint64_t  // src: FO4_PDB (confidence: high) NavMeshSearchHide::rHighLevelSolution (old: unk1E0)
     uint64_t unk1E8;                          // 1E8  std::uint64_t
     uint32_t unk1F0;                          // 1F0  std::uint32_t
-    unsigned char _pad_1F4[0x4];
+    float distanceUpperBound;                 // 1F4  // src: FO4_PDB (confidence: medium) (NavMeshSearchHide::fDistanceUpperBound)
     float threatLocationX;                    // 1F8  // src: FO4_PDB (confidence: high) NavMeshSearchHide::ThreatLocation.x (IsGoalNode requires a minimum distance from this point in both games)
     float unk1FC;                             // 1FC
     uint32_t unk200;                          // 200  std::uint32_t

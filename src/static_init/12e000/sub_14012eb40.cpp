@@ -36,36 +36,32 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void UI_Text_dtor_f4d50(char* self) noexcept;  // 1415f4d50
 
-extern "C" char* sub_14012eb40(UI_image* self /* src: GUESS (medium) */) {
-    try {
-        Struct_14012eb40_arr* arr = (Struct_14012eb40_arr*)((Struct_14012eb40_a1*)self)->entries;
-        if (arr) {
-            unsigned n = *(unsigned*)&((Struct_14012eb40_a1*)self)->entryCount;
-            if (n) {
-                char* p = (char*)&arr->controlBlocks;
-                unsigned long long i = n;
-                do {
-                    void* q = *(void**)p;
-                    if (q)
-                        SharedPtrControlBlock_Decref(q);
-                    p += 0x10;
-                    --i;
-                } while (i);
-            }
-            BSTArrayHeapAllocator_Deallocate((void**)&((Struct_14012eb40_a1*)self)->entries);
-            *(unsigned*)&((Struct_14012eb40_a1*)self)->entryCount = 0;
+extern "C" char* sub_14012eb40(UI_image* self /* src: GUESS (medium) */) throw(...) {
+    Struct_14012eb40_arr* arr = (Struct_14012eb40_arr*)((Struct_14012eb40_a1*)self)->entries;
+    if (arr) {
+        unsigned n = *(unsigned*)&((Struct_14012eb40_a1*)self)->entryCount;
+        if (n) {
+            char* p = (char*)&arr->controlBlocks;
+            unsigned long long i = n;
+            do {
+                void* q = *(void**)p;
+                if (q)
+                    SharedPtrControlBlock_Decref(q);
+                p += 0x10;
+                --i;
+            } while (i);
         }
-        ReleaseEntryArray_0bf00((char*)&((Struct_14012eb40_a1*)self)->entries);
-        UI_Text_dtor_f4d50((char*)((Struct_14012eb40_a1*)self)->text);
-        ((Struct_14012eb40_a1*)self)->uiImageVtbl = (void*)UI_image_vftable;
-        ((UI_element*)&((Struct_14012eb40_a1*)self)->uiImageVtbl)->UI_element::Destruct();
-        ((Struct_14012eb40_a1*)self)->unkB8 = (void*)UI_image_vftable;
-        ((UI_element*)&((Struct_14012eb40_a1*)self)->unkB8)->UI_element::Destruct();
-        *(void**)self = (void*)UI_image_vftable;
-        self->UI_element::Destruct();
-        operator_delete_sized((char*)self, 0x340);
-        return ((char*)self);
-    } catch (...) {
-        throw;
+        BSTArrayHeapAllocator_Deallocate((void**)&((Struct_14012eb40_a1*)self)->entries);
+        *(unsigned*)&((Struct_14012eb40_a1*)self)->entryCount = 0;
     }
+    ReleaseEntryArray_0bf00((char*)&((Struct_14012eb40_a1*)self)->entries);
+    UI_Text_dtor_f4d50((char*)((Struct_14012eb40_a1*)self)->text);
+    ((Struct_14012eb40_a1*)self)->uiImageVtbl = (void*)UI_image_vftable;
+    ((UI_element*)&((Struct_14012eb40_a1*)self)->uiImageVtbl)->UI_element::Destruct();
+    ((Struct_14012eb40_a1*)self)->unkB8 = (void*)UI_image_vftable;
+    ((UI_element*)&((Struct_14012eb40_a1*)self)->unkB8)->UI_element::Destruct();
+    *(void**)self = (void*)UI_image_vftable;
+    self->UI_element::Destruct();
+    operator_delete_sized((char*)self, 0x340);
+    return ((char*)self);
 }

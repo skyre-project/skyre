@@ -77,7 +77,7 @@ struct BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long DispatchCopySubRegion();       // sub_141540db0
-    SKD_METHOD unsigned int RenderSSAO(int stage /* src: GUESS (medium) */, unsigned int value); // sub_141541f40
+    __declspec(noinline) unsigned int RenderSSAO(int stage /* src: GUESS (medium) */, unsigned int value); // sub_141541f40
     SKD_METHOD void* Ctor(void* ctorArg /* src: GUESS (low) */); // sub_141564680
     SKD_METHOD void Destruct_1415647f0() noexcept;      // sub_1415647f0
     SKD_METHOD bool SetupTechnique();                   // sub_141564960

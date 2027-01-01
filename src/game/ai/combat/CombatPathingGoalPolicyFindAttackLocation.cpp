@@ -93,24 +93,20 @@ void CombatPathingGoalPolicyFindAttackLocation::Destruct_140891cd0() noexcept {
 // static
 int CombatPathingGoalPolicyFindAttackLocation::GetClassType() {
     SKD_FN(1408928e0);
-    try {
-        // Per-thread data block, indexed by a TLS slot.
-        ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) (per-thread data block)
-        // Fast path: cached result is still valid for this thread's generation.
-        if (CombatPathingGoalPolicyFindAttackLocation_GetClassType_guard <= tls->initThreadEpoch)
-            return CombatPathingGoalPolicyFindAttackLocation_GetClassType_static_int;
-        crt_Init_thread_header(&CombatPathingGoalPolicyFindAttackLocation_GetClassType_guard);
-        // Another thread already filled the cache while we waited on the guard.
-        if (CombatPathingGoalPolicyFindAttackLocation_GetClassType_guard != -1)
-            return CombatPathingGoalPolicyFindAttackLocation_GetClassType_static_int;
-        unsigned attackLocationId = 0;  // src: GUESS (medium) (output of policy string lookup)
-        BSCRC32_GenerateCRC_e2240(&attackLocationId, "CombatPathingGoalPolicyFindAttackLocation", 0);
-        CombatPathingGoalPolicyFindAttackLocation_GetClassType_static_int = attackLocationId;
-        crt_Init_thread_footer(&CombatPathingGoalPolicyFindAttackLocation_GetClassType_guard);
+    // Per-thread data block, indexed by a TLS slot.
+    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) (per-thread data block)
+    // Fast path: cached result is still valid for this thread's generation.
+    if (CombatPathingGoalPolicyFindAttackLocation_GetClassType_guard <= tls->initThreadEpoch)
         return CombatPathingGoalPolicyFindAttackLocation_GetClassType_static_int;
-    } catch (...) {
-        throw;
-    }
+    crt_Init_thread_header(&CombatPathingGoalPolicyFindAttackLocation_GetClassType_guard);
+    // Another thread already filled the cache while we waited on the guard.
+    if (CombatPathingGoalPolicyFindAttackLocation_GetClassType_guard != -1)
+        return CombatPathingGoalPolicyFindAttackLocation_GetClassType_static_int;
+    unsigned attackLocationId = 0;  // src: GUESS (medium) (output of policy string lookup)
+    BSCRC32_GenerateCRC_e2240(&attackLocationId, "CombatPathingGoalPolicyFindAttackLocation", 0);
+    CombatPathingGoalPolicyFindAttackLocation_GetClassType_static_int = attackLocationId;
+    crt_Init_thread_footer(&CombatPathingGoalPolicyFindAttackLocation_GetClassType_guard);
+    return CombatPathingGoalPolicyFindAttackLocation_GetClassType_static_int;
 }
 
 // sub_14088f240  name: CombatPathingGoalPolicyFindAttackLocation::CalculateKey  // src: LE_MAP (?CalculateKey@CombatPathingGoalPolicyFindAttackLocation@@IAEIABVNiPoint3@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.9, 2.7 above the next one)

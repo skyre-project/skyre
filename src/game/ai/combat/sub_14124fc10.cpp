@@ -2,7 +2,7 @@
 // Appends a 0x808-byte node to the list at a1->+8 (reusing a free node or allocating via sub_140ce3f70), fills its header fields, and returns it.
 #include "types/BSNavmesh.h"
 #include "types/Struct_14124fc10.h"
-#include "types/Struct_14124b080.h"
+#include "types/BSNavmeshObstacleCutter.h"
 #include "array_element.h"
 #include <windows.h>
 #include <stdint.h>
@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_14124fc10_node) == 0x808, "Struct_14124fc10_node lay
 extern "C" char* AllocateFromScrapHeap(char* pool /* src: GUESS (low) */, char* size /* src: GUESS (low) */);  // 140ce3f70: returns the new block
 extern "C" char BSNavmeshObstacleCutter_IsPointInOverlappedArea(void* list /* src: GUESS (low) */, void* entry /* src: GUESS (low) */);  // 14124fa90
 
-extern "C" char* sub_14124fc10(Struct_14124b080* self /* src: GUESS (medium) */, unsigned short nodeType /* src: GUESS (low) */, char flagA /* src: GUESS (low) */, char flagB /* src: GUESS (low) */, char flagC /* src: GUESS (low) */) {
+extern "C" char* sub_14124fc10(BSNavmeshObstacleCutter* self /* src: GUESS (medium) */, unsigned short nodeType /* src: GUESS (low) */, char flagA /* src: GUESS (low) */, char flagB /* src: GUESS (low) */, char flagC /* src: GUESS (low) */) {
     Struct_14124fc10* pool = self->unk08;  // src: GUESS (medium)
     Struct_14124fc10_node* curBlock = (Struct_14124fc10_node*)pool->currentBlock;  // src: GUESS (medium)
     Struct_14124fc10_node* node;  // src: GUESS (medium)

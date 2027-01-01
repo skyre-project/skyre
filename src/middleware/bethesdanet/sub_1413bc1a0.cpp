@@ -1,6 +1,6 @@
 // name: bnet::Account::SessionValidateRequest::SessionValidateRequest  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141b06f28 and stores the arguments; class from the error texts of its answer handler)
 // sub_1413bc1a0: constructs request object (vtables, header/field setup, moves a3 pair into self+0x23028)
-#include "types/Struct_14134dc00.h"
+#include "bnet_request_object.h"
 #include "global_names.h"
 struct Q;
 extern "C" char DAT_1420d6100[];
@@ -32,19 +32,19 @@ extern "C" void bnet_Request_AddAgentHeader_bc590(void* self);  // 1413bc590
 extern "C" void bnet_Request_AddMaskedResponseField(void* self, void* name);  // 1413d45f0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char* sub_1413bc1a0(Struct_14134dc00* self, void* tokenText /* src: GUESS (medium) */, void** ownedSlot /* src: GUESS (medium) */) {
+extern "C" char* sub_1413bc1a0(bnet::JsonRequest* self, void* tokenText /* src: GUESS (medium) */, void** ownedSlot /* src: GUESS (medium) */) {
     bnet_Request_ctor_d39a0(self, 0x10, (*(char**)DAT_1420d6100), 1, 0, 1);
-    self->unk00 = bnet_Account_SessionValidateRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&self->jsonWriter);
-    self->callback = *ownedSlot;
-    self->callbackDeleter = ownedSlot[1];
+    bnet::SetVtbl(self, bnet_Account_SessionValidateRequest_Base_vftable);
+    JsonWriter_ctor_ffec0(bnet::WriterOf(self));
+    self->callback.object = *ownedSlot;
+    self->callback.deleter = (void (*)(void*))ownedSlot[1];
     *ownedSlot = 0;
     ownedSlot[1] = 0;
     self->error = 0;
     bnet_Request_AddAgentHeader_bc590(self);
     void* contentType = wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &contentType);
-    self->unk00 = DAT_141b06f28;
+    bnet::SetVtbl(self, DAT_141b06f28);
     bnet_Request_AddMaskedField_d4330((long long)self, str_sessionToken);
     bnet_Request_AddMaskedResponseField(self, str_username);
     bnet_Request_AddMaskedResponseField(self, str_masterAccountId);
@@ -56,8 +56,8 @@ extern "C" char* sub_1413bc1a0(Struct_14134dc00* self, void* tokenText /* src: G
     bnet_Request_AddStandardHeaders(self);
     ((void (*)(void*))sub_1413d4070)(self);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
-    JsonWriter_BeginObject((char*)&self->jsonWriter);
-    JsonWriter_WriteTextMember(&self->jsonWriter, str_sessionToken, tokenText);
-    JsonWriter_EndObject((Q*)&self->jsonWriter);
+    JsonWriter_BeginObject((char*)bnet::WriterOf(self));
+    JsonWriter_WriteTextMember(bnet::WriterOf(self), str_sessionToken, tokenText);
+    JsonWriter_EndObject((Q*)bnet::WriterOf(self));
     return (char*)self;
 }

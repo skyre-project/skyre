@@ -118,8 +118,8 @@ struct NiLookAtController : public NiTimeController {
     SKD_METHOD NiLookAtController* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f7fc20
     SKD_METHOD __int64 CopyMembers(NiLookAtController* dst /* src: GUESS (medium) */, void* scatterTable /* src: GUESS (low) */); // sub_140f7f300
     SKD_METHOD void* CreateClone_140f7f1e0(clib::BSTScatterTable* cloningProcess); // sub_140f7f1e0
-    static SKD_METHOD NiLookAtController* CreateObject(); // sub_140f7f540
-    static SKD_METHOD NiLookAtController* Create();     // sub_140f7fb60
+    static __declspec(noinline) NiLookAtController* CreateObject(); // sub_140f7f540
+    static __declspec(noinline) NiLookAtController* Create();     // sub_140f7fb60
 };
 
 static_assert(sizeof(NiLookAtController) == 0x58, "NiLookAtController layout");

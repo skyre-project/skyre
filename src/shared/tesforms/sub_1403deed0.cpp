@@ -32,23 +32,19 @@ struct IAllocatorFunctor {
 
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 
-extern "C" unsigned sub_1403deed0(clib::BSTArray<void>* array /* src: GUESS (medium) */, __m128* src /* src: GUESS (medium) */) {
+extern "C" unsigned sub_1403deed0(clib::BSTArray<void>* array /* src: GUESS (medium) */, __m128* src /* src: GUESS (medium) */) throw(...) {
     unsigned slot;  // src: GUESS (medium)
-    try {
-        IAllocatorFunctor allocator;  // src: GUESS (medium)
-        allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocator.self = array;
-        slot = BSTArrayBase_AddUninitialized(&array->size, &allocator, array->capacity, 0x20);  // src: GUESS (low)
-        if (slot != 0xFFFFFFFF) {
-            // copy the 32-byte payload into the slot returned by the allocator
-            Struct_1403deed0_slotPtr* slotPtr = (Struct_1403deed0_slotPtr*)(*(char**)array + (unsigned long long)slot * 0x20);  // src: GUESS (medium)
-            __m128 lo = _mm_loadu_ps((float*)src);  // src: GUESS (low)
-            __m128 hi = _mm_loadu_ps(&((Struct_1403deed0_src*)src)->unk10);  // src: GUESS (low)
-            _mm_storeu_ps((float*)slotPtr, lo);
-            _mm_storeu_ps(&slotPtr->unk10, hi);
-        }
-    } catch (...) {
-        throw;
+    IAllocatorFunctor allocator;  // src: GUESS (medium)
+    allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocator.self = array;
+    slot = BSTArrayBase_AddUninitialized(&array->size, &allocator, array->capacity, 0x20);  // src: GUESS (low)
+    if (slot != 0xFFFFFFFF) {
+        // copy the 32-byte payload into the slot returned by the allocator
+        Struct_1403deed0_slotPtr* slotPtr = (Struct_1403deed0_slotPtr*)(*(char**)array + (unsigned long long)slot * 0x20);  // src: GUESS (medium)
+        __m128 lo = _mm_loadu_ps((float*)src);  // src: GUESS (low)
+        __m128 hi = _mm_loadu_ps(&((Struct_1403deed0_src*)src)->unk10);  // src: GUESS (low)
+        _mm_storeu_ps((float*)slotPtr, lo);
+        _mm_storeu_ps(&slotPtr->unk10, hi);
     }
     return slot;  // src: GUESS (low)
 }

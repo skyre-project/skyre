@@ -1,7 +1,7 @@
 // name: BSScrapArray<BSPlatform::ContentId>::Add  // src: GUESS (confidence: high) (Reserves a 0x28-byte slot and copies two numbers and two strings, the layout of ContentId)
 // sub_1405ad990: append item to BSTArray-like container (scrap allocator), copy header + two BSStr fields; returns slot index or -1.
 #include "types/_nested.h"
-#include "types/Struct_1405869a0.h"
+#include "types/BSPlatform__ContentId.h"
 #include <windows.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
@@ -49,7 +49,7 @@ extern "C" char DAT_141b58020[];
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 
-extern "C" unsigned sub_1405ad990(clib::BSScrapArray<void>* self /* src: GUESS (high) */, Struct_1405869a0* src /* src: GUESS (high) */) {
+extern "C" unsigned sub_1405ad990(clib::BSScrapArray<void>* self /* src: GUESS (high) */, BSPlatform__ContentId* src /* src: GUESS (high) */) {
     IAllocatorFunctor alloc;  // src: GUESS (medium)
     alloc.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     alloc.owner = (char*)self;

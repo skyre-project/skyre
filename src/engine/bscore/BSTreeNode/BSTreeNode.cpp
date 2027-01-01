@@ -1,6 +1,7 @@
 // BSTreeNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTreeNode.h
 #include "types/NiCloningProcess.h"
+struct NiAVObject;
 #include "skd_ints.h"
 #include "types/MemoryManager.h"
 #include <xmmintrin.h>
@@ -16,7 +17,6 @@
 #include "types/NiNode.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-#include "types/Struct_1401eeb10.h"
 #include "types/NiAVObject.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
@@ -590,8 +590,8 @@ void BSTreeNode::KillSkinnedTreeData() {
     SKD_FN(1414e9450);
     if (this->switchNode == 0) {
         if (this->children.size != 0) {
-            Struct_1401eeb10* childSlot = (Struct_1401eeb10*)this->children.data;  // src: GUESS (medium) first entry of children array
-            char* firstChild = (char*)childSlot->firstChild;  // src: GUESS (medium) child read from array slot
+            NiAVObject** childSlot = (NiAVObject**)this->children.data;  // src: GUESS (medium) first entry of children array
+            char* firstChild = (char*)childSlot[0];  // src: GUESS (medium) child read from array slot
             Struct_1414e9450_resolved* resolved = (Struct_1414e9450_resolved*)(*(char* (**)(char*))(*(char**)firstChild + 0x18))(firstChild);  // src: GUESS (medium) vfunc 0x18 result
             if (resolved) {
                 if (resolved->childCount != 0) {

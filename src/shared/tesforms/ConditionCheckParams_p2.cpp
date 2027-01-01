@@ -5,7 +5,6 @@
 #include "types/BGSStoryEvent.h"
 #include "types/ConditionCheckParams.h"
 #include "types/TESQuest.h"
-#include "types/Struct_1403ba390.h"
 #include "types/TESCustomPackageData.h"
 #include "types/Actor.h"
 #include "types/TESPackage.h"
@@ -35,42 +34,42 @@ char* ConditionCheckParams::Construct_1404a6630() {
 // sub_1404a6660  name: ConditionCheckParams::ConditionCheckParams  // src: LE_MAP (matched by hand, confidence: medium: body, callers; ConditionCheckParams::ConditionCheckParams: stands before ConditionCheckParams::InitFromForm in the exe as in the .obj; stores the two references and the package or quest that conditions are checked with)
 // sub_1404a6660 -- ctor {a,b,...,obj}: [0]=a [8]=b, zero [0x10..0x30]; switch on obj->+0x1a type ('L','M','O','z'):
 // resolve the owner (+0x10) (and for 'O' also +0x30 = sub_140499c10(obj)+8); +0x18 = owner ? owner->+0x240 : 0.
-Struct_1403ba390* ConditionCheckParams::Construct_1404a6660(Actor* first /* src: GUESS (low) */, Actor* second /* src: GUESS (low) */, TESPackage* package /* src: GUESS (medium) */) {
+ConditionCheckParams* ConditionCheckParams::Construct_1404a6660(Actor* first /* src: GUESS (low) */, Actor* second /* src: GUESS (low) */, TESPackage* package /* src: GUESS (medium) */) {
     SKD_FN(1404a6660);
-    Struct_1403ba390* self = (Struct_1403ba390*)this;
-    self->unk00 = first;
-    (*(void**)&self->unk08) = second;
-    (*(void**)&self->quest) = 0;
-    self->unk18 = 0;
-    self->unk20 = 0;
-    self->unk28 = 0;
-    (*(void**)&self->unk30) = 0;
+    ConditionCheckParams* self = (ConditionCheckParams*)this;
+    (*(Actor**)&self->actionRef) = first;
+    (*(void**)&(*(uint64_t*)&self->targetRef)) = second;
+    (*(void**)&(*(uint64_t*)&self->scopeQuest)) = 0;
+    self->scopeEvent = 0;
+    self->scopeActor = 0;
+    (*(uint8_t*)&self->displayFailure) = 0;
+    (*(void**)&(*(uint64_t*)&self->runningPackageData)) = 0;
     if (package == nullptr) return self;
     TESQuest* owner = (TESQuest*)package;  // src: GUESS (low)
     switch (package->formType) {
     case 'L':
         owner = (TESQuest*)((Struct_Actor_boolBits*)(*(char**)&package->packData.packFlags))->unk40;
-        (*(void**)&self->quest) = owner;
+        (*(void**)&(*(uint64_t*)&self->scopeQuest)) = owner;
         break;
     case 'M':
-        (*(void**)&self->quest) = owner;
+        (*(void**)&(*(uint64_t*)&self->scopeQuest)) = owner;
         break;
     case 'O': {
         TESCustomPackageData* base = package->GetCustomPackageData();  // src: GUESS (low)
         owner = (package->ownerQuest);
-        (*(void**)&self->quest) = owner;
-        if (base) (*(void**)&self->unk30) = &base->data;
+        (*(void**)&(*(uint64_t*)&self->scopeQuest)) = owner;
+        if (base) (*(void**)&(*(uint64_t*)&self->runningPackageData)) = &base->data;
         break;
     }
     case 'z':
         owner = (TESQuest*)((char*)package->onEnd.idle);
-        (*(void**)&self->quest) = owner;
+        (*(void**)&(*(uint64_t*)&self->scopeQuest)) = owner;
         break;
     default:
         return self;
     }
     BGSStoryEvent* ownerField = 0;  // src: GUESS (low)
     if (owner) ownerField = (owner->startEventData);
-    self->unk18 = ownerField;
+    self->scopeEvent = ownerField;
     return self;
 }

@@ -4,7 +4,7 @@
 // object by CAS on its state word; returns whether results exist. Otherwise: for each result entry
 // spin/yield until its state (bits 28..30) reaches 0/3/4/5, escalating from a thread-local poll
 // callback to Sleep(0)/Sleep(1) to a blocking wait.
-#include "types/Struct_140bc6940.h"
+#include "types/BSResourceEntry.h"
 #include "stored_function.h"
 extern "C" char vtbl_1417e16e8[];
 #include <intrin.h>
@@ -142,7 +142,7 @@ extern "C" bool sub_140bea050(Struct_140bea050_self* self /* src: GUESS (medium)
         }
         return result;
     } else {
-        Struct_140bc6940* pending = 0;  // src: GUESS (medium)
+        BSResourceEntry* pending = 0;  // src: GUESS (medium)
         char* item = 0;  // src: GUESS (medium)
         if (self->pendingCount) {
             do {
@@ -155,7 +155,7 @@ extern "C" bool sub_140bea050(Struct_140bea050_self* self /* src: GUESS (medium)
                     idx = BSTArrayBase_AddUninitialized(&self->loadedCount, &allocator, self->loadedCapacity, 8);
                 }
                 if (rc || idx == 0xFFFFFFFFu) {
-                    pending = (Struct_140bc6940*)item;
+                    pending = (BSResourceEntry*)item;
                 } else {
                     ((char**)self->currentAnimation)[idx] = item;
                     pending = 0;
@@ -166,15 +166,15 @@ extern "C" bool sub_140bea050(Struct_140bea050_self* self /* src: GUESS (medium)
         bool hasResults = self->loadedCount != 0;  // src: GUESS (medium)
         if (pending) {
             Struct_140bea050_taskManager* taskManager = (Struct_140bea050_taskManager*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium)
-            int state = pending->stateAndRefCount;  // src: GUESS (medium)
+            int state = pending->refCount;  // src: GUESS (medium)
             do {
                 for (;;) {
                     int prevState = state;  // src: GUESS (low)
                     if (state == 0x30000001) break;
-                    state = _InterlockedCompareExchange((volatile long*)&pending->stateAndRefCount, state - 1, state);
+                    state = _InterlockedCompareExchange((volatile long*)&pending->refCount, state - 1, state);
                     if (state == prevState) return hasResults;
                 }
-                state = _InterlockedCompareExchange((volatile long*)&pending->stateAndRefCount, 0x40000000, 0x30000001);
+                state = _InterlockedCompareExchange((volatile long*)&pending->refCount, 0x40000000, 0x30000001);
             } while (state != 0x30000001);
             BSResource_EntryQueue_Push_c8620(&taskManager->entryQueue, pending, taskManager->priority + 1);
         }

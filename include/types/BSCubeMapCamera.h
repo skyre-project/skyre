@@ -122,7 +122,7 @@ struct BSCubeMapCamera : public NiCamera {
     SKD_METHOD long long SetFace(int axisPermutation /* src: GUESS (medium) */); // sub_141559a80
     SKD_METHOD BSCubeMapCamera* Dtor(char flags /* src: GUESS (medium) */); // sub_14155a2c0
     SKD_METHOD void ClickCubeMap(int faceMask /* src: GUESS (medium) */, bool silhouette /* src: GUESS (medium) */, bool freeScenes /* src: GUESS (medium) */, bool altRenderMode /* src: GUESS (low) */); // sub_141559ea0
-    SKD_METHOD __int64 AddScene(NiNode* obj /* src: GUESS (medium) */); // sub_14052f310
+    __declspec(noinline) __int64 AddScene(NiNode* obj /* src: GUESS (medium) */); // sub_14052f310
 };
 
 static_assert(sizeof(BSCubeMapCamera) == 0x1C8, "BSCubeMapCamera layout");

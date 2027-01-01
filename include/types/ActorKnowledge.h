@@ -55,7 +55,7 @@ struct ActorKnowledge : public NiRefObject {
     SKD_METHOD void* LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (high) */); // sub_1407c4190
     SKD_METHOD void UpdateDetectionListeners();         // sub_1407c4340
     __declspec(noinline) unsigned CalculateFightReaction() throw(...);       // sub_1407c4680
-    SKD_METHOD long long ForceAddDetectionListener(void* item__p); // sub_1407c42d0
+    __declspec(noinline) long long ForceAddDetectionListener(void* item__p); // sub_1407c42d0
     SKD_METHOD unsigned QueueDetectionListenerUpdate(); // sub_1407c4750
     SKD_METHOD void* SaveGame(BGSSaveGameBuffer* ctx /* src: GUESS (low) */); // sub_1407c40d0
     static SKD_METHOD void UpdateQueuedDetectionListeners(); // sub_1407c3f20

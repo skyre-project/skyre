@@ -284,19 +284,15 @@ void BSTriShape::Destruct_140ef24d0() {
 // sub_14100c010 then decremented a refcount at <garbage>+0x18 (MoviePlayer thread fault writing 0x19).
 BSTriShape* BSTriShape::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140ef25a0);
-    try {
-        (*(void**)this) = vtbl_141a48890;
-        BSGeometryRendererData* geometry = this->rendererData;  // src: GUESS (high)
-        if (geometry) {
-            BSShaderResourceManager* renderer = (BSShaderResourceManager*)(*(char**)&IRendererResourceManager_pInstance);  // src: GUESS (medium)
-            ((void (*)(void*, void*))(*(BSShaderResourceManager_vtbl**)(renderer))->DecRefTriShape)(renderer, geometry);  // class: RECORDED (receiver seen in the original game)
-            this->rendererData = 0;
-        }
-        this->Destruct();  // base dtor, BSGeometry::~BSGeometry (known name, comment only)
-        if ((deleteFlags & 1) != 0)
-            operator_delete_sized(this, 0x160);  // src: GUESS (low)
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    (*(void**)this) = vtbl_141a48890;
+    BSGeometryRendererData* geometry = this->rendererData;  // src: GUESS (high)
+    if (geometry) {
+        BSShaderResourceManager* renderer = (BSShaderResourceManager*)(*(char**)&IRendererResourceManager_pInstance);  // src: GUESS (medium)
+        ((void (*)(void*, void*))(*(BSShaderResourceManager_vtbl**)(renderer))->DecRefTriShape)(renderer, geometry);  // class: RECORDED (receiver seen in the original game)
+        this->rendererData = 0;
     }
+    this->Destruct();  // base dtor, BSGeometry::~BSGeometry (known name, comment only)
+    if ((deleteFlags & 1) != 0)
+        operator_delete_sized(this, 0x160);  // src: GUESS (low)
+    return this;  // src: GUESS (low)
 }

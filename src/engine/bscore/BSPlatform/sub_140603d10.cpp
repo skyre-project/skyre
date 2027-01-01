@@ -23,18 +23,14 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void BuildManifestPath(void* a, void* b, const char* c, void* d);  // 140647570
 extern "C" void* DAT_1420b4ce8;
 
-extern "C" void* sub_140603d10(Struct_140603d10_srcPair* srcPair /* src: GUESS (low) */, BSStr* outStr /* src: GUESS (medium) */) {
-    try {
-        void* pairText = nullptr;  // src: GUESS (medium)
-        char recSecond[24];  // src: GUESS (medium)
-        char recFirst[72];  // src: GUESS (medium)
-        void* volatile guard = recSecond;  // src: GUESS (low)
-        void* copySecond = Rec_ctor_e7ac0(recSecond, &srcPair->version);  // src: GUESS (low)
-        Opaque_140603d10_copyFirst* copyFirst = (Opaque_140603d10_copyFirst*)BSPlatform_ContentId_ContentId_Copy(recFirst, srcPair);  // src: GUESS (low)
-        BuildManifestPath(copyFirst, copySecond, (const char*)g_pszCreations, &pairText);  // src: GUESS (low)
-        BSString_Set_0d710(outStr, (const char*)pairText, 0u);
-        return ((void* (*)(void*))BSFixedString_Release)(&pairText);
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_140603d10(Struct_140603d10_srcPair* srcPair /* src: GUESS (low) */, BSStr* outStr /* src: GUESS (medium) */) throw(...) {
+    void* pairText = nullptr;  // src: GUESS (medium)
+    char recSecond[24];  // src: GUESS (medium)
+    char recFirst[72];  // src: GUESS (medium)
+    void* volatile guard = recSecond;  // src: GUESS (low)
+    void* copySecond = Rec_ctor_e7ac0(recSecond, &srcPair->version);  // src: GUESS (low)
+    Opaque_140603d10_copyFirst* copyFirst = (Opaque_140603d10_copyFirst*)BSPlatform_ContentId_ContentId_Copy(recFirst, srcPair);  // src: GUESS (low)
+    BuildManifestPath(copyFirst, copySecond, (const char*)g_pszCreations, &pairText);  // src: GUESS (low)
+    BSString_Set_0d710(outStr, (const char*)pairText, 0u);
+    return ((void* (*)(void*))BSFixedString_Release)(&pairText);
 }

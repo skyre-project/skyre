@@ -17,32 +17,28 @@ struct BSStringPool__Entry;
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
-extern "C" long long sub_1407a1780(Struct_1407a1780_self* self /* src: GUESS (medium) */) {
-    try {
-        int storageFlags = *(int*)self;  // src: GUESS (low) (sign bit selects inline vs. heap table)
-        char* pairCursor = (char*)self->entries;  // src: GUESS (medium) (walks 0x20-byte pairs)
-        char* pairTable = (char*)self->entries;  // src: GUESS (medium) (pair table base or inline table)
+extern "C" long long sub_1407a1780(Struct_1407a1780_self* self /* src: GUESS (medium) */) throw(...) {
+    int storageFlags = *(int*)self;  // src: GUESS (low) (sign bit selects inline vs. heap table)
+    char* pairCursor = (char*)self->entries;  // src: GUESS (medium) (walks 0x20-byte pairs)
+    char* pairTable = (char*)self->entries;  // src: GUESS (medium) (pair table base or inline table)
+    if (storageFlags >= 0)
+        pairTable = *(char**)pairCursor;
+    int* pairCount = &self->count;  // src: GUESS (medium) (pair count, zeroed below)
+    if (pairTable) {
         if (storageFlags >= 0)
-            pairTable = *(char**)pairCursor;
-        int* pairCount = &self->count;  // src: GUESS (medium) (pair count, zeroed below)
-        if (pairTable) {
-            if (storageFlags >= 0)
-                pairCursor = *(char**)pairCursor;
-            if (*pairCount) {
-                unsigned int remainingPairs = *pairCount;  // src: GUESS (high) (loop counter)
-                do {
-                    // release both handles of each 0x20-byte pair
-                    BSFixedString_Release(pairCursor + 8);
-                    BSFixedString_Release(pairCursor);
-                    pairCursor += 0x20;
-                    --remainingPairs;
-                } while (remainingPairs);
-            }
-            BSTSmallArrayHeapAllocatorCore_Deallocate(self);  // ReleaseOwnedBuffer
-            *pairCount = 0;
+            pairCursor = *(char**)pairCursor;
+        if (*pairCount) {
+            unsigned int remainingPairs = *pairCount;  // src: GUESS (high) (loop counter)
+            do {
+                // release both handles of each 0x20-byte pair
+                BSFixedString_Release(pairCursor + 8);
+                BSFixedString_Release(pairCursor);
+                pairCursor += 0x20;
+                --remainingPairs;
+            } while (remainingPairs);
         }
-        return ((long long (*)(void*))BSTArrayBase_dtor_e0ca0)(pairCount);
-    } catch (...) {
-        throw;
+        BSTSmallArrayHeapAllocatorCore_Deallocate(self);  // ReleaseOwnedBuffer
+        *pairCount = 0;
     }
+    return ((long long (*)(void*))BSTArrayBase_dtor_e0ca0)(pairCount);
 }

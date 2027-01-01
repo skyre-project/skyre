@@ -153,23 +153,19 @@ static __forceinline void* VC(void* o) { return ((void* (*)(void*))(*(void***)o)
 // sub_1401dc550: TESActorBaseData teardown (vptr set, holder release at +0x40, dword +0x50 cleared, base vptr restored)
 void** TESActorBaseData::Destruct() {
     SKD_FN(1401dc550);
-    try {
-        *(void**)this = TESActorBaseData_vftable;
-        if (this->factions.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->factions);
-            this->factions.size = 0;
-        }
-        if (this->factions.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->factions);
-            this->factions.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0();
-        BSTArrayHeapAllocator_dtor();
-        *(void**)this = BaseFormComponent_vftable;
-        return (void**)BaseFormComponent_vftable;
-    } catch (...) {
-        throw;
+    *(void**)this = TESActorBaseData_vftable;
+    if (this->factions.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->factions);
+        this->factions.size = 0;
     }
+    if (this->factions.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->factions);
+        this->factions.size = 0;
+    }
+    BSTArrayBase_dtor_e0ca0();
+    BSTArrayHeapAllocator_dtor();
+    *(void**)this = BaseFormComponent_vftable;
+    return (void**)BaseFormComponent_vftable;
 }
 
 // sub_1401dc840  name: TESActorBaseData::InitComponent  // src: FO4_PDB (order: between 1401dc660 and 1401dd2c0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 847, here 553)

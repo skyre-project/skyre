@@ -4,7 +4,7 @@
 #include "types/hkOstream.h"
 #include "types/hkTrackerScanSnapshot__Block.h"
 #include <stdint.h>
-#include "types/Struct_140aaf000.h"
+#include "types/hkOstream.h"
 #include "global_names.h"
 
 namespace {
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140ac1d10_a1) == 0x20, "Struct_140ac1d10_a1 layout")
 }
 
 extern "C" void* hkOstream_write_char_const(char* self, const char*);  // 140aaf000
-extern "C" Struct_140aaf000* hkOstream_write_int(char* self, unsigned arg);  // 140aaf0d0
+extern "C" hkOstream* hkOstream_write_int(char* self, unsigned arg);  // 140aaf0d0
 extern "C" void* hkTrackerTypeTreeNode_dumpType(void* self, void* stream);  // 140abb660
 extern "C" char DAT_1419bf228[];
 extern "C" char DAT_1419bffd8[];
@@ -38,7 +38,7 @@ extern "C" void* sub_140ac1d10(hkTrackerScanSnapshot__Block* block, hkOstream* s
     int arraySize = block->arraySize;
     if (arraySize >= 0) {
         void* ostream = ((Fn2)hkOstream_write_char_const)(stream, DAT_1419bffd8);
-        Struct_140aaf000* sizeStream = hkOstream_write_int((char*)ostream, arraySize);
+        hkOstream* sizeStream = hkOstream_write_int((char*)ostream, arraySize);
         return ((Fn2)hkOstream_write_char_const)(sizeStream, DAT_1419c04cc);
     }
     return result;

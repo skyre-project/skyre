@@ -139,36 +139,28 @@ struct Opaque_140ed9ed0_filter;
 // BSResource::CacheDrive ctor: init fields, store sub_140edbcc0(arg) result at +0x2D; returns this.
 BSResource__CacheDrive* BSResource__CacheDrive::CacheDrive(unsigned char arg /* src: GUESS (low) */) {
     SKD_FN(140ed7e60);
-    try {
-        this->mounted = false;
-        (*(void**)this) = BSResource_CacheDrive_vftable;
-        this->impl = nullptr;
-        this->minimumAsyncPacketSize = 0x10000;
-        this->partitions = nullptr;
-        this->numPartitions = 0;
-        this->asyncSupported = 0;
-        // store the callee's result as a byte flag
-        this->available = ReturnFalse_dbcc0(arg);
-        return this;
-    } catch (...) {
-        throw;
-    }
+    this->mounted = false;
+    (*(void**)this) = BSResource_CacheDrive_vftable;
+    this->impl = nullptr;
+    this->minimumAsyncPacketSize = 0x10000;
+    this->partitions = nullptr;
+    this->numPartitions = 0;
+    this->asyncSupported = 0;
+    // store the callee's result as a byte flag
+    this->available = ReturnFalse_dbcc0(arg);
+    return this;
 }
 
 // sub_140ed7f20  name: BSResource::CacheDrive::~CacheDrive  // src: EXE (RTTI BSResource::CacheDrive; destructor stores vtbl_141a458b0)
 void BSResource__CacheDrive::Destruct_140ed7f20() {
     SKD_FN(140ed7f20);
-    try {
-        *(void**)this = BSResource_CacheDrive_vftable;
-        Struct_140ed7f20_refHolder* refHolder = (Struct_140ed7f20_refHolder*)this->impl;  // src: GUESS (medium) refcounted object at +0x10
-        if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->refCount, -1) == 1)
-            ((PolymorphicObject*)refHolder)->DeletingDtor(1);
-        *(void**)this = BSResource_Location_vftable;
-        if (*((char*)&this->mounted))
-            (*(void (**)(void*))BSResource_Location_vftable_slot2)(this);
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = BSResource_CacheDrive_vftable;
+    Struct_140ed7f20_refHolder* refHolder = (Struct_140ed7f20_refHolder*)this->impl;  // src: GUESS (medium) refcounted object at +0x10
+    if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->refCount, -1) == 1)
+        ((PolymorphicObject*)refHolder)->DeletingDtor(1);
+    *(void**)this = BSResource_Location_vftable;
+    if (*((char*)&this->mounted))
+        (*(void (**)(void*))BSResource_Location_vftable_slot2)(this);
 }
 
 // sub_140ed9be0  name: BSResource::CacheDrive::DoCreateStream  // src: FO4_PDB (BSResource::CacheDrive::DoCreateStream, vtable sim 0.93)

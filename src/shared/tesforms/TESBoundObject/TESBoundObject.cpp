@@ -26,7 +26,7 @@
 #include "types/FixedStrings.h"
 #include "skd_ints.h"
 #include "types/Struct_140218000.h"
-#include "types/Struct_14021eab0.h"
+#include "types/BSTObjectArena.h"
 #include "types/BGSKeyword.h"
 #include "task_msg_ref28_spin_guard.h"
 #include "global_names.h"  // global names
@@ -952,15 +952,15 @@ void TESBoundObject::ClearNodeRecycleList(TESObjectREFR* reference /* src: GUESS
     if (loaded == nullptr) {
         return;
     }
-    Struct_14021eab0* headSlot = (Struct_14021eab0*)&loaded->nodeQueue;  // src: GUESS (low) (address of the list head field)
+    BSTObjectArena* headSlot = (BSTObjectArena*)&loaded->nodeQueue;  // src: GUESS (low) (address of the list head field)
     Struct_140218000* cur;  // src: GUESS (medium) (current node in the walk)
     if (loaded->pendingCount == 0) {
-        cur = headSlot->headBlock;
+        cur = (*(Struct_140218000**)&headSlot->head);
     } else {
         int* pendingCount = &loaded->pendingCount;  // src: GUESS (medium) (pending ring count)
         do {
             ((void (*)(void* p))NiPointer_Release_9adc0)(loaded->readCursor);
-            cur = headSlot->headBlock;
+            cur = (*(Struct_140218000**)&headSlot->head);
             *(long long*)&loaded->readCursor = (long long)loaded->readCursor + 8;
             if ((unsigned long long)&cur->nextPage <= (unsigned long long)loaded->readCursor) {
                 Struct_140218000* next = cur->nextPage;  // src: GUESS (medium) (+0x80 link)
@@ -973,7 +973,7 @@ void TESBoundObject::ClearNodeRecycleList(TESObjectREFR* reference /* src: GUESS
                 }
                 loaded->readCursor = cursor;
                 Free_e3eb0((void**)headSlot, cur);
-                headSlot->headBlock = next;
+                (*(Struct_140218000**)&headSlot->head) = next;
                 cur = next;
             }
             *pendingCount = *pendingCount - 1;
@@ -989,8 +989,8 @@ void TESBoundObject::ClearNodeRecycleList(TESObjectREFR* reference /* src: GUESS
             cursor = nullptr;
         }
         loaded->readCursor = cursor;
-        Free_e3eb0((void**)headSlot, headSlot->headBlock);
-        *(void**)&headSlot->headBlock = next;
+        Free_e3eb0((void**)headSlot, (*(Struct_140218000**)&headSlot->head));
+        *(void**)&(*(Struct_140218000**)&headSlot->head) = next;
         cur = (Struct_140218000*)next;
     }
     char* chain = loaded->freeBlocks;  // src: GUESS (medium) (remaining chain to free)

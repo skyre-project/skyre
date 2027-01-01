@@ -7,7 +7,6 @@
 #include "types/Actor.h"
 #include "types/MagicItem.h"
 #include "types/ActorMagicCaster.h"
-#include "types/Struct_1401bb0c0.h"
 #include "types/TESObjectLIGH.h"
 #include "types/TESObjectCELL.h"
 #include "flag_bit_getter.h"
@@ -140,7 +139,7 @@ static_assert(sizeof(Struct_1405c19f0_innerObj) == 0x38, "Struct_1405c19f0_inner
 extern "C" void TutorialMenu_OpenTutorialMenu(int param_1);  // 140987240
 extern "C" void HUDMenu_FlashMeter(int a);  // 14098dbe0
 struct PlayerCharacter;
-extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, Struct_1401bb0c0* ctx, bool dedupe);  // 140991a30
+extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, const char* ctx, bool dedupe);  // 140991a30
 extern "C" void* MagicSystem_GetCannotCastString(int a);  // 1401537e0
 extern "C" long long SourceActionMap_DoAction(Actor* self, int actionIndex);  // 1405c2bf0
 extern "C" long long DAT_1431df300;

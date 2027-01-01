@@ -5,14 +5,14 @@
 #include "types/hkReferencedObject.h"
 #include <windows.h>
 #include <intrin.h>
-#include "types/Struct_140aaf000.h"
+#include "types/hkOstream.h"
 #include "global_names.h"  // global names
 
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char*);  // 140aaf000
-extern "C" Struct_140aaf000* hkOstream_write_int(char* self, unsigned arg);  // 140aaf0d0
-extern "C" Struct_140aaf000* hkOstream_write_void_const(void* a, void* b);  // 140aaef40
+extern "C" hkOstream* hkOstream_write_int(char* self, unsigned arg);  // 140aaf0d0
+extern "C" hkOstream* hkOstream_write_void_const(void* a, void* b);  // 140aaef40
 
 extern "C" char DAT_1419bb138[];
 extern "C" char DAT_1419bb160[];
@@ -35,7 +35,7 @@ extern "C" void sub_140aa6f00(hkReferencedObject* o /* name src: FO4_PDB */ /* s
     hkErrStream_ctor(errorStream, assertBuf, 0x200);
     int referenceCount = (short)o->referenceCount;
     void* afterPrefix = ((Cat)hkOstream_write_char_const)(errorStream, str_ReferenceCountErrorOnObject);
-    Struct_140aaf000* afterObject = hkOstream_write_void_const(afterPrefix, o);
+    hkOstream* afterObject = hkOstream_write_void_const(afterPrefix, o);
     void* afterCountLabel = ((Cat)hkOstream_write_char_const)(afterObject, str_withRefCountOf);
     void* afterCount = ((Fmt)hkOstream_write_int)(afterCountLabel, referenceCount);
     void* afterReasonLabel = ((Cat)hkOstream_write_char_const)(afterCount, str_in);

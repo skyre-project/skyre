@@ -20,7 +20,7 @@
 #include "types/CombatPath.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/TESForm.h"
-#include "types/Struct_14055f110.h"
+#include "types/_nested.h"
 #include "types/TESBoundObject.h"
 #include "types/CombatGroup.h"
 
@@ -693,14 +693,6 @@ struct AllocOut {
 };
 }
 // CombatController in sub_1408562e0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
-namespace {
-// Struct_1408562e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408562e0_self {
-    unsigned char _pad_0[0x98];
-    CombatController* combatController;  // 98  src: GUESS (low) (field of CombatState)
-};
-static_assert(sizeof(Struct_1408562e0_self) == 0xA0, "Struct_1408562e0_self layout");
-}
 namespace {
 // Struct_1408562e0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408562e0_entry {
@@ -1541,7 +1533,7 @@ store_result:
 // Two keyed table lookup/insert passes writing float slots into a shared data block (sub_1408562e0).
 long long CombatState::InitializeCachedFloatSlots() {
     SKD_FN(1408562e0);
-    Struct_1408562e0_self* self /* src: GUESS (medium) */ = (Struct_1408562e0_self*)this;
+    CombatState* self /* src: GUESS (medium) */ = (CombatState*)this;
     float defaultValue = AITimer_fTimer;  // src: GUESS (low) (value stored into slot)
     Struct_1408562e0_table* table = (Struct_1408562e0_table*)self->combatController->blackboard;  // src: GUESS (medium) (keyed table at self+0x98)
     unsigned hash;  // src: GUESS (medium) (hash output of CRC32 call)

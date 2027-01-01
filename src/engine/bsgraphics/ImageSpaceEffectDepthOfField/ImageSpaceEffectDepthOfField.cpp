@@ -9,8 +9,7 @@
 #include "types/ImageSpaceEffectOptionBlock.h"
 #include "types/ImageSpaceEffectTextureSlotBlock.h"
 #include "types/Struct_1414ea2d0.h"
-#include "types/Struct_14043c9d0.h"
-#include "types/Struct_141554f40.h"
+#include "types/ImageSpaceTexture.h"
 #include "types/ImageSpaceEffect.h"
 #include "types/ImageSpaceEffectDepthOfField.h"
 #include "types/BSTriShape.h"
@@ -235,7 +234,7 @@ extern "C" float DAT_1434364a8;
 extern "C" float DAT_143698f10;
 extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
 extern "C" unsigned int GetGlobal_3c8f0();  // 14153c8f0
-extern "C" void ImageSpaceTexture_SetTextureRenderTarget(Struct_141554f40* self, int value);
+extern "C" void ImageSpaceTexture_SetTextureRenderTarget(ImageSpaceTexture* self, int value);
 extern "C" unsigned long long ImageSpaceTexture_SetTextureDepthBuffer(void* self, unsigned value /* src: GUESS (low) */);  // 141554f90
 namespace {
 
@@ -723,17 +722,17 @@ bool ImageSpaceEffectDepthOfField::UpdateParams() {
 void ImageSpaceEffectDepthOfField::BorrowTextures(ImageSpaceEffectParam* param) {
     SKD_FN(141551820);
     PassObj* pass /* src: GUESS (high) */ = (PassObj*)this;
-    Struct_141554f40* texC8Ptr = (Struct_141554f40*)(pass->texC8);  // src: GUESS (medium)
+    ImageSpaceTexture* texC8Ptr = (ImageSpaceTexture*)(pass->texC8);  // src: GUESS (medium)
     ImageSpaceTexture_SetTextureRenderTarget(texC8Ptr, ((ImageSpaceManager*)ImageSpaceManager_pInstance)->usesLDR != 0 ? 25 : 26);
     SetSlot(pass, 2, texC8Ptr);
 
-    Struct_141554f40* texE8Ptr = (Struct_141554f40*)(pass->texE8);  // src: GUESS (medium)
+    ImageSpaceTexture* texE8Ptr = (ImageSpaceTexture*)(pass->texE8);  // src: GUESS (medium)
     ImageSpaceTexture_SetTextureRenderTarget(texE8Ptr, (((ImageSpaceManager*)ImageSpaceManager_pInstance)->usesLDR != 0) + 22);
     SetSlot(pass, 3, texE8Ptr);
 
     // Stage 6 is only bound when the unk98 flag byte is set; otherwise the slot is cleared.
     if (pass->unk98[4] != 0) {
-        Struct_141554f40* texA8Ptr = (Struct_141554f40*)(pass->texA8);  // src: GUESS (medium)
+        ImageSpaceTexture* texA8Ptr = (ImageSpaceTexture*)(pass->texA8);  // src: GUESS (medium)
         ImageSpaceTexture_SetTextureRenderTarget(texA8Ptr, 12);
         SetSlot(pass, 6, texA8Ptr);
     } else {
@@ -746,7 +745,7 @@ void ImageSpaceEffectDepthOfField::BorrowTextures(ImageSpaceEffectParam* param) 
     SetSlot(pass, 4, tex108Ptr);
 
     unsigned int rnd = GetGlobal_3c8f0();  // src: GUESS (low)
-    Struct_141554f40* tex128Ptr = (Struct_141554f40*)(pass->tex128);  // src: GUESS (medium)
+    ImageSpaceTexture* tex128Ptr = (ImageSpaceTexture*)(pass->tex128);  // src: GUESS (medium)
     ImageSpaceTexture_SetTextureRenderTarget(tex128Ptr, rnd + 0x31);
     SetSlot(pass, 5, tex128Ptr);
 }

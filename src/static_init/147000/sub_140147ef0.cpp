@@ -17,17 +17,13 @@ extern "C" void NiTStringTemplateMap_dtor_49460(char* self);  // 140149460
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // SettingCollectionMap<Setting> ctor with optional sized free (flag bit 0)
-extern "C" void** sub_140147ef0(Struct_140147ef0_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
-  try {
+extern "C" void** sub_140147ef0(Struct_140147ef0_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) throw(...) {
     ((void**)self)[0] = (void*)SettingCollectionMap_Setting_vftable;
     BSTHashMap_Clear_49b10((char*)&self->settingsMap);
     *(void**)&self->settingsMap = (void*)BSTCaseInsensitiveStringMap_Setting_ptr64_vftable;
     NiTStringTemplateMap_dtor_49460((char*)&self->settingsMap);
     ((void**)self)[0] = (void*)SettingCollection_Setting_vftable;
     if ((flags & 1) != 0)
-      operator_delete_sized(self, 0x140);
+  operator_delete_sized(self, 0x140);
     return (void**)self;
-  } catch (...) {
-    throw;
-  }
 }

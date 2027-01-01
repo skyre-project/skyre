@@ -3,7 +3,7 @@
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
 #include "types/CombatInventoryItemMagicT.h"
-#include "types/Struct_14055f110.h"
+#include "types/_nested.h"
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -95,15 +95,15 @@ static_assert(sizeof(Struct_1408d1b00_target) == 0x28, "Struct_1408d1b00_target 
 
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_1420a3040[];
-extern "C" Struct_14055f110* ByteBuffer_ReserveAdvance(void** self, Struct_14055f110* out, unsigned n);
+extern "C" clib::CombatBehaviorStack__ObjectPtr* ByteBuffer_ReserveAdvance(void** self, clib::CombatBehaviorStack__ObjectPtr* out, unsigned n);
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" void CombatBehaviorContextMagic_ctor(void* a, void* b);  // 1408b3f80
 extern "C" int TESShout_GetHighestVariation(void* p);  // 140387e20
 extern "C" float sub_1406d9310(void* a, int b);
 
-extern "C" Struct_14055f110* sub_1408d1b00(void** base /* src: GUESS (low) */, Struct_14055f110* entry /* src: GUESS (low) */, void** (**resolver)(void*)/* src: GUESS (low) */) {
+extern "C" clib::CombatBehaviorStack__ObjectPtr* sub_1408d1b00(void** base /* src: GUESS (low) */, clib::CombatBehaviorStack__ObjectPtr* entry /* src: GUESS (low) */, void** (**resolver)(void*)/* src: GUESS (low) */) {
     ByteBuffer_ReserveAdvance(base, entry, 0x28);  // src: GUESS (low)
-    Struct_1408d1b00_target* target = (Struct_1408d1b00_target*)((char*)*base + entry->offset);  // src: GUESS (medium)
+    Struct_1408d1b00_target* target = (Struct_1408d1b00_target*)((char*)*base + entry->pos);  // src: GUESS (medium)
     Struct_1408d1b00_threadCtx* threadCtx = (Struct_1408d1b00_threadCtx*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     __m128i loaded = _mm_loadu_si128((__m128i*)((Struct_1408d1b00_unk6A0*)threadCtx->currentThread)->currentContext);  // src: GUESS (medium)
     unsigned key[6];  // src: GUESS (low)

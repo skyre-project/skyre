@@ -15,21 +15,17 @@ static_assert(sizeof(Struct_14156e310_a3) == 0x8, "Struct_14156e310_a3 layout");
 extern "C" void* NiString_AllocateAndCopy(void* a);  // 14156e4f0
 extern "C" void NiString_Concatenate_6ca50(void* a, void* b);  // 14156ca50
 
-extern "C" char** sub_14156e310(char** out /* src: GUESS (medium) */, NiString* input /* src: GUESS (low) */, Struct_14156e310_a3* suffixHolder /* src: GUESS (low) */) {
-    try {
-        char* str = (char*)NiString_AllocateAndCopy(input);  // src: GUESS (medium)
-        *out = str;
-        if (str) {
-            // Length is computed by scanning for the NUL terminator.
-            u64 len = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (high)
-            do {
-                ++len;
-            } while (str[len]);
-            *(unsigned long long*)(str - 8) = len;
-        }
-        NiString_Concatenate_6ca50(out, suffixHolder->text);  // src: GUESS (low)
-    } catch (...) {
-        throw;
+extern "C" char** sub_14156e310(char** out /* src: GUESS (medium) */, NiString* input /* src: GUESS (low) */, Struct_14156e310_a3* suffixHolder /* src: GUESS (low) */) throw(...) {
+    char* str = (char*)NiString_AllocateAndCopy(input);  // src: GUESS (medium)
+    *out = str;
+    if (str) {
+        // Length is computed by scanning for the NUL terminator.
+        u64 len = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (high)
+        do {
+            ++len;
+        } while (str[len]);
+        *(unsigned long long*)(str - 8) = len;
     }
+    NiString_Concatenate_6ca50(out, suffixHolder->text);  // src: GUESS (low)
     return out;  // src: GUESS (low)
 }

@@ -1,6 +1,6 @@
 // NavMeshSearchFlee: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NavMeshSearchFlee.h
-#include "types/Struct_14021fd70.h"
+#include "types/BSTObjectArena.h"
 #include "types/AStarSearch.h"
 #include "polymorphic_object.h"
 #include "types/BSPathingLocation.h"
@@ -77,14 +77,6 @@ struct Struct_1404ecf40_arrBase {
     float positionZ;                        // 18  src: GUESS (medium)
 };
 }
-namespace {
-// Struct_1404ed500_this_b: the fields this code uses; src: SHAPE (class not known)
-struct Struct_1404ed500_this_b {
-    unsigned char _pad_0[0x48];
-    unsigned char nodeMap[8];  // 48  src: GUESS (medium)
-};
-}
-
 namespace {
 // Struct_1404ed500_m_tris_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404ed500_m_tris_el {
@@ -254,13 +246,13 @@ struct BaseGuard {
     __forceinline BaseGuard(char* p) : self(p) {
         *(void**)p = vtbl_1418de218;
         char* inner = (char*)&((AStarSearch*)p)->nodeHeap;  // src: GUESS (low)
-        ((Struct_14021fd70*)inner)->firstPage = nullptr;
-        *(uint64_t*)&((Struct_14021fd70*)inner)->pageTailLink = (uint64_t)inner;
-        ((Struct_14021fd70*)inner)->lastPage = nullptr;
-        ((Struct_14021fd70*)inner)->freePages = nullptr;
-        ((Struct_14021fd70*)inner)->nextFreeSlot = nullptr;
-        ((Struct_14021fd70*)inner)->firstElement = nullptr;
-        ((Struct_14021fd70*)inner)->elementCount = 0;
+        ((BSTObjectArena*)inner)->head = nullptr;
+        *(uint64_t*)&((BSTObjectArena*)inner)->tail = (uint64_t)inner;
+        ((BSTObjectArena*)inner)->current = nullptr;
+        ((BSTObjectArena*)inner)->available = nullptr;
+        ((BSTObjectArena*)inner)->currentAddPos = nullptr;
+        ((BSTObjectArena*)inner)->currentHeadPos = nullptr;
+        ((BSTObjectArena*)inner)->size = 0;
         *(uint64_t*)&((AStarSearch*)p)->nodeMapCapacity = 0;
         ((AStarSearch*)p)->nodeMapGood = 0;
         *(void**)&((AStarSearch*)p)->nodeMapSentinel = g_NavMeshSearchClosePoint_ctor_data;
@@ -755,7 +747,7 @@ char NavMeshSearchFlee::GetNodeConnections(char* cursor /* src: GUESS (low) */, 
                         node->nodeKey = key;
                         node->cost = cost;
                         float insertScratch;
-                        BSTScatterTable_InsertOrAssign_e8cf0((long long)((Struct_1404ed500_this_b*)this)->nodeMap, &key_local, (long long*)&node_local, &insertScratch);
+                        BSTScatterTable_InsertOrAssign_e8cf0((long long)this->nodeMap, &key_local, (long long*)&node_local, &insertScratch);
                     }
                     status = 0;
 

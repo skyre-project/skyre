@@ -1,7 +1,7 @@
 // name: Actor_ClearIntrusiveNodeList  // src: GUESS (confidence: low) (walks and frees nodes linked via +0x80 in a list header at obj+0x28; returns 1)
 // sub_140671c80: clears intrusive node container at a2+0x28 (node links at +0x80), returns 1
 #include "types/Struct_140218000.h"
-#include "types/Struct_14021eab0.h"
+#include "types/BSTObjectArena.h"
 
 namespace {
 // Struct_140671c80_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -31,13 +31,13 @@ static_assert(sizeof(Struct_140671c80_handle) == 0x8, "Struct_140671c80_handle l
 }
 
 extern "C" void TransferQueueItems(void* srcListPtr, void* dstListPtr);  // 1406b77a0: Actor_TransferChunkedQueue
-extern "C" void Free_e3eb0(Struct_14021eab0* unused, Struct_140218000* p);  // 140ce3eb0: Free
+extern "C" void Free_e3eb0(BSTObjectArena* unused, Struct_140218000* p);  // 140ce3eb0: Free
 extern "C" void NiPointer_Release_9adc0(void* p);  // 14019adc0
 
 extern "C" char sub_140671c80(Struct_140671c80_handle* handle /* src: GUESS (low) */, Struct_140671c80_obj* obj /* src: GUESS (medium) */) {
     if (obj->queuedCount == 0)
         return 1;
-    Struct_14021eab0* nodeList = (Struct_14021eab0*)&obj->queue;  // src: GUESS (medium) intrusive list header
+    BSTObjectArena* nodeList = (BSTObjectArena*)&obj->queue;  // src: GUESS (medium) intrusive list header
     TransferQueueItems(nodeList, handle->destList);
     Struct_140218000* head;  // src: GUESS (medium) current first node
     unsigned long long nextHead;  // src: GUESS (medium) node after head
@@ -47,60 +47,60 @@ extern "C" char sub_140671c80(Struct_140671c80_handle* handle /* src: GUESS (low
     unsigned long long link;  // src: GUESS (low) link for the tail walk
     Struct_140218000* freed;  // src: GUESS (low) node taken from list slot 3
     bool stop;  // src: GUESS (low) loop termination flag
-    if (nodeList->count) {
+    if ((*(uint32_t*)&nodeList->size)) {
         do {
-            NiPointer_Release_9adc0(nodeList->readCursor);
-            head = nodeList->headBlock;
-            *(unsigned long long*)&nodeList->readCursor += 8;
-            if ((unsigned long long)nodeList->readCursor < (unsigned long long)&head->nextPage) {
+            NiPointer_Release_9adc0((*(Struct_140218000**)&nodeList->currentHeadPos));
+            head = (*(Struct_140218000**)&nodeList->head);
+            *(unsigned long long*)&(*(Struct_140218000**)&nodeList->currentHeadPos) += 8;
+            if ((unsigned long long)(*(Struct_140218000**)&nodeList->currentHeadPos) < (unsigned long long)&head->nextPage) {
                 node = (Struct_140671c80_node*)head;
             } else {
                 node = (Struct_140671c80_node*)head->nextPage;
-                if ((unsigned long long)head == (unsigned long long)nodeList->tailBlock) {
-                    nodeList->unk20 = 0;
+                if ((unsigned long long)head == (unsigned long long)(*(void**)&nodeList->current)) {
+                    (*(void**)&nodeList->currentAddPos) = 0;
                     nextHead = 0;
-                    nodeList->tailLink = nodeList;
-                    nodeList->tailBlock = 0;
+                    nodeList->tail = nodeList;
+                    (*(void**)&nodeList->current) = 0;
                 } else {
                     nextHead = (unsigned long long)head->nextPage;
                 }
-                *(unsigned long long*)&nodeList->readCursor = nextHead;
+                *(unsigned long long*)&(*(Struct_140218000**)&nodeList->currentHeadPos) = nextHead;
                 Free_e3eb0(nodeList, head);
-                *(unsigned long long*)&nodeList->headBlock = (unsigned long long)node;
+                *(unsigned long long*)&(*(Struct_140218000**)&nodeList->head) = (unsigned long long)node;
             }
-            stop = (*(unsigned int*)&nodeList->count)-- == 1;
+            stop = (*(unsigned int*)&(*(uint32_t*)&nodeList->size))-- == 1;
         } while (!stop);
     } else {
-        node = (Struct_140671c80_node*)nodeList->headBlock;
+        node = (Struct_140671c80_node*)(*(Struct_140218000**)&nodeList->head);
     }
     if (node) {
         do {
             nextNode = node->next;
-            if ((unsigned long long)node == (unsigned long long)nodeList->tailBlock) {
-                nodeList->unk20 = 0;
+            if ((unsigned long long)node == (unsigned long long)(*(void**)&nodeList->current)) {
+                (*(void**)&nodeList->currentAddPos) = 0;
                 nextLink = 0;
-                nodeList->tailLink = nodeList;
-                nodeList->tailBlock = 0;
+                nodeList->tail = nodeList;
+                (*(void**)&nodeList->current) = 0;
             } else {
                 nextLink = node->next;
             }
-            *(unsigned long long*)&nodeList->readCursor = nextLink;
-            Free_e3eb0(nodeList, nodeList->headBlock);
-            *(unsigned long long*)&nodeList->headBlock = nextNode;
+            *(unsigned long long*)&(*(Struct_140218000**)&nodeList->currentHeadPos) = nextLink;
+            Free_e3eb0(nodeList, (*(Struct_140218000**)&nodeList->head));
+            *(unsigned long long*)&(*(Struct_140218000**)&nodeList->head) = nextNode;
             node = (Struct_140671c80_node*)nextNode;
         } while (nextNode);
     }
-    stop = nodeList->freeBlocks == nullptr;
-    nodeList->tailBlock = 0;
-    nodeList->unk20 = 0;
-    nodeList->readCursor = 0;
-    nodeList->tailLink = nodeList;
+    stop = (*(Struct_140218000**)&nodeList->available) == nullptr;
+    (*(void**)&nodeList->current) = 0;
+    (*(void**)&nodeList->currentAddPos) = 0;
+    (*(Struct_140218000**)&nodeList->currentHeadPos) = 0;
+    nodeList->tail = nodeList;
     if (!stop) {
         do {
-            freed = nodeList->freeBlocks;
+            freed = (*(Struct_140218000**)&nodeList->available);
             link = (unsigned long long)freed->nextPage;
             Free_e3eb0(nodeList, freed);
-            *(unsigned long long*)&nodeList->freeBlocks = link;
+            *(unsigned long long*)&(*(Struct_140218000**)&nodeList->available) = link;
         } while (link);
     }
     return 1;

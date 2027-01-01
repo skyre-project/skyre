@@ -28,12 +28,12 @@ extern "C" char DAT_14195c888[];
 extern "C" CombatPathBuilderOpen* CombatPathBuilderOpen_ctor(void* self, void* ref, void* a2);  // 1408e1620
 
 // CombatPathBuilder factory: allocate 0xD8 object, construct it with refs held on parent, release temps.
-extern "C" CombatPathBuilderT* sub_14089bac0(CombatPathingRequestGeneric* parent /* src: GUESS (medium) */, Opaque_14089bac0_ctx* arspSolution /* name src: FO4_PDB */) {  // src: GUESS (confidence: low) (read off the code: parent -> CombatPathingRequestGeneric)
+extern "C" CombatPathBuilderT* sub_14089bac0(CombatPathingRequestGeneric* parent /* src: GUESS (medium) */, Opaque_14089bac0_ctx* arspSolution /* name src: FO4_PDB */) throw(...) {  // src: GUESS (confidence: low) (read off the code: parent -> CombatPathingRequestGeneric)
     int pendingRelease = 0;  // src: GUESS (medium) bit flags: 1 = release parentRef, 2 = release heldRef
     CombatPathBuilderT* builder;  // src: GUESS (medium)
     CombatPathingRequestGeneric* parentRef;  // src: GUESS (medium)
     CombatPathingRequestGeneric* heldRef;  // src: GUESS (medium)
-    try {
+    {
         builder = (CombatPathBuilderT*)MemoryManager::Instance().Allocate(0xD8, 0, 0);  // src: GUESS (low)
         if (builder) {
             parentRef = parent;
@@ -61,7 +61,5 @@ extern "C" CombatPathBuilderT* sub_14089bac0(CombatPathingRequestGeneric* parent
                 ((PolymorphicObject*)parentRef)->DeletingDtor(1);
         }
         return builder;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
 }

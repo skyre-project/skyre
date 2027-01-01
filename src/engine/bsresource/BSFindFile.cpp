@@ -5,7 +5,7 @@
 // sub_140ec0b30 -- thin EH-framed forwarder to sub_140ec0e20 (its result is passed through).
 namespace {
 }
-extern "C" void BSFindFile_Close(void*);
+extern "C" void BSFindFile_Close(void*) throw(...);
 namespace {
 // Struct_140ec0e20_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ec0e20_self {
@@ -18,14 +18,10 @@ static_assert(sizeof(Struct_140ec0e20_self) == 0x250, "Struct_140ec0e20_self lay
 
 // sub_140ec0b30  name: BSFindFile::~BSFindFile  // src: GUESS (confidence: high) (calls BSFindFile::Close)
 // sub_140ec0b30 -- thin EH-framed forwarder to sub_140ec0e20 (its result is passed through).
-void BSFindFile::Destruct_140ec0b30() {
+void BSFindFile::Destruct_140ec0b30() noexcept {
     SKD_FN(140ec0b30);
     BSFindFile* self = this;
-    try {
-        BSFindFile_Close(self);
-    } catch (...) {
-        throw;
-    }
+    BSFindFile_Close(self);
 }
 
 // sub_140ec0e20  name: BSFindFile::Close  // src: GUESS (confidence: medium) (calls FindClose on the handle unless INVALID_HANDLE_VALUE, then returns the status stored at +0x24c)

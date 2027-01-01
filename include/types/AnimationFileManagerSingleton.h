@@ -73,7 +73,7 @@ struct AnimationFileManagerSingleton : public IAnimationClipLoaderSingleton, pub
     SKD_METHOD bool ReleaseAnimation(int* key /* src: GUESS (medium) */); // sub_140be9260
     SKD_METHOD long long ProcessQueuedAnimations();      // sub_140be94d0
     SKD_METHOD void ClearListeners();                   // sub_140be9800
-    SKD_METHOD void Destruct();                         // sub_140beaea0
+    __declspec(noinline) void Destruct();                         // sub_140beaea0
     SKD_METHOD void ProcessEntryList(void* array__p);   // sub_140be79c0
     SKD_METHOD unsigned char WriteTargetReference(char* target /* src: GUESS (medium) */, char* ar /* src: GUESS (high) */); // sub_140be7dc0
     SKD_METHOD long long LoadRequest(int id /* src: GUESS (medium) */, void* fn /* src: GUESS (low) */, AIProcess* ctx0 /* src: GUESS (low) */, void* ctx1__p, AnimationStreamLoadGame* scanner /* src: GUESS (low) */);           // sub_140be82c0

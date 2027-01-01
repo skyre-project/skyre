@@ -9,7 +9,6 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "skd_ints.h"
-#include "types/Struct_140bc6940.h"
 #include <stddef.h>
 #include "global_names.h"  // global names
 #include "types/Struct_140508860.h"
@@ -71,18 +70,6 @@ struct Struct_140fd8980_resMgr {
     unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140fd8980_resMgr) == 0xD8, "Struct_140fd8980_resMgr layout");
-}
-
-namespace {
-// Struct_14025d950_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14025d950_this {
-    unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14025d950_this) == 0x40, "Struct_14025d950_this layout");
-}
-
-namespace {
 }
 
 namespace {
@@ -194,8 +181,6 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSResource_IEntryDB_PostFlushNotify_dtor(void** a);  // 140ecd3f0
 extern "C" void QueuedFile_dtor_c79a0(QueuedFile* p);  // 140fc79a0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-}
 extern "C" {
 extern char* DAT_14219dee8;
 void BSQueuedResourceCollection_ProcessRequest(void* q, void* entry);
@@ -457,7 +442,7 @@ unsigned BSQueuedResourceCollection::DoGetBusyHandleCount_EntryDB() {
 // (DAT_14219dee8), bucket bias = byte 2 of the dword at +0x10. Tail-calls sub_140ecd500.
 void BSQueuedResourceCollection::QueueJobNode() {
     SKD_FN(14025d950);
-    BSTaskPool_QueueDeferredJob(BSResource_EntryDB_BSModelDB_D_pInstance, (char*)((Struct_14025d950_this*)this)->unk38, (unsigned char)(this->taskKey >> 16));
+    BSTaskPool_QueueDeferredJob(BSResource_EntryDB_BSModelDB_D_pInstance, (char*)&this->__vftable_BSResource__IEntryDB__PostFlushNotify_, (unsigned char)(this->taskKey >> 16));
 }
 
 // sub_14025d980  name: BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::Run  // src: LE_MAP (?Run@?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@$00@@UAEXXZ, matched by vtable slot 0x1 of ?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@$00 +2 more)
@@ -615,7 +600,7 @@ long long BSQueuedResourceCollection::ReleaseEntries() {
 void BSQueuedResourceCollection::EnqueueNode() {
     SKD_FN(140546ec0);
     uint32_t flags = this->taskKey;  // src: GUESS (medium) bias byte sits in bits 16-23
-    BSTaskPool_QueueDeferredJob(BSResource_EntryDB_BShkbHkxDB_pInstance, (char*)((Struct_14025d950_this*)this)->unk38, (uint8_t)(flags >> 16));
+    BSTaskPool_QueueDeferredJob(BSResource_EntryDB_BShkbHkxDB_pInstance, (char*)&this->__vftable_BSResource__IEntryDB__PostFlushNotify_, (uint8_t)(flags >> 16));
 }
 
 // sub_140547590  name: BSQueuedResourceCollection<BSResource::EntryDB<BShkbHkxDB::DBTraits>,2>::Run  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSTask; the LE vtable of the class has the same number of slots and this function there; 11 of 11 other sourced functions in this slot have the name)
@@ -756,7 +741,7 @@ long long BSQueuedResourceCollection::FlushResources() {
 // sub_140bc7470  name: BSQueuedResourceCollection<BSResource::EntryDB<BShkbHkxDB::DBTraits>,2>::Add  // src: FO4_PDB (matched by reading the code, confidence: high: moves handle and name into the pair array and counts it busy; FO4 PDB signature fits exactly)
 // sub_140bc7470 -- move the ref *a2 into a new 16-byte slot of the BSTArray at this+0x58 (value = copy of a4's string),
 // then drop the ref and optionally bump the counter at this+0x50.
-void BSQueuedResourceCollection::Add(Struct_140bc6940** refHandle /* src: GUESS (medium) */, bool bumpCounter /* src: GUESS (medium) */, void* const* strSrc /* src: GUESS (medium) */) {
+void BSQueuedResourceCollection::Add(BSResourceEntry** refHandle /* src: GUESS (medium) */, bool bumpCounter /* src: GUESS (medium) */, void* const* strSrc /* src: GUESS (medium) */) {
     SKD_FN(140bc7470);
     if ((*refHandle)) {
         {

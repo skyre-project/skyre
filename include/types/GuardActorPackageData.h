@@ -30,7 +30,7 @@ struct GuardActorPackageData_vtbl {
 };
 static_assert(sizeof(GuardActorPackageData_vtbl) == 0x48, "GuardActorPackageData vtable");
 
-struct Struct_1404a5840;  // classhdr: method type
+struct PackageTarget;
 struct GuardActorPackageData : public ActorPackageData {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~GuardActorPackageData();            // slot 000
@@ -55,7 +55,7 @@ struct GuardActorPackageData : public ActorPackageData {
     SKD_METHOD void* SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_1407bbbf0
     SKD_METHOD void* LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1407bbd60
     SKD_METHOD void SetWarnedActor(unsigned* id /* src: GUESS (high) */);  // sub_1407bbf00
-    SKD_METHOD void SetSuspiciousOf(Struct_1404a5840* src /* src: GUESS (medium) */); // sub_1407bbf70
+    SKD_METHOD void SetSuspiciousOf(PackageTarget* src /* src: GUESS (medium) */); // sub_1407bbf70
 };
 
 static_assert(sizeof(GuardActorPackageData) == 0x30, "GuardActorPackageData layout");

@@ -127,7 +127,8 @@ struct BSWin32TaskletManager : public BSTaskletManager {
     uint64_t unk290;                          // 290  std::uint64_t
     uint64_t unk298;                          // 298  std::uint64_t
     uint64_t unk2A0;                          // 2A0  std::uint64_t
-    unsigned char _pad_2A8[0x200];
+    void* queueTails[1];                      // 2A8  src: GUESS (medium)
+    unsigned char _pad_2B0[0x1F8];
     void* startSemaphore;                     // 4A8  // src: FO4_PDB (confidence: high) BSWin32TaskletManager::StartSemaphore (old: semaphoreHandle)
 
     // ---- class methods (classhdr.py) ----

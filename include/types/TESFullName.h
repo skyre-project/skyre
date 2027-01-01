@@ -42,10 +42,10 @@ struct TESFullName : public BaseFormComponent {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void LoadFullNameChunk(TESFile* rec /* src: GUESS (medium) (subrecord being loaded) */); // sub_1401e83d0
-    SKD_METHOD TESFullName* TESObjectCONT_140281350();  // sub_140281350
+    __declspec(noinline) TESFullName* TESObjectCONT_140281350();  // sub_140281350
     SKD_METHOD TESFullName* TESForm_140282800();        // sub_140282800
     SKD_METHOD long long SetFullName(const char* apFullName /* name src: FO4_PDB */); // sub_14036dd20
-    SKD_METHOD TESFullName* Construct(TESFullName* other /* src: GUESS (high) */);           // sub_140995970
+    __declspec(noinline) TESFullName* Construct(TESFullName* other /* src: GUESS (high) */);           // sub_140995970
     SKD_METHOD __int64 LoadWithAllocTag(__int64 arg /* src: GUESS (low) */); // sub_140190aa0
     SKD_METHOD bool CompareComponent(BaseFormComponent* form /* src: GUESS (medium) */); // sub_1401e8370
 };

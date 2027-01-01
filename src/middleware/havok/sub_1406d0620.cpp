@@ -21,19 +21,15 @@ extern "C" char DAT_141867d68[];
 extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_1406d0620(Struct_1406d0620_a1* self) noexcept {
-    try {
-        self->vtbl = hkpAllCdBodyPairCollector_vftable;
-        self->hitCount = 0;
-        int unk1C = self->capacityAndFlags;
-        if (unk1C >= 0) {
-            unsigned n = (unsigned)(unk1C & 0x3fffffff) * 0x20u;
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->hits, n);
-        }
-        self->hits = 0;
-        self->capacityAndFlags = 0x80000000u;
-        self->vtbl = hkpCdBodyPairCollector_vftable;
-        return (void**)hkpCdBodyPairCollector_vftable;
-    } catch (...) {
-        throw;
+    self->vtbl = hkpAllCdBodyPairCollector_vftable;
+    self->hitCount = 0;
+    int unk1C = self->capacityAndFlags;
+    if (unk1C >= 0) {
+        unsigned n = (unsigned)(unk1C & 0x3fffffff) * 0x20u;
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->hits, n);
     }
+    self->hits = 0;
+    self->capacityAndFlags = 0x80000000u;
+    self->vtbl = hkpCdBodyPairCollector_vftable;
+    return (void**)hkpCdBodyPairCollector_vftable;
 }

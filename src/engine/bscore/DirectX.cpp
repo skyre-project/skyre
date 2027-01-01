@@ -12,7 +12,7 @@
 #include "types/Struct_141027c10.h"
 #include "types/Struct_141028970.h"
 #include "types/Struct_14102bc90.h"
-#include "types/Struct_141020b60.h"
+#include "types/DirectX__ScratchImage.h"
 #include "types/Struct_14102fc40.h"
 #include <stdlib.h>
 #include "types/Struct_141020fb0.h"
@@ -2077,7 +2077,7 @@ int DirectX::Convert(Struct_14102bc90* self /* src: GUESS (low) */, int targetId
 // sub_14102be80  name: DirectX::Convert  // src: FO4_PDB (?Convert@DirectX@@YAJPEBUImage@1@_KAEBUTexMetadata@1@W4DXGI_FORMAT@@KMAEAVScratchImage@1@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.2, gap 4.7)
 // sub_14102be80: converts an array of images to a target DXGI format into a ScratchImage.
 // static
-int DirectX::Convert_14102be80(void* srcImages__p, size_t nimages /* src: GUESS (high) */, void* metadata__p, unsigned int format /* src: GUESS (high) */, unsigned int filter /* src: GUESS (medium) */, float threshold /* src: GUESS (medium) */, Struct_141020b60* image /* src: GUESS (medium) */) {
+int DirectX::Convert_14102be80(void* srcImages__p, size_t nimages /* src: GUESS (high) */, void* metadata__p, unsigned int format /* src: GUESS (high) */, unsigned int filter /* src: GUESS (medium) */, float threshold /* src: GUESS (medium) */, DirectX__ScratchImage* image /* src: GUESS (medium) */) {
     SKD_FN(14102be80);
     const Image* srcImages /* src: GUESS (high) */ = (const Image*)srcImages__p;
     const TexMetadata_14102be80* metadata /* src: GUESS (high) */ = (const TexMetadata_14102be80*)metadata__p;

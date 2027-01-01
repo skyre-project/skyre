@@ -16,15 +16,6 @@ namespace {
 static __forceinline unsigned short rol8(unsigned short v) { return v >> 8 | v << 8; }
 }
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-namespace {
-// Struct_140328e80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140328e80_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned short decayTime;  // 08  src: GUESS (medium)
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_140328e80_a1) == 0x10, "Struct_140328e80_a1 layout");
-}
 // sub_140328ec0: returns 100 * *(signed char*)(this + 0xE)
 namespace {
 // Struct_140328ec0_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -79,6 +70,16 @@ struct Struct_140328f60_a1 {
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140328f60_a1) == 0x10, "Struct_140328f60_a1 layout");
+}
+
+namespace {
+// Struct_140328e80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140328e80_a1 {
+    unsigned char _pad_0[0x8];
+    unsigned short decayTime;  // 08  src: GUESS (medium)
+    unsigned char _pad_A[0x6];
+};
+static_assert(sizeof(Struct_140328e80_a1) == 0x10, "Struct_140328e80_a1 layout");
 }
 
 // sub_140328b80  name: BGSReverbParameters::BGSReverbParameters  // src: FO4_PDB (BGSReverbParameters::BGSReverbParameters, Diaphora partial match (Same constants, ratio 0.726), agrees with candidate rank 1)

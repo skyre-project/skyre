@@ -57,73 +57,71 @@ extern "C" void BSCRC32_CRC_4Bytes(void*, int);  // 140ce2570
 extern "C" unsigned long long CRC32Calculator_SizeOf32(void*, void*, void*);  // 14017ae00
 extern "C" int* sub_14017e9b0(int*, BaseExtraList*, Struct_14017e9b0_visited*);
 
-extern "C" int* sub_14017e9b0(int* outState /* src: GUESS (medium) */, BaseExtraList* owner /* src: GUESS (medium) */, Struct_14017e9b0_visited* visited /* src: GUESS (medium) */) {
-    try {
-        *outState = BSUntypedPointerHandle_16_10_hNull;
-        ExtraRoomRefData* holder = (ExtraRoomRefData*)owner->GetExtraByType(0x77);  // src: GUESS (medium) holder node for 0x77 links
-        if (holder != 0) {
-            // pass 1: terminal-leaf scan over the linked-ref children
-            Struct_14017e9b0_cur* cur = (Struct_14017e9b0_cur*)((long long)holder->data + 0x10);  // src: GUESS (low) walks linked-ref list
-            int key;  // src: GUESS (medium) child form id
-            while (cur != 0 && (key = cur->roomHandle) != 0 && *outState == BSUntypedPointerHandle_16_10_hNull) {
-                long long childRef = 0;  // src: GUESS (medium) resolved child ref
-                BSPointerHandleManagerInterface_GetSmartPointer(&key, &childRef);
-                BaseExtraList* refToRelease = (BaseExtraList*)childRef;  // src: GUESS (medium) kept for release
-                if (childRef != 0) {
-                    Struct_14017e9b0_hostNode* hostNode = (Struct_14017e9b0_hostNode*)((BaseExtraList*)(childRef + 0x70))->GetExtraByType(0x77);  // src: GUESS (low)
-                    bool isLeaf;  // src: GUESS (medium) terminal-leaf flag
-                    if (hostNode == 0)
+extern "C" int* sub_14017e9b0(int* outState /* src: GUESS (medium) */, BaseExtraList* owner /* src: GUESS (medium) */, Struct_14017e9b0_visited* visited /* src: GUESS (medium) */) throw(...) {
+    *outState = BSUntypedPointerHandle_16_10_hNull;
+    ExtraRoomRefData* holder = (ExtraRoomRefData*)owner->GetExtraByType(0x77);  // src: GUESS (medium) holder node for 0x77 links
+    if (holder != 0) {
+        // pass 1: terminal-leaf scan over the linked-ref children
+        Struct_14017e9b0_cur* cur = (Struct_14017e9b0_cur*)((long long)holder->data + 0x10);  // src: GUESS (low) walks linked-ref list
+        int key;  // src: GUESS (medium) child form id
+        while (cur != 0 && (key = cur->roomHandle) != 0 && *outState == BSUntypedPointerHandle_16_10_hNull) {
+            long long childRef = 0;  // src: GUESS (medium) resolved child ref
+            BSPointerHandleManagerInterface_GetSmartPointer(&key, &childRef);
+            BaseExtraList* refToRelease = (BaseExtraList*)childRef;  // src: GUESS (medium) kept for release
+            if (childRef != 0) {
+                Struct_14017e9b0_hostNode* hostNode = (Struct_14017e9b0_hostNode*)((BaseExtraList*)(childRef + 0x70))->GetExtraByType(0x77);  // src: GUESS (low)
+                bool isLeaf;  // src: GUESS (medium) terminal-leaf flag
+                if (hostNode == 0)
+                    isLeaf = true;
+                else {
+                    hostNode = (Struct_14017e9b0_hostNode*)hostNode->next;
+                    if (hostNode->isLeafRoom != 0)
                         isLeaf = true;
-                    else {
-                        hostNode = (Struct_14017e9b0_hostNode*)hostNode->next;
-                        if (hostNode->isLeafRoom != 0)
-                            isLeaf = true;
-                        else
-                            isLeaf = (hostNode->nextLinkedRoom == 0 && *(int*)&hostNode->next == 0);  // src: GUESS (low)
-                    }
-                    if (isLeaf) *outState = key;
+                    else
+                        isLeaf = (hostNode->nextLinkedRoom == 0 && *(int*)&hostNode->next == 0);  // src: GUESS (low)
                 }
-                cur = (Struct_14017e9b0_cur*)cur->next;
-                if (refToRelease != 0) niRelease((long long)refToRelease);
+                if (isLeaf) *outState = key;
             }
-
-            // pass 2: recursive DFS, memoised through the visited-set
-            unsigned char flag = 1;  // src: GUESS (medium) cached result of recursive DFS
-            cur = (Struct_14017e9b0_cur*)((long long)holder->data + 0x10);
-            while (cur != 0 && (key = cur->roomHandle) != 0 && *outState == BSUntypedPointerHandle_16_10_hNull) {
-                long long childRef2 = 0;  // src: GUESS (medium) resolved child ref
-                BSPointerHandleManagerInterface_GetSmartPointer(&key, &childRef2);
-                if (childRef2 != 0) {
-                    unsigned hash[2];  // src: GUESS (low) CRC32 of key
-                    BSCRC32_CRC_4Bytes(hash, key);
-                    bool hit = false;  // src: GUESS (medium) visited-set lookup hit
-                    if (visited->entries != 0) {
-                        // walk the hash bucket chain looking for key
-                        Struct_14017e9b0_bucket* bucket = (Struct_14017e9b0_bucket*)((unsigned long long)((visited->capacity - 1U) & hash[0]) * 0x10 +  // src: GUESS (low)
-                                                                                     visited->entries);  // src: GUESS (medium) hash bucket
-                        long long nextNode = bucket->nextNode;  // src: GUESS (low)
-                        while (nextNode != 0) {
-                            if (*(int*)bucket == key) {
-                                flag = ((int*)bucket)[1];
-                                hit = true;
-                                break;
-                            }
-                            bucket = (Struct_14017e9b0_bucket*)*(int**)&bucket->nextNode;
-                            nextNode = (long long)bucket - visited->sentinel;
-                        }
-                    }
-                    if (!hit) {
-                        // not yet visited: record key in the visited-set, then recurse into its children
-                        CRC32Calculator_SizeOf32((void*)((long long)visited + 8), &key, &flag);
-                        int tmp;  // src: GUESS (low) out-slot for recursion
-                        int* res = sub_14017e9b0(&tmp, (BaseExtraList*)(childRef2 + 0x70), visited);  // src: GUESS (low) recursion result
-                        *outState = *res;
-                    }
-                }
-                cur = (Struct_14017e9b0_cur*)cur->next;
-                if (childRef2 != 0) niRelease(childRef2);
-            }
+            cur = (Struct_14017e9b0_cur*)cur->next;
+            if (refToRelease != 0) niRelease((long long)refToRelease);
         }
-        return outState;  // src: GUESS (low)
-    } catch (...) { throw; }
+
+        // pass 2: recursive DFS, memoised through the visited-set
+        unsigned char flag = 1;  // src: GUESS (medium) cached result of recursive DFS
+        cur = (Struct_14017e9b0_cur*)((long long)holder->data + 0x10);
+        while (cur != 0 && (key = cur->roomHandle) != 0 && *outState == BSUntypedPointerHandle_16_10_hNull) {
+            long long childRef2 = 0;  // src: GUESS (medium) resolved child ref
+            BSPointerHandleManagerInterface_GetSmartPointer(&key, &childRef2);
+            if (childRef2 != 0) {
+                unsigned hash[2];  // src: GUESS (low) CRC32 of key
+                BSCRC32_CRC_4Bytes(hash, key);
+                bool hit = false;  // src: GUESS (medium) visited-set lookup hit
+                if (visited->entries != 0) {
+                    // walk the hash bucket chain looking for key
+                    Struct_14017e9b0_bucket* bucket = (Struct_14017e9b0_bucket*)((unsigned long long)((visited->capacity - 1U) & hash[0]) * 0x10 +  // src: GUESS (low)
+                                                                                 visited->entries);  // src: GUESS (medium) hash bucket
+                    long long nextNode = bucket->nextNode;  // src: GUESS (low)
+                    while (nextNode != 0) {
+                        if (*(int*)bucket == key) {
+                            flag = ((int*)bucket)[1];
+                            hit = true;
+                            break;
+                        }
+                        bucket = (Struct_14017e9b0_bucket*)*(int**)&bucket->nextNode;
+                        nextNode = (long long)bucket - visited->sentinel;
+                    }
+                }
+                if (!hit) {
+                    // not yet visited: record key in the visited-set, then recurse into its children
+                    CRC32Calculator_SizeOf32((void*)((long long)visited + 8), &key, &flag);
+                    int tmp;  // src: GUESS (low) out-slot for recursion
+                    int* res = sub_14017e9b0(&tmp, (BaseExtraList*)(childRef2 + 0x70), visited);  // src: GUESS (low) recursion result
+                    *outState = *res;
+                }
+            }
+            cur = (Struct_14017e9b0_cur*)cur->next;
+            if (childRef2 != 0) niRelease(childRef2);
+        }
+    }
+    return outState;  // src: GUESS (low)
 }

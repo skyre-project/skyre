@@ -13,27 +13,23 @@ struct Rec {
 };
 }
 
-extern "C" long long* sub_14131f840(long long* object /* src: GUESS (low) */, long long error /* src: GUESS (medium) */, long long* callback /* src: GUESS (medium) */) {
+extern "C" long long* sub_14131f840(long long* object /* src: GUESS (low) */, long long error /* src: GUESS (medium) */, long long* callback /* src: GUESS (medium) */) throw(...) {
     volatile int st;
     long long queueStorage;
-    try {
-        st = 0;
-        bnet_AsyncOperationProxy_AsyncOperationProxy_Failed((Proxy*)object, (void*)error);
-        st = 1;
-        *(long long*)(*callback + 0x88) = error;
-        long long t = object[1];
-        *(long long*)(*callback + 0x78) = t;
-        Rec r;
-        r.obj = *callback;
-        r.fn = (void (*)(long long))callback[1];
-        *callback = 0;
-        callback[1] = 0;
-        long long* callbackQueue = bnet_GetCallbackQueue(&queueStorage);
-        bnet_JobQueueSet_Push_dd9e0((char**)callbackQueue, (long long*)&r);
-        if (r.fn)
-            r.fn(r.obj);
-    } catch (...) {
-        throw;
-    }
+    st = 0;
+    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed((Proxy*)object, (void*)error);
+    st = 1;
+    *(long long*)(*callback + 0x88) = error;
+    long long t = object[1];
+    *(long long*)(*callback + 0x78) = t;
+    Rec r;
+    r.obj = *callback;
+    r.fn = (void (*)(long long))callback[1];
+    *callback = 0;
+    callback[1] = 0;
+    long long* callbackQueue = bnet_GetCallbackQueue(&queueStorage);
+    bnet_JobQueueSet_Push_dd9e0((char**)callbackQueue, (long long*)&r);
+    if (r.fn)
+        r.fn(r.obj);
     return object;
 }

@@ -1,7 +1,7 @@
 // name: bnet::SessionResumeTokenRequest::SessionResumeTokenRequest  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141b114d0 and stores the arguments; class from the error texts of its answer handler)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Builds the /get-login-token request object: vtables, moved payload, Accept header, and body pair; releases a2 refs.
-#include "types/Struct_14134dc00.h"
+#include "bnet_request_object.h"
 #include <intrin.h>
 #include <stddef.h>
 #include "global_names.h"
@@ -41,19 +41,19 @@ extern "C" void AddSessionTokenHeader(void* self, void* pair, int flag);  // 141
 extern "C" void bnet_Request_AddMaskedResponseField(void* self, void* name);  // 1413d45f0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char* sub_141414380(Struct_14134dc00* self, void** session /* src: GUESS (medium) */, void** arguments /* src: GUESS (medium) */) {
+extern "C" char* sub_141414380(bnet::JsonRequest* self, void** session /* src: GUESS (medium) */, void** arguments /* src: GUESS (medium) */) {
     bnet_Request_ctor_d39a0(self, 0x10, str_getLoginToken, 0, 0, 1);
-    self->unk00 = bnet_SessionResumeTokenRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&self->jsonWriter);
-    self->callback = arguments[0];
-    self->callbackDeleter = arguments[1];
+    bnet::SetVtbl(self, bnet_SessionResumeTokenRequest_Base_vftable);
+    JsonWriter_ctor_ffec0(bnet::WriterOf(self));
+    self->callback.object = arguments[0];
+    self->callback.deleter = (void (*)(void*))arguments[1];
     arguments[0] = 0;
     arguments[1] = 0;
     self->error = 0;
     bnet_Request_AddAgentHeader_14630(self);
     const wchar_t* contentType = L"application/json";
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, (void**)&contentType);
-    self->unk00 = DAT_141b114d0;
+    bnet::SetVtbl(self, DAT_141b114d0);
     bnet_Request_AddStandardHeaders(self);
     sub_1413d4070();
     void* copy[2];

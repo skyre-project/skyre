@@ -4,19 +4,16 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 
 // Opaque_14084c0c0_outResult: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14084c0c0_outResult;
-
-
 
 
 extern "C" char DAT_141943b88[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 typedef unsigned long long u64;
 struct Map;
-extern "C" bool BSScatterTable_Insert_0d6f0(Map* m, int* pkey, u64* pval, void* extra);  // 14080d6f0
-extern "C" void* BSTSingletonImplicit_QInstance_0dc90(void);  // 14080dc90
 extern "C" unsigned int CombatMagicCasterBoundItem_GetObjectType_50870(void* p);  // 140850870
 extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_4dbd0(void);  // 14084dbd0
 extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_4f520(void);  // 14084f520
@@ -63,12 +60,6 @@ extern "C" char DAT_14194c450[];
 extern "C" char DAT_14194c470[];
 extern "C" char DAT_14194c490[];
 extern "C" char DAT_14194c4b0[];
-namespace {
-struct Guard {
-    void** p;
-    __forceinline ~Guard() {}
-};
-}
 // sub_14084bcc0: builds six AutoRegisterCombatObject slots at a1[0..5], registering each slot's factory in the global map.
 struct Map_14084bcc0;
 extern "C" char DAT_141948d40[];
@@ -147,7 +138,6 @@ extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_4fbe0(void);  //
 extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_50450(void);  // 140850450
 extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_4eb00(void);  // 14084eb00
 extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_4f370(void);  // 14084f370
-#define REG(i) do { try { BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), (int*)&key, (u64*)&val, &out); } catch (...) { throw; } } while (0)
 extern "C" unsigned int CombatMagicCasterWard_GetObjectType_50ef0(void* self);  // 140850ef0
 extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_4e320(void);  // 14084e320
 extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_4fc70(void);  // 14084fc70
@@ -1298,236 +1288,100 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 // sub_14084aac0: constructs 6 AutoRegister combat-magic-caster slots (vtable ptrs at a1[0..5]) via factory registration.
 AutoRegisterCombatObject* AutoRegisterCombatObject::sub_14084aac0() {
     SKD_FN(14084aac0);
-    unsigned int key;  // src: GUESS (medium)
-    AutoRegisterCombatObject* valuePtr;  // src: GUESS (medium)
-    u64 extra;  // src: GUESS (low)
-
-    // Each slot: write the vtable pointer, register it under its type-id key, then restore the slot.
-    key = CombatMagicCasterBoundItem_GetObjectType_50870(this);  // src: GUESS (low)
-    ((void**)this)[0] = AutoRegisterFactory_int_CombatObject_256_vftable_76;
-    valuePtr = this;
-    BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), (int*)&key, (u64*)&valuePtr, &extra);
-    ((void**)this)[0] = AutoRegisterCombatObject_CombatMagicCasterBoundItem_vftable;
-
-    key = CombatInventoryItemMagicT_GetObjectType_4dbd0();
-    ((void**)this)[1] = AutoRegisterFactory_int_CombatObject_256_vftable_77;
-    valuePtr = (AutoRegisterCombatObject*)((void**)this + 1);
-    BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), (int*)&key, (u64*)&valuePtr, &extra);
-    ((void**)this)[1] = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_13;
-
-    key = CombatInventoryItemMagicT_GetObjectType_4f520();
-    ((void**)this)[2] = AutoRegisterFactory_int_CombatObject_256_vftable_78;
-    valuePtr = (AutoRegisterCombatObject*)((void**)this + 2);
-    BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), (int*)&key, (u64*)&valuePtr, &extra);
-    ((void**)this)[2] = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_14;
-
-    key = CombatInventoryItemMagicT_GetObjectType_4fd90();
-    ((void**)this)[3] = AutoRegisterFactory_int_CombatObject_256_vftable_79;
-    valuePtr = (AutoRegisterCombatObject*)((void**)this + 3);
-    BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), (int*)&key, (u64*)&valuePtr, &extra);
-    ((void**)this)[3] = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_14;
-
-    key = CombatInventoryItemMagicT_GetObjectType_4e440();
-    ((void**)this)[4] = AutoRegisterFactory_int_CombatObject_256_vftable_80;
-    valuePtr = (AutoRegisterCombatObject*)((void**)this + 4);
-    BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), (int*)&key, (u64*)&valuePtr, &extra);
-    ((void**)this)[4] = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_14;
-
-    key = CombatInventoryItemMagicT_GetObjectType_4ecb0();
-    ((void**)this)[5] = AutoRegisterFactory_int_CombatObject_256_vftable_81;
-    valuePtr = (AutoRegisterCombatObject*)((void**)this + 5);
-    BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), (int*)&key, (u64*)&valuePtr, &extra);
-
-    // Final pass: install the remaining vtable pointers for the finished slots.
-    ((void**)this)[0] = AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable;
-    ((void**)this)[1] = AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_AutoRegisterCombatObject;
-    ((void**)this)[2] = AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_AutoRegisterCombatObject_2;
-    ((void**)this)[3] = AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_AutoRegisterCombatObject_3;
-    ((void**)this)[4] = AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_AutoRegisterCombatObject_4;
-    ((void**)this)[5] = AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_AutoRegisterCombatObject_5;
-    return this;  // src: GUESS (low)
+    auto_register::Creator* creators = (auto_register::Creator*)this;
+    creator_managers::RegisterCombatObject(creators[0], CombatMagicCasterBoundItem_GetObjectType_50870(this), AutoRegisterFactory_int_CombatObject_256_vftable_76,
+                                           AutoRegisterCombatObject_CombatMagicCasterBoundItem_vftable);
+    creator_managers::RegisterCombatObject(creators[1], CombatInventoryItemMagicT_GetObjectType_4dbd0(), AutoRegisterFactory_int_CombatObject_256_vftable_77,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_13);
+    creator_managers::RegisterCombatObject(creators[2], CombatInventoryItemMagicT_GetObjectType_4f520(), AutoRegisterFactory_int_CombatObject_256_vftable_78,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_14);
+    creator_managers::RegisterCombatObject(creators[3], CombatInventoryItemMagicT_GetObjectType_4fd90(), AutoRegisterFactory_int_CombatObject_256_vftable_79,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_14);
+    creator_managers::RegisterCombatObject(creators[4], CombatInventoryItemMagicT_GetObjectType_4e440(), AutoRegisterFactory_int_CombatObject_256_vftable_80,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_14);
+    creator_managers::RegisterCombatObject(creators[5], CombatInventoryItemMagicT_GetObjectType_4ecb0(), AutoRegisterFactory_int_CombatObject_256_vftable_81);
+    creators[0].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable;
+    creators[1].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_AutoRegisterCombatObject;
+    creators[2].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_AutoRegisterCombatObject_2;
+    creators[3].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_AutoRegisterCombatObject_3;
+    creators[4].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_AutoRegisterCombatObject_4;
+    creators[5].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_AutoRegisterCombatObject_5;
+    return this;
 }
 
 // sub_14084aec0  name: CombatMagicCaster_AutoRegisterFactories  // src: GUESS (confidence: medium) (fills six factory slots, registers each key in a global map, then sets vtable pointers)
 // sub_14084aec0: AutoRegister combat-object table init (6 factory slots + CombatMagicCaster vtables)
 AutoRegisterCombatObject* AutoRegisterCombatObject::CombatMagicCaster_AutoRegisterFactories() {
     SKD_FN(14084aec0);
-    Guard guard = { ((void**)this) };  // src: GUESS (medium)
-    void** slot0 = (void**)this;  // src: GUESS (medium)
-    unsigned int lookupKey;  // src: GUESS (medium)
-    AutoRegisterCombatObject* lookupVal;  // src: GUESS (medium)
-
-    lookupKey = CombatMagicCasterDisarm_GetObjectType_50970(this);  // src: GUESS (low)
-    *slot0 = AutoRegisterFactory_int_CombatObject_256_vftable_52;
-    lookupVal = (AutoRegisterCombatObject*)slot0;
-    {
-        Map* table = (Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8);  // src: GUESS (low)
-        ((bool (*)(Map* m, int* pkey, unsigned long long* pval))BSScatterTable_Insert_0d6f0)(table, (int*)&lookupKey, (unsigned long long*)&lookupVal);
-    }
-    *slot0 = AutoRegisterCombatObject_CombatMagicCasterDisarm_vftable;
-
-    void** slot1 = (void**)this + 1;  // src: GUESS (medium)
-    guard.p = slot1;
-    lookupKey = CombatInventoryItemMagicT_GetObjectType_4dcf0();
-    *slot1 = AutoRegisterFactory_int_CombatObject_256_vftable_53;
-    lookupVal = (AutoRegisterCombatObject*)slot1;
-    {
-        Map* table = (Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8);  // src: GUESS (low)
-        ((bool (*)(Map* m, int* pkey, unsigned long long* pval))BSScatterTable_Insert_0d6f0)(table, (int*)&lookupKey, (unsigned long long*)&lookupVal);
-    }
-    *slot1 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_9;
-
-    void** slot2 = (void**)this + 2;  // src: GUESS (medium)
-    guard.p = slot2;
-    lookupKey = CombatInventoryItemMagicT_GetObjectType_4f640();
-    *slot2 = AutoRegisterFactory_int_CombatObject_256_vftable_54;
-    lookupVal = (AutoRegisterCombatObject*)slot2;
-    {
-        Map* table = (Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8);  // src: GUESS (low)
-        ((bool (*)(Map* m, int* pkey, unsigned long long* pval))BSScatterTable_Insert_0d6f0)(table, (int*)&lookupKey, (unsigned long long*)&lookupVal);
-    }
-    *slot2 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_10;
-
-    void** slot3 = (void**)this + 3;  // src: GUESS (medium)
-    guard.p = slot3;
-    lookupKey = CombatInventoryItemMagicT_GetObjectType_4feb0();
-    *slot3 = AutoRegisterFactory_int_CombatObject_256_vftable_55;
-    lookupVal = (AutoRegisterCombatObject*)slot3;
-    {
-        Map* table = (Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8);  // src: GUESS (low)
-        ((bool (*)(Map* m, int* pkey, unsigned long long* pval))BSScatterTable_Insert_0d6f0)(table, (int*)&lookupKey, (unsigned long long*)&lookupVal);
-    }
-    *slot3 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_10;
-
-    void** slot4 = (void**)this + 4;  // src: GUESS (medium)
-    guard.p = slot4;
-    lookupKey = CombatInventoryItemMagicT_GetObjectType_4e560();
-    *slot4 = AutoRegisterFactory_int_CombatObject_256_vftable_56;
-    lookupVal = (AutoRegisterCombatObject*)slot4;
-    {
-        Map* table = (Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8);  // src: GUESS (low)
-        ((bool (*)(Map* m, int* pkey, unsigned long long* pval))BSScatterTable_Insert_0d6f0)(table, (int*)&lookupKey, (unsigned long long*)&lookupVal);
-    }
-    *slot4 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_10;
-
-    void** slot5 = (void**)this + 5;  // src: GUESS (medium)
-    guard.p = slot5;
-    lookupKey = CombatInventoryItemMagicT_GetObjectType_4edd0();
-    *slot5 = AutoRegisterFactory_int_CombatObject_256_vftable_57;
-    lookupVal = (AutoRegisterCombatObject*)slot5;
-    {
-        Map* table = (Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8);  // src: GUESS (low)
-        ((bool (*)(Map* m, int* pkey, unsigned long long* pval))BSScatterTable_Insert_0d6f0)(table, (int*)&lookupKey, (unsigned long long*)&lookupVal);
-    }
-
-    *slot0 = AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable;
-    *slot1 = AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_AutoRegisterCombatObject;
-    *slot2 = AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_AutoRegisterCombatObject_2;
-    *slot3 = AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_AutoRegisterCombatObject_3;
-    *slot4 = AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_AutoRegisterCombatObject_4;
-    *slot5 = AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_AutoRegisterCombatObject_5;
-    return this;  // src: GUESS (low)
+    auto_register::Creator* creators = (auto_register::Creator*)this;
+    creator_managers::RegisterCombatObject(creators[0], CombatMagicCasterDisarm_GetObjectType_50970(this), AutoRegisterFactory_int_CombatObject_256_vftable_52,
+                                           AutoRegisterCombatObject_CombatMagicCasterDisarm_vftable);
+    creator_managers::RegisterCombatObject(creators[1], CombatInventoryItemMagicT_GetObjectType_4dcf0(), AutoRegisterFactory_int_CombatObject_256_vftable_53,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_9);
+    creator_managers::RegisterCombatObject(creators[2], CombatInventoryItemMagicT_GetObjectType_4f640(), AutoRegisterFactory_int_CombatObject_256_vftable_54,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_10);
+    creator_managers::RegisterCombatObject(creators[3], CombatInventoryItemMagicT_GetObjectType_4feb0(), AutoRegisterFactory_int_CombatObject_256_vftable_55,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_10);
+    creator_managers::RegisterCombatObject(creators[4], CombatInventoryItemMagicT_GetObjectType_4e560(), AutoRegisterFactory_int_CombatObject_256_vftable_56,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_10);
+    creator_managers::RegisterCombatObject(creators[5], CombatInventoryItemMagicT_GetObjectType_4edd0(), AutoRegisterFactory_int_CombatObject_256_vftable_57);
+    creators[0].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable;
+    creators[1].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_AutoRegisterCombatObject;
+    creators[2].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_AutoRegisterCombatObject_2;
+    creators[3].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_AutoRegisterCombatObject_3;
+    creators[4].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_AutoRegisterCombatObject_4;
+    creators[5].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_AutoRegisterCombatObject_5;
+    return this;
 }
 
 // sub_14084bcc0  name: AutoRegisterCombatObject::InitSlots  // src: GUESS (confidence: medium) (fills six slots, inserts each factory into a global map, returns the slot array)
 // sub_14084bcc0: builds six AutoRegisterCombatObject slots at a1[0..5], registering each slot's factory in the global map.
 void** AutoRegisterCombatObject::InitSlots() {
     SKD_FN(14084bcc0);
-    void** slots /* src: GUESS (medium) */ = (void**)this;
-    unsigned long long extraOut;  // src: GUESS (low) shared out-param for the map insert
-    unsigned int slotKey;         // src: GUESS (medium) key returned by each sub_ call
-    AutoRegisterCombatObject* slotRef;                // src: GUESS (low) address of the current slot
-    slotKey = CombatMagicCasterScript_GetObjectType_50cf0(slots);  // src: GUESS (low)
-    slots[0] = AutoRegisterFactory_int_CombatObject_256_vftable_17;
-    slotRef = (AutoRegisterCombatObject*)slots;
-    // the registry map sits at +8 inside the singleton returned by sub_14080dc90
-    ((bool (*)(Map_14084bcc0* m, int* pkey, unsigned long long* pval, void* extra))BSScatterTable_Insert_0d6f0)((Map_14084bcc0*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), (int*)&slotKey, (unsigned long long*)&slotRef, &extraOut);
-    slots[0] = AutoRegisterCombatObject_CombatMagicCasterScript_vftable;
-    slotKey = CombatInventoryItemMagicT_GetObjectType_4e0e0();
-    slots[1] = AutoRegisterFactory_int_CombatObject_256_vftable_19;
-    slotRef = (AutoRegisterCombatObject*)(slots + 1);
-    ((bool (*)(Map_14084bcc0* m, int* pkey, unsigned long long* pval, void* extra))BSScatterTable_Insert_0d6f0)((Map_14084bcc0*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), (int*)&slotKey, (unsigned long long*)&slotRef, &extraOut);
-    slots[1] = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_4;
-    slotKey = CombatInventoryItemMagicT_GetObjectType_4fa30();
-    slots[2] = AutoRegisterFactory_int_CombatObject_256_vftable_21;
-    slotRef = (AutoRegisterCombatObject*)(slots + 2);
-    ((bool (*)(Map_14084bcc0* m, int* pkey, unsigned long long* pval, void* extra))BSScatterTable_Insert_0d6f0)((Map_14084bcc0*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), (int*)&slotKey, (unsigned long long*)&slotRef, &extraOut);
-    slots[2] = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_5;
-    slotKey = CombatInventoryItemMagicT_GetObjectType_502a0();
-    slots[3] = AutoRegisterFactory_int_CombatObject_256_vftable_23;
-    slotRef = (AutoRegisterCombatObject*)(slots + 3);
-    ((bool (*)(Map_14084bcc0* m, int* pkey, unsigned long long* pval, void* extra))BSScatterTable_Insert_0d6f0)((Map_14084bcc0*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), (int*)&slotKey, (unsigned long long*)&slotRef, &extraOut);
-    slots[3] = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_5;
-    slotKey = CombatInventoryItemMagicT_GetObjectType_4e950();
-    slots[4] = AutoRegisterFactory_int_CombatObject_256_vftable_25;
-    slotRef = (AutoRegisterCombatObject*)(slots + 4);
-    ((bool (*)(Map_14084bcc0* m, int* pkey, unsigned long long* pval, void* extra))BSScatterTable_Insert_0d6f0)((Map_14084bcc0*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), (int*)&slotKey, (unsigned long long*)&slotRef, &extraOut);
-    slots[4] = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_5;
-    slotKey = CombatInventoryItemMagicT_GetObjectType_4f1c0();
-    slots[5] = AutoRegisterFactory_int_CombatObject_256_vftable_27;
-    slotRef = (AutoRegisterCombatObject*)(slots + 5);
-    ((bool (*)(Map_14084bcc0* m, int* pkey, unsigned long long* pval, void* extra))BSScatterTable_Insert_0d6f0)((Map_14084bcc0*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), (int*)&slotKey, (unsigned long long*)&slotRef, &extraOut);
-    // Final pass: replace the registered factories with the slot's stored globals.
-    slots[0] = AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable;
-    slots[1] = AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_AutoRegisterCombatObject;
-    slots[2] = AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_AutoRegisterCombatObject_2;
-    slots[3] = AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_AutoRegisterCombatObject_3;
-    slots[4] = AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_AutoRegisterCombatObject_4;
-    slots[5] = AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_AutoRegisterCombatObject_5;
-    return slots;  // src: GUESS (low)
+    auto_register::Creator* creators = (auto_register::Creator*)this;
+    creator_managers::RegisterCombatObject(creators[0], CombatMagicCasterScript_GetObjectType_50cf0((void**)this), AutoRegisterFactory_int_CombatObject_256_vftable_17,
+                                           AutoRegisterCombatObject_CombatMagicCasterScript_vftable);
+    creator_managers::RegisterCombatObject(creators[1], CombatInventoryItemMagicT_GetObjectType_4e0e0(), AutoRegisterFactory_int_CombatObject_256_vftable_19,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_4);
+    creator_managers::RegisterCombatObject(creators[2], CombatInventoryItemMagicT_GetObjectType_4fa30(), AutoRegisterFactory_int_CombatObject_256_vftable_21,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_5);
+    creator_managers::RegisterCombatObject(creators[3], CombatInventoryItemMagicT_GetObjectType_502a0(), AutoRegisterFactory_int_CombatObject_256_vftable_23,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_5);
+    creator_managers::RegisterCombatObject(creators[4], CombatInventoryItemMagicT_GetObjectType_4e950(), AutoRegisterFactory_int_CombatObject_256_vftable_25,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_5);
+    creator_managers::RegisterCombatObject(creators[5], CombatInventoryItemMagicT_GetObjectType_4f1c0(), AutoRegisterFactory_int_CombatObject_256_vftable_27);
+    creators[0].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable;
+    creators[1].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_AutoRegisterCombatObject;
+    creators[2].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_AutoRegisterCombatObject_2;
+    creators[3].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_AutoRegisterCombatObject_3;
+    creators[4].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_AutoRegisterCombatObject_4;
+    creators[5].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_AutoRegisterCombatObject_5;
+    return (void**)this;
 }
 
 // sub_14084c0c0  name: CombatInventoryItemMagicT_RegisterFactories  // src: GUESS (confidence: medium) (registers six factory slots keyed by per-type hash callees, including CombatInventoryItemMagicT_Hash)
 // AutoRegister combat-magic caster summon: registers six factory slots in slots[0..5] and returns slots.
 AutoRegisterCombatObject* AutoRegisterCombatObject::CombatInventoryItemMagicT_RegisterFactories() {
     SKD_FN(14084c0c0);
-    Guard_14084c0c0 guard = { ((void**)this) };  // src: GUESS (medium)
-    unsigned int key;         // src: GUESS (medium)
-    void** slotPtr;           // src: GUESS (medium)
-    Opaque_14084c0c0_outResult* outResult;          // src: GUESS (low)
-
-    key = CombatMagicCasterSummon_GetObjectType_50df0(this);  // src: GUESS (low)
-    ((void**)this)[0] = AutoRegisterFactory_int_CombatObject_256_vftable_40;
-    slotPtr = (void**)this;
-    ((RegFn)BSScatterTable_Insert_0d6f0)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, (int*)&key, (u64*)&slotPtr, &outResult);
-    ((void**)this)[0] = AutoRegisterCombatObject_CombatMagicCasterSummon_vftable;
-
-    key = CombatInventoryItemMagicT_GetObjectType_4e200();
-    ((void**)this)[1] = AutoRegisterFactory_int_CombatObject_256_vftable_41;
-    slotPtr = (void**)this + 1;
-    ((RegFn)BSScatterTable_Insert_0d6f0)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, (int*)&key, (u64*)&slotPtr, &outResult);
-    ((void**)this)[1] = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_7;
-
-    key = CombatInventoryItemMagicT_GetObjectType_4fb50();
-    ((void**)this)[2] = AutoRegisterFactory_int_CombatObject_256_vftable_42;
-    slotPtr = (void**)this + 2;
-    ((RegFn)BSScatterTable_Insert_0d6f0)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, (int*)&key, (u64*)&slotPtr, &outResult);
-    ((void**)this)[2] = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_8;
-
-    key = CombatInventoryItemMagicT_GetObjectType_503c0();
-    ((void**)this)[3] = AutoRegisterFactory_int_CombatObject_256_vftable_43;
-    slotPtr = (void**)this + 3;
-    ((RegFn)BSScatterTable_Insert_0d6f0)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, (int*)&key, (u64*)&slotPtr, &outResult);
-    ((void**)this)[3] = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_8;
-
-    key = CombatInventoryItemMagicT_GetObjectType_4ea70();
-    ((void**)this)[4] = AutoRegisterFactory_int_CombatObject_256_vftable_44;
-    slotPtr = (void**)this + 4;
-    ((RegFn)BSScatterTable_Insert_0d6f0)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, (int*)&key, (u64*)&slotPtr, &outResult);
-    ((void**)this)[4] = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_8;
-
-    key = CombatInventoryItemMagicT_GetObjectType_4f2e0();
-    ((void**)this)[5] = AutoRegisterFactory_int_CombatObject_256_vftable_45;
-    slotPtr = (void**)this + 5;
-    ((RegFn)BSScatterTable_Insert_0d6f0)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, (int*)&key, (u64*)&slotPtr, &outResult);
-
-    ((void**)this)[0] = AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable;
-    ((void**)this)[1] = AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_AutoRegisterCombatObject;
-    ((void**)this)[2] = AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_AutoRegisterCombatObject_2;
-    ((void**)this)[3] = AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_AutoRegisterCombatObject_3;
-    ((void**)this)[4] = AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_AutoRegisterCombatObject_4;
-    ((void**)this)[5] = AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_AutoRegisterCombatObject_5;
-    return this;  // src: GUESS (low)
+    auto_register::Creator* creators = (auto_register::Creator*)this;
+    creator_managers::RegisterCombatObject(creators[0], CombatMagicCasterSummon_GetObjectType_50df0(this), AutoRegisterFactory_int_CombatObject_256_vftable_40,
+                                           AutoRegisterCombatObject_CombatMagicCasterSummon_vftable);
+    creator_managers::RegisterCombatObject(creators[1], CombatInventoryItemMagicT_GetObjectType_4e200(), AutoRegisterFactory_int_CombatObject_256_vftable_41,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_7);
+    creator_managers::RegisterCombatObject(creators[2], CombatInventoryItemMagicT_GetObjectType_4fb50(), AutoRegisterFactory_int_CombatObject_256_vftable_42,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_8);
+    creator_managers::RegisterCombatObject(creators[3], CombatInventoryItemMagicT_GetObjectType_503c0(), AutoRegisterFactory_int_CombatObject_256_vftable_43,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_8);
+    creator_managers::RegisterCombatObject(creators[4], CombatInventoryItemMagicT_GetObjectType_4ea70(), AutoRegisterFactory_int_CombatObject_256_vftable_44,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_8);
+    creator_managers::RegisterCombatObject(creators[5], CombatInventoryItemMagicT_GetObjectType_4f2e0(), AutoRegisterFactory_int_CombatObject_256_vftable_45);
+    creators[0].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable;
+    creators[1].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_AutoRegisterCombatObject;
+    creators[2].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_AutoRegisterCombatObject_2;
+    creators[3].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_AutoRegisterCombatObject_3;
+    creators[4].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_AutoRegisterCombatObject_4;
+    creators[5].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_AutoRegisterCombatObject_5;
+    return this;
 }
 
 // sub_14084c2c0  name: AutoRegisterCombatMagicCaster::AutoRegisterCombatMagicCaster  // src: GUESS (confidence: medium) (installs vtables per slot, registers each slot in the BSTCreateFactoryManager map, returns the objec)
@@ -1537,96 +1391,49 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::CombatInventoryItemMagicT_Re
 // most-derived vtables for all six slots.
 AutoRegisterCombatObject* AutoRegisterCombatObject::AutoRegisterCombatMagicCaster_14084c2c0() {
     SKD_FN(14084c2c0);
-    unsigned int key;  // src: GUESS (medium) factory id for the current slot
-    AutoRegisterCombatObject* val;         // src: GUESS (medium) pointer to the slot being registered
-    char out[8];       // src: GUESS (low) hidden out-parameter for the registration call
-    try {
-    key = CombatMagicCasterTargetEffect_GetObjectType_50e70(this);  // src: GUESS (low)
-    ((void**)this)[0] = AutoRegisterFactory_int_CombatObject_256_vftable_88;
-    val = this;
-    REG(0);
-    ((void**)this)[0] = AutoRegisterCombatObject_CombatMagicCasterTargetEffect_vftable;
-    key = CombatInventoryItemMagicT_GetObjectType_4e290();
-    ((void**)this)[1] = AutoRegisterFactory_int_CombatObject_256_vftable_89;
-    val = (AutoRegisterCombatObject*)((void**)this + 1);
-    REG(1);
-    ((void**)this)[1] = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_15;
-    key = CombatInventoryItemMagicT_GetObjectType_4fbe0();
-    ((void**)this)[2] = AutoRegisterFactory_int_CombatObject_256_vftable_90;
-    val = (AutoRegisterCombatObject*)((void**)this + 2);
-    REG(2);
-    ((void**)this)[2] = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable;
-    key = CombatInventoryItemMagicT_GetObjectType_50450();
-    ((void**)this)[3] = AutoRegisterFactory_int_CombatObject_256_vftable;
-    val = (AutoRegisterCombatObject*)((void**)this + 3);
-    REG(3);
-    ((void**)this)[3] = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable;
-    key = CombatInventoryItemMagicT_GetObjectType_4eb00();
-    ((void**)this)[4] = AutoRegisterFactory_int_CombatObject_256_vftable_2;
-    val = (AutoRegisterCombatObject*)((void**)this + 4);
-    REG(4);
-    ((void**)this)[4] = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable;
-    key = CombatInventoryItemMagicT_GetObjectType_4f370();
-    ((void**)this)[5] = AutoRegisterFactory_int_CombatObject_256_vftable_3;
-    val = (AutoRegisterCombatObject*)((void**)this + 5);
-    REG(5);
-
-    // Final pass: install the most-derived vtable in every slot.
-    ((void**)this)[0] = AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable;
-    ((void**)this)[1] = AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_AutoRegisterCombatObject;
-    ((void**)this)[2] = AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_AutoRegisterCombatObject_2;
-    ((void**)this)[3] = AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_AutoRegisterCombatObject_3;
-    ((void**)this)[4] = AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_AutoRegisterCombatObject_4;
-    ((void**)this)[5] = AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_AutoRegisterCombatObject_5;
-    return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    auto_register::Creator* creators = (auto_register::Creator*)this;
+    creator_managers::RegisterCombatObject(creators[0], CombatMagicCasterTargetEffect_GetObjectType_50e70(this), AutoRegisterFactory_int_CombatObject_256_vftable_88,
+                                           AutoRegisterCombatObject_CombatMagicCasterTargetEffect_vftable);
+    creator_managers::RegisterCombatObject(creators[1], CombatInventoryItemMagicT_GetObjectType_4e290(), AutoRegisterFactory_int_CombatObject_256_vftable_89,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_15);
+    creator_managers::RegisterCombatObject(creators[2], CombatInventoryItemMagicT_GetObjectType_4fbe0(), AutoRegisterFactory_int_CombatObject_256_vftable_90,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable);
+    creator_managers::RegisterCombatObject(creators[3], CombatInventoryItemMagicT_GetObjectType_50450(), AutoRegisterFactory_int_CombatObject_256_vftable,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable);
+    creator_managers::RegisterCombatObject(creators[4], CombatInventoryItemMagicT_GetObjectType_4eb00(), AutoRegisterFactory_int_CombatObject_256_vftable_2,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable);
+    creator_managers::RegisterCombatObject(creators[5], CombatInventoryItemMagicT_GetObjectType_4f370(), AutoRegisterFactory_int_CombatObject_256_vftable_3);
+    creators[0].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable;
+    creators[1].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_AutoRegisterCombatObject;
+    creators[2].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_AutoRegisterCombatObject_2;
+    creators[3].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_AutoRegisterCombatObject_3;
+    creators[4].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_AutoRegisterCombatObject_4;
+    creators[5].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_AutoRegisterCombatObject_5;
+    return this;
 }
 
 // sub_14084c4c0  name: CombatBehaviorSet::CombatBehaviorSet  // src: GUESS (confidence: low) (ctor writing six vtable-like slots and registering six factories into a global map)
 // sub_14084c4c0: ctor registering six CombatObject AutoRegister factories into a1[0..5] (returns a1)
 unsigned long long* AutoRegisterCombatObject::CombatBehaviorSet() {
     SKD_FN(14084c4c0);
-    unsigned long long extra;  // src: GUESS (low)
-    unsigned int key;  // src: GUESS (medium)
-    unsigned long long* pval;  // src: GUESS (medium)
-    // Each slot gets a provisional value, then the factory is registered in the global map.
-    key = CombatMagicCasterWard_GetObjectType_50ef0(this);
-    ((unsigned long long*)this)[0] = (unsigned long long)AutoRegisterFactory_int_CombatObject_256_vftable_28;
-    pval = (unsigned long long*)this;
-    BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), (int*)&key, (unsigned long long*)&pval, &extra);
-    ((unsigned long long*)this)[0] = (unsigned long long)AutoRegisterCombatObject_CombatMagicCasterWard_vftable;
-    key = CombatInventoryItemMagicT_GetObjectType_4e320();
-    ((unsigned long long*)this)[1] = (unsigned long long)AutoRegisterFactory_int_CombatObject_256_vftable_29;
-    pval = (unsigned long long*)this + 1;
-    BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), (int*)&key, (unsigned long long*)&pval, &extra);
-    ((unsigned long long*)this)[1] = (unsigned long long)AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_5;
-    key = CombatInventoryItemMagicT_GetObjectType_4fc70();
-    ((unsigned long long*)this)[2] = (unsigned long long)AutoRegisterFactory_int_CombatObject_256_vftable_30;
-    pval = (unsigned long long*)this + 2;
-    BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), (int*)&key, (unsigned long long*)&pval, &extra);
-    ((unsigned long long*)this)[2] = (unsigned long long)AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_6;
-    key = CombatInventoryItemMagicT_GetObjectType_504e0();
-    ((unsigned long long*)this)[3] = (unsigned long long)AutoRegisterFactory_int_CombatObject_256_vftable_31;
-    pval = (unsigned long long*)this + 3;
-    BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), (int*)&key, (unsigned long long*)&pval, &extra);
-    ((unsigned long long*)this)[3] = (unsigned long long)AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_6;
-    key = CombatInventoryItemMagicT_GetObjectType_4eb90();
-    ((unsigned long long*)this)[4] = (unsigned long long)AutoRegisterFactory_int_CombatObject_256_vftable_32;
-    pval = (unsigned long long*)this + 4;
-    BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), (int*)&key, (unsigned long long*)&pval, &extra);
-    ((unsigned long long*)this)[4] = (unsigned long long)AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_6;
-    key = CombatInventoryItemMagicT_GetObjectType_4f400();
-    ((unsigned long long*)this)[5] = (unsigned long long)AutoRegisterFactory_int_CombatObject_256_vftable_33;
-    pval = (unsigned long long*)this + 5;
-    BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), (int*)&key, (unsigned long long*)&pval, &extra);
-    ((unsigned long long*)this)[0] = (unsigned long long)AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable;
-    ((unsigned long long*)this)[1] = (unsigned long long)AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_AutoRegisterCombatObject;
-    ((unsigned long long*)this)[2] = (unsigned long long)AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_AutoRegisterCombatObject_2;
-    ((unsigned long long*)this)[3] = (unsigned long long)AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_AutoRegisterCombatObject_3;
-    ((unsigned long long*)this)[4] = (unsigned long long)AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_AutoRegisterCombatObject_4;
-    ((unsigned long long*)this)[5] = (unsigned long long)AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_AutoRegisterCombatObject_5;
+    auto_register::Creator* creators = (auto_register::Creator*)this;
+    creator_managers::RegisterCombatObject(creators[0], CombatMagicCasterWard_GetObjectType_50ef0(this), AutoRegisterFactory_int_CombatObject_256_vftable_28,
+                                           AutoRegisterCombatObject_CombatMagicCasterWard_vftable);
+    creator_managers::RegisterCombatObject(creators[1], CombatInventoryItemMagicT_GetObjectType_4e320(), AutoRegisterFactory_int_CombatObject_256_vftable_29,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_5);
+    creator_managers::RegisterCombatObject(creators[2], CombatInventoryItemMagicT_GetObjectType_4fc70(), AutoRegisterFactory_int_CombatObject_256_vftable_30,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_6);
+    creator_managers::RegisterCombatObject(creators[3], CombatInventoryItemMagicT_GetObjectType_504e0(), AutoRegisterFactory_int_CombatObject_256_vftable_31,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_6);
+    creator_managers::RegisterCombatObject(creators[4], CombatInventoryItemMagicT_GetObjectType_4eb90(), AutoRegisterFactory_int_CombatObject_256_vftable_32,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_6);
+    creator_managers::RegisterCombatObject(creators[5], CombatInventoryItemMagicT_GetObjectType_4f400(), AutoRegisterFactory_int_CombatObject_256_vftable_33);
+    creators[0].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable;
+    creators[1].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_AutoRegisterCombatObject;
+    creators[2].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_AutoRegisterCombatObject_2;
+    creators[3].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_AutoRegisterCombatObject_3;
+    creators[4].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_AutoRegisterCombatObject_4;
+    creators[5].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_AutoRegisterCombatObject_5;
     return ((unsigned long long*)this);
 }
 

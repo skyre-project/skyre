@@ -1,7 +1,7 @@
 // name: hkbStateMachine::beginTransition  // src: HAVOK_SDK (declared in hkbStateMachine.h; makes the transition effect for the transition and starts it, or changes the state at once)
 // sub_140af71c0 -- hkbStateMachine: begin a transition described by `ref` (from-state/transition/state-machine
 // triple + to-state).
-#include "types/Struct_140c40020.h"
+#include "types/hkbContext.h"
 #include "types/Struct_140af4600.h"
 #include "types/hkbStateMachine.h"
 #include "global_names.h"  // global names
@@ -113,7 +113,7 @@ extern "C" char* hkbBehaviorGraph_getNodeClone_ce3b0(void*, void*);  // 140ace3b
 extern "C" void* hkbBehaviorGraph_getOrCreateNodeClone(void*, void*);  // 140ace3f0
 extern "C" int hkbStateMachine_getStateIndex(void*, int, void*);  // 140af4a30
 extern "C" void* hkbStateMachine_getNestedStateMachineTemplate(void*, void*, int);  // 140af8b90
-extern "C" void hkbStateMachine_endTransition(hkbStateMachine*, int, Struct_140c40020*);  // 140af7730
+extern "C" void hkbStateMachine_endTransition(hkbStateMachine*, int, hkbContext*);  // 140af7730
 extern "C" unsigned short hkbBehaviorGraph_getUniqueIdForTransitionEffect(void*);  // 140acead0
 extern "C" void hkArrayUtil_reserve(void*, void*, int, int);  // 140aa36f0
 extern "C" void sub_140af37a0(void*);
@@ -135,7 +135,7 @@ __forceinline Transition* lookup(char* sm, char* graph, short state, short idx, 
 }
 __forceinline char* stateGen(char* sm, int idx) { return ((Struct_stateGen_idx*)(((char**)((hkbStateMachine*)sm)->states.data)[idx]))->unk58; }
 }
-extern "C" void sub_140af71c0(hkbStateMachine* self, Struct_140c40020* ctx, Ref* ref, bool flag) {
+extern "C" void sub_140af71c0(hkbStateMachine* self, hkbContext* ctx, Ref* ref, bool flag) {
     Struct_140af71c0_graph* graph = ((Struct_140af71c0_unk00*)ctx->character)->behaviorGraph;
     if (lookup((char*)self, (char*)graph, ref->fromState, ref->transition, ref->smId)->flags & 0x2000) {
         Struct_140af71c0_sm* sm;
@@ -221,6 +221,6 @@ done:
     *(unsigned char*)&self->stateOrTransitionChanged = 1;
     Struct_140af4600* g = (Struct_140af4600*)((Struct_140af71c0_unk00*)ctx->character)->behaviorGraph;
     g->hasStateChanged = (g->hasStateChanged != 0) | 1;
-    ctx->transitionFlags = 1;
+    (*(uint8_t*)&ctx->eventTriggeredTransition) = 1;
     self->delayedTransitions.size = 0;
 }

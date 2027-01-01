@@ -1,5 +1,6 @@
 // NiPSysEmitterSpeedCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysEmitterSpeedCtlr.h
+#include "ni_target_modifier.h"
 #include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/NiCloningProcess.h"
@@ -26,28 +27,11 @@ struct NiPSysEmitterSpeedCtlr : NiPSysModifierFloatCtlr {
 }  // namespace made
 
 namespace {
-// Struct_140faf620_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140faf620_unk00 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140faf620_unk00) == 0x18, "Struct_140faf620_unk00 layout");
-}
-
-namespace {
 struct Struct_140faf620_result;
 }
 
 namespace {
 struct Struct_140faf620_entry;
-}
-namespace {
-// Struct_140faf620_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140faf620_owner {
-    unsigned char _pad_0[0x168];
-    Struct_140faf620_entry* modifierListHead;  // 168  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140faf620_owner) == 0x170, "Struct_140faf620_owner layout");
 }
 
 namespace {
@@ -71,13 +55,6 @@ static_assert(sizeof(Struct_140faf620_entry) == 0x18, "Struct_140faf620_entry la
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" char DAT_141a63f50[];
 // module TLS +0x768
-namespace {
-struct TagRestore {
-    unsigned* slot;
-    unsigned old;
-    ~TagRestore() { *slot = old; }
-};
-}
 extern "C" char DAT_14331f1a0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
@@ -86,23 +63,10 @@ struct NiPSysModifierFloatCtlr;
 // sub_140faf3e0: allocate 0x60-byte NiPSysEmitterSpeedCtlr, construct it, call sub_140fc0920 with it, restore TLS tag.
 void** NiPSysEmitterSpeedCtlr::CreateClone(NiCloningProcess* cloning /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140faf3e0);
-    TagRestore g;  // src: GUESS (low) (RAII restore of the TLS tag)
-    g.slot = &tls_memContext;
-    g.old = tls_memContext;
-    tls_memContext = MC_GB_PARTICLES;
-
-    void** newCtlr;  // src: GUESS (medium)
-    NiPSysEmitterSpeedCtlr* mem = (NiPSysEmitterSpeedCtlr*)MemoryManager::Instance().Allocate(0x60ull, 0u, false);  // src: GUESS (low)
-    if (mem) {
-        mem->Construct();  // src: GUESS (low)
-        newCtlr = (void**)mem;
-        *newCtlr = NiPSysEmitterSpeedCtlr_vftable;
-    } else {
-        newCtlr = nullptr;
-    }
-
-    ((void (*)(void*, void*, void*))NiPSysModifierFloatCtlr_CopyMembers)(this, newCtlr, cloning);
-    return newCtlr;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    void** clone = (void**)new made::NiPSysEmitterSpeedCtlr;
+    ((void (*)(void*, void*, void*))NiPSysModifierFloatCtlr_CopyMembers)(this, clone, cloning);
+    return clone;
 }
 
 // sub_140faf5c0  name: NiPSysEmitterSpeedCtlr::NiPSysEmitterSpeedCtlr  // src: FO4_PDB (order: between 140faf3e0 and 140faf620; same size, bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 33, here 33)
@@ -125,41 +89,9 @@ NiPSysEmitterSpeedCtlr* NiPSysEmitterSpeedCtlr::Construct_140faf5f0() {
 }
 
 // sub_140faf620  name: NiPSysEmitterSpeedCtlr::InterpTargetIsCorrectType  // src: FNV_XBOX_PDB (vtable slot 0x3c of NiPSysEmitterSpeedCtlr, by order between named slots)
-// sub_140faf620: null-checked list walk over a2[0x2D] matching a1+0x50, then vcall/sentinel scan
 bool NiPSysEmitterSpeedCtlr::InterpTargetIsCorrectType(NiObjectNET* owner__p /* src: FO4_PDB */ /* src: GUESS (medium) */) {
     SKD_FN(140faf620);
-    Struct_140faf620_owner* owner = (Struct_140faf620_owner*)owner__p;
-    Struct_140faf620_entry* node;  // src: GUESS (low)
-    Struct_140faf620_entry* entry;  // src: GUESS (low)
-    Struct_140faf620_result* result;  // src: GUESS (low)
-    if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)owner))
-        goto fail;
-    node = owner->modifierListHead;
-    if (!node)
-        goto fail;
-    // find the list entry whose key matches this->unk50
-    for (;;) {
-        entry = node->unk10;
-        node = (Struct_140faf620_entry*)node->next;
-        if (entry) {
-            if (entry->unk10 == *(void**)&this->modifierName)
-                break;
-        }
-        if (!node)
-            goto fail;
-    }
-    result = (Struct_140faf620_result*)(*(void* (**)(void*))((Struct_140faf620_unk00*)entry->next)->unk10)(entry);
-    if (result) {
-        // walk the chain until the sentinel DAT_14331f1a0 is reached
-        while ((char*)result != NiPSysEmitter_ms_RTTI) {
-            result = result->next;
-            if (!result)
-                return 0;
-        }
-        return 1;
-    }
-fail:
-    return 0;
+    return modifier_ctlr::TargetHasModifier(this, owner__p, NiPSysEmitter_ms_RTTI);
 }
 
 // sub_140faf790  name: NiPSysEmitterSpeedCtlr::~NiPSysEmitterSpeedCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysEmitterSpeedCtlr, by order between named slots)

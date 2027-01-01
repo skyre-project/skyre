@@ -9,16 +9,12 @@ struct Struct_14102a680_self {
 static_assert(sizeof(Struct_14102a680_self) == 0x8, "Struct_14102a680_self layout");
 }
 
-extern "C" long long sub_14102a680(Struct_14102a680_self* self) {
+extern "C" long long sub_14102a680(Struct_14102a680_self* self) throw(...) {
     long long releaseResult;  // src: GUESS (medium)
-    try {
-        void* held = self->unk00;  // src: GUESS (medium)
-        if (held) {
-            releaseResult = (*(long long (**)(void*))(*(char**)held + 0x10))(held);
-            self->unk00 = 0;
-        }
-    } catch (...) {
-        throw;  // rethrow only; the try block is kept so the EH frame matches the original
+    void* held = self->unk00;  // src: GUESS (medium)
+    if (held) {
+        releaseResult = (*(long long (**)(void*))(*(char**)held + 0x10))(held);
+        self->unk00 = 0;
     }
     return releaseResult;  // src: GUESS (low)
 }

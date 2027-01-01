@@ -14,18 +14,12 @@ void BSResourceRecord::Destruct_140ed0310() {
     SKD_FN(140ed0310);
     clib::BSTArray<void>* self /* src: GUESS (high) */ = (clib::BSTArray<void>*)this;
     if (self->data) {
-        try {
-            BSTArrayHeapAllocator_Deallocate(self);
-        } catch (...) { throw; }
+        BSTArrayHeapAllocator_Deallocate(self);
         self->size = 0;
-        try {
-            BSTArrayBase_dtor_e0ca0(&self->size);
-        } catch (...) { throw; }
+        BSTArrayBase_dtor_e0ca0(&self->size);
         BSTArrayHeapAllocator_dtor(self);
     } else {
-        try {
-            BSTArrayBase_dtor_e0ca0(&self->size);
-        } catch (...) { throw; }
+        BSTArrayBase_dtor_e0ca0(&self->size);
         BSTArrayHeapAllocator_dtor(self);
     }
 }

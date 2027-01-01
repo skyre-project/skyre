@@ -24,7 +24,7 @@
 #include "global_names.h"  // global names
 #include "types/RefrInteraction.h"
 #include "types/TES.h"
-#include "types/Struct_1401d3420.h"
+#include "types/TESFileArray.h"
 #include "types/TESObjectCELL.h"
 #include "types/NiLight.h"
 #include "types/BSLight.h"
@@ -42,12 +42,11 @@
 #include "types/BGSTerrainManager.h"
 #include "types/TESWorldSpace.h"
 #include "types/NiRefObject.h"
-#include "types/Struct_1401bb0c0.h"
 #include "types/BSHandleRefObject.h"
 #include "types/Struct_14077c280.h"
 #include "types/IPostAnimationChannelUpdateFunctor.h"
 #include "types/BSTEventSource.h"
-#include "types/Struct_140547a50.h"
+#include "types/_nested.h"
 #include "types/TESBoundObject.h"
 #include "types/TESObjectARMO.h"
 #include "types/InventoryEntryData.h"
@@ -57,7 +56,7 @@
 #include "types/bhkCollisionFilter.h"
 #include "types/CombatController.h"
 #include "types/TESCombatStyle.h"
-#include "types/Struct_140563540.h"
+#include "types/CombatBlackboard.h"
 #include "types/MiddleHighUtil.h"
 #include "types/IAnimationSetCallbackFunctor.h"
 #include "types/HighProcessData.h"
@@ -343,8 +342,6 @@ extern "C" bool BSSoundHandle_Stop(void*);  // 140cc96a0
 extern "C" bool BSSoundHandle_Play(void*);  // 140cc95d0
 extern "C" void ExtraDataList_SetWeaponIdleSound(void*, void*);  // 140161160
 namespace {
-}
-namespace {
 // Struct_140728ae0_physics: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of bhkCharacterController at the same offsets
 struct Struct_140728ae0_physics {
@@ -374,15 +371,6 @@ static_assert(sizeof(Struct_140728ae0_physics) == 0x258, "Struct_140728ae0_physi
 extern "C" char DAT_1419ba670[];
 extern "C" Actor* BGSLoadFormData_GetActor(void*);  // 140637520
 extern "C" void bhkCharacterController_SetBumperEnabled(bhkCharacterController*, unsigned char);  // 141064810
-namespace {
-// Struct_14072ef10_P: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14072ef10_P {
-    unsigned char _pad_0[0x68];
-    long long nextObject;  // 68  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14072ef10_P) == 0x70, "Struct_14072ef10_P layout");
-}
-
 namespace {
 // Struct_14072ef10_ownerList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14072ef10_ownerList {
@@ -936,7 +924,7 @@ void AIProcess::LoadCharController(BGSLoadGameBuffer* stream /* src: GUESS (high
 // controller (form type 0x2b) via sub_1403c4440 when the earlier condition held, and calls sub_1406a2150(obj).
 bool AIProcess::CheckforNewPackage_MiddleHigh(Actor* obj, char flag) {
     SKD_FN(14072ef10);
-    Struct_14072ef10_P* P = (Struct_14072ef10_P*)this;
+    AIProcess* P = (AIProcess*)this;
     if (Actor_IsinDialogue(obj) != 0 || Actor_IsAlarmed(obj) != 0 || Actor_IsRunningRunOnce(obj) != 0)
         return false;
     unsigned modeBits = obj->actorState1.lifeState & 0x3c000;  // src: GUESS (medium) (+0xc8 mode field)
@@ -967,7 +955,7 @@ bool AIProcess::CheckforNewPackage_MiddleHigh(Actor* obj, char flag) {
         AIProcess_SetTargetActivated(P, 0);
         Struct_14072ef10_head* head = (Struct_14072ef10_head*)((long long*)P + 0xc);  // src: GUESS (low) (list head at P+0x60)
         // Drain the pending list at P+0x60.
-        while (P->nextObject != 0 || head->item != 0) {
+        while (P->objects.next != 0 || head->item != 0) {
             long long v = head->item;  // src: GUESS (low) (current list entry)
             if (v != 0) {
                 operator_delete_sized((void*)v, 0x28);
@@ -981,7 +969,7 @@ bool AIProcess::CheckforNewPackage_MiddleHigh(Actor* obj, char flag) {
                                 if (nextEntry == 0) {
                                     head->item = 0;
                                 } else {
-                                    P->nextObject = nextEntry->unk08;
+                                    P->objects.next = (clib::BSSimpleList<ObjectstoAcquire*>*)nextEntry->unk08;
                                     head->item = nextEntry->unk00;
                                     nextEntry->unk08 = 0;
                                     BSSimpleList_delete_35990(nextEntry, 1);

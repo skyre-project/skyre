@@ -82,13 +82,9 @@ PeakValueModifierEffect* PeakValueModifierEffect::Construct_1405d9e40(Actor* apC
 // PeakValueModifierEffect deleting/base dtor thunk: set vptr, run base dtor, tail-call sub_1405bccd0.
 void PeakValueModifierEffect::Destruct() {
     SKD_FN(1405d9e80);
-    try {
-        (*(const PeakValueModifierEffect_vtbl**)this) = (const PeakValueModifierEffect_vtbl*)PeakValueModifierEffect_vftable;
-        this->ClearTarget();
-        return this->Destruct_1405bccd0();
-    } catch (...) {
-        throw;
-    }
+    (*(const PeakValueModifierEffect_vtbl**)this) = (const PeakValueModifierEffect_vtbl*)PeakValueModifierEffect_vftable;
+    this->ClearTarget();
+    return this->Destruct_1405bccd0();
 }
 
 // sub_1405d9ec0  name: PeakValueModifierEffect::ClearTargetImpl  // src: COMMONLIB (vtable slot 0x12: virtual void ClearTargetImpl() override)
@@ -246,17 +242,13 @@ void PeakValueModifierEffect::EvaluateConditions_1405da260(float afTimeDelta /* 
 // PeakValueModifierEffect scalar deleting dtor: vtable set, base/member dtors, optional sized free (0xa0).
 PeakValueModifierEffect* PeakValueModifierEffect::DeletingDtor(unsigned int flag /* src: GUESS (high) */) {
     SKD_FN(1405da550);
-    try {
-        // install the PeakValueModifierEffect vtable before running base/member dtors
-        (*(void**)this) = PeakValueModifierEffect_vftable;
-        this->ClearTarget();
-        this->Destruct_1405bccd0();
-        // bit 0 of flag requests the sized operator delete (0xa0 bytes)
-        if (flag & 1)
-            operator_delete_sized(this, 0xa0);
-    } catch (...) {
-        throw;
-    }
+    // install the PeakValueModifierEffect vtable before running base/member dtors
+    (*(void**)this) = PeakValueModifierEffect_vftable;
+    this->ClearTarget();
+    this->Destruct_1405bccd0();
+    // bit 0 of flag requests the sized operator delete (0xa0 bytes)
+    if (flag & 1)
+        operator_delete_sized(this, 0xa0);
     return this;
 }
 

@@ -49,39 +49,35 @@ struct AllocF {
 }
 
 extern "C" char* sub_1405ac9f0(clib::BSTArray<void>* array /* src: GUESS (medium) */,
-                               Struct_1405ac9f0* source /* src: GUESS (medium) */) {
-    try {
-        BSTArrayHeapAllocator_ctor((char*)array);
-        BSTArrayBase_ctor((char*)&array->size);
-        AllocF f;  // src: GUESS (low)
-        f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.owner = (char*)array;
-        BSTArrayBase_InitialReserve(&array->size, (void***)&f, source->unk10, 0x10);
-        unsigned count = source->unk10;  // src: GUESS (medium)
-        if (count) {
-            char** entry = (char**)source->unk00;  // src: GUESS (medium)
-            char** end = entry + 2 * count;  // src: GUESS (medium)
-            for (; entry != end; entry += 2) {
-                f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                f.owner = (char*)array;
-                // BSTArrayBase::ReserveSlot
-                unsigned index = BSTArrayBase_AddUninitialized(&array->size, (IAllocatorFunctor*)&f,  // src: GUESS (low)
-                                                               array->capacity, 0x10);  // src: GUESS (medium)
-                f.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
-                if (index != 0xFFFFFFFF) {
-                    Struct_1405ac9f0_slot* slot = &((Struct_1405ac9f0_slot*)array->data)[(size_t)index];  // src: GUESS (medium)
-                    slot->chars = 0;
-                    slot->lengthAndCapacity = 0;
-                    const char* str = str_Empty_19;  // src: GUESS (low)
-                    if (*entry)
-                        str = *entry;
-                    // BSString::Set
-                    BSString_Set_0d710((BSStr*)slot, str, 0);
-                }
+                               Struct_1405ac9f0* source /* src: GUESS (medium) */) throw(...) {
+    BSTArrayHeapAllocator_ctor((char*)array);
+    BSTArrayBase_ctor((char*)&array->size);
+    AllocF f;  // src: GUESS (low)
+    f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    f.owner = (char*)array;
+    BSTArrayBase_InitialReserve(&array->size, (void***)&f, source->unk10, 0x10);
+    unsigned count = source->unk10;  // src: GUESS (medium)
+    if (count) {
+        char** entry = (char**)source->unk00;  // src: GUESS (medium)
+        char** end = entry + 2 * count;  // src: GUESS (medium)
+        for (; entry != end; entry += 2) {
+            f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+            f.owner = (char*)array;
+            // BSTArrayBase::ReserveSlot
+            unsigned index = BSTArrayBase_AddUninitialized(&array->size, (IAllocatorFunctor*)&f,  // src: GUESS (low)
+                                                           array->capacity, 0x10);  // src: GUESS (medium)
+            f.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
+            if (index != 0xFFFFFFFF) {
+                Struct_1405ac9f0_slot* slot = &((Struct_1405ac9f0_slot*)array->data)[(size_t)index];  // src: GUESS (medium)
+                slot->chars = 0;
+                slot->lengthAndCapacity = 0;
+                const char* str = str_Empty_19;  // src: GUESS (low)
+                if (*entry)
+                    str = *entry;
+                // BSString::Set
+                BSString_Set_0d710((BSStr*)slot, str, 0);
             }
         }
-        return ((char*)array);
-    } catch (...) {
-        throw;
     }
+    return ((char*)array);
 }

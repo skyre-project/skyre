@@ -125,17 +125,6 @@ struct Struct_1407346c0_archiveOwner {
 };
 static_assert(sizeof(Struct_1407346c0_archiveOwner) == 0x78, "Struct_1407346c0_archiveOwner layout");
 }
-namespace {
-// Struct_1407346c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407346c0_self {
-    unsigned char _pad_0[0x8];
-    unsigned long long object;          // 08  // src: FO4_PDB (confidence: medium) (QueuedItem::pObject)
-    unsigned long long extraList;           // 10  src: GUESS (low)
-    unsigned char _pad_18[0x28];
-    unsigned char unk40[0x1];  // 40 only its address is used: extent unknown
-};
-static_assert(sizeof(Struct_1407346c0_self) == 0x48, "Struct_1407346c0_self layout");
-}
 extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
@@ -149,22 +138,6 @@ struct Struct_140734790_loadBuffer {
     unsigned char formData[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140734790_loadBuffer) == 0x30, "Struct_140734790_loadBuffer layout");
-}
-namespace {
-// Struct_140734790_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140734790_record {
-    unsigned char _pad_0[0x8];
-    void* boundObject;                        // 08  src: GUESS (medium)
-    void* extraList;                        // 10  src: GUESS (low)
-    void* count;                        // 18  src: GUESS (low)
-    void* equipSlot;                        // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x9];
-    unsigned char unk31[0x1];           // 31
-    unsigned char unk32[0x1];           // 32
-    unsigned char unk33[0xD];           // 33
-    void* unk40;                        // 40
-};
-static_assert(sizeof(Struct_140734790_record) == 0x48, "Struct_140734790_record layout");
 }
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420dba80[];
@@ -268,15 +241,15 @@ char QueuedItem::InitLoadGame(void* owner__p) {
 // sub_1407346c0: vtable query on a2, sub_14023e490 lookup into a1, emit 4-byte and 1-byte records, then sub_1406dbfe0.
 void QueuedItem::SaveGame(BGSSaveGameBuffer* archive /* src: GUESS (medium) */) {
     SKD_FN(1407346c0);
-    Struct_1407346c0_self* self /* src: GUESS (medium) */ = (Struct_1407346c0_self*)this;
+    QueuedItem* self /* src: GUESS (medium) */ = (QueuedItem*)this;
     Struct_1407346c0_archiveOwner* archiveOwner = (Struct_1407346c0_archiveOwner*)archive->GetActor();  // src: GUESS (low)
-    ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)((char*)archive, self->object, 0u);
+    ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)((char*)archive, (*(unsigned long long*)&self->baseForm), 0u);
     unsigned recordIndex = 0xFFFFFFFFu;  // src: GUESS (medium) default record value when lookup fails
     if (self->extraList != 0) {
         if (archiveOwner) {
             InventoryChanges* ownerRef = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&archiveOwner->extraList);  // src: GUESS (low)
             if (ownerRef)
-                recordIndex = sub_14023e490(ownerRef, (void*)self->object, (void*)self->extraList);
+                recordIndex = sub_14023e490(ownerRef, (void*)(*(unsigned long long*)&self->baseForm), (void*)self->extraList);
         }
     }
     ((void (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)archive, &recordIndex, 4u, 4u, 0u);
@@ -288,19 +261,19 @@ void QueuedItem::SaveGame(BGSSaveGameBuffer* archive /* src: GUESS (medium) */) 
 // sub_140734790: init record a1 from source a2 (RTTI casts, field reads, type-byte branch)
 void* QueuedItem::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */) {
     SKD_FN(140734790);
-    Struct_140734790_record* record /* src: GUESS (medium) */ = (Struct_140734790_record*)this;
+    QueuedItem* record /* src: GUESS (medium) */ = (QueuedItem*)this;
     Actor* entry = BGSLoadFormData_GetActor(((Struct_140734790_loadBuffer*)loadBuffer)->formData);  // src: GUESS (low)
     int typeId = 0;  // src: GUESS (medium)
     loadBuffer->ReadTag3(&typeId);
     TESForm* typeObj = TESForm_GetFormByNumericID(typeId);  // src: GUESS (medium)
-    record->boundObject = RTDynamicCast_a97da(typeObj, 0, TESForm_TypeDescriptor, TESBoundObject_TypeDescriptor, 0);
+    record->baseForm = RTDynamicCast_a97da(typeObj, 0, TESForm_TypeDescriptor, TESBoundObject_TypeDescriptor, 0);
     int formId = -1;  // src: GUESS (medium)
     loadBuffer->LoadDataEndian(&formId, 4u);
     if (formId != -1) {
         if (entry) {
             InventoryChanges* holder = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&entry->extraList);  // src: GUESS (low)
             if (holder)
-                record->extraList = sub_14023e4f0(holder, record->boundObject, formId);
+                record->extraList = (unsigned long long)sub_14023e4f0(holder, record->baseForm, formId);
         }
     }
     // Buffers at version 0x30 and later use the newer equip-type layout.

@@ -2,6 +2,7 @@
 // Puts an object into the world: makes a reference to the form (or takes one that exists already), gives it its place and adds it to
 // the cell there. Projectiles, hazards and explosions are started through their own functions. Returns the handle of the reference.
 #include "mem_context.h"
+#include "types/_nested.h"
 #include <stddef.h>
 #include <stdint.h>
 #include "types/Actor.h"
@@ -379,7 +380,7 @@ __forceinline void PlaceModel(TESObjectREFR* reference, NiAVObject* model) {
     constexpr int kUpdateFlags = 0x41;
     model->local.translate = reference->data.location;
     float rotation[9];
-    model->local.rotate = *(const clib::NiMatrix3*)reference->GetOrientation((Struct_1402da3d0*)rotation);
+    model->local.rotate = *(const clib::NiMatrix3*)reference->GetOrientation((clib::NiMatrix3*)rotation);
     bhkNiCollisionObject_ResetSim(model, 1);
     g_pMainShadowSceneNode->AddObject(model);
     UpdateData data = {0.0f, 0};

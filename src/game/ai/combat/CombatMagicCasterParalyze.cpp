@@ -1,5 +1,6 @@
 // CombatMagicCasterParalyze: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatMagicCasterParalyze.h
+#include "static_name_hash.h"
 #include "types/CombatController.h"
 #include "types/CombatInventoryItemMagic.h"
 #include "types/CombatMagicCasterParalyze.h"
@@ -18,9 +19,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" int DAT_143254734;
 extern "C" unsigned DAT_143254730;
 extern "C" unsigned DAT_14369a278;
-extern "C" unsigned int BSCRC32_Hash(const char* s /* src: GUESS (high) hashed key string */);
-extern "C" void crt_Init_thread_footer(void* guard /* src: GUESS (medium) init guard word */);
-extern "C" void crt_Init_thread_header(void* guard /* src: GUESS (medium) init guard word */);
 
 // sub_140838230  name: CombatMagicCasterParalyze::CheckStartCast  // src: COMMONLIB (vtable slot 0x6: bool CheckStartCast(CombatController* a_combatController) override)
 // sub_140838230: returns sub_1408339f0(a1,a2) && !sub_140833bb0(a1,a2)
@@ -60,20 +58,6 @@ CombatMagicCasterParalyze* CombatMagicCasterParalyze::DeletingDtor(unsigned int 
 // sub_140850b70  name: CombatMagicCasterParalyze::GetObjectType  // src: LE_MAP (?GetObjectType@CombatMagicCasterParalyze@@UBEIXZ, LE matcher vtable pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 3)
 unsigned CombatMagicCasterParalyze::GetObjectType_140850b70() {
     SKD_FN(140850b70);
-    try {
-        unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index for this module
-        char** tlsBlock = (char**)__readgsqword(0x58);  // src: GUESS (medium) per-thread storage block
-        unsigned epochOffset = 0x2a08;  // src: GUESS (medium) per-thread offset of the epoch entry
-        // Fast path: cached value is valid once the guard epoch has passed.
-        if (CombatMagicCasterParalyze_GetObjectType_50b70_guard <= *(int*)(tlsBlock[tlsIndex] + epochOffset))
-            return CombatMagicCasterParalyze_GetObjectType_50b70_static_int;
-        crt_Init_thread_header(&CombatMagicCasterParalyze_GetObjectType_50b70_guard);
-        if (CombatMagicCasterParalyze_GetObjectType_50b70_guard != -1)
-            return CombatMagicCasterParalyze_GetObjectType_50b70_static_int;
-        CombatMagicCasterParalyze_GetObjectType_50b70_static_int = BSCRC32_Hash("CombatMagicCasterParalyze");
-        crt_Init_thread_footer(&CombatMagicCasterParalyze_GetObjectType_50b70_guard);
-        return CombatMagicCasterParalyze_GetObjectType_50b70_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatMagicCasterParalyze");
+    return type;
 }

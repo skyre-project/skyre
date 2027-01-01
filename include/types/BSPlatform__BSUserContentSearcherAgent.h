@@ -22,7 +22,7 @@ struct BSPlatform__BSUserContentSearcherAgent {
     SKD_METHOD int64_t SearchPlayerContent(char* query /* src: GUESS (low) */, char* owner /* src: GUESS (low) */); // sub_14132be60
     SKD_METHOD long long GetContent(char* urlSrc /* src: GUESS (medium) */, char* ctx /* src: GUESS (low) */, bool forceFlag /* src: GUESS (medium) */); // sub_14132d640
     SKD_METHOD long long GetContent_14132d840(char* req /* src: GUESS (low) */, char* owner /* src: GUESS (low) */, bool flag /* src: GUESS (medium) */); // sub_14132d840
-    SKD_METHOD void* sub_14132da40(void* src /* src: GUESS (low) */, char* owner /* src: GUESS (medium) (+0x38 slot is released here) */); // sub_14132da40
+    __declspec(noinline) void* sub_14132da40(void* src /* src: GUESS (low) */, char* owner /* src: GUESS (medium) (+0x38 slot is released here) */); // sub_14132da40
     SKD_METHOD long long SearchPlayerBundles(char* bundleList__p /* src: GUESS (medium) */, char* owner /* src: GUESS (low) */); // sub_14132dae0
     SKD_METHOD BSPlatform__BSUserContentSearcherAgent* Destruct_141338c70(char flags /* src: GUESS (medium) */); // sub_141338c70
     SKD_METHOD long long SearchPlayerContent_14132b5d0(char* context /* src: GUESS (medium) */); // sub_14132b5d0

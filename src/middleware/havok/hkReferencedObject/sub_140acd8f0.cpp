@@ -1,7 +1,7 @@
 // name: hkbBehaviorGraph::preGenerate  // src: LE_MAP (?preGenerate@hkbBehaviorGraph@@QAEXAAVGenerateWorkingData@1@_N1@Z, matched by unique string "LthkbBehaviorGraph::preGenerate")
 // sub_140acd8f0: hkbBehaviorGraph::preGenerate
 #include "types/hkMemoryRouter.h"
-#include "types/Struct_140acbb50.h"
+#include "types/_nested.h"
 #include "types/hkbBehaviorGraphData.h"
 #include "types/hkbBehaviorGraph.h"
 #include <windows.h>
@@ -197,8 +197,8 @@ extern "C" void sub_140acd8f0(hkbBehaviorGraph* self, Struct_140acd8f0_a2* conte
     if (context->timestep > 0.0f) {
         TimerSplit("StcomputeTimestepForActiveNodes", hkMonitorStream_m_instance);
 
-        Struct_140acbb50* nodeSet = self->activeNodes;
-        int count = nodeSet->count;
+        clib::hkArray* nodeSet = self->activeNodes;
+        int count = nodeSet->size;
         hkMemoryRouter* tlsMem = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* buf = hkMemoryRouter_easyAlloc((void**)tlsMem->heap, count * 4);
         context->buffer = buf;

@@ -1,7 +1,7 @@
 // name: ContentMenu_ReleaseImageOfObject  // src: GUESS (confidence: medium) (reads imageTextureName and releases that image)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140571640: reads "imageTextureName" property via sub_140cf5a40, resolves texture and releases temp.
-#include "types/Struct_140cf5a40.h"
+#include "types/GFxValue__ObjectInterface.h"
 #include "types/Struct_140571400.h"
 #include <windows.h>
 #include "global_names.h"
@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140571640_a1) == 0x168, "Struct_140571640_a1 layout"
 struct VObj;
 extern "C" char DAT_1418eeed8[];
 extern "C" unsigned int sub_1405763e0(char* a);
-extern "C" bool GFxValue_ObjectInterface_GetMember(Struct_140cf5a40* ctx, VObj* obj, void* x, char* var, bool flag);
+extern "C" bool GFxValue_ObjectInterface_GetMember(GFxValue__ObjectInterface* ctx, VObj* obj, void* x, char* var, bool flag);
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" char* ImageLoader_FindSlotByName(char* list, const char* wantedName);  // 140576d30
 

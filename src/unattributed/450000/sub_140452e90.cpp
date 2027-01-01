@@ -40,7 +40,7 @@ struct Rec {
 };
 }
 
-extern "C" void sub_140452e90(Struct_140452e90_self* self, Struct_1404529c0* key /* src: GUESS (medium) */) {
+extern "C" void sub_140452e90(Struct_140452e90_self* self, Struct_1404529c0* key /* src: GUESS (medium) */) throw(...) {
     Arr* arr = (Arr*)self;  // src: GUESS (medium)
     Rec* probe = (Rec*)key;  // src: GUESS (medium)
     unsigned index = 0xFFFFFFFF;  // src: GUESS (medium)
@@ -85,14 +85,10 @@ extern "C" void sub_140452e90(Struct_140452e90_self* self, Struct_1404529c0* key
     } else {
         index = 0;
     }
-    try {
-        AllocFn allocFn;  // src: GUESS (medium)
-        allocFn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocFn.owner = self;
-        // grow if needed, then insert at index
-        if (BSTArrayBase_InsertUninitialized(&arr->count, &allocFn, arr->data, arr->cap, index, 0x30))
-            BSTArray_ConstructItems(self, index, 1, (const ObjectListItem*)key);
-    } catch (...) {
-        throw;
-    }
+    AllocFn allocFn;  // src: GUESS (medium)
+    allocFn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocFn.owner = self;
+    // grow if needed, then insert at index
+    if (BSTArrayBase_InsertUninitialized(&arr->count, &allocFn, arr->data, arr->cap, index, 0x30))
+        BSTArray_ConstructItems(self, index, 1, (const ObjectListItem*)key);
 }

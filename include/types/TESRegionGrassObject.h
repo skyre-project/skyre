@@ -45,7 +45,7 @@ struct TESRegionGrassObject : public TESRegionObjectBase {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESRegionGrassObject* Construct(unsigned* formKeys /* src: GUESS (low) */);           // sub_140253f80
-    SKD_METHOD TESRegionGrassObject* Copy(TESRegionGrassObject* existing /* src: FO4_PDB */ /* src: GUESS (medium) */);                 // sub_140254100
+    __declspec(noinline) TESRegionGrassObject* Copy(TESRegionGrassObject* existing /* src: FO4_PDB */ /* src: GUESS (medium) */);                 // sub_140254100
     SKD_METHOD float GetGenerateChance(float* pos /* src: GUESS (medium) */, TESWorldSpace* zone /* src: GUESS (medium) */, bool applyExtra /* src: GUESS (low) */);        // sub_1402541c0
     SKD_METHOD TESRegionGrassObject* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_140254510
     SKD_METHOD void* GetObjectA_140254580();            // sub_140254580

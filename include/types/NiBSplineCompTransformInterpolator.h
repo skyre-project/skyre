@@ -210,7 +210,7 @@ struct NiBSplineCompTransformInterpolator {
     SKD_METHOD long long DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);         // sub_140f7a290
     SKD_METHOD long long CopyMembers(NiBSplineCompTransformInterpolator* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */);        // sub_140f79a30
     static SKD_METHOD NiBSplineCompTransformInterpolator* CreateObject(); // sub_140f79bd0
-    static SKD_METHOD NiBSplineCompTransformInterpolator* Create(); // sub_140f7a1a0
+    static __declspec(noinline) NiBSplineCompTransformInterpolator* Create(); // sub_140f7a1a0
 };
 
 static_assert(sizeof(NiBSplineCompTransformInterpolator) == 0x78, "NiBSplineCompTransformInterpolator layout");

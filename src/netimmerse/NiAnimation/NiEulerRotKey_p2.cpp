@@ -36,10 +36,6 @@ void* NiEulerRotKey::CreateArray(unsigned int count /* src: GUESS (high) */) {
         return nullptr;
     block->count = count64;  // store element count at +0
     char* body = (char*)&block->elements;  // src: GUESS (medium) elements start after the count
-    try {
-        EHVectorConstructorIterator(body, 0x58, count64, NiEulerRotKey_ctor, EmptyFunction_608c0);
-    } catch (...) {
-        throw;
-    }
+    EHVectorConstructorIterator(body, 0x58, count64, NiEulerRotKey_ctor, EmptyFunction_608c0);
     return body;
 }

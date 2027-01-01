@@ -7,7 +7,7 @@
 #include "skd.h"
 
 struct BSMultiBoundRoom__NodeList {
-    SKD_METHOD long long Destruct_140fce4e0();          // sub_140fce4e0
+    __declspec(noinline) long long Destruct_140fce4e0() noexcept;          // sub_140fce4e0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* unk00;                             // 00

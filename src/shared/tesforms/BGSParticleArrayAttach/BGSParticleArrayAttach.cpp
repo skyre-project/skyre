@@ -142,15 +142,11 @@ static_assert(sizeof(Struct_1401f6930_functor) == 0x8, "Struct_1401f6930_functor
 // sub_1401f6930: build a local object with vtable 0x1417fc9c0, pass it via sub_1401f7720(a2->+0x10), call its vtable slot 2, return 1.
 char BGSParticleArrayAttach::Detach(Struct_1401f6930* ctx /* src: GUESS (low) context whose +0x10 holds the visited object */) {
     SKD_FN(1401f6930);
-    try {
-        Struct_1401f6930_functor localObj;  // src: GUESS (medium) local object whose first word is the vtable
-        localObj.vtbl = (void**)BGSParticleArrayAttach_ClearEmitterPolicy_vftable;
-        Struct_1401f6930_functor* localObjRef = &localObj;  // src: GUESS (low) pointer to the local functor
-        BSVisit_TraverseScenegraphAVObjects_f7720((void**)ctx->attaching, (void**)&localObjRef);
-        ((void (*)(Struct_1401f6930_functor*))localObjRef->vtbl[2])(localObjRef);
-    } catch (...) {
-        throw;
-    }
+    Struct_1401f6930_functor localObj;  // src: GUESS (medium) local object whose first word is the vtable
+    localObj.vtbl = (void**)BGSParticleArrayAttach_ClearEmitterPolicy_vftable;
+    Struct_1401f6930_functor* localObjRef = &localObj;  // src: GUESS (low) pointer to the local functor
+    BSVisit_TraverseScenegraphAVObjects_f7720((void**)ctx->attaching, (void**)&localObjRef);
+    ((void (*)(Struct_1401f6930_functor*))localObjRef->vtbl[2])(localObjRef);
     return 1;
 }
 

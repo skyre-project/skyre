@@ -1,7 +1,7 @@
 // name: EvaluateIdleFallback  // src: GUESS (confidence: low) (Idle-path helper; gates on sub_1412365f0 output, then calls evaluator vtable slots and writes the re)
 // Idle selection path fallback evaluation helper
 #include "types/IMovementSelectIdle.h"
-#include "types/Struct_14121c9e0.h"
+#include "types/MovementManager.h"
 #include "types/MovementAgentPathFollowerStandard.h"
 #include <stdint.h>
 #include <string.h>
@@ -69,7 +69,7 @@ extern "C" bool sub_141235090(float* origin /* src: GUESS (medium) */,
     ctx[1] = dirA;
     ctx[2] = dirB;
 
-    Struct_14121c9e0* globals = (Struct_14121c9e0*)MovementManager_pInstance;  // src: GUESS (low) global table base, +0x28 used below
+    MovementManager* globals = (MovementManager*)MovementManager_pInstance;  // src: GUESS (low) global table base, +0x28 used below
 
     // ONE retail object at rsp0-0x118: obj60 (0x58) directly followed by obj10 (rsp0-0xc0); obj60's ctor
     // sub_1411d25d0 initialises the BSFixedString at +0x58, which is obj10.str[0] (released by ~Obj10)
@@ -95,7 +95,7 @@ extern "C" bool sub_141235090(float* origin /* src: GUESS (medium) */,
         if (((IMovementSelectIdle*)evaluator)->SelectIdle(&out, cd, obj60.data)) {
             sub_141218bc0(obj10.data, obj60.data, dirB, dirA);
             res = true;
-            ((void (*)(void*, char**, char*, char*))(*(const IMovementSelectIdle_vtbl**)evaluator)->PlayIdle)(evaluator, obj10.str, obj10.data, (char*)&globals->idleResult);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((void (*)(void*, char**, char*, char*))(*(const IMovementSelectIdle_vtbl**)evaluator)->PlayIdle)(evaluator, obj10.str, obj10.data, (char*)&globals->nullPlayIdleResult);  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }
 

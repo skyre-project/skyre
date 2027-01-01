@@ -1,5 +1,5 @@
 // name: QuickSortStringKeyedEntries  // src: GUESS (confidence: medium) (recursive partition sort on 16-byte entries, keyed by _stricmp, called from LinkClass)
-#include "types/Struct_141492010.h"
+#include "types/BSScript__ObjectTypeInfo.h"
 #include <string.h>
 
 namespace {
@@ -26,7 +26,7 @@ extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 
-extern "C" int sub_141495ca0(Struct_141492010* context /* src: GUESS (low) */, char** entries /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
+extern "C" int sub_141495ca0(BSScript__ObjectTypeInfo* context /* src: GUESS (low) */, char** entries /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     unsigned int remaining = count;  // src: GUESS (medium)
     int order = 0;  // src: GUESS (medium)
     if (count != 2) {

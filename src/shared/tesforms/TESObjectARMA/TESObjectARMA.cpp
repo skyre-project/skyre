@@ -749,17 +749,13 @@ const char* TESObjectARMA::UpdateRangeValues() {
 long long TESObjectARMA::Destruct_14027d340() {
     SKD_FN(14027d340);
     clib::BSTArray<void>* self = (clib::BSTArray<void>*)this;
-    try {
-        if (self->data) {
-            // sub_140ce0ed0 is BSTArrayBase::FreeBuffer
-            ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(self);
-            self->size = 0;
-            BSTArrayBase_dtor_e0ca0(&self->size);
-        } else {
-            BSTArrayBase_dtor_e0ca0(&self->size);
-        }
-        return ((long long (*)(void*))BSTArrayHeapAllocator_dtor)(self);
-    } catch (...) {
-        throw;
+    if (self->data) {
+        // sub_140ce0ed0 is BSTArrayBase::FreeBuffer
+        ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(self);
+        self->size = 0;
+        BSTArrayBase_dtor_e0ca0(&self->size);
+    } else {
+        BSTArrayBase_dtor_e0ca0(&self->size);
     }
+    return ((long long (*)(void*))BSTArrayHeapAllocator_dtor)(self);
 }

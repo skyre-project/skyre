@@ -1,14 +1,14 @@
 // name: ReleaseStaticGlobals  // src: GUESS (confidence: medium) (three guarded holder releases, each zeroing a paired dword, bracketed by sub_140ce0f30 calls; static)
-// Runs when the game exits: destroys three static arrays, the last one first.
-#include "bst_array_raw.h"
+// Runs when the game ends: destroys a static event source.
+#include "event_source_at_exit.h"
 #include "global_names.h"  // global names
 
-extern "C" BSTArrayRaw DAT_1432430f0;
-extern "C" BSTArrayRaw DAT_143243108;
-extern "C" BSTArrayRaw DAT_143243120;
+extern "C" event_source::SourceAtExit DAT_1432430f0;
 
 extern "C" void sub_141798ba0() {
-    Actors_GetSingleton_static_BSTArrayHeapAllocator_2.Destroy();
-    Actors_GetSingleton_static_BSTArrayHeapAllocator.Destroy();
-    Actors_GetSingleton_static_pListenerSet.Destroy();
+    try {
+        event_source::DestroyAtExit(Actors_GetSingleton_static_pListenerSet);
+    } catch (...) {
+        throw;
+    }
 }

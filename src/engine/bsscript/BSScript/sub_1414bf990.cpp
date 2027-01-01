@@ -1,7 +1,7 @@
 // name: BSScript::Internal::VirtualMachine::SaveArrayTable  // src: LE_MAP (?SaveArrayTable@VirtualMachine@Internal@BSScript@@ABE_NAAVBSStorage@@@Z, LE matcher tufill candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1, Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
 // sub_1414bf990: write save-game array table header via stream; iterate entries; error on failure.
 #include "types/BSScript__Internal__VirtualMachine.h"
-#include "types/Struct_140ec2310.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/BSStorage.h"
 #include <windows.h>
 #include <intrin.h>
@@ -65,7 +65,7 @@ extern "C" bool sub_1414bf990(Struct_1414bf990_self* self /* src: GUESS (medium)
     } else {
         result = BSStorage_PrepareStreamBuffer(stream, 4u);
         if (result == 0) {
-            Struct_140ec2310* hdr = stream->streamBuffer;  // src: GUESS (low)
+            BSStorageDefs__StreamBuffer* hdr = stream->streamBuffer;  // src: GUESS (low)
             unsigned int* dst = (unsigned int*)hdr->head;
             *dst = value;
             *(unsigned long long*)&hdr->head += 4;

@@ -1,6 +1,7 @@
 // BSNavmeshSearch: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSNavmeshSearch.h
 #include "types/BSTaskletManager.h"
+#include "types/BSTObjectArena.h"
 #include "ni_math.h"
 #include "a_star_search.h"
 #include "types/Struct_1404f13f0.h"
@@ -33,10 +34,9 @@ extern "C" float DAT_1420d40d8;
 extern "C" void* crt_memset(void* dst /* src: GUESS (low) */, int value /* src: GUESS (low) */, size_t count /* src: GUESS (low) */);  // 1415a97f8
 extern "C" char* BSTArrayBase_ctor(char* sub /* src: GUESS (low) */);  // 140ce0970
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
-struct Struct_14021fd70;
 extern "C" float DAT_1420d41a0;
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" NavSearchNodePage* PagePool_Allocate(Struct_14021fd70* self);  // 1404ea810
+extern "C" NavSearchNodePage* PagePool_Allocate(BSTObjectArena* self);  // 1404ea810
 extern "C" void BSTScatterTable_InsertOrAssign_e8cf0(void* tbl, unsigned long long* key, long long* node, long long* ctx);  // 1404e8cf0
 extern "C" void CombatNavmeshSearchT_InsertNodeIntoBucket(void* list, long long node);  // 1404e97f0
 extern "C" long long BSTaskletManager_QInstance();  // 140ec3870
@@ -141,7 +141,7 @@ __forceinline a_star::Reached Reach(TriangleSearch* search, unsigned long long k
     unsigned hash;
     BSCRC32_CRC_8Bytes(&hash, key);
     if ((*node = search->nodes.Find(key, hash)) != nullptr) return a_star::ReachAgain(*node, cost);
-    *node = (TriangleNode*)PagePool_Allocate((Struct_14021fd70*)search->nodeHeap);
+    *node = (TriangleNode*)PagePool_Allocate((BSTObjectArena*)search->nodeHeap);
     (*node)->Clear(key, cost);
     fill(*node);
     long long unused;

@@ -12,7 +12,7 @@
 #include "types/TESPackage.h"
 #include "types/TESObjectREFR.h"
 #include "types/ExtraDataList.h"
-#include "types/Struct_14045c070.h"
+#include "types/BGSProcessContext.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
@@ -277,7 +277,7 @@ void BGSProcedureEatExecState::ProcessHigh(char** ctxPtr /* src: GUESS (low) */)
 
 // sub_140464a40  name: BGSProcedureEatExecState::Process  // src: FO4_PDB (BGSProcedureEatExecState::Process, exact hash of the masked bytes, unique on both sides)
 // sub_140464a40: dispatch on sub_1406af250(**a2) result (0-1 -> sub_140464cf0, 2-3 -> sub_1404965e0)
-long long BGSProcedureEatExecState::Process(Struct_14045c070* arContext /* name src: FO4_PDB */) {
+long long BGSProcedureEatExecState::Process(BGSProcessContext* arContext /* name src: FO4_PDB */) {
     SKD_FN(140464a40);
     s64 processLevel;  // src: GUESS (medium)
     // process level selects the eat sub-state handler

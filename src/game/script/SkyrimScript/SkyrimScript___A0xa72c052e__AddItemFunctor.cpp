@@ -2,7 +2,7 @@
 // Layout: types/SkyrimScript___A0xa72c052e__AddItemFunctor.h
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
-#include "types/Struct_140ec2310.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/SkyrimScript___A0xa72c052e__AddItemFunctor.h"
 #include "types/TESObjectREFR.h"
@@ -139,7 +139,7 @@ char SkyrimScript___A0xa72c052e__AddItemFunctor::Save(BSMemStorage* writer /* sr
         // Fast path: writer already has a buffer; append the flag byte directly.
         if (writer->useStreamBuffer && writer->streamBuffer) {
             if (!BSStorage_PrepareStreamBuffer(writer, 1)) {
-                Struct_140ec2310* buf = writer->streamBuffer;  // src: GUESS (medium)
+                BSStorageDefs__StreamBuffer* buf = writer->streamBuffer;  // src: GUESS (medium)
                 char* slot = (char*)buf->head;  // src: GUESS (low)
                 *slot = flag;
                 (*(char**)&buf->head)++;

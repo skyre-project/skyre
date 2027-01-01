@@ -97,20 +97,16 @@ void BSBodyMorphOffsetsExtraData::Destruct() {
 // BSBodyMorphOffsetsExtraData scalar deleting dtor (vptr reset, buffer free, base dtor, optional delete).
 BSBodyMorphOffsetsExtraData* BSBodyMorphOffsetsExtraData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140feaeb0);
-    try {
-        // Reset the vptr to this class's vtable before releasing members.
-        (*(void**)this) = BSBodyMorphOffsetsExtraData_vftable;
-        Opaque_140fea960_buffer* buffer = (Opaque_140fea960_buffer*)this->morphOffsets;  // src: GUESS (medium)
-        if (buffer) {
-            MemoryManager::Instance().Deallocate(buffer, false);
-        }
-        this->Destruct_140ef9b00();
-        if (flags & 1)
-            operator_delete_sized((void**)this, 0x28);
-        return this;
-    } catch (...) {
-        throw;
+    // Reset the vptr to this class's vtable before releasing members.
+    (*(void**)this) = BSBodyMorphOffsetsExtraData_vftable;
+    Opaque_140fea960_buffer* buffer = (Opaque_140fea960_buffer*)this->morphOffsets;  // src: GUESS (medium)
+    if (buffer) {
+        MemoryManager::Instance().Deallocate(buffer, false);
     }
+    this->Destruct_140ef9b00();
+    if (flags & 1)
+        operator_delete_sized((void**)this, 0x28);
+    return this;
 }
 
 MADE_BY(NiExtraData, 0x28, 140ef9a70);

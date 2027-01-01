@@ -3,7 +3,7 @@
 // array at +0x98 whose object is of the expected kind. For each, take its playback speed/length, scan
 // its key table (32-byte keys: value, wrap flag +0x18, skip-clamp flag +0x19), split keys around a
 // pivot (table owner +0x88 -> +0x10), and derive the remaining time; keep the smallest.
-#include "types/Struct_140acbb50.h"
+#include "types/_nested.h"
 #include "types/hkbClipTriggerArray.h"
 #include "types/hkbClipGenerator.h"
 #include "types/hkbBehaviorGraph.h"
@@ -38,18 +38,18 @@ static __forceinline float mn(float a, float b) { return a < b ? a : b; }
 static __forceinline float mx(float a, float b) { return a > b ? a : b; }
 
 extern "C" float sub_140be03d0(hkbBehaviorGraph* self) {
-    Struct_140acbb50* arr = self->activeNodes;
+    clib::hkArray* arr = self->activeNodes;
     int i = 0;
     float best = kFloat_Max;
     if (0 < (int)((long long*)arr)[1]) {
         long long off = 0;
         do {
-            void* o = ((Struct_140be03d0_unk00*)((char*)arr->nodes + off))->node;
+            void* o = ((Struct_140be03d0_unk00*)((char*)arr->data + off))->node;
             long long t = 0;
             if (o != 0) t = ((long long (*)(void*))(*(void***)o)[1])(o);
             long long expect = GetHkbClipGeneratorClass();
             if (t == expect) {
-                hkbClipGenerator* d = (hkbClipGenerator*)hkbBehaviorGraph_getNodeClone_ce3b0(self, ((Struct_140be03d0_unk00*)((char*)arr->nodes + off))->node);
+                hkbClipGenerator* d = (hkbClipGenerator*)hkbBehaviorGraph_getNodeClone_ce3b0(self, ((Struct_140be03d0_unk00*)((char*)arr->data + off))->node);
                 if (d != 0 && d->triggers != nullptr && *(int*)&d->triggers->triggers.size != 0) {
                     float cur = d->playbackSpeed;
                     float len = hkbClipGenerator_getDurationLocalTime(d);

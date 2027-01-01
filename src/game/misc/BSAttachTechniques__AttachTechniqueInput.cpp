@@ -62,22 +62,18 @@ BSAttachTechniques__AttachTechniqueInput* BSAttachTechniques__AttachTechniqueInp
 // BSAttachTechniques::AttachTechniqueInput dtor: reset vptr, release refcounted members at +0x10 and +0x8.
 void BSAttachTechniques__AttachTechniqueInput::Destruct_140fe0170() {
     SKD_FN(140fe0170);
-    try {
-        *((void**)this) = BSAttachTechniques_AttachTechniqueInput_vftable;
-        // refcount object at +0x10; release and destroy when the count drops to zero
-        NiRefObject* refAt10 = (NiRefObject*)this->attachedArt;  // src: GUESS (medium)
-        if (refAt10) {
-            if (_InterlockedExchangeAdd((volatile long*)&refAt10->_refCount, -1) == 1)
-                refAt10->DeleteThis();
-        }
-        // refcount object at +0x8; same release pattern
-        NiRefObject* refAt8 = (NiRefObject*)this->current3DRoot;  // src: GUESS (medium)
-        if (refAt8) {
-            if (_InterlockedExchangeAdd((volatile long*)&refAt8->_refCount, -1) == 1)
-                refAt8->DeleteThis();
-        }
-    } catch (...) {
-        throw;
+    *((void**)this) = BSAttachTechniques_AttachTechniqueInput_vftable;
+    // refcount object at +0x10; release and destroy when the count drops to zero
+    NiRefObject* refAt10 = (NiRefObject*)this->attachedArt;  // src: GUESS (medium)
+    if (refAt10) {
+        if (_InterlockedExchangeAdd((volatile long*)&refAt10->_refCount, -1) == 1)
+            refAt10->DeleteThis();
+    }
+    // refcount object at +0x8; same release pattern
+    NiRefObject* refAt8 = (NiRefObject*)this->current3DRoot;  // src: GUESS (medium)
+    if (refAt8) {
+        if (_InterlockedExchangeAdd((volatile long*)&refAt8->_refCount, -1) == 1)
+            refAt8->DeleteThis();
     }
 }
 

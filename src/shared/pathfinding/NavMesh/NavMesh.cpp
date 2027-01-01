@@ -19,7 +19,7 @@
 #include "types/TESObjectCELL.h"
 #include <string.h>
 #include "types/BSPathingCell.h"
-#include "types/Struct_1404c3b90.h"
+#include "types/BSNavmeshInfo.h"
 #include "skd_ints.h"
 #include "types/TESWorldSpace.h"
 #include "global_names.h"  // global names
@@ -109,17 +109,6 @@ struct Struct_1404bc2b0_it {
     long long slotVal;                    // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404bc2b0_it) == 0x18, "Struct_1404bc2b0_it layout");
-}
-
-namespace {
-// Struct_1404b8fd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404b8fd0_self {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    void* unk20;                        // 20
-    void* navMeshVtbl;                        // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404b8fd0_self) == 0x30, "Struct_1404b8fd0_self layout");
 }
 
 namespace {
@@ -263,7 +252,7 @@ struct RefRelease {
 extern "C" void NavMeshInfo_CreateFromNavMesh(MemoryManager* a, NavMesh* b);  // 1404c2bd0
 extern "C" void NavMeshInfo_SetNavMesh(void* a, NavMesh* b);  // 1404c3350
 extern "C" void NavMeshInfoMap_AddNavMeshInfo(TESForm* a, void* b);  // 1404c5630
-extern "C" void* NavMeshInfo_ctor_c2880(Struct_1404c3b90* a);  // 1404c2880
+extern "C" void* NavMeshInfo_ctor_c2880(BSNavmeshInfo* a);  // 1404c2880
 extern "C" void BSTArray_NavMeshVertex_Assign(void* dst, void* src);  // 1404bf7c0
 extern "C" void BSTArray_NavMeshRecord0x10_Assign(void* dst, void* src);  // 1404bf610
 extern "C" void BSTArray_AssignFrom(void* dst, void* src);  // 1404bf410
@@ -473,14 +462,6 @@ extern "C" long long NavMesh_FixPortalsFromTriangleRemoval(long long* ref, unsig
 #define STEP(x) try { x; } catch (...) { throw; }
 struct BaseExtraList;
 namespace {
-// Struct_1404b9810_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404b9810_self {
-    unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1404b9810_self) == 0x30, "Struct_1404b9810_self layout");
-}
-namespace {
 // Struct_1404b9810_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404b9810_target {
     unsigned char _pad_0[0x20];
@@ -631,14 +612,6 @@ struct Vec3 {
 };
 }
 struct TESObjectCELL;
-namespace {
-// Struct_1404b9090_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404b9090_self {
-    unsigned char _pad_0[0x130];
-    unsigned char parentCell[0x8];          // 130  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NavMesh)
-};
-static_assert(sizeof(Struct_1404b9090_self) == 0x138, "Struct_1404b9090_self layout");
-}
 struct Pathing;
 namespace {
 // Struct_1404b9090_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -649,14 +622,6 @@ struct Struct_1404b9090_entry {
     void* parentSpace;                       // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404b9090_entry) == 0x130, "Struct_1404b9090_entry layout");
-}
-namespace {
-// Struct_1404bacb0_navmesh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404bacb0_navmesh {
-    unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1404bacb0_navmesh) == 0x30, "Struct_1404bacb0_navmesh layout");
 }
 namespace {
 // Struct_1404bacb0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -891,15 +856,15 @@ NavMesh* NavMesh::Construct_1404b8f60() {
 // NavMesh-derived destructor: reset vtables, release +0x138 member, destroy +0x28 sub-object, tail-call base dtor.
 void NavMesh::Destruct_1404b8fd0() {
     SKD_FN(1404b8fd0);
-    Struct_1404b8fd0_self* self = (Struct_1404b8fd0_self*)this;
-    self->vtbl = NavMesh_vftable;
-    self->unk20 = NavMesh_vftable_TESChildCell;
-    self->navMeshVtbl = NavMesh_vftable_BSNavmesh;
-    Struct_1404c3b90* child = (Struct_1404c3b90*)this->navmeshInfo;  // src: GUESS (medium) owned object at +0x138
+    NavMesh* self = (NavMesh*)this;
+    (*(void**)self) = NavMesh_vftable;
+    self->__vftable_TESChildCell_ = NavMesh_vftable_TESChildCell;
+    self->__vftable_BSNavmesh_ = NavMesh_vftable_BSNavmesh;
+    BSNavmeshInfo* child = (BSNavmeshInfo*)this->navmeshInfo;  // src: GUESS (medium) owned object at +0x138
     if (child)
         BSNavmeshInfo_SetNavMesh((char*)child, 0);
-    BSNavmesh_dtor_debe0(&self->navMeshVtbl);
-    self->unk20 = TESChildCell_vftable;
+    BSNavmesh_dtor_debe0(&self->__vftable_BSNavmesh_);
+    self->__vftable_TESChildCell_ = TESChildCell_vftable;
     TESForm_dtor_e3350(self);
 }
 
@@ -980,7 +945,7 @@ bool NavMesh::InitNavMeshInfo() {
         NavMeshInfo_CreateFromNavMesh(existing, this);
         flagsObj = (Struct_1404b9990_flagsObj*)this->navmeshInfo;
     } else {
-        Struct_1404c3b90* rawMem = (Struct_1404c3b90*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
+        BSNavmeshInfo* rawMem = (BSNavmeshInfo*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
         if (rawMem)
             flagsObj = (Struct_1404b9990_flagsObj*)NavMeshInfo_ctor_c2880(rawMem);
         else
@@ -1208,7 +1173,7 @@ NavMesh* NavMesh::DeletingDtor_1404c0300(unsigned int deleteFlags /* src: GUESS 
     ((void**)this)[0] = NavMesh_vftable;
     this->__vftable_TESChildCell_ = NavMesh_vftable_TESChildCell;
     this->__vftable_BSNavmesh_ = NavMesh_vftable_BSNavmesh;
-    Struct_1404c3b90* unk110Obj = (Struct_1404c3b90*)navMesh->navmeshInfo;  // src: GUESS (medium) released below if non-null
+    BSNavmeshInfo* unk110Obj = (BSNavmeshInfo*)navMesh->navmeshInfo;  // src: GUESS (medium) released below if non-null
     if (unk110Obj)
         ((void (*)(char* obj /* src: GUESS (low) released object */, unsigned long long releaseFlags /* src: GUESS (low) passed as 0 */))BSNavmeshInfo_SetNavMesh)((char*)unk110Obj, 0);
     BSNavmesh_dtor_debe0((void**)this + 5);
@@ -1427,7 +1392,7 @@ void* NavMesh::InitFormID(unsigned int value /* src: GUESS (low) */) {
     SKD_FN(1404c1c10);
   ((TESForm*)this)->TESForm::SetFormID(value, 0);
   BSNavmeshInfoMap* obj = (BSNavmeshInfoMap*)BSNavmeshInfoMap_pInstance;  // src: GUESS (medium) global object whose vfunc supplies the result
-  Struct_1404c3b90* result = (Struct_1404c3b90*)(obj)->GetNavmeshInfo(value);  // src: GUESS (medium)
+  BSNavmeshInfo* result = (BSNavmeshInfo*)(obj)->GetNavmeshInfo(value);  // src: GUESS (medium)
   this->navmeshInfo = result;
   return result;
 }
@@ -1683,7 +1648,7 @@ void NavMesh::DeleteDoorPortalFromArray(unsigned slotIndex /* src: GUESS (medium
             }
         }
         ((void (*)(void* self, unsigned int idx, unsigned int flag))BSTArray_RemoveRange_c0b40)(&this->doorPortals, slotIndex, 1);
-        if (boundId != 0xFFFF && ((int (*)(char* self, unsigned id))BSNavmesh_GetDoorPortalArrayIndex)((char*)((Struct_1404b9810_self*)this)->unk28, boundId) == -1) {
+        if (boundId != 0xFFFF && ((int (*)(char* self, unsigned id))BSNavmesh_GetDoorPortalArrayIndex)((char*)&this->__vftable_BSNavmesh_, boundId) == -1) {
             Struct_1404b9810_slotEntry* slotEntry = (Struct_1404b9810_slotEntry*)((char*)this->triangles.data + ((uint64_t)boundId << 4));  // src: GUESS (medium)
             slotEntry->flags &= ~0x400u;
         }
@@ -1894,7 +1859,7 @@ bool NavMesh::CheckCollinear(uint16_t indexA /* src: GUESS (medium) */, uint16_t
 // sub_1404b9090 -- resolve key at self+0x130 via the global table; return the resolved object's +0x128 pointer unless flagged (bit0 of +0x40), else the lookup result / null.
 TESForm* NavMesh::GetParentSpace() {
     SKD_FN(1404b9090);
-    Struct_1404b9090_self* self = (Struct_1404b9090_self*)this;
+    NavMesh* self = (NavMesh*)this;
   char* key = (char*)&self->parentCell;  // src: GUESS (medium) lookup key stored inside self
   if (((TESObjectCELL* (*)(void*, void*))Pathing_GetCell)(Pathing_pInstance, key)) {
     Struct_1404b9090_entry* entry = (Struct_1404b9090_entry*)((TESObjectCELL* (*)(void*, void*))Pathing_GetCell)(Pathing_pInstance, key);  // src: GUESS (medium) resolved table entry
@@ -1909,7 +1874,7 @@ TESForm* NavMesh::GetParentSpace() {
 // sub_1404bacb0: splits/extracts navmesh triangles, edges, vertices and portals into a target navmesh
 void NavMesh::ExtractTriangleSubset(void* tri_list__p, Struct_1404b9ca0** target_ref /* src: GUESS (medium) */) {
     SKD_FN(1404bacb0);
-    Struct_1404bacb0_navmesh* navmesh /* src: GUESS (medium) */ = (Struct_1404bacb0_navmesh*)this;
+    NavMesh* navmesh /* src: GUESS (medium) */ = (NavMesh*)this;
     Arr* tri_list /* src: GUESS (medium) */ = (Arr*)tri_list__p;
     NavMesh* const self_ = (NavMesh*)navmesh;
     Struct_1404b9ca0** target = target_ref;  // src: GUESS (medium)
@@ -1924,7 +1889,7 @@ void NavMesh::ExtractTriangleSubset(void* tri_list__p, Struct_1404b9ca0** target
             Val16* tri = (Val16*)((Struct_1404bacb0_data_el*)nav->triangles.data)[tri_idx].triangle;  // src: GUESS (medium)
             uint16_t tri_result = sub_1411df380((char*)*target + 0x28, tri);  // src: GUESS (low)
             if ((tri->flags & 0x400) != 0) {
-                uint32_t ref_idx = ((unsigned int (*)(char* a1, unsigned short a2))BSNavmesh_GetDoorPortalArrayIndex)((char*)&navmesh->unk28, tri_idx);  // src: GUESS (low)
+                uint32_t ref_idx = ((unsigned int (*)(char* a1, unsigned short a2))BSNavmesh_GetDoorPortalArrayIndex)((char*)&navmesh->__vftable_BSNavmesh_, tri_idx);  // src: GUESS (low)
                 if (ref_idx != 0xFFFFFFFF) {
                     do {
                         void* ref_ptr = *(void**)((char*)self_->doorPortals.data + 0x10ULL * ref_idx);  // src: GUESS (low)
@@ -1932,7 +1897,7 @@ void NavMesh::ExtractTriangleSubset(void* tri_list__p, Struct_1404b9ca0** target
                             RefEntry entry(tri_result, ref_ptr);
                             sub_1411df490((char*)*target_ref + 0x28, &entry);
                             NavMesh_DeleteDoorPortalFromArray_b9810(self_, ref_idx);
-                            ref_idx = ((unsigned int (*)(char* a1, unsigned short a2))BSNavmesh_GetDoorPortalArrayIndex)((char*)&navmesh->unk28, tri_idx);
+                            ref_idx = ((unsigned int (*)(char* a1, unsigned short a2))BSNavmesh_GetDoorPortalArrayIndex)((char*)&navmesh->__vftable_BSNavmesh_, tri_idx);
                         }
                     } while (ref_idx != 0xFFFFFFFF);
                     src_list = tri_list;

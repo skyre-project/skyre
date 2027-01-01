@@ -1,7 +1,7 @@
 // name: CombatController::IsCachedQueryValid  // src: GUESS (confidence: low) (lazily fills self+0x68 via factory query on first call, returns cached ==1 flag)
 // sub_1408dea30: lazy init of self+0x68 via scrap-array pass; returns (self+0x68 == 1)
 #include "polymorphic_object.h"
-#include "types/Struct_140650a90.h"
+#include "types/BSPathManager.h"
 #include <intrin.h>
 
 namespace {
@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_1408dea30_self) == 0x78, "Struct_1408dea30_self layo
 
 struct ScrapArray;
 
-extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
+extern "C" BSPathManager* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
@@ -68,7 +68,7 @@ extern "C" bool sub_1408dea30(Struct_1408dea30_self* self) {
         Struct_1408dea30_owner* owner = (Struct_1408dea30_owner*)self->request;  // src: GUESS (medium)
         if (owner)
             _InterlockedIncrement((volatile long*)&owner->refCount);
-        Struct_140650a90* factory = BSPathManager_GetSingleton();  // src: GUESS (low)
+        BSPathManager* factory = BSPathManager_GetSingleton();  // src: GUESS (low)
         self->pathStatus = BSPathManager_GetRayCastPath(factory, &owner, &self->startLocation, &self->goalLocation, &loc);
         Struct_1408dea30_ownerBase* ownerBase = (Struct_1408dea30_ownerBase*)owner;  // src: GUESS (low)
         if (owner && _InterlockedExchangeAdd((volatile long*)&ownerBase->refCount, -1) == 1)

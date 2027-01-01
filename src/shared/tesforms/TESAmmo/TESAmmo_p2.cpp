@@ -24,13 +24,9 @@ long long TESAmmo::GetDefaultKeyword_140269230() {
     if (Papyrus_ObjectReference_Say_guard > *(int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2a08)) {
         crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
         if (Papyrus_ObjectReference_Say_guard == -1) {
-            try {
-                BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-                crt_atexit(DestroyDefaultObjectManagerAtExit);
-                crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-            } catch (...) {
-                throw;
-            }
+            BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
+            crt_atexit(DestroyDefaultObjectManagerAtExit);
+            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
         }
     }
     s64 result = 0;

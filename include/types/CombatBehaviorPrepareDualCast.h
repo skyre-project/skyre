@@ -9,5 +9,5 @@
 struct CombatBehaviorTreeNode;  // classhdr: method type
 struct CombatBehaviorPrepareDualCast {
     static SKD_METHOD void Update();                    // sub_1408b5a10
-    static SKD_METHOD CombatBehaviorTreeNode* Create(); // sub_1408b66f0
+    static __declspec(noinline) CombatBehaviorTreeNode* Create(); // sub_1408b66f0
 };

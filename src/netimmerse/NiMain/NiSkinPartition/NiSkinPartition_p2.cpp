@@ -48,19 +48,15 @@ void** NiSkinPartition::Destruct() {
 // sub_140f08380: release array at this+0x18 (cookie at ptr-8, elem size 0x50), then store new ptr at +0x18 and int at +0x10.
 void NiSkinPartition::SetPartitions(void* newPartitions /* src: GUESS (medium) */, int newCount /* src: GUESS (medium) */) {
     SKD_FN(140f08380);
-    try {
-        char* oldPartitions = (char*)this->partitions.unk00;  // src: GUESS (medium)
-        if (oldPartitions) {
-            // element count lives in an 8-byte cookie just before the array
-            unsigned long long* allocHeader = (unsigned long long*)(oldPartitions - 8);  // src: GUESS (high)
-            CRT_EHVectorDestructorIterator(oldPartitions, 0x50, *allocHeader, (void (*)(void*))NiSkinPartition_Partition_ReleaseBuffers);
-            operator_delete_array_sized(allocHeader, 0x50 * (*allocHeader) + 8);
-        }
-        this->partitions.unk00 = newPartitions;
-        this->numPartitions = newCount;
-    } catch (...) {
-        throw;
+    char* oldPartitions = (char*)this->partitions.unk00;  // src: GUESS (medium)
+    if (oldPartitions) {
+        // element count lives in an 8-byte cookie just before the array
+        unsigned long long* allocHeader = (unsigned long long*)(oldPartitions - 8);  // src: GUESS (high)
+        CRT_EHVectorDestructorIterator(oldPartitions, 0x50, *allocHeader, (void (*)(void*))NiSkinPartition_Partition_ReleaseBuffers);
+        operator_delete_array_sized(allocHeader, 0x50 * (*allocHeader) + 8);
     }
+    this->partitions.unk00 = newPartitions;
+    this->numPartitions = newCount;
 }
 
 // sub_140f08460  name: NiSkinPartition::RenderPartitions  // src: LE_MAP (?RenderPartitions@NiSkinPartition@@QAEXAAUSkinRenderData@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.4, 4.6 above the next one)

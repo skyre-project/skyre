@@ -34,27 +34,23 @@ extern "C" void* DAT_1432423a8;
 char* MovementAgentPathFollower::Construct_14079bf70() {
     SKD_FN(14079bf70);
     MovementAgentPathFollower* self /* src: GUESS (medium) */ = this;
-    try {
-        self->unk00 = 0x80000000u;
-        BSTArrayBase_ctor(&self->unk48);  // src: GUESS (low)
-        Struct_14079bf70_secondBase* secondBase = (Struct_14079bf70_secondBase*)&self->unk50;  // src: GUESS (low) second sub-object at +0x50
-        secondBase->capacity = 0x80000000u;
-        BSTArrayBase_ctor(&secondBase->count);
-        uintptr_t selfAddr = (uintptr_t)self + 0x160;  // src: GUESS (low) back-pointer check
-        if (selfAddr != 0)
-            g_Main_Shutdown_ptr_11 = (void*)(selfAddr - 0x160);
-        else
-            g_Main_Shutdown_ptr_11 = 0;
-        Opaque_14079beb0_ifaceA* firstObj = (Opaque_14079beb0_ifaceA*)MovementPathManagerArbiter_GetStaticName();  // src: GUESS (low)
-        BSTSmallArray_BSFixedString_8_Add(self, firstObj);  // src: GUESS (low)
-        Opaque_14079beb0_ifaceB* secondObj = (Opaque_14079beb0_ifaceB*)MovementPlannerArbiter_GetSingleton();  // src: GUESS (low)
-        BSTSmallArray_BSFixedString_8_Add(self, secondObj);  // src: GUESS (low)
-        Opaque_14079beb0_ifaceC* thirdObj = (Opaque_14079beb0_ifaceC*)MovementAgentPathFollowerVirtual_GetPathFollowerName();  // src: GUESS (low)
-        BSTSmallArray_BSFixedString_32_Add(secondBase, thirdObj);
-        void* fourthObj = MovementAgentPathFollowerFlight_GetName();  // src: GUESS (low)
-        BSTSmallArray_BSFixedString_32_Add(secondBase, fourthObj);
-        return (char*)self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    self->unk00 = 0x80000000u;
+    BSTArrayBase_ctor(&self->unk48);  // src: GUESS (low)
+    Struct_14079bf70_secondBase* secondBase = (Struct_14079bf70_secondBase*)&self->unk50;  // src: GUESS (low) second sub-object at +0x50
+    secondBase->capacity = 0x80000000u;
+    BSTArrayBase_ctor(&secondBase->count);
+    uintptr_t selfAddr = (uintptr_t)self + 0x160;  // src: GUESS (low) back-pointer check
+    if (selfAddr != 0)
+        g_Main_Shutdown_ptr_11 = (void*)(selfAddr - 0x160);
+    else
+        g_Main_Shutdown_ptr_11 = 0;
+    Opaque_14079beb0_ifaceA* firstObj = (Opaque_14079beb0_ifaceA*)MovementPathManagerArbiter_GetStaticName();  // src: GUESS (low)
+    BSTSmallArray_BSFixedString_8_Add(self, firstObj);  // src: GUESS (low)
+    Opaque_14079beb0_ifaceB* secondObj = (Opaque_14079beb0_ifaceB*)MovementPlannerArbiter_GetSingleton();  // src: GUESS (low)
+    BSTSmallArray_BSFixedString_8_Add(self, secondObj);  // src: GUESS (low)
+    Opaque_14079beb0_ifaceC* thirdObj = (Opaque_14079beb0_ifaceC*)MovementAgentPathFollowerVirtual_GetPathFollowerName();  // src: GUESS (low)
+    BSTSmallArray_BSFixedString_32_Add(secondBase, thirdObj);
+    void* fourthObj = MovementAgentPathFollowerFlight_GetName();  // src: GUESS (low)
+    BSTSmallArray_BSFixedString_32_Add(secondBase, fourthObj);
+    return (char*)self;  // src: GUESS (low)
 }

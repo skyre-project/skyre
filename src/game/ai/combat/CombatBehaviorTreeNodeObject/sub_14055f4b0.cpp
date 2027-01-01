@@ -1,5 +1,5 @@
 // name: CombatBehaviorTreeNodeObject<CombatBehaviorRepeat>::Enter  // src: LE_MAP (?Enter@?$CombatBehaviorTreeNodeObject@VCombatBehaviorRepeat@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x2 of ?$CombatBehaviorTreeNodeObject@VCombatBehaviorRepeat@@)
-#include "types/Struct_14055ebd0.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/CombatBehaviorTreeNodeObject.h"
 extern "C" void* ByteBuffer_ReserveAdvance(void* self, void* out, unsigned int n);  // 14055f110
 extern "C" void CombatBehaviorThread_Descend(void* a, void* b);  // 140872ff0
@@ -36,11 +36,11 @@ struct Struct_14055f4b0_v3 {
 static_assert(sizeof(Struct_14055f4b0_v3) == 0x10, "Struct_14055f4b0_v3 layout");
 }
 
-extern "C" __declspec(safebuffers) void sub_14055f4b0(CombatBehaviorTreeNodeObject* a1, Struct_14055ebd0* apThread /* name src: FO4_PDB */) {
+extern "C" __declspec(safebuffers) void sub_14055f4b0(CombatBehaviorTreeNodeObject* a1, CombatBehaviorThread* apThread /* name src: FO4_PDB */) {
     unsigned long long buf[2];
     ByteBuffer_ReserveAdvance(apThread, buf, 0x10);
     unsigned recordOffset = ((Struct_14055f4b0_buf*)buf)->recordOffset;  // src: GUESS (confidence: medium)
-    Struct_14055f4b0_v3* rec = (Struct_14055f4b0_v3*)((char*)apThread->buffer + recordOffset);  // src: GUESS (confidence: medium)
+    Struct_14055f4b0_v3* rec = (Struct_14055f4b0_v3*)((char*)(*(void**)&apThread->stack.buffer) + recordOffset);  // src: GUESS (confidence: medium)
     rec->unk00 = 3;
     *(unsigned long long*)((Struct_14055f4b0_v3_2*)rec)->unk04 = 0x3a83126fULL;
     rec->unk0C = 0;

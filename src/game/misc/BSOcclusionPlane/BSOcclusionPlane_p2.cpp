@@ -22,40 +22,36 @@ extern "C" float DAT_14331c460;
 // BSOcclusionPlane constructor: base init, vptr, 6 sub-objects at +0x50, field defaults.
 BSOcclusionPlane* BSOcclusionPlane::Construct_140fe8510() {
     SKD_FN(140fe8510);
-    try {
-        BSOcclusionShape_ctor(this);
-        (*(void**)(this)) = BSOcclusionPlane_vftable;
-        char* item = (char*)&this->cachedPlanes;  // src: GUESS (medium) first of six 0x10-byte sub-objects
-        s64 remaining = 6;  // src: GUESS (high) loop counter
-        do {
-            NiPlane_ctor_f7430(item);
-            item += 0x10;
-            --remaining;
-        } while (remaining);
-        this->cachedPlanes.activePlanes = 0x3f;
-        this->cachedPlanes.basePlaneStates = 0x3f;
-        *(unsigned long long*)&this->cachedVertices[0].x = 0;
-        *(unsigned long long*)&this->cachedVertices[0].z = 0;
-        *(unsigned long long*)&this->cachedVertices[1].y = 0;
-        *(unsigned long long*)&this->cachedVertices[2].x = 0;
-        *(unsigned long long*)&this->cachedVertices[2].z = 0;
-        *(unsigned long long*)&this->cachedVertices[3].y = 0;
-        this->translation.x = NiPoint3_ZERO;
-        this->translation.y = g_HighProcessData_ctor_float;
-        this->translation.z = g_HighProcessData_ctor_float_2;
-        this->size.x = 50.0f;
-        this->size.y = 50.0f;
-        _mm_storeu_ps((float*)&this->rotation, _mm_loadu_ps((const float*)NiMatrix3_IDENTITY));
-        _mm_storeu_ps(&this->rotation.entry[1][1], _mm_loadu_ps((const float*)g_Sun_Update_float));
-        *(int*)&this->rotation.entry[2][2] = *(const int*)g_Sun_Update_float_2;
-        *(int*)&this->cullResult = 0;
-        this->twoSided = 1;
-        this->linkedPlanes[0] = 0;
-        this->linkedPlanes[1] = 0;
-        this->linkedPlanes[2] = 0;
-        this->linkedPlanes[3] = 0;
-        return this;
-    } catch (...) {
-        throw;
-    }
+    BSOcclusionShape_ctor(this);
+    (*(void**)(this)) = BSOcclusionPlane_vftable;
+    char* item = (char*)&this->cachedPlanes;  // src: GUESS (medium) first of six 0x10-byte sub-objects
+    s64 remaining = 6;  // src: GUESS (high) loop counter
+    do {
+        NiPlane_ctor_f7430(item);
+        item += 0x10;
+        --remaining;
+    } while (remaining);
+    this->cachedPlanes.activePlanes = 0x3f;
+    this->cachedPlanes.basePlaneStates = 0x3f;
+    *(unsigned long long*)&this->cachedVertices[0].x = 0;
+    *(unsigned long long*)&this->cachedVertices[0].z = 0;
+    *(unsigned long long*)&this->cachedVertices[1].y = 0;
+    *(unsigned long long*)&this->cachedVertices[2].x = 0;
+    *(unsigned long long*)&this->cachedVertices[2].z = 0;
+    *(unsigned long long*)&this->cachedVertices[3].y = 0;
+    this->translation.x = NiPoint3_ZERO;
+    this->translation.y = g_HighProcessData_ctor_float;
+    this->translation.z = g_HighProcessData_ctor_float_2;
+    this->size.x = 50.0f;
+    this->size.y = 50.0f;
+    _mm_storeu_ps((float*)&this->rotation, _mm_loadu_ps((const float*)NiMatrix3_IDENTITY));
+    _mm_storeu_ps(&this->rotation.entry[1][1], _mm_loadu_ps((const float*)g_Sun_Update_float));
+    *(int*)&this->rotation.entry[2][2] = *(const int*)g_Sun_Update_float_2;
+    *(int*)&this->cullResult = 0;
+    this->twoSided = 1;
+    this->linkedPlanes[0] = 0;
+    this->linkedPlanes[1] = 0;
+    this->linkedPlanes[2] = 0;
+    this->linkedPlanes[3] = 0;
+    return this;
 }

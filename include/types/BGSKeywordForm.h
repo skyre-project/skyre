@@ -44,7 +44,7 @@ struct BGSKeywordForm : public BaseFormComponent {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** Destruct();                       // sub_1401d8600
+    __declspec(noinline) void** Destruct();                       // sub_1401d8600
     SKD_METHOD BGSKeywordForm* CopyComponent_1401d86b0(BaseFormComponent* rhs); // sub_1401d86b0
     SKD_METHOD long long ClearKeywords();               // sub_1401d8d90
     SKD_METHOD BGSKeywordForm* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_1401d8ea0

@@ -1,5 +1,5 @@
 // name: ScatterTable::SerializeRecords  // src: GUESS (confidence: medium) (iterates 16-byte records at owner+0x20, writes dword key and bool flag to writer; caller is ScatterT)
-#include "types/Struct_140ec2310.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/SaveStorageWrapper.h"
 #include <intrin.h>
 // Iterate non-null entries of a 16-byte-record table at owner+0x20 and serialize each (dword key, bool flag) to writer.
@@ -73,9 +73,9 @@ extern "C" long long sub_1409c9ff0(Struct_1409c9ff0_owner* owner /* src: GUESS (
     long long status;  // src: GUESS (medium) 1 = continue, 0 = failure
     unsigned char flag;  // src: GUESS (medium) bool from record+4
     SaveStorageWrapper* stream;  // src: GUESS (medium) stream object at writer+8
-    Struct_140ec2310* buf;  // src: GUESS (low) buffer cursor inside stream
+    BSStorageDefs__StreamBuffer* buf;  // src: GUESS (low) buffer cursor inside stream
     SaveStorageWrapper* stream2;  // src: GUESS (medium) stream object at writer+8, reloaded
-    Struct_140ec2310* buf2;  // src: GUESS (low) buffer cursor for the bool write
+    BSStorageDefs__StreamBuffer* buf2;  // src: GUESS (low) buffer cursor for the bool write
     bool boolVal;  // src: GUESS (medium) value written as a bool
     unsigned int key;  // src: GUESS (medium) dword key from record
 

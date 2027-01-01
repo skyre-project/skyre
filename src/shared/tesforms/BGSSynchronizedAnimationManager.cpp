@@ -1,7 +1,6 @@
 // BGSSynchronizedAnimationManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSynchronizedAnimationManager.h
 #include "types/BGSSynchronizedAnimationManager.h"
-#include "types/Struct_14054f690.h"
 #include "types/TESActionData.h"
 #include "types/BGSSynchronizedAnimationInstance.h"
 #include "types/NiRefObject.h"
@@ -98,15 +97,6 @@ struct Lk {
         if (p) BSReadWriteLock_UnlockForRead(p);
     }
 };
-}
-namespace {
-// Struct_1405504b0_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSSynchronizedAnimationManager by the code it comes from or goes to, field names from there)
-struct Struct_1405504b0_self {
-    unsigned char _pad_0[0x8];
-    unsigned char currentSynchAnimA[0x18];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char synchAnimALock[0x8];  // 20  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BGSSynchronizedAnimationManager::SynchAnimALock)
-};
-static_assert(sizeof(Struct_1405504b0_self) == 0x28, "Struct_1405504b0_self layout");
 }
 namespace {
 // Struct_1405504b0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -220,15 +210,6 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void* sizeSlot, void* func
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
 namespace {
-// Struct_1405508b0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405508b0_owner {
-    unsigned char _pad_0[0x8];
-    unsigned char currentSynchAnimA[0x18];  // 08  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BGSSynchronizedAnimationManager::CurrentSynchAnimA)
-    unsigned char synchAnimALock[0x8];      // 20  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BGSSynchronizedAnimationManager::SynchAnimALock)
-};
-static_assert(sizeof(Struct_1405508b0_owner) == 0x28, "Struct_1405508b0_owner layout");
-}
-namespace {
 // Struct_1405508b0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405508b0_rec {
     unsigned char _pad_0[0x1C];
@@ -323,7 +304,7 @@ struct LockGuard_140550b60 {
 // store it into the record's slot at +0x30 (sub_140eb11e0).
 void BGSSynchronizedAnimationManager::InspectAction(TESActionData* rec /* src: GUESS (medium) */) {
     SKD_FN(14054f980);
-    Struct_14054f690* self /* src: GUESS (medium) */ = (Struct_14054f690*)this;
+    BGSSynchronizedAnimationManager* self /* src: GUESS (medium) */ = (BGSSynchronizedAnimationManager*)this;
     if (!rec->target) return;
     if (BSFixedString_length(&rec->targetAnimEvent)) return;
     if (!sub_14054ff90(self, (Actor*)rec->source, &*(long long*)&rec->animEvent.data)) return;
@@ -515,7 +496,7 @@ char BGSSynchronizedAnimationManager::IsReferenceInSynchronizedScene(int* ahRef 
 // Locked scan of a pointer array at this+8: call a vtable hook and erase matching entries, then unlock.
 void* BGSSynchronizedAnimationManager::RemoveScenesContainingReference(int* keyPtr /* src: GUESS (medium) */) {
     SKD_FN(1405504b0);
-    Struct_1405504b0_self* self /* src: GUESS (high) */ = (Struct_1405504b0_self*)this;
+    BGSSynchronizedAnimationManager* self /* src: GUESS (high) */ = (BGSSynchronizedAnimationManager*)this;
     Struct_1405504b0_list* list = (Struct_1405504b0_list*)&self->currentSynchAnimA;  // src: GUESS (medium) the pointer array lives at this+8
     char* lock = (char*)&self->synchAnimALock;  // src: GUESS (medium) lock object at this+0x20
     LockGuard_1405504b0 guard{lock};  // src: GUESS (high) RAII unlock on every return path
@@ -612,7 +593,7 @@ unsigned char BGSSynchronizedAnimationManager::GetScenesForReference(int* key /*
 // Reconstruct sub_1405508b0: deserialize and rebuild ref-keyed records under a spinlock
 void BGSSynchronizedAnimationManager::LoadGame(BGSLoadGameBuffer* reader /* src: GUESS (medium) */) {
     SKD_FN(1405508b0);
-    Struct_1405508b0_owner* owner /* src: GUESS (medium) */ = (Struct_1405508b0_owner*)this;
+    BGSSynchronizedAnimationManager* owner /* src: GUESS (medium) */ = (BGSSynchronizedAnimationManager*)this;
     clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&owner->currentSynchAnimA;  // src: GUESS (medium) record table inside owner
     LockGuard_1405508b0 lock((char*)&owner->synchAnimALock);  // guards the table while it is rebuilt
 

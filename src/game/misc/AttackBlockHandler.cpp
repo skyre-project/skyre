@@ -615,11 +615,9 @@ void AttackBlockHandler::CheckForDualAttackInput(void* a2__p, void* a3__p) {
     if (AttackBlockHandler_CheckForDualAttackInput_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&AttackBlockHandler_CheckForDualAttackInput_guard);
         if (AttackBlockHandler_CheckForDualAttackInput_guard == -1) {
-            try {
+            {
                 void* emptyStr = InputEvent_QUserEvent_7eed0();
                 BSFixedString_ctor_b1040(&AttackBlockHandler_CheckForDualAttackInput_strFirstButtonEvent, emptyStr);
-            } catch (...) {
-                throw;
             }
             crt_atexit(BSFixedString_Release_On_9fb30);
             crt_Init_thread_footer(&AttackBlockHandler_CheckForDualAttackInput_guard);

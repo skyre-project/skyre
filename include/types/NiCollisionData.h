@@ -136,7 +136,7 @@ struct NiCollisionData : public NiCollisionObject {
     SKD_METHOD __int64 FindCollisionProcessing(NiCollisionContactRecord* kIntr /* name src: FO4_PDB */, unsigned int ePropagationMode1 /* name src: FO4_PDB */, unsigned int ePropagationMode2 /* name src: FO4_PDB */); // sub_140f23b90
     SKD_METHOD void* CreateClone_140f23290(__int64 cloneContext /* src: GUESS (medium) */); // sub_140f23290
     static __declspec(noinline) void* CreateObject();             // sub_140f236a0
-    SKD_METHOD void DestroyWorldVertices();             // sub_140f23920
+    __declspec(noinline) void DestroyWorldVertices();             // sub_140f23920
     SKD_METHOD void DestroyWorldNormals();              // sub_140f239b0
     SKD_METHOD void Convert_140f23a70(unsigned int version); // sub_140f23a70
     SKD_METHOD void DestroyOBB();                       // sub_140f23fe0

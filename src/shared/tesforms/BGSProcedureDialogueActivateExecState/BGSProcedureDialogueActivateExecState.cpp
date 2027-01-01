@@ -35,7 +35,7 @@
 #include "types/PathingRequest.h"
 #include "global_names.h"  // global names
 #include "types/BSHandleRefObject.h"
-#include "types/Struct_14045c070.h"
+#include "types/BGSProcessContext.h"
 
 namespace {
 // Struct_ReqRef_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -306,17 +306,6 @@ struct TempPathObj {
 
 }
 struct BGSLocation;
-namespace {
-// Struct_1404640a0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404640a0_ctx {
-    unsigned char _pad_0[0x8];
-    char* waitLocation;  // 08  // src: FO4_PDB (confidence: high) (BGSProcedureDialogueActivateExecState::pWaitLocation)
-    unsigned char _pad_10[0x10];
-    unsigned char actorToSpeakToHandle[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSProcedureDialogueActivateExecState)
-};
-static_assert(sizeof(Struct_1404640a0_ctx) == 0x28, "Struct_1404640a0_ctx layout");
-}
-
 namespace {
 // the constructor's parts: the vtable comes from the base, so the object is partly built when a member's ctor runs
 struct ExecStateBase140462e00 {
@@ -885,9 +874,9 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
 }
 
 // sub_1404640a0  name: BGSProcedureDialogueActivateExecState::ProcessLow  // src: FO4_PDB (order: between 1404634d0 and 1404642d0; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 293, here 306)
-long long BGSProcedureDialogueActivateExecState::ProcessLow(Struct_14045c070* refPtr /* src: GUESS (low) */) {
+long long BGSProcedureDialogueActivateExecState::ProcessLow(BGSProcessContext* refPtr /* src: GUESS (low) */) {
     SKD_FN(1404640a0);
-    Struct_1404640a0_ctx* ctx /* src: GUESS (low) */ = (Struct_1404640a0_ctx*)this;
+    BGSProcedureDialogueActivateExecState* ctx /* src: GUESS (low) */ = (BGSProcedureDialogueActivateExecState*)this;
     TESObjectREFR* obj = 0;  // src: GUESS (medium)
     TESObjectREFR* found = 0;  // src: GUESS (medium)
     Actor* actor = (Actor*)(*(long long*)refPtr->params);  // src: GUESS (low)
@@ -899,7 +888,7 @@ long long BGSProcedureDialogueActivateExecState::ProcessLow(Struct_14045c070* re
         if (obj) {
             unsigned formFlags = obj->formFlags;  // src: GUESS (high)
             if ((formFlags & 0x20) == 0 && (formFlags & 0x800) == 0) {
-                char* handler = ctx->waitLocation;  // src: GUESS (low)
+                char* handler = (char*)ctx->waitLocation;  // src: GUESS (low)
                 if (handler && (*(unsigned char (**)(void*, void*))(*(char**)handler + 0x28))(handler, actor)) {
                     if ((long long)obj != (*(long long*)&g_pPlayer)) {
                         BGSLocation* loc = actor->GetCurrentLocation();  // src: GUESS (medium)

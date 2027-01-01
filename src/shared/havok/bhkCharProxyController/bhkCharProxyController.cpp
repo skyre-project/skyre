@@ -790,27 +790,23 @@ __int64 bhkCharProxyController::SetTransformImpl(void* transform /* src: GUESS (
     SKD_FN(141098a80);
     // `this` is the bhkCharacterController sub-object at +0x10 (retail: bhkCharProxyController's vtable for bhkCharacterController, slot 0x5); the object is `outer`
     bhkCharProxyController* outer = reinterpret_cast<bhkCharProxyController*>(reinterpret_cast<char*>(this) - 0x10);
-    try {
-        bhkCachingShapePhantom* ctrl = outer->cachingShapePhantom;  // src: GUESS (low) holder read from +0x590
-        ahkpWorld* provider = ((bhkSerializable*)ctrl)->GetWorld2();  // src: GUESS (medium) virtual getter result
-        if (provider) {
-            bhkWorld* guard = provider->userData;  // src: GUESS (low) callback object
-            if (guard)
-                bhkWorld_LockForWrite((char*)guard);
-        }
-        bhkCachingShapePhantom* ctx = outer->cachingShapePhantom;  // src: GUESS (high) re-read of the same field
-        __int64 ret = hkpShapePhantom_SetTransform((char*)ctx->referencedObject, transform);  // src: GUESS (medium) return value of forwarded call
-        if (provider) {
-            bhkWorld* guardAfter = provider->userData;  // src: GUESS (low) callback object
-            if (guardAfter) {
-                bhkWorld_UnlockForWrite((char*)guardAfter);
-                return ret;  // src: GUESS (low)
-            }
-        }
-        return ret;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    bhkCachingShapePhantom* ctrl = outer->cachingShapePhantom;  // src: GUESS (low) holder read from +0x590
+    ahkpWorld* provider = ((bhkSerializable*)ctrl)->GetWorld2();  // src: GUESS (medium) virtual getter result
+    if (provider) {
+        bhkWorld* guard = provider->userData;  // src: GUESS (low) callback object
+        if (guard)
+            bhkWorld_LockForWrite((char*)guard);
     }
+    bhkCachingShapePhantom* ctx = outer->cachingShapePhantom;  // src: GUESS (high) re-read of the same field
+    __int64 ret = hkpShapePhantom_SetTransform((char*)ctx->referencedObject, transform);  // src: GUESS (medium) return value of forwarded call
+    if (provider) {
+        bhkWorld* guardAfter = provider->userData;  // src: GUESS (low) callback object
+        if (guardAfter) {
+            bhkWorld_UnlockForWrite((char*)guardAfter);
+            return ret;  // src: GUESS (low)
+        }
+    }
+    return ret;  // src: GUESS (low)
 }
 
 // sub_141098b20  name: bhkCharProxyController::GetLinearVelocityImpl  // src: COMMONLIB (vtable slot 0x6: void GetLinearVelocityImpl(hkVector4& a_velocity) const override)
@@ -1057,19 +1053,15 @@ unsigned int bhkCharProxyController::CheckPenetrationImpl() {
 // sub_141099420: flag-gated init/teardown dispatch on deleteFlags bits 0 and 2; returns a1.
 bhkCharProxyController* bhkCharProxyController::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(141099420);
-    try {
-        this->Destruct();
-        if ((deleteFlags & 1) == 0)
-            return this;
-        if ((deleteFlags & 4) != 0) {
-            crt_global_delete(this, 0x5b0);
-            return this;
-        }
-        MemoryManager::Instance().Deallocate(this, true);
+    this->Destruct();
+    if ((deleteFlags & 1) == 0)
         return this;
-    } catch (...) {
-        throw;
+    if ((deleteFlags & 4) != 0) {
+        crt_global_delete(this, 0x5b0);
+        return this;
     }
+    MemoryManager::Instance().Deallocate(this, true);
+    return this;
 }
 
 // sub_141098140  name: bhkCharProxyController::contactPointRemovedCallback  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x3 of hkpCharacterProxyListener; Havok's name for it; CommonLib: ContactPointRemovedCallback)

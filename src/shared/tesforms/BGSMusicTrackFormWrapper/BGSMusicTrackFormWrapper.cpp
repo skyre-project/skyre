@@ -11,6 +11,7 @@
 #include "types/BGSMusicTrack.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 
 namespace {
 // Struct_140327210_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -49,37 +50,6 @@ extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 1
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" char DAT_141833cc8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_1403276e0_DAT_1431df630: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403276e0_DAT_1431df630 {
-    unsigned char _pad_0[0xC];
-    unsigned char mapCapacityAndFree[0x8];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned int lastFree;                 // 14  src: GUESS (low)
-    void* sentinel;                        // 18  src: GUESS (medium)
-    unsigned char _pad_20[0xC0];
-    unsigned long long unkE0;  // E0
-};
-static_assert(sizeof(Struct_1403276e0_DAT_1431df630) == 0xE8, "Struct_1403276e0_DAT_1431df630 layout");
-}
-namespace {
-// Struct_1403276e0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403276e0_tls {
-    unsigned char _pad_0[0x2A08];
-    int initEpoch;  // 2A08  src: GUESS (medium)
-    unsigned char _pad_2A0C[0x4];
-};
-static_assert(sizeof(Struct_1403276e0_tls) == 0x2A10, "Struct_1403276e0_tls layout");
-}
-extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void BGSMusicPaletteTrack_ClearEntryArray_On(void);  // 141749f30
-extern "C" char DAT_1431df630[];
-extern "C" char DAT_1431df638[];
-extern "C" char DAT_14207e308[];
-extern "C" int DAT_1431df718;
-
 // sub_1403270f0  name: BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper  // src: FO4_PDB (BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper, Diaphora partial match (Local affinity, ratio 0.752), agrees with candidate rank 1)
 // BGSMusicTrackFormWrapper ctor: base ctor, vptrs, field init, returns this.
 long long* BGSMusicTrackFormWrapper::Construct() {
@@ -254,20 +224,7 @@ BGSMusicTrackFormWrapper* BGSMusicTrackFormWrapper::DeletingDtor(unsigned int de
 // static
 BGSMusicTrackManager* BGSMusicTrackFormWrapper::GetSingleton() {
     SKD_FN(1403276e0);
-    Struct_1403276e0_tls* tls = (Struct_1403276e0_tls*)*(char**)((char*)__readgsqword(0x58) + (g_tls_index) * 8);  // src: GUESS (low) per-thread data block
-    if (BGSMusicTrackFormWrapper_GetSingleton_guard <= tls->initEpoch)
-        return (BGSMusicTrackManager*)g_BGSMusicTrackFormWrapper_GetSingleton_pBGSMusicTrackManager;
-    crt_Init_thread_header(&BGSMusicTrackFormWrapper_GetSingleton_guard);
-    if (BGSMusicTrackFormWrapper_GetSingleton_guard != -1)
-        return (BGSMusicTrackManager*)g_BGSMusicTrackFormWrapper_GetSingleton_pBGSMusicTrackManager;
-    crt_memset(BGSMusicTrackFormWrapper_GetSingleton_static_data_2, 0, 0xe0);
-    *(unsigned long long*)((Struct_1403276e0_DAT_1431df630*)g_BGSMusicTrackFormWrapper_GetSingleton_pBGSMusicTrackManager)->mapCapacityAndFree = 0;
-    ((Struct_1403276e0_DAT_1431df630*)g_BGSMusicTrackFormWrapper_GetSingleton_pBGSMusicTrackManager)->lastFree = 0;
-    ((Struct_1403276e0_DAT_1431df630*)g_BGSMusicTrackFormWrapper_GetSingleton_pBGSMusicTrackManager)->sentinel = BGSMusicTrackFormWrapper_GetSingleton_static_data;
-    ((Struct_1403276e0_DAT_1431df630*)g_BGSMusicTrackFormWrapper_GetSingleton_pBGSMusicTrackManager)->unkE0 = 0;
-    crt_atexit(BGSMusicPaletteTrack_ClearEntryArray_On);
-    crt_Init_thread_footer(&BGSMusicTrackFormWrapper_GetSingleton_guard);
-    return (BGSMusicTrackManager*)g_BGSMusicTrackFormWrapper_GetSingleton_pBGSMusicTrackManager;
+    return (BGSMusicTrackManager*)creator_managers::MusicTracks::GetSingleton();
 }
 
 // Struct_140327650_a: the fields this function uses; src: SHAPE (class not known)

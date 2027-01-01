@@ -33,9 +33,8 @@ struct BGSLocation;  // classhdr: method type
 struct BSMultiBound;  // classhdr: method type
 struct BSPortal;  // classhdr: method type
 struct MultiBoundMarkerData;  // classhdr: method type
-struct Struct_1402ddd00;  // classhdr: method type
+struct REFR_LIGHT;
 struct TrespassPackage;  // classhdr: method type
-struct Struct_140339670;  // classhdr: method type
 struct Struct_1402f3330;  // classhdr: method type
 struct LinkedRefListNode;  // classhdr: method type
 struct BSOcclusionBox;  // classhdr: method type
@@ -95,7 +94,7 @@ struct BaseExtraList {
     SKD_METHOD void SetSeenData(SeenData* seenValue /* src: GUESS (low) */); // sub_14016e5c0
     __declspec(noinline) BSExtraData* GetExtraByType(unsigned long long typeId /* src: GUESS (medium) */); // sub_14017e840
     SKD_METHOD void RemoveExtraByType(unsigned long long type /* src: GUESS (medium) */); // sub_14017f8b0
-    SKD_METHOD void NotifyLinkedRefsOnDestroy(TESObjectREFR* ctx /* src: GUESS (low) */, long long notifyRefs /* src: GUESS (medium) */, long long param4 /* src: GUESS (low) */); // sub_140167990
+    __declspec(noinline) void NotifyLinkedRefsOnDestroy(TESObjectREFR* ctx /* src: GUESS (low) */, long long notifyRefs /* src: GUESS (medium) */, long long param4 /* src: GUESS (low) */); // sub_140167990
     SKD_METHOD void AddChildPair(unsigned* refHandle /* src: GUESS (medium) */, long long childKey /* src: GUESS (medium) */); // sub_140167cf0
     SKD_METHOD void RemoveChildActivateRef(TESObjectREFR* refr /* src: GUESS (medium) record whose handle is the match key */, long long arg3 /* src: GUESS (low) not used in this body */, long long freeArg /* src: GUESS (low) forwarded to sub_14017f3f0 */); // sub_140168f60
     SKD_METHOD void SetStartingPosition(BGSLocation* value /* src: GUESS (low) */, long long unusedArg3 /* src: GUESS (low) */, long long unusedArg4 /* src: GUESS (low) */); // sub_14016a370

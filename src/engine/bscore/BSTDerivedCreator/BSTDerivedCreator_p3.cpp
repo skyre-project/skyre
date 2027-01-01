@@ -10,6 +10,7 @@
 #include <new>
 #include "types/CombatObject.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1408e9280_embedded: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -803,20 +804,26 @@ extern "C" char* CombatPathRequestFlyingAttack_ctor_db700(char* a);  // 1408db70
 extern "C" char DAT_14196a028[];
 extern "C" char DAT_14195b450[];
 
+namespace made {
+namespace {
+struct CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterTargetEffect : NewObject<0x50> {
+    __forceinline CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterTargetEffect() {
+        Struct_14082fdf0_obj* obj = (Struct_14082fdf0_obj*)this;
+        obj->unk00 = NiRefObject_vftable;
+        obj->unk08 = 0;
+        _InterlockedIncrement((volatile long*)NiRefObject_ms_uiObjects);
+        obj->unk20 = 0;
+        obj->unk28 = 0;
+        obj->unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterTargetEffect_vftable;
+    }
+};
+}
+}  // namespace made
+
 // sub_14082fdf0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterTargetEffect>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagicCasterTargetEffect() {
     SKD_FN(14082fdf0);
-    Struct_14082fdf0_obj* obj = (Struct_14082fdf0_obj*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
-    if (!obj)
-        return 0;
-    // first vtable is a temporary base, replaced below by the final one
-    obj->unk00 = NiRefObject_vftable;
-    obj->unk08 = 0;
-    _InterlockedIncrement((volatile long*)NiRefObject_ms_uiObjects);
-    obj->unk20 = 0;
-    obj->unk28 = 0;
-    obj->unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterTargetEffect_vftable;
-    return (CombatObject*)(obj);  // src: GUESS (low)
+    return (CombatObject*)new made::CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterTargetEffect;
 }
 
 // sub_14082fe90  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterTargetEffect>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2943,23 +2950,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_Comb
     return this;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterInvisibility : NewObject<0x50> {
+    __forceinline CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterInvisibility() {
+        Struct_1408300b0_item* item = (Struct_1408300b0_item*)this;
+        item->unk00 = NiRefObject_vftable;
+        _ReadWriteBarrier();
+        item->unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        item->unk20 = 0;
+        item->unk28 = 0;
+        item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterInvisibility_vftable;
+    }
+};
+}
+}  // namespace made
+
 // sub_140846670  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterInvisibility>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // sub_140846670: lazy-init MM singleton, alloc 0x50-byte CombatInventoryItemMagicT, init refcount/fields, set vtable.
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagicCasterInvisibility() {
     SKD_FN(140846670);
-    Struct_1408300b0_item* item = (Struct_1408300b0_item*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium) allocated item object
-    if (!item)
-        return 0;
-    // first store is the vtable pointer; barrier orders it before the refcount init
-    item->unk00 = NiRefObject_vftable;
-    _ReadWriteBarrier();
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    // final vtable store; overrides the temporary one set above
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterInvisibility_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    return (CombatObject*)new made::CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterInvisibility;
 }
 
 // sub_1408468e0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterInvisibility>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -3596,26 +3608,33 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_140893d70(unsigned int flags 
     return this;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct CombatPathT_CombatPathingGoalPolicyFindHideCover_CombatPathingSearchPolicyStan : NewObject<0x60> {
+    __forceinline CombatPathT_CombatPathingGoalPolicyFindHideCover_CombatPathingSearchPolicyStan() {
+        Struct_1408a2480_obj* obj = (Struct_1408a2480_obj*)this;
+        obj->unk00 = NiRefObject_vftable;
+        obj->_refCount = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        obj->actor = 0;
+        obj->pathController = 0;
+        obj->unk38 = 0;
+        obj->retryTimer = 0;
+        obj->unk40 = 0;
+        obj->waitTimer = 0;
+        obj->unk48 = 0;
+        obj->unk50 = 0;
+        obj->unk53 = 0;
+        obj->unk00 = CombatPathT_CombatPathingGoalPolicyFindHideCover_CombatPathingSearchPolicyStan_vftable;  // final vtable overwrites the initial one
+    }
+};
+}
+}  // namespace made
+
 // sub_1408a2480  name: BSTDerivedCreator<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindHideCover,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_1408a2480() {
     SKD_FN(1408a2480);
-    Struct_1408a2480_obj* obj = (Struct_1408a2480_obj*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
-    if (!obj)
-        return 0;
-    obj->unk00 = NiRefObject_vftable;
-    obj->_refCount = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    obj->actor = 0;
-    obj->pathController = 0;
-    obj->unk38 = 0;
-    obj->retryTimer = 0;
-    obj->unk40 = 0;
-    obj->waitTimer = 0;
-    obj->unk48 = 0;
-    obj->unk50 = 0;
-    obj->unk53 = 0;
-    obj->unk00 = CombatPathT_CombatPathingGoalPolicyFindHideCover_CombatPathingSearchPolicyStan_vftable;  // final vtable overwrites the initial one
-    return (CombatObject*)(obj);
+    return (CombatObject*)new made::CombatPathT_CombatPathingGoalPolicyFindHideCover_CombatPathingSearchPolicyStan;
 }
 
 // sub_1408a2530  name: BSTDerivedCreator<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindHideCover,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -3765,32 +3784,38 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408cbe40(unsigned int flags 
     return this;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct CombatPathT_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyStand : NewObject<0x88> {
+    __forceinline CombatPathT_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyStand() {
+        Struct_1408cc380_obj* obj = (Struct_1408cc380_obj*)this;
+        obj->unk00 = NiRefObject_vftable;
+        obj->_refCount = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        obj->actor = 0;
+        obj->retryTimer = 0;
+        obj->pathController = 0;
+        obj->waitTimer = 0;
+        obj->unk38 = 0;
+        obj->unk40 = 0;
+        obj->unk48 = 0;
+        obj->unk60 = 0;
+        obj->unk50 = 0;
+        obj->unk58 = 0;
+        obj->unk70 = 0;
+        obj->unk78 = 0;
+        obj->unk7B = 0;
+        obj->unk00 = CombatPathT_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyStand_vftable;
+    }
+};
+}
+}  // namespace made
+
 // sub_1408cc380  name: BSTDerivedCreator<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // Allocates and initialises a 0x88-byte NiRefObject (vtable, refcount, zeroed fields); returns null on failure.
 CombatObject* BSTDerivedCreator::CreateImpl_1408cc380() {
     SKD_FN(1408cc380);
-    Struct_1408cc380_obj* obj = (Struct_1408cc380_obj*)MemoryManager::Instance().Allocate(0x88, 0, 0);  // src: GUESS (medium)
-    if (!obj)
-        return 0;
-    // base vtable is written first; the derived vtable at the end replaces it
-    obj->unk00 = NiRefObject_vftable;
-    obj->_refCount = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    obj->actor = 0;
-    obj->retryTimer = 0;
-    obj->pathController = 0;
-    obj->waitTimer = 0;
-    obj->unk38 = 0;
-    obj->unk40 = 0;
-    obj->unk48 = 0;
-    obj->unk60 = 0;
-    obj->unk50 = 0;
-    obj->unk58 = 0;
-    obj->unk70 = 0;
-    obj->unk78 = 0;
-    obj->unk7B = 0;
-    obj->unk00 = CombatPathT_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyStand_vftable;
-    return (CombatObject*)(obj);  // src: GUESS (low)
+    return (CombatObject*)new made::CombatPathT_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyStand;
 }
 
 // sub_1408cc440  name: BSTDerivedCreator<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -3803,26 +3828,33 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408cc440(unsigned int flags)
     return this;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct CombatPathT_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard : NewObject<0x60> {
+    __forceinline CombatPathT_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard() {
+        Struct_1408a2480_obj* newObj = (Struct_1408a2480_obj*)this;
+        newObj->unk00 = NiRefObject_vftable;
+        newObj->_refCount = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));  // refcount of the global object pool
+        newObj->actor = 0;
+        newObj->pathController = 0;
+        newObj->unk38 = 0;
+        newObj->retryTimer = 0;
+        newObj->unk40 = 0;
+        newObj->waitTimer = 0;
+        newObj->unk48 = 0;
+        newObj->unk50 = 0;
+        newObj->unk53 = 0;
+        newObj->unk00 = CombatPathT_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard_vftable;  // final vtable pointer, overwrites the first one
+    }
+};
+}
+}  // namespace made
+
 // sub_1408d5330  name: BSTDerivedCreator<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatPathingGoalPolicyFindCover() {
     SKD_FN(1408d5330);
-    Struct_1408a2480_obj* newObj = (Struct_1408a2480_obj*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
-    if (!newObj)
-        return 0;
-    newObj->unk00 = NiRefObject_vftable;
-    newObj->_refCount = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));  // refcount of the global object pool
-    newObj->actor = 0;
-    newObj->pathController = 0;
-    newObj->unk38 = 0;
-    newObj->retryTimer = 0;
-    newObj->unk40 = 0;
-    newObj->waitTimer = 0;
-    newObj->unk48 = 0;
-    newObj->unk50 = 0;
-    newObj->unk53 = 0;
-    newObj->unk00 = CombatPathT_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard_vftable;  // final vtable pointer, overwrites the first one
-    return (CombatObject*)(newObj);  // src: GUESS (low)
+    return (CombatObject*)new made::CombatPathT_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard;
 }
 
 // sub_1408d53e0  name: BSTDerivedCreator<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -4289,24 +4321,20 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestHover(unsign
 // sub_1408ea1f0: lazily-initialised allocation and construction of a CombatPath object (0x48 bytes); returns it or null.
 CombatObject* BSTDerivedCreator::CreateImpl_CombatPathRequestFlyingAttack() {
     SKD_FN(1408ea1f0);
-    try {
-        Struct_1408ea1f0_combatPath* combatPath = (Struct_1408ea1f0_combatPath*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
-        if (combatPath) {
-            combatPath->unk00 = NiRefObject_vftable;
-            combatPath->unk08 = 0;
-            _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-            combatPath->unk00 = CombatPath_vftable_2;
-            combatPath->unk10 = 0;
-            combatPath->unk20 = 0;
-            combatPath->unk28 = 0;
-            combatPath->unk30 = 0;
-            CombatPathRequestFlyingAttack_ctor_db700((char*)&combatPath->unk38);  // src: GUESS (low)
-            combatPath->unk00 = CombatPathT_CombatPathRequestFlyingAttack_CombatPathDestinationNone_vftable;
-        }
-        return (CombatObject*)combatPath;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    Struct_1408ea1f0_combatPath* combatPath = (Struct_1408ea1f0_combatPath*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
+    if (combatPath) {
+        combatPath->unk00 = NiRefObject_vftable;
+        combatPath->unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        combatPath->unk00 = CombatPath_vftable_2;
+        combatPath->unk10 = 0;
+        combatPath->unk20 = 0;
+        combatPath->unk28 = 0;
+        combatPath->unk30 = 0;
+        CombatPathRequestFlyingAttack_ctor_db700((char*)&combatPath->unk38);  // src: GUESS (low)
+        combatPath->unk00 = CombatPathT_CombatPathRequestFlyingAttack_CombatPathDestinationNone_vftable;
     }
+    return (CombatObject*)combatPath;  // src: GUESS (low)
 }
 
 // sub_1408ea2b0  name: BSTDerivedCreator<CombatPathT<CombatPathRequestFlyingAttack,CombatPathDestinationNone>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)

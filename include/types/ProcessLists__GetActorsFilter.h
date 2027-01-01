@@ -26,7 +26,7 @@ struct ProcessLists__GetActorsFilter {
     // flat union member was: const ProcessLists__GetActorsFilter_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** Destruct_140768840();             // sub_140768840
+    __declspec(noinline) void** Destruct_140768840();             // sub_140768840
 };
 
 static_assert(sizeof(ProcessLists__GetActorsFilter) == 0x8, "ProcessLists__GetActorsFilter layout");

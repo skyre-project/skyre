@@ -127,7 +127,7 @@ struct MagicCaster {
     SKD_METHOD bool CheckWillKill(Actor* node, SpellItem* other);             // sub_1405ccf00
     static SKD_METHOD void* GetMagicCasterByNumericID(unsigned key /* src: GUESS (medium) */); // sub_1405cd1b0
     static SKD_METHOD bool RunExplosionLOSPick(float* arLocation /* name src: FO4_PDB */, TESObjectREFR* apTarget /* name src: FO4_PDB */); // sub_1405cdc40
-    SKD_METHOD void FindExplosionTargets(void* buffer__p, void* target /* src: GUESS (medium) */, float radius /* src: GUESS (low) */, bool scaleRadius /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (medium) */); // sub_1405cf7d0
+    __declspec(noinline) void FindExplosionTargets(void* buffer__p, void* target /* src: GUESS (medium) */, float radius /* src: GUESS (low) */, bool scaleRadius /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (medium) */); // sub_1405cf7d0
     SKD_METHOD bool FindTargets(float eff, unsigned* outCount, char* extra, char a5, char a6); // sub_1405caca0
     SKD_METHOD bool CastSpell(MagicItem* spell /* src: GUESS (medium) */, Actor* target /* src: GUESS (medium) */, unsigned char flags /* src: GUESS (medium) */);   // sub_1405ca260
     SKD_METHOD void CastWornEnchantment(MagicItem* spell /* src: GUESS (medium) */, TESObjectARMO* findArg3 /* src: GUESS (low) */, unsigned char findArg4 /* src: GUESS (low) */);       // sub_1405ca5e0

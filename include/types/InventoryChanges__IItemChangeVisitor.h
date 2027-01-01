@@ -35,8 +35,8 @@ struct InventoryChanges__IItemChangeVisitor {
     SKD_METHOD void Destruct_140240230();               // sub_140240230
     SKD_METHOD InventoryChanges__IItemChangeVisitor* Destruct_140240680(char flags /* src: GUESS (high) */); // sub_140240680
     SKD_METHOD void** Destruct_1403cb660();             // sub_1403cb660
-    SKD_METHOD void** Destruct_1405d5df0();             // sub_1405d5df0
-    SKD_METHOD void** Reset();                          // sub_14073aa20
+    __declspec(noinline) void** Destruct_1405d5df0();             // sub_1405d5df0
+    __declspec(noinline) void** Reset();                          // sub_14073aa20
     SKD_METHOD void** InventoryChanges_140955bf0();     // sub_140955bf0
     SKD_METHOD InventoryUtils___A0x3f954fdf__IsFavoriteVisitor* Destruct_1402406b0(char flags /* src: GUESS (high) */); // sub_1402406b0
 };

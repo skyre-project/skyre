@@ -66,7 +66,7 @@
 #include "types/bhkUtilFunctions.h"
 #include "types/bhkWorld.h"
 #include <windows.h>
-#include "types/Struct_14067f1d0.h"
+#include "types/BGSBodyPart.h"
 #include "types/BGSBodyPartData.h"
 #include "types/BSFadeNode.h"
 #include "types/Struct_1405574f0.h"
@@ -77,8 +77,8 @@
 #include "types/ActiveEffect.h"
 #include "types/TES.h"
 #include "types/Struct_1407311a0.h"
-#include "types/Struct_140195980.h"
-#include "types/Struct_140818d00.h"
+#include "types/ModelLoader.h"
+#include "types/CombatGroup.h"
 #include "types/CombatController.h"
 #include "types/FleePackage.h"
 #include "types/Struct_140704c70.h"
@@ -1520,14 +1520,6 @@ struct NiNode;
 namespace {
 struct Struct_1407277f0_nextNode;
 }
-namespace {
-// Struct_1407277f0_owner: a record only this function uses, as far as it is known; src: SHAPE (used as AIProcess by the code it comes from or goes to, field names from there)
-struct Struct_1407277f0_owner {
-    unsigned char _pad_0[0x8];
-    MiddleHighProcessData* middleHigh;  // 08
-};
-static_assert(sizeof(Struct_1407277f0_owner) == 0x10, "Struct_1407277f0_owner layout");
-}
 // MiddleHighProcessData in sub_1407277f0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1407277f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1716,7 +1708,7 @@ extern "C" int* DAT_1420b7dc0[];
 extern "C" long long DAT_14219e5e8;
 extern "C" char* DAT_1421a05d0;
 extern "C" TES* DAT_1432303b8;
-extern "C" void ModelLoader_QueueReference(Struct_140195980* self, TESObjectREFR* ref, unsigned lodLevel, char param_4);  // 140195c90
+extern "C" void ModelLoader_QueueReference(ModelLoader* self, TESObjectREFR* ref, unsigned lodLevel, char param_4);  // 140195c90
 extern "C" unsigned char TES_IsCellLoaded(long long, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
 extern "C" void TESPackage_SetWaiting(char* self, char on);  // 140496f30
 extern "C" bool TESPackage_GetIsCreated(char* a);  // 140497360
@@ -4247,14 +4239,14 @@ void AIProcess::StoreDamageNodes(BSFadeNode* refr /* src: GUESS (low) */, BGSBod
             --remaining;
         } while (remaining);
         if (source) {
-            Struct_14067f1d0* entry = (Struct_14067f1d0*)source->GetBodyPart(1);  // src: GUESS (medium)
-            if (entry && entry->targetNodeName) {
-                *(unsigned long long*)&this->middleHigh->headNode = ((unsigned long long (*)(Obj_1407272c0* obj, void* key, bool fallback))BSUtilities_GetObjectByName)((Obj_1407272c0*)refr, &entry->targetNodeName, true);
+            BGSBodyPart* entry = (BGSBodyPart*)source->GetBodyPart(1);  // src: GUESS (medium)
+            if (entry && entry->targetName) {
+                *(unsigned long long*)&this->middleHigh->headNode = ((unsigned long long (*)(Obj_1407272c0* obj, void* key, bool fallback))BSUtilities_GetObjectByName)((Obj_1407272c0*)refr, &entry->targetName, true);
             }
-            Struct_14067f1d0* altEntry = (Struct_14067f1d0*)source->GetBodyPart(0);  // src: GUESS (medium)
+            BGSBodyPart* altEntry = (BGSBodyPart*)source->GetBodyPart(0);  // src: GUESS (medium)
             if (altEntry) {
-                if (altEntry->targetNodeName) {
-                    *(unsigned long long*)&this->middleHigh->torsoNode = ((unsigned long long (*)(Obj_1407272c0* obj, void* key, bool fallback))BSUtilities_GetObjectByName)((Obj_1407272c0*)refr, &altEntry->targetNodeName, true);
+                if (altEntry->targetName) {
+                    *(unsigned long long*)&this->middleHigh->torsoNode = ((unsigned long long (*)(Obj_1407272c0* obj, void* key, bool fallback))BSUtilities_GetObjectByName)((Obj_1407272c0*)refr, &altEntry->targetName, true);
                 }
             }
         }
@@ -4290,7 +4282,7 @@ NiNode* AIProcess::GetDamageNode(int index /* src: GUESS (high) */) {
 // sub_1407277f0  name: AIProcess::UpdateDeferredHideDismemberedLimbs  // src: FO4_PDB (?UpdateDeferredHideDismemberedLimbs@AIProcess@@QEAAXPEAVActor@@M@Z, matched within its source file (tools: small pool), confidence: medium: score 13.3, gap 7.1)
 void* AIProcess::UpdateDeferredHideDismemberedLimbs(Actor* ctx /* src: GUESS (low) */, float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(1407277f0);
-    Struct_1407277f0_owner* owner /* src: GUESS (low) */ = (Struct_1407277f0_owner*)this;
+    AIProcess* owner /* src: GUESS (low) */ = (AIProcess*)this;
     void* result = 0;
     MiddleHighProcessData* ownerData = owner->middleHigh;  // src: GUESS (low)
     if (!ownerData)
@@ -4709,7 +4701,7 @@ void AIProcess::UpdateMiddleHigh_14072bb00(Actor* actor) {
                     }
                 }
             }
-            Struct_140195980* modelLoader = (Struct_140195980*)ModelLoader_pInstance;  // src: GUESS (confidence: high)
+            ModelLoader* modelLoader = (ModelLoader*)ModelLoader_pInstance;  // src: GUESS (confidence: high)
             int objectGridDistanceBucket = g_tes->GetCellPriority(parentCell, nullptr);
             ModelLoader_QueueReference(modelLoader, actor, objectGridDistanceBucket, 0);
         }
@@ -4997,7 +4989,7 @@ void AIProcess::UpdateMiddleHigh_14072bb00(Actor* actor) {
 
 // sub_14072eb90  name: AIProcess::EnterCombat_MiddleHigh  // src: LE_MAP (?EnterCombat_MiddleHigh@AIProcess@@AAE_NPAVActor@@0PAVCombatGroup@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14072eb90: processes object reference activation/state transitions and package evaluation
-bool AIProcess::EnterCombat_MiddleHigh(Actor* actor /* src: GUESS (medium) */, TESObjectREFR* target /* src: GUESS (medium) */, Struct_140818d00* forceFlag /* src: GUESS (low) */) {
+bool AIProcess::EnterCombat_MiddleHigh(Actor* actor /* src: GUESS (medium) */, TESObjectREFR* target /* src: GUESS (medium) */, CombatGroup* forceFlag /* src: GUESS (low) */) {
     SKD_FN(14072eb90);
     if (!actor)
         return false;

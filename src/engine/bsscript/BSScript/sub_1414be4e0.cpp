@@ -1,6 +1,6 @@
 // name: BSScript::Internal::VirtualMachine::SaveObjectTable  // src: LE_MAP (?SaveObjectTable@VirtualMachine@Internal@BSScript@@ABE_NAAVBSStorage@@ABUIHandleReaderWriter@3@@Z, matched by unique string "Unable to write object table to save game")
 // sub_1414be4e0: writes the object table to a save game stream
-#include "types/Struct_140ec2310.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/BSScript__IHandleReaderWriter.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/BSMemStorage.h"
@@ -54,7 +54,7 @@ extern "C" bool sub_1414be4e0(BSScript__Internal__VirtualMachine* self /* src: G
     if (akStorage->useStreamBuffer != 0 && akStorage->streamBuffer != nullptr) {
         err = BSStorage_PrepareStreamBuffer(akStorage, 4u);
         if (!err) {
-            Struct_140ec2310* buf = akStorage->streamBuffer;
+            BSStorageDefs__StreamBuffer* buf = akStorage->streamBuffer;
             *(uint32_t*)buf->head = val;
             *(uint64_t*)&buf->head += 4;
         }

@@ -32,16 +32,12 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_1404c0480(clib::BSTArray<void>* array /* src: GUESS (high) */, Struct_1404c0480_elem* record /* src: GUESS (medium) */) {
+extern "C" unsigned sub_1404c0480(clib::BSTArray<void>* array /* src: GUESS (high) */, Struct_1404c0480_elem* record /* src: GUESS (medium) */) throw(...) {
     unsigned slot;  // src: GUESS (medium)
-    try {
-        AllocFunctor alloc;  // src: GUESS (medium)
-        alloc.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        alloc.self = (char*)array;
-        slot = BSTArrayBase_AddUninitialized(&array->size, &alloc, array->capacity, 0xC);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    AllocFunctor alloc;  // src: GUESS (medium)
+    alloc.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    alloc.self = (char*)array;
+    slot = BSTArrayBase_AddUninitialized(&array->size, &alloc, array->capacity, 0xC);  // src: GUESS (low)
     if (slot != 0xFFFFFFFFu) {
         // Each element is 12 bytes: dword, dword, word record copied from the input.
         Struct_1404c0480_elem* elem = (Struct_1404c0480_elem*)&((Struct_1404c0480_array_el*)(*(char**)array))[(unsigned long long)slot];  // src: GUESS (medium)

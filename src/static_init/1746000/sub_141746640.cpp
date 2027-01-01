@@ -1,18 +1,7 @@
-// name: IFormFactory::RegisterFormFactoryType  // src: GUESS (confidence: low) (swaps global factory vtable around sub_1401e2e400x1f, then returns the IFormFactory vtable)
-#include "global_names.h"  // global names
-extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
-extern "C" char DAT_141813a58[];
-extern "C" char DAT_1417df350[];
-extern "C" void* DAT_14207ae28;
+// name: ConcreteFormFactory<TESObjectLIGH, 31>::~ConcreteFormFactory  // src: EXE (the vtable it sets is the one of ConcreteFormFactory<TESObjectLIGH, 31>, by its RTTI; called for the static object when the game ends)
+#include "form_factory.h"
 
-// Swaps the global form-factory vtable around a call to sub_1401e2e40(0x1f); returns the IFormFactory vtable.
-extern "C" void** sub_141746640() {
-  try {
-    g_ConcreteFormFactory_TESObjectLIGH_31 = ConcreteFormFactory_TESObjectLIGH_31_vftable;
-    IFormFactory_UnregisterFormFactory(0x1f);
-    g_ConcreteFormFactory_TESObjectLIGH_31 = IFormFactory_vftable;
-    return (void**)IFormFactory_vftable;
-  } catch (...) {
-    throw;
-  }
-}
+extern "C" char DAT_141813a58[];
+extern "C" form_factory::Factory<31, ConcreteFormFactory_TESObjectLIGH_31_vftable> DAT_14207ae28;
+
+extern "C" void sub_141746640() throw(...) { g_ConcreteFormFactory_TESObjectLIGH_31.~Factory(); }

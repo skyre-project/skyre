@@ -1,5 +1,6 @@
 // CombatMagicCasterStagger: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatMagicCasterStagger.h
+#include "static_name_hash.h"
 #include "types/CombatInventoryItemMagic.h"
 #include "types/Actor.h"
 #include "types/CombatController.h"
@@ -73,9 +74,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_1432546ec;
 extern "C" unsigned DAT_1432546e8;
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_140835ac0  name: CombatMagicCasterStagger::CheckStartCast  // src: COMMONLIB (vtable slot 0x6: bool CheckStartCast(CombatController* a_combatController) override)
 // locals: src: GUESS (confidence: low) (named from their use)
@@ -181,36 +179,22 @@ unsigned int CombatMagicCasterStagger::CheckStopCast_140835c90(CombatController*
 // sub_14083ecb0  name: CombatMagicCasterStagger::~CombatMagicCasterStagger  // src: COMMONLIB (vtable slot 0x0: ~CombatMagicCasterStagger() override)
 CombatMagicCasterStagger* CombatMagicCasterStagger::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14083ecb0);
-    try {
-        // Install this class's vtable before releasing members.
-        *(void**)this = CombatMagicCaster_vftable;
-        CombatInventoryItemMagic* ownedRef = this->inventoryItem;  // src: GUESS (medium)
-        // Drop one reference; the last owner runs the object's release slot.
-        if (ownedRef && _InterlockedExchangeAdd((volatile long*)&ownedRef->_refCount, -1) == 1)
-            ((NiRefObject*)ownedRef)->DeleteThis();
-        NiRefObject_dtor_54f30(this);  // src: GUESS (low)
-        // Bit 0 set means the deleting variant: free the 0x20-byte block.
-        if (freeFlags & 1)
-            operator_delete_sized(this, 0x20);
-    } catch (...) {
-        throw;
-    }
+    // Install this class's vtable before releasing members.
+    *(void**)this = CombatMagicCaster_vftable;
+    CombatInventoryItemMagic* ownedRef = this->inventoryItem;  // src: GUESS (medium)
+    // Drop one reference; the last owner runs the object's release slot.
+    if (ownedRef && _InterlockedExchangeAdd((volatile long*)&ownedRef->_refCount, -1) == 1)
+        ((NiRefObject*)ownedRef)->DeleteThis();
+    NiRefObject_dtor_54f30(this);  // src: GUESS (low)
+    // Bit 0 set means the deleting variant: free the 0x20-byte block.
+    if (freeFlags & 1)
+        operator_delete_sized(this, 0x20);
     return this;  // src: GUESS (low)
 }
 
 // sub_140850d70  name: CombatMagicCasterStagger::GetObjectType  // src: LE_MAP (?GetObjectType@CombatMagicCasterStagger@@UBEIXZ, LE matcher vtable pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 3)
 unsigned CombatMagicCasterStagger::GetObjectType_140850d70() {
     SKD_FN(140850d70);
-    try {
-        if (CombatMagicCasterStagger_GetObjectType_50d70_guard <= *(int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x2a08))
-            return CombatMagicCasterStagger_GetObjectType_50d70_static_int;
-        crt_Init_thread_header(&CombatMagicCasterStagger_GetObjectType_50d70_guard);
-        if (CombatMagicCasterStagger_GetObjectType_50d70_guard != -1)
-            return CombatMagicCasterStagger_GetObjectType_50d70_static_int;
-        CombatMagicCasterStagger_GetObjectType_50d70_static_int = BSCRC32_Hash("CombatMagicCasterStagger");
-        crt_Init_thread_footer(&CombatMagicCasterStagger_GetObjectType_50d70_guard);
-        return CombatMagicCasterStagger_GetObjectType_50d70_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatMagicCasterStagger");
+    return type;
 }

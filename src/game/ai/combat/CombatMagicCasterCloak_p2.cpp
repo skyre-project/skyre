@@ -1,6 +1,7 @@
 // CombatMagicCasterCloak: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatMagicCasterCloak.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatMagicCasterCloak.cpp.
+#include "static_name_hash.h"
 #include "types/Actor.h"
 #include "types/CombatController.h"
 #include "types/CombatInventoryItemMagic.h"
@@ -69,9 +70,6 @@ struct Struct_1408366c0_p2 {
 static_assert(sizeof(Struct_1408366c0_p2) == 0x1B8, "Struct_1408366c0_p2 layout");
 }
 extern "C" float DAT_1420a2e60;
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" int DAT_1432546fc;
 extern "C" unsigned DAT_1432546f8;
 extern "C" unsigned DAT_14369a278;
@@ -200,21 +198,8 @@ unsigned int CombatMagicCasterCloak::CheckStopCast_1408366c0(CombatController* c
 }
 
 // sub_1408508f0  name: CombatMagicCasterCloak::GetObjectType  // src: LE_MAP (?GetObjectType@CombatMagicCasterCloak@@UBEIXZ, LE matcher vtable pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 3)
-// Thread-safe static init of a cached unsigned (CombatMagicCasterCloak lookup) with TLS fast path.
 unsigned CombatMagicCasterCloak::GetObjectType_1408508f0() {
     SKD_FN(1408508f0);
-    try {
-        ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) per-thread data block
-        // Fast path: the cached value is already valid for this thread's data block.
-        if (CombatMagicCasterCloak_GetObjectType_508f0_guard <= tls->initThreadEpoch)
-            return CombatMagicCasterCloak_GetObjectType_508f0_static_int;
-        crt_Init_thread_header(&CombatMagicCasterCloak_GetObjectType_508f0_guard);
-        if (CombatMagicCasterCloak_GetObjectType_508f0_guard != -1)
-            return CombatMagicCasterCloak_GetObjectType_508f0_static_int;
-        CombatMagicCasterCloak_GetObjectType_508f0_static_int = BSCRC32_Hash("CombatMagicCasterCloak");
-        crt_Init_thread_footer(&CombatMagicCasterCloak_GetObjectType_508f0_guard);
-        return CombatMagicCasterCloak_GetObjectType_508f0_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatMagicCasterCloak");
+    return type;
 }

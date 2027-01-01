@@ -1,6 +1,6 @@
 // name: BSPlatform::HandleUserContentListResult  // src: GUESS (confidence: low) (error-code branch, then iterates 0x2A8-byte records from list and issues per-item requests)
 // sub_1406498c0: handle BSUserContent array callback and issue per-item requests
-#include "types/Struct_140648d70.h"
+#include "types/ContentUpdater.h"
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -71,7 +71,7 @@ struct StrObj {
 };
 }
 
-extern "C" void sub_1406498c0(Struct_140648d70* self /* src: GUESS (medium) */, int code /* src: GUESS (low) */, s64 a3, Struct_1406498c0_list* list /* src: GUESS (medium) */) {
+extern "C" void sub_1406498c0(ContentUpdater* self /* src: GUESS (medium) */, int code /* src: GUESS (low) */, s64 a3, Struct_1406498c0_list* list /* src: GUESS (medium) */) {
     (void)a3;
     // non-zero code is an error from the platform layer; report it and stop
     if (code != 0) {

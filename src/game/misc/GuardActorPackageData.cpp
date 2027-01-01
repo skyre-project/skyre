@@ -15,7 +15,7 @@
 #include <stddef.h>
 #include "types/Actor.h"
 #include "global_names.h"  // global names
-#include "types/Struct_1404a5840.h"
+#include "types/PackageTarget.h"
 
 namespace {
 // Struct_1407bbb50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -176,7 +176,7 @@ void* GuardActorPackageData::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (m
 
 // sub_1407bbf70  name: GuardActorPackageData::SetSuspiciousOf  // src: LE_MAP (?SetSuspiciousOf@GuardActorPackageData@@QAEXPAVPackageTarget@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1407bbf70: set/clear the 0x18-byte object at this+0x28 (allocate+init on non-null arg; destroy on null arg).
-void GuardActorPackageData::SetSuspiciousOf(Struct_1404a5840* src /* src: GUESS (medium) */) {
+void GuardActorPackageData::SetSuspiciousOf(PackageTarget* src /* src: GUESS (medium) */) {
     SKD_FN(1407bbf70);
     if (src) {
         char* obj;  // src: GUESS (medium)

@@ -1224,14 +1224,6 @@ struct ValArray : HeapAlloc, ArrayBase_1403dad50 {
 };
 }
 // Drains the list head at this+0xE8: frees the current node and relinks the next node in its place.
-namespace {
-// Struct_1403daf90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403daf90_self {
-    unsigned char _pad_0[0xE8];
-    unsigned char executedStages[0x8];  // E8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESQuest)
-};
-static_assert(sizeof(Struct_1403daf90_self) == 0xF0, "Struct_1403daf90_self layout");
-}
 // Opaque_1403daf90_node: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403daf90_node;
 namespace {
@@ -2522,22 +2514,18 @@ long long TESQuest::CollectInstanceData() {
     SKD_FN(1403db180);
     TESForm* form /* src: GUESS (high) */ = this;
     TESQuest* const quest = (TESQuest*)form;  // src: GUESS (medium) (same object viewed as TESQuest)
-    try {
-        Opaque_1403d9200_v74* entry = (Opaque_1403d9200_v74*)BGSQuestInstanceText_CreateInstanceData(form, quest->currentInstanceID + 1);  // src: GUESS (low) (new instance pointer)
-        if (entry) {
-            ++quest->currentInstanceID;
-            AllocFunctor allocator;  // src: GUESS (medium) (functor over the +0x38 array)
-            allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            allocator.p = (char*)&quest->instanceData.data;  // src: GUESS (confidence: medium) (read off the code: member TESQuest)
-            unsigned slot = BSTArrayBase_AddUninitialized(&quest->instanceData.size, &allocator, quest->instanceData.capacity, 8);  // src: GUESS (medium) (index returned by allocator)
-            if (slot != 0xFFFFFFFFu)
-                ((void**)quest->instanceData.data)[slot] = entry;
-            return ((long long (*)(void*, unsigned))(*(const TESQuest_vtbl**)(quest))->AddChange)(form, 0x8000000u);
-        }
-        return (long long)entry;
-    } catch (...) {
-        throw;
+    Opaque_1403d9200_v74* entry = (Opaque_1403d9200_v74*)BGSQuestInstanceText_CreateInstanceData(form, quest->currentInstanceID + 1);  // src: GUESS (low) (new instance pointer)
+    if (entry) {
+        ++quest->currentInstanceID;
+        AllocFunctor allocator;  // src: GUESS (medium) (functor over the +0x38 array)
+        allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        allocator.p = (char*)&quest->instanceData.data;  // src: GUESS (confidence: medium) (read off the code: member TESQuest)
+        unsigned slot = BSTArrayBase_AddUninitialized(&quest->instanceData.size, &allocator, quest->instanceData.capacity, 8);  // src: GUESS (medium) (index returned by allocator)
+        if (slot != 0xFFFFFFFFu)
+            ((void**)quest->instanceData.data)[slot] = entry;
+        return ((long long (*)(void*, unsigned))(*(const TESQuest_vtbl**)(quest))->AddChange)(form, 0x8000000u);
     }
+    return (long long)entry;
 }
 
 // sub_1403d5610  name: TESQuest::CanLocBeAlias  // src: FO4_PDB (order: between 1403d4fa0 and 1403d82d0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 98, here 98)
@@ -3053,7 +3041,7 @@ void TESQuest::RemoveBranch(int tableIndex /* src: GUESS (medium) */, unsigned l
 // Drains the list head at this+0xE8: frees the current node and relinks the next node in its place.
 void TESQuest::ClearAliasArray() {
     SKD_FN(1403daf90);
-    Struct_1403daf90_self* self /* src: GUESS (high) */ = (Struct_1403daf90_self*)this;
+    TESQuest* self /* src: GUESS (high) */ = (TESQuest*)this;
     Struct_1403daf90_head* head = (Struct_1403daf90_head*)&self->executedStages;  // src: GUESS (medium) list head slot at +0xE8
     if (head) {
         while (!sub_1403df9f0(head)) {

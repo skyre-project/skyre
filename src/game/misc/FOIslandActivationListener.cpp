@@ -7,7 +7,7 @@
 #include "types/TESModel.h"
 #include "types/bhkRefObject.h"
 #include "types/bhkNiCollisionObject.h"
-#include "types/Struct_140667100.h"
+#include "types/TaskQueueInterface.h"
 #include "types/BSFadeNode.h"
 #include "types/bhkRigidBody.h"
 #include "types/Projectile.h"
@@ -295,7 +295,7 @@ void FOIslandActivationListener::ProcessIslandEntities(hkpSimulationIsland* owne
                     char* typed = ((char)obj3d->formType == 0x3E) ? (char*)obj3d : 0;  // src: GUESS (low)
                     if (!typed) {
                         sub_140ee0fb0((char*)baseForm);
-                        Struct_140667100* global = (Struct_140667100*)TaskQueueInterface_pInstance;  // src: GUESS (low)
+                        TaskQueueInterface* global = (TaskQueueInterface*)TaskQueueInterface_pInstance;  // src: GUESS (low)
                         NiNode* targetNode = ((NiObject*)baseForm)->AsNode();  // src: GUESS (low)
                         TaskQueueInterface_QueueCellTransformChildTask((char*)global, targetNode, 1);
                     }

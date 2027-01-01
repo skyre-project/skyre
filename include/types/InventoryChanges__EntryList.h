@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct InventoryChanges__EntryList {
-    SKD_METHOD void* Destruct_140240480(unsigned flags); // sub_140240480
+    __declspec(noinline) void* Destruct_140240480(unsigned flags); // sub_140240480
 };

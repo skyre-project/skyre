@@ -5,17 +5,13 @@
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_14128b6b0(void** self) {
+extern "C" void sub_14128b6b0(void** self) noexcept {
     void* block = self[0];
     if (block) {
-        try {
-            if (g_bnet_ModDetails_dtor_pItem) {
-                void (*f)(void*) = (void (*)(void*))g_bnet_ModDetails_dtor_ptr;
-                if (f)
-                    f(block);
-            }
-        } catch (...) {
-            throw;
+        if (g_bnet_ModDetails_dtor_pItem) {
+            void (*f)(void*) = (void (*)(void*))g_bnet_ModDetails_dtor_ptr;
+            if (f)
+                f(block);
         }
         self[0] = 0;
         self[1] = 0;

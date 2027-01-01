@@ -39,54 +39,50 @@ __forceinline void rel_ref(char* obj /* src: GUESS (medium) */) {
 }
 }
 
-extern "C" void sub_1405e1a20(Opaque_1405e1a20_self* self /* src: GUESS (medium) */) {
-    try {
-        clib::BSTArray<void>* outerHolder = (clib::BSTArray<void>*)self;  // src: GUESS (low)
-        char* outerItems = (char*)outerHolder->data;  // src: GUESS (medium)
-        char* outerCountAddr = (char*)&outerHolder->size;  // src: GUESS (medium)
-        if (outerItems) {
-            if (*(unsigned*)outerCountAddr) {
-                char* innerArrAddr = outerItems + 8;  // src: GUESS (medium)
-                unsigned outerRemain = *(unsigned*)outerCountAddr;  // src: GUESS (medium)
-                do {
-                    Struct_1405e1a20_innerItems* innerItems = (Struct_1405e1a20_innerItems*)*(char**)innerArrAddr;  // src: GUESS (medium)
-                    char* innerCountAddr = innerArrAddr + 0x10;  // src: GUESS (medium)
-                    if (innerItems) {
-                        if (*(unsigned*)innerCountAddr) {
-                            unsigned innerRemain = *(unsigned*)innerCountAddr;  // src: GUESS (medium)
-                            do {
-                                // each inner entry holds two refcounted pointers (+0x10 and +0)
-                                Opaque_1405e1a20_refHi* refHi = (Opaque_1405e1a20_refHi*)innerItems->refHi;  // src: GUESS (medium)
-                                if (refHi) {
-                                    rel_ref((char*)refHi);
-                                }
-                                innerItems->refHi = nullptr;
-                                Opaque_1405e1a20_refLo* refLo = (Opaque_1405e1a20_refLo*)*(char**)innerItems;  // src: GUESS (medium)
-                                if (refLo) {
-                                    rel_ref((char*)refLo);
-                                }
-                                *(void**)innerItems = 0;
-                                ++innerItems;
-                                --innerRemain;
-                            } while (innerRemain);
-                        }
-                        BSTArrayHeapAllocator_Deallocate(innerArrAddr);
-                        *(unsigned*)innerCountAddr = 0;
+extern "C" void sub_1405e1a20(Opaque_1405e1a20_self* self /* src: GUESS (medium) */) throw(...) {
+    clib::BSTArray<void>* outerHolder = (clib::BSTArray<void>*)self;  // src: GUESS (low)
+    char* outerItems = (char*)outerHolder->data;  // src: GUESS (medium)
+    char* outerCountAddr = (char*)&outerHolder->size;  // src: GUESS (medium)
+    if (outerItems) {
+        if (*(unsigned*)outerCountAddr) {
+            char* innerArrAddr = outerItems + 8;  // src: GUESS (medium)
+            unsigned outerRemain = *(unsigned*)outerCountAddr;  // src: GUESS (medium)
+            do {
+                Struct_1405e1a20_innerItems* innerItems = (Struct_1405e1a20_innerItems*)*(char**)innerArrAddr;  // src: GUESS (medium)
+                char* innerCountAddr = innerArrAddr + 0x10;  // src: GUESS (medium)
+                if (innerItems) {
+                    if (*(unsigned*)innerCountAddr) {
+                        unsigned innerRemain = *(unsigned*)innerCountAddr;  // src: GUESS (medium)
+                        do {
+                            // each inner entry holds two refcounted pointers (+0x10 and +0)
+                            Opaque_1405e1a20_refHi* refHi = (Opaque_1405e1a20_refHi*)innerItems->refHi;  // src: GUESS (medium)
+                            if (refHi) {
+                                rel_ref((char*)refHi);
+                            }
+                            innerItems->refHi = nullptr;
+                            Opaque_1405e1a20_refLo* refLo = (Opaque_1405e1a20_refLo*)*(char**)innerItems;  // src: GUESS (medium)
+                            if (refLo) {
+                                rel_ref((char*)refLo);
+                            }
+                            *(void**)innerItems = 0;
+                            ++innerItems;
+                            --innerRemain;
+                        } while (innerRemain);
                     }
-                    BSTArrayBase_dtor_e0ca0(innerCountAddr);
-                    Opaque_1405e1a20_outerRef* outerRef = (Opaque_1405e1a20_outerRef*)*(char**)outerItems;  // src: GUESS (medium)
-                    rel_ref((char*)outerRef);
-                    outerItems += 0x20;
-                    innerArrAddr += 0x20;
-                    --outerRemain;
-                } while (outerRemain);
-            }
-            BSTArrayHeapAllocator_Deallocate(outerHolder);
-            *(unsigned*)outerCountAddr = 0;
+                    BSTArrayHeapAllocator_Deallocate(innerArrAddr);
+                    *(unsigned*)innerCountAddr = 0;
+                }
+                BSTArrayBase_dtor_e0ca0(innerCountAddr);
+                Opaque_1405e1a20_outerRef* outerRef = (Opaque_1405e1a20_outerRef*)*(char**)outerItems;  // src: GUESS (medium)
+                rel_ref((char*)outerRef);
+                outerItems += 0x20;
+                innerArrAddr += 0x20;
+                --outerRemain;
+            } while (outerRemain);
         }
-        BSTArrayBase_dtor_e0ca0(outerCountAddr);
-    } catch (...) {
-        throw;
+        BSTArrayHeapAllocator_Deallocate(outerHolder);
+        *(unsigned*)outerCountAddr = 0;
     }
+    BSTArrayBase_dtor_e0ca0(outerCountAddr);
     BSTArrayHeapAllocator_dtor(self);
 }

@@ -5,17 +5,11 @@
 #include "types/Script.h"
 #include "types/SCRIPT_PARAMETER.h"
 #include "types/TESObjectREFR.h"
-#include "script_parse.h"  // ScriptParseSlots: out-slot block of Script::ParseParameters callers
+#include "script_execute.h"
 struct TESObjectREFR;
-extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" char GetHasNote_Condition(TESObjectREFR* a, long long b, long long c, void* d);  // 140338ab0
 
 extern "C" char sub_140360590(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* owner /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* out /* src: GUESS (medium) */, unsigned* off /* src: GUESS (high) */) {
-    char parsed;  // src: GUESS (medium)
-    ScriptParseSlots outSlot;  // src: GUESS (medium)
-    outSlot.slot[0] = 0;
-    parsed = Script_ParseParameters(self, (char*)data, off, owner, secondRef, scriptObj, locals, outSlot.slot);  // src: GUESS (low)
-    if (parsed)
-        return GetHasNote_Condition(owner, outSlot.slot[0], 0, out);
-    return parsed;  // src: GUESS (low)
+    return script::ExecuteCondition(self, data, owner, secondRef, scriptObj, locals, off,
+                                    [&](long long value) { return GetHasNote_Condition(owner, value, 0, out); });
 }

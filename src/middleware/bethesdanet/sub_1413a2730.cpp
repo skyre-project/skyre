@@ -2,7 +2,7 @@
 // Builds a "/wallet/serverless/credit" request object (BNET REST call, type 0x13): sets JSON accept headers,
 // the credentialed global-wallet flag, currency id, and amount in the embedded JSON writer at +0x21fb8, then
 // consumes (releases) the by-value shared_ptr argument a2 and clears the optional flag.
-#include "types/Struct_14134dc00.h"
+#include "bnet_request_object.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -53,20 +53,20 @@ struct Flags {
 extern "C" char DAT_141836cb8[];  // "true"
 extern "C" char DAT_141836cb0[];  // "false"
 
-extern "C" char* sub_1413a2730(Struct_14134dc00* self, SharedPtr* sessionPair /* src: GUESS (medium) */, unsigned long long creditAmount /* src: GUESS (medium) */, void* text /* src: GUESS (medium) */, Flags* globalFlag /* src: GUESS (medium) */, SharedPtr* source /* src: GUESS (medium) */) {
+extern "C" char* sub_1413a2730(bnet::JsonRequest* self, SharedPtr* sessionPair /* src: GUESS (medium) */, unsigned long long creditAmount /* src: GUESS (medium) */, void* text /* src: GUESS (medium) */, Flags* globalFlag /* src: GUESS (medium) */, SharedPtr* source /* src: GUESS (medium) */) {
     bnet_Request_ctor_d39a0(self, 0x13, "/wallet/serverless/credit", 1, 0, 0);
-    self->unk00 = bnet_Wallet_ServerlessRequest_Base_vftable;
-    char* json = (char*)&self->jsonWriter;
+    bnet::SetVtbl(self, bnet_Wallet_ServerlessRequest_Base_vftable);
+    char* json = (char*)bnet::WriterOf(self);
     JsonWriter_ctor_ffec0(json);
-    self->callback = source->ptr;
-    self->callbackDeleter = source->ctl;
+    self->callback.object = source->ptr;
+    self->callback.deleter = (void (*)(void*))source->ctl;
     source->ptr = 0;
     source->ctl = 0;
     self->error = 0;
     bnet_Request_AddAgentHeader_a2e00(self);
     const wchar_t* ct = L"application/json";
     bnet_Request_AddHeader_49740(self, L"Accept", &ct);
-    self->unk00 = DAT_141b01f78;
+    bnet::SetVtbl(self, DAT_141b01f78);
     bnet_Request_AddStandardHeaders(self);
     SharedPtr copy;
     copy.ptr = 0;

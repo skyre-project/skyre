@@ -8,7 +8,7 @@
 #include "types/NiRefObject.h"
 #include "types/Struct_14046d6b0.h"
 #include "types/Struct_14046d520.h"
-#include "types/Struct_140667100.h"
+#include "types/TaskQueueInterface.h"
 #include "types/TESObjectCELL.h"
 #include "types/PackageProcedureState.h"
 #include "types/TESObjectREFR.h"
@@ -18,8 +18,8 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/_nested.h"
-#include "types/Struct_14045c6b0.h"
-#include "types/Struct_14045c070.h"
+#include "types/BGSProcessParams.h"
+#include "types/BGSProcessContext.h"
 #include "types/IMovementControllerRegisterInterface.h"
 #include "types/IMovementQueryPathingState.h"
 #include "types/PathingRequestFlyAction.h"
@@ -30,6 +30,7 @@
 #include "types/BSHandleRefObject.h"
 #include "ref_release.h"
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 
 namespace {
 // Struct_14046da20_procObj: the fields this code uses; src: SHAPE (4 accesses, class not known)
@@ -44,17 +45,6 @@ struct Struct_14046da20_procObj {
 };
 }
 
-namespace {
-// Struct_14046d520_targetRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14046d520_targetRef {
-    unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-    long long unk60;                    // 60
-};
-static_assert(sizeof(Struct_14046d520_targetRef) == 0x68, "Struct_14046d520_targetRef layout");
-}
 struct Obj;
 extern "C" void BGSProcedureFlightGrab_UpdateExecState(void*, void**);  // 14046d870
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
@@ -75,36 +65,17 @@ struct HandleGuard {
 extern "C" unsigned char Actor_DoesFly(char* a);  // 140673b40
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1418cbab0[];
-namespace {
-// Struct_14046d710_DAT_1431eae18: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14046d710_DAT_1431eae18 {
-    unsigned char _pad_0[0x4];
-    unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
-    unsigned int freeCount;                 // 0C  src: GUESS (low)
-    void* sentinel;                        // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14046d710_DAT_1431eae18) == 0x18, "Struct_14046d710_DAT_1431eae18 layout");
-}
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_1431ec7d8;
-extern "C" int DAT_1431ec638;
 extern "C" char DAT_1431ec7c8[];
-extern "C" char DAT_1431eae18[];
-extern "C" char DAT_1431ec630[];
 extern "C" char DAT_1420b1518[];
-extern "C" char DAT_1420b10b8[];
 extern "C" char DAT_1418c8870[];
 extern "C" char DAT_1418cbcb0[];
 struct BSStringPool__Entry;
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(ProcedureFactory::CreatorMap* self, clib::BSFixedString* key, long long* value);
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
-extern "C" void dtor_14178b3f0(void);
 extern "C" void dtor_14178b690(void);
 namespace {
 struct Tmp {
@@ -342,7 +313,7 @@ char BGSProcedureFlightGrab::InitActorLocation(void** ctx /* src: GUESS (low) */
         TESObjectCELL* parentHandle = targetRef->parentCell;  // src: GUESS (low)
         TESWorldSpace* group = targetRef->GetWorldSpace();  // src: GUESS (low)
         if (TaskQueueInterface_ShouldUseTaskQueue()) {
-            Struct_140667100* mapData = (Struct_140667100*)TaskQueueInterface_pInstance;  // src: GUESS (low)
+            TaskQueueInterface* mapData = (TaskQueueInterface*)TaskQueueInterface_pInstance;  // src: GUESS (low)
             float scale = ((float (*)(void*, int))(*(const Actor_vtbl**)(actor))->GetHeading)(actor, 0);  // src: GUESS (low)
             TaskQueueInterface_QueueActorSetPosition(mapData, actor, pos, scale, 0);
         } else {
@@ -413,22 +384,10 @@ void BGSProcedureFlightGrab::InitSDM() {
     if (BGSProcedureFlightGrab_InitSDM_guard > *tlsCounter) {
         crt_Init_thread_header(&BGSProcedureFlightGrab_InitSDM_guard);
         if (BGSProcedureFlightGrab_InitSDM_guard == -1) {
-            if (BGSProcedurePatrol_InitSDM_guard > *tlsCounter) {
-                crt_Init_thread_header(&BGSProcedurePatrol_InitSDM_guard);
-                if (BGSProcedurePatrol_InitSDM_guard == -1) {
-                    // one-time table build: zero 0x1820 bytes, then set header fields
-                    crt_memset(BGSProcedurePatrol_InitSDM_static_data_2, 0, 0x1820);
-                    *(unsigned long long*)((Struct_14046d710_DAT_1431eae18*)BGSProcedurePatrol_InitSDM_static_data_2)->unk04 = 0;
-                    ((Struct_14046d710_DAT_1431eae18*)BGSProcedurePatrol_InitSDM_static_data_2)->freeCount = 0;
-                    ((Struct_14046d710_DAT_1431eae18*)BGSProcedurePatrol_InitSDM_static_data_2)->sentinel = BGSProcedurePatrol_InitSDM_static_data;
-                    *(unsigned long long*)BGSProcedurePatrol_InitSDM_static_qword_2 = 0;
-                    crt_atexit(dtor_14178b3f0);
-                    crt_Init_thread_footer(&BGSProcedurePatrol_InitSDM_guard);
-                }
-            }
+            creator_managers::Procedures* procedures = creator_managers::Procedures::GetSingleton();
             strOut = g_AutoRegisterFactory_BSFixedString_IProcedure_256_10;
             ((unsigned long long (*)(void*, void*, void*, void*))BSTScatterTable_InsertOrAssign_5c9f0)(
-                BGSProcedurePatrol_InitSDM_static_data_2, BGSProcedureTyped_kProcedureFlightGrabParamTypes_ProcedureTypeName, &strOut, &tmpStr);
+                &procedures->creators, BGSProcedureTyped_kProcedureFlightGrabParamTypes_ProcedureTypeName, &strOut, &tmpStr);
             // register the vftable for the built procedure object
             *(void**)g_AutoRegisterFactory_BSFixedString_IProcedure_256_10 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_10;
             crt_atexit(dtor_14178b690);
@@ -438,7 +397,7 @@ void BGSProcedureFlightGrab::InitSDM() {
 }
 
 // sub_14046d870  name: BGSProcedureFlightGrab::UpdateExecState  // src: FO4_PDB (order: between 14046d710 and 14046e260; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 400, here 416)
-long long BGSProcedureFlightGrab::UpdateExecState(Struct_14045c070* args /* src: GUESS (low) */) {
+long long BGSProcedureFlightGrab::UpdateExecState(BGSProcessContext* args /* src: GUESS (low) */) {
     SKD_FN(14046d870);
     PackageProcedureState* rec = (PackageProcedureState*)args->execState;  // src: GUESS (medium) (record pointer, +8 holds type key)
     unsigned hi = rec->targetHandle;  // src: GUESS (medium) (type key word)
@@ -457,7 +416,7 @@ long long BGSProcedureFlightGrab::UpdateExecState(Struct_14045c070* args /* src:
                 Opaque_14046d870_tmpA* tmpA;  // src: GUESS (low) (scratch)
                 Opaque_14046d870_tmpB* tmpB;  // src: GUESS (low) (scratch)
                 key[0] = ap[0];
-                key[1] = ((Struct_14045c6b0*)ap)->unk08;
+                key[1] = ((BGSProcessParams*)ap)->quest;
                 for (char* outBuf = (char*)&tmpA;; outBuf = (char*)&tmpB) {  // src: GUESS (low) (alternating out buffer)
                     int* keyPtr = ((int* (*)(char*, char*, void*))(*(const IAITarget_vtbl**)iface)->GetObjectA)(iface, outBuf, key);  // src: GUESS (medium) (returned key pointer); class: GUESS (confidence: medium) (read, not recorded)
                     unsigned bits = *keyPtr;  // src: GUESS (medium) (new type key)
@@ -499,7 +458,7 @@ long long BGSProcedureFlightGrab::UpdateExecState(Struct_14045c070* args /* src:
 
 // sub_14046d6e0  name: BGSProcedureFlightGrab::Process  // src: LE_MAP (?Process@BGSProcedureFlightGrab@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xc of BGSProcedureFlightGrab)
 // sub_14046d6e0: dispatches on (*context)->field_34 to sub_14046da20 (0..1) or sub_14046de80 (2..3)
-void BGSProcedureFlightGrab::Process_14046d6e0(Struct_14045c070* context /* src: GUESS (medium) */) {
+void BGSProcedureFlightGrab::Process_14046d6e0(BGSProcessContext* context /* src: GUESS (medium) */) {
     SKD_FN(14046d6e0);
     switch (((Struct_14046d6e0_unk00*)context->params)->processLevel) {
     case 0:
@@ -518,7 +477,7 @@ void BGSProcedureFlightGrab::Process_14046d6e0(Struct_14045c070* context /* src:
 // sub_14046da20  name: BGSProcedureFlightGrab::ProcessHigh  // src: FO4_PDB (order: between 14046d870 and 14046de80; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1101, here 1110)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14046da20: actor movement/combat package state update and procedure instantiation
-void BGSProcedureFlightGrab::ProcessHigh(Struct_14045c070* args /* src: GUESS (low) */) {
+void BGSProcedureFlightGrab::ProcessHigh(BGSProcessContext* args /* src: GUESS (low) */) {
     SKD_FN(14046da20);
     Actor* actor = (Actor*)(*(char**)args->params);  // src: GUESS (high) actor from args[0]
     PackageProcedureState* state = (PackageProcedureState*)args->execState;  // src: GUESS (medium) per-actor package state
@@ -667,7 +626,7 @@ void BGSProcedureFlightGrab::ProcessHigh(Struct_14045c070* args /* src: GUESS (l
 // sub_14046de80  name: BGSProcedureFlightGrab::ProcessLow  // src: FO4_PDB (order: between 14046d710 and 14046e260; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 923, here 927)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_14046de80: actor package / combat target procedure setup and registration
-void BGSProcedureFlightGrab::ProcessLow(Struct_14045c070* args /* src: GUESS (low) */) {
+void BGSProcedureFlightGrab::ProcessLow(BGSProcessContext* args /* src: GUESS (low) */) {
     SKD_FN(14046de80);
     Actor* actor = (Actor*)(*(char**)args->params);  // src: GUESS (medium)
     PackageProcedureState* pkgData = (PackageProcedureState*)args->execState;  // src: GUESS (low)

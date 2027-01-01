@@ -1,6 +1,5 @@
 // name: CombatBehaviorDynamicSelector<ConditionalChildSelector>::Update  // src: FO4_PDB (CombatBehaviorDynamicSelector<ConditionalChildSelector>::Update, grow rv6 G1)
 // sub_1408b2560: updates timer and state for object relative to TLS context
-#include "types/Struct_140882010.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorThread.h"
 #include <stdint.h>
@@ -42,9 +41,9 @@ extern "C" void CombatBehaviorThread_Abort(void* self);  // 140873160
 extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);  // 1408732d0
 
 extern "C" void sub_1408b2560(Struct_1408b2560_node* node /* src: GUESS (medium) */) {
-    Struct_140882010* threadCtx = (Struct_140882010*)tls_currentThread;  // src: GUESS (medium) (TLS thread context)
+    CombatBehaviorThread* threadCtx = (CombatBehaviorThread*)tls_currentThread;  // src: GUESS (medium) (TLS thread context)
     CombatBehaviorThread* owner = (CombatBehaviorThread*)node->childThread;  // src: GUESS (medium) (owner object of the node)
-    CombatBehaviorTreeNode* tlsChild = (CombatBehaviorTreeNode*)threadCtx->unk138;  // src: GUESS (low) (child pointer from TLS context)
+    CombatBehaviorTreeNode* tlsChild = (CombatBehaviorTreeNode*)threadCtx->currentNode;  // src: GUESS (low) (child pointer from TLS context)
     if ((owner->currentNode) == 0) {
         int childState = owner->status;  // src: GUESS (medium) (child state switch value)
         if (childState == 2) {
@@ -62,7 +61,7 @@ extern "C" void sub_1408b2560(Struct_1408b2560_node* node /* src: GUESS (medium)
         }
         if (childState == 1) {
             CombatBehaviorThread_SetStatus(threadCtx, (char*)(uintptr_t)childState);
-            threadCtx = (Struct_140882010*)tls_currentThread;
+            threadCtx = (CombatBehaviorThread*)tls_currentThread;
         }
         CombatBehaviorThread_Ascend(threadCtx);
         return;

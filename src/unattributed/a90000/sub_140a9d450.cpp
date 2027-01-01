@@ -1,7 +1,7 @@
 // name: send_all_trees  // src: GUESS (confidence: high) (zlib trees.c dynamic-block header HLIT-257, HDIST-1, HCLEN-4, permuted bit-length order, two send_tr)
 // sub_140a9d450 -- send_all_trees (zlib trees.c): emits the dynamic-block header (HLIT-257, HDIST-1, HCLEN-4),
 // the bit-length-code lengths in permuted order, then the literal and distance trees via send_tree.
-#include "types/Struct_140a97980.h"
+#include "types/deflate_state.h"
 #include "mem_tag_field_ref_release.h"
 #include "global_names.h"
 extern "C" {
@@ -11,7 +11,7 @@ extern unsigned char DAT_1419ba0a8[];
 // send_bits with the value expression evaluated inside each branch (retail order); IN is the pending bit buffer.
 #define SEND(IN, OUT, VAL, LEN)                                                                {                                                                                              int valid_ = F_(int, s, 0x1714);                                                             if (valid_ > 16 - (LEN)) {                                                                     unsigned short v_ = (unsigned short)(VAL);                                                   unsigned short b_ = (unsigned short)((IN) | (unsigned short)(v_ << valid_));                 *bp = b_;                                                                                    F_(unsigned char*, s, 0x10)[F_(unsigned, s, 0x28)] = (unsigned char)b_;                      F_(unsigned char*, s, 0x10)[++F_(unsigned, s, 0x28)] = F_(unsigned char, s, 0x1711);         unsigned short sh_ = F_(unsigned short, s, 0x1714);                                          ++F_(unsigned, s, 0x28);                                                                     F_(int, s, 0x1714) -= 16 - (LEN);                                                            OUT = (unsigned short)(v_ >> (16 - sh_));                                                  } else {                                                                                       F_(int, s, 0x1714) = valid_ + (LEN);                                                         OUT = (unsigned short)((IN) | (unsigned short)((unsigned short)(VAL) << valid_));          }                                                                                            *bp = OUT;                                                                                 }
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void sub_140a9d450(Struct_140a97980* s /* src: GUESS (medium) deflate_state */, int lcodes, int dcodes, int blcodes) {
+extern "C" void sub_140a9d450(deflate_state* s /* src: GUESS (medium) deflate_state */, int lcodes, int dcodes, int blcodes) {
   unsigned short* bp = &s->bitBuffer;  // bit buffer word, shared by every SEND
   unsigned short bitBuffer = *bp, b1, b2, b3;  // src: GUESS (medium) bit buffer carried between SEND steps
   SEND(bitBuffer, b1, lcodes - 0x101, 5);

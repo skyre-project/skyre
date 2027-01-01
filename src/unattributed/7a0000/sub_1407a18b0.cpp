@@ -17,31 +17,27 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900: ReleaseOwnedBuffer
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100: BSFixedString::Release
 
-extern "C" void sub_1407a18b0(Struct_1407a18b0_self* self /* src: GUESS (medium) */) {
+extern "C" void sub_1407a18b0(Struct_1407a18b0_self* self /* src: GUESS (medium) */) throw(...) {
     unsigned* countPtr = (unsigned*)&self->count;  // src: GUESS (medium)
-    try {
-        int flags = self->flags;  // src: GUESS (low)
-        char* elem = (char*)&self->entries;  // src: GUESS (medium)
-        char* head = (char*)&self->entries;  // src: GUESS (medium)
+    int flags = self->flags;  // src: GUESS (low)
+    char* elem = (char*)&self->entries;  // src: GUESS (medium)
+    char* head = (char*)&self->entries;  // src: GUESS (medium)
+    if (flags >= 0)
+        head = self->entries;
+    if (head) {
         if (flags >= 0)
-            head = self->entries;
-        if (head) {
-            if (flags >= 0)
-                elem = self->entries;
-            if (*countPtr) {
-                long long remaining = *countPtr;  // src: GUESS (medium)
-                do {
-                    // Release each element of the pointer array in turn.
-                    BSFixedString_Release(elem);  // retail 0x1407a1900: rcx = rbx = current element
-                    elem += 8;
-                    --remaining;
-                } while (remaining);
-            }
-            BSTSmallArrayHeapAllocatorCore_Deallocate(self);
-            *countPtr = 0;
+            elem = self->entries;
+        if (*countPtr) {
+            long long remaining = *countPtr;  // src: GUESS (medium)
+            do {
+                // Release each element of the pointer array in turn.
+                BSFixedString_Release(elem);  // retail 0x1407a1900: rcx = rbx = current element
+                elem += 8;
+                --remaining;
+            } while (remaining);
         }
-    } catch (...) {
-        throw;
+        BSTSmallArrayHeapAllocatorCore_Deallocate(self);
+        *countPtr = 0;
     }
     BSTArrayBase_dtor_e0ca0(countPtr);
 }

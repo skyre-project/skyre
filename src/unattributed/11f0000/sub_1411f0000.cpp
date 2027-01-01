@@ -17,29 +17,25 @@ struct AllocFunctor {
 }
 
 // Find *key in the 8-byte-entry array at table (count +0x18, data +8); append via allocator if absent. Returns index or -1.
-extern "C" unsigned sub_1411f0000(clib::BSScrapArray<void>* table /* src: GUESS (medium) */, u64* key /* src: GUESS (high) */) {
-    try {
-        unsigned index = 0xFFFFFFFFu;  // src: GUESS (high) (-1 sentinel returned on failure)
-        unsigned count = table->size;  // src: GUESS (medium) (entry count)
-        unsigned i = 0;  // src: GUESS (high) (loop counter)
-        if (count) {
-            do {
-                if (index != 0xFFFFFFFFu) break;
-                index = i;
-                if (((unsigned long long*)table->data)[i] != *key) index = 0xFFFFFFFFu;
-                i++;
-            } while (i < count);
-        }
-        if (index == 0xFFFFFFFFu) {
-            AllocFunctor alloc;  // src: GUESS (medium) (allocator functor passed to growth call)
-            alloc.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-            alloc.arr = (char*)table;
-            index = BSTArrayBase_AddUninitialized(&table->size, &alloc, table->capacity, 8u);  // src: GUESS (low)
-            if (index != 0xFFFFFFFFu)
-                ((unsigned long long*)table->data)[index] = *key;
-        }
-        return index;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+extern "C" unsigned sub_1411f0000(clib::BSScrapArray<void>* table /* src: GUESS (medium) */, u64* key /* src: GUESS (high) */) throw(...) {
+    unsigned index = 0xFFFFFFFFu;  // src: GUESS (high) (-1 sentinel returned on failure)
+    unsigned count = table->size;  // src: GUESS (medium) (entry count)
+    unsigned i = 0;  // src: GUESS (high) (loop counter)
+    if (count) {
+        do {
+            if (index != 0xFFFFFFFFu) break;
+            index = i;
+            if (((unsigned long long*)table->data)[i] != *key) index = 0xFFFFFFFFu;
+            i++;
+        } while (i < count);
     }
+    if (index == 0xFFFFFFFFu) {
+        AllocFunctor alloc;  // src: GUESS (medium) (allocator functor passed to growth call)
+        alloc.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+        alloc.arr = (char*)table;
+        index = BSTArrayBase_AddUninitialized(&table->size, &alloc, table->capacity, 8u);  // src: GUESS (low)
+        if (index != 0xFFFFFFFFu)
+            ((unsigned long long*)table->data)[index] = *key;
+    }
+    return index;  // src: GUESS (low)
 }

@@ -18,7 +18,15 @@ struct MagicItem;  // classhdr: method type
 struct Struct_14063e910;  // classhdr: method type
 struct BGSCreatedObjectManager {
     // known in part: the members the code of this repository uses
-    unsigned char _pad_0[0x40];
+    unsigned char _pad_0[0x8];
+    void* entries;                            // 08  src: GUESS (low)
+    unsigned char _pad_10[0x8];
+    unsigned int primaryCount;                // 18  src: GUESS (low)
+    unsigned char _pad_1C[0x4];
+    void* secondaryEntries;                   // 20  src: GUESS (low)
+    unsigned char _pad_28[0x8];
+    unsigned int secondaryCount;              // 30  src: GUESS (low)
+    unsigned char _pad_34[0xC];
     unsigned char unk40[0x30];          // 40  src: SHAPE (its address only)
     unsigned char unk70[0x28];          // 70  src: SHAPE (its address only)
     unsigned char unk98[0x8];           // 98  src: SHAPE (its address only)
@@ -38,4 +46,14 @@ struct BGSCreatedObjectManager {
     static SKD_METHOD void InitEnchantment(TESForm* self /* src: GUESS (high) */, TESForm* other /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */); // sub_14063f870
     SKD_METHOD void LoadPotion(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */, unsigned char useSecondMap /* src: GUESS (medium) */); // sub_14063fcd0
     SKD_METHOD Struct_14063e910* Construct_14063e520(); // sub_14063e520
+
+    // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
+    unsigned char _pad_A0[0x4];
+    unsigned int count;                       // A4  src: GUESS (low)
+    unsigned char _pad_A8[0x4];
+    unsigned int lastFreeIndex;               // AC  src: GUESS (medium)
+    unsigned char _pad_B0[0x10];
+    unsigned long long table;                 // C0  src: GUESS (low)
+    unsigned int lock;                        // C8  src: GUESS (medium)
 };
+static_assert(offsetof(BGSCreatedObjectManager, lock) == 0xC8, "BGSCreatedObjectManager layout");

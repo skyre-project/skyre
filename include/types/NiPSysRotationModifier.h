@@ -111,7 +111,7 @@ struct NiPSysRotationModifier : public NiPSysModifier {
     unsigned char _pad_4E[0x2];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiPSysRotationModifier* Construct_140fb8bb0(const char* name /* src: GUESS (high) */, float unk30Init /* src: GUESS (low) */, float unk34Init /* src: GUESS (low) */, char unk4DInit /* src: GUESS (low) */, float unk38Init /* src: GUESS (low) */, float unk3CInit /* src: GUESS (low) */, char unk4CInit /* src: GUESS (low) */, unsigned int* unk40Init /* src: GUESS (low) */); // sub_140fb8bb0
+    __declspec(noinline) NiPSysRotationModifier* Construct_140fb8bb0(const char* name /* src: GUESS (high) */, float unk30Init /* src: GUESS (low) */, float unk34Init /* src: GUESS (low) */, char unk4DInit /* src: GUESS (low) */, float unk38Init /* src: GUESS (low) */, float unk3CInit /* src: GUESS (low) */, char unk4CInit /* src: GUESS (low) */, unsigned int* unk40Init /* src: GUESS (low) */); // sub_140fb8bb0
     SKD_METHOD bool Update(float time /* src: GUESS (medium) */, NiPSysData* data /* src: GUESS (high) */);           // sub_140fb8c80
     SKD_METHOD void Initialize(void** buffers /* src: GUESS (low) */, unsigned short index /* src: GUESS (medium) */);           // sub_140fb8d60
     SKD_METHOD void ApplyLegacyRotationSpeedToTarget(NiStream* kStream /* name src: FO4_PDB */); // sub_140fb8f20

@@ -1,6 +1,8 @@
 // TESProduceForm: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESProduceForm.h
 #include "types/BaseFormComponent.h"
+struct NiAVObject;
+struct BipedAnim;
 #include "types/TESProduceForm.h"
 #include <windows.h>
 #include "types/TESObjectTREE.h"
@@ -14,7 +16,6 @@
 #include "types/MemoryManager.h"
 #include "types/TES.h"
 #include "types/ShadowSceneNode.h"
-#include "types/Struct_1401eeb10.h"
 #include "types/Struct_1401d5130.h"
 #include "types/Struct_1402e1700.h"
 #include "types/BSExtraData.h"
@@ -48,7 +49,6 @@
 #include "types/ScriptEventSourceHolder.h"
 #include "types/Struct_1407e16e0.h"
 #include "types/Struct_1402cdb80.h"
-#include "types/Struct_1402dd7d0.h"
 #include "types/BGSSaveLoadGame.h"
 #include "types/TESTopic.h"
 #include "types/ExtraDismemberedLimbs.h"
@@ -62,10 +62,10 @@
 #include "types/NiControllerSequence.h"
 #include "types/BSDismemberSkinInstance.h"
 #include "types/NiControllerManager.h"
-#include "types/Struct_140667100.h"
+#include "types/TaskQueueInterface.h"
 #include "types/bhkWorld.h"
 #include <string.h>
-#include "types/Struct_1402ddd00.h"
+#include "types/REFR_LIGHT.h"
 #include "field_vcall_fixed_strings_ref.h"
 #include "types/BaseExtraList.h"
 #include "types/TESWorldSpace.h"
@@ -78,7 +78,6 @@
 #include "types/SpellItem.h"
 #include "types/EffectSetting.h"
 #include "types/AnimationUpdateData.h"
-#include "types/Struct_14021f3b0.h"
 #include "types/_nested.h"
 struct BGSSoundDescriptorForm;
 struct TESFile;
@@ -584,10 +583,10 @@ void TESProduceForm::UpdateProduce3D(TESObjectREFR* self, NiObject* target /* sr
     if (targetType > 1) return;
     NiNode* node = target->AsNode();  // src: GUESS (medium)
     if (node) {
-        Struct_1401eeb10* childSlot;  // src: GUESS (low)
+        NiAVObject** childSlot;  // src: GUESS (low)
         Struct_1401eeb10_firstChild* firstChild;  // src: GUESS (medium)
         if (node->children.freeIdx &&
-            (childSlot = (Struct_1401eeb10*)*(char***)&node->children.data, firstChild = (Struct_1401eeb10_firstChild*)childSlot->firstChild, firstChild != 0) &&
+            (childSlot = (NiAVObject**)*(char***)&node->children.data, firstChild = (Struct_1401eeb10_firstChild*)childSlot[0], firstChild != 0) &&
             ((NiAVObject*)firstChild)->GetRTTI() == (void*)NiSwitchNode_ms_RTTI) {
             if (firstChild->unk124 == 2) {
                 unsigned visibleBit = (self->formFlags >> 0xd) & 1;  // src: GUESS (medium)

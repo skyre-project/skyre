@@ -1046,15 +1046,11 @@ BSProceduralLightningController* BSProceduralLightningController::CreateObject_1
 void BSProceduralLightningController::Destruct_140ffe0c0() {
     SKD_FN(140ffe0c0);
     clib::BSTArray<void>* arr /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
-    try {
-        if (arr->data) {
-            ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(arr);
-            arr->size = 0;  // clears element count after the release helper
-        }
-        BSTArrayBase_dtor_e0ca0((char*)arr + 0x10);
-    } catch (...) {
-        throw;
+    if (arr->data) {
+        ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(arr);
+        arr->size = 0;  // clears element count after the release helper
     }
+    BSTArrayBase_dtor_e0ca0((char*)arr + 0x10);
     BSTArrayHeapAllocator_dtor(arr);
 }
 

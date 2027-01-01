@@ -5,14 +5,6 @@
 #include <windows.h>
 #include <string.h>
 #include <stdint.h>
-namespace {
-// Struct_1415b9930_listener: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415b9930_listener {
-    unsigned char _pad_0[0x10];
-    unsigned long long serverSocket;  // 10  // src: FO4_PDB (confidence: high) (BSSocketServer::ServerSocket)
-};
-static_assert(sizeof(Struct_1415b9930_listener) == 0x18, "Struct_1415b9930_listener layout");
-}
 #pragma comment(linker, "/alternatename:__imp_ws_socket=__imp_socket")
 #pragma comment(linker, "/alternatename:__imp_ws_bind=__imp_bind")
 #pragma comment(linker, "/alternatename:__imp_ws_listen=__imp_listen")
@@ -38,7 +30,7 @@ extern "C" __declspec(dllimport) void FreeAddrInfoW(AddrInfoW_* res);
 
 namespace {
 // binds the socket to every local address for the port
-__forceinline void BindToPort_15b9930(Struct_1415b9930_listener* listener, int port) {
+__forceinline void BindToPort_15b9930(BSSocketServer* listener, int port) {
     wchar_t buf[10];  // src: GUESS (high) port formatted as decimal wide string
     AddrInfoW_* res;  // src: GUESS (high) getaddrinfo result list
     // AF_INET6 = 0x17, SOCK_STREAM = 1, IPPROTO_TCP = 6
@@ -60,8 +52,8 @@ __forceinline void BindToPort_15b9930(Struct_1415b9930_listener* listener, int p
 // body: MUDCRAB (unmapped/support/ListeningSocket_15b9930.cpp)
 void BSSocketServer::Connect(int port /* src: GUESS (high) */) {
     SKD_FN(1415b9930);
-    Struct_1415b9930_listener* listener /* src: GUESS (medium) */ = (Struct_1415b9930_listener*)this;
-    listener->serverSocket = ws_socket(0x17, 1, 6);
+    BSSocketServer* listener /* src: GUESS (medium) */ = (BSSocketServer*)this;
+    listener->serverSocket = (void*)ws_socket(0x17, 1, 6);
     BindToPort_15b9930(listener, port);
     ws_listen((uintptr_t)listener->serverSocket, 1);
 }

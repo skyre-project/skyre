@@ -15,18 +15,14 @@ struct Tmp141469a00 {
 };
 extern "C" void* bnet_std_Functional_ctor_5d400(Tmp141469a00* t, void* src, void* buffer, unsigned long long room);  // 14145d400
 
-extern "C" void* sub_141469a00(Struct_141469a00_self* self, void* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
-    try {
-        Tmp141469a00 t;
-        void** v = (void**)bnet_std_Functional_ctor_5d400(&t, &self->capturedState, buffer, room);
-        ((void**)out)[0] = v[0];
-        ((void**)out)[1] = v[1];
-        v[0] = 0;
-        v[1] = 0;
-        if (t.fn)
-            t.fn(t.a);
-        return out;
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_141469a00(Struct_141469a00_self* self, void* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) throw(...) {
+    Tmp141469a00 t;
+    void** v = (void**)bnet_std_Functional_ctor_5d400(&t, &self->capturedState, buffer, room);
+    ((void**)out)[0] = v[0];
+    ((void**)out)[1] = v[1];
+    v[0] = 0;
+    v[1] = 0;
+    if (t.fn)
+        t.fn(t.a);
+    return out;
 }

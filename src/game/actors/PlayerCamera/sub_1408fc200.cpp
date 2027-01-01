@@ -28,16 +28,12 @@ struct Functor {
     unsigned* arr;  // src: GUESS (medium)
 };
 }
-extern "C" unsigned sub_1408fc200(Struct_1408fc200_smallArr* smallArr /* src: GUESS (medium) */, Struct_1408fc200_item* item /* src: GUESS (medium) */) {
+extern "C" unsigned sub_1408fc200(Struct_1408fc200_smallArr* smallArr /* src: GUESS (medium) */, Struct_1408fc200_item* item /* src: GUESS (medium) */) throw(...) {
     Functor allocFunctor;  // src: GUESS (medium)
     allocFunctor.vt = vtbl_14196dc48;
     allocFunctor.arr = (unsigned*)smallArr;
     unsigned slotIndex;  // src: GUESS (medium)
-    try {
-        slotIndex = BSTArrayBase_AddUninitialized((unsigned*)smallArr + 0x1c, &allocFunctor, *(unsigned*)smallArr & 0x7fffffffu, 8);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    slotIndex = BSTArrayBase_AddUninitialized((unsigned*)smallArr + 0x1c, &allocFunctor, *(unsigned*)smallArr & 0x7fffffffu, 8);  // src: GUESS (low)
     if (slotIndex != 0xffffffffu) {
         char* dataPtr;  // src: GUESS (low)
         // heap-vs-inline storage: sign bit of the header word selects the inline buffer

@@ -116,10 +116,10 @@ struct NiFloatsExtraDataPoint3Controller : public NiExtraDataController {
     virtual void SaveBinary(NiStream* stream) override; // slot 01B  retail: sub_140f7cef0
     virtual SKD_METHOD bool IsEqual(NiObject* pkObject /* name src: FO4_PDB */) override; // slot 01C  sub_140f7cf50
     virtual SKD_METHOD void Update(void* UpdateData /* name src: FO4_PDB */) override; // slot 027  sub_140f7d0d0
-    virtual SKD_METHOD const char* GetCtlrID() override; // slot 036  sub_140f7d430
-    virtual SKD_METHOD NiInterpolator* CreatePoseInterpolator(uint16_t index) override; // slot 037  sub_140f7d200
+    virtual __declspec(noinline) const char* GetCtlrID() override; // slot 036  sub_140f7d430
+    virtual __declspec(noinline) NiInterpolator* CreatePoseInterpolator(uint16_t index) override; // slot 037  sub_140f7d200
     virtual SKD_METHOD void SynchronizePoseInterpolator(NiInterpolator* item /* src: GUESS (low) */, uint16_t /*index*/) override; // slot 038  sub_140f7d2e0
-    virtual SKD_METHOD NiBlendInterpolator* CreateBlendInterpolator(uint16_t index /* src: GUESS (low) */, bool managerControlled /* src: GUESS (medium) */, bool accumulateAnimations /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (medium) */) override; // slot 039  sub_140f7d3b0
+    virtual __declspec(noinline) NiBlendInterpolator* CreateBlendInterpolator(uint16_t index /* src: GUESS (low) */, bool managerControlled /* src: GUESS (medium) */, bool accumulateAnimations /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (medium) */) override; // slot 039  sub_140f7d3b0
     virtual bool InterpolatorIsCorrectType(NiInterpolator* interpolator, uint16_t index) override; // slot 03B  retail: sub_140f7d550
 
     // flat union member was: const NiFloatsExtraDataPoint3Controller_vtbl* vtbl; // classhdr: vtable access

@@ -26,20 +26,20 @@ struct NiTObjectArray {
     SKD_METHOD void Resize(unsigned int newCount);      // sub_1402d6180
     SKD_METHOD NiTObjectArray* DeletingDtor_bhkRigidBody(unsigned int deleteFlag /* src: GUESS (medium) */); // sub_1403fb5a0
     SKD_METHOD long long Resize_1403fb9e0(unsigned int newCount /* src: GUESS (medium) */); // sub_1403fb9e0
-    SKD_METHOD NiTObjectArray* DeletingDtor_NiNode(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1405e1d90
-    SKD_METHOD NiTObjectArray* DeletingDtor_NiAVObject(unsigned int flags /* src: GUESS (medium) */); // sub_140ee32a0
+    __declspec(noinline) NiTObjectArray* DeletingDtor_NiNode(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1405e1d90
+    __declspec(noinline) NiTObjectArray* DeletingDtor_NiAVObject(unsigned int flags /* src: GUESS (medium) */); // sub_140ee32a0
     SKD_METHOD void SetAt(unsigned idx /* src: GUESS (high) */, void* value__p); // sub_140ee3840
     SKD_METHOD NiTObjectArray* DeletingDtor_NiRefObject(unsigned flags); // sub_140eec390
     SKD_METHOD NiTObjectArray* DeletingDtor_NiMetricsOutputModule(unsigned int flags /* src: GUESS (medium) */); // sub_140f12bf0
     SKD_METHOD NiTObjectArray* DeletingDtor_NiControllerSequence(unsigned int flags /* src: GUESS (low) */); // sub_140f532f0
-    SKD_METHOD unsigned int InsertRef(void* newRef__p); // sub_140f53620
-    SKD_METHOD void ClearSequences();                   // sub_140f53c20
-    SKD_METHOD void SetSize(unsigned int newCount /* src: GUESS (high) */); // sub_140f53d80
+    __declspec(noinline) unsigned int InsertRef(void* newRef__p); // sub_140f53620
+    __declspec(noinline) void ClearSequences();                   // sub_140f53c20
+    __declspec(noinline) void SetSize(unsigned int newCount /* src: GUESS (high) */); // sub_140f53d80
     SKD_METHOD NiTObjectArray* DeletingDtor_NiTransformController(unsigned int freeFlag /* src: GUESS (medium) */); // sub_140f87c00
     SKD_METHOD NiTObjectArray* DeletingDtor_BSTriShape(unsigned int freeSelf /* src: GUESS (medium) */); // sub_140fb4b30
-    SKD_METHOD NiTObjectArray* DeletingDtor_NiGeometry(unsigned int flags /* src: GUESS (high) */); // sub_140fb4bc0
-    SKD_METHOD NiTObjectArray* DeletingDtor_NiTexture(unsigned int freeSelf /* src: GUESS (medium) */); // sub_14152b480
-    SKD_METHOD unsigned int AddFirstEmpty(void* elem__p); // sub_141536550
+    __declspec(noinline) NiTObjectArray* DeletingDtor_NiGeometry(unsigned int flags /* src: GUESS (high) */); // sub_140fb4bc0
+    __declspec(noinline) NiTObjectArray* DeletingDtor_NiTexture(unsigned int freeSelf /* src: GUESS (medium) */); // sub_14152b480
+    __declspec(noinline) unsigned int AddFirstEmpty(void* elem__p); // sub_141536550
 };
 
 static_assert(sizeof(NiTObjectArray) == 0x18, "NiTObjectArray layout");

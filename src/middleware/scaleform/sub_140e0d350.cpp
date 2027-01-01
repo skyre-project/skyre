@@ -88,7 +88,7 @@ extern "C" gfx::ResourceHandle* GFx_AddImageFileResource(gfx::ResourceHandle* re
                                                          const char* exportName, unsigned short format, unsigned short targetWidth,
                                                          unsigned short targetHeight, unsigned char flags);  // adds an image file to the movie's resources
 extern "C" gfx::Font* GFxMovieDataDef_LoadTaskData_GetFontData(GFxMovieDataDef__LoadTaskData* dataDef, const unsigned* fontId);  // 140d7fde0: the font with this id; null if there is none
-extern "C" void sub_140e0ed70(GlyphPtrs* array, GlyphPtrs* heapOwner, size_t capacity);  // GArray<GPtr<GFxTextureGlyph>>::Reserve
+extern "C" void GArrayDataBase_Reserve_0ed70(GlyphPtrs* array, GlyphPtrs* heapOwner, size_t capacity);  // 140e0ed70: GArray<GPtr<GFxTextureGlyph>>::Reserve
 extern "C" void GArrayDataBase_Reserve_0ee10(Struct_140e0d350_texGlyphs* array, Struct_140e0d350_texGlyphs* heapOwner, size_t capacity);  // 140e0ee10: GArray<GFxTextureGlyph>::Reserve
 extern "C" void GFxTextureGlyphData_AddTexture_19400(GlyphData* self, const unsigned* textureId, const gfx::ResourceHandle* image);  // 140e19400: GFxTextureGlyphData::AddTexture
 extern "C" void ArrayData_SetElement(GlyphData* self, unsigned glyphIndex, TexGlyph* glyph);  // 140e19500: GFxTextureGlyphData::AddTextureGlyph
@@ -117,9 +117,9 @@ __forceinline void PushBack(GlyphPtrs* glyphs, TexGlyph* glyph) {
         for (size_t i = oldSize; i > newSize; --i)
             gfx::ReleaseLocal(glyphs->data[i - 1]);
         if (newSize < glyphs->capacity >> 1)
-            sub_140e0ed70(glyphs, glyphs, newSize);
+            GArrayDataBase_Reserve_0ed70(glyphs, glyphs, newSize);
     } else if (newSize >= glyphs->capacity) {
-        sub_140e0ed70(glyphs, glyphs, newSize + (newSize >> 2));
+        GArrayDataBase_Reserve_0ed70(glyphs, glyphs, newSize + (newSize >> 2));
     }
     glyphs->size = newSize;
     if (glyph)

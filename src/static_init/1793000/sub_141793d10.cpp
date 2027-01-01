@@ -1,15 +1,10 @@
 // name: StaticInit_FreeGlobalBuffer  // src: GUESS (confidence: medium) (frees a global pointer via MemoryManager::Deallocate after one-time allocator init, then nulls it)
-// sub_141793d10: if g_ptr != null { if (once != 2) init(&mm, &once); free(&mm, g_ptr, false); g_ptr = null; }
-#include "types/MemoryManager.h"
+// Runs when the game ends: frees the block the global holds.
+#include "free_global_block.h"
 #include "global_names.h"  // global names
-struct Opaque_141793d10_v0;
+
 extern "C" void* DAT_14322ff50;
 
-// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141793d10() {
-  Opaque_141793d10_v0* saveSlot = (Opaque_141793d10_v0*)(g_BGSSaveLoadManager_data_5);
-  if (saveSlot) {
-    MemoryManager::Instance().Deallocate(saveSlot, false);
-    g_BGSSaveLoadManager_data_5 = 0;
-  }
+    FreeGlobalBlock(g_BGSSaveLoadManager_data_5);
 }

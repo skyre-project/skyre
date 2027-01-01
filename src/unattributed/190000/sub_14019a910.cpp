@@ -24,27 +24,23 @@ struct ScrapArray;
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 
-extern "C" void sub_14019a910(Struct_14019a910_self* self /* src: GUESS (medium) */) {
-    try {
-        Struct_14019a910_entries* entries = (Struct_14019a910_entries*)self->entries;  // src: GUESS (medium)
-        unsigned* count = (unsigned*)&self->count;  // src: GUESS (medium)
-        if (entries) {
-            unsigned remaining = *count;  // src: GUESS (medium)
-            if (remaining) {
-                // Each entry has a flag at +0x108 (stride 0x118); clear the nonzero ones.
-                long long* flag = &entries->unk108;  // src: GUESS (medium)
-                do {
-                    if (*flag)
-                        *flag = 0;
-                    flag += 0x23;
-                    --remaining;
-                } while (remaining);
-            }
-            BSScrapArrayAllocator_Deallocate(self);
-            *count = 0;
+extern "C" void sub_14019a910(Struct_14019a910_self* self /* src: GUESS (medium) */) throw(...) {
+    Struct_14019a910_entries* entries = (Struct_14019a910_entries*)self->entries;  // src: GUESS (medium)
+    unsigned* count = (unsigned*)&self->count;  // src: GUESS (medium)
+    if (entries) {
+        unsigned remaining = *count;  // src: GUESS (medium)
+        if (remaining) {
+            // Each entry has a flag at +0x108 (stride 0x118); clear the nonzero ones.
+            long long* flag = &entries->unk108;  // src: GUESS (medium)
+            do {
+                if (*flag)
+                    *flag = 0;
+                flag += 0x23;
+                --remaining;
+            } while (remaining);
         }
-        BSTArrayBase_dtor_e0ca0(count);
-    } catch (...) {
-        throw;
+        BSScrapArrayAllocator_Deallocate(self);
+        *count = 0;
     }
+    BSTArrayBase_dtor_e0ca0(count);
 }

@@ -10,9 +10,8 @@
 #include "types/BSScript__Object.h"
 #include "types/BSScript__IVMSaveLoadInterface.h"
 #include <windows.h>
-#include "types/Struct_1414aafe0.h"
 #include "types/SkyrimScript__HandlePolicy.h"
-#include "types/Struct_140ec2310.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/BSMemStorage.h"
 #include <stdint.h>
@@ -101,15 +100,6 @@ static_assert(sizeof(Struct_14148e2d0_self) == 0x38, "Struct_14148e2d0_self layo
 }
 // Opaque_14148e2d0_other: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14148e2d0_other;
-namespace {
-// Struct_14148e2d0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14148e2d0_owner {
-    unsigned char constructed;  // 00  src: GUESS (low) (field of BSScript__Object)
-    unsigned char _pad_1[0x7];
-    void* type;  // 08  // src: FO4_PDB (confidence: medium) (BSScript::Object::pType)
-};
-static_assert(sizeof(Struct_14148e2d0_owner) == 0x10, "Struct_14148e2d0_owner layout");
-}
 extern "C" void BSScript_Internal_WritableStringTable_AddToStringTableCI(void* a, void* b);  // 1414ab2b0
 extern "C" long long BSScript_Internal_WritableTypeTable_AddToTypeTable(void* a, void* b, BSScript__IVMSaveLoadInterface* c);  // 1414ac720
 extern "C" long long BSScript_Variable_PreSave(void* a, void* b);  // 141490ac0
@@ -284,15 +274,6 @@ struct Struct_14148f380_self {
 static_assert(sizeof(Struct_14148f380_self) == 0x20, "Struct_14148f380_self layout");
 }
 namespace {
-// Struct_14148f3f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14148f3f0_self {
-    unsigned char _pad_0[0x18];
-    int lockStructure;  // 18  src: GUESS (low) (field of BSScript__Object)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_14148f3f0_self) == 0x20, "Struct_14148f3f0_self layout");
-}
-namespace {
 // Struct_14148f420_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14148f420_unk00 {
     unsigned char _pad_0[0x2A08];
@@ -389,25 +370,6 @@ struct OutGuard {
 }
 // Opaque_14148fb60_newPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14148fb60_newPtr;
-namespace {
-// Struct_14148fb60_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14148fb60_lock {
-    unsigned char _pad_0[0x20];
-    void* handleHandle;                 // 20  // src: FO4_PDB (confidence: medium) (BSScript::Object::hHandle)
-    int refCountAndHandleLock;          // 28  // src: FO4_PDB (confidence: high) (BSScript::Object::uiRefCountAndHandleLock)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_14148fb60_lock) == 0x30, "Struct_14148fb60_lock layout");
-}
-namespace {
-// Struct_14148f3c0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14148f3c0_node {
-    unsigned char _pad_0[0x18];
-    int lockStructure;  // 18  src: GUESS (low) (field of BSScript__Object)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_14148f3c0_node) == 0x20, "Struct_14148f3c0_node layout");
-}
 namespace {
 // Struct_14148f770_a1: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_14148f770_a1 {
@@ -674,9 +636,9 @@ int BSScript__Object::DecRef() {
 // Virtual-dispatch init of a1 from a2, then flag-gated loop over 0x10-byte records at a1+0x30.
 long long BSScript__Object::PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadInterface /* name src: FO4_PDB */) {
     SKD_FN(14148e2d0);
-    Struct_14148e2d0_owner* owner /* src: GUESS (low) */ = (Struct_14148e2d0_owner*)this;
+    BSScript__Object* owner /* src: GUESS (low) */ = (BSScript__Object*)this;
     Struct_14148e2d0_self* self = (Struct_14148e2d0_self*)owner;
-    Struct_1414aafe0* child = (Struct_1414aafe0*)((void* (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)akSaveLoadInterface)->GetWritableStringTable2)(akSaveLoadInterface);  // src: GUESS (low)
+    BSScript__Internal__WritableStringTable* child = (BSScript__Internal__WritableStringTable*)((void* (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)akSaveLoadInterface)->GetWritableStringTable2)(akSaveLoadInterface);  // src: GUESS (low)
     BSScript_Internal_WritableStringTable_AddToStringTableCI(child, &self->currentState);
     Opaque_14148e2d0_other* other = (Opaque_14148e2d0_other*)akSaveLoadInterface->GetWritableTypeTable2();  // src: GUESS (low)
     long long status = BSScript_Internal_WritableTypeTable_AddToTypeTable(other, &self->type, akSaveLoadInterface);  // src: GUESS (low)
@@ -721,7 +683,7 @@ bool BSScript__Object::SaveObject(BSMemStorage* storage /* src: GUESS (medium) *
     if (storage->useStreamBuffer && storage->streamBuffer) {
         if (BSStorage_PrepareStreamBuffer((Stream*)storage, 1))
             goto fail1;
-        Struct_140ec2310* buf = storage->streamBuffer;
+        BSStorageDefs__StreamBuffer* buf = storage->streamBuffer;
         uint8_t* p = (uint8_t*)buf->head;
         *p = byte_val;
         buf->head = p + 1;
@@ -1128,13 +1090,13 @@ void BSScript__Object::UnlockForRunning(volatile long* node /* src: GUESS (mediu
 // sub_14148f3f0: atomically clear bit 0 of the dword at self+0x18.
 void BSScript__Object::UnlockForReset() {
     SKD_FN(14148f3f0);
-    Struct_14148f3f0_self* self = (Struct_14148f3f0_self*)this;
+    BSScript__Object* self = (BSScript__Object*)this;
     // Prefetch the target line for write before the CAS loop.
     _m_prefetchw(&self->lockStructure);
     long cur;  // src: GUESS (high) (current value re-read each iteration)
     long prev;  // src: GUESS (high) (value observed by the compare-exchange)
     do {
-        cur = self->lockStructure;
+        cur = (long)self->lockStructure;
         prev = _InterlockedCompareExchange((volatile long*)&self->lockStructure, cur & 0xFFFFFFFE, cur);
     } while (cur != prev);
 }
@@ -1313,7 +1275,7 @@ void BSScript__Object::ClearObjectVariables() {
 // sub_14148fb60: spin-lock acquire (sets bit31 of +0x28 via CMPXCHG), swap pointer at +0x20 through global vtable, release.
 void BSScript__Object::SetHandle(void* newPtr__p) {
     SKD_FN(14148fb60);
-    Struct_14148fb60_lock* lock /* src: GUESS (medium) */ = (Struct_14148fb60_lock*)this;
+    BSScript__Object* lock /* src: GUESS (medium) */ = (BSScript__Object*)this;
     Opaque_14148fb60_newPtr* newPtr /* src: GUESS (low) */ = (Opaque_14148fb60_newPtr*)newPtr__p;
     unsigned int spinCount = 0;  // src: GUESS (medium)
     int oldFlags;  // src: GUESS (medium)
@@ -1337,9 +1299,9 @@ void BSScript__Object::SetHandle(void* newPtr__p) {
     _mm_mfence();
     if ((unsigned int)oldFlags > 1) {
         (*(SkyrimScript__HandlePolicy**)&BSScript_Object_pHandlePolicy)->PersistHandle((uint64_t)newPtr);
-        ((void* (*)(void*, void*))(*(SkyrimScript__HandlePolicy_vtbl**)(*(SkyrimScript__HandlePolicy**)&BSScript_Object_pHandlePolicy))->ReleaseHandle)((*(SkyrimScript__HandlePolicy**)&BSScript_Object_pHandlePolicy), lock->handleHandle);  // class: GUESS (confidence: medium) (read, not recorded)
+        ((void* (*)(void*, void*))(*(SkyrimScript__HandlePolicy_vtbl**)(*(SkyrimScript__HandlePolicy**)&BSScript_Object_pHandlePolicy))->ReleaseHandle)((*(SkyrimScript__HandlePolicy**)&BSScript_Object_pHandlePolicy), (*(void**)&lock->handle));  // class: GUESS (confidence: medium) (read, not recorded)
     }
-    lock->handleHandle = newPtr;
+    (*(void**)&lock->handle) = newPtr;
     // barrier so the new pointer is visible before the lock word is released
     _mm_mfence();
     lock->refCountAndHandleLock = oldFlags;
@@ -1349,12 +1311,12 @@ void BSScript__Object::SetHandle(void* newPtr__p) {
 // sub_14148f3c0: atomically set bit 0 of the dword at node+0x18.
 void BSScript__Object::LockForReset() {
     SKD_FN(14148f3c0);
-    Struct_14148f3c0_node* node /* src: GUESS (medium) */ = (Struct_14148f3c0_node*)this;
+    BSScript__Object* node /* src: GUESS (medium) */ = (BSScript__Object*)this;
     _m_prefetchw(&node->lockStructure);
     long cur;  // src: GUESS (medium)
     long prev;  // src: GUESS (medium)
     do {
-        cur = node->lockStructure;
+        cur = (long)node->lockStructure;
         prev = _InterlockedCompareExchange((volatile long*)&node->lockStructure, cur | 1, cur);
     } while (cur != prev);
 }

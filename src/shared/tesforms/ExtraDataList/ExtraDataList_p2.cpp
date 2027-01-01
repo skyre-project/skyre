@@ -347,14 +347,6 @@ struct ExtraHeadingTargetT : BSExtraData {
     RefHandle handle;
     ExtraHeadingTargetT(RefHandle h) : BSExtraData(ExtraHeadingTarget_vftable), handle(h) {}
 };
-namespace {
-// Struct_1401602c0_list: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of ExtraDataList, field names from there)
-struct Struct_1401602c0_list {
-    unsigned char _pad_0[0x18];
-    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1401602c0_list) == 0x20, "Struct_1401602c0_list layout");
-}
 // The ctor is out-of-line in retail (sub_1401815c0). Declare it as a real C++ ctor so
 // `new` gets the EH-tracked alloc spill and uses the ctor's returned `this`; the
 // linker maps the mangled ctor name onto the sub_ symbol.
@@ -884,7 +876,7 @@ void ExtraDataList::SetHeadTrackTargetExtra(void* handle__p) {
 // clear -> remove by type. TLS alloc tag 0x61 + write lock.
 void ExtraDataList::SetType96Byte(bool set /* src: GUESS (high) */, char value /* src: GUESS (medium) */) {
     SKD_FN(1401602c0);
-    Struct_1401602c0_list* list /* src: GUESS (medium) */ = (Struct_1401602c0_list*)this;
+    ExtraDataList* list /* src: GUESS (medium) */ = (ExtraDataList*)this;
     AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     WriteGuard guard(&list->_lock);  // src: GUESS (high)
     bool has = ListHasType((char*)list, 0x96);  // src: GUESS (high)

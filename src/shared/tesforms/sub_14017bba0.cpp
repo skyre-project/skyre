@@ -33,7 +33,7 @@ struct Struct_14017bba0_self {
 static_assert(sizeof(Struct_14017bba0_self) == 0x1020, "Struct_14017bba0_self layout");
 }
 extern "C" void EmptyFunction_7eec0(void*, void*);  // 14017eec0
-extern "C" void sub_14017bba0(Struct_14017bba0_self* self) {
+extern "C" void sub_14017bba0(Struct_14017bba0_self* self) throw(...) {
     Struct_14017bba0_entry* entry = (Struct_14017bba0_entry*)self->entries;  // src: GUESS (medium) table storage base
     if (entry != 0) {
         int remaining = self->capacity;  // src: GUESS (high) loop counter
@@ -41,9 +41,7 @@ extern "C" void sub_14017bba0(Struct_14017bba0_self* self) {
             --remaining;
             if (entry->next != 0) {  // skip entries with no live payload
                 int key = *(int*)entry;  // src: GUESS (low) first dword of entry, passed by address
-                try {
-                    EmptyFunction_7eec0(&key, ((Struct_14017bba0_entry_2*)entry)->storedValue);
-                } catch (...) { throw; }
+                EmptyFunction_7eec0(&key, ((Struct_14017bba0_entry_2*)entry)->storedValue);
                 entry->next = 0;
             }
             ++entry;

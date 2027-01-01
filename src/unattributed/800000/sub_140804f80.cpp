@@ -58,32 +58,28 @@ extern "C" unsigned DAT_1432529b8;
 extern "C" unsigned DAT_1432529c0;
 extern "C" void* DAT_1432529a8;
 
-extern "C" void sub_140804f80(float value /* src: GUESS (medium) */, s64* refPtr /* src: GUESS (medium) */) {
-    try {
-        __int64 savedPtr = *refPtr;  // src: GUESS (low)
-        void* allocArgs[3];  // src: GUESS (low)  // allocator context for the array reserve call
-        allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocArgs[1] = &g_HealthDamageFunctor_QueueDamageEntry_data;
-        unsigned slot = BSTArrayBase_AddUninitialized(&g_Projectile_Manager_Update_f7de0_BSTArrayBase, (IAllocatorFunctor*)allocArgs, g_HealthDamageFunctor_QueueDamageEntry_int, 0x10);  // src: GUESS (low)  // returns slot index, 0xFFFFFFFF on failure
-        allocArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-        unsigned long long slotIndex = slot;  // src: GUESS (low)
-        if (slot != 0xFFFFFFFF) {
-            u64 idx = slot;  // src: GUESS (low)
-            Struct_140804f80_slotPtr* slotPtr = (Struct_140804f80_slotPtr*)ARRAY_ELEMENT(Struct_140804f80_DAT_1432529b0_el, g_HealthDamageFunctor_QueueDamageEntry_data, idx);  // src: GUESS (low)  // 16-byte entries
-            slotPtr->unk00 = 0;
-            slotPtr->unk08 = 0;
-        }
-        Struct_140804f80_newSlot* newSlot = (Struct_140804f80_newSlot*)ARRAY_ELEMENT(Struct_140804f80_DAT_1432529b0_el, g_HealthDamageFunctor_QueueDamageEntry_data, slotIndex);  // src: GUESS (low)
-        newSlot->damage = value;
-        newSlot->target = savedPtr;
-        ((void (*)(char**, void*, void*, void*))BSJobs_JobList_AddJob)((char**)g_Projectile_Manager_ctor_ptr, (void*)Projectile_ProcessUpdateJob, (void*)slotIndex, nullptr);
-        if (*refPtr) {
-            char* refObj = (char*)(*refPtr) + 0x20;  // src: GUESS (low)
-            long oldRefCount = _InterlockedExchangeAdd((volatile long*)&((Struct_140804f80_refPtr*)(*refPtr))->refCount[0], -1);  // src: GUESS (low)  // drop the ref taken earlier
-            if (((unsigned)(oldRefCount - 1) & 0x3FF) == 0)
-                ((NiRefObject*)refObj)->DeleteThis();  // last release: destroy via vtable slot 1
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_140804f80(float value /* src: GUESS (medium) */, s64* refPtr /* src: GUESS (medium) */) throw(...) {
+    __int64 savedPtr = *refPtr;  // src: GUESS (low)
+    void* allocArgs[3];  // src: GUESS (low)  // allocator context for the array reserve call
+    allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocArgs[1] = &g_HealthDamageFunctor_QueueDamageEntry_data;
+    unsigned slot = BSTArrayBase_AddUninitialized(&g_Projectile_Manager_Update_f7de0_BSTArrayBase, (IAllocatorFunctor*)allocArgs, g_HealthDamageFunctor_QueueDamageEntry_int, 0x10);  // src: GUESS (low)  // returns slot index, 0xFFFFFFFF on failure
+    allocArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
+    unsigned long long slotIndex = slot;  // src: GUESS (low)
+    if (slot != 0xFFFFFFFF) {
+        u64 idx = slot;  // src: GUESS (low)
+        Struct_140804f80_slotPtr* slotPtr = (Struct_140804f80_slotPtr*)ARRAY_ELEMENT(Struct_140804f80_DAT_1432529b0_el, g_HealthDamageFunctor_QueueDamageEntry_data, idx);  // src: GUESS (low)  // 16-byte entries
+        slotPtr->unk00 = 0;
+        slotPtr->unk08 = 0;
+    }
+    Struct_140804f80_newSlot* newSlot = (Struct_140804f80_newSlot*)ARRAY_ELEMENT(Struct_140804f80_DAT_1432529b0_el, g_HealthDamageFunctor_QueueDamageEntry_data, slotIndex);  // src: GUESS (low)
+    newSlot->damage = value;
+    newSlot->target = savedPtr;
+    ((void (*)(char**, void*, void*, void*))BSJobs_JobList_AddJob)((char**)g_Projectile_Manager_ctor_ptr, (void*)Projectile_ProcessUpdateJob, (void*)slotIndex, nullptr);
+    if (*refPtr) {
+        char* refObj = (char*)(*refPtr) + 0x20;  // src: GUESS (low)
+        long oldRefCount = _InterlockedExchangeAdd((volatile long*)&((Struct_140804f80_refPtr*)(*refPtr))->refCount[0], -1);  // src: GUESS (low)  // drop the ref taken earlier
+        if (((unsigned)(oldRefCount - 1) & 0x3FF) == 0)
+            ((NiRefObject*)refObj)->DeleteThis();  // last release: destroy via vtable slot 1
     }
 }

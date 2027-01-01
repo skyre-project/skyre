@@ -118,7 +118,7 @@ struct BSWaterShaderProperty : public BSShaderProperty {
     virtual ~BSWaterShaderProperty();            // slot 000
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_14152d570
     virtual SKD_METHOD NiObject* CreateClone(NiCloningProcess* arCloneData /* name src: FO4_PDB */) override; // slot 017  sub_14152c0b0
-    virtual SKD_METHOD void LoadBinary(NiStream* kStream /* name src: FO4_PDB */) override; // slot 018  sub_14152c280
+    virtual __declspec(noinline) void LoadBinary(NiStream* kStream /* name src: FO4_PDB */) override; // slot 018  sub_14152c280
     virtual SKD_METHOD void LinkObject(NiStream* kStream /* name src: FO4_PDB */) override; // slot 019  sub_14152c370
     virtual bool RegisterStreamables(NiStream* stream) override; // slot 01A  retail: sub_14152c400
     virtual SKD_METHOD void SaveBinary(NiStream* stream) override; // slot 01B  sub_14152c410

@@ -14,6 +14,7 @@
 #include <windows.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1410bb9c0_prism: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -50,14 +51,6 @@ struct TagGuard {
 // module TLS +0x768
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
-namespace {
-struct TagScope_1410bb7f0 {
-    int* slot;
-    int old;
-    TagScope_1410bb7f0(int* s) : slot(s), old(*s) { *s = 0x32; }
-    ~TagScope_1410bb7f0() { *slot = old; }
-};
-}
 // 140cde250
 namespace {
 struct TagScope_1410bbb70 {
@@ -176,24 +169,29 @@ bhkWheelConstraint* bhkWheelConstraint::DeletingDtor(int deleteFlags /* src: GUE
     return this;
 }
 
-// sub_1410bb7f0  name: bhkWheelConstraint::Create  // src: GUESS (confidence: medium) (allocates 0x20-byte object via MemoryManager, runs bhkRefObject ctor, sets vtable, returns object or)
-// sub_1410bb7f0: allocate bhkWheelConstraint (0x20 bytes) under TLS tag 0x32 scope; returns object or null.
-// static
-bhkWheelConstraint* bhkWheelConstraint::Create_1410bb7f0() {
-    SKD_FN(1410bb7f0);
-    TagScope_1410bb7f0 tag((int*)&tls_memContext);  // src: GUESS (high) (scope guard for TLS tag)
-    bhkWheelConstraint* obj = (bhkWheelConstraint*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) (allocated object)
-    if (obj) {
-        obj->Construct();
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkWheelConstraint : bhkRefObject {
+    __forceinline bhkWheelConstraint() {
+        ::bhkWheelConstraint* obj = (::bhkWheelConstraint*)this;
         obj->serializable = nullptr;
         (*(void**)obj) = bhkConstraint_vftable;
         ++bhkConstraint_iCount;
         (*(void**)obj) = bhkWheelConstraint_vftable;
         ++g_bhkWheelConstraint_count;
-    } else {
-        obj = nullptr;
     }
-    return obj;
+};
+}
+}  // namespace made
+
+// sub_1410bb7f0  name: bhkWheelConstraint::Create  // src: GUESS (confidence: medium) (allocates 0x20-byte object via MemoryManager, runs bhkRefObject ctor, sets vtable, returns object or)
+// sub_1410bb7f0: allocate bhkWheelConstraint (0x20 bytes) under TLS tag 0x32 scope; returns object or null.
+// static
+bhkWheelConstraint* bhkWheelConstraint::Create_1410bb7f0() {
+    SKD_FN(1410bb7f0);
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
+    return (bhkWheelConstraint*)new made::bhkWheelConstraint;
 }
 
 // sub_1410bbb70  name: bhkWheelConstraint::Create  // src: GUESS (confidence: medium) (static factory in folder class; allocates 0x20 bytes via MemoryManager, runs bhkRefObject ctor, sets)

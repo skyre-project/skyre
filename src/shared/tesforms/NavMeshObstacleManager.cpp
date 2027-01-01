@@ -25,7 +25,7 @@
 #include "types/MemoryManager.h"
 #include <string.h>
 #include "skd_ints.h"
-#include "types/Struct_140650a90.h"
+#include "types/BSPathManager.h"
 #include "types/BSNavmeshReferenceObstacleArray.h"
 #include "types/NiAVObject.h"
 #include "types/TESWorldSpace.h"
@@ -359,7 +359,7 @@ static __forceinline bool Contains(char* tblArg /* src: GUESS (medium) */, unsig
 }
 }
 extern "C" float DAT_143275608;
-extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
+extern "C" BSPathManager* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" bool BSPathManager_QPaused(char* a);  // 1411f3b10
 extern "C" unsigned int sub_1404d4510(char* self);
 extern "C" unsigned int NavMeshObstacleManager_GetBackgroundTaskCount(char* self);  // 1404d3f50

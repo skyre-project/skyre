@@ -25,7 +25,7 @@ struct SkyrimScript___A0x3a897ab3__LatentPlayerMover {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD SkyrimScript___A0x3a897ab3__LatentPlayerMover* Destruct_140a21830(unsigned int flags /* src: GUESS (high) */); // sub_140a21830
-    SKD_METHOD BSEventNotifyControl Stop(BGSActorCellEvent* state /* src: GUESS (medium) */, BSTEventSource* ref /* src: GUESS (medium) */); // sub_140a227b0
+    __declspec(noinline) BSEventNotifyControl Stop(BGSActorCellEvent* state /* src: GUESS (medium) */, BSTEventSource* ref /* src: GUESS (medium) */); // sub_140a227b0
 };
 
 static_assert(sizeof(SkyrimScript___A0x3a897ab3__LatentPlayerMover) == 0x28, "SkyrimScript___A0x3a897ab3__LatentPlayerMover layout");

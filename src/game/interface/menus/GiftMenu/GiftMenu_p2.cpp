@@ -126,16 +126,6 @@ struct Struct_14092fd90_callbackCtx {
 };
 static_assert(sizeof(Struct_14092fd90_callbackCtx) == 0x18, "Struct_14092fd90_callbackCtx layout");
 }
-namespace {
-// Struct_14092fd90_callbackArgs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14092fd90_callbackArgs {
-    unsigned char _pad_0[0x18];
-    unsigned long long callbackContext;  // 18  src: GUESS (low)
-    unsigned char _pad_20[0x8];
-    unsigned long long args;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14092fd90_callbackArgs) == 0x30, "Struct_14092fd90_callbackArgs layout");
-}
 extern "C" bool Inventory3DManager_ToggleItemZoom(void* self);  // 14093e2a0
 struct Provider_14092fd90;
 extern "C" void* vtbl_14196f560[];
@@ -280,9 +270,9 @@ void GiftMenu::UpdatePlayerInfo() {
 // sub_14092fd90: Scaleform callback handler for ToggleMenuFade
 void GiftMenu::ZoomItemModel() {
     SKD_FN(14092fd90);
-    Struct_14092fd90_callbackArgs* callbackArgs /* src: GUESS (medium) */ = (Struct_14092fd90_callbackArgs*)this;
-    Struct_14092fd90_callbackCtx* callbackCtx = (Struct_14092fd90_callbackCtx*)callbackArgs->callbackContext;  // src: GUESS (low)
-    double fadeValue = *reinterpret_cast<double*>((uintptr_t)callbackArgs->args + 0x10);  // src: GUESS (medium)
+    GiftMenu* callbackArgs /* src: GUESS (medium) */ = (GiftMenu*)this;
+    Struct_14092fd90_callbackCtx* callbackCtx = (Struct_14092fd90_callbackCtx*)(*(unsigned long long*)&callbackArgs->depthPriority);  // src: GUESS (low)
+    double fadeValue = *reinterpret_cast<double*>((uintptr_t)(*(unsigned long long*)&callbackArgs->fxDelegate) + 0x10);  // src: GUESS (medium)
     GFxValue_14092fd90 val(fadeValue);  // src: GUESS (medium)
 
     // Toggle fires only for the two fade states that match the current topic flags

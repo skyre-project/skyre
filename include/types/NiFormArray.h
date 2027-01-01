@@ -32,8 +32,8 @@ struct NiFormArray : public NiTLargePrimitiveArray {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiFormArray* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140317d20
-    SKD_METHOD NiFormArray* Construct();                // sub_140317e60
-    SKD_METHOD void InitDefaultSlots();                 // sub_140318470
+    __declspec(noinline) NiFormArray* Construct();                // sub_140317e60
+    __declspec(noinline) void InitDefaultSlots() noexcept;                 // sub_140318470
     SKD_METHOD long long InsertFormAt(unsigned int index /* src: GUESS (medium) */, BGSCameraPath* value /* src: GUESS (medium) */); // sub_14024acc0
     SKD_METHOD TESIdleForm* GetFormAt(unsigned index /* src: GUESS (high) */); // sub_14024aee0
     SKD_METHOD void Compact();                          // sub_14024af00

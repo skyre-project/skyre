@@ -10,13 +10,9 @@ extern "C" void BShkbAnimationGraph_LoadGame(void* self, AnimationStreamLoadGame
 // sub_140bc9cf0 is BShkbAnimationGraph::~BShkbAnimationGraph (destructor), per known names.
 extern "C" __int64 BShkbAnimationGraph_dtor_c9cf0(void* self);  // 140bc9cf0
 
-extern "C" __int64 sub_140bc9730(_A0xfa78e63f__BShkbAnimationGraphLoadScrapper* ctx /* src: GUESS (low) */, AnimationStreamLoadGame* initArg /* src: GUESS (low) */) {
+extern "C" __int64 sub_140bc9730(_A0xfa78e63f__BShkbAnimationGraphLoadScrapper* ctx /* src: GUESS (low) */, AnimationStreamLoadGame* initArg /* src: GUESS (low) */) throw(...) {
     char buf[0x250];
-    try {
-        BShkbAnimationGraph_ctor(buf, 0, 0);
-        BShkbAnimationGraph_LoadGame(buf, initArg);
-        return BShkbAnimationGraph_dtor_c9cf0(buf);
-    } catch (...) {
-        throw;
-    }
+    BShkbAnimationGraph_ctor(buf, 0, 0);
+    BShkbAnimationGraph_LoadGame(buf, initArg);
+    return BShkbAnimationGraph_dtor_c9cf0(buf);
 }

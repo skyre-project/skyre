@@ -1,6 +1,6 @@
 // name: hkbStateMachine::setState  // src: LE_MAP (?setState@hkbStateMachine@@QAEXHABVhkbContext@@_N11@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2)
 // sub_140af4600: transitions state or evaluates transition array and invokes state update callbacks
-#include "types/Struct_140c40020.h"
+#include "types/hkbContext.h"
 #include "types/Struct_140af4600.h"
 #include "types/hkbStateMachine.h"
 #include <stdint.h>
@@ -59,11 +59,11 @@ extern "C" void hkbStateMachine_setStateInternal(char* self, unsigned int stateI
 extern "C" void* DAT_1420bce08;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140af4600(hkbStateMachine* self /* src: GUESS (medium) */, unsigned int stateId /* name src: FO4_PDB */, Struct_140c40020* context /* name src: FO4_PDB */, bool ignoreTransitions /* name src: FO4_PDB */, bool forceTransition /* name src: FO4_PDB */, unsigned char clearStateHistory /* name src: FO4_PDB */) {
+extern "C" void sub_140af4600(hkbStateMachine* self /* src: GUESS (medium) */, unsigned int stateId /* name src: FO4_PDB */, hkbContext* context /* name src: FO4_PDB */, bool ignoreTransitions /* name src: FO4_PDB */, bool forceTransition /* name src: FO4_PDB */, unsigned char clearStateHistory /* name src: FO4_PDB */) {
     Struct_140af4600* stateData = (Struct_140af4600*)((Struct_140af4600_unk00*)context->character)->behaviorGraph;
     if (self->isActive && !ignoreTransitions) {
         if (self->canTransition((char*)stateData)) {
-            void* eventData = ((Struct_140c40020_unk08*)context->rootBehavior)->unkB8;
+            void* eventData = ((Struct_140c40020_unk08*)(*(uint64_t*)&context->behavior))->unkB8;
             unsigned int fromStateId = self->currentStateID;
             TempArr arr;
             arr.data = nullptr;
@@ -95,7 +95,7 @@ extern "C" void sub_140af4600(hkbStateMachine* self /* src: GUESS (medium) */, u
     self->delayedTransitions.size = 0;
     *(uint8_t*)&self->stateOrTransitionChanged = 1;
     stateData->hasStateChanged = ((char)stateData->hasStateChanged != 0) | 1;
-    context->transitionFlags = 1;
+    (*(uint8_t*)&context->eventTriggeredTransition) = 1;
     hkbStateMachine_setStateInternal((char*)self, stateId, clearStateHistory, (void**)context, false);
     self->setSyncVariable((long long*)context, stateId);
 }

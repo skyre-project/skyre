@@ -13,16 +13,12 @@ extern "C" char DAT_141aea380[];
 extern "C" void* bnet_DeleteObject_1a450(void* p);  // 14131a450
 extern "C" char DAT_143356368[];
 
-extern "C" void** sub_14131b290(void* other /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
+extern "C" void** sub_14131b290(void* other /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) throw(...) {
     void** memory;
-    try {
-        memory = (void**)(*(void* (**)(unsigned))g_bnet_ModDetails_dtor_pItem)(0x458);
-        bnet_AuthInfo_ctor_1a7e0(memory, other);
-        *memory = bnet_EpicExternalAuthInfo_vftable;
-        *out = memory;
-        out[1] = (void*)bnet_DeleteObject_1a450;
-    } catch (...) {
-        throw;
-    }
+    memory = (void**)(*(void* (**)(unsigned))g_bnet_ModDetails_dtor_pItem)(0x458);
+    bnet_AuthInfo_ctor_1a7e0(memory, other);
+    *memory = bnet_EpicExternalAuthInfo_vftable;
+    *out = memory;
+    out[1] = (void*)bnet_DeleteObject_1a450;
     return out;
 }

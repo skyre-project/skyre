@@ -2,6 +2,7 @@
 // retail proves their `this` is a CombatPathT_Hover_None (it reaches members CombatPathT_Hover_None has beyond its CombatPathT part, or passes
 // `this` to such a method). Methods of CombatPathT's class files keep their address tags and SKD_FN markers.
 #include "polymorphic_object.h"
+struct BSPathingRequest;
 #include "types/Struct_1408ee9d0.h"
 #include "types/PathingRequestFlyHover.h"
 #include "types/MemoryManager.h"
@@ -42,9 +43,8 @@ struct Opaque_1408ebf80_result;
 extern "C" void CombatPath_Queue(CombatPath* self);  // 1408d8fd0
 extern "C" void CombatPath_dtor_d8c20(CombatPath* self, void* p2, void* p3, void* p4);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-struct Struct_1408dc9d0;
 extern "C" void* DAT_143254a80;
-extern "C" unsigned char CombatPathManager_QueueRequest(long long owner, long long payload, Struct_1408dc9d0* keyPtr);
+extern "C" unsigned char CombatPathManager_QueueRequest(long long owner, long long payload, BSPathingRequest** keyPtr);
 extern "C" void BSPathingRequest_CopyTo(long long src, BSPathingRequest* dst);  // 1411cbb10
 extern "C" void CombatPathRequestHover_SaveGame(char* self, BGSSaveGameBuffer* writer /* src: GUESS (medium) */);  // 1408db520
 extern "C" void* sub_1408db5c0(void* self, BGSLoadGameBuffer* r);
@@ -103,7 +103,7 @@ unsigned int CombatPathT_Hover_None::SubmitPathRequest_1408ec000() {
     if (out)
         _InterlockedIncrement((volatile long*)&out->_refCount);
     // CombatPathCache::InsertEntry(g, this, &out); result is the byte it returns
-    unsigned char result = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, (Struct_1408dc9d0*)&out);  // src: GUESS (low)
+    unsigned char result = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, (BSPathingRequest**)&out);  // src: GUESS (low)
     if (out && _InterlockedExchangeAdd((volatile long*)&out->_refCount, -1) == 1)
         ((void (*)(long long, int))(*(const BSPathingRequest_vtbl**)out)->__vecDelDtor)((long long)out, 1);
     return (unsigned int)(unsigned char)(result);

@@ -136,17 +136,8 @@ struct TESRegionObjectList_140259000 {
 
 }
 namespace {
-// Struct_1402588d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// TESRegionObjectList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of TESRegionObjectList at the same offsets
-struct Struct_1402588d0_self {
-    unsigned char _pad_0[0x8];
-    unsigned char item[0x8];           // 08
-    void* next;                        // 10
-    char ownsTESRegionObjectMemory;                         // 18
-    unsigned char _pad_19[0x3];
-    int count;  // 1C
-};
-static_assert(sizeof(Struct_1402588d0_self) == 0x20, "Struct_1402588d0_self layout");
 }
 // 1402590e0
 namespace {
@@ -377,7 +368,7 @@ void* TESRegionObjectList::Destruct_140259000(uint32_t flags) {
 // Removes node keyed by a2 from intrusive list at a1+8; frees it; decrements count; notifies if flagged.
 char TESRegionObjectList::RemoveObject(void (***item)(void*, int) /* src: GUESS (medium) */) {
     SKD_FN(1402588d0);
-    Struct_1402588d0_self* self /* src: GUESS (medium) */ = (Struct_1402588d0_self*)this;
+    TESRegionObjectList* self /* src: GUESS (medium) */ = (TESRegionObjectList*)this;
     Node* head;  // src: GUESS (medium)
     Node* cur;  // src: GUESS (medium)
     Node* first;  // src: GUESS (medium)

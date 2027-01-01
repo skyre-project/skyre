@@ -27,22 +27,18 @@ extern "C" void EmptyFunction_92780(void* p /* src: GUESS (low) */);
 // static
 void* NiStepColorKey::CreateArray(unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f92470);
-    try {
-        unsigned long long n = count;  // src: GUESS (medium)
-        unsigned long long hi;  // src: GUESS (high) (high half of 128-bit product)
-        unsigned long long lo = _umul128(0x14, n, &hi);  // src: GUESS (medium) (low half of 128-bit product)
-        unsigned long long size = hi ? ~0ULL : lo;  // src: GUESS (medium) (saturates on overflow)
-        unsigned long long total = size + 8;  // src: GUESS (medium) (size plus count header)
-        if (total < size)
-            total = ~0ULL;
-        Struct_140f92470_block* block = (Struct_140f92470_block*)MemoryManager::Instance().Allocate(total, 0, 0);  // src: GUESS (medium)
-        if (!block)
-            return nullptr;
-        block->count = n;
-        void* payload = &block->keys;  // src: GUESS (medium) (element data after count header)
-        EHVectorConstructorIterator(&block->keys, 0x14, n, sub_140f92770, EmptyFunction_92780);
-        return payload;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    unsigned long long n = count;  // src: GUESS (medium)
+    unsigned long long hi;  // src: GUESS (high) (high half of 128-bit product)
+    unsigned long long lo = _umul128(0x14, n, &hi);  // src: GUESS (medium) (low half of 128-bit product)
+    unsigned long long size = hi ? ~0ULL : lo;  // src: GUESS (medium) (saturates on overflow)
+    unsigned long long total = size + 8;  // src: GUESS (medium) (size plus count header)
+    if (total < size)
+        total = ~0ULL;
+    Struct_140f92470_block* block = (Struct_140f92470_block*)MemoryManager::Instance().Allocate(total, 0, 0);  // src: GUESS (medium)
+    if (!block)
+        return nullptr;
+    block->count = n;
+    void* payload = &block->keys;  // src: GUESS (medium) (element data after count header)
+    EHVectorConstructorIterator(&block->keys, 0x14, n, sub_140f92770, EmptyFunction_92780);
+    return payload;  // src: GUESS (low)
 }

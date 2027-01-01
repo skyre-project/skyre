@@ -12,15 +12,11 @@ struct Struct_14019aef0_smartPtr {
 static_assert(sizeof(Struct_14019aef0_smartPtr) == 0x8, "Struct_14019aef0_smartPtr layout");
 }
 
-extern "C" void sub_14019aef0(Struct_14019aef0_smartPtr* smartPtr /* src: GUESS (medium) */) {
-    try {
-        NiRefObject* obj = (NiRefObject*)smartPtr->refObject;  // src: GUESS (medium) pointee is the refcounted object
-        if (obj) {
-            // Refcount lives at +0x8; the thread that drops it to zero destroys the object.
-            if (_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1)
-                obj->DeleteThis();
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_14019aef0(Struct_14019aef0_smartPtr* smartPtr /* src: GUESS (medium) */) noexcept {
+    NiRefObject* obj = (NiRefObject*)smartPtr->refObject;  // src: GUESS (medium) pointee is the refcounted object
+    if (obj) {
+        // Refcount lives at +0x8; the thread that drops it to zero destroys the object.
+        if (_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1)
+            obj->DeleteThis();
     }
 }

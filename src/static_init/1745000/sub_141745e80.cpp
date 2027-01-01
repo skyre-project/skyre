@@ -7,15 +7,11 @@
 
 extern "C" void* DAT_1431a5468;
 
-extern "C" void sub_141745e80() {
-  try {
+extern "C" void sub_141745e80() noexcept {
     NiRefObject* obj = (NiRefObject*)g_pNiNode;  // src: GUESS (confidence: low) (read off the code: obj -> NiRefObject)
     if (obj) {
-      long r = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);
-      if (r == 1)
-        ((NiRefObject*)obj)->DeleteThis();
+  long r = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);
+  if (r == 1)
+    ((NiRefObject*)obj)->DeleteThis();
     }
-  } catch (...) {
-    throw;
-  }
 }

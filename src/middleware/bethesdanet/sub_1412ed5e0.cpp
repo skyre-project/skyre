@@ -19,14 +19,10 @@ struct Struct_1412ed5e0_a1 {
 static_assert(sizeof(Struct_1412ed5e0_a1) == 0x10, "Struct_1412ed5e0_a1 layout");
 }
 typedef void (*LeaveFn)(void*);
-extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
+extern "C" void bnet_CriticalSection_Unlock() throw(...);  // 1412ed4a0
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1412ed5e0(Struct_1412ed5e0_a1* guard /* src: GUESS (medium) */) {
-    try {
-        Struct_1412ed5e0_v1* lockOwner = (Struct_1412ed5e0_v1*)guard->lockOwner;
-        if (lockOwner)
-            ((LeaveFn)bnet_CriticalSection_Unlock)(&lockOwner->lock);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1412ed5e0(Struct_1412ed5e0_a1* guard /* src: GUESS (medium) */) noexcept {
+    Struct_1412ed5e0_v1* lockOwner = (Struct_1412ed5e0_v1*)guard->lockOwner;
+    if (lockOwner)
+        ((LeaveFn)bnet_CriticalSection_Unlock)(&lockOwner->lock);
 }

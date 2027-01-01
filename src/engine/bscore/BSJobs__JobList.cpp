@@ -3,7 +3,7 @@
 #include "types/BSJobs__JobList.h"
 #include "types/TESObjectCELL.h"
 #include "mem_tag_scope_field64.h"
-#include "types/Struct_140ebc070.h"
+#include "types/BSJobs__JobListLocal.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/Struct_140ebb1b0.h"
@@ -56,7 +56,7 @@ struct Struct_140ebb3d0_entry {
 };
 static_assert(sizeof(Struct_140ebb3d0_entry) == 0x8, "Struct_140ebb3d0_entry layout");
 }
-extern "C" void BSJobs_JobListLocal_Wait(Struct_140ebc070* self);
+extern "C" void BSJobs_JobListLocal_Wait(BSJobs__JobListLocal* self);
 extern "C" char* DAT_1433018b0;
 extern "C" int DAT_1433018c0;
 // Opaque_140ebb1b0_c: an object the code only passes on; src: SHAPE (class not known)
@@ -92,7 +92,7 @@ void BSJobs__JobList::WaitForAll() {
         if (entries != entriesEnd) {
             do {
                 Struct_140ebb3d0_entry* entry = (Struct_140ebb3d0_entry*)*entries;  // src: GUESS (low)
-                Struct_140ebc070* firstField = (Struct_140ebc070*)(entry->firstField);  // src: GUESS (low)
+                BSJobs__JobListLocal* firstField = (BSJobs__JobListLocal*)(entry->firstField);  // src: GUESS (low)
                 // only call the helper for entries whose first field is set
                 if (firstField)
                     BSJobs_JobListLocal_Wait(firstField);

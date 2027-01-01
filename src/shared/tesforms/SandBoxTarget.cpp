@@ -32,26 +32,22 @@ extern "C" long long BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer* a, void* b)
 int* SandBoxTarget::Construct_14047d4c0(int* src /* src: GUESS (medium) */, int procedure /* src: GUESS (low) */, int a4 /* src: GUESS (low) */) {
     SKD_FN(14047d4c0);
     int* record /* src: GUESS (medium) */ = (int*)this;
-    try {
-        record[0] = *src;
-        record[1] = procedure;
-        record[2] = a4;
-        record[3] = 0;
-        Struct_14047d4c0_fetched* fetched = 0;  // src: GUESS (medium) out-param of sub_14017ebe0
-        BSPointerHandleManagerInterface_GetSmartPointer(record, &fetched);  // src: GUESS (low)
-        Struct_14047d4c0_fetched* obj = fetched;  // src: GUESS (medium) same object as fetched
-        if (fetched)
-            TESObjectREFR_SetTargeted((TESForm*)fetched, true);
-        if (obj) {
-            // drop one reference at obj+0x28; when the count reaches a 0x3ff boundary, call the release slot at obj+0x20
-            long old = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1);
-            if (((old - 1) & 0x3ff) == 0)
-                ((NiRefObject*)&obj->handleRef)->DeleteThis();
-        }
-        return record;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    record[0] = *src;
+    record[1] = procedure;
+    record[2] = a4;
+    record[3] = 0;
+    Struct_14047d4c0_fetched* fetched = 0;  // src: GUESS (medium) out-param of sub_14017ebe0
+    BSPointerHandleManagerInterface_GetSmartPointer(record, &fetched);  // src: GUESS (low)
+    Struct_14047d4c0_fetched* obj = fetched;  // src: GUESS (medium) same object as fetched
+    if (fetched)
+        TESObjectREFR_SetTargeted((TESForm*)fetched, true);
+    if (obj) {
+        // drop one reference at obj+0x28; when the count reaches a 0x3ff boundary, call the release slot at obj+0x20
+        long old = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1);
+        if (((old - 1) & 0x3ff) == 0)
+            ((NiRefObject*)&obj->handleRef)->DeleteThis();
     }
+    return record;  // src: GUESS (low)
 }
 
 // sub_14047d5e0  name: SandBoxTarget::LoadGame  // src: FO4_PDB (order: between 14047d490 and 14047d660; bytes alike, no other candidate close, callees or strings agree; FO4 size 121, here 100)

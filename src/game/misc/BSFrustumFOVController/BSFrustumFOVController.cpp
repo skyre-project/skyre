@@ -67,14 +67,6 @@ struct Opaque_140f8d4e0_cloning;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a5d070[];
 extern "C" void NiFloatInterpController_CopyMembers();  // 140f97ed0
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* p) : slot(p), old(*p) { *p = 0x3F; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" float DAT_141a53190;
 extern "C" float DAT_14182d624;
 extern "C" float DAT_141a5d260;
@@ -101,17 +93,10 @@ struct MemoryManager;
 // Allocates an NiVisController (0x50 bytes) under a TLS tag scope, runs sub_140f97ed0 on it, and returns it.
 BSFrustumFOVController* BSFrustumFOVController::CreateClone(Opaque_140f8d4e0_cloning* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f8d4e0);
-    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
-    TagScope tag(tagSlot);
-    NiFloatInterpController* niVis = (NiFloatInterpController*)MemoryManager::Instance().Allocate(0x50ull, 0u, false);  // src: GUESS (medium)
-    if (niVis) {
-        niVis->Construct();  // src: GUESS (low)
-        *(void**)niVis = BSFrustumFOVController_vftable;
-    } else {
-        niVis = nullptr;
-    }
-    ((void (*)(void*, void*, void*))NiFloatInterpController_CopyMembers)(this, niVis, kCloning);
-    return (BSFrustumFOVController*)(niVis);  // src: GUESS (low)
+    AutoMemContext context(MC_GB_ANIMATION);
+    NiFloatInterpController* clone = (NiFloatInterpController*)new made::BSFrustumFOVController;
+    ((void (*)(void*, void*, void*))NiFloatInterpController_CopyMembers)(this, clone, kCloning);
+    return (BSFrustumFOVController*)clone;
 }
 
 // sub_140f8d6c0  name: BSFrustumFOVController::BSFrustumFOVController  // src: FO4_PDB (BSFrustumFOVController::BSFrustumFOVController, name bridge: our GUESS name, sim 1.00, call graph consistent)

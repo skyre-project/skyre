@@ -239,18 +239,14 @@ long long BSScript__Internal__ScriptFunction::InitializeLocalVariables(long long
 // sub_1414e5520: validates *target (non-null, dword at +0x58 nonzero), returns 1 if flag, else 3 - (sub_1414ba260 != 0), 4 on invalid.
 int BSScript__Internal__ScriptFunction::Call_e5520(BSScript__Internal__ScriptFunction** target /* src: GUESS (medium) */, SkyrimScript__Logger* unusedArg3 /* src: GUESS (low) */, void* other /* src: GUESS (low) */, char flag /* src: GUESS (medium) */) {
     SKD_FN(1414e5520);
-    try {
-        BSScript__Internal__ScriptFunction* func = *target;  // src: GUESS (medium)
-        // Null script or zero dword at +0x58 means the function is invalid.
-        // The dword read spans the header's uint16 functionType; keep it as a raw 32-bit load.
-        if (!func || *(unsigned int*)&func->functionType == 0)
-            return 4;
-        if (flag)
-            return 1;
-        return 3 - (BSScript_Internal_VirtualMachine_StartScriptExecution(other, func) != 0);
-    } catch (...) {
-        throw;
-    }
+    BSScript__Internal__ScriptFunction* func = *target;  // src: GUESS (medium)
+    // Null script or zero dword at +0x58 means the function is invalid.
+    // The dword read spans the header's uint16 functionType; keep it as a raw 32-bit load.
+    if (!func || *(unsigned int*)&func->functionType == 0)
+        return 4;
+    if (flag)
+        return 1;
+    return 3 - (BSScript_Internal_VirtualMachine_StartScriptExecution(other, func) != 0);
 }
 
 // sub_1414e5590  name: BSScript::Internal::ScriptFunction::TranslateIPToLineNumber  // src: FO4_PDB (BSScript::Internal::ScriptFunction::TranslateIPToLineNumber, vtable sim 0.94)

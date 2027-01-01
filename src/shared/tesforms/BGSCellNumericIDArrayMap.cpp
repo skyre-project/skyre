@@ -40,39 +40,35 @@ __int64 BGSCellNumericIDArrayMap::Clear() {
     SKD_FN(1406313e0);
     BGSCellNumericIDArrayMap* self /* src: GUESS (medium) */ = this;
     __int64 freeRet;  // src: GUESS (low)
-    try {
-        Struct_1406313e0_table* table = (Struct_1406313e0_table*)self->mapEntries;  // src: GUESS (medium)
-        if (table) {
-            int remaining = self->mapCapacity;  // src: GUESS (medium)
-            if (remaining) {
-                char* slot = (char*)&table->next;  // src: GUESS (medium)
-                do {
-                    --remaining;
-                    if (*(void**)slot) {
-                        Struct_1406313e0_obj* obj = (Struct_1406313e0_obj*)((Struct_1406313e0_slot*)slot)[-1].cellArray;  // src: GUESS (medium)
-                        if (obj) {
-                            if (obj->items) {
-                                BSTArrayHeapAllocator_Deallocate(obj);
-                                obj->count = 0;
-                            }
-                            BSTArrayBase_dtor_e0ca0(&obj->count);
-                            BSTArrayHeapAllocator_dtor(obj);
-                            freeRet = ((__int64 (*)(void*, unsigned))operator_delete_sized)(obj, 0x18);
+    Struct_1406313e0_table* table = (Struct_1406313e0_table*)self->mapEntries;  // src: GUESS (medium)
+    if (table) {
+        int remaining = self->mapCapacity;  // src: GUESS (medium)
+        if (remaining) {
+            char* slot = (char*)&table->next;  // src: GUESS (medium)
+            do {
+                --remaining;
+                if (*(void**)slot) {
+                    Struct_1406313e0_obj* obj = (Struct_1406313e0_obj*)((Struct_1406313e0_slot*)slot)[-1].cellArray;  // src: GUESS (medium)
+                    if (obj) {
+                        if (obj->items) {
+                            BSTArrayHeapAllocator_Deallocate(obj);
+                            obj->count = 0;
                         }
-                        *(void**)slot = 0;
+                        BSTArrayBase_dtor_e0ca0(&obj->count);
+                        BSTArrayHeapAllocator_dtor(obj);
+                        freeRet = ((__int64 (*)(void*, unsigned))operator_delete_sized)(obj, 0x18);
                     }
-                    slot += 0x18;
-                } while (remaining);
-                remaining = self->mapCapacity;
-            }
-            self->mapFreeCount = remaining;
-            self->mapLastFree = remaining;
-        } else {
-            *(long long*)&self->mapCapacity = 0;
-            self->mapLastFree = 0;
+                    *(void**)slot = 0;
+                }
+                slot += 0x18;
+            } while (remaining);
+            remaining = self->mapCapacity;
         }
-    } catch (...) {
-        throw;
+        self->mapFreeCount = remaining;
+        self->mapLastFree = remaining;
+    } else {
+        *(long long*)&self->mapCapacity = 0;
+        self->mapLastFree = 0;
     }
     return freeRet;  // src: GUESS (low)
 }

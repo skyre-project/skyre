@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14118daa0: pops a 0xF0-byte render state entry from the stack at +0x748 and restores device context state
 #include "types/Struct_14118daa0.h"
-#include "types/GVClass_141ab7768.h"
+#include "types/GRendererD3D1xImpl.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <string.h>
@@ -127,7 +127,7 @@ static_assert(offsetof(RenderStateEntry, f60) == 0x60, "RenderStateEntry layout"
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void sub_14118daa0(GVClass_141ab7768* self /* src: GUESS (medium) */) {
+extern "C" void sub_14118daa0(GRendererD3D1xImpl* self /* src: GUESS (medium) */) {
     Struct_14118daa0* unk740 = (Struct_14118daa0*)self->renderTarget;
     int stencilValue = 0;
     uint64_t remaining = 0xFFFFFFFFFFFFFFFFULL;

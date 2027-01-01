@@ -50,7 +50,7 @@ struct BSImagespaceShaderDoubleVision : public BSImagespaceShader {
     // flat union member was: const BSImagespaceShaderDoubleVision_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSImagespaceShaderDoubleVision* Construct();      // sub_1414f9260
+    __declspec(noinline) BSImagespaceShaderDoubleVision* Construct();      // sub_1414f9260
     SKD_METHOD BSImagespaceShaderDoubleVision* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141508340
 };
 

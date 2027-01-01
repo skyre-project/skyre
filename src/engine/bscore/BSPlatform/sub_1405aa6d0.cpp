@@ -1,6 +1,6 @@
 // name: BSPlatform::ReleasePlatformHandle  // src: GUESS (confidence: low) (releases refcounted holder, dispatches event 0x3B via DispatchListenerEvent, frees a pointer range)
 #include "types/Struct_140593320.h"
-#include "types/Struct_140575800.h"
+#include "msvc_shared_ptr.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -37,9 +37,9 @@ extern "C" char DAT_141b58020[];
 extern "C" void* DAT_1432049c0;
 extern "C" void* DAT_143211180;
 
-extern "C" char sub_1405aa6d0(Struct_140575800* holder /* src: GUESS (medium) */) {
-    if (!holder->response || BSPlatform_IsErrorResult((holder->response->resultCode))) {
-        Struct_1405aa6d0_ctrl* ctrl = (Struct_1405aa6d0_ctrl*)holder->controlBlock;  // src: GUESS (medium) control block of the holder
+extern "C" char sub_1405aa6d0(msvc::SharedPointer* holder /* src: GUESS (medium) */) {
+    if (!(*(Struct_140593320**)&holder->object) || BSPlatform_IsErrorResult(((*(Struct_140593320**)&holder->object)->resultCode))) {
+        Struct_1405aa6d0_ctrl* ctrl = (Struct_1405aa6d0_ctrl*)(*(void**)&holder->count);  // src: GUESS (medium) control block of the holder
         if (ctrl) {
             volatile long* refCount = (volatile long*)&ctrl->useCount;  // src: GUESS (medium) strong count at +8
             if (_InterlockedExchangeAdd(refCount, -1) == 1) {
@@ -54,7 +54,7 @@ extern "C" char sub_1405aa6d0(Struct_140575800* holder /* src: GUESS (medium) */
         return 0;
     }
 
-    Struct_140593320* obj = holder->response;  // src: GUESS (medium)
+    Struct_140593320* obj = (*(Struct_140593320**)&holder->object);  // src: GUESS (medium)
     unsigned state = obj->resultCode;  // src: GUESS (medium) type/state code
     if (!state || state == 0x87) {
         if (obj) {
@@ -63,7 +63,7 @@ extern "C" char sub_1405aa6d0(Struct_140575800* holder /* src: GUESS (medium) */
                 name = (const char*)obj->contentName;
             char tmp[56];  // src: GUESS (low) scratch buffer
             BSPlatform_ContentId_ContentId_FromPath(tmp, name);
-            if (*(unsigned*)holder->response == 0xDF) {
+            if (*(unsigned*)(*(Struct_140593320**)&holder->object) == 0xDF) {
                 long long result = sub_1405f56d0(g_pRequester, 0xD8, tmp, &obj->userContent, -2);  // src: GUESS (low)
                 if (result == -1 && g_SetGlobal_a7770_ptr) {
                     MarketplaceMenu_ShowError(g_SetGlobal_a7770_ptr, result + 3);

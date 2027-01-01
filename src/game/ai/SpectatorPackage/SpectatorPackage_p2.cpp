@@ -821,16 +821,12 @@ phase1_done:
 long long SpectatorPackage::Destruct_1407c29f0() {
     SKD_FN(1407c29f0);
     unsigned* count = &this->formFlags;  // src: GUESS (low) -- counter at +0x10
-    try {
-        if ((*(SpectatorPackage_vtbl**)(this))) {
-            this->ClearEntries(0, *count);
-            BSTArrayHeapAllocator_Deallocate((void**)this);
-            *count = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(count);
-    } catch (...) {
-        throw;
+    if ((*(SpectatorPackage_vtbl**)(this))) {
+        this->ClearEntries(0, *count);
+        BSTArrayHeapAllocator_Deallocate((void**)this);
+        *count = 0;
     }
+    BSTArrayBase_dtor_e0ca0(count);
     return ((long long (*)(void*))BSTArrayHeapAllocator_dtor)(this);
 }
 

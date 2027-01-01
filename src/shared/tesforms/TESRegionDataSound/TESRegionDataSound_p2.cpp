@@ -86,20 +86,16 @@ bool TESRegionDataSound::RemoveSoundAt(unsigned int k /* src: GUESS (medium) */)
 // sub_140253820: conditional reset of a holder at a1+8, then calls ca0 and f30 on it.
 void TESRegionDataSound::Reset() {
     SKD_FN(140253820);
-    try {
-        Struct_140253820_dataHeader* dataHeader = ((Struct_140253820_dataHeader*)&this->dataHeader);  // holder at +0x08
-        unsigned char* target;  // src: GUESS (low) either holder+0x10 or the sounds array
-        if (dataHeader->entries) {
-            // holder is live: free its buffer, then zero the count at +0x18
-            BSTArrayHeapAllocator_Deallocate(dataHeader);
-            target = (unsigned char*)&dataHeader->entryCount;
-            *(int*)target = 0;
-        } else {
-            target = (unsigned char*)&this->sounds;
-        }
-        BSTArrayBase_dtor_e0ca0(target);
-        BSTArrayHeapAllocator_dtor(dataHeader);
-    } catch (...) {
-        throw;
+    Struct_140253820_dataHeader* dataHeader = ((Struct_140253820_dataHeader*)&this->dataHeader);  // holder at +0x08
+    unsigned char* target;  // src: GUESS (low) either holder+0x10 or the sounds array
+    if (dataHeader->entries) {
+        // holder is live: free its buffer, then zero the count at +0x18
+        BSTArrayHeapAllocator_Deallocate(dataHeader);
+        target = (unsigned char*)&dataHeader->entryCount;
+        *(int*)target = 0;
+    } else {
+        target = (unsigned char*)&this->sounds;
     }
+    BSTArrayBase_dtor_e0ca0(target);
+    BSTArrayHeapAllocator_dtor(dataHeader);
 }

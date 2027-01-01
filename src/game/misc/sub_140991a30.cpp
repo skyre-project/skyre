@@ -9,7 +9,6 @@
 //   DAT_1421a05c8+0xa0, 0, sub_14098dab0(1, text)); finally sub_1409920a0(ctx).
 #include "types/InterfaceStrings.h"
 #include "types/Struct_140985840.h"
-#include "types/Struct_1401bb0c0.h"
 #include "types/UIMessageQueue.h"
 #include "mem_tag_scope_core_tls.h"
 #include "global_names.h"  // global names
@@ -46,7 +45,7 @@ struct Cache {
     Entry e[8];
 };
 }
-extern "C" void sub_140991a30(const char* text /* src: GUESS (high) */, Struct_1401bb0c0* ctx /* src: GUESS (medium) */, bool dedupe /* src: GUESS (high) */) {
+extern "C" void sub_140991a30(const char* text /* src: GUESS (high) */, const char* ctx /* src: GUESS (medium) */, bool dedupe /* src: GUESS (high) */) {
     AutoMemContext scope(MC_UI_SYSTEM);  // src: GUESS (medium) (RAII allocation-tag scope)
     if (UI_pInstance != 0 && g_pUIMessageQueue != 0 && g_pInterfaceStrings != 0) {
         bool emit = true;  // src: GUESS (high) (cleared when a duplicate is found)
@@ -85,7 +84,7 @@ extern "C" void sub_140991a30(const char* text /* src: GUESS (high) */, Struct_1
         if (bShowHUDMessages_Interface != 0) {  // log-enable byte
             if (text != 0 && *text != 0)
                 msgQueue->AddMessage(&*(uint64_t*)&hudSink->hudMenu.data, 0, (IUIMessageData*)HUDData_CreateHUDData_8dab0(1, text));
-            UIUtils_PlayMenuSound_920a0(ctx);  // PlaySound
+            UIUtils_PlayMenuSound_920a0((void*)ctx);  // PlaySound
         }
     }
 }

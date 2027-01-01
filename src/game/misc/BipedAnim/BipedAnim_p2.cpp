@@ -2,6 +2,7 @@
 // Layout: types/BipedAnim.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BipedAnim.cpp.
 #include "mem_context.h"
+struct TESObjectREFR;
 #include "ref_handle.h"
 #include "types/bhkNiCollisionObject.h"
 #include "types/WeaponAnimationGraphManagerHolder.h"
@@ -10,7 +11,6 @@
 #include "polymorphic_object.h"
 #include "types/TESModelTextureSwap.h"
 #include "types/Struct_1401a83d0.h"
-#include "types/Struct_1401944d0.h"
 #include "types/TESObjectSTAT.h"
 #include "types/BipedAnim.h"
 #include "types/NiNode.h"
@@ -42,8 +42,8 @@
 #include "types/BGSSaveLoadGame.h"
 #include "types/NiAVObject.h"
 #include "types/TESAmmo.h"
-#include "types/Struct_140228200.h"
-#include "types/Struct_1402ddd00.h"
+#include "types/_nested.h"
+#include "types/REFR_LIGHT.h"
 #include "types/BSLight.h"
 #include "types/TESBoundObject.h"
 #include "types/InventoryEntryData.h"
@@ -279,9 +279,8 @@ extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" unsigned long long BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0
 extern "C" void TESObjectREFR_RemoveMasterParticleAddonNodes(TESObjectREFR*);  // 1402e5f10
 struct BSStringPool__Entry;
-struct Struct_14017be10;
 extern "C" void BSTempEffectWeaponBlood_ClearEffectForWeapon(long long);  // 1404b5d00
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);  // 14017ebe0
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, TESObjectREFR** out);  // 14017ebe0
 extern "C" void BipedAnim_RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone(BipedAnim*, long long);  // 140218560
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void BipedAnim_RunBiped3DDetach(void*, long long);  // 140217f70
@@ -533,7 +532,7 @@ struct Ref2x {
 }
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void ExtraDataList_SetTimeLeft(char* self, float v);  // 140160860
-extern "C" Struct_1402ddd00* ExtraDataList_GetLight(void* self);  // 140164450
+extern "C" REFR_LIGHT* ExtraDataList_GetLight(void* self);  // 140164450
 extern "C" void TaskQueueInterface_QueueBipedTorchAttach(void* q, TESObjectLIGH* a, long* b, unsigned char flag);  // 140667bd0
 extern "C" bool AIProcess_FindSpecialIdletoPlay(AIProcess* self, Actor* actor, int actionId, TESBoundObject* src, void* target);  // 1406f0800
 extern "C" InventoryEntryData* AIProcess_GetEquippedSlotIfType0x1f(void* self, bool flag);  // 1407206c0
@@ -1465,7 +1464,7 @@ __forceinline void ReleaseCounted(T* object) {  // a BSIntrusiveRefCounted behin
 
 __forceinline void DetachAnimation(BipedAnim* biped, IAnimationGraphManagerHolder* weaponAnimation) {
     refhandle::ReferencePointer owner;
-    BSPointerHandleManagerInterface_GetSmartPointer(&biped->actorRef, (Struct_14017be10*)&owner.object);
+    BSPointerHandleManagerInterface_GetSmartPointer(&biped->actorRef, (TESObjectREFR**)&owner.object);
     typedef void (*DetachWeaponManager)(void*, void*);  // slot 14
     if (owner.object) ((void (*)(void*, void*))(*(const WeaponAnimationGraphManagerHolder_vtbl**)weaponAnimation)->DetachWeaponManagerImpl)(weaponAnimation, static_cast<IAnimationGraphManagerHolder*>(owner.object));  // class: GUESS (confidence: low) (read, not recorded)
     void* graphs = nullptr;
@@ -1478,7 +1477,7 @@ void DetachModel(BipedAnim* biped, clib::BIPOBJECT* part) {
     TESObjectREFR_RemoveMasterParticleAddonNodes((TESObjectREFR*)model->AsNode());
     BSTempEffectWeaponBlood_ClearEffectForWeapon((long long)part->partClone);
     refhandle::ReferencePointer owner;
-    BSPointerHandleManagerInterface_GetSmartPointer(&biped->actorRef, (Struct_14017be10*)&owner.object);
+    BSPointerHandleManagerInterface_GetSmartPointer(&biped->actorRef, (TESObjectREFR**)&owner.object);
     ::BipedAnim_RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone(biped, (long long)part->partClone);
 
     const unsigned char kStaff = 8;  // src: COMMONLIB (WEAPON_TYPE)
@@ -1548,7 +1547,7 @@ void BipedAnim::InitNaked(TESRace* race /* src: GUESS (high) */, TESObjectARMO* 
     for (const clib::BIPOBJECT& part : this->bufferedObjects) isBufferEmpty = isBufferEmpty && !part.item;
 
     refhandle::ReferencePointer owner;
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->actorRef, (Struct_14017be10*)&owner.object);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->actorRef, (TESObjectREFR**)&owner.object);
     if (owner.object && owner.object->Get3D2()) {
         for (int i = 0; i < 42; ++i) {
             if (isBufferEmpty) BIPOBJECT_assign((long long*)&this->bufferedObjects[i], (long long*)&this->objects[i]);
@@ -1568,7 +1567,7 @@ void BipedAnim::InitNaked(TESRace* race /* src: GUESS (high) */, TESObjectARMO* 
 void BipedAnim::SetBipedPart(TESObjectARMO* itemA /* src: GUESS (low) */, TESObjectARMA* itemB /* src: GUESS (low) */, TESModel* itemC /* src: GUESS (low) */, char* itemD /* src: GUESS (low) */) {
     SKD_FN(140218ae0);
     RefGuard guard;
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->actorRef, (Struct_14017be10*)&guard.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->actorRef, (TESObjectREFR**)&guard.p);
     TESObjectREFR* container = (TESObjectREFR*)guard.p;  // src: GUESS (medium)
     if (container) {
         bool hasOverride = false;  // src: GUESS (medium)
@@ -1658,7 +1657,7 @@ void BipedAnim::QueueBipedParts(unsigned int flags /* src: GUESS (low) queue fla
     RefObj** outHandle /* src: GUESS (medium) receives result ref */ = (RefObj**)outHandle__p;
     SmartPtr_140219e20 resultPtr;  // src: GUESS (medium) written back to outHandle
     RefrPtr actorRef;  // src: GUESS (medium) ref at this+0x2770
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->actorRef, (Struct_14017be10*)&actorRef.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->actorRef, (TESObjectREFR**)&actorRef.p);
     if (actorRef.p) {
         TESNPC* skeleton = (TESNPC*)((Struct_140219e20_p*)actorRef.p)->baseForm;  // src: GUESS (low) skeleton node
         if (skeleton) {
@@ -1750,7 +1749,7 @@ void BipedAnim::SetBipedWeapon(TESObjectWEAP* form /* src: GUESS (high) */, bool
     if (form && form->formType == FormType::kWeapon && *(signed char*)&form->weaponData.animationType > -1) {
         Holder h;  // src: GUESS (medium)
         h.p = 0;
-        BSPointerHandleManagerInterface_GetSmartPointer(&this->actorRef, (Struct_14017be10*)&h.p);
+        BSPointerHandleManagerInterface_GetSmartPointer(&this->actorRef, (TESObjectREFR**)&h.p);
         if (h.p) {
             int idx = useLookup ? ((int (*)(void*))TESObjectREFR_GetRaceShieldBipedObject)(h.p) : weaponToBipedObject[*(signed char*)&form->weaponData.animationType];  // src: GUESS (medium)
             if (idx != -1) {
@@ -1809,7 +1808,7 @@ void BipedAnim::AttachBipedWeapon(TESObjectWEAP* weapon /* src: GUESS (high) */,
     const signed char weaponType = (signed char)weapon->weaponData.animationType;
     if (weaponType < 0) return;
     refhandle::ReferencePointer owner;
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->actorRef, (Struct_14017be10*)&owner.object);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->actorRef, (TESObjectREFR**)&owner.object);
     if (!owner.object) return;
     const int slot = inShieldHand ? TESObjectREFR_GetRaceShieldBipedObject((long long)owner.object) : weaponToBipedObject[weaponType];
     if (slot == -1) return;
@@ -1863,7 +1862,7 @@ void BipedAnim::RemoveBipedWeapon(int slotIndex /* src: GUESS (medium) */) {
     if (!bSkipRemovePart)
         this->RemovePart((long long*)((char*)this + slotOffset + 0x10), 1, 0);
     char* resolvedRef = 0;  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)((long long)this + 0x2770), (Struct_14017be10*)&resolvedRef);
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)((long long)this + 0x2770), (TESObjectREFR**)&resolvedRef);
     char* refPtr = resolvedRef;  // src: GUESS (medium)
     RefGuard_14021a960 guard = {refPtr};  // src: GUESS (low) releases the resolved ref on scope exit
     char* target = 0;  // src: GUESS (low)
@@ -1900,7 +1899,7 @@ void BipedAnim::AttachBipedAmmo(TESForm* form /* src: GUESS (high) */) {
     if (form->formType != FormType::kAmmo) return;
     Holder_14021ad80 holder;  // src: GUESS (medium)
     holder.p = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->actorRef, (Struct_14017be10*)&holder.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->actorRef, (TESObjectREFR**)&holder.p);
     if (TaskQueueInterface_ShouldUseTaskQueue()) {
         TaskQueueInterface_QueueBipedAmmoAttach(((void*)TaskQueueInterface_pInstance), form, this);
         return;
@@ -1962,7 +1961,7 @@ void BipedAnim::SetBipedTorch(TESObjectARMO* item /* src: GUESS (medium) */, cha
     if ((char)item->formType != 0x1f) return;
     Ref2x handle;  // src: GUESS (medium) — resolved handle at this+0x2770
     handle.data = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->actorRef, (Struct_14017be10*)&handle);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->actorRef, (TESObjectREFR**)&handle);
     if (handle.data != 0) {
         int slot;  // src: GUESS (medium) — index into the 0x78-byte entry array
         if (flag == 0) {
@@ -1993,7 +1992,7 @@ void BipedAnim::AttachBipedTorch(TESObjectLIGH* apTorch /* name src: FO4_PDB */,
     }
 
     RefGuard_14021b110 actorHolder;
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->actorRef, (Struct_14017be10*)&actorHolder.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->actorRef, (TESObjectREFR**)&actorHolder.p);
     BipedPtr biped((char*)this);
 
     TESForm* refForm = (TESForm*)(actorHolder.p);  // src: GUESS (medium)
@@ -2014,7 +2013,7 @@ void BipedAnim::AttachBipedTorch(TESObjectLIGH* apTorch /* name src: FO4_PDB */,
             *(void**)(((char*)this) + slotOff + 0x10) != *(void**)(((char*)this) + slotOff + 0x13C0)) {
             if (apTorch->formType == FormType::kLight) {
                 RefGuard_14021b110 refHolder;
-                BSPointerHandleManagerInterface_GetSmartPointer(&this->actorRef, (Struct_14017be10*)&refHolder.p);
+                BSPointerHandleManagerInterface_GetSmartPointer(&this->actorRef, (TESObjectREFR**)&refHolder.p);
                 Opaque_14021b110_v11* actorObject = (Opaque_14021b110_v11*)refHolder.p;
                 if (actorObject) {
                     if (!aEquipIndex || (bipedSlot = ((unsigned int (*)(char* a))TESObjectREFR_GetRaceShieldBipedObject)((char*)actorObject), bipedSlot != 0xFFFFFFFF)) {
@@ -2043,7 +2042,7 @@ void BipedAnim::AttachBipedTorch(TESObjectLIGH* apTorch /* name src: FO4_PDB */,
                     ShadowSceneNode_ProcessQueuedLights(g_pMainShadowSceneNode, 0);
                     BSLight* torchLight = nullptr;
                     if (ExtraDataList_GetLight((char*)(*(PlayerCharacter**)&g_pPlayer) + 0x70)) {
-                        Struct_1402ddd00* lightData = ExtraDataList_GetLight((char*)(*(PlayerCharacter**)&g_pPlayer) + 0x70);
+                        REFR_LIGHT* lightData = ExtraDataList_GetLight((char*)(*(PlayerCharacter**)&g_pPlayer) + 0x70);
                         torchLight = ShadowSceneNode_FindLightRecord(g_pMainShadowSceneNode, lightData->light);
                     }
                     PlayerCharacter* playerRef = (PlayerCharacter*)g_pPlayer;
@@ -2055,9 +2054,9 @@ void BipedAnim::AttachBipedTorch(TESObjectLIGH* apTorch /* name src: FO4_PDB */,
                         equippedEntry = AIProcess_GetEquippedSlotIfType0x1f(((PlayerCharacter*)g_pPlayer)->currentProcess, false);
                     }
                     if (equippedEntry) {
-                        Struct_140228200* v24_1 = (Struct_140228200*)equippedEntry->extraLists;
-                        if (v24_1 && v24_1->extraList) {
-                            ExtraDataList_SetTimeLeft((char*)v24_1->extraList, apTorch->data_E0.time);
+                        clib::BSSimpleList<ExtraDataList*>* v24_1 = (clib::BSSimpleList<ExtraDataList*>*)equippedEntry->extraLists;
+                        if (v24_1 && v24_1->item) {
+                            ExtraDataList_SetTimeLeft((char*)v24_1->item, apTorch->data_E0.time);
                         }
                     }
                 } else {
@@ -2069,8 +2068,8 @@ void BipedAnim::AttachBipedTorch(TESObjectLIGH* apTorch /* name src: FO4_PDB */,
                 if (character && (character->actorState2.weaponState & 0xE0u) < 0x60) {
                     AIProcess* aiProcess = (AIProcess*)(*(char**)&character->currentProcess);
                     if (aiProcess && !(unsigned int)character->Actor::GetProcessLevel()) {
-                        Struct_1401944d0* bp = (Struct_1401944d0*)character->GetBiped2();
-                        if ((char*)bp->biped == (char*)this) {
+                        BipedAnim** bp = (BipedAnim**)character->GetBiped2();
+                        if ((char*)*bp == (char*)this) {
                             BGSSaveLoadGame* g = pSaveLoadGame;
                             if (!g || (((g->globalFlags) >> 1) & 1) == 0) {
                                 AIProcess_FindSpecialIdletoPlay(aiProcess, character, 0x37, apTorch, nullptr);

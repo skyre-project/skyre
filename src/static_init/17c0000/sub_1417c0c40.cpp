@@ -7,16 +7,12 @@
 
 extern "C" void* DAT_1433d3c98;
 
-extern "C" void sub_1417c0c40() {
-  try {
+extern "C" void sub_1417c0c40() noexcept {
     NiRefObject* p = (NiRefObject*)NiPointer_NiAlphaProperty_BSFadeNode_spFadeAlpha;  // src: GUESS (confidence: low) (read off the code: p -> NiRefObject)
     if (p) {
-      long old = _InterlockedExchangeAdd((volatile long*)&p->_refCount, -1);
-      if (old == 1) {
-        ((NiRefObject*)p)->DeleteThis();
-      }
-    }
-  } catch (...) {
-    throw;
+  long old = _InterlockedExchangeAdd((volatile long*)&p->_refCount, -1);
+  if (old == 1) {
+    ((NiRefObject*)p)->DeleteThis();
   }
+    }
 }

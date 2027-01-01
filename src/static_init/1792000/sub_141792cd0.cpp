@@ -1,19 +1,10 @@
 // name: ReleaseStaticBuffer  // src: GUESS (confidence: medium) (frees global pointer via MemoryManager::Deallocate after OneTimeInit, then nulls it; looks like stat)
-#include "types/MemoryManager.h"
-#include <windows.h>
+// Runs when the game ends: frees the block the global holds.
+#include "free_global_block.h"
 #include "global_names.h"  // global names
-struct Opaque_141792cd0_p;
 
 extern "C" void* DAT_1432207c8;
 
 extern "C" void sub_141792cd0() {
-  try {
-    Opaque_141792cd0_p* p = (Opaque_141792cd0_p*)(g_ReleaseStaticBuffer_92cd0_data);
-    if (p) {
-      MemoryManager::Instance().Deallocate(p, false);
-      g_ReleaseStaticBuffer_92cd0_data = 0;
-    }
-  } catch (...) {
-    throw;
-  }
+    FreeGlobalBlock(g_ReleaseStaticBuffer_92cd0_data);
 }

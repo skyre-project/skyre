@@ -214,15 +214,8 @@ struct Struct_1402b3c30_child {
 static_assert(sizeof(Struct_1402b3c30_child) == 0x120, "Struct_1402b3c30_child layout");
 }
 namespace {
-// Struct_1402b3c30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// TESObjectLAND: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of TESObjectLAND at the same offsets
-struct Struct_1402b3c30_self {
-    unsigned char _pad_0[0x28];
-    char landFlags;  // 28  src: GUESS (medium)
-    unsigned char _pad_29[0x17];
-    void* loadedData;  // 40
-};
-static_assert(sizeof(Struct_1402b3c30_self) == 0x48, "Struct_1402b3c30_self layout");
 }
 namespace {
 // Struct_1402b3c30_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -472,9 +465,9 @@ BSTriShape* TESObjectLAND::CreateGeometry(unsigned block) {
 // sub_1402b3c30  name: TESObjectLAND::RunGeometryEnumBlock  // src: FO4_PDB (?RunGeometryEnumBlock@TESObjectLAND@@IEAAXHAEBVNiBound@@P6AXPEAVBSGeometry@@PEAX@Z2@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 5.9 above the next one)
 long long TESObjectLAND::RunGeometryEnumBlock(int index /* src: GUESS (medium) */, long long sweepStart /* src: GUESS (low) */, long long (*callback)(void*, long long) /* src: GUESS (medium) */, s64 callbackData /* src: GUESS (low) */) {
     SKD_FN(1402b3c30);
-    Struct_1402b3c30_self* self /* src: GUESS (medium) */ = (Struct_1402b3c30_self*)this;
+    TESObjectLAND* self /* src: GUESS (medium) */ = (TESObjectLAND*)this;
     long long result = (long long)self;
-    if ((self->landFlags & 8) != 0) {
+    if (((*(char*)&self->data) & 8) != 0) {
         Struct_1402b3c30_child* child = (Struct_1402b3c30_child*)((char**)self->loadedData)[(long long)index];  // src: GUESS (medium)
         Struct_1402b3c30_target* target = (Struct_1402b3c30_target*)*(char**)(child->children);  // src: GUESS (medium)
         float sphere[4];  // src: GUESS (low) copied from target+0xe4..0xf0

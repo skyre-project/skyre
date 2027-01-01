@@ -3,7 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NavMesh.cpp.
 #include "mem_context.h"
 #include "types/TES.h"
-#include "types/Struct_1404c3b90.h"
+#include "types/BSNavmeshInfo.h"
 #include "types/NavMeshInfoMap.h"
 #include "types/BSNavmeshInfoMap.h"
 #include "types/TESFile.h"
@@ -76,7 +76,7 @@ bool NavMesh::Load(TESFile* mod) {
     NavMeshInfoMap* info = g_tes->GetNavMeshInfoMap();  // src: GUESS (medium) NavMeshInfoMap instance
     if (info) {
         BSNavmeshInfoMap* map = &static_cast<BSNavmeshInfoMap&>(*info);  // src: GUESS (medium) map interface at +0x20
-        Struct_1404c3b90* found = (Struct_1404c3b90*)map->GetNavmeshInfo(this->formID);  // src: GUESS (medium) lookup result
+        BSNavmeshInfo* found = (BSNavmeshInfo*)map->GetNavmeshInfo(this->formID);  // src: GUESS (medium) lookup result
         if (!found) {
             this->InitNavMeshInfo();
             return true;

@@ -46,7 +46,7 @@ struct FOCollisionListener : public bhkBackfaceContactListener, public BSTSingle
     SKD_METHOD void DealObjectDamage();                 // sub_1403fc0f0
     SKD_METHOD void ClearDamageImpacts();               // sub_1403fc2d0
     SKD_METHOD void StoreObjectDamageHelper(float f /* src: GUESS (low) */, Struct_1403fc3c0* srcRef /* src: GUESS (low) */, char* owner /* src: GUESS (low) */, unsigned* collidable /* src: GUESS (low) */, TESObjectREFR* otherRef /* src: GUESS (low) */); // sub_1403fc3c0
-    SKD_METHOD bhkBackfaceContactListener* Construct();                     // sub_1403fbb80
+    __declspec(noinline) bhkBackfaceContactListener* Construct();                     // sub_1403fbb80
     SKD_METHOD void ReportProjectileImpact(void* obj /* src: GUESS (medium) */, void* arg /* src: GUESS (low) */); // sub_1403fc360
 };
 

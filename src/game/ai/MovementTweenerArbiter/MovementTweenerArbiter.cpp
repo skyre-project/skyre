@@ -1,5 +1,6 @@
 // MovementTweenerArbiter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementTweenerArbiter.h
+#include "static_fixed_name.h"
 #include "types/MovementAgent.h"
 #include "types/BSPathingStreamWrite.h"
 #include "types/IMovementSetCorrectionData.h"
@@ -274,8 +275,6 @@ struct Guard {
     ~Guard() {}
 };
 }
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release_On_b78a0(void);  // 1417b78a0
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_143351180;
 extern "C" char DAT_143351178[];
@@ -615,25 +614,9 @@ MovementTweenerArbiter* MovementTweenerArbiter::DeletingDtor(unsigned int delete
 }
 
 // sub_141230c40  name: MovementTweenerArbiter::GetSingleton  // src: GUESS (confidence: medium) (TLS-gated guarded static init returns static storage address; constructs "Tweener Arbiter" name and )
-// sub_141230c40: TLS-gated thread-safe static init of the "Tweener Arbiter" singleton; returns its address.
 // static
 void* MovementTweenerArbiter::GetSingleton() {
     SKD_FN(141230c40);
-    unsigned off = 0x2a08;
-    if (MovementTweenerArbiter_GetSingleton_guard <= *(int*)(((char**)__readgsqword(0x58))[g_tls_index] + off))
-        return MovementTweenerArbiter_GetSingleton_static_pMovementTweenerArbiter;
-    try {
-        MovementTweenerArbiter* base = (MovementTweenerArbiter*)MovementTweenerArbiter_GetSingleton_static_pMovementTweenerArbiter;  // src: GUESS (medium)
-        ((void (*)(void* guard))crt_Init_thread_header)(&MovementTweenerArbiter_GetSingleton_guard);
-        if (MovementTweenerArbiter_GetSingleton_guard != -1)
-            return base;
-        BSFixedString_ctor_b0f90(base, "Tweener Arbiter");
-        try {
-            crt_atexit(BSFixedString_Release_On_b78a0);
-        } catch (...) { throw; }
-        ((void (*)(void* guard))crt_Init_thread_footer)(&MovementTweenerArbiter_GetSingleton_guard);
-        return base;
-    } catch (...) {
-        throw;
-    }
+    static StaticFixedName name("Tweener Arbiter");
+    return (void*)&name;
 }

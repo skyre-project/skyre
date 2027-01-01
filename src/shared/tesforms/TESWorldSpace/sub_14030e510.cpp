@@ -103,16 +103,12 @@ struct Point2D {
 };
 }
 
-extern "C" char** sub_14030e510(TESWorldSpace* self /* src: GUESS (low) */, float* pos /* src: GUESS (medium) */, Point2D pt) {
+extern "C" char** sub_14030e510(TESWorldSpace* self /* src: GUESS (low) */, float* pos /* src: GUESS (medium) */, Point2D pt) throw(...) {
     if (TESWorldSpace_GetMapNameForLocation_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&TESWorldSpace_GetMapNameForLocation_guard);
         if (TESWorldSpace_GetMapNameForLocation_guard == -1) {
-            try {
-                BGSLocalizedString_ctor(&TESWorldSpace_GetMapNameForLocation_lastMapName);
-                crt_atexit(dtor_1417498f0);
-            } catch (...) {
-                throw;
-            }
+            BGSLocalizedString_ctor(&TESWorldSpace_GetMapNameForLocation_lastMapName);
+            crt_atexit(dtor_1417498f0);
             crt_Init_thread_footer(&TESWorldSpace_GetMapNameForLocation_guard);
         }
     }

@@ -44,9 +44,9 @@ struct TESRegionDataMap : public TESRegionData {
     clib::BSFixedString mapName;              // 10  BSFixedString
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TESRegionDataMap* Construct_140251cb0(); // sub_140251cb0
+    __declspec(noinline) TESRegionDataMap* Construct_140251cb0(); // sub_140251cb0
     SKD_METHOD void* Construct_140251d00(char* src /* src: GUESS (medium) */); // sub_140251d00
-    SKD_METHOD TESRegionDataMap* Construct_140251d60(TESRegionDataMap* other /* src: GUESS (high) */); // sub_140251d60
+    __declspec(noinline) TESRegionDataMap* Construct_140251d60(TESRegionDataMap* other /* src: GUESS (high) */); // sub_140251d60
     SKD_METHOD void** Construct_140251de0();            // sub_140251de0
     SKD_METHOD TESRegionDataMap* ConstructSelf_140251e70(); // sub_140251e70
     SKD_METHOD void BlendInto(TESRegionData* src, int aiTotalBlending /* name src: FO4_PDB */);          // sub_140251f50

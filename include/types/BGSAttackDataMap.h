@@ -36,7 +36,7 @@ struct BGSAttackDataMap : public NiRefObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSAttackDataMap* Construct();           // sub_14044a060
-    SKD_METHOD void** Destruct();                       // sub_14044a0b0
+    __declspec(noinline) void** Destruct();                       // sub_14044a0b0
     SKD_METHOD void Clear();                            // sub_14044a110
     SKD_METHOD void Load(void* /*a2*/, TESFile* stream /* src: GUESS (high) */);          // sub_14044a1c0
     SKD_METHOD void InitItem(TESForm* loadFile /* src: GUESS (medium) */);         // sub_14044a3c0

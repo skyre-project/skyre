@@ -115,9 +115,9 @@ struct NiFloatInterpController : public NiSingleInterpController {
     virtual bool RegisterStreamables(NiStream* stream) override; // slot 01A  retail: sub_140f97f00
     virtual void SaveBinary(NiStream* stream) override; // slot 01B  retail: sub_140f97f10
     virtual bool IsEqual(NiObject* pkObject /* name src: FO4_PDB */) override; // slot 01C  retail: sub_140f97f20
-    virtual SKD_METHOD NiInterpolator* CreatePoseInterpolator(uint16_t index) override; // slot 037  sub_140f97f30
+    virtual __declspec(noinline) NiInterpolator* CreatePoseInterpolator(uint16_t index) override; // slot 037  sub_140f97f30
     virtual SKD_METHOD void SynchronizePoseInterpolator(NiInterpolator* interp /* src: GUESS (medium) */, uint16_t index) override; // slot 038  sub_140f97fb0
-    virtual SKD_METHOD NiBlendInterpolator* CreateBlendInterpolator(uint16_t unusedArg2 /* src: GUESS (low) */, bool managerControlled /* src: GUESS (medium) */, bool unusedArg4 /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (medium) */) override; // slot 039  sub_140f98040
+    virtual __declspec(noinline) NiBlendInterpolator* CreateBlendInterpolator(uint16_t unusedArg2 /* src: GUESS (low) */, bool managerControlled /* src: GUESS (medium) */, bool unusedArg4 /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (medium) */) override; // slot 039  sub_140f98040
     virtual bool InterpolatorIsCorrectType(NiInterpolator* interpolator, uint16_t index) override; // slot 03B  retail: sub_140f980f0
     virtual void GetTargetFloatValue();                 // slot 03D  signature unknown
 

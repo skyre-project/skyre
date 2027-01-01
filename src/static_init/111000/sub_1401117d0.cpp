@@ -50,30 +50,26 @@ extern "C" char DAT_1417e1408[];
 extern "C" char DAT_141b58020[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned sub_1401117d0(Struct_1401117d0_a1* object /* src: GUESS (low) */, Struct_1401117d0_a2* newEntry /* src: GUESS (low) */) {
+extern "C" unsigned sub_1401117d0(Struct_1401117d0_a1* object /* src: GUESS (low) */, Struct_1401117d0_a2* newEntry /* src: GUESS (low) */) throw(...) {
     void* allocFunctor[6];
     unsigned index;
-    try {
-        allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocFunctor[1] = object;
-        index = BSTArrayBase_AddUninitialized((unsigned*)&object->count, (IAllocatorFunctor*)allocFunctor, object->capacity, 0x28);
-        allocFunctor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-        Struct_1401117d0_elem* elem = (Struct_1401117d0_elem*)((char*)*(void**)object + 0x28LL * index);
-        elem->unk00 = 0;
-        elem->unk08 = 0;
-        char* unk18 = str_Empty_19;
-        char* unk00 = str_Empty_19;
-        if (newEntry->unk00)
-            unk00 = (char*)newEntry->unk00;
-        BSString_Set_0d710((BSStr*)elem, unk00, 0);
-        elem->unk10 = newEntry->unk10;
-        elem->unk18 = 0;
-        elem->unk20 = 0;
-        if (newEntry->unk18)
-            unk18 = (char*)newEntry->unk18;
-        BSString_Set_0d710((BSStr*)&elem->unk18, unk18, 0);
-    } catch (...) {
-        throw;
-    }
+    allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocFunctor[1] = object;
+    index = BSTArrayBase_AddUninitialized((unsigned*)&object->count, (IAllocatorFunctor*)allocFunctor, object->capacity, 0x28);
+    allocFunctor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
+    Struct_1401117d0_elem* elem = (Struct_1401117d0_elem*)((char*)*(void**)object + 0x28LL * index);
+    elem->unk00 = 0;
+    elem->unk08 = 0;
+    char* unk18 = str_Empty_19;
+    char* unk00 = str_Empty_19;
+    if (newEntry->unk00)
+        unk00 = (char*)newEntry->unk00;
+    BSString_Set_0d710((BSStr*)elem, unk00, 0);
+    elem->unk10 = newEntry->unk10;
+    elem->unk18 = 0;
+    elem->unk20 = 0;
+    if (newEntry->unk18)
+        unk18 = (char*)newEntry->unk18;
+    BSString_Set_0d710((BSStr*)&elem->unk18, unk18, 0);
     return index;
 }

@@ -17,23 +17,6 @@
 // iterator by NiSkinPartition::LoadBinary): vdesc-ish qword +0x3c and the array pointers +0x08..+0x30, +0x48 zeroed,
 // dword +0x38 (nv/nt counts) zeroed; returns this. Written for the nif host (hosts2) from the retail asm.
 namespace {
-// Struct_140f07490_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f07490_self {
-    unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned int counts;                 // 38  src: GUESS (medium)
-    unsigned char unk3C[0x8];           // 3C
-    unsigned char _pad_44[0x4];
-    unsigned long long rendererBuffer;  // 48  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f07490_self) == 0x50, "Struct_140f07490_self layout");
-}
-namespace {
 // Struct_140f075f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f075f0_self {
     unsigned long long unk00;           // 00
@@ -140,21 +123,6 @@ extern "C" void operator_delete_array_sized(void* block, unsigned long long size
 // Opaque_140f074d0_rendererBuffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f074d0_rendererBuffer;
 namespace {
-// Struct_140f074d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f074d0_self {
-    unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-    unsigned char _pad_38[0x10];
-    void* rendererBuffer;  // 48  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140f074d0_self) == 0x50, "Struct_140f074d0_self layout");
-}
-namespace {
 struct IndexRemap {
     char pad00[0x18];
     uint16_t* map;
@@ -164,18 +132,6 @@ struct IndexRemap {
     uint16_t triCount;
 };
 }
-namespace {
-// Struct_140f080f0_slots: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f080f0_slots {
-    unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    long long unk20;                    // 20
-    long long unk28;                    // 28
-};
-static_assert(sizeof(Struct_140f080f0_slots) == 0x30, "Struct_140f080f0_slots layout");
-}
-
 // sub_140f07490  name: NiSkinPartition::Partition::Partition  // src: FO4_PDB (NiSkinPartition::Partition::Partition, Diaphora partial match (Local affinity, ratio 0.770), agrees with candidate rank 1)
 // sub_140f07490 -- NiSkinPartition::Partition default ctor (0x50-byte record, handed to the eh-vector-constructor
 // iterator by NiSkinPartition::LoadBinary): vdesc-ish qword +0x3c and the array pointers +0x08..+0x30, +0x48 zeroed,
@@ -183,7 +139,7 @@ static_assert(sizeof(Struct_140f080f0_slots) == 0x30, "Struct_140f080f0_slots la
 // body: MUDCRAB (gamebryo/nimain/Partition_f07490.cpp)
 char* NiSkinPartition__Partition::Partition() {
     SKD_FN(140f07490);
-    Struct_140f07490_self* self /* src: GUESS (medium) */ = (Struct_140f07490_self*)this;
+    NiSkinPartition__Partition* self /* src: GUESS (medium) */ = (NiSkinPartition__Partition*)this;
     unsigned short* counts = (unsigned short*)&self->counts;  // vertices, triangles, bones, strips, bones per vertex
     ((unsigned char*)counts)[0xA] = 0;
     ((unsigned char*)counts)[0xB] = 0;
@@ -486,21 +442,17 @@ void NiSkinPartition__Partition::CreateTriangleList(int value /* src: GUESS (hig
 void* NiSkinPartition__Partition::Destruct_140f09050(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140f09050);
     void* obj /* src: GUESS (high) */ = (void*)this;
-    try {
-        char* elem = (char*)obj;  // first array element or the single object  // src: GUESS (low)
-        if ((flags & 2) != 0) {
-            CRT_EHVectorDestructorIterator(elem, 0x50, *(unsigned long long*)(elem - 8), (void (*)(void*))NiSkinPartition_Partition_ReleaseBuffers);  // src: GUESS (low)
-            if ((flags & 1) != 0)
-                operator_delete_array_sized(elem - 8, 0x50 * *(unsigned long long*)(elem - 8) + 8);
-            return elem - 8;
-        }
-        NiSkinPartition_Partition_ReleaseBuffers(elem);  // src: GUESS (low)
+    char* elem = (char*)obj;  // first array element or the single object  // src: GUESS (low)
+    if ((flags & 2) != 0) {
+        CRT_EHVectorDestructorIterator(elem, 0x50, *(unsigned long long*)(elem - 8), (void (*)(void*))NiSkinPartition_Partition_ReleaseBuffers);  // src: GUESS (low)
         if ((flags & 1) != 0)
-            operator_delete_sized(elem, 0x50);
-        return elem;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+            operator_delete_array_sized(elem - 8, 0x50 * *(unsigned long long*)(elem - 8) + 8);
+        return elem - 8;
     }
+    NiSkinPartition_Partition_ReleaseBuffers(elem);  // src: GUESS (low)
+    if ((flags & 1) != 0)
+        operator_delete_sized(elem, 0x50);
+    return elem;  // src: GUESS (low)
 }
 
 // sub_140f074d0  name: NiSkinPartition::Partition::ReleaseBuffers  // src: GUESS (confidence: medium) (releases six child handles then renderer buffer at +0x48, clears it; called from destructor and Load)
@@ -509,23 +461,19 @@ void* NiSkinPartition__Partition::Destruct_140f09050(unsigned int flags /* src: 
 // FIX (class 1/2): the renderer release dropped its buffer argument (retail rdx = p->+0x48).
 void NiSkinPartition__Partition::ReleaseBuffers() {
     SKD_FN(140f074d0);
-    Struct_140f074d0_self* self /* src: GUESS (medium) */ = (Struct_140f074d0_self*)this;
-    try {
-        ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->unk08);
-        ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->unk10);
-        ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->unk18);
-        ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->unk20);
-        ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->unk28);
-        ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->unk30);
-        Opaque_140f074d0_rendererBuffer* rendererBuffer = (Opaque_140f074d0_rendererBuffer*)self->rendererBuffer;  // src: GUESS (medium)
-        if (rendererBuffer) {
-            BSShaderResourceManager* renderer = (BSShaderResourceManager*)IRendererResourceManager_pInstance;  // src: GUESS (medium)
-            ((void (*)(void*, void*))(*(BSShaderResourceManager_vtbl**)(renderer))->DecRefTriShape)(renderer, rendererBuffer);
-        }
-        self->rendererBuffer = 0;
-    } catch (...) {
-        throw;
+    NiSkinPartition__Partition* self /* src: GUESS (medium) */ = (NiSkinPartition__Partition*)this;
+    ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->unk08);
+    ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->unk10);
+    ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->unk18);
+    ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->unk20);
+    ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->unk28);
+    ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->unk30);
+    Opaque_140f074d0_rendererBuffer* rendererBuffer = (Opaque_140f074d0_rendererBuffer*)self->rendererBuffer;  // src: GUESS (medium)
+    if (rendererBuffer) {
+        BSShaderResourceManager* renderer = (BSShaderResourceManager*)IRendererResourceManager_pInstance;  // src: GUESS (medium)
+        ((void (*)(void*, void*))(*(BSShaderResourceManager_vtbl**)(renderer))->DecRefTriShape)(renderer, rendererBuffer);
     }
+    self->rendererBuffer = 0;
 }
 
 // sub_140f075a0  name: NiSkinPartition::Partition::MakeGlobalIndex  // src: FO4_PDB (order: between 140f07490 and 140f082d0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 69, here 69)
@@ -544,7 +492,7 @@ void NiSkinPartition__Partition::MakeGlobalIndex() {
 // sub_140f080f0  name: NiSkinPartition::Partition::PostPrecache  // src: FO4_PDB (order: between 140f07490 and 140f082d0; same size, bytes alike, no other candidate close; FO4 size 101, here 101)
 void NiSkinPartition__Partition::PostPrecache(char skipOptional /* src: GUESS (low) */) {
     SKD_FN(140f080f0);
-    Struct_140f080f0_slots* slots /* src: GUESS (low) */ = (Struct_140f080f0_slots*)this;
+    NiSkinPartition__Partition* slots /* src: GUESS (low) */ = (NiSkinPartition__Partition*)this;
     // slots 2 and 4 are always released; 3 and 5 only when the optional flag is clear
     ((void (*)(const char* obj /* src: GUESS (low) */))crt_NiFree)((char*)slots->unk10);
     slots->unk10 = 0;

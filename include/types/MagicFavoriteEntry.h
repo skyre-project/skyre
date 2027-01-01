@@ -9,12 +9,12 @@
 #include <stdint.h>
 #include "types/_nested.h"
 
-struct Struct_140cf5a40;
+struct GFxValue__ObjectInterface;
 
 struct MagicFavoriteEntry {
     unsigned char _pad_0[0x18];
     MagicFavoriteEntry* next;                 // 18  // src: GUESS (confidence: medium) +0x18 (old: unk18)
-    Struct_140cf5a40* unk20;                  // 20
+    GFxValue__ObjectInterface* unk20;                  // 20
     uint8_t unk28;                            // 28  std::uint8_t
     unsigned char _pad_29[0x7];
     void* unk30;                              // 30

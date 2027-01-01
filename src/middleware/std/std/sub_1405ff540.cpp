@@ -37,58 +37,54 @@ extern "C" void operator_delete_sized(void* p, unsigned size);  // 1415a743c
 extern "C" int sub_140609510(void* a, const char* b);
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" __int64 sub_1405ff540(char* src /* src: GUESS (medium) */, __int64 size /* src: GUESS (low) */) {
-    try {
-        // splitlocal_fix: retail stack record rsp+0x30..0x144 {pathBuf +0x0, String +0x108, v16 +0x110} as ONE object (were separate locals)
-        alignas(16) unsigned char slf_v14[0x0 + 0x120];
-        using slf_v14_t0 = char[264];
-        slf_v14_t0& pathBuf = *reinterpret_cast<slf_v14_t0*>(slf_v14 + 0x0 + 0x0);
-        static_assert(sizeof(slf_v14_t0) <= 0x108, "splitlocal_fix: pathBuf overruns its retail slot");
-        using slf_v14_t1 = char*;
-        slf_v14_t1& String = *reinterpret_cast<slf_v14_t1*>(slf_v14 + 0x0 + 0x108);
-        static_assert(sizeof(slf_v14_t1) <= 0x8, "splitlocal_fix: String overruns its retail slot");
-        using slf_v14_t2 = int;
-        slf_v14_t2& nameLength = *reinterpret_cast<slf_v14_t2*>(slf_v14 + 0x0 + 0x110);
-        static_assert(sizeof(slf_v14_t2) <= 0x4, "splitlocal_fix: v16 overruns its retail slot");
-        String = nullptr;
-        nameLength = 0;
-        Struct_1405ff540_obj* obj;
-        BSString_Assign_9ebc0(pathBuf, src, 0);
-        char* fallbackName = str_Empty_19;
-        BSResource_NormalizePath(String ? String : str_Empty_19, pathBuf, 0);
+extern "C" __int64 sub_1405ff540(char* src /* src: GUESS (medium) */, __int64 size /* src: GUESS (low) */) throw(...) {
+    // splitlocal_fix: retail stack record rsp+0x30..0x144 {pathBuf +0x0, String +0x108, v16 +0x110} as ONE object (were separate locals)
+    alignas(16) unsigned char slf_v14[0x0 + 0x120];
+    using slf_v14_t0 = char[264];
+    slf_v14_t0& pathBuf = *reinterpret_cast<slf_v14_t0*>(slf_v14 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v14_t0) <= 0x108, "splitlocal_fix: pathBuf overruns its retail slot");
+    using slf_v14_t1 = char*;
+    slf_v14_t1& String = *reinterpret_cast<slf_v14_t1*>(slf_v14 + 0x0 + 0x108);
+    static_assert(sizeof(slf_v14_t1) <= 0x8, "splitlocal_fix: String overruns its retail slot");
+    using slf_v14_t2 = int;
+    slf_v14_t2& nameLength = *reinterpret_cast<slf_v14_t2*>(slf_v14 + 0x0 + 0x110);
+    static_assert(sizeof(slf_v14_t2) <= 0x4, "splitlocal_fix: v16 overruns its retail slot");
+    String = nullptr;
+    nameLength = 0;
+    Struct_1405ff540_obj* obj;
+    BSString_Assign_9ebc0(pathBuf, src, 0);
+    char* fallbackName = str_Empty_19;
+    BSResource_NormalizePath(String ? String : str_Empty_19, pathBuf, 0);
+    if (String)
+        _strlwr_s(String, (unsigned)(unsigned short)nameLength + 1);
+    const char* dataRoot = (char*)BSGameDataSystemUtility_QInstance() + 0x454;
+    BSString_Format_c9390(pathBuf, "%s%s", dataRoot, String ? String : str_Empty_19);
+    int mapResult = sub_140609510(g_pInstalledContent, String ? String : str_Empty_19);
+    if (mapResult && mapResult != 7)
+        return 0;
+    if (!ValidatePathPrefixes(String ? String : str_Empty_19))
+        return 0;
+    obj = (Struct_1405ff540_obj*)MemoryManager::Instance().Allocate(0x160, 0, false);
+    if (obj) {
+        BSSystemFileStorage_ctor((Storage*)obj, String ? String : str_Empty_19, 2, 2);
+        obj->unk140 = 0;
+        obj->unk148 = 0;
         if (String)
-            _strlwr_s(String, (unsigned)(unsigned short)nameLength + 1);
-        const char* dataRoot = (char*)BSGameDataSystemUtility_QInstance() + 0x454;
-        BSString_Format_c9390(pathBuf, "%s%s", dataRoot, String ? String : str_Empty_19);
-        int mapResult = sub_140609510(g_pInstalledContent, String ? String : str_Empty_19);
-        if (mapResult && mapResult != 7)
-            return 0;
-        if (!ValidatePathPrefixes(String ? String : str_Empty_19))
-            return 0;
-        obj = (Struct_1405ff540_obj*)MemoryManager::Instance().Allocate(0x160, 0, false);
-        if (obj) {
-            BSSystemFileStorage_ctor((Storage*)obj, String ? String : str_Empty_19, 2, 2);
-            obj->unk140 = 0;
-            obj->unk148 = 0;
-            if (String)
-                fallbackName = String;
-            BSString_Assign_9ebc0((char*)&obj->path, fallbackName, 0);
-            obj->size = size;
-            obj->unk158 = 0;
-        } else {
-            obj = nullptr;
-        }
-        if (!BSSystemFileStorage_IsGood((char*)obj)) {
-            if (obj) {
-                if (obj->unk140)
-                    obj->unk140 = 0;
-                BSSystemFileStorage_dtor_c32f0((void**)obj);
-                operator_delete_sized(obj, 0x160);
-            }
-            return 0;
-        }
-        return (__int64)obj;
-    } catch (...) {
-        throw;
+            fallbackName = String;
+        BSString_Assign_9ebc0((char*)&obj->path, fallbackName, 0);
+        obj->size = size;
+        obj->unk158 = 0;
+    } else {
+        obj = nullptr;
     }
+    if (!BSSystemFileStorage_IsGood((char*)obj)) {
+        if (obj) {
+            if (obj->unk140)
+                obj->unk140 = 0;
+            BSSystemFileStorage_dtor_c32f0((void**)obj);
+            operator_delete_sized(obj, 0x160);
+        }
+        return 0;
+    }
+    return (__int64)obj;
 }

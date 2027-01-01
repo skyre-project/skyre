@@ -75,7 +75,7 @@ struct MovementPathManagerAgentStaticAvoider : public MovementPathManagerAgent, 
     unsigned char _pad_BC[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MovementPathManagerAgentStaticAvoider* Construct_14121c470();           // sub_14121c470
+    __declspec(noinline) MovementPathManagerAgentStaticAvoider* Construct_14121c470();           // sub_14121c470
     SKD_METHOD int UpdateCachedStatus();                // sub_14121c720
     SKD_METHOD void* RegisterWithController(MovementControllerAI* controller /* src: GUESS (medium) */); // sub_14121c770
     SKD_METHOD void Shutdown();                    // sub_14121c7c0
@@ -90,7 +90,7 @@ struct MovementPathManagerAgentStaticAvoider : public MovementPathManagerAgent, 
     SKD_METHOD long long Destruct_14121c510();          // sub_14121c510
     SKD_METHOD void ClearPath();                        // sub_14121cff0
     SKD_METHOD bool GetHadTimeToFindErrors_14121d070(); // sub_14121d070
-    static SKD_METHOD char** GetStaticAvoiderString();  // sub_14121c660
+    static __declspec(noinline) char** GetStaticAvoiderString();  // sub_14121c660
 };
 
 static_assert(sizeof(MovementPathManagerAgentStaticAvoider) == 0xC0, "MovementPathManagerAgentStaticAvoider layout");

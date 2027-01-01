@@ -49,7 +49,7 @@ struct TESUseItemPackageData : public TESPackageData {
     SKD_METHOD void* Copy(char* package /* src: GUESS (medium) */);            // sub_1404a13e0
     SKD_METHOD char Compare(void* apCompare /* name src: FO4_PDB */);    // sub_1404a14c0
     SKD_METHOD __int64 SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */);           // sub_1404a1540
-    SKD_METHOD void LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */);              // sub_1404a15a0
+    __declspec(noinline) void LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */);              // sub_1404a15a0
     SKD_METHOD TESUseItemPackageData* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_1404a1640
 };
 

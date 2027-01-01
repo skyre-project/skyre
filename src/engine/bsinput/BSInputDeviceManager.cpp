@@ -200,79 +200,77 @@ char* BSInputDeviceManager::Construct_140cf90c0() {
     SKD_FN(140cf90c0);
     char* volatile curSub;  // src: GUESS (low)
     char* volatile nextSub;  // src: GUESS (low)
-    try {
-        curSub = (char*)((Struct_140cf90c0_self*)this);
-        BSTArrayHeapAllocator_ctor(this);  // src: GUESS (low)
-        BSTArrayBase_ctor(&((Struct_140cf90c0_self*)this)->sinkCount);  // src: GUESS (low)
-        curSub = (char*)&((Struct_140cf90c0_self*)this)->pendingRegisters;
-        BSTArrayHeapAllocator_ctor(&((Struct_140cf90c0_self*)this)->pendingRegisters);  // src: GUESS (low)
-        BSTArrayBase_ctor(&((Struct_140cf90c0_self*)this)->pendingRegisterCount);  // src: GUESS (low)
-        curSub = (char*)&((Struct_140cf90c0_self*)this)->pendingUnregisters;
-        BSTArrayHeapAllocator_ctor(&((Struct_140cf90c0_self*)this)->pendingUnregisters);  // src: GUESS (low)
-        BSTArrayBase_ctor(&((Struct_140cf90c0_self*)this)->pendingUnregisterCount);  // src: GUESS (low)
-        int deviceIndex = 0;  // src: GUESS (medium)
-        ((Struct_140cf90c0_self*)this)->lock = 0;
-        ((Struct_140cf90c0_self*)this)->notifying = 0;
-        unsigned long long adj = (unsigned long long)&((Struct_140cf90c0_self*)(this))->unk58[0];  // src: GUESS (low)
-        (*(void**)&g_Main_ctor_ptr) = adj ? (void*)(adj - 0x58) : 0;
-        ((Struct_140cf90c0_self*)this)->unk90 = 1;
-        curSub = (char*)&((Struct_140cf90c0_self*)this)->otherSinks;
-        nextSub = (char*)&((Struct_140cf90c0_self*)this)->otherSinks;
-        BSTArrayHeapAllocator_ctor(&((Struct_140cf90c0_self*)this)->otherSinks);  // src: GUESS (low)
-        BSTArrayBase_ctor(&((Struct_140cf90c0_self*)this)->otherSinkCount);  // src: GUESS (low)
-        nextSub = (char*)&((Struct_140cf90c0_self*)this)->otherRegisters;
-        BSTArrayHeapAllocator_ctor(&((Struct_140cf90c0_self*)this)->otherRegisters);  // src: GUESS (low)
-        BSTArrayBase_ctor(&((Struct_140cf90c0_self*)this)->otherRegisterCount);  // src: GUESS (low)
-        nextSub = (char*)&((Struct_140cf90c0_self*)this)->otherUnregisters;
-        BSTArrayHeapAllocator_ctor(&((Struct_140cf90c0_self*)this)->otherUnregisters);  // src: GUESS (low)
-        BSTArrayBase_ctor(&((Struct_140cf90c0_self*)this)->otherUnregisterCount);  // src: GUESS (low)
-        ((Struct_140cf90c0_self*)this)->otherLock = 0;
-        ((Struct_140cf90c0_self*)this)->isOtherNotifying = 0;
-        ((Struct_140cf90c0_self*)this)->isRemoteGamepadEventPending = 0;
-        if (!(*(void**)&BSInputEventQueue_pInstance)) {
-            (*(void**)&BSInputEventQueue_pInstance) = g_BSInputDeviceManager_ctor_data;
-            *(long long*)((Struct_140cf90c0_DAT_143275f70*)g_BSInputDeviceManager_ctor_data)->unk04 = 0;
-            *(long long*)((Struct_140cf90c0_DAT_143275f70*)g_BSInputDeviceManager_ctor_data)->unk0C = 0;
-            *(long long*)((Struct_140cf90c0_DAT_143275f70*)g_BSInputDeviceManager_ctor_data)->unk14 = 0;
-            ((Struct_140cf90c0_DAT_143275f70*)g_BSInputDeviceManager_ctor_data)->unk1C = 0;
-            EHVectorConstructorIterator(g_ButtonEvent, 0x30, 10, ButtonEvent_ctor, InputEvent_dtor);
-            EHVectorConstructorIterator(g_CharEvent, 0x20, 5, CharEvent_ctor, InputEvent_dtor_fa390);
-            EHVectorConstructorIterator(g_MouseMoveEvent, 0x30, 1, MouseMoveEvent_ctor, InputEvent_dtor_fa3e0);
-            EHVectorConstructorIterator(g_ThumbstickEvent, 0x30, 2, ThumbstickEvent_ctor, InputEvent_dtor_72970);
-            EHVectorConstructorIterator(g_DeviceConnectEvent, 0x20, 1, DeviceConnectEvent_ctor, InputEvent_dtor_fa3a0);
-            EHVectorConstructorIterator(g_KinectEvent, 0x30, 1, KinectEvent_ctor, InputEvent_dtor_fa3b0);
-            EHVectorConstructorIterator(g_SixaxisEvent, 0x90, 2, SixaxisEvent_ctor, InputEvent_dtor_b1740);
-            EHVectorConstructorIterator(g_MotionGestureEvent, 0x38, 2, BSInputEvent_ctor_fa030, InputEvent_dtor_b1710);
-            EHVectorConstructorIterator(g_AmiiboEvent, 0x40, 1, BSInputEvent_ctor_f9a40, InputEvent_dtor_fa350);
-            g_BSInputDeviceManager_ctor_qword = 0;
-            g_BSInputDeviceManager_ctor_qword_2 = 0;
-            (*(void**)&BSInputEventQueue_pInstance) = g_BSInputDeviceManager_ctor_data;
-        }
-        if (!g_BSInputDeviceManager_ctor_ptr)
-            g_BSInputDeviceManager_ctor_ptr = BSInputEventPool_ctor(g_BSInputEventPool);
-        long long* slot = (long long*)&((Struct_140cf90c0_self*)this)->devices;  // src: GUESS (medium)
-        slot[0] = 0;
-        slot[1] = 0;
-        slot[2] = 0;
-        slot[3] = 0;
-        slot[4] = 0;
-        slot[5] = 0;
-        do {
-            BSWin32VirtualKeyboardDevice* dev = (BSWin32VirtualKeyboardDevice*)BSInputDeviceFactory_CreateInputDevice(deviceIndex);  // src: GUESS (medium) [retyped vcall BSWin32VirtualKeyboardDevice: GUESS (confidence: medium), read off the code]
-            *slot = (long long)dev;
-            if (dev)
-                dev->Initialize();
-            ++deviceIndex;
-            ++slot;
-        } while (deviceIndex < 6);
-        bool flag = true;  // src: GUESS (medium)
-        if (!((BSWin32SystemUtility*)(BSWin32SystemUtility_func()))->isRunningOnSteamDeck) {
-            long long* inputHandle = (long long*)((Struct_140cf90c0_self*)this)->gamepadDevice;  // src: GUESS (low)
-            if (!inputHandle || !((BSIInputDevice*)inputHandle)->IsEnabled())
-                flag = false;
-        }
-        ((Struct_140cf90c0_DAT_1431a5690*)ControlMap_pInstance)->isGamepadEnabled = flag;
-    } catch (...) { throw; }
+    curSub = (char*)((Struct_140cf90c0_self*)this);
+    BSTArrayHeapAllocator_ctor(this);  // src: GUESS (low)
+    BSTArrayBase_ctor(&((Struct_140cf90c0_self*)this)->sinkCount);  // src: GUESS (low)
+    curSub = (char*)&((Struct_140cf90c0_self*)this)->pendingRegisters;
+    BSTArrayHeapAllocator_ctor(&((Struct_140cf90c0_self*)this)->pendingRegisters);  // src: GUESS (low)
+    BSTArrayBase_ctor(&((Struct_140cf90c0_self*)this)->pendingRegisterCount);  // src: GUESS (low)
+    curSub = (char*)&((Struct_140cf90c0_self*)this)->pendingUnregisters;
+    BSTArrayHeapAllocator_ctor(&((Struct_140cf90c0_self*)this)->pendingUnregisters);  // src: GUESS (low)
+    BSTArrayBase_ctor(&((Struct_140cf90c0_self*)this)->pendingUnregisterCount);  // src: GUESS (low)
+    int deviceIndex = 0;  // src: GUESS (medium)
+    ((Struct_140cf90c0_self*)this)->lock = 0;
+    ((Struct_140cf90c0_self*)this)->notifying = 0;
+    unsigned long long adj = (unsigned long long)&((Struct_140cf90c0_self*)(this))->unk58[0];  // src: GUESS (low)
+    (*(void**)&g_Main_ctor_ptr) = adj ? (void*)(adj - 0x58) : 0;
+    ((Struct_140cf90c0_self*)this)->unk90 = 1;
+    curSub = (char*)&((Struct_140cf90c0_self*)this)->otherSinks;
+    nextSub = (char*)&((Struct_140cf90c0_self*)this)->otherSinks;
+    BSTArrayHeapAllocator_ctor(&((Struct_140cf90c0_self*)this)->otherSinks);  // src: GUESS (low)
+    BSTArrayBase_ctor(&((Struct_140cf90c0_self*)this)->otherSinkCount);  // src: GUESS (low)
+    nextSub = (char*)&((Struct_140cf90c0_self*)this)->otherRegisters;
+    BSTArrayHeapAllocator_ctor(&((Struct_140cf90c0_self*)this)->otherRegisters);  // src: GUESS (low)
+    BSTArrayBase_ctor(&((Struct_140cf90c0_self*)this)->otherRegisterCount);  // src: GUESS (low)
+    nextSub = (char*)&((Struct_140cf90c0_self*)this)->otherUnregisters;
+    BSTArrayHeapAllocator_ctor(&((Struct_140cf90c0_self*)this)->otherUnregisters);  // src: GUESS (low)
+    BSTArrayBase_ctor(&((Struct_140cf90c0_self*)this)->otherUnregisterCount);  // src: GUESS (low)
+    ((Struct_140cf90c0_self*)this)->otherLock = 0;
+    ((Struct_140cf90c0_self*)this)->isOtherNotifying = 0;
+    ((Struct_140cf90c0_self*)this)->isRemoteGamepadEventPending = 0;
+    if (!(*(void**)&BSInputEventQueue_pInstance)) {
+        (*(void**)&BSInputEventQueue_pInstance) = g_BSInputDeviceManager_ctor_data;
+        *(long long*)((Struct_140cf90c0_DAT_143275f70*)g_BSInputDeviceManager_ctor_data)->unk04 = 0;
+        *(long long*)((Struct_140cf90c0_DAT_143275f70*)g_BSInputDeviceManager_ctor_data)->unk0C = 0;
+        *(long long*)((Struct_140cf90c0_DAT_143275f70*)g_BSInputDeviceManager_ctor_data)->unk14 = 0;
+        ((Struct_140cf90c0_DAT_143275f70*)g_BSInputDeviceManager_ctor_data)->unk1C = 0;
+        EHVectorConstructorIterator(g_ButtonEvent, 0x30, 10, ButtonEvent_ctor, InputEvent_dtor);
+        EHVectorConstructorIterator(g_CharEvent, 0x20, 5, CharEvent_ctor, InputEvent_dtor_fa390);
+        EHVectorConstructorIterator(g_MouseMoveEvent, 0x30, 1, MouseMoveEvent_ctor, InputEvent_dtor_fa3e0);
+        EHVectorConstructorIterator(g_ThumbstickEvent, 0x30, 2, ThumbstickEvent_ctor, InputEvent_dtor_72970);
+        EHVectorConstructorIterator(g_DeviceConnectEvent, 0x20, 1, DeviceConnectEvent_ctor, InputEvent_dtor_fa3a0);
+        EHVectorConstructorIterator(g_KinectEvent, 0x30, 1, KinectEvent_ctor, InputEvent_dtor_fa3b0);
+        EHVectorConstructorIterator(g_SixaxisEvent, 0x90, 2, SixaxisEvent_ctor, InputEvent_dtor_b1740);
+        EHVectorConstructorIterator(g_MotionGestureEvent, 0x38, 2, BSInputEvent_ctor_fa030, InputEvent_dtor_b1710);
+        EHVectorConstructorIterator(g_AmiiboEvent, 0x40, 1, BSInputEvent_ctor_f9a40, InputEvent_dtor_fa350);
+        g_BSInputDeviceManager_ctor_qword = 0;
+        g_BSInputDeviceManager_ctor_qword_2 = 0;
+        (*(void**)&BSInputEventQueue_pInstance) = g_BSInputDeviceManager_ctor_data;
+    }
+    if (!g_BSInputDeviceManager_ctor_ptr)
+        g_BSInputDeviceManager_ctor_ptr = BSInputEventPool_ctor(g_BSInputEventPool);
+    long long* slot = (long long*)&((Struct_140cf90c0_self*)this)->devices;  // src: GUESS (medium)
+    slot[0] = 0;
+    slot[1] = 0;
+    slot[2] = 0;
+    slot[3] = 0;
+    slot[4] = 0;
+    slot[5] = 0;
+    do {
+        BSWin32VirtualKeyboardDevice* dev = (BSWin32VirtualKeyboardDevice*)BSInputDeviceFactory_CreateInputDevice(deviceIndex);  // src: GUESS (medium) [retyped vcall BSWin32VirtualKeyboardDevice: GUESS (confidence: medium), read off the code]
+        *slot = (long long)dev;
+        if (dev)
+            dev->Initialize();
+        ++deviceIndex;
+        ++slot;
+    } while (deviceIndex < 6);
+    bool flag = true;  // src: GUESS (medium)
+    if (!((BSWin32SystemUtility*)(BSWin32SystemUtility_func()))->isRunningOnSteamDeck) {
+        long long* inputHandle = (long long*)((Struct_140cf90c0_self*)this)->gamepadDevice;  // src: GUESS (low)
+        if (!inputHandle || !((BSIInputDevice*)inputHandle)->IsEnabled())
+            flag = false;
+    }
+    ((Struct_140cf90c0_DAT_1431a5690*)ControlMap_pInstance)->isGamepadEnabled = flag;
     return (char*)((Struct_140cf90c0_self*)this);  // src: GUESS (low)
 }
 

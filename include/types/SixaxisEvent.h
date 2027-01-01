@@ -32,7 +32,7 @@ struct SixaxisEvent : public IDEvent {
     uint8_t data[104];                        // 28  std::uint8_t [0x68]
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD SixaxisEvent* ctor();     // sub_1407b1380
+    __declspec(noinline) SixaxisEvent* ctor();     // sub_1407b1380
     SKD_METHOD SixaxisEvent* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1407b1d30
 };
 

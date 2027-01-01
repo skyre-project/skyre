@@ -307,21 +307,6 @@ struct Struct_141172d00_self_2 {
 };
 static_assert(sizeof(Struct_141172d00_self_2) == 0x28, "Struct_141172d00_self_2 layout");
 }
-namespace {
-// Struct_141172d00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141172d00_self {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    int stateType;  // 10  src: GUESS (low) (field of BSScaleformImageLoader)
-    unsigned char _pad_14[0x18];
-    int unk2C;                          // 2C
-    void* unk30;                        // 30
-    unsigned char _pad_38[0x8];
-    unsigned long long unk40;  // 40
-};
-static_assert(sizeof(Struct_141172d00_self) == 0x48, "Struct_141172d00_self layout");
-}
 extern "C" char vtbl_1418ef390[];
 extern "C" char vtbl_141a9af88[];
 extern "C" char DAT_1420d306c[];
@@ -587,16 +572,16 @@ long long BSScaleformImageLoader::LoadProtocolImage(Struct_14117acc0* ctx /* src
 // sub_141172d00: BSScaleformImageLoader ctor (Scaleform state id 5, the loader's image creator).
 char* BSScaleformImageLoader::Construct_141172d00() {
     SKD_FN(141172d00);
-    Struct_141172d00_self* self /* src: GUESS (high) */ = (Struct_141172d00_self*)this;
+    BSScaleformImageLoader* self /* src: GUESS (high) */ = (BSScaleformImageLoader*)this;
     self->stateType = 5;
     // first vtable store is the base class vtable, overwritten below by the final one
-    self->vtbl = vtbl_1418ef390;
+    (*(void**)self) = vtbl_1418ef390;
     self->refCount = 1;
-    self->vtbl = vtbl_141a9af88;
-    self->unk30 = g_BSScaleformImageLoader_ctor_data;
+    (*(void**)self) = vtbl_141a9af88;
+    self->textures.sentinel = g_BSScaleformImageLoader_ctor_data;
     *(unsigned long long*)((Struct_141172d00_self_2*)self)->unk24 = 0;
-    self->unk2C = 0;
-    self->unk40 = 0;
+    self->textures.good = 0;
+    self->textures.entries = 0;
     return (char*)self;  // src: GUESS (low)
 }
 

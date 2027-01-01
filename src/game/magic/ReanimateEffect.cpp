@@ -16,7 +16,7 @@
 #include "types/ActiveEffect.h"
 #include <emmintrin.h>
 #include "types/AIProcess.h"
-#include "types/Struct_140667100.h"
+#include "types/TaskQueueInterface.h"
 #include "types/MagicTargetRefHandle.h"
 #include "types/Effect.h"
 #include "types/MemoryManager.h"
@@ -68,7 +68,7 @@ extern "C" void* BSFixedString_ctor_f3330(void* out);  // 1401f3330
 extern "C" void TESActionData_Process(char* a);  // 14078db80
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void ActionInput_dtor_f3900(void* self);  // 1401f3900
-extern "C" void TaskQueueInterface_QueueHavokMotionChange(Struct_140667100* a, BSFadeNode* obj, unsigned v, unsigned char b);  // 1406684c0
+extern "C" void TaskQueueInterface_QueueHavokMotionChange(TaskQueueInterface* a, BSFadeNode* obj, unsigned v, unsigned char b);  // 1406684c0
 extern "C" void TaskQueueInterface_QueueInitHavok(void* mgr, void* ref);  // 1406683b0
 extern "C" void Actor_PostReanimate(char* obj);  // 1406d98f0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -290,7 +290,7 @@ void ReanimateEffect::Start() {
             BSFixedString_Release((clib::BSFixedString*)&rec.s0);
             ActionInput_dtor_f3900(&rec);
         } else {
-            Struct_140667100* mgr = (Struct_140667100*)TaskQueueInterface_pInstance;  // src: GUESS (low) shared manager global
+            TaskQueueInterface* mgr = (TaskQueueInterface*)TaskQueueInterface_pInstance;  // src: GUESS (low) shared manager global
             BSFadeNode* obj = (BSFadeNode*)((TESObjectREFR*)actor)->Get3D2();  // src: GUESS (low) returned object
             TaskQueueInterface_QueueHavokMotionChange(mgr, obj, 4, 0);
             TaskQueueInterface_QueueInitHavok(TaskQueueInterface_pInstance, actor);

@@ -174,15 +174,8 @@ struct Struct_140f5f180_inner {
 static_assert(sizeof(Struct_140f5f180_inner) == 0x18, "Struct_140f5f180_inner layout");
 }
 namespace {
-// Struct_140f5ec40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// BSMultiTargetTreadTransfController: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSMultiTargetTreadTransfController at the same offsets
-struct Struct_140f5ec40_self {
-    unsigned char _pad_0[0x58];
-    void* linksA;                        // 58
-    unsigned short numLinks;               // 60
-    unsigned char _pad_62[0x6];
-};
-static_assert(sizeof(Struct_140f5ec40_self) == 0x68, "Struct_140f5ec40_self layout");
 }
 
 // sub_140f5e900  name: BSMultiTargetTreadTransfController::CreateClone  // src: FO4_PDB (BSMultiTargetTreadTransfController::CreateClone, vttail_end sim 0.70)
@@ -247,28 +240,24 @@ BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController::Construc
 // sub_140f5eab0: BSMultiTargetTreadTransfController dtor (vtable reset, release +0x48, loop over +0x58 array, base dtor tail-call)
 void BSMultiTargetTreadTransfController::Destruct() {
     SKD_FN(140f5eab0);
-    try {
-        (*(void**)this) = BSMultiTargetTreadTransfController_vftable;
-        // +0x48 holds a new[]-style array; the element count lives 8 bytes before the data
-        BSBlendTreadTransfInterpolator* obj = this->blendInterpsA;  // src: GUESS (medium)
-        if (obj) {
-            char* hdr = (char*)obj - 8;  // src: GUESS (medium)
-            if (*(void**)hdr) {
-                ((void (*)(void*, int))(*(const BSBlendTreadTransfInterpolator_vtbl**)(obj))->__vecDelDtor)(obj, 3);
-            } else {
-                MemoryManager::Instance().Deallocate(hdr, false);
-            }
+    (*(void**)this) = BSMultiTargetTreadTransfController_vftable;
+    // +0x48 holds a new[]-style array; the element count lives 8 bytes before the data
+    BSBlendTreadTransfInterpolator* obj = this->blendInterpsA;  // src: GUESS (medium)
+    if (obj) {
+        char* hdr = (char*)obj - 8;  // src: GUESS (medium)
+        if (*(void**)hdr) {
+            ((void (*)(void*, int))(*(const BSBlendTreadTransfInterpolator_vtbl**)(obj))->__vecDelDtor)(obj, 3);
+        } else {
+            MemoryManager::Instance().Deallocate(hdr, false);
         }
-        // +0x58 is an array of 8-byte element pointers, count at +0x60
-        for (unsigned short i = 0; i < this->numLinks; ++i) {  // src: GUESS (high)
-            Opaque_140f5eab0_elem* elem = (Opaque_140f5eab0_elem*)((char**)this->linksA)[i];  // src: GUESS (medium)
-            operator_delete_sized(elem, 0x18);
-        }
-        crt_NiFree((char*)this->linksA);
-        return this->dtor();
-    } catch (...) {
-        throw;
     }
+    // +0x58 is an array of 8-byte element pointers, count at +0x60
+    for (unsigned short i = 0; i < this->numLinks; ++i) {  // src: GUESS (high)
+        Opaque_140f5eab0_elem* elem = (Opaque_140f5eab0_elem*)((char**)this->linksA)[i];  // src: GUESS (medium)
+        operator_delete_sized(elem, 0x18);
+    }
+    crt_NiFree((char*)this->linksA);
+    return this->dtor();
 }
 
 // sub_140f5ed30  name: BSMultiTargetTreadTransfController::Update  // src: FNV_XBOX_PDB (vtable slot 0x27 of BSMultiTargetTreadTransfController, by order between named slots)
@@ -518,7 +507,7 @@ BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController::CreateCl
 // Leaf without unwind data (no row in layout.csv), written from the retail asm (2026-11-25); it was a trap stub.
 unsigned short BSMultiTargetTreadTransfController::GetInterpolatorTargetIndex(NiAVObject* p) {
     SKD_FN(140f5ec40);
-    Struct_140f5ec40_self* self = (Struct_140f5ec40_self*)this;
+    BSMultiTargetTreadTransfController* self = (BSMultiTargetTreadTransfController*)this;
     unsigned short n = self->numLinks;
     char** arr = (char**)self->linksA;
     for (unsigned short i = 0; i < n; ++i) {

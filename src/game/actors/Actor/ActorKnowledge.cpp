@@ -281,25 +281,21 @@ unsigned ActorKnowledge::CalculateFightReaction() {
 long long ActorKnowledge::ForceAddDetectionListener(void* item__p) {
     SKD_FN(1407c42d0);
     Opaque_1407c42d0_item* item /* src: GUESS (medium) */ = (Opaque_1407c42d0_item*)item__p;
-    try {
-        ArrFunctor arrFunctor;  // src: GUESS (medium)
-        arrFunctor.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        arrFunctor.arr = &this->listeners;
-        // allocator returns the insert index, or 0xFFFFFFFF on failure
-        unsigned insertIndex = BSTArrayBase_AddUninitialized(&this->listeners.size, (IAllocatorFunctor*)&arrFunctor,  // src: GUESS (low)
-                                                             this->listeners.capacity, 8);
-        long long result = insertIndex;  // src: GUESS (medium)
-        if (insertIndex != 0xFFFFFFFFu) {
-            u64 slot = insertIndex;  // src: GUESS (medium)
-            void** arrData = (void**)this->listeners.data;  // src: GUESS (medium)
-            result = (long long)arrData;
-            arrData[slot] = item;
-            // take a reference on the stored object (refcount at +8)
-            if (item)
-                _InterlockedIncrement((volatile long*)((Struct_1407c42d0_item*)item)->_refCount);
-        }
-        return result;
-    } catch (...) {
-        throw;
+    ArrFunctor arrFunctor;  // src: GUESS (medium)
+    arrFunctor.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    arrFunctor.arr = &this->listeners;
+    // allocator returns the insert index, or 0xFFFFFFFF on failure
+    unsigned insertIndex = BSTArrayBase_AddUninitialized(&this->listeners.size, (IAllocatorFunctor*)&arrFunctor,  // src: GUESS (low)
+                                                         this->listeners.capacity, 8);
+    long long result = insertIndex;  // src: GUESS (medium)
+    if (insertIndex != 0xFFFFFFFFu) {
+        u64 slot = insertIndex;  // src: GUESS (medium)
+        void** arrData = (void**)this->listeners.data;  // src: GUESS (medium)
+        result = (long long)arrData;
+        arrData[slot] = item;
+        // take a reference on the stored object (refcount at +8)
+        if (item)
+            _InterlockedIncrement((volatile long*)((Struct_1407c42d0_item*)item)->_refCount);
     }
+    return result;
 }

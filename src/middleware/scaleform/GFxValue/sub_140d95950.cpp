@@ -5,7 +5,7 @@
 // sub_140d0b700 wrote to address 0 (desktop console typing crash, boot_i258). The sub_140d92710 out-records are
 // {ptr, index} (16 bytes), not 8.
 #include "types/GFxTextDocView.h"
-#include "types/Struct_140d4aca0.h"
+#include "types/GFxMovieRoot__ActionEntry.h"
 #include "types/GFxEditTextCharacter.h"
 #include <windows.h>
 #include <stdint.h>
@@ -123,17 +123,17 @@ extern "C" char sub_140d95950(GFxEditTextCharacter* textField /* src: GUESS (low
         GArrayDataBase_GASValue_ResizeNoConstruct(&valueArray, &valueArray, rbx + 1);
         GASValue_ctor_0b700(valueArray.p - 0x20 + 0x20 * valueArray.n, (char*)&e2);
         GASValue_dtor((char*)&e2);
-        Struct_140d4aca0* obj = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(&rbp->actionQueue, 4);
-        obj->actionType = 4;
+        GFxMovieRoot__ActionEntry* obj = (GFxMovieRoot__ActionEntry*)GFxMovieRoot_ActionQueueType_InsertEntry(&rbp->actionQueue, 4);
+        (*(int32_t*)&obj->Type) = 4;
         ++textField->RefCount;
-        char* t = (char*)obj->character;
+        char* t = (char*)obj->pCharacter;
         if (t) GRefCountNTSImpl_Release(t);
-        obj->character = textField;
-        t = (char*)obj->unk18;
+        obj->pCharacter = (GFxASCharacter*)textField;
+        t = (char*)obj->pActionBuffer;
         if (t) GRefCountNTSImpl_Release(t);
-        obj->unk18 = 0;
-        obj->callback = (void*)&GFxEditTextCharacter_KeyProcessing;
-        GArray_GASValue_assign(&obj->callArguments, &valueArray);
+        obj->pActionBuffer = 0;
+        (*(void**)&obj->CFunction) = (void*)&GFxEditTextCharacter_KeyProcessing;
+        GArray_GASValue_assign(&(*(void**)&obj->FunctionParams), &valueArray);
         GArray_GASValue_2_GArrayDefaultPolicy_dtor(&valueArray);
     }
     return 1;

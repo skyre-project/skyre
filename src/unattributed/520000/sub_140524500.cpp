@@ -5,7 +5,7 @@
 
 extern "C" char DAT_1418e4030[];
 struct IAllocatorFunctor;
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 
 namespace {
 struct AllocFunctor {
@@ -14,14 +14,10 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_140524500(unsigned* arr /* src: GUESS (low) */) {
-    try {
-        AllocFunctor allocFunctor;  // src: GUESS (medium)
-        allocFunctor.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108_vftable;
-        allocFunctor.self = arr;
-        unsigned cap = *arr & 0x7FFFFFFFu;  // src: GUESS (high) (masks the top bit of the stored header word)
-        return BSTArrayBase_AddUninitialized(arr + 0x1E, &allocFunctor, cap, 12u);
-    } catch (...) {
-        throw;
-    }
+extern "C" unsigned sub_140524500(unsigned* arr /* src: GUESS (low) */) noexcept {
+    AllocFunctor allocFunctor;  // src: GUESS (medium)
+    allocFunctor.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108_vftable;
+    allocFunctor.self = arr;
+    unsigned cap = *arr & 0x7FFFFFFFu;  // src: GUESS (high) (masks the top bit of the stored header word)
+    return BSTArrayBase_AddUninitialized(arr + 0x1E, &allocFunctor, cap, 12u);
 }

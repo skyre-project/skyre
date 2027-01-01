@@ -555,130 +555,128 @@ void BSScript__BoundScript__SimpleValue::AsInt(int* out /* src: GUESS (medium) *
 char BSScript__BoundScript__SimpleValue::AsArray(ScriptVariableRange* dstArray /* src: GUESS (medium) */) {
     SKD_FN(141497700);
     Struct_141497700_srcArray* srcArray /* src: GUESS (medium) */ = (Struct_141497700_srcArray*)this;
-    try {
-        char* dstElem = (char*)dstArray->data;  // src: GUESS (medium)
-        unsigned elemIndex = 0;  // src: GUESS (medium)
-        if (dstElem) {
-            unsigned oldCount = dstArray->capacity;  // src: GUESS (medium)
-            if (oldCount) {
-                s64 remaining = oldCount;  // src: GUESS (medium)
-                do {
-                    ((unsigned char (*)(char* var))BSScript_BoundScript_SimpleValue_DestructValue)(dstElem);
-                    dstElem += 0x18;
-                    --remaining;
-                } while (remaining);
-            }
-            BSScrapArrayAllocator_Deallocate(dstArray);
-            dstArray->capacity = 0;
-        }
-        unsigned result = *(unsigned short*)srcArray - 0xB;  // src: GUESS (medium)
-        if (result > 4)
-            return result;
-        unsigned srcCount = srcArray->count;  // src: GUESS (medium)
-        if (!srcCount) {
-            char* dstElemCursor = (char*)dstArray->data;  // src: GUESS (medium)
-            if (dstElemCursor) {
-                result = dstArray->capacity;
-                if (result) {
-                    s64 remaining2 = result;  // src: GUESS (medium)
-                    do {
-                        result = (unsigned char)((unsigned char (*)(char* var))BSScript_BoundScript_SimpleValue_DestructValue)(dstElemCursor);
-                        dstElemCursor += 0x18;
-                        --remaining2;
-                    } while (remaining2);
-                }
-            }
-            goto L21;
-        }
-        {
-            unsigned dstCount = dstArray->capacity;  // src: GUESS (medium)
-            if (srcCount != dstCount) {
-                unsigned dstCapacity = dstArray->count;  // src: GUESS (medium)
-                if (srcCount <= dstCapacity) {
-                    if (srcCount < dstCount) {
-                        result = sub_14148d420(dstArray, srcCount, dstCount - srcCount);
-                        goto L21;
-                    }
-                } else {
-                    // grow the backing store before filling it
-                    if (dstCapacity)
-                        result = BSScrapArrayAllocator_Reallocate(dstArray, srcCount, dstCount, 0, 0, 0x18);
-                    else
-                        result = BSScrapArrayAllocator_Allocate(dstArray, srcCount, 0x18);
-                    if (!(unsigned char)result)
-                        goto L22;
-                    dstCount = dstArray->capacity;
-                }
-                result = sub_14148d390(dstArray, dstCount, srcCount - dstCount);
-            }
-        }
-    L21:
-        dstArray->capacity = srcCount;
-    L22:
-        if (srcCount) {
-            long long dstOffset = 0;  // src: GUESS (medium)
-            long long srcOffset8 = 0;  // src: GUESS (medium)
-            long long srcOffset4 = 0;  // src: GUESS (medium)
-            s64 srcOffset4Acc = 0;  // src: GUESS (medium)
+    char* dstElem = (char*)dstArray->data;  // src: GUESS (medium)
+    unsigned elemIndex = 0;  // src: GUESS (medium)
+    if (dstElem) {
+        unsigned oldCount = dstArray->capacity;  // src: GUESS (medium)
+        if (oldCount) {
+            s64 remaining = oldCount;  // src: GUESS (medium)
             do {
-                switch (*(unsigned short*)srcArray) {
-                case 0xB: {
-                    long long int64Value = *(long long*)(srcOffset8 + srcArray->elements);  // src: GUESS (medium)
-                    Struct_141497700_dstElemRef* dstElemRef = (Struct_141497700_dstElemRef*)(dstOffset + (long long)dstArray->data);  // src: GUESS (medium)
-                    ((unsigned char (*)(char* var))BSScript_BoundScript_SimpleValue_DestructValue)((char*)dstElemRef);
-                    result = 1;
-                    dstElemRef->typeTag = 1;
-                    dstElemRef->objectRef = int64Value;
-                    break;
-                }
-                case 0xC: {
-                    long long srcData = srcArray->elements;  // src: GUESS (medium)
-                    Opaque_141497700_srcElemPtr* srcElemPtr = (Opaque_141497700_srcElemPtr*)&((Struct_141497700_srcData_el*)srcData)[elemIndex];  // src: GUESS (medium)
-                    Struct_141497700_dstElemObj* dstElemObj = (Struct_141497700_dstElemObj*)(dstOffset + (long long)dstArray->data);  // src: GUESS (medium)
-                    if (dstElemObj->typeTag == 2) {
-                        BSFixedString_assign_b11e0(&dstElemObj->text, (long long*)&((Struct_141497700_srcData_el*)srcData)[elemIndex]);
-                    } else {
-                        ((unsigned char (*)(char* var))BSScript_BoundScript_SimpleValue_DestructValue)((char*)(dstOffset + (long long)dstArray->data));
-                        BSFixedString_ctor_b1040(&dstElemObj->text, srcElemPtr);
-                    }
-                    result = 2;
-                    dstElemObj->typeTag = 2;
-                    break;
-                }
-                case 0xD: {
-                    int intValue = *(int*)(srcOffset4 + srcArray->elements);  // src: GUESS (medium)
-                    Struct_141497700_dstElemInt* dstElemInt = (Struct_141497700_dstElemInt*)(dstOffset + (long long)dstArray->data);  // src: GUESS (medium)
-                    ((unsigned char (*)(char* var))BSScript_BoundScript_SimpleValue_DestructValue)((char*)dstElemInt);
-                    result = 3;
-                    dstElemInt->typeTag = 3;
-                    dstElemInt->intValue = intValue;
-                    break;
-                }
-                default:
-                    result = (unsigned short)(*(unsigned short*)srcArray - 0xE);
-                    if (*(unsigned short*)srcArray == 0xE) {
-                        float floatValue = *(float*)(srcOffset4 + srcArray->elements);  // src: GUESS (medium)
-                        Struct_141497700_dstElemFloat* dstElemFloat = (Struct_141497700_dstElemFloat*)(dstOffset + (long long)dstArray->data);  // src: GUESS (medium)
-                        result = ((unsigned char (*)(char* var))BSScript_BoundScript_SimpleValue_DestructValue)((char*)dstElemFloat);
-                        dstElemFloat->typeTag = 4;
-                        dstElemFloat->floatValue = floatValue;
-                    } else if (*(unsigned short*)srcArray == 0xF) {
-                        bool boolValue = *(long long*)(srcOffset8 + srcArray->elements) != 0;  // src: GUESS (medium)
-                        Struct_141497700_dstElemBool* dstElemBool = (Struct_141497700_dstElemBool*)(dstOffset + (long long)dstArray->data);  // src: GUESS (medium)
-                        ((unsigned char (*)(char* var))BSScript_BoundScript_SimpleValue_DestructValue)((char*)dstElemBool);
-                        result = 5;
-                        dstElemBool->typeTag = 5;
-                        dstElemBool->boolValue = boolValue;
-                    }
-                    break;
-                }
-                ++elemIndex;
-                srcOffset4Acc += 4;  // src: GUESS (low)
-                srcOffset8 += 8;
-                dstOffset += 0x18;
-                srcOffset4 = srcOffset4Acc;
-            } while (elemIndex < srcCount);
+                ((unsigned char (*)(char* var))BSScript_BoundScript_SimpleValue_DestructValue)(dstElem);
+                dstElem += 0x18;
+                --remaining;
+            } while (remaining);
         }
+        BSScrapArrayAllocator_Deallocate(dstArray);
+        dstArray->capacity = 0;
+    }
+    unsigned result = *(unsigned short*)srcArray - 0xB;  // src: GUESS (medium)
+    if (result > 4)
         return result;
-    } catch (...) { throw; }
+    unsigned srcCount = srcArray->count;  // src: GUESS (medium)
+    if (!srcCount) {
+        char* dstElemCursor = (char*)dstArray->data;  // src: GUESS (medium)
+        if (dstElemCursor) {
+            result = dstArray->capacity;
+            if (result) {
+                s64 remaining2 = result;  // src: GUESS (medium)
+                do {
+                    result = (unsigned char)((unsigned char (*)(char* var))BSScript_BoundScript_SimpleValue_DestructValue)(dstElemCursor);
+                    dstElemCursor += 0x18;
+                    --remaining2;
+                } while (remaining2);
+            }
+        }
+        goto L21;
+    }
+    {
+        unsigned dstCount = dstArray->capacity;  // src: GUESS (medium)
+        if (srcCount != dstCount) {
+            unsigned dstCapacity = dstArray->count;  // src: GUESS (medium)
+            if (srcCount <= dstCapacity) {
+                if (srcCount < dstCount) {
+                    result = sub_14148d420(dstArray, srcCount, dstCount - srcCount);
+                    goto L21;
+                }
+            } else {
+                // grow the backing store before filling it
+                if (dstCapacity)
+                    result = BSScrapArrayAllocator_Reallocate(dstArray, srcCount, dstCount, 0, 0, 0x18);
+                else
+                    result = BSScrapArrayAllocator_Allocate(dstArray, srcCount, 0x18);
+                if (!(unsigned char)result)
+                    goto L22;
+                dstCount = dstArray->capacity;
+            }
+            result = sub_14148d390(dstArray, dstCount, srcCount - dstCount);
+        }
+    }
+    L21:
+    dstArray->capacity = srcCount;
+    L22:
+    if (srcCount) {
+        long long dstOffset = 0;  // src: GUESS (medium)
+        long long srcOffset8 = 0;  // src: GUESS (medium)
+        long long srcOffset4 = 0;  // src: GUESS (medium)
+        s64 srcOffset4Acc = 0;  // src: GUESS (medium)
+        do {
+            switch (*(unsigned short*)srcArray) {
+            case 0xB: {
+                long long int64Value = *(long long*)(srcOffset8 + srcArray->elements);  // src: GUESS (medium)
+                Struct_141497700_dstElemRef* dstElemRef = (Struct_141497700_dstElemRef*)(dstOffset + (long long)dstArray->data);  // src: GUESS (medium)
+                ((unsigned char (*)(char* var))BSScript_BoundScript_SimpleValue_DestructValue)((char*)dstElemRef);
+                result = 1;
+                dstElemRef->typeTag = 1;
+                dstElemRef->objectRef = int64Value;
+                break;
+            }
+            case 0xC: {
+                long long srcData = srcArray->elements;  // src: GUESS (medium)
+                Opaque_141497700_srcElemPtr* srcElemPtr = (Opaque_141497700_srcElemPtr*)&((Struct_141497700_srcData_el*)srcData)[elemIndex];  // src: GUESS (medium)
+                Struct_141497700_dstElemObj* dstElemObj = (Struct_141497700_dstElemObj*)(dstOffset + (long long)dstArray->data);  // src: GUESS (medium)
+                if (dstElemObj->typeTag == 2) {
+                    BSFixedString_assign_b11e0(&dstElemObj->text, (long long*)&((Struct_141497700_srcData_el*)srcData)[elemIndex]);
+                } else {
+                    ((unsigned char (*)(char* var))BSScript_BoundScript_SimpleValue_DestructValue)((char*)(dstOffset + (long long)dstArray->data));
+                    BSFixedString_ctor_b1040(&dstElemObj->text, srcElemPtr);
+                }
+                result = 2;
+                dstElemObj->typeTag = 2;
+                break;
+            }
+            case 0xD: {
+                int intValue = *(int*)(srcOffset4 + srcArray->elements);  // src: GUESS (medium)
+                Struct_141497700_dstElemInt* dstElemInt = (Struct_141497700_dstElemInt*)(dstOffset + (long long)dstArray->data);  // src: GUESS (medium)
+                ((unsigned char (*)(char* var))BSScript_BoundScript_SimpleValue_DestructValue)((char*)dstElemInt);
+                result = 3;
+                dstElemInt->typeTag = 3;
+                dstElemInt->intValue = intValue;
+                break;
+            }
+            default:
+                result = (unsigned short)(*(unsigned short*)srcArray - 0xE);
+                if (*(unsigned short*)srcArray == 0xE) {
+                    float floatValue = *(float*)(srcOffset4 + srcArray->elements);  // src: GUESS (medium)
+                    Struct_141497700_dstElemFloat* dstElemFloat = (Struct_141497700_dstElemFloat*)(dstOffset + (long long)dstArray->data);  // src: GUESS (medium)
+                    result = ((unsigned char (*)(char* var))BSScript_BoundScript_SimpleValue_DestructValue)((char*)dstElemFloat);
+                    dstElemFloat->typeTag = 4;
+                    dstElemFloat->floatValue = floatValue;
+                } else if (*(unsigned short*)srcArray == 0xF) {
+                    bool boolValue = *(long long*)(srcOffset8 + srcArray->elements) != 0;  // src: GUESS (medium)
+                    Struct_141497700_dstElemBool* dstElemBool = (Struct_141497700_dstElemBool*)(dstOffset + (long long)dstArray->data);  // src: GUESS (medium)
+                    ((unsigned char (*)(char* var))BSScript_BoundScript_SimpleValue_DestructValue)((char*)dstElemBool);
+                    result = 5;
+                    dstElemBool->typeTag = 5;
+                    dstElemBool->boolValue = boolValue;
+                }
+                break;
+            }
+            ++elemIndex;
+            srcOffset4Acc += 4;  // src: GUESS (low)
+            srcOffset8 += 8;
+            dstOffset += 0x18;
+            srcOffset4 = srcOffset4Acc;
+        } while (elemIndex < srcCount);
+    }
+    return result;
 }

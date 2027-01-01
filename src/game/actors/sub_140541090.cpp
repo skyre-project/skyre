@@ -8,11 +8,7 @@ struct Opaque_140541090_object;
 
 
 extern "C" void sub_140541090(u64* taggedPtr /* src: GUESS (low) */) noexcept {
-    try {
-        // low bit of the stored value is a flag; strip it to get the real pointer
-        Opaque_140541090_object* object = (Opaque_140541090_object*)(*taggedPtr & 0xFFFFFFFFFFFFFFFEull);  // src: GUESS (medium)
-        MemoryManager::Instance().Deallocate(object, false);
-    } catch (...) {
-        throw;
-    }
+    // low bit of the stored value is a flag; strip it to get the real pointer
+    Opaque_140541090_object* object = (Opaque_140541090_object*)(*taggedPtr & 0xFFFFFFFFFFFFFFFEull);  // src: GUESS (medium)
+    MemoryManager::Instance().Deallocate(object, false);
 }

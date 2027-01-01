@@ -795,13 +795,8 @@ struct Struct_140913020_form {
 static_assert(sizeof(Struct_140913020_form) == 0x30, "Struct_140913020_form layout");
 }
 namespace {
-// Struct_140913020_menu: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// ContainerMenu: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of ContainerMenu at the same offsets
-struct Struct_140913020_menu {
-    unsigned char _pad_0[0x48];
-    void* itemList;  // 48
-};
-static_assert(sizeof(Struct_140913020_menu) == 0x50, "Struct_140913020_menu layout");
 }
 namespace {
 struct Rec {
@@ -1913,7 +1908,7 @@ void ContainerMenu::RefreshItemList() {
 // sub_140913020: resolve handle, type-dispatch calls on a1+0x48 owner, then refcount release of resolved object.
 long long ContainerMenu::AttemptPickpocket() {
     SKD_FN(140913020);
-    Struct_140913020_menu* menu /* src: GUESS (low) */ = (Struct_140913020_menu*)this;
+    ContainerMenu* menu /* src: GUESS (low) */ = (ContainerMenu*)this;
     Rec rec;  // src: GUESS (low)
     TESForm* resolved = 0;  // src: GUESS (medium)
     ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(&ContainerMenu_hContainerRef, &resolved);

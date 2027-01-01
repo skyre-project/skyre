@@ -34,7 +34,7 @@ struct Journal_StatsTab : public JournalTab {
     // flat union member was: const Journal_StatsTab_vtbl* vtbl;            // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long Accept_1409a3930(FxDelegateHandler__CallbackProcessor* cbReg /* src: GUESS (high) */); // sub_1409a3930
+    __declspec(noinline) long long Accept_1409a3930(FxDelegateHandler__CallbackProcessor* cbReg /* src: GUESS (high) */); // sub_1409a3930
     SKD_METHOD Journal_StatsTab* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_1409ad510
     static SKD_METHOD void SaveGame(BGSSaveGameBuffer* self); // sub_1409a3a80
     static SKD_METHOD void LoadGame(BGSLoadGameBuffer* self /* src: GUESS (low) */); // sub_1409a3b70

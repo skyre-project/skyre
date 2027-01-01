@@ -6,7 +6,7 @@ extern "C" void* DAT_1432111e0;
 extern "C" void* DAT_1432111f0;
 extern "C" unsigned DAT_1432111e8;
 
-extern "C" void sub_1417919a0() {
+extern "C" void sub_1417919a0() throw(...) {
   try {
     if ((unsigned char)(DAT_1432111e8 >> 6) & 1) {
       GFxValue_ObjectInterface_ObjectRelease(g_ModManagerMenu_Close_data, (char*)&g_ModManagerMenu_Close_data, (int*)g_ModManagerMenu_StartLibrary_ptr);

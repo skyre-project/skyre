@@ -1,6 +1,6 @@
 // CombatBehaviorTreeNodeObject3: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorTreeNodeObject3.h
-#include "types/Struct_14055f110.h"
+#include "types/_nested.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorTreeNodeObject3.h"
 
@@ -47,7 +47,7 @@ char CombatBehaviorTreeNodeObject3::Enter(char* src /* src: GUESS (medium) */) {
     SKD_FN(140879220);
     char buffer[0x18];  // src: GUESS (medium) filled by sub_14055f110 from src
     ByteBuffer_ReserveAdvance(src, buffer, 0x18);
-    unsigned subOffset = ((Struct_14055f110*)buffer)->offset;  // src: GUESS (medium) offset read from buffer [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+    unsigned subOffset = ((clib::CombatBehaviorStack__ObjectPtr*)buffer)->pos;  // src: GUESS (medium) offset read from buffer [retyped member clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
     CombatBehaviorAcquireResource_ctor_71f40(*(char**)src + subOffset, ((Struct_140878b00_this*)this)->data1,
                                              this->data2, this->data3);
     return CombatBehaviorAcquireResource_Enter(*(char**)src + ((Struct_140879220_src*)src)->stackPos);

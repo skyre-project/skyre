@@ -9,6 +9,7 @@
 #include <emmintrin.h>
 #include "types/NiStream.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct BSLightingShaderMaterialBase;
 struct BSShaderMaterial;
 struct MemoryManager;
@@ -43,22 +44,25 @@ BSLightingShaderMaterialHairTint* BSLightingShaderMaterialHairTint::Construct() 
     return this;
 }
 
+MADE_BY(BSLightingShaderMaterialBase, 0xB0, 1415235f0);
+namespace made {
+namespace {
+struct BSLightingShaderMaterialHairTint : BSLightingShaderMaterialBase {
+    __forceinline BSLightingShaderMaterialHairTint() {
+        BSLightingShaderMaterialBase* material = (BSLightingShaderMaterialBase*)this;
+        *(void**)material = BSLightingShaderMaterialHairTint_vftable;  // vtable slot 0 of the object
+        ((Struct_1415270a0_material*)material)->tintColor = NiColor_WHITE;  // 0xA0 is past the base layout, so offset access stays
+        ((Struct_1415270a0_material*)material)->tintColorBlue = g_Sky_ctor_float;
+    }
+};
+}
+}  // namespace made
+
 // sub_1415270a0  name: BSLightingShaderMaterialHairTint::Create  // src: COMMONLIB (vtable slot 0x1: BSShaderMaterial* Create() override)
 // sub_1415270a0: guarded alloc of 0xB0 object, init vtable and two fields; returns it or null.
 void* BSLightingShaderMaterialHairTint::Create() {
     SKD_FN(1415270a0);
-    try {
-        BSLightingShaderMaterialBase* material = (BSLightingShaderMaterialBase*)MemoryManager::Instance().Allocate(0xB0, 0, 0);  // src: GUESS (medium)
-        if (!material)
-            return nullptr;
-        material->Construct();  // src: GUESS (low)
-        *(void**)material = BSLightingShaderMaterialHairTint_vftable;  // vtable slot 0 of the object
-        ((Struct_1415270a0_material*)material)->tintColor = NiColor_WHITE;  // 0xA0 is past the base layout, so offset access stays
-        ((Struct_1415270a0_material*)material)->tintColorBlue = g_Sky_ctor_float;
-        return material;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return new made::BSLightingShaderMaterialHairTint;
 }
 
 // sub_141527140  name: BSLightingShaderMaterialHairTint::CopyMembers  // src: COMMONLIB (vtable slot 0x2: void CopyMembers(BSShaderMaterial* a_other) override)

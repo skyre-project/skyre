@@ -1,6 +1,7 @@
 // name: SkyrimScript::Log::Close  // src: GUESS (confidence: medium) (unregisters self from LogWriteThread list under lock, writes "Log closed", resets members, frees own)
 // Closes log: removes self from registry under lock, writes "Log closed", resets members, tears down sub-objects.
-#include "types/Struct_140ff9de0.h"
+#include "types/BSLog.h"
+#include "types/BSSystemFile.h"
 #include "types/Struct_140ffa3d0.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -22,7 +23,6 @@ static_assert(sizeof(Struct_140ff9de0_self) == 0x40, "Struct_140ff9de0_self layo
 extern "C" char* LogWriteThread_ctor(void);  // 140ffaba0
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 struct BSStringPool__Entry;
-struct Struct_140ec01e0;
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
@@ -51,7 +51,7 @@ struct Guard {
 };
 }
 
-extern "C" void sub_140ff9de0(Struct_140ff9de0* self /* src: GUESS (medium) */) {
+extern "C" void sub_140ff9de0(BSLog* self /* src: GUESS (medium) */) {
     if (self->buffer) {
         Struct_140ffa3d0* manager = (Struct_140ffa3d0*)LogWriteThread_ctor();  // src: GUESS (medium) (singleton returned by getter)
         Guard lockGuard;  // src: GUESS (medium) (RAII lock release)

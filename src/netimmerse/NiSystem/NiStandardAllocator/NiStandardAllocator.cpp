@@ -226,36 +226,28 @@ void* NiStandardAllocator::ReallocateExternal(void* memory /* src: GUESS (medium
 // sub_140eafc50  name: NiStandardAllocator::Initialize  // src: LE_MAP (?Initialize@NiStandardAllocator@@UAEXXZ, matched by vtable slot 0x7 of NiStandardAllocator)
 void* NiStandardAllocator::InitStaticBlockPool() {
     SKD_FN(140eafc50);
-    try {
-        void* block;  // src: GUESS (medium) allocation result, wrapped below
-        block = MemoryManager::Instance().Allocate(0x10000u, 0, 0);  // src: GUESS (low)
-        if (block) {
-            block = NiSmallObjectAllocator_ctor(block, 0x6400);  // src: GUESS (low)
-            (*(void**)&NiStandardAllocator_ms_pkSmallAlloc) = block;
-        } else {
-            (*(void**)&NiStandardAllocator_ms_pkSmallAlloc) = 0;
-        }
-        return block;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    void* block;  // src: GUESS (medium) allocation result, wrapped below
+    block = MemoryManager::Instance().Allocate(0x10000u, 0, 0);  // src: GUESS (low)
+    if (block) {
+        block = NiSmallObjectAllocator_ctor(block, 0x6400);  // src: GUESS (low)
+        (*(void**)&NiStandardAllocator_ms_pkSmallAlloc) = block;
+    } else {
+        (*(void**)&NiStandardAllocator_ms_pkSmallAlloc) = 0;
     }
+    return block;  // src: GUESS (low)
 }
 
 // sub_140eafcd0  name: NiStandardAllocator::Shutdown  // src: LE_MAP (?Shutdown@NiStandardAllocator@@UAEXXZ, matched by vtable slot 0x8 of NiStandardAllocator)
 // sub_140eafcd0: if DAT_143281568 non-null, run eh_vector_destructor_iterator then release; always clear the global.
 void NiStandardAllocator::FreeStaticPoolBlock() {
     SKD_FN(140eafcd0);
-    try {
-        // sub_1415a7e5c = CRT_EHVectorDestructorIterator; sub_140eb0700 = ClearEntriesAndDeleteCriticalSection (element dtor)
-        void* vectorBlock = ((void*)NiStandardAllocator_ms_pkSmallAlloc);  // src: GUESS (medium) (array block held by the global)
-        if (vectorBlock) {
-            CRT_EHVectorDestructorIterator(vectorBlock, 0x100, 0x100, ClearEntriesAndDeleteCriticalSection);
-            operator_delete_sized(vectorBlock, 0x10000);
-        }
-        (*(void**)&NiStandardAllocator_ms_pkSmallAlloc) = 0;
-    } catch (...) {
-        throw;
+    // sub_1415a7e5c = CRT_EHVectorDestructorIterator; sub_140eb0700 = ClearEntriesAndDeleteCriticalSection (element dtor)
+    void* vectorBlock = ((void*)NiStandardAllocator_ms_pkSmallAlloc);  // src: GUESS (medium) (array block held by the global)
+    if (vectorBlock) {
+        CRT_EHVectorDestructorIterator(vectorBlock, 0x100, 0x100, ClearEntriesAndDeleteCriticalSection);
+        operator_delete_sized(vectorBlock, 0x10000);
     }
+    (*(void**)&NiStandardAllocator_ms_pkSmallAlloc) = 0;
 }
 
 // sub_140eaf820  name: NiStandardAllocator::Deallocate  // src: LE_MAP (?Deallocate@NiStandardAllocator@@UAEXPAXW4NiMemEventType@@I@Z, matched by vtable slot 0x2 of NiStandardAllocator)

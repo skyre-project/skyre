@@ -36,14 +36,10 @@ static_assert(sizeof(Struct_14058fdc0_head) == 0x10, "Struct_14058fdc0_head layo
 
 extern "C" void std_Tree_Erase_8f370(void* a, void* b);  // 14058f370: std_Tree_Erase
 
-extern "C" void* sub_14058fdc0(Struct_14058fdc0_head* head /* src: GUESS (low) */) {
+extern "C" void* sub_14058fdc0(Struct_14058fdc0_head* head /* src: GUESS (low) */) throw(...) {
     Struct_14058fdc0_current* savedNode;  // src: GUESS (low)
-    try {
-        savedNode = (Struct_14058fdc0_current*)head->head;
-        std_Tree_Erase_8f370(head, savedNode->parent);
-    } catch (...) {
-        throw;
-    }
+    savedNode = (Struct_14058fdc0_current*)head->head;
+    std_Tree_Erase_8f370(head, savedNode->parent);
     // *head may have changed during the call, so it is re-read here
     ((Struct_14058fdc0_current*)head->head)->parent = savedNode;  // src: GUESS (confidence: low) (read off the code: member Struct_14058fdc0_current)
     *(void**)head->head = savedNode;

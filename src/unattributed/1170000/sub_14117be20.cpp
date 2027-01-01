@@ -4,15 +4,11 @@
 
 extern "C" __int64 RefCountImpl_Release(__int64 p);  // 140cf3250
 
-extern "C" __int64 sub_14117be20(s64* slot /* src: GUESS (medium) */) {
+extern "C" __int64 sub_14117be20(s64* slot /* src: GUESS (medium) */) throw(...) {
     __int64 target = *slot;  // src: GUESS (medium)
     s64 result;  // src: GUESS (low)
     if (target) {
-        try {
-            return RefCountImpl_Release(target);
-        } catch (...) {
-            throw;
-        }
+        return RefCountImpl_Release(target);
     }
     return result;
 }

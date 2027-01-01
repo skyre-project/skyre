@@ -15,25 +15,21 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 
-extern "C" void sub_140660270(clib::BSTArray<void>* arr /* src: GUESS (medium) */) {
+extern "C" void sub_140660270(clib::BSTArray<void>* arr /* src: GUESS (medium) */) throw(...) {
     unsigned int* cnt = &arr->size;  // src: GUESS (medium) (element count at +0x10)
-    try {
-        if (arr->data) {
-            if (*cnt) {
-                char* elem = (char*)((Struct_140660270_data*)arr->data)->unk08;  // src: GUESS (medium) (first element, stride 0x20)
-                unsigned int remaining = *cnt;  // src: GUESS (medium)
-                do {
-                    FreeBlockAndNull(elem);
-                    elem += 0x20;
-                    --remaining;
-                } while (remaining);
-            }
-            BSTArrayHeapAllocator_Deallocate(arr);
-            *cnt = 0;
+    if (arr->data) {
+        if (*cnt) {
+            char* elem = (char*)((Struct_140660270_data*)arr->data)->unk08;  // src: GUESS (medium) (first element, stride 0x20)
+            unsigned int remaining = *cnt;  // src: GUESS (medium)
+            do {
+                FreeBlockAndNull(elem);
+                elem += 0x20;
+                --remaining;
+            } while (remaining);
         }
-        BSTArrayBase_dtor_e0ca0(cnt);
-    } catch (...) {
-        throw;
+        BSTArrayHeapAllocator_Deallocate(arr);
+        *cnt = 0;
     }
+    BSTArrayBase_dtor_e0ca0(cnt);
     BSTArrayHeapAllocator_dtor();
 }

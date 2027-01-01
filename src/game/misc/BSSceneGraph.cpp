@@ -187,16 +187,12 @@ void BSSceneGraph::SetViewDistanceBasedOnFrameRate(float frameRate /* src: COMMO
     SKD_FN(140ff4bc0);
     if (!bAutoViewDistance_Display)
         return;
-    try {
-        if (BSSceneGraph_SetViewDistanceBasedOnFrameRate_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&BSSceneGraph_SetViewDistanceBasedOnFrameRate_guard);
-            if (BSSceneGraph_SetViewDistanceBasedOnFrameRate_guard == -1) {
-                BSSceneGraph_SetViewDistanceBasedOnFrameRate_static_float = this->GetFarDistance();
-                crt_Init_thread_footer(&BSSceneGraph_SetViewDistanceBasedOnFrameRate_guard);
-            }
+    if (BSSceneGraph_SetViewDistanceBasedOnFrameRate_guard > _Init_thread_epoch) {
+        crt_Init_thread_header(&BSSceneGraph_SetViewDistanceBasedOnFrameRate_guard);
+        if (BSSceneGraph_SetViewDistanceBasedOnFrameRate_guard == -1) {
+            BSSceneGraph_SetViewDistanceBasedOnFrameRate_static_float = this->GetFarDistance();
+            crt_Init_thread_footer(&BSSceneGraph_SetViewDistanceBasedOnFrameRate_guard);
         }
-    } catch (...) {
-        throw;
     }
     if (frameRate > 1.0f / (float)iAutoViewLowFrameRate_Display || frameRate < 1.0f / (float)iAutoViewHiFrameRate_Display) {
         float farDistance = this->GetFarDistance();  // src: GUESS (medium)

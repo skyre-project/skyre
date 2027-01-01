@@ -1,6 +1,6 @@
 // name: BinaryWriter::WriteFloat  // src: GUESS (confidence: medium) (writes a float's raw bits, byte-swaps on a flag at +0xC, falls back to a virtual write slot)
 // sub_140a29800: conditional (optionally byte-swapped) 4-byte float write to a stream/buffer
-#include "types/Struct_140ec2310.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/BSStorage.h"
 #include "types/Struct_140a23420.h"
 #include <windows.h>
@@ -30,7 +30,7 @@ extern "C" long long sub_140a29800(BSStorage* self /* src: GUESS (high) */, floa
         return ((long long (*)(void*, int, unsigned int*))(*(const BSStorage_vtbl**)self)->Write)(self, 4, &bits);
     int result = BSStorage_PrepareStreamBuffer(self, 4);  // src: GUESS (medium) write status; EnsureWriteSpace(4) in the buffered path
     if (!result) {
-        Struct_140ec2310* buffer = self->streamBuffer;  // src: GUESS (medium) inner buffer object
+        BSStorageDefs__StreamBuffer* buffer = self->streamBuffer;  // src: GUESS (medium) inner buffer object
         unsigned int* cursor = (unsigned int*)buffer->head;  // src: GUESS (medium) write position
         *cursor = bits;
         *(unsigned int**)&*(Struct_140a43b40**)&buffer->head = cursor + 1;

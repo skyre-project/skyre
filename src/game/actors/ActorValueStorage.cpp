@@ -3,7 +3,6 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/ActorValueStorage.h"
-#include "types/Struct_1406e2c00.h"
 #include "field_vcall_array_lock_bit_helpers.h"
 #include "types/Struct_1406e3500.h"
 #include "types/BGSLoadGameBuffer.h"
@@ -53,7 +52,7 @@ struct LockGuard {
 // global lock DAT_143243f88 and clear it; then run the base release sub_140eb1120(self, &DAT_141b58020).
 void ActorValueStorage::ClearBaseValues() {
     SKD_FN(1406e3430);
-    Struct_1406e2c00* self = (Struct_1406e2c00*)this;
+    ActorValueStorage* self = (ActorValueStorage*)this;
     AutoMemContext tag(MC_GAME_ACTOR);
     if (self->baseValues) {
         LockG lk(AVLock);

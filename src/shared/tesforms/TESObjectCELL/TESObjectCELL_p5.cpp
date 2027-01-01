@@ -2,6 +2,7 @@
 // Layout: types/TESObjectCELL.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with TESObjectCELL.cpp.
 #include "mem_context.h"
+struct BipedAnim;
 #include "polymorphic_object.h"
 #include "ref_release.h"
 #include "types/_nested.h"
@@ -46,7 +47,7 @@
 #include "types/SeenData.h"
 #include "types/BackgroundProcessThread.h"
 #include "types/SynchronizedPriorityQueue.h"
-#include "types/Struct_140195980.h"
+#include "types/ModelLoader.h"
 #include "mem_tag_ref_field_new_base.h"
 #include <xmmintrin.h>
 #include "cell_ref_table_walk.h"
@@ -70,7 +71,6 @@
 #include "skd_ints.h"
 #include "types/TESSound.h"
 #include "types/Struct_14021b950.h"
-#include "types/Struct_1401944d0.h"
 #include "types/Struct_140559d00.h"
 #include "types/TESBipedModelForm.h"
 #include "types/ExtraMissingRefIDs.h"
@@ -99,7 +99,6 @@
 #include "types/ExtraReservedMarkers.h"
 #include "types/Struct_1401820a0.h"
 #include "types/Actor.h"
-#include "types/Struct_1406e66a0.h"
 #include "types/ConsoleLog.h"
 #include "types/TESFurniture.h"
 #include "types/TESFaction.h"
@@ -1712,15 +1711,15 @@ SeenData* TESObjectCELL::GetKeyedFieldValue() {
 int TESObjectCELL::GetPendingWorkCount() {
     SKD_FN(1401995b0);
     try {
-        Struct_140195980* mgr = (Struct_140195980*)ModelLoader_pInstance;  // src: GUESS (low) global object read at entry
-        BackgroundProcessThread* owner = (BackgroundProcessThread*)mgr->backgroundThread;  // src: GUESS (low) object stored at +0xb0
+        ModelLoader* mgr = (ModelLoader*)ModelLoader_pInstance;  // src: GUESS (low) global object read at entry
+        BackgroundProcessThread* owner = (BackgroundProcessThread*)mgr->backgroundProcessThread;  // src: GUESS (low) object stored at +0xb0
         SynchronizedPriorityQueue* obj = owner->taskQueue;  // src: GUESS (low) sub-object whose vfunc is called [retyped obj -> SynchronizedPriorityQueue: GUESS (confidence: medium), read off the code]
         int objValue = ((int (*)(void*))(*(const SynchronizedPriorityQueue_vtbl**)obj)->GetInterfaceCount)(obj);  // src: GUESS (low) vfunc result
         int baseValue = objValue + (int)owner->runningCount;  // src: GUESS (low) sum with owner field
-        Struct_140195980* state = (Struct_140195980*)ModelLoader_pInstance;  // src: GUESS (low) global re-read under the lock
-        unsigned* lock = (unsigned*)&state->lockReferences[0];  // src: GUESS (medium) lock guarding the range read
+        ModelLoader* state = (ModelLoader*)ModelLoader_pInstance;  // src: GUESS (low) global re-read under the lock
+        unsigned* lock = (unsigned*)&state->lockReferences;  // src: GUESS (medium) lock guarding the range read
         BSReadWriteLock_LockForRead(lock);
-        int diff = (int)state->deferredRefCapacity - state->unk48;  // src: GUESS (low) difference of two fields
+        int diff = (int)state->delayedQueueCapacity - state->unk48;  // src: GUESS (low) difference of two fields
         if (lock)
             BSReadWriteLock_UnlockForRead(lock);
         return baseValue + diff;

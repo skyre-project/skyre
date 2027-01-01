@@ -38,42 +38,11 @@ struct Struct_1402be760_linkedObj {
 };
 static_assert(sizeof(Struct_1402be760_linkedObj) == 0x228, "Struct_1402be760_linkedObj layout");
 }
-namespace {
-// Struct_1402be760_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402be760_self {
-    unsigned char _pad_0[0x40];
-    char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_41[0x7];
-    unsigned char extraList[0xE0];          // 48  src: GUESS (low) (field of TESObjectCELL)
-    void* linkedObj;                       // 128  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402be760_self) == 0x130, "Struct_1402be760_self layout");
-}
 extern "C" BGSEncounterZone* ExtraDataList_GetEncounterZone(void* self);
 struct TESWorldSpace;
-namespace {
-// Struct_1402bf430_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402bf430_self {
-    unsigned char _pad_0[0x40];
-    char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_41[0x7];
-    unsigned char extraList[0xE0];          // 48  src: GUESS (low) (field of TESObjectCELL)
-    void* worldSpace;                       // 128  src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_1402bf430_self) == 0x130, "Struct_1402bf430_self layout");
-}
 extern "C" void* DAT_1431df450;
 extern "C" long long TESWorldSpace_GetWaterType(TESWorldSpace*);
 extern "C" void ExtraDataList_SetWaterType(void* self, void* v);
-namespace {
-// Struct_1402bf600_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402bf600_a1 {
-    unsigned char _pad_0[0x40];
-    unsigned short cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_42[0x6];
-};
-static_assert(sizeof(Struct_1402bf600_a1) == 0x48, "Struct_1402bf600_a1 layout");
-}
 struct TESObjectREFR;
 namespace {
 // Struct_1402c06a0_refBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -82,14 +51,6 @@ struct Struct_1402c06a0_refBase {
     int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c06a0_refBase) == 0x2C, "Struct_1402c06a0_refBase layout");
-}
-namespace {
-// Struct_1402c06a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402c06a0_self {
-    unsigned char _pad_0[0x120];
-    unsigned int lock;  // 120  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402c06a0_self) == 0x124, "Struct_1402c06a0_self layout");
 }
 namespace {
 // Struct_1402c06a0_handleSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -121,14 +82,6 @@ struct Struct_1402c0820_refBase {
     int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c0820_refBase) == 0x2C, "Struct_1402c0820_refBase layout");
-}
-namespace {
-// Struct_1402c0820_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402c0820_self {
-    unsigned char _pad_0[0x120];
-    unsigned int lock;  // 120  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402c0820_self) == 0x124, "Struct_1402c0820_self layout");
 }
 namespace {
 // Struct_1402c0820_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -223,14 +176,6 @@ static_assert(sizeof(Struct_1402c9620_sourceHolder) == 0x218, "Struct_1402c9620_
 }
 // Opaque_1402c9620_sourceHolder: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402c9620_sourceHolder;
-namespace {
-// Struct_1402c9620_evn: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402c9620_evn {
-    unsigned char _pad_0[0x130];
-    void* processState;  // 130  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402c9620_evn) == 0x138, "Struct_1402c9620_evn layout");
-}
 namespace {
 // Struct_1402c9620_processState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402c9620_processState {
@@ -328,14 +273,6 @@ __forceinline void PushFront(ReferenceList* list, TESObjectREFR* reference) {
 }
 struct MemoryManager;
 namespace {
-// Struct_1402d9f10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402d9f10_self {
-    unsigned char _pad_0[0x130];
-    void* stateList;  // 130  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402d9f10_self) == 0x138, "Struct_1402d9f10_self layout");
-}
-namespace {
 
 struct Node {
     unsigned int val;
@@ -406,10 +343,10 @@ uint32_t TESObjectCELL::GetCurrentWeather() {
 // sub_1402be760: returns sub_14016a0a0(this+0x48) if nonzero; else, if flag bit0 at +0x40 clear and +0x128 non-null, returns *(+0x128)+0x220; else returns 0.
 void* TESObjectCELL::HasLoadedCombinedObjects() {
     SKD_FN(1402be760);
-    Struct_1402be760_self* self /* src: GUESS (medium) */ = (Struct_1402be760_self*)this;
+    TESObjectCELL* self /* src: GUESS (medium) */ = (TESObjectCELL*)this;
     BGSEncounterZone* innerPtr = ExtraDataList_GetEncounterZone(&self->extraList);  // src: GUESS (medium) first-stage lookup on embedded member at +0x48
     if (!innerPtr && !(self->cellFlags & 1)) {
-        Struct_1402be760_linkedObj* linkedObj = (Struct_1402be760_linkedObj*)self->linkedObj;  // src: GUESS (low) pointer stored at +0x128; falls back here when the lookup misses
+        Struct_1402be760_linkedObj* linkedObj = (Struct_1402be760_linkedObj*)self->worldSpace;  // src: GUESS (low) pointer stored at +0x128; falls back here when the lookup misses
         if (linkedObj)
             return linkedObj->encounterZone;
     }
@@ -420,7 +357,7 @@ void* TESObjectCELL::HasLoadedCombinedObjects() {
 // Refreshes the cached value when the flag at +0x40 bit 0 is clear, then forwards to the extra-data setter on self+0x48.
 void TESObjectCELL::SetWaterType(void* value /* src: GUESS (medium) */) {
     SKD_FN(1402bf430);
-    Struct_1402bf430_self* self /* src: GUESS (medium) */ = (Struct_1402bf430_self*)this;
+    TESObjectCELL* self /* src: GUESS (medium) */ = (TESObjectCELL*)this;
     TESWaterForm* expected = (TESWaterForm*)pDefaultWater;  // src: GUESS (medium) default compare value
     if (!(self->cellFlags & 1) && self->worldSpace)
         expected = (TESWaterForm*)TESWorldSpace_GetWaterType((TESWorldSpace*)self->worldSpace);
@@ -435,7 +372,7 @@ void TESObjectCELL::SetWaterType(void* value /* src: GUESS (medium) */) {
 // sub_1402bf600: tests bits 5 and 6 of the 16-bit flags field at +0x40
 bool TESObjectCELL::IsCrimeFlagSet() {
     SKD_FN(1402bf600);
-    Struct_1402bf600_a1* cell = (Struct_1402bf600_a1*)this;
+    TESObjectCELL* cell = (TESObjectCELL*)this;
     uint16_t v = cell->cellFlags;
     if ((uint8_t)((uint8_t)v >> 5) & 1)
         return true;
@@ -448,8 +385,8 @@ bool TESObjectCELL::IsCrimeFlagSet() {
 // sub_1402c06a0: lock this+0x120, walk list from sub_1402da3b0(this) releasing/refcounting entries, then unlock with owner check.
 int TESObjectCELL::RegisterAllWaterRefs() {
     SKD_FN(1402c06a0);
-    Struct_1402c06a0_self* self /* src: GUESS (high) */ = (Struct_1402c06a0_self*)this;
-    unsigned* lock = &self->lock;  // src: GUESS (medium) // lock guarding this+0x120
+    TESObjectCELL* self /* src: GUESS (high) */ = (TESObjectCELL*)this;
+    unsigned* lock = (unsigned int*)&self->spinLock;  // src: GUESS (medium) // lock guarding this+0x120
     int result = 0;  // src: GUESS (medium)
     BSRecursiveLock_Lock(lock, 0);
     HandleListNode* listNode = sub_1402da3b0(self);  // src: GUESS (medium) // first entry of the handle list
@@ -512,8 +449,8 @@ int TESObjectCELL::RegisterAllWaterRefs() {
 // sub_1402c0820: lock this+0x120, walk list from sub_1402da3b0(this) releasing/refcounting entries, then unlock with owner check.
 int TESObjectCELL::UnregisterAllWaterRefs() {
     SKD_FN(1402c0820);
-    Struct_1402c0820_self* self /* src: GUESS (high) */ = (Struct_1402c0820_self*)this;
-    unsigned* lock = &self->lock;  // src: GUESS (medium) lock word at +0x120
+    TESObjectCELL* self /* src: GUESS (high) */ = (TESObjectCELL*)this;
+    unsigned* lock = (unsigned int*)&self->spinLock;  // src: GUESS (medium) lock word at +0x120
     int result = 0;  // src: GUESS (medium) return value, also holds thread id during unlock
     BSRecursiveLock_Lock(lock, 0);
     HandleListNode* node = sub_1402da3b0(self);  // src: GUESS (medium) first entry of list
@@ -631,27 +568,27 @@ bool TESObjectCELL::IsReferenceListLocked_c9600() {
 // sub_1402c9620: conditional dispatch on a1->+0x130 state; sets +0x17c=1, +0x168=0.
 long long TESObjectCELL::ProcessLoadedStateEvents() {
     SKD_FN(1402c9620);
-    Struct_1402c9620_evn* owner /* src: GUESS (low) */ = (Struct_1402c9620_evn*)this;
-    Struct_1402c9620_processState* processState = (Struct_1402c9620_processState*)owner->processState;  // src: GUESS (medium)
+    TESObjectCELL* owner /* src: GUESS (low) */ = (TESObjectCELL*)this;
+    Struct_1402c9620_processState* processState = (Struct_1402c9620_processState*)owner->loadedData;  // src: GUESS (medium)
     if (processState) {
         char stateFlag = processState->stateFlag;  // src: GUESS (medium)
         if ((!stateFlag || processState->isEventPending) && !processState->unk170 && !processState->unk16C) {
             if (!stateFlag) {
                 // first event goes to the singleton source at +0x210
                 Opaque_1402c9620_sourceHolder* sourceHolder = (Opaque_1402c9620_sourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-                Struct_1402c9620_evn* evn = owner;  // src: GUESS (medium)
+                TESObjectCELL* evn = owner;  // src: GUESS (medium)
                 BSTEventSource_SendEvent_b4e50((EventSource*)((Struct_1402c9620_sourceHolder*)sourceHolder)->unk210, &evn);
-                processState = (Struct_1402c9620_processState*)owner->processState;
+                processState = (Struct_1402c9620_processState*)owner->loadedData;
             }
             if (processState->isEventPending) {
                 // second event goes to the holder at +0x268
                 Struct_1402c9620_sourceHolder2* sourceHolder2 = (Struct_1402c9620_sourceHolder2*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-                Struct_1402c9620_evn* evn2 = owner;  // src: GUESS (medium)
+                TESObjectCELL* evn2 = owner;  // src: GUESS (medium)
                 sub_1402d4ee0(&sourceHolder2->unk268, &evn2);
-                processState = (Struct_1402c9620_processState*)owner->processState;
+                processState = (Struct_1402c9620_processState*)owner->loadedData;
             }
             processState->stateFlag = 1;
-            processState = (Struct_1402c9620_processState*)owner->processState;
+            processState = (Struct_1402c9620_processState*)owner->loadedData;
             processState->isEventPending = 0;
         }
     }
@@ -718,9 +655,9 @@ void* TESObjectCELL::GetActiveDataPtr() {
 // sub_1402d9f10: pushes current state onto list at +0x108 and sets new state at +0x100
 void TESObjectCELL::AddWaterRef(unsigned int* newState /* src: GUESS (medium) */) {
     SKD_FN(1402d9f10);
-    Struct_1402d9f10_self* self /* src: GUESS (medium) */ = (Struct_1402d9f10_self*)this;
+    TESObjectCELL* self /* src: GUESS (medium) */ = (TESObjectCELL*)this;
     AutoMemContext scope(MC_GAME_CELL);  // src: GUESS (low) (RAII tag save/restore)
-    Target* stateList = (Target*)self->stateList;  // src: GUESS (low) (list head holding current state and chain)
+    Target* stateList = (Target*)self->loadedData;  // src: GUESS (low) (list head holding current state and chain)
     if (stateList && *newState) {
         if (stateList->cur != 0) {
             Node* node = new Node(stateList->cur);  // src: GUESS (low) (saved state node)

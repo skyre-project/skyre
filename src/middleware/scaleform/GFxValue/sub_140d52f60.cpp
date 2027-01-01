@@ -4,7 +4,7 @@
 #include "types/GMemoryHeap.h"
 #include "types/GFxSprite.h"
 #include "types/GFxMovieRoot.h"
-#include "types/GVClass_141a2c670.h"
+#include "types/GASArrayObject.h"
 
 namespace {
 // Struct_140d52f60_unkF0: the part of an object this function uses; src: SHAPE (a view, used as GASGlobalContext by the code it comes from or goes to, field names from there)
@@ -61,7 +61,7 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
-extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* mem, char* x);  // 140d6aaf0
+extern "C" GASArrayObject* GASArrayObject_ctor_6aaf0(char* mem, char* x);  // 140d6aaf0
 extern "C" char GASEnvironment_GetVariable(char* self, char** a, char* b, void* c, void* d, void* e, int f);  // 140d27e80
 extern "C" char GASEnvironment_SetVariable(char* self, char** a, char* b, void* c, char d);  // 140d2e740
 extern "C" void GFxMovieRoot_AddStickyVariable(GFxMovieRoot* self, char** a, char* b, int mode);  // 140d42a40

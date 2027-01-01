@@ -2,9 +2,9 @@
 // sub_1411f3a00: under alloc tag 0x4e, lock the object's mutex (+0x40), spin-wait (Sleep backoff) until state (+0x28) == 2,
 // then release the recursive lock if owned by this thread.
 #include "mem_context.h"
-#include "types/Struct_1411f3000.h"
+#include "types/PathManagerImpl.h"
 #include "types/Struct_140ec3aa0.h"
-#include "types/Struct_1411f2e50.h"
+#include "types/BSPathManager.h"
 #include <intrin.h>
 
 namespace {
@@ -24,14 +24,14 @@ extern "C" void PathManagerImpl_Update(void* self, void* pool);  // 1411f59b0
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 
-extern "C" void sub_1411f3a00(Struct_1411f2e50* objRef /* src: GUESS (medium) */) {
+extern "C" void sub_1411f3a00(BSPathManager* objRef /* src: GUESS (medium) */) {
     AutoMemContext tag(MC_NM_PATH);
-    Struct_1411f3000* obj = objRef->impl;  // src: GUESS (medium) (object pointer loaded from the parameter)
-    Struct_1411f3a00_mutex* mutex = (Struct_1411f3a00_mutex*)&(*(uint32_t*)&obj->lock);  // src: GUESS (medium) (lock lives at +0x40)
+    PathManagerImpl* obj = objRef->impl;  // src: GUESS (medium) (object pointer loaded from the parameter)
+    Struct_1411f3a00_mutex* mutex = (Struct_1411f3a00_mutex*)&(*(uint32_t*)&obj->updateSpinLock);  // src: GUESS (medium) (lock lives at +0x40)
     BSRecursiveLock_Lock(mutex, 0);  // BSRecursiveLock::Lock
     PathManagerImpl_RequestPause(obj);  // TESForm::ExitLockedAccess
     unsigned spinCount = 0;  // src: GUESS (medium) (counts Sleep backoff iterations)
-    while ((int32_t)obj->pauseState != 2) {  // src: GUESS (medium) (state field at +0x28 must reach 2)
+    while ((int32_t)obj->state != 2) {  // src: GUESS (medium) (state field at +0x28 must reach 2)
         PathManagerImpl_Update(obj, 0);  // BGSTaskQueue::Update
         unsigned long sleepMs;  // src: GUESS (medium) (backoff delay passed to Sleep)
         if (spinCount >= 0x2710) {

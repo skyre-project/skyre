@@ -984,21 +984,17 @@ unsigned long BGSStoryTeller::UpdateRunningQuests(char* unk) {
 // sub_14053c260: sets flag 0x80 on obj, calls sub_1403d0bb0(obj), appends obj into the BSTArray at self+0x70 (via sub_140ce0a20), returns the array data pointer.
 void* BGSStoryTeller::ShutDownQuestHelper(void* obj /* src: GUESS (medium) */) {
     SKD_FN(14053c260);
-    try {
-        // flag 0x80 on the object's 16-bit flags word
-        ((Struct_14053c260_obj*)obj)->questFlags |= 0x80;
-        TESQuest_RunShutDownStage((TESForm*)obj);
-        Struct_14053c260_array* array = (Struct_14053c260_array*)&this->helloTopicQuests;  // src: GUESS (medium) (BSTArray embedded at this+0x70)
-        AllocFunctor allocator;  // src: GUESS (medium) (functor passed to the append helper)
-        allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocator.arr = array;
-        unsigned index = BSTArrayBase_AddUninitialized(&array->count, &allocator, array->capacity, 8);  // src: GUESS (medium) (index of the appended slot)
-        void** items = (void**)array->items;  // src: GUESS (medium) (array data pointer)
-        items[index] = obj;
-        return items;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // flag 0x80 on the object's 16-bit flags word
+    ((Struct_14053c260_obj*)obj)->questFlags |= 0x80;
+    TESQuest_RunShutDownStage((TESForm*)obj);
+    Struct_14053c260_array* array = (Struct_14053c260_array*)&this->helloTopicQuests;  // src: GUESS (medium) (BSTArray embedded at this+0x70)
+    AllocFunctor allocator;  // src: GUESS (medium) (functor passed to the append helper)
+    allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocator.arr = array;
+    unsigned index = BSTArrayBase_AddUninitialized(&array->count, &allocator, array->capacity, 8);  // src: GUESS (medium) (index of the appended slot)
+    void** items = (void**)array->items;  // src: GUESS (medium) (array data pointer)
+    items[index] = obj;
+    return items;  // src: GUESS (low)
 }
 
 // sub_14053d110  name: BGSStoryTeller::~BGSStoryTeller  // src: COMMONLIB (vtable slot 0x0: ~BGSStoryTeller() override)
@@ -1161,30 +1157,26 @@ void BGSStoryTeller::Destruct() {
 // Was a skipped trap stub on the boot path (DAT_1421a36e8 stayed null). Promoted from drafts (vtable as vtbl_).
 BGSStoryTeller* BGSStoryTeller::Construct_140539f70() {
     SKD_FN(140539f70);
-    try {
-        // publish the singleton through the +8 base sub-object
-        char* base = (char*)&static_cast<BSTSingletonSDM&>(*this);  // src: GUESS (low)
-        (*(char**)&BGSStoryTeller_pInstance) = base ? base - 8 : 0;
-        *(void**)this = vtbl_1418e8940;
-        // six empty BSTArrays, 0x18 bytes apart, each with a base sub-object at +0x10
-        for (int i = 0; i < 6; ++i) {  // src: GUESS (low)
-            Struct_140539f70_arr* arr = &((Struct_140539f70_arr*)(&this->queuedStartQuests))[i];  // src: GUESS (low)
-            ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(arr);
-            ((char* (*)(void* a))BSTArrayBase_ctor)(&arr->count);
-        }
-        *(unsigned char*)&this->startUpQuestsInitialized = 0;
-        *(unsigned long long*)&this->questStageWaitMap.capacity = 0;
-        this->questStageWaitMap.good = 0;
-        // empty scatter table, sentinel-initialised
-        this->questStageWaitMap.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_8;
-        this->questStageWaitMap.entries = nullptr;
-        // register with the event source (sub_1401da8f0 is ScriptEventSourceHolder::GetSingleton)
-        char* src = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-        BSTEventSource_RegisterSink_3d9b0((BSTEventSource*)(src + 0xaa8), (SkyrimScript__QuestCallbackMgr*)this);  // src: GUESS (low)
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    // publish the singleton through the +8 base sub-object
+    char* base = (char*)&static_cast<BSTSingletonSDM&>(*this);  // src: GUESS (low)
+    (*(char**)&BGSStoryTeller_pInstance) = base ? base - 8 : 0;
+    *(void**)this = vtbl_1418e8940;
+    // six empty BSTArrays, 0x18 bytes apart, each with a base sub-object at +0x10
+    for (int i = 0; i < 6; ++i) {  // src: GUESS (low)
+        Struct_140539f70_arr* arr = &((Struct_140539f70_arr*)(&this->queuedStartQuests))[i];  // src: GUESS (low)
+        ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(arr);
+        ((char* (*)(void* a))BSTArrayBase_ctor)(&arr->count);
     }
+    *(unsigned char*)&this->startUpQuestsInitialized = 0;
+    *(unsigned long long*)&this->questStageWaitMap.capacity = 0;
+    this->questStageWaitMap.good = 0;
+    // empty scatter table, sentinel-initialised
+    this->questStageWaitMap.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_8;
+    this->questStageWaitMap.entries = nullptr;
+    // register with the event source (sub_1401da8f0 is ScriptEventSourceHolder::GetSingleton)
+    char* src = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
+    BSTEventSource_RegisterSink_3d9b0((BSTEventSource*)(src + 0xaa8), (SkyrimScript__QuestCallbackMgr*)this);  // src: GUESS (low)
+    return this;  // src: GUESS (low)
 }
 
 // sub_14053ab80  name: BGSStoryTeller::BeginShutDownQuest  // src: COMMONLIB (CommonLibSSE-po3)

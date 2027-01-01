@@ -14,20 +14,16 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
-extern "C" void* sub_140a228a0() {
-    try {
-        // per-thread block addressed through the TLS slot index
-        ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        if (BSTSingletonImplicit_SkyrimScript_LatentPlayerMover_QInstance_guard <= tlsBlock->initThreadEpoch)
-            return g_SkyrimScript_LatentPlayerMover;
-        crt_Init_thread_header(&BSTSingletonImplicit_SkyrimScript_LatentPlayerMover_QInstance_guard);
-        if (BSTSingletonImplicit_SkyrimScript_LatentPlayerMover_QInstance_guard != -1)
-            return g_SkyrimScript_LatentPlayerMover;
-        BSPrecisionTimer_Initialize();
-        crt_atexit(sub_1417aecf0);
-        crt_Init_thread_footer(&BSTSingletonImplicit_SkyrimScript_LatentPlayerMover_QInstance_guard);
+extern "C" void* sub_140a228a0() throw(...) {
+    // per-thread block addressed through the TLS slot index
+    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
+    if (BSTSingletonImplicit_SkyrimScript_LatentPlayerMover_QInstance_guard <= tlsBlock->initThreadEpoch)
         return g_SkyrimScript_LatentPlayerMover;
-    } catch (...) {
-        throw;
-    }
+    crt_Init_thread_header(&BSTSingletonImplicit_SkyrimScript_LatentPlayerMover_QInstance_guard);
+    if (BSTSingletonImplicit_SkyrimScript_LatentPlayerMover_QInstance_guard != -1)
+        return g_SkyrimScript_LatentPlayerMover;
+    BSPrecisionTimer_Initialize();
+    crt_atexit(sub_1417aecf0);
+    crt_Init_thread_footer(&BSTSingletonImplicit_SkyrimScript_LatentPlayerMover_QInstance_guard);
+    return g_SkyrimScript_LatentPlayerMover;
 }

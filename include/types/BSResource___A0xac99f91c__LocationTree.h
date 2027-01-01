@@ -22,7 +22,7 @@ struct BSResource___A0xac99f91c__LocationTree {
     void* rhs;                                // 18  // src: FO4_PDB (confidence: medium) LocationTree::pRhs (second child location, tried after the first; same position)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSResource___A0xac99f91c__LocationTree* Destruct_140ed0ce0(char flags /* src: GUESS (high) */); // sub_140ed0ce0
+    __declspec(noinline) BSResource___A0xac99f91c__LocationTree* Destruct_140ed0ce0(char flags /* src: GUESS (high) */); // sub_140ed0ce0
     SKD_METHOD int Lookup(void* path /* src: GUESS (medium) */, void* firstExtra /* src: GUESS (low) */, void* secondExtra /* src: GUESS (low) */, bool flag /* src: GUESS (low) */); // sub_140ed13b0
     SKD_METHOD int LookupFile(void* path /* src: GUESS (medium) */, void* ctx /* src: GUESS (low) */, void* extra /* src: GUESS (low) */, bool flag /* src: GUESS (low) */); // sub_140ed16b0
     SKD_METHOD int FindInChildren(void* arg /* src: GUESS (low) */); // sub_140ed18a0

@@ -110,25 +110,21 @@ long long NiStepRotKey::SaveToStream(NiStream* ctx /* src: GUESS (low) */, ptrdi
 // static
 unsigned long long* NiStepRotKey::CreateArray(unsigned int count /* src: GUESS (high) */) {
     SKD_FN(140f938f0);
-    try {
-        u64 count64 = count;  // src: GUESS (medium)
-        u64 hi;  // src: GUESS (medium)
-        unsigned long long bytes = _umul128(0x14ULL, count64, &hi);  // src: GUESS (medium)
-        if (hi)
-            bytes = 0xFFFFFFFFFFFFFFFFULL;
-        u64 allocSize = bytes + 8;  // src: GUESS (medium)
-        if (allocSize < bytes)
-            allocSize = 0xFFFFFFFFFFFFFFFFULL;
-        unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
-        if (!block)
-            return nullptr;
-        *block = count64;
-        unsigned long long* elements = block + 1;  // src: GUESS (medium)
-        EHVectorConstructorIterator(block + 1, 0x14, count64, NiStepRotKey_ctor, EmptyFunction_93c50);
-        return elements;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    u64 count64 = count;  // src: GUESS (medium)
+    u64 hi;  // src: GUESS (medium)
+    unsigned long long bytes = _umul128(0x14ULL, count64, &hi);  // src: GUESS (medium)
+    if (hi)
+        bytes = 0xFFFFFFFFFFFFFFFFULL;
+    u64 allocSize = bytes + 8;  // src: GUESS (medium)
+    if (allocSize < bytes)
+        allocSize = 0xFFFFFFFFFFFFFFFFULL;
+    unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
+    if (!block)
+        return nullptr;
+    *block = count64;
+    unsigned long long* elements = block + 1;  // src: GUESS (medium)
+    EHVectorConstructorIterator(block + 1, 0x14, count64, NiStepRotKey_ctor, EmptyFunction_93c50);
+    return elements;  // src: GUESS (low)
 }
 
 // sub_140f93a00  name: NiStepRotKey::Insert  // src: FO4_PDB (?Insert@NiStepRotKey@@KA_NMAEAPEAVNiAnimationKey@@AEAI@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)

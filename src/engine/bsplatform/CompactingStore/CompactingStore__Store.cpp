@@ -201,14 +201,6 @@ struct Struct_140ce6150_head_2 {
 };
 static_assert(sizeof(Struct_140ce6150_head_2) == 0x10, "Struct_140ce6150_head_2 layout");
 }
-namespace {
-// Struct_140ce6150_self: a record only this function uses, as far as it is known; src: SHAPE (used as CompactingStore::Store by the code it comes from or goes to, field names from there)
-struct Struct_140ce6150_self {
-    unsigned char _pad_0[0x290];
-    unsigned int numFreeBlocks;  // 290
-};
-static_assert(sizeof(Struct_140ce6150_self) == 0x294, "Struct_140ce6150_self layout");
-}
 // sub_140ce6150 - link a node (prev @+8, next @+0x10) into the size-class
 // circular free list of a block allocator (see sub_140ce60c0 for the layout).
 // Inserted at the tail of the list (before the head); an empty list becomes a
@@ -917,7 +909,7 @@ void CompactingStore__Store::RemoveFreeBlock(void* node__p, size_t size /* src: 
 // sub_140ce6150  name: CompactingStore::Store::InsertFreeBlock  // src: FO4_PDB (order: between 140ce60c0 and 140ce61d0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 107, here 111)
 void CompactingStore__Store::InsertFreeBlock(void* node__p, size_t size /* src: GUESS (medium) block size in bytes */) {
     SKD_FN(140ce6150);
-    Struct_140ce6150_self* self /* src: GUESS (medium) allocator base */ = (Struct_140ce6150_self*)this;
+    CompactingStore__Store* self /* src: GUESS (medium) allocator base */ = (CompactingStore__Store*)this;
     Struct_140ce6150_head* node /* src: GUESS (medium) block being linked */ = (Struct_140ce6150_head*)node__p;
     unsigned cls = (unsigned)((size + 7) >> 3) - 1;  // src: GUESS (high) size class index, 8-byte granules
     u64 off = 8ull * cls + 0x38;  // src: GUESS (high) byte offset of the class list head

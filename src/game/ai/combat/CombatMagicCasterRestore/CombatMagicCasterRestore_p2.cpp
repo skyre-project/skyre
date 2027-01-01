@@ -4,7 +4,7 @@
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
 #include "types/CombatMagicTargetHandle.h"
-#include "types/Struct_140563540.h"
+#include "types/CombatBlackboard.h"
 #include "types/CombatInventoryItemMagic.h"
 #include "types/CombatController.h"
 #include "types/CombatMagicCasterRestore.h"
@@ -95,17 +95,17 @@ unsigned int CombatMagicCasterRestore::CheckStopCast_140834fe0(CombatController*
     Rel g;
     g.obj = 0;
     if (elapsed > *(float*)fCombatMagicConcentrationMinCastTime) {
-        Struct_140563540* cacheOwner = apCombatController->blackboard;  // src: GUESS (low)
+        CombatBlackboard* cacheOwner = apCombatController->blackboard;  // src: GUESS (low)
         s64 fallbackEntry = 0;  // src: GUESS (low)
         unsigned hashValue;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hashValue, (unsigned long long)MagicRestoreRestrictionTimerKey);
-        char* buckets = (char*)cacheOwner->buckets;  // src: GUESS (medium)
+        char* buckets = (char*)cacheOwner->mapEntries;  // src: GUESS (medium)
         float* cachedEntry;  // src: GUESS (medium)
         if (buckets) {
-            Struct_140834fe0_bucket* bucket = (Struct_140834fe0_bucket*)(buckets + 0x18ULL * (hashValue & (cacheOwner->capacity - 1)));  // src: GUESS (medium)
-            for (bool done = bucket->next == nullptr; !done; done = (char*)bucket == (char*)cacheOwner->sentinel) {
+            Struct_140834fe0_bucket* bucket = (Struct_140834fe0_bucket*)(buckets + 0x18ULL * (hashValue & (cacheOwner->mapCapacity - 1)));  // src: GUESS (medium)
+            for (bool done = bucket->next == nullptr; !done; done = (char*)bucket == (char*)cacheOwner->mapSentinel) {
                 if ((char*)bucket->key == (char*)MagicRestoreRestrictionTimerKey) {
-                    cachedEntry = (float*)((char*)cacheOwner->valueStorage + bucket->valueOffset);
+                    cachedEntry = (float*)((char*)cacheOwner->stackBuffer + bucket->valueOffset);
                     goto LABEL_9;
                 }
                 bucket = (Struct_140834fe0_bucket*)bucket->next;
@@ -141,7 +141,7 @@ bool CombatMagicCasterRestore::CheckShouldEquip(CombatController* apCombatContro
     SKD_FN(140834cb0);
     RelGuard g = {0};  // src: GUESS (low) (releases the handle target on return)
     bool result = false;  // src: GUESS (medium)
-    Struct_140563540* table = (Struct_140563540*)*(char**)&apCombatController->blackboard;  // src: GUESS (medium)
+    CombatBlackboard* table = (CombatBlackboard*)*(char**)&apCombatController->blackboard;  // src: GUESS (medium)
     u64 fallbackEntry = 0;  // src: GUESS (medium)
     unsigned hash = 0;  // src: GUESS (low)
     float* entryValues = 0;  // src: GUESS (medium)
@@ -164,17 +164,17 @@ bool CombatMagicCasterRestore::CheckShouldEquip(CombatController* apCombatContro
     char* outPtr[2];  // src: GUESS (medium)
 
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)MagicRestoreRestrictionTimerKey);
-    bucketArray = (char*)table->buckets;
+    bucketArray = (char*)table->mapEntries;
     if (bucketArray) {
-        node = &((Struct_140834cb0_node*)bucketArray)[(hash & (unsigned)(table->capacity - 1))];
+        node = &((Struct_140834cb0_node*)bucketArray)[(hash & (unsigned)(table->mapCapacity - 1))];
         atEnd = node->next == nullptr;
         while (!atEnd) {
             if (node->key == (void*)MagicRestoreRestrictionTimerKey) {
-                entryValues = (float*)((char*)table->valueStorage + node->valueOffset);
+                entryValues = (float*)((char*)table->stackBuffer + node->valueOffset);
                 goto LABEL_8;
             }
             node = (Struct_140834cb0_node*)node->next;
-            atEnd = ((char*)node == (char*)table->sentinel);
+            atEnd = ((char*)node == (char*)table->mapSentinel);
         }
     }
     fallbackEntry = 0;

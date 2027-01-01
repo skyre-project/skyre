@@ -1,10 +1,12 @@
 // BGSProcedureFollowTo: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureFollowTo.h
 #include "types/ProcedureFactory.h"
+#include "types/BGSProcessContext.h"
+#include "types/BGSPackageDataList.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_14046f670.h"
 #include "types/IBSTCreator.h"
-#include "types/Struct_14045c650.h"
+#include "types/BGSProcessParams.h"
 #include "types/BGSProcedureFollowTo.h"
 #include <windows.h>
 #include <intrin.h>
@@ -131,9 +133,8 @@ extern "C" char vtbl_1418c8e50[];
 extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" char DAT_1431ec800[];
-struct Struct_14044bcd0;
 extern "C" void BGSVisitProceduresInitActorLocation_SetInitialTarget(char* a, char* b);  // 1404964f0
-extern "C" long long BGSProcedureBase_ParameterArray_GetParam(char* self, unsigned index, Struct_14044bcd0* ctx);  // 14045c380
+extern "C" long long BGSProcedureBase_ParameterArray_GetParam(char* self, unsigned index, BGSPackageDataList* ctx);  // 14045c380
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 extern "C" unsigned int AIProcess_SetFollowTarget(char* a, char* b);  // 1406e9790
@@ -249,7 +250,7 @@ bool BGSProcedureFollowTo::ValidateExecState(void* target /* src: GUESS (low) */
 long long BGSProcedureFollowTo::InitActorLocation(void** ctx /* src: GUESS (low) */, char* followArg /* src: GUESS (low) */) {
     SKD_FN(14046f1a0);
     // 0 and 8 are terminal results; any other value is handed to the child-procedure helper.
-    long long dispatchResult /* src: GUESS (medium) */ = BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (Struct_14044bcd0*)*(long long*)((char*)*ctx + 0x10));
+    long long dispatchResult /* src: GUESS (medium) */ = BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (BGSPackageDataList*)*(long long*)((char*)*ctx + 0x10));
     if (dispatchResult && dispatchResult != 8)
         return ((long long (*)(char*, char*))BGSVisitProceduresInitActorLocation_SetInitialTarget)(followArg, (char*)(dispatchResult - 8));
     return dispatchResult;  // src: GUESS (low)
@@ -260,11 +261,11 @@ long long BGSProcedureFollowTo::InitActorLocation(void** ctx /* src: GUESS (low)
 void BGSProcedureFollowTo::InitExecState(long long** args /* src: GUESS (low) */) {
     SKD_FN(14046f1f0);
     Struct_14046f1f0_outData* outData = (Struct_14046f1f0_outData*)args[1];  // src: GUESS (medium) output block, written at +0x8..+0x40
-    Struct_14045c650* ctx = (Struct_14045c650*)args[0];  // src: GUESS (medium) context record
-    Struct_14046f1f0_ctx0* ctx0 = (Struct_14046f1f0_ctx0*)ctx->actor;  // src: GUESS (low) first context word, used as pair[0]
+    BGSProcessParams* ctx = (BGSProcessParams*)args[0];  // src: GUESS (medium) context record
+    Struct_14046f1f0_ctx0* ctx0 = (Struct_14046f1f0_ctx0*)ctx->processingActor;  // src: GUESS (low) first context word, used as pair[0]
     char* paramList = (char*)&this->parameters;  // src: GUESS (medium) parameter slot list inside this
 
-    char* found = (char*)BGSProcedureBase_ParameterArray_GetParam(paramList, 0, (Struct_14044bcd0*)ctx->packageData);  // src: GUESS (medium) slot lookup result
+    char* found = (char*)BGSProcedureBase_ParameterArray_GetParam(paramList, 0, (BGSPackageDataList*)ctx->packageData);  // src: GUESS (medium) slot lookup result
     if (!found) {
         BGSProcessContext_SetNodeFailed((char*)args);
         return;
@@ -277,7 +278,7 @@ void BGSProcedureFollowTo::InitExecState(long long** args /* src: GUESS (low) */
 
     long long pair[2];  // src: GUESS (medium) lookup key passed to the iterator
     pair[0] = (long long)ctx0;
-    pair[1] = (long long)ctx->unk08;
+    pair[1] = (long long)ctx->quest;
 
     unsigned int handle = 0;  // src: GUESS (medium) target handle
     (*(unsigned int* (**)(char*, unsigned int*, long long*))(*(void***)iter + 4))(iter, &handle, pair);
@@ -321,13 +322,13 @@ void BGSProcedureFollowTo::InitExecState(long long** args /* src: GUESS (low) */
         AIProcess_SetFollowTarget((char*)subCtx, (char*)&hCopy);
     }
 
-    this->AllocateLocation((Struct_1404696e0*)args, 1u, &outData->location);
+    this->AllocateLocation((BGSProcessContext*)args, 1u, &outData->location);
 
-    Struct_14046f1f0_slot4* slot4 = (Struct_14046f1f0_slot4*)BGSProcedureBase_ParameterArray_GetParam(paramList, 4u, (Struct_14044bcd0*)args[0][2]);  // src: GUESS (medium) parameter slot 4
+    Struct_14046f1f0_slot4* slot4 = (Struct_14046f1f0_slot4*)BGSProcedureBase_ParameterArray_GetParam(paramList, 4u, (BGSPackageDataList*)args[0][2]);  // src: GUESS (medium) parameter slot 4
     uint8_t flag4 = slot4 ? ((slot4->flags >> 1) & 1) : 0;  // src: GUESS (medium) bit 1 of slot flags
     outData->unk3D = flag4;
 
-    Struct_14046f1f0_slot4* slot6 = (Struct_14046f1f0_slot4*)BGSProcedureBase_ParameterArray_GetParam(paramList, 6u, (Struct_14044bcd0*)args[0][2]);  // src: GUESS (medium) parameter slot 6
+    Struct_14046f1f0_slot4* slot6 = (Struct_14046f1f0_slot4*)BGSProcedureBase_ParameterArray_GetParam(paramList, 6u, (BGSPackageDataList*)args[0][2]);  // src: GUESS (medium) parameter slot 6
     uint8_t flag6 = slot6 ? ((slot6->flags >> 1) & 1) : 0;  // src: GUESS (medium) bit 1 of slot flags
     outData->unk3C = flag6;
 
@@ -340,17 +341,17 @@ int BGSProcedureFollowTo::Process(void** args /* src: GUESS (low) */) {
     SKD_FN(14046f500);
     RefGuard guard = {0};  // src: GUESS (medium) releases the handle on scope exit
     BGSProcedureFollowExecState* exec = (BGSProcedureFollowExecState*)(((Struct_14046f500_args*)args)->execState);  // src: GUESS (medium)
-    Struct_14046f500_lookup* lookup = (Struct_14046f500_lookup*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 5u, (Struct_14044bcd0*)((Struct_14046f500_args_b*)(*args))->parameterContext);  // src: GUESS (low)
+    Struct_14046f500_lookup* lookup = (Struct_14046f500_lookup*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 5u, (BGSPackageDataList*)((Struct_14046f500_args_b*)(*args))->parameterContext);  // src: GUESS (low)
     bool forceFlag = false;  // src: GUESS (low)
     if (lookup)
         forceFlag = ((lookup->flags) >> 1) & 1;
     float minVal = *(float*)fFollowSlowdownZoneWidth;  // src: GUESS (medium)
-    lookup = (Struct_14046f500_lookup*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 2u, (Struct_14044bcd0*)((Struct_14046f500_args_b*)(*args))->parameterContext);  // src: GUESS (low)
+    lookup = (Struct_14046f500_lookup*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 2u, (BGSPackageDataList*)((Struct_14046f500_args_b*)(*args))->parameterContext);  // src: GUESS (low)
     if (lookup)
         minVal = lookup->zoneWidth;
     exec->followRadiusMin = minVal;
     float maxVal = *(float*)fFollowMatchSpeedZoneWidth;  // src: GUESS (medium)
-    lookup = (Struct_14046f500_lookup*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 3u, (Struct_14044bcd0*)((Struct_14046f500_args_b*)(*args))->parameterContext);  // src: GUESS (low)
+    lookup = (Struct_14046f500_lookup*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 3u, (BGSPackageDataList*)((Struct_14046f500_args_b*)(*args))->parameterContext);  // src: GUESS (low)
     if (lookup)
         maxVal = lookup->zoneWidth;
     exec->followRadiusMax = maxVal;

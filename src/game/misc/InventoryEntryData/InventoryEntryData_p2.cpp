@@ -2,8 +2,7 @@
 // Layout: types/InventoryEntryData.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with InventoryEntryData.cpp.
 #include "types/BSExtraData.h"
-#include "types/Struct_14022af40.h"
-#include "types/Struct_140228200.h"
+#include "types/_nested.h"
 #include "types/InventoryEntryData.h"
 #include "mem_tag_ref20_rwlock_guards.h"
 #include "types/BaseExtraList.h"
@@ -87,9 +86,9 @@ struct Hdr {
 // call sub_140156a90(item,true), unlock, then destroy and free the item (0x20 bytes).
 void InventoryEntryData::ClearExtraLists() {
     SKD_FN(140228200);
-    Struct_140228200* node = (Struct_140228200*)this->extraLists;  // src: GUESS (medium) list cursor over {item,next} nodes
-    Struct_14022af40* item;  // src: GUESS (medium) current list entry
-    while (node != 0 && (item = (Struct_14022af40*)node->extraList) != 0) {
+    clib::BSSimpleList<ExtraDataList*>* node = (clib::BSSimpleList<ExtraDataList*>*)this->extraLists;  // src: GUESS (medium) list cursor over {item,next} nodes
+    ExtraDataList* item;  // src: GUESS (medium) current list entry
+    while (node != 0 && (item = (ExtraDataList*)node->item) != 0) {
         node = node->next;
         {
             Guard g((char*)((Struct_140228200_item*)item)->_lock);  // entry lock is held while the list is reset
@@ -119,9 +118,9 @@ float InventoryEntryData::GetRoundedValue() {
 // sub_140228d80: scan linked list at self+8; first item passing sub_140164630 decides via sub_14015f0b0/sub_140164570, else true
 bool InventoryEntryData::HasNonStackableEntry(bool flag /* src: GUESS (low) */) {
     SKD_FN(140228d80);
-    Struct_140228200* listNode = (Struct_140228200*)this->extraLists;  // src: GUESS (medium)
+    clib::BSSimpleList<ExtraDataList*>* listNode = (clib::BSSimpleList<ExtraDataList*>*)this->extraLists;  // src: GUESS (medium)
     while (listNode) {
-        Struct_14022af40* item = (Struct_14022af40*)listNode->extraList;  // src: GUESS (medium)
+        ExtraDataList* item = (ExtraDataList*)listNode->item;  // src: GUESS (medium)
         if (!item)
             break;
         if (ExtraDataList_IsWorn((char*)item, 0, flag))
@@ -134,14 +133,14 @@ bool InventoryEntryData::HasNonStackableEntry(bool flag /* src: GUESS (low) */) 
 // sub_140229080  name: InventoryEntryData::SumListDeltas  // src: GUESS (confidence: medium) (sums a short per entry over the extra-list, gated by a predicate)
 int InventoryEntryData::SumListDeltas() {
     SKD_FN(140229080);
-    Struct_140228200* node = (Struct_140228200*)this->extraLists;  // src: GUESS (medium)
+    clib::BSSimpleList<ExtraDataList*>* node = (clib::BSSimpleList<ExtraDataList*>*)this->extraLists;  // src: GUESS (medium)
     int sum = 0;  // src: GUESS (medium)
     if (node == nullptr) {
         return 0;
     }
     do {
         // each node holds an ExtraDataList* item followed by the next node pointer
-        ExtraDataList* item = (ExtraDataList*)node->extraList;  // src: GUESS (medium)
+        ExtraDataList* item = (ExtraDataList*)node->item;  // src: GUESS (medium)
         if (item == nullptr) {
             return sum;
         }
@@ -160,9 +159,9 @@ int InventoryEntryData::SumListDeltas() {
 void InventoryEntryData::PruneExtraLists() {
     SKD_FN(1402291a0);
     // extraLists is the head of a singly linked list of nodes: [item, next].
-    Struct_140228200* node = (Struct_140228200*)this->extraLists;  // src: GUESS (medium)
-    while (node != nullptr && node->extraList != nullptr) {
-        BaseExtraList* item = (BaseExtraList*)node->extraList;  // src: GUESS (medium)
+    clib::BSSimpleList<ExtraDataList*>* node = (clib::BSSimpleList<ExtraDataList*>*)this->extraLists;  // src: GUESS (medium)
+    while (node != nullptr && node->item != nullptr) {
+        BaseExtraList* item = (BaseExtraList*)node->item;  // src: GUESS (medium)
         char outBuf[8];  // src: GUESS (low)
         int* outFlag = ExtraDataList_GetOriginalReference(item, outBuf);  // src: GUESS (low)
         if (*outFlag != 0) {

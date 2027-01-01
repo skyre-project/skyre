@@ -11,15 +11,11 @@ static_assert(sizeof(Struct_141348b70_self) == 0x18, "Struct_141348b70_self layo
 }
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
-extern "C" void* sub_141348b70(Struct_141348b70_self* self) {
-    try {
-        void* p = self->unk10;
-        void* r = g_bnet_ModDetails_dtor_ptr;
-        if (p && g_bnet_ModDetails_dtor_pItem) {
-            if (r) return ((void* (*)(void*))r)(p);
-        }
-        return r;
-    } catch (...) {
-        throw;
+extern "C" void* sub_141348b70(Struct_141348b70_self* self) throw(...) {
+    void* p = self->unk10;
+    void* r = g_bnet_ModDetails_dtor_ptr;
+    if (p && g_bnet_ModDetails_dtor_pItem) {
+        if (r) return ((void* (*)(void*))r)(p);
     }
+    return r;
 }

@@ -4,7 +4,7 @@
 // Clears both fields in every path.
 #include "types/PlayerCharacter.h"
 #include "types/TESForm.h"
-#include "types/Struct_1406de5c0.h"
+#include "types/ActorEquipManager.h"
 #include "types/SpellItem.h"
 #include "global_names.h"  // global names
 struct Actor;
@@ -42,7 +42,7 @@ extern "C" void sub_140a66ff0(Struct_140a66ff0_self* self) {
             return;
         }
         PlayerCharacter* contextB = g_pPlayer;  // src: GUESS (low)
-        Struct_1406de5c0* contextA = (Struct_1406de5c0*)ActorEquipManager_pInstance;  // src: GUESS (low)
+        ActorEquipManager* contextA = (ActorEquipManager*)ActorEquipManager_pInstance;  // src: GUESS (low)
         Opaque_140a66ff0_key* key = (Opaque_140a66ff0_key*)BGSEquipSlot_GetVoiceSlot();  // src: GUESS (medium)
         ActorEquipManager_EquipSpell(contextA, contextB, (SpellItem*)self->previousItem, (const BGSEquipSlot*)key);
         self->previousShout = 0;

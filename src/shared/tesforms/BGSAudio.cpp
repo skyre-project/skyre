@@ -12,7 +12,6 @@
 #include <stddef.h>
 #include "polymorphic_object.h"
 #include "types/TESForm.h"
-#include "types/Struct_1401bb0c0.h"
 #include "types/NiNode.h"
 #include "types/BSFadeNode.h"
 #include "types/BSResource__ID.h"
@@ -49,7 +48,7 @@ extern "C" unsigned DAT_1420b3c6c;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" long long FormToSoundDescriptor_BGSSoundDescriptorForm(TESForm* p, long long outPtr);  // 140559d00
 struct Opaque_140559790_extra;
-extern "C" TESForm* BGSAudio_FindSoundForm(Struct_1401bb0c0* p);  // 140559b30
+extern "C" TESForm* BGSAudio_FindSoundForm(const char* p);  // 140559b30
 struct BSAudioManager;
 struct BSISoundDescriptor;
 struct NiAVObject;
@@ -151,7 +150,7 @@ long long BGSAudio::ResolveSoundID(unsigned int formID /* src: GUESS (medium) */
 // sub_140559790  name: BGSAudio::ResolveSoundName  // src: FO4_PDB (order: between 140559570 and 1405598c0; same size, bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 30, here 30)
 // sub_140559790: forwards a2 through sub_140559b30(a1), then tail-calls sub_140559d00(result, a2)
 // static
-void* BGSAudio::ResolveSoundName(Struct_1401bb0c0* source /* src: GUESS (low) */, void* extra__p) {
+void* BGSAudio::ResolveSoundName(const char* source /* src: GUESS (low) */, void* extra__p) {
     SKD_FN(140559790);
     Opaque_140559790_extra* extra /* src: GUESS (low) */ = (Opaque_140559790_extra*)extra__p;
     TESForm* converted = BGSAudio_FindSoundForm(source);  // src: GUESS (low)
@@ -227,9 +226,9 @@ BGSSoundDescriptorForm* BGSAudio::GetSoundDescriptor(unsigned formKey /* src: GU
 // sub_140559a70  name: BGSAudio::GetSoundDescriptor  // src: FO4_PDB (order: between 140559970 and 140559ad0; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 72, here 76)
 // sub_140559a70 -- p = sub_140559b30(); if p: kind (p+0x1a)==0xf -> ensure resolved (flag bit3 of p->+0x10, else vfn[0x13](p)), return p->+0x30; kind==0x80 -> return p; else 0. (src: GUESS (low))
 // static
-BGSSoundDescriptorForm* BGSAudio::GetSoundDescriptor_140559a70(Struct_1401bb0c0* ref /* src: GUESS (low) */) {
+BGSSoundDescriptorForm* BGSAudio::GetSoundDescriptor_140559a70(const char* ref /* src: GUESS (low) */) {
     SKD_FN(140559a70);
-    TESForm* baseForm = ((TESForm * (*)(void*)) BGSAudio_FindSoundForm)(ref);  // src: GUESS (medium)
+    TESForm* baseForm = ((TESForm * (*)(void*)) BGSAudio_FindSoundForm)((void*)ref);  // src: GUESS (medium)
     TESForm* resolved = nullptr;  // src: GUESS (high)
     if (baseForm != nullptr) {
         // kind 0x0F: lazily resolve the form (flag bit 3 of +0x10), then return its cached +0x30 pointer
@@ -261,7 +260,7 @@ void BGSAudio::RegisterSoundForm(const char* name /* src: GUESS (high) */, TESSo
 // sub_140559b30  name: BGSAudio::FindSoundForm  // src: FO4_PDB (order: between 140559ad0 and 140559da0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 167, here 133)
 // sub_140559b30 -- id -> object via global hash table (bucket stride 0x18, chained, sentinel DAT_1420b3c70)
 // static
-TESForm* BGSAudio::FindSoundForm(Struct_1401bb0c0* editorId /* src: GUESS (medium) */) {
+TESForm* BGSAudio::FindSoundForm(const char* editorId /* src: GUESS (medium) */) {
     SKD_FN(140559b30);
     int key = 0;  // src: GUESS (medium) -- hashed lookup key derived from editorId
     if (editorId) {

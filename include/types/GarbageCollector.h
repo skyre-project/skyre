@@ -37,8 +37,8 @@ struct GarbageCollector : public BSTSingletonSDM, public BSTEventSink {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Add(TESObjectREFR* ref__p /* src: GUESS (medium) */, bool detach /* src: GUESS (low) */); // sub_14064dab0
-    SKD_METHOD void Add(long long* obj /* src: GUESS (medium) */);              // sub_14064df30
-    SKD_METHOD void Add(BSFadeNode* object /* src: GUESS (medium) */);          // sub_14064e180
+    __declspec(noinline) void Add(long long* obj /* src: GUESS (medium) */);              // sub_14064df30
+    __declspec(noinline) void Add(BSFadeNode* object /* src: GUESS (medium) */);          // sub_14064e180
     SKD_METHOD void QueueDeferredRelease(long long* pendingItem /* src: GUESS (high) */); // sub_14064e290
     SKD_METHOD unsigned DeferredRelease(volatile long** lockRef /* src: GUESS (medium) */); // sub_14064e400
     SKD_METHOD void RegisterHandle(long long* item /* src: GUESS (medium) */); // sub_14064e550

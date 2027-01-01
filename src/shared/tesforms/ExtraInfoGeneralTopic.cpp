@@ -32,17 +32,13 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 ExtraInfoGeneralTopic* ExtraInfoGeneralTopic::Construct() {
     SKD_FN(1401817b0);
     Opaque_1401817b0_infoData* infoData = 0;  // src: GUESS (medium)
-    try {
-        this->next = 0;
-        (*(void**)(this)) = ExtraInfoGeneralTopic_vftable;
-        // one-time init guard for the memory manager
-        Opaque_1401817b0_payloadMem* payloadMem = (Opaque_1401817b0_payloadMem*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
-        if (payloadMem)
-            infoData = (Opaque_1401817b0_infoData*)sub_1405ed6b0(payloadMem);
-        this->infoGen = infoData;
-    } catch (...) {
-        throw;
-    }
+    this->next = 0;
+    (*(void**)(this)) = ExtraInfoGeneralTopic_vftable;
+    // one-time init guard for the memory manager
+    Opaque_1401817b0_payloadMem* payloadMem = (Opaque_1401817b0_payloadMem*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
+    if (payloadMem)
+        infoData = (Opaque_1401817b0_infoData*)sub_1405ed6b0(payloadMem);
+    this->infoGen = infoData;
     return this;  // src: GUESS (low)
 }
 

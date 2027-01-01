@@ -270,18 +270,14 @@ long long* FloatingQuestMarker::RegisterHUDComponent(Struct_14093a090* ctx /* sr
 // sub_14093bda0: teardown of +0x88 (flag 0x40 in +0x90), sub_14093ba60, optional sub_1415a743c; returns this.
 FloatingQuestMarker* FloatingQuestMarker::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14093bda0);
-    try {
-        BSTArray_GFxValue_BSTArrayHeapAllocator_dtor(&this->markerClips);
-        // flag 0x40 in unk90 marks the GFx value at +0x88 as owned
-        if ((this->unk90 & 0x40) != 0) {
-            GFxValue_ObjectInterface_ObjectRelease(this->markerObjectInterface, (char*)&this->markerObjectInterface, (int*)this->unk98);
-            this->markerObjectInterface = 0;
-        }
-        this->Teardown();
-        if (freeSelf & 1)
-            operator_delete_sized(this, 0xb8);
-    } catch (...) {
-        throw;
+    BSTArray_GFxValue_BSTArrayHeapAllocator_dtor(&this->markerClips);
+    // flag 0x40 in unk90 marks the GFx value at +0x88 as owned
+    if ((this->unk90 & 0x40) != 0) {
+        GFxValue_ObjectInterface_ObjectRelease(this->markerObjectInterface, (char*)&this->markerObjectInterface, (int*)this->unk98);
+        this->markerObjectInterface = 0;
     }
+    this->Teardown();
+    if (freeSelf & 1)
+        operator_delete_sized(this, 0xb8);
     return this;
 }

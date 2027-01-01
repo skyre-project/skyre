@@ -167,36 +167,32 @@ void FileFinder::DeleteFileNameList(void* list__p) {
     SKD_FN(140eb3930);
     Node** list /* src: GUESS (medium) */ = (Node**)list__p;
     if (*list) {
-        try {
-            while (true) {
-                Node* cur = *list;  // src: GUESS (medium)
-                if (!cur->next && !cur->item) {
-                    // last node: clear and free it, empty the list
-                    if (cur) {
-                        cur->item = nullptr;
-                        operator_delete_sized(cur, 0x10);
-                    }
-                    *list = nullptr;
-                    return;
+        while (true) {
+            Node* cur = *list;  // src: GUESS (medium)
+            if (!cur->next && !cur->item) {
+                // last node: clear and free it, empty the list
+                if (cur) {
+                    cur->item = nullptr;
+                    operator_delete_sized(cur, 0x10);
                 }
-                Opaque_140eb3930_item* item = (Opaque_140eb3930_item*)cur->item;  // src: GUESS (medium)
-                // release the item through the memory manager
-                MemoryManager::Instance().Deallocate(item, false);
-                Node* head = *list;  // src: GUESS (medium)
-                Node* next = head->next;  // src: GUESS (medium)
-                if (next) {
-                    // pull the following node into the head and free it
-                    head->next = next->next;
-                    head->item = next->item;
-                    next->next = nullptr;
-                    next->item = nullptr;
-                    operator_delete_sized(next, 0x10);
-                } else {
-                    head->item = nullptr;
-                }
+                *list = nullptr;
+                return;
             }
-        } catch (...) {
-            throw;
+            Opaque_140eb3930_item* item = (Opaque_140eb3930_item*)cur->item;  // src: GUESS (medium)
+            // release the item through the memory manager
+            MemoryManager::Instance().Deallocate(item, false);
+            Node* head = *list;  // src: GUESS (medium)
+            Node* next = head->next;  // src: GUESS (medium)
+            if (next) {
+                // pull the following node into the head and free it
+                head->next = next->next;
+                head->item = next->item;
+                next->next = nullptr;
+                next->item = nullptr;
+                operator_delete_sized(next, 0x10);
+            } else {
+                head->item = nullptr;
+            }
         }
     } else {
         *list = nullptr;

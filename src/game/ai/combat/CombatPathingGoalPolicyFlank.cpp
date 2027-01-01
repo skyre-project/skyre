@@ -89,23 +89,19 @@ char* CombatPathingGoalPolicyFlank::sub_14089c9f0(Struct_140860ba0* other /* src
 // static
 int CombatPathingGoalPolicyFlank::GetClassType() {
     SKD_FN(14089d8a0);
-    try {
-        unsigned int tlsSlotIndex = g_tls_index;  // src: GUESS (medium)
-        char* tlsBlock = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-        // Fast path: the per-thread epoch slot is already at or past the global guard.
-        if (CombatPathingGoalPolicyFlank_GetClassType_guard <= ((Struct_14089d8a0_tlsBlock*)(((char**)tlsBlock)[(unsigned long long)tlsSlotIndex]))->initThreadEpoch)
-            return CombatPathingGoalPolicyFlank_GetClassType_static_int;
-        crt_Init_thread_header(&CombatPathingGoalPolicyFlank_GetClassType_guard);
-        if (CombatPathingGoalPolicyFlank_GetClassType_guard != -1)
-            return CombatPathingGoalPolicyFlank_GetClassType_static_int;
-        unsigned int policyId = 0;  // src: GUESS (high)
-        BSCRC32_GenerateCRC_e2240(&policyId, "CombatPathingGoalPolicyFlank", 0);
-        CombatPathingGoalPolicyFlank_GetClassType_static_int = policyId;
-        crt_Init_thread_footer(&CombatPathingGoalPolicyFlank_GetClassType_guard);
+    unsigned int tlsSlotIndex = g_tls_index;  // src: GUESS (medium)
+    char* tlsBlock = (char*)__readgsqword(0x58);  // src: GUESS (medium)
+    // Fast path: the per-thread epoch slot is already at or past the global guard.
+    if (CombatPathingGoalPolicyFlank_GetClassType_guard <= ((Struct_14089d8a0_tlsBlock*)(((char**)tlsBlock)[(unsigned long long)tlsSlotIndex]))->initThreadEpoch)
         return CombatPathingGoalPolicyFlank_GetClassType_static_int;
-    } catch (...) {
-        throw;
-    }
+    crt_Init_thread_header(&CombatPathingGoalPolicyFlank_GetClassType_guard);
+    if (CombatPathingGoalPolicyFlank_GetClassType_guard != -1)
+        return CombatPathingGoalPolicyFlank_GetClassType_static_int;
+    unsigned int policyId = 0;  // src: GUESS (high)
+    BSCRC32_GenerateCRC_e2240(&policyId, "CombatPathingGoalPolicyFlank", 0);
+    CombatPathingGoalPolicyFlank_GetClassType_static_int = policyId;
+    crt_Init_thread_footer(&CombatPathingGoalPolicyFlank_GetClassType_guard);
+    return CombatPathingGoalPolicyFlank_GetClassType_static_int;
 }
 
 // sub_140899d90  name: CombatPathingGoalPolicyFlank::SaveGame  // src: FO4_PDB (order: between 140899c20 and 14089af30; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 43, here 43)

@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_141263010_self) == 0x28, "Struct_141263010_self layo
 extern "C" void FixedString_Append_70a00(long long* target, long long from, unsigned long long size);  // 141270a00
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_141263010(Struct_141263010_self* self, long long* source /* src: GUESS (medium) */) {
+extern "C" void* sub_141263010(Struct_141263010_self* self, long long* source /* src: GUESS (medium) */) throw(...) {
     self->begin = 0;
     self->end = 0;
     self->capacityEnd = 0;
@@ -27,10 +27,6 @@ extern "C" void* sub_141263010(Struct_141263010_self* self, long long* source /*
     long long* text = (long long*)source[0];
     if ((long long*)source[2] == text)
         text = source + 4;
-    try {
-        FixedString_Append_70a00((long long*)self, (long long)text, size);
-    } catch (...) {
-        throw;
-    }
+    FixedString_Append_70a00((long long*)self, (long long)text, size);
     return self;
 }

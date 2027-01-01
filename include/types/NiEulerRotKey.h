@@ -16,5 +16,5 @@ struct NiEulerRotKey {
     static SKD_METHOD void DeleteArray(char* elements /* src: GUESS (medium) */); // sub_140f6dfa0
     static SKD_METHOD __int64 FillDerivedVals(void* self__p); // sub_140f6e440
     SKD_METHOD long long ReplaceKeys(unsigned char slot /* src: GUESS (medium) */, int value /* src: GUESS (low) */, void* newPtr__p); // sub_140f6e540
-    static SKD_METHOD void* CreateArray(unsigned int count /* src: GUESS (high) */); // sub_140f6dee0
+    static __declspec(noinline) void* CreateArray(unsigned int count /* src: GUESS (high) */); // sub_140f6dee0
 };

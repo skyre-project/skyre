@@ -10,14 +10,14 @@
 #include "types/BSPathingLocation.h"
 #include "types/BSPathingCell.h"
 #include "types/Struct_1408df400.h"
-#include "types/Struct_14036d610.h"
+#include "types/BSScrapNavmeshInfoPath.h"
 #include "types/PathingLockData.h"
 #include <stdint.h>
 #include <string.h>
 #include "types/NiRefObject.h"
 #include "types/BSPathingLocation.h"
 #include "types/BSPathingLocation.h"
-#include "types/Struct_140650a90.h"
+#include "types/BSPathManager.h"
 #include "types/CombatPathingRequest.h"
 #include "types/Struct_1411b6900.h"
 #include "global_names.h"  // global names
@@ -25,7 +25,7 @@
 #include <stddef.h>
 #include "types/CombatNavmeshSearchT.h"
 #include "array_element.h"
-#include "types/Struct_140502030.h"
+#include "types/BSPathingSolution.h"
 
 namespace {
 // Struct_AssignRef_a1_3: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -253,7 +253,7 @@ extern "C" Rec* BSPathingLocation_ctor_b6900(void* self, void* src, uint64_t own
 extern "C" unsigned long long BSPathingLocation_GetBestNavMeshInfo(char* a);  // 1411b6dc0
 extern "C" char* BSPathingLocation_GetCell(char* a);  // 1411b7070
 extern "C" void BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70b0
-extern "C" Struct_14036d610* BSScrapNavmeshInfoPath_ctor(char* self);  // 1411b8d60
+extern "C" BSScrapNavmeshInfoPath* BSScrapNavmeshInfoPath_ctor(char* self);  // 1411b8d60
 extern "C" void* BSNavmeshInfoSearch_ctor(void* self);  // 1411c7d90
 extern "C" void BSNavmeshInfoSearch_dtor(void** a);  // 1411c7ea0
 extern "C" bool BSNavmeshInfoSearch_Pathfind(char* self, PathingLockData* lockData, unsigned* start, long long startMesh, unsigned* goal, long long goalMesh, char* path, unsigned doorLockDisposition, char isReversed);  // 1411c8700
@@ -467,7 +467,7 @@ struct ScrapArray_1408e0760 {
     unsigned int pad1c;
 };
 }
-extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
+extern "C" BSPathManager* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" char BSTArray_CopyTo_f3240(void* src, void* dst);  // 1404f3240
 extern "C" bool CombatRayCastPath_BuildPath(char* self, const Rec_1408e0760* rec1, const Rec_1408e0760* rec2);  // 1408de1d0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -613,7 +613,7 @@ __forceinline void PushEntry(char* mgr, Obj48 val) {
     float x = NiPoint3_ZERO;
     float y = g_HighProcessData_ctor_float;
     float z = g_HighProcessData_ctor_float_2;
-    char* arr = (char*)&((Struct_140502030*)mgr)->pathPoints;
+    char* arr = (char*)&((BSPathingSolution*)mgr)->currentPathingNodes.data;
     IAllocatorFunctor_1408e0c90 func;
     func.vtbl = ((void**)vtbl_1417e16e8);
     func.alloc = arr;
@@ -1012,7 +1012,7 @@ void CombatPathBuilderStandard::BuildStraightRaycastPath() {
         ScrapTemp arr;
         {
             RefPtr ref(rayState->rayCastPath);
-            Struct_140650a90* mgr = BSPathManager_GetSingleton();
+            BSPathManager* mgr = BSPathManager_GetSingleton();
             rayState->rayCastStatus = BSPathManager_GetRayCastPath(
                 (long long*)mgr,
                 (unsigned long long*)&ref.p,

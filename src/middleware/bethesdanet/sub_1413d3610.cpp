@@ -16,18 +16,14 @@ extern "C" void* bnet_StringLength(void* p);  // 14128eb90
 extern "C" void FixedStringW_Assign_Utf8_d6de0(void* a, void* b, unsigned long long n);  // 1413d6de0
 
 // Zero-init a 0x22-byte string-like record, then assign it via sub_1413d6de0 with length+1.
-extern "C" void* sub_1413d3610(Struct_1413d3610_a1* self, void* object /* src: GUESS (low) */) {
-    try {
-        self->begin = 0;
-        self->end = 0;
-        self->capacityEnd = 0;
-        self->length = 0;
-        self->inlineText = 0;
-        self->end = self->begin;
-        unsigned long long n = (unsigned long long)bnet_StringLength(object);
-        FixedStringW_Assign_Utf8_d6de0(self, object, n + 1);
-        return self;
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_1413d3610(Struct_1413d3610_a1* self, void* object /* src: GUESS (low) */) throw(...) {
+    self->begin = 0;
+    self->end = 0;
+    self->capacityEnd = 0;
+    self->length = 0;
+    self->inlineText = 0;
+    self->end = self->begin;
+    unsigned long long n = (unsigned long long)bnet_StringLength(object);
+    FixedStringW_Assign_Utf8_d6de0(self, object, n + 1);
+    return self;
 }

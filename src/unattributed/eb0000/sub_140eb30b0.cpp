@@ -1,7 +1,6 @@
 // name: BSResource::OpenStream  // src: GUESS (confidence: medium) (resolves path via global manager, then wraps the stream object; mode 1 opens directly)
 // sub_140eb30b0 - open an archive stream (mode 1 = direct, else resolve then wrap) via the file manager.
 #include "types/MemoryManager.h"
-#include "types/Struct_14060a920.h"
 #include "types/BSFile.h"
 #include "fixed_string_form_externs.h"
 
@@ -13,7 +12,7 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 void* ArchiveManager_GetFile(void* buf, long long arg, unsigned mask);
 }
 
-extern "C" void* sub_140eb30b0(const Struct_14060a920* name /* src: GUESS (medium) */, unsigned int mode /* src: GUESS (high) */, unsigned int arg /* src: GUESS (medium) */) {
+extern "C" void* sub_140eb30b0(const char* name /* src: GUESS (medium) */, unsigned int mode /* src: GUESS (high) */, unsigned int arg /* src: GUESS (medium) */) {
     long long argExt = arg;  // src: GUESS (medium)
     void* result = 0;  // src: GUESS (medium)
     char resolveBuf[784];  // src: GUESS (medium)

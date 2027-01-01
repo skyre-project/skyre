@@ -1,5 +1,6 @@
 // CombatDisableActionController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatDisableActionController.h
+#include "static_name_hash.h"
 #include "types/CombatDisableActionController.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
@@ -92,9 +93,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" int DAT_143255590;
 extern "C" unsigned DAT_14325558c;
 extern "C" unsigned int DAT_14369a278;
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_1408bcb50  name: CombatDisableActionController::CombatDisableActionController  // src: FO4_PDB (order: between 1408bc6b0 and 1408bcc40; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 86, here 100)
 char* CombatDisableActionController::Construct(Actor* target /* src: GUESS (medium) */) {
@@ -190,22 +188,8 @@ CombatDisableActionController* CombatDisableActionController::DeletingDtor(unsig
 }
 
 // sub_1408c21b0  name: CombatDisableActionController::GetObjectType  // src: LE_MAP (?GetObjectType@CombatDisableActionController@@UBEIXZ, matched by vtable slot 0x2 of CombatDisableActionController)
-// sub_1408c21b0: TLS-guarded lazy init returning cached dword for "CombatDisableActionController".
 unsigned CombatDisableActionController::GetObjectType_1408c21b0() {
     SKD_FN(1408c21b0);
-    try {
-        unsigned tlsSlot = g_tls_index;  // src: GUESS (high) TLS slot index read from global
-        // per-thread block selected by TLS slot; its +0x2a08 holds a generation counter
-        ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium) per-thread data block
-        if (CombatDisableActionController_GetObjectType_c21b0_guard <= threadBlock->initThreadEpoch)
-            return CombatDisableActionController_GetObjectType_c21b0_static_int;
-        crt_Init_thread_header(&CombatDisableActionController_GetObjectType_c21b0_guard);
-        if (CombatDisableActionController_GetObjectType_c21b0_guard != -1)
-            return CombatDisableActionController_GetObjectType_c21b0_static_int;
-        CombatDisableActionController_GetObjectType_c21b0_static_int = BSCRC32_Hash("CombatDisableActionController");
-        crt_Init_thread_footer(&CombatDisableActionController_GetObjectType_c21b0_guard);
-        return CombatDisableActionController_GetObjectType_c21b0_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatDisableActionController");
+    return type;
 }

@@ -18,20 +18,16 @@ struct Holder12af2c0 {
 };
 
 }  // namespace
-extern "C" void* sub_1412af2c0(Struct_1412af2c0_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void** buffer /* src: GUESS (medium) */, size_t room /* src: GUESS (medium) */) {
+extern "C" void* sub_1412af2c0(Struct_1412af2c0_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void** buffer /* src: GUESS (medium) */, size_t room /* src: GUESS (medium) */) throw(...) {
     void* unk08 = self->unk08;
     Holder12af2c0 h;
     void** r;
-    try {
-        r = (void**)bnet_std_Functional_Functional_Allocate(&h, &unk08, buffer, room);
-        ((void**)out)[0] = r[0];
-        ((void**)out)[1] = r[1];
-        r[0] = 0;
-        r[1] = 0;
-        if (h.fn)
-            h.fn(h.p);
-    } catch (...) {
-        throw;
-    }
+    r = (void**)bnet_std_Functional_Functional_Allocate(&h, &unk08, buffer, room);
+    ((void**)out)[0] = r[0];
+    ((void**)out)[1] = r[1];
+    r[0] = 0;
+    r[1] = 0;
+    if (h.fn)
+        h.fn(h.p);
     return out;
 }

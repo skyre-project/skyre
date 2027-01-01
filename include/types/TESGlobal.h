@@ -101,7 +101,7 @@ struct TESGlobal : public TESForm {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESGlobal* Construct();                  // sub_140340920
     SKD_METHOD void Destruct();                         // sub_140340960
-    SKD_METHOD TESGlobal* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140340b80
+    __declspec(noinline) TESGlobal* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140340b80
 };
 
 static_assert(sizeof(TESGlobal) == 0x38, "TESGlobal layout");

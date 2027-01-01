@@ -84,7 +84,7 @@ struct MapMenu : public IMenu, public BSTEventSinkT<MenuOpenCloseEvent>, public 
     SKD_METHOD void UpdateEdgePan(float scale /* src: GUESS (low) */); // sub_14099d820
     SKD_METHOD void PlaceMarker();                      // sub_14099e7f0
     SKD_METHOD long long OnWorldStateEnter();           // sub_14099f000
-    SKD_METHOD MapMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14099f950
+    __declspec(noinline) MapMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14099f950
     virtual SKD_METHOD BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent* a_event_ /* src: COMMONLIB (high) */, BSTEventSourceT<MenuOpenCloseEvent>* a_eventSource) override; // base BSTEventSink<MenuOpenCloseEvent> at 30, slot 001  sub_14099d000
     SKD_METHOD unsigned long long ExecutePick();           // sub_14099ea50
     SKD_METHOD char ShowCurrentLocation();              // sub_14099ec70

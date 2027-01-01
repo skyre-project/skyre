@@ -13,7 +13,7 @@
 #include "types/ActorValueOwner.h"
 #include "types/Struct_1407f1cc0.h"
 #include "types/MagicTarget.h"
-#include "types/Struct_14067f1d0.h"
+#include "types/BGSBodyPart.h"
 #include "types/BGSBodyPartData.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -205,14 +205,14 @@ void HitData::DetermineOutcome() {
             if (*(int*)&this->damageLimb != -1) {
                 BGSBodyPartData* node = Actor_GetBodyPartData((char*)actor);  // src: GUESS (low)
                 if (node) {
-                    Struct_14067f1d0* entry = (Struct_14067f1d0*)node->GetBodyPart(this->damageLimb);  // src: GUESS (low)
+                    BGSBodyPart* entry = (BGSBodyPart*)node->GetBodyPart(this->damageLimb);  // src: GUESS (low)
                     if (entry) {
-                        unsigned char entryFlags = entry->unk7C;  // src: GUESS (low)
+                        unsigned char entryFlags = (*(char*)&entry->flags);  // src: GUESS (low)
                         if (entryFlags & 8) {
-                            count = (unsigned char)entry->unk81;
+                            count = (unsigned char)(*(char*)&entry->explosionChance);
                             flag = (entryFlags & 0x40) != 0;
                             forceBit = (entryFlags & 0x40) != 0 && count >= 0x64;
-                            float val = static_cast<ActorValueOwner&>(*actor).GetActorValue((unsigned)(signed char)entry->unk7F);  // src: GUESS (low)
+                            float val = static_cast<ActorValueOwner&>(*actor).GetActorValue((unsigned)(signed char)(*(char*)&entry->actorValue));  // src: GUESS (low)
                             if (val > 0.0f && (val - this->targetedLimbDamage) <= 0.0f)
                                 this->flags |= 0x100u;
                         }

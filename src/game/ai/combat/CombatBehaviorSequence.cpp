@@ -9,10 +9,10 @@
 #include "global_names.h"  // global names
 #include "types/BGSLoadGameBuffer.h"
 #include <intrin.h>
+#include "new_object.h"
 extern "C" char DAT_141957ee8[];
 struct CombatBehaviorTreeNode;
 struct MemoryManager;
-extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* node /* src: GUESS (medium) */);
 namespace {
 struct Struct_14086f9e0_obj;
 }
@@ -42,28 +42,27 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" void CombatBehaviorThread_Descend(void* a, void* b);
 
+MADE_BY(CombatBehaviorTreeNode_Base, 0x28, 1408752f0);
+namespace made {
+namespace {
+// zeroed before its constructor runs
+struct CombatBehaviorTreeNode : CombatBehaviorTreeNode_Base {};
+}
+}  // namespace made
+namespace made {
+namespace {
+struct CombatBehaviorTreeNodeObject_CombatBehaviorSequence : CombatBehaviorTreeNode {
+    __forceinline CombatBehaviorTreeNodeObject_CombatBehaviorSequence() : CombatBehaviorTreeNode() { vtable = CombatBehaviorTreeNodeObject_CombatBehaviorSequence_vftable; }
+};
+}
+}  // namespace made
+
 // sub_140878770  name: CombatBehaviorSequence::Create  // src: GUESS (confidence: medium) (allocates 0x28 node via MemoryManager, runs node base ctor, sets vtable, returns it; callers build c)
 // sub_140878770: allocate 0x28-byte CombatBehaviorSequence node via MM, zero fields, run base ctor, set vtable; null on alloc failure.
 // static
 CombatBehaviorTreeNode* CombatBehaviorSequence::Create() {
     SKD_FN(140878770);
-    CombatBehaviorTreeNodeObject* node;  // src: GUESS (medium)
-    try {
-        node = (CombatBehaviorTreeNodeObject*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (low)
-        if (!node)
-            return nullptr;
-        // Zero the 0x28-byte node before running the base constructor.
-        ((unsigned long long*)node)[0] = 0;
-        node->name.data = 0;
-        node->parent = 0;
-        node->children = 0;
-        *(unsigned long long*)&node->childCount = 0;
-        CombatBehaviorTreeNode_ctor(node);  // src: GUESS (low)
-        *(void**)node = CombatBehaviorTreeNodeObject_CombatBehaviorSequence_vftable;
-        return node;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (CombatBehaviorTreeNode*)new made::CombatBehaviorTreeNodeObject_CombatBehaviorSequence;
 }
 
 // sub_14086f9e0  name: CombatBehaviorSequence::LoadGame  // src: FO4_PDB (CombatBehaviorSequence::LoadGame, confidence: medium; stands at the same place in 1 paired function; 3 neighbours of the same source file paired; size 0.93; callees same 1, other 1)
@@ -72,20 +71,16 @@ CombatBehaviorTreeNode* CombatBehaviorSequence::Create() {
 long long CombatBehaviorSequence::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(14086f9e0);
     int* result /* src: GUESS (medium) */ = (int*)this;
-    try {
-        char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium) (TLS block base via gs:[0x58])
-        unsigned long long tlsSlot = g_tls_index;  // src: GUESS (medium) (index into TLS array)
-        Struct_14086f9e0_tlsBlock* tlsBlock = (Struct_14086f9e0_tlsBlock*)*(char**)(tlsBase + tlsSlot * 8);  // src: GUESS (medium) (per-thread block)
-        Struct_14086f9e0_obj* obj = tlsBlock->currentThread;  // src: GUESS (low) (object held at block +0x6a0)
-        Opaque_14086f9e0_inner* inner = (Opaque_14086f9e0_inner*)obj->currentNode;  // src: GUESS (low) (sub-object at +0x138)
-        Opaque_14086f9e0_outValue* outValue = 0;  // src: GUESS (medium) (stack out-slot shared by both helpers)
-        buf->LoadStringA_140637c30(&outValue);
-        *result = CombatBehaviorTreeNode_FindChildIndex(inner, &outValue);
-        // sub_140eb1100 is BSFixedString::Release on the string filled by ReadString.
-        return ((long long (*)(void*))BSFixedString_Release)(&outValue);
-    } catch (...) {
-        throw;
-    }
+    char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium) (TLS block base via gs:[0x58])
+    unsigned long long tlsSlot = g_tls_index;  // src: GUESS (medium) (index into TLS array)
+    Struct_14086f9e0_tlsBlock* tlsBlock = (Struct_14086f9e0_tlsBlock*)*(char**)(tlsBase + tlsSlot * 8);  // src: GUESS (medium) (per-thread block)
+    Struct_14086f9e0_obj* obj = tlsBlock->currentThread;  // src: GUESS (low) (object held at block +0x6a0)
+    Opaque_14086f9e0_inner* inner = (Opaque_14086f9e0_inner*)obj->currentNode;  // src: GUESS (low) (sub-object at +0x138)
+    Opaque_14086f9e0_outValue* outValue = 0;  // src: GUESS (medium) (stack out-slot shared by both helpers)
+    buf->LoadStringA_140637c30(&outValue);
+    *result = CombatBehaviorTreeNode_FindChildIndex(inner, &outValue);
+    // sub_140eb1100 is BSFixedString::Release on the string filled by ReadString.
+    return ((long long (*)(void*))BSFixedString_Release)(&outValue);
 }
 
 // sub_14086f890  name: CombatBehaviorSequence::Enter  // src: COMMUNITY (CrashLogger; the code agrees: descends into current child index of the sequence)

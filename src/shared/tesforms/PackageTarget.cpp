@@ -1,10 +1,10 @@
 // PackageTarget: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PackageTarget.h
 #include "types/PackageTarget.h"
-#include "types/Struct_1404a5a30.h"
+#include "types/AITargetContext.h"
 #include "types/TESObjectREFR.h"
 #include "mem_tag_field_vcall.h"
-#include "types/Struct_1404a5840.h"
+#include "types/PackageTarget.h"
 #include "types/TESFile.h"
 #include "types/_enums.h"
 #include "types/TESForm.h"
@@ -13,8 +13,7 @@
 #include "types/BGSSaveGameBuffer.h"
 #include <intrin.h>
 #include "types/BGSLoadGameBuffer.h"
-#include "types/Struct_1404a5840_1.h"
-#include "types/Struct_1404a5b20.h"
+#include "types/PACK_TARG_FILE.h"
 #include "types/PackageTargetCriteria.h"
 #include <stdint.h>
 #include "placeholder_slots.h"
@@ -83,20 +82,9 @@ static_assert(sizeof(Struct_1404a64c0_record_2) == 0x18, "Struct_1404a64c0_recor
 extern "C" char desc_1420de278[];
 extern "C" char desc_1420db9f8[];
 // sub_1404a5b80: returns uint32 at +8 if byte at +0 is 5, else -1
-namespace {
-// Struct_1404a5b80_a1: a record only this function uses, as far as it is known; src: SHAPE (used as PackageTarget by the code it comes from or goes to, field names from there)
-struct Struct_1404a5b80_a1 {
-    char targType;  // 00
-    unsigned char _pad_1[0x7];
-    unsigned int interruptTarg;  // 08
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404a5b80_a1) == 0x10, "Struct_1404a5b80_a1 layout");
-}
-
 // sub_1404a5a30  name: PackageTarget::GetRef  // src: LE_MAP (?GetRef@PackageTarget@@QBE?AV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BA@$09@@@@AAVAITargetContext@@@Z, matched by call graph: the one unmatched callee of a matched caller)
 // sub_1404a5a30 -- resolve a typed value-handle (kind byte at +0) into a 32-bit result via per-kind lookups
-unsigned* PackageTarget::GetRef(unsigned* result /* src: GUESS (medium) */, Struct_1404a5a30* ctx /* src: GUESS (low) */) {
+unsigned* PackageTarget::GetRef(unsigned* result /* src: GUESS (medium) */, AITargetContext* ctx /* src: GUESS (low) */) {
     SKD_FN(1404a5a30);
     PackageTarget* handle /* src: GUESS (medium) */ = this;
     unsigned tmp;  // src: GUESS (medium)
@@ -107,7 +95,7 @@ unsigned* PackageTarget::GetRef(unsigned* result /* src: GUESS (medium) */, Stru
         *result = handle->interruptTarg;
         break;
     case 3: {
-        TESObjectREFR* form = TESObjectREFR_GetLinkedRef((TESObjectREFR*)ctx->unk00, (kind == 3) ? *(void**)&handle->interruptTarg : (void*)0);  // src: GUESS (medium)
+        TESObjectREFR* form = TESObjectREFR_GetLinkedRef((TESObjectREFR*)ctx->user, (kind == 3) ? *(void**)&handle->interruptTarg : (void*)0);  // src: GUESS (medium)
         if (form != 0 && (form->_refCount & 0x3FF) == 0) {
             *result = BSUntypedPointerHandle_16_10_hNull;
             return result;
@@ -117,15 +105,15 @@ unsigned* PackageTarget::GetRef(unsigned* result /* src: GUESS (medium) */, Stru
         return result;
     }
     case 4:
-        if (ctx->unk08 != 0) {
-            unsigned* lookup = TESQuest_GetAliasedRef((TESQuest*)ctx->unk08, &tmp, handle->interruptTarg);  // src: GUESS (medium)
+        if (ctx->quest != 0) {
+            unsigned* lookup = TESQuest_GetAliasedRef((TESQuest*)ctx->quest, &tmp, handle->interruptTarg);  // src: GUESS (medium)
             *result = *lookup;
             return result;
         }
         break;
     case 5:
     case 6: {
-        unsigned* lookup = TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)ctx->unk00, &tmp);  // src: GUESS (medium)
+        unsigned* lookup = TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)ctx->user, &tmp);  // src: GUESS (medium)
         *result = *lookup;
         return result;
     }
@@ -177,12 +165,12 @@ void PackageTarget::SetTargReference(TESObjectREFR* apRef /* name src: FO4_PDB *
 
 // sub_1404a5d10  name: PackageTarget::Copy  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; PackageTarget::Copy: in the exe among the setters of PackageTarget; copies the type, the value and the distance of a target)
 // copies a type-tagged variant value (type byte at +0, payload at +8, extra dword at +0x10) from src into dst
-void PackageTarget::Copy(Struct_1404a5840* src) {
+void PackageTarget::Copy(PackageTarget* src) {
     SKD_FN(1404a5d10);
     PackageTarget* dst = this;
     if (src) {
-        PackageTarget_SetTargType(dst, src->targetType);
-        unsigned char type = src->targetType;  // src: GUESS (medium) variant type tag
+        PackageTarget_SetTargType(dst, src->targType);
+        unsigned char type = src->targType;  // src: GUESS (medium) variant type tag
         int intValue;  // src: GUESS (medium) payload read as 32-bit
         if (type)
             intValue = (*(int*)&BSUntypedPointerHandle_16_10_hNull);
@@ -191,7 +179,7 @@ void PackageTarget::Copy(Struct_1404a5840* src) {
         unsigned char dstType = *(unsigned char*)dst;  // src: GUESS (medium) type tag of dst before copy
         if (!dstType) {
             dst->interruptTarg = intValue;
-            type = src->targetType;
+            type = src->targType;
         }
         long long zeroQword = 0;  // src: GUESS (low) zero-initialised 64-bit payload
         long long qwordValue;  // src: GUESS (medium) payload read as 64-bit
@@ -201,7 +189,7 @@ void PackageTarget::Copy(Struct_1404a5840* src) {
             qwordValue = 0;  // src: GUESS (low)
         if (dstType == 1) {
             *(long long*)&dst->interruptTarg = qwordValue;
-            type = src->targetType;
+            type = src->targType;
         }
         int dwordValue;  // src: GUESS (medium) payload read as signed 32-bit
         if (type == 2)
@@ -210,7 +198,7 @@ void PackageTarget::Copy(Struct_1404a5840* src) {
             dwordValue = 0;  // src: GUESS (low)
         if (dstType == 2) {
             dst->interruptTarg = dwordValue;
-            type = src->targetType;
+            type = src->targType;
         }
         unsigned uintValue;  // src: GUESS (medium) payload read as unsigned 32-bit
         if (type == 4)
@@ -218,8 +206,8 @@ void PackageTarget::Copy(Struct_1404a5840* src) {
         else
             uintValue = 0xFFFFFFFFu;  // src: GUESS (low)
         if (dstType == 4) dst->interruptTarg = uintValue;
-        dst->value = src->unk10;
-        unsigned char srcType = src->targetType;  // src: GUESS (medium) re-read of source type tag
+        dst->value = src->value;
+        unsigned char srcType = src->targType;  // src: GUESS (medium) re-read of source type tag
         unsigned uintValue2;  // src: GUESS (low) unsigned payload for tag 5
         if (srcType == 5)
             uintValue2 = *(unsigned int*)&src->target;
@@ -227,7 +215,7 @@ void PackageTarget::Copy(Struct_1404a5840* src) {
             uintValue2 = 0xFFFFFFFFu;  // src: GUESS (low)
         if (dstType == 5) {
             dst->interruptTarg = uintValue2;
-            srcType = src->targetType;
+            srcType = src->targType;
         }
         if (srcType == 3) zeroQword = src->target;
         if (dstType == 3) *(long long*)&dst->interruptTarg = zeroQword;
@@ -362,14 +350,14 @@ void PackageTarget::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */
 
 // sub_1404a5930  name: PackageTarget::PackageTarget  // src: LE_MAP (matched by hand, confidence: medium: body, callers; PackageTarget::PackageTarget: makes a package target of the data that the file holds, by its type; the InternalLoad functions pass the PTDA chunk)
 // Copies a tagged variant record (tag byte at +0, payload at +4/+8/+0x10) from a2 into a1 and returns a1.
-Struct_1404a5840* PackageTarget::Construct_1404a5930(Struct_1404a5840_1* src /* src: GUESS (high) */) {
+PackageTarget* PackageTarget::Construct_1404a5930(PACK_TARG_FILE* src /* src: GUESS (high) */) {
     SKD_FN(1404a5930);
-    Struct_1404a5840* self /* src: GUESS (high) */ = (Struct_1404a5840*)this;
+    PackageTarget* self /* src: GUESS (high) */ = (PackageTarget*)this;
     unsigned int srcTag = *((unsigned char*)src);  // src: GUESS (high)
-    int dstTag = self->targetType;  // src: GUESS (high)
-    Struct_1404a5840* result;  // src: GUESS (medium) [retyped result -> Struct_1404a5840: GUESS (confidence: low), read off the code]
+    int dstTag = self->targType;  // src: GUESS (high)
+    PackageTarget* result;  // src: GUESS (medium) [retyped result -> PackageTarget: GUESS (confidence: low), read off the code]
     if (dstTag != (int)srcTag) {
-        self->targetType = srcTag;
+        self->targType = srcTag;
         dstTag = (unsigned char)srcTag;
         // Reset the payload for the new tag; the payload width depends on the tag.
         switch (srcTag) {
@@ -393,18 +381,18 @@ Struct_1404a5840* PackageTarget::Construct_1404a5930(Struct_1404a5840_1* src /* 
             break;
         }
     }
-    self->unk10 = src->unk08;
+    self->value = src->value;
     switch ((unsigned char)dstTag) {
     case 0:
     case 1:
     case 3:
-        self->target = src->unk04;
+        self->target = src->formID;
         result = self;
         break;
     case 2:
     case 4:
     case 5:
-        *(unsigned int*)&self->target = src->unk04;
+        *(unsigned int*)&self->target = src->formID;
         result = self;
         break;
     case 6:
@@ -422,10 +410,10 @@ Struct_1404a5840* PackageTarget::Construct_1404a5930(Struct_1404a5840_1* src /* 
 // sub_1404a5b20: package data ref accessor -- returns the 64-bit payload at +8 when the type tag (+0) is 1, else 0
 TESForm* PackageTarget::GetTargObject() {
     SKD_FN(1404a5b20);
-    Struct_1404a5b20* dataRef /* src: GUESS (medium) */ = (Struct_1404a5b20*)this;
+    PackageTarget* dataRef /* src: GUESS (medium) */ = (PackageTarget*)this;
     // tag byte at +0; 1 means the payload at +8 is a form pointer
-    if (dataRef->unk00 == 1)
-        return (TESForm*)(dataRef->unk08);
+    if ((*(char*)&dataRef->targType) == 1)
+        return (TESForm*)((*(uint64_t*)&dataRef->interruptTarg));
     return nullptr;
 }
 
@@ -444,9 +432,9 @@ unsigned int PackageTarget::GetTargObjectType() {
 // sub_1404a5bb0: tagged value getter (returns qword at +8 if byte at +0 == 3, else 0)
 uint64_t PackageTarget::GetTargLinkedRefKeyword() {
     SKD_FN(1404a5bb0);
-    const Struct_1404a5b20* target = (const Struct_1404a5b20*)this;
-    if ((const uint8_t)target->unk00 == 3)
-        return (const uint64_t)target->unk08;
+    const PackageTarget* target = (const PackageTarget*)this;
+    if ((const uint8_t)(*(char*)&target->targType) == 3)
+        return (const uint64_t)(*(uint64_t*)&target->interruptTarg);
     return 0;
 }
 
@@ -493,7 +481,7 @@ void PackageTarget::SetTargObjectType(char* b) {
 // sub_1404a5b80: returns uint32 at +8 if byte at +0 is 5, else -1
 unsigned int PackageTarget::GetIdIfTypeTag5() {
     SKD_FN(1404a5b80);
-    const Struct_1404a5b80_a1* target = (const Struct_1404a5b80_a1*)this;
+    const PackageTarget* target = (const PackageTarget*)this;
     if ((const char)target->targType == 5)
         return (const unsigned int)target->interruptTarg;
     return 0xFFFFFFFF;

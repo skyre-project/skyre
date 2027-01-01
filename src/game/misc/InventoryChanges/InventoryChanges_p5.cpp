@@ -29,7 +29,6 @@
 #include "types/ScriptEventSourceHolder.h"
 #include "types/BGSSaveLoadGame.h"
 #include "types/TESObjectARMO.h"
-#include "types/Struct_140231280.h"
 #include "types/BGSKeyword.h"
 #include "types/TESObjectWEAP.h"
 #include "types/NiNode.h"
@@ -39,7 +38,7 @@
 #include "types/EquippedItemEntry.h"
 #include "types/BSFadeNode.h"
 #include "types/TESObjectMISC.h"
-#include "types/Struct_1406de5c0.h"
+#include "types/ActorEquipManager.h"
 #include "types/ContainerObject.h"
 #include "types/_nested.h"
 #include "field_vcall_ref_extra_handle.h"
@@ -660,7 +659,7 @@ extern "C" void ExtraDataList_SetType96Byte(long long extraList /* src: GUESS (l
 extern "C" void* DAT_1431a42f8;
 extern "C" bool sub_140164740(BaseExtraList* a, unsigned char* out);
 extern "C" void* BGSEquipSlot_GetLeftHandSlot(void);  // 14038fa30
-extern "C" void ActorEquipManager_EquipObject_dc310(Struct_1406de5c0* ctx, Actor* owner, TESBoundObject* a, BaseExtraList* b, int c, unsigned long long d, unsigned char e, int f, int g, int h);  // 1406dc310
+extern "C" void ActorEquipManager_EquipObject_dc310(ActorEquipManager* ctx, Actor* owner, TESBoundObject* a, BaseExtraList* b, int c, unsigned long long d, unsigned char e, int f, int g, int h);  // 1406dc310
 namespace {
 // Struct_1402383b0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402383b0_form {
@@ -1944,11 +1943,11 @@ void InventoryChanges::RemoveItem_140231280(TESBoundObject* baseForm /* src: GUE
 
     int listedCount = 0;  // src: GUESS (low)
     if (entry) {
-        Struct_140231280* listNode = (Struct_140231280*)entry->extraLists;  // src: GUESS (medium)
+        clib::BSSimpleList<ExtraDataList*>* listNode = (clib::BSSimpleList<ExtraDataList*>*)entry->extraLists;  // src: GUESS (medium)
         if (listNode) {
             int listSum = 0;  // src: GUESS (medium)
             do {
-                Opaque_140231280_cand* ext = (Opaque_140231280_cand*)listNode->extraList;  // src: GUESS (low)
+                Opaque_140231280_cand* ext = (Opaque_140231280_cand*)listNode->item;  // src: GUESS (low)
                 if (!ext) break;
                 if (!ExtraDataList_IsInventoryStackable(ext, 1))
                     listSum += (short)((short (*)(void*))ExtraDataList_GetCount_648f0)(ext);
@@ -1962,18 +1961,18 @@ void InventoryChanges::RemoveItem_140231280(TESBoundObject* baseForm /* src: GUE
     // ---- choose the extra list being removed (removeList) ----
     void** removeList;  // src: GUESS (medium)
     {
-        Struct_140231280* firstList;  // src: GUESS (medium)
-        if (entry && (firstList = (Struct_140231280*)entry->extraLists) != 0) {
-            if (firstList->extraList && ExtraDataList_HasLeveledItem(firstList->extraList))
+        clib::BSSimpleList<ExtraDataList*>* firstList;  // src: GUESS (medium)
+        if (entry && (firstList = (clib::BSSimpleList<ExtraDataList*>*)entry->extraLists) != 0) {
+            if (firstList->item && ExtraDataList_HasLeveledItem(firstList->item))
                 available = ownerCount - listedCount;
             removeList = extraList;
             if (extraList) {
-                Struct_140231280* scan = (Struct_140231280*)entry->extraLists;  // src: GUESS (low)
-                Struct_140231280* scanNode = scan;  // src: GUESS (low)
+                clib::BSSimpleList<ExtraDataList*>* scan = (clib::BSSimpleList<ExtraDataList*>*)entry->extraLists;  // src: GUESS (low)
+                clib::BSSimpleList<ExtraDataList*>* scanNode = scan;  // src: GUESS (low)
                 if (scan) {
                     bool found = false;
                     while (scanNode) {
-                        if (scanNode->extraList == extraList) {
+                        if ((void**)scanNode->item == extraList) {
                             found = true;
                             break;
                         }
@@ -1982,7 +1981,7 @@ void InventoryChanges::RemoveItem_140231280(TESBoundObject* baseForm /* src: GUE
                     if (!found) {
                         removeList = 0;
                         for (;;) {
-                            void** cand = (void**)scan->extraList;  // src: GUESS (low)
+                            void** cand = (void**)scan->item;  // src: GUESS (low)
                             if (!cand) break;
                             if (!BaseExtraList_differs(cand, extraList)) {
                                 removeList = cand;
@@ -2065,13 +2064,13 @@ void InventoryChanges::RemoveItem_140231280(TESBoundObject* baseForm /* src: GUE
 
     if (!gotoNewList) {
         // ---- walk the entry's extra lists, splitting / merging as needed ----
-        Struct_140231280* walk = (Struct_140231280*)entry->extraLists;  // src: GUESS (medium)
+        clib::BSSimpleList<ExtraDataList*>* walk = (clib::BSSimpleList<ExtraDataList*>*)entry->extraLists;  // src: GUESS (medium)
         if (walk) {
             for (;;) {
                 if (!needMore) break;
-                removedList = (void**)walk->extraList;
+                removedList = (void**)walk->item;
                 if (!removeList || removeList != removedList) {
-                    if (!removedList || ((char (*)(void*, int, int))ExtraDataList_IsWorn)(walk->extraList, 1, 0) || removeList) {
+                    if (!removedList || ((char (*)(void*, int, int))ExtraDataList_IsWorn)(walk->item, 1, 0) || removeList) {
                         walk = walk->next;
                         if (!walk) break;
                         continue;
@@ -2876,7 +2875,7 @@ void InventoryChanges::Redress(Actor* owner /* src: GUESS (medium) */) {
         if (sub_140164740(record, &outFlag)) {
             // tag is only fetched when the out-flag is set
             unsigned long long tag = outFlag ? (unsigned long long)BGSEquipSlot_GetLeftHandSlot() : 0;  // src: GUESS (medium)
-            Struct_1406de5c0* ctx = (Struct_1406de5c0*)ActorEquipManager_pInstance;  // src: GUESS (medium)
+            ActorEquipManager* ctx = (ActorEquipManager*)ActorEquipManager_pInstance;  // src: GUESS (medium)
             TESBoundObject* entryHandle = entry->object;  // src: GUESS (medium)
             unsigned short key = ((unsigned short (*)(BaseExtraList* a))ExtraDataList_GetCount_648f0)(record);  // src: GUESS (medium)
             ActorEquipManager_EquipObject_dc310(ctx, owner, entryHandle, record, key, tag, 0, 0, 1, 0);

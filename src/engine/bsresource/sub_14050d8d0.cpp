@@ -9,12 +9,8 @@ struct Struct_14050d8d0_slotPtr {
 static_assert(sizeof(Struct_14050d8d0_slotPtr) == 0x8, "Struct_14050d8d0_slotPtr layout");
 }
 
-extern "C" void BSResource_DAP_Deallocate(void* p);  // 140ecf9a0
+extern "C" void BSResource_DAP_Deallocate(void* p) throw(...);  // 140ecf9a0
 
-extern "C" void sub_14050d8d0(Struct_14050d8d0_slotPtr* slotPtr /* src: GUESS (low) */) {
-    try {
-        BSResource_DAP_Deallocate(slotPtr->allocation);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_14050d8d0(Struct_14050d8d0_slotPtr* slotPtr /* src: GUESS (low) */) noexcept {
+    BSResource_DAP_Deallocate(slotPtr->allocation);
 }

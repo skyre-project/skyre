@@ -36,28 +36,24 @@ static_assert(sizeof(Struct_140cd2660_entries) == 0x18, "Struct_140cd2660_entrie
 extern "C" void EmptyFunction_d3510(void*, void*);  // 140cd3510
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
-extern "C" void sub_140cd2660(Struct_140cd2660_self* self /* src: GUESS (medium) */) {
-    try {
-        Struct_140cd2660_entries* entries = (Struct_140cd2660_entries*)self->entries;  // src: GUESS (medium) array base at +0xD8
-        if (entries) {
-            unsigned int remaining = self->capacity;  // src: GUESS (medium) count at +4
-            // each element is 0x18 bytes; the pointer at +0x10 is released if set
-            for (; remaining; ++entries) {
-                --remaining;
-                if (entries->next) {
-                    EmptyFunction_d3510(entries, ((Struct_140cd2660_entries_2*)entries)->unk08);
-                    entries->next = 0;
-                    BSFixedString_Release(entries);  // BSFixedString::Release
-                }
+extern "C" void sub_140cd2660(Struct_140cd2660_self* self /* src: GUESS (medium) */) throw(...) {
+    Struct_140cd2660_entries* entries = (Struct_140cd2660_entries*)self->entries;  // src: GUESS (medium) array base at +0xD8
+    if (entries) {
+        unsigned int remaining = self->capacity;  // src: GUESS (medium) count at +4
+        // each element is 0x18 bytes; the pointer at +0x10 is released if set
+        for (; remaining; ++entries) {
+            --remaining;
+            if (entries->next) {
+                EmptyFunction_d3510(entries, ((Struct_140cd2660_entries_2*)entries)->unk08);
+                entries->next = 0;
+                BSFixedString_Release(entries);  // BSFixedString::Release
             }
-            *(unsigned long long*)&self->capacity = 0;
-            self->entries = 0;
-            self->freeCursor = 0;
-        } else {
-            *(unsigned long long*)&self->capacity = 0;
-            self->freeCursor = 0;
         }
-    } catch (...) {
-        throw;
+        *(unsigned long long*)&self->capacity = 0;
+        self->entries = 0;
+        self->freeCursor = 0;
+    } else {
+        *(unsigned long long*)&self->capacity = 0;
+        self->freeCursor = 0;
     }
 }

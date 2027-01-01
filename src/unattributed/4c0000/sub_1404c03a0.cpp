@@ -15,18 +15,14 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_1404c03a0(clib::BSScrapArray<void>* self /* src: GUESS (medium) */, unsigned short* srcValue /* src: GUESS (medium) */) {
+extern "C" unsigned sub_1404c03a0(clib::BSScrapArray<void>* self /* src: GUESS (medium) */, unsigned short* srcValue /* src: GUESS (medium) */) throw(...) {
     AllocFunctor allocFunctor;  // src: GUESS (medium)
     unsigned index;  // src: GUESS (medium)
-    try {
-        allocFunctor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        allocFunctor.owner = self;
-        // grow/allocate through the functor; returns the slot index or -1
-        index = BSTArrayBase_AddUninitialized(&self->size, &allocFunctor,  // src: GUESS (low)
-                                              self->capacity, 2);
-    } catch (...) {
-        throw;
-    }
+    allocFunctor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    allocFunctor.owner = self;
+    // grow/allocate through the functor; returns the slot index or -1
+    index = BSTArrayBase_AddUninitialized(&self->size, &allocFunctor,  // src: GUESS (low)
+                                          self->capacity, 2);
     if (index != 0xFFFFFFFFu)
         ((unsigned short*)self->data)[(size_t)index] = *srcValue;
     return index;  // src: GUESS (low)

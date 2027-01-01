@@ -68,18 +68,14 @@ extern "C" void NiTMapBase_RemoveAll_372b0(void* table /* src: GUESS (medium) */
 NiTMapBase* NiTMapBase::DeletingDtor_TESObjectREFR(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(1401d6790);
     Struct_1401d6790_self* self /* src: GUESS (high) */ = (Struct_1401d6790_self*)this;
-    try {
-        // install this class's vtable before running the base teardown
-        self->vtbl = NiTMapBase_20_6_int_vftable;
-        // base teardown (known name: NiTMap::RemoveAll)
-        NiTMapBase_RemoveAll_d6f00((void**)self);
-        crt_NiFree(self->buckets);
-        // bit 0 of the flag requests freeing the 0x20-byte object
-        if ((deleteFlag & 1) != 0)
-            operator_delete_sized(self, 0x20);
-    } catch (...) {
-        throw;
-    }
+    // install this class's vtable before running the base teardown
+    self->vtbl = NiTMapBase_20_6_int_vftable;
+    // base teardown (known name: NiTMap::RemoveAll)
+    NiTMapBase_RemoveAll_d6f00((void**)self);
+    crt_NiFree(self->buckets);
+    // bit 0 of the flag requests freeing the 0x20-byte object
+    if ((deleteFlag & 1) != 0)
+        operator_delete_sized(self, 0x20);
     return (NiTMapBase*)self;
 }
 
@@ -102,16 +98,12 @@ NiTMapBase* NiTMapBase::DeletingDtor_TESForm_Bool(int flags /* src: GUESS (high)
 NiTMapBase* NiTMapBase::DeletingDtor_NiTexture_TEX_USER_DATA(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140216240);
     void** self /* src: GUESS (high) */ = (void**)this;
-    try {
-        *(void**)self = NiTMapBase_USER_DATA_Ptr_vftable;
-        BSTHashMap_Clear_16840(self);
-        crt_NiFree((char*)self[2]);
-        if ((flags & 1) != 0)
-            operator_delete_sized(self, 0x20u);
-        return (NiTMapBase*)self;
-    } catch (...) {
-        throw;
-    }
+    *(void**)self = NiTMapBase_USER_DATA_Ptr_vftable;
+    BSTHashMap_Clear_16840(self);
+    crt_NiFree((char*)self[2]);
+    if ((flags & 1) != 0)
+        operator_delete_sized(self, 0x20u);
+    return (NiTMapBase*)self;
 }
 
 // sub_1402162a0  name: NiTMapBase::~NiTMapBase  // src: GUESS (confidence: high) (scalar deleting dtor: resets vtable, runs base cleanup, frees 0x20-byte object on bit 0)
@@ -132,16 +124,12 @@ NiTMapBase* NiTMapBase::DeletingDtor_NiTexture_Bool(unsigned int deleteFlags /* 
 NiTMapBase* NiTMapBase::DeletingDtor_TESObjectREFR_NiNode(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1402d3770);
     void** self /* src: GUESS (high) */ = (void**)this;
-    try {
-        *self = NiTMapBase_6_NiNode_Ptr_vftable;
-        BSTHashMap_Clear_d5d00(self);
-        crt_NiFree((char*)self[2]);
-        // flags bit 0 = free the object itself after teardown
-        if (flags & 1)
-            operator_delete_sized(self, 0x20);
-    } catch (...) {
-        throw;
-    }
+    *self = NiTMapBase_6_NiNode_Ptr_vftable;
+    BSTHashMap_Clear_d5d00(self);
+    crt_NiFree((char*)self[2]);
+    // flags bit 0 = free the object itself after teardown
+    if (flags & 1)
+        operator_delete_sized(self, 0x20);
     return (NiTMapBase*)self;
 }
 
@@ -150,15 +138,11 @@ NiTMapBase* NiTMapBase::DeletingDtor_TESObjectREFR_NiNode(unsigned int flags /* 
 NiTMapBase* NiTMapBase::Destruct_1402f8d80(char flags /* src: GUESS (medium) */) {
     SKD_FN(1402f8d80);
     Struct_1402f8d80_self* self = (Struct_1402f8d80_self*)this;
-    try {
-        self->vtbl = NiTMapBase_BSUntypedPointerHandle_20_6_vftable_3;
-        NiTMap_RemoveAll_fbbf0((char*)self);
-        crt_NiFree(self->buckets);
-        if (flags & 1)  // bit 0 requests freeing the object itself
-            operator_delete_sized(self, 0x20);
-    } catch (...) {
-        throw;
-    }
+    self->vtbl = NiTMapBase_BSUntypedPointerHandle_20_6_vftable_3;
+    NiTMap_RemoveAll_fbbf0((char*)self);
+    crt_NiFree(self->buckets);
+    if (flags & 1)  // bit 0 requests freeing the object itself
+        operator_delete_sized(self, 0x20);
     return (NiTMapBase*)self;
 }
 

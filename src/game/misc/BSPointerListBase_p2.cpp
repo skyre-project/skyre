@@ -23,22 +23,18 @@ extern "C" char DAT_1418d6b48[];
 // Teardown of BSPointerListBase<BSTempEffectDebris*>: free each node via vslot 2, reset list, return BSListBase vtable.
 void** BSPointerListBase::Destruct_1404aad90() {
     SKD_FN(1404aad90);
-    try {
-        // install the list's own vtable before walking nodes
-        *(void**)this = BSPointerListBase_BSTempEffectDebris_Ptr_vftable;
-        Struct_1404aad90_current* node = (Struct_1404aad90_current*)*(char**)&this->head;  // src: GUESS (medium) head of node chain
-        while (node) {
-            Struct_1404aad90_current* current = node;  // src: GUESS (medium) node being freed this iteration
-            node = node->next;
-            (*(void (**)(char*, char*))(*(char**)this + 0x10))((char*)this, (char*)current);
-        }
-        // reset list fields after all nodes are freed
-        this->count = 0;
-        this->head = 0;
-        this->tail = 0;
-        *(void**)this = BSListBase_BSTempEffectDebris_Ptr_vftable;
-    } catch (...) {
-        throw;
+    // install the list's own vtable before walking nodes
+    *(void**)this = BSPointerListBase_BSTempEffectDebris_Ptr_vftable;
+    Struct_1404aad90_current* node = (Struct_1404aad90_current*)*(char**)&this->head;  // src: GUESS (medium) head of node chain
+    while (node) {
+        Struct_1404aad90_current* current = node;  // src: GUESS (medium) node being freed this iteration
+        node = node->next;
+        (*(void (**)(char*, char*))(*(char**)this + 0x10))((char*)this, (char*)current);
     }
+    // reset list fields after all nodes are freed
+    this->count = 0;
+    this->head = 0;
+    this->tail = 0;
+    *(void**)this = BSListBase_BSTempEffectDebris_Ptr_vftable;
     return (void**)BSListBase_BSTempEffectDebris_Ptr_vftable;
 }

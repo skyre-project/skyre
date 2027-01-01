@@ -13,6 +13,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct NiStream;
 
 namespace {
@@ -151,17 +152,13 @@ bhkConvexSweepShape* bhkConvexSweepShape::DeletingDtor(unsigned int flags /* src
     return this;
 }
 
-// sub_1410ac550  name: bhkConvexSweepShape::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes, runs bhkRefObject ctor, stamps a vtable chain, returns object or null)
-// sub_1410ac550: TLS-tagged alloc + bhkConvexSweepShape vtable chain init; returns object or null.
-// static
-bhkConvexSweepShape* bhkConvexSweepShape::Create_1410ac550() {
-    SKD_FN(1410ac550);
-    AutoMemContext g(MC_HAVOK_SHAPE);  // src: GUESS (low)
-    bhkConvexSweepShape* obj = (bhkConvexSweepShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct();  // src: GUESS (low)
+MADE_BY(bhkRefObject, 0x28, 141082510);
+namespace made {
+namespace {
+struct bhkConvexSweepShape : bhkRefObject {
+    __forceinline bhkConvexSweepShape() {
+        ::bhkConvexSweepShape* obj = (::bhkConvexSweepShape*)this;
         obj->serializable = 0;
-        // Each step below stamps the next vtable of the chain, bumping its instance counter.
         *(void* volatile*)obj = bhkShape_vftable;
         obj->materialID = 0;
         ++bhkShape_iCount;
@@ -170,8 +167,16 @@ bhkConvexSweepShape* bhkConvexSweepShape::Create_1410ac550() {
         *(void* volatile*)obj = bhkConvexShape_vftable;
         ++bhkConvexShape_iCount;
         *(void* volatile*)obj = bhkConvexSweepShape_vftable;
-    } else {
-        obj = nullptr;
     }
-    return obj;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_1410ac550  name: bhkConvexSweepShape::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes, runs bhkRefObject ctor, stamps a vtable chain, returns object or null)
+// sub_1410ac550: TLS-tagged alloc + bhkConvexSweepShape vtable chain init; returns object or null.
+// static
+bhkConvexSweepShape* bhkConvexSweepShape::Create_1410ac550() {
+    SKD_FN(1410ac550);
+    AutoMemContext context(MC_HAVOK_SHAPE);
+    return (bhkConvexSweepShape*)new made::bhkConvexSweepShape;
 }

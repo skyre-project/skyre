@@ -3,14 +3,10 @@
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 extern "C" char DAT_141b48800[];
-extern "C" void crt_NiFree(const char* mem /* src: GUESS (low) */);  // 140eaca30
+extern "C" void crt_NiFree(const char* mem /* src: GUESS (low) */) throw(...);  // 140eaca30
 
-extern "C" void sub_141554980(clib::NiTArray<void>* self /* src: GUESS (high) */) {
+extern "C" void sub_141554980(clib::NiTArray<void>* self /* src: GUESS (high) */) noexcept {
     self->__vftable = NiTArray_ImageSpaceEffect_EffectInput_Ptr_vftable;
-    try {
-        // member at +8 is the array's owned buffer, released by the cleanup callee
-        crt_NiFree((char*)self->data);
-    } catch (...) {
-        throw;
-    }
+    // member at +8 is the array's owned buffer, released by the cleanup callee
+    crt_NiFree((char*)self->data);
 }

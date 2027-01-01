@@ -4,7 +4,7 @@
 #include "types/TESFile.h"
 #include "types/TESWorldSpace.h"
 #include <intrin.h>
-#include "types/Struct_1401d3420.h"
+#include "types/TESFileArray.h"
 #include "types/MemoryManager.h"
 #include "types/IOManager.h"
 #include <windows.h>
@@ -249,7 +249,7 @@ char TESWorldSpace::LoadLowResMaxHeightData() {
             IOManager_Pause(lockedObj);
             didLock = true;
         }
-        Struct_1401d3420* sourceFileArray = (Struct_1401d3420*)this->sourceFiles.array;  // src: GUESS (medium)
+        TESFileArray* sourceFileArray = (TESFileArray*)this->sourceFiles.array;  // src: GUESS (medium)
         int fileCount = sourceFileArray ? sourceFileArray->numElements : 0;  // src: GUESS (medium)
         // Walk the child files from last to first.
         for (int i = fileCount - 1; i >= 0; --i) {  // src: GUESS (medium)

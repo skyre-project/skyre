@@ -1,6 +1,6 @@
 // name: bnet::Mods::CreateReleaseNotesRequest::OnResponse  // src: GUESS (confidence: high) (CreateReleaseNotesRequest JSON response handler)
 // Reconstruct sub_1413515b0: CreateReleaseNotesRequest JSON response handler
-#include "types/Struct_14134a900.h"
+#include "bnet_http_response.h"
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
@@ -117,10 +117,10 @@ struct UniquePtr {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void** sub_1413515b0(Struct_1413515b0_a1* client /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14134a900* reply /* src: GUESS (medium) */) {
+extern "C" void** sub_1413515b0(Struct_1413515b0_a1* client /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     void* respNode = out;
     JSONParser_ProcessStringToken_51b60(client, reply);
-    long long mappedError = bnet_Mods_MapError(reply->status, reply->errorCode, reply->errorContext);
+    long long mappedError = bnet_Mods_MapError(reply->status, reply->code, reply->context);
     if (bnet_HttpResponse_HasError((char*)reply)) {
         (*(void (**)(char*, void**, long long))(*(void***)client + 4))((char*)client, out, mappedError);
     } else {

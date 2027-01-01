@@ -1,6 +1,6 @@
 // name: BSPlatform::AppendUserContent  // src: GUESS (confidence: medium) (appends UserContent entries to global manager and notifies)
 // Reconstruct sub_14064ac70: append UserContent array to global manager and notify
-#include "types/Struct_140648d70.h"
+#include "types/ContentUpdater.h"
 #include "types/_nested.h"
 #include <stdint.h>
 #include <new>
@@ -67,8 +67,8 @@ extern "C" void sub_14064ac70(void* ctx /* src: GUESS (low) */, int mode /* src:
     (void)ctx;
     (void)reserved;
     int savedMode = mode;  // src: GUESS (low)
-    Struct_140648d70* manager = (Struct_140648d70*)g_GlobalSingleton_ctor_ptr;  // src: GUESS (medium) [retyped manager -> Struct_140648d70: GUESS (confidence: low), read off the code]
-    Struct_140648d70* managerCopy = manager;  // src: GUESS (low)
+    ContentUpdater* manager = (ContentUpdater*)g_GlobalSingleton_ctor_ptr;  // src: GUESS (medium) [retyped manager -> ContentUpdater: GUESS (confidence: low), read off the code]
+    ContentUpdater* managerCopy = manager;  // src: GUESS (low)
     if (!mode) {
         unsigned int index = 0;  // src: GUESS (medium)
         if (contentList->size > 0) {

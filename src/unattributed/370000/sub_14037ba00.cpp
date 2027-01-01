@@ -23,7 +23,7 @@ extern "C" void SkyrimVM_ReloadScripts(void* g, void* p, bool b);  // 1409e21e0
 extern "C" void BShkbHkxDB_ProjectDBData_ReleaseEntryArray(void* p);  // 140383a40
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" char sub_14037ba00(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* arg7 /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
+extern "C" char sub_14037ba00(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* arg7 /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) throw(...) {
     char result;  // src: GUESS (medium) (parse call result)
     long long handle;  // src: GUESS (medium) (allocated table pointer)
     int count;  // src: GUESS (medium) (loop counter over table slots)
@@ -49,7 +49,7 @@ extern "C" char sub_14037ba00(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     long long& payloadHandle = o.v25;
     unsigned long long& cleanupTag = o.v26;
     char scratch[512];  // src: GUESS (medium) (512-byte zeroed parse buffer)
-    try {
+    {
         cleanupTag = 0xFFFFFFFFFFFFFFFEULL;
         crt_memset(scratch, 0, 0x200);
         result = Script_ParseParameters(self, (char*)data, offset, reference, secondRef, scriptObj, ctx, scratch);
@@ -77,7 +77,5 @@ extern "C" char sub_14037ba00(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             return 1;
         }
         return result;
-    } catch (...) {
-        throw;
     }
 }

@@ -28,14 +28,10 @@ struct Slot {
 };
 }
 
-extern "C" void sub_140594e80(Opaque_140594e80_ctx* ctx /* src: GUESS (low) */, Struct_140594e80_args* args /* src: GUESS (low) */) {
-    try {
-        Slot s;
-        s.fn = (void (*)())BSPlatform_BSBethesdaPlatform_RequestFollowed_557e0;
-        s.v = 0;
-        BNETRequester_StartRequest_f50c0(g_pRequester, 7, &s, args->unk00);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_140594e80(Opaque_140594e80_ctx* ctx /* src: GUESS (low) */, Struct_140594e80_args* args /* src: GUESS (low) */) throw(...) {
+    Slot s;
+    s.fn = (void (*)())BSPlatform_BSBethesdaPlatform_RequestFollowed_557e0;
+    s.v = 0;
+    BNETRequester_StartRequest_f50c0(g_pRequester, 7, &s, args->unk00);
     FreeBlockAndNull(&args->unk08);
 }

@@ -31,18 +31,14 @@ struct Struct_1402d1ac0_self {
 static_assert(sizeof(Struct_1402d1ac0_self) == 0x10, "Struct_1402d1ac0_self layout");
 }
 
-extern "C" long long sub_1402d1ac0(Struct_1402d1ac0_self* self /* src: GUESS (medium) */) {
+extern "C" long long sub_1402d1ac0(Struct_1402d1ac0_self* self /* src: GUESS (medium) */) throw(...) {
     long long remaining = 0;  // src: GUESS (medium)
-    try {
-        Struct_1402d1ac0_owner* owner = (Struct_1402d1ac0_owner*)self->heldRef;  // src: GUESS (medium)
-        if (owner) {
-            Struct_1402d1ac0_subObj* subObj = (Struct_1402d1ac0_subObj*)&owner->refBase;  // src: GUESS (medium)
-            remaining = (unsigned int)(_InterlockedExchangeAdd((volatile long*)&subObj->refCount, -1) - 1);
-            if ((remaining & 0x3FF) == 0)
-                return ((long long (*)(char*))(*(const NiRefObject_vtbl**)subObj)->DeleteThis)((char*)subObj);
-        }
-    } catch (...) {
-        throw;
+    Struct_1402d1ac0_owner* owner = (Struct_1402d1ac0_owner*)self->heldRef;  // src: GUESS (medium)
+    if (owner) {
+        Struct_1402d1ac0_subObj* subObj = (Struct_1402d1ac0_subObj*)&owner->refBase;  // src: GUESS (medium)
+        remaining = (unsigned int)(_InterlockedExchangeAdd((volatile long*)&subObj->refCount, -1) - 1);
+        if ((remaining & 0x3FF) == 0)
+            return ((long long (*)(char*))(*(const NiRefObject_vtbl**)subObj)->DeleteThis)((char*)subObj);
     }
     return remaining;  // src: GUESS (low)
 }

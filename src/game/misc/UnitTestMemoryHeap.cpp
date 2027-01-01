@@ -7,15 +7,6 @@
 #include <windows.h>
 struct AbstractHeap;
 
-namespace {
-// Struct_140ce8af0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ce8af0_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x2A0];
-    unsigned char isDestroyed[0x8];  // 2A8  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140ce8af0_self) == 0x2B0, "Struct_140ce8af0_self layout");
-}
 extern "C" char vtbl_141a22590[];
 extern "C" unsigned long long AbstractHeap_DeleteHeap(AbstractHeap*);  // 140cec1c0
 extern "C" void AbstractHeap_dtor_ebf40(AbstractHeap*);  // 140cebf40
@@ -52,12 +43,12 @@ struct CsGuard {
 // teardown sub_140cec1c0, mark +0x2a8 = 1, base teardown sub_140cebf40, free if flags&1.
 UnitTestMemoryHeap* UnitTestMemoryHeap::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140ce8af0);
-    Struct_140ce8af0_self* self = (Struct_140ce8af0_self*)this;
-    self->vtbl = vtbl_141a22590;
+    UnitTestMemoryHeap* self = (UnitTestMemoryHeap*)this;
+    (*(void**)self) = vtbl_141a22590;
     {
         BaseGuard g{(void*)self};  // src: GUESS (low) (scope guard for base teardown)
         AbstractHeap_DeleteHeap((AbstractHeap*)self);
-        *(char*)&self->isDestroyed = 1;
+        *(char*)&self->deletingHeap = 1;
     }
     if (flags & 1) operator_delete_sized(self, 0x2b0);
     return (UnitTestMemoryHeap*)self;

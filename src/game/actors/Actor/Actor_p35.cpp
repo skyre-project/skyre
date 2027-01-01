@@ -1,6 +1,7 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "types/PackageTarget.h"
 #include "types/BGSStoryEventManager.h"
 #include "types/TESNPC.h"
 #include "types/TESObjectREFR.h"
@@ -102,7 +103,7 @@ void* Actor::InitiateDeadReaction(Actor* target /* src: GUESS (medium) */) {
                 PackageLocation_SetRadius(cfgA, (char*)(long long)100);
                 pkg->SetPackageLocation((PackageLocation*)cfgA);
                 PackageTarget_ctor(cfgB);
-                pkg->SetPackageTarget((Struct_1404a5840*)cfgB);
+                pkg->SetPackageTarget((PackageTarget*)cfgB);
                 pkg->procedureType = 0x10;
                 PackageTarget_SetTargType(pkg->packTarg, 0);
                 PackageTarget_SetTargReference(pkg->packTarg, target);

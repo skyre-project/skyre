@@ -130,8 +130,8 @@ struct NiBlendTransformInterpolator : public NiBlendInterpolator {
     // flat union member was: const NiBlendTransformInterpolator_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD unsigned long long* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140f5e740
-    SKD_METHOD void** CreateClone(NiCloningProcess* arg /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_140f67af0
+    __declspec(noinline) unsigned long long* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140f5e740
+    __declspec(noinline) void** CreateClone(NiCloningProcess* arg /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_140f67af0
     SKD_METHOD bool IsEqual(NiBlendInterpolator* value /* src: GUESS (low) */);           // sub_140f67c10
     SKD_METHOD NiBlendTransformInterpolator* Construct_140f67ce0(char flag /* src: GUESS (low) */, float value /* src: GUESS (low) */, unsigned char mode /* src: GUESS (low) */); // sub_140f67ce0
     SKD_METHOD bool Update1(float time /* src: GUESS (medium) */, NiNode* target /* src: GUESS (medium) */, char* out /* src: GUESS (medium) */); // sub_140f67d10

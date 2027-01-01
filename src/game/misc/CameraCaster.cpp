@@ -4,7 +4,7 @@
 #include "types/BSFadeNode.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/ahkpWorld.h"
-#include "types/Struct_14067d590.h"
+#include "types/VATS.h"
 #include "types/Struct_14032f6c0.h"
 #include "types/Struct_1405573c0.h"
 #include "types/_enums.h"
@@ -188,7 +188,7 @@ extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
 extern "C" void hkpWorld_LinearCast(hkpWorld* world, void* collidable, void* input, void* castCollector, void* startCollector);  // 140b59d80
 extern "C" void QuickSortRecords_96300(void* collector);  // 141096300
-extern "C" Struct_14032f6c0* VATS_GetFirstQueuedCommand(Struct_14067d590* p);  // 140806d70
+extern "C" Struct_14032f6c0* VATS_GetFirstQueuedCommand(VATS* p);  // 140806d70
 extern "C" unsigned* CreateRefHandle(unsigned* out, long long refr);  // 14017e640
 extern "C" char* bhkUtilFunctions_GetNiAVObject(char* p);  // 141051de0
 extern "C" char* TESObjectREFR_FindReferenceFor3D(char* node);  // 1402eece0
@@ -398,7 +398,7 @@ bool CameraCaster::Pick(bhkSerializable* owner /* src: GUESS (medium) */, float*
         int idx = 0;
         int filterId = 0;
         if (mode == 4) {
-            Struct_14067d590* ps = (Struct_14067d590*)(*(char**)VATS_pInstance);
+            VATS* ps = (VATS*)(*(char**)VATS_pInstance);
             Struct_14032f6c0* r = VATS_GetFirstQueuedCommand(ps);
             if (r) {
                 filterId = (r->targetHandle);

@@ -6,24 +6,11 @@
 #include <stdint.h>
 #include <string.h>
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 
 extern "C" char CopyTrimmed(char* Destination, char* Source, unsigned int MaxCount, int toBytes);  // 140bdcce0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" float BSFixedString_Release(void*);  // 140eb1100
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void sub_141789060();
 
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" char DAT_1420b02f0[];
-extern "C" char DAT_1431e0de8[];
-extern "C" unsigned long long DAT_1431e0dec;
-extern "C" unsigned int DAT_1431e0df4;
-extern "C" void* DAT_1431e0df8;
-extern "C" void* DAT_1431e1100;
-extern "C" int DAT_1431e1108;
 
 namespace {
 
@@ -102,29 +89,17 @@ PARSE_DONE:
     void* created = nullptr;
     {
         FixedStrGuard fs(ctx.prefix);
-        if (CreateFactoryInstanceFromRecord_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&CreateFactoryInstanceFromRecord_guard);
-            if (CreateFactoryInstanceFromRecord_guard == -1) {
-                memset(CreateFactoryInstanceFromRecord_static_data_2, 0, 0x320);
-                _ReadWriteBarrier();
-                CreateFactoryInstanceFromRecord_static_qword = 0;
-                CreateFactoryInstanceFromRecord_static_int = 0;
-                CreateFactoryInstanceFromRecord_static_pScatterEntry = CreateFactoryInstanceFromRecord_static_data;
-                CreateFactoryInstanceFromRecord_static_pScatterEntry_2 = nullptr;
-                crt_atexit(sub_141789060);
-                crt_Init_thread_footer(&CreateFactoryInstanceFromRecord_guard);
-            }
-        }
+        creator_managers::NonTransformControllers* nonTransformControllers = creator_managers::NonTransformControllers::GetSingleton();
 
         unsigned int hash;
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)fs.data);
 
-        ScatterEntry* table = (ScatterEntry*)CreateFactoryInstanceFromRecord_static_pScatterEntry_2;
+        ScatterEntry* table = (ScatterEntry*)((void*)nonTransformControllers->creators.entries);
         if (table) {
-            ScatterEntry* entry = &table[hash & ((unsigned int)CreateFactoryInstanceFromRecord_static_qword - 1)];
+            ScatterEntry* entry = &table[hash & (nonTransformControllers->creators.capacity - 1)];
             if (entry->next != nullptr) {
                 uint64_t target = (uint64_t)fs.data;
-                ScatterEntry* sentinel = (ScatterEntry*)CreateFactoryInstanceFromRecord_static_pScatterEntry;
+                ScatterEntry* sentinel = (ScatterEntry*)((void*)nonTransformControllers->creators.sentinel);
                 while (entry->key != target) {
                     entry = entry->next;
                     if (entry == sentinel)

@@ -163,7 +163,7 @@ struct BSFaceGenAnimationData : public NiExtraData {
     SKD_METHOD void SetEyesLookAt(float heading /* src: GUESS (medium) */, float pitch /* src: GUESS (medium) */); // sub_1404251b0
     SKD_METHOD void UpdateEyesOffset(int mode /* src: GUESS (medium) */, float* outHeading /* src: GUESS (medium) */, float* outPitch /* src: GUESS (medium) */, float deltaTime /* src: GUESS (medium) */); // sub_1404253b0
     SKD_METHOD bool UpdateEyeMovement(float dt /* src: GUESS (medium) */); // sub_1404256e0
-    SKD_METHOD void UpdateHeadTracking(void* out__p, float deltaTime /* src: GUESS (medium) */, char* startNode /* src: GUESS (low) */); // sub_140425fe0
+    __declspec(noinline) void UpdateHeadTracking(void* out__p, float deltaTime /* src: GUESS (medium) */, char* startNode /* src: GUESS (low) */); // sub_140425fe0
     SKD_METHOD long long SetFloatParameter(unsigned index /* src: GUESS (medium) */, float value /* src: GUESS (medium) */); // sub_140424950
     SKD_METHOD bool GetModifierValuesAsRotation(float* quat /* src: GUESS (medium) */); // sub_1404240b0
     static SKD_METHOD void ClearEntryArray();           // sub_140423cc0

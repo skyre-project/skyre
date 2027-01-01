@@ -124,7 +124,7 @@ struct BSPortalSharedNode : public NiNode {
     BSPortal* portal;                         // 140
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* Construct(BSPortal* owner);           // sub_140fe9d10
+    __declspec(noinline) void* Construct(BSPortal* owner);           // sub_140fe9d10
     SKD_METHOD void Destruct();                         // sub_140fe9d90
     SKD_METHOD BSPortalSharedNode* DeletingDtor(unsigned int flags);       // sub_140fea050
     SKD_METHOD void* CreateClone_140fe9c20();           // sub_140fe9c20

@@ -510,12 +510,8 @@ void BeamProjectile::FindBeamLength(NiAVObject* scaleNode /* src: GUESS (low) */
     if (BeamProjectile_GetBeamEndValue_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BeamProjectile_GetBeamEndValue_guard);
         if (BeamProjectile_GetBeamEndValue_guard == -1) {
-            try {
-                BSFixedString_ctor_b0f90(&g_strBeamEnd, "BeamEnd");
-                crt_atexit(BSFixedString_Release_On_a0690);
-            } catch (...) {
-                throw;
-            }
+            BSFixedString_ctor_b0f90(&g_strBeamEnd, "BeamEnd");
+            crt_atexit(BSFixedString_Release_On_a0690);
             crt_Init_thread_footer(&BeamProjectile_GetBeamEndValue_guard);
         }
     }

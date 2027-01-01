@@ -44,16 +44,12 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);
 // PathingRequestClosestGoal ctor: base init, vptr store, sub-objects at +0x100 and +0x110, state=-1 at +0x118.
 PathingRequestClosestGoal* PathingRequestClosestGoal::Construct() {
     SKD_FN(1404f28b0);
-    try {
-        this->Construct_1404e3260();
-        *(char**)this = PathingRequestClosestGoal_vftable;
-        Struct_1404f28b0_goalSub* goalSub = (Struct_1404f28b0_goalSub*)&this->goals;  // sub-object at +0x100, first of the two embedded members (src: GUESS (low))
-        BSTArrayHeapAllocator_ctor((char*)goalSub);  // src: GUESS (low)
-        BSTArrayBase_ctor((char*)&goalSub->unk10);  // second embedded member at +0x110 (src: GUESS (low))
-        this->closestGoal = -1;  // state reset to -1
-    } catch (...) {
-        throw;
-    }
+    this->Construct_1404e3260();
+    *(char**)this = PathingRequestClosestGoal_vftable;
+    Struct_1404f28b0_goalSub* goalSub = (Struct_1404f28b0_goalSub*)&this->goals;  // sub-object at +0x100, first of the two embedded members (src: GUESS (low))
+    BSTArrayHeapAllocator_ctor((char*)goalSub);  // src: GUESS (low)
+    BSTArrayBase_ctor((char*)&goalSub->unk10);  // second embedded member at +0x110 (src: GUESS (low))
+    this->closestGoal = -1;  // state reset to -1
     return this;
 }
 
@@ -145,23 +141,19 @@ void PathingRequestClosestGoal::Destruct_1404f3660() {
     SKD_FN(1404f3660);
     clib::BSTArray<void>* arr /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
     unsigned* count = &arr->size;  // src: GUESS (medium) element count at +0x10
-    try {
-        BSPathingLocation* elem = (BSPathingLocation*)arr->data;  // src: GUESS (medium) first element of the array
-        if (elem) {
-            if (*count) {
-                unsigned remaining = *count;  // src: GUESS (high) loop counter copy
-                do {
-                    BSPathingLocation_dtor_b6ab0(elem);  // destroys one element
-                    ++elem;
-                    --remaining;
-                } while (remaining);
-            }
-            BSTArrayHeapAllocator_Deallocate(arr);  // BSTArrayBase::FreeBuffer
-            *count = 0;
-            BSTArrayBase_dtor_e0ca0(count);
+    BSPathingLocation* elem = (BSPathingLocation*)arr->data;  // src: GUESS (medium) first element of the array
+    if (elem) {
+        if (*count) {
+            unsigned remaining = *count;  // src: GUESS (high) loop counter copy
+            do {
+                BSPathingLocation_dtor_b6ab0(elem);  // destroys one element
+                ++elem;
+                --remaining;
+            } while (remaining);
         }
-    } catch (...) {
-        throw;
+        BSTArrayHeapAllocator_Deallocate(arr);  // BSTArrayBase::FreeBuffer
+        *count = 0;
+        BSTArrayBase_dtor_e0ca0(count);
     }
     BSTArrayHeapAllocator_dtor(arr);
 }

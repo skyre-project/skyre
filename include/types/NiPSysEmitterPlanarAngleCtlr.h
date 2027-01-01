@@ -126,7 +126,7 @@ struct NiPSysEmitterPlanarAngleCtlr : public NiPSysModifierFloatCtlr {
     // flat union member was: const NiPSysEmitterPlanarAngleCtlr_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** CreateClone(NiCloningProcess* hookArg /* src: FO4_PDB */ /* src: GUESS (low) */);     // sub_140faebe0
+    __declspec(noinline) void** CreateClone(NiCloningProcess* hookArg /* src: FO4_PDB */ /* src: GUESS (low) */);     // sub_140faebe0
     SKD_METHOD NiPSysEmitterPlanarAngleCtlr* Construct_140faedc0(const char* name /* src: GUESS (low) */); // sub_140faedc0
     SKD_METHOD NiPSysEmitterPlanarAngleCtlr* Construct_140faedf0(); // sub_140faedf0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* ctx__p /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140faee20
