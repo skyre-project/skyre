@@ -15,6 +15,7 @@ extern "C" char DAT_141a97c68[];
 extern "C" int DAT_14333ad18;
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_141103cd0_blockBase: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -35,14 +36,6 @@ extern "C" void bhkConstraint_CopyMembers(bhkSerializable* self, void* obj, void
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141864f78[];
 extern "C" int DAT_143337a68;
-namespace {
-struct TagScope {
-    int* p;
-    int old;
-    TagScope(int* q, int v) : p(q), old(*q) { *p = v; }
-    ~TagScope() { *p = old; }
-};
-}
 typedef unsigned long long u64;
 extern "C" char DAT_141a93200[];
 extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, void* p);  // 141092320
@@ -57,14 +50,6 @@ struct TagScope_141103cd0 {
 // module TLS +0x768
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
-namespace {
-struct TagScope_141103b00 {
-    unsigned* slot;  // src: GUESS (medium) (TLS tag slot pointer)
-    unsigned old;  // src: GUESS (medium) (saved tag value, restored on scope exit)
-    TagScope_141103b00(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }  // src: GUESS (low) (tag slot ptr, new tag value)
-    ~TagScope_141103b00() { *slot = old; }
-};
-}
 
 // sub_141103ac0  name: bhkPointToPathConstraint::~bhkPointToPathConstraint  // src: GUESS (confidence: high) (sets the class vtable, runs base cleanup, decrements a global counter, then tail-calls bhkConstraint)
 // sub_141103ac0: bhkPointToPathConstraint dtor body (vptr set, base dtor, counter--, tail-call)
@@ -76,24 +61,30 @@ void** bhkPointToPathConstraint::Destruct() {
     return bhkConstraint_dtor_91830(this);  // bhkConstraint::~bhkConstraint
 }
 
-// sub_141103bd0  name: bhkPointToPathConstraint::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
-// sub_141103bd0: TLS-tagged alloc+init of bhkPointToPathConstraint, attach via sub_141091ca0, restore tag.
-void* bhkPointToPathConstraint::CreateAndAttachChild(void* arg /* src: GUESS (low) */) {
-    SKD_FN(141103bd0);
-    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
-    TagScope tag(tagSlot, 0x32);
-    bhkConstraint* alloc = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20ull, 0u, false);  // src: GUESS (medium)
-    bhkConstraint* obj = alloc;  // src: GUESS (medium) [retyped obj -> bhkConstraint: GUESS (confidence: medium), read off the code]
-    if (alloc) {
-        alloc->Construct();
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkPointToPathConstraint_2 : bhkRefObject {
+    __forceinline bhkPointToPathConstraint_2() {
+        bhkConstraint* alloc = (bhkConstraint*)this;  // src: GUESS (medium)
+        bhkConstraint* obj = alloc;  // src: GUESS (medium) [retyped obj -> bhkConstraint: GUESS (confidence: medium), read off the code]
         obj->serializable = nullptr;
         *(void**)obj = bhkConstraint_vftable;
         ++bhkConstraint_iCount;
         *(void**)obj = bhkPointToPathConstraint_vftable;
         ++g_bhkPointToPathConstraint_count;
-    } else {
-        obj = nullptr;
     }
+};
+}
+}  // namespace made
+
+// sub_141103bd0  name: bhkPointToPathConstraint::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
+// sub_141103bd0: TLS-tagged alloc+init of bhkPointToPathConstraint, attach via sub_141091ca0, restore tag.
+void* bhkPointToPathConstraint::CreateAndAttachChild(void* arg /* src: GUESS (low) */) {
+    SKD_FN(141103bd0);
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
+    bhkConstraint* alloc = (bhkConstraint*)new made::bhkPointToPathConstraint_2;  // src: GUESS (medium)
+    bhkConstraint* obj = alloc;  // src: GUESS (medium) [retyped obj -> bhkConstraint: GUESS (confidence: medium), read off the code]
     SpinLock_Acquire();
     bhkConstraint_CopyMembers(this, obj, arg);
     SpinLock_Release();
@@ -167,23 +158,27 @@ bhkPointToPathConstraint* bhkPointToPathConstraint::DeletingDtor(int flags /* sr
     return this;
 }
 
-// sub_141103b00  name: bhkPointToPathConstraint::Create  // src: GUESS (confidence: medium) (allocates 0x20-byte object via MemoryManager, runs bhkRefObject ctor, sets vtables, returns it or nu)
-// sub_141103b00: TLS-tagged MM allocation of a 0x20-byte bhkPointToPathConstraint; sets vtables and bumps counters; returns object or null.
-// static
-bhkPointToPathConstraint* bhkPointToPathConstraint::Create_141103b00() {
-    SKD_FN(141103b00);
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned)(*(int*)&g_tls_index) * 8);  // src: GUESS (medium)
-    TagScope_141103b00 tag((unsigned*)&tlsBlock->memContext, 0x32);  // src: GUESS (medium) (scoped allocation tag)
-    bhkPointToPathConstraint* obj = (bhkPointToPathConstraint*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct();
+namespace made {
+namespace {
+struct bhkPointToPathConstraint : bhkRefObject {
+    __forceinline bhkPointToPathConstraint() {
+        ::bhkPointToPathConstraint* obj = (::bhkPointToPathConstraint*)this;  // src: GUESS (medium)
         obj->serializable = 0;
         (*(void**)obj) = bhkConstraint_vftable;
         ++bhkConstraint_iCount;
         (*(void**)obj) = bhkPointToPathConstraint_vftable;
         ++g_bhkPointToPathConstraint_count;
-    } else {
-        obj = 0;
     }
+};
+}
+}  // namespace made
+
+// sub_141103b00  name: bhkPointToPathConstraint::Create  // src: GUESS (confidence: medium) (allocates 0x20-byte object via MemoryManager, runs bhkRefObject ctor, sets vtables, returns it or nu)
+// sub_141103b00: TLS-tagged MM allocation of a 0x20-byte bhkPointToPathConstraint; sets vtables and bumps counters; returns object or null.
+// static
+bhkPointToPathConstraint* bhkPointToPathConstraint::Create_141103b00() {
+    SKD_FN(141103b00);
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
+    bhkPointToPathConstraint* obj = (bhkPointToPathConstraint*)new made::bhkPointToPathConstraint;  // src: GUESS (medium)
     return obj;
 }

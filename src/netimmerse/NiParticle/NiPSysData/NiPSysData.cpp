@@ -16,6 +16,7 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 #include "types/NiParticleInfo.h"
+#include "new_object.h"
 
 namespace {
 // Struct_140faadf0_cursor: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -86,14 +87,6 @@ struct MemoryManager;
 // 140cde250
 extern "C" unsigned int DAT_14369a278;
 // 140cde250
-namespace {
-struct TagScope_140fab570 {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TagScope_140fab570(unsigned* s /* src: GUESS (medium) */) : slot(s), old(*s) { *s = 0x42; }
-    ~TagScope_140fab570() { *slot = old; }
-};
-}
 
 // sub_140faa8a0  name: NiPSysData::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a628d8 (RTTI NiPSysData) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // NiPSysData::CreateClone
@@ -346,40 +339,54 @@ uint16_t NiPSysData::AddParticle() {
     return kInt16_65535_copy2;
 }
 
+MADE_BY(NiParticlesData, 0x90, 140f145f0);
+namespace made {
+namespace {
+struct NiPSysData_2 : NiParticlesData {
+    char more[0x18];
+
+    __forceinline NiPSysData_2() {
+        ::NiPSysData* obj = (::NiPSysData*)this;  // src: GUESS (low)
+        (*(void**)obj) = NiPSysData_vftable;
+        obj->particleInfo = nullptr;
+        obj->rotationSpeeds = nullptr;
+        *(unsigned*)&obj->addedParticleCount = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140fab1b0  name: NiPSysData::CreateObject  // src: FO4_PDB (order: between 140fab0d0 and 140fab380; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 188, here 194)
 // Allocates and initializes an NiPSysData object (0xA8 bytes) under a TLS tag scope; returns it or null.
 // static
 NiPSysData* NiPSysData::CreateObject() {
     SKD_FN(140fab1b0);
-    AutoMemContext tag(MC_GB_PARTICLES);
-    NiPSysData* obj = (NiPSysData*)MemoryManager::Instance().Allocate(0xa8, 0, false);  // src: GUESS (high)
-    if (obj) {
-        obj->Construct();  // src: GUESS (low)
-        (*(void**)obj) = NiPSysData_vftable;
-        obj->particleInfo = nullptr;
-        obj->rotationSpeeds = nullptr;
-        // addedParticleCount is cleared as a 32-bit store covering A0-A3
-        *(unsigned*)&obj->addedParticleCount = 0;
-        return obj;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_PARTICLES);
+    NiPSysData* obj = (NiPSysData*)new made::NiPSysData_2;  // src: GUESS (low)
+    return obj;
 }
+
+namespace made {
+namespace {
+struct NiPSysData_3 : NiParticlesData {
+    char more[0x18];
+
+    __forceinline NiPSysData_3() {
+        ::NiPSysData* data = (::NiPSysData*)this;  // src: GUESS (low)
+        (*(void**)data) = NiPSysData_vftable;
+        data->particleInfo = nullptr;
+        data->rotationSpeeds = nullptr;
+        *(unsigned int*)&data->addedParticleCount = 0;
+    }
+};
+}
+}  // namespace made
 
 // sub_140fab570  name: NiPSysData::CreateObject  // src: LE_MAP (?CreateObject@NiPSysData@@SAPAVNiObject@@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 3.6)
 // static
 NiPSysData* NiPSysData::CreateObject_140fab570() {
     SKD_FN(140fab570);
-    // per-thread tag held for the duration of the allocation
-    TagScope_140fab570 tag(&tls_memContext);  // src: GUESS (medium)
-    NiPSysData* data = (NiPSysData*)MemoryManager::Instance().Allocate(0xA8, 0, false);  // src: GUESS (medium)
-    if (data) {
-        data->NiParticlesData::Construct();  // src: GUESS (low)
-        (*(void**)data) = NiPSysData_vftable;
-        data->particleInfo = nullptr;
-        data->rotationSpeeds = nullptr;
-        // 4-byte store covers addedParticleCount and its pad; keep width as in original
-        *(unsigned int*)&data->addedParticleCount = 0;
-        return data;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_PARTICLES);
+    NiPSysData* data = (NiPSysData*)new made::NiPSysData_3;  // src: GUESS (low)
+    return data;
 }

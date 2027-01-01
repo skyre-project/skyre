@@ -102,7 +102,7 @@ struct bhkSimpleShapePhantom : public bhkShapePhantom {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~bhkSimpleShapePhantom();            // slot 000
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_1402fa160
-    virtual SKD_METHOD NiObject* CreateClone(void* setupArg__p /* src: GUESS (low) */) override; // slot 017  sub_141087940
+    virtual __declspec(noinline) NiObject* CreateClone(void* setupArg__p /* src: GUESS (low) */) override; // slot 017  sub_141087940
     virtual SKD_METHOD void LoadBinary(NiStream* stream /* src: GUESS (high) */) override; // slot 018  sub_1410881a0
     virtual void KillCinfo(char releaseLink /* src: GUESS (high) */) override; // slot 02B  retail: sub_141087cc0
     virtual void QCinfoSize() override;                 // slot 02C  retail: sub_1402fb850
@@ -121,7 +121,7 @@ struct bhkSimpleShapePhantom : public bhkShapePhantom {
     SKD_METHOD uint32_t LoadBinary_141087f20(NiStream* stream /* src: GUESS (high) */); // sub_141087f20
     SKD_METHOD void GetFixedClosestPoints(hkpFixedBufferCdPointCollector* query /* src: GUESS (low) */); // sub_141087a50
     static SKD_METHOD bhkSimpleShapePhantom* Create_141087860(); // sub_141087860
-    static SKD_METHOD bhkWorldObject* Create_141088200(); // sub_141088200
+    static __declspec(noinline) bhkWorldObject* Create_141088200(); // sub_141088200
 };
 
 static_assert(sizeof(bhkSimpleShapePhantom) == 0x30, "bhkSimpleShapePhantom layout");

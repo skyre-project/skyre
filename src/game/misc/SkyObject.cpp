@@ -11,11 +11,11 @@ extern "C" SkyObject* SkyObject_ctor(void* self);  // 14041a150
 extern "C" void SkyObject_dtor_1a180(SkyObject* self);  // 14041a180
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 struct NiNode;
 struct SkyObject;
 struct Node;
-extern "C" NiNode* NiNode_Ctor(NiNode* self, unsigned short n);  // 140ee1940
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14041a150  name: SkyObject::SkyObject  // src: LE_MAP (??0SkyObject@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.9, gap 8.7)
@@ -47,13 +47,13 @@ void SkyObject::Destruct() {
     }
 }
 
+MADE_BY_WITH(NiNode, 0x128, 140ee1940, (int), "H");
+
 // sub_14041a210  name: SkyObject::Init  // src: COMMONLIB (vtable slot 0x2: virtual void Init(NiNode* a_root))
 // sub_14041a210: lazily fetch singleton object via MM, swap refcounted ref at this+8, set flags 0x2|0x20, optional vcall +0x1a8.
 void SkyObject::Init(NiNode* root) {
     SKD_FN(14041a210);
-    NiNode* singleton = (NiNode*)MemoryManager::Instance().Allocate(0x128, 0, false);  // src: GUESS (medium)
-    if (singleton)
-        singleton = NiNode_Ctor(singleton, 0);
+    NiNode* singleton = (NiNode*)new made::NiNode(0);  // src: GUESS (medium)
     NiNode* old = this->root;  // src: GUESS (medium)
     if (old != singleton) {
         // take a reference on the new object before releasing the old one

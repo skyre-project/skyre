@@ -118,7 +118,7 @@ struct bhkLimitedHingeConstraint : public bhkConstraint {
     SKD_METHOD void* CreateHavokConstraint(void* ctx /* src: GUESS (medium) */); // sub_14108f950
     SKD_METHOD __int64 GetOrCreateCinfo(bool* outIsNull /* src: GUESS (medium) */); // sub_14108faa0
     SKD_METHOD void ReleaseSerializableData(char flag /* src: GUESS (medium) */); // sub_14108fb90
-    static SKD_METHOD bhkLimitedHingeConstraint* Create_14108fc60(); // sub_14108fc60
+    static __declspec(noinline) bhkLimitedHingeConstraint* Create_14108fc60(); // sub_14108fc60
 };
 
 static_assert(sizeof(bhkLimitedHingeConstraint) == 0x20, "bhkLimitedHingeConstraint layout");

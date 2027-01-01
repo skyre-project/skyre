@@ -13,6 +13,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_141092fe0_referenced: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -47,14 +48,6 @@ extern "C" void bhkConstraint_CopyMembers(bhkSerializable* a, bhkConstraint* b, 
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_143337a68;
 extern "C" char DAT_141864f78[];
-namespace {
-struct TagScope {
-    int* p;
-    int old;
-    TagScope(int* q) : p(q), old(*q) { *q = 0x32; }
-    ~TagScope() { *p = old; }
-};
-}
 typedef unsigned long long u64;
 extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, char* p);  // 141092320
 extern "C" char DAT_141865138[];
@@ -68,28 +61,6 @@ struct TagGuard {
 }
 // module TLS +0x768
 struct MemoryManager;
-extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
-namespace {
-struct TagScope_141092c60 {
-    unsigned* slot;
-    unsigned saved;
-    TagScope_141092c60(unsigned* s) : slot(s), saved(*s) { *s = 0x32; }
-    ~TagScope_141092c60() { *slot = saved; }
-};
-}
-namespace {
-struct TagScope_141093030 {
-    unsigned* p;
-    unsigned old;
-    // Sets a per-thread tag slot for the duration of the scope; restored on exit.
-    __forceinline TagScope_141093030(unsigned v) {
-        p = (unsigned*)(((char**)__readgsqword(0x58))[(*(unsigned*)&g_tls_index)] + 0x768);
-        old = *p;
-        *p = v;
-    }
-    __forceinline ~TagScope_141093030() { *p = old; }
-};
-}
 
 // sub_1403f9390  name: bhkPrismaticConstraint::~bhkPrismaticConstraint  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkPrismaticConstraint, by order between named slots)
 // sub_1403f9390: calls sub_141092c20; if (flag & 1) calls sub_1415a743c(p, 0x20); returns p
@@ -112,22 +83,28 @@ void* bhkPrismaticConstraint::Destruct() noexcept {
     return bhkConstraint_dtor_91830(this);
 }
 
-// sub_141092d30  name: bhkPrismaticConstraint::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
-// sub_141092d30: TLS-tagged scope; allocate 0x20-byte bhkPrismaticConstraint, init vtables/counters, call sub_141091ca0.
-bhkPrismaticConstraint* bhkPrismaticConstraint::CreateClone(long long resolveArg /* src: GUESS (low) */) {
-    SKD_FN(141092d30);
-    TagScope tag((int*)&tls_memContext);
-    bhkPrismaticConstraint* clone = (bhkPrismaticConstraint*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-    if (clone) {
-        clone->Construct();
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkPrismaticConstraint_3 : bhkRefObject {
+    __forceinline bhkPrismaticConstraint_3() {
+        ::bhkPrismaticConstraint* clone = (::bhkPrismaticConstraint*)this;  // src: GUESS (medium)
         clone->serializable = nullptr;
         (*(void**)(clone)) = bhkConstraint_vftable;
         ++bhkConstraint_iCount;
         (*(void**)(clone)) = bhkPrismaticConstraint_vftable;
         ++bhkPrismaticConstraint_iCount;
-    } else {
-        clone = nullptr;
     }
+};
+}
+}  // namespace made
+
+// sub_141092d30  name: bhkPrismaticConstraint::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
+// sub_141092d30: TLS-tagged scope; allocate 0x20-byte bhkPrismaticConstraint, init vtables/counters, call sub_141091ca0.
+bhkPrismaticConstraint* bhkPrismaticConstraint::CreateClone(long long resolveArg /* src: GUESS (low) */) {
+    SKD_FN(141092d30);
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
+    bhkPrismaticConstraint* clone = (bhkPrismaticConstraint*)new made::bhkPrismaticConstraint_3;  // src: GUESS (medium)
     SpinLock_Acquire();
     bhkConstraint_CopyMembers(this, clone, resolveArg);
     SpinLock_Release();
@@ -199,49 +176,55 @@ float* bhkPrismaticConstraint::GetHavokConstraint(char* arg /* src: GUESS (low) 
     return havokConstraint;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct bhkPrismaticConstraint : bhkRefObject {
+    __forceinline bhkPrismaticConstraint() {
+        void** object = (void**)this;  // src: GUESS (medium)
+        object[3] = 0;
+        object[0] = bhkConstraint_vftable;
+        ++bhkConstraint_iCount;
+        object[0] = bhkPrismaticConstraint_vftable;
+        ++bhkPrismaticConstraint_iCount;
+    }
+};
+}
+}  // namespace made
+
 // sub_141092c60  name: bhkPrismaticConstraint::Create  // src: GUESS (confidence: medium) (allocates 0x20 bytes via MemoryManager, runs bhkRefObject ctor, sets two vtables in sequence, return)
 // sub_141092c60: TLS tag-scoped allocation and construction of a bhkPrismaticConstraint (0x20 bytes).
 // static
 bhkPrismaticConstraint* bhkPrismaticConstraint::Create_141092c60() {
     SKD_FN(141092c60);
-    // per-thread TLS block; the tag value is set for the scope and restored on exit
-    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
-    TagScope_141092c60 tag(tagSlot);
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
 
     // one-time init guard for the allocator (state 2 = ready)
 
-    void** object = (void**)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-    if (object) {
-        bhkRefObject_ctor((bhkRefObject*)object);  // src: GUESS (low)
-        object[3] = 0;
-        // vtable is written twice: base bhkRefObject first, then the derived class
-        object[0] = bhkConstraint_vftable;
-        ++bhkConstraint_iCount;
-        object[0] = bhkPrismaticConstraint_vftable;
-        ++bhkPrismaticConstraint_iCount;
-    } else {
-        object = nullptr;
-    }
+    void** object = (void**)new made::bhkPrismaticConstraint;  // src: GUESS (medium)
     return (bhkPrismaticConstraint*)object;  // src: GUESS (low)
 }
+
+namespace made {
+namespace {
+struct bhkPrismaticConstraint_2 : bhkRefObject {
+    __forceinline bhkPrismaticConstraint_2() {
+        bhkConstraint* constraint = (bhkConstraint*)this;  // src: GUESS (medium)
+        ((void**)constraint)[3] = 0;
+        *(void**)constraint = bhkConstraint_vftable;
+        ++bhkConstraint_iCount;
+        *(void**)constraint = bhkPrismaticConstraint_vftable;
+        ++bhkPrismaticConstraint_iCount;
+    }
+};
+}
+}  // namespace made
 
 // sub_141093030  name: bhkPrismaticConstraint::Create  // src: GUESS (confidence: medium) (0x20 alloc, then vtable stores)
 // Allocates and constructs a bhkPrismaticConstraint (0x20 bytes) under a TLS tag scope; returns it or null.
 // static
 bhkPrismaticConstraint* bhkPrismaticConstraint::Create_141093030() {
     SKD_FN(141093030);
-    TagScope_141093030 tag(0x32);
-    // One-time init of the memory manager, guarded by a sentinel value of 2.
-    bhkConstraint* constraint = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-    if (constraint) {
-        constraint->Construct();  // src: GUESS (low)
-        ((void**)constraint)[3] = 0;
-        *(void**)constraint = bhkConstraint_vftable;
-        ++bhkConstraint_iCount;
-        *(void**)constraint = bhkPrismaticConstraint_vftable;
-        ++bhkPrismaticConstraint_iCount;
-    } else {
-        constraint = nullptr;
-    }
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
+    bhkConstraint* constraint = (bhkConstraint*)new made::bhkPrismaticConstraint_2;  // src: GUESS (medium)
     return (bhkPrismaticConstraint*)constraint;  // src: GUESS (low)
 }

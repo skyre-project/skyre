@@ -7,24 +7,11 @@
 
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
-extern "C" void __cdecl sub_1403fb380(void* p);
-extern "C" void __cdecl ReleaseRefCountedSlot_b5ff0(void* p);  // 1402b5ff0
+MADE_BY_ARRAY(Element_1403fb380, 0x8, 1403fb380, 1402b5ff0);
 
-extern "C" unsigned long long* sub_1403fb810(unsigned int count /* src: GUESS (high) */) {
-    u64 count64 = count;  // src: GUESS (medium) widened element count
-    u64 hi;
-    unsigned long long byteSize = _umul128(count64, 8ULL, &hi);  // count * sizeof(element)
-    if (hi) byteSize = 0xFFFFFFFFFFFFFFFFULL;  // saturate on overflow
-    u64 totalSize = byteSize + 8;  // +8 for the count header
-    if (totalSize < byteSize) totalSize = 0xFFFFFFFFFFFFFFFFULL;  // saturate on overflow
-    unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(totalSize, 0, 0);  // src: GUESS (medium) allocated block
-    if (!block)
-        return nullptr;
-    *block = count64;  // store element count at +0
-    unsigned long long* elements = block + 1;  // src: GUESS (high) elements start after header
-    EHVectorConstructorIterator(block + 1, 8, count64, sub_1403fb380, ReleaseRefCountedSlot_b5ff0);
-    return elements;  // src: GUESS (low)
+extern "C" unsigned long long* sub_1403fb810(unsigned int count /* src: GUESS (high) */) throw(...) {
+    return (unsigned long long*)new made::Element_1403fb380[count];
 }

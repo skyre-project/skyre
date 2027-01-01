@@ -17,6 +17,7 @@
 #include <stddef.h>
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140f7fc80_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -129,28 +130,7 @@ struct NiLookAtController_140f7f1e0 {
 }
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141a59ff8[];
-namespace {
-struct TagScope_140f7f540 {
-    int* p;
-    int old;
-    __forceinline TagScope_140f7f540(int* s /* src: GUESS (medium) */) : p(s), old(*s) { *s = 0x3f; }
-    __forceinline ~TagScope_140f7f540() { *p = old; }
-};
-}
 // 140cde250
-namespace {
-struct TagScope_140f7fb60 {
-    volatile int* slot;
-    int old;
-    TagScope_140f7fb60() {
-        char* tls = ((char**)__readgsqword(0x58))[(*(unsigned int*)&g_tls_index)];
-        slot = (volatile int*)(tls + 0x768);
-        old = *slot;
-        *slot = 0x3f;
-    }
-    ~TagScope_140f7fb60() { *slot = old; }
-};
-}
 
 // sub_140f7f370  name: NiLookAtController::LoadBinary  // src: FO4_PDB (NiLookAtController::LoadBinary, vttail_end sim 0.86)
 // sub_140f7f370: calls sub_140ef7e30, vtable dispatch on a2->+0x298 accumulating into +8, tail-calls sub_140ee50f0.
@@ -449,44 +429,56 @@ void* NiLookAtController::CreateClone_140f7f1e0(clib::BSTScatterTable* cloningPr
     return clone;
 }
 
+MADE_BY(NiTimeController, 0x48, 140ef8230);
+namespace made {
+namespace {
+struct NiLookAtController : NiTimeController {
+    char more[0x10];
+
+    __forceinline NiLookAtController() {
+        ::NiLookAtController* lookAt = (::NiLookAtController*)this;  // src: GUESS (high)
+        (*(void**)lookAt) = NiLookAtController_vftable;
+        lookAt->lookAt = NULL;
+        lookAt->lookAtFlags = 0;
+        lookAt->flags &= (unsigned short)0xffbf;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f7f540  name: NiLookAtController::CreateObject  // src: FO4_PDB (NiLookAtController::CreateObject, obj order: same position between paired neighbours, sim 0.77)
 // Allocates and initializes a NiLookAtController (0x58 bytes) under a TLS tag scope; returns it or null.
 // static
 NiLookAtController* NiLookAtController::CreateObject() {
     SKD_FN(140f7f540);
-    int* slot = (int*)&tls_memContext;  // src: GUESS (medium)
-    TagScope_140f7f540 tg(slot);  // src: GUESS (low)
-    NiLookAtController* lookAt = (NiLookAtController*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (high)
+    AutoMemContext context(MC_GB_ANIMATION);
     NiLookAtController* result;  // src: GUESS (medium)
-    if (lookAt) {
-        lookAt->Construct();
-        (*(void**)lookAt) = NiLookAtController_vftable;
-        lookAt->lookAt = NULL;
-        // lookAtFlags is not written by the ctor; zeroed here
-        lookAt->lookAtFlags = 0;
-        lookAt->flags &= (unsigned short)0xffbf;
-        result = lookAt;
-    } else {
-        result = NULL;
-    }
+    result = (NiLookAtController*)new made::NiLookAtController;
     return result;
 }
+
+namespace made {
+namespace {
+struct NiLookAtController_2 : NiTimeController {
+    char more[0x10];
+
+    __forceinline NiLookAtController_2() {
+        ::NiLookAtController* obj = (::NiLookAtController*)this;  // src: GUESS (low)
+        (*(void**)obj) = NiLookAtController_vftable;
+        obj->lookAt = nullptr;
+        obj->lookAtFlags = 0;
+        obj->flags &= 0xffbf;
+    }
+};
+}
+}  // namespace made
 
 // sub_140f7fb60  name: NiLookAtController::Create  // src: GUESS (confidence: medium) (allocates 0x58 bytes via MemoryManager, calls the NiTimeController base ctor, sets vtable and clears)
 // sub_140f7fb60: TLS-tagged scope; allocate 0x58 NiLookAtController via MM, construct, init fields; returns object or null.
 // static
 NiLookAtController* NiLookAtController::Create() {
     SKD_FN(140f7fb60);
-    TagScope_140f7fb60 tag;
-    NiLookAtController* obj = (NiLookAtController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct();  // NiTimeController base ctor (src: GUESS (low))
-        (*(void**)obj) = NiLookAtController_vftable;
-        obj->lookAt = nullptr;
-        obj->lookAtFlags = 0;
-        obj->flags &= 0xffbf;
-    } else {
-        obj = nullptr;
-    }
+    AutoMemContext context(MC_GB_ANIMATION);
+    NiLookAtController* obj = (NiLookAtController*)new made::NiLookAtController_2;  // src: GUESS (low)
     return obj;  // src: GUESS (low)
 }

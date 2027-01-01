@@ -27,7 +27,7 @@ struct TESCondition {
     SKD_METHOD void CopyFrom(void** src /* src: GUESS (medium) */); // sub_1403e1c70
     SKD_METHOD void Load(TESFile* apFile /* name src: FO4_PDB */);          // sub_1404a6870
     SKD_METHOD __int64 InitItem(TESForm* apOwner /* name src: FO4_PDB */);     // sub_1404a6940
-    SKD_METHOD void Copy(char** srcList /* src: GUESS (medium) */, Opaque_14048a490_ctx* ctx /* src: GUESS (low) */); // sub_1404a6ab0
+    __declspec(noinline) void Copy(char** srcList /* src: GUESS (medium) */, Opaque_14048a490_ctx* ctx /* src: GUESS (low) */); // sub_1404a6ab0
     SKD_METHOD unsigned int IsTrue(TESObjectREFR* ref /* src: GUESS (low) */, TESObjectREFR* target /* src: GUESS (low) */); // sub_1404a6e20
     SKD_METHOD bool EvaluateConditionList(char* ctx__p /* src: GUESS (medium) */); // sub_1404a6fa0
     SKD_METHOD char Compare(void* apCompare__p);        // sub_1404a6ba0

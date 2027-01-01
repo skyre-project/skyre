@@ -237,15 +237,9 @@ void** bhkConvexVerticesShape::Destruct() {
 // sub_1410ae330: TLS-tagged allocate-and-dispatch helper; returns the allocated object (or null).
 void* bhkConvexVerticesShape::Clone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(1410ae330);
-    // Per-thread tag slot; TagScope restores the previous value on exit
-    unsigned int* tlsTag = &tls_memContext;  // src: GUESS (medium)
-    TagScope tag(tlsTag);  // src: GUESS (medium)
-    bhkConvexVerticesShape* block = (bhkConvexVerticesShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
+    AutoMemContext context(MC_HAVOK_SHAPE);
     bhkConvexVerticesShape* object;  // src: GUESS (medium)
-    if (block)
-        object = block->Construct_1410af580();  // src: GUESS (low)
-    else
-        object = 0;
+    object = (bhkConvexVerticesShape*)new made::bhkConvexVerticesShape;  // src: GUESS (low)
     SpinLock_Acquire();
     // Dispatches vfunc slot 0x32 (still unnamed) with the new object
     this->CopyMembers(object, cloning);

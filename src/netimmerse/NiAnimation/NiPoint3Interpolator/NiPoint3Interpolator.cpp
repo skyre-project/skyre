@@ -20,6 +20,8 @@
 #include "types/NiRefObject.h"
 #include "types/NiPosDataKey.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+#include "mem_context.h"
 
 // Opaque_140f847e0_cloneCtx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f847e0_cloneCtx;
@@ -29,17 +31,6 @@ extern "C" float DAT_1420cf2c0;
 extern "C" float DAT_1420cf2c4;
 extern "C" float DAT_1420cf2c8;
 extern "C" void NiKeyBasedInterpolator_CopyMembers();  // 140f6e5a0
-namespace {
-struct TagScope {
-    char* p;
-    int old;
-    TagScope(char* tp) : p(tp) {
-        old = ((ModuleTls*)p)->memContext;
-        ((ModuleTls*)p)->memContext = 0x3F;
-    }
-    ~TagScope() { ((ModuleTls*)p)->memContext = old; }
-};
-}
 extern "C" char* NiStream_ResolveLinkID(NiStream* p);  // 140ee5310
 extern "C" void ReadNiPoint3(char* dst, NiStream* ctx);  // 140edbfb0
 extern "C" void NiKeyBasedInterpolator_LoadBinary();  // 140f6e5b0
@@ -91,26 +82,30 @@ struct TargetObj {
 
 }
 
-// sub_140f847e0  name: NiPoint3Interpolator::CreateClone  // src: FO4_PDB (NiPoint3Interpolator::CreateClone, vttail_end sim 0.81)
-// Allocates and copies a NiPoint3Interpolator from src (TLS-tagged, refcounted shared ptr copy).
-NiPoint3Interpolator* NiPoint3Interpolator::CreateClone(void* cloneCtx__p /* src: GUESS (low) */) {
-    SKD_FN(140f847e0);
-    Opaque_140f847e0_cloneCtx* cloneCtx = (Opaque_140f847e0_cloneCtx*)cloneCtx__p;
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // this: GUESS (medium)
-    TagScope tg((char*)tlsBase);
-    NiPoint3Interpolator* newInterp = (NiPoint3Interpolator*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // this: GUESS (medium)
-    if (newInterp) {
-        newInterp->Construct_140f6e9c0();  // this: GUESS (low)
+MADE_BY(NiKeyBasedInterpolator, 0x38, 140f6e9c0);
+namespace made {
+namespace {
+struct NiPoint3Interpolator : NiKeyBasedInterpolator {
+    __forceinline NiPoint3Interpolator() {
+        ::NiPoint3Interpolator* newInterp = (::NiPoint3Interpolator*)this;
         (*(void**)(newInterp)) = NiPoint3Interpolator_vftable;
         newInterp->point3Value.x = NiInterpolator_INVALID_POINT3;
         newInterp->point3Value.y = g_NiBlendPoint3Interpolator_Update3_float;
         newInterp->point3Value.z = g_NiBlendPoint3Interpolator_Update3_float_2;
         newInterp->point3Data = 0;
         newInterp->lastIdx = 0;
-    } else {
-        newInterp = 0;
     }
-    ((void (*)(char*, char*, char*))NiKeyBasedInterpolator_CopyMembers)((char*)this, (char*)newInterp, (char*)cloneCtx);
+};
+}
+}  // namespace made
+
+// sub_140f847e0  name: NiPoint3Interpolator::CreateClone  // src: FO4_PDB (NiPoint3Interpolator::CreateClone, vttail_end sim 0.81)
+// Allocates and copies a NiPoint3Interpolator from src (TLS-tagged, refcounted shared ptr copy).
+NiPoint3Interpolator* NiPoint3Interpolator::CreateClone(void* cloneCtx__p /* src: GUESS (low) */) {
+    SKD_FN(140f847e0);
+    AutoMemContext context(MC_GB_ANIMATION);
+    NiPoint3Interpolator* newInterp = (NiPoint3Interpolator*)new made::NiPoint3Interpolator;
+    ((void (*)(char*, char*, char*))NiKeyBasedInterpolator_CopyMembers)((char*)this, (char*)newInterp, (char*)((Opaque_140f847e0_cloneCtx*)cloneCtx__p));
     newInterp->point3Value.x = this->point3Value.x;
     newInterp->point3Value.y = this->point3Value.y;
     newInterp->point3Value.z = this->point3Value.z;

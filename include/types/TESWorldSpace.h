@@ -220,7 +220,7 @@ struct TESWorldSpace : public TESForm, public TESFullName, public TESModel {
     SKD_METHOD long long LoadGridAroundPlayer(char all /* src: GUESS (medium) */); // sub_1402921f0
     SKD_METHOD TESWorldSpace* GetParentWorld(unsigned idx);      // sub_14030e050
     SKD_METHOD long long AttachPortalGraph();           // sub_14030fc40
-    SKD_METHOD TESObjectCELL* CreatePersistentCell();      // sub_140310830
+    __declspec(noinline) TESObjectCELL* CreatePersistentCell();      // sub_140310830
     SKD_METHOD void SetLocationForCellKey(unsigned int key /* src: GUESS (medium) */, BGSLocation* value /* src: GUESS (medium) */); // sub_140311120
     SKD_METHOD bool GetMaxHeightAtPoint(float* center /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, float* outMaxZ /* src: GUESS (medium) */);  // sub_1403123c0
     SKD_METHOD void* CreateOffsetData(TESFile* apFile /* name src: FO4_PDB */);      // sub_1403130e0

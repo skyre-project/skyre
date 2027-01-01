@@ -134,11 +134,7 @@ NiObject* BSWaterShaderProperty::CreateClone(NiCloningProcess* arCloneData /* na
     SKD_FN(14152c0b0);
     NiCloningProcess* cloning = arCloneData;
     BSWaterShaderProperty* clone;  // src: GUESS (medium) (new 0x100-byte copy)
-    BSWaterShaderProperty* mem = (BSWaterShaderProperty*)MemoryManager::Instance().Allocate(0x100ULL, 0u, false);  // src: GUESS (medium) (raw allocation)
-    if (mem)
-        clone = mem->Construct_14152c530();
-    else
-        clone = nullptr;
+    clone = (BSWaterShaderProperty*)new made::BSWaterShaderProperty;
     this->CopyMembers((char*)clone, cloning);
     clone->waterFlags = this->waterFlags;
     clone->stencilMask = this->stencilMask;

@@ -10,10 +10,9 @@
 #include <windows.h>
 #include <string.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
 extern "C" void NiColorKey_LoadBinary(void* p, NiStream* ctx);
-extern "C" void sub_140f92770(void* p);
 extern "C" void EmptyFunction_92780(void* p);
 extern "C" void NiColorKey_SaveBinary(__int64 context /* src: GUESS (medium) */, __int64 record /* src: GUESS (medium) */);
 namespace {
@@ -36,36 +35,16 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);
 extern "C" void NiColorKey_GenInterpDefault(__m128i* out, float a1, char* p, unsigned int n, unsigned int m, unsigned char k);
 
+MADE_BY_ARRAY(NiStepColorKey, 0x14, 140f92770, 140f92780);
+
 // sub_140f922e0  name: NiStepColorKey::CreateFromStream  // src: LE_MAP (?CreateFromStream@NiStepColorKey@@KAPAVNiAnimationKey@@AAVNiStream@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // static
 void* NiStepColorKey::CreateFromStream(NiStream* ctx /* src: GUESS (low) */, unsigned count /* src: GUESS (medium) */) {
     SKD_FN(140f922e0);
-    u64 productHi;  // src: GUESS (medium) high half of 0x14 * count
-    // 0x14-byte elements; saturate on overflow
-    unsigned long long productLo = _umul128(0x14ull, count, &productHi);
-    u64 allocSize = productHi ? ~0ull : productLo;  // src: GUESS (medium)
-    unsigned long long totalSize = allocSize + 8;  // src: GUESS (medium)
-    if (totalSize < allocSize) totalSize = ~0ull;
-    // one-time init of the memory manager
-    unsigned long long* header = (unsigned long long*)MemoryManager::Instance().Allocate(totalSize, 0, 0);  // src: GUESS (medium)
-    char* elements;  // src: GUESS (medium)
-    if (header) {
-        *header = count;
-        elements = (char*)(header + 1);
-        EHVectorConstructorIterator(elements, 0x14, count, sub_140f92770, EmptyFunction_92780);  // src: GUESS (low)
-    } else {
-        elements = 0;
-    }
-    if (count) {
-        char* cursor = elements;  // src: GUESS (medium)
-        u64 remaining = count;  // src: GUESS (medium)
-        do {
-            NiColorKey_LoadBinary(cursor, ctx);
-            cursor += 0x14;
-            remaining--;
-        } while (remaining);
-    }
-    return elements;  // src: GUESS (low)
+    made::NiStepColorKey* elements = new made::NiStepColorKey[count];  // src: GUESS (low)
+    for (unsigned int i = 0; i < count; i++)
+        NiColorKey_LoadBinary((void*)&elements[i], ctx);
+    return elements;
 }
 
 // sub_140f923f0  name: NiStepColorKey::SaveToStream  // src: FO4_PDB (?SaveToStream@NiStepColorKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 11.8, gap 9.8)
@@ -94,24 +73,7 @@ char NiStepColorKey::Insert(float value /* src: GUESS (low) */, void* records__p
     if (!NiAnimationKey_OkayToInsert(value, data, *count, &insertIndex, 0x14))
         return 0;
     unsigned long long newCount = (unsigned int)(*count + 1);  // src: GUESS (medium)
-    u64 hi;  // src: GUESS (high)
-    // 20 bytes per record; saturate on overflow
-    unsigned long long bytes = _umul128(20, newCount, &hi);  // src: GUESS (medium)
-    if (hi)
-        bytes = ~0ull;
-    // 8-byte count header sits in front of the records
-    unsigned long long allocSize = bytes + 8;  // src: GUESS (medium)
-    if (allocSize < bytes)
-        allocSize = ~0ull;
-    Struct_140f92580_block* block = (Struct_140f92580_block*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
-    char* newData;  // src: GUESS (medium)
-    if (block) {
-        block->count = newCount;
-        newData = (char*)&block->keys;
-        EHVectorConstructorIterator(newData, 0x14, newCount, sub_140f92770, EmptyFunction_92780);
-    } else {
-        newData = nullptr;
-    }
+    char* newData = (char*)new made::NiStepColorKey[newCount];  // src: GUESS (medium)
     // copy head, then shift the tail up by one record
     memcpy(newData, data, 20ull * insertIndex);
     unsigned int newTotal = *count;  // src: GUESS (medium)

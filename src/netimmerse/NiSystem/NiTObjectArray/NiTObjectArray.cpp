@@ -12,6 +12,7 @@
 #include "types/NiRefObject.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1402d6180_oldBlock: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -194,6 +195,8 @@ struct NiTArray {
 
 }
 
+MADE_BY_ARRAY(NiPointer_14017b040, 0x8, 14017b040, 140152030);
+
 // sub_14021fa20  name: BSTSmartPointerArray::Shrink  // src: GUESS (confidence: medium) (compacts non-null ref-counted entries, reallocates to target size, frees old array; NiNode::CompactC)
 void NiTObjectArray::Shrink() {
     SKD_FN(14021fa20);
@@ -226,20 +229,7 @@ void NiTObjectArray::Shrink() {
     this->_capacity = target;
     if (target) {
         u64 count = target;  // src: GUESS (medium)
-        u64 bytesHi;  // src: GUESS (medium)
-        unsigned long long bytesLo = _umul128(count, 8, &bytesHi);  // src: GUESS (medium)
-        if (bytesHi) bytesLo = ~0ull;
-        unsigned long long allocSize = bytesLo + 8;  // src: GUESS (medium)
-        if (allocSize < bytesLo) allocSize = ~0ull;
-        unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium)
-        Obj_14021fa20** newArr;  // src: GUESS (medium)
-        if (block) {
-            *block = count;
-            newArr = (Obj_14021fa20**)(block + 1);
-            EHVectorConstructorIterator(newArr, 8, count, (void(__cdecl*)(void*))NiPointer_ctor_7b040, (void(__cdecl*)(void*))NiSmartPointerRelease);
-        } else {
-            newArr = nullptr;
-        }
+        Obj_14021fa20** newArr = (Obj_14021fa20**)new made::NiPointer_14017b040[count];  // src: GUESS (medium)
         *(Obj_14021fa20***)&this->_data = newArr;
         if (this->_freeIdx) {
             unsigned short idx = 0;  // src: GUESS (medium)

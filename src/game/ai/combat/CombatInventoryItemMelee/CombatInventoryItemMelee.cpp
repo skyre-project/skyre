@@ -57,6 +57,7 @@ struct RefGuard {
 }
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct CII;
 extern "C" char Actor_IsAttacking_cb940(char* self);  // 1406cb940
 namespace {
@@ -165,16 +166,24 @@ float CombatInventoryItemMelee::CalculateScore(CombatController* apCombatControl
     return score - bonus;
 }
 
+namespace made {
+namespace {
+struct CombatInventoryItemMelee_2 : NewObject<0x38> {
+    __forceinline CombatInventoryItemMelee_2(CombatInventoryItemMelee* self) {
+        ::CombatInventoryItemMelee* copy = (::CombatInventoryItemMelee*)this;  // src: GUESS (low)
+        copy->Construct_14082cc90(self);  // src: GUESS (low)
+        (*(void**)(copy)) = CombatInventoryItemMelee_vftable;
+        copy->maxRange = self->maxRange;
+    }
+};
+}
+}  // namespace made
+
 // sub_14082d490  name: CombatInventoryItemMelee::Clone  // src: LE_MAP (?Clone@CombatInventoryItemMelee@@UBEPAV1@XZ, matched by vtable slot 0xd of CombatInventoryItemMelee)
 // Allocates a 0x38-byte CombatInventoryItemMelee copy of *source (base copy + vtable + +0x30 dword); returns null on alloc failure.
 CombatInventoryItemMelee* CombatInventoryItemMelee::Clone() {
     SKD_FN(14082d490);
-    CombatInventoryItemMelee* copy = (CombatInventoryItemMelee*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
-    if (!copy)
-        return nullptr;
-    copy->Construct_14082cc90(this);  // src: GUESS (low)
-    (*(void**)(copy)) = CombatInventoryItemMelee_vftable;
-    copy->maxRange = this->maxRange;
+    CombatInventoryItemMelee* copy = (CombatInventoryItemMelee*)new made::CombatInventoryItemMelee_2(this);  // src: GUESS (low)
     return copy;  // src: GUESS (low)
 }
 

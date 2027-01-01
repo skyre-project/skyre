@@ -10,6 +10,7 @@
 #include <windows.h>
 #include <string.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void NiColorKey_LoadBinary(void* elem, NiStream* a1);  // 140f6f050
@@ -35,41 +36,17 @@ struct OldGuard {
 };
 }
 // sub_1402a8ae0 -- constructor: zero the two unaligned qwords at +4 and +0xC.
+MADE_BY_ARRAY(NiLinColorKey, 0x14, 1402a8ae0, 1402a8ba0);
+
 // sub_140f901d0  name: NiLinColorKey::CreateFromStream  // src: LE_MAP (?CreateFromStream@NiLinColorKey@@KAPAVNiAnimationKey@@AAVNiStream@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140f901d0: allocate header+array of n 0x14-byte records, store n, array-construct, then init each element with a1.
 // static
 void* NiLinColorKey::CreateFromStream(NiStream* initArg /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f901d0);
-    unsigned long long n = count;
-    unsigned long long hi;
-    unsigned long long byteSize = _umul128(0x14ULL, n, &hi);  // src: GUESS (medium) (0x14 record stride)
-    if (hi)
-        byteSize = 0xFFFFFFFFFFFFFFFFULL;  // saturate on overflow
-    u64 size = byteSize + 8;  // +8 for leading count header
-    if (size < byteSize)
-        size = 0xFFFFFFFFFFFFFFFFULL;
-
-
-    unsigned long long* header = (unsigned long long*)MemoryManager::Instance().Allocate(size, 0, 0);  // src: GUESS (medium) (header is count + array)
-    char* data;  // src: GUESS (medium) (array start after header)
-    if (header) {
-        *header = n;
-        data = (char*)(header + 1);
-        EHVectorConstructorIterator(data, 0x14, n, EmptyFunction_a8ba0, NiLinColorKey_ctor);  // src: GUESS (low)
-    } else {
-        data = 0;
-    }
-
-    if (count) {
-        char* elem = data;  // src: GUESS (medium) (walks element array)
-        unsigned long long remaining = n;  // src: GUESS (medium) (loop counter)
-        do {
-            NiColorKey_LoadBinary(elem, initArg);
-            elem += 0x14;
-            --remaining;
-        } while (remaining);
-    }
-    return data;  // src: GUESS (low)
+    made::NiLinColorKey* elements = new made::NiLinColorKey[count];  // src: GUESS (medium) first element after header
+    for (unsigned int i = 0; i < count; i++)
+        NiColorKey_LoadBinary((void*)&elements[i], initArg);
+    return elements;
 }
 
 // sub_140f902e0  name: NiLinColorKey::SaveToStream  // src: FO4_PDB (?SaveToStream@NiLinColorKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
@@ -92,21 +69,7 @@ void NiLinColorKey::SaveToStream(__int64 self /* src: GUESS (low) */, __int64 en
 // static
 unsigned long long* NiLinColorKey::CreateArray(unsigned int count /* src: GUESS (high) */) {
     SKD_FN(140f90360);
-    u64 count64 = count;  // src: GUESS (medium) widened element count
-    u64 mulHi;  // src: GUESS (medium) high half of 20 * count
-    unsigned long long bytes = _umul128(0x14ULL, count64, &mulHi);  // src: GUESS (medium) element bytes
-    if (mulHi)
-        bytes = 0xFFFFFFFFFFFFFFFFULL;  // overflow saturates
-    u64 allocSize = bytes + 8;  // src: GUESS (medium) includes 8-byte count header
-    if (allocSize < bytes)
-        allocSize = 0xFFFFFFFFFFFFFFFFULL;
-    unsigned long long* header = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium) raw block with count header
-    if (!header)
-        return nullptr;
-    *header = count64;
-    unsigned long long* elements = header + 1;  // src: GUESS (medium) first element after header
-    EHVectorConstructorIterator(header + 1, 0x14, count64, NiLinColorKey_ctor, EmptyFunction_a8ba0);
-    return elements;  // src: GUESS (low)
+    return (unsigned long long*)new made::NiLinColorKey[count];
 }
 
 // sub_140f90470  name: NiLinColorKey::Insert  // src: FO4_PDB (?Insert@NiLinColorKey@@KA_NMAEAPEAVNiAnimationKey@@AEAI@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)

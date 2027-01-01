@@ -21,6 +21,8 @@
 #include "skd_ints.h"
 #include <emmintrin.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+#include "mem_context.h"
 
 namespace {
 // Struct_140f64090_base2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -147,14 +149,6 @@ struct SlotGuard {
 extern "C" void NiKeyBasedInterpolator_dtor_6e600(void** a);  // 140f6e600
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct NiKeyBasedInterpolator;
-namespace {
-struct TagScope_140f63620 {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TagScope_140f63620(unsigned* s /* src: GUESS (high) */) : slot(s), old(*s) { *s = 0x3F; }
-    ~TagScope_140f63620() { *slot = old; }
-};
-}
 namespace {
 // Struct_140f63a90_p: the part of an object this function uses; src: SHAPE (a view, used as NiTransformData by the code it comes from or goes to, field names from there)
 struct Struct_140f63a90_p {
@@ -784,18 +778,14 @@ unsigned int NiTransformInterpolator::CopyMembers(NiTransformInterpolator* pkDes
     return (unsigned short)(tail);
 }
 
-// sub_140f63620  name: NiTransformInterpolator::CreateObject  // src: FO4_PDB (NiTransformInterpolator::CreateObject, grow rv6 G3)
-// sub_140f63620: TLS-tagged allocate + construct NiTransformInterpolator (0x48 bytes); returns object or null.
-// static
-NiTransformInterpolator* NiTransformInterpolator::CreateObject() {
-    SKD_FN(140f63620);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + (*(unsigned*)&g_tls_index));  // src: GUESS (medium)
-    // Tag the per-thread slot at +0x768 for the duration of the allocation.
-    TagScope_140f63620 tag((unsigned*)&tls->memContext);  // src: GUESS (medium)
-    NiTransformInterpolator* obj = (NiTransformInterpolator*)MemoryManager::Instance().Allocate(0x48u, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        // Base NiInterpolator constructor.
-        obj->Construct_140f6e9c0();
+MADE_BY(NiKeyBasedInterpolator, 0x38, 140f6e9c0);
+namespace made {
+namespace {
+struct NiTransformInterpolator : NiKeyBasedInterpolator {
+    char more[0x10];
+
+    __forceinline NiTransformInterpolator() {
+        ::NiTransformInterpolator* obj = (::NiTransformInterpolator*)this;  // src: GUESS (medium)
         (*(void**)obj) = NiTransformInterpolator_vftable;
         obj->transformValueTranslate.x = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
         obj->transformValueTranslate.y = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
@@ -808,9 +798,18 @@ NiTransformInterpolator* NiTransformInterpolator::CreateObject() {
         *(unsigned*)&obj->transformValueTranslate.x = 0xFF7FFFFF;
         *(unsigned*)&obj->transformValueRotateX = 0xFF7FFFFF;
         *(unsigned*)&obj->transformValueScale = 0xFF7FFFFF;
-    } else {
-        obj = nullptr;
     }
+};
+}
+}  // namespace made
+
+// sub_140f63620  name: NiTransformInterpolator::CreateObject  // src: FO4_PDB (NiTransformInterpolator::CreateObject, grow rv6 G3)
+// sub_140f63620: TLS-tagged allocate + construct NiTransformInterpolator (0x48 bytes); returns object or null.
+// static
+NiTransformInterpolator* NiTransformInterpolator::CreateObject() {
+    SKD_FN(140f63620);
+    AutoMemContext context(MC_GB_ANIMATION);
+    NiTransformInterpolator* obj = (NiTransformInterpolator*)new made::NiTransformInterpolator;  // src: GUESS (medium)
     return obj;
 }
 

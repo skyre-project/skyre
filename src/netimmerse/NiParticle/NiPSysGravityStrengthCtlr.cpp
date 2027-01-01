@@ -30,33 +30,28 @@ struct NiPSysGravityStrengthCtlr : NiPSysModifierFloatCtlr {
 extern "C" char DAT_141a64b20[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void fc0920_3(void* a, void* b, void* c);
-namespace {
-// RAII: sets the TLS tag on entry and restores the previous value on scope exit.
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    TagScope(unsigned* q) : p(q), old(*q) { *q = 0x42; }
-    ~TagScope() { *p = old; }
-};
-}
 extern "C" char DAT_14331f140[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
 // module TLS +0x768
+namespace made {
+namespace {
+struct NiPSysGravityStrengthCtlr_2 : NiPSysModifierFloatCtlr {
+    __forceinline NiPSysGravityStrengthCtlr_2() {
+        NiPSysModifierFloatCtlr* obj = (NiPSysModifierFloatCtlr*)this;  // src: GUESS (medium)
+        *(void**)obj = NiPSysGravityStrengthCtlr_vftable;
+    }
+};
+}
+}  // namespace made
+
 // sub_140fb1020  name: NiPSysGravityStrengthCtlr::CreateClone  // src: FO4_PDB (NiPSysGravityStrengthCtlr::CreateClone, vttail_end sim 0.67)
 // sub_140fb1020: sets TLS tag 0x42 around MM-allocate+construct of a 0x60-byte object, then calls sub_140fc0920(a1, obj, a2). (src: GUESS (low))
 NiPSysGravityStrengthCtlr* NiPSysGravityStrengthCtlr::CreateClone(NiCloningProcess* data /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fb1020);
-    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
-    TagScope tagScope(tlsTag);  // src: GUESS (medium)
-    NiPSysModifierFloatCtlr* obj = (NiPSysModifierFloatCtlr*)MemoryManager::Instance().Allocate(0x60ULL, 0u, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct();  // src: GUESS (low)
-        *(void**)obj = NiPSysGravityStrengthCtlr_vftable;
-    } else {
-        obj = nullptr;
-    }
+    AutoMemContext context(MC_GB_PARTICLES);
+    NiPSysModifierFloatCtlr* obj = (NiPSysModifierFloatCtlr*)new made::NiPSysGravityStrengthCtlr_2;  // src: GUESS (medium)
     fc0920_3(this, obj, data);
     return (NiPSysGravityStrengthCtlr*)(obj);  // src: GUESS (low)
 }

@@ -100,7 +100,7 @@ struct bhkCharacterRigidBody : public bhkSerializable {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~bhkCharacterRigidBody();            // slot 000
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_14109c480
-    virtual SKD_METHOD NiObject* CreateClone(void* cloning /* src: GUESS (high) */) override; // slot 017  sub_1410df110
+    virtual __declspec(noinline) NiObject* CreateClone(void* cloning /* src: GUESS (high) */) override; // slot 017  sub_1410df110
     virtual SKD_METHOD void LoadBinary(NiStream* stream) override; // slot 018  sub_1410def60
     virtual void LinkObject(NiStream* stream) override; // slot 019  retail: sub_1410defa0
     virtual bool RegisterStreamables(NiStream* stream) override; // slot 01A  retail: sub_1410defb0

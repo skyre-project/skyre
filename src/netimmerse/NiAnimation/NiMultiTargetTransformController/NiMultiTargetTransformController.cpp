@@ -22,6 +22,7 @@
 #include "skd_ints.h"
 #include "types/NiInterpController.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140f5e550_blendInterps: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -151,9 +152,6 @@ extern "C" char DAT_14331c4a8[];
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void* crt_NiMalloc(long long id);  // 140eac790
 extern "C" void* crt_memset(void* d, int c, unsigned long long n);  // 1415a97f8
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
-extern "C" void NiBlendTransformInterpolator_ctor_67ea0(void* p);  // 140f67ea0
-extern "C" void NiBlendInterpolator_dtor_5e730(void* p);  // 140f5e730
 extern "C" unsigned DAT_14369a278;
 struct MemoryManager;
 // 140cde250
@@ -184,7 +182,6 @@ NiMultiTargetTransformController* NiMultiTargetTransformController::CreateClone(
     SKD_FN(140f5d5f0);
     Opaque_140f5d5f0_cloning* cloning = (Opaque_140f5d5f0_cloning*)cloning__p;
     AutoMemContext tag(MC_GB_ANIMATION);  // src: GUESS (high) (RAII restore of alloc tag)
-
 
     NiMultiTargetTransformController* clone = (NiMultiTargetTransformController*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (high) (returned object, returned at end)
     if (clone) {
@@ -545,6 +542,8 @@ LABEL_7:
     return result;
 }
 
+MADE_BY_ARRAY(NiBlendTransformInterpolator, 0x48, 140f67ea0, 140f5e730);
+
 // sub_140f5e550  name: NiMultiTargetTransformController::AllocateStorage  // src: FO4_PDB (order: between 140f5e490 and 140f5e740; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 301, here 279)
 // Initializes a count-indexed 0x48-byte entry table plus a zeroed pointer table on the object (sub_140f5e550).
 void NiMultiTargetTransformController::AllocateStorage(unsigned short numInterps /* src: GUESS (high) */) {
@@ -552,21 +551,8 @@ void NiMultiTargetTransformController::AllocateStorage(unsigned short numInterps
     this->numInterps = numInterps;
     if (numInterps) {
         unsigned long long count = numInterps;  // src: GUESS (medium)
-        u64 hi;  // src: GUESS (medium)
-        unsigned long long lo = _umul128(0x48ULL, count, &hi);  // src: GUESS (medium)
-        u64 entryBytes = hi ? ~0ULL : lo;  // src: GUESS (medium)
-        unsigned long long allocBytes = entryBytes + 8;  // src: GUESS (medium)
-        if (allocBytes < entryBytes) allocBytes = ~0ULL;
-        Struct_140f5e550_entryBlock* entryBlock = (Struct_140f5e550_entryBlock*)MemoryManager::Instance().Allocate(allocBytes, 0, 0);  // src: GUESS (low)
         unsigned long long byteOffset = 0;  // src: GUESS (medium)
-        NiBlendTransformInterpolator* entries;  // src: GUESS (medium)
-        if (entryBlock) {
-            entryBlock->count = count;
-            entries = (NiBlendTransformInterpolator*)&entryBlock->entries;
-            EHVectorConstructorIterator(entries, 0x48, count, NiBlendTransformInterpolator_ctor_67ea0, NiBlendInterpolator_dtor_5e730);
-        } else {
-            entries = 0;
-        }
+        NiBlendTransformInterpolator* entries = (NiBlendTransformInterpolator*)new made::NiBlendTransformInterpolator[count];  // src: GUESS (medium)
         this->blendInterps = entries;
         u64 remaining = count;  // src: GUESS (medium)
         do {

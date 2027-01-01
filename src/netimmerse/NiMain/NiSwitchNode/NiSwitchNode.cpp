@@ -104,14 +104,6 @@ static_assert(sizeof(Struct_140eedda0_node) == 0xF8, "Struct_140eedda0_node layo
 MADE_BY(NiSwitchNode, 0x150, 140eed630);
 extern "C" long long NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(clib::NiTArray<void>* self, unsigned int newSize);  // 140eee3f0
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagScope {
-    int* p;
-    int old;
-    __forceinline TagScope(int* q, int v) : p(q), old(*q) { *q = v; }
-    __forceinline ~TagScope() { *p = old; }
-};
-}
 struct Obj;
 namespace {
 struct RefGuard {
@@ -231,14 +223,9 @@ struct MemoryManager;
 NiObject* NiSwitchNode::CreateClone(void* ctx /* src: GUESS (medium) */) {
     SKD_FN(140eed250);
     NiSwitchNode* selfBytes = this;  // src: GUESS (medium) -- raw view for the 0x14A read past the typed fields
-    int* tag = (int*)&tls_memContext;  // src: GUESS (medium) -- TLS allocation tag slot
-    TagScope ts(tag, 0x3D);  // src: GUESS (low) -- restores the previous tag on scope exit
-    NiSwitchNode* mem = (NiSwitchNode*)MemoryManager::Instance().Allocate(0x150, 0, false);  // src: GUESS (medium) -- raw 0x150-byte allocation
+    AutoMemContext context(MC_GB_SYSTEM);
     NiSwitchNode* clone;  // src: GUESS (medium) -- new object returned to the caller
-    if (mem)
-        clone = mem->Construct();  // src: GUESS (low)
-    else
-        clone = 0;
+    clone = (NiSwitchNode*)new made::NiSwitchNode;  // src: GUESS (low)
     NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize((clib::NiTArray<void>*)&clone->childRevID, this->childRevID.freeIdx);  // src: GUESS (low)
     selfBytes->NiNode::CopyMembers(clone, (NiCloningProcess*)ctx);  // src: GUESS (low)
     clone->flags_128 = this->flags_128;

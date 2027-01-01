@@ -61,7 +61,7 @@ struct CombatInventoryItemMelee : public CombatInventoryItem {
     virtual void GetEquipType() override;               // slot 00A  retail: sub_14082d250
     virtual void GetCategory() override;                // slot 00B  retail: sub_14082d2b0
     virtual float CalculateScore(void* controller) override; // slot 00C  retail: sub_14082d2c0
-    virtual SKD_METHOD CombatInventoryItemMelee* Clone() override; // slot 00D  sub_14082d490
+    virtual __declspec(noinline) CombatInventoryItemMelee* Clone() override; // slot 00D  sub_14082d490
     virtual bool CheckBusy(void* controller) override;  // slot 00E  retail: sub_14082d530
 
     // flat union member was: const CombatInventoryItemMelee_vtbl* vtbl;    // classhdr: vtable access

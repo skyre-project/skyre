@@ -386,17 +386,24 @@ void* NiTMap::NewItem_TESObjectREFR_NiNode() {
     return block;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct Struct_1402d4960_block : NewObject<0x18> {
+    __forceinline Struct_1402d4960_block() {
+        ::Struct_1402d4960_block* block = (::Struct_1402d4960_block*)this;  // src: GUESS (low)
+        block->unk08 = 0;
+        block->unk10 = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_1402d4960  name: NiTMap<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,NiPointer<BSMultiBoundNode> >::NewItem  // src: LE_MAP (by vtable slot, confidence: high: slot 0x5 of NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,NiPointer<BSMultiBoundNode> > >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,NiPointer<BSMultiBoundNode> >; the LE vtables of the classes with this slot have it there)
 // sub_1402d4960: lazily initialises the MM singleton, allocates 0x18 bytes, and zeroes fields +8 and +0x10 of the result.
 void* NiTMap::NewItem_TESObjectREFR_BSMultiBoundNode() {
     SKD_FN(1402d4960);
     // Run the one-time MM init unless the once-flag already reads 2.
-    Struct_1402d4960_block* block = (Struct_1402d4960_block*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) (0x18-byte allocation)
-    if (block) {
-        // Clear the two fields of the new block before it is handed out.
-        block->unk08 = 0;
-        block->unk10 = 0;
-    }
+    Struct_1402d4960_block* block = (Struct_1402d4960_block*)new made::Struct_1402d4960_block;  // src: GUESS (low)
     return block;  // src: GUESS (low)
 }
 

@@ -385,12 +385,8 @@ static_assert(sizeof(Struct_140fa3700_a1) == 0xD0, "Struct_140fa3700_a1 layout")
 void* NiMeshPSysData::CreateClone(char* cloneContext /* src: GUESS (low) (second arg passed through to init and vcall) */) {
     SKD_FN(140fa2b70);
     AutoMemContext tag(MC_GB_PARTICLES);  // src: GUESS (medium) (RAII guard that sets the allocation tag for this scope)
-    NiMeshPSysData* mem = (NiMeshPSysData*)MemoryManager::Instance().Allocate(0xd0, 0, false);  // src: GUESS (medium) (raw 0xD0 allocation)
     NiMeshPSysData* newObj;  // src: GUESS (medium) (result of constructor call on mem)
-    if (mem)
-        newObj = mem->Construct();  // src: GUESS (low)
-    else
-        newObj = 0;
+    newObj = (NiMeshPSysData*)new made::NiMeshPSysData;  // src: GUESS (low)
     this->NiPSysData::CopyMembers(newObj, (NiCloningProcess*)cloneContext);  // src: GUESS (low)
     NiNode* obj = this->particleMeshes;
     NiNode* shared = (NiNode*)obj->CreateClone(cloneContext);  // src: GUESS (medium) (ref-counted slot value)

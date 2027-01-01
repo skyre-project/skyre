@@ -133,7 +133,7 @@ struct NiBoolTimelineInterpolator : public NiBoolInterpolator {
     unsigned char _pad_35[0x3];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiBoolTimelineInterpolator* Create(void* initData /* src: GUESS (low) */); // sub_140f760b0
+    __declspec(noinline) NiBoolTimelineInterpolator* Create(void* initData /* src: GUESS (low) */); // sub_140f760b0
     SKD_METHOD NiBoolTimelineInterpolator* Construct_140f762b0(NiBoolData* pkBoolData /* name src: FO4_PDB */); // sub_140f762b0
     SKD_METHOD NiBoolTimelineInterpolator* Construct_140f762f0(char initFlag /* src: GUESS (low) */); // sub_140f762f0
     SKD_METHOD bool Update6(float fTime /* name src: FO4_PDB */, NiParticleSystem* pkInterpTarget /* name src: FO4_PDB */, bool* bValue /* name src: FO4_PDB */); // sub_140f76330

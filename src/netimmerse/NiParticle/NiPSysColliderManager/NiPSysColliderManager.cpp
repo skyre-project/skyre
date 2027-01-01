@@ -108,19 +108,25 @@ struct TagScope_140faa060 {
 };
 }
 
+MADE_BY(NiPSysModifier, 0x38, 140fa12b0);
+namespace made {
+namespace {
+struct NiPSysColliderManager_2 : NiPSysModifier {
+    __forceinline NiPSysColliderManager_2() {
+        ::NiPSysColliderManager* created = (::NiPSysColliderManager*)this;  // src: GUESS (low)
+        (*(void**)created) = NiPSysColliderManager_vftable;
+        created->colliders = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140fa99c0  name: NiPSysColliderManager::CreateClone  // src: FO4_PDB (NiPSysColliderManager::CreateClone, vttail_end sim 0.81)
 // sub_140fa99c0: TLS-tagged allocation of a 0x38 NiPSysColliderManager-like object, then refcounted source attach.
 NiPSysColliderManager* NiPSysColliderManager::CreateClone(char* cloning /* src: GUESS (medium) */) {
     SKD_FN(140fa99c0);
     AutoMemContext ts(MC_GB_PARTICLES);
-    NiPSysColliderManager* created = (NiPSysColliderManager*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
-    if (created) {
-        created->Construct_140fa12b0();  // src: GUESS (low)
-        (*(void**)created) = NiPSysColliderManager_vftable;
-        created->colliders = 0;
-    } else {
-        created = 0;
-    }
+    NiPSysColliderManager* created = (NiPSysColliderManager*)new made::NiPSysColliderManager_2;  // src: GUESS (low)
     this->CopyMembers(created, cloning);  // src: GUESS (low)
     NiPSysCollider* src = this->colliders;
     if (src) {
@@ -304,7 +310,6 @@ NiPSysColliderManager* NiPSysColliderManager::DeletingDtor(unsigned int deleteFl
     return this;
 }
 
-MADE_BY(NiPSysModifier, 0x38, 140fa12b0);
 namespace made {
 namespace {
 struct NiPSysColliderManager : NiPSysModifier {

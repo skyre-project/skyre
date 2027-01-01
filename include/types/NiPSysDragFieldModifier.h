@@ -112,8 +112,8 @@ struct NiPSysDragFieldModifier : public NiPSysFieldModifier {
     SKD_METHOD NiPSysDragFieldModifier* Construct_140fac270(); // sub_140fac270
     SKD_METHOD NiPSysDragFieldModifier* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fac660
     SKD_METHOD unsigned long long CopyMembers_140fab800(NiPSysDragFieldModifier* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140fab800
-    static SKD_METHOD NiPSysDragFieldModifier* CreateObject(); // sub_140fab9d0
-    static SKD_METHOD float* Create();                  // sub_140fac590
+    static __declspec(noinline) NiPSysDragFieldModifier* CreateObject(); // sub_140fab9d0
+    static __declspec(noinline) float* Create();                  // sub_140fac590
 };
 
 static_assert(sizeof(NiPSysDragFieldModifier) == 0x60, "NiPSysDragFieldModifier layout");

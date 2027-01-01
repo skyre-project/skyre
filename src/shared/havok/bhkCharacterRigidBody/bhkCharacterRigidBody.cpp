@@ -19,6 +19,7 @@
 #include <stdint.h>
 #include "types/hkpWorldObject.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1410df430_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -93,14 +94,6 @@ extern "C" int DAT_14369a278;
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkSerializable_CopyMembers(bhkSerializable* a, void* b, void* c);  // 141082860
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s) : slot(s), old(*s) { *s = 0x36; }  // set tag 0x36 for the allocation, restored on exit
-    ~TagScope() { *slot = old; }
-};
-}
 typedef unsigned long long u64;
 extern "C" char DAT_1419fa2a8[];
 extern "C" char DAT_141a899b8[];
@@ -195,23 +188,27 @@ void** bhkCharacterRigidBody::Destruct() {
     return this->bhkSerializable::Destruct();
 }
 
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkCharacterRigidBody : bhkRefObject {
+    __forceinline bhkCharacterRigidBody() {
+        ::bhkCharacterRigidBody* instance = (::bhkCharacterRigidBody*)this;  // src: GUESS (medium)
+        ((void**)instance)[3] = 0;
+        *(void**)instance = bhkCharacterRigidBody_vftable;
+        ++bhkCharacterRigidBody_uiCountS;
+    }
+};
+}
+}  // namespace made
+
 // sub_1410df110  name: bhkCharacterRigidBody::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // Allocates a 0x20-byte bhkCharacterRigidBody under a TLS tag, runs sub_141082860 on it, and restores the tag.
 NiObject* bhkCharacterRigidBody::CreateClone(void* cloning /* src: GUESS (high) */) {
     SKD_FN(1410df110);
-    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
-    TagScope tagScope(tlsSlot);  // src: GUESS (medium)
+    AutoMemContext context(MC_HAVOK_CONTROLLER);
     bhkCharacterRigidBody* result;  // src: GUESS (medium)
-    bhkCharacterRigidBody* instance = (bhkCharacterRigidBody*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-    if (instance) {
-        instance->Construct();
-        ((void**)instance)[3] = 0;
-        *(void**)instance = bhkCharacterRigidBody_vftable;
-        ++bhkCharacterRigidBody_uiCountS;
-        result = instance;
-    } else {
-        result = 0;
-    }
+    result = (bhkCharacterRigidBody*)new made::bhkCharacterRigidBody;
     SpinLock_Acquire();
     bhkSerializable_CopyMembers(this, result, cloning);
     SpinLock_Release();

@@ -124,7 +124,7 @@ struct NiTriStrips : public NiTriBasedGeom {
     // flat union member was: const NiTriStrips_vtbl* vtbl;                 // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* Clone(void* kCloning /* name src: FO4_PDB */); // sub_140f19370
+    __declspec(noinline) void* Clone(void* kCloning /* name src: FO4_PDB */); // sub_140f19370
     __declspec(noinline) NiTriStrips* Create(unsigned short initFlags /* src: GUESS (low) */, NiPoint3* initParam /* src: GUESS (low) */, void* ptrArg4 /* src: GUESS (low) */, void* ptrArg5 /* src: GUESS (low) */, unsigned short shortArg6 /* src: GUESS (low) */, unsigned short shortArg7 /* src: GUESS (low) */, void* ptrArg8 /* src: GUESS (low) */, void* ptrArg9 /* src: GUESS (low) */); // sub_140f19670
     SKD_METHOD NiTriStrips* Construct_140f19770(unsigned short vertexCount /* src: GUESS (medium) */, NiPoint3* point3 /* src: GUESS (medium) */, NiPoint3* point /* src: GUESS (medium) */, long long colors /* src: GUESS (medium) */, int texcoords /* src: GUESS (medium) */, short textureSets /* src: GUESS (medium) */, short triangleCount /* src: GUESS (medium) */, long long stripCount /* src: GUESS (medium) */, long long stripLengths /* src: GUESS (medium) */); // sub_140f19770
     __declspec(noinline) NiTriStrips* Construct_140f19870(unsigned short vertexCount /* src: GUESS (low) */, NiPoint3* vertices /* src: GUESS (low) */, long long colors /* src: GUESS (low) */, short triangleCount /* src: GUESS (low) */, short stripCount /* src: GUESS (low) */, long long stripLengths /* src: GUESS (low) */, long long stripLists /* src: GUESS (low) */); // sub_140f19870

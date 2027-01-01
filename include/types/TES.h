@@ -279,7 +279,7 @@ struct TES : public ICellAttachDetachEventSource, public BSTEventSinkT<BSResourc
     SKD_METHOD void CullGridCells(unsigned char flag /* src: GUESS (medium) */); // sub_1401aaa40
     SKD_METHOD void SetHideLandBlendPassForGridCell(unsigned int x /* src: GUESS (medium) */, unsigned int y /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (medium) */); // sub_1401abad0
     SKD_METHOD void ResizeGrid(unsigned newSize /* src: GUESS (high) */); // sub_1401a1340
-    SKD_METHOD void InitGridCellArray(bool flag /* src: GUESS (medium) */); // sub_1401a7df0
+    __declspec(noinline) void InitGridCellArray(bool flag /* src: GUESS (medium) */); // sub_1401a7df0
     SKD_METHOD void PreloadAddonNodes();                // sub_1401a83d0
     SKD_METHOD void PreloadForms();                     // sub_1401a8ab0
     SKD_METHOD void AddTemporaryParticleObjectToCache(void* src__p); // sub_1401a8e70

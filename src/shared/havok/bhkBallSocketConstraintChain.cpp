@@ -15,6 +15,7 @@
 #include <stdint.h>
 #include "types/bhkConstraint.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1410b6990_ci: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -84,18 +85,9 @@ extern "C" int DAT_143337a68;
 extern "C" int DAT_14333acc8;
 extern "C" char DAT_141864f78[];
 extern "C" char DAT_141a8e490[];
-extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void sub_1410ed080(bhkSerializable* self, void* obj, void* a);
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    __forceinline TagScope(int* s) : slot(s), old(*s) { *s = 0x32; }
-    __forceinline ~TagScope() { *slot = old; }
-};
-}
 extern "C" char DAT_1420bce08[];
 extern "C" char vtbl_141a8e658[];
 extern "C" void sub_1410ed6c0(bhkRefObject* self, void* block /* src: GUESS (medium) new cinfo record */);
@@ -123,14 +115,12 @@ void** bhkBallSocketConstraintChain::Destruct(__int64 freeFlags /* src: GUESS (l
     return this->bhkConstraintChain::Destruct();
 }
 
-// sub_1410b6880  name: bhkBallSocketConstraintChain::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
-void** bhkBallSocketConstraintChain::CreateChainData(void* owner /* src: GUESS (low) */) {
-    SKD_FN(1410b6880);
-    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
-    TagScope tagScope(tagSlot);  // src: GUESS (medium) RAII tag set for the scope
-    void** obj = (void**)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        bhkRefObject_ctor(obj);
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkBallSocketConstraintChain : bhkRefObject {
+    __forceinline bhkBallSocketConstraintChain() {
+        void** obj = (void**)this;  // src: GUESS (medium)
         obj[3] = 0;
         *obj = bhkConstraint_vftable;
         ++bhkConstraint_iCount;
@@ -138,9 +128,16 @@ void** bhkBallSocketConstraintChain::CreateChainData(void* owner /* src: GUESS (
         ++g_bhkConstraint_Create_count;
         *obj = bhkBallSocketConstraintChain_vftable;
         ++g_bhkBallSocketConstraintChain_count;
-    } else {
-        obj = 0;
     }
+};
+}
+}  // namespace made
+
+// sub_1410b6880  name: bhkBallSocketConstraintChain::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
+void** bhkBallSocketConstraintChain::CreateChainData(void* owner /* src: GUESS (low) */) {
+    SKD_FN(1410b6880);
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
+    void** obj = (void**)new made::bhkBallSocketConstraintChain;  // src: GUESS (medium)
     SpinLock_Acquire();
     // Owner init runs on the this as a bhkSerializable, with the new object as the payload.
     sub_1410ed080(this, obj, owner);

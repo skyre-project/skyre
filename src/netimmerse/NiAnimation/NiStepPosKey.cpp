@@ -10,9 +10,9 @@
 #include <intrin.h>
 #include <string.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" void NiPosKey_SaveBinary(long long, long long);
 struct MemoryManager;
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
 extern "C" void sub_140f93560(void* p);
 extern "C" void EmptyFunction_93570(void* p);
 // 140f93570
@@ -73,6 +73,8 @@ void* NiStepPosKey::CreateArray(unsigned int count /* src: GUESS (high) */) {
     return elems;  // src: GUESS (low)
 }
 
+MADE_BY_ARRAY(NiStepPosKey, 0x10, 140f93560, 140f93570);
+
 // sub_140f932b0  name: NiStepPosKey::Insert  // src: LE_MAP (?Insert@NiStepPosKey@@KA_NMAAPAVNiAnimationKey@@AAI@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140f932b0: grow-and-insert into a 16-byte-element array (float head + 3 floats), returns success flag.
 // static
@@ -85,20 +87,7 @@ char NiStepPosKey::Insert(float head /* src: GUESS (medium) */, s64* arrayRef /*
         return 0;
     unsigned int newCount = *count + 1;  // src: GUESS (medium)
     u64 newCountQ = newCount;  // src: GUESS (medium)
-    u64 hi;  // src: GUESS (medium)
-    unsigned long long bytes = _umul128(newCountQ, 0x10ULL, &hi);  // src: GUESS (medium)
-    if (hi) bytes = 0xFFFFFFFFFFFFFFFFULL;  // overflow saturates
-    u64 allocSize = bytes + 8;  // src: GUESS (medium)
-    if (allocSize < bytes) allocSize = 0xFFFFFFFFFFFFFFFFULL;  // overflow saturates
-    Struct_140f932b0_raw* raw = (Struct_140f932b0_raw*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
-    char* newData;  // src: GUESS (medium)
-    if (raw) {
-        raw->countQ = newCountQ;
-        newData = (char*)&raw->items;
-        EHVectorConstructorIterator(newData, 0x10, newCountQ, sub_140f93560, EmptyFunction_93570);
-    } else {
-        newData = nullptr;
-    }
+    char* newData = (char*)new made::NiStepPosKey[newCountQ];  // src: GUESS (medium)
     memcpy(newData, data, (unsigned long long)keptCount << 4);
     if (*count > keptCount) {
         memcpy(newData + ((unsigned long long)keptCount << 4) + 0x10, data + ((unsigned long long)keptCount << 4), (*count - keptCount) << 4);

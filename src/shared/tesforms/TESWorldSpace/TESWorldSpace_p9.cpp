@@ -15,6 +15,7 @@
 #include <new>
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct ShadowSceneNode;
 
 // Opaque_1403130e0_dummy: an object the code only passes on; src: SHAPE (class not known)
@@ -28,16 +29,7 @@ extern "C" int DAT_142079eb0;
 typedef long long (*fn_t)(void*, int, void*);
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" unsigned int DAT_14369a278;
-extern "C" void** TESObjectCELL_ctor(void** self);  // 1402b7ce0
 extern "C" void TESObjectCELL_SetPersistentCell(char* self, bool v);  // 1402bb150
-namespace {
-struct TagScope_140310830 {
-    int* p;
-    int old;
-    TagScope_140310830(int* s) : p(s), old(*s) { *s = 0x6A; }
-    ~TagScope_140310830() { *p = old; }
-};
-}
 extern "C" __declspec(dllimport) int* _errno();
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo();
 extern "C" char BSTHashMap_Insert_13ed0(char* a1, unsigned* a2, unsigned long long* a3);  // 140313ed0
@@ -157,19 +149,16 @@ long long TESWorldSpace::AttachPortalGraph() {
     return result;
 }
 
+MADE_BY(TESObjectCELL, 0x148, 1402b7ce0);
+
 // sub_140310830  name: TESWorldSpace::CreatePersistentCell  // src: FO4_PDB (order: between 140310820 and 140311270; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 197, here 206)
 // Lazy-init a 0x148-byte object into a1+0x88 under a TLS tag scope; returns a1+0x88.
 TESObjectCELL* TESWorldSpace::CreatePersistentCell() {
     SKD_FN(140310830);
-    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium) (per-thread tag word)
-    TagScope_140310830 g(tagSlot);
+    AutoMemContext context(MC_GAME_CELL);
     if (!this->persistentCell) {
-        TESObjectCELL* alloc = (TESObjectCELL*)MemoryManager::Instance().Allocate(0x148, 0, false);  // src: GUESS (medium) (raw allocation before construction)
         TESObjectCELL* obj;  // src: GUESS (low) (0x148-byte object stored in persistentCell)
-        if (alloc)
-            obj = (TESObjectCELL*)TESObjectCELL_ctor((void**)alloc);
-        else
-            obj = 0;
+        obj = (TESObjectCELL*)new made::TESObjectCELL;
         TESObjectCELL_SetPersistentCell((char*)obj, true);
         obj->CreateCellData();
         this->AddCell(obj);

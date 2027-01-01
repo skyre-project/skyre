@@ -13,6 +13,7 @@
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1410c3980_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -37,17 +38,6 @@ extern "C" void bhkConstraint_CopyMembers(bhkSerializable* self, void** obj, voi
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141864f78[];
 extern "C" int DAT_143337a68;
-namespace {
-struct TlsTag {
-    volatile int* slot;
-    int old;
-    TlsTag(volatile int* s) : slot(s) {
-        old = *s;
-        *s = 0x32;
-    }
-    ~TlsTag() { *slot = old; }
-};
-}
 typedef unsigned long long u64;
 extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self /* src: GUESS (medium) */, char* owner /* src: GUESS (low) */);  // 141092320
 extern "C" char DAT_141a7db78[];
@@ -69,14 +59,6 @@ struct TlsTag_1410c3a70 {
 }
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 
 // sub_1410b8cc0  name: bhkGenericConstraint::~bhkGenericConstraint  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkGenericConstraint, by order between named slots)
 // sub_1410b8cc0: call sub_1410c3770(p); if (flags & 1) sub_1415a743c(p, 0x20); return p.
@@ -97,22 +79,28 @@ void* bhkGenericConstraint::dtor(void* unused /* src: GUESS (low) */) noexcept {
     return bhkConstraint_dtor_91830(this);
 }
 
-// sub_1410c3880  name: bhkGenericConstraint::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
-// sub_1410c3880: TLS-tagged MM alloc of a 0x20-byte constraint object, construct, then sub_141091ca0 hookup.
-void** bhkGenericConstraint::CreateAndAttachRefObject(void* arg /* src: GUESS (low) */) {
-    SKD_FN(1410c3880);
-    TlsTag tag /* src: GUESS (medium) */ ((volatile int*)&tls_memContext);  // RAII flag set for the alloc
-    bhkConstraint* obj /* src: GUESS (medium) */ = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct();
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkGenericConstraint_2 : bhkRefObject {
+    __forceinline bhkGenericConstraint_2() {
+        bhkConstraint* obj = (bhkConstraint*)this;  // src: GUESS (medium)
         ((void**)obj)[3] = 0;
         *(void**)obj = bhkConstraint_vftable;
         ++bhkConstraint_iCount;
         *(void**)obj = bhkGenericConstraint_vftable;
         ++g_bhkFixedConstraint_Create_count;
-    } else {
-        obj = nullptr;
     }
+};
+}
+}  // namespace made
+
+// sub_1410c3880  name: bhkGenericConstraint::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
+// sub_1410c3880: TLS-tagged MM alloc of a 0x20-byte constraint object, construct, then sub_141091ca0 hookup.
+void** bhkGenericConstraint::CreateAndAttachRefObject(void* arg /* src: GUESS (low) */) {
+    SKD_FN(1410c3880);
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
+    bhkConstraint* obj = (bhkConstraint*)new made::bhkGenericConstraint_2;  // src: GUESS (medium)
     SpinLock_Acquire();
     bhkConstraint_CopyMembers(this, (void**)obj, arg);
     SpinLock_Release();
@@ -173,22 +161,28 @@ void bhkGenericConstraint::ReleaseSerializable(char releaseFlag /* src: GUESS (l
     }
 }
 
-// sub_1410c37b0  name: bhkGenericConstraint::Create  // src: GUESS (confidence: medium) (allocates 0x20-byte block, runs bhkRefObject ctor, sets two vtables, returns object or null)
-// sub_1410c37b0: TLS-tagged alloc of 0x20-byte bhkGenericConstraint (bhkConstraint base), returns it or null.
-// static
-void** bhkGenericConstraint::Create_1410c37b0() {
-    SKD_FN(1410c37b0);
-    TagScope tlsTagGuard((int*)&tls_memContext, 0x32);  // src: GUESS (medium) alloc-in-progress tag, restored on exit
-    void** constraint = nullptr;  // src: GUESS (medium) returned bhkGenericConstraint or null
-    bhkConstraint* alloc = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) raw 0x20-byte block
-    if (alloc) {
-        alloc->Construct();
+namespace made {
+namespace {
+struct bhkGenericConstraint : bhkRefObject {
+    __forceinline bhkGenericConstraint() {
+        bhkConstraint* alloc = (bhkConstraint*)this;  // src: GUESS (medium) raw 0x20-byte block
         ((void**)alloc)[3] = 0;
         *(void**)alloc = bhkConstraint_vftable;
         ++bhkConstraint_iCount;
         *(void**)alloc = bhkGenericConstraint_vftable;
         ++g_bhkFixedConstraint_Create_count;
-        constraint = (void**)alloc;
     }
+};
+}
+}  // namespace made
+
+// sub_1410c37b0  name: bhkGenericConstraint::Create  // src: GUESS (confidence: medium) (allocates 0x20-byte block, runs bhkRefObject ctor, sets two vtables, returns object or null)
+// sub_1410c37b0: TLS-tagged alloc of 0x20-byte bhkGenericConstraint (bhkConstraint base), returns it or null.
+// static
+void** bhkGenericConstraint::Create_1410c37b0() {
+    SKD_FN(1410c37b0);
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
+    void** constraint = nullptr;  // src: GUESS (medium) returned bhkGenericConstraint or null
+    constraint = (void**)new made::bhkGenericConstraint;
     return constraint;  // src: GUESS (low)
 }

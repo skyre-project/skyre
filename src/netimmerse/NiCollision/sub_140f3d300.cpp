@@ -8,18 +8,16 @@
 struct Opaque_140f3d300_arg;
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
+
+MADE_BY(NiUnionBV, 0x28, 140f3d580);
 
 extern "C" NiUnionBV* sub_140f3d300(Opaque_140f3d300_arg* arg /* src: GUESS (low) */) throw(...) {
     NiUnionBV* block;  // src: GUESS (medium) (raw 0x28-byte allocation)
     NiUnionBV* obj;  // src: GUESS (medium) (object constructed from block, returned)
     {
-        // Lazy one-time init of the memory manager; state 2 means already initialised.
-        block = (NiUnionBV*)MemoryManager::Instance().Allocate(0x28, 0, false);
-        if (block)
-            obj = block->Construct();  // src: GUESS (low)
-        else
-            obj = nullptr;
+        obj = (NiUnionBV*)new made::NiUnionBV;  // src: GUESS (low)
         (*(void (**)(void*, void*))(*(char**)obj))(obj, arg);
         return obj;  // src: GUESS (low)
     }

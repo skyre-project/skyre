@@ -15,6 +15,7 @@ struct NiAVObject;
 #include "global_names.h"  // global names
 #include "types/NiObject.h"
 #include "types/NiNode.h"
+#include "new_object.h"
 
 
 namespace {
@@ -252,33 +253,40 @@ void* BSDecalPlacementVectorExtraData::DeletingDtor(unsigned int flags /* src: G
     return bytes;  // src: GUESS (low)
 }
 
+MADE_BY(NiExtraData, 0x18, 140ef9a70);
+namespace made {
+namespace {
+struct BSDecalPlacementVectorExtraData : NiExtraData {
+    char more[0x68];
+
+    __forceinline BSDecalPlacementVectorExtraData() {
+        ::BSDecalPlacementVectorExtraData* obj = (::BSDecalPlacementVectorExtraData*)this;  // src: GUESS (low)
+        obj->value = 0;
+        (*(void**)obj) = BSDecalPlacementVectorExtraData_vftable;
+        obj->groupCount = 0;
+        obj->unk78 = 0;
+        obj->nodesHead = nullptr;
+        obj->unk70 = nullptr;
+        obj->groups = nullptr;
+        obj->unk30 = nullptr;
+        obj->unk38 = nullptr;
+        obj->unk40 = nullptr;
+        obj->unk48 = nullptr;
+        obj->unk50 = nullptr;
+        obj->unk58 = nullptr;
+        obj->unk60 = nullptr;
+    }
+};
+}
+}  // namespace made
+
 // sub_141000fb0  name: BSDecalPlacementVectorExtraData::CreateClone  // src: GUESS (confidence: medium) (allocates 0x80-byte object via MemoryManager, zeroes fields, sets vtable, returns it)
 // Allocate 0x80-byte BSDecalPlacementVectorExtraData, construct and zero-init it, then finalize.
 // static
 BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::CreateClone_141000fb0() {
     SKD_FN(141000fb0);
     try {
-        BSDecalPlacementVectorExtraData* obj = (BSDecalPlacementVectorExtraData*)MemoryManager::Instance().Allocate(0x80, 0, false);  // src: GUESS (medium)
-        if (obj) {
-            obj->Construct_140ef9a70();  // src: GUESS (low)
-            obj->value = 0;
-            (*(void**)obj) = BSDecalPlacementVectorExtraData_vftable;
-            // Clear the scalar fields and the pointer/list slots after the base ctor.
-            obj->groupCount = 0;
-            obj->unk78 = 0;
-            obj->nodesHead = nullptr;
-            obj->unk70 = nullptr;
-            obj->groups = nullptr;
-            obj->unk30 = nullptr;
-            obj->unk38 = nullptr;
-            obj->unk40 = nullptr;
-            obj->unk48 = nullptr;
-            obj->unk50 = nullptr;
-            obj->unk58 = nullptr;
-            obj->unk60 = nullptr;
-        } else {
-            obj = 0;
-        }
+        BSDecalPlacementVectorExtraData* obj = (BSDecalPlacementVectorExtraData*)new made::BSDecalPlacementVectorExtraData;  // src: GUESS (low)
         NiExtraData_SetName(obj, g_EmptyFS);  // src: GUESS (low)
         return obj;  // src: GUESS (low)
     } catch (...) {
@@ -286,15 +294,13 @@ BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::CreateClone_14
     }
 }
 
-// sub_141001200  name: BSDecalPlacementVectorExtraData::CreateClone  // src: GUESS (confidence: medium) (allocates 0x80-byte object from MM and zero-inits fields)
-// Allocates and constructs a BSDecalPlacementVectorExtraData (0x80 bytes) from the MM singleton.
-// static
-BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::CreateClone_141001200() {
-    SKD_FN(141001200);
-    BSDecalPlacementVectorExtraData* obj = (BSDecalPlacementVectorExtraData*)MemoryManager::Instance().Allocate(0x80, 0, false);  // src: GUESS (medium)
-    BSDecalPlacementVectorExtraData* result = obj;  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_140ef9a70();
+namespace made {
+namespace {
+struct BSDecalPlacementVectorExtraData_2 : NiExtraData {
+    char more[0x68];
+
+    __forceinline BSDecalPlacementVectorExtraData_2() {
+        ::BSDecalPlacementVectorExtraData* obj = (::BSDecalPlacementVectorExtraData*)this;  // src: GUESS (medium)
         obj->value = 0;
         (*(void**)obj) = BSDecalPlacementVectorExtraData_vftable;
         obj->groupCount = 0;
@@ -309,9 +315,18 @@ BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::CreateClone_14
         obj->unk50 = 0;
         obj->unk58 = 0;
         obj->unk60 = 0;
-    } else {
-        result = 0;
     }
+};
+}
+}  // namespace made
+
+// sub_141001200  name: BSDecalPlacementVectorExtraData::CreateClone  // src: GUESS (confidence: medium) (allocates 0x80-byte object from MM and zero-inits fields)
+// Allocates and constructs a BSDecalPlacementVectorExtraData (0x80 bytes) from the MM singleton.
+// static
+BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::CreateClone_141001200() {
+    SKD_FN(141001200);
+    BSDecalPlacementVectorExtraData* obj = (BSDecalPlacementVectorExtraData*)new made::BSDecalPlacementVectorExtraData_2;  // src: GUESS (medium)
+    BSDecalPlacementVectorExtraData* result = obj;  // src: GUESS (medium)
     NiExtraData_SetName(result, g_EmptyFS);
     return result;
 }

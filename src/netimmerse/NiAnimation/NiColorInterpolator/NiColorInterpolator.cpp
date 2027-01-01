@@ -38,23 +38,28 @@ extern "C" void NiColorData_GetSequenceData(NiColorData* p, float x, float y, vo
 extern "C" void NiKeyBasedInterpolator_dtor_6e600(void** a);  // 140f6e600
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
-// sub_140f622e0  name: NiColorInterpolator::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
-// Constructs/copies a NiColorInterpolator-like object (0x38 bytes) from self under a TLS tag scope.
-NiColorInterpolator* NiColorInterpolator::CreateClone(void* cloning__p /* src: COMMONLIB (CreateClone arg a_cloning) */) {
-    SKD_FN(140f622e0);
-    Opaque_140f622e0_cloning* cloning = (Opaque_140f622e0_cloning*)cloning__p;
-    AutoMemContext tag(MC_GB_ANIMATION);
-    NiColorInterpolator* clone = (NiColorInterpolator*)MemoryManager::Instance().Allocate(0x38ull, 0, false);  // src: GUESS (medium) new object
-    if (clone) {
-        clone->Construct_140f6e9c0();  // src: GUESS (low)
+MADE_BY(NiKeyBasedInterpolator, 0x38, 140f6e9c0);
+namespace made {
+namespace {
+struct NiColorInterpolator_2 : NiKeyBasedInterpolator {
+    __forceinline NiColorInterpolator_2() {
+        ::NiColorInterpolator* clone = (::NiColorInterpolator*)this;  // src: GUESS (low)
         (*(void**)(clone)) = NiColorInterpolator_vftable;
         _mm_storeu_ps((float*)&clone->colorValue, _mm_loadu_ps((float*)g_NiBlendColorInterpolator_float));
         clone->colorData = nullptr;
         clone->lastIndex = 0;
-    } else {
-        clone = nullptr;
     }
-    ((void (*)(char*, char*, char*))NiKeyBasedInterpolator_CopyMembers)((char*)this, (char*)clone, (char*)cloning);
+};
+}
+}  // namespace made
+
+// sub_140f622e0  name: NiColorInterpolator::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
+// Constructs/copies a NiColorInterpolator-like object (0x38 bytes) from self under a TLS tag scope.
+NiColorInterpolator* NiColorInterpolator::CreateClone(void* cloning__p /* src: COMMONLIB (CreateClone arg a_cloning) */) {
+    SKD_FN(140f622e0);
+    AutoMemContext tag(MC_GB_ANIMATION);
+    NiColorInterpolator* clone = (NiColorInterpolator*)new made::NiColorInterpolator_2;  // src: GUESS (low)
+    ((void (*)(char*, char*, char*))NiKeyBasedInterpolator_CopyMembers)((char*)this, (char*)clone, (char*)((Opaque_140f622e0_cloning*)cloning__p));
     _mm_storeu_ps((float*)&clone->colorValue, _mm_loadu_ps((float*)&this->colorValue));
     NiColorData* oldData = clone->colorData;  // src: GUESS (medium) previous colorData ref
     volatile NiColorData* newData = this->colorData;  // src: GUESS (medium) colorData of source
@@ -234,7 +239,6 @@ NiColorInterpolator* NiColorInterpolator::DeletingDtor(unsigned int flags) {
     return this;
 }
 
-MADE_BY(NiKeyBasedInterpolator, 0x38, 140f6e9c0);
 namespace made {
 namespace {
 struct NiColorInterpolator : NiKeyBasedInterpolator {

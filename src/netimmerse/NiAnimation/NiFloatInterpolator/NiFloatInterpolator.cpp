@@ -19,6 +19,7 @@
 #include "types/BSGeometry.h"
 #include "types/NiInterpolator.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140f619a0_interp: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -34,16 +35,6 @@ extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141a53598[];
 extern "C" float DAT_141a5590c;
 extern "C" void NiKeyBasedInterpolator_CopyMembers(char* self, void* dst, void* a2);  // 140f6e5a0
-namespace {
-struct TagScope {
-    char* p;  // src: GUESS (low) TLS thread-data block
-    unsigned old;  // src: GUESS (low) saved tag value
-    TagScope() : p(((char**)__readgsqword(0x58))[g_tls_index]), old(tls_memContext) {
-        tls_memContext = MC_GB_ANIMATION;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" void NiKeyBasedInterpolator_LoadBinary();  // 140f6e5b0
 extern "C" NiObject* NiStream_ResolveLinkID(NiStream*);  // 140ee5310
 extern "C" void NiKeyBasedInterpolator_RegisterStreamables();  // 140f6e5d0
@@ -95,23 +86,28 @@ struct Obj {
 };
 }
 
-// sub_140f611a0  name: NiFloatInterpolator::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
-// sub_140f611a0: allocate+init NiFloatInterpolator (0x30) under TLS tag guard, copy fields and refcounted ptr from self.
-NiObject* NiFloatInterpolator::CreateClone(void* cloning) {
-    SKD_FN(140f611a0);
-    TagScope tag;  // src: GUESS (low) RAII tag guard for this call
-    NiFloatInterpolator* mem = (NiFloatInterpolator*)MemoryManager::Instance().Allocate(0x30ull, 0u, false);  // src: GUESS (medium) allocated object storage
-    NiFloatInterpolator* clone;  // src: GUESS (medium) new clone object
-    if (mem) {
-        mem->Construct_140f6e9c0();
-        clone = mem;
+MADE_BY(NiKeyBasedInterpolator_2, 0x30, 140f6e9c0);
+namespace made {
+namespace {
+struct NiFloatInterpolator : NiKeyBasedInterpolator_2 {
+    __forceinline NiFloatInterpolator() {
+        ::NiFloatInterpolator* clone = (::NiFloatInterpolator*)this;  // src: GUESS (low)
         (*(void**)(clone)) = NiFloatInterpolator_vftable;
         clone->floatValue = kFloat_NegMax_copy5;
         clone->floatData = 0;
         clone->lastIndex = 0;
-    } else {
-        clone = 0;
     }
+};
+}
+}  // namespace made
+
+// sub_140f611a0  name: NiFloatInterpolator::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
+// sub_140f611a0: allocate+init NiFloatInterpolator (0x30) under TLS tag guard, copy fields and refcounted ptr from self.
+NiObject* NiFloatInterpolator::CreateClone(void* cloning) {
+    SKD_FN(140f611a0);
+    AutoMemContext context(MC_GB_ANIMATION);
+    NiFloatInterpolator* clone;  // src: GUESS (medium) new clone object
+    clone = (NiFloatInterpolator*)new made::NiFloatInterpolator;
     NiKeyBasedInterpolator_CopyMembers((char*)this, clone, cloning);  // src: GUESS (low)
     clone->floatValue = this->floatValue;
     NiFloatData* oldData = clone->floatData;  // src: GUESS (medium) previous refcounted float data ptr

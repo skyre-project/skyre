@@ -82,6 +82,7 @@ struct NiAVObject;
 #include "types/Struct_TESObjectCELL_references_entries_el.h"
 #include "array_element.h"
 #include "static_fixed_name.h"
+#include "new_object.h"
 
 namespace {
 // Struct_1402bd290_TimerUpdateMultibound: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -973,14 +974,6 @@ extern "C" char* sub_1410488e0(void*);
 extern "C" void* sub_141048940(void*);
 extern "C" void ExtraDataList_SetRegionList(BaseExtraList* self, long long value);  // 14016f3f0
 extern "C" unsigned long long ExtraDataList_GetRegionList(void* self /* src: GUESS (medium) */);  // 14016f540
-namespace {
-struct TagScope_1402bec60 {
-    int* p;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    TagScope_1402bec60(int* q /* src: GUESS (medium) */) : p(q), old(*q) { *q = 0x65; }
-    ~TagScope_1402bec60() { *p = old; }
-};
-}
 extern "C" float TESWorldSpace_GetDefaultWaterHeight(char* p);  // 14030de80
 namespace {
 
@@ -3185,11 +3178,13 @@ unsigned char TESObjectCELL::GetLandHeight(void* b /* src: GUESS (low) */, unsig
     return 0;
 }
 
+MADE_BY_WITH(TESRegionList, 0x20, 1402550a0, (int), "H");
+
 // sub_1402bec60  name: TESObjectCELL::GetRegionList  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_1402bec60: TLS-tagged lazy getter; returns cached object at a1+0x48, creating it via MM pool when a2 is set.
 TESRegionList* TESObjectCELL::GetRegionList(bool create /* src: GUESS (medium) */) {
     SKD_FN(1402bec60);
-    TagScope_1402bec60 ts((int*)&tls_memContext);  // src: GUESS (medium)
+    AutoMemContext context(MC_GAME_FORMS);
     TESRegionList* result;  // src: GUESS (medium)
     if (*(char*)&this->cellFlags & 1) {
         result = 0;
@@ -3197,11 +3192,7 @@ TESRegionList* TESObjectCELL::GetRegionList(bool create /* src: GUESS (medium) *
         BaseExtraList* slot = (BaseExtraList*)(&this->extraList);  // src: GUESS (medium)
         result = (TESRegionList*)ExtraDataList_GetRegionList(slot);
         if (!result && create) {
-            TESRegionList* mem = (TESRegionList*)(MemoryManager::Instance().Allocate(0x20, 0, 0));  // src: GUESS (medium)
-            if (mem)
-                result = mem->Construct_1402550a0(0);
-            else
-                result = 0;
+            result = (TESRegionList*)new made::TESRegionList(0);
             ExtraDataList_SetRegionList(slot, (long long)result);
         }
     }

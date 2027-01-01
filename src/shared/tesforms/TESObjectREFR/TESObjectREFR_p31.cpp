@@ -49,6 +49,7 @@ struct BipedAnim;
 #include "types/TESWorldSpace.h"
 #include "global_names.h"  // global names
 #include "types/Struct_1401944d0_unk00_el.h"
+#include "new_object.h"
 
 namespace {
 // Struct_14021fd70_unk18: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -612,6 +613,21 @@ void TESObjectREFR::UpdateAddonNodeSounds(unsigned char flag /* src: GUESS (medi
     ((void (*)(TESObjectREFR* ref /* src: GUESS (medium) */, BSFadeNode* owner /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */))::TESObjectREFR_UpdateAddonNodeSoundsRecursive)(this, owner, flag != 0);
 }
 
+namespace made {
+namespace {
+struct HavokLink : NewObject<0x18> {
+    __forceinline HavokLink(bhkWorldObject* source) {
+        void** newLink = (void**)this;  // src: GUESS (medium) 0x18-byte link allocation
+        ((Struct_1402f6800_newLink*)newLink)->unk08 = 0;
+        newLink[0] = HavokLink_vftable;
+        ((Struct_1402f6800_newLink*)newLink)->havokObject = source;
+        if (source)
+        _InterlockedIncrement((volatile long*)&source->_refCount);
+    }
+};
+}
+}  // namespace made
+
 // sub_1402f6800  name: TESObjectREFR::GetOrCreateHavokLink  // src: GUESS (confidence: medium) (looks up self+0x70 registry, allocates 0x18-byte link if missing, adds it; callers are 3D/physics bu)
 // Allocates a HavokLink (0x18 bytes) under a->+0x70 registry lookup; returns existing or links new.
 void* TESObjectREFR::GetOrCreateHavokLink(bhkWorldObject* source /* src: GUESS (medium) */, NiNode* target /* src: GUESS (medium) */) {
@@ -620,14 +636,7 @@ void* TESObjectREFR::GetOrCreateHavokLink(bhkWorldObject* source /* src: GUESS (
     BSExtraData* existing = registry->GetExtraByType(0xB4);  // src: GUESS (medium) existing link lookup
     if (!existing) {
         bhkWorldObject_SetAVObject(source, target, 0);
-        void** newLink = (void**)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) 0x18-byte link allocation
-        if (newLink) {
-            ((Struct_1402f6800_newLink*)newLink)->unk08 = 0;
-            newLink[0] = HavokLink_vftable;
-            ((Struct_1402f6800_newLink*)newLink)->havokObject = source;
-            if (source)
-                _InterlockedIncrement((volatile long*)&source->_refCount);
-        }
+        void** newLink = (void**)new made::HavokLink(source);  // src: GUESS (medium) 0x18-byte link allocation
         return ExtraDataList_Add((char*)registry, newLink);
     }
     return existing;  // src: GUESS (low)

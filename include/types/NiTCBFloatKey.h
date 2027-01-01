@@ -8,7 +8,7 @@
 
 struct NiStream;  // classhdr: method type
 struct NiTCBFloatKey {
-    static SKD_METHOD void* CreateFromStream(NiStream* self, unsigned int count /* src: GUESS (high) */); // sub_140f93e40
+    static __declspec(noinline) void* CreateFromStream(NiStream* self, unsigned int count /* src: GUESS (high) */); // sub_140f93e40
     SKD_METHOD void LoadBinary(NiStream* niStream /* src: GUESS (medium) */); // sub_140f93fc0
     static SKD_METHOD void SaveToStream(NiStream* self /* src: GUESS (medium) */, void* records__p, unsigned int recordCount /* src: GUESS (medium) */); // sub_140f94080
     static SKD_METHOD void SaveBinary(NiStream* self /* src: GUESS (medium) */, char* data /* src: GUESS (low) */); // sub_140f94180

@@ -21,6 +21,7 @@
 #include "types/NiParticleSystem.h"
 #include "global_names.h"  // global names
 #include "types/NiParticles.h"
+#include "new_object.h"
 
 namespace {
 // Struct_SmartPtr_a0_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -1048,6 +1049,8 @@ void BSParticleSystemManager::UpdateAll(void* data__p) {
     self->UpdateUpwardPass();
 }
 
+MADE_BY(BSMasterParticleSystem, 0x168, 140ffb520);
+
 // sub_140ff0020  name: BSParticleSystemManager::MakeMasterParticleSystem  // src: FO4_PDB (order: between 140fef9a0 and 140ff00d0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 147, here 160)
 // Lazily creates a 0x168-byte object via the MM allocator, runs its vtable slot 0x1a8 on it, and returns it.
 // static
@@ -1055,9 +1058,7 @@ BSMasterParticleSystem* BSParticleSystemManager::MakeMasterParticleSystem(NiPart
     SKD_FN(140ff0020);
     BSMasterParticleSystem* result = 0;  // src: GUESS (medium) (returned object, starts null)
     if (BSParticleSystemManager_CheckEmitterRecurse(self, false)) {
-        BSMasterParticleSystem* mem = (BSMasterParticleSystem*)MemoryManager::Instance().Allocate(0x168, 0, false);  // src: GUESS (medium) (raw 0x168-byte allocation)
-        if (mem)
-            result = mem->Construct();
+        result = (BSMasterParticleSystem*)new made::BSMasterParticleSystem;
         BSParticleSystemManager_ReplaceEmitterRecurse(self, result);
         // vtable slot 0x1a8 is the object's init hook, run with the owner and true
         result->AttachChild((NiAVObject*)self, true);

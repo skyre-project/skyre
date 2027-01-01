@@ -123,8 +123,8 @@ struct bhkOrientHingedBodyAction : public bhkUnaryAction {
     SKD_METHOD bhkOrientHingedBodyAction* DeletingDtor(int flags /* src: GUESS (medium) */) noexcept;       // sub_1410c09e0
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* wasCreated /* src: GUESS (medium) */); // sub_1410c0430
     SKD_METHOD long long CreateFromSerialized(char* serialData /* src: GUESS (medium) */); // sub_1410c0620
-    static SKD_METHOD bhkOrientHingedBodyAction* Create_1410c0230(); // sub_1410c0230
-    static SKD_METHOD bhkOrientHingedBodyAction* Create_1410c0900(); // sub_1410c0900
+    static __declspec(noinline) bhkOrientHingedBodyAction* Create_1410c0230(); // sub_1410c0230
+    static __declspec(noinline) bhkOrientHingedBodyAction* Create_1410c0900(); // sub_1410c0900
 };
 
 static_assert(sizeof(bhkOrientHingedBodyAction) == 0x20, "bhkOrientHingedBodyAction layout");

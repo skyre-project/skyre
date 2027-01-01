@@ -195,9 +195,6 @@ struct Node;
 extern "C" char* TESCondition_ctor(char* a);  // 1404a67f0
 extern "C" void TESCondition_dtor(Node** list);  // 1404a6810
 extern "C" void TESCondition_Copy(void* self, void* a, void* b);  // 1404a6ab0
-extern "C" char* TESUseWeaponPackageData_ctor(char* a);  // 1404a1720
-extern "C" TESPatrolPackageData* TESPatrolPackageData_ctor_a1070(void* obj);  // 1404a1070
-extern "C" char* TESEscortPackageData_ctor_a0940(char* a);  // 1404a0940
 extern "C" int PackageTarget_GetTargType(void*);  // 1404a5b10
 extern "C" void* PackageTarget_GetTargReference(void*, void*);  // 1404a6610
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, long long* out);  // 14017ed00
@@ -223,6 +220,7 @@ extern "C" int PackageLocation_GetLocType(long long);  // 1404a3480
 extern "C" long long PackageLocation_GetCell(long long);  // 1404a35f0
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 namespace {
 // Struct_14049a190_cur_b: the fields this code uses; src: SHAPE (class not known)
 struct Struct_14049a190_cur_b {
@@ -514,19 +512,21 @@ void TESPackage::SetPackageIdles(BaseFormComponent* child /* src: GUESS (low) */
     }
 }
 
+MADE_BY(TESUseWeaponPackageData, 0x38, 1404a1720);
+
 // sub_140499ac0  name: TESPackage::GetOrCreateUseWeaponPackageData  // src: LE_MAP (?GetOrCreateUseWeaponPackageData@TESPackage@@QAEPAVTESUseWeaponPackageData@@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140499ac0: lazily allocate and init the object cached at a1->+0x30 (MM singleton, size 0x38).
 TESPackageData* TESPackage::GetOrCreateUseWeaponPackageData() {
     SKD_FN(140499ac0);
     TESPackageData* pkgData = this->data;  // src: GUESS (medium)
     if (!pkgData) {
-        pkgData = (TESPackageData*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (low)
-        if (pkgData)
-            pkgData = (TESPackageData*)TESUseWeaponPackageData_ctor((char*)pkgData);  // src: GUESS (low)
+        pkgData = (TESPackageData*)new made::TESUseWeaponPackageData;  // src: GUESS (low)
         this->data = pkgData;  // cache the new data object on the package
     }
     return pkgData;  // src: GUESS (low)
 }
+
+MADE_BY(TESPatrolPackageData, 0x10, 1404a1070);
 
 // sub_140499b30  name: TESPackage::GetOrCreateData  // src: GUESS (confidence: medium) (lazy-init of data at +0x30, allocates 0x10 bytes)
 // Lazy-init: if self->data is null, allocate 0x10 bytes from the MM singleton, construct, and cache in self->data.
@@ -535,9 +535,7 @@ TESPackageData* TESPackage::GetOrCreateData_140499b30() {
     try {
         TESPackageData* pkgData = this->data;  // src: GUESS (medium)
         if (!pkgData) {
-            pkgData = (TESPackageData*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (low)
-            if (pkgData)
-                pkgData = TESPatrolPackageData_ctor_a1070(pkgData);  // src: GUESS (low)
+            pkgData = (TESPackageData*)new made::TESPatrolPackageData;
             this->data = pkgData;
         }
         return pkgData;  // src: GUESS (low)
@@ -545,6 +543,8 @@ TESPackageData* TESPackage::GetOrCreateData_140499b30() {
         throw;
     }
 }
+
+MADE_BY(TESEscortPackageData, 0x18, 1404a0940);
 
 // sub_140499ba0  name: TESPackage::GetOrCreateData  // src: GUESS (confidence: medium) (lazily allocates 0x18-byte object via MemoryManager, constructs it, caches at self+0x30)
 // sub_140499ba0: lazily allocates and constructs the 0x18-byte object cached at [a1+0x30].
@@ -554,9 +554,7 @@ TESPackageData* TESPackage::GetOrCreateData_140499ba0() {
     try {
         data = this->data;
         if (!data) {
-            data = (TESPackageData*)MemoryManager::Instance().Allocate(0x18, 0, false);
-            if (data)
-                data = (TESPackageData*)TESEscortPackageData_ctor_a0940((char*)data);
+            data = (TESPackageData*)new made::TESEscortPackageData;
             this->data = data;
         }
     } catch (...) {

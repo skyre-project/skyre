@@ -12,9 +12,9 @@
 #include "types/NiStream.h"
 #include <string.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 extern "C" void NiFloatKey_LoadBinary(void* self, NiStream* stream);  // 140f6eb80
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void NiLinFloatKey_ctor(void* p);  // 1402a8af0
 extern "C" void EmptyFunction_a8bb0(void* p);  // 1402a8bb0
 extern "C" void NiFloatKey_SaveBinary(NiStream* a1, long long a2);  // 140f6ebf0
@@ -37,37 +37,17 @@ struct Elem8 {
 };
 }
 // sub_1402a8af0 -- constructor: zero the dword at +4.
+MADE_BY_ARRAY(NiLinFloatKey, 0x8, 1402a8af0, 1402a8bb0);
+
 // sub_140f90850  name: NiLinFloatKey::CreateFromStream  // src: FO4_PDB (?CreateFromStream@NiLinFloatKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.3, 5.5 above the next one)
 // Allocates a count-prefixed array of a2 qwords via the MM allocator, runs ctor helper per element, returns element base.
 // static
 unsigned long long* NiLinFloatKey::CreateFromStream(BSStream* self /* src: GUESS (low) */, unsigned int elemCount /* src: GUESS (medium) */) {
     SKD_FN(140f90850);
-    u64 count64 = elemCount;  // src: GUESS (medium)
-    u64 remaining = elemCount;  // src: GUESS (medium)
-    u64 hi;
-    unsigned long long lo = _umul128(8ULL, count64, &hi);
-    u64 bytes = hi ? 0xFFFFFFFFFFFFFFFFULL : lo;  // src: GUESS (medium)
-    u64 allocSize = bytes + 8;  // src: GUESS (medium)
-    if (allocSize < bytes)
-        allocSize = 0xFFFFFFFFFFFFFFFFULL;
-    unsigned long long* raw = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium)
-    unsigned long long* arr;  // src: GUESS (medium)
-    if (raw) {
-        *raw = count64;
-        arr = raw + 1;
-        EHVectorConstructorIterator(arr, 8, count64, NiLinFloatKey_ctor, EmptyFunction_a8bb0);  // src: GUESS (low)
-    } else {
-        arr = nullptr;
-    }
-    if ((unsigned int)count64) {
-        char* elem = (char*)arr;  // src: GUESS (medium)
-        do {
-            NiFloatKey_LoadBinary(elem, self);
-            elem += 8;
-            --remaining;
-        } while (remaining);
-    }
-    return arr;  // src: GUESS (low)
+    made::NiLinFloatKey* elements = new made::NiLinFloatKey[elemCount];
+    for (unsigned int i = 0; i < elemCount; i++)  // src: GUESS (medium)
+        NiFloatKey_LoadBinary((void*)&elements[i], self);
+    return (unsigned long long*)elements;
 }
 
 // sub_140f90960  name: NiLinFloatKey::SaveToStream  // src: FO4_PDB (?SaveToStream@NiLinFloatKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
@@ -90,21 +70,7 @@ void NiLinFloatKey::SaveToStream(NiStream* context /* src: GUESS (low) */, ptrdi
 // static
 unsigned long long* NiLinFloatKey::CreateArray(unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f909e0);
-    u64 elemCount = count;  // src: GUESS (medium)
-    u64 mulHi;  // src: GUESS (low)
-    unsigned long long mulLo = _umul128(elemCount, 8, &mulHi);
-    // saturate the byte size on overflow
-    u64 byteSize = mulHi ? ~0ULL : mulLo;  // src: GUESS (medium)
-    unsigned long long allocSize = byteSize + 8;  // src: GUESS (medium)  // 8-byte count header
-    if (allocSize < byteSize)
-        allocSize = ~0ULL;
-    unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
-    if (!block)
-        return nullptr;
-    *block = elemCount;
-    unsigned long long* body = block + 1;  // src: GUESS (high)
-    EHVectorConstructorIterator(body, 8, elemCount, NiLinFloatKey_ctor, EmptyFunction_a8bb0);  // src: GUESS (low)
-    return body;  // src: GUESS (low)
+    return (unsigned long long*)new made::NiLinFloatKey[count];
 }
 
 // sub_140f90af0  name: NiLinFloatKey::Insert  // src: LE_MAP (?Insert@NiLinFloatKey@@KA_NMAAPAVNiAnimationKey@@AAI@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

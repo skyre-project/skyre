@@ -172,9 +172,9 @@ struct TESPackage : public TESForm {
     SKD_METHOD void SetPackageTarget(PackageTarget* target /* src: GUESS (low) */); // sub_1404982d0
     SKD_METHOD void SetPackageConditions(void** srcConditions /* src: GUESS (medium) */); // sub_1404983f0
     SKD_METHOD void SetPackageIdles(BaseFormComponent* child /* src: GUESS (low) */); // sub_140498450
-    SKD_METHOD TESPackageData* GetOrCreateUseWeaponPackageData(); // sub_140499ac0
-    SKD_METHOD TESPackageData* GetOrCreateData_140499b30(); // sub_140499b30
-    SKD_METHOD TESPackageData* GetOrCreateData_140499ba0(); // sub_140499ba0
+    __declspec(noinline) TESPackageData* GetOrCreateUseWeaponPackageData(); // sub_140499ac0
+    __declspec(noinline) TESPackageData* GetOrCreateData_140499b30(); // sub_140499b30
+    __declspec(noinline) TESPackageData* GetOrCreateData_140499ba0(); // sub_140499ba0
     SKD_METHOD TESObjectREFR* ComputeInitialTarget(TESObjectREFR* resultRef /* src: GUESS (low) */); // sub_140499c30
     SKD_METHOD TESWorldSpace* GetLocationWorld(Actor* target /* src: GUESS (medium) */, long long extraFirst /* src: GUESS (medium) */, long long extraSecond /* src: GUESS (medium) */);    // sub_140499cf0
     SKD_METHOD TESObjectCELL* GetLocationCell(Actor* target /* src: GUESS (medium) */, long long arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */);        // sub_140499f50

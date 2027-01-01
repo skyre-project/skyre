@@ -110,7 +110,7 @@ struct BSLightingShaderPropertyColorController : public NiPoint3InterpController
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSLightingShaderPropertyColorController(); // slot 000
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_14157bb90
-    virtual SKD_METHOD NiObject* CreateClone(void* kCloning /* name src: FO4_PDB */) override; // slot 017  sub_14157b5b0
+    virtual __declspec(noinline) NiObject* CreateClone(void* kCloning /* name src: FO4_PDB */) override; // slot 017  sub_14157b5b0
     virtual SKD_METHOD void LoadBinary(NiStream* kStream /* name src: FO4_PDB */) override; // slot 018  sub_14157b6c0
     virtual void LinkObject(NiStream* kStream /* name src: FO4_PDB */) override; // slot 019  retail: sub_14157b720
     virtual bool RegisterStreamables(NiStream* stream) override; // slot 01A  retail: sub_14157b730

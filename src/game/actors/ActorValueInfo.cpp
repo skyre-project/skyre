@@ -52,6 +52,7 @@ extern "C" void TESIcon_ctor(void* self);  // 1401e85b0
 extern "C" void TESTexture_dtor_46420(void* self);  // 140146420
 #include "types/_nested.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct BSStringPool__Entry;
 extern "C" void BSFixedString_ctor_b0f90(void* self, const char* s);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str) throw(...);  // 140eb1100
@@ -611,13 +612,13 @@ ActorValueInfo* ActorValueInfo::DeletingDtor(unsigned int flags /* src: GUESS (m
     return this;
 }
 
+MADE_BY_WITH(BGSSkillPerkTreeNode, 0x68, 140446920, (int, void*), "HPEAX");
+
 // sub_1404463e0  name: ActorValueInfo::GetOrCreateSkillPerkTreeNode  // src: GUESS (confidence: medium) (lazily allocates 0x68-byte node at self+0x118, then calls BGSSkillPerkTreeNode constructor)
 void ActorValueInfo::GetOrCreateSkillPerkTreeNode() {
     SKD_FN(1404463e0);
     if (this->perkTree == nullptr) {
-        BGSSkillPerkTreeNode* node = (BGSSkillPerkTreeNode*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium)
-        if (node)
-            node = node->Construct(0, this);
+        BGSSkillPerkTreeNode* node = (BGSSkillPerkTreeNode*)new made::BGSSkillPerkTreeNode(0, this);  // src: GUESS (medium)
         this->perkTree = node;
     }
 }

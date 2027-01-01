@@ -101,7 +101,7 @@ struct bhkCachingShapePhantom : public bhkShapePhantom {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~bhkCachingShapePhantom();           // slot 000
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_141097080
-    virtual SKD_METHOD NiObject* CreateClone(void* cloning__p /* src: GUESS (medium) */) override; // slot 017  sub_141096520
+    virtual __declspec(noinline) NiObject* CreateClone(void* cloning__p /* src: GUESS (medium) */) override; // slot 017  sub_141096520
     virtual SKD_METHOD void KillCinfo(char releaseBuffer /* src: GUESS (medium) */) override; // slot 02B  sub_141096750
     virtual void QCinfoSize() override;                 // slot 02C  retail: sub_141097090
     virtual SKD_METHOD long long Init(char* shapeInfo /* src: GUESS (low) (a2 holds shape ptr, transform, filter info) */) override; // slot 02E  sub_141096850

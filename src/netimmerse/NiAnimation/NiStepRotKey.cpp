@@ -11,8 +11,8 @@
 #include <windows.h>
 #include <string.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void NiRotKey_LoadBinary(void* elem, BSStream* stream);  // 140f6f530
 extern "C" void NiStepRotKey_ctor(void* p);  // 140f93c20
 extern "C" void EmptyFunction_93c50(void* p);  // 140f93c50
@@ -51,41 +51,17 @@ struct Elem20 {
 };
 }
 
+MADE_BY_ARRAY(NiStepRotKey, 0x14, 140f93c20, 140f93c50);
+
 // sub_140f93760  name: NiStepRotKey::CreateFromStream  // src: FO4_PDB (?CreateFromStream@NiStepRotKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.4, 2.6 above the next one)
 // sub_140f93760: MM-allocate n*0x14+8 bytes, store count, ctor-iterate n 0x14-byte elements, init each via sub_140f6f530.
 // static
 unsigned long long* NiStepRotKey::CreateFromStream(BSStream* initCtx /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f93760);
-    u64 n = count;  // src: GUESS (medium) element count as 64-bit
-    u64 hi;  // src: GUESS (high) high half of 128-bit multiply
-    unsigned long long lo = _umul128(n, 0x14ULL, &hi);
-    u64 total = hi ? ~0ULL : lo;  // src: GUESS (high) saturates on overflow
-    unsigned long long size = total + 8;  // src: GUESS (high) 8-byte count header plus payload
-    if (size < 8)
-        size = ~0ULL;
-
-
-    unsigned long long* header = (unsigned long long*)MemoryManager::Instance().Allocate(size, 0, false);  // src: GUESS (high) allocation with count header
-    unsigned long long* array;  // src: GUESS (medium) payload after the header
-    if (header) {
-        *header = n;
-        array = header + 1;
-        EHVectorConstructorIterator(array, 0x14, n, NiStepRotKey_ctor, EmptyFunction_93c50);  // src: GUESS (low)
-    } else {
-        array = nullptr;
-    }
-
-    // Init each element in place; skipped for a zero count.
-    if (count) {
-        char* elem = (char*)array;  // src: GUESS (medium) walks elements of 0x14 bytes
-        unsigned int remaining = count;  // src: GUESS (medium) elements left to initialise
-        do {
-            NiRotKey_LoadBinary(elem, initCtx);
-            elem += 0x14;
-            --remaining;
-        } while (remaining);
-    }
-    return array;  // src: GUESS (low)
+    made::NiStepRotKey* elements = new made::NiStepRotKey[count];  // src: GUESS (medium)
+    for (unsigned int i = 0; i < count; i++)
+        NiRotKey_LoadBinary((void*)&elements[i], initCtx);
+    return (unsigned long long*)elements;
 }
 
 // sub_140f93870  name: NiStepRotKey::SaveToStream  // src: FO4_PDB (?SaveToStream@NiStepRotKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 11.8, gap 10.1)
@@ -108,21 +84,7 @@ void NiStepRotKey::SaveToStream(NiStream* ctx /* src: GUESS (low) */, ptrdiff_t 
 // static
 unsigned long long* NiStepRotKey::CreateArray(unsigned int count /* src: GUESS (high) */) {
     SKD_FN(140f938f0);
-    u64 count64 = count;  // src: GUESS (medium)
-    u64 hi;  // src: GUESS (medium)
-    unsigned long long bytes = _umul128(0x14ULL, count64, &hi);  // src: GUESS (medium)
-    if (hi)
-        bytes = 0xFFFFFFFFFFFFFFFFULL;
-    u64 allocSize = bytes + 8;  // src: GUESS (medium)
-    if (allocSize < bytes)
-        allocSize = 0xFFFFFFFFFFFFFFFFULL;
-    unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
-    if (!block)
-        return nullptr;
-    *block = count64;
-    unsigned long long* elements = block + 1;  // src: GUESS (medium)
-    EHVectorConstructorIterator(block + 1, 0x14, count64, NiStepRotKey_ctor, EmptyFunction_93c50);
-    return elements;  // src: GUESS (low)
+    return (unsigned long long*)new made::NiStepRotKey[count];
 }
 
 // sub_140f93a00  name: NiStepRotKey::Insert  // src: FO4_PDB (?Insert@NiStepRotKey@@KA_NMAEAPEAVNiAnimationKey@@AEAI@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)

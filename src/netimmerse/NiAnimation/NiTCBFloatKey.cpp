@@ -14,6 +14,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 namespace {
 // Struct_140f93e40_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -31,7 +32,6 @@ struct Struct_140f93e40_elems {
 };
 static_assert(sizeof(Struct_140f93e40_elems) == 0x10, "Struct_140f93e40_elems layout");
 }
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr /* src: GUESS (medium) first element */, unsigned long long size /* src: GUESS (medium) element size */, unsigned long long count /* src: GUESS (medium) element count */, void(__cdecl* ctor)(void*) /* src: GUESS (low) */, void(__cdecl* dtor)(void*) /* src: GUESS (low) */);
 extern "C" void NiFloatKey_LoadBinary(char* elem /* src: GUESS (medium) element being loaded */, NiStream* self /* src: GUESS (medium) stream owner */);
 extern "C" void sub_140f94820(void* elem /* src: GUESS (low) */);
 extern "C" void EmptyFunction_94830(void* elem /* src: GUESS (low) */);
@@ -87,26 +87,15 @@ struct Key1C_140f94600 {
 };
 }
 
+MADE_BY_ARRAY(NiTCBFloatKey, 0x1C, 140f94820, 140f94830);
+
 // sub_140f93e40  name: NiTCBFloatKey::CreateFromStream  // src: FO4_PDB (?CreateFromStream@NiTCBFloatKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 13.8, gap 11.3)
 // sub_140f93e40: allocate count*0x1c+8 bytes (count stored at head), placement-init 0x1c-byte elements, and stream-read three 4-byte fields per element.
 // static
 void* NiTCBFloatKey::CreateFromStream(NiStream* self, unsigned int count /* src: GUESS (high) */) {
     SKD_FN(140f93e40);
     u64 remaining = count;  // src: GUESS (medium) loop counter
-    u64 mulHi;  // src: GUESS (medium) high half of 128-bit product
-    unsigned long long elemBytes = _umul128(0x1cULL, count, &mulHi);  // src: GUESS (medium) 0x1c * count
-    if (mulHi) elemBytes = 0xFFFFFFFFFFFFFFFFULL;  // saturate on overflow
-    u64 allocSize = elemBytes + 8;  // src: GUESS (medium) count header + elements
-    if (allocSize < elemBytes) allocSize = 0xFFFFFFFFFFFFFFFFULL;
-    Struct_140f93e40_block* block = (Struct_140f93e40_block*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium) raw allocation
-    Struct_140f93e40_elems* elems;  // src: GUESS (medium) first element, after count header
-    if (block) {
-        block->count = count;
-        elems = (Struct_140f93e40_elems*)&block->keys;
-        EHVectorConstructorIterator(elems, 0x1c, count, sub_140f94820, EmptyFunction_94830);  // src: GUESS (low)
-    } else {
-        elems = 0;
-    }
+    Struct_140f93e40_elems* elems = (Struct_140f93e40_elems*)new made::NiTCBFloatKey[count];  // src: GUESS (low)
     if (count) {
         char* cursor = (char*)&elems->continuity;  // src: GUESS (medium) points at field 2 of current element
         do {

@@ -116,7 +116,7 @@ struct bhkBreakableConstraint : public bhkConstraint {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_1410bc200
-    SKD_METHOD void** Create(void* initData /* src: GUESS (low) */); // sub_1410bc240
+    __declspec(noinline) void** Create(void* initData /* src: GUESS (low) */); // sub_1410bc240
     SKD_METHOD __int64 GetOrCreatePrismaticCinfo(bool* isNull /* src: GUESS (medium) */); // sub_1410bc340
     SKD_METHOD void KillCinfo(bool releaseSerial /* src: GUESS (medium) */);        // sub_1410bc430
     SKD_METHOD void LinkObject(BSStream* stream /* src: GUESS (low) */);           // sub_1410bc5d0

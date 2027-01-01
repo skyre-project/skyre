@@ -100,7 +100,7 @@ struct bhkMouseSpringAction : public bhkUnaryAction {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~bhkMouseSpringAction();             // slot 000
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_14076ae80
-    virtual SKD_METHOD bhkMouseSpringAction* CreateClone(void* cloning /* src: GUESS (medium) */) override; // slot 017  sub_14109f280
+    virtual __declspec(noinline) bhkMouseSpringAction* CreateClone(void* cloning /* src: GUESS (medium) */) override; // slot 017  sub_14109f280
     virtual void LoadBinary(NiStream* stream) override; // slot 018  retail: sub_14109f6a0
     virtual void SaveBinary(NiStream* stream /* src: GUESS (high) */) override; // slot 01B  retail: sub_14109f750
     virtual __declspec(noinline) void KillCinfo(char releaseBlock /* src: GUESS (medium) */) override; // slot 02B  sub_14109f4a0

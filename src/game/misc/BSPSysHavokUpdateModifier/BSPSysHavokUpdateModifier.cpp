@@ -18,6 +18,7 @@
 #include <stddef.h>
 #include "types/NiPSysModifier.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140f9dd10_unk90_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -124,21 +125,26 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);
 extern "C" long long NiSmartPointerRelease(void* p);
 
-// sub_140f9d7c0  name: BSPSysHavokUpdateModifier::CreateClone  // src: FO4_PDB (BSPSysHavokUpdateModifier::CreateClone, vttail_end sim 0.77)
-// Builds a BSPSysHavokUpdateModifier (0x58 bytes), wires it via a vfunc, and swaps the refcounted ref at +0x50.
-BSPSysHavokUpdateModifier* BSPSysHavokUpdateModifier::CreateClone(Opaque_140f9d7c0_arg* arg /* src: GUESS (low) */) {
-    SKD_FN(140f9d7c0);
-    unsigned* slot = &tls_memContext;  // src: GUESS (low)
-    AutoMemContext tag(MC_GB_PARTICLES);  // src: GUESS (low) - scoped TLS tag while cloning
-    BSPSysHavokUpdateModifier* result = (BSPSysHavokUpdateModifier*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
-    if (result) {
+namespace made {
+namespace {
+struct BSPSysHavokUpdateModifier : NewObject<0x58> {
+    __forceinline BSPSysHavokUpdateModifier() {
+        ::BSPSysHavokUpdateModifier* result = (::BSPSysHavokUpdateModifier*)this;  // src: GUESS (medium)
         result->Construct_140fa1b60((const char*)BSPSysHavokUpdateModifier_HavokUpdateModTagS);
         *(void**)result = BSPSysHavokUpdateModifier_vftable;
         result->collisionObjectHandler = 0;
         result->rotationModifier = 0;
-    } else {
-        result = 0;
     }
+};
+}
+}  // namespace made
+
+// sub_140f9d7c0  name: BSPSysHavokUpdateModifier::CreateClone  // src: FO4_PDB (BSPSysHavokUpdateModifier::CreateClone, vttail_end sim 0.77)
+// Builds a BSPSysHavokUpdateModifier (0x58 bytes), wires it via a vfunc, and swaps the refcounted ref at +0x50.
+BSPSysHavokUpdateModifier* BSPSysHavokUpdateModifier::CreateClone(Opaque_140f9d7c0_arg* arg /* src: GUESS (low) */) {
+    SKD_FN(140f9d7c0);
+    AutoMemContext context(MC_GB_PARTICLES);
+    BSPSysHavokUpdateModifier* result = (BSPSysHavokUpdateModifier*)new made::BSPSysHavokUpdateModifier;  // src: GUESS (medium)
     NiPSysMeshUpdateModifier_CopyMembers(this, result, arg);
     NiPSysRotationModifier* obj = this->rotationModifier;  // src: GUESS (medium) - ref-counted object at +0x50
     if (obj) {

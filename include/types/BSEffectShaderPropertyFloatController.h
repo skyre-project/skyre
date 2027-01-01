@@ -130,7 +130,7 @@ struct BSEffectShaderPropertyFloatController : public NiFloatInterpController {
     unsigned char _pad_54[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSEffectShaderPropertyFloatController* CreateClone(Opaque_14157bba0_ctx* kCloning /* name src: FO4_PDB */);           // sub_14157bba0
+    __declspec(noinline) BSEffectShaderPropertyFloatController* CreateClone(Opaque_14157bba0_ctx* kCloning /* name src: FO4_PDB */);           // sub_14157bba0
     SKD_METHOD void LoadBinary_14157bcb0(NiStream* kStream /* name src: FO4_PDB */); // sub_14157bcb0
     SKD_METHOD void LinkObject(BSStream* kStream /* name src: FO4_PDB */);       // sub_14157bd10
     SKD_METHOD void SaveBinary_14157bd80(NiStream* stream /* src: GUESS (medium) */); // sub_14157bd80

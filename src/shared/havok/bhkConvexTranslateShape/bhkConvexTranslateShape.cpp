@@ -22,6 +22,7 @@
 #include <stddef.h>
 #include "types/bhkShape.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1410ada00_refObj2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -186,14 +187,6 @@ extern "C" void** bhkConvexShape_dtor_83bd0(bhkConvexShape* self) throw(...);  /
 extern "C" unsigned int DAT_14369a278;
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    explicit TagScope(unsigned* q) : p(q), old(*q) { *p = 0x35; }
-    ~TagScope() { *p = old; }
-};
-}
 typedef uint64_t u64;
 extern "C" void bhkConvexShape_GetCinfo(bhkRefObject* self, char* p);  // 141083d00
 extern "C" float DAT_1433378e4;
@@ -365,20 +358,16 @@ void** bhkConvexTranslateShape::Destruct(__int64 unused /* src: GUESS (low) */) 
     return bhkConvexShape_dtor_83bd0(this);
 }
 
+MADE_BY(bhkConvexTranslateShape, 0x28, 1410ae090);
+
 // sub_1410ad930  name: bhkConvexTranslateShape::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
 // sub_1410ad930: cloned from sub_141088490 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410ad930: TLS-tagged allocate-and-dispatch helper; returns the allocated object (or null).
 void* bhkConvexTranslateShape::Clone(void* cloning /* src: GUESS (medium) */) {
     SKD_FN(1410ad930);
-    // per-thread tag slot at TEB+0x768; set to 0x35 for the duration of this call
-    unsigned int* tlsTag = &tls_memContext;  // src: GUESS (medium)
-    TagScope tag(tlsTag);
-    bhkConvexTranslateShape* allocated = (bhkConvexTranslateShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
+    AutoMemContext context(MC_HAVOK_SHAPE);
     bhkConvexTranslateShape* object;  // src: GUESS (medium)
-    if (allocated)
-        object = allocated->Construct();  // src: GUESS (low)
-    else
-        object = 0;
+    object = (bhkConvexTranslateShape*)new made::bhkConvexTranslateShape;  // src: GUESS (low)
     SpinLock_Acquire();
     this->CopyMembers(object, cloning);
     SpinLock_Release();

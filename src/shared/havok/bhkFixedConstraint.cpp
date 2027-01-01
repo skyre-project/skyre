@@ -14,6 +14,7 @@
 #include <windows.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" char DAT_141a8f298[];
 extern "C" int DAT_1433389b0;
 extern "C" void* bhkGenericConstraint_dtor(bhkGenericConstraint* self) throw(...);  // 1410c3770
@@ -25,14 +26,6 @@ extern "C" int DAT_143337a68;
 extern "C" int DAT_143338b10;
 extern "C" char DAT_141864f78[];
 extern "C" char DAT_141a8f0d8[];
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope(unsigned* s) : slot(s), old(*s) { *s = 0x32; }
-    ~TagScope() { *slot = old; }
-};
-}
 typedef uint64_t u64;
 extern "C" char vtbl_141a7dba8[];
 extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, char* dst);  // 141092320
@@ -68,25 +61,30 @@ void* bhkFixedConstraint::Destruct() {
     return bhkGenericConstraint_dtor(this);
 }
 
-// sub_1410b8510  name: bhkFixedConstraint::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
-// sub_1410b8510: sets TLS tag 0x768 to 0x32 around a bhkConstraint allocation/init and a call to sub_141091ca0; returns the new constraint.
-void** bhkFixedConstraint::CreateRefObject(void* init /* src: GUESS (low) */) {
-    SKD_FN(1410b8510);
-    TagScope tag(&tls_memContext);
-    bhkConstraint* obj = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20ULL, 0u, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct();  // src: GUESS (low)
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkFixedConstraint : bhkRefObject {
+    __forceinline bhkFixedConstraint() {
+        bhkConstraint* obj = (bhkConstraint*)this;  // src: GUESS (medium)
         ((void**)obj)[3] = 0;
-        // Each vtable store below overwrites the previous base-class vtable (ctor chain).
         *(void**)obj = bhkConstraint_vftable;
         ++bhkConstraint_iCount;
         *(void**)obj = bhkGenericConstraint_vftable;
         ++g_bhkFixedConstraint_Create_count;
         *(void**)obj = bhkFixedConstraint_vftable;
         ++g_bhkFixedConstraint_count;
-    } else {
-        obj = nullptr;
     }
+};
+}
+}  // namespace made
+
+// sub_1410b8510  name: bhkFixedConstraint::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
+// sub_1410b8510: sets TLS tag 0x768 to 0x32 around a bhkConstraint allocation/init and a call to sub_141091ca0; returns the new constraint.
+void** bhkFixedConstraint::CreateRefObject(void* init /* src: GUESS (low) */) {
+    SKD_FN(1410b8510);
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
+    bhkConstraint* obj = (bhkConstraint*)new made::bhkFixedConstraint;  // src: GUESS (medium)
     SpinLock_Acquire();
     bhkConstraint_CopyMembers(this, obj, init);  // src: GUESS (low)
     SpinLock_Release();

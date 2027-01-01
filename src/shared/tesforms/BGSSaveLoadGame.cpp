@@ -38,6 +38,7 @@
 #include "types/NiFile.h"
 #include "types/BSWin32SaveDataSystemUtility.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_p_p_15: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -144,7 +145,6 @@ union Slot16 {
     unsigned long long q[2];
 };
 }
-extern "C" BGSSaveLoadGame* BGSSaveLoadGame_ctor(void* p);  // 140615280
 extern "C" void BGSSaveLoadFormInfo_InitSaveGameFormTypes(void);  // 140632e10
 extern "C" void* DAT_143223e18;
 namespace {
@@ -1090,6 +1090,8 @@ unsigned BGSSaveLoadGame::CheckInitialData(NiBinaryStream* readCtx /* src: GUESS
     return consumed;  // src: GUESS (low)
 }
 
+MADE_BY(BGSSaveLoadGame, 0x348, 140615280);
+
 // sub_140615500  name: BGSSaveLoadGame::Create  // src: FO4_PDB (order: between 140615280 and 140615690; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 104, here 99)
 // sub_140615500: lazy-init MM singleton, alloc 0x348 bytes, init via sub_140615280, store global, tail-call sub_140632e10.
 // static
@@ -1097,10 +1099,7 @@ void BGSSaveLoadGame::Create() {
     SKD_FN(140615500);
     BGSSaveLoadGame* instance;  // src: GUESS (medium) allocated object, stored to DAT_143223e18
     // Once-flag value 2 means the MM singleton is already initialised.
-    instance = (BGSSaveLoadGame*)MemoryManager::Instance().Allocate(0x348, 0, false);
-    // Only construct when the allocation succeeded.
-    if (instance)
-        instance = BGSSaveLoadGame_ctor(instance);
+    instance = (BGSSaveLoadGame*)new made::BGSSaveLoadGame;
     pSaveLoadGame = instance;
     BGSSaveLoadFormInfo_InitSaveGameFormTypes();
 }
@@ -1546,7 +1545,6 @@ char BGSSaveLoadGame::LoadForm(TESForm* form /* src: GUESS (medium) */, BGSLoadF
 
         int status = sub_140621060(loadCtx, form, unkVal);  // src: GUESS (medium)
         form->LoadGame(loadCtx);
-
 
         SavedFormData* copy = (SavedFormData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
         if (copy)

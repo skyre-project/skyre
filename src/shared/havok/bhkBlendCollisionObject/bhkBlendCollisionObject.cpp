@@ -31,6 +31,7 @@
 #include "types/bhkWorldObject.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_14108cad0_DAT_1420d2260_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -736,15 +737,14 @@ void bhkBlendCollisionObject::ForceUpdateWorldData() {
         sceneObj->UpdateWorldLoc();
 }
 
-// sub_14108cc30  name: bhkBlendCollisionObject::Create  // src: GUESS (confidence: medium) (allocates 0x48 bytes, runs base ctor sub_14106add0, sets vtable, returns object or null)
-// sub_14108cc30: allocate and construct a bhkBlendCollisionObject (0x48 bytes) under a TLS tag scope; returns it or null.
-// static
-bhkBlendCollisionObject* bhkBlendCollisionObject::Create() {
-    SKD_FN(14108cc30);
-    AutoMemContext tag(MC_GB_COLLISION);
-    bhkBlendCollisionObject* blendObj = (bhkBlendCollisionObject*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (high)
-    if (blendObj) {
-        blendObj->Construct_14106add0();  // src: GUESS (low)
+MADE_BY(bhkNiCollisionObject, 0x28, 14106add0);
+namespace made {
+namespace {
+struct bhkBlendCollisionObject_2 : bhkNiCollisionObject {
+    char more[0x20];
+
+    __forceinline bhkBlendCollisionObject_2() {
+        ::bhkBlendCollisionObject* blendObj = (::bhkBlendCollisionObject*)this;  // src: GUESS (low)
         (*(void**)blendObj) = bhkBlendCollisionObject_vftable;
         ++g_bhkBlendCollisionObject_count;
         *(int*)&blendObj->heirGain = 0;
@@ -753,9 +753,18 @@ bhkBlendCollisionObject* bhkBlendCollisionObject::Create() {
         blendObj->storedWorld = nullptr;
         blendObj->forceAddCount = 0;
         *(unsigned short*)&blendObj->flags &= 0xfeff;  // clears flag bit 0x100
-    } else {
-        blendObj = nullptr;
     }
+};
+}
+}  // namespace made
+
+// sub_14108cc30  name: bhkBlendCollisionObject::Create  // src: GUESS (confidence: medium) (allocates 0x48 bytes, runs base ctor sub_14106add0, sets vtable, returns object or null)
+// sub_14108cc30: allocate and construct a bhkBlendCollisionObject (0x48 bytes) under a TLS tag scope; returns it or null.
+// static
+bhkBlendCollisionObject* bhkBlendCollisionObject::Create() {
+    SKD_FN(14108cc30);
+    AutoMemContext tag(MC_GB_COLLISION);
+    bhkBlendCollisionObject* blendObj = (bhkBlendCollisionObject*)new made::bhkBlendCollisionObject_2;  // src: GUESS (low)
     return blendObj;  // src: GUESS (low)
 }
 

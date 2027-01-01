@@ -70,17 +70,24 @@ __forceinline bool test_bit(uint8_t v, int bit) {
 extern "C" char DAT_1433d4dc0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
+namespace made {
+namespace {
+struct BSEffectShaderPropertyFloatController_2 : NiFloatInterpController {
+    __forceinline BSEffectShaderPropertyFloatController_2() {
+        ::BSEffectShaderPropertyFloatController* newObj = (::BSEffectShaderPropertyFloatController*)this;  // src: GUESS (medium)
+        (*(void**)newObj) = BSEffectShaderPropertyFloatController_vftable;  // set derived vtable after base ctor
+    }
+};
+}
+}  // namespace made
+
 // sub_14157bba0  name: BSEffectShaderPropertyFloatController::CreateClone  // src: FO4_PDB (BSEffectShaderPropertyFloatController::CreateClone, vttail_end sim 0.69)
 // sub_14157bba0: Clone for BSEffectShaderPropertyFloatController. Allocates 0x58 bytes under TLS alloc tag 0x3D,
 // constructs the base + vtable, runs the base clone copy (this, newObj, ctx), copies dword +0x50, restores the tag.
 BSEffectShaderPropertyFloatController* BSEffectShaderPropertyFloatController::CreateClone(Opaque_14157bba0_ctx* kCloning /* name src: FO4_PDB */) {
     SKD_FN(14157bba0);
     AutoMemContext guard(MC_GB_SYSTEM);  // src: GUESS (medium)
-    BSEffectShaderPropertyFloatController* newObj = (BSEffectShaderPropertyFloatController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
-    if (newObj) {
-        newObj->NiFloatInterpController::Construct();  // base constructor
-        (*(void**)newObj) = BSEffectShaderPropertyFloatController_vftable;  // set derived vtable after base ctor
-    }
+    BSEffectShaderPropertyFloatController* newObj = (BSEffectShaderPropertyFloatController*)new made::BSEffectShaderPropertyFloatController_2;  // src: GUESS (medium)
     NiFloatInterpController_CopyMembers(this, newObj, kCloning);  // base clone copy
     newObj->type = this->type;  // copy the int32 field at +0x50
     return newObj;

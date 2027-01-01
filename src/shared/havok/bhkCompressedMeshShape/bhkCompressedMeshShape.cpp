@@ -23,6 +23,7 @@
 #include "types/ScrapHeap.h"
 #include "types/bhkSerializable.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1410a91a0_refObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -249,22 +250,6 @@ struct MemoryManager;
 extern "C" char DAT_141826ec8[];
 extern "C" char DAT_141a7faf0[];
 // 140cde250
-namespace {
-struct TagScope_1410a9340 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1410a9340(unsigned* s, unsigned v) : slot(s), old(*s) { *slot = v; }
-    ~TagScope_1410a9340() { *slot = old; }
-};
-}
-namespace {
-struct TagScope_1410aa340 {
-    int* slot;
-    int old;
-    TagScope_1410aa340(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1410aa340() { *slot = old; }
-};
-}
 
 // sub_1410a9040  name: bhkCompressedMeshShape::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
 void bhkCompressedMeshShape::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
@@ -538,18 +523,15 @@ bhkCompressedMeshShape* bhkCompressedMeshShape::DeletingDtor(unsigned int flags 
     return this;
 }
 
-// sub_1410a9340  name: bhkCompressedMeshShape::Create  // src: GUESS (confidence: medium) (allocates 0x30 bytes via MemoryManager, runs bhkRefObject ctor, sets vtable and fields, returns obje)
-// sub_1410a9340: TLS-tagged allocation and init of bhkCompressedMeshShape (0x30 bytes); returns object or null.
-// static
-bhkCompressedMeshShape* bhkCompressedMeshShape::Create() {
-    SKD_FN(1410a9340);
-    // Set the per-thread allocation tag for the duration of this call, restored on exit.
-    TagScope_1410a9340 tag((unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned)(*(int*)&g_tls_index) * 8) + 0x768), 0x35);
-    bhkCompressedMeshShape* obj = (bhkCompressedMeshShape*)MemoryManager::Instance().Allocate(0x30ull, 0u, false);  // src: GUESS (high)
-    if (obj) {
-        obj->Construct();  // src: GUESS (low)
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkCompressedMeshShape_2 : bhkRefObject {
+    char more[0x10];
+
+    __forceinline bhkCompressedMeshShape_2() {
+        ::bhkCompressedMeshShape* obj = (::bhkCompressedMeshShape*)this;  // src: GUESS (low)
         obj->serializable = nullptr;
-        // Intermediate vtable stores come from the base ctor chain; kept in order.
         (*(const bhkCompressedMeshShape_vtbl**)(obj)) = (const bhkCompressedMeshShape_vtbl*)bhkShape_vftable;
         obj->materialID = 0;
         ++bhkShape_iCount;
@@ -558,21 +540,28 @@ bhkCompressedMeshShape* bhkCompressedMeshShape::Create() {
         (*(const bhkCompressedMeshShape_vtbl**)(obj)) = (const bhkCompressedMeshShape_vtbl*)bhkCompressedMeshShape_vftable;
         obj->data = nullptr;
         ++g_bhkCompressedMeshShape_count;
-        return obj;  // src: GUESS (low)
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_1410a9340  name: bhkCompressedMeshShape::Create  // src: GUESS (confidence: medium) (allocates 0x30 bytes via MemoryManager, runs bhkRefObject ctor, sets vtable and fields, returns obje)
+// sub_1410a9340: TLS-tagged allocation and init of bhkCompressedMeshShape (0x30 bytes); returns object or null.
+// static
+bhkCompressedMeshShape* bhkCompressedMeshShape::Create() {
+    SKD_FN(1410a9340);
+    AutoMemContext context(MC_HAVOK_SHAPE);
+    bhkCompressedMeshShape* obj = (bhkCompressedMeshShape*)new made::bhkCompressedMeshShape_2;  // src: GUESS (low)
+    return obj;
 }
 
-// sub_1410aa340  name: bhkCompressedMeshShape::Create  // src: GUESS (confidence: medium) (allocates 0x30 bytes, runs bhkRefObject ctor, chains vtable stores, returns the new shape)
-// Allocates and constructs a bhkCompressedMeshShape (0x30 bytes) under a TLS tag scope; returns object or null.
-// static
-bhkCompressedMeshShape* bhkCompressedMeshShape::Create_1410aa340() {
-    SKD_FN(1410aa340);
-    // Sets the per-thread allocation tag for the duration of the allocation.
-    TagScope_1410aa340 tag((int*)&tls_memContext, 0x35);  // src: GUESS (medium)
-    bhkCompressedMeshShape* shape = (bhkCompressedMeshShape*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
-    if (shape) {
-        shape->Construct();  // src: GUESS (low)
+namespace made {
+namespace {
+struct bhkCompressedMeshShape : bhkRefObject {
+    char more[0x10];
+
+    __forceinline bhkCompressedMeshShape() {
+        ::bhkCompressedMeshShape* shape = (::bhkCompressedMeshShape*)this;  // src: GUESS (low)
         shape->serializable = nullptr;
         *(void* volatile*)shape = bhkShape_vftable;  // vtable store, kept volatile
         shape->materialID = 0;  // materialID (0x20)
@@ -582,8 +571,17 @@ bhkCompressedMeshShape* bhkCompressedMeshShape::Create_1410aa340() {
         *(void* volatile*)shape = bhkCompressedMeshShape_vftable;
         shape->data = nullptr;
         ++g_bhkCompressedMeshShape_count;
-    } else {
-        shape = nullptr;
     }
+};
+}
+}  // namespace made
+
+// sub_1410aa340  name: bhkCompressedMeshShape::Create  // src: GUESS (confidence: medium) (allocates 0x30 bytes, runs bhkRefObject ctor, chains vtable stores, returns the new shape)
+// Allocates and constructs a bhkCompressedMeshShape (0x30 bytes) under a TLS tag scope; returns object or null.
+// static
+bhkCompressedMeshShape* bhkCompressedMeshShape::Create_1410aa340() {
+    SKD_FN(1410aa340);
+    AutoMemContext context(MC_HAVOK_SHAPE);
+    bhkCompressedMeshShape* shape = (bhkCompressedMeshShape*)new made::bhkCompressedMeshShape;  // src: GUESS (low)
     return shape;  // src: GUESS (low)
 }

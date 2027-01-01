@@ -131,11 +131,7 @@ NiObject* BSMultiBoundAABB::CreateClone(void* cloning) {
     SKD_FN(140fce760);
     BSMultiBoundAABB* clone;  // src: GUESS (medium)
     BSMultiBoundAABB* mem;  // src: GUESS (low)
-    mem = (BSMultiBoundAABB*)MemoryManager::Instance().Allocate(0x40, 0, false);
-    if (mem)
-        clone = mem->Construct_140fcea20();  // src: GUESS (low)
-    else
-        clone = 0;
+    clone = (BSMultiBoundAABB*)new made::BSMultiBoundAABB;  // src: GUESS (low)
     ((BSMultiBoundShape*)this)->CopyMembers(clone, (NiCloningProcess*)cloning);  // src: GUESS (low)
     // slot 0x2D (SetCenter): copy the source center into the new object
     clone->SetCenter(&this->center);

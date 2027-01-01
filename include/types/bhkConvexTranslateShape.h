@@ -125,7 +125,7 @@ struct bhkConvexTranslateShape : public bhkConvexShape {
     SKD_METHOD long long ReleaseReferencedShape(NiStream* arg /* src: GUESS (low) */); // sub_1410ad740
     SKD_METHOD void SaveBinary_1410ad790(NiStream* stream /* src: GUESS (low) */); // sub_1410ad790
     __declspec(noinline) void** Destruct(__int64 unused /* src: GUESS (low) */);           // sub_1410ad8f0
-    SKD_METHOD void* Clone(void* cloning /* src: GUESS (medium) */); // sub_1410ad930
+    __declspec(noinline) void* Clone(void* cloning /* src: GUESS (medium) */); // sub_1410ad930
     SKD_METHOD long long GetOrCreateTranslateRecord(bool* isNull /* src: GUESS (medium) */); // sub_1410ada00
     SKD_METHOD void KillCinfo(bool freeSerializable /* src: GUESS (medium) */);           // sub_1410adb30
     SKD_METHOD void InitFromShapeInfo(char* shapeInfo /* src: GUESS (low) */); // sub_1410adbe0

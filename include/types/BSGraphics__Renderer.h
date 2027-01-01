@@ -31,7 +31,7 @@ struct BSGraphics__Renderer {
     SKD_METHOD long long DrawDynamicLineShape(Struct_14100bcd0* desc /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, int count /* src: GUESS (low) */); // sub_14100d3f0
     SKD_METHOD unsigned int UpdateIndexBufferForInstancing(BSTriShape* shape /* src: GUESS (medium) */); // sub_14100d950
     SKD_METHOD void* CreateTextureFromBuffer(int width, unsigned height, long long data, int kind, unsigned fmt, char dynamic); // sub_14100de60
-    SKD_METHOD void* CreateTextureFromFile(const char* path /* src: GUESS (high) */, int mode /* src: GUESS (medium) */); // sub_14100e080
+    __declspec(noinline) void* CreateTextureFromFile(const char* path /* src: GUESS (high) */, int mode /* src: GUESS (medium) */); // sub_14100e080
     SKD_METHOD long long SaveTextureToFile(void* req__p, void* data /* src: GUESS (low) */, unsigned int size /* src: GUESS (low) */); // sub_14100e680
     SKD_METHOD __int64 GetTextureDimensions(void* holder__p, int* outWidth /* src: GUESS (medium) desc.Width */, int* outHeight /* src: GUESS (medium) desc.Height */, int* outMipLevels /* src: GUESS (medium) desc.MipLevels */, int* outArraySize /* src: GUESS (medium) desc.ArraySize */); // sub_14100f290
     SKD_METHOD unsigned int GetTextureFormat(void* owner__p); // sub_14100f310

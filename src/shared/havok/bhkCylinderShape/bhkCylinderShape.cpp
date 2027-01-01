@@ -132,11 +132,7 @@ void* bhkCylinderShape::CreateAndRegisterObject(void* payload /* src: GUESS (low
     SKD_FN(1410af870);
     AutoMemContext tag(MC_HAVOK_SHAPE);  // restores the TLS tag slot on return
     bhkCylinderShape* constructed;  // src: GUESS (medium)
-    bhkCylinderShape* alloc = (bhkCylinderShape*)MemoryManager::Instance().Allocate(0x28ull, 0, false);  // src: GUESS (medium)
-    if (alloc)
-        constructed = alloc->Construct();  // src: GUESS (low)
-    else
-        constructed = 0;
+    constructed = (bhkCylinderShape*)new made::bhkCylinderShape;  // src: GUESS (low)
     SpinLock_Acquire();
     // vtbl slot 0x32 (+0x190): unnamed in the header, signature inferred from the call site
     this->CopyMembers(constructed, payload);

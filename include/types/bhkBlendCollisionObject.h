@@ -137,7 +137,7 @@ struct bhkBlendCollisionObject : public bhkCollisionObject {
     SKD_METHOD void IncrementActiveRigidBodyCount(void* dst /* src: GUESS (low) */); // sub_14104dac0
     SKD_METHOD void ForceUpdateWorldData();             // sub_14108d570
     static __declspec(noinline) bhkBlendCollisionObject* Create(); // sub_14108cc30
-    static SKD_METHOD bhkBlendCollisionObject* Create_14108d860(); // sub_14108d860
+    static __declspec(noinline) bhkBlendCollisionObject* Create_14108d860(); // sub_14108d860
     SKD_METHOD void UpdateAddedToWorld();               // sub_14108d610
     SKD_METHOD void SynchronizeMotionType();            // sub_14108d780
 };

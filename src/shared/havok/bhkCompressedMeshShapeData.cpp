@@ -23,6 +23,7 @@
 #include <windows.h>
 #include "types/hkMemoryAllocator.h"
 #include "array_element.h"
+#include "new_object.h"
 
 namespace {
 // Struct_1410a7d20_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -1020,14 +1021,14 @@ bhkCompressedMeshShapeData* bhkCompressedMeshShapeData::Destruct_1410abf90(unsig
     return this;
 }
 
+MADE_BY_ALIGNED(bhkCompressedMeshShapeData, 0x100, 16, 1410a7c20);
+
 // sub_1410a7b80  name: bhkCompressedMeshShapeData::Create  // src: GUESS (confidence: medium) (allocates 0x100 aligned block under tag 0x35, then passes it to the bhkCompressedMeshShapeData const)
 // static
 bhkCompressedMeshShapeData* bhkCompressedMeshShapeData::Create() {
     SKD_FN(1410a7b80);
-    AutoMemContext tagScope(MC_HAVOK_SHAPE);  // src: GUESS (medium)
-    bhkCompressedMeshShapeData* allocation = (bhkCompressedMeshShapeData*)MemoryManager::Instance().Allocate(0x100, 0x10, true);  // src: GUESS (high)
-    if (allocation)
-        allocation = allocation->Construct();  // src: GUESS (low)
+    AutoMemContext context(MC_HAVOK_SHAPE);
+    bhkCompressedMeshShapeData* allocation = (bhkCompressedMeshShapeData*)new made::bhkCompressedMeshShapeData;  // src: GUESS (low)
     return allocation;  // src: GUESS (low)
 }
 
@@ -1036,11 +1037,9 @@ bhkCompressedMeshShapeData* bhkCompressedMeshShapeData::Create() {
 // static
 bhkCompressedMeshShapeData* bhkCompressedMeshShapeData::Create_1410aa2a0() {
     SKD_FN(1410aa2a0);
-    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (medium)
+    AutoMemContext context(MC_HAVOK_SHAPE);
     // Allocation is post-processed only when it succeeds; the tag scope restores on every return.
-    bhkCompressedMeshShapeData* block = (bhkCompressedMeshShapeData*)MemoryManager::Instance().Allocate(0x100, 0x10, true);  // src: GUESS (medium)
-    if (block)
-        block = block->Construct();  // src: GUESS (low)
+    bhkCompressedMeshShapeData* block = (bhkCompressedMeshShapeData*)new made::bhkCompressedMeshShapeData;  // src: GUESS (low)
     return block;  // src: GUESS (low)
 }
 

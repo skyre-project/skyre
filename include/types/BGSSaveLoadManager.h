@@ -148,7 +148,7 @@ struct BGSSaveLoadManager : public BSTEventSinkT<BSSaveDataEvent>, public BSTEve
     SKD_METHOD bool LoadMostRecentSaveGame();           // sub_140624de0
     SKD_METHOD BSEventNotifyControl ProcessEvent(unsigned long long* eventKey /* src: GUESS (medium) */);           // sub_1406269b0
     SKD_METHOD BSEventNotifyControl ResetState(BSSystemEvent* options /* src: GUESS (medium) */); // sub_140626ab0
-    static SKD_METHOD void* Create();                   // sub_140622290
+    static __declspec(noinline) void* Create();                   // sub_140622290
     SKD_METHOD char Quicksave();                        // sub_140623080
     static SKD_METHOD bool IsLoadingAllowed();           // sub_140623310
     SKD_METHOD BSWin32SaveDataSystemUtility* SetCurrentCharacter(void* b__p); // sub_140624570

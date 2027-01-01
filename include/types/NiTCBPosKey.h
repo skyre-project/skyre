@@ -14,7 +14,7 @@ struct NiTCBPosKey {
     static SKD_METHOD void SaveToStream(NiStream* self /* src: GUESS (medium) */, void* records__p, unsigned int count /* src: GUESS (high) */); // sub_140f94c60
     static SKD_METHOD void SaveBinary(NiStream* self /* src: GUESS (medium) */, char* data /* src: GUESS (low) */); // sub_140f94d60
     static SKD_METHOD void Copy(unsigned int* dst, const unsigned int* src); // sub_140f94e20
-    static SKD_METHOD void* CreateArray(unsigned int count /* src: GUESS (medium) */); // sub_140f94ea0
+    static __declspec(noinline) void* CreateArray(unsigned int count /* src: GUESS (medium) */); // sub_140f94ea0
     static SKD_METHOD bool Insert(float time /* src: GUESS (medium) */, void* keys__p, unsigned int* keyCount /* src: GUESS (medium) */); // sub_140f94fb0
     static SKD_METHOD float ComputeMaxCurvature(const char* keys /* src: GUESS (medium) */, int count /* src: GUESS (medium) */); // sub_140f951a0
     static SKD_METHOD void Interpolate(float t, const float* keyData /* src: GUESS (medium) */, const float* /*k1*/, float* out); // sub_140f953c0

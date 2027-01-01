@@ -30,12 +30,10 @@ extern "C" long long NiInterpController_CopyMembers(void*, void*, void*);  // 14
 extern "C" long long NiBlendInterpolator_CopyMembers_Thunk(void*, void*, void*);  // 140f67e90
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 extern "C" void MemoryManager_Free_0bac0(void* p);  // 14010bac0
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void* crt_memset(void* dst, int c, unsigned long long n);  // 1415a97f8
-extern "C" void NiBlendTransformInterpolator_ctor_67ea0(void* p);  // 140f67ea0
-extern "C" void NiBlendInterpolator_dtor_5e730(void* p);  // 140f5e730
 
 // sub_140f5d710  name: NiMultiTargetTransformController::CopyMembers  // src: FO4_PDB (NiMultiTargetTransformController::CopyMembers, exact hash of the masked bytes, unique on both sides)
 // sub_140f5d710: call sub_140f5f7e0, sub_140f5e550, then sub_140f67e90 per element (stride 0x48) and return the last rax.
@@ -52,6 +50,8 @@ long long NiMultiTargetTransformController::CopyMembers(NiMultiTargetTransformCo
     return result;
 }
 
+MADE_BY_ARRAY(NiBlendTransformInterpolator, 0x48, 140f67ea0, 140f5e730);
+
 // sub_140f5e010  name: NiMultiTargetTransformController::ClearInterpolators  // src: FO4_PDB (?ClearInterpolators@NiMultiTargetTransformController@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 12.8, gap 12.8)
 // Rebuilds the 0x48-stride element array at +0x48 (count at +0x58), bumps refcounts, zeroes table at +0x50.
 void NiMultiTargetTransformController::ClearInterpolators(long long unusedArg /* src: GUESS (high) */) {
@@ -66,21 +66,8 @@ void NiMultiTargetTransformController::ClearInterpolators(long long unusedArg /*
                 MemoryManager_Free_0bac0((char*)interp - 8);
             }
             u64 count = this->numInterps;  // src: GUESS (medium)
-            u64 hi;  // src: GUESS (low)
-            unsigned long long lo = _umul128(0x48ull, count, &hi);  // src: GUESS (low)
-            u64 bytes = hi ? 0xFFFFFFFFFFFFFFFFull : lo;  // src: GUESS (low)
-            u64 allocSize = bytes + 8;  // src: GUESS (low)
-            if (allocSize < bytes) allocSize = 0xFFFFFFFFFFFFFFFFull;
-            Struct_140f5e010_block* block = (Struct_140f5e010_block*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium)
             unsigned short idx = 0;  // src: GUESS (medium)
-            char* entries;  // src: GUESS (medium)
-            if (block) {
-                block->count = count;
-                entries = (char*)&block->entries;
-                EHVectorConstructorIterator(entries, 0x48, count, (void(__cdecl*)(void*))NiBlendTransformInterpolator_ctor_67ea0, (void(__cdecl*)(void*))NiBlendInterpolator_dtor_5e730);
-            } else {
-                entries = nullptr;
-            }
+            char* entries = (char*)new made::NiBlendTransformInterpolator[count];  // src: GUESS (medium)
             *(char**)&this->blendInterps = entries;
             unsigned short n = this->numInterps;  // src: GUESS (medium)
             if (n) {

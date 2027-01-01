@@ -91,7 +91,7 @@ struct DebugText : public IDebugText {
     SKD_METHOD void SetPositionAligned(float baseX /* src: GUESS (medium) */, float baseY /* src: GUESS (medium) */, int alignMode /* src: GUESS (medium) */); // sub_1411789d0
     SKD_METHOD __int64 Print(char* text /* src: GUESS (medium) */, float posX /* src: GUESS (medium) */, float posY /* src: GUESS (medium) */, int matchKey /* src: GUESS (low) */, int val6 /* src: GUESS (low) */, float val7 /* src: GUESS (low) */, int val8 /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */);            // sub_1411791a0
     SKD_METHOD void DeleteAllDebugText();               // sub_1411795a0
-    static SKD_METHOD DebugText* Instance(char allocate /* src: GUESS (medium) */); // sub_1411784f0
+    static __declspec(noinline) DebugText* Instance(char allocate /* src: GUESS (medium) */); // sub_1411784f0
     static SKD_METHOD long long Free();                 // sub_1411785a0
     static float GetDebugTextFontHeight() throw(...);   // sub_1411787e0
     SKD_METHOD unsigned Print_141178fa0(const char* src /* src: GUESS (high) text to store */, unsigned id /* src: GUESS (high) record key */); // sub_141178fa0

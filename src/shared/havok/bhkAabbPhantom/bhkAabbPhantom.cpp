@@ -22,6 +22,7 @@
 #include <xmmintrin.h>
 #include "mem_alloc_free_tag_sized_delete.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_141083610_phantom: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -134,26 +135,32 @@ void bhkAabbPhantom::Destruct() {
     bhkPhantom_dtor_83220(this);
 }
 
+MADE_BY(bhkWorldObject, 0x30, 141047aa0);
+namespace made {
+namespace {
+struct bhkAabbPhantom_2 : bhkWorldObject {
+    __forceinline bhkAabbPhantom_2() {
+        bhkWorldObject* mem = (bhkWorldObject*)this;  // src: GUESS (medium)
+        ::bhkAabbPhantom* obj = (::bhkAabbPhantom*)mem;  // src: GUESS (low)
+        *(void* volatile*)obj = bhkPhantom_vftable;
+        ++bhkPhantom_iCount;
+        *(void**)obj = bhkAabbPhantom_vftable;
+        ++bhkAabbPhantom_iCount;
+        obj->phantomFlags = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_1410833b0  name: bhkAabbPhantom::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
 // sub_1410833b0: allocate 0x30-byte bhkAabbPhantom, init vtables/flags, call helpers under TLS tag 0x34.
 void* bhkAabbPhantom::Create(void* extra /* src: GUESS (low) */) {
     SKD_FN(1410833b0);
     AutoMemContext g(MC_HAVOK_PHANTOM);  // src: GUESS (low) (RAII restore of TLS tag)
 
-
     // MemoryManager allocation of the 0x30-byte object
-    bhkWorldObject* mem = (bhkWorldObject*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
-    bhkAabbPhantom* obj = (bhkAabbPhantom*)mem;  // src: GUESS (medium)
-    if (mem) {
-        mem->Construct();
-        *(void* volatile*)obj = bhkPhantom_vftable;
-        ++bhkPhantom_iCount;
-        *(void**)obj = bhkAabbPhantom_vftable;
-        ++bhkAabbPhantom_iCount;
-        obj->phantomFlags = 0;
-    } else {
-        obj = 0;
-    }
+    bhkWorldObject* mem = (bhkWorldObject*)new made::bhkAabbPhantom_2;  // src: GUESS (medium)
+    bhkWorldObject* obj = mem;  // src: GUESS (low)
 
     SpinLock_Acquire();
     bhkWorldObject_CopyMembers(this, obj, extra);  // src: GUESS (low)

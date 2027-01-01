@@ -25,6 +25,7 @@
 #include "global_names.h"  // global names
 #include "array_element.h"
 #include "types/_nested.h"
+#include "new_object.h"
 
 namespace {
 // Struct_140cd95f0_BSAudioManager_GetSingleton_ca610: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -550,7 +551,6 @@ unsigned int BSXAudio2GameSound::StartAsyncOpen_140cd9380() {
     TagScope_140cd9380 tag((int*)&tls_memContext);  // src: GUESS (medium) (scoped tag written at TLS+0x768)
     unsigned char linked = 0;  // src: GUESS (medium) (return flag, set when handle is linked)
 
-
     BSXAudio2DataSrc* newSrc = (BSXAudio2DataSrc*)MemoryManager::Instance().Allocate(0xC0, 0, false);  // src: GUESS (medium) (new handle for +0xD0)
     if (newSrc)
         newSrc = newSrc->Construct();
@@ -615,11 +615,13 @@ unsigned long long BSXAudio2GameSound::FinishAsyncOpen_140cd9510() {
     return BSGameSound_OpenResult(this, on);
 }
 
+MADE_BY(BSXAudio2DataSrc, 0xC0, 140cdb520);
+
 // sub_140cd95f0  name: BSXAudio2GameSound::HandleExternalOpen  // src: COMMONLIB (vtable slot 0xa: bool HandleExternalOpen() override)
 // sub_140cd95f0: TLS-tagged init/attach routine; swaps a refcounted object at a1+0xd0 and logs on failure.
 unsigned long long BSXAudio2GameSound::HandleExternalOpen_140cd95f0() {
     SKD_FN(140cd95f0);
-    TagScope tag((int*)&tls_memContext, 0x2C);
+    AutoMemContext context(MC_AUDIO_SOUND);
 
     unsigned char loaded = 0;  // src: GUESS (medium)
     BSXAudio2DataSrc* newSrc = 0;  // src: GUESS (medium) [retyped newSrc -> BSXAudio2DataSrc: GUESS (confidence: medium), read off the code]
@@ -632,9 +634,7 @@ unsigned long long BSXAudio2GameSound::HandleExternalOpen_140cd95f0() {
     if (requestHandle) {
         openResult = requestHandle->Request((BSResource__ID*)&this->resourceID, &sourceInfo);
         if (!openResult) {
-            BSXAudio2DataSrc* mmBlock = (BSXAudio2DataSrc*)MemoryManager::Instance().Allocate(0xC0, 0, false);  // src: GUESS (low)
-            if (mmBlock)
-                newSrc = mmBlock->Construct();
+            newSrc = (BSXAudio2DataSrc*)new made::BSXAudio2DataSrc;
             BSXAudio2DataSrc* oldSrc = this->src;  // src: GUESS (medium)
             if (newSrc != oldSrc) {
                 if (newSrc)

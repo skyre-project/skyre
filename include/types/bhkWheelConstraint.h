@@ -113,12 +113,12 @@ struct bhkWheelConstraint : public bhkConstraint {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Destruct();                        // sub_1410bb7b0
-    SKD_METHOD bhkSerializable* CreateRefObject(void* group /* src: GUESS (low) */); // sub_1410bb8c0
+    __declspec(noinline) bhkSerializable* CreateRefObject(void* group /* src: GUESS (low) */); // sub_1410bb8c0
     SKD_METHOD __int64 GetOrCreateCinfo(bool* wasEmpty /* src: GUESS (medium) */); // sub_1410bb9c0
     SKD_METHOD void KillCinfo(bool releaseRef /* src: GUESS (medium) */);           // sub_1410bbab0
     SKD_METHOD bhkWheelConstraint* DeletingDtor(int deleteFlags /* src: GUESS (high) */) noexcept;       // sub_1410bbca0
     static __declspec(noinline) bhkWheelConstraint* Create_1410bb7f0(); // sub_1410bb7f0
-    static SKD_METHOD bhkWheelConstraint* Create_1410bbb70(); // sub_1410bbb70
+    static __declspec(noinline) bhkWheelConstraint* Create_1410bbb70(); // sub_1410bbb70
 };
 
 static_assert(sizeof(bhkWheelConstraint) == 0x20, "bhkWheelConstraint layout");

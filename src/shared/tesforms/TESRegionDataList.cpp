@@ -9,6 +9,7 @@
 #include "types/TESRegionDataList.h"
 #include "global_names.h"  // global names
 #include "polymorphic_object.h"
+#include "new_object.h"
 namespace {
 // Struct_140250f40_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140250f40_unk00 {
@@ -62,27 +63,32 @@ struct ListContainer {
 };
 }
 
+namespace made {
+namespace {
+struct Object_140250f40 : NewObject<0x10> {
+    __forceinline Object_140250f40(Struct_140250f40* list) {
+        void** node = (void**)this;  // src: GUESS (medium) list node alloc
+        *node = list->regionData;
+        node[1] = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140250f40  name: TESRegionDataList::Add  // src: FO4_PDB (TESRegionDataList::Add, Diaphora partial match (Same rare MD Index, ratio 0.865), agrees with candidate rank 1)
 // sub_140250f40: list push-front of object (vfunc id lookup, dedup via sub_140251400, optional node alloc)
 char TESRegionDataList::Add(Struct_140250f40* apData /* name src: FO4_PDB */) {
     SKD_FN(140250f40);
-    Struct_140250f40* list /* src: GUESS (medium) */ = (Struct_140250f40*)this;
     if (!apData) return 0;
     unsigned int formId = (*(unsigned int (**)(void*))((Struct_140250f40_unk00*)apData->regionData)->unk18)(apData);  // src: GUESS (medium) virtual id getter
-    if (TESRegionDataList_Find((TESRegionDataList*)list, formId)) return 0;  // already present, dedup
-    if (list->regionData) {
-        void** node = (void**)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium) list node alloc
+    if (TESRegionDataList_Find((TESRegionDataList*)((Struct_140250f40*)this), formId)) return 0;  // already present, dedup
+    if (((Struct_140250f40*)this)->regionData) {
+        void** node = (void**)new made::Object_140250f40(((Struct_140250f40*)this));  // src: GUESS (medium) list node alloc
         Struct_140250f40_node* nodePtr = (Struct_140250f40_node*)node;  // src: GUESS (low) node or null
-        if (node) {
-            *node = list->regionData;
-            node[1] = 0;
-        } else {
-            nodePtr = nullptr;
-        }
-        *(void**)&nodePtr->next = list->next;
-        list->next = nodePtr;
+        *(void**)&nodePtr->next = ((Struct_140250f40*)this)->next;
+        ((Struct_140250f40*)this)->next = nodePtr;
     }
-    list->regionData = apData;
+    ((Struct_140250f40*)this)->regionData = apData;
     return 1;
 }
 

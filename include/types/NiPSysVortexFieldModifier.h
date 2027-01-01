@@ -110,7 +110,7 @@ struct NiPSysVortexFieldModifier : public NiPSysFieldModifier {
     SKD_METHOD NiPSysVortexFieldModifier* DeletingDtor(unsigned int flag);       // sub_140fbcfc0
     SKD_METHOD unsigned int CopyMembers(NiPSysVortexFieldModifier* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */); // sub_140fbc010
     static SKD_METHOD char* CreateObject();             // sub_140fbc150
-    static SKD_METHOD NiPSysVortexFieldModifier* Create(); // sub_140fbcef0
+    static __declspec(noinline) NiPSysVortexFieldModifier* Create(); // sub_140fbcef0
 };
 
 static_assert(sizeof(NiPSysVortexFieldModifier) == 0x60, "NiPSysVortexFieldModifier layout");

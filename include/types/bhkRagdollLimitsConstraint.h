@@ -113,7 +113,7 @@ struct bhkRagdollLimitsConstraint : public bhkConstraint {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_1410ba360
-    SKD_METHOD void** CreateAndAttachRuntimeObject(void* context /* src: GUESS (low) */); // sub_1410ba470
+    __declspec(noinline) void** CreateAndAttachRuntimeObject(void* context /* src: GUESS (low) */); // sub_1410ba470
     SKD_METHOD __int64 GetOrCreateCinfo(bool* wasNull /* src: GUESS (medium) */); // sub_1410ba570
     __declspec(noinline) void KillCinfo(bool releaseSerializable /* src: GUESS (low) */);           // sub_1410ba660
     __declspec(noinline) bhkRagdollLimitsConstraint* DeletingDtor(unsigned int flags /* src: GUESS (high) */) noexcept;       // sub_1410ba850

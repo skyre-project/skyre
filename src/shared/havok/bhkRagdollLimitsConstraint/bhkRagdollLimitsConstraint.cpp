@@ -72,23 +72,29 @@ void** bhkRagdollLimitsConstraint::Destruct() {
     return this->bhkConstraint::Destruct(unusedArg);
 }
 
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkRagdollLimitsConstraint_2 : bhkRefObject {
+    __forceinline bhkRagdollLimitsConstraint_2() {
+        bhkConstraint* obj = (bhkConstraint*)this;  // src: GUESS (medium)
+        ((void**)obj)[3] = 0;
+        *(void**)obj = bhkConstraint_vftable;
+        ++bhkConstraint_iCount;
+        *(void**)obj = bhkRagdollLimitsConstraint_vftable;
+        ++g_bhkRagdollLimitsConstraint_count;
+    }
+};
+}
+}  // namespace made
+
 // sub_1410ba470  name: bhkRagdollLimitsConstraint::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
 // sub_1410ba470: allocate+construct bhkRagdollLimitsConstraint under TLS tag 0x32, attach to a1
 void** bhkRagdollLimitsConstraint::CreateAndAttachRuntimeObject(void* context /* src: GUESS (low) */) {
     SKD_FN(1410ba470);
     AutoMemContext tag(MC_HAVOK_CONSTRAINT);
 
-    bhkConstraint* obj = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct();  // src: GUESS (low)
-        ((void**)obj)[3] = 0;
-        *(void**)obj = bhkConstraint_vftable;
-        ++bhkConstraint_iCount;
-        *(void**)obj = bhkRagdollLimitsConstraint_vftable;
-        ++g_bhkRagdollLimitsConstraint_count;
-    } else {
-        obj = nullptr;
-    }
+    bhkConstraint* obj = (bhkConstraint*)new made::bhkRagdollLimitsConstraint_2;  // src: GUESS (medium)
 
     SpinLock_Acquire();
     bhkConstraint_CopyMembers(this, obj, context);  // src: GUESS (low)
@@ -177,7 +183,6 @@ bhkRagdollLimitsConstraint* bhkRagdollLimitsConstraint::DeletingDtor(unsigned in
     return this;
 }
 
-MADE_BY(bhkRefObject, 0x20, 141082510);
 namespace made {
 namespace {
 struct bhkRagdollLimitsConstraint : bhkRefObject {

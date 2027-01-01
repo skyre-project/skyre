@@ -19,6 +19,7 @@
 #include "types/hkReferencedObject.h"
 #include "types/hkpCapsuleShape.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1410885f0_a1: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 4 accesses, class not known)
@@ -51,14 +52,6 @@ extern "C" void** bhkConvexShape_dtor_83bd0(bhkConvexShape* self);  // 141083bd0
 extern "C" unsigned int DAT_14369a278;
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    explicit TagScope(unsigned* q) : p(q), old(*q) { *p = 0x35; }
-    ~TagScope() { *p = old; }
-};
-}
 extern "C" void bhkCapsuleShape_GetCapsuleData(bhkRefObject* self, unsigned long long* p);  // 141088f50
 extern "C" unsigned int DAT_1433378e4;
 namespace {
@@ -104,19 +97,15 @@ void** bhkCapsuleShape::Destruct(__int64 deleteFlags /* src: GUESS (low) */) {
     return bhkConvexShape_dtor_83bd0(this);
 }
 
+MADE_BY(bhkCapsuleShape, 0x28, 141089080);
+
 // sub_141088490  name: bhkCapsuleShape::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 212 of 212 other functions with a known name in this slot have it)
 // sub_141088490: TLS-tagged allocate-and-dispatch helper; returns the allocated object (or null).
 void* bhkCapsuleShape::AllocateAndDispatch(void* arg /* src: GUESS (low) */) {
     SKD_FN(141088490);
-    // Per-thread slot whose field at +0x768 is tagged for the duration of the call.
-    unsigned int* tagSlot = &tls_memContext;  // src: GUESS (medium)
-    TagScope tag(tagSlot);
-    bhkCapsuleShape* allocated = (bhkCapsuleShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
+    AutoMemContext context(MC_HAVOK_SHAPE);
     bhkCapsuleShape* result;  // src: GUESS (medium)
-    if (allocated)
-        result = allocated->Construct_141089080();
-    else
-        result = 0;
+    result = (bhkCapsuleShape*)new made::bhkCapsuleShape;
     SpinLock_Acquire();
     // Virtual slot 0x32 on this receives the result and arg; the slot is not yet typed in the header.
     this->CopyMembers(result, arg);

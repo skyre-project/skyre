@@ -68,6 +68,7 @@ extern "C" void TESConditionItem_Load(void* p, TESFile* src);  // 1404a73f0
 extern "C" __int64 TESConditionItem_InitItem(TESConditionItem* node, TESForm* a2);  // 1404a7590
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" void TESConditionItem_dtor(char* a);  // 1404a73e0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void TESConditionItem_Copy(char* a, char* b, char* c);  // 1404a7690
@@ -267,6 +268,8 @@ __int64 TESCondition::InitItem(TESForm* apOwner /* name src: FO4_PDB */) {
     return lastResult;  // src: GUESS (low)
 }
 
+MADE_BY(TESConditionItem, 0x38, 1404a7390);
+
 // sub_1404a6ab0  name: TESCondition::Copy  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_1404a6ab0: drain list *a1 (free nodes), then rebuild *a1 as new 0x38-byte nodes from list a2.
 void TESCondition::Copy(char** srcList /* src: GUESS (medium) */, Opaque_14048a490_ctx* ctx /* src: GUESS (low) */) {
@@ -281,12 +284,8 @@ void TESCondition::Copy(char** srcList /* src: GUESS (medium) */, Opaque_14048a4
     }
     Struct_1404a6ab0_srcNode* srcNode = (Struct_1404a6ab0_srcNode*)*srcList;  // src: GUESS (medium) // walks the source list
     while (srcNode) {
-        Struct_1404a7390* mem = (Struct_1404a7390*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) // raw 0x38-byte allocation
         TESConditionItem* copy;  // src: GUESS (medium) // new node, or null if allocation failed [retyped copy -> TESConditionItem: GUESS (confidence: medium), read off the code]
-        if (mem)
-            copy = (TESConditionItem*)TESConditionItem_ctor((TESConditionItem*)mem);
-        else
-            copy = 0;
+        copy = (TESConditionItem*)new made::TESConditionItem;
         TESConditionItem_Copy((char*)copy, (char*)srcNode, (char*)ctx);
         *nextSlot = copy;
         nextSlot = (void**)copy;

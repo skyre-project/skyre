@@ -103,7 +103,7 @@ struct NiPSysColliderManager : public NiPSysModifier {
     NiPSysCollider* colliders;                // 30  (run time: NiPSysCollider)  // src: GAMEBRYO_SRC +0x30 (old: unk30)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiPSysColliderManager* CreateClone(char* cloning /* src: GUESS (medium) */); // sub_140fa99c0
+    __declspec(noinline) NiPSysColliderManager* CreateClone(char* cloning /* src: GUESS (medium) */); // sub_140fa99c0
     SKD_METHOD void LinkObject_140fa9b90(NiStream* stream /* src: GUESS (high) */); // sub_140fa9b90
     SKD_METHOD NiPSysColliderManager* Construct_140fa9da0(const char* desc /* src: GUESS (medium) */, void* colliderManager /* src: GUESS (medium) */); // sub_140fa9da0
     SKD_METHOD char UpdateParticles(float time /* src: GUESS (medium) */, NiPSysData* pSysData /* src: GUESS (medium) */, void* collisionTimes /* src: GUESS (medium) */, void* arg4 /* src: GUESS (medium) */, void* arg5 /* src: GUESS (medium) */); // sub_140fa9e10

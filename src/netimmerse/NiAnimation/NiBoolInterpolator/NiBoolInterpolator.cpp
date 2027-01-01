@@ -78,7 +78,6 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned char DAT_141a55908;
 extern "C" char DAT_141a56fe0[];
 extern "C" void NiKeyBasedInterpolator_CopyMembers();  // 140f6e5a0
-extern "C" void** NiKeyBasedInterpolator_ctor(void** self);  // 140f6e9c0
 extern "C" void NiKeyBasedInterpolator_LoadBinary();  // 140f6e5b0
 extern "C" NiObject* NiStream_ResolveLinkID(NiStream*);  // 140ee5310
 extern "C" void NiKeyBasedInterpolator_RegisterStreamables();  // 140f6e5d0
@@ -98,6 +97,21 @@ struct Struct_140f75f00_base {
 static_assert(sizeof(Struct_140f75f00_base) == 0x76C, "Struct_140f75f00_base layout");
 }
 
+MADE_BY(NiKeyBasedInterpolator, 0x30, 140f6e9c0);
+namespace made {
+namespace {
+struct NiBoolInterpolator_2 : NiKeyBasedInterpolator {
+    __forceinline NiBoolInterpolator_2() {
+        Struct_140f75640_newObj* newObj = (Struct_140f75640_newObj*)this;  // src: GUESS (medium)
+        newObj->vtbl = NiBoolInterpolator_vftable;
+        newObj->boolValue = kInt8_2_copy2;
+        newObj->boolData = 0;
+        newObj->lastIdx = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f75640  name: NiBoolInterpolator::CreateClone  // src: FO4_PDB (NiBoolInterpolator::CreateClone, vttail_end sim 0.80)
 // Allocates/copy-constructs a NiBoolInterpolator from a source object under TLS tag 0x3F; returns new object (or null path copy).
 NiObject* NiBoolInterpolator::CreateClone(void* cloning /* src: GUESS (medium) */) {
@@ -105,18 +119,8 @@ NiObject* NiBoolInterpolator::CreateClone(void* cloning /* src: GUESS (medium) *
     // TLS tag is restored when the scope ends
     unsigned* slot = &tls_memContext;
     AutoMemContext tag(MC_GB_ANIMATION);
-    Struct_140f75640_newObj* newObj = (Struct_140f75640_newObj*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
     NiBoolInterpolator* result;  // src: GUESS (medium)
-    if (newObj) {
-        NiKeyBasedInterpolator_ctor((void**)newObj);
-        newObj->vtbl = NiBoolInterpolator_vftable;
-        newObj->boolValue = kInt8_2_copy2;
-        newObj->boolData = 0;
-        newObj->lastIdx = 0;
-        result = (NiBoolInterpolator*)newObj;
-    } else {
-        result = 0;
-    }
+    result = (NiBoolInterpolator*)new made::NiBoolInterpolator_2;
     ((void (*)(char*, char*, void*))NiKeyBasedInterpolator_CopyMembers)((char*)this, (char*)result, cloning);
     result->boolValue = this->boolValue;
     NiBoolData* oldData = result->boolData;  // src: GUESS (medium)
@@ -396,7 +400,6 @@ unsigned int NiBoolInterpolator::GetKeyStride_140f75cd0() {
     return (unsigned int)(unsigned char)(0);
 }
 
-MADE_BY(NiKeyBasedInterpolator, 0x30, 140f6e9c0);
 namespace made {
 namespace {
 struct NiBoolInterpolator : NiKeyBasedInterpolator {

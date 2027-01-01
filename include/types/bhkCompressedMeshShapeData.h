@@ -120,8 +120,8 @@ struct bhkCompressedMeshShapeData : public NiObject {
     SKD_METHOD void* ClearData();                       // sub_1410a7d20
     SKD_METHOD void CopyTo(hkpCompressedMeshShape* shape /* src: GUESS (high) */);   // sub_1410a8810
     __declspec(noinline) bhkCompressedMeshShapeData* Destruct_1410abf90(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_1410abf90
-    static SKD_METHOD bhkCompressedMeshShapeData* Create(); // sub_1410a7b80
-    static SKD_METHOD bhkCompressedMeshShapeData* Create_1410aa2a0(); // sub_1410aa2a0
+    static __declspec(noinline) bhkCompressedMeshShapeData* Create(); // sub_1410a7b80
+    static __declspec(noinline) bhkCompressedMeshShapeData* Create_1410aa2a0(); // sub_1410aa2a0
     SKD_METHOD __int64 Destruct_1410ab5f0();            // sub_1410ab5f0
 };
 

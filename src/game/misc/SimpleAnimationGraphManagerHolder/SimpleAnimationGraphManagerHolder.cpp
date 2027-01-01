@@ -11,6 +11,7 @@
 #include "types/SimpleAnimationGraphManagerLoadingTask.h"
 #include "types/IAnimationGraphManagerLoadingTask.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140556610_oldMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -149,13 +150,13 @@ bool SimpleAnimationGraphManagerHolder::SetAnimationGraphManagerImpl(void* arspA
     return 1;
 }
 
+MADE_BY_WITH_ALIGNED(BShkbAnimationGraph_2, 0x250, 16, 140bc9aa0, (int, int), "HH");
+
 // sub_1405566c0  name: SimpleAnimationGraphManagerHolder::ConstructAnimationGraph  // src: COMMONLIB (vtable slot 0x5: bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph>& a_out) override)
 bool SimpleAnimationGraphManagerHolder::ConstructAnimationGraph(void* out__p /* src: GUESS (high) */) {
     SKD_FN(1405566c0);
     Struct_140556610_a_out* out = (Struct_140556610_a_out*)out__p;
-    BShkbAnimationGraph* graph = (BShkbAnimationGraph*)MemoryManager::Instance().Allocate(0x250, 0x10, true);  // src: GUESS (medium) allocated graph object
-    if (graph)
-        graph = graph->Construct(0, 0);
+    BShkbAnimationGraph* graph = (BShkbAnimationGraph*)new made::BShkbAnimationGraph_2(0, 0);  // src: GUESS (medium) allocated graph object
     void* oldGraph = out->ptr;  // src: GUESS (high) previous value of *out
     if (graph != oldGraph) {
         // +8 holds the refcount

@@ -15,6 +15,7 @@
 #include <intrin.h>
 #include "types/NiPSysModifier.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140fac190_foundNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -143,17 +144,6 @@ struct Struct_140fab9d0_v3 {
 static_assert(sizeof(Struct_140fab9d0_v3) == 0x60, "Struct_140fab9d0_v3 layout");
 }
 // 140cde250
-namespace {
-struct TagScope_140fac590 {
-    char* p;
-    unsigned old;
-    TagScope_140fac590(char* tp, unsigned v) : p(tp) {
-        old = *(unsigned*)tp;
-        *(unsigned*)tp = v;
-    }
-    ~TagScope_140fac590() { *(unsigned*)p = old; }
-};
-}
 
 // sub_140fab6f0  name: NiPSysDragFieldModifier::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a62ab0 (RTTI NiPSysDragFieldModifier) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // NiPSysDragFieldModifier::CreateClone
@@ -474,46 +464,55 @@ unsigned long long NiPSysDragFieldModifier::CopyMembers_140fab800(NiPSysDragFiel
     return copied;  // this: GUESS (low)
 }
 
+MADE_BY(NiPSysFieldModifier, 0x60, 140fc12a0);
+namespace made {
+namespace {
+struct NiPSysDragFieldModifier : NiPSysFieldModifier {
+    __forceinline NiPSysDragFieldModifier() {
+        Struct_140fab9d0_v3* modifier = (Struct_140fab9d0_v3*)this;
+        modifier->vtbl = NiPSysDragFieldModifier_vftable;
+        ((unsigned char*)modifier)[0x50] = 0;
+        modifier->direction = NiPoint3_ZERO;
+        modifier->unk58 = g_HighProcessData_ctor_float;
+        modifier->unk5C = g_HighProcessData_ctor_float_2;
+    }
+};
+}
+}  // namespace made
+
 // sub_140fab9d0  name: NiPSysDragFieldModifier::CreateObject  // src: FO4_PDB (NiPSysDragFieldModifier::CreateObject, obj order: same position between paired neighbours, sim 0.72)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Allocates and constructs NiPSysDragFieldModifier (0x60 bytes) under a TLS tag scope; returns it or nullptr.
 // static
 NiPSysDragFieldModifier* NiPSysDragFieldModifier::CreateObject() {
     SKD_FN(140fab9d0);
-    AutoMemContext g(MC_GB_PARTICLES);
-    NiPSysDragFieldModifier* p = (NiPSysDragFieldModifier*)MemoryManager::Instance().Allocate(0x60ULL, 0u, false);
+    AutoMemContext context(MC_GB_PARTICLES);
     Struct_140fab9d0_v3* modifier;
-    if (p) {
-        p->Construct_140fc12a0();
-        modifier = (Struct_140fab9d0_v3*)p;
-        modifier->vtbl = NiPSysDragFieldModifier_vftable;
-        ((unsigned char*)modifier)[0x50] = 0;
-        modifier->direction = NiPoint3_ZERO;
-        modifier->unk58 = g_HighProcessData_ctor_float;
-        modifier->unk5C = g_HighProcessData_ctor_float_2;
-    } else {
-        modifier = nullptr;
-    }
+    modifier = (Struct_140fab9d0_v3*)new made::NiPSysDragFieldModifier;
     return (NiPSysDragFieldModifier*)modifier;
 }
+
+namespace made {
+namespace {
+struct NiPSysDragFieldModifier_2 : NiPSysFieldModifier {
+    __forceinline NiPSysDragFieldModifier_2() {
+        ::NiPSysDragFieldModifier* obj = (::NiPSysDragFieldModifier*)this;  // src: GUESS (medium)
+        (*(void**)obj) = NiPSysDragFieldModifier_vftable;
+        obj->useDirection = 0;
+        obj->direction.x = NiPoint3_ZERO;
+        obj->direction.y = g_HighProcessData_ctor_float;
+        obj->direction.z = g_HighProcessData_ctor_float_2;
+    }
+};
+}
+}  // namespace made
 
 // sub_140fac590  name: NiPSysDragFieldModifier::Create  // src: GUESS (confidence: medium) (allocates 0x60-byte object via MemoryManager, calls base ctor, sets vtable and default floats)
 // Allocates and initializes a NiPSysDragFieldModifier (0x60 bytes) under a TLS tag scope; returns null on failure.
 // static
 float* NiPSysDragFieldModifier::Create() {
     SKD_FN(140fac590);
-    char* tls = (char*)((void**)__readgsqword(0x58))[(*(unsigned int*)&g_tls_index)];  // src: GUESS (medium)
-    // RAII: sets the per-thread tag at +0x768 and restores the old value on every return path
-    TagScope_140fac590 tag(tls + 0x768, 0x42);
-    NiPSysDragFieldModifier* obj = (NiPSysDragFieldModifier*)MemoryManager::Instance().Allocate(0x60u, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_140fc12a0();
-        (*(void**)obj) = NiPSysDragFieldModifier_vftable;
-        obj->useDirection = 0;
-        obj->direction.x = NiPoint3_ZERO;
-        obj->direction.y = g_HighProcessData_ctor_float;
-        obj->direction.z = g_HighProcessData_ctor_float_2;
-        return (float*)obj;
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_PARTICLES);
+    NiPSysDragFieldModifier* obj = (NiPSysDragFieldModifier*)new made::NiPSysDragFieldModifier_2;  // src: GUESS (medium)
+    return (float*)obj;
 }

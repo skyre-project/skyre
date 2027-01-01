@@ -17,6 +17,7 @@
 #include "types/BSStream.h"
 #include "types/NiStream.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1410893f0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -150,6 +151,8 @@ void* bhkBoxShape::Destruct() {
     return bhkConvexShape_dtor_83bd0(this);
 }
 
+MADE_BY(bhkBoxShape, 0x28, 141089910);
+
 // sub_1410892c0  name: bhkBoxShape::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
 // sub_1410892c0: TLS-tagged scope; lazy-init MM alloc(0x28), init via vfunc+0x190, returns the new object.
 void* bhkBoxShape::CreateClone(__int64 source /* src: GUESS (low) */) {
@@ -157,11 +160,7 @@ void* bhkBoxShape::CreateClone(__int64 source /* src: GUESS (low) */) {
     AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (medium)
     bhkBoxShape* rawMem;  // src: GUESS (medium)
     bhkShape* clone;  // src: GUESS (medium)
-    rawMem = (bhkBoxShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);
-    if (rawMem)
-        clone = rawMem->Construct_141089910();  // src: GUESS (low)
-    else
-        clone = 0;
+    clone = (bhkShape*)new made::bhkBoxShape;  // src: GUESS (low)
     SpinLock_Acquire();
     this->CopyMembers(clone, (void*)source);
     SpinLock_Release();

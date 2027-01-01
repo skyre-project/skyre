@@ -110,7 +110,7 @@ struct BSParentVelocityModifier : public NiPSysModifier {
     unsigned char _pad_54[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSParentVelocityModifier* CreateClone(NiCloningProcess* cloning /* src: GUESS (low) */); // sub_1410017c0
+    __declspec(noinline) BSParentVelocityModifier* CreateClone(NiCloningProcess* cloning /* src: GUESS (low) */); // sub_1410017c0
     SKD_METHOD BSParentVelocityModifier* Construct_141001a30(); // sub_141001a30
     SKD_METHOD BSParentVelocityModifier* Construct_141001ac0(const char* pcName /* name src: FO4_PDB */); // sub_141001ac0
     SKD_METHOD BSParentVelocityModifier* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_141001f40

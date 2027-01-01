@@ -112,7 +112,7 @@ struct NiFloatInterpolator : public NiKeyBasedInterpolator {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~NiFloatInterpolator();              // slot 000
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_140f61ba0
-    virtual SKD_METHOD NiObject* CreateClone(void* cloning) override; // slot 017  sub_140f611a0
+    virtual __declspec(noinline) NiObject* CreateClone(void* cloning) override; // slot 017  sub_140f611a0
     virtual void LoadBinary(NiStream* stream) override; // slot 018  retail: sub_140f61340
     virtual void LinkObject(NiStream* stream) override; // slot 019  retail: sub_140f613e0
     virtual SKD_METHOD bool RegisterStreamables(NiStream* stream) override; // slot 01A  sub_140f613f0

@@ -16,6 +16,7 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_Ref_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -191,19 +192,25 @@ float CombatInventoryItemTorch::GetFuelPercent(CombatController* self__p) {
     return scaled;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct CombatInventoryItemTorch_2 : NewObject<0x38> {
+    __forceinline CombatInventoryItemTorch_2(const CII* src) {
+        ::CombatInventoryItemTorch* torch = (::CombatInventoryItemTorch*)this;  // src: GUESS (low)
+        torch->Construct_14082cc90((void*)src);  // src: GUESS (low)
+        (*(void**)(torch)) = CombatInventoryItemTorch_vftable;
+        *(uint32_t*)&torch->maxRange = ((Struct_14082e4e0_src*)src)->maxRange;
+    }
+};
+}
+}  // namespace made
+
 // sub_14082e4e0  name: CombatInventoryItemTorch::Clone  // src: LE_MAP (?Clone@CombatInventoryItemTorch@@UBEPAV1@XZ, matched by vtable slot 0xd of CombatInventoryItemTorch)
 // Allocate a 0x38-byte CombatInventoryItemTorch copy of a CII, set its vtable, copy +0x30.
 CombatInventoryItemTorch* CombatInventoryItemTorch::CreateFromCII() {
     SKD_FN(14082e4e0);
-    const CII* src /* src: GUESS (high) */ = (const CII*)this;
-    // Lazily initialise the memory manager's allocator once (state 2 = ready).
-    CombatInventoryItemTorch* torch = (CombatInventoryItemTorch*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
-    if (!torch)
-        return nullptr;
-    torch->Construct_14082cc90((void*)src);  // src: GUESS (low)
-    (*(void**)(torch)) = CombatInventoryItemTorch_vftable;
-    *(uint32_t*)&torch->maxRange = ((Struct_14082e4e0_src*)src)->maxRange;
-    return torch;  // src: GUESS (low)
+    CombatInventoryItemTorch* torch = (CombatInventoryItemTorch*)new made::CombatInventoryItemTorch_2(((CII*)this));  // src: GUESS (low)
+    return torch;  // ((CII*)this): GUESS (low)
 }
 
 // sub_14082e580  name: CombatInventoryItemTorch::CheckBusy  // src: LE_MAP (by vtable slot, confidence: high: slot 0xe of CombatInventoryItem; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)

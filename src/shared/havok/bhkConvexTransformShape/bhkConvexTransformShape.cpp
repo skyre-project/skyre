@@ -149,14 +149,6 @@ extern "C" int DAT_143338860;
 extern "C" unsigned int DAT_14369a278;
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-namespace {
-struct TagScope {
-    unsigned int* p;
-    unsigned int old;
-    explicit TagScope(unsigned int* q) : p(q), old(*q) { *p = 0x35; }
-    ~TagScope() { *p = old; }
-};
-}
 typedef uint64_t u64;
 extern "C" float DAT_1433378e4;
 extern "C" __m128 DAT_14325a850[4];
@@ -353,15 +345,9 @@ void** bhkConvexTransformShape::Destruct(__int64 a2 /* src: GUESS (low) (unused 
 // sub_1410acd90: TLS-tagged allocate-and-dispatch helper; returns the allocated object (or null).
 void* bhkConvexTransformShape::Clone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(1410acd90);
-    // per-thread tag slot (TLS base + index * 8, field at +0x768); set to 0x35 for the duration of the call
-    unsigned int* tagPtr = &tls_memContext;  // src: GUESS (medium)
-    TagScope tag(tagPtr);  // src: GUESS (high)
-    bhkConvexTransformShape* block = (bhkConvexTransformShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
+    AutoMemContext context(MC_HAVOK_SHAPE);
     bhkConvexTransformShape* obj;  // src: GUESS (medium)
-    if (block)
-        obj = block->Construct();  // src: GUESS (low)
-    else
-        obj = 0;
+    obj = (bhkConvexTransformShape*)new made::bhkConvexTransformShape;  // src: GUESS (low)
     SpinLock_Acquire();  // SpinLock::Acquire
     this->CopyMembers(obj, cloning);  // slot 0x32 (offset 0x190), copy into obj
     SpinLock_Release();  // SpinLock::Release

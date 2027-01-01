@@ -9,7 +9,7 @@
 struct BSStream;  // classhdr: method type
 struct NiStream;
 struct NiLinPosKey {
-    static SKD_METHOD void* CreateFromStream(BSStream* self /* src: GUESS (low) */, unsigned int elemCount /* src: GUESS (medium) */); // sub_140f90e40
+    static __declspec(noinline) void* CreateFromStream(BSStream* self /* src: GUESS (low) */, unsigned int elemCount /* src: GUESS (medium) */); // sub_140f90e40
     static SKD_METHOD void SaveToStream(NiStream* target /* src: GUESS (low) */, long long elementPtr /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */); // sub_140f90f50
     static SKD_METHOD void* CreateArray(unsigned int count /* src: GUESS (medium) */); // sub_140f90fd0
     static SKD_METHOD bool Insert(float time /* src: GUESS (medium) */, void* keysPtr__p, unsigned int* keyCount /* src: GUESS (medium) */); // sub_140f910e0

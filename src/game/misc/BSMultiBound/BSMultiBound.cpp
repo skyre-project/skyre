@@ -65,11 +65,7 @@ extern "C" char str_141a697a0[];
 NiObject* BSMultiBound::CreateClone(void* cloning /* src: GUESS (high) */) {
     SKD_FN(140fcd550);
     BSMultiBound* clone;  // src: GUESS (medium)
-    BSMultiBound* alloc = (BSMultiBound*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-    if (alloc)
-        clone = alloc->Construct();  // src: GUESS (low)
-    else
-        clone = 0;
+    clone = (BSMultiBound*)new made::BSMultiBound;  // src: GUESS (low)
     NiCloningProcess_AddCloneMapping((long long)this, (long long)clone, (char*)cloning);  // src: GUESS (low)
     BSMultiBoundShape* shape = this->data;  // src: GUESS (medium)
     NiObject* newRef = shape->CreateClone(cloning);  // src: GUESS (medium)

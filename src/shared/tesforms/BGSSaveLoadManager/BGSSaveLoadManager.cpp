@@ -42,6 +42,7 @@
 #include <new>
 #include "global_names.h"  // global names
 #include "singletons.h"
+#include "new_object.h"
 
 namespace {
 // Struct_140621be0_a0: the fields this code uses; src: SHAPE (5 accesses, class not known)
@@ -1411,14 +1412,14 @@ BSEventNotifyControl BGSSaveLoadManager::ResetState(BSSystemEvent* options /* sr
     return BSEventNotifyControl::kContinue;
 }
 
+MADE_BY(BGSSaveLoadManager, 0x418, 140621be0);
+
 // sub_140622290  name: BGSSaveLoadManager::Create  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BGSSaveLoadManager::Create: makes the save manager of 0x418 bytes and stores it as the singleton; TES::TES calls it once)
 // Init: builds the 0x418-byte object into DAT_143223e60, then sets its +0x254 flag from a "Saves/" probe.
 // static
 void* BGSSaveLoadManager::Create() {
     SKD_FN(140622290);
-    BGSSaveLoadManager* save = (BGSSaveLoadManager*)MemoryManager::Instance().Allocate(0x418, 0, 0);  // src: GUESS (medium) 0x418-byte object
-    if (save)
-        save = save->Construct();
+    BGSSaveLoadManager* save = (BGSSaveLoadManager*)new made::BGSSaveLoadManager;  // src: GUESS (medium) 0x418-byte object
     pSaveLoadManager = save;
     PostUIMessage((char*)&g_pInterfaceStrings->loadWaitSpinner, 0, 3);
     BSWin32SaveDataSystemUtility* util = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium) save-utility singleton

@@ -17,8 +17,8 @@ struct BSNavmeshGrid {
     SKD_METHOD float* GetGridPosition(float* out /* src: GUESS (medium) */, unsigned x /* src: GUESS (medium) */, unsigned y /* src: GUESS (medium) */); // sub_1411dd780
     SKD_METHOD void SetBoundingExtents(const uint32_t* origin /* src: GUESS (medium) */, const float* bounds /* src: GUESS (medium) */, unsigned int itemCount /* src: GUESS (medium) */); // sub_1411dd7d0
     SKD_METHOD void Write(BSPathingStreamWrite* stream /* src: FO4_PDB */ /* src: GUESS (medium) */); // sub_1411dd960
-    SKD_METHOD void Read(PathingStreamMasterFileRead* visitor /* src: GUESS (medium) visitor object */); // sub_1411ddaa0
-    SKD_METHOD void CopyTo(void* dstHeader__p);         // sub_1411ddcf0
+    __declspec(noinline) void Read(PathingStreamMasterFileRead* visitor /* src: GUESS (medium) visitor object */); // sub_1411ddaa0
+    __declspec(noinline) void CopyTo(void* dstHeader__p);         // sub_1411ddcf0
     SKD_METHOD void* Construct_1411dd1c0();             // sub_1411dd1c0
     SKD_METHOD void BSGrid_QueryRectUniqueIds(float* rectMin /* src: GUESS (medium) */, float* rectMax /* src: GUESS (medium) */, BSGridIdArray* out /* src: GUESS (medium) */); // sub_1411de020
 };

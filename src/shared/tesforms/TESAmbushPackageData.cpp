@@ -19,6 +19,7 @@ extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a9
 extern "C" char* PackageLocation_ctor_a3370(char* obj /* src: GUESS (medium) (allocated object being initialised) */);  // 1404a3370
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" char PackageLocation_Compare(void*, void*);  // 1404a39f0
 extern "C" void PackageLocation_SaveGame(long long, BGSSaveGameBuffer*);  // 1404a5300
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -93,17 +94,16 @@ long long TESAmbushPackageData::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (m
     return result;
 }
 
+MADE_BY(PackageLocation, 0x18, 1404a3370);
+
 // sub_14049eb10  name: TESAmbushPackageData::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x5 of TESPackageData; the LE vtable of the class has the same number of slots and this function there; 5 of 5 other sourced functions in this slot have the name)
 // sub_14049eb10: if a flag byte read from a2 is set, allocate an 0x18 object via the MM, initialise it, and store it at a1+8.
 void TESAmbushPackageData::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(14049eb10);
-    char bhasLocation /* name src: FO4_PDB */ = 0;  // name was: hasPayload (GUESS medium) -- flag byte read from buf
+    char bhasLocation = 0;  // name was: hasPayload (GUESS medium) -- flag byte read from buf
     buf->LoadDataEndian(&bhasLocation, 1);
     if (bhasLocation) {
-        // one-time init guard for the memory manager
-        PackageLocation* obj = (PackageLocation*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) -- 0x18-byte object
-        if (obj)
-            obj = (PackageLocation*)PackageLocation_ctor_a3370((char*)obj);
+        PackageLocation* obj = (PackageLocation*)new made::PackageLocation;  // src: GUESS (medium) -- 0x18-byte object
         this->ambushLocation = obj;
         obj->LoadGame(buf);
     }

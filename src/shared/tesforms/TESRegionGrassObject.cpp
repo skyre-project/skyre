@@ -14,6 +14,7 @@
 #include <math.h>
 #include "types/TESDataHandler.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 // Opaque_140254100_vf3Result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140254100_vf3Result;
@@ -113,6 +114,21 @@ TESRegionGrassObject* TESRegionGrassObject::Construct(unsigned* formKeys /* src:
     return this;
 }
 
+namespace made {
+namespace {
+struct TESRegionGrassObject : NewObject<0x18> {
+    __forceinline TESRegionGrassObject(::TESRegionGrassObject* self) {
+        ::TESRegionGrassObject* record = (::TESRegionGrassObject*)this;  // src: GUESS (low)
+        Opaque_140254100_vf3Result* vf3Result = (Opaque_140254100_vf3Result*)((void* (*)(void*))(*(const TESRegionGrassObject_vtbl**)self)->GetParentTexture)(self);  // src: GUESS (low)
+        void* vf2Result = ((void* (*)(void*))(*(const TESRegionGrassObject_vtbl**)self)->GetObjectA)(self);  // src: GUESS (low)
+        *(void**)record = TESRegionGrassObject_vftable;
+        record->object = vf2Result;
+        *(void**)&record->parent = vf3Result;
+    }
+};
+}
+}  // namespace made
+
 // sub_140254100  name: TESRegionGrassObject::Copy  // src: LE_MAP (?Copy@TESRegionGrassObject@@UBEPAV1@PAV1@@Z, matched by vtable slot 0x5 of TESRegionGrassObject)
 // sub_140254100: return a2 if set; else lazily init pool, alloc 0x18 record {vtbl, vcall+0x10, vcall+0x18}
 TESRegionGrassObject* TESRegionGrassObject::Copy(TESRegionGrassObject* existing /* src: FO4_PDB */ /* src: GUESS (medium) */) {
@@ -122,14 +138,7 @@ TESRegionGrassObject* TESRegionGrassObject::Copy(TESRegionGrassObject* existing 
         return existing;  // src: GUESS (low)
     // Lazily initialise the allocator once (state 2 means ready).
     // MemoryManager::GetThreadScrapHeap: allocate the 0x18-byte record.
-    TESRegionGrassObject* record = (TESRegionGrassObject*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
-    if (!record)
-        return nullptr;
-    Opaque_140254100_vf3Result* vf3Result = (Opaque_140254100_vf3Result*)((void* (*)(void*))(*(const TESRegionGrassObject_vtbl**)this)->GetParentTexture)(this);  // src: GUESS (low)
-    void* vf2Result = ((void* (*)(void*))(*(const TESRegionGrassObject_vtbl**)this)->GetObjectA)(this);  // src: GUESS (low)
-    *(void**)record = TESRegionGrassObject_vftable;
-    record->object = vf2Result;
-    *(void**)&record->parent = vf3Result;
+    TESRegionGrassObject* record = (TESRegionGrassObject*)new made::TESRegionGrassObject(this);  // src: GUESS (low)
     return record;  // src: GUESS (low)
 }
 

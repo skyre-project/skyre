@@ -65,17 +65,8 @@ extern "C" void** bhkConvexShape_dtor_83bd0(bhkConvexShape* self, __int64 flags)
 extern "C" char DAT_141a8d588[];
 extern "C" int DAT_1433388f0;
 extern "C" unsigned int DAT_14369a278;
-extern "C" bhkTriangleShape* bhkTriangleShape_ctor(bhkTriangleShape* p);
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-namespace {
-struct TagScope {
-    unsigned int* p;
-    unsigned int old;
-    explicit TagScope(unsigned int* q) : p(q), old(*q) { *p = 0x35; }
-    ~TagScope() { *p = old; }
-};
-}
 extern "C" __int64 bhkShape_CopyMembers(bhkShape* self, bhkShape* dest, void* a3);  // 141082e70
 // module TLS +0x768
 namespace {
@@ -149,14 +140,9 @@ void** bhkTriangleShape::Destruct(__int64 flags /* src: GUESS (medium) */) {
 // sub_1410b1d20: TLS-tagged allocate-and-dispatch helper; returns the allocated object (or null).
 bhkTriangleShape* bhkTriangleShape::Clone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(1410b1d20);
-    unsigned int* tlsTag = &tls_memContext;  // src: GUESS (medium)
-    TagScope tag(tlsTag);  // src: GUESS (medium) (RAII guard that restores the TLS tag on exit)
-    bhkTriangleShape* allocated = (bhkTriangleShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
+    AutoMemContext context(MC_HAVOK_SHAPE);
     bhkTriangleShape* obj;  // src: GUESS (medium)
-    if (allocated)
-        obj = bhkTriangleShape_ctor(allocated);  // src: GUESS (low)
-    else
-        obj = 0;
+    obj = (bhkTriangleShape*)new made::bhkTriangleShape;  // src: GUESS (low)
     SpinLock_Acquire();
     this->CopyMembers(obj, cloning);
     SpinLock_Release();

@@ -112,7 +112,7 @@ struct NiMeshPSysData : public NiPSysData {
     clib::NiTArray<void> pools;               // B8  NiTArray<void>  // src: FO4_PDB (confidence: high) NiMeshPSysData::m_kPools (array sized and filled by LoadBinary in both games)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* CreateClone(char* cloneContext /* src: GUESS (low) (second arg passed through to init and vcall) */); // sub_140fa2b70
+    __declspec(noinline) void* CreateClone(char* cloneContext /* src: GUESS (low) (second arg passed through to init and vcall) */); // sub_140fa2b70
     SKD_METHOD long long SetParticleMeshes(NiStream* stream /* src: GUESS (medium) */); // sub_140fa30f0
     SKD_METHOD char RegisterStreamables_140fa3160(NiStream* arg /* src: GUESS (low) */); // sub_140fa3160
     SKD_METHOD void** Destruct();                       // sub_140fa3410

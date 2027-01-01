@@ -14,6 +14,7 @@
 #include <stdint.h>
 #include "types/NiStream.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_14109f390_record: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -116,14 +117,12 @@ long long bhkMouseSpringAction::DeletingDtor_14109f160(long long flags /* src: G
     return (long long)bhkUnaryAction_dtor_90bb0(this);
 }
 
-// sub_14109f280  name: bhkMouseSpringAction::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
-// sub_14109f280: bhk action ctor-factory; sets TLS tag 0x31, allocates/initialises 0x20-byte bhk action, attaches it.
-bhkMouseSpringAction* bhkMouseSpringAction::CreateClone(void* cloning /* src: GUESS (medium) */) {
-    SKD_FN(14109f280);
-    AutoMemContext tagScope(MC_HAVOK_ACTION);  // src: GUESS (medium)  // restores TLS tag on exit
-    bhkAction* obj = (bhkAction*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct();
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkMouseSpringAction_2 : bhkRefObject {
+    __forceinline bhkMouseSpringAction_2() {
+        bhkAction* obj = (bhkAction*)this;  // src: GUESS (medium)
         ((void**)obj)[3] = 0;
         *(void**)obj = bhkAction_vftable;
         ++bhkAction_iCount;
@@ -131,9 +130,17 @@ bhkMouseSpringAction* bhkMouseSpringAction::CreateClone(void* cloning /* src: GU
         ++bhkUnaryAction_iCount;
         *(void**)obj = bhkMouseSpringAction_vftable;
         ++bhkMouseSpringAction_iCount;
-    } else {
-        obj = nullptr;
     }
+};
+}
+}  // namespace made
+
+// sub_14109f280  name: bhkMouseSpringAction::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
+// sub_14109f280: bhk action ctor-factory; sets TLS tag 0x31, allocates/initialises 0x20-byte bhk action, attaches it.
+bhkMouseSpringAction* bhkMouseSpringAction::CreateClone(void* cloning /* src: GUESS (medium) */) {
+    SKD_FN(14109f280);
+    AutoMemContext tagScope(MC_HAVOK_ACTION);  // src: GUESS (medium)  // restores TLS tag on exit
+    bhkAction* obj = (bhkAction*)new made::bhkMouseSpringAction_2;  // src: GUESS (medium)
     SpinLock_Acquire();
     bhkUnaryAction_CopyMembers(this, (void**)obj, cloning);
     SpinLock_Release();

@@ -15,6 +15,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 struct NiStream;
 namespace {
@@ -211,25 +212,13 @@ void NiTCBPosKey::Copy(unsigned int* dst, const unsigned int* src) {
     for (int i = 0; i < 0x13; ++i) dst[i] = src[i];
 }
 
+MADE_BY_ARRAY(NiTCBPosKey, 0x4C, 140f95ad0, 140f95b00);
+
 // sub_140f94ea0  name: NiTCBPosKey::CreateArray  // src: FO4_PDB (?CreateArray@NiTCBPosKey@@KAPEAVNiAnimationKey@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 3.4 above the next one)
 // static
 void* NiTCBPosKey::CreateArray(unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f94ea0);
-    u64 elementCount = count;  // src: GUESS (medium)
-    u64 hi;  // src: GUESS (medium)
-    unsigned long long byteSize = _umul128(elementCount, 0x4C, &hi);  // src: GUESS (medium)
-    if (hi)
-        byteSize = ~0ULL;  // saturate on overflow
-    unsigned long long allocSize = byteSize + 8;  // src: GUESS (medium)
-    if (allocSize < byteSize)
-        allocSize = ~0ULL;  // saturate on overflow
-    Struct_140f94ea0_block* block = (Struct_140f94ea0_block*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium)
-    if (!block)
-        return 0;
-    block->elementCount = elementCount;
-    char* payload = (char*)&block->keys;  // src: GUESS (medium)
-    EHVectorConstructorIterator(payload, 0x4C, elementCount, sub_140f95ad0, EmptyFunction_95b00);  // src: GUESS (low)
-    return payload;  // src: GUESS (low)
+    return new made::NiTCBPosKey[count];
 }
 
 // sub_140f94fb0  name: NiTCBPosKey::Insert  // src: LE_MAP (?Insert@NiTCBPosKey@@KA_NMAAPAVNiAnimationKey@@AAI@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

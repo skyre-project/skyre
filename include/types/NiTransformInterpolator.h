@@ -162,7 +162,7 @@ struct NiTransformInterpolator : public NiKeyBasedInterpolator {
     SKD_METHOD char GetActiveTimeRange(float* minOut /* src: GUESS (medium) */, float* maxOut /* src: GUESS (medium) */);           // sub_140f64090
     SKD_METHOD NiTransformInterpolator* DeletingDtor(unsigned int flags);       // sub_140f64470
     SKD_METHOD unsigned int CopyMembers(NiTransformInterpolator* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */); // sub_140f63370
-    static SKD_METHOD NiTransformInterpolator* CreateObject(); // sub_140f63620
+    static __declspec(noinline) NiTransformInterpolator* CreateObject(); // sub_140f63620
     SKD_METHOD uint16_t GetKeyCount_140f63a90(uint16_t channel /* src: GUESS (medium) */); // sub_140f63a90
     SKD_METHOD uint32_t GetKeyType_140f63ae0(uint16_t index); // sub_140f63ae0
     SKD_METHOD unsigned int GetKeyContent_140f63b30(uint16_t keyCode /* src: GUESS (medium) */); // sub_140f63b30

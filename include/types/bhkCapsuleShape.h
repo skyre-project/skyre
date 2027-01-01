@@ -118,7 +118,7 @@ struct bhkCapsuleShape : public bhkConvexShape {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct(__int64 deleteFlags /* src: GUESS (low) */);           // sub_1410883b0
-    SKD_METHOD void* AllocateAndDispatch(void* arg /* src: GUESS (low) */); // sub_141088490
+    __declspec(noinline) void* AllocateAndDispatch(void* arg /* src: GUESS (low) */); // sub_141088490
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* out); // sub_1410885f0
     __declspec(noinline) void KillCinfo(bool releaseSerializable /* src: GUESS (low) */);           // sub_1410886e0
     SKD_METHOD long long Init(float* capsuleDesc /* src: GUESS (medium) */);           // sub_141088790

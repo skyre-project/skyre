@@ -365,14 +365,6 @@ extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkUnaryAction_CopyMembers(bhkSerializable* a, bhkSerializable* b, void* c);  // 141090d30
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 typedef uint64_t u64;
 extern "C" long long bhkUnaryAction_CopyCinfo(bhkRefObject* obj /* src: GUESS (medium) */, void* block /* src: GUESS (medium) */);  // 141090fa0
 namespace {
@@ -620,14 +612,9 @@ void bhkLiquidAction::Update(float dt /* src: GUESS (medium) */) {
 // sub_1410be910: TLS-tagged scope around MM alloc (0x58), construct via sub_1410bf080, then sub_141090d30 call
 void* bhkLiquidAction::Clone(void* data /* src: GUESS (low) */) {
     SKD_FN(1410be910);
-    int* tagSlot = (int*)&tls_memContext;  // per-thread tag slot, scoped below (src: GUESS (low))
-    TagScope guard(tagSlot, 0x31);  // src: GUESS (low)
-    bhkLiquidAction* mem = (bhkLiquidAction*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // raw allocation, 0x58 bytes (src: GUESS (low))
+    AutoMemContext context(MC_HAVOK_ACTION);
     bhkLiquidAction* result;  // src: GUESS (medium)
-    if (mem)
-        result = mem->Construct();  // src: GUESS (low)
-    else
-        result = 0;
+    result = (bhkLiquidAction*)new made::bhkLiquidAction;  // src: GUESS (low)
     SpinLock_Acquire();
     bhkUnaryAction_CopyMembers(this, result, data);
     SpinLock_Release();
