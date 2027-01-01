@@ -23,6 +23,7 @@
 #include "types/TESWorldSpace.h"
 #include "types/TESObjectCELL.h"
 #include "types/PlayerCharacter.h"
+#include "singletons.h"
 
 namespace {
 // Struct_1409a0600_effects_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -51,15 +52,12 @@ extern "C" char DAT_1432303b8[];
 extern "C" char DAT_1421a36f0[];
 extern "C" char DAT_143258d28[];
 extern "C" char DAT_143258d30[];
-extern "C" char DAT_14369a278[];
 extern "C" char DAT_14219ddf9[];
 extern "C" char DAT_14219d768[];
-extern "C" char DAT_14219d180[];
 extern "C" TESWaterSystem* DAT_1421a05e8;
 extern "C" char DAT_1431df470[];
 extern "C" char DAT_1420d6920[];
 extern "C" char DAT_1420d6928[];
-extern "C" int DAT_14219deb8;
 extern "C" long long WorldCameraMode_SwitchWorldToLOD(void* self);  // 1409a0a40
 extern "C" void Sky_StoreCloudTextures(Sky* self);  // 140418660
 extern "C" void Sky_SetMode(Sky* self, int x);  // 140411660
@@ -68,9 +66,6 @@ struct ImageSpaceManager;
 extern "C" void ImageSpaceManager_SetOverrideBaseData(ImageSpaceManager* a, unsigned long long b);  // 1414eeb00
 extern "C" void ImageSpaceManager_ResetToBaseData_eec10(ImageSpaceManager* self);  // 1414eec10
 extern "C" void ImageSpaceManager_FinishApplyModifiers(void* a);  // 1414eed00
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
 extern "C" long long BGSDistantObjectBlock_SetMapMode(char b);  // 140505920
 extern "C" void BGSTerrainChunk_SetMapMode(bool b, long long x);  // 140511630
@@ -108,7 +103,6 @@ extern "C" float DAT_1420bc5d8;
 extern "C" float DAT_1420bc5c0;
 extern "C" float DAT_1420bc608;
 extern "C" float DAT_141b5be28;
-extern "C" float DAT_141b5bdc4;
 extern "C" float DAT_1432755e0;
 extern "C" char DAT_143258d50[];
 extern "C" long long DAT_143258d58;
@@ -179,16 +173,7 @@ __int64 WorldCameraMode::DoCameraMoveTransition(MapCameraStates__Transition* ctx
         Sky_StoreCloudTextures(sky);
         sky->PerformWeatherStateOp(0);
         Sky_SetMode(sky, 3);
-        unsigned tlsSlot = *(unsigned*)g_tls_index;  // src: GUESS (medium)
-        ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + tlsSlot * 8);  // src: GUESS (medium)
-        if (Papyrus_ObjectReference_Say_guard > tlsData->initThreadEpoch) {
-            crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-            if (Papyrus_ObjectReference_Say_guard == -1) {
-                BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-                crt_atexit(DestroyDefaultObjectManagerAtExit);
-                crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-            }
-        }
+        QInstance<BGSDefaultObjectManager>();
         if (*(unsigned char*)g_Clouds_CollectTexturePaths_flag && *(long long*)g_Clouds_CollectTexturePaths_ptr) {
             sky->ForceWeather((TESWeather*)*(long long*)g_Clouds_CollectTexturePaths_ptr, true);
         }

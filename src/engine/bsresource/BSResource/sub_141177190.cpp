@@ -2,14 +2,12 @@
 // sub_141177190 -- thread-safe static initializer for DAT_14333bcd8 and inner static DAT_14219e540
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14333bce8;
-extern "C" int DAT_14219e548;
 extern "C" int DAT_14333bcd8;
 extern "C" void* DAT_14333bce0;
-extern "C" char* DAT_14219e540;
-extern "C" char DAT_141b58020[];
 
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
@@ -37,19 +35,9 @@ extern "C" int* sub_141177190() {
         if (BSResource_InitDefaultPathStatics_guard == -1) {
             // outer guard: released after DAT_14333bce0 is populated
             ThreadInitGuard outerGuard{&BSResource_InitDefaultPathStatics_guard};  // src: GUESS (medium)
-            if (PathFollowerStatePlayIdle_LoadGame_guard > *tlsSlot) {
-                crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-                if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-                    // inner guard: protects construction of the DAT_14219e540 string
-                    ThreadInitGuard innerGuard{&PathFollowerStatePlayIdle_LoadGame_guard};  // src: GUESS (medium)
-                    BSFixedString_ctor_b0f90(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-                    crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
-                    innerGuard.g = nullptr;
-                    crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-                }
-            }
+            BSFixedString* emptyString = QEmptyString<BSFixedString>();
             g_BSResource_InitDefaultPathStatics_data = 0;
-            BSFixedString_ctor_b1040(&g_BSResource_InitDefaultPathStatics_BSFixedString, &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
+            BSFixedString_ctor_b1040(&g_BSResource_InitDefaultPathStatics_BSFixedString, emptyString);
             crt_atexit(BSFixedString_Release_On_b5830);
             outerGuard.g = nullptr;
             crt_Init_thread_footer(&BSResource_InitDefaultPathStatics_guard);

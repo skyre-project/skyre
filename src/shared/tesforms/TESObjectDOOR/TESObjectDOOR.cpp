@@ -103,6 +103,7 @@ struct Opaque_140283d10_linkedRef;
 
 #include "types/_nested.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 struct ProcessLists;
 extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHolder);  // 140ce0ed0
 extern "C" void TESForm_LoadForm(void* self, void* file);  // 1401e6900
@@ -532,15 +533,8 @@ extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
-extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
+extern "C" unsigned int BSRandom_UnsignedInt(BSRandom* rng, unsigned int n);  // 140ce44e0
 extern "C" void* vtbl_1417efb40;
-extern "C" unsigned int DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct ArrayBase {
@@ -591,15 +585,8 @@ struct VisitedScrapArray {
 };
 
 __forceinline unsigned int NextRandomIndex(unsigned int mod) {
-    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            MersenneTwister_ctor(g_MersenneTwister);
-            crt_atexit(AtExit_SharedRandomGenerator);
-            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-        }
-    }
-    return BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFFu) % mod;
+    BSRandom* random = QInstance<BSRandom>();
+    return BSRandom_UnsignedInt(random, 0xFFFFFFFFu) % mod;
 }
 
 }

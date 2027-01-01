@@ -84,6 +84,7 @@
 #include "types/TESObjectLIGH.h"
 #include "types/BGSProjectile.h"
 #include "types/BSAudioManager.h"
+#include "singletons.h"
 
 namespace {
 // Struct_1402e1810_actorRef: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -111,15 +112,6 @@ struct Struct_140165830_extraData {
 };
 static_assert(sizeof(Struct_140165830_extraData) == 0x18, "Struct_140165830_extraData layout");
 }
-namespace {
-// Struct_14016ba60_data: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14016ba60_data {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20;  // 20
-};
-static_assert(sizeof(Struct_14016ba60_data) == 0x21, "Struct_14016ba60_data layout");
-}
-extern "C" float DAT_141b5be28;
 extern "C" void BSTArrayBase_RemoveRange_7f2e0(long long, int, int);  // 14017f2e0
 extern "C" void BSTArray_unsigned_int_Add(long long, int*);  // 14017e070
 extern "C" void ExtraDataList_Add(void*, BSExtraData*);  // 14017e0e0
@@ -162,83 +154,12 @@ struct Struct_14018d2b0_node {
 };
 static_assert(sizeof(Struct_14018d2b0_node) == 0x10, "Struct_14018d2b0_node layout");
 }
-namespace {
-// Struct_1401d4880_typeChain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401d4880_typeChain {
-    unsigned char _pad_0[0x8];
-    char* unk08;  // 08
-};
-static_assert(sizeof(Struct_1401d4880_typeChain) == 0x10, "Struct_1401d4880_typeChain layout");
-}
-namespace {
-// Struct_1401d4880_childNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401d4880_childNode {
-    unsigned char _pad_0[0x118];
-    void* unk118;  // 118
-    unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1401d4880_childNode) == 0x128, "Struct_1401d4880_childNode layout");
-}
-extern "C" char DAT_14332e190[];
 extern "C" bool BSRangeNode_SetCurrent(BSRangeNode*, char);  // 140fdd820
 extern "C" int BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(TESForm* self, BSRangeNode* obj, BGSDebris* sink, char flag, TESObjectREFR* ref, unsigned param);  // 1401d4880
 namespace {
 struct Struct_1401d4ae0_p;
 }
-namespace {
-// Struct_1401d4ae0_p_1401d4ae0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401d4ae0_p_1401d4ae0 {
-    unsigned char _pad_0[0x8];
-    Struct_1401d4ae0_p_1401d4ae0* unk08;  // 08
-};
-static_assert(sizeof(Struct_1401d4ae0_p_1401d4ae0) == 0x10, "Struct_1401d4ae0_p layout");
-}
-namespace {
-// Struct_1401d4ae0_l: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401d4ae0_l {
-    unsigned char _pad_0[0x118];
-    void* unk118;  // 118
-    unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1401d4ae0_l) == 0x128, "Struct_1401d4ae0_l layout");
-}
-extern "C" char DAT_14332e1a0[];
 extern "C" void BGSDestructibleObjectForm_UpdateDamageStageNodes(TESObjectREFR* obj, unsigned int flag);  // 1401d4ae0
-namespace {
-// Struct_1401d4dd0_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401d4dd0_cand {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char _pad_2[0x6];
-};
-static_assert(sizeof(Struct_1401d4dd0_cand) == 0x8, "Struct_1401d4dd0_cand layout");
-}
-namespace {
-// Struct_1401d4dd0_entries2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401d4dd0_entries2 {
-    unsigned int unk00;                 // 00
-    unsigned char unk04;                // 04
-    unsigned char _pad_5[0x3];
-    void* unk08;  // 08
-};
-static_assert(sizeof(Struct_1401d4dd0_entries2) == 0x10, "Struct_1401d4dd0_entries2 layout");
-}
-namespace {
-// Struct_1401d4dd0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401d4dd0_entry {
-    unsigned char _pad_0[0x1];
-    unsigned char unk01;  // 01
-    unsigned char _pad_2[0x2];
-    unsigned int unk04;  // 04
-    unsigned char _pad_8[0x18];
-    long long unk20;  // 20
-};
-static_assert(sizeof(Struct_1401d4dd0_entry) == 0x28, "Struct_1401d4dd0_entry layout");
-}
 extern "C" void ExtraDataList_SetModelSwap(char* list, long long a, long long b);  // 14016fab0
 extern "C" float ExtraDataList_GetObjectHealth(void* list);  // 140170dc0
 extern "C" void ExtraDataList_SetObjectHealth(char* list, float v);  // 140170df0
@@ -267,15 +188,9 @@ struct Struct_1401d4fe0_refNode {
 static_assert(sizeof(Struct_1401d4fe0_refNode) == 0x128, "Struct_1401d4fe0_refNode layout");
 }
 extern "C" unsigned long _tls_index;
-extern "C" int DAT_14219e520;
-extern "C" char DAT_14219df30[];
 extern "C" char* DAT_14219dfb8;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
-extern "C" void crt_Init_thread_header(int*);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int*);  // 1415a7cac
-extern "C" int crt_atexit(void (*)());  // 1415a7930
-extern "C" void AtExit_FixedStrings();  // 14173cf60
 extern "C" void FixedStrings_ctor(void*);  // 140224be0
 extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, unsigned);  // 140ce0a20
 namespace {
@@ -287,50 +202,8 @@ struct Functor {
 };
 }
 extern "C" void BGSDestructibleObjectForm_FindModelSwapNodes(TESForm* self, BSFadeNode* node, Struct_1401d4fe0_outArray* outArray);
-namespace {
-// Struct_1401d5820_sub10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401d5820_sub10 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1401d5820_sub10) == 0x28, "Struct_1401d5820_sub10 layout");
-}
-namespace {
-// Struct_1401d5820_sub8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401d5820_sub8 {
-    unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1401d5820_sub8) == 0x88, "Struct_1401d5820_sub8 layout");
-}
 // Opaque_1401d5820_ap: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401d5820_ap;
-namespace {
-// Struct_1401d5820_hdr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401d5820_hdr {
-    unsigned char _pad_0[0x4];
-    unsigned char unk04;  // 04
-    unsigned char _pad_5[0x3];
-    void* unk08;  // 08
-};
-static_assert(sizeof(Struct_1401d5820_hdr) == 0x10, "Struct_1401d5820_hdr layout");
-}
-namespace {
-// Struct_1401d5820_o: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401d5820_o {
-    void* unk00;                        // 00
-    long unk08;                         // 08
-    unsigned char _pad_C[0x2C];
-    void* unk38;  // 38
-    unsigned char _pad_40[0x18];
-    unsigned int unk58;  // 58
-    unsigned char _pad_5C[0x24];
-    unsigned char unk80[0x8];           // 80
-    long long unk88;                    // 88
-    long long unk90;                    // 90
-};
-static_assert(sizeof(Struct_1401d5820_o) == 0x98, "Struct_1401d5820_o layout");
-}
 extern "C" char vtbl_1417e34c8[];
 extern "C" char vtbl_1417f41d0[];
 extern "C" char vtbl_1417e2c48[];
@@ -568,18 +441,6 @@ struct Struct_1402f59b0_foundCell {
 static_assert(sizeof(Struct_1402f59b0_foundCell) == 0x14, "Struct_1402f59b0_foundCell layout");
 }
 namespace {
-// Struct_1402f59b0_cellMap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402f59b0_cellMap {
-    unsigned char _pad_0[0x64];
-    unsigned int unk64;  // 64
-    unsigned char _pad_68[0x8];
-    void* unk70;  // 70
-    unsigned char _pad_78[0x8];
-    void* unk80;  // 80
-};
-static_assert(sizeof(Struct_1402f59b0_cellMap) == 0x88, "Struct_1402f59b0_cellMap layout");
-}
-namespace {
 // Struct_1402f59b0_ws: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402f59b0_ws {
     unsigned char _pad_0[0x40];
@@ -780,14 +641,6 @@ extern "C" char* ExtraDataList_GetDismembermentExtra(void* q);  // 140171370
 extern "C" void TESObjectREFR_SetLocationOnReference(void* self, const void* pos);  // 1402f0ef0
 // sub_1402f1090: store pos.y-ish float at +0x58, build {+0x54, value, +0x5c} and call sub_1402f0ef0
 namespace {
-// Struct_1402f6110_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402f6110_target {
-    unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
-};
-static_assert(sizeof(Struct_1402f6110_target) == 0xF8, "Struct_1402f6110_target layout");
-}
-namespace {
 // Struct_1403000e0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403000e0_obj {
     unsigned char _pad_0[0x1A];
@@ -858,14 +711,10 @@ extern "C" bool BSSoundHandle_SetPosition_c99c0(void* p, float a, float b, float
 extern "C" void BSSoundHandle_SetObjectToFollow(void* p, NiAVObject* q);  // 140cc9bb0
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
-extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
+extern "C" unsigned int BSRandom_UnsignedInt(BSRandom* rng, unsigned int n);  // 140ce44e0
 extern "C" float DAT_1420a1fc0;
 extern "C" float DAT_1420a1fa8;
 extern "C" float DAT_1420a2008;
-extern "C" int DAT_14219f1dc;
-extern "C" unsigned DAT_14219e810[];
-extern "C" __declspec(thread) int _Init_thread_epoch;
 
 // sub_140164510  name: TESObjectREFR::GetLinkedObjectOfType  // src: GUESS (confidence: low) (looks up id 0x21, follows +0x10 pointer, returns it only if type byte at +0x1A is 0x2B)
 void* TESObjectREFR::GetLinkedObjectOfType() {
@@ -1109,15 +958,7 @@ void TESObjectREFR::CollectMatchingNodes(BSFadeNode* node /* src: GUESS (medium)
     Struct_1401d4fe0_refNode* refNode = (Struct_1401d4fe0_refNode*)(char*)node->AsNode();  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
     if (!refNode) return;
     if (refNode->name) {
-        ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + _tls_index * 8);  // src: GUESS (low)
-        if (StatsMenu_InitSkills_guard > tls->initThreadEpoch) {
-            crt_Init_thread_header(&StatsMenu_InitSkills_guard);
-            if (StatsMenu_InitSkills_guard == -1) {
-                FixedStrings_ctor(g_FixedStrings);
-                crt_atexit(AtExit_FixedStrings);
-                crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
-            }
-        }
+        QInstance<FixedStrings>();
         if (refNode->name == g_BGSDestructibleObjectForm_FindModelSwapNodes_ptr) {
             Functor fn(outArray);
             unsigned insertIdx = BSTArrayBase_AddUninitialized(&outArray->count, &fn, outArray->capacity, 8);  // src: GUESS (low)
@@ -2193,15 +2034,8 @@ float TESObjectREFR::GetRandomizedBoundThreshold() {
     Actor* self = (Actor*)this;
     float hi = fCombatStrafeDistanceMax;
     float lo = fCombatStrafeDistanceMin;
-    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-        ((void (*)(void* guard))crt_Init_thread_header)(&ImageSpaceEffectTemporalAA_Render_guard);
-        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            MersenneTwister_ctor(g_MersenneTwister);
-            ((int (*)(void (*func)(void)))crt_atexit)(AtExit_SharedRandomGenerator);
-            ((void (*)(void* guard))crt_Init_thread_footer)(&ImageSpaceEffectTemporalAA_Render_guard);
-        }
-    }
-    unsigned r = BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFFu);
+    BSRandom* random = QInstance<BSRandom>();
+    unsigned r = BSRandom_UnsignedInt(random, 0xFFFFFFFFu);
     float randVal = (float)r * 2.3283064365386963e-10f * (hi - lo) + lo;
     float scale = fCombatStrafeMinDistanceRadiusMult;
     float val = self->GetBoundRadius() * scale;

@@ -21,6 +21,7 @@
 #include <new>
 #include "global_names.h"  // global names
 #include "types/BSUIMessageData.h"
+#include "singletons.h"
 
 struct InterfaceStrings;
 extern "C" char DAT_141974998[];
@@ -329,24 +330,17 @@ struct Opaque_14092b7f0_posBuf;
 namespace {
 struct Provider_14092b7f0;
 }
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" float DAT_1420bab98;
 extern "C" float DAT_1420babb0;
-extern "C" void* DAT_14219d180;
 extern "C" char* DAT_14219d5e8;
 extern "C" char* DAT_14219d5f0;
 extern "C" char DAT_14219ddc9;
 extern "C" char DAT_14219ddca;
-extern "C" int DAT_14219deb8;
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
 extern "C" unsigned int BSAudioUtil_ClampFadeTimeSeconds(float x);  // 140cd4860
 extern "C" unsigned BSAudioUtil_ClampAttenDecibels(float x);  // 140cd48c0
 extern "C" char* InitPointerHolder(void* a, void* b);  // 140cd48e0
 extern "C" void BSSoundCategoryHandle_FadeTo(void* holder, void* a2, unsigned short a3);  // 140cd4a70
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void dtor_14173c080(void);
 namespace {
 
 struct GFxValue_14092b7f0 {
@@ -391,14 +385,7 @@ struct Provider_14092b7f0 {
 };
 
 __forceinline void EnsureSingletonInit() {
-    if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-        if (Papyrus_ObjectReference_Say_guard == -1) {
-            BGSDefaultObjectManager_ctor(&g_BGSDefaultObjectManager);
-            crt_atexit(dtor_14173c080);
-            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-        }
-    }
+    QInstance<BGSDefaultObjectManager>();
 }
 
 }
@@ -423,7 +410,6 @@ void DialogueMenu::CloseMenu() {
     if (*(void**)&this->depthPriority) {
         DialogueMenu_bMenuFadingOut = 1;
         *(char*)&((PlayerCharacter*)g_pPlayer)->playerFlags.goToJailQueued |= 2;
-        unsigned int* tag = &tls_memContext;  // src: GUESS (medium) (TLS slot holding the scope tag)
         AutoMemContext g(MC_UI_SYSTEM);  // src: GUESS (low) (RAII guard that restores the tag on exit)
         UIMessageQueue* msgQueue = g_pUIMessageQueue;  // src: GUESS (medium) (passed as this to UIMessageQueue::AddMessage)
         InterfaceStrings* src = g_pInterfaceStrings;  // src: GUESS (low) (base for +0xa0 message source)

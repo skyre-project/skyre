@@ -5,6 +5,7 @@
 #include "types/BSStringPool__Entry.h"
 #include "field_vcall_fixed_strings_ref.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 struct BSStringPool__Entry;
 // Opaque_140eb11e0_curEntry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140eb11e0_curEntry;
@@ -17,21 +18,9 @@ struct Struct_14019a7d0_fixedStr {
 };
 static_assert(sizeof(Struct_14019a7d0_fixedStr) == 0x8, "Struct_14019a7d0_fixedStr layout");
 }
-extern "C" extern __declspec(thread) int _Init_thread_epoch;
-extern "C" void __cdecl _Init_thread_header(int* guard);
-extern "C" void __cdecl _Init_thread_footer(int* guard);
-extern "C" void __cdecl _Init_thread_abort(int* guard);
-extern "C" int atexit(void(__cdecl*)(void));
 extern "C" void BSFixedString_ctor_b0f90(void* obj, void* src);
 extern "C" void BSFixedString_ctor_b1040(void* out, void* src);
-extern "C" void dtor_14173dc40(void);
-extern "C" extern char DAT_14219e540[];
-extern "C" extern int DAT_14219e548;
-extern "C" extern char DAT_141b58020[];
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);
-extern "C" void crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
 extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);
 
 // sub_140eb1040  name: BSFixedString::BSFixedString  // src: FO4_PDB (order: between 140eb0ed0 and 140eb1120; same size, bytes alike, no other candidate close; FO4 size 63, here 63)
@@ -127,20 +116,8 @@ void* BSFixedString::Construct_14019a7d0() {
 void* BSFixedString::Construct_1401f3330() {
     SKD_FN(1401f3330);
     BSFixedString* out /* src: GUESS (medium) */ = this;
-    if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
-        _Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-        if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-            try {
-                BSFixedString_ctor_b0f90(PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-                atexit(dtor_14173dc40);
-            } catch (...) {
-                _Init_thread_abort(&PathFollowerStatePlayIdle_LoadGame_guard);
-                throw;
-            }
-            _Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-        }
-    }
-    BSFixedString_ctor_b1040(out, PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
+    BSFixedString* emptyString = ::QEmptyString<::BSFixedString>();
+    BSFixedString_ctor_b1040(out, emptyString);
     return out;
 }
 
@@ -153,15 +130,8 @@ char** BSFixedString::Construct_14034c4c0(const char* str /* src: GUESS (high) *
     ((void* (*)(void* out, const char* str))BSFixedString_ctor_b0f90)(out, str);
     if (!str) {
         // Lazily build the shared default string on first use (thread-safe guard).
-        if ((*(int*)&PathFollowerStatePlayIdle_LoadGame_guard) > _Init_thread_epoch) {
-            crt_Init_thread_header(&(*(int*)&PathFollowerStatePlayIdle_LoadGame_guard));
-            if ((*(int*)&PathFollowerStatePlayIdle_LoadGame_guard) == -1) {
-                ((void* (*)(void* out, const char* str))BSFixedString_ctor_b0f90)((PathFollowerStatePlayIdle_LoadGame_static_BSFixedString), str_Empty_19);
-                crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
-                crt_Init_thread_footer(&(*(int*)&PathFollowerStatePlayIdle_LoadGame_guard));
-            }
-        }
-        BSFixedString_assign_b11e0(out, PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
+        BSFixedString* emptyString = ::QEmptyString<::BSFixedString>();
+        BSFixedString_assign_b11e0(out, emptyString);
     }
     return out;
 }
@@ -172,13 +142,5 @@ char** BSFixedString::Construct_14034c4c0(const char* str /* src: GUESS (high) *
 // static
 void* BSFixedString::QEmptyString() {
     SKD_FN(140cdb420);
-    if (PathFollowerStatePlayIdle_LoadGame_guard <= _Init_thread_epoch)
-        return PathFollowerStatePlayIdle_LoadGame_static_BSFixedString;
-    ((void (*)(int* guard))crt_Init_thread_header)(&PathFollowerStatePlayIdle_LoadGame_guard);
-    if (PathFollowerStatePlayIdle_LoadGame_guard != -1)
-        return PathFollowerStatePlayIdle_LoadGame_static_BSFixedString;
-    ((void (*)(void* self, const char* str))BSFixedString_ctor_b0f90)(PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-    ((int (*)(void (*func)(void)))crt_atexit)(AtExitDestroy_BSFixedStringCS_Static);
-    ((void (*)(int* guard))crt_Init_thread_footer)(&PathFollowerStatePlayIdle_LoadGame_guard);
-    return PathFollowerStatePlayIdle_LoadGame_static_BSFixedString;
+    return ::QEmptyString<::BSFixedString>();
 }

@@ -14,6 +14,7 @@
 #include "global_names.h"  // global names
 #include <windows.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "singletons.h"
 
 namespace {
 // Struct_1409809f0_animGraph: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -109,17 +110,10 @@ struct Struct_140980820_entry {
 };
 static_assert(sizeof(Struct_140980820_entry) == 0x28, "Struct_140980820_entry layout");
 }
-extern "C" char DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
-extern "C" unsigned DAT_14369a278;
 extern "C" float DAT_1417f7cf0;
-extern "C" void AtExit_SharedRandomGenerator(void);  // 14173f640
 extern "C" unsigned char IAnimationGraphManagerHolder_SetAnimationGraphTargets_53cb0(IAnimationGraphManagerHolder* a, NiAVObject* b);  // 140553cb0
 extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
-extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
+extern "C" unsigned int BSRandom_UnsignedInt(BSRandom* rng, unsigned int n);  // 140ce44e0
 
 // sub_1409804a0  name: StatsNode::StatsNode  // src: LE_MAP (order: between 140980460 and 140980950, callees or strings agree)
 StatsNode* StatsNode::Construct(int unk44 /* src: GUESS (low) */, int flags40 /* src: GUESS (medium) */, int unk48 /* src: GUESS (low) */, char* ref50 /* src: GUESS (medium) */, char* ref58 /* src: GUESS (medium) */) {
@@ -311,16 +305,8 @@ void StatsNode::Update() {
     if (ref) {
         IAnimationGraphManagerHolder_SetAnimationGraphTargets_53cb0(this, (NiNode*)ref);
         IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(this, 0.0f);
-        ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        if (ImageSpaceEffectTemporalAA_Render_guard > tls->initThreadEpoch) {
-            crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-            if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                MersenneTwister_ctor(g_MersenneTwister);
-                crt_atexit(AtExit_SharedRandomGenerator);
-                crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-            }
-        }
-        unsigned roll = BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFFu);  // src: GUESS (medium)
+        BSRandom* random = QInstance<BSRandom>();
+        unsigned roll = BSRandom_UnsignedInt(random, 0xFFFFFFFFu);  // src: GUESS (medium)
         float scaled = (float)(long long)roll * kFloat_2p328306em10;  // src: GUESS (medium)
         IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(this, scaled);
         BSIntrusiveRefCounted* obj = (BSIntrusiveRefCounted*)this->parentNode;  // src: GUESS (low)

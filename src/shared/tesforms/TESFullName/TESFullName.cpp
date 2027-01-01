@@ -11,6 +11,7 @@
 #include "types/TESFile.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_140281350_fullName: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -106,14 +107,7 @@ extern "C" void BSFixedString_Release(void* p);  // 140eb1100
 extern "C" char vtbl_1417df548[];
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void* BGSLocalizedString_ctor_0d060(long long* out, const char* name);  // 14020d060
-extern "C" void crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BSFixedString_Release_On_3dc30(void);  // 14173dc30
-extern "C" int DAT_14219e558;
-extern "C" char DAT_14219e550[];
-extern "C" char DAT_141b58020[];
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" int DAT_14369a278;
 extern "C" char DAT_1420db9a8[];
@@ -188,17 +182,8 @@ void TESFullName::InitializeDataComponent() {
     SKD_FN(1401e81f0);
     // allocation tag is overridden for the call and restored before returning
     AutoMemContext tag(MC_GAME_FORMS);
-    if (TESNPC_InitializeData_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&TESNPC_InitializeData_guard);
-        if (TESNPC_InitializeData_guard == -1) {
-            // one-time init of the default name string, guarded by DAT_14219e558
-            BGSLocalizedString_ctor_0d060((long long*)g_BGSLocalizedString, str_Empty_19);
-            // register the teardown for the default string with atexit
-            crt_atexit(BSFixedString_Release_On_3dc30);
-            crt_Init_thread_footer(&TESNPC_InitializeData_guard);
-        }
-    }
-    Opaque_1401e81f0_result* result = (Opaque_1401e81f0_result*)BSFixedString_assign_b11e0((char**)&this->fullName, (char**)g_BGSLocalizedString);  // src: GUESS (medium)
+    BGSLocalizedString* emptyText = QEmptyString<BGSLocalizedString>();
+    Opaque_1401e81f0_result* result = (Opaque_1401e81f0_result*)BSFixedString_assign_b11e0((char**)&this->fullName, (char**)emptyText);  // src: GUESS (medium)
     return;
 }
 

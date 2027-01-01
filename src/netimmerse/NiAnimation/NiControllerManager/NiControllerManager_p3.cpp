@@ -29,6 +29,7 @@
 #include "types/NiStream.h"
 #include "new_object.h"
 #include "mem_context.h"
+#include "singletons.h"
 
 MADE_BY(NiControllerManager, 0xC8, 140f52a70);
 
@@ -276,9 +277,6 @@ static_assert(sizeof(Struct_140f4f760_p1) == 0x8, "Struct_140f4f760_p1 layout");
 }
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);  // 14173dc40
-extern "C" const char DAT_141b58020[];
-extern "C" char* DAT_14219e540;
-extern "C" int DAT_14219e548;
 namespace {
 
 struct FixedStr {
@@ -305,31 +303,12 @@ struct InitGuard {
 };
 
 __forceinline char** GetEmptyKey() {
-    if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
-        ((void (*)(void* guard))crt_Init_thread_header)(&PathFollowerStatePlayIdle_LoadGame_guard);
-        if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-            InitGuard ig{&PathFollowerStatePlayIdle_LoadGame_guard};
-            BSFixedString_ctor_b0f90(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-            ((int (*)(void (*func)(void)))crt_atexit)(AtExitDestroy_BSFixedStringCS_Static);
-            ig.g = nullptr;
-            ((void (*)(void* guard))crt_Init_thread_footer)(&PathFollowerStatePlayIdle_LoadGame_guard);
-        }
-    }
-    return &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString;
+    return (char**)QEmptyString<BSFixedString>();
 }
 
 }
-extern "C" int DAT_14369a278;
 struct MemoryManager;
 struct NiControllerManager;
-namespace {
-// Struct_140f4f9e0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f4f9e0_base {
-    unsigned char _pad_0[0x768];
-    int memContext;  // 768  // src: LE_MAP (etMemContextS)
-};
-static_assert(sizeof(Struct_140f4f9e0_base) == 0x76C, "Struct_140f4f9e0_base layout");
-}
 // 140f52a70
 using SequencePointer = ni::Pointer<NiRefObject>;
 extern "C" void* NiTObjectArray_RemoveAt(void* array, void* removed, unsigned int index);  // 140f53ca0

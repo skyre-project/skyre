@@ -15,6 +15,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatProjectileAimController.h"
 #include "types/BGSSaveGameBuffer.h"
+#include "singletons.h"
 namespace {
 // Struct_140877130_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140877130_unk158 {
@@ -147,16 +148,10 @@ extern "C" void CombatBehaviorAccessors_Fail();  // 1408728f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_FixedStrings();  // 14173cf60
 extern "C" void* vtbl_1418058c0[];
 extern "C" float DAT_141b5bdd0;
 extern "C" float DAT_1420a4150;
-extern "C" char DAT_14219df30[];
 extern "C" char DAT_14219e508[];
-extern "C" int DAT_14219e520;
 extern "C" float DAT_14324430c;
 extern "C" unsigned int _tls_index;
 namespace {
@@ -233,13 +228,6 @@ __forceinline char* get_tls_6a0() {
 
 }
 struct BGSLoadGameBuffer;
-namespace {
-// Struct_140877980_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140877980_base {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_140877980_base) == 0x8, "Struct_140877980_base layout");
-}
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 extern "C" void CombatAcquireItem_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140875cb0
@@ -479,14 +467,7 @@ void CombatBehaviorAcquireItem::Update() {
                 {
                     TESActionDataLocal actionData(((char*)actor), (char*)weaponRefPtr, 9);
                     if (CombatAnimation_Check((char*)&actionData)) {
-                        if (StatsMenu_InitSkills_guard > tls->initEpoch) {
-                            crt_Init_thread_header(&StatsMenu_InitSkills_guard);
-                            if (StatsMenu_InitSkills_guard == -1) {
-                                FixedStrings_ctor(g_FixedStrings);
-                                crt_atexit(AtExit_FixedStrings);
-                                crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
-                            }
-                        }
+                        QInstance<FixedStrings>();
                         float pickUpRaw = sub_14080e3d0((char*)&actionData, g_strPickUp);  // src: GUESS (medium)
                         float pickUpLength = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(pickUpRaw), _mm_set_ss(kFloat_0p01_copy3)));  // src: GUESS (medium)
                         thread->pickupTimer.startTime = AITimer_fTimer;

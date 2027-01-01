@@ -24,6 +24,7 @@
 #include <math.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_14048f1d0_DAT_1420a0668: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -131,7 +132,6 @@ extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_14173c080(void);
 extern "C" unsigned DAT_14219e55c;
 extern "C" char DAT_1431ec978[];
 extern "C" void* DAT_1431a42f8;
@@ -143,11 +143,8 @@ extern "C" float DAT_1418121c8;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5be14;
 extern "C" float DAT_141b5be64;
-extern "C" char DAT_14219d180[];
-extern "C" int DAT_14219deb8;
 extern "C" char vtbl_1418058c0[];
 extern "C" char vtbl_1418058f8[];
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 typedef bool (*VBool)(char*);
 typedef bool (*VBoolP)(char*, char*);
@@ -613,17 +610,10 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext* ctx /* src: GUESS (hig
                             caster->InterruptCast(false);
                             data->castState = 5;
                         } else if (cs == 3) {
-                            if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-                                crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-                                if (Papyrus_ObjectReference_Say_guard == -1) {
-                                    BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
-                                    crt_atexit(dtor_14173c080);
-                                    crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-                                }
-                            }
+                            BGSDefaultObjectManager* defaultObjects = QInstance<BGSDefaultObjectManager>();
                             BGSKeyword* action = nullptr;
-                            if (g_BGSDefaultObjectManager[(unsigned)actionIdx + 0xBC0])
-                                action = (BGSKeyword*)*(void**)(g_BGSDefaultObjectManager + 0x20 + (unsigned long long)(unsigned)actionIdx * 8);
+                            if (((char*)defaultObjects)[(unsigned)actionIdx + 0xBC0])
+                                action = (BGSKeyword*)*(void**)((char*)defaultObjects + 0x20 + (unsigned long long)(unsigned)actionIdx * 8);
                             ActionDataBuf ad;
                             ActionInput_ctor(&ad, 2, actor, action, nullptr);
                             ActionOutput_ctor(&ad.str28);

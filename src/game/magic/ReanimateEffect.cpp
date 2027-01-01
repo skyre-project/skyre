@@ -25,6 +25,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "new_object.h"
+#include "singletons.h"
 
 namespace {
 // Struct_RefGuard_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -71,16 +72,7 @@ extern "C" void ActionInput_dtor_f3900(void* self);  // 1401f3900
 extern "C" void TaskQueueInterface_QueueHavokMotionChange(TaskQueueInterface* a, BSFadeNode* obj, unsigned v, unsigned char b);  // 1406684c0
 extern "C" void TaskQueueInterface_QueueInitHavok(void* mgr, void* ref);  // 1406683b0
 extern "C" void Actor_PostReanimate(char* obj);  // 1406d98f0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_FixedStrings();  // 14173cf60
 extern "C" void DestroyDefaultObjectManagerAtExit();  // 14173c080
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" int DAT_14219e520;
-extern "C" char DAT_14219df30[];
-extern "C" int DAT_14219deb8;
-extern "C" char DAT_14219d180[];
 extern "C" void* DAT_143242650;
 extern "C" char vtbl_1418058f8[];
 extern "C" char vtbl_1418058c0[];
@@ -154,7 +146,6 @@ extern "C" Actor* MagicTarget_GetTargetAsActor(MagicTarget* p);  // 1405d26e0
 extern "C" void Actor_GetLevel(Actor* a);  // 1406797a0
 extern "C" bool MagicUtilities_CanBeReanimated(Actor* p);  // 1405d5800
 extern "C" bool ActiveEffectFactory_CheckTargetLevelMagnitude(int, MagicTargetRefHandle* p);  // 1405ba950
-extern "C" unsigned DAT_14369a278;
 struct MemoryManager;
 extern "C" char DAT_1418fa1a8[];
 // 140cde250
@@ -253,27 +244,13 @@ void ReanimateEffect::Start() {
         actor = (Actor*)target.p;
 
         if (hasGraph) {
-            if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&StatsMenu_InitSkills_guard);
-                if (StatsMenu_InitSkills_guard == -1) {
-                    FixedStrings_ctor(g_FixedStrings);
-                    crt_atexit(AtExit_FixedStrings);
-                    crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
-                }
-            }
-            holder->SetGraphVariableInt(g_FixedStrings + 0x590, 0);  // retail lea rdx,[0x14219e4c0]
-            if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-                if (Papyrus_ObjectReference_Say_guard == -1) {
-                    BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
-                    crt_atexit(DestroyDefaultObjectManagerAtExit);
-                    crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-                }
-            }
+            FixedStrings* fixedStrings = QInstance<FixedStrings>();
+            holder->SetGraphVariableInt((char*)fixedStrings + 0x590, 0);  // retail lea rdx,[0x14219e4c0]
+            BGSDefaultObjectManager* defaultObjects = QInstance<BGSDefaultObjectManager>();
             // default object 0x6c: flag byte 0x14219ddac, pointer 0x14219d500
             BGSKeyword* action = 0;  // src: GUESS (medium) action data from default object 0x6c
-            if (g_BGSDefaultObjectManager[0xbc0 + 0x6c] != 0)
-                action = (BGSKeyword*)*(void**)(g_BGSDefaultObjectManager + 0x20 + 0x6c * 8);
+            if (((char*)defaultObjects)[0xbc0 + 0x6c] != 0)
+                action = (BGSKeyword*)*(void**)((char*)defaultObjects + 0x20 + 0x6c * 8);
 
             ActRec rec;  // src: GUESS (medium) TESActionData kind 2 on the stack
             ActionInput_ctor(&rec, 2, (char*)actor, action, nullptr);

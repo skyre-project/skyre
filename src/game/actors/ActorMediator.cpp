@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include "global_names.h"  // global names
 #include <new>
+#include "singletons.h"
 struct ActorMediator;
 struct BGSActionData;
 struct BSAnimationGraphEvent;
@@ -31,23 +32,14 @@ extern "C" void* BSFixedString_ctor_b0f90(void*, const char*);  // 140eb0f90
 extern "C" void* BSFixedString_ctor_b1040(void*, void*);  // 140eb1040
 extern "C" void* BSFixedString_assign_b11e0(void*, void*);  // 140eb11e0
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
-extern "C" void _Init_thread_header(int*);
-extern "C" void _Init_thread_footer(int*);
-extern "C" void dtor_14173dc40();
 extern "C" long _tls_index;
-extern "C" int DAT_14219e548;
 extern "C" char DAT_14219e540[];
-extern "C" char DAT_141b58020[];
 extern "C" long long DAT_143230a30;
 extern "C" long long DAT_143230a40;
 extern "C" long long DAT_1431df410;
 extern "C" long long DAT_143243eb8;
 extern "C" bool BGSAnimationSequencer_EvaluateSequence(char* self);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(int* guard);
-extern "C" void crt_Init_thread_header(int* guard);
 extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);
-extern "C" unsigned int DAT_14369a278;
 namespace {
 struct Tmp {
     void* v;
@@ -144,29 +136,14 @@ unsigned long long ActorMediator::DoAction(TESActionData* ref /* src: GUESS (med
     if (reattach) {
         ref->flags &= 0xfffffffc;
         // thread-local epoch slot used by the thread-safe static guard
-        int* epoch = (int*)(*(long long*)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8) + 0x2a08);  // src: GUESS (low)
         char firstEventName[8];  // src: GUESS (low)
-        if (*epoch < PathFollowerStatePlayIdle_LoadGame_guard) {
-            _Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-            if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-                BSFixedString_ctor_b0f90(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, (const char*)&str_Empty_19);
-                atexit(&dtor_14173dc40);
-                _Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-            }
-        }
-        BSFixedString_ctor_b1040(firstEventName, &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
+        BSFixedString* emptyString = QEmptyString<BSFixedString>();
+        BSFixedString_ctor_b1040(firstEventName, emptyString);
         BSFixedString_assign_b11e0(&ref->animEvent, firstEventName);
         BSFixedString_Release(firstEventName);
         char secondEventName[8];  // src: GUESS (low)
-        if (*epoch < PathFollowerStatePlayIdle_LoadGame_guard) {
-            _Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-            if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-                BSFixedString_ctor_b0f90(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, (const char*)&str_Empty_19);
-                atexit(&dtor_14173dc40);
-                _Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-            }
-        }
-        BSFixedString_ctor_b1040(secondEventName, &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
+        QEmptyString<BSFixedString>();
+        BSFixedString_ctor_b1040(secondEventName, emptyString);
         BSFixedString_assign_b11e0(&ref->targetAnimEvent, secondEventName);
         BSFixedString_Release(secondEventName);
         return ((unsigned long long (*)(void*))(*(TESActionData_vtbl**)ref)->Process)(ref);
@@ -206,29 +183,13 @@ long long ActorMediator::DoActionRunEvent(BGSActionData* self /* src: GUESS (hig
     if (!checkResult)
         return handled;  // src: GUESS (low)
     self->flags &= 0xfffffffcu;
-    char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
     // Per-thread counter at TLS slot; guards the once-init of the two string members below.
-    int* threadGuardCount = (int*)(*(char**)(tls + g_tls_index * 8) + 0x2A08);  // src: GUESS (low)
-    if (PathFollowerStatePlayIdle_LoadGame_guard > *threadGuardCount) {
-        crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-        if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-            ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)((char**)PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-            crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
-            crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-        }
-    }
+    BSFixedString* emptyString = QEmptyString<BSFixedString>();
     {
         Tmp t;  // src: GUESS (medium)
         ((char** (*)(char** self, char** other))BSFixedString_assign_b11e0)((char**)&self->animEvent, (char**)&t.v);
     }
-    if (PathFollowerStatePlayIdle_LoadGame_guard > *threadGuardCount) {
-        crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-        if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-            ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)((char**)PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-            crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
-            crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-        }
-    }
+    QEmptyString<BSFixedString>();
     {
         Tmp t;  // src: GUESS (medium)
         ((char** (*)(char** self, char** other))BSFixedString_assign_b11e0)((char**)&self->targetAnimEvent, (char**)&t.v);

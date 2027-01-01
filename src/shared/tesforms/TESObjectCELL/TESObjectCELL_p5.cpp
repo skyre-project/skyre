@@ -114,6 +114,7 @@ struct BipedAnim;
 #include "types/SceneGraph.h"
 #include "types/BSScript__ObjectBindPolicy.h"
 #include "array_element.h"
+#include "singletons.h"
 
 namespace {
 // Struct_first_first: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -389,11 +390,8 @@ extern "C" void Sky_FillColorBlend(void* self, unsigned char* a2, void* a3, floa
 extern "C" void Sky_FillColorBlendColors(void* self, unsigned char* colorOut, void* srcA, void* srcB, int baseIndex, void* idxA, void* idxB);  // 140416a20
 extern "C" void sub_1402d4ee0(void* self, void* a2);
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
-extern "C" float DAT_141b5be28;
-extern "C" float DAT_141b5bdc8;
 extern "C" float DAT_14209e768;
 extern "C" float DAT_1420cee50[2];
-extern "C" float DAT_1420cee58;
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420e4a30[];
 extern "C" PlayerRegionState* DAT_1421a36f0;
@@ -731,14 +729,6 @@ extern "C" void TESObjectCELL_ClearAcousticSpaceHandles(BGSAcousticSpaceListener
 extern "C" void CellMopp_Remove(CellMopp* self);  // 1403faed0
 extern "C" char bhkWorld_RemoveObjects(NiNode* obj, unsigned char b, unsigned char force);  // 14104ca70
 namespace {
-// Struct_1402cfda0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402cfda0_form {
-    unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
-};
-static_assert(sizeof(Struct_1402cfda0_form) == 0x1B, "Struct_1402cfda0_form layout");
-}
-namespace {
 // Struct_1402cfda0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402cfda0_ctx {
     void* doorFilter;                        // 00  src: GUESS (low)
@@ -787,16 +777,6 @@ struct Struct_1402cff30_ctx {
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1402cff30_ctx) == 0x18, "Struct_1402cff30_ctx layout");
-}
-namespace {
-// Struct_1402cff30_subObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402cff30_subObj {
-    unsigned char _pad_0[0xE4];
-    float unkE4;                        // E4
-    float unkE8;                        // E8
-    float unkEC;                        // EC
-};
-static_assert(sizeof(Struct_1402cff30_subObj) == 0xF0, "Struct_1402cff30_subObj layout");
 }
 extern "C" bool TESObjectCELL_TestRenderCostAt(void* self, float* pos, void* limits);  // 1402c63f0
 namespace {
@@ -914,18 +894,6 @@ struct Struct_1402daa80_node {
 };
 static_assert(sizeof(Struct_1402daa80_node) == 0x18, "Struct_1402daa80_node layout");
 }
-namespace {
-// Struct_1402daa80_posBlock: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402daa80_posBlock {
-    unsigned char _pad_0[0xE4];
-    float unkE4;                        // E4
-    float unkE8;                        // E8
-    float unkEC;                        // EC
-    unsigned int unkF0;                 // F0
-    unsigned char _pad_F4[0x4];
-};
-static_assert(sizeof(Struct_1402daa80_posBlock) == 0xF8, "Struct_1402daa80_posBlock layout");
-}
 extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" char* TESObjectREFR_GetMultiBoundRef(char* a);  // 140301da0
 extern "C" char* TESObjectCELL_GetMultiboundRefMap(TESObjectCELL* self);  // 1402cb160
@@ -963,30 +931,16 @@ struct Opaque_1402c0aa0_query;
 struct Opaque_1402c0aa0_arrPtr;
 // Opaque_1402c0aa0_candidate: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402c0aa0_candidate;
-namespace {
-// Struct_1402c0aa0_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402c0aa0_tlsBase {
-    unsigned char _pad_0[0x2A08];
-    int initThreadEpoch;  // 2A08  src: GUESS (medium)
-    unsigned char _pad_2A0C[0x4];
-};
-}
 extern "C" char DAT_1420db9f8[];
 struct ScrapArray;
 extern "C" char DAT_1420de160[];
 extern "C" char DAT_1420de138[];
-extern "C" char DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
-extern "C" void AtExit_SharedRandomGenerator(void);  // 14173f640
 extern "C" int sub_1402cfda0(char* target /* src: GUESS (medium) */, char** pair /* src: GUESS (medium) */);
 extern "C" unsigned long long TESWorldSpace_GetPersistentCell(char* a);  // 140310820
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 namespace {
 struct ScrapGuard {
     int v[4];
@@ -2380,17 +2334,8 @@ long long TESObjectCELL::PickRandomTeleportDoorInSpace(TESForm* self, void* filt
     unsigned count = guard.v[0];  // src: GUESS (medium) element count
     Opaque_1402c0aa0_arrPtr* arrPtr;  // src: GUESS (medium) array base
     if (count) {
-        unsigned tlsIndex = (*(unsigned*)&g_tls_index);  // src: GUESS (medium) TLS slot index
-        Struct_1402c0aa0_tlsBase* tlsBase = (Struct_1402c0aa0_tlsBase*)*(char**)(__readgsqword(0x58) + tlsIndex * 8);  // src: GUESS (medium) per-thread table base
-        if (ImageSpaceEffectTemporalAA_Render_guard > tlsBase->initThreadEpoch) {
-            crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-            if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                MersenneTwister_ctor(g_MersenneTwister);
-                crt_atexit(AtExit_SharedRandomGenerator);
-                crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-            }
-        }
-        unsigned long long index = BSRandom_UnsignedInt((unsigned*)g_MersenneTwister, count);  // src: GUESS (medium) random index into array
+        BSRandom* random = QInstance<BSRandom>();
+        unsigned long long index = BSRandom_UnsignedInt(random, count);  // src: GUESS (medium) random index into array
         arrPtr = (Opaque_1402c0aa0_arrPtr*)blk.arr;
         result = (long long)((void**)blk.arr)[index];
     } else {

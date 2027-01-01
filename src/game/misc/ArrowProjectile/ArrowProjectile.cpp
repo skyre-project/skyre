@@ -33,6 +33,7 @@
 #include "types/BGSSaveLoadGame.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_1407ddd60_src: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -46,34 +47,6 @@ static_assert(sizeof(Struct_1407ddd60_src) == 0x90, "Struct_1407ddd60_src layout
 
 
 namespace {
-// Struct_1407de340_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407de340_v19 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407de340_v19) == 0x28, "Struct_1407de340_v19 layout");
-}
-
-namespace {
-// Struct_1407de340_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407de340_v23 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407de340_v23) == 0x28, "Struct_1407de340_v23 layout");
-}
-
-namespace {
-// Struct_1407de340_v26: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407de340_v26 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407de340_v26) == 0x28, "Struct_1407de340_v26 layout");
-}
-
-
-namespace {
 // Struct_1407ddec0_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ddec0_DAT_143254a78 {
     unsigned char _pad_0[0x28];
@@ -83,54 +56,12 @@ static_assert(sizeof(Struct_1407ddec0_DAT_143254a78) == 0x30, "Struct_1407ddec0_
 }
 
 namespace {
-// Struct_1407de340_v31: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407de340_v31 {
-    unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
-};
-static_assert(sizeof(Struct_1407de340_v31) == 0x1B, "Struct_1407de340_v31 layout");
-}
-
-namespace {
 // Struct_1407de270_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407de270_found {
     unsigned char _pad_0[0xF4];
     unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407de270_found) == 0xF8, "Struct_1407de270_found layout");
-}
-
-namespace {
-// Struct_1407de340_v24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407de340_v24 {
-    unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
-};
-static_assert(sizeof(Struct_1407de340_v24) == 0x30, "Struct_1407de340_v24 layout");
-}
-
-namespace {
-// Struct_1407de340_v27: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407de340_v27 {
-    unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
-};
-static_assert(sizeof(Struct_1407de340_v27) == 0x30, "Struct_1407de340_v27 layout");
-}
-
-namespace {
-// Struct_1407de750_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407de750_self {
-    char* unk00;  // 00
-    unsigned char _pad_8[0x18];
-    char* unk20;  // 20
-    unsigned char _pad_28[0x8];
-    char* unk30;                        // 30
-    char* unk38;                        // 38
-    unsigned char _pad_40[0x1B0];
-    void* unk1F0;  // 1F0
-};
-static_assert(sizeof(Struct_1407de750_self) == 0x1F8, "Struct_1407de750_self layout");
 }
 
 namespace {
@@ -158,15 +89,6 @@ struct Struct_1407de340_v16 {
 static_assert(sizeof(Struct_1407de340_v16) == 0x10, "Struct_1407de340_v16 layout");
 }
 
-namespace {
-// Struct_1407de340_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407de340_v21 {
-    unsigned char _pad_0[0x20];
-    int unk20;  // 20
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_1407de340_v21) == 0x28, "Struct_1407de340_v21 layout");
-}
 extern "C" char DAT_14193c248[];
 extern "C" char DAT_14193c870[];
 extern "C" char DAT_14193c888[];
@@ -220,14 +142,7 @@ extern "C" char Projectile_ImpactData_FindClosestBone(char* self);  // 1407f70a0
 extern "C" void Projectile_SetSpell(ArrowProjectile* self, MagicItem* spell);  // 1407fe1a0
 extern "C" void Projectile_CastSpell(ArrowProjectile* self, TESObjectREFR* target, const void* targetLocation, float a4, float a5);  // 1408010c0
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
-extern "C" float DAT_1417e2820;
-extern "C" float DAT_1418d2638;
-extern "C" float DAT_141b5be28;
-extern "C" float DAT_141b5bf14;
-extern "C" unsigned DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" int DAT_14323042c;
 extern "C" char DAT_143337678[];
 extern "C" unsigned _tls_index;
@@ -295,15 +210,8 @@ __forceinline BGSMaterialType* GetMaterial(const bhkRigidBody* body) {
 // A random number from 0 to 100, from the generator that the whole game shares (made at its first use).
 __forceinline float RandomPercent() {
     const ModuleTlsBlock* const tls = ((ModuleTlsBlock**)__readgsqword(0x58))[_tls_index];
-    if (ImageSpaceEffectTemporalAA_Render_guard > tls->initThreadEpoch) {
-        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            MersenneTwister_ctor((char*)g_MersenneTwister);
-            crt_atexit(AtExit_SharedRandomGenerator);
-            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-        }
-    }
-    return (float)BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFF) * (100.0f / 4294967296.0f);
+    BSRandom* random = QInstance<BSRandom>();
+    return (float)BSRandom_UnsignedInt(random, 0xFFFFFFFF) * (100.0f / 4294967296.0f);
 }
 
 }

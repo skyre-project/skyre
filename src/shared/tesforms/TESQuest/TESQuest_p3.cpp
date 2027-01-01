@@ -45,6 +45,7 @@ struct TESObjectREFR;
 #include "types/BGSRefAlias.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
+#include "singletons.h"
 
 namespace {
 // Struct_TES_interiorCell_el_2: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -675,17 +676,10 @@ extern "C" void BGSQuestInstanceText_AddGlobal(void* rcx, TESGlobal* rdx);  // 1
 extern "C" void BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach(void* rcx, void* rdx);  // 1403db930
 extern "C" long long DAT_1431e0190;
 extern "C" unsigned int BGSBaseAlias_QForceToAlias(BGSBaseAlias* self);  // 1403dffb0
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void ScriptEventSourceHolder_ctor(void* tbl);  // 1401acfc0
 extern "C" void BSTEventSource_Notify_dfc60(void* self, void* arg);  // 1403dfc60
 extern "C" void BGSQuestInstanceText_dtor(void* p);  // 140398e80
 extern "C" void operator_delete_sized(void* p, unsigned size);  // 1415a743c
-extern "C" int crt_atexit(void (*fn)());  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_14173f650();
-extern "C" int DAT_1421a0590;
-extern "C" char DAT_14219f250[];
 extern "C" char DAT_14219fd50[];
 namespace {
 struct Evt {
@@ -954,7 +948,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* storage);  // 140ce11f0
 extern "C" void* sub_1403dde90(void** self, BGSLocAlias* a2, TESQuest* a3, void* a4, void* a5);
 extern "C" long long GetAllGoodLocationsFunctor_call(char* a1, unsigned char bucketIndex, long long* a3);  // 1403dc4e0
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" char* DAT_14219ded8;
 extern "C" char* DAT_1431df268;
 extern "C" char vtbl_1417efb40[];
@@ -2201,14 +2195,7 @@ short TESQuest::Disable() {
     }
     this->ClearAliases();
     int formId = this->formID;  // src: GUESS (low)
-    if (BookMenu_InitBook_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BookMenu_InitBook_guard);
-        if (BookMenu_InitBook_guard == -1) {
-            ScriptEventSourceHolder_ctor(g_ScriptEventSourceHolder);
-            crt_atexit(dtor_14173f650);
-            crt_Init_thread_footer(&BookMenu_InitBook_guard);
-        }
-    }
+    QInstance<ScriptEventSourceHolder>();
     Evt evt;  // src: GUESS (medium) (notification payload)
     evt.v = formId;
     evt.s = 0;
@@ -3020,7 +3007,7 @@ BGSLocation* TESQuest::FindLocForAlias(BGSLocAlias* alias /* src: GUESS (high) *
         if (n) {
             for (;;) {
                 if (result) break;
-                unsigned* rng = (unsigned*)GetSharedRandomGenerator();
+                BSRandom* rng = (BSRandom*)GetSharedRandomGenerator();
                 unsigned idx = BSRandom_UnsignedInt(rng, n);
                 char* data = storeA.data;
                 if (bSize) data = storeB.data;

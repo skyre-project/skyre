@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "types/TESObjectREFR.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_140a485f0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -71,14 +72,7 @@ extern "C" unsigned* AIProcess_GetCurrentHeadTrackTarget(char* self, unsigned* o
 extern "C" bool PlayerCharacter_IsSleepingorResting(char* a);  // 140741350
 extern "C" void SkyrimScript_LogFormError(TESForm* item, void* a2, BSScript__Internal__VirtualMachine* obj, int a4, unsigned a5);  // 1409cf6e0
 extern "C" void operator_delete_sized(void* p, size_t sz) noexcept;  // 1415a743c
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_14173c080(void);
 
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" int DAT_14219deb8;
-extern "C" void* DAT_14219d180;
 extern "C" char DAT_14219ddd4;
 extern "C" void* DAT_14219d640;
 extern "C" char* DAT_143230778;
@@ -112,14 +106,7 @@ extern "C" void sub_140a485f0(BSScript__Internal__VirtualMachine* vmObj /* src: 
     if (topicInfo) {
         Opaque_140a485f0_dialogueData* dialogueData;  // src: GUESS (low)
         if (useOverride) {
-            if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-                if (Papyrus_ObjectReference_Say_guard == -1) {
-                    BGSDefaultObjectManager_ctor(&g_BGSDefaultObjectManager);
-                    crt_atexit(dtor_14173c080);
-                    crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-                }
-            }
+            QInstance<BGSDefaultObjectManager>();
             dialogueData = nullptr;
             if (g_Papyrus_ObjectReference_Say_flag)
                 dialogueData = (Opaque_140a485f0_dialogueData*)g_Papyrus_ObjectReference_Say_ptr;

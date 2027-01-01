@@ -32,6 +32,7 @@
 #include "types/Struct_1407dfa20.h"
 #include "types/MagicTargetData.h"
 #include "types/BaseExtraList.h"
+#include "singletons.h"
 
 namespace {
 // Struct_p_a0_14: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -48,15 +49,6 @@ struct Struct_1405d1da0_arData {
     unsigned char _pad_0[0x10];
     char* baseEffect;  // 10  src: GUESS (low)
 };
-}
-
-namespace {
-// Struct_1405d1760_vt0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405d1760_vt0 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1405d1760_vt0) == 0x10, "Struct_1405d1760_vt0 layout");
 }
 
 namespace {
@@ -177,18 +169,6 @@ static_assert(sizeof(Struct_1405d1390_listNode) == 0x10, "Struct_1405d1390_listN
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1417e9940[];
-extern "C" char DAT_1418f8d30[];
-namespace {
-struct Ev {
-    void* vtbl;  // src: GUESS (medium)
-    SpellItem* ctx;  // src: GUESS (low)
-    int flags;  // src: GUESS (low)
-    void* extra0;  // src: GUESS (low)
-    void* extra1;  // src: GUESS (low)
-    void* owner;  // src: GUESS (low)
-    int extra2;  // src: GUESS (low)
-};
-}
 extern "C" bool EffectItem_Compare(Effect* self, Effect* b);  // 140148680
 extern "C" int DAT_14219e55c;
 namespace {
@@ -253,14 +233,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* 
 extern "C" Table* ScriptEventSourceHolder_ctor(Table* self);  // 1401acfc0
 extern "C" bool MagicTarget_CheckAddEffect(void* self, void** data);  // 1405d30d0
 extern "C" void BSTEventSource_Notify_d4e30(void* self, void* rec);  // 1405d4e30
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_14173f650();
-extern "C" char DAT_14219f250[];
 extern "C" char DAT_14219f988[];
-extern "C" int DAT_1421a0590;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct RefPtr {
@@ -322,14 +295,11 @@ extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" bool ActiveEffect_ShouldUpdate(char* self);  // 1405bb750
 extern "C" void ActiveEffect_UpdateEffect(Effect* self, float delta);  // 1405bcde0
 extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srctype, void* targettype, int isReference);  // 1415a97da
-extern "C" void dtor_14173c080(void);
 extern "C" float DAT_141b5be28;
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dc138[];
-extern "C" void* DAT_14219d180;
 extern "C" void* DAT_14219d270;
 extern "C" unsigned char DAT_14219dd5a;
-extern "C" int DAT_14219deb8;
 extern "C" PlayerCharacter* DAT_143230778;
 namespace {
 struct Obj_1405d2750;
@@ -342,12 +312,9 @@ extern "C" float ActiveEffect_GetMagnitude(char* self);  // 1405bb0a0
 extern "C" void MagicCaster_CastAddiction(void* a, void* unused, unsigned char f);  // 1405ca4c0
 extern "C" bool IsSpellTargetFunctor_Accept(void* self, void* activeEffect);  // 1405d44d0
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
-extern "C" void dtor_14173f640();
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" void* vtbl_141840138[];
 extern "C" float DAT_1420ab900;
-extern "C" unsigned DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
 extern "C" void* DAT_1431df300;
 namespace {
 
@@ -380,17 +347,6 @@ struct Struct_1405d0ff0_node {
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d0ff0_node) == 0x10, "Struct_1405d0ff0_node layout");
-}
-namespace {
-// Struct_1405d0ff0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405d0ff0_entry {
-    unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
-    void* unk48;                        // 48
-    unsigned char _pad_50[0x2C];
-    unsigned int unk7C;  // 7C
-};
-static_assert(sizeof(Struct_1405d0ff0_entry) == 0x80, "Struct_1405d0ff0_entry layout");
 }
 namespace {
 // Struct_1405d1570_excluded: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -502,34 +458,8 @@ struct Struct_1405d3000_node {
 static_assert(sizeof(Struct_1405d3000_node) == 0x80, "Struct_1405d3000_node layout");
 }
 extern "C" bool ActiveEffect_IsCaster(ActiveEffect* self, const Actor* x);  // 1405bc830
-namespace {
-// Struct_1405d1170_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405d1170_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-};
-static_assert(sizeof(Struct_1405d1170_node) == 0x10, "Struct_1405d1170_node layout");
-}
 struct EnchantmentItem;
 struct TESForm;
-namespace {
-// Struct_1405d1630_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405d1630_entry {
-    unsigned char _pad_0[0x40];
-    void* unk40;  // 40
-    unsigned char _pad_48[0x10];
-    void* unk58;  // 58
-};
-static_assert(sizeof(Struct_1405d1630_entry) == 0x60, "Struct_1405d1630_entry layout");
-}
-namespace {
-// Struct_1405d1630_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405d1630_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-};
-static_assert(sizeof(Struct_1405d1630_node) == 0x10, "Struct_1405d1630_node layout");
-}
 extern "C" EnchantmentItem* TESEnchantableForm_GetFormEnchanting(TESForm* form, void* fallback);  // 1401e1fd0
 extern "C" unsigned char EffectItem_IsHostile(Effect* effectRecord /* src: GUESS (low) */);  // 1401489c0
 // sub_1405d2710: walk list from vfunc+0x38, call item vfunc+0x28 (bool=1, float=0) on each non-null entry
@@ -550,27 +480,8 @@ struct Opaque_1405d2ca0_otherObj;
 extern "C" void sub_1405d5070(Struct_14017f550*, void*, int, Opaque_1405d5070_cbArg*);
 extern "C" void MagicTarget_AddTargetData_CheckAddEffect_d4c00(void*, ActiveEffect*, void*, int, Opaque_1405d4c00_userData*);
 extern "C" int sub_1405d3e00(void*, void*);
-namespace {
-// Struct_1405d2f30_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405d2f30_node {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-};
-static_assert(sizeof(Struct_1405d2f30_node) == 0x10, "Struct_1405d2f30_node layout");
-}
-extern "C" char DAT_1418f8e70[];
 extern "C" unsigned int FindActiveEffectByIDFunctor_Accept(char* a, char* b);  // 1405d3fb0
 // 1405d3fb0
-namespace {
-struct Eff {
-    void** vt;
-    short id;
-    char pad[6];
-    long long res;
-    ~Eff() {}
-};
-}
-
 // sub_14017df70  name: MagicTarget::~MagicTarget  // src: COMMONLIB (vtable slot 0x0: virtual ~MagicTarget())
 // sub_14017df70: calls sub_1405d0d60(this); if (flag & 1) sub_1415a743c(this, 0x18); returns this.
 long long MagicTarget::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
@@ -827,14 +738,7 @@ bool MagicTarget::AddTarget(void** arData /* name src: FO4_PDB */) {
         int v10 = innerData ? innerData->formID : 0;  // src: GUESS (low)
 
         // Lazily initialise the shared singleton guarded by DAT_1421a0590.
-        if (BookMenu_InitBook_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&BookMenu_InitBook_guard);
-            if (BookMenu_InitBook_guard == -1) {
-                ScriptEventSourceHolder_ctor((Table*)g_ScriptEventSourceHolder);
-                crt_atexit(dtor_14173f650);
-                crt_Init_thread_footer(&BookMenu_InitBook_guard);
-            }
-        }
+        QInstance<ScriptEventSourceHolder>();
 
         {
             EventPair pair(ref1, ref2, v10);  // src: GUESS (medium)
@@ -937,14 +841,7 @@ void MagicTarget::UpdateTarget(float delta) {
                             }
 
                             if (!found && magicItem->unk140 != nullptr) {
-                                if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-                                    crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-                                    if (Papyrus_ObjectReference_Say_guard == -1) {
-                                        BGSDefaultObjectManager_ctor(&g_BGSDefaultObjectManager);
-                                        crt_atexit(dtor_14173c080);
-                                        crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-                                    }
-                                }
+                                QInstance<BGSDefaultObjectManager>();
                                 Opaque_1405d2080_form* form = (Opaque_1405d2080_form*)(g_MagicTarget_UpdateTarget_flag ? g_MagicTarget_UpdateTarget_ptr : nullptr);  // src: GUESS (low) (form for image space modifier)
                                 TESImageSpaceModifier* ism = (TESImageSpaceModifier*)RTDynamicCast_a97da(form, 0, desc_1420db9f8, desc_1420dc138, 0);  // src: GUESS (medium) (image space modifier, TESImageSpaceModifier::TriggerIfNotActive)
                                 if (ism) {
@@ -1065,16 +962,9 @@ bool MagicTarget::CheckAddiction(char* spell /* src: GUESS (medium) */) {
 
     BGSEntryPoint_HandleEntryPoint(0xB, (Obj_1405d2750*)actor, &chance);
 
-    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            MersenneTwister_ctor((char*)g_MersenneTwister);
-            crt_atexit(dtor_14173f640);
-            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-        }
-    }
+    BSRandom* random = QInstance<BSRandom>();
 
-    unsigned r = BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFFu);
+    unsigned r = BSRandom_UnsignedInt(random, 0xFFFFFFFFu);
     if (chance * 100.0f <= (float)(int)(r % 100u)) {
         EffectNode* node = (EffectNode*)this->GetActiveEffectList();
         while (node) {

@@ -244,7 +244,8 @@ extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
 #include "types/ImageSpaceManager.h"
 #include "global_names.h"  // global names
 #include "types/BSGraphics__Renderer.h"
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
+#include "singletons.h"
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" float BSGraphics_Renderer_UpdateViewPort(void* unused, int width, unsigned int height, char skipScale);  // 141009960
 extern "C" void BSGraphics_Renderer_ApplyState(long long self, char flag);  // 14100a050
 extern "C" void BSGraphics_Renderer_SetClearColor(void* self, float r, float g, float b, float a);  // 14100a3f0
@@ -268,12 +269,7 @@ extern "C" void sub_14158bec0(char* self, void* record);
 extern "C" void BSImagespaceShader_UpdateConstantBuffer_8bfb0(char* self, void* record);  // 14158bfb0
 extern "C" void sub_14158c0a0(char* self, void* src);
 extern "C" void BSImagespaceShader_UpdateConstantBuffer_8c1a0(char* self, void* record);  // 14158c1a0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" float crt_powf(float x, float y);  // 1415a98ca
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" __m128 DAT_141b44ea0;
 extern "C" unsigned int DAT_1420cfc00;
 extern "C" unsigned int DAT_1420cfc04;
@@ -322,8 +318,6 @@ extern "C" int DAT_1420d89a0;
 extern "C" float DAT_1420d89b8;
 extern "C" float DAT_1420d89d0;
 extern "C" float DAT_1420d89e8;
-extern "C" char DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
 extern "C" uint8_t DAT_143331f72;
 extern "C" uint64_t DAT_143332b00;
 extern "C" uint64_t DAT_143332d10;
@@ -609,16 +603,9 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
         float frustumHeight = camera->viewFrustum.fTop - camera->viewFrustum.fBottom;
         float projScaleY = (1.0f / frustumHeight) + (1.0f / frustumHeight);
 
-        if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-            if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                MersenneTwister_ctor(g_MersenneTwister);
-                crt_atexit(AtExit_SharedRandomGenerator);
-                crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-            }
-        }
+        BSRandom* random = QInstance<BSRandom>();
 
-        unsigned int rng_val = BSRandom_UnsignedInt((unsigned*)g_MersenneTwister, 0xFFFFFFFF);  // src: GUESS (medium)
+        unsigned int rng_val = BSRandom_UnsignedInt(random, 0xFFFFFFFF);  // src: GUESS (medium)
         float randomValue = (float)(int64_t)rng_val * 7.3145906e-10f;
 
         BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, -1, 3, 0, 0);

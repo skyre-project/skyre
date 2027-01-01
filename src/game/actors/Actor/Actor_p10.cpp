@@ -56,6 +56,7 @@
 #include "types/RefrInteraction.h"
 #include "types/bhkWorld.h"
 #include "polymorphic_object.h"
+#include "singletons.h"
 
 namespace {
 // Struct_RefGuard_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -820,18 +821,11 @@ struct Struct_1406d25c0_r {
 };
 static_assert(sizeof(Struct_1406d25c0_r) == 0x4, "Struct_1406d25c0_r layout");
 }
-extern "C" char DAT_14219e520[];
-extern "C" char DAT_14219df30[];
 extern "C" char DAT_14219e158[];
 extern "C" char DAT_1420b6e80[];
 extern "C" char* DAT_1421a3e00;
 extern "C" char* DAT_143242650;
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" char* FixedStrings_ctor(char* self);  // 140224be0
-extern "C" void crt_atexit(void (*fn)());  // 1415a7930
-extern "C" void AtExit_FixedStrings();  // 14173cf60
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" bool Actor_IsOnFlyingMount(Actor* self);  // 1406abb10
 extern "C" void bhkCollisionFilter_SetLayerCollisionMask(char* self, int layer, unsigned long long mask);  // 14107cb70
 extern "C" void TESObjectREFR_SetLocationOnReference(TESObjectREFR* self, const float* pos);  // 1402f0ef0
@@ -2290,14 +2284,7 @@ void Actor::FixupPositionAfter3DLoad() {
     if (this->currentProcess) aiProcess = ((bhkCharacterController * (*)(AIProcess * a1)) AIProcess_GetCharController)(this->currentProcess);
     long long linkedRefHandle = 0;  // src: GUESS (low)
     if (lookupRec && aiProcess) {
-        if (*(int*)StatsMenu_InitSkills_guard > (int)_Init_thread_epoch) {
-            crt_Init_thread_header((int*)StatsMenu_InitSkills_guard);
-            if (*(int*)StatsMenu_InitSkills_guard == -1) {
-                FixedStrings_ctor(g_FixedStrings);
-                crt_atexit(AtExit_FixedStrings);
-                crt_Init_thread_footer((int*)StatsMenu_InitSkills_guard);
-            }
-        }
+        QInstance<FixedStrings>();
         NiAVObject* posRec = ((NiNode * (*)(NiAVObject * obj, void* key, bool fallback)) BSUtilities_GetObjectByName)(lookupRec, g_strakDependent, true);  // src: GUESS (low)
         float posX = posRec->world.translate.x;  // src: GUESS (medium)
         float posY = posRec->world.translate.y;  // src: GUESS (medium)

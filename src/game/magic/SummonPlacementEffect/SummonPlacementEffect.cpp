@@ -24,6 +24,7 @@
 #include "types/BGSSaveLoadGame.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_RefRelease_obj: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -144,15 +145,8 @@ extern "C" void BSSoundHandle_SetObjectToFollow(int* p, void* q);  // 140cc9bb0
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" void BSAudioManager_GetSoundHandleByName(char* self, unsigned* out, void* a, unsigned b);  // 140ccb290
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void FixedStrings_ctor(void* p);  // 140224be0
-extern "C" void AtExit_FixedStrings();  // 14173cf60
-extern "C" char DAT_14219df30[];
-extern "C" int DAT_14219e520;
 extern "C" long long DAT_14219e380;
-extern "C" unsigned DAT_14369a278;
 namespace {
 struct Buf {
     int v;
@@ -384,15 +378,7 @@ BSEventNotifyControl SummonPlacementEffect::ProcessEvent(const BSAnimationGraphE
     void* controller = *(void**)((char*)sink - 0x30);  // src: GUESS (high)
     if (controller)
         ((void (*)(void*, const BSAnimationGraphEvent*))(*(ReferenceEffectController_vtbl**)controller)->HandleEvent)(controller, event_);
-    ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    if (StatsMenu_InitSkills_guard > threadBlock->initThreadEpoch) {
-        crt_Init_thread_header(&StatsMenu_InitSkills_guard);
-        if (StatsMenu_InitSkills_guard == -1) {
-            FixedStrings_ctor(g_FixedStrings);
-            crt_atexit(AtExit_FixedStrings);
-            crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
-        }
-    }
+    QInstance<FixedStrings>();
     if (*((long long*)event) == g_strEndAnim) {
         *(void**)((char*)sink - 0x30) = 0;
         ((char*)sink)[0x38] = 1;  // owner+0x98: animationComplete

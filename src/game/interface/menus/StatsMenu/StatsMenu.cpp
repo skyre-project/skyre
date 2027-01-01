@@ -47,6 +47,7 @@
 #include "skd_ints.h"
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 // UIMessage: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
@@ -476,18 +477,13 @@ extern "C" void UIUtils_PlayMenuSound_920a0(const void* arg);  // 1409920a0
 extern "C" bool IsSurvivalModeEnabled();  // 1409924d0
 extern "C" char BSTArrayBase_InitialReserve(void*, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" char* MersenneTwister_ctor(char* rng);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(void* rng, unsigned n);  // 140ce44e0
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* iface, void* val, const void* data);  // 140cf6890
 extern "C" void NiAVObject_Update(void* self, void* arg);  // 140ee0930
 extern "C" char NiControllerSequence_Activate(void* self, char a, char b, float c, float d, char* e, char g);  // 140f57d50
 extern "C" void BSTaskManager_CancelTask(char* mgr, void* task, unsigned long long p3);  // 140fc2e10
 extern "C" long long UIMessageQueue_HasMessage(char* queue, clib::BSFixedString* key, int id);  // 14116e0d0
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void AtExit_SharedRandomGenerator(void);  // 14173f640
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1419803c0[];
@@ -509,8 +505,6 @@ extern "C" const char* DAT_1420abcc0;
 extern "C" const char* DAT_1420aeba0;
 extern "C" const char* DAT_1420aebd0;
 extern "C" int DAT_1420d69d4;
-extern "C" char DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" char* DAT_1431a5478;
@@ -639,15 +633,8 @@ __forceinline void updateScene(char* self) {
         if (g && !g->unk30) {
             IAnimationGraphManagerHolder_SetAnimationGraphTargets_53cb0(n, g);
             IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(n, 0.0f);
-            if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-                if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                    MersenneTwister_ctor(g_MersenneTwister);
-                    crt_atexit(AtExit_SharedRandomGenerator);
-                    crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-                }
-            }
-            unsigned r = BSRandom_UnsignedInt(g_MersenneTwister, 0xffffffffu);
+            BSRandom* random = QInstance<BSRandom>();
+            unsigned r = BSRandom_UnsignedInt(random, 0xffffffffu);
             IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(n, (float)r * kFloat_2p328306em10);
             char* mgr = ((Struct_140975ff0_updateScene_n*)n)->unk58;
             if (mgr)
@@ -1158,13 +1145,10 @@ extern "C" void GFxValue_ObjectInterface_SetDisplayInfo(unsigned long long* self
 extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
 extern "C" bool BSFixedString_NotEqual(const char** self, const char* other);  // 140eb12c0
 extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* val, Provider* prov, void* unused);  // 14117a9d0
-extern "C" void AtExit_FixedStrings();  // 14173cf60
 extern "C" void* vtbl_14196f5d8;
 extern "C" char DAT_141b58020[];
 extern "C" const char* DAT_1420779f0;
-extern "C" char DAT_14219df30[];
 extern "C" const char* DAT_14219e350;
-extern "C" int DAT_14219e520;
 namespace {
 
 struct GFxValue {
@@ -1257,8 +1241,6 @@ struct DisplayInfo {
 }
 extern "C" long long* StatsMenu_SelectNode(char* self, long long* outRef, float a3, float a4, long long* outResult, char a6);  // 14097f250
 extern "C" char vtbl_14196f560[];
-extern "C" float DAT_141b5bdf8;
-extern "C" float DAT_141b5be20;
 extern "C" const char* TESObjectREFR_GetBaseFullName(char* a);  // 1402f0b30
 extern "C" unsigned short Actor_GetLevel(char* a);  // 1406797a0
 extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
@@ -2376,14 +2358,7 @@ void StatsMenu::InitSkills() {
 
         FxResponseArgs1 resp;
         const char* defStr = sLanguage_General;  // src: GUESS (low)
-        if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&StatsMenu_InitSkills_guard);
-            if (StatsMenu_InitSkills_guard == -1) {
-                FixedStrings_ctor(g_FixedStrings);
-                crt_atexit(AtExit_FixedStrings);
-                crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
-            }
-        }
+        QInstance<FixedStrings>();
         bool hasDefault = BSFixedString_NotEqual(&g_StatsMenu_InitSkills_data, defStr);  // src: GUESS (low)
         resp.Add(GFxValue(hasDefault));
         FxValue_AssignAndInvokeCall(this->uiMovie, "UpdateSkillList", (Provider*)&resp, 0);

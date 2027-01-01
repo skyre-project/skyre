@@ -56,6 +56,7 @@
 #include "types/bhkWorld.h"
 #include "types/ahkpWorld.h"
 #include "types/BSPathingLocation.h"
+#include "singletons.h"
 
 namespace {
 // Struct_1406f31a0_g_BGSDefaultObjectManager_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -159,17 +160,6 @@ extern "C" char* BSTArrayBase_ctor(void* p);  // 140ce0970
 extern "C" void ActorPackage_NullOut(void* p);  // 1406e0300
 #define EH(x) try { x; } catch (...) { throw; }
 struct Actor;
-namespace {
-// Struct_1406e8240_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406e8240_self {
-    void* unk00;                        // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    unsigned char _pad_18[0x8];
-    long long unk20;                    // 20
-};
-static_assert(sizeof(Struct_1406e8240_self) == 0x28, "Struct_1406e8240_self layout");
-}
 extern "C" void* DAT_1421a05d0;
 extern "C" float Calendar_GetHour(void*);  // 140645fe0
 extern "C" bool AIProcess_CheckforNewPackage_High(void*, Actor*, char);  // 14070d050
@@ -482,19 +472,12 @@ struct Struct_1406f31a0_idList {
 };
 static_assert(sizeof(Struct_1406f31a0_idList) == 0x418, "Struct_1406f31a0_idList layout");
 }
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
 extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
 extern "C" void TESActionData_Process(TESActionData* rec /* src: GUESS (low) */);  // 14078db80
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" ActionInput* ActionInput_ctor(ActionInput* self, int a2, void* refA, BGSKeyword* a4, void* refB);  // 1401f3a20
-extern "C" void dtor_14173c080(void);
-extern "C" int DAT_14219deb8;
-extern "C" char DAT_14219d180[];
 extern "C" char vtbl_1418058f8[];
 extern "C" char vtbl_1418058c0[];
 namespace {
@@ -543,15 +526,6 @@ struct Struct_1406f6cd0_node {
     unsigned char soundDescriptor[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406f6cd0_node) == 0x28, "Struct_1406f6cd0_node layout");
-}
-namespace {
-// Struct_1406f6cd0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406f6cd0_self {
-    unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-};
-static_assert(sizeof(Struct_1406f6cd0_self) == 0x18, "Struct_1406f6cd0_self layout");
 }
 extern "C" bool BSSoundHandle_IsValid(void*);  // 140cc9730
 extern "C" void* BSAudioManager_GetSingleton_ca610();  // 140cca610
@@ -775,14 +749,6 @@ __forceinline float wrap_angle(float a) {
 }
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
-namespace {
-// Struct_140701680_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140701680_obj {
-    unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-};
-static_assert(sizeof(Struct_140701680_obj) == 0x18, "Struct_140701680_obj layout");
-}
 extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* out /* src: GUESS (low) */, TESObjectREFR* key /* src: GUESS (low) */);  // 14017e4b0
 namespace {
 // Struct_1407029e0_actor_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -874,7 +840,7 @@ extern "C" void Actor_GetCurrentActorMover_Thunk(void* a1, void* a2);  // 1406b5
 extern "C" unsigned short ActorState_DoGetMoveMode(char* a);  // 1406e14f0
 extern "C" void* AIProcess_SetRefreshFlareFlags(void* a);  // 140727200
 extern "C" void hkpWorld_getPenetrations(hkpWorld* self, void* a2, hkpCollisionInput* cdInput, void* a4);  // 140b5a960
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
 extern "C" BSFadeNode* bhkUtilFunctions_GetNiAVObject(char* p);  // 141051de0
@@ -2109,17 +2075,10 @@ void AIProcess::RunQueuedAnimationActionAndAdjustments(Actor* actor /* src: GUES
             if (idList->capacityFlags >= 0)
                 ids = (char*)idList->actionIDs;
             long long actionId = ((int*)ids)[idx]; // src: GUESS (medium)
-            if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-                if (Papyrus_ObjectReference_Say_guard == -1) {
-                    BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-                    crt_atexit(dtor_14173c080);
-                    crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-                }
-            }
+            BGSDefaultObjectManager* defaultObjects = QInstance<BGSDefaultObjectManager>();
             BGSKeyword* action; // src: GUESS (medium)
-            if (g_BGSDefaultObjectManager[actionId + 0xbc0])
-                action = (BGSKeyword*)((void**)((Struct_1406f31a0_g_BGSDefaultObjectManager_h*)g_BGSDefaultObjectManager)->objects)[actionId];
+            if (((char*)defaultObjects)[actionId + 0xbc0])
+                action = (BGSKeyword*)((void**)((Struct_1406f31a0_g_BGSDefaultObjectManager_h*)defaultObjects)->objects)[actionId];
             else
                 action = 0;
             if (action) {
@@ -2913,7 +2872,7 @@ void AIProcess::DetectDoorsForPathing(void* actor__p) {
     }
 
     float timeScale = fINIDetectDoorsForPathingTime_Pathing;  // src: GUESS (low)
-    unsigned* rng = (unsigned*)GetSharedRandomGenerator();  // src: GUESS (medium)
+    BSRandom* rng = (BSRandom*)GetSharedRandomGenerator();  // src: GUESS (medium)
     unsigned rnd = BSRandom_UnsignedInt(rng, 0xFFFFFFFFu);  // src: GUESS (medium)
     float newTime = ((float)rnd * kFloat_9p313227em11 + kFloat_0p8_copy2) * timeScale;  // src: GUESS (high)
     self->innerObject->iniDetectDoorsForPathingTime = newTime;

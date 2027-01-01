@@ -40,6 +40,7 @@
 #include "types/SceneGraph.h"
 #include <new>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_140621be0_a0: the fields this code uses; src: SHAPE (5 accesses, class not known)
@@ -333,17 +334,10 @@ extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" const char* DAT_1420ae4b0;
 extern "C" char DAT_141b58020[];
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" unsigned char SaveCharacterID_Equal(char* a, char* b);  // 140632c40
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
-extern "C" char DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" bool BSString_Assign_9ebc0(char* self, const char* src, unsigned want);  // 14019ebc0
 extern "C" unsigned char sub_14062ea10(char* self, unsigned long long* key, char* out);
 extern "C" void BGSSaveLoadManager_GenerateCharacterID(void* p);  // 140624840
@@ -432,9 +426,7 @@ extern "C" long long DAT_1420d68b0;
 extern "C" char* DAT_14219e570;
 extern "C" long long DAT_14219e5d0;
 extern "C" long long DAT_14219e5e8;
-extern "C" char DAT_14219f250[];
 extern "C" char DAT_14219f8d8[];
-extern "C" int DAT_1421a0590;
 extern "C" void* DAT_1421a05a8;
 extern "C" BGSStoryTeller* DAT_1421a36e8;
 extern "C" TES* DAT_1432303b8;
@@ -461,16 +453,6 @@ extern "C" void VATS_ClearCommandList(char* self);  // 140808760
 extern "C" long long* BSWin32GamerProfile_GetSingleton();  // 140cfac80
 extern "C" void FlushDeferredReleaseQueue(char flag);  // 140eec730
 extern "C" long long* ShadowSceneNode_ProcessQueuedLights(long long self, long long camera);  // 14150d410
-extern "C" void AtExit_EventSourceHolder();  // 14173f650
-namespace {
-struct InitGuard {
-    int* g;
-    __forceinline InitGuard() : g(nullptr) {}
-    __forceinline ~InitGuard() {
-        if (g) crt_Init_thread_footer(g);
-    }
-};
-}
 namespace {
 // Struct_140629000_outBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140629000_outBase {
@@ -508,29 +490,29 @@ struct AllocFunctor : IAllocatorFunctor {
     }
 };
 
-struct BSFixedString {
+struct OwnedString {
     char* data;
 
-    __forceinline BSFixedString(const char* s /* src: GUESS (medium) */) {
+    __forceinline OwnedString(const char* s /* src: GUESS (medium) */) {
         ((char** (*)(char** out /* src: GUESS (medium) */, const char* str /* src: GUESS (medium) */))BSFixedString_ctor_b0f90)(&data, s);
     }
-    __forceinline BSFixedString(const BSFixedString& o /* src: GUESS (low) */) {
+    __forceinline OwnedString(const OwnedString& o /* src: GUESS (low) */) {
         BSFixedString_ctor_b1040((void**)&data, (void* const*)&o.data);
     }
-    __forceinline ~BSFixedString() {
+    __forceinline ~OwnedString() {
         ((float (*)(void* p /* src: GUESS (low) */))BSFixedString_Release)(&data);
     }
-    __forceinline BSFixedString& operator=(const BSFixedString& o /* src: GUESS (low) */) {
+    __forceinline OwnedString& operator=(const OwnedString& o /* src: GUESS (low) */) {
         ((char* (*)(char* lhs /* src: GUESS (low) */, char* rhs /* src: GUESS (low) */))BSFixedString_MoveAssign)((char*)&data, (char*)&o.data);
         return *this;
     }
 };
 
 struct StringPair {
-    BSFixedString first;
-    BSFixedString second;
+    OwnedString first;
+    OwnedString second;
 
-    __forceinline StringPair(const BSFixedString& a /* src: GUESS (low) */, const BSFixedString& b /* src: GUESS (low) */)
+    __forceinline StringPair(const OwnedString& a /* src: GUESS (low) */, const OwnedString& b /* src: GUESS (low) */)
         : first(a), second(b) {}
 
     static __forceinline void* operator new(size_t, void* p /* src: GUESS (low) */) noexcept {
@@ -547,7 +529,7 @@ struct ArrayHeader {
     unsigned pad14;
 };
 
-__forceinline void PushPair(ArrayHeader* arr /* src: GUESS (medium) */, const BSFixedString& a /* src: GUESS (low) */, const BSFixedString& b /* src: GUESS (low) */) {
+__forceinline void PushPair(ArrayHeader* arr /* src: GUESS (medium) */, const OwnedString& a /* src: GUESS (low) */, const OwnedString& b /* src: GUESS (low) */) {
     unsigned idx;  // src: GUESS (medium)
     {
         AllocFunctor fn(arr);  // src: GUESS (medium)
@@ -1210,7 +1192,7 @@ void BGSSaveLoadManager::GenerateSaveFileName(char* name, int kind) {
 char* BGSSaveLoadManager::GenerateCharacterID() {
     SKD_FN(140624840);
     BSRandom* rng = (BSRandom*)GetSharedRandomGenerator();  // src: GUESS (medium) RNG engine handle
-    unsigned characterID = BSRandom_UnsignedInt((unsigned*)rng, 0xFFFFFFFFu);  // src: GUESS (medium) candidate ID
+    unsigned characterID = BSRandom_UnsignedInt(rng, 0xFFFFFFFFu);  // src: GUESS (medium) candidate ID
     char modFlag = TESDataHandler_CheckModsLoaded(g_pTESDataHandler, 1);  // src: GUESS (low) mod-enabled flag
 
     unsigned long long key;  // src: GUESS (medium) packed {ID, modded} key
@@ -1238,19 +1220,8 @@ char* BGSSaveLoadManager::GenerateCharacterID() {
                 } while ((char*)entry != sentinel);
 
                 if (collision && characterID == 0xFFFFFFFFu) {
-                    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-                        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-                        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                            try {
-                                MersenneTwister_ctor(g_MersenneTwister);
-                                crt_atexit(AtExit_SharedRandomGenerator);
-                            } catch (...) {
-                                throw;
-                            }
-                            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-                        }
-                    }
-                    characterID = BSRandom_UnsignedInt((unsigned*)g_MersenneTwister, 0xFFFFFFFFu);
+                    BSRandom* random = QInstance<BSRandom>();
+                    characterID = BSRandom_UnsignedInt(random, 0xFFFFFFFFu);
                     *(unsigned*)&key = characterID;
                     continue;
                 }
@@ -1688,15 +1659,7 @@ long long BGSSaveLoadManager::EndLoadGame() {
     SkyrimVM_EndSaveLoad(GameVM_pInstance);
     LoadGameCleanUp();
 
-    if (BookMenu_InitBook_guard > _Init_thread_epoch) {
-        InitGuard guard;
-        crt_Init_thread_header(&BookMenu_InitBook_guard);
-        if (BookMenu_InitBook_guard == -1) {
-            guard.g = &BookMenu_InitBook_guard;
-            ScriptEventSourceHolder_ctor((Table*)g_ScriptEventSourceHolder);
-            crt_atexit(AtExit_EventSourceHolder);
-        }
-    }
+    QInstance<ScriptEventSourceHolder>();
 
     BSTEventSource_Notify_2f530(g_BGSSaveLoadManager_EndLoadGame_data, &updateFlag);
 
@@ -1736,16 +1699,16 @@ void BGSSaveLoadManager::PartitionStringList(void* src__p, void* outBase__p) {
     (void)(this);
     for (unsigned i = 0; i < src->size; ++i) {  // src: GUESS (high)
         char* s = ((char**)src->data)[i];  // src: GUESS (medium)
-        BSFixedString resolvedName(s);  // src: GUESS (medium)
-        BSFixedString originalName(s);  // src: GUESS (medium)
+        OwnedString resolvedName(s);  // src: GUESS (medium)
+        OwnedString originalName(s);  // src: GUESS (medium)
         char* found = sub_14159a3c0(s);  // src: GUESS (medium)
         if (found) {
-            resolvedName = BSFixedString(found);
+            resolvedName = OwnedString(found);
             PushPair((ArrayHeader*)outBase, resolvedName, originalName);
         } else {
             const char* alt = sub_140a68c40(g_Main_Init_ptr, s);  // src: GUESS (medium)
             if (alt) {
-                resolvedName = BSFixedString(alt);
+                resolvedName = OwnedString(alt);
             }
             if (sub_140a68cc0(g_Main_Init_ptr, s)) {
                 PushPair((ArrayHeader*)&outBase->unk18, resolvedName, originalName);

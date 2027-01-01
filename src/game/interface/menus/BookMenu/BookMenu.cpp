@@ -24,6 +24,7 @@
 #include "skd_ints.h"
 #include <string.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_140907d90_v35: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -129,12 +130,8 @@ extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* val, Provider* prov, void* unused);  // 14117a9d0
 extern "C" void operator_delete_sized(void* ptr, unsigned long long size);  // 1415a743c
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
-extern "C" void AtExit_EventSourceHolder();  // 14173f650
 extern "C" unsigned int DAT_1417ed6a8;
 extern "C" unsigned int DAT_1417f4248;
 extern "C" __m128 DAT_14181abc0;
@@ -142,14 +139,11 @@ extern "C" void* vtbl_14196f398[];
 extern "C" void* vtbl_14196f548[];
 extern "C" float DAT_141b5be28;
 extern "C" const char* DAT_1420ba7b8[];
-extern "C" char DAT_14219f250[];
 extern "C" char DAT_14219f3b0[];
-extern "C" int DAT_1421a0590;
 extern "C" void* DAT_143255c38;
 extern "C" char* DAT_143255c68;
 extern "C" int DAT_14333617c;
 extern "C" int DAT_143336180;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct FixedStr {
@@ -523,14 +517,7 @@ void* BookMenu::InitBook() {
         }
     }
 
-    if (BookMenu_InitBook_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BookMenu_InitBook_guard);
-        if (BookMenu_InitBook_guard == -1) {
-            ScriptEventSourceHolder_ctor((Table*)g_ScriptEventSourceHolder);
-            crt_atexit(AtExit_EventSourceHolder);
-            crt_Init_thread_footer(&BookMenu_InitBook_guard);
-        }
-    }
+    QInstance<ScriptEventSourceHolder>();
 
     {
         unsigned int savedUniqueId = uniqueId;

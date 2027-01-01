@@ -33,6 +33,7 @@
 #include <stddef.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/NiRefObject.h"
+#include "singletons.h"
 
 namespace {
 // Struct_1401ab970_worldSpaceNow: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -85,14 +86,6 @@ struct Struct_1401a0450_entry {
     short gridY;                        // A6  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401a0450_entry) == 0xA8, "Struct_1401a0450_entry layout");
-}
-namespace {
-// Struct_1401a0450_pos: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401a0450_pos {
-    float unk00;                        // 00
-    float unk04;                        // 04
-};
-static_assert(sizeof(Struct_1401a0450_pos) == 0x8, "Struct_1401a0450_pos layout");
 }
 extern "C" int WorldToCellCoord(float x);  // 1401b6090
 extern "C" void TESObjectCELL_AttachModels(TESObjectCELL* self, int v);  // 1402c1f60
@@ -157,20 +150,6 @@ extern "C" ProcessLists* DAT_14219e570;
 extern "C" int DAT_142077768;
 typedef uint64_t undefined8;
 typedef long long longlong;
-namespace {
-// Struct_1401ab800_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401ab800_e {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x2C];
-    unsigned char unk40;  // 40
-    unsigned char _pad_41[0x3];
-    unsigned char unk44;  // 44
-    unsigned char _pad_45[0xE3];
-    unsigned long long unk128;  // 128
-};
-static_assert(sizeof(Struct_1401ab800_e) == 0x130, "Struct_1401ab800_e layout");
-}
 extern "C" void TESWorldSpace_FreeLoadedWorldData(void* p);  // 14030d780
 extern "C" unsigned long long TESObjectLAND_GetGeometry_b0fc0(char* a, char* b);  // 1402b0fc0
 extern "C" TESObjectLAND* TESObjectCELL_GetLand_bcbf0(char* self);  // 1402bcbf0
@@ -220,13 +199,7 @@ struct Node {
 struct Opaque_1401a71c0_context;
 extern "C" void* TESWorldSpace_GetMapNameForLocation(void* p, void* a2);  // 14030e510
 extern "C" void* BGSLocalizedString_ctor_0d060(void* out, const char* name);  // 14020d060
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void BSFixedString_Release_On_3dc30(void);  // 14173dc30
-extern "C" char DAT_14219e550[];
-extern "C" int DAT_14219e558;
-extern "C" char DAT_141b58020[];
 namespace {
 // Struct_1401a7320_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401a7320_self {
@@ -1102,16 +1075,7 @@ void* TES::GetThreadLocalSingleton(void* context__p, TESWorldSpace* cached /* sr
     if (cached)
         return TESWorldSpace_GetMapNameForLocation(cached, context);  // retail tail jmp: rdx = context untouched
     // gs:[0x58] is the TLS array; index by the per-module TLS slot to reach this thread's block
-    ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    if (TESNPC_InitializeData_guard <= tlsBlock[g_tls_index]->initThreadEpoch)
-        return g_BGSLocalizedString;
-    crt_Init_thread_header(&TESNPC_InitializeData_guard);
-    if (TESNPC_InitializeData_guard != -1)
-        return g_BGSLocalizedString;
-    BGSLocalizedString_ctor_0d060(g_BGSLocalizedString, str_Empty_19);
-    crt_atexit(BSFixedString_Release_On_3dc30);
-    crt_Init_thread_footer(&TESNPC_InitializeData_guard);
-    return g_BGSLocalizedString;
+    return QEmptyString<BGSLocalizedString>();
 }
 
 // sub_1401a7320  name: TES::ClearPersistentRef3DInLoadedCells  // src: FO4_PDB (order: between 1401a7270 and 1401a8650; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 142, here 145)

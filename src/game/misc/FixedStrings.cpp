@@ -2,15 +2,8 @@
 // Layout: types/FixedStrings.h
 #include "types/FixedStrings.h"
 #include "global_names.h"  // global names
-extern "C" extern __declspec(thread) int _Init_thread_epoch;
-extern "C" void __cdecl _Init_thread_header(int* guard);
-extern "C" void __cdecl _Init_thread_footer(int* guard);
-extern "C" void __cdecl _Init_thread_abort(int* guard);
-extern "C" int atexit(void(__cdecl*)(void));
+#include "singletons.h"
 extern "C" void FixedStrings_ctor(void* obj);
-extern "C" void dtor_14173cf60(void);
-extern "C" extern char DAT_14219df30[];  // the singleton
-extern "C" extern int DAT_14219e520;  // thread-safe static guard
 // Registers ~370 named nodes/markers/anim-vars into self's slot table (sub_140224be0).
 namespace {
 // Struct_140224be0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -18,8 +11,6 @@ struct Struct_140224be0_self_2 {
     char* npcRoot;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140224be0_self_2) == 0x8, "Struct_140224be0_self_2 layout");
-}
-namespace {
 }
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);
 extern "C" const char* DAT_1418beda0;
@@ -31,21 +22,8 @@ extern "C" const char* DAT_1418beda0;
 // static
 FixedStrings* FixedStrings::GetSingleton() {
     SKD_FN(1401544f0);
-    if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
-        _Init_thread_header(&StatsMenu_InitSkills_guard);
-        if (StatsMenu_InitSkills_guard == -1) {
-            try {
-                FixedStrings_ctor(g_FixedStrings);
-                atexit(dtor_14173cf60);
-            } catch (...) {
-                _Init_thread_abort(&StatsMenu_InitSkills_guard);
-                throw;
-            }
-            _Init_thread_footer(&StatsMenu_InitSkills_guard);
-            return (FixedStrings*)g_FixedStrings;
-        }
-    }
-    return (FixedStrings*)g_FixedStrings;
+    FixedStrings* fixedStrings = QInstance<FixedStrings>();
+    return (FixedStrings*)fixedStrings;
 }
 
 // sub_140224be0  name: FixedStrings::FixedStrings  // src: LE_MAP (??0FixedStrings@@QAE@XZ, matched by unique string "HeadMeshForExport_FaceGenAndMorphs:0"; was: PlayerCharacter_DropObject (src: FNV_XBOX_PDB))

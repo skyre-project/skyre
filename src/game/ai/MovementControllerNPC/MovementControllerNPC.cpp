@@ -47,6 +47,7 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "types/IAnimationSetCallbackFunctor.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_140795d90_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -144,81 +145,12 @@ static_assert(sizeof(Struct_140795120_ref) == 0x10, "Struct_140795120_ref layout
 }
 
 namespace {
-// Struct_140795c60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140795c60_self {
-    unsigned char _pad_0[0x70];
-    unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
-    void* unk80;                        // 80
-};
-static_assert(sizeof(Struct_140795c60_self) == 0x88, "Struct_140795c60_self layout");
-}
-
-namespace {
-// Struct_140795d90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140795d90_self {
-    unsigned char _pad_0[0x28];
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x18];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x20];          // 58  src: SHAPE (embedded object: address only)
-    void* unk78;                        // 78
-    char* unk80;                        // 80
-};
-static_assert(sizeof(Struct_140795d90_self) == 0x88, "Struct_140795d90_self layout");
-}
-
-namespace {
-// Struct_140796460_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140796460_self {
-    unsigned char _pad_0[0x90];
-    char* unk90;  // 90
-    unsigned char _pad_98[0x8];
-    unsigned short unkA0;  // A0
-    unsigned char _pad_A2[0x6];
-};
-static_assert(sizeof(Struct_140796460_self) == 0xA8, "Struct_140796460_self layout");
-}
-
-namespace {
-// Struct_1407964d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407964d0_self {
-    unsigned char _pad_0[0x8];
-    char* unk08;  // 08
-    unsigned char _pad_10[0x80];
-    char* unk90;  // 90
-    unsigned char _pad_98[0x8];
-    unsigned short unkA0;  // A0
-    unsigned char _pad_A2[0x6];
-};
-static_assert(sizeof(Struct_1407964d0_self) == 0xA8, "Struct_1407964d0_self layout");
-}
-
-namespace {
-// Struct_140797d30_heldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140797d30_heldObj {
-    char* unk00;                        // 00
-    int unk08;                          // 08
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140797d30_heldObj) == 0x10, "Struct_140797d30_heldObj layout");
-}
-
-namespace {
 // Struct_1407980c0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407980c0_result {
     unsigned char _pad_0[0x8];
     int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407980c0_result) == 0xC, "Struct_1407980c0_result layout");
-}
-
-namespace {
-// Struct_140798ef0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140798ef0_self {
-    unsigned char _pad_0[0x30];
-    unsigned char unk30[0x68];          // 30  src: SHAPE (embedded object: address only)
-    void* unk98;                        // 98
-};
-static_assert(sizeof(Struct_140798ef0_self) == 0xA0, "Struct_140798ef0_self layout");
 }
 
 // Opaque_140795350_outEntry: an object the code only passes on; src: SHAPE (class not known)
@@ -400,17 +332,13 @@ struct IAllocatorFunctor;
 }
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417efb40[];
-extern "C" char DAT_141b58020[];
 extern "C" float DAT_1420d4748;
-extern "C" void* DAT_14219e540;
-extern "C" int DAT_14219e548;
 extern "C" char* DAT_1421a05f0;
 extern "C" char* DAT_1431df300;
 extern "C" void* DAT_1431e0b30;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" char* TESIdleManager_GetIdleToPlay_b91d0(char* self, char* ref, void* a3, BGSKeyword* recordIn);  // 1403b91d0
@@ -438,9 +366,6 @@ struct IMovementInterface;
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);  // 14173dc40
 namespace {
 
@@ -1024,8 +949,6 @@ struct Struct_140798bf0_swapTarget {
 };
 static_assert(sizeof(Struct_140798bf0_swapTarget) == 0x18, "Struct_140798bf0_swapTarget layout");
 }
-extern "C" char DAT_141ac4c80[];
-extern "C" unsigned DAT_143350ab0;
 
 // sub_140794d20  name: MovementControllerNPC::MovementControllerNPC  // src: GUESS (confidence: high) (installs the vtable chain, zeroes members, placement-news Ent sub-objects, returns self; called from)
 // MovementControllerNPC ctor: base init, secondary vtables, member pairs, lookup of key at +0x1B8.
@@ -1167,15 +1090,8 @@ unsigned int MovementControllerNPC::SelectIdle(unsigned int* selector /* src: GU
                         elem->unk38 = 0;
                         elem->unk40 = 0;
                         void** strPtr = (void**)((uint64_t*)elem + 11);
-                        if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
-                            crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-                            if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-                                BSFixedString_ctor_b0f90((char**)&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-                                crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
-                                crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-                            }
-                        }
-                        BSFixedString_ctor_b1040(strPtr, &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
+                        BSFixedString* emptyString = QEmptyString<BSFixedString>();
+                        BSFixedString_ctor_b1040(strPtr, (void* const*)emptyString);
                     }
                     Entry68* cur = (Entry68*)(entries.alloc.data)[(uintptr_t)newIdx].unk00;
                     cur->flag60 = 0;

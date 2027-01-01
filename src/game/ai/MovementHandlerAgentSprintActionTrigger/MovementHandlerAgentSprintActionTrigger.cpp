@@ -20,6 +20,7 @@
 #include "types/PathingStreamLoadGame.h"
 #include <new>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_1407a61e0_g_BGSDefaultObjectManager_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -98,7 +99,6 @@ extern "C" unsigned* Actor_GetActorHandle(char* obj, unsigned* out);  // 1406874
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 struct BSStringPool__Entry;
 extern "C" bool Actor_ComputeMovementType(Actor* self, char* a2, char* a3);  // 1406ae380
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
 extern "C" bool Actor_IsRunning(Actor* self);  // 1406742a0
 extern "C" void MovementHandlerAgentSprintActionTrigger_DoSprintAction(char* self, bool sprinting);  // 1407a61e0
@@ -162,15 +162,8 @@ extern "C" void ActionInput_dtor_f3900(ActionInput_1407a61e0* self);  // 1401f39
 extern "C" void* ActionInput_ctor(ActionInput_1407a61e0* self, unsigned int a2, void* refA, void* a4, void* refB);  // 1401f3a20
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" void TESActionData_Process(char* a);  // 14078db80
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_14173c080(void);
 extern "C" char vtbl_1418058c0[];
 extern "C" char vtbl_1418058f8[];
-extern "C" char DAT_14219d180[];
-extern "C" int DAT_14219deb8;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 struct ActionInput_1407a61e0 {
     void* vftable;
     char pad[0x20];
@@ -234,9 +227,6 @@ struct RefGuard_1407a61e0 {
 };
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" char DAT_14324fdc8[];
-extern "C" int DAT_14324fdd0;
-extern "C" void dtor_14179de70(void);
 
 // sub_1407a5a70  name: MovementHandlerAgentSprintActionTrigger::MovementHandlerAgentSprintActionTrigger  // src: FO4_PDB (MovementHandlerAgentSprintActionTrigger::MovementHandlerAgentSprintActionTrigger, exact hash of the masked bytes, unique on both sides)
 // sub_1407a5a70: MovementHandlerAgentSprintActionTrigger ctor (base ctor + vtables + field zeroing), returns this
@@ -457,18 +447,11 @@ __int64 MovementHandlerAgentSprintActionTrigger::LoadGame(PathingStreamLoadGame*
 void MovementHandlerAgentSprintActionTrigger::DoSprintAction(bool sprinting /* src: GUESS (medium) */) {
     SKD_FN(1407a61e0);
     unsigned char idx = (unsigned char)sprinting ^ 1;  // src: GUESS (medium)
-    if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-        if (Papyrus_ObjectReference_Say_guard == -1) {
-            BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
-            crt_atexit(dtor_14173c080);
-            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-        }
-    }
+    BGSDefaultObjectManager* defaultObjects = QInstance<BGSDefaultObjectManager>();
 
     Opaque_1407a61e0_action* action = nullptr;  // src: GUESS (medium)
-    if (((Struct_1407a61e0_g_BGSDefaultObjectManager*)((char*)g_BGSDefaultObjectManager + idx))->hasSprintAction)
-        action = (Opaque_1407a61e0_action*)((void**)((Struct_1407a61e0_g_BGSDefaultObjectManager_h*)g_BGSDefaultObjectManager)->sprintActions)[(size_t)idx];
+    if (((Struct_1407a61e0_g_BGSDefaultObjectManager*)((char*)defaultObjects + idx))->hasSprintAction)
+        action = (Opaque_1407a61e0_action*)((void**)((Struct_1407a61e0_g_BGSDefaultObjectManager_h*)defaultObjects)->sprintActions)[(size_t)idx];
 
     RefGuard_1407a61e0 ref;  // src: GUESS (medium)
     ref.p = nullptr;

@@ -12,6 +12,7 @@
 #include "global_names.h"  // global names
 #include "types/TESForm.h"
 #include "types/MagicItem.h"
+#include "singletons.h"
 namespace {
 // Struct_CombatInventory_equippedItemArray_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_CombatInventory_equippedItemArray_el {
@@ -96,16 +97,9 @@ struct TESForm;
 // Opaque_140827cd0_r: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140827cd0_r;
 extern "C" int DAT_14369a278_dummy;
-extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14219deb8;
-extern "C" char DAT_14219d180[];
 extern "C" char DAT_14219dd57;
 extern "C" long long DAT_14219d258;
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void dtor_14173c080(void);
 extern "C" bool CombatInventory_CheckSlot(void* a, const BGSEquipSlot* b);  // 140825220
 extern "C" CombatInventoryItemMagicT* CombatInventory_CreateMagicInventoryItem(void* a, unsigned int k, TESForm* b, MagicItem* c);  // 140828180
 extern "C" bool CombatInventory_AddItem_269a0(void* a, void* b, BGSEquipSlot* c);  // 1408269a0
@@ -207,14 +201,7 @@ char CombatInventory::CombatUtil_CanTargetWithClearLOS(MagicItem* other /* src: 
     SKD_FN(140827e20);
     CombatInventory* self /* src: GUESS (low) */ = this;
     // Per-thread guard check; the first-time init runs the setup chain once.
-    if (Papyrus_ObjectReference_Say_guard > *(int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2A08)) {
-        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-        if (Papyrus_ObjectReference_Say_guard == -1) {
-            BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-            crt_atexit(dtor_14173c080);
-            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-        }
-    }
+    QInstance<BGSDefaultObjectManager>();
     long long flag /* src: GUESS (low) */ = 0;
     if (g_CombatInventory_AddItem_26ba0_flag)
         flag = g_CombatInventory_AddItem_26ba0_ptr;

@@ -34,6 +34,7 @@
 #include "types/TESObjectWEAP.h"
 #include "types/UIMessageQueue.h"
 #include "types/InterfaceStrings.h"
+#include "singletons.h"
 
 namespace {
 // Struct_GFxString_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -498,16 +499,10 @@ extern "C" float GamePlayFormulas_GetRechargeSkillUsage(float a1);  // 140421830
 extern "C" void BSTEventSource_SoulGemsUsed_Event_Notify(Source* src, void* evt);  // 1409468f0
 extern "C" char* SoulGemsUsed_QEventSource();  // 140946b30
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void DestroyDefaultObjectManagerAtExit();  // 14173c080
 extern "C" float DAT_141b5bdd0;
-extern "C" int DAT_14219deb8;
-extern "C" void* DAT_14219d180[];
 extern "C" char DAT_14219de19;
 extern "C" void* DAT_14219d868;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct ScrapArray_140944590 {
@@ -611,8 +606,6 @@ struct Opaque_140228c60_found;
 struct Owner_140945ae0;
 struct SrcRecord;
 extern "C" void* DAT_1420aecc0;
-extern "C" char DAT_141b58f80[];
-extern "C" char DAT_141971bc8[];
 extern "C" bool InventoryListUtils_CanFavorite(const TESBoundObject* a);  // 140940f50
 extern "C" void InventoryChanges_SetFavorite(InventoryChanges* self, InventoryEntryData* src, void* obj);  // 1402374c0
 extern "C" void AIProcess_Set3DUpdateFlag(AIProcess* a, void* b);  // 140724600
@@ -1448,14 +1441,7 @@ void InventoryMenu::ItemCardListCallback(FxDelegateArgs* self) {
                 }
 
                 Struct_140944590_v25* gemObject = (Struct_140944590_v25*)soulGem->object;
-                if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-                    crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-                    if (Papyrus_ObjectReference_Say_guard == -1) {
-                        BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-                        crt_atexit(DestroyDefaultObjectManagerAtExit);
-                        crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-                    }
-                }
+                QInstance<BGSDefaultObjectManager>();
 
                 Opaque_140944590_v26* reusableKeyword = (Opaque_140944590_v26*)(g_InventoryMenu_ItemCardListCallback_flag ? g_InventoryMenu_ItemCardListCallback_ptr : nullptr);
                 char* sub_obj = (char*)&gemObject->keywordForm;

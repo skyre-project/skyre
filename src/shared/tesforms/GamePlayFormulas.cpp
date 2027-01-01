@@ -9,6 +9,7 @@
 #include "types/BGSKeywordForm.h"
 #include <intrin.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "singletons.h"
 extern "C" float crt_powf(float, float);  // 1415a98ca
 extern "C" float DAT_1420a91e8;
 extern "C" float DAT_1420ab7e0;
@@ -75,13 +76,8 @@ extern "C" unsigned long _tls_index;
 extern "C" char* PTR_PTR_1420770b0;
 extern "C" char* PTR_PTR_142077128;
 extern "C" float DAT_1420aab80;
-extern "C" int DAT_14219deb8;
-extern "C" char DAT_14219d180[];
 extern "C" char DAT_14219de7e;
 extern "C" long long DAT_14219db90;
-extern "C" void crt_Init_thread_header(void*);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(void*);  // 1415a7cac
-extern "C" int crt_atexit(void*);  // 1415a7930
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void*);  // 14031b830
 extern "C" void DestroyDefaultObjectManagerAtExit();  // 14173c080
 #define VT(obj, off) ((*(void***)(obj))[(off) / 8])
@@ -309,17 +305,7 @@ float GamePlayFormulas::CalculateItemHealthArmorBonus(float value /* src: GUESS 
     }
     float result = ((value - rangeMin) / rangeSpan) * (fSmithingArmorMax - 1.0f) + 1.0f;  // src: GUESS (medium)
     // per-thread block; the guard is lazily initialised on first use
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)_tls_index * 8);  // src: GUESS (medium)
-    if (Papyrus_ObjectReference_Say_guard > tlsBlock->initThreadEpoch) {
-        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-        if (Papyrus_ObjectReference_Say_guard == -1) {
-            // constructs the static BGSDefaultObjectManager (sub_14031b830)
-            BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-            // registers the teardown with atexit (sub_1415a7930 = atexit)
-            crt_atexit((void*)DestroyDefaultObjectManagerAtExit);
-            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-        }
-    }
+    QInstance<BGSDefaultObjectManager>();
     // actor flag doubles the result
     if (g_GamePlayFormulas_CalculateItemHealthArmorBonus_flag != 0 && g_GamePlayFormulas_CalculateItemHealthArmorBonus_qword != 0 && owner != 0 && ((bool (*)(void*, const void*))(*(const BGSKeywordForm_vtbl**)(&static_cast<BGSKeywordForm&>(*owner)))->HasKeyword)(&static_cast<BGSKeywordForm&>(*owner), (const void*)g_GamePlayFormulas_CalculateItemHealthArmorBonus_qword)) result = result + result;
     if (result <= 0.0f) result = 0.0f;

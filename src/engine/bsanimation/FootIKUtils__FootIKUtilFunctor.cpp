@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 struct BShkbAnimationGraph;
 namespace {
 // Struct_1407dda40_outState_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -19,8 +20,6 @@ struct Struct_1407dda40_outState_2 {
 static_assert(sizeof(Struct_1407dda40_outState_2) == 0x28, "Struct_1407dda40_outState_2 layout");
 }
 namespace {
-}
-namespace {
 // Struct_1407dda40_graph: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407dda40_graph {
     unsigned char _pad_0[0x249];
@@ -28,24 +27,13 @@ struct Struct_1407dda40_graph {
 };
 static_assert(sizeof(Struct_1407dda40_graph) == 0x250, "Struct_1407dda40_graph layout");
 }
-namespace {
-// Struct_1407dda40_charRoot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407dda40_charRoot {
-    unsigned char _pad_0[0x88];
-    void* unk88;  // 88
-};
-static_assert(sizeof(Struct_1407dda40_charRoot) == 0x90, "Struct_1407dda40_charRoot layout");
-}
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" float DAT_14193c170;
 extern "C" __m128 DAT_1419ba670;
 extern "C" float DAT_141b5be0c;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5bee8;
 extern "C" float DAT_141b5bf54;
-extern "C" char DAT_14219df30[];
 extern "C" unsigned long long DAT_14219e450;
-extern "C" int DAT_14219e520;
 extern "C" unsigned long long DAT_1432528f0;
 extern "C" unsigned long long DAT_1432528f8;
 extern "C" unsigned long long DAT_143252900;
@@ -60,20 +48,7 @@ extern "C" char BShkbAnimationGraph_GetGraphVariableBool(BShkbAnimationGraph* a1
 extern "C" char BShkbAnimationGraph_GetGraphVariableFloat(BShkbAnimationGraph* a1, unsigned long long* a2, unsigned* a3);
 extern "C" long long BShkbAnimationGraph_GetVariableImpl_d35a0(BShkbAnimationGraph* self, void* a2, void* out);
 extern "C" char BShkbAnimationGraph_GetVariableValue_Thunk(BShkbAnimationGraph* a1, void* a2, void* a3);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
-extern "C" void AtExit_FixedStrings();
 // 14173cf60
-namespace {
-struct InitGuard {
-    int* p;
-    __forceinline ~InitGuard() {
-        if (p) crt_Init_thread_footer(p);
-    }
-};
-}
-
 // sub_1407dda40  name: FootIKUtils::FootIKUtilFunctor::operator()  // src: LE_MAP (??RFootIKUtilFunctor@FootIKUtils@@QAE?AW4ForEachResult@BSContainer@@AAVBShkbAnimationGraph@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1407dda40: updates actor/object state and position/transform fields from graph variables
 __int64 FootIKUtils__FootIKUtilFunctor::sub_1407dda40(BShkbAnimationGraph* graph /* src: GUESS (medium) */) {
@@ -90,16 +65,7 @@ __int64 FootIKUtils__FootIKUtilFunctor::sub_1407dda40(BShkbAnimationGraph* graph
                 float speed = 0.0f;  // src: GUESS (medium)
                 char enable;  // src: GUESS (low)
                 if (!skipBlend) {
-                    if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
-                        InitGuard g{&StatsMenu_InitSkills_guard};
-                        crt_Init_thread_header(&StatsMenu_InitSkills_guard);
-                        if (StatsMenu_InitSkills_guard == -1) {
-                            FixedStrings_ctor(g_FixedStrings);
-                            crt_atexit(AtExit_FixedStrings);
-                            crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
-                        }
-                        g.p = nullptr;
-                    }
+                    QInstance<FixedStrings>();
                     BShkbAnimationGraph_GetGraphVariableFloat(graph, &g_strSpeedSampled, reinterpret_cast<unsigned*>(&speed));
                     float blendValue = kFloat_0p35;  // src: GUESS (low)
                     float curValue = speed;  // src: GUESS (low)

@@ -42,6 +42,7 @@
 #include "types/ScriptEventSourceHolder.h"
 #include "types/HighProcessData.h"
 #include "types/CombatState.h"
+#include "singletons.h"
 
 namespace {
 // Struct_ObjRef_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -105,14 +106,6 @@ struct Struct_CombatGroup_targetArray_el {
     unsigned char unk00[0xA6];          // 00
     unsigned char unkA6;                // A6
     unsigned char _pad_A7[0x1];         // A7
-};
-}
-
-namespace {
-// Struct_14081d020_tlsIdx: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14081d020_tlsIdx {
-    unsigned char _pad_0[0x2A08];
-    int initThreadEpoch;  // 2A08  src: GUESS (medium)
 };
 }
 
@@ -1405,10 +1398,6 @@ extern "C" bool BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70
 extern "C" bool BSPathing_ComputeLineOfSightMap(Pathing* a1, char** srcRef, char* items, char* a4);  // 1411bb650
 extern "C" void BSPathingLOSGridMap_Initialize(char* self, void* sourceLocation, float searchRadius);  // 1412002f0
 extern "C" void sub_141200530(BSPathingLOSGridMap* self);
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_14173f650();
 extern "C" float DAT_1417ed6a0;
 extern "C" float DAT_1417f4248;
 extern "C" float DAT_1417ff7d0;
@@ -1418,9 +1407,7 @@ extern "C" float DAT_141820e34;
 extern "C" float DAT_1420a3a18;
 extern "C" float DAT_1420a3a30;
 extern "C" float DAT_1420a3a48;
-extern "C" char DAT_14219f250[];
 extern "C" char DAT_14219f510[];
-extern "C" int DAT_1421a0590;
 extern "C" unsigned int _tls_index;
 namespace {
 __forceinline void ReleaseRef20(char* p) {
@@ -1603,15 +1590,6 @@ struct Tmp {
 }
 extern "C" unsigned long long sub_1404da410(Pathing* a, void* b, void* c, float d, void* e) throw(...);
 // 140ce11f0: known: BSScrapArray::Clear
-namespace {
-struct Frame {
-    unsigned long long lo;
-    void** arr;
-    unsigned v5;
-    unsigned pad;
-    unsigned count;
-};
-}
 namespace {
 struct UnlockGuard {
     unsigned* p;
@@ -3157,8 +3135,6 @@ void CombatGroup::UpdateSearch() {
             if (group->searchCount <= 0) {
                 unsigned int memberIndex = 0;
                 if (group->memberArray.size > 0) {
-                    uint64_t tlsIdx = _tls_index;
-                    uint64_t* tlsArr = (uint64_t*)__readgsqword(0x58);
                     do {
                         unsigned int memberHandle = ((Struct_14081d020_unk20_el*)group->memberArray.data)[(uint64_t)memberIndex].memberHandle;
                         char* ref1 = nullptr;
@@ -3172,15 +3148,7 @@ void CombatGroup::UpdateSearch() {
                             unsigned int* h3_ptr = ((TESObjectREFR*)memberRef)->GetHandle(&h3_tmp);
                             Struct_14081d020_ref3* ref3 = nullptr;
                             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h3_ptr, (char**)&ref3);
-                            int epoch = ((Struct_14081d020_tlsIdx*)tlsArr[tlsIdx])->initThreadEpoch;
-                            if (BookMenu_InitBook_guard > epoch) {
-                                crt_Init_thread_header(&BookMenu_InitBook_guard);
-                                if (BookMenu_InitBook_guard == -1) {
-                                    ScriptEventSourceHolder_ctor((Table*)g_ScriptEventSourceHolder);
-                                    crt_atexit(dtor_14173f650);
-                                    crt_Init_thread_footer(&BookMenu_InitBook_guard);
-                                }
-                            }
+                            QInstance<ScriptEventSourceHolder>();
                             int combatState = Actor_GetCombatState(ref1);
                             EventData evt;
                             evt.ref1 = (char*)ref3;

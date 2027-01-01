@@ -12,6 +12,7 @@
 #include "types/PlayerCharacter.h"
 #include "global_names.h"  // global names
 #include "types/FixedStrings.h"
+#include "singletons.h"
 
 namespace {
 // Struct_ReleaseRef_a0_8: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -63,11 +64,7 @@ extern "C" void* DAT_143252690;
 extern "C" char DAT_14193bb38[];
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*fn)());  // 1415a7930
 extern "C" char* FixedStrings_ctor(char* self);  // 140224be0
-extern "C" void AtExit_FixedStrings();  // 14173cf60
 extern "C" unsigned long long BSUtilities_GetObjectByName(void* obj, void* key, bool fallback);  // 140fddac0
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
@@ -83,9 +80,6 @@ extern "C" float DAT_14331c460;
 extern "C" char* DAT_1431df300;
 extern "C" PlayerCharacter* DAT_143230778;  // class: PlayerCharacter (te: singleton (methods retail calls on it + heap scan))
 extern "C" char* DAT_1431a5478;
-extern "C" int DAT_14219e520;
-extern "C" char DAT_14219df30[];
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 inline void ReleaseRef(char* p) {
     if ((_InterlockedDecrement((volatile long*)&((Struct_ReleaseRef_a0_8*)p)->unk28[0]) & 0x3ff) == 0) {
@@ -136,16 +130,9 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(void** actorRef /* src: GUES
         char* cmpTarget = 0;  // src: GUESS (medium)
         if (smartRef->formType == 0x3e) cmpTarget = (char*)smartRef;
         if (cmpTarget && cmpTarget != (char*)target) {
-            if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&StatsMenu_InitSkills_guard);
-                if (StatsMenu_InitSkills_guard == -1) {
-                    FixedStrings_ctor(g_FixedStrings);
-                    crt_atexit(AtExit_FixedStrings);
-                    crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
-                }
-            }
+            FixedStrings* fixedStrings = QInstance<FixedStrings>();
             NiAVObject* obj = ((TESObjectREFR*)cmpTarget)->Get3D1(0);
-            NiNode* r = (NiNode*)BSUtilities_GetObjectByName(obj, (char*)&((FixedStrings*)g_FixedStrings)->weapon.data, true);
+            NiNode* r = (NiNode*)BSUtilities_GetObjectByName(obj, (char*)&((FixedStrings*)fixedStrings)->weapon.data, true);
             if (r) {
                 *outFound = 1;
                 unsigned* o = (unsigned*)outPoint;

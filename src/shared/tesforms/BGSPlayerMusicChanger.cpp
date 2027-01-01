@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_RefGuard_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -61,12 +62,8 @@ extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_14173c080(void);
-extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14219deb8;
 extern "C" char DAT_14219dd4a;
 extern "C" char* DAT_14219d1f0;
-extern "C" void* DAT_14219d180[];
 namespace {
 struct RefGuard_140737470 {
     char* p;  // src: GUESS (medium) (handle result, released in dtor)
@@ -187,15 +184,7 @@ BSEventNotifyControl BGSPlayerMusicChanger::ProcessEvent(unsigned* handle /* src
     char* cur = *(char**)(((char*)this) + 0x60);  // src: GUESS (medium) (current ref)
     char* resolved = guard.p;  // src: GUESS (medium) (resolved ref)
     if (cur && cur == resolved) {
-        ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) (thread-local block)
-        if (Papyrus_ObjectReference_Say_guard > tls->initThreadEpoch) {
-            crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-            if (Papyrus_ObjectReference_Say_guard == -1) {
-                BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);  // BGSDefaultObjectManager ctor, one-time init
-                crt_atexit(dtor_14173c080);  // atexit registration for the matching dtor
-                crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-            }
-        }
+        QInstance<BGSDefaultObjectManager>();
         if (g_BGSPlayerMusicChanger_ProcessEvent_37470_flag != 0) {
             BGSMusicType* g = (BGSMusicType*)g_BGSPlayerMusicChanger_ProcessEvent_37470_pBGSMusicType;  // src: GUESS (low) (global event holder)
             if (g && (*(char*)&g->flags & 1) != 0) {

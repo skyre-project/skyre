@@ -208,6 +208,7 @@ struct TESObjectREFR;
 #include "types/BSAnimationUpdateData.h"
 #include "types/CombatPathT_Generic_FindTargetLocation_Standard_Ref.h"
 #include "types/CombatState.h"
+#include "singletons.h"
 
 namespace {
 // Struct_1406c4e20_g_ActorValueList_ctor_pTable_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -422,15 +423,6 @@ static_assert(sizeof(Struct_140285a30_Rel0_p) == 0x10, "Struct_140285a30_Rel0_p 
 }
 
 namespace {
-// Struct_140674b90_tls: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140674b90_tls {
-    unsigned char _pad_0[0x5D8];
-    signed char saveLoad;                 // 5D8  // src: FO4_PDB (TESDataHandler::bSaveLoad)
-};
-static_assert(sizeof(Struct_140674b90_tls) == 0x5D9, "Struct_140674b90_tls layout");
-}
-
-namespace {
 // Struct_1406a30c0_outPos: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1406a30c0_outPos {
     unsigned char _pad_0[0x8];
@@ -633,15 +625,6 @@ struct Struct_1406b3360_cur {
     char* knowledge;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b3360_cur) == 0x10, "Struct_1406b3360_cur layout");
-}
-
-namespace {
-// Struct_1406b3650_v19: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406b3650_v19 {
-    unsigned char _pad_0[0x1A];
-    unsigned char unk1A;                // 1A
-};
-static_assert(sizeof(Struct_1406b3650_v19) == 0x1B, "Struct_1406b3650_v19 layout");
 }
 
 namespace {
@@ -921,25 +904,6 @@ static_assert(sizeof(Struct_14075d540_self) == 0xBF0, "Struct_14075d540_self lay
 }
 
 namespace {
-// Struct_14078ca60_actorForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14078ca60_actorForm {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-};
-static_assert(sizeof(Struct_14078ca60_actorForm) == 0x18, "Struct_14078ca60_actorForm layout");
-}
-
-namespace {
-// Struct_14078ca60_form: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14078ca60_form {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
-};
-static_assert(sizeof(Struct_14078ca60_form) == 0x14, "Struct_14078ca60_form layout");
-}
-
-namespace {
 // Struct_1408cdfe0_srcRefA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408cdfe0_srcRefA {
     unsigned char _pad_0[0x80];
@@ -1144,24 +1108,6 @@ struct Struct_1406747f0_ref {
 static_assert(sizeof(Struct_1406747f0_ref) == 0x100, "Struct_1406747f0_ref layout");
 }
 
-namespace {
-// Struct_140678cc0_v10: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140678cc0_v10 {
-    unsigned char _pad_0[0x138];
-    int unk138;                         // 138
-};
-static_assert(sizeof(Struct_140678cc0_v10) == 0x13C, "Struct_140678cc0_v10 layout");
-}
-
-
-namespace {
-// Struct_140678cc0_v14: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140678cc0_v14 {
-    unsigned char _pad_0[0xF4];
-    unsigned int unkF4;                 // F4
-};
-static_assert(sizeof(Struct_140678cc0_v14) == 0xF8, "Struct_140678cc0_v14 layout");
-}
 
 namespace {
 // Struct_14067bac0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1220,7 +1166,6 @@ struct Struct_1406874c0_outDir {
 };
 static_assert(sizeof(Struct_1406874c0_outDir) == 0xC, "Struct_1406874c0_outDir layout");
 }
-
 
 
 namespace {
@@ -1856,7 +1801,6 @@ static_assert(sizeof(Struct_14066ff80_item) == 0x20, "Struct_14066ff80_item layo
 }
 
 
-
 namespace {
 // Struct_140687ac0_iface: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140687ac0_iface {
@@ -1963,16 +1907,6 @@ struct Struct_1406a6050_effTarget {
 static_assert(sizeof(Struct_1406a6050_effTarget) == 0xD0, "Struct_1406a6050_effTarget layout");
 }
 
-
-namespace {
-// Struct_1406b3650_v36: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406b3650_v36 {
-    unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1406b3650_v36) == 0x18, "Struct_1406b3650_v36 layout");
-}
 
 namespace {
 // Struct_1406b6600_scrapSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -2139,17 +2073,6 @@ struct Struct_140678b10_defaults {
     char isKeywordSet;                        // CA7  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140678b10_defaults) == 0xCA8, "Struct_140678b10_defaults layout");
-}
-
-namespace {
-// Struct_140678cc0_defaultMgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140678cc0_defaultMgr {
-    unsigned char _pad_0[0x1D8];
-    long long unk1D8;                   // 1D8
-    unsigned char _pad_1E0[0xA17];
-    char unkBF7;                        // BF7
-};
-static_assert(sizeof(Struct_140678cc0_defaultMgr) == 0xBF8, "Struct_140678cc0_defaultMgr layout");
 }
 
 namespace {
@@ -2385,19 +2308,6 @@ struct Struct_140741df0_pos {
     float z;                        // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140741df0_pos) == 0x78, "Struct_140741df0_pos layout");
-}
-
-namespace {
-// Struct_1405e8840_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405e8840_entry {
-    int unk00;                          // 00
-    unsigned int unk04;                 // 04
-    unsigned char unk08;                // 08
-    unsigned char _pad_9[0x3];
-    int unk0C;                          // 0C
-    unsigned long long unk10;           // 10
-};
-static_assert(sizeof(Struct_1405e8840_entry) == 0x18, "Struct_1405e8840_entry layout");
 }
 
 namespace {
@@ -2674,24 +2584,7 @@ typedef char** (*WarmthGetFn)(char* a);
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(TESObjectREFR* self, unsigned* out);  // 1402f60c0
 extern "C" void ScriptEventSourceHolder_ctor(void* p);  // 1401acfc0
 extern "C" void BSTEventSource_Notify_d61c0(void* table, void* refSlot);  // 1405d61c0
-extern "C" void _Init_thread_header(int*);
-extern "C" void _Init_thread_footer(int*);
 extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" int atexit(void (*)());
-extern "C" void dtor_14173f650();
-extern "C" int DAT_1421a0590;
-extern "C" char DAT_14219f250[];
-extern "C" char DAT_1421a0430[];
-namespace {
-struct Ref {
-    char* p;
-    Ref() : p(0) {}
-    Ref(char* q) : p(q) { if (p) _InterlockedIncrement((volatile long*)(p + 0x28)); }
-    ~Ref() {
-        if (p) refs::Release((BSHandleRefObject*)(p + 0x20));
-    }
-};
-}
 extern "C" char vtbl_1418f9190[];
 namespace {
 struct Visitor {
@@ -2706,13 +2599,6 @@ extern "C" void* BSAudioManager_GetListenerPosition();  // 140cccf30
 extern "C" void* BSSoundHandle_GetDuration(int* handle);  // 140cc9990
 extern "C" bool SpeakerUpdator_call(void* self, char* p);  // 1405eade0
 extern "C" char vtbl_1417e16e8[];
-extern "C" char DAT_143211a08[];
-extern "C" char DAT_143211a18[];
-extern "C" volatile long DAT_143211a00;
-extern "C" volatile long DAT_143211a04;
-extern "C" unsigned DAT_143211a10;
-extern "C" float DAT_1420b4b68;
-extern "C" int DAT_1420b4b50;
 namespace {
 struct Notify {  // object passed to sub_1405eade0 (rcx)
     void* target;
@@ -2736,7 +2622,6 @@ extern "C" void SendHUDMessage_PopHUDMode(char* a);  // 1409350a0
 extern "C" char* DAT_1431a5478;
 extern "C" PlayerCharacter* DAT_143230778;  // class: PlayerCharacter (te: singleton (methods retail calls on it + heap scan))
 extern "C" int DAT_14219e55c;
-extern "C" char DAT_14191c180[];
 namespace {
 struct Tmp { int a; char b; };
 }
@@ -3201,17 +3086,6 @@ extern "C" void AIProcess_SetProcedureEvalTimer(char* a, float b);  // 1406f5ea0
 extern "C" void sub_1406fe770(char* a);
 extern "C" long long *AIProcess_ClearCurrentDataforProcess(long long self, Actor* actor, long long param_3, long long param_4);  // 140726820
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagScope_140674b90 {
-    char* tls;
-    unsigned old;
-    explicit TagScope_140674b90(char* t) : tls(t) {
-        old = *(unsigned*)&((ModuleTls*)t)->memContext;
-        *(unsigned*)&((ModuleTls*)t)->memContext = 0x73;
-    }
-    ~TagScope_140674b90() { ((ModuleTls*)tls)->memContext = old; }
-};
-}
 extern "C" unsigned DAT_14324417c;
 extern "C" signed char DAT_143244178;
 extern "C" unsigned DAT_1420b6ec8;
@@ -4738,19 +4612,6 @@ extern "C" float Actor_CalculateCachedForwardLength(Actor* self) throw(...);  //
 extern "C" float Actor_CalculateCachedDPS(char* self) throw(...);  // 1406cc570
 extern "C" char* sub_140704c30(char* a) throw(...);
 extern "C" char* AIProcess_QKnowledgeArray(char* a) throw(...);  // 140704c50
-namespace {
-struct ReadLockGuard_1406b3360 {
-    unsigned* lock;
-    __forceinline ReadLockGuard_1406b3360(unsigned* p) : lock(p) {
-        BSReadWriteLock_LockForRead(p);
-    }
-    __forceinline ~ReadLockGuard_1406b3360() {
-        if (lock) {
-            BSReadWriteLock_UnlockForRead((long long*)lock);
-        }
-    }
-};
-}
 struct Owner_1406b3650;
 extern "C" char desc_1420dfb70[];
 extern "C" char* BaseExtraList_GetExtraByType_0x47(char* a);  // 140164140
@@ -5067,7 +4928,7 @@ extern "C" void sub_140727e70(char* a, float b);
 extern "C" void sub_140727e90(char* a, char* b);
 extern "C" unsigned* AIProcess_GetBleedoutAttacker(char* a, unsigned* out);  // 140727eb0
 extern "C" unsigned char AIProcess_IsDeferredKill(char* a);  // 140728690
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" float DAT_1417f7cf0;
 extern "C" float DAT_1420a13d8;
 extern "C" float DAT_1420a13f0;
@@ -5418,51 +5279,17 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void* DAT_1431df558;
 extern "C" MenuControls* DAT_1431dfd78;  // class: MenuControls (te: heap scan)
-extern "C" int DAT_14324ea58;
-extern "C" char DAT_14324ea30[];
-extern "C" char DAT_14324e5a0[];
-extern "C" int DAT_143245504;
-extern "C" unsigned DAT_143245508[];
-extern "C" void sub_14179d890(void);
 extern "C" void* crt_memmove(void* d, const void* s, size_t n);  // 1415a97f2
 extern "C" int* _errno(void);
 extern "C" void _invalid_parameter_noinfo(void);
-namespace {
-struct CSGuard {
-  CRITICAL_SECTION* cs;
-  CSGuard(CRITICAL_SECTION* c) : cs(c) { EnterCriticalSection(c); }
-  ~CSGuard() { LeaveCriticalSection(cs); }
-};
-}
 struct ActionInput_14078ca60 {
     void* vftable;
     char pad[0x20];
 };
 extern "C" void RefrInteraction_AssignHelper(char* self, unsigned char a2);  // 14078d720  
-namespace {
-struct RefRelease {
-    volatile long* p;
-    RefRelease() : p(0) {}
-    ~RefRelease() {
-        volatile long* q = p;  // src: GUESS (high) (local copy of the held refcounted pointer)
-        if (q) {
-            if (_InterlockedExchangeAdd(q + 2, -1) == 1)
-                ((PolymorphicObject*)q)->DeletingDtor(1);
-        }
-    }
-};
-}
 struct Traversal;
-namespace {
-struct OutBuf {
-    char d[0x40];
-    ~OutBuf() { BSPathingLocation_dtor_b6ab0(this); }
-};
-}
 extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);  // 14173dc40
 extern "C" bool sub_140543db0(char* self, char* a2, char* a3, char* a4, char* a5);
-extern "C" int DAT_14219e548;
-extern "C" char DAT_14219e540[];
 extern "C" char* DAT_1431e09f8;
 extern "C" char* DAT_1431e0b30;
 namespace {
@@ -5529,27 +5356,14 @@ extern "C" void sub_1407dd8c0(char* self, SyncInfo** a2);
 extern "C" bool NiMatrix3_ToEulerAnglesZXY(float* m, float* a, float* b, float* c);  // 140edf800
 extern "C" void NiMatrix3_FromEulerAnglesZXY(M3* out, float ax2, float ax3, float ax4);  // 140edf900
 extern "C" void NiQuaternion_FromRotation(float* q, const float* m);  // 140ef9250
-extern "C" unsigned char DAT_1420b93f8;
-extern "C" float DAT_1417f4240;
-extern "C" __m128 DAT_1419ba810;
-extern "C" float DAT_141b5bdb0;
-extern "C" float DAT_141b5be88;
 extern "C" unsigned char CombatUtilities_IsActorUsingUnarmed(Actor* self);  // 140868da0
 extern "C" float CombatUtilities_CalculateItemMaxRange(Actor* a1, TESBoundObject* a2, Opaque_14086afe0_params* a3);
 extern "C" float CombatUtilities_GetAttackerTargetExtents(Actor* p1, Actor* p2);  // 1408669a0
 extern "C" unsigned int Actor_CalculateLOS_a2830(char* a, char* b, float c);  // 1406a2830
-extern "C" float DAT_1417ed6a8;
-extern "C" float DAT_1420b9e68;
 
 
 extern "C" char* FixedStrings_ctor(char* self);  // 140224be0
 extern "C" float NiPoint3_GetUnclampedZAngleFromVector(float* p);  // 140edbe70
-extern "C" void AtExit_FixedStrings();  // 14173cf60
-extern "C" int DAT_14219e520;
-extern "C" char DAT_14219df30[];
-extern "C" char DAT_14219e138[];
-extern "C" float DAT_1420a5cf0;
-extern "C" float DAT_1420a5d08;
 extern "C" void AIProcess_ForEachEquippedItem(AIProcess* self, unsigned int* flags);  // 14086d570
 extern "C" bool CombatUtilities_IsOffensiveItem(char* p);  // 14086b1b0
 extern "C" void CombatUtilities_CalculateItemRanges(Actor* self, char* obj, int* pi, float* pf, void* extra);  // 14086aca0
@@ -5685,10 +5499,6 @@ extern "C" float DAT_1420a1a08;
 extern "C" float DAT_1420a1a20;
 extern "C" float DAT_1420a1a38;
 extern "C" float CombatAIFormulas_CalcBashChanceMult(Actor* a1, Actor* a2);  // 1408f2be0
-extern "C" float DAT_1420a1768;
-extern "C" float DAT_1420a1780;
-extern "C" float DAT_1420a17b0;
-extern "C" float DAT_1420a17c8;
 struct VObj;
 extern "C" char DAT_141994f40[];
 extern "C" char DAT_141994f18[];
@@ -12492,7 +12302,6 @@ void Actor::CreateMovementController() {
     SKD_FN(1406a51c0);
     if (this->movementController == nullptr) {
         // Per-thread slot holding the active tag word; scoped to this block.
-        unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
         AutoMemContext tagScope(MC_NM_MOVEMENT);  // src: GUESS (high)
         MovementControllerNPC* newCtrl = (MovementControllerNPC*)MemoryManager::Instance().Allocate(0x1d0, 0, 0);  // src: GUESS (medium)
         if (newCtrl)
@@ -15476,7 +15285,7 @@ bool Actor::CheckBleedout(Actor* refArg /* src: GUESS (low) */, float budget /* 
         bool budgetNonPositive = !(budget > 0.0f);  // src: GUESS (low)
         if (!budgetNonPositive && (this->actorState1.lifeState & 0x1E00000) != 0x1000000) {
             budget = AiFormulas_CalcBleedoutTimer(budget, threshold);
-            unsigned* rng = (unsigned*)GetSharedRandomGenerator();
+            BSRandom* rng = (BSRandom*)GetSharedRandomGenerator();
             unsigned rngValue = BSRandom_UnsignedInt(rng, 0xFFFFFFFF);  // src: GUESS (low)
             float rollScaled = (float)rngValue * kFloat_2p328306em10;  // src: GUESS (low)
             bool rollPassed = (fBleedoutCheck >= rollScaled);  // src: GUESS (low)
@@ -16026,7 +15835,7 @@ char Actor::CheckAbsorb_1406d5210(Actor* actor /* src: GUESS (medium) */, MagicI
     SKD_FN(1406d5210);
     Struct_1406d5210_self* self /* src: GUESS (low) */ = (Struct_1406d5210_self*)this;
   BSRandom* rng = (BSRandom*)GetSharedRandomGenerator();  // src: GUESS (medium) (RNG state from global source)
-  int roll = BSRandom_UnsignedInt((unsigned*)rng, 0xFFFFFFFFu) % 100u;  // src: GUESS (medium) (percent roll)
+  int roll = BSRandom_UnsignedInt(rng, 0xFFFFFFFFu) % 100u;  // src: GUESS (medium) (percent roll)
   if (roll >= (int)((ActorValueOwner*)&self->actorValueOwner)->GetActorValue(0x53))  // src: GUESS (confidence: medium) (read off the code: vcall ActorValueOwner)
     return 0;
   char* vt = (char*)self->actorValueOwner;  // src: GUESS (low) (vtable of sub-object at +0x18)
@@ -17356,17 +17165,10 @@ bool Actor::SendAnimationEvent(char* dispatchArg /* src: GUESS (low) */, int* ev
     SKD_FN(1407da610);
     bool res = false;
 
-    if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-        if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-            BSFixedString_ctor_b0f90((char**)PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, "");
-            crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
-            crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-        }
-    }
+    BSFixedString* emptyString = QEmptyString<BSFixedString>();
 
     void* eventName[2];  // src: GUESS (medium) event name string
-    BSFixedString_ctor_b1040(eventName, (void* const*)PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
+    BSFixedString_ctor_b1040(eventName, (void* const*)emptyString);
 
     if (g_AnimationSetDataSingleton_ctor_ptr && (*eventId == 0x174 || (g_pAnimationFileManagerSingleton && this->PerformDefaultAction(eventId, (Opaque_1407db1c0_outEvent*)eventName)))) {
         Frame_1407da610 argList;  // src: GUESS (medium) event argument array

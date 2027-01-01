@@ -99,17 +99,13 @@ extern "C" char* CombatDisableActionController_ctor(char* self, char* target);  
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" void* CombatPathUtilities_CreateLandingPath_ed8d0(char* self, char* ref, unsigned a3, int a4);  // 1408ed8d0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
+struct BSRandom;
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" unsigned long long BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_FixedStrings();  // 14173cf60
 
-extern "C" char DAT_14219df30[];
 extern "C" char DAT_14219e1d8[];
-extern "C" int DAT_14219e520;
 #include "types/BGSLoadedReferenceCollection.h"
+#include "singletons.h"
 extern "C" char* DAT_1431a5730;
 extern "C" float DAT_14324430c;
 extern "C" unsigned _tls_index;
@@ -215,7 +211,7 @@ extern "C" void sub_1408abcf0(Struct_1408abcf0_result* result /* src: GUESS (med
             unsigned i = count - 1;  // src: GUESS (medium) Fisher-Yates index
             if (i != 0) {
                 do {
-                    unsigned* rng = (unsigned*)GetSharedRandomGenerator();
+                    BSRandom* rng = (BSRandom*)GetSharedRandomGenerator();
                     unsigned r = BSRandom_UnsignedInt(rng, i + 1);  // src: GUESS (medium) random index
                     char** scrapData = scrapArr.data;  // src: GUESS (medium) element storage
                     char* tmp = scrapData[i];  // src: GUESS (high) swap temp
@@ -237,14 +233,7 @@ extern "C" void sub_1408abcf0(Struct_1408abcf0_result* result /* src: GUESS (med
                         CombatBehaviorPerchAttack_CheckTargetAngle(result, (float*)scrapData[idx], (float*)ref2Ptr) &&
                         Actor_ReserveFurniture((long long)ref1Ptr, (long long)scrapData[idx])) {
                         TESObjectREFR* cur = (TESObjectREFR*)scrapData[idx];  // src: GUESS (medium) accepted candidate
-                        if (StatsMenu_InitSkills_guard > tlsBlock->initThreadEpoch) {
-                            crt_Init_thread_header(&StatsMenu_InitSkills_guard);
-                            if (StatsMenu_InitSkills_guard == -1) {
-                                FixedStrings_ctor(g_FixedStrings);
-                                crt_atexit(AtExit_FixedStrings);
-                                crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
-                            }
-                        }
+                        QInstance<FixedStrings>();
                         Obj* obj = (Obj*)cur->Get3D2();  // src: GUESS (low) candidate object
                         unsigned long long node = BSUtilities_GetObjectByName(obj, g_strasAnimation, true);  // src: GUESS (low) lookup result
                         if (node && Actor_HasLineOfSight(nullptr, ref2Ptr, (float*)(node + 0xa0), &ref2Ptr->data.location.x, 0xffffffff)) {

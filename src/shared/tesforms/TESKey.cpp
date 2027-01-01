@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 struct BGSDefaultObjectManager;
 struct TESForm;
 struct TESObjectMISC;
@@ -22,16 +23,9 @@ extern "C" char DAT_141812800[];
 extern "C" char DAT_141812828[];
 extern "C" void TESForm_ClearData();  // 1401e36b0
 extern "C" void* TESObjectMISC_dtor_86830(TESObjectMISC* self);  // 140286830
-extern "C" int DAT_14219deb8;
-extern "C" unsigned int DAT_14369a278;
-extern "C" char DAT_14219d180[];
 extern "C" char DAT_14219de01;
 extern "C" long long DAT_14219d7a8;
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void dtor_14173c080(void);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140270cb0  name: TESKey::TESKey  // src: LE_MAP (??0TESKey@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -81,14 +75,7 @@ void* TESKey::Destruct() {
 // sub_140270e20: TLS-gated one-time init of a static object (ctor + atexit dtor), returns cached qword.
 long long TESKey::GetDefaultKeyword_140270e20() {
     SKD_FN(140270e20);
-    if (Papyrus_ObjectReference_Say_guard > *(int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x2A08)) {
-        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-        if (Papyrus_ObjectReference_Say_guard == -1) {
-            BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-            crt_atexit(dtor_14173c080);
-            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-        }
-    }
+    QInstance<BGSDefaultObjectManager>();
     return g_TESKey_GetDefaultKeyword_flag ? g_TESKey_GetDefaultKeyword_qword : 0;
 }
 

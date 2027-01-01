@@ -40,6 +40,7 @@
 #include "array_element.h"
 #include "global_names.h"  // global names
 #include "types/Struct_1405068c0_a0.h"
+#include "singletons.h"
 
 namespace {
 // Struct_1405083f0_queue_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -256,14 +257,6 @@ struct Struct_140246e80_lock {
     void* unk10;  // 10
 };
 static_assert(sizeof(Struct_140246e80_lock) == 0x18, "Struct_140246e80_lock layout");
-}
-namespace {
-// Struct_140246fe0_mgr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140246fe0_mgr_2 {
-    unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x8];  // 1F8  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140246fe0_mgr_2) == 0x200, "Struct_140246fe0_mgr_2 layout");
 }
 namespace {
 // Struct_140246fe0_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1044,28 +1037,12 @@ __forceinline void BucketLock(volatile long* p) {
 }
 }
 namespace {
-// Struct_140512840_cache_3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140512840_cache_3 {
-    unsigned char _pad_0[0x228];
-    unsigned int unk228;  // 228
-};
-static_assert(sizeof(Struct_140512840_cache_3) == 0x22C, "Struct_140512840_cache_3 layout");
-}
-namespace {
 // Struct_140512840_cache_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140512840_cache_2 {
     unsigned char _pad_0[0x1F8];
     unsigned char releaseQueue[0x8];  // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140512840_cache_2) == 0x200, "Struct_140512840_cache_2 layout");
-}
-namespace {
-// Struct_140512840_cache: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140512840_cache {
-    unsigned char _pad_0[0x228];
-    unsigned int unk228;  // 228
-};
-static_assert(sizeof(Struct_140512840_cache) == 0x22C, "Struct_140512840_cache layout");
 }
 namespace {
 // Struct_140512840_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1095,16 +1072,6 @@ struct Struct_140514060_vtbl {
     unsigned char queryName[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140514060_vtbl) == 0x58, "Struct_140514060_vtbl layout");
-}
-namespace {
-// Struct_140514060_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140514060_node {
-    unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-};
-static_assert(sizeof(Struct_140514060_node) == 0x28, "Struct_140514060_node layout");
 }
 extern "C" void ReleasePooledNodeRef(NiRefObject* node);  // 14024dc20
 extern "C" void sub_140513320(void* a1, void* a2, void* a3, BSResourceCacheSlot* a4, BGSTerrainChunk* a5);
@@ -1160,38 +1127,12 @@ struct FixedStr {
 
 }
 namespace {
-// Struct_1405148a0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405148a0_unk00 {
-    unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1405148a0_unk00) == 0x58, "Struct_1405148a0_unk00 layout");
-}
-namespace {
 // Struct_1405148a0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405148a0_cur {
     unsigned char _pad_0[0x10];
     int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405148a0_cur) == 0x14, "Struct_1405148a0_cur layout");
-}
-namespace {
-// Struct_1405148a0_ptr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405148a0_ptr {
-    Struct_1405148a0_unk00* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1405148a0_ptr) == 0x18, "Struct_1405148a0_ptr layout");
-}
-namespace {
-// Struct_140514e00_mgr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140514e00_mgr_2 {
-    unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x8];  // 1F8  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140514e00_mgr_2) == 0x200, "Struct_140514e00_mgr_2 layout");
 }
 namespace {
 // Struct_140514e00_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1525,20 +1466,13 @@ struct Struct_140eb62b0_p {
 static_assert(sizeof(Struct_140eb62b0_p) == 0x210, "Struct_140eb62b0_p layout");
 }
 extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
-extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
+extern "C" unsigned int BSRandom_UnsignedInt(BSRandom* rng, unsigned int n);  // 140ce44e0
 extern "C" unsigned int ArchiveManager_GetArchiveTypeFromFileExtension_b7230(const char* path);  // 140eb7230
 extern "C" char* Archive_GetFileString(void* self, unsigned long long sec, unsigned long long blk);  // 140eb8db0
 extern "C" void* BSHash_ctor(void* out, const char* path, int mode);  // 140ec4230
 extern "C" char* ArchiveManager_TrimFileName(void* p);  // 140ec4a80
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
-extern "C" unsigned DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
 extern "C" void* DAT_1433016c8;
 extern "C" char* DAT_1433017e8;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct ArchiveDirEntry {
@@ -1983,15 +1917,6 @@ struct Struct_141176780_base_2 {
     unsigned int index;  // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141176780_base_2) == 0x22C, "Struct_141176780_base_2 layout");
-}
-namespace {
-// Struct_141176780_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141176780_base {
-    unsigned char _pad_0[0x228];
-    unsigned int unk228;  // 228
-    unsigned char _pad_22C[0x4];
-};
-static_assert(sizeof(Struct_141176780_base) == 0x230, "Struct_141176780_base layout");
 }
 namespace {
 // Struct_141176780_first: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -2440,7 +2365,6 @@ void BSResource::ShutdownRetireQueue_Forced(long long) {
     SKD_FN(140432810);
     BSFaceGenDB_FlushReleases(true);
 }
-
 
 
 // sub_140506a30  name: BSResource::FlushDeferredEntries  // src: GUESS (confidence: medium) (cycles an 8-slot ring index, swaps out per-bucket lists under spinlock, releases each entry via BSRe)
@@ -3611,15 +3535,8 @@ check_found:
             EnterCriticalSection((LPCRITICAL_SECTION)(foundArchive.p + 0x1E0));
             fileCount = foundEntry->count;
         }
-        if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-            if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                MersenneTwister_ctor(g_MersenneTwister);
-                crt_atexit(AtExit_SharedRandomGenerator);
-                crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-            }
-        }
-        unsigned int randIdx = BSRandom_UnsignedInt(g_MersenneTwister, fileCount);  // src: GUESS (medium)
+        BSRandom* random = QInstance<BSRandom>();
+        unsigned int randIdx = BSRandom_UnsignedInt(random, fileCount);  // src: GUESS (medium)
         const char* fileName = Archive_GetFileString(foundArchive.p, dirIndex, randIdx);  // src: GUESS (medium)
         strcpy_s(outPath, 0x104, normPath);
         Struct_140eb62b0_lastSlash* lastSlash = (Struct_140eb62b0_lastSlash*)strrchr(outPath, '\\');  // src: GUESS (medium)

@@ -17,6 +17,7 @@
 #include "global_names.h"  // global names
 #include "types/BGSAssociationType.h"
 #include "types/IProcedureTreeExecState.h"
+#include "singletons.h"
 
 struct MemoryManager;
 namespace {
@@ -25,11 +26,8 @@ struct CreatureSounds;
 }
 extern "C" {
 extern char* DAT_14219ded8;
-extern char DAT_14219f250[];
 extern char DAT_14219fe00[];
-extern int DAT_1421a0590;
 extern char* DAT_1431e0458;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 
 Table* ScriptEventSourceHolder_ctor(Table* self) throw(...);
 void* TESDataHandler_GetFormOfTypeAtIndex(char* a1, unsigned char a2, unsigned int a3);
@@ -76,8 +74,6 @@ void BSTEventSource_Notify_ccba0(char* source, const unsigned* formId) throw(...
 char** BSFixedString_assign_b11e0(char** self, char** other);
 void operator_delete_sized(void* p, unsigned long long size);
 int crt_atexit(void (*func)(void));
-void crt_Init_thread_footer(int* guard);
-void crt_Init_thread_header(int* guard);
 void AtExit_EventSourceHolder();
 }
 namespace {
@@ -320,14 +316,7 @@ void TESNPC::CopyFromTemplateForms(TESForm* templateForm /* src: GUESS (medium) 
         return;
 
     const unsigned formId = npc.formID;
-    if (BookMenu_InitBook_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BookMenu_InitBook_guard);
-        if (BookMenu_InitBook_guard == -1) {
-            ScriptEventSourceHolder_ctor((Table*)g_ScriptEventSourceHolder);
-            crt_atexit(AtExit_EventSourceHolder);
-            crt_Init_thread_footer(&BookMenu_InitBook_guard);
-        }
-    }
+    QInstance<ScriptEventSourceHolder>();
     BSTEventSource_Notify_ccba0(g_TESNPC_CopyFromTemplateForms_data, &formId);  // a TESResolveNPCTemplatesEvent
 
     TESNPC* source = nullptr;

@@ -2,6 +2,7 @@
 #include "types/IAnimationGraphManagerHolder.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_140965950_DAT_143258430: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -18,26 +19,12 @@ static_assert(sizeof(Struct_140965950_DAT_143258430) == 0x138, "Struct_140965950
 }
 // One-time guarded init of the global state block at DAT_143258430 (per-thread TLS check, then field resets).
 extern "C" char* DAT_143258430;
-extern "C" int DAT_14219e520;
-extern "C" unsigned int DAT_14369a278;
-extern "C" char DAT_14219df30[];
 extern "C" char DAT_14219e388[];
-extern "C" void AtExit_FixedStrings(void);  // 14173cf60
 extern "C" char* FixedStrings_ctor(void*);  // 140224be0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 extern "C" void sub_140965950() throw(...) {
     if (MistMenu_pMenu) {
-        if (StatsMenu_InitSkills_guard > *(int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x2a08)) {
-            crt_Init_thread_header(&StatsMenu_InitSkills_guard);
-            if (StatsMenu_InitSkills_guard == -1) {
-                FixedStrings_ctor(g_FixedStrings);
-                crt_atexit(AtExit_FixedStrings);
-                crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
-            }
-        }
+        QInstance<FixedStrings>();
         ((IAnimationGraphManagerHolder*)&((Struct_140965950_DAT_143258430*)MistMenu_pMenu)->animationHolder[0])->NotifyAnimationGraph(g_strStopEffect);
         ((Struct_140965950_DAT_143258430*)MistMenu_pMenu)->isEffectStopped = 1;
         ((Struct_140965950_DAT_143258430*)MistMenu_pMenu)->fadeOutTimer = 0;

@@ -201,15 +201,6 @@ static_assert(sizeof(Struct_1403be3c0_unk18) == 0x34, "Struct_1403be3c0_unk18 la
 }
 
 namespace {
-// Struct_1403c05c0_activator: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403c05c0_activator {
-    unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
-};
-static_assert(sizeof(Struct_1403c05c0_activator) == 0x100, "Struct_1403c05c0_activator layout");
-}
-
-namespace {
 // Struct_1403c1570_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403c1570_node {
     unsigned char _pad_0[0x8];
@@ -516,9 +507,6 @@ struct Struct_1403c8c00_entry {
 static_assert(sizeof(Struct_1403c8c00_entry) == 0x18, "Struct_1403c8c00_entry layout");
 }
 
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" int DAT_14219e558;
-extern "C" char DAT_14219e550[];
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_14209c9d0[];
 extern "C" void* BGSLocalizedString_ctor_0d060(void* out, const char* name);  // 14020d060
@@ -526,13 +514,11 @@ extern "C" void* BGSLocalizedString_ctor_0d060(void* out, const char* name);  //
 #include "global_names.h"  // global names
 #include "types/Struct_TESNPC_headParts_el.h"
 #include "types/UI.h"
+#include "singletons.h"
 struct BGSSaveLoadGame;
 struct NiUpdateData;
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BSFixedString_Release_On_3dc30(void);  // 14173dc30
 extern "C" long long CreatureSounds_dtor(long long buckets);  // 1403aee80
 extern "C" void TESNPC_ClearHead(TESNPC* key);  // 1403c14a0
@@ -926,7 +912,6 @@ extern "C" char DAT_14209c960[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" float DAT_1417e2820;
 extern "C" void sub_140785130(char* self, TESObjectREFR* obj);
 extern "C" char* TESObjectREFR_Get3D2(TESObjectREFR* ref);  // 1402ebce0
 extern "C" void EHVectorConstructorIterator(void* ptr, u64 size, u64 count, void (*ctor)(void*), void (*dtor)(void*));  // 1415a7fc4
@@ -1113,19 +1098,8 @@ void TESNPC::InitializeData() {
     this->sleepOutfit = nullptr;
     this->defaultPackList = nullptr;
     this->crimeFaction = nullptr;
-    if (TESNPC_InitializeData_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&TESNPC_InitializeData_guard);
-        if (TESNPC_InitializeData_guard == -1) {
-            try {
-                BGSLocalizedString_ctor_0d060(g_BGSLocalizedString, str_Empty_19);
-                crt_atexit(BSFixedString_Release_On_3dc30);
-            } catch (...) {
-                throw;
-            }
-            crt_Init_thread_footer(&TESNPC_InitializeData_guard);
-        }
-    }
-    BSFixedString_assign_b11e0((char**)&this->shortName, (char**)g_BGSLocalizedString);
+    BGSLocalizedString* emptyText = QEmptyString<BGSLocalizedString>();
+    BSFixedString_assign_b11e0((char**)&this->shortName, (char**)emptyText);
     *(unsigned short*)&this->bodyTintColor.red = 0;
     this->bodyTintColor.blue = 0;
     void* faceBlock = this->faceData;  // src: GUESS (medium)

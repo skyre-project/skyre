@@ -84,6 +84,7 @@
 #include "types/ExtraDataList.h"
 #include "types/TESPackage.h"
 #include "types/EffectSetting.h"
+#include "singletons.h"
 
 namespace {
 // Struct_14086aca0_form_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -153,15 +154,6 @@ struct Struct_1402e6af0_node {
     unsigned char outputModel[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e6af0_node) == 0x28, "Struct_1402e6af0_node layout");
-}
-
-namespace {
-// Struct_140802310_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140802310_body {
-    unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140802310_body) == 0x158, "Struct_140802310_body layout");
 }
 
 namespace {
@@ -244,42 +236,6 @@ static_assert(sizeof(Struct_140801650_this) == 0x108, "Struct_140801650_this lay
 }
 
 namespace {
-// Struct_140802310_entity: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140802310_entity {
-    unsigned char _pad_0[0x160];
-    unsigned char unk160;  // 160
-};
-static_assert(sizeof(Struct_140802310_entity) == 0x161, "Struct_140802310_entity layout");
-}
-
-namespace {
-// Struct_140802310_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140802310_objectReference {
-    unsigned char _pad_0[0xC8];
-    float unkC8;  // C8
-};
-static_assert(sizeof(Struct_140802310_objectReference) == 0xCC, "Struct_140802310_objectReference layout");
-}
-
-namespace {
-// Struct_14085ca40_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14085ca40_DAT_143254a78 {
-    unsigned char _pad_0[0x38];
-    void* unk38;  // 38
-};
-static_assert(sizeof(Struct_14085ca40_DAT_143254a78) == 0x40, "Struct_14085ca40_DAT_143254a78 layout");
-}
-
-namespace {
-// Struct_140866600_charA: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140866600_charA {
-    unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140866600_charA) == 0xC8, "Struct_140866600_charA layout");
-}
-
-namespace {
 // Struct_14086aca0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14086aca0_form {
     unsigned char _pad_0[0x90];
@@ -301,15 +257,6 @@ struct Struct_1408ed620_vec {
     unsigned long long unk10;  // 10
 };
 static_assert(sizeof(Struct_1408ed620_vec) == 0x18, "Struct_1408ed620_vec layout");
-}
-
-namespace {
-// Struct_140a56710_vmVtable_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140a56710_vmVtable_2 {
-    unsigned char _pad_0[0x158];
-    unsigned char unk158[0x8];  // 158  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140a56710_vmVtable_2) == 0x160, "Struct_140a56710_vmVtable_2 layout");
 }
 
 namespace {
@@ -425,49 +372,11 @@ static_assert(sizeof(Struct_1402e6af0_descriptor) == 0x18, "Struct_1402e6af0_des
 }
 
 namespace {
-// Struct_1407dd840_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407dd840_candidate {
-    unsigned char _pad_0[0x218];
-    unsigned int unk218;  // 218
-    unsigned char _pad_21C[0x4];
-};
-static_assert(sizeof(Struct_1407dd840_candidate) == 0x220, "Struct_1407dd840_candidate layout");
-}
-
-namespace {
-// Struct_140802310_hitNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140802310_hitNode {
-    unsigned char _pad_0[0x18];
-    void* unk18;  // 18
-};
-static_assert(sizeof(Struct_140802310_hitNode) == 0x20, "Struct_140802310_hitNode layout");
-}
-
-namespace {
-// Struct_1408669a0_lhsRes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408669a0_lhsRes {
-    unsigned char _pad_0[0x4];
-    float unk04;  // 04
-};
-static_assert(sizeof(Struct_1408669a0_lhsRes) == 0x8, "Struct_1408669a0_lhsRes layout");
-}
-
-namespace {
 // Struct_140869190_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140869190_holder {
     void* handler;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140869190_holder) == 0x8, "Struct_140869190_holder layout");
-}
-
-namespace {
-// Struct_1408f1ef0_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408f1ef0_tlsBase {
-    unsigned char _pad_0[0x2A08];
-    unsigned int initThreadEpoch;  // 2A08  src: GUESS (medium)
-    unsigned char _pad_2A0C[0x4];
-};
-static_assert(sizeof(Struct_1408f1ef0_tlsBase) == 0x2A10, "Struct_1408f1ef0_tlsBase layout");
 }
 
 namespace {
@@ -513,7 +422,6 @@ static_assert(sizeof(Struct_140a56910_functor) == 0x28, "Struct_140a56910_functo
 }
 
 extern "C" void BGSSaveLoadGame_RemoveChanges(void*, TESObjectREFR*);  // 140616ee0
-extern "C" BGSSaveLoadGame* DAT_143223e18;
 extern "C" bool TESObjectCELL_GetPersistentCell(void* o);  // 1402bb140
 extern "C" int TESObjectCELL_GetGroupSubBlockKey(void* o);  // 1402b96b0
 extern "C" char DAT_142078250[];
@@ -865,8 +773,6 @@ extern "C" void NiPick_dtor(char* self);  // 140f1f8d0
 extern "C" unsigned long long NiPick_PickObjects(int* self, void* param_2, void* param_3, char resetCount);  // 140f1f920
 extern "C" void sub_140f1fb50(char* self, char flag);
 extern "C" bool bhkCharacterController_CheckInsideOfObject(unsigned long long a);  // 1410663f0
-extern "C" float DAT_14185c194;
-extern "C" float DAT_141b5be00;
 extern "C" char DAT_14331d828[];
 namespace {
 
@@ -942,7 +848,6 @@ extern "C" bool Actor_PerformDefaultAction(void* actor, int* id, void* outEvent)
 extern "C" Obj_1407d9f90* AnimationFileManagerSingleton_RequestAnimationSet_e75d0(char* self, int id, char* src, int key, void* fn, void* ctx0, void* ctx1, bool limited);  // 140be75d0
 extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);  // 14173dc40
 extern "C" void sub_140543c10(void* self, char* ptr, void* ev, char* a3, void* out);
-extern "C" int DAT_14219e548;
 extern "C" void* DAT_14219e540;
 extern "C" void* DAT_1431e09f8;
 extern "C" void* DAT_1431e0b30;
@@ -955,7 +860,6 @@ struct Hold {
 }
 extern "C" void TESObjectREFR_SetLocationOnReference(TESObjectREFR* self, const float* pos);  // 1402f0ef0
 extern "C" void BGSFootIkRaycastInterfaceDB_GetCastResults(void* a, void* b, char* c);  // 14054abe0
-extern "C" void* DAT_1431df418;
 extern "C" void sub_140669150(void*, void*);
 extern "C" void Hazard_KillNow(void*);  // 1407eec00
 extern "C" float TESHavokUtilities_ScaleGameplayImpulseForce(float x, bhkRefObject* a2, bool a3);  // 1404047c0
@@ -963,29 +867,6 @@ extern "C" void hkpEntity_Activate(char* self);  // 140b4aff0
 extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
 extern "C" bool IsDynamicMotionType(int* a1);  // 14105a590
-extern "C" float DAT_1417fde5c;
-extern "C" float DAT_141b5be14;
-extern "C" float DAT_141b5be60;
-namespace {
-struct WorldLockGuard {
-    char* world;
-    int flag;
-
-    __forceinline WorldLockGuard(char* w) : world(w), flag(1) {
-        char* lock = (char*)((ahkpWorld*)w)->userData;  // src: GUESS (medium)
-        if (lock)
-            bhkWorld_LockForWrite(lock);
-    }
-
-    __forceinline ~WorldLockGuard() {
-        if (flag == 1) {
-            char* lock = (char*)((ahkpWorld*)world)->userData;  // src: GUESS (medium)
-            if (lock)
-                bhkWorld_UnlockForWrite(lock);
-        }
-    }
-};
-}
 extern "C" float Actor_GetActorWidthOrRefDiameter(void* self);  // 140685970
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
 extern "C" char sub_14085bfa0(void* owner, int id, int* in, float* window);
@@ -994,18 +875,6 @@ extern "C" char CombatUtilities_CheckNavmeshLocation(void* tmp, void* pos);  // 
 extern "C" char BSPathingLocation_HasNavMeshData(void* tmp);  // 1411b7080
 extern "C" void BSPathingLocation_dtor_b6ab0(void* tmp);  // 1411b6ab0
 extern "C" long long CombatTargetMap_ReserveTarget(void* owner, int id, int* in, float* window);  // 14085c1a0
-extern "C" void* DAT_143254a78;
-extern "C" Pathing* DAT_1431df208;
-extern "C" float DAT_1420a2380;
-extern "C" float DAT_1420a2398;
-extern "C" float DAT_1420a23c8;
-extern "C" float DAT_1420a23b0;
-namespace {
-struct Tmp {
-    char d[0x68];
-    ~Tmp() { BSPathingLocation_dtor_b6ab0(d); }
-};
-}
 static inline float wrap(float a) {
     while (a < 0.0f) a += 6.2831855f;
     while (a > 6.2831855f) a += -6.2831855f;
@@ -1013,12 +882,10 @@ static inline float wrap(float a) {
 }
 extern "C" bool ActorState_DoGetMoveModeBits(void*, int);  // 1406e1530
 extern "C" float CombatUtilities_GetAttackerTargetExtents(Actor*, Actor*);  // 1408669a0
-extern "C" float DAT_1420a6ab8;
 extern "C" float Actor_GetCachedScaledBoundExtent(Actor*);  // 1406859f0
 typedef void* (*vfn_t)(void*, void*);
 extern "C" float sub_1406874a0(char* a);
 extern "C" float ScaleFloatByGlobalFactor(float v);  // 14041f5c0
-extern "C" TESObjectWEAP* DAT_1431df2c0;
 extern "C" unsigned char Actor_CanLookAtTarget(char* self);  // 1406a6be0
 extern "C" float Actor_GetTurningSpeed(char* self);  // 140685cd0
 extern "C" char* Actor_QMovementControllerNPC(char* obj /* src: GUESS (low) */);  // 1406a51b0
@@ -1064,24 +931,10 @@ extern "C" float DAT_1420a0e98;
 extern "C" float DAT_1418121c8;
 extern "C" float CombatAIFormulas_Interpolate_ByFactor(float a, float b, float c);  // 1408f1b70
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
-extern "C" void AtExit_SharedRandomGenerator(void);  // 14173f640
-extern "C" char DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
-extern "C" float DAT_1420a1df8;
-extern "C" float DAT_1420a1de0;
-extern "C" float DAT_1417f7cf0;
-extern "C" float DAT_14182480c;
-extern "C" float DAT_1420a1e10;
-extern "C" float DAT_1420a1e88;
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" float BSRandom_Float(float a, float b);  // 1401d6e40
 extern "C" void CombatUtilities_CalculateDistanceSquared_6a730(Actor* a, Actor* b);  // 14086a730
 extern "C" float CombatAIFormulas_CalcModifiedOffensiveMult(char* p);  // 1408f1ad0
-extern "C" float DAT_1420a2bc0;
-extern "C" float DAT_141b5be28;
-extern "C" float DAT_1420a2b78;
-extern "C" float DAT_1420a2b90;
-extern "C" float DAT_1420a2ba8;
 typedef float (*FnFloat2)(void*, void*);
 extern "C" float CombatAIFormulas_CalcDefensiveMult(char*);  // 1408f1b50
 extern "C" bool CombatUtilities_IsActorUsingMagic(Actor* self);  // 140868e80
@@ -2257,14 +2110,7 @@ void TESObjectREFR::SetHandNodesMagnitude(NiAVObject* node /* src: GUESS (medium
 __int64 TESObjectREFR::SendAnimationEvent(int* id /* src: GUESS (medium) */, char* eventData /* src: GUESS (low) */, int formId /* src: GUESS (low) */, int key /* src: GUESS (low) */, void* fn /* src: GUESS (low) */, void* ctx0 /* src: GUESS (low) */, Opaque_1407d9f90_ctx1* ctx1 /* src: GUESS (low) */, bool limited /* src: GUESS (low) */) {
     SKD_FN(1407d9f90);
     __int64 result = 0;  // src: GUESS (high)
-    if (PathFollowerStatePlayIdle_LoadGame_guard > *(int*)((char*)((char**)__readgsqword(0x58))[(*(unsigned int*)&g_tls_index)] + 0x2A08)) {
-        crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-        if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-            BSFixedString_ctor_b0f90((char**)&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-            crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
-            crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-        }
-    }
+    QEmptyString<::BSFixedString>();
     Hold hold;  // src: GUESS (medium)
     if (g_AnimationSetDataSingleton_ctor_ptr && g_pAnimationFileManagerSingleton &&
         (Actor_PerformDefaultAction(this, id, hold.b) || ((Struct_1407d9f90_eventData*)eventData)->count != 0)) {

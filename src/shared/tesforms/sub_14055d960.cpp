@@ -9,6 +9,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_14055d960_unk00: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -51,18 +52,11 @@ extern "C" char sub_14080e1d0(void* self, void* a2, void* a3);
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a1);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void AtExit_FixedStrings();  // 14173cf60
 
 extern "C" char vtbl_1418058c0[];
-extern "C" char DAT_14219df30[];
 extern "C" char DAT_14219e378[];
-extern "C" int DAT_14219e520;
 
 extern "C" __declspec(thread) char* tls_currentThread;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 
@@ -189,14 +183,7 @@ extern "C" void sub_14055d960(Struct_14055d960* objPtr /* src: GUESS (medium) */
     BGSActionData actionData(refPtr, 6);  // src: GUESS (medium)
     float val = 0.0f;  // src: GUESS (medium)
     if (CombatAnimation_Check((char*)&actionData)) {
-        if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&StatsMenu_InitSkills_guard);
-            if (StatsMenu_InitSkills_guard == -1) {
-                FixedStrings_ctor(g_FixedStrings);
-                crt_atexit(AtExit_FixedStrings);
-                crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
-            }
-        }
+        QInstance<FixedStrings>();
         if (sub_14080e1d0(&actionData, g_Actor_UpdateMovementActionValue_data, &val)) {
             ((Struct_14055d960_unk00*)objPtr->aimController)->actionValue = val;
         }

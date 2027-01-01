@@ -49,6 +49,7 @@
 #include "types/BGSReferenceEffect.h"
 #include "array_element.h"
 #include "types/TESRegionList.h"
+#include "singletons.h"
 
 namespace {
 // Struct_140412df0_w0_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -168,17 +169,6 @@ struct Struct_140414cf0_weatherBits {
 static_assert(sizeof(Struct_140414cf0_weatherBits) == 0x673, "Struct_140414cf0_weatherBits layout");
 }
 
-namespace {
-// Struct_140414b00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140414b00_self {
-    unsigned char _pad_0[0x108];
-    unsigned long long unk108;          // 108
-    unsigned int unk110;                // 110
-    unsigned char _pad_114[0xC0];
-    int unk1D4;  // 1D4
-};
-static_assert(sizeof(Struct_140414b00_self) == 0x1D8, "Struct_140414b00_self layout");
-}
 struct Main;
 struct SceneGraph;
 struct TESWaterSystem;
@@ -495,7 +485,7 @@ extern "C" void Sky_UpdateEffects(char* self);  // 1404182d0
 extern "C" float Calendar_GetHour(const Calendar* self);  // 140645fe0
 extern "C" unsigned Calendar_GetDaysPassed(void* self);  // 140646000
 extern "C" char* sub_14065c8d0();
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
 extern "C" void ImageSpaceManager_SetBaseData(char* a, unsigned long long b);  // 1414eeaf0
 extern "C" void ImageSpaceBaseData_Blend(void* out, void* a, void* b, float t);  // 141536c70
@@ -657,19 +647,13 @@ extern "C" long long NiColor_Clamp(float* p);  // 140ef2e80
 extern "C" PlayerRegionState* DAT_1421a36f0;
 extern "C" float DAT_1431e0d98;
 extern "C" float DAT_1431e0d9c;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
-extern "C" char DAT_14219d180[];
-extern "C" int DAT_14219deb8;
 extern "C" char DAT_14219ddf9;
 extern "C" void* DAT_14219d768;
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" void DestroyDefaultObjectManagerAtExit();  // 14173c080
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" int crt_atexit(void (*func)());  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 namespace {
 struct AllocFunctor {
     void* vtable;  // src: GUESS (medium) (allocator vtable slot)
@@ -736,7 +720,7 @@ __forceinline bool IsTimeForChange(const Sky* sky) { return HoursSinceChange(sky
 
 // The longer a weather has lasted, the less likely it goes on.
 __forceinline bool ContinuesByChance(const Sky* sky) {
-    const float roll = (float)BSRandom_UnsignedInt(((unsigned int* (*)())GetSharedRandomGenerator)(), 0xFFFFFFFF) * 2.3283064e-10f;
+    const float roll = (float)BSRandom_UnsignedInt((BSRandom*)GetSharedRandomGenerator(), 0xFFFFFFFF) * 2.3283064e-10f;
     return roll > HoursSinceChange(sky) / WeatherDuration(sky->currentClimate);
 }
 
@@ -1340,7 +1324,7 @@ after_blend:
                     float windBest = windDirRange;
                     s64 windTrials = 4;
                     do {
-                        unsigned int* rng = (unsigned int*)GetSharedRandomGenerator();
+                        BSRandom* rng = (BSRandom*)GetSharedRandomGenerator();
                         unsigned r = BSRandom_UnsignedInt(rng, 0xFFFFFFFFu);
                         float windOffset = (((float)r * 2.3283064e-10f) * windSpan + windMin) - windDirBase;
                         float windDist = fabsf(windOffset);
@@ -1900,7 +1884,7 @@ void Sky::UpdateWind() {
             float rangeSpan = (angleRange + baseAngle) - rangeLow;  // src: GUESS (high) window width
             s64 sampleCount = 4;  // src: GUESS (high) loop counter
             do {
-                unsigned* rng = (unsigned*)GetSharedRandomGenerator();
+                BSRandom* rng = (BSRandom*)GetSharedRandomGenerator();
                 u64 randomRaw = BSRandom_UnsignedInt(rng, 0xFFFFFFFFu);  // src: GUESS (medium) raw random value [retyped randomRaw -> u64: GUESS (confidence: low), read off the code]
                 float sample = (((float)(int64_t)randomRaw * 2.3283064365386963e-10f) * rangeSpan + rangeLow) - baseAngle;  // src: GUESS (medium) random offset in window
                 float diff = fabsf(sample);
@@ -2326,14 +2310,7 @@ void Sky::PreloadWorldMapSkyTextures() {
     if ((int)self->storedWorldMapCloudTextures.size != 0)
         return;
 
-    if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-        if (Papyrus_ObjectReference_Say_guard == -1) {
-            BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
-            crt_atexit(DestroyDefaultObjectManagerAtExit);
-            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-        }
-    }
+    QInstance<BGSDefaultObjectManager>();
 
     Opaque_140418880_initialRef* initialRef = 0;  // src: GUESS (medium) (default ref seeded into +0x48/+0x58 when flag byte is set)
     if (g_Clouds_CollectTexturePaths_flag)

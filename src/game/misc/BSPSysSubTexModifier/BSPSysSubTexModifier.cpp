@@ -19,6 +19,7 @@
 #include <new>
 #include "global_names.h"  // global names
 #include "new_object.h"
+#include "singletons.h"
 
 extern "C" char DAT_141a731c8[];
 MADE_BY(NiPSysModifier, 0x50, 140fa12b0);
@@ -71,27 +72,11 @@ struct StrGuard {
     ~StrGuard() { BSFixedString_Release((clib::BSFixedString*)&s); }
 };
 }
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" int DAT_14219f1dc;
-extern "C" unsigned DAT_14219e810[];
 extern "C" float DAT_1417f7cf0;
 extern "C" float BSRandom_Float(float a, float b);  // 1401d6e40
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
-namespace {
-struct InitGuard {
-    int* g;
-    __forceinline ~InitGuard() {
-        if (g) crt_Init_thread_footer(g);
-    }
-};
-}
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" unsigned DAT_14369a278;
 struct MemoryManager;
 // 140cde250
 // 140cde250
@@ -200,15 +185,8 @@ unsigned int BSPSysSubTexModifier::Update(float time /* src: GUESS (medium) */, 
                 uint16_t newTick;  // src: GUESS (low)
                 if (ticks == -1) {
                     float spawnRange = this->frameCountFudge;  // src: GUESS (low)
-                    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-                        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-                        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                            InitGuard guard{&ImageSpaceEffectTemporalAA_Render_guard};
-                            MersenneTwister_ctor((char*)g_MersenneTwister);
-                            crt_atexit(AtExit_SharedRandomGenerator);
-                        }
-                    }
-                    unsigned rawRand = BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFFu);  // src: GUESS (low)
+                    BSRandom* random = QInstance<BSRandom>();
+                    unsigned rawRand = BSRandom_UnsignedInt(random, 0xFFFFFFFFu);  // src: GUESS (low)
                     newTick = (uint16_t)(int)((float)(int64_t)rawRand * scale * spawnRange + this->frameCount);
                     ((Struct_141003440_particleBase*)((char*)particleBase + offset))->frameTotal = newTick;
                 } else {

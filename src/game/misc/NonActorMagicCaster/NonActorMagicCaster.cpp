@@ -46,26 +46,7 @@ struct Struct_1405d90c0_unk00 {
 static_assert(sizeof(Struct_1405d90c0_unk00) == 0x60, "Struct_1405d90c0_unk00 layout");
 }
 
-namespace {
-// Struct_1405d8e80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405d8e80_self {
-    unsigned char _pad_0[0x50];
-    unsigned int unk50;  // 50
-};
-static_assert(sizeof(Struct_1405d8e80_self) == 0x54, "Struct_1405d8e80_self layout");
-}
 struct Opaque_1405d9790_manager;
-
-namespace {
-// Struct_1405d9020_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405d9020_self {
-    unsigned char _pad_0[0x48];
-    unsigned long long unk48;           // 48
-    unsigned int unk50;                 // 50
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_1405d9020_self) == 0x58, "Struct_1405d9020_self layout");
-}
 
 namespace {
 // Struct_1405d91e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -78,19 +59,7 @@ static_assert(sizeof(Struct_1405d91e0_self) == 0x50, "Struct_1405d91e0_self layo
 
 #include <stdint.h>
 #include "global_names.h"  // global names
-namespace {
-// Struct_1405d90c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405d90c0_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x20];
-    void* unk28;  // 28
-    unsigned char _pad_30[0x18];
-    void* unk48;                        // 48
-    unsigned int unk50;                 // 50
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_1405d90c0_self) == 0x58, "Struct_1405d90c0_self layout");
-}
+#include "singletons.h"
 extern "C" uint32_t* BSPointerHandleManager_GetHandle(uint32_t* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" void MagicCaster_PrepareCastingSounds(long long* self, MagicItem* arg);  // 1405cd900
 extern "C" void MagicCaster_CastSpellImmediate(void* self, MagicItem* spell, bool noHitEffectArt, TESObjectREFR* target, float effectiveness, bool hostileEffectivenessOnly, float overrideMagnitude);  // 1405ca500
@@ -112,14 +81,7 @@ extern "C" char DAT_1420de278[];
 extern "C" char DAT_1420df628[];
 struct Obj;
 extern "C" NiNode* BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void FixedStrings_ctor(void* p);  // 140224be0
-extern "C" void AtExit_FixedStrings(void);  // 14173cf60
-extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14219e520;
-extern "C" char DAT_14219df30[];
 extern "C" char DAT_14219e138[];
 extern "C" void* NonActorMagicCaster_RemoveTargetRef(void* manager /* src: GUESS (low) */, void* target /* src: GUESS (low) */);  // 1405d9370
 extern "C" void MagicCaster_dtor_ca050(void*);  // 1405ca050
@@ -292,19 +254,7 @@ long long NonActorMagicCaster::GetMagicNode_1405d91e0() {
         return 0;
     if (!holder->Get3D2())
         return 0;
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    if (StatsMenu_InitSkills_guard > tlsBlock->initThreadEpoch) {
-        crt_Init_thread_header(&StatsMenu_InitSkills_guard);
-        if (StatsMenu_InitSkills_guard == -1) {
-            try {
-                FixedStrings_ctor(g_FixedStrings);
-                crt_atexit(AtExit_FixedStrings);
-                crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
-            } catch (...) {
-                throw;
-            }
-        }
-    }
+    QInstance<FixedStrings>();
     NiAVObject* lookupObj = ((TESObjectREFR*)self->casterObject)->Get3D2();  // src: GUESS (low)
     NiNode* magicNode = BSUtilities_GetObjectByName((Obj*)lookupObj, g_NonActorMagicCaster_GetMagicNode_data, true);  // src: GUESS (medium)
     if (magicNode)

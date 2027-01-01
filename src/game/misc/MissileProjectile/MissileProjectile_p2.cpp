@@ -40,6 +40,7 @@
 #include "types/bhkWorldObject.h"
 #include "types/HavokCollidableRecord.h"
 #include "types/TESObjectCELL.h"
+#include "singletons.h"
 
 namespace {
 // Struct_1407f43a0_pSaveLoadGame: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -216,27 +217,21 @@ extern "C" long long Projectile_Sync3DWithReference(char* self, char buildMatrix
 extern "C" void VATS_SetLastProjectile(char* self, void* a);  // 140808140
 extern "C" void MissileProjectile_ProcessBounce(char* self);  // 1407f2c00
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(void* rng, unsigned n);  // 140ce44e0
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" void NiAVObject_Update(char* self, void* arg);  // 140ee0930
 extern "C" char bhkWorld_RemoveObjects(char* obj, unsigned char b, unsigned char force);  // 14104ca70
 extern "C" char bhkWorld_UpdatePosition(char* a1, char a2, char a3);  // 14104cc30
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void DestroyDefaultObjectManagerAtExit(void);  // 14173c080
-extern "C" void AtExit_SharedRandomGenerator(void);  // 14173f640
 extern "C" char DAT_1417ed6c0[];
 extern "C" char DAT_1420a4aa8[];
 extern "C" char DAT_1420a4ac0[];
 extern "C" char DAT_1420a63e0[];
-extern "C" char DAT_14219d180[];
 extern "C" char DAT_14219da80[];
 extern "C" char DAT_14219de5c[];
-extern "C" char DAT_14219deb8[];
-extern "C" char DAT_14219e810[];
-extern "C" char DAT_14219f1dc[];
 extern "C" char DAT_1431a5720[];
 extern "C" char DAT_1431df300[];
 extern "C" char DAT_143223e18[];
@@ -423,24 +418,6 @@ struct Struct_1407f3080_mine {
     Struct_1407f3080_rbB* rbB;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407f3080_mine) == 0x18, "Struct_1407f3080_mine layout");
-}
-namespace {
-// Struct_1407f3080_p3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407f3080_p3 {
-    unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x4];           // 7C  src: SHAPE (embedded object: address only)
-    float unk80;                        // 80
-    unsigned char _pad_84[0x8];
-    float unk8C;  // 8C
-    unsigned char _pad_90[0x8];
-    float unk98;  // 98
-    unsigned char _pad_9C[0x4];
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
-    float unkAC;                        // AC
-};
-static_assert(sizeof(Struct_1407f3080_p3) == 0xB0, "Struct_1407f3080_p3 layout");
 }
 namespace {
 // Struct_1407f3080_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -678,14 +655,7 @@ void MissileProjectile::ProcessStick() {
             TESAmmo* ammoRecord = this->ammoSource;  // src: GUESS (low)
             if (ammoRecord && ((~(ammoRecord->data_110.flags >> 1)) & 1) != 0) {
                 BGSKeywordForm* form = &static_cast<BGSKeywordForm&>(*ammoRecord);  // src: GUESS (low)
-                if (*(int*)Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-                    crt_Init_thread_header((int*)Papyrus_ObjectReference_Say_guard);
-                    if (*(int*)Papyrus_ObjectReference_Say_guard == -1) {
-                        BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-                        crt_atexit(DestroyDefaultObjectManagerAtExit);
-                        crt_Init_thread_footer((int*)Papyrus_ObjectReference_Say_guard);
-                    }
-                }
+                QInstance<BGSDefaultObjectManager>();
                 BGSKeyword* kw = nullptr;  // src: GUESS (low)
                 if (*(char*)g_MissileProjectile_ProcessStick_flag != 0) kw = (BGSKeyword*)*(void**)g_MissileProjectile_ProcessStick_ptr;
                 if (!form->HasKeyword(kw)) {
@@ -696,15 +666,8 @@ void MissileProjectile::ProcessStick() {
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&shooterHandle, &shooter);
                     if (shooter && shooter == *(char**)TESObjectREFR_pPlayerRefr)
                         BGSEntryPoint_HandleEntryPoint(0x15, g_pPlayer, &chance);
-                    if (*(int*)ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-                        crt_Init_thread_header((int*)ImageSpaceEffectTemporalAA_Render_guard);
-                        if (*(int*)ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                            MersenneTwister_ctor(g_MersenneTwister);
-                            crt_atexit(AtExit_SharedRandomGenerator);
-                            crt_Init_thread_footer((int*)ImageSpaceEffectTemporalAA_Render_guard);
-                        }
-                    }
-                    unsigned int rnd = BSRandom_UnsignedInt(g_MersenneTwister, 0x64);  // src: GUESS (medium)
+                    BSRandom* random = QInstance<BSRandom>();
+                    unsigned int rnd = BSRandom_UnsignedInt(random, 0x64);  // src: GUESS (medium)
                     if (!((float)(unsigned long long)rnd >= chance))
                         hitRef->AddHitAmmoToInventory(this->ammoSource);
                 }

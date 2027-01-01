@@ -16,14 +16,6 @@ struct Struct_p_a0_36 {
 };
 }
 
-namespace {
-// Struct_140407460_slot: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140407460_slot {
-    unsigned char _pad_0[0x2A08];
-    int initThreadEpoch;  // 2A08  src: GUESS (medium)
-};
-}
-
 // Opaque_140407460_smartOut: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140407460_smartOut;
 
@@ -35,17 +27,12 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int id);  // 1401e5860
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* a, void* out);  // 14017ed00
 extern "C" void BSTEventSource_Notify_096c0(void* self, void* pair);  // 1404096c0
 extern "C" void* ScriptEventSourceHolder_ctor(void* p);  // 1401acfc0
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*fn)());  // 1415a7930
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 struct MemoryManager;
 struct TESForm;
-extern "C" void dtor_14173f650();
 extern "C" unsigned long _tls_index;
-extern "C" int DAT_1421a0590;
-extern "C" char DAT_14219f250[];
 extern "C" char DAT_1421a02d0[];
 
 namespace {
@@ -94,7 +81,6 @@ extern "C" void sub_140407460(int* self, Opaque_140407460_source* source /* src:
                 } while (idx < self[2]);
             }
             if (count) {
-                u64* slot = (unsigned long long*)__readgsqword(0x58) + _tls_index;  // src: GUESS (low)
                 unsigned* idIt = formIds;  // src: GUESS (medium)
                 u64 remaining = count;  // src: GUESS (medium)
                 do {
@@ -106,14 +92,7 @@ extern "C" void sub_140407460(int* self, Opaque_140407460_source* source /* src:
                             Opaque_140407460_smartOut* smartOut = (Opaque_140407460_smartOut*)refObj->GetHandle((unsigned*)tmpBuf);  // src: GUESS (low)
                             Handle handle1;  // src: GUESS (medium)
                             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(smartOut, &handle1);
-                            if (BookMenu_InitBook_guard > ((Struct_140407460_slot*)(*slot))->initThreadEpoch) {
-                                crt_Init_thread_header(&BookMenu_InitBook_guard);
-                                if (BookMenu_InitBook_guard == -1) {
-                                    ScriptEventSourceHolder_ctor(g_ScriptEventSourceHolder);
-                                    crt_atexit(dtor_14173f650);
-                                    crt_Init_thread_footer(&BookMenu_InitBook_guard);
-                                }
-                            }
+                            QInstance<ScriptEventSourceHolder>();
                             Pair pr(ownerHandle, handle1);  // src: GUESS (medium)
                             BSTEventSource_Notify_096c0(g_FormList_NotifyFormRefsOfOwner_data, &pr);
                         }

@@ -57,13 +57,11 @@ static_assert(sizeof(Struct_14090f1e0_node) == 0x18, "Struct_14090f1e0_node layo
 extern "C" float ConsoleLog_Print(void* a, void* b, va_list ap);  // 14090f1e0
 extern "C" __declspec(dllimport) int __stdio_common_vsprintf(unsigned __int64 options, char* buf, size_t size,
                                                              const char* fmt, void* locale, char* va);
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);  // 14173dc40
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "creator_managers.h"
+#include "singletons.h"
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
@@ -73,8 +71,6 @@ extern "C" bool BSString_Set_0d710(char* self, const char* src, unsigned reserve
 extern "C" void* BSString_Append_497e0(void* self, const char* str);  // 1401497e0
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" char* DAT_1421a05c0;
-extern "C" char* DAT_14219e540;
-extern "C" int DAT_14219e548;
 
 // sub_14090f1b0  name: ConsoleLog::PrintLine  // src: LE_MAP (?PrintLine@ConsoleLog@@QAAXPBDZZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14090f1b0 -- printf-style variadic forwarder: f(a, b, ...) { va_list ap; va_start(ap, b);
@@ -141,15 +137,8 @@ int ConsoleLog::Print(const char* fmt /* src: GUESS (high) */, char* ap /* src: 
         } else {
             Struct_14090f1e0_entry* entry = (Struct_14090f1e0_entry*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
             if (entry) {
-                if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
-                    crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-                    if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-                        BSFixedString_ctor_b0f90(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, dflt);
-                        crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
-                        crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-                    }
-                }
-                BSFixedString_ctor_b1040((void**)entry, (void* const*)&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
+                BSFixedString* emptyString = QEmptyString<BSFixedString>();
+                BSFixedString_ctor_b1040((void**)entry, (void* const*)emptyString);
                 entry->messageType = 0xE;
                 entry->category = nullptr;
                 entry->isPooled = 1;

@@ -22,17 +22,11 @@
 #include "skd_ints.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
+#include "singletons.h"
 // Opaque_1405d56c0_smartObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405d56c0_smartObj;
 extern "C" void ScriptEventSourceHolder_ctor(void* p);  // 1401acfc0
 extern "C" void BSTEventSource_Notify_d61c0(void* table, void* refSlot);  // 1405d61c0
-extern "C" void _Init_thread_header(int*);
-extern "C" void _Init_thread_footer(int*);
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" int atexit(void (*)());
-extern "C" void dtor_14173f650();
-extern "C" int DAT_1421a0590;
-extern "C" char DAT_14219f250[];
 extern "C" char DAT_1421a0430[];
 namespace {
 struct Ref {
@@ -65,14 +59,7 @@ void MagicUtilities::SendSwitchRaceComplete(Actor* self) {
         Ref ptrRef;  // src: GUESS (medium) (intrusive-ref holder filled by GetSmartPointer)
         // BSPointerHandleManagerInterface::GetSmartPointer
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(smartObj, &ptrRef.p);
-        if (BookMenu_InitBook_guard > _Init_thread_epoch) {
-            _Init_thread_header(&BookMenu_InitBook_guard);
-            if (BookMenu_InitBook_guard == -1) {
-                ScriptEventSourceHolder_ctor(g_ScriptEventSourceHolder);
-                atexit(dtor_14173f650);
-                _Init_thread_footer(&BookMenu_InitBook_guard);
-            }
-        }
+        QInstance<ScriptEventSourceHolder>();
         {
             Ref tableRef;  // src: GUESS (medium) (second ref copy handed to the table call)
             tableRef.p = ptrRef.p;

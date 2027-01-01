@@ -19,6 +19,7 @@
 #include <string.h>
 #include "types/BGSSoundOutput__DynamicAttenuationCharacteristics.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_14032be90_arr_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -132,15 +133,8 @@ struct IAllocatorFunctor_14032c330;
 extern "C" unsigned int GetGlobal_5a420();  // 14055a420
 extern "C" unsigned int GetGlobal_5a430();  // 14055a430
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" void* vtbl_141835d38[];
-extern "C" int DAT_14219f1dc;
-extern "C" char DAT_14219e810[];
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct FunctorGuard {
@@ -405,16 +399,9 @@ bool BGSStandardSoundDef::DoResolve(void* resolution__p /* src: GUESS (high) */)
     }
 
     unsigned count = this->soundFiles.size;
-    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            MersenneTwister_ctor(g_MersenneTwister);
-            crt_atexit(AtExit_SharedRandomGenerator);
-            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-        }
-    }
+    BSRandom* random = QInstance<BSRandom>();
 
-    unsigned rngValue = BSRandom_UnsignedInt((unsigned*)g_MersenneTwister, count);  // src: GUESS (medium)
+    unsigned rngValue = BSRandom_UnsignedInt(random, count);  // src: GUESS (medium)
     unsigned idx = rngValue;
     unsigned total = this->soundFiles.size;
     if (total > 1 && rngValue == (unsigned)this->lastResolvedTo)

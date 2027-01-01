@@ -12,6 +12,7 @@
 #include "types/TESForm.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_140328410_p: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -27,41 +28,6 @@ static_assert(sizeof(Struct_140328410_p) == 0x28, "Struct_140328410_p layout");
 // Opaque_1403280e0_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403280e0_p;
 
-namespace {
-// Struct_140327c10_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140327c10_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
-    unsigned char _pad_C[0x8];
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
-    unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
-    unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
-    unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
-    unsigned char _pad_44[0x4];
-    int unk48;  // 48
-    unsigned char _pad_4C[0x4];
-};
-static_assert(sizeof(Struct_140327c10_a1) == 0x50, "Struct_140327c10_a1 layout");
-}
-
-namespace {
-// Struct_140327e70_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140327e70_self {
-    unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    unsigned int unk14;                 // 14
-    unsigned char _pad_18[0x18];
-    void* unk30;  // 30
-    unsigned char _pad_38[0x10];
-    int unk48;  // 48
-    unsigned char _pad_4C[0x4];
-};
-static_assert(sizeof(Struct_140327e70_self) == 0x50, "Struct_140327e70_self layout");
-}
 struct IAllocatorFunctor {
     void** vptr;
     void* alloc;
@@ -69,16 +35,9 @@ struct IAllocatorFunctor {
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" void* vtbl_1417e16e8;
 extern "C" void* vtbl_1417e1408;
-extern "C" unsigned DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct Functor : IAllocatorFunctor {
@@ -248,15 +207,8 @@ unsigned int BGSMusicType::DoPrepare_140327a40() {
                 if (lastIdx != 0) {
                     uintptr_t byteOffset = 4ULL * lastIdx;  // src: GUESS (medium) byte offset of lastIdx
                     do {
-                        if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-                            crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-                            if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                                MersenneTwister_ctor((char*)g_MersenneTwister);
-                                crt_atexit(AtExit_SharedRandomGenerator);
-                                crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-                            }
-                        }
-                        unsigned int randIdx = BSRandom_UnsignedInt(g_MersenneTwister, lastIdx + 1);  // src: GUESS (high) RNG::NextUInt pick
+                        BSRandom* random = QInstance<BSRandom>();
+                        unsigned int randIdx = BSRandom_UnsignedInt(random, lastIdx + 1);  // src: GUESS (high) RNG::NextUInt pick
                         char* arrData = *(char**)indexArr;  // src: GUESS (medium) array data pointer
                         unsigned int swapTmp = *(unsigned int*)(arrData + byteOffset);  // src: GUESS (medium) value being swapped
                         unsigned int* swapSlot = &((unsigned int*)arrData)[randIdx];  // src: GUESS (medium) random slot

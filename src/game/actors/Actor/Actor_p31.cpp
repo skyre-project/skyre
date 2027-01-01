@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_1407db1c0_g_BGSDefaultObjectManager_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -18,15 +19,6 @@ struct Struct_1407db1c0_g_BGSDefaultObjectManager_h {
     unsigned char _pad_0[0x20];
     unsigned char objects[0x8];  // 20  src: GUESS (low) (field of BGSDefaultObjectManager)
 };
-}
-
-namespace {
-// Struct_140792650_mountRef_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140792650_mountRef_p {
-    unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
-};
-static_assert(sizeof(Struct_140792650_mountRef_p) == 0x18, "Struct_140792650_mountRef_p layout");
 }
 
 struct Pathing;
@@ -41,28 +33,6 @@ struct Opaque_1407db1c0_outEvent;
 // Opaque_1407db1c0_action: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407db1c0_action;
 
-namespace {
-// Struct_140792650_reqBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140792650_reqBase {
-    unsigned char _pad_0[0x58];
-    unsigned char unk58[0x2B];          // 58  src: SHAPE (embedded object: address only)
-    char unk83;                         // 83
-    unsigned char _pad_84[0x36];
-    unsigned short unkBA;  // BA
-    unsigned char _pad_BC[0x4];
-    float unkC0;                        // C0
-    float unkC4;                        // C4
-    unsigned char _pad_C8[0x8];
-    unsigned int unkD0;  // D0
-    unsigned char _pad_D4[0x4];
-};
-static_assert(sizeof(Struct_140792650_reqBase) == 0xD8, "Struct_140792650_reqBase layout");
-}
-extern "C" Pathing* DAT_1431df208;
-extern "C" PlayerCharacter* DAT_143230778;
-extern "C" unsigned DAT_143230774;
-extern "C" const float DAT_141abd0f8;
-extern "C" const float DAT_1417ed6a8;
 extern "C" void* vtbl_1418cc528[];
 extern "C" void* Pathing_MakePathingLocation_d71a0(void*, void*, Actor*);  // 1404d71a0
 extern "C" void BSPathingLocation_assign(void*, void*);  // 1411b6ae0
@@ -166,14 +136,10 @@ struct LocalRef {
 };
 }
 extern "C" {
-extern int DAT_14219deb8;  // thread-safe-static guard
-extern char DAT_14219d180[];  // default-object table (function static)
 void DestroyDefaultObjectManagerAtExit(void);  // its atexit destructor thunk
 extern char* DAT_143230a40;
 extern char vtbl_1418058f8[];  // TESActionData::vftable
 extern char vtbl_1418058c0[];  // BGSActionData::vftable
-void crt_Init_thread_header(int*);
-void crt_Init_thread_footer(int*);
 int crt_atexit(void*);
 void BGSDefaultObjectManager_ctor(void*);
 void ActionInput_ctor(void*, int, void*, void*, void*);
@@ -183,7 +149,6 @@ extern "C" bool BGSActionData_ValidateAnimEvent(void*, void*);  // 14066f700
 void BSFixedString_assign_b11e0(void*, void*);
 void BSFixedString_Release(void*);
 }
-extern "C" __declspec(thread) int _Init_thread_epoch;
 // CRT thread-static epoch (retail TLS +0x2a08)
 namespace {
 struct FixedStr {
@@ -227,16 +192,9 @@ struct ActionData : ActionBase {
 bool Actor::PerformDefaultAction(int* id /* src: GUESS (medium) */, Opaque_1407db1c0_outEvent* outEvent /* src: GUESS (medium) */) {
     SKD_FN(1407db1c0);
     s64 index = *id;  // src: GUESS (medium) -- default-object table index [retyped index -> s64: GUESS (confidence: low), read off the code]
-    if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-        if (Papyrus_ObjectReference_Say_guard == -1) {
-            BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-            crt_atexit((void*)DestroyDefaultObjectManagerAtExit);
-            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-        }
-    }
+    BGSDefaultObjectManager* defaultObjects = QInstance<BGSDefaultObjectManager>();
     // table slot is only valid when its flag byte (+0xbc0) is set; otherwise use null
-    Opaque_1407db1c0_action* action = (Opaque_1407db1c0_action*)(g_BGSDefaultObjectManager[index + 0xbc0] ? ((void**)((Struct_1407db1c0_g_BGSDefaultObjectManager_h*)g_BGSDefaultObjectManager)->objects)[index] : 0);  // src: GUESS (medium)
+    Opaque_1407db1c0_action* action = (Opaque_1407db1c0_action*)(((char*)defaultObjects)[index + 0xbc0] ? ((void**)((Struct_1407db1c0_g_BGSDefaultObjectManager_h*)defaultObjects)->objects)[index] : 0);  // src: GUESS (medium)
     ActionData ad((void*)this, (void*)action);
     bool result = BGSActionData_ValidateAnimEvent(g_Main_Init_ptr_4, &ad);  // src: GUESS (medium)
     BSFixedString_assign_b11e0(outEvent, &ad.animEvent);

@@ -20,6 +20,7 @@
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_Add_vtbl: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
@@ -40,17 +41,10 @@ extern "C" void ScriptEventSourceHolder_SendTriggerLeaveEvent(void* self, char**
 extern "C" __int64 Actor_HandleMustStopTrigger(__int64 self);  // 1406d70b0
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_14173c080(void);
 extern "C" void* vtbl_141867f78[];
-extern "C" void* DAT_14219d180;
 extern "C" __int64 DAT_14219d6a8;
 extern "C" char DAT_14219dde1;
-extern "C" int DAT_14219deb8;
 extern "C" __int64 DAT_1431df300;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace trigger_update {
 
 struct ReferencePointer {
@@ -198,14 +192,7 @@ __forceinline bool AddAllInside(TriggerEntry* entry, hkpPhantom* phantom, Refere
 
 // The object that BGSDefaultObjectManager holds under this number
 __forceinline BGSKeyword* TriggerKeyword() {
-    if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-        if (Papyrus_ObjectReference_Say_guard == -1) {
-            BGSDefaultObjectManager_ctor(&g_BGSDefaultObjectManager);
-            crt_atexit(dtor_14173c080);
-            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-        }
-    }
+    QInstance<BGSDefaultObjectManager>();
     return g_TriggerEntry_Update_flag ? (BGSKeyword*)g_TriggerEntry_Update_pBGSKeyword : nullptr;
 }
 

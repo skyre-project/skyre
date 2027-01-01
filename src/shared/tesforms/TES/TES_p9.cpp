@@ -24,6 +24,7 @@
 #include "types/NiCamera.h"
 #include "types/BSGeometryListCullingProcess.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 struct TESDataHandler;
 // Opaque_1401a73e0_g: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401a73e0_g;
@@ -86,16 +87,10 @@ extern "C" void ScriptEventSourceHolder_ctor(void*);  // 1401acfc0
 extern "C" void IAnimationGraphManagerHolder_RevertAnimationGraphManager(void*);  // 1405532c0
 extern "C" void AIProcess_InitActorAnimPose(u64, void*);  // 1406e7fc0
 extern "C" void BSScrapArrayAllocator_Deallocate(void*);  // 140ce11f0
-extern "C" void dtor_14173f650();
-extern "C" void __cdecl _Init_thread_header(int*);
-extern "C" void __cdecl _Init_thread_footer(int*);
-extern "C" extern __declspec(thread) int _Init_thread_epoch;
 extern "C" extern char vtbl_1417efb40[];
 extern "C" extern char vtbl_1417e1408[];
 extern "C" extern char DAT_14219fa90[];
 extern "C" extern char DAT_14219f460[];
-extern "C" extern char DAT_14219f250[];
-extern "C" extern int DAT_1421a0590;
 extern "C" extern char* DAT_14219e7e8;
 extern "C" extern unsigned DAT_14219e7f8;
 extern "C" extern int DAT_142077750, DAT_142077768;
@@ -117,14 +112,7 @@ struct HandleRef {
     }
 };
 static __forceinline void ensureStatics() {
-    if (_Init_thread_epoch < BookMenu_InitBook_guard) {
-        _Init_thread_header(&BookMenu_InitBook_guard);
-        if (BookMenu_InitBook_guard == -1) {
-            ScriptEventSourceHolder_ctor(g_ScriptEventSourceHolder);
-            atexit(dtor_14173f650);
-            _Init_thread_footer(&BookMenu_InitBook_guard);
-        }
-    }
+    QInstance<ScriptEventSourceHolder>();
 }
 // Opaque_1401a97b0_grp2: an object the code only passes on; src: SHAPE (class not known)
 // Opaque_1401a97b0_r: an object the code only passes on; src: SHAPE (class not known)

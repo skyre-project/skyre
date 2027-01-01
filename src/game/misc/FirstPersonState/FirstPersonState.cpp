@@ -27,6 +27,7 @@
 #include "types/IAnimationGraphManagerHolder.h"
 #include "types/Actor.h"
 #include "array_element.h"
+#include "singletons.h"
 
 namespace {
 // Struct_1408f54b0_self: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -122,17 +123,14 @@ struct Actor;
 extern "C" float DAT_14331c460;
 extern "C" void PlayerCharacter_Show1stPerson(PlayerCharacter* self, unsigned char open);  // 140748d10
 extern "C" void PlayerControls_RegisterHandler(void* a, char* b, int c);  // 1407af240
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" ControlMap* DAT_1431a5690;
 extern "C" char* DAT_1431a5720;
 extern "C" float DAT_1420ba068;
 extern "C" float DAT_1420ba050;
 extern "C" float DAT_143275608;
 extern "C" float DAT_1420ba080;
-extern "C" int DAT_14219deb8;
 extern "C" unsigned char DAT_14219dd41;
 extern "C" TESGlobal* DAT_14219d1a8;  // class: TESGlobal (te: heap scan)
-extern "C" char DAT_14219d180[];
 extern "C" float DAT_1420ba110;
 extern "C" float DAT_1417ff7d0;
 extern "C" float DAT_14196c2f4;
@@ -151,9 +149,6 @@ extern "C" float DAT_141b5be2c;
 extern "C" float DAT_141b5be44;
 extern "C" void PlayerCamera_UpdateTargetLooking(char* self);  // 1408fb2e0
 extern "C" bool sub_1407517d0(char* a);
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
 extern "C" void DestroyDefaultObjectManagerAtExit();  // 14173c080
 extern "C" bool Actor_IsCasting(char* self, long long key);  // 1406d6780
@@ -252,7 +247,6 @@ struct Struct_1408f57c0_DAT_1431a5690 {
 };
 static_assert(sizeof(Struct_1408f57c0_DAT_1431a5690) == 0x124, "Struct_1408f57c0_DAT_1431a5690 layout");
 }
-extern "C" int DAT_14369a278;
 
 // sub_1408f46d0  name: FirstPersonState::Begin  // src: COMMONLIB (vtable slot 0x1: void Begin() override)
 // sub_1408f46d0: init routine; calls two helpers, copies 3 dwords from global, stores float defaults.
@@ -321,14 +315,7 @@ void FirstPersonState::Update() {
             }
         }
         float sittingLimit = fFirstPersonSittingAngleLimit_Camera;
-        if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-            if (Papyrus_ObjectReference_Say_guard == -1) {
-                BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-                crt_atexit(DestroyDefaultObjectManagerAtExit);
-                crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-            }
-        }
+        QInstance<BGSDefaultObjectManager>();
         if (g_FirstPersonState_flag && g_pTESGlobal && g_pTESGlobal->value > 0.0f)
             sittingLimit = g_pTESGlobal->value;
         float negativeLimit = -sittingLimit;
@@ -854,15 +841,7 @@ void FirstPersonState::UpdateSittingRotation() {
             }
         }
         float limit = fFirstPersonSittingAngleLimit_Camera;  // src: GUESS (medium) clamp bound, may be overridden below
-        ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) thread-local storage block
-        if (Papyrus_ObjectReference_Say_guard > tls[g_tls_index]->initThreadEpoch) {
-            ((void (*)(void* guard))crt_Init_thread_header)(&Papyrus_ObjectReference_Say_guard);
-            if (Papyrus_ObjectReference_Say_guard == -1) {
-                ((BGSDefaultObjectManager * (*)(void* self)) BGSDefaultObjectManager_ctor)(g_BGSDefaultObjectManager);
-                crt_atexit(DestroyDefaultObjectManagerAtExit);
-                ((void (*)(void* guard))crt_Init_thread_footer)(&Papyrus_ObjectReference_Say_guard);
-            }
-        }
+        QInstance<BGSDefaultObjectManager>();
         if ((*(char*)&g_FirstPersonState_flag) && g_pTESGlobal && g_pTESGlobal->value > 0.0f)
             limit = g_pTESGlobal->value;
         float negLimit = -limit;  // src: GUESS (medium) symmetric lower bound

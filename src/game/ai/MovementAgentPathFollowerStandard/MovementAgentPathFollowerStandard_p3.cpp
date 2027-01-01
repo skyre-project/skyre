@@ -42,6 +42,7 @@
 #include "types/BSPathingSolution.h"
 #include "types/Struct_MovementAgentPathFollowerStandard_unk90_el.h"
 #include "types/ActorState.h"
+#include "singletons.h"
 
 namespace {
 // Struct_MovementPathRecord_unk90_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -256,12 +257,6 @@ struct Vec3 {
 };
 }
 extern "C" bool BSPathingNode_IsTeleportDoorNode(BSPathingNode* self);
-namespace {
-struct RefObj {
-    void** vt;
-    volatile long rc;
-};
-}
 extern "C" char DAT_143350a40[];
 namespace {
 struct RefGuard {
@@ -281,42 +276,13 @@ extern "C" char DAT_1420ced8c[];
 extern "C" char DAT_1420ced90[];
 extern "C" char DAT_1417ed6a8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" unsigned long DAT_14369a278;
-extern "C" int DAT_14219e548;
-extern "C" char DAT_14219e540[];
-extern "C" char DAT_141b58020[];
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);  // 14173dc40
 extern "C" float PathCurve_GetSegmentLength(void* self, float t0, float t1, int n);  // 1411b5560
 extern "C" float* BSPathingSpline_ctor(void* vec);  // 1411dc620
 extern "C" void BSPathingSpline_SetKeys(float* coeffs, float* startPoint, float* endPoint, float* t0, float* t1);  // 140190410
 extern "C" float BSPathingSolution_ComputeDetailedPathLength(char* self);  // 1411d8080
-namespace {
-// Struct_1411d8d80_lastSegment: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411d8d80_lastSegment {
-    unsigned char _pad_0[0x38];
-    int unk38;                          // 38
-    int unk3C;                          // 3C
-    int unk40;                          // 40
-    unsigned char _pad_44[0x4];
-};
-static_assert(sizeof(Struct_1411d8d80_lastSegment) == 0x48, "Struct_1411d8d80_lastSegment layout");
-}
-namespace {
-// Struct_1411d8d80_outTriple: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411d8d80_outTriple {
-    int unk00;                          // 00
-    int unk04;                          // 04
-    int unk08;                          // 08
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1411d8d80_outTriple) == 0x10, "Struct_1411d8d80_outTriple layout");
-}
-extern "C" float DAT_1417ed698;
 extern "C" void CubicSegment_EvaluateDerivative(void* p, float f, void* out);  // 1411b5370
 extern "C" void CubicSegment_EvaluateDerivatives(float* seg, float param_2, float* firstDeriv, float* secondDeriv);  // 1411b5420
 extern "C" void PathCurve_FindClosestPoint(void* self, void* cb, float* ctx, float startParam, int steps, float* outT, float* outPt, float* outDist);  // 1411daaf0
@@ -899,15 +865,8 @@ MovementAgentPathFollowerStandard* MovementAgentPathFollowerStandard::Construct_
     ((Struct_1411d25d0_a0*)slots)->unk38 = 0;
     ((Struct_1411d25d0_a0*)slots)->unk40 = 0;
     void** dst = slots + 0xB;  // src: GUESS (medium) (+0x58 string slot)
-    if (PathFollowerStatePlayIdle_LoadGame_guard > *(int*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x2a08)) {
-        crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-        if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-            BSFixedString_ctor_b0f90((char**)PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-            crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
-            crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-        }
-    }
-    BSFixedString_ctor_b1040(dst, (void* const*)PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
+    BSFixedString* emptyString = QEmptyString<BSFixedString>();
+    BSFixedString_ctor_b1040(dst, (void* const*)emptyString);
     return (MovementAgentPathFollowerStandard*)slots;  // src: GUESS (low)
 }
 

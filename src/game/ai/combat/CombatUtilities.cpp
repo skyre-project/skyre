@@ -186,6 +186,7 @@ struct BipedAnim;
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/UI.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_14086b240_entry_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -226,10 +227,6 @@ extern "C" NiNode* BSUtilities_GetObjectByName(NiAVObject* self, void* key, bool
 namespace {
 extern "C" __declspec(thread) unsigned tls_memContext;
 }
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void PlayerCharacter_GetAutoAimActor(char* player, char** target);  // 140777b20
 namespace {
 struct Obj_140867ca0;
@@ -250,9 +247,6 @@ struct RefGuard_140867ca0 {
 }
 extern "C" char* FixedStrings_ctor(char* self);  // 140224be0
 extern "C" float NiPoint3_GetUnclampedZAngleFromVector(float* p);  // 140edbe70
-extern "C" void AtExit_FixedStrings();  // 14173cf60
-extern "C" int DAT_14219e520;
-extern "C" char DAT_14219df30[];
 extern "C" char DAT_14219e138[];
 extern "C" float DAT_1420a5cf0;
 extern "C" float DAT_1420a5d08;
@@ -394,14 +388,7 @@ bool CombatUtilities::IsTargetWithinStrikeAngle(Actor* self, TESObjectREFR* refC
         float playerOffset = 0.0f;  // src: GUESS (medium)
         int playerIdx = 0;  // src: GUESS (medium)
         PlayerCharacter* playerRef = g_pPlayer;  // src: GUESS (medium)
-        if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&StatsMenu_InitSkills_guard);
-            if (StatsMenu_InitSkills_guard == -1) {
-                FixedStrings_ctor(g_FixedStrings);
-                crt_atexit(AtExit_FixedStrings);
-                crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
-            }
-        }
+        QInstance<FixedStrings>();
         Obj_140867ca0* playerObj = ((Obj_140867ca0 * (*)(char*, void*))(*(const PlayerCharacter_vtbl**)(playerRef))->Get3D1)((char*)playerRef, nullptr);  // src: GUESS (medium)
         NiNode* ownerKey = (NiNode*)BSUtilities_GetObjectByName((NiAVObject*)playerObj, g_NonActorMagicCaster_GetMagicNode_data, true);  // src: GUESS (medium)
         unsigned epsilonBits = 0x00800000;  // src: GUESS (medium)

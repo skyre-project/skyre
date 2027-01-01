@@ -22,6 +22,7 @@
 #include "types/PlayerCharacter.h"
 #include "global_names.h"  // global names
 #include "types/BGSDefaultObjectManager.h"
+#include "singletons.h"
 
 namespace {
 struct Obj {};
@@ -38,10 +39,7 @@ struct ScrapArray {
     uint32_t size;
 };
 }
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void* DAT_1431df300;
-extern "C" int DAT_14219deb8;
-extern "C" char DAT_14219d180[];
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" char DAT_14331c670[];
@@ -69,9 +67,6 @@ extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 namespace {
 
 struct FunctorGuard {
@@ -122,17 +117,10 @@ const unsigned kHarvested = 1 << 13;  // src: COMMONLIB (TESObjectREFR::RecordFl
 __forceinline char* SoundOfHarvest(TESProduceForm* produce) {
     if (produce->harvestSound) return (char*)produce->harvestSound;
     if (GetPickupSoundFromForm(produce->produceItem)) return (char*)GetPickupSoundFromForm(produce->produceItem);
-    if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {  // the default objects are made at their first use
-        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-        if (Papyrus_ObjectReference_Say_guard == -1) {
-            BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
-            crt_atexit(DestroyDefaultObjectManagerAtExit);
-            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-        }
-    }
+    BGSDefaultObjectManager* defaultObjects = QInstance<BGSDefaultObjectManager>();
     const unsigned kHarvestSound = 123;  // src: GUESS (medium)
-    char* const* const objects = (char**)&((BGSDefaultObjectManager*)g_BGSDefaultObjectManager)->objects;
-    const bool* const isSet = (const bool*)&((BGSDefaultObjectManager*)g_BGSDefaultObjectManager)->objectInit;
+    char* const* const objects = (char**)&((BGSDefaultObjectManager*)defaultObjects)->objects;
+    const bool* const isSet = (const bool*)&((BGSDefaultObjectManager*)defaultObjects)->objectInit;
     return isSet[kHarvestSound] ? objects[kHarvestSound] : nullptr;
 }
 

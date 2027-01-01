@@ -18,16 +18,8 @@
 #include "skd_ints.h"
 #include "types/TESObjectREFR.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
-namespace {
-// Struct_140286e20_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140286e20_tlsBlock {
-    unsigned char _pad_0[0x2A08];
-    int initThreadEpoch;  // 2A08  src: GUESS (medium)
-    unsigned char _pad_2A0C[0x4];
-};
-static_assert(sizeof(Struct_140286e20_tlsBlock) == 0x2A10, "Struct_140286e20_tlsBlock layout");
-}
 extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" void* BGSModelMaterialSwap_ctor(void* self);  // 1401ecce0
 extern "C" void* TESIcon_ctor(void** p);  // 1401e85b0
@@ -75,16 +67,10 @@ extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* self, c
 extern "C" void BGSKeywordForm_InitComponent();  // 1401d89d0
 extern "C" void TESModelTextureSwap_InitItem(char* self, char* owningFile);  // 1401ed110
 extern "C" void BGSPickupPutdownSounds_InitComponent(char* self, char* form);  // 1401db770
-extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14219deb8;
 extern "C" char DAT_14219de02;
 extern "C" long long DAT_14219d7b0;
-extern "C" char DAT_14219d180[];
 extern "C" void DestroyDefaultObjectManagerAtExit(void);  // 14173c080
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" long long TESValueForm_SaveGame(void* self, long long a2);  // 1401f3660
 extern "C" unsigned int TESValueForm_LoadGame(char* a, char* b);  // 1401f36a0
 extern "C" void operator_delete_sized(void** self, unsigned int flags);  // 1415a743c
@@ -229,17 +215,8 @@ void TESObjectMISC::InitItemImpl() {
 long long TESObjectMISC::GetDefaultKeyword_140286e20() {
     SKD_FN(140286e20);
     // TLS slot index for this module's thread-local block
-    u64 tlsSlot = g_tls_index;  // src: GUESS (medium) [retyped tlsSlot -> u64: GUESS (confidence: low), read off the code]
-    Struct_140286e20_tlsBlock* tlsBlock = (Struct_140286e20_tlsBlock*)*(char**)((char*)__readgsqword(0x58) + tlsSlot * 8);  // src: GUESS (medium)
     // Epoch check: re-run the one-time init when this thread's epoch is stale
-    if (Papyrus_ObjectReference_Say_guard > tlsBlock->initThreadEpoch) {
-        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-        if (Papyrus_ObjectReference_Say_guard == -1) {
-            BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
-            crt_atexit(DestroyDefaultObjectManagerAtExit);
-            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-        }
-    }
+    QInstance<BGSDefaultObjectManager>();
     // Cached keyword pointer, valid only once the init flag byte is set
     return g_TESObjectMISC_GetDefaultKeyword_flag ? g_TESObjectMISC_GetDefaultKeyword_qword : 0;
 }

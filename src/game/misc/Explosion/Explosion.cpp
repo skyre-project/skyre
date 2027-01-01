@@ -328,7 +328,6 @@ static_assert(sizeof(Struct_1407e6850_rec) == 0x20, "Struct_1407e6850_rec layout
 }
 
 
-
 namespace {
 // Struct_1407e6850_cd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407e6850_cd {
@@ -373,6 +372,7 @@ extern "C" float DAT_1420aac88;
 extern "C" char DAT_1420ced98[];
 extern "C" unsigned DAT_14219e55c;
 #include "decal_creation_data.h"
+#include "singletons.h"
 namespace {
 
 struct ExplosionBase {
@@ -648,16 +648,9 @@ extern "C" bool Explosion_HasLineOfSightTo(char* explosion, float* pos, char* ta
 extern "C" void HitData_ctor_ef7d0(char* self);  // 1407ef7d0
 extern "C" void HitData_ctor_ef9e0(char* self);  // 1407ef9e0
 extern "C" void HitData_InitializeExplosionData(char* self, TESObjectREFR* a2, char* a3, char* a4, float value);  // 1407f0240
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_EventSourceHolder();  // 14173f650
 extern "C" float DAT_1420a9c50;
-extern "C" char DAT_14219f250[];
 extern "C" char DAT_14219f828[];
-extern "C" int DAT_1421a0590;
 extern "C" unsigned DAT_143230774;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" float BSRandom_Float(float a, float b);  // 1401d6e40
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 extern "C" char PointInFrustum(float* v, void* obj, float w);  // 1402247e0
@@ -674,7 +667,7 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* self, int n);  // 140
 extern "C" void hkLifoAllocator_slowBlockFree(void* self, void* p, unsigned int n);  // 140aa3430
 extern "C" void sub_140b3b200();
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" void BSUtilities_GetRotationZToVector(const float* dir, float* out);  // 140fddc20
 extern "C" char** hkpWorldObject_GetProperty_47d80(void* out, hkpWorldObject* self, int key);  // 141047d80
 extern "C" char* bhkUtilFunctions_GetNiAVObject(char* p);  // 141051de0
@@ -703,8 +696,6 @@ extern "C" float DAT_1420b9428;
 extern "C" char DAT_1420bce00[];
 extern "C" char DAT_1420bce08[];
 extern "C" float DAT_1420ccad4;
-extern "C" char DAT_1420ceda8[];
-extern "C" uint32_t DAT_1420cedb8;
 extern "C" char* DAT_1421a3e00;
 extern "C" BGSImpactManager* DAT_1431dfd70;
 extern "C" TES* DAT_1432303b8;
@@ -855,7 +846,6 @@ extern "C" unsigned char TESObjectREFR_RemoveMasterParticleAddonNodes(NiNode* se
 extern "C" void BSPortalGraph_DetachAlwaysRenderChild(BSPortalGraph* self, char* p);  // 140fda4e0
 extern "C" char bhkWorld_RemoveObjects(void* obj, unsigned char b, unsigned char force);  // 14104ca70
 extern "C" ShadowSceneNode* DAT_1420d68b0;
-extern "C" unsigned int DAT_14369a278;
 // sub_1407e3be0  name: Explosion::Explosion  // src: FO4_PDB (order: between 1407e3b80 and 1407e4090; position, no other candidate close, 1 direct neighbour paired; FO4 size 387, here 355)
 // Explosion object constructor: base init, vtable stores, field defaults, float globals; returns this.
 Explosion* Explosion::Construct_1407e3be0() {
@@ -1415,14 +1405,7 @@ __forceinline float DistanceTo(const Explosion* explosion, const TESObjectREFR* 
 }
 
 __forceinline Source* HitEvents() {
-    if (BookMenu_InitBook_guard > _Init_thread_epoch) {  // ScriptEventSourceHolder::GetSingleton
-        crt_Init_thread_header(&BookMenu_InitBook_guard);
-        if (BookMenu_InitBook_guard == -1) {
-            ScriptEventSourceHolder_ctor((Table*)g_ScriptEventSourceHolder);
-            crt_atexit(AtExit_EventSourceHolder);
-            crt_Init_thread_footer(&BookMenu_InitBook_guard);
-        }
-    }
+    QInstance<ScriptEventSourceHolder>();
     return (Source*)g_Explosion_ProcessTargets_pSource;
 }
 
@@ -1813,7 +1796,7 @@ void Explosion::ApplyImpactDecals() {
                                         rot[4] = r4;
                                         rot[5] = r5;
 
-                                        uint32_t randSub = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 4);
+                                        uint32_t randSub = BSRandom_UnsignedInt((BSRandom*)GetSharedRandomGenerator(), 4);
                                         if (TimeLeft()) {
                                             s64 b = 0;
                                             int64_t bOff = 0;
@@ -2087,9 +2070,9 @@ void Explosion::PushRigidBody(bhkRefObject* rigidBody /* src: GUESS (high) */) {
     linImpulse[3] = 0.0f;
     bhkRigidBody_SetLinearImpulse((char*)rigidBody, (char*)linImpulse);
 
-    unsigned randomZ = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFFu);
-    unsigned randomY = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFFu);
-    unsigned randomX = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFFu);
+    unsigned randomZ = BSRandom_UnsignedInt((BSRandom*)GetSharedRandomGenerator(), 0xFFFFFFFFu);
+    unsigned randomY = BSRandom_UnsignedInt((BSRandom*)GetSharedRandomGenerator(), 0xFFFFFFFFu);
+    unsigned randomX = BSRandom_UnsignedInt((BSRandom*)GetSharedRandomGenerator(), 0xFFFFFFFFu);
 
     float angMult = fExplosionForceMultAngular;
     float rngScale = kFloat_6p653136em12;

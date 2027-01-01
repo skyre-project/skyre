@@ -8,24 +8,15 @@
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 struct BGSDefaultObjectManager;
 struct IAnimationGraphManagerHolder;
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" int DAT_14219deb8;
-extern "C" int DAT_14219e520;
-extern "C" char DAT_14219d180[];
-extern "C" char DAT_14219df30[];
 extern "C" char DAT_14219e2e8[];
 extern "C" char DAT_14219dd80;
 extern "C" unsigned long long DAT_14219d3a0;
 extern "C" bool IAnimationGraphManagerHolder_SetGraphVariable(IAnimationGraphManagerHolder* obj, void* key, float v);
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void*);
 extern "C" char* FixedStrings_ctor(void*);
-extern "C" void crt_Init_thread_header(void*);
-extern "C" void crt_Init_thread_footer(void*);
-extern "C" int crt_atexit(void (*)());
-extern "C" void dtor_14173c080();
-extern "C" void dtor_14173cf60();
 
 // sub_1407d7ac0  name: AnimationGraph::ProcessEvent  // src: LE_MAP (?ProcessEvent@AnimationGraph@@QAE_NAAVBGSActionData@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.1, 8.1 above the next one)
 // sub_1407d7ac0 -- event/dispatch helper. If the event (event) has a target (event[1]) and a source object (event[9]),
@@ -39,26 +30,12 @@ char AnimationGraph::ProcessEvent(BGSActionData* event /* src: GUESS (medium) */
     if (event->source) {
         if (event->animObjIdle) {
             unsigned long long owner = (unsigned long long)event->action;  // src: GUESS (medium) event owner
-            if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-                if (Papyrus_ObjectReference_Say_guard == -1) {
-                    BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-                    crt_atexit(dtor_14173c080);
-                    crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-                }
-            }
+            QInstance<BGSDefaultObjectManager>();
             u64 curOwner = 0;  // src: GUESS (medium) cached current-owner global
             if (g_AnimationGraph_ProcessEvent_flag) curOwner = g_AnimationGraph_ProcessEvent_qword;
             if (owner == curOwner) {
                 float flagValue = event->animObjIdle->GetRandomByteInRange();  // src: GUESS (medium) 0/1 flag
-                if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
-                    crt_Init_thread_header(&StatsMenu_InitSkills_guard);
-                    if (StatsMenu_InitSkills_guard == -1) {
-                        FixedStrings_ctor(g_FixedStrings);
-                        crt_atexit(dtor_14173cf60);
-                        crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
-                    }
-                }
+                QInstance<FixedStrings>();
                 IAnimationGraphManagerHolder_SetGraphVariable((IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*(TESObjectREFR*)event->source), g_strfIdleTimer, flagValue);
             }
         }

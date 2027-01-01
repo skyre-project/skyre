@@ -94,6 +94,7 @@
 #include "global_names.h"  // global names
 #include "types/ViewCaster.h"
 #include "types/_nested.h"
+#include "singletons.h"
 
 namespace {
 // Struct_140756e50_this_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -556,15 +557,6 @@ struct Struct_140751460_slots {
     Struct_140751460_slots* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140751460_slots) == 0x8, "Struct_140751460_slots layout");
-}
-
-namespace {
-// Struct_140751a50_lockObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140751a50_lockObj {
-    unsigned char _pad_0[0x430];
-    void* unk430;  // 430
-};
-static_assert(sizeof(Struct_140751a50_lockObj) == 0x438, "Struct_140751a50_lockObj layout");
 }
 
 namespace {
@@ -1378,13 +1370,9 @@ extern "C" void Actor_ForceDetectEvent(void* actor, void* target);  // 1406a2580
 extern "C" void BSTEventSource_Pickpocket_Event_Notify(void* source, void* event);  // 14076c690
 extern "C" void* Pickpocket_QEventSource();  // 14076ef70
 extern "C" char* MersenneTwister_ctor(char* rng);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
-extern "C" int DAT_14219f1dc;
-extern "C" unsigned DAT_14219e810[];
 extern "C" char DAT_1420ad650[];
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void ProcessLists_MoveActorsToJailMarker(void*, void*, void*, int);  // 140781620
@@ -4067,16 +4055,9 @@ bool PlayerCharacter::AttemptPickpocket(TESObjectREFR* targetRef /* src: GUESS (
     float thiefSkill = ActorValueOwner_GetClampedActorValue(&static_cast<ActorValueOwner&>(*this), 0xd);  // src: GUESS (medium)
     int chance = AiFormulas_ComputePickpocketSuccess(thiefSkill, targetSkill, value, weight, player, target, detected, item);  // src: GUESS (high)
 
-    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            MersenneTwister_ctor((char*)g_MersenneTwister);
-            crt_atexit(AtExit_SharedRandomGenerator);
-            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-        }
-    }
+    BSRandom* random = QInstance<BSRandom>();
 
-    if ((int)BSRandom_UnsignedInt(g_MersenneTwister, 0x64) < chance) {
+    if ((int)BSRandom_UnsignedInt(random, 0x64) < chance) {
         void* event[2] = {(char*)this, (char*)target};  // src: GUESS (medium)
         BSTEventSource_Pickpocket_Event_Notify(Pickpocket_QEventSource(), event);
         this->valueStolen += value;

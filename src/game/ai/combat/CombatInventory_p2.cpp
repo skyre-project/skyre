@@ -25,6 +25,7 @@
 #include <windows.h>
 #include "types/ActorValueOwner.h"
 #include "types/CombatController.h"
+#include "singletons.h"
 
 namespace {
 // Struct_RelGuard_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -68,19 +69,6 @@ struct RelGuard {
 }
 struct CombatInventory;
 struct CombatInventoryItem;
-namespace {
-// Struct_1408248d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408248d0_self {
-    unsigned char _pad_0[0x188];
-    int unk188;  // 188
-    unsigned char _pad_18C[0x1C];
-    float unk1A8;  // 1A8
-    unsigned char _pad_1AC[0x4];
-    float unk1B0;                       // 1B0
-    float unk1B4;                       // 1B4
-};
-static_assert(sizeof(Struct_1408248d0_self) == 0x1B8, "Struct_1408248d0_self layout");
-}
 extern "C" bool CombatInventory_CheckMinimumRange(CombatInventory*, CombatInventoryItem*);  // 140829cc0
 extern "C" bool CombatInventory_IsItemEquipped(CombatInventory*, CombatInventoryItem*);  // 140824770
 extern "C" char DAT_1420a3388[];
@@ -224,11 +212,8 @@ static_assert(sizeof(Struct_140826ba0_Pairs_weapon) == 0x19E, "Struct_140826ba0_
 }
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e32a0[];
-extern "C" int DAT_14219deb8;
-extern "C" char DAT_14219d180[];
 extern "C" char DAT_14219dd57;
 extern "C" void* DAT_14219d258;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void* BGSEquipType_GetEquipSlotForForm(char* form);  // 1401d7470
 extern "C" void* CombatInventory_CreateMagicInventoryItem(char* self, int kind, char* form, MagicItem* data);  // 140828180
 extern "C" bool CombatInventory_AddItem_269a0(char* self, void* item, void* slot);  // 1408269a0
@@ -267,9 +252,6 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* functor,
 extern "C" int TESShout_GetHighestVariation(char* shout);  // 140387e20
 extern "C" void BGSDefaultObjectManager_ctor(void* p);  // 14031b830
 extern "C" void DestroyDefaultObjectManagerAtExit(void);  // 14173c080
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 // 1415a7d0c
 namespace {
 struct Functor_140826ba0 {
@@ -312,36 +294,8 @@ __forceinline bool Pairs(Struct_140826ba0_Pairs_weapon* weapon, char* ammoArg) {
 }
 }
 struct TESAmmo;
-namespace {
-// Struct_140827420_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140827420_self {
-    unsigned char _pad_0[0xB0];
-    void* unkB0;                        // B0
-    unsigned int unkB8;                 // B8
-    unsigned char _pad_BC[0xC];
-    void* unkC8;  // C8
-    unsigned char _pad_D0[0x8];
-    unsigned int unkD8;  // D8
-    unsigned char _pad_DC[0x4];
-};
-static_assert(sizeof(Struct_140827420_self) == 0xE0, "Struct_140827420_self layout");
-}
 extern "C" char DAT_1417e16e8[];
 struct IAllocatorFunctor;
-namespace {
-// Struct_140827510_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140827510_self {
-    unsigned char _pad_0[0xB0];
-    void* unkB0;  // B0
-    unsigned char _pad_B8[0x8];
-    unsigned int unkC0;  // C0
-    unsigned char _pad_C4[0x4];
-    void* unkC8;                        // C8
-    unsigned int unkD0;                 // D0
-    unsigned char _pad_D4[0x4];
-};
-static_assert(sizeof(Struct_140827510_self) == 0xD8, "Struct_140827510_self layout");
-}
 // 1408277f0
 namespace {
 struct AllocFunctor {
@@ -359,19 +313,6 @@ struct Struct_140829b20_ownerRef {
     unsigned int actorStateFlags;                 // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140829b20_ownerRef) == 0xCC, "Struct_140829b20_ownerRef layout");
-}
-namespace {
-// Struct_140829b20_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140829b20_s {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
-    unsigned char _pad_1C[0x174];
-    unsigned int unk190;  // 190
-    unsigned char _pad_194[0x4];
-};
-static_assert(sizeof(Struct_140829b20_s) == 0x198, "Struct_140829b20_s layout");
 }
 // 1402676c0
 namespace {
@@ -788,14 +729,7 @@ bool CombatInventory::AddItem_140826ba0(char* form /* src: GUESS (high) */) {
         }
         return true;
     case 0x2e: {
-        if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-            if (Papyrus_ObjectReference_Say_guard == -1) {
-                BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-                crt_atexit(DestroyDefaultObjectManagerAtExit);
-                crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-            }
-        }
+        QInstance<BGSDefaultObjectManager>();
         BGSEquipSlot* slot = (BGSEquipSlot*)(g_CombatInventory_AddItem_26ba0_flag ? g_CombatInventory_AddItem_26ba0_ptr : 0);
         if (!CombatInventory_CheckSlot(this, slot))
             return added;

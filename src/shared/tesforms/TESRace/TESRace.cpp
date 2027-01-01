@@ -31,6 +31,7 @@
 #include "types/BSFaceGenNiNode.h"
 #include <new>
 #include "types/Struct_140391110.h"
+#include "singletons.h"
 
 namespace {
 // Struct_1403e3b30_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -288,9 +289,7 @@ extern "C" void NiPointer_Release_9adc0(void* elem);  // 14019adc0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);  // 14173dc40
 extern "C" float DAT_14209ccf0;
 extern "C" float DAT_14209cd08;
@@ -300,9 +299,6 @@ extern "C" float DAT_1420a5c18;
 extern "C" float DAT_1420a0e98;
 extern "C" uint64_t DAT_1431e0400;
 extern "C" uint64_t DAT_1431e0408;
-extern "C" char* DAT_14219e540;
-extern "C" int DAT_14219e548;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct RefObj {
@@ -495,17 +491,6 @@ __forceinline unsigned int IndexOf(const clib::BSTArray<BGSHeadPart*>& array, co
             return i;
     return kNotFound;
 }
-}
-namespace {
-// Struct_1403e7490_list: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403e7490_list {
-    unsigned char _pad_0[0x208];
-    char* unk208;  // 208
-    unsigned char _pad_210[0x8];
-    unsigned int unk218;  // 218
-    unsigned char _pad_21C[0x4];
-};
-static_assert(sizeof(Struct_1403e7490_list) == 0x220, "Struct_1403e7490_list layout");
 }
 // Opaque_1403e7490_arr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403e7490_arr;
@@ -943,14 +928,6 @@ struct Struct_1403e7d10_animData {
 static_assert(sizeof(Struct_1403e7d10_animData) == 0xC, "Struct_1403e7d10_animData layout");
 }
 namespace {
-// Struct_1403e7d10_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403e7d10_node {
-    unsigned char _pad_0[0x8];
-    int unk08;  // 08
-};
-static_assert(sizeof(Struct_1403e7d10_node) == 0xC, "Struct_1403e7d10_node layout");
-}
-namespace {
 // Struct_1403e7d10_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403e7d10_unk00 {
     unsigned char _pad_0[0x160];
@@ -1300,16 +1277,8 @@ void TESRace::InitializeData() {
     char** strSlot = (char**)(&this->bipedObjectNameA[0]);  // src: GUESS (medium) (walks bipedObjectNameA)
     u64 strCount = 0x20;  // src: GUESS (medium) (kEditorTotal biped object names)
     do {
-        if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-            if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-                InitGuard ig{nullptr};  // src: GUESS (low) (scope guard for the one-time init)
-                BSFixedString_ctor_b0f90(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, "");
-                crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
-                crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-            }
-        }
-        BSFixedString_assign_b11e0(strSlot, &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
+        BSFixedString* emptyString = QEmptyString<BSFixedString>();
+        BSFixedString_assign_b11e0(strSlot, (char**)emptyString);
         ++strSlot;
         --strCount;
     } while (strCount);

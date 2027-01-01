@@ -16,6 +16,7 @@
 #include "types/TESForm.h"
 #include "types/TESFile.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 extern "C" void TESWeatherList_FlushList(TESRegionDataWeather* p);
 extern "C" long long sub_14030a880(long long self);
 struct MemoryManager;
@@ -84,14 +85,7 @@ struct Struct_14030a3c0_globalVar {
 static_assert(sizeof(Struct_14030a3c0_globalVar) == 0x38, "Struct_14030a3c0_globalVar layout");
 }
 extern "C" char* MersenneTwister_ctor(void* a);
-extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
-extern "C" void AtExit_SharedRandomGenerator();
-extern "C" char DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
-extern "C" __declspec(thread) int _Init_thread_epoch;
+extern "C" unsigned int BSRandom_UnsignedInt(BSRandom* rng, unsigned int n);
 namespace {
 struct WeatherEntry {
     void* weather;
@@ -385,17 +379,10 @@ TESWeather* TESWeatherList::GetRandomWeather() {
         return nullptr;
 
     // One-time guarded initialisation of the RNG state.
-    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            MersenneTwister_ctor(g_MersenneTwister);
-            crt_atexit(AtExit_SharedRandomGenerator);
-            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-        }
-    }
+    BSRandom* random = QInstance<BSRandom>();
 
     unsigned int cumHigh = 0xFFFFFFFFu;  // src: GUESS (medium)
-    unsigned int roll = BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFFu) % totalWeight;  // src: GUESS (medium)
+    unsigned int roll = BSRandom_UnsignedInt(random, 0xFFFFFFFFu) % totalWeight;  // src: GUESS (medium)
     WeatherEntry* picked = 0;  // src: GUESS (high)
     // Second pass: walk the list until the roll falls inside an entry's range.
     do {

@@ -22,29 +22,14 @@ struct Struct_p_p_16 {
 };
 }
 
-namespace {
-// Struct_1403acf60_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403acf60_tlsBase {
-    unsigned char _pad_0[0x2A08];
-    int initThreadEpoch;  // 2A08  src: GUESS (medium)
-    unsigned char _pad_2A0C[0x4];
-};
-static_assert(sizeof(Struct_1403acf60_tlsBase) == 0x2A10, "Struct_1403acf60_tlsBase layout");
-}
 extern "C" bool BGSSceneAction_Load(BGSSceneAction* self, TESFile* mod);  // 1403aad70
-extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_1421a0590;
 extern "C" char DAT_14219feb0[];
-extern "C" char DAT_14219f250[];
 extern "C" char DAT_1418598e0[];
-extern "C" void AtExit_EventSourceHolder(void);  // 14173f650
 struct Table;
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 extern "C" Table* ScriptEventSourceHolder_ctor(Table* self);  // 1401acfc0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BSTEventSource_Notify_ad4e0(void* self, void* arg);  // 1403ad4e0
 namespace {
 struct RefHold8 {
@@ -163,18 +148,7 @@ void BGSSceneActionTimer::EndAction(BGSScene* scene /* src: GUESS (medium) */) {
 
     // one-time init guard for a per-thread cached counter
     {
-        unsigned int tlsIdx = g_tls_index;  // src: GUESS (low)
-        char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-        Struct_1403acf60_tlsBase* tlsBase = (Struct_1403acf60_tlsBase*)((char**)tls)[(unsigned long long)tlsIdx];  // src: GUESS (low)
-        int curVal = tlsBase->initThreadEpoch;  // src: GUESS (low)
-        if (BookMenu_InitBook_guard > curVal) {
-            crt_Init_thread_header(&BookMenu_InitBook_guard);
-            if (BookMenu_InitBook_guard == -1) {
-                ScriptEventSourceHolder_ctor((Table*)g_ScriptEventSourceHolder);
-                crt_atexit(AtExit_EventSourceHolder);
-                crt_Init_thread_footer(&BookMenu_InitBook_guard);
-            }
-        }
+        QInstance<ScriptEventSourceHolder>();
     }
 
     {
