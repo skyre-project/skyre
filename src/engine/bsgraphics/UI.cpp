@@ -1544,5 +1544,5 @@ void UI::RemoveMenuEntry(Struct_141169d20* key /* src: GUESS (medium) */) {
     }
     entry.menu.object = nullptr;
     char removed;
-    ((bool (*)(void* map, const void* name, void* result, char* removed) throw(...))BSTHashMap_Insert_6bfb0)((char*)&self->menuMap + 8, key, &entry, &removed);
+    ((bool (*)(void* map, const void* name, void* result, char* removed) throw(...))BSTHashMap_Insert_6bfb0)(&self->menuMap.pad08, key, &entry, &removed);
 }

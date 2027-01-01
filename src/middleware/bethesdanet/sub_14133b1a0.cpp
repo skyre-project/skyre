@@ -1,7 +1,7 @@
 // name: bnet_std::Functional::CopyableCallable::Move_14133b1a0  // src: EXE (RTTI: vtable slot 3 of bnet_std::detail::FunctionImpl<>::CopyableCallable<>)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Moves a 16-byte record out of this+8 via sub_1413328c0, zeroes the source, and invokes its optional cleanup fn.
-#include "bnet_owned_pointer.h"
+#include "bnet_scoped_pointer.h"
 #include <windows.h>
 #include <stdint.h>
 
@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_14133b1a0_self) == 0x10, "Struct_14133b1a0_self layo
 
 extern "C" void* bnet_std_Functional_ctor_328c0(void* out, void* self8, void* buffer, unsigned long long room);  // 1413328c0
 
-extern "C" bnet::OwnedPointer* sub_14133b1a0(Struct_14133b1a0_self* self, bnet::OwnedPointer* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) throw(...) {
-    bnet::OwnedPointer copy;
-    out->TakeFrom(*(bnet::OwnedPointer*)bnet_std_Functional_ctor_328c0(&copy, &self->capturedState, buffer, room));
+extern "C" bnet::ScopedPointer* sub_14133b1a0(Struct_14133b1a0_self* self, bnet::ScopedPointer* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) throw(...) {
+    bnet::ScopedPointer copy;
+    out->TakeFrom(*(bnet::ScopedPointer*)bnet_std_Functional_ctor_328c0(&copy, &self->capturedState, buffer, room));
     return out;
 }

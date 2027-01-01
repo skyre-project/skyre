@@ -1046,7 +1046,7 @@ bool TESPackage::IsActorAtSecondLocation(Actor* actor /* src: GUESS (medium) */,
                             flag = true;
                         }
                     } else {
-                        float pad = 50.0f;
+                        float pad = 20.0f;
                         unsigned char ft = base->formType;
                         if (ft <= 0x23 && ((0xC11000000ULL >> ft) & 1)) {
                             pad = 0.0f;

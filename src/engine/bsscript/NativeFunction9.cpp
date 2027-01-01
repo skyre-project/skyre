@@ -14,8 +14,6 @@
 #include "global_names.h"  // global names
 #include "singletons.h"
 
-extern "C" void BSScript_NF_util_NativeFunctionBase_dtor(BSScript__NF_util__NativeFunctionBase* self);  // 1414aa340
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char vtbl_14199fe58[];
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 extern "C" void BSScript_Variable_Cleanup(unsigned long long* variant);  // 141491a00
