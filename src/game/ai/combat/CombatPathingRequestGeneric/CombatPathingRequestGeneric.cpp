@@ -605,7 +605,7 @@ long long CombatPathingRequestGeneric::CopyTo_CombatPathingGoalPolicyFindTargetL
 // sub_14085eeb0: calls sub_1408e50d0(this), sub_140854fa0(a2, this->+0x138), then tail-jumps sub_1408e44b0(this+0x148, a2).
 void CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicyFindTargetLocation(void* stream /* src: GUESS (medium) */) {
     SKD_FN(14085eeb0);
-    this->CombatPathingRequest::SaveGame(stream);
+    this->CombatPathingRequest::SaveGame((BGSSaveGameBuffer*)stream);
     CombatObject_Save(stream, (VObj*)((Struct_14085eeb0_this*)this)->unk138);
     CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)((Struct_14085eeb0_this*)this)->searchPolicy, (BGSSaveGameBuffer*)stream);
 }
@@ -683,7 +683,7 @@ void CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyRetreat(BGSLoa
 // Forwards to three member-init routines on the object at this+0x118/+0x128; tail-calls the last.
 long long CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicyRetreat(BGSSaveGameBuffer* ctx /* src: GUESS (low) */) {
     SKD_FN(14088c290);
-    this->CombatPathingRequest::SaveGame(ctx);
+    this->CombatPathingRequest::SaveGame((BGSSaveGameBuffer*)ctx);
     CombatPathingGoalPolicyRetreat_SaveGame(((Struct_14088bec0_this*)this)->goalData, ctx);
     return ((long long (*)(void* sub, long long a2))CombatPathingSearchPolicyStandard_SaveGame)(((Struct_14088bec0_this*)this)->searchPolicy, (long long)ctx);
 }
@@ -761,7 +761,7 @@ __int64 CombatPathingRequestGeneric::CopyTo_CombatPathingGoalPolicyFindAttackLoc
 // sub_140890e00: serializes this object's fields to the stream via helper calls, then tail-calls sub_1408e44b0.
 long long CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicyFindAttackLocation(void* stream /* src: GUESS (medium) */) {
     SKD_FN(140890e00);
-    this->CombatPathingRequest::SaveGame(stream);
+    this->CombatPathingRequest::SaveGame((BGSSaveGameBuffer*)stream);
     CombatObject_Save(stream, (VObj*)((Struct_140890e00_this*)this)->unk118);
     // write a 12-byte block, then a 4-byte block
     ((Put5)BGSSaveGameBuffer_SaveDataEndian)(stream, &this->unk120, 12, 4, 0);
@@ -1002,7 +1002,7 @@ long long CombatPathingRequestGeneric::CopyTo_CombatPathingGoalPolicyFlee(char* 
 // sub_1408a4a10  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>::SaveGame  // src: LE_MAP (?SaveGame@?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFlee@@VCombatPathingSearchPolicyStandard@@@@UBEXPAVBGSSaveGameBuffer@@@Z, matched by vtable slot 0xb of ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFlee@@VCombatPathingSearchPolicyStandard@@)
 void CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicyFlee(BGSSaveGameBuffer* context /* src: GUESS (low) */) {
     SKD_FN(1408a4a10);
-    this->CombatPathingRequest::SaveGame(context);
+    this->CombatPathingRequest::SaveGame((BGSSaveGameBuffer*)context);
     CombatPathingGoalPolicyRetreat_SaveGame(((Struct_1408a4a10_this*)this)->goalData, context);
     CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)((Struct_1408a4a10_this*)this)->searchPolicy, context);
 }
@@ -1085,7 +1085,7 @@ __int64 CombatPathingRequestGeneric::CopyTo_CombatPathingGoalPolicyFindHideCover
 // sub_1408a5260: calls sub_1408e50d0, forwards this->+0x118 via sub_140854fa0, then tail-calls sub_1408e44b0(this+0x120, a2).
 void CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicyFindHideCover(void* stream /* src: GUESS (low) */) {
     SKD_FN(1408a5260);
-    this->CombatPathingRequest::SaveGame(stream);
+    this->CombatPathingRequest::SaveGame((BGSSaveGameBuffer*)stream);
     // Forward the object stored at this+0x118 to the stream.
     CombatObject_Save(stream, (VObj*)((Struct_1408a5120_this*)this)->unk118);
     CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)&this->unk120, (BGSSaveGameBuffer*)stream);
@@ -1264,7 +1264,7 @@ __int64 CombatPathingRequestGeneric::CopyTo_CombatPathingGoalPolicyReturnToComba
 long long CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicyReturnToCombatArea(BGSSaveGameBuffer* out /* src: GUESS (medium) */) {
     SKD_FN(1408c0a70);
     // base CombatPathingRequest::SaveGame first
-    this->CombatPathingRequest::SaveGame(out);
+    this->CombatPathingRequest::SaveGame((BGSSaveGameBuffer*)out);
     // sub-object at +0x138 (SaveObjectReference)
     CombatObject_Save(out, (VObj*)((Struct_1408c0a70_this*)this)->combatObject);
     // raw 12-byte block at +0x140 (BGSSaveGameBuffer::SaveDataEndian)
@@ -1360,7 +1360,7 @@ long long CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicySearchWan
     SKD_FN(1408ccd60);
     int value;  // src: GUESS (medium)
     // base class serializes its part first
-    this->CombatPathingRequest::SaveGame(buf);
+    this->CombatPathingRequest::SaveGame((BGSSaveGameBuffer*)buf);
     value = ((Struct_1408ccd60_this*)this)->objectHandle;
     buf->WriteObjectHandle((unsigned*)&value, 0);
     buf->SaveDataEndian(((Struct_1408ccd60_this*)this)->goalPosition, 12);
@@ -1422,7 +1422,7 @@ long long CombatPathingRequestGeneric::CopyTo_CombatPathingGoalPolicySearch(Comb
 // sub_1408cd570: calls e50d0(this,a2), c9a50(this+0x118,a2), tail-jumps e44b0(this+0x158,a2)
 void CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicySearch(BGSSaveGameBuffer* request /* src: GUESS (low) */) {
     SKD_FN(1408cd570);
-    this->CombatPathingRequest::SaveGame(request);
+    this->CombatPathingRequest::SaveGame((BGSSaveGameBuffer*)request);
     CombatPathingGoalPolicySearch_SaveGame(((Struct_1408cd470_this*)this)->goalData, request);
     CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)((Struct_1408cd470_this*)this)->searchPolicy, request);
 }
@@ -1502,7 +1502,7 @@ long long CombatPathingRequestGeneric::CopyTo_CombatPathingGoalPolicyFindCover(c
 // sub_1408d5cd0: forwards to sub_1408e50d0, calls sub_140854fa0 on a1->0x118, tail-jumps sub_1408e44b0(a1+0x120, a2).
 long long CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicyFindCover(void* stream /* src: GUESS (medium) */) {
     SKD_FN(1408d5cd0);
-    this->CombatPathingRequest::SaveGame(stream);
+    this->CombatPathingRequest::SaveGame((BGSSaveGameBuffer*)stream);
     CombatObject_Save(stream, (VObj*)((Struct_1408a5120_this*)this)->unk118);
     return ((long long (*)(void* a, void* b))CombatPathingSearchPolicyStandard_SaveGame)(&this->unk120, stream);
 }

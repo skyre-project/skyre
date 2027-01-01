@@ -327,6 +327,7 @@ MADE_BY(BGSProcedureUseMagicExecState, 0x60, 140490420);
 MADE_BY(BGSProcedureUseWeaponExecState, 0x40, 140493770);
 MADE_BY(BGSProcedureWanderExecState, 0x28, 140494db0);
 MADE_BY(BSPathingRequest, 0x100, 1411cb830);
+MADE_BY(CalledPathingRequest, 0x100, 1404e3260);  // PathingRequest, for the classes whose constructor calls its constructor
 MADE_BY(MovementAgentPathFollowerStandard, 0x168, 1411cca00);
 MADE_BY(MovementPathManagerArbiter, 0x80, 1411d31c0);
 MADE_BY(MovementPlannerAgentNavmeshBounds, 0x318, 14122d340);
@@ -4317,7 +4318,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestClosestGoal(uns
 
 namespace made {
 namespace {
-struct PathingRequestCover : PathingRequest {
+struct PathingRequestCover : CalledPathingRequest {
     char more[0x40];
 
     __forceinline PathingRequestCover() {
@@ -4368,7 +4369,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestCover(unsigned 
 
 namespace made {
 namespace {
-struct PathingRequestFlee : PathingRequest {
+struct PathingRequestFlee : CalledPathingRequest {
     char more[0x8];
 
     __forceinline PathingRequestFlee() {
@@ -4627,7 +4628,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestLOS(unsigned in
 
 namespace made {
 namespace {
-struct PathingRequestOptimalLocation : PathingRequest {
+struct PathingRequestOptimalLocation : CalledPathingRequest {
     char more[0x10];
 
     __forceinline PathingRequestOptimalLocation() {
@@ -4661,7 +4662,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestOptimalLocation
 
 namespace made {
 namespace {
-struct PathingRequestRotate : PathingRequest {
+struct PathingRequestRotate : CalledPathingRequest {
     __forceinline PathingRequestRotate() {
         ::PathingRequestRotate* request = (::PathingRequestRotate*)this;
         *(void**)request = PathingRequestRotate_vftable;  // vtable pointer

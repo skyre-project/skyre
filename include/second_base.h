@@ -23,6 +23,9 @@ public:
     __forceinline explicit operator Other*() const { return (Other*)((char*)basePart - kOffset); }
     __forceinline explicit operator long long() const { return (long long)basePart - kOffset; }
 
+    // `&self` would be the address of this helper, which holds the address of the base part: take a real pointer first
+    void operator&() const = delete;
+
 private:
     void* const basePart;
 };

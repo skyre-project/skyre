@@ -460,7 +460,7 @@ NiAVObject* BGSProjectile::Clone3D(TESObjectREFR* ref__p /* src: GUESS (high) */
 
     // Flag test on this's 0x80 word gates reuse of an existing 3D object for this ref.
     if ((*(uint32_t*)&this->data_80.flags & 0x7F0000) != 0x40000 ||
-        (result = this->TESBoundObject::Clone3D(ref, 0)) == nullptr) {
+        (result = this->TESBoundObject::Clone3D((char*)ref, 0)) == nullptr) {
         Struct_140265dd0_refSlot150* refSlot150 = (Struct_140265dd0_refSlot150*)*(void***)&((Struct_140265dd0_ref*)ref)->weaponSource;  // src: GUESS (low)
         if (refSlot150 && refSlot150->baseObject) {
             TESObject* obj = (TESObject*)refSlot150->baseObject;  // src: GUESS (low)
@@ -485,7 +485,7 @@ NiAVObject* BGSProjectile::Clone3D(TESObjectREFR* ref__p /* src: GUESS (high) */
             result = (NiAVObject*)sub_140222540(helper, (long long)graphics);
             if (!result) {
             fallback:
-                result = this->TESBoundObject::Clone3D(ref, cloneFlag);
+                result = this->TESBoundObject::Clone3D((char*)ref, cloneFlag);
                 if (graphics)
                     this->TESObject::UnClone3D(ref);
             }

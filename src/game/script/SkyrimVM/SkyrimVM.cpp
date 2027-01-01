@@ -3074,12 +3074,12 @@ long long SkyrimVM::ProcessEvent(TESCellAttachDetachEvent* params /* src: GUESS 
 // sub_1409db8a0: recursive-lock release helper; resolves owner via *a2, releases lock at +0x120 / count +0x124.
 __int64 SkyrimVM::ProcessEvent(TESCellFullyLoadedEvent* ownerRef /* src: GUESS (medium) */) {
     SKD_FN(1409db8a0);
-    const WholeObject<SkyrimVM, 0x38> self(this);  // called through the BSTEventSink<TESCellFullyLoadedEvent> part at 38
+    SkyrimVM* vm /* src: GUESS (high) */ = WholeObject<SkyrimVM, 0x38>(this);  // called through the BSTEventSink<TESCellFullyLoadedEvent> part at 38
     Struct_1409db8a0_owner* owner = (Struct_1409db8a0_owner*)*((__int64*)ownerRef);  // src: GUESS (medium)
     if (owner) {
         DWORD* ownerThreadId = (DWORD*)&owner->owningThread;  // src: GUESS (medium)
         BSRecursiveLock_Lock((unsigned*)ownerThreadId, 0);
-        Opaque_1409db8a0_adjustedPtr* adjustedPtr = (Opaque_1409db8a0_adjustedPtr*)&self;  // src: GUESS (low)
+        Opaque_1409db8a0_adjustedPtr* adjustedPtr = (Opaque_1409db8a0_adjustedPtr*)&vm;  // src: GUESS (low)
         SkyrimVM_SendOnCellLoadEvents(&owner->unk90, &adjustedPtr);
         if (ownerThreadId) {
             // fence before reading the owner thread id written by the lock holder

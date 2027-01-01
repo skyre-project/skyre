@@ -2269,7 +2269,7 @@ void Projectile::Update3D() {
 // Retail passes five args to the buffer writer (buf, src, n, elemSize, 0); the callee uses only the first three.
 void Projectile::SaveGame(BGSSaveFormBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1407fb000);
-    this->TESObjectREFR::SaveGame(buf);
+    this->TESObjectREFR::SaveGame((char*)buf);
     W4(&this->flags);
     W4(&this->power);
     W4(&this->range);
@@ -2329,7 +2329,7 @@ void Projectile::InitLoadGame(BGSLoadFormBuffer* buf__p /* src: COMMONLIB (vtabl
     LOADED_REF_DATA* refData = this->loadedData;  // src: GUESS (medium) (loaded ref data at +0x68)
     if (refData)
         refData->flags &= 0xfffe;  // clear flag bit
-    this->TESObjectREFR::InitLoadGame(buf);  // src: GUESS (low)
+    this->TESObjectREFR::InitLoadGame((char*)buf);  // src: GUESS (low)
     InventoryEntryData* explosionPtr = this->inventoryEntryData;  // src: GUESS (low) (pointer at +0x150)
     if (explosionPtr)
         retval = ItemChange_InitLoadGame((char*)explosionPtr, (unsigned long long)buf);  // src: GUESS (low)

@@ -734,7 +734,7 @@ void BarrierProjectile::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) 
     SKD_FN(1407df760);
     BGSLoadFormBuffer* buf = buf__p;
     // Base Revert runs first; this class's own field at +0x1E0 is reset afterwards.
-    this->Projectile::Revert(buf);  // src: GUESS (high)
+    this->Projectile::Revert((char*)buf);  // src: GUESS (high)
     *(unsigned int*)(&this->width) = 0;
     return;
 }
