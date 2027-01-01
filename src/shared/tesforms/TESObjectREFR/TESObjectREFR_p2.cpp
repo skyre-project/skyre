@@ -85,6 +85,7 @@
 #include "types/TESPackage.h"
 #include "types/EffectSetting.h"
 #include "singletons.h"
+#include "static_fixed_name.h"
 
 namespace {
 // Struct_14086aca0_form_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -830,15 +831,8 @@ struct Obj;
 extern "C" void Actor_GetSex(char* a);  // 140675bc0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" NiNode* BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BSFixedString_Release_On_a0410(void);  // 1417a0410
 extern "C" void BSFixedString_Release_On_a0400(void);  // 1417a0400
-extern "C" int DAT_143252668;
-extern "C" int DAT_143252678;
-extern "C" void* DAT_143252660;
-extern "C" void* DAT_143252670;
 extern "C" char DAT_14193b648[];
 extern "C" char DAT_14193b660[];
 // TLS-gated one-time init, then guarded dispatch via sub_1407db1c0 into sub_140be75d0 (returns Obj_1407d9f90*).
@@ -2074,32 +2068,18 @@ void TESObjectREFR::SetHandNodesMagnitude(NiAVObject* node /* src: GUESS (medium
         actorRef = this;
     if (actorRef && ((unsigned (*)(char*))Actor_GetSex)((char*)actorRef) == 1 && node->parent) {
         ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(*(unsigned int*)&g_tls_index)];  // src: GUESS (medium) thread-local base
-        if (ScaleHandsIfFemale_guard > tls->initThreadEpoch) {
-            crt_Init_thread_header(&ScaleHandsIfFemale_guard);
-            if (ScaleHandsIfFemale_guard == -1) {
-                BSFixedString_ctor_b0f90((char**)&g_strNPCRHandRHnd, str_NPCRHandRHnd);
-                crt_atexit(BSFixedString_Release_On_a0410);
-                crt_Init_thread_footer(&ScaleHandsIfFemale_guard);
-            }
-        }
-        if (ScaleHandsIfFemale_guard_2 > tls->initThreadEpoch) {
-            crt_Init_thread_header(&ScaleHandsIfFemale_guard_2);
-            if (ScaleHandsIfFemale_guard_2 == -1) {
-                BSFixedString_ctor_b0f90((char**)&g_strNPCLHandLHnd, str_NPCLHandLHnd);
-                crt_atexit(BSFixedString_Release_On_a0400);
-                crt_Init_thread_footer(&ScaleHandsIfFemale_guard_2);
-            }
-        }
+        static StaticFixedName nPCRHandRHnd(str_NPCRHandRHnd);
+        static StaticFixedName nPCLHandLHnd(str_NPCLHandLHnd);
         NiNode* parentNode = node->parent;  // src: GUESS (medium)
         const char* parentName = (const char*)parentNode->name.data;  // src: GUESS (low)
         NiNode* grandParent;  // src: GUESS (low)
         const char* grandParentName;  // src: GUESS (low)
-        if (parentName == g_strNPCRHandRHnd || parentName == g_strNPCLHandLHnd || ((grandParent = parentNode->parent) != 0 && ((grandParentName = grandParent->name.data) == g_strNPCRHandRHnd || grandParentName == g_strNPCLHandLHnd))) {
+        if (parentName == nPCRHandRHnd.data || parentName == nPCLHandLHnd.data || ((grandParent = parentNode->parent) != 0 && ((grandParentName = grandParent->name.data) == nPCRHandRHnd.data || grandParentName == nPCLHandLHnd.data))) {
             NiAVObject* obj3D = this->Get3D2();  // src: GUESS (medium)
-            NiNode* handNodeA = BSUtilities_GetObjectByName((Obj*)obj3D, &g_strNPCRHandRHnd, true);  // src: GUESS (medium)
+            NiNode* handNodeA = BSUtilities_GetObjectByName((Obj*)obj3D, (void**)&nPCRHandRHnd, true);  // src: GUESS (medium)
             if (handNodeA)
                 handNodeA->local.scale = fabsf(value);
-            NiNode* handNodeB = BSUtilities_GetObjectByName((Obj*)obj3D, &g_strNPCLHandLHnd, true);  // src: GUESS (medium)
+            NiNode* handNodeB = BSUtilities_GetObjectByName((Obj*)obj3D, (void**)&nPCLHandLHnd, true);  // src: GUESS (medium)
             if (handNodeB)
                 handNodeB->local.scale = fabsf(value);
         }

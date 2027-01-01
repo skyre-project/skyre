@@ -20,6 +20,7 @@
 #include <stddef.h>
 #include <new>
 #include "global_names.h"  // global names
+#include "static_fixed_name.h"
 
 namespace {
 // Struct_1403f8790_ext: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -37,15 +38,6 @@ struct Struct_1403f8790_hk3 {
     unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f8790_hk3) == 0x28, "Struct_1403f8790_hk3 layout");
-}
-
-namespace {
-// Struct_1403f8790_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403f8790_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403f8790_DAT_1420bce08) == 0x28, "Struct_1403f8790_DAT_1420bce08 layout");
 }
 
 namespace {
@@ -146,8 +138,6 @@ extern "C" void* DAT_1420bce08;
 
 extern "C" char* DAT_1431e0ae8;
 extern "C" int DAT_1431e0af0;
-extern "C" char* DAT_1431e0af8;
-extern "C" int DAT_1431e0b00;
 extern "C" char* DAT_1431e0b08;
 extern "C" int DAT_1431e0b10;
 
@@ -252,16 +242,9 @@ extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */,
     if (sphere)
         _InterlockedIncrement((volatile long*)&sphere->_refCount);
 
-    if (bhkCartTether_Init_guard_2 > _Init_thread_epoch) {
-        crt_Init_thread_header(&bhkCartTether_Init_guard_2);
-        if (bhkCartTether_Init_guard_2 == -1) {
-            BSFixedString_ctor_b0f90(&g_strFrontBar, "FrontBar");
-            crt_atexit(BSFixedString_Release_On_4da90);
-            crt_Init_thread_footer(&bhkCartTether_Init_guard_2);
-        }
-    }
+    static StaticFixedName frontBarText("FrontBar");
 
-    Obj* frontBar = (Obj*)BSUtilities_GetObjectByName(mountNode, &g_strFrontBar, true);
+    Obj* frontBar = (Obj*)BSUtilities_GetObjectByName(mountNode, &frontBarText.data, true);
     bhkCollisionObject* frontBarCo = (bhkCollisionObject*)(frontBar ? (char*)NiNode_FindCollisionObject((char*)frontBar) : nullptr);
     bhkCollisionObject* a3Co = (bhkCollisionObject*)NiNode_FindCollisionObject((char*)cartNode);
 

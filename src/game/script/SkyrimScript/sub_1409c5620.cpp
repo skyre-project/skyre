@@ -2,6 +2,7 @@
 // sub_1409c5620: lazy per-thread init guard, builds a scrap-array callback result, releases elements and a refcounted object.
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "static_fixed_name.h"
 struct BSScript__ObjectTypeInfo;
 
 namespace {
@@ -48,26 +49,13 @@ extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb1
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void BSFixedString_Release_On_ad880();  // 1417ad880
 
-extern "C" int DAT_143259078;
-extern "C" unsigned int DAT_14369a278;
-extern "C" char DAT_143259070[];
 extern "C" char DAT_14198c358[];
 
 extern "C" void sub_1409c5620(Struct_1409c5620_self* self /* src: GUESS (medium) */) {
     // per-thread init guard: run one-time setup if the guard is still unset
-    if (SkyrimScript_ResolveCachedResult_guard > *(int*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x2a08)) {
-        crt_Init_thread_header(&SkyrimScript_ResolveCachedResult_guard);
-        if (SkyrimScript_ResolveCachedResult_guard == -1) {
-            BSFixedString_ctor_b0f90(g_strSign, str_Char3F);
-            crt_atexit(BSFixedString_Release_On_ad880);
-            crt_Init_thread_footer(&SkyrimScript_ResolveCachedResult_guard);
-        }
-    }
+    static StaticFixedName char3F(str_Char3F);
     if (!((char*)self)[0x10] && self->resolver) {
         ((char*)self)[0x10] = 1;
         volatile Struct_1409c5620_resultRef* resultRef = nullptr;  // src: GUESS (medium)
@@ -84,7 +72,7 @@ extern "C" void sub_1409c5620(Struct_1409c5620_self* self /* src: GUESS (medium)
         if ((*(char (**)(void*, char*, volatile long**, char*, char*, void*))(*(char**)obj + 8))(
                 obj, &callbackOk, (volatile long**)&resultRef, (char*)&self->requestName, (char*)&self->variable, scrapArray)) {
             BSFixedString_assign_b11e0(&self->resolvedName, (char**)&resultRef->name);
-            BSFixedString_assign_b11e0(&self->marker, g_strSign);
+            BSFixedString_assign_b11e0(&self->marker, (char*)&char3F);
         }
         char* elemPtr = ((Struct_1409c5620_scrapArray*)scrapArray)->entries;  // src: GUESS (medium)
         if (elemPtr) {

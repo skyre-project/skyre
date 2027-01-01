@@ -81,6 +81,7 @@ struct NiAVObject;
 #include "global_names.h"  // global names
 #include "types/Struct_TESObjectCELL_references_entries_el.h"
 #include "array_element.h"
+#include "static_fixed_name.h"
 
 namespace {
 // Struct_1402bd290_TimerUpdateMultibound: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -292,15 +293,6 @@ static_assert(sizeof(Struct_1402db280_refObj) == 0x2C, "Struct_1402db280_refObj 
 }
 
 namespace {
-// Struct_1404494c0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404494c0_obj {
-    unsigned char _pad_0[0x10];
-    float unk10;  // 10
-};
-static_assert(sizeof(Struct_1404494c0_obj) == 0x14, "Struct_1404494c0_obj layout");
-}
-
-namespace {
 // Struct_1402ba8b0_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402ba8b0_arr {
     unsigned char _pad_0[0x8];
@@ -382,15 +374,6 @@ static_assert(sizeof(Struct_1402c8010_buf) == 0x20, "Struct_1402c8010_buf layout
 }
 
 // TESWorldSpace in sub_1402cbf50: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-
-namespace {
-// Struct_1402d9100_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402d9100_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1402d9100_unk20) == 0x10, "Struct_1402d9100_unk20 layout");
-}
 
 namespace {
 // Struct_1402bd290_slotObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -560,18 +543,6 @@ static_assert(sizeof(Struct_1402cbf50_slot) == 0x8, "Struct_1402cbf50_slot layou
 }
 
 namespace {
-// Struct_1402bcef0_lightNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402bcef0_lightNode {
-    unsigned char _pad_0[0x118];
-    void* unk118;  // 118
-    unsigned char _pad_120[0x4];
-    unsigned short unk124;  // 124
-    unsigned char _pad_126[0x2];
-};
-static_assert(sizeof(Struct_1402bcef0_lightNode) == 0x128, "Struct_1402bcef0_lightNode layout");
-}
-
-namespace {
 // Struct_1402bee50_data: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402bee50_data {
     unsigned long long unk00;  // 00
@@ -588,16 +559,6 @@ struct Struct_1402bee50_world_unk128 {
     Struct_1402bee50_data* data;  // 18
 };
 static_assert(sizeof(Struct_1402bee50_world_unk128) == 0x20, "Struct_1402bee50_world_unk128 layout");
-}
-
-namespace {
-// Struct_1402bee50_world: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402bee50_world {
-    unsigned long long unk00;  // 00
-    unsigned char _pad_8[0x120];
-    Struct_1402bee50_world_unk128* unk128;  // 128
-};
-static_assert(sizeof(Struct_1402bee50_world) == 0x130, "Struct_1402bee50_world layout");
 }
 
 namespace {
@@ -664,18 +625,6 @@ struct Struct_1402cb870_extraList {
 static_assert(sizeof(Struct_1402cb870_extraList) == 0x28, "Struct_1402cb870_extraList layout");
 }
 
-namespace {
-// Struct_1402d9100_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402d9100_obj {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x18];
-    void* unk20;                        // 20
-    long unk28;                         // 28
-    unsigned char _pad_2C[0x14];
-    void* unk40;  // 40
-};
-static_assert(sizeof(Struct_1402d9100_obj) == 0x48, "Struct_1402d9100_obj layout");
-}
 struct ProcessLists;
 extern "C" unsigned long long PrepareRefrForSettlePassFunctor_call(long long* collector, long long* ref);  // 1401b3d80
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
@@ -951,17 +900,12 @@ struct RefPtr {
 
 }
 extern "C" void BSPortalGraph_AddUnboundNode(char* owner, char* sub);  // 140fdac50
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" __declspec(thread) unsigned tls_threadSpecificFlags;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" char DAT_1420ced98[];
-extern "C" char DAT_1420ceda8[];
-extern "C" unsigned int DAT_1420cedb8;
 extern "C" unsigned int DAT_1431def28;
-extern "C" int DAT_1431df1b0;
-extern "C" char* DAT_1431df1a8;
 extern "C" BGSSaveLoadGame* DAT_143223e18;  // class: BGSSaveLoadGame (te: EVID1: alloc 0x348 + ctor 0x140615280 stored here; COMMONLIB BGSSaveLoadGame::GetSingleton, sizeof 0x348)
 struct Node;
 extern "C" void TESObjectCELL_CreateLoadedData(char* self);  // 1402cbf50
@@ -979,10 +923,6 @@ extern "C" BSMultiBound* BSMultiBound_ctor(char* self);  // 140fcd890
 extern "C" BSMultiBoundAABB* BSMultiBoundAABB_ctor_cea20(char* self);  // 140fcea20
 extern "C" char* BSPortalGraph_ctor(char* self);  // 140fd9ac0
 extern "C" void* BSMultiBoundNode_ctor_f2c90(long long* self);  // 140ff2c90
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_141748d10(void);
 namespace {
 
 struct RefObj {
@@ -1916,7 +1856,6 @@ struct TableEntry_1402dbec0 {
 };
 
 }
-extern "C" void* DAT_1431e7780;
 
 // sub_1401ace20  name: TESObjectCELL::ForEachReference  // src: GUESS (confidence: medium) (iterates cell pair table at +0xB0 under lock at +0x120, invoking per-entry visitor callback with ctx)
 // Lock-guarded scan of pair table at this+0xB0 (count at +0x94), calls sub_1401b3d80 per live entry; releases lock at this+0x120.
@@ -3000,18 +2939,11 @@ __forceinline void AddLand(NiNode* root) {
 
 // Cannot be hidden, and has a name
 __forceinline void AddDynamicNode(NiNode* root) {
-    if (TESObjectCELL_Load3D_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&TESObjectCELL_Load3D_guard);
-        if (TESObjectCELL_Load3D_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strDynamicNode, "DynamicNode");
-            crt_atexit(dtor_141748d10);
-            crt_Init_thread_footer(&TESObjectCELL_Load3D_guard);
-        }
-    }
+    static StaticFixedName dynamicNode("DynamicNode");
     NiNode* const node = NewNode();
     node->worldBound.radius = 1.0f;
     node->flags |= kAlwaysDraw | kFixedBound;
-    NiObjectNET_SetName((char*)node, &g_strDynamicNode);
+    NiObjectNET_SetName((char*)node, &dynamicNode.data);
     node->flags &= ~kHidden;
     root->AttachChild(node, true);
 }

@@ -19,6 +19,7 @@
 #include "types/BSSynchronizedClipGenerator.h"
 #include "global_names.h"  // global names
 #include "havok_b_delete.h"
+#include "static_fixed_name.h"
 
 namespace {
 // Struct_14054e8c0_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -105,19 +106,11 @@ extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void* bhkWorldObject_GetCollidable(bhkRefObject* self);  // 141047b20
 extern "C" void bhkWorldObject_UpdateCFilter(void* self);  // 141047ba0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BSFixedString_Release_On_902c0();  // 1417902c0
 extern "C" void BSFixedString_Release_On_902d0();  // 1417902d0
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
-extern "C" char* DAT_143204838;
-extern "C" int DAT_143204840;
-extern "C" char* DAT_143204848;
-extern "C" int DAT_143204850;
 extern "C" void* DAT_143242650;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void* vtbl_1418ea810;
 extern "C" void* vtbl_141820b98;
@@ -456,26 +449,12 @@ __forceinline bool TakeCharacters(BGSSynchronizedAnimationInstance* instance, Ch
 
 // Two static BSFixedStrings
 __forceinline char** PairEndName() {
-    if (BGSSynchronizedAnimationInstance_removeCharacterFromSceneImpl_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BGSSynchronizedAnimationInstance_removeCharacterFromSceneImpl_guard);
-        if (BGSSynchronizedAnimationInstance_removeCharacterFromSceneImpl_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strPairEnd, "PairEnd");
-            crt_atexit(BSFixedString_Release_On_902c0);
-            crt_Init_thread_footer(&BGSSynchronizedAnimationInstance_removeCharacterFromSceneImpl_guard);
-        }
-    }
-    return &g_strPairEnd;
+    static StaticFixedName pairEnd("PairEnd");
+    return &pairEnd.data;
 }
 __forceinline char** PairedStopName() {
-    if (BGSSynchronizedAnimationInstance_removeCharacterFromSceneImpl_guard_2 > _Init_thread_epoch) {
-        crt_Init_thread_header(&BGSSynchronizedAnimationInstance_removeCharacterFromSceneImpl_guard_2);
-        if (BGSSynchronizedAnimationInstance_removeCharacterFromSceneImpl_guard_2 == -1) {
-            BSFixedString_ctor_b0f90(&g_strPairedStop, "PairedStop");
-            crt_atexit(BSFixedString_Release_On_902d0);
-            crt_Init_thread_footer(&BGSSynchronizedAnimationInstance_removeCharacterFromSceneImpl_guard_2);
-        }
-    }
-    return &g_strPairedStop;
+    static StaticFixedName pairedStop("PairedStop");
+    return &pairedStop.data;
 }
 
 __forceinline bool Notify(TESObjectREFR* character, char** eventName) {

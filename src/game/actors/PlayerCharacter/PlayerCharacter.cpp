@@ -114,6 +114,7 @@ struct TESObjectREFR;
 #include "types/ItemChange.h"
 #include "types/BGSSaveLoadGame.h"
 #include "types/hkpEntity.h"
+#include "static_fixed_name.h"
 
 namespace {
 // Struct_RefGuard_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -330,15 +331,6 @@ static_assert(sizeof(Struct_14075a390_calendarMgr) == 0x1138, "Struct_14075a390_
 }
 
 namespace {
-// Struct_1407397e0_weaponForm: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407397e0_weaponForm {
-    unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
-};
-static_assert(sizeof(Struct_1407397e0_weaponForm) == 0x1B, "Struct_1407397e0_weaponForm layout");
-}
-
-namespace {
 // Struct_140742410_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140742410_this {
     unsigned char _pad_0[0x7DC];
@@ -430,15 +422,6 @@ static_assert(sizeof(Struct_140754bb0_p) == 0x38, "Struct_140754bb0_p layout");
 }
 
 namespace {
-// Struct_140754de0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140754de0_entry {
-    unsigned char _pad_0[0xE0];
-    int unkE0;  // E0
-};
-static_assert(sizeof(Struct_140754de0_entry) == 0xE4, "Struct_140754de0_entry layout");
-}
-
-namespace {
 // Struct_1407580c0_DAT_1432113e8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407580c0_DAT_1432113e8 {
     unsigned char _pad_0[0x30];
@@ -481,15 +464,6 @@ struct Struct_1407600f0_p {
     unsigned int stateFlags;  // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407600f0_p) == 0xCC, "Struct_1407600f0_p layout");
-}
-
-namespace {
-// Struct_1407600f0_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407600f0_p_2 {
-    unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407600f0_p_2) == 0xC8, "Struct_1407600f0_p_2 layout");
 }
 
 namespace {
@@ -575,15 +549,6 @@ static_assert(sizeof(Struct_14073f670_map) == 0x20, "Struct_14073f670_map layout
 }
 
 namespace {
-// Struct_1407482b0_space: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407482b0_space {
-    unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
-};
-static_assert(sizeof(Struct_1407482b0_space) == 0x1B, "Struct_1407482b0_space layout");
-}
-
-namespace {
 // Struct_140754110_lastOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140754110_lastOwner {
     unsigned char _pad_0[0x430];
@@ -601,15 +566,6 @@ struct Struct_140754bb0_v14 {
     long long lightRef;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140754bb0_v14) == 0x50, "Struct_140754bb0_v14 layout");
-}
-
-namespace {
-// Struct_140776fc0_bestRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140776fc0_bestRef {
-    unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
-};
-static_assert(sizeof(Struct_140776fc0_bestRef) == 0x2C, "Struct_140776fc0_bestRef layout");
 }
 
 // Opaque_14075a390_uiData: an object the code only passes on; src: SHAPE (class not known)
@@ -728,17 +684,6 @@ static_assert(sizeof(Struct_140759310_node) == 0x20, "Struct_140759310_node layo
 
 // Opaque_14017f760_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14017f760_arg;
-
-namespace {
-// Struct_1407482b0_node0: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407482b0_node0 {
-    unsigned char _pad_0[0x6C];
-    unsigned int unk6C;                 // 6C
-    unsigned int unk70;                 // 70
-    unsigned int unk74;                 // 74
-};
-static_assert(sizeof(Struct_1407482b0_node0) == 0x78, "Struct_1407482b0_node0 layout");
-}
 
 namespace {
 // Struct_140751870_hkObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1577,7 +1522,6 @@ extern "C" char DAT_1420ced68[];
 extern "C" IOManager* DAT_14331f570;
 extern "C" char* DAT_1433508d0;
 extern "C" char* DAT_1433d40a0;
-extern "C" float DAT_1417f4248;
 extern "C" float DAT_14219e5f0;
 extern "C" void TESObjectCELL_TestObjectAgainstMultibounds(long long self, long long* param_2, char param_3, char param_4);  // 1402ca230
 extern "C" bool BGSSaveLoadManager_HasMostRecentSaveGame(char* a);  // 140624d50
@@ -1637,7 +1581,6 @@ inline void storeMat(char* node, const Mat3& m) {
 }
 extern "C" long long Actor_SetWeaponMagicDrawn(char* self, unsigned char b);  // 1406d9a20
 extern "C" void* BShkbAnimationGraph_ctor(void* obj, void* arg, int flag);  // 140bc9aa0
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void Actor_InitializeAnimationGraphVariables(void* self, char** graphHandle);  // 1406b0340
 extern "C" bool BShkbAnimationGraph_SetGraphVariableBool_d3040(char* self, long long* key, unsigned char val);  // 140bd3040
@@ -1651,14 +1594,6 @@ extern "C" void BSFixedString_Release_On_9c750();  // 14179c750
 extern "C" float DAT_1420b72d8;
 extern "C" float DAT_1420b72f0;
 extern "C" float DAT_1420b7308;
-extern "C" char* DAT_1432452b8;
-extern "C" int DAT_1432452c0;
-extern "C" long long DAT_1432452c8;
-extern "C" int DAT_1432452d0;
-extern "C" long long DAT_1432452d8;
-extern "C" int DAT_1432452e0;
-extern "C" long long DAT_1432452e8;
-extern "C" int DAT_1432452f0;
 extern "C" char Actor_ModifyAnimationUpdateData(Actor* self, void* a2);  // 1406b6300
 extern "C" void Actor_EffectAdded(TESObjectREFR* self, ActiveEffect* effect);  // 1406d50c0
 extern "C" int DAT_14324532c;
@@ -5047,14 +4982,7 @@ bool PlayerCharacter::ConstructAnimationGraph(void** outGraph /* src: GUESS (hig
 // sub_140761170: initializes animation graph variables for FirstPerson and attack parameters
 bool PlayerCharacter::InitializeAnimationGraphVariables(char** graphHandle /* src: GUESS (medium) */) {
     SKD_FN(140761170);
-    if (PlayerCharacter_InitializeAnimationGraphVariables_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&PlayerCharacter_InitializeAnimationGraphVariables_guard);
-        if (PlayerCharacter_InitializeAnimationGraphVariables_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strFirstPerson, "FirstPerson");
-            crt_atexit(BSFixedString_Release_On_9c750);
-            crt_Init_thread_footer(&PlayerCharacter_InitializeAnimationGraphVariables_guard);
-        }
-    }
+    static StaticFixedName firstPerson("FirstPerson");
 
     Actor_InitializeAnimationGraphVariables(this, graphHandle);
     if (!*graphHandle)
@@ -5071,7 +4999,7 @@ bool PlayerCharacter::InitializeAnimationGraphVariables(char** graphHandle /* sr
     BShkbAnimationGraph_SetGraphVariableInt_d31d0(*graphHandle, (long long*)&animVars3->iIsPlayer, 1);
 
     // Only applies when the graph's state at +0x1F0 matches the FirstPerson name.
-    if (((BShkbAnimationGraph*)(*graphHandle))->projectName.data == g_strFirstPerson) {
+    if (((BShkbAnimationGraph*)(*graphHandle))->projectName.data == firstPerson.data) {
         FixedStrings* animVars4 = FixedStrings_GetSingleton();  // src: GUESS (low)
         BShkbAnimationGraph_SetGraphVariableBool_d3040(*graphHandle, (long long*)&animVars4->isFirstPerson, 1);
 
@@ -5082,40 +5010,15 @@ bool PlayerCharacter::InitializeAnimationGraphVariables(char** graphHandle /* sr
         BShkbAnimationGraph_SetGraphVariableFloat_d3100(*graphHandle, (long long*)&animVars6->fIsFirstPerson, (*(float*)&kFloat_1_copy10));
     }
 
-    if (PlayerCharacter_InitializeAnimationGraphVariables_guard_2 > _Init_thread_epoch) {
-        crt_Init_thread_header(&PlayerCharacter_InitializeAnimationGraphVariables_guard_2);
-        if (PlayerCharacter_InitializeAnimationGraphVariables_guard_2 == -1) {
-            try {
-                BSFixedString_ctor_b0f90((char**)&g_strattackPowerStartTime, "attackPowerStartTime");
-                crt_atexit(BSFixedString_Release_On_9ace0);
-            } catch (...) {
-                throw;
-            }
-            crt_Init_thread_footer(&PlayerCharacter_InitializeAnimationGraphVariables_guard_2);
-        }
-    }
+    static StaticFixedName attackPowerStartTime("attackPowerStartTime");
 
-    if (PlayerCharacter_InitializeAnimationGraphVariables_guard_3 > _Init_thread_epoch) {
-        crt_Init_thread_header(&PlayerCharacter_InitializeAnimationGraphVariables_guard_3);
-        if (PlayerCharacter_InitializeAnimationGraphVariables_guard_3 == -1) {
-            BSFixedString_ctor_b0f90((char**)&g_strattackIntroLength, "attackIntroLength");
-            crt_atexit(BSFixedString_Release_On_9acd0);
-            crt_Init_thread_footer(&PlayerCharacter_InitializeAnimationGraphVariables_guard_3);
-        }
-    }
+    static StaticFixedName attackIntroLength("attackIntroLength");
 
-    if (PlayerCharacter_InitializeAnimationGraphVariables_guard_4 > _Init_thread_epoch) {
-        crt_Init_thread_header(&PlayerCharacter_InitializeAnimationGraphVariables_guard_4);
-        if (PlayerCharacter_InitializeAnimationGraphVariables_guard_4 == -1) {
-            BSFixedString_ctor_b0f90((char**)&g_strattackComboStartFraction, "attackComboStartFraction");
-            crt_atexit(BSFixedString_Release_On_9acc0);
-            crt_Init_thread_footer(&PlayerCharacter_InitializeAnimationGraphVariables_guard_4);
-        }
-    }
+    static StaticFixedName attackComboStartFraction("attackComboStartFraction");
 
-    BShkbAnimationGraph_SetGraphVariableFloat_d3100(*graphHandle, &g_strattackPowerStartTime, fPlayerCharacterPowerAttackStartTime_Animation);
-    BShkbAnimationGraph_SetGraphVariableFloat_d3100(*graphHandle, &g_strattackIntroLength, fPlayerCharacterAttackIntroLength_Animation);
-    BShkbAnimationGraph_SetGraphVariableFloat_d3100(*graphHandle, &g_strattackComboStartFraction, fPlayerCharacterAttackComboStartFraction_Animation);
+    BShkbAnimationGraph_SetGraphVariableFloat_d3100(*graphHandle, (long long*)&attackPowerStartTime, fPlayerCharacterPowerAttackStartTime_Animation);
+    BShkbAnimationGraph_SetGraphVariableFloat_d3100(*graphHandle, (long long*)&attackIntroLength, fPlayerCharacterAttackIntroLength_Animation);
+    BShkbAnimationGraph_SetGraphVariableFloat_d3100(*graphHandle, (long long*)&attackComboStartFraction, fPlayerCharacterAttackComboStartFraction_Animation);
     return true;
 }
 

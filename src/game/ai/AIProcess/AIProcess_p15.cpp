@@ -64,6 +64,7 @@
 #include "ref_handle.h"
 #include "global_names.h"  // global names
 #include "singletons.h"
+#include "static_fixed_name.h"
 
 namespace {
 // Struct_14072c6b0_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -510,15 +511,8 @@ extern "C" bool Actor_IsPathValid(Actor*);  // 1406a6920
 extern "C" float Actor_GetCurrentMovementSpeed_Process(void*);  // 1406af0d0
 extern "C" void sub_140703bf0(AIProcess*);
 extern "C" void BSFixedString_ctor_b0f90(void*, const char*);  // 140eb0f90
-extern "C" void dtor_14179a8d0();
 extern "C" const float DAT_141b5be6c;
 extern "C" const float DAT_1418121c8;
-extern "C" char DAT_143244300[];
-extern "C" int DAT_143244308;
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" volatile unsigned DAT_1432442a0;
 extern "C" volatile long DAT_1432442a4;
@@ -1474,15 +1468,8 @@ void AIProcess::UpdateAnimationTimers(Actor* actor /* src: GUESS (medium) */, fl
       MiddleHighProcessData* gate = this->middleHigh;  // src: GUESS (medium) motion-gate owner
       gate->isIdleClearTimerRunning = gate->isIdleClearTimerRunning || inRange || absValue >= kFloat_0p01745329;
     } else if (!this->middleHigh->isIdleClearTimerRunning) {
-      if (AIProcess_UpdateAnimationTimers_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&AIProcess_UpdateAnimationTimers_guard);
-        if (AIProcess_UpdateAnimationTimers_guard == -1) {
-          BSFixedString_ctor_b0f90(g_strStartIdleAnimationDriven, "StartIdleAnimationDriven");
-          crt_atexit(dtor_14179a8d0);
-          crt_Init_thread_footer(&AIProcess_UpdateAnimationTimers_guard);
-        }
-      }
-      bool notFound = ((bool (*)(void*, void*))(*(const IAnimationGraphManagerHolder_vtbl**)&static_cast<IAnimationGraphManagerHolder&>(*actor))->NotifyAnimationGraph)(&static_cast<IAnimationGraphManagerHolder&>(*actor), g_strStartIdleAnimationDriven) == 0;  // src: GUESS (low)
+      static StaticFixedName startIdleAnimationDriven("StartIdleAnimationDriven");
+      bool notFound = ((bool (*)(void*, void*))(*(const IAnimationGraphManagerHolder_vtbl**)&static_cast<IAnimationGraphManagerHolder&>(*actor))->NotifyAnimationGraph)(&static_cast<IAnimationGraphManagerHolder&>(*actor), (char*)&startIdleAnimationDriven) == 0;  // src: GUESS (low)
       MiddleHighProcessData* mhFlag = this->middleHigh;  // src: GUESS (medium)
       if (notFound) mhFlag->isIdleClearTimerRunning = true;
       else mhFlag->idleChangeClearTime = 0;

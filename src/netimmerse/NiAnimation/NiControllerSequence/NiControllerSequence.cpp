@@ -32,6 +32,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
+#include "static_fixed_name.h"
 
 namespace {
 // Struct_140f58fb0_a0_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -66,31 +67,6 @@ struct Struct_140f544d0_unk00_el_2 {
     unsigned char _pad_8[0x20];
 };
 static_assert(sizeof(Struct_140f544d0_unk00_el_2) == 0x28, "Struct_140f544d0_unk00_el_2 layout");
-}
-
-namespace {
-// Struct_140f54030_pkDest: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f54030_pkDest {
-    unsigned char _pad_0[0x18];
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    unsigned int unk30;                 // 30
-    unsigned char _pad_34[0x4];
-    void* unk38;                        // 38
-    unsigned int unk40;                 // 40
-    unsigned int unk44;                 // 44
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
-    unsigned char _pad_50[0x50];
-    unsigned short unkA0;  // A0
-    unsigned char _pad_A2[0x6];
-    void* unkA8;                        // A8
-    unsigned short unkB0;               // B0
-    unsigned char _pad_B2[0x6];
-};
-static_assert(sizeof(Struct_140f54030_pkDest) == 0xB8, "Struct_140f54030_pkDest layout");
 }
 
 namespace {
@@ -192,7 +168,6 @@ struct Struct_140f57d50_ent {
 };
 static_assert(sizeof(Struct_140f57d50_ent) == 0x20, "Struct_140f57d50_ent layout");
 }
-extern "C" int DAT_14369a278;
 extern "C" clib::BSFixedString* BSFixedString_assign_b11e0(clib::BSFixedString* self, const clib::BSFixedString* other);  // 140eb11e0
 extern "C" void NiCloningProcess_AddCloneMapping(NiObject* original, NiObject* clone, NiCloningProcess* cloning);  // 140edc750
 extern "C" NiObject* NiObject_CreateSharedClone(NiObject* original, NiCloningProcess* cloning);  // 140edc970
@@ -413,20 +388,14 @@ extern "C" void NiObject_ctor(NiObject*);  // 140edcbc0
 extern "C" char vtbl_141a525c8[];
 extern "C" char DAT_14331ddb8[];
 extern "C" char DAT_14331ddc8[];
-extern "C" int DAT_14331dd90;
-extern "C" void* DAT_14331dd88;
 extern "C" char DAT_14331d800[];
 extern "C" char DAT_141a52718[];
 extern "C" char DAT_14331ec58[];
 extern "C" unsigned short DAT_141a5318c;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void BSFixedString_Release_On_b20d0(void);  // 1417b20d0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" unsigned int sub_140f00370(char* a);
 extern "C" unsigned long long BSMultiTargetTreadTransfController_GetBlendInterpolator(char* a, unsigned short b);  // 140f5eb80
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" char* BSMultiTargetTreadTransfController_ctor_5ea30(char* p, unsigned short a, unsigned short b);  // 140f5ea30
 extern "C" void NiMultiTargetTransformController_AllocateStorage(char* p, unsigned short n);  // 140f5e550
 extern "C" unsigned short BSMultiTargetTreadTransfController_GetInterpolatorTargetIndex(char* self, char* p);  // 140f5ec40
@@ -1036,15 +1005,8 @@ __forceinline bool IsTransform(const Tag& tag) { return tag.controllerType[2] ==
 __forceinline bool IsTread(const Tag& tag) {
     if (!tag.controllerType)
         return false;
-    if (NiControllerSequence_IDTag_IsTreadController_guard > _Init_thread_epoch) {  // the name is static
-        crt_Init_thread_header(&NiControllerSequence_IDTag_IsTreadController_guard);
-        if (NiControllerSequence_IDTag_IsTreadController_guard == -1) {
-            BSFixedString_ctor_b0f90((char**)&NiControllerSequence_IDTag_IsTreadController_pc, "BSTreadTransfController");
-            crt_atexit(BSFixedString_Release_On_b20d0);
-            crt_Init_thread_footer(&NiControllerSequence_IDTag_IsTreadController_guard);
-        }
-    }
-    return NiControllerSequence_IDTag_IsTreadController_pc == tag.controllerType;
+    static StaticFixedName bSTreadTransfController("BSTreadTransfController");
+    return bSTreadTransfController.data == tag.controllerType;
 }
 
 __forceinline void AddUse(NiTimeController* controller) { _InterlockedIncrement((volatile long*)&controller->_refCount); }

@@ -8,6 +8,7 @@
 #include "types/ActorEquipManager.h"
 #include "types/BGSEquipSlot.h"
 #include "global_names.h"  // global names
+#include "static_fixed_name.h"
 
 namespace {
 // Struct_140a67280_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -29,9 +30,6 @@ extern "C" bool FavoritesMenu_UseHotkeyItem(unsigned char a1, long long a2);  //
 extern "C" void Menu_SendUserEvent(Struct_140a670e0* a1, unsigned char flag);  // 14098e7b0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" char* __cdecl crt_strchr_a97e0(const char* Str, int Val);  // 1415a97e0
 extern "C" void BSFixedString_Release_On_b0460();  // 1417b0460
 extern "C" void BSFixedString_Release_On_b0470();  // 1417b0470
@@ -46,10 +44,6 @@ extern "C" char* DAT_1431dfd78;
 extern "C" Actor* DAT_143230778;
 
 // static guard ints: 8 bytes after each BSFixedString (initdata has no label for them)
-extern "C" char* DAT_14325a778;
-extern "C" char* DAT_14325a788;
-extern "C" char* DAT_14325a798;
-extern "C" char* DAT_14325a7a8;
 
 namespace {
 struct FixedStr {
@@ -66,38 +60,10 @@ extern "C" void sub_140a67280(void* a1, Struct_140a670e0* userEvent /* src: GUES
         return;
 
     int* epoch = &_Init_thread_epoch;
-    if ((*(int*)((char*)&g_strUseDefaultHotkey + 8)) > *epoch) {
-        crt_Init_thread_header(((int*)((char*)&g_strUseDefaultHotkey + 8)));
-        if ((*(int*)((char*)&g_strUseDefaultHotkey + 8)) == -1) {
-            BSFixedString_ctor_b0f90(&g_strUseDefaultHotkey, "use_default_hotkey");
-            crt_atexit(BSFixedString_Release_On_b0460);
-            crt_Init_thread_footer(((int*)((char*)&g_strUseDefaultHotkey + 8)));
-        }
-    }
-    if ((*(int*)((char*)&g_strUseLeftHotkey + 8)) > *epoch) {
-        crt_Init_thread_header(((int*)((char*)&g_strUseLeftHotkey + 8)));
-        if ((*(int*)((char*)&g_strUseLeftHotkey + 8)) == -1) {
-            BSFixedString_ctor_b0f90(&g_strUseLeftHotkey, "use_left_hotkey");
-            crt_atexit(BSFixedString_Release_On_b04e0);
-            crt_Init_thread_footer(((int*)((char*)&g_strUseLeftHotkey + 8)));
-        }
-    }
-    if ((*(int*)((char*)&g_strUseRightHotkey + 8)) > *epoch) {
-        crt_Init_thread_header(((int*)((char*)&g_strUseRightHotkey + 8)));
-        if ((*(int*)((char*)&g_strUseRightHotkey + 8)) == -1) {
-            BSFixedString_ctor_b0f90(&g_strUseRightHotkey, "use_right_hotkey");
-            crt_atexit(BSFixedString_Release_On_b0510);
-            crt_Init_thread_footer(((int*)((char*)&g_strUseRightHotkey + 8)));
-        }
-    }
-    if ((*(int*)((char*)&g_strUseDualHotkey + 8)) > *epoch) {
-        crt_Init_thread_header(((int*)((char*)&g_strUseDualHotkey + 8)));
-        if ((*(int*)((char*)&g_strUseDualHotkey + 8)) == -1) {
-            BSFixedString_ctor_b0f90(&g_strUseDualHotkey, "use_dual_hotkey");
-            crt_atexit(BSFixedString_Release_On_b0470);
-            crt_Init_thread_footer(((int*)((char*)&g_strUseDualHotkey + 8)));
-        }
-    }
+    static StaticFixedName useDefaultHotkey("use_default_hotkey");
+    static StaticFixedName useLeftHotkey("use_left_hotkey");
+    static StaticFixedName useRightHotkey("use_right_hotkey");
+    static StaticFixedName useDualHotkey("use_dual_hotkey");
 
     unsigned char key = GetUserEventIndex(&userEvent->userEvent);
     bool handled = false;
@@ -136,15 +102,15 @@ extern "C" void sub_140a67280(void* a1, Struct_140a670e0* userEvent /* src: GUES
             }
         } else {
             char* cmd = (char*)userEvent->unk10;
-            if (cmd == g_strUseDefaultHotkey) {
+            if (cmd == useDefaultHotkey.data) {
                 handled = FavoritesMenu_UseHotkeyItem(key, 0);
-            } else if (cmd == g_strUseLeftHotkey) {
+            } else if (cmd == useLeftHotkey.data) {
                 BGSEquipSlot* lSlot = (BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot();
                 handled = FavoritesMenu_UseHotkeyItem(key, (long long)lSlot);
-            } else if (cmd == g_strUseRightHotkey) {
+            } else if (cmd == useRightHotkey.data) {
                 void* rSlot = BGSEquipSlot_GetRightHandSlot();
                 handled = FavoritesMenu_UseHotkeyItem(key, (long long)rSlot);
-            } else if (cmd == g_strUseDualHotkey) {
+            } else if (cmd == useDualHotkey.data) {
                 ActorEquipManager_pInstance[1] = 0;
                 Actor* player = g_pPlayer;
                 ActorEquipManager* equipMgr = (ActorEquipManager*)ActorEquipManager_pInstance;

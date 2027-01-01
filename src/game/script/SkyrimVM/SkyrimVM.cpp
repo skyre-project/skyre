@@ -60,6 +60,7 @@
 #include "skd_ints.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
+#include "static_fixed_name.h"
 
 namespace {
 // Struct_SkyrimVM_Update_guard_g_strOnUpdate: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -511,15 +512,6 @@ static_assert(sizeof(Struct_1409db370_vmBase) == 0x1F8, "Struct_1409db370_vmBase
 }
 
 namespace {
-// Struct_1409db950_sink: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409db950_sink {
-    unsigned char _pad_0[0x1D0];
-    void* unk1D0;  // 1D0
-};
-static_assert(sizeof(Struct_1409db950_sink) == 0x1D8, "Struct_1409db950_sink layout");
-}
-
-namespace {
 // Struct_1409dbac0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409dbac0_ref {
     unsigned char _pad_0[0x1A];
@@ -840,19 +832,6 @@ struct Struct_1409dee70_self {
     unsigned char handlePolicy[0x8];  // 338  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409dee70_self) == 0x340, "Struct_1409dee70_self layout");
-}
-
-namespace {
-// Struct_1409df260_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409df260_self {
-    unsigned char _pad_0[0x338];
-    unsigned char unk338[0x304];        // 338  src: SHAPE (embedded object: address only)
-    unsigned char unk63C[0x18];         // 63C  src: SHAPE (embedded object: address only)
-    unsigned int unk654;                // 654
-    unsigned char _pad_658[0x18];
-    void* unk670;  // 670
-};
-static_assert(sizeof(Struct_1409df260_self) == 0x678, "Struct_1409df260_self layout");
 }
 
 namespace {
@@ -1429,8 +1408,6 @@ extern "C" void SkyrimVM_RelayEvent(SkyrimVM* self, void* handleArg, void* relay
 extern "C" void BSScript_IFunctionArguments_dtor(void** a);  // 141496cd0
 extern "C" void BSFixedString_Release_On_adff0();  // 1417adff0
 extern "C" char vtbl_141991b40[];
-extern "C" char* DAT_1432593f8;
-extern "C" int DAT_143259400;
 namespace {
 
 struct RefPtr {
@@ -1486,8 +1463,6 @@ struct MagicArgs {
 }
 extern "C" void BSFixedString_Release_On_ae000();  // 1417ae000
 extern "C" char vtbl_141991c60[];
-extern "C" char* DAT_143259408;
-extern "C" int DAT_143259410;
 namespace {
 
 struct ActorLocationChangeArguments {
@@ -1522,8 +1497,6 @@ struct ZeroFunctionArguments_1409db6c0 {
 extern "C" void SkyrimVM_SendOnCellLoadEvents(void* self, void* arg);  // 1409eac20
 extern "C" void BSFixedString_Release_On_ae020();  // 1417ae020
 extern "C" char vtbl_141991cf0[];
-extern "C" char* DAT_143259448;
-extern "C" int DAT_143259450;
 namespace {
 struct CombatStateArgs {  // retail rsp+0x38: vtable, target actor, state, vm
     void* vftable;
@@ -1579,8 +1552,6 @@ struct InventoryEventFilter {
 }
 extern "C" void BSFixedString_Release_On_ae030();  // 1417ae030
 extern "C" char vtbl_141991c48[];
-extern "C" char* DAT_1432594c8;
-extern "C" int DAT_1432594d0;
 namespace {
 
 struct DestructionStageChangedArguments {
@@ -1596,8 +1567,6 @@ struct DestructionStageChangedArguments {
 };
 }
 extern "C" void BSFixedString_Release_On_ae040();  // 1417ae040
-extern "C" char* DAT_1432594d8;
-extern "C" int DAT_1432594e0;
 namespace {
 
 struct ZeroFunctionArguments_1409dc350 {
@@ -1610,15 +1579,11 @@ struct ZeroFunctionArguments_1409dc350 {
 }
 extern "C" unsigned long long SkyrimScript_HandlePolicy_GetHandleForFormID(char* a);  // 1409ba420
 extern "C" void SkyrimScript_Profiler_UnregisterObjectForProfile(char* a, unsigned long long b);  // 1409c3e40
-extern "C" int DAT_143259580;
 extern "C" int DAT_143259590;
-extern "C" char DAT_143259578[];
 extern "C" char DAT_143259588[];
 extern "C" void BSFixedString_Release_On_ae1d0();  // 1417ae1d0
 extern "C" void BSFixedString_Release_On_ae290();  // 1417ae290
 extern "C" void BSFixedString_Release_On_ae050();  // 1417ae050
-extern "C" char* DAT_143259598;
-extern "C" int DAT_1432595a0;
 extern "C" void* vtbl_141991bd0[];
 namespace {
 
@@ -1633,8 +1598,6 @@ struct HitArguments {
 };
 }
 extern "C" void BSFixedString_Release_On_ae070();  // 1417ae070
-extern "C" char* DAT_1432595b8;
-extern "C" int DAT_1432595c0;
 namespace {
 
 struct ZeroFunctionArguments_1409dd110 {
@@ -1647,8 +1610,6 @@ struct ZeroFunctionArguments_1409dd110 {
 }
 extern "C" void BSFixedString_Release_On_ae080();  // 1417ae080
 extern "C" char vtbl_141991be8[];
-extern "C" char* DAT_1432595c8;
-extern "C" int DAT_1432595d0;
 namespace {
 
 struct MagicEffectApplyArgs {
@@ -1664,8 +1625,6 @@ struct MagicEffectApplyArgs {
 }
 extern "C" void BSFixedString_Release_On_ae090();  // 1417ae090
 extern "C" char vtbl_141991c00[];
-extern "C" char* DAT_1432595d8;
-extern "C" int DAT_1432595e0;
 namespace {
 
 struct MagicWardHitArgs {
@@ -1681,16 +1640,10 @@ struct MagicWardHitArgs {
 }
 extern "C" void BSFixedString_Release_On_adf30(void);  // 1417adf30
 extern "C" void BSFixedString_Release_On_adf80(void);  // 1417adf80
-extern "C" char DAT_1432595e8[];
 extern "C" char DAT_1432595f8[];
-extern "C" int DAT_1432595f0;
 extern "C" int DAT_143259600;
 extern "C" void BSFixedString_Release_On_ae210();  // 1417ae210
 extern "C" void BSFixedString_Release_On_ae2e0();  // 1417ae2e0
-extern "C" char* DAT_143259608;
-extern "C" int DAT_143259610;
-extern "C" char* DAT_143259618;
-extern "C" int DAT_143259620;
 namespace {
 
 struct ZeroFunctionArguments_1409dd6e0 {
@@ -1717,9 +1670,7 @@ struct ZeroFunctionArguments_1409dd8e0 {
 }
 extern "C" void BSFixedString_Release_On_ae250(void);  // 1417ae250
 extern "C" void BSFixedString_Release_On_adf40(void);  // 1417adf40
-extern "C" int DAT_143259660;
 extern "C" int DAT_143259670;
-extern "C" char DAT_143259658[];
 extern "C" char DAT_143259668[];
 namespace {
 struct OneArg {
@@ -1853,8 +1804,6 @@ struct SetEntry {
 
 }
 extern "C" char vtbl_141991c30[];
-extern "C" char* DAT_1432596c8;
-extern "C" int DAT_1432596d0;
 extern "C" void BSFixedString_Release_On_ae0b0();  // 1417ae0b0
 namespace {
 
@@ -1961,8 +1910,6 @@ struct SingleObjectRefrHandleArgument_1409df7d0 : ArgBase {
 extern "C" void BSFixedString_Release_On_adfe0(void);  // 1417adfe0
 extern "C" char vtbl_141991d60[];
 extern "C" char DAT_1419929b8[];
-extern "C" char DAT_1432597d8[];
-extern "C" int DAT_1432597e0;
 namespace {
 // stack object built at [rsp+0x28]: {vtable, BSFixedString, value, owner}
 struct EventObj {
@@ -1981,8 +1928,6 @@ extern "C" char DAT_141992440[];
 extern "C" float DAT_141824814;
 extern "C" void BSFixedString_Release_On_ae0a0();  // 1417ae0a0
 extern "C" char vtbl_141991d20[];
-extern "C" char* DAT_143259558;
-extern "C" int DAT_143259560;
 namespace {
 
 struct PlayerBowShotArguments {
@@ -1998,8 +1943,6 @@ struct PlayerBowShotArguments {
 };
 }
 extern "C" char vtbl_1419920b8[];
-extern "C" char* DAT_143259568;
-extern "C" int DAT_143259570;
 extern "C" void BSFixedString_Release_On_adfb0();  // 1417adfb0
 namespace {
 
@@ -3136,26 +3079,12 @@ __forceinline bool TakeDueGameTimeUpdate(SkyrimVM* vm, unsigned int now, UpdateP
 
 // Names of events: static
 __forceinline void* OnUpdate() {
-    if (SkyrimVM_Update_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_Update_guard);
-        if (SkyrimVM_Update_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnUpdate, "OnUpdate");
-            crt_atexit(BSFixedString_Release_On_ae160);
-            crt_Init_thread_footer(&SkyrimVM_Update_guard);
-        }
-    }
-    return &g_strOnUpdate;
+    static StaticFixedName onUpdate("OnUpdate");
+    return &onUpdate.data;
 }
 __forceinline void* OnUpdateGameTime() {
-    if (SkyrimVM_Update_guard_2 > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_Update_guard_2);
-        if (SkyrimVM_Update_guard_2 == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnUpdateGameTime, "OnUpdateGameTime");
-            crt_atexit(BSFixedString_Release_On_ae170);
-            crt_Init_thread_footer(&SkyrimVM_Update_guard_2);
-        }
-    }
-    return &g_strOnUpdateGameTime;
+    static StaticFixedName onUpdateGameTime("OnUpdateGameTime");
+    return &onUpdateGameTime.data;
 }
 
 __forceinline void Send(SkyrimVM* vm, const UpdatePointer& event, void* name) {
@@ -3346,14 +3275,7 @@ unsigned int SkyrimVM::QueueRenderSafeCall(void** functor /* src: GUESS (medium)
 // sub_1409db090: dispatches the OnActivate script event.
 long long SkyrimVM::ProcessEvent(TESActivateEvent* eventArgs /* src: GUESS (low) */) {
     SKD_FN(1409db090);
-    if (SkyrimVM_ProcessEvent_db090_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_db090_guard);
-        if (SkyrimVM_ProcessEvent_db090_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnActivate, "OnActivate");
-            crt_atexit(BSFixedString_Release_On_adff0);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_db090_guard);
-        }
-    }
+    static StaticFixedName onActivate("OnActivate");
 
     AutoMemContext scope(MC_VM_SYSTEM);  // src: GUESS (low)
 
@@ -3367,8 +3289,8 @@ long long SkyrimVM::ProcessEvent(TESActivateEvent* eventArgs /* src: GUESS (low)
     SingleObjectRefrHandleArgument args((char*)eventArgs->actionRef, (void*)argVm);  // src: GUESS (medium)
 
     BSScript__IVirtualMachine* sendVm = *(BSScript__IVirtualMachine**)(clib::BSSpinLock*)&((SkyrimVM*)&((Struct_1409db090_this*)this)[-1].unk00[0])->impl;  // src: GUESS (medium)
-    sendVm->SendEvent((uint64_t)handle, &g_strOnActivate, &args);
-    SkyrimVM_RelayEvent((SkyrimVM*)((char*)this - 0x10), handle, &g_strOnActivate, &args, nullptr);
+    sendVm->SendEvent((uint64_t)handle, &onActivate.data, &args);
+    SkyrimVM_RelayEvent((SkyrimVM*)((char*)this - 0x10), handle, &onActivate.data, &args, nullptr);
 
     return 0;
 }
@@ -3415,14 +3337,7 @@ long long SkyrimVM::ProcessEvent(TESActiveEffectApplyRemoveEvent* event /* src: 
 long long SkyrimVM::ProcessEvent(TESActorLocationChangeEvent* eventArgs /* src: GUESS (medium) */) {
     SKD_FN(1409db370);
     char* vmBase /* src: GUESS (low) */ = (char*)this;
-    if (SkyrimVM_ProcessEvent_db370_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_db370_guard);
-        if (SkyrimVM_ProcessEvent_db370_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnLocationChange, "OnLocationChange");
-            crt_atexit(BSFixedString_Release_On_ae000);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_db370_guard);
-        }
-    }
+    static StaticFixedName onLocationChange("OnLocationChange");
 
     AutoMemContext tagScope(MC_VM_SYSTEM);  // src: GUESS (high) RAII tag restore on exit
 
@@ -3434,8 +3349,8 @@ long long SkyrimVM::ProcessEvent(TESActorLocationChangeEvent* eventArgs /* src: 
 
     BSScript__IVirtualMachine* sendVm = (BSScript__IVirtualMachine*)((Struct_1409db370_vmBase*)vmBase)->virtualMachine;  // src: GUESS (medium) same VM pointer, reloaded
     ActorLocationChangeArguments args(eventArgs->oldLoc, eventArgs->newLoc, sendVm);  // src: GUESS (medium) event payload wrapper
-    sendVm->SendEvent((uint64_t)handle, &g_strOnLocationChange, &args);
-    SkyrimVM_RelayEvent((SkyrimVM*)(vmBase - 0x20), handle, &g_strOnLocationChange, &args, nullptr);
+    sendVm->SendEvent((uint64_t)handle, &onLocationChange.data, &args);
+    SkyrimVM_RelayEvent((SkyrimVM*)(vmBase - 0x20), handle, &onLocationChange.data, &args, nullptr);
 
     return 0;
 }
@@ -3445,14 +3360,7 @@ long long SkyrimVM::ProcessEvent(TESActorLocationChangeEvent* eventArgs /* src: 
 long long SkyrimVM::ProcessEvent(TESCellAttachDetachEvent* params /* src: GUESS (medium) */) {
     SKD_FN(1409db6c0);
     Struct_1409db6c0_self* self /* src: GUESS (medium) */ = (Struct_1409db6c0_self*)this;
-    if (SkyrimVM_ProcessEvent_db6c0_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_db6c0_guard);
-        if (SkyrimVM_ProcessEvent_db6c0_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_SkyrimVM_ProcessEvent_db6c0_data, "OnCellAttach");
-            crt_atexit(BSFixedString_Release_On_adf20);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_db6c0_guard);
-        }
-    }
+    static StaticFixedName onCellAttach("OnCellAttach");
     char** name = &g_SkyrimVM_ProcessEvent_db6c0_data_2;  // src: GUESS (medium) event name, defaults to OnCellDetach
     if (SkyrimVM_ProcessEvent_db6c0_guard_2 > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_db6c0_guard_2);
@@ -3470,7 +3378,7 @@ long long SkyrimVM::ProcessEvent(TESCellAttachDetachEvent* params /* src: GUESS 
         BSScript__IObjectHandlePolicy* policy = (BSScript__IObjectHandlePolicy*)&this->logger.threadErrors.sentinel;  // src: GUESS (low) bind policy inside self
         void* handle = (void*)policy->GetHandleForObject(obj->formType, obj);  // src: GUESS (low) handle returned by the bind policy
         if (*(unsigned char*)((char**)params + 1))
-            name = &g_SkyrimVM_ProcessEvent_db6c0_data;
+            name = &onCellAttach.data;
         {
             ZeroFunctionArguments_1409db6c0 args;  // src: GUESS (medium) zeroed papyrus argument list
             BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)self->virtualMachine;  // src: GUESS (medium) VM instance
@@ -3522,14 +3430,7 @@ __int64 SkyrimVM::ProcessEvent(TESCellFullyLoadedEvent* ownerRef /* src: GUESS (
 long long SkyrimVM::ProcessEvent(TESCombatEvent* event /* src: GUESS (high) */) {
     SKD_FN(1409db950);
     SkyrimVM* sink /* src: GUESS (medium) */ = this;
-    if (SkyrimVM_ProcessEvent_db950_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_db950_guard);
-        if (SkyrimVM_ProcessEvent_db950_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnCombatStateChanged, "OnCombatStateChanged");
-            crt_atexit(BSFixedString_Release_On_ae020);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_db950_guard);
-        }
-    }
+    static StaticFixedName onCombatStateChanged("OnCombatStateChanged");
     AutoMemContext scope(MC_VM_SYSTEM);  // src: GUESS (medium)
     BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)sink->pendingRegisters.data;  // src: GUESS (medium)
     void* policy = vm->GetObjectHandlePolicy1();  // src: GUESS (low)
@@ -3543,8 +3444,8 @@ long long SkyrimVM::ProcessEvent(TESCombatEvent* event /* src: GUESS (high) */) 
     args.state = *(int*)((char**)event + 2);
     args.vm = sink->pendingRegisters.data;
     BSScript__IVirtualMachine* sendVm = (BSScript__IVirtualMachine*)args.vm;  // src: GUESS (low)
-    sendVm->SendEvent((uint64_t)handle, &g_strOnCombatStateChanged, &args);
-    SkyrimVM_RelayEvent((SkyrimVM*)((char*)sink - 0x40), handle, &g_strOnCombatStateChanged, &args, nullptr);
+    sendVm->SendEvent((uint64_t)handle, &onCombatStateChanged.data, &args);
+    SkyrimVM_RelayEvent((SkyrimVM*)((char*)sink - 0x40), handle, &onCombatStateChanged.data, &args, nullptr);
     return 0;
 }
 
@@ -3590,24 +3491,17 @@ long long SkyrimVM::ProcessEvent(TESContainerChangedEvent* changeRecord /* src: 
     TESForm* sourceForm = TESForm_GetFormByNumericID(changeRecord->baseObj);  // src: GUESS (low)
 
     ContainerChangedEventArguments changed(((char*)addedItemRef), (char*)removedItemRef, ((Struct_1409dbac0_owner*)owner)->virtualMachine);
-    if (SkyrimVM_ProcessEvent_dbac0_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_dbac0_guard);
-        if (SkyrimVM_ProcessEvent_dbac0_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnContainerChanged, "OnContainerChanged");
-            crt_atexit(BSFixedString_Release_On_ae320);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dbac0_guard);
-        }
-    }
+    static StaticFixedName onContainerChanged("OnContainerChanged");
     if (haveHandle) {
         BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)((Struct_1409dbac0_owner*)owner)->virtualMachine;
-        vm->SendEvent(oldHandle, &g_strOnContainerChanged, &changed);
+        vm->SendEvent(oldHandle, &onContainerChanged.data, &changed);
     }
     if (newHandle != (unsigned long long)bindPolicy->EmptyHandle()) {
         if (!haveHandle) {
             BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)((Struct_1409dbac0_owner*)owner)->virtualMachine;
-            vm->SendEvent(newHandle, &g_strOnContainerChanged, &changed);
+            vm->SendEvent(newHandle, &onContainerChanged.data, &changed);
         }
-        SkyrimVM_RelayEvent((SkyrimVM*)(owner - 0x48), (void*)newHandle, &g_strOnContainerChanged, &changed, 0);
+        SkyrimVM_RelayEvent((SkyrimVM*)(owner - 0x48), (void*)newHandle, &onContainerChanged.data, &changed, 0);
     }
 
     InventoryEventFilter filter;
@@ -3617,38 +3511,24 @@ long long SkyrimVM::ProcessEvent(TESContainerChangedEvent* changeRecord /* src: 
     filter.f18 = owner - 0x48;
     Struct_1409dbac0_base* base = (Struct_1409dbac0_base*)(owner - 0x48);
     if (removedItemRef) {
-        if (SkyrimVM_ProcessEvent_dbac0_guard_2 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimVM_ProcessEvent_dbac0_guard_2);
-            if (SkyrimVM_ProcessEvent_dbac0_guard_2 == -1) {
-                BSFixedString_ctor_b0f90(&g_strOnItemRemoved, "OnItemRemoved");
-                crt_atexit(BSFixedString_Release_On_ae140);
-                crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dbac0_guard_2);
-            }
-        }
+        static StaticFixedName onItemRemoved("OnItemRemoved");
         unsigned long long eventHandle = bindPolicy->GetHandleForObject(removedItemRef->formType, removedItemRef);
         ContainerEventArguments args((void*)sourceForm, (unsigned int)changeRecord->itemCount, newContainerRef, (char*)addedItemRef, ((Struct_1409dbac0_owner*)owner)->virtualMachine);
         if (((unsigned char (*)(void*, unsigned long long))(*(const SkyrimVM__ISendEventFilter_vtbl**)&filter)->ObjectPasses)(&filter, eventHandle)) {
             BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)base->impl;
-            vm->SendEvent(eventHandle, &g_strOnItemRemoved, &args);
+            vm->SendEvent(eventHandle, &onItemRemoved.data, &args);
         }
-        SkyrimVM_RelayEvent((SkyrimVM*)(owner - 0x48), (void*)eventHandle, &g_strOnItemRemoved, &args, &filter);
+        SkyrimVM_RelayEvent((SkyrimVM*)(owner - 0x48), (void*)eventHandle, &onItemRemoved.data, &args, &filter);
     }
     if (addedItemRef) {
-        if (SkyrimVM_ProcessEvent_dbac0_guard_3 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimVM_ProcessEvent_dbac0_guard_3);
-            if (SkyrimVM_ProcessEvent_dbac0_guard_3 == -1) {
-                BSFixedString_ctor_b0f90(&g_strOnItemAdded, "OnItemAdded");
-                crt_atexit(BSFixedString_Release_On_ae150);
-                crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dbac0_guard_3);
-            }
-        }
+        static StaticFixedName onItemAdded("OnItemAdded");
         unsigned long long eventHandle = bindPolicy->GetHandleForObject(addedItemRef->formType, addedItemRef);
         ContainerEventArguments args((void*)sourceForm, (unsigned int)changeRecord->itemCount, newContainerRef, (char*)removedItemRef, ((Struct_1409dbac0_owner*)owner)->virtualMachine);
         if (((unsigned char (*)(void*, unsigned long long))(*(const SkyrimVM__ISendEventFilter_vtbl**)&filter)->ObjectPasses)(&filter, eventHandle)) {
             BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)base->impl;
-            vm->SendEvent(eventHandle, &g_strOnItemAdded, &args);
+            vm->SendEvent(eventHandle, &onItemAdded.data, &args);
         }
-        SkyrimVM_RelayEvent((SkyrimVM*)(owner - 0x48), (void*)eventHandle, &g_strOnItemAdded, &args, &filter);
+        SkyrimVM_RelayEvent((SkyrimVM*)(owner - 0x48), (void*)eventHandle, &onItemAdded.data, &args, &filter);
     }
     return 0;
 }
@@ -3659,14 +3539,7 @@ long long SkyrimVM::ProcessEvent(TESContainerChangedEvent* changeRecord /* src: 
 long long SkyrimVM::SendDestructionStageChangedEvent(void** event /* src: GUESS (medium) */) {
     SKD_FN(1409dc1f0);
     char* self /* src: GUESS (low) */ = (char*)this;
-    if (SkyrimVM_ProcessEvent_dc1f0_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_dc1f0_guard);
-        if (SkyrimVM_ProcessEvent_dc1f0_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnDestructionStageChanged, "OnDestructionStageChanged");
-            crt_atexit(BSFixedString_Release_On_ae030);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dc1f0_guard);
-        }
-    }
+    static StaticFixedName onDestructionStageChanged("OnDestructionStageChanged");
 
     AutoMemContext scope(MC_VM_SYSTEM);  // src: GUESS (medium)
 
@@ -3679,8 +3552,8 @@ long long SkyrimVM::SendDestructionStageChangedEvent(void** event /* src: GUESS 
     BSScript__IVirtualMachine* sendVm = ((BSScript__IVirtualMachine*)((SkyrimVM*)&((Struct_1409dc1f0_this*)this)[-1].unk00[0])->impl);  // src: GUESS (medium)
     DestructionStageChangedArguments args(event, sendVm);  // src: GUESS (medium)
 
-    sendVm->SendEvent((uint64_t)handle, &g_strOnDestructionStageChanged, &args);
-    SkyrimVM_RelayEvent((SkyrimVM*)(self - 0x58), handle, &g_strOnDestructionStageChanged, &args, nullptr);
+    sendVm->SendEvent((uint64_t)handle, &onDestructionStageChanged.data, &args);
+    SkyrimVM_RelayEvent((SkyrimVM*)(self - 0x58), handle, &onDestructionStageChanged.data, &args, nullptr);
 
     return 0;
 }
@@ -3691,14 +3564,7 @@ long long SkyrimVM::SendDestructionStageChangedEvent(void** event /* src: GUESS 
 long long SkyrimVM::ProcessEvent(TESEnterBleedoutEvent* eventTarget /* src: GUESS (medium) */) {
     SKD_FN(1409dc350);
     char* sinkBase /* src: GUESS (low) */ = (char*)this;
-    if (SkyrimVM_ProcessEvent_dc350_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_dc350_guard);
-        if (SkyrimVM_ProcessEvent_dc350_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnEnterBleedout, "OnEnterBleedout");
-            crt_atexit(BSFixedString_Release_On_ae040);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dc350_guard);
-        }
-    }
+    static StaticFixedName onEnterBleedout("OnEnterBleedout");
     AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium) scoped TLS alloc tag while dispatching
     BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)((Struct_1409dc350_sinkBase*)sinkBase)->unk1B0;  // src: GUESS (medium) VM pointer stored at +0x1B0
     BSScript__IObjectHandlePolicy* policy = (BSScript__IObjectHandlePolicy*)vm->GetObjectHandlePolicy1();  // src: GUESS (low) handle policy from VM
@@ -3707,8 +3573,8 @@ long long SkyrimVM::ProcessEvent(TESEnterBleedoutEvent* eventTarget /* src: GUES
     {
         ZeroFunctionArguments_1409dc350 args;  // src: GUESS (medium) zeroed script argument list
         BSScript__IVirtualMachine* sendVm = (BSScript__IVirtualMachine*)((Struct_1409dc350_sinkBase*)sinkBase)->unk1B0;  // src: GUESS (medium) same VM as above
-        sendVm->SendEvent((uint64_t)handle, &g_strOnEnterBleedout, &args);
-        SkyrimVM_RelayEvent((SkyrimVM*)(sinkBase - 0x60), handle, &g_strOnEnterBleedout, &args, nullptr);  // sinkBase - 0x60 is the SkyrimVM base
+        sendVm->SendEvent((uint64_t)handle, &onEnterBleedout.data, &args);
+        SkyrimVM_RelayEvent((SkyrimVM*)(sinkBase - 0x60), handle, &onEnterBleedout.data, &args, nullptr);  // sinkBase - 0x60 is the SkyrimVM base
     }
     return 0;
 }
@@ -3740,14 +3606,7 @@ int SkyrimVM::ProcessEvent(TESGrabReleaseEvent* ev /* src: GUESS (high) */, BSTE
     char* sink /* src: GUESS (high) */ = (char*)this;
     (void)source;
     int* epoch = &_Init_thread_epoch;  // src: GUESS (medium) thread-local epoch used for static init
-    if (SkyrimVM_ProcessEvent_dcc60_guard > *epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_dcc60_guard);
-        if (SkyrimVM_ProcessEvent_dcc60_guard == -1) {
-            BSFixedString_ctor_b0f90((char**)g_SkyrimVM_ProcessEvent_dcc60_data, "OnGrab");
-            crt_atexit(BSFixedString_Release_On_ae1d0);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dcc60_guard);
-        }
-    }
+    static StaticFixedName onGrab("OnGrab");
     char* name = g_SkyrimVM_ProcessEvent_dcc60_data_2;  // src: GUESS (medium) event name, "OnRelease" unless grabbed
     if (SkyrimVM_ProcessEvent_dcc60_guard_2 > *epoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_dcc60_guard_2);
@@ -3762,7 +3621,7 @@ int SkyrimVM::ProcessEvent(TESGrabReleaseEvent* ev /* src: GUESS (high) */, BSTE
     TESObjectREFR* ref = (TESObjectREFR*)*((char**)ev);  // src: GUESS (medium) event's reference
     void* handle = ((void* (*)(char*, unsigned, char*))(*(BSScript__IObjectHandlePolicy_vtbl**)policy)->GetHandleForObject)(policy, ref->formType, (char*)ref);  // src: GUESS (medium) VMHandle for ref
     if (*(char*)((char**)ev + 1))  // src: GUESS (medium) grabbed flag selects the event name
-        name = g_SkyrimVM_ProcessEvent_dcc60_data;
+        name = (char*)&onGrab;
     Opaque_1409dcc60_args* args = ((Opaque_1409dcc60_args*)vtbl_141840210);  // src: GUESS (medium) empty argument list
     vm = ((Struct_1409dcc60_sink*)sink)->virtualMachine;
     (*(void (**)(char*, void*, void*, void*))(*(char**)vm + 0x120))(vm, handle, name, &args);
@@ -3777,14 +3636,7 @@ int SkyrimVM::ProcessEvent(TESHitEvent* event /* src: GUESS (medium) */) {
     SKD_FN(1409dce00);
     Struct_1409dce00_self* self /* src: GUESS (medium) */ = (Struct_1409dce00_self*)this;
     // one-time registration of the "OnHit" event name (guarded by DAT_1432595a0)
-    if (SkyrimVM_ProcessEvent_dce00_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_dce00_guard);
-        if (SkyrimVM_ProcessEvent_dce00_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnHit, "OnHit");
-            crt_atexit(BSFixedString_Release_On_ae050);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dce00_guard);
-        }
-    }
+    static StaticFixedName onHit("OnHit");
 
     AutoMemContext tag(MC_VM_SYSTEM);
 
@@ -3796,8 +3648,8 @@ int SkyrimVM::ProcessEvent(TESHitEvent* event /* src: GUESS (medium) */) {
     BSScript__IVirtualMachine* sendVm = (BSScript__IVirtualMachine*)self->sendVm;  // src: GUESS (medium)
     HitArguments args((void**)event, sendVm);
 
-    sendVm->SendEvent((uint64_t)handle, &g_strOnHit, &args);
-    SkyrimVM_RelayEvent((SkyrimVM*)((char*)self - 0x88), handle, &g_strOnHit, &args, 0);
+    sendVm->SendEvent((uint64_t)handle, &onHit.data, &args);
+    SkyrimVM_RelayEvent((SkyrimVM*)((char*)self - 0x88), handle, &onHit.data, &args, 0);
 
     return 0;
 }
@@ -3827,14 +3679,7 @@ long long SkyrimVM::ProcessEvent(TESInitScriptEvent* event /* src: GUESS (low) *
 long long SkyrimVM::ProcessEvent(TESLockChangedEvent* targetRef /* src: GUESS (medium) */) {
     SKD_FN(1409dd110);
     Struct_1409dd110_self* self /* src: GUESS (low) */ = (Struct_1409dd110_self*)this;
-    if (SkyrimVM_ProcessEvent_dd110_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_dd110_guard);
-        if (SkyrimVM_ProcessEvent_dd110_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnLockStateChanged, "OnLockStateChanged");
-            crt_atexit(BSFixedString_Release_On_ae070);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dd110_guard);
-        }
-    }
+    static StaticFixedName onLockStateChanged("OnLockStateChanged");
     AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low)
     BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)self->sendVm;  // src: GUESS (medium)
     void* policy = vm->GetObjectHandlePolicy1();  // src: GUESS (low)
@@ -3844,8 +3689,8 @@ long long SkyrimVM::ProcessEvent(TESLockChangedEvent* targetRef /* src: GUESS (m
     {
         ZeroFunctionArguments_1409dd110 args;  // src: GUESS (medium)
         BSScript__IVirtualMachine* sendVm = (BSScript__IVirtualMachine*)self->sendVm;  // src: GUESS (medium)
-        sendVm->SendEvent((uint64_t)handle, &g_strOnLockStateChanged, &args);
-        SkyrimVM_RelayEvent((SkyrimVM*)((char*)self - 0xa0), handle, &g_strOnLockStateChanged, &args, nullptr);
+        sendVm->SendEvent((uint64_t)handle, &onLockStateChanged.data, &args);
+        SkyrimVM_RelayEvent((SkyrimVM*)((char*)self - 0xa0), handle, &onLockStateChanged.data, &args, nullptr);
     }
     return 0;
 }
@@ -3856,14 +3701,7 @@ long long SkyrimVM::ProcessEvent(TESLockChangedEvent* targetRef /* src: GUESS (m
 long long SkyrimVM::ProcessEvent(TESMagicEffectApplyEvent* objSlot /* src: GUESS (low) */) {
     SKD_FN(1409dd260);
     char* ctx /* src: GUESS (low) */ = (char*)this;
-    if (SkyrimVM_ProcessEvent_dd260_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_dd260_guard);
-        if (SkyrimVM_ProcessEvent_dd260_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnMagicEffectApply, "OnMagicEffectApply");
-            crt_atexit(BSFixedString_Release_On_ae080);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dd260_guard);
-        }
-    }
+    static StaticFixedName onMagicEffectApply("OnMagicEffectApply");
 
     AutoMemContext tagScope(MC_VM_SYSTEM);
 
@@ -3876,8 +3714,8 @@ long long SkyrimVM::ProcessEvent(TESMagicEffectApplyEvent* objSlot /* src: GUESS
 
     BSScript__IVirtualMachine* sendVm = (BSScript__IVirtualMachine*)((Struct_1409dd260_ctx*)ctx)->virtualMachine;  // src: GUESS (medium)
     MagicEffectApplyArgs args((void**)objSlot, sendVm);
-    sendVm->SendEvent((uint64_t)handle, &g_strOnMagicEffectApply, &args);
-    SkyrimVM_RelayEvent((SkyrimVM*)(ctx - 0xa8), handle, &g_strOnMagicEffectApply, &args, 0);
+    sendVm->SendEvent((uint64_t)handle, &onMagicEffectApply.data, &args);
+    SkyrimVM_RelayEvent((SkyrimVM*)(ctx - 0xa8), handle, &onMagicEffectApply.data, &args, 0);
 
     return 0;
 }
@@ -3888,14 +3726,7 @@ long long SkyrimVM::ProcessEvent(TESMagicEffectApplyEvent* objSlot /* src: GUESS
 long long SkyrimVM::SendWardHitEvent(void** event /* src: GUESS (medium) (event args, *event is the hit form) */) {
     SKD_FN(1409dd3c0);
     char* vmBase /* src: GUESS (low) (ward/owner object, has +0xB0 base) */ = (char*)this;
-    if (SkyrimVM_ProcessEvent_dd3c0_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_dd3c0_guard);
-        if (SkyrimVM_ProcessEvent_dd3c0_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnWardHit, "OnWardHit");
-            crt_atexit(BSFixedString_Release_On_ae090);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dd3c0_guard);
-        }
-    }
+    static StaticFixedName onWardHit("OnWardHit");
 
     AutoMemContext tagScope(MC_VM_SYSTEM);  // src: GUESS (high) (RAII TLS tag guard)
 
@@ -3907,8 +3738,8 @@ long long SkyrimVM::SendWardHitEvent(void** event /* src: GUESS (medium) (event 
 
     BSScript__IVirtualMachine* sendVm = (BSScript__IVirtualMachine*)((Struct_1409dd3c0_a1*)vmBase)->virtualMachine;  // src: GUESS (medium) (same VM pointer re-read)
     MagicWardHitArgs args(event, sendVm);  // src: GUESS (medium) (MagicWardHit args block)
-    sendVm->SendEvent((uint64_t)handle, &g_strOnWardHit, &args);
-    SkyrimVM_RelayEvent((SkyrimVM*)(vmBase - 0xb0), handle, &g_strOnWardHit, &args, 0);
+    sendVm->SendEvent((uint64_t)handle, &onWardHit.data, &args);
+    SkyrimVM_RelayEvent((SkyrimVM*)(vmBase - 0xb0), handle, &onWardHit.data, &args, 0);
 
     return 0;
 }
@@ -3919,14 +3750,7 @@ long long SkyrimVM::ProcessEvent(TESMoveAttachDetachEvent* formArg /* src: GUESS
     SKD_FN(1409dd520);
     char* owner /* src: GUESS (low) */ = (char*)this;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium) thread-local storage block
-    if (SkyrimVM_ProcessEvent_dd520_guard > tls->initThreadEpoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_dd520_guard);
-        if (SkyrimVM_ProcessEvent_dd520_guard == -1) {
-            BSFixedString_ctor_b0f90((char**)g_strOnAttachedToCell, "OnAttachedToCell");
-            crt_atexit(BSFixedString_Release_On_adf30);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dd520_guard);
-        }
-    }
+    static StaticFixedName onAttachedToCell("OnAttachedToCell");
     char* name = g_strOnDetachedFromCell;  // src: GUESS (medium) detach event name by default, attach name when formArg[8] is set
     if (SkyrimVM_ProcessEvent_dd520_guard_2 > tls->initThreadEpoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_dd520_guard_2);
@@ -3942,7 +3766,7 @@ long long SkyrimVM::ProcessEvent(TESMoveAttachDetachEvent* formArg /* src: GUESS
         // form must be passed in r8; without it the handle lookup dereferences a garbage pointer.
         TESObjectREFR* form = (TESObjectREFR*)*(char**)formArg;  // src: GUESS (high) form pointer loaded from formArg
         void* handle = (void*)vmObj->GetHandleForObject(form->formType, form);  // src: GUESS (medium) VM handle for the form
-        if (formArg->isCellAttached) name = g_strOnAttachedToCell;
+        if (formArg->isCellAttached) name = (char*)&onAttachedToCell;
         void* args = vtbl_141840210;  // src: GUESS (medium) script argument list, empty for no-arg event
         BSScript__IVirtualMachine* obj = (BSScript__IVirtualMachine*)((Struct_1409dd520_owner*)owner)->virtualMachine;  // src: GUESS (medium) event dispatch object
         obj->SendEvent((uint64_t)handle, name, &args);
@@ -3958,36 +3782,22 @@ int SkyrimVM::ProcessEvent(TESObjectLoadedEvent* eventInfo /* src: GUESS (low) *
     SKD_FN(1409dd6e0);
     char* sink /* src: GUESS (low) */ = (char*)this;
     // one-time lazy registration of the OnLoad / OnUnload event names
-    if (SkyrimVM_ProcessEvent_dd6e0_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_dd6e0_guard);
-        if (SkyrimVM_ProcessEvent_dd6e0_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnLoad, "OnLoad");
-            crt_atexit(BSFixedString_Release_On_ae210);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dd6e0_guard);
-        }
-    }
-    if (SkyrimVM_ProcessEvent_dd6e0_guard_2 > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_dd6e0_guard_2);
-        if (SkyrimVM_ProcessEvent_dd6e0_guard_2 == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnUnload, "OnUnload");
-            crt_atexit(BSFixedString_Release_On_ae2e0);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dd6e0_guard_2);
-        }
-    }
+    static StaticFixedName onLoad("OnLoad");
+    static StaticFixedName onUnload("OnUnload");
     AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium) (RAII tag set for the duration of the handler)
     void* handle = (void*)SkyrimScript_HandlePolicy_GetHandleForFormID((char*)(uintptr_t)*(const unsigned int*)eventInfo);  // src: GUESS (medium)
     if (eventInfo->loaded) {
         ZeroFunctionArguments_1409dd6e0 args;
         BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)((Struct_1409dd6e0_sink*)sink)->virtualMachine;  // src: GUESS (medium)
-        vm->SendEvent((uint64_t)handle, &g_strOnLoad, &args);
+        vm->SendEvent((uint64_t)handle, &onLoad.data, &args);
         // RelayEvent takes the owning object, which sits 0xC0 before the sink
-        SkyrimVM_RelayEvent((SkyrimVM*)(sink - 0xc0), handle, &g_strOnLoad, &args, nullptr);
+        SkyrimVM_RelayEvent((SkyrimVM*)(sink - 0xc0), handle, &onLoad.data, &args, nullptr);
     } else {
         {
             ZeroFunctionArguments_1409dd6e0 args;
             BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)((Struct_1409dd6e0_sink*)sink)->virtualMachine;  // src: GUESS (medium)
-            vm->SendEvent((uint64_t)handle, &g_strOnUnload, &args);
-            SkyrimVM_RelayEvent((SkyrimVM*)(sink - 0xc0), handle, &g_strOnUnload, &args, nullptr);
+            vm->SendEvent((uint64_t)handle, &onUnload.data, &args);
+            SkyrimVM_RelayEvent((SkyrimVM*)(sink - 0xc0), handle, &onUnload.data, &args, nullptr);
         }
         SkyrimScript_HandlePolicy_UpdatePersistence((SkyrimScript__HandlePolicy*)(sink + 0x278));
     }
@@ -4000,30 +3810,9 @@ int SkyrimVM::ProcessEvent(TESObjectLoadedEvent* eventInfo /* src: GUESS (low) *
 long long SkyrimVM::ProcessEvent(char** params /* src: GUESS (medium) */) {
     SKD_FN(1409dd8e0);
     Struct_1409dd8e0_self* self /* src: GUESS (medium) */ = (Struct_1409dd8e0_self*)this;
-    if (SkyrimVM_ProcessEvent_dd8e0_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_dd8e0_guard);
-        if (SkyrimVM_ProcessEvent_dd8e0_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnTranslationFailed, "OnTranslationFailed");
-            crt_atexit(BSFixedString_Release_On_ae1b0);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dd8e0_guard);
-        }
-    }
-    if (SkyrimVM_ProcessEvent_dd8e0_guard_2 > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_dd8e0_guard_2);
-        if (SkyrimVM_ProcessEvent_dd8e0_guard_2 == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnTranslationComplete, "OnTranslationComplete");
-            crt_atexit(BSFixedString_Release_On_adf50);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dd8e0_guard_2);
-        }
-    }
-    if (SkyrimVM_ProcessEvent_dd8e0_guard_3 > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_dd8e0_guard_3);
-        if (SkyrimVM_ProcessEvent_dd8e0_guard_3 == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnTranslationAlmostComplete, "OnTranslationAlmostComplete");
-            crt_atexit(BSFixedString_Release_On_adf10);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dd8e0_guard_3);
-        }
-    }
+    static StaticFixedName onTranslationFailed("OnTranslationFailed");
+    static StaticFixedName onTranslationComplete("OnTranslationComplete");
+    static StaticFixedName onTranslationAlmostComplete("OnTranslationAlmostComplete");
 
     BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)self->virtualMachine;  // src: GUESS (medium)
     BSScript__IObjectHandlePolicy* policy = (BSScript__IObjectHandlePolicy*)vm->GetObjectHandlePolicy1();  // src: GUESS (low)
@@ -4031,9 +3820,9 @@ long long SkyrimVM::ProcessEvent(char** params /* src: GUESS (medium) */) {
     unsigned long long handle = policy->GetHandleForObject(obj->unk1A, obj);  // src: GUESS (low)
     char** name;  // src: GUESS (medium)
     switch (((Struct_1409dd8e0_params*)params)->eventType) {
-    case 0: name = &g_strOnTranslationFailed; break;
-    case 1: name = &g_strOnTranslationComplete; break;
-    case 2: name = &g_strOnTranslationAlmostComplete; break;
+    case 0: name = &onTranslationFailed.data; break;
+    case 1: name = &onTranslationComplete.data; break;
+    case 2: name = &onTranslationAlmostComplete.data; break;
     default: return 0;
     }
     ZeroFunctionArguments_1409dd8e0 args;  // src: GUESS (medium)
@@ -4049,14 +3838,7 @@ long long SkyrimVM::ProcessEvent(TESOpenCloseEvent* evt /* src: GUESS (medium) *
     SKD_FN(1409ddb90);
     Struct_1409ddb90_self* self /* src: GUESS (medium) */ = (Struct_1409ddb90_self*)this;
     int* epoch /* src: GUESS (medium) */ = (int*)(((char**)__readgsqword(0x58))[(g_tls_index)] + 0x2a08);
-    if (SkyrimVM_ProcessEvent_ddb90_guard > *epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_ddb90_guard);
-        if (SkyrimVM_ProcessEvent_ddb90_guard == -1) {
-            BSFixedString_ctor_b0f90((char**)g_strOnOpen, "OnOpen");
-            crt_atexit(BSFixedString_Release_On_ae250);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_ddb90_guard);
-        }
-    }
+    static StaticFixedName onOpen("OnOpen");
     char* eventName /* src: GUESS (low) */ = g_SkyrimVM_ProcessEvent_ddb90_data;
     if (SkyrimVM_ProcessEvent_ddb90_guard_2 > *epoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_ddb90_guard_2);
@@ -4071,7 +3853,7 @@ long long SkyrimVM::ProcessEvent(TESOpenCloseEvent* evt /* src: GUESS (medium) *
     // GetHandle(type, form): the form is passed in r8, so it must be read here.
     TESObjectREFR* form /* src: GUESS (medium) */ = evt->ref;
     void* handle /* src: GUESS (medium) */ = (void*)manager2->GetHandleForObject(form->formType, form);
-    if (evt->opened) eventName = g_strOnOpen;
+    if (evt->opened) eventName = (char*)&onOpen;
     BSScript__IVirtualMachine* manager3 /* src: GUESS (low) */ = (BSScript__IVirtualMachine*)self->manager;
     OneArg h /* src: GUESS (low) */;
     h.vt = vtbl_141991b40;
@@ -4327,14 +4109,7 @@ __int64 SkyrimVM::ProcessEvent(const float* eventData /* src: GUESS (medium) */)
 uint64_t SkyrimVM::ProcessEvent(TESSpellCastEvent* formSlot /* src: GUESS (medium) */) {
     SKD_FN(1409df670);
     char* ctx /* src: GUESS (low) */ = (char*)this;
-    if (SkyrimVM_ProcessEvent_df670_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_df670_guard);
-        if (SkyrimVM_ProcessEvent_df670_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnSpellCast, "OnSpellCast");
-            crt_atexit(BSFixedString_Release_On_ae0b0);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_df670_guard);
-        }
-    }
+    static StaticFixedName onSpellCast("OnSpellCast");
 
     AutoMemContext scope(MC_VM_SYSTEM);  // src: GUESS (medium)
     SkyrimVM* vm = (SkyrimVM*)((Struct_1409df670_ctx*)ctx)->virtualMachine;  // src: GUESS (low)
@@ -4350,8 +4125,8 @@ uint64_t SkyrimVM::ProcessEvent(TESSpellCastEvent* formSlot /* src: GUESS (mediu
         // Arguments object is released by its destructor after the send.
         SpellCastArguments args((void**)formSlot, sendVm);  // src: GUESS (medium)
         typedef void(__fastcall * SendFn)(void*, void*, char**, SpellCastArguments*);
-        ((BSScript__IVirtualMachine*)sendVm)->SendEvent((uint64_t)handle, (void*)&g_strOnSpellCast, (void*)&args);  // class: RECORDED (receiver seen in the original game)
-        SkyrimVM_RelayEvent((SkyrimVM*)(ctx - 0x138), handle, &g_strOnSpellCast, &args, nullptr);
+        ((BSScript__IVirtualMachine*)sendVm)->SendEvent((uint64_t)handle, (void*)&onSpellCast, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        SkyrimVM_RelayEvent((SkyrimVM*)(ctx - 0x138), handle, &onSpellCast.data, &args, nullptr);
     }
     return 0;
 }
@@ -4440,18 +4215,11 @@ long long SkyrimVM::ProcessEvent(TESTrackedStatsEvent* event /* src: GUESS (medi
         Opaque_1409dfa40_limit* limit = (Opaque_1409dfa40_limit*)base[self->capacity].unk00;  // src: GUESS (high) table end
         do {
             Opaque_1409dfa40_key* key = (Opaque_1409dfa40_key*)*cur;  // src: GUESS (medium) registered key
-            if (SkyrimVM_ProcessEvent_dfa40_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&SkyrimVM_ProcessEvent_dfa40_guard);
-                if (SkyrimVM_ProcessEvent_dfa40_guard == -1) {
-                    BSFixedString_ctor_b0f90((char**)g_strOnTrackedStatsEvent, str_OnTrackedStatsEvent);
-                    crt_atexit(BSFixedString_Release_On_adfe0);
-                    crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dfa40_guard);
-                }
-            }
+            static StaticFixedName onTrackedStatsEvent(str_OnTrackedStatsEvent);
             {
                 AutoMemContext tag(MC_VM_SYSTEM);
                 BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)obj.owner;  // src: GUESS (medium) VM object for dispatch
-                vm->SendEvent((uint64_t)key, g_strOnTrackedStatsEvent, &obj);
+                vm->SendEvent((uint64_t)key, (char*)&onTrackedStatsEvent, &obj);
             }
             do {
                 cur += 2;
@@ -4563,14 +4331,7 @@ long long SkyrimVM::ProcessEvent(BSScript__StatsEvent* ctx /* src: GUESS (low) *
 long long SkyrimVM::ProcessEvent(TESPlayerBowShotEvent* shotData /* src: GUESS (low) */) {
     SKD_FN(1409e0e80);
     char* handler /* src: GUESS (low) */ = (char*)this;
-    if (SkyrimVM_ProcessEvent_e0e80_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_e0e80_guard);
-        if (SkyrimVM_ProcessEvent_e0e80_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnPlayerBowShot, "OnPlayerBowShot");
-            crt_atexit(BSFixedString_Release_On_ae0a0);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_e0e80_guard);
-        }
-    }
+    static StaticFixedName onPlayerBowShot("OnPlayerBowShot");
 
     AutoMemContext tagScope(MC_VM_SYSTEM);  // src: GUESS (medium)
 
@@ -4582,8 +4343,8 @@ long long SkyrimVM::ProcessEvent(TESPlayerBowShotEvent* shotData /* src: GUESS (
 
     BSScript__IVirtualMachine* sendVm = (BSScript__IVirtualMachine*)((Struct_1409e0e80_handler*)handler)->virtualMachine;  // src: GUESS (medium)
     PlayerBowShotArguments args(shotData, sendVm);  // src: GUESS (medium)
-    sendVm->SendEvent((uint64_t)handle, &g_strOnPlayerBowShot, &args);
-    SkyrimVM_RelayEvent((SkyrimVM*)(handler - 0x190), handle, &g_strOnPlayerBowShot, &args, nullptr);
+    sendVm->SendEvent((uint64_t)handle, &onPlayerBowShot.data, &args);
+    SkyrimVM_RelayEvent((SkyrimVM*)(handler - 0x190), handle, &onPlayerBowShot.data, &args, nullptr);
 
     return 0;
 }
@@ -4593,14 +4354,7 @@ long long SkyrimVM::ProcessEvent(TESPlayerBowShotEvent* shotData /* src: GUESS (
 int SkyrimVM::ProcessEvent(TESFastTravelEndEvent* value /* src: GUESS (medium) */) {
     SKD_FN(1409e0ff0);
     Struct_1409e0ff0_self* self /* src: GUESS (low) */ = (Struct_1409e0ff0_self*)this;
-    if (SkyrimVM_ProcessEvent_e0ff0_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_e0ff0_guard);
-        if (SkyrimVM_ProcessEvent_e0ff0_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnPlayerFastTravelEnd, "OnPlayerFastTravelEnd");
-            crt_atexit(BSFixedString_Release_On_adfb0);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_e0ff0_guard);
-        }
-    }
+    static StaticFixedName onPlayerFastTravelEnd("OnPlayerFastTravelEnd");
 
     AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium)
 
@@ -4612,9 +4366,9 @@ int SkyrimVM::ProcessEvent(TESFastTravelEndEvent* value /* src: GUESS (medium) *
     BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)self->vmForPolicy;  // src: GUESS (medium)
     SingleFloatArg arg(*((const float*)value), vm);
 
-    vm->SendEvent((uint64_t)handle, &g_strOnPlayerFastTravelEnd, &arg);
+    vm->SendEvent((uint64_t)handle, &onPlayerFastTravelEnd.data, &arg);
     // RelayEvent takes the owning object; self is a subobject at +0x198 of it
-    SkyrimVM_RelayEvent((SkyrimVM*)((char*)self - 0x198), handle, &g_strOnPlayerFastTravelEnd, &arg, 0);
+    SkyrimVM_RelayEvent((SkyrimVM*)((char*)self - 0x198), handle, &onPlayerFastTravelEnd.data, &arg, 0);
 
     return 0;
 }

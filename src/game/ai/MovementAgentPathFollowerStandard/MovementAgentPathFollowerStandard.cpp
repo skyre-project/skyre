@@ -1,6 +1,7 @@
 // MovementAgentPathFollowerStandard: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementAgentPathFollowerStandard.h
 #include "static_fixed_name.h"
+#include "auto_register_creator.h"
 #include "array_element.h"
 #include "types/BSPathingNode.h"
 #include "types/BSPathingCell.h"
@@ -381,20 +382,6 @@ struct Struct_1411cdfd0_self {
     Struct_1411cdfd0_cfg* cfg;  // 100  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411cdfd0_self) == 0x108, "Struct_1411cdfd0_self layout");
-}
-
-namespace {
-// Struct_1411ce920_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411ce920_self {
-    unsigned char _pad_0[0xD8];
-    float unkD8;  // D8
-    unsigned char _pad_DC[0xC];
-    unsigned char unkE8[0x8];           // E8  src: SHAPE (embedded object: address only)
-    int unkF0;                          // F0
-    unsigned char _pad_F4[0xC];
-    void* unk100;  // 100
-};
-static_assert(sizeof(Struct_1411ce920_self) == 0x108, "Struct_1411ce920_self layout");
 }
 
 namespace {
@@ -1215,10 +1202,6 @@ struct Opaque_1411cce60_typeId;
 extern "C" void* DAT_143350990;
 extern "C" void* DAT_143351008;
 extern "C" void* DAT_143350fc0;
-extern "C" void dtor_1417b60b0(void);
-extern "C" char DAT_143350960[];
-extern "C" int DAT_143350968;
-extern "C" unsigned int DAT_14369a278;
 // Opaque_1411d01c0_payload: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411d01c0_payload;
 extern "C" unsigned long long sub_141245e50(char* a, char* b, float c, float d, float e, unsigned long long f);

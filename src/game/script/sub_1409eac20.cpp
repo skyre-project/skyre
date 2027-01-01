@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "static_fixed_name.h"
 
 namespace {
 // Struct_1409eac20_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -69,17 +70,11 @@ struct Struct_1409eac20_table {
 static_assert(sizeof(Struct_1409eac20_table) == 0x28, "Struct_1409eac20_table layout");
 }
 
-extern "C" int DAT_143259760;
-extern "C" char DAT_143259758[];
 extern "C" char DAT_141840210[];
 
 extern "C" void BSFixedString_Release_On_ae100(void);  // 1417ae100
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSScript_ZeroFunctionArguments_dtor(void* a);  // 141496cf0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" long long sub_1409eac20(Struct_1409eac20_table* table /* src: GUESS (medium) */, char*** vmRef /* src: GUESS (medium) */) {
     char* entries = (char*)table->entries;  // src: GUESS (medium)
@@ -119,19 +114,12 @@ extern "C" long long sub_1409eac20(Struct_1409eac20_table* table /* src: GUESS (
             BSScript__IObjectHandlePolicy* policy = (BSScript__IObjectHandlePolicy*)((BSScript__IVirtualMachine*)mgr)->GetObjectHandlePolicy1();  // src: GUESS (medium)
             char* handle = (char*)policy->GetHandleForObject(0x3d, form);  // src: GUESS (high)
             SkyrimVM* vm = (SkyrimVM*)(vmSlot->skyrimVm);  // src: GUESS (high)
-            if (SkyrimVM_SendOnCellLoadEvents_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&SkyrimVM_SendOnCellLoadEvents_guard);
-                if (SkyrimVM_SendOnCellLoadEvents_guard == -1) {
-                    BSFixedString_ctor_b0f90(g_strOnCellLoad, "OnCellLoad");
-                    crt_atexit(BSFixedString_Release_On_ae100);
-                    crt_Init_thread_footer(&SkyrimVM_SendOnCellLoadEvents_guard);
-                }
-            }
+            static StaticFixedName onCellLoad("OnCellLoad");
             {
                 AutoMemContext tag(MC_VM_SYSTEM);
                 void* zeroArgs = BSScript_ZeroFunctionArguments_vftable;  // src: GUESS (medium)
-                vm->impl->SendEvent((uint64_t)handle, g_strOnCellLoad, &zeroArgs);
-                vm->RelayEvent(handle, g_strOnCellLoad, &zeroArgs, 0);
+                vm->impl->SendEvent((uint64_t)handle, (char*)&onCellLoad, &zeroArgs);
+                vm->RelayEvent(handle, (char*)&onCellLoad, &zeroArgs, 0);
                 BSScript_ZeroFunctionArguments_dtor(&zeroArgs);
             }
             if (_InterlockedExchangeAdd((volatile long*)&mgr->refCount, -1) == 1)

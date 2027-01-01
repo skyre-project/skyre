@@ -32,6 +32,7 @@
 #include "types/BSScript__IHandleReaderWriter.h"
 #include "types/SaveBufferedWriter.h"
 #include "types/Struct_1409e6b70.h"
+#include "static_fixed_name.h"
 
 namespace {
 // Struct_ProcessBucketSet_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -738,8 +739,6 @@ extern "C" char str_141992340[];
 extern "C" char str_141992380[];
 extern "C" char DAT_1420bcb00;
 extern "C" char vtbl_141991b58[];
-extern "C" char* DAT_143259768;
-extern "C" int DAT_143259770;
 extern "C" void BSFixedString_Release_On_adcd0();  // 1417adcd0
 // 1417adcd0
 namespace {
@@ -789,8 +788,6 @@ struct Struct_1409e1720_form {
 static_assert(sizeof(Struct_1409e1720_form) == 0x1B, "Struct_1409e1720_form layout");
 }
 extern "C" char vtbl_1419922b8[];
-extern "C" char* DAT_143259778;
-extern "C" int DAT_143259780;
 extern "C" void BSFixedString_Release_On_adce0();  // 1417adce0
 // 1417adce0
 namespace {
@@ -2078,14 +2075,7 @@ Struct_1409c33f0* SkyrimVM::GetProfiler() {
 // sub_1409e1560: dispatches OnVampireFeed Papyrus event with SingleActorArgument
 void SkyrimVM::SendVampireFeedEvent(BGSScene* form /* src: GUESS (medium) */, char* actor /* src: GUESS (medium) */) {
     SKD_FN(1409e1560);
-    if (SkyrimVM_SendVampireFeedEvent_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_SendVampireFeedEvent_guard);
-        if (SkyrimVM_SendVampireFeedEvent_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnVampireFeed, "OnVampireFeed");
-            crt_atexit(BSFixedString_Release_On_adcd0);
-            crt_Init_thread_footer(&SkyrimVM_SendVampireFeedEvent_guard);
-        }
-    }
+    static StaticFixedName onVampireFeed("OnVampireFeed");
 
     AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low)
 
@@ -2098,8 +2088,8 @@ void SkyrimVM::SendVampireFeedEvent(BGSScene* form /* src: GUESS (medium) */, ch
     SingleActorArg arg(ptr, vmRef);  // src: GUESS (low)
 
     BSScript__IVirtualMachine* vm = this->impl;  // src: GUESS (low)
-    vm->SendEvent((uint64_t)handle, &g_strOnVampireFeed, &arg);
-    this->RelayEvent(handle, &g_strOnVampireFeed, &arg, 0);
+    vm->SendEvent((uint64_t)handle, &onVampireFeed.data, &arg);
+    this->RelayEvent(handle, &onVampireFeed.data, &arg, 0);
 }
 
 // sub_1409e1720  name: SkyrimVM::DispatchVampirismStateChanged  // src: GUESS (confidence: medium) (builds the "OnVampirismStateChanged" event name, wraps a bool payload, and relays it through the VM )
@@ -2107,14 +2097,7 @@ void SkyrimVM::SendVampireFeedEvent(BGSScene* form /* src: GUESS (medium) */, ch
 void SkyrimVM::DispatchVampirismStateChanged(void* form__p, bool isVampire /* src: GUESS (low) */) {
     SKD_FN(1409e1720);
     Struct_1409e1720_form* form /* src: GUESS (medium) */ = (Struct_1409e1720_form*)form__p;
-    if (SkyrimVM_DispatchVampirismStateChanged_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_DispatchVampirismStateChanged_guard);
-        if (SkyrimVM_DispatchVampirismStateChanged_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnVampirismStateChanged, "OnVampirismStateChanged");
-            crt_atexit(BSFixedString_Release_On_adce0);
-            crt_Init_thread_footer(&SkyrimVM_DispatchVampirismStateChanged_guard);
-        }
-    }
+    static StaticFixedName onVampirismStateChanged("OnVampirismStateChanged");
 
     AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low) scoped TLS alloc tag for the event dispatch
 
@@ -2125,9 +2108,9 @@ void SkyrimVM::DispatchVampirismStateChanged(void* form__p, bool isVampire /* sr
     BSScript__IVirtualMachine* vm = this->impl;  // src: GUESS (high) debugInterface at 0x210
     SingleBoolArg arg(isVampire, vm);  // src: GUESS (medium) event argument wrapper
 
-    vm->SendEvent((uint64_t)handle, &g_strOnVampirismStateChanged, &arg);
+    vm->SendEvent((uint64_t)handle, &onVampirismStateChanged.data, &arg);
     // RelayEvent (sub_1409e3580) forwards the same event to the sinks
-    this->RelayEvent(handle, &g_strOnVampirismStateChanged, &arg, 0);
+    this->RelayEvent(handle, &onVampirismStateChanged.data, &arg, 0);
 }
 
 // sub_1409ef718  name: SkyrimVM::~SkyrimVM  // src: GUESS (confidence: high) (adjustor thunk subtracting 0x120 and forwarding the flag to the SkyrimVM destructor)

@@ -19,6 +19,7 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 #include "singletons.h"
+#include "static_fixed_name.h"
 namespace {
 // Struct_1414e0a70_owned: the fields this code uses; src: SHAPE (class not known)
 struct Struct_1414e0a70_owned {
@@ -423,10 +424,6 @@ extern "C" char DAT_1420d6594[];
 extern "C" char DAT_1420d661c[];
 extern "C" void* DAT_1421a3cb0;
 extern "C" int DAT_1421a3cb8;
-extern "C" const char* DAT_1433d3b78;
-extern "C" int DAT_1433d3b80;
-extern "C" const char* DAT_1433d3b88;
-extern "C" int DAT_1433d3b90;
 extern "C" void BSTArray_Clear_ba870(char* self);
 extern "C" void ScrapHeap_Deallocate(char* heap, u64 p);
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);
@@ -1240,25 +1237,11 @@ unsigned char BSScript__LinkerProcessor::ConvertState(Struct_1414dff80* classInf
                 fnData = (Struct_1414a1170*)cur->fnData;
             }
 
-            if (BSScript_LinkerProcessor_ConvertState_guard > *tlsEpoch) {
-                crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertState_guard);
-                if (BSScript_LinkerProcessor_ConvertState_guard == -1) {
-                    BSFixedString_ctor_b0f90((char**)&g_strGetState, "GetState");
-                    ((int (*)(void (*func)(void)))crt_atexit)(dtor_1417c0ad0);
-                    crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertState_guard);
-                }
-            }
-            if (BSScript_LinkerProcessor_ConvertState_guard_2 > *tlsEpoch) {
-                crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertState_guard_2);
-                if (BSScript_LinkerProcessor_ConvertState_guard_2 == -1) {
-                    BSFixedString_ctor_b0f90((char**)&g_strGotoState, "GotoState");
-                    ((int (*)(void (*func)(void)))crt_atexit)(dtor_1417c0ae0);
-                    crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertState_guard_2);
-                }
-            }
+            static StaticFixedName getState("GetState");
+            static StaticFixedName gotoState("GotoState");
 
             const char* curFnName = fnName;
-            if (fnName == g_strGetState || fnName == g_strGotoState) {
+            if (fnName == getState.data || fnName == gotoState.data) {
                 if (BSFixedString_QEmptyString_guard > *tlsEpoch) {
                     crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
                     if (BSFixedString_QEmptyString_guard == -1) {

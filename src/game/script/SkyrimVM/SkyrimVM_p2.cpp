@@ -37,6 +37,7 @@
 #include "types/TESResetEvent.h"
 #include "types/TESSwitchRaceCompleteEvent.h"
 #include "global_names.h"  // global names
+#include "static_fixed_name.h"
 
 namespace {
 // Struct_ptr_a0_4: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -150,28 +151,6 @@ struct Struct_1409d7080_cbData {
 static_assert(sizeof(Struct_1409d7080_cbData) == 0x28, "Struct_1409d7080_cbData layout");
 }
 
-namespace {
-// Struct_1409e04e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409e04e0_self {
-    unsigned char _pad_0[0xA0];
-    void* unkA0;  // A0
-    unsigned char _pad_A8[0x120];
-    unsigned char unk1C8[0x70];         // 1C8  src: SHAPE (embedded object: address only)
-    unsigned char unk238[0x1F8];        // 238  src: SHAPE (embedded object: address only)
-    unsigned char unk430[0x184];        // 430  src: SHAPE (embedded object: address only)
-    unsigned int unk5B4;                // 5B4
-    unsigned char _pad_5B8[0x8];
-    void* unk5C0;  // 5C0
-    unsigned char _pad_5C8[0x8];
-    unsigned int unk5D0;  // 5D0
-    unsigned char _pad_5D4[0x4];
-    void* unk5D8;  // 5D8
-    unsigned char _pad_5E0[0x8];
-    unsigned int unk5E8;  // 5E8
-    unsigned char _pad_5EC[0x4];
-};
-static_assert(sizeof(Struct_1409e04e0_self) == 0x5F0, "Struct_1409e04e0_self layout");
-}
 namespace {
 struct Stream;
 struct Variant;
@@ -342,11 +321,8 @@ struct EquipEvent {
 }
 struct SkyrimVM;
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" char* DAT_1432595a8;
-extern "C" int DAT_1432595b0;
 extern "C" void* vtbl_141840210[];
 extern "C" void BSScript_ZeroFunctionArguments_dtor(void** a);  // 141496cf0
-extern "C" void dtor_1417ae060();
 namespace {
 
 struct ZeroFunctionArguments {
@@ -374,12 +350,6 @@ extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140
 extern "C" void BSFixedString_Release_On_ae260();  // 1417ae260
 extern "C" void BSFixedString_Release_On_ae270();  // 1417ae270
 extern "C" void BSFixedString_Release_On_ae280();  // 1417ae280
-extern "C" char* DAT_143259678;
-extern "C" int DAT_143259680;
-extern "C" char* DAT_143259688;
-extern "C" int DAT_143259690;
-extern "C" char* DAT_143259698;
-extern "C" int DAT_1432596a0;
 extern "C" char vtbl_141991b88[];
 namespace {
 
@@ -698,8 +668,6 @@ struct Struct_1409de760_vmBase {
 };
 static_assert(sizeof(Struct_1409de760_vmBase) == 0x120, "Struct_1409de760_vmBase layout");
 }
-extern "C" char DAT_1432596b0[];
-extern "C" char DAT_1432596a8[];
 extern "C" char DAT_141840210[];
 extern "C" char DAT_14369a278[];
 extern "C" void BSFixedString_Release_On_ae110(void);  // 1417ae110
@@ -992,14 +960,7 @@ int64_t SkyrimVM::ProcessEvent() {
     SKD_FN(1409dcfc0);
     Struct_1409dcfc0_sink* sink /* src: GUESS (medium) (BSTEventSink subobject at SkyrimVM+0x98) */ = (Struct_1409dcfc0_sink*)this;
     // one-time init of the event name string (static-init guard)
-    if (SkyrimVM_ProcessEvent_dcfc0_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_dcfc0_guard);
-        if (SkyrimVM_ProcessEvent_dcfc0_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnPlayerLoadGame, "OnPlayerLoadGame");
-            crt_atexit(dtor_1417ae060);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dcfc0_guard);
-        }
-    }
+    static StaticFixedName onPlayerLoadGame("OnPlayerLoadGame");
 
     AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium) (scoped TLS alloc tag while dispatching)
 
@@ -1010,8 +971,8 @@ int64_t SkyrimVM::ProcessEvent() {
 
     ZeroFunctionArguments args;  // src: GUESS (high) (zero-argument functor passed to the event)
     vm = (BSScript__IVirtualMachine*)sink->virtualMachine;
-    vm->SendEvent((uint64_t)handle, &g_strOnPlayerLoadGame, &args);
-    SkyrimVM_RelayEvent((SkyrimVM*)((char*)sink - 0x98), handle, &g_strOnPlayerLoadGame, &args, nullptr);
+    vm->SendEvent((uint64_t)handle, &onPlayerLoadGame.data, &args);
+    SkyrimVM_RelayEvent((SkyrimVM*)((char*)sink - 0x98), handle, &onPlayerLoadGame.data, &args, nullptr);
 
     return 0;
 }
@@ -1023,30 +984,9 @@ __int64 SkyrimVM::ReceiveEvent(void* a2__p) {
     SKD_FN(1409ddd80);
     Struct_1409ddd80_a1* vmBase = (Struct_1409ddd80_a1*)this;
     PackageEvent* event = (PackageEvent*)a2__p;
-    if (SkyrimVM_ProcessEvent_ddd80_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_ddd80_guard);
-        if (SkyrimVM_ProcessEvent_ddd80_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnPackageStart, "OnPackageStart");
-            crt_atexit(BSFixedString_Release_On_ae280);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_ddd80_guard);
-        }
-    }
-    if (SkyrimVM_ProcessEvent_ddd80_guard_2 > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_ddd80_guard_2);
-        if (SkyrimVM_ProcessEvent_ddd80_guard_2 == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnPackageEnd, "OnPackageEnd");
-            crt_atexit(BSFixedString_Release_On_ae270);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_ddd80_guard_2);
-        }
-    }
-    if (SkyrimVM_ProcessEvent_ddd80_guard_3 > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_ddd80_guard_3);
-        if (SkyrimVM_ProcessEvent_ddd80_guard_3 == -1) {
-            BSFixedString_ctor_b0f90(&g_strOnPackageChange, "OnPackageChange");
-            crt_atexit(BSFixedString_Release_On_ae260);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_ddd80_guard_3);
-        }
-    }
+    static StaticFixedName onPackageStart("OnPackageStart");
+    static StaticFixedName onPackageEnd("OnPackageEnd");
+    static StaticFixedName onPackageChange("OnPackageChange");
 
     FixedStr nameText;
     FixedStr valueText;
@@ -1055,13 +995,13 @@ __int64 SkyrimVM::ReceiveEvent(void* a2__p) {
     unsigned char hasScript;
     unsigned int type = event->eventType;
     if (type == 0) {
-        BSFixedString_assign_b11e0(&eventName.data, &g_strOnPackageStart);
+        BSFixedString_assign_b11e0(&eventName.data, &onPackageStart.data);
         hasScript = sub_1409b4dd0((char*)((Struct_1409ddd80_a1_2*)vmBase)->fragmentSystem, event->pkgFormID, &nameText.data, &valueText.data);
     } else if (type == 1) {
-        BSFixedString_assign_b11e0(&eventName.data, &g_strOnPackageEnd);
+        BSFixedString_assign_b11e0(&eventName.data, &onPackageEnd.data);
         hasScript = sub_1409b4f30((char*)((Struct_1409ddd80_a1_2*)vmBase)->fragmentSystem, event->pkgFormID, &nameText.data, &valueText.data);
     } else {
-        BSFixedString_assign_b11e0(&eventName.data, &g_strOnPackageChange);
+        BSFixedString_assign_b11e0(&eventName.data, &onPackageChange.data);
         hasScript = sub_1409b5090((char*)((Struct_1409ddd80_a1_2*)vmBase)->fragmentSystem, event->pkgFormID, &nameText.data, &valueText.data);
     }
 
@@ -1386,22 +1326,15 @@ BSEventNotifyControl SkyrimVM::ProcessEvent(TESResetEvent* obj /* src: GUESS (me
     Struct_1409de760_vmBase* vmBase /* src: GUESS (low) */ = (Struct_1409de760_vmBase*)this;
     if (!((*(unsigned*)(*(char**)obj + 0x10) >> 5) & 1)) {
         ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[*(unsigned*)g_tls_index];  // src: GUESS (medium)
-        if (*(int*)SkyrimVM_ProcessEvent_de760_guard > tlsData->initThreadEpoch) {
-            crt_Init_thread_header((int*)SkyrimVM_ProcessEvent_de760_guard);
-            if (*(int*)SkyrimVM_ProcessEvent_de760_guard == -1) {
-                BSFixedString_ctor_b0f90((char**)g_strOnReset, "OnReset");
-                crt_atexit(BSFixedString_Release_On_ae110);
-                crt_Init_thread_footer((int*)SkyrimVM_ProcessEvent_de760_guard);
-            }
-        }
+        static StaticFixedName onReset("OnReset");
         TagScope_1409de760 ts((unsigned*)&tlsData->memContext, 0x14);  // src: GUESS (medium)
         BSScript__IObjectHandlePolicy* scriptObj = (BSScript__IObjectHandlePolicy*)((BSScript__IVirtualMachine*)(vmBase->virtualMachine))->GetObjectHandlePolicy1();  // src: GUESS (low)
         // retail: r8 = *obj (mov r8,[rdi]) stays live into the call -- the third argument (route crash in sub_1409b9610)
         void* result = (void*)scriptObj->GetHandleForObject(*(unsigned char*)(*(char**)obj + 0x1a), *(void**)obj);  // src: GUESS (low)
         ((BSScript__IVirtualMachine*)(vmBase->virtualMachine))->ResetAllBoundObjects((uint64_t)result);
         void** eventName = (void**)BSScript_ZeroFunctionArguments_vftable;  // src: GUESS (low)
-        ((BSScript__IVirtualMachine*)(vmBase->virtualMachine))->SendEvent((uint64_t)result, g_strOnReset, &eventName);
-        ((void (*)(long long p1, void* p2, void* p3, void* p4, void* p5))SkyrimVM_RelayEvent)((long long)vmBase - 0xF8, result, g_strOnReset, &eventName, nullptr);  // RelayEvent
+        ((BSScript__IVirtualMachine*)(vmBase->virtualMachine))->SendEvent((uint64_t)result, (char*)&onReset, &eventName);
+        ((void (*)(long long p1, void* p2, void* p3, void* p4, void* p5))SkyrimVM_RelayEvent)((long long)vmBase - 0xF8, result, (char*)&onReset, &eventName, nullptr);  // RelayEvent
         BSScript_ZeroFunctionArguments_dtor((void**)&eventName);
     }
     return BSEventNotifyControl::kContinue;

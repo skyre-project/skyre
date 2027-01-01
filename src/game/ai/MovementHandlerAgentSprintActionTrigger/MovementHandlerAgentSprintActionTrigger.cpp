@@ -1,6 +1,7 @@
 // MovementHandlerAgentSprintActionTrigger: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementHandlerAgentSprintActionTrigger.h
 #include "static_fixed_name.h"
+#include "auto_register_creator.h"
 #include <stddef.h>
 #include "types/IMovementQueryPathFollowing.h"
 #include "types/NiRefObject.h"
