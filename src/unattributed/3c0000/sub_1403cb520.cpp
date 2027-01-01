@@ -2,7 +2,7 @@
 // Empties the map and frees its array.
 #include "hash_map.h"
 
-extern "C" void sub_1403ccb90(void* key, void* value) throw(...);
+extern "C" void EmptyFunction_ccb90(void* key, void* value) throw(...);  // 1403ccb90
 
 namespace {
 // The objects in the map. Only their reference count is known.
@@ -28,5 +28,5 @@ struct Object {
 typedef hash_map::HeapTable<uint64_t, hash_map::NiRef<Object>> Map;
 
 extern "C" void sub_1403cb520(Map* map) noexcept {
-    map->Clear<sub_1403ccb90>(true);
+    map->Clear<EmptyFunction_ccb90>(true);
 }

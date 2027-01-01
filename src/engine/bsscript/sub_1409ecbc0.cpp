@@ -2,20 +2,20 @@
 // Empties the map and frees its array.
 #include "hash_map.h"
 
-extern "C" void sub_1409f1910(void* key, void* value) throw(...);
-extern "C" void sub_140630200(void* object) throw(...);
-extern "C" void sub_140383b70(void* part) throw(...);
+extern "C" void EmptyFunction_f1910(void* key, void* value) throw(...);  // 1409f1910
+extern "C" void BSScript_BoundScript_DecRef(void* object) throw(...);  // 140630200
+extern "C" void BSScript_Object_ReleaseHeld(void* part) throw(...);  // 140383b70
 
 namespace {
 // An object that the value holds; sub_140630200 releases it.
 struct Held {
     void* object;
-    __forceinline ~Held() { sub_140630200(object); }
+    __forceinline ~Held() { BSScript_BoundScript_DecRef(object); }
 };
 // A part of the value with its own destructor.
 struct Part {
     char unk00[8];
-    __forceinline ~Part() { sub_140383b70(this); }
+    __forceinline ~Part() { BSScript_Object_ReleaseHeld(this); }
 };
 // The value of the map: the other members exist only when the type is 1. src: SHAPE (class not known)
 struct Value {
@@ -40,5 +40,5 @@ static_assert(sizeof(Value) == 0x20, "Value layout");
 typedef hash_map::HeapTable<uint64_t, Value> Map;
 
 extern "C" void sub_1409ecbc0(Map* map) noexcept {
-    map->Clear<sub_1409f1910>(true);
+    map->Clear<EmptyFunction_f1910>(true);
 }

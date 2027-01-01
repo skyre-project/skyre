@@ -2,8 +2,8 @@
 // Empties the map and frees its array.
 #include "hash_map.h"
 
-extern "C" void sub_1414ca930(void* key, void* value) throw(...);
-extern "C" void sub_1414c6d50(void* part);
+extern "C" void EmptyFunction_ca930(void* key, void* value) throw(...);  // 1414ca930
+extern "C" void BSTArray_dtor_c6d50(void* part);  // 1414c6d50
 
 namespace {
 // A string of the string pool, released with the object.
@@ -14,7 +14,7 @@ struct Text {
 // A part of the object with its own destructor.
 struct Part {
     char unk00[0x18];
-    __forceinline ~Part() { sub_1414c6d50(this); }
+    __forceinline ~Part() { BSTArray_dtor_c6d50(this); }
 };
 // The objects in the map, 0x28 bytes, counted at their start.
 // src: SHAPE (class not known)
@@ -35,5 +35,5 @@ static_assert(sizeof(Object) == 0x28, "Object layout");
 typedef hash_map::HeapTable<hash_map::StringKey, hash_map::Ref<Object>> Map;
 
 extern "C" void sub_1414c7680(Map* map) noexcept {
-    map->Clear<sub_1414ca930>(true);
+    map->Clear<EmptyFunction_ca930>(true);
 }

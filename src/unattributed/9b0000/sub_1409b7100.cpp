@@ -2,7 +2,7 @@
 // Empties the map and frees its array.
 #include "hash_map.h"
 
-extern "C" void sub_1409b7ad0(void* key, void* value) throw(...);
+extern "C" void EmptyFunction_b7ad0(void* key, void* value) throw(...);  // 1409b7ad0
 
 namespace {
 // A string of the string pool, released with the object.
@@ -29,5 +29,5 @@ static_assert(sizeof(Object) == 0x18, "Object layout");
 typedef hash_map::HeapTable<uint64_t, hash_map::Ref<Object>> Map;
 
 extern "C" void sub_1409b7100(Map* map) noexcept {
-    map->Clear<sub_1409b7ad0>(true);
+    map->Clear<EmptyFunction_b7ad0>(true);
 }

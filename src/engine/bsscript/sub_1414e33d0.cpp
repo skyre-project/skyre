@@ -2,19 +2,19 @@
 // Empties the map and frees its array.
 #include "hash_map.h"
 
-extern "C" void sub_1414e4170(void* key, void* value) throw(...);
-extern "C" void sub_140383dd0(void* value);
+extern "C" void EmptyFunction_e4170(void* key, void* value) throw(...);  // 1414e4170
+extern "C" void BSScript_PropertyTypeInfo_dtor(void* value);  // 140383dd0
 
 namespace {
 // The value of the map. src: SHAPE (class not known)
 struct Value {
     uint64_t unk00[8];
-    __forceinline ~Value() { sub_140383dd0(this); }
+    __forceinline ~Value() { BSScript_PropertyTypeInfo_dtor(this); }
 };
 }  // namespace
 
 typedef hash_map::ScrapTable<hash_map::StringKey, Value> Map;
 
 extern "C" void sub_1414e33d0(Map* map) noexcept {
-    map->Clear<sub_1414e4170>(true);
+    map->Clear<EmptyFunction_e4170>(true);
 }

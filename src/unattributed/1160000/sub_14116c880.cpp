@@ -2,8 +2,8 @@
 // Empties the map and frees its array.
 #include "hash_map.h"
 
-extern "C" void sub_14116cf50(void* key, void* value) throw(...);
-extern "C" void sub_140cf3250(void* value) throw(...);
+extern "C" void EmptyFunction_6cf50(void* key, void* value) throw(...);  // 14116cf50
+extern "C" void RefCountImpl_Release(void* value) throw(...);  // 140cf3250
 
 namespace {
 // The value of the map. src: SHAPE (class not known)
@@ -12,7 +12,7 @@ struct Value {
     uint64_t unk08;
     __forceinline ~Value() {
         if (object)
-            sub_140cf3250(object);
+            RefCountImpl_Release(object);
     }
 };
 }  // namespace
@@ -20,5 +20,5 @@ struct Value {
 typedef hash_map::HeapTable<hash_map::StringKey, Value> Map;
 
 extern "C" void sub_14116c880(Map* map) noexcept {
-    map->Clear<sub_14116cf50>(true);
+    map->Clear<EmptyFunction_6cf50>(true);
 }

@@ -2,13 +2,13 @@
 // Empties the map and frees its array.
 #include "hash_map.h"
 
-extern "C" void sub_14019cf40(void* key, void* value) throw(...);
+extern "C" void EmptyFunction_9cf40(void* key, void* value) throw(...);  // 14019cf40
 
 // The function takes copies, the value first.
 static __forceinline void DestroyEntry(void* key, void* value) {
     uint64_t keyCopy = *static_cast<uint64_t*>(key);
     uint64_t valueCopy = *static_cast<uint64_t*>(value);
-    sub_14019cf40(&valueCopy, &keyCopy);
+    EmptyFunction_9cf40(&valueCopy, &keyCopy);
 }
 
 typedef hash_map::HeapTable<uint64_t, uint64_t> Map;

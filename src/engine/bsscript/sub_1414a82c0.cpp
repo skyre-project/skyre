@@ -2,7 +2,7 @@
 // Empties the map and frees its array.
 #include "hash_map.h"
 
-extern "C" void sub_1414a8760(void* key, void* value) throw(...);
+extern "C" void EmptyFunction_a8760(void* key, void* value) throw(...);  // 1414a8760
 
 namespace {
 // The value of the map. src: SHAPE (class not known)
@@ -16,5 +16,5 @@ typedef hash_map::ScrapTable<hash_map::StringKey, Value> Map;
 
 // body: MUDCRAB (unmapped/support/ScatterTable_9bff00.cpp)
 extern "C" void sub_1414a82c0(Map* map) noexcept {
-    map->Clear<sub_1414a8760>(true);
+    map->Clear<EmptyFunction_a8760>(true);
 }

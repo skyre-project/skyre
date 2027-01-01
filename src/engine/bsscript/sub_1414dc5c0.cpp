@@ -2,7 +2,7 @@
 // Empties the map and frees its array.
 #include "hash_map.h"
 
-extern "C" void sub_1414dcc50(void* key, void* value) throw(...);
+extern "C" void EmptyFunction_dcc50(void* key, void* value) throw(...);  // 1414dcc50
 
 namespace {
 #pragma pack(push, 4)
@@ -21,5 +21,5 @@ struct Value {
 typedef hash_map::ScrapTable<hash_map::StringKey, Value> Map;
 
 extern "C" void sub_1414dc5c0(Map* map) noexcept {
-    map->Clear<sub_1414dcc50>(true);
+    map->Clear<EmptyFunction_dcc50>(true);
 }

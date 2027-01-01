@@ -2,19 +2,19 @@
 // Empties the map and frees its array.
 #include "hash_map.h"
 
-extern "C" void sub_1409cb900(void* key, void* value) throw(...);
-extern "C" void sub_1409cad00(void* part);
-extern "C" void sub_1401c6630(void* part);
+extern "C" void EmptyFunction_cb900(void* key, void* value) throw(...);  // 1409cb900
+extern "C" void ReleaseAllEntries(void* part);  // 1409cad00
+extern "C" void ClearEntriesAndFree(void* part);  // 1401c6630
 
 namespace {
 // Parts of the object, each with its own destructor.
 struct First {
     char unk00[0x20];
-    __forceinline ~First() { sub_1409cad00(this); }
+    __forceinline ~First() { ReleaseAllEntries(this); }
 };
 struct Second {
     char unk00[0x30];
-    __forceinline ~Second() { sub_1401c6630(this); }
+    __forceinline ~Second() { ClearEntriesAndFree(this); }
 };
 // The objects in the map, 0x58 bytes, counted at their start.
 // src: SHAPE (class not known)
@@ -35,5 +35,5 @@ static_assert(sizeof(Object) == 0x58, "Object layout");
 typedef hash_map::HeapTable<uint64_t, hash_map::Ref<Object>> Map;
 
 extern "C" void sub_1409cae60(Map* map) noexcept {
-    map->Clear<sub_1409cb900>(true);
+    map->Clear<EmptyFunction_cb900>(true);
 }

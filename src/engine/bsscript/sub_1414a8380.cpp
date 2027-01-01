@@ -2,10 +2,10 @@
 // Empties the map and frees its array.
 #include "hash_map.h"
 
-extern "C" void sub_1414a8770(void* key, void* value) throw(...);
+extern "C" void EmptyFunction_a8770(void* key, void* value) throw(...);  // 1414a8770
 
 typedef hash_map::ScrapTable<hash_map::StringKey, hash_map::StringKey> Map;
 
 extern "C" void sub_1414a8380(Map* map) noexcept {
-    map->Clear<sub_1414a8770>(true);
+    map->Clear<EmptyFunction_a8770>(true);
 }

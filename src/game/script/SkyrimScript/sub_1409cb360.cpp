@@ -2,7 +2,7 @@
 // Copies the value of the key. False when the map does not have the key.
 #include "hash_map.h"
 
-extern "C" void sub_1409cac50(void* part);
+extern "C" void BSTArray_dtor_cac50(void* part);  // 1409cac50
 
 namespace {
 // The objects in the map. Only their reference count is known.
@@ -11,7 +11,7 @@ struct Object : public hash_map::OnGameHeap {
     volatile long references;
     __forceinline void AddRef() { _InterlockedIncrement(&references); }
     char unk04[0x1c];
-    __forceinline ~Object() { sub_1409cac50(unk04 + 4); }
+    __forceinline ~Object() { BSTArray_dtor_cac50(unk04 + 4); }
     __forceinline unsigned DecRefCount() {
         const unsigned count = _InterlockedDecrement(&references);
         return count;

@@ -2,14 +2,14 @@
 // Empties the map and frees its array.
 #include "hash_map.h"
 
-extern "C" void sub_14148d560(void* key, void* value) throw(...);
-extern "C" void sub_140630200(void* object) throw(...);
+extern "C" void EmptyFunction_8d560(void* key, void* value) throw(...);  // 14148d560
+extern "C" void BSScript_BoundScript_DecRef(void* object) throw(...);  // 140630200
 
 namespace {
 // An object that the value holds; sub_140630200 releases it.
 struct Held {
     void* object;
-    __forceinline ~Held() { sub_140630200(object); }
+    __forceinline ~Held() { BSScript_BoundScript_DecRef(object); }
 };
 // The value of the map. src: SHAPE (class not known)
 struct Value {
@@ -21,5 +21,5 @@ struct Value {
 typedef hash_map::ScrapTable<hash_map::StringKey, Value> Map;
 
 extern "C" void sub_14148cfd0(Map* map) noexcept {
-    map->Clear<sub_14148d560>(true);
+    map->Clear<EmptyFunction_8d560>(true);
 }
