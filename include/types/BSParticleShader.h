@@ -44,7 +44,7 @@ struct BSParticleShader : public BSShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSParticleShader* Construct();           // sub_1415797f0
-    __declspec(noinline) void** Destruct() noexcept;                       // sub_141579850
+    SKD_METHOD void** Destruct();                       // sub_141579850
     SKD_METHOD void UpdateRenderMode(unsigned category /* src: GUESS (low) */); // sub_1415798b0
     SKD_METHOD unsigned char UpdateSlot(unsigned slot /* src: GUESS (medium) */); // sub_141579970
     SKD_METHOD void SetupGeometry(uint8_t* a_pass /* src: GUESS (low) */);        // sub_141579b10

@@ -94,7 +94,7 @@ struct BGSAction : public BGSKeyword {
 
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) BGSAction* Construct();                  // sub_140388fb0
-    __declspec(noinline) long long Destruct() noexcept;                    // sub_140389010
+    SKD_METHOD long long Destruct();                    // sub_140389010
     SKD_METHOD BGSAction* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140389080
 };
 

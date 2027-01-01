@@ -10,7 +10,7 @@ struct Struct_1401f9670_owner {
 static_assert(sizeof(Struct_1401f9670_owner) == 0x10, "Struct_1401f9670_owner layout");
 }
 extern "C" long long BSTScatterTableBase_ClearEachImpl(void* self, void* buf, bool flag) throw(...);  // 1401fc700
-extern "C" void TESFormPtrArray_Clear(void* self) throw(...);  // 1401fd5b0
+extern "C" void TESFormPtrArray_Clear(void* self);  // 1401fd5b0
 
 extern "C" void sub_1401f9670(Struct_1401f9670_owner* owner /* src: GUESS (medium) */) noexcept {
     char* self = (char*)&owner->formArray;  // src: GUESS (medium) (subobject at +8 passed to both callees)
