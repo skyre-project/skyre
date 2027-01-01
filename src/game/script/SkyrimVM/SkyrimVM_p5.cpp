@@ -1592,18 +1592,11 @@ BSEventNotifyControl SkyrimVM::ProcessEvent_1409df470(const TESSleepStopEvent* e
 
     while (cur != stop) {
         u64 handle = cur->key;  // src: GUESS (medium) (VM object handle)
-        if (GUARD > _Init_thread_epoch) {
-            crt_Init_thread_header(&GUARD);
-            if (GUARD == -1) {
-                BSFixedString_ctor_b0f90(&g_strOnSleepStop, "OnSleepStop");
-                crt_atexit(BSFixedString_Release_On_adfd0);
-                crt_Init_thread_footer(&GUARD);
-            }
-        }
+        static StaticFixedName onSleepStop("OnSleepStop");
         {
             AutoMemContext tag(MC_VM_SYSTEM);
             BSScript__IVirtualMachine* policy = ((SkyrimVM*)functor.vm)->impl;  // src: COMMONLIB (SkyrimVM::impl)
-            policy->SendEvent(handle, &g_strOnSleepStop, &functor);
+            policy->SendEvent(handle, &onSleepStop.data, &functor);
         }
         do {
             ++cur;

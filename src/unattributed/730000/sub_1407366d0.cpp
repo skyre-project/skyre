@@ -5,6 +5,7 @@
 // way it lazily builds the three BSFixedString statics "idleChairGetUp" / "idleBedGetUp" /
 // "idleSleepGetUp" (magic statics) and sends the matching ones to the actor's process (+0x38)
 // depending on the sit/sleep state bits (0x3c000) of its flags.  Returns the run result.
+#include "shared_names.h"
 #include "types/BGSKeyword.h"
 #include "types/TESIdleForm.h"
 #include "types/AIProcess.h"
@@ -108,36 +109,15 @@ extern "C" unsigned char sub_1407366d0(AIProcess* actionCtx /* src: GUESS (mediu
     unsigned char runResult = TESActionData_Process(&actionObj);  // src: GUESS (medium)
 
     // Lazily build the idle-name statics (magic statics guard pattern).
-    if (PlayFurnitureAnimation_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&PlayFurnitureAnimation_guard);
-        if (PlayFurnitureAnimation_guard == -1) {
-            BSFixedString_ctor_b0f90(g_stridleChairGetUp, "idleChairGetUp");
-            crt_atexit(BSFixedString_Release_On_9a6e0);
-            crt_Init_thread_footer(&PlayFurnitureAnimation_guard);
-        }
-    }
-    if (PlayFurnitureAnimation_guard_2 > _Init_thread_epoch) {
-        crt_Init_thread_header(&PlayFurnitureAnimation_guard_2);
-        if (PlayFurnitureAnimation_guard_2 == -1) {
-            BSFixedString_ctor_b0f90(g_stridleBedGetUp, "idleBedGetUp");
-            crt_atexit(BSFixedString_Release_On_9a6d0);
-            crt_Init_thread_footer(&PlayFurnitureAnimation_guard_2);
-        }
-    }
-    if (PlayFurnitureAnimation_guard_3 > _Init_thread_epoch) {
-        crt_Init_thread_header(&PlayFurnitureAnimation_guard_3);
-        if (PlayFurnitureAnimation_guard_3 == -1) {
-            BSFixedString_ctor_b0f90(g_stridleSleepGetUp, "idleSleepGetUp");
-            crt_atexit(BSFixedString_Release_On_9a8e0);
-            crt_Init_thread_footer(&PlayFurnitureAnimation_guard_3);
-        }
-    }
+    StaticFixedName& idleChairGetUp = shared_names::IdleChairGetUp();
+    StaticFixedName& idleBedGetUp = shared_names::IdleBedGetUp();
+    StaticFixedName& idleSleepGetUp = shared_names::IdleSleepGetUp();
     unsigned sitSleepBits = actor->actorState1.lifeState & 0x3C000;  // src: GUESS (medium)
     if (sitSleepBits < 0x4000 || sitSleepBits > 0x10000) {
-        sub_140547c60(&static_cast<IAnimationGraphManagerHolder&>(*actor), g_stridleBedGetUp);
-        sub_140547c60(&static_cast<IAnimationGraphManagerHolder&>(*actor), g_stridleSleepGetUp);
+        sub_140547c60(&static_cast<IAnimationGraphManagerHolder&>(*actor), (char*)&idleBedGetUp);
+        sub_140547c60(&static_cast<IAnimationGraphManagerHolder&>(*actor), (char*)&idleSleepGetUp);
     } else {
-        sub_140547c60(&static_cast<IAnimationGraphManagerHolder&>(*actor), g_stridleChairGetUp);
+        sub_140547c60(&static_cast<IAnimationGraphManagerHolder&>(*actor), (char*)&idleChairGetUp);
     }
     if (!runResult) Actor_ClearTweenerData(actor);  // src: GUESS (low)
     actionObj.vtbl = vtbl_1418058c0;

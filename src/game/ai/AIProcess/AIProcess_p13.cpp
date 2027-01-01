@@ -1,6 +1,7 @@
 // AIProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AIProcess.h
 // Part 13: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
+#include "shared_names.h"
 #include "mem_context.h"
 #include "game_memory.h"
 #include "types/BSHandleRefObject.h"
@@ -3975,37 +3976,16 @@ char AIProcess::SetAnimationEventResponse(void* newRef__p) {
 unsigned char AIProcess::RemoveQueuedAnimationGetupEvents(Actor* actor /* src: GUESS (medium) */) {
     SKD_FN(140722bf0);
     try {
-        if (PlayFurnitureAnimation_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&PlayFurnitureAnimation_guard);
-            if (PlayFurnitureAnimation_guard == -1) {
-                BSFixedString_ctor_b0f90(g_stridleChairGetUp, "idleChairGetUp");
-                crt_atexit(BSFixedString_Release_On_9a6e0);
-                crt_Init_thread_footer(&PlayFurnitureAnimation_guard);
-            }
-        }
-        if (PlayFurnitureAnimation_guard_2 > _Init_thread_epoch) {
-            crt_Init_thread_header(&PlayFurnitureAnimation_guard_2);
-            if (PlayFurnitureAnimation_guard_2 == -1) {
-                BSFixedString_ctor_b0f90(g_stridleBedGetUp, "idleBedGetUp");
-                crt_atexit(BSFixedString_Release_On_9a6d0);
-                crt_Init_thread_footer(&PlayFurnitureAnimation_guard_2);
-            }
-        }
-        if (PlayFurnitureAnimation_guard_3 > _Init_thread_epoch) {
-            crt_Init_thread_header(&PlayFurnitureAnimation_guard_3);
-            if (PlayFurnitureAnimation_guard_3 == -1) {
-                BSFixedString_ctor_b0f90(g_stridleSleepGetUp, "idleSleepGetUp");
-                crt_atexit(BSFixedString_Release_On_9a8e0);
-                crt_Init_thread_footer(&PlayFurnitureAnimation_guard_3);
-            }
-        }
+        StaticFixedName& idleChairGetUp = shared_names::IdleChairGetUp();
+        StaticFixedName& idleBedGetUp = shared_names::IdleBedGetUp();
+        StaticFixedName& idleSleepGetUp = shared_names::IdleSleepGetUp();
         unsigned int stateFlags = *(unsigned int*)(&actor->actorState1);  // src: GUESS (medium)
         // bits 14..17 of the state word select the get-up idle: chair range vs. bed/sleep
         unsigned int stateBits = stateFlags & 0x3C000u;  // src: GUESS (medium)
         if (stateBits >= 0x4000u && stateBits <= 0x10000u)
-            return sub_140547c60((IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*actor), g_stridleChairGetUp);
-        sub_140547c60((IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*actor), g_stridleBedGetUp);
-        return sub_140547c60((IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*actor), g_stridleSleepGetUp);
+            return sub_140547c60((IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*actor), (char*)&idleChairGetUp);
+        sub_140547c60((IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*actor), (char*)&idleBedGetUp);
+        return sub_140547c60((IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*actor), (char*)&idleSleepGetUp);
     } catch (...) {
         throw;
     }

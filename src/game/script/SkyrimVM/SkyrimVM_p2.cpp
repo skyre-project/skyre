@@ -869,24 +869,10 @@ __int64 SkyrimVM::ProcessEvent(TESEquipEvent* evt__p) {
     TESEquipEvent* evt /* src: GUESS (medium) */ = evt__p;
     AutoMemContext tagScope(MC_VM_SYSTEM);
 
-    if (SkyrimVM_ProcessEvent_dc4a0_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_dc4a0_guard);
-        if (SkyrimVM_ProcessEvent_dc4a0_guard == -1) {
-            BSFixedString_ctor_b0f90(reinterpret_cast<char**>(&g_strOnObjectEquipped), "OnObjectEquipped");
-            crt_atexit(BSFixedString_Release_On_ae300);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dc4a0_guard);
-        }
-    }
-    if (SkyrimVM_ProcessEvent_dc4a0_guard_2 > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_dc4a0_guard_2);
-        if (SkyrimVM_ProcessEvent_dc4a0_guard_2 == -1) {
-            BSFixedString_ctor_b0f90(reinterpret_cast<char**>(&g_strOnObjectUnequipped), "OnObjectUnequipped");
-            crt_atexit(BSFixedString_Release_On_ae310);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dc4a0_guard_2);
-        }
-    }
+    static StaticFixedName onObjectEquipped("OnObjectEquipped");
+    static StaticFixedName onObjectUnequipped("OnObjectUnequipped");
 
-    BSFixedString eventName1(evt->equipped ? &g_strOnObjectEquipped : &g_strOnObjectUnequipped);  // src: GUESS (medium)
+    BSFixedString eventName1(evt->equipped ? (void**)&onObjectEquipped.data : (void**)&onObjectUnequipped.data);  // src: GUESS (medium)
 
     TESForm* obj1 = TESForm_GetFormByNumericID(evt->originalRefr);
     char* targetObj = obj1 ? (char*)obj1->AsReference2() : nullptr;  // src: GUESS (medium)
@@ -904,24 +890,10 @@ __int64 SkyrimVM::ProcessEvent(TESEquipEvent* evt__p) {
     }
 
     if (evt->uniqueID || targetObj) {
-        if (SkyrimVM_ProcessEvent_dc4a0_guard_3 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimVM_ProcessEvent_dc4a0_guard_3);
-            if (SkyrimVM_ProcessEvent_dc4a0_guard_3 == -1) {
-                BSFixedString_ctor_b0f90(reinterpret_cast<char**>(&g_SkyrimVM_ProcessEvent_dc4a0_data), "OnEquipped");
-                crt_atexit(BSFixedString_Release_On_ae330);
-                crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dc4a0_guard_3);
-            }
-        }
-        if (SkyrimVM_ProcessEvent_dc4a0_guard_4 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimVM_ProcessEvent_dc4a0_guard_4);
-            if (SkyrimVM_ProcessEvent_dc4a0_guard_4 == -1) {
-                BSFixedString_ctor_b0f90(reinterpret_cast<char**>(&g_SkyrimVM_ProcessEvent_dc4a0_data_2), "OnUnequipped");
-                crt_atexit(BSFixedString_Release_On_ae340);
-                crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dc4a0_guard_4);
-            }
-        }
+        static StaticFixedName onEquipped("OnEquipped");
+        static StaticFixedName onUnequipped("OnUnequipped");
 
-        BSFixedString eventName2(evt->equipped ? &g_SkyrimVM_ProcessEvent_dc4a0_data : &g_SkyrimVM_ProcessEvent_dc4a0_data_2);  // src: GUESS (medium)
+        BSFixedString eventName2(evt->equipped ? (void**)&onEquipped.data : (void**)&onUnequipped.data);  // src: GUESS (medium)
 
         unsigned short uid = evt->uniqueID;
         if (uid) {
@@ -1281,16 +1253,7 @@ __int64 SkyrimVM::ProcessEvent(TESUniqueIDChangeEvent* inputs__p) {
 // Draft fk05 checked line by line against the retail asm (2026-11-26); it was a trap stub.
 BSEventNotifyControl SkyrimVM::ProcessEvent(TESBookReadEvent* event /* src: GUESS (medium) */) {
     SKD_FN(1409db4e0);
-    if (GUARD > _Init_thread_epoch) {
-        crt_Init_thread_header(&GUARD);
-        if (GUARD == -1) {
-            InitGuard_1409db4e0 ig(&GUARD);
-            BSFixedString_ctor_b0f90(&g_strOnRead, "OnRead");
-            crt_atexit(BSFixedString_Release_On_ae010);
-            ig.g = nullptr;
-            crt_Init_thread_footer(&GUARD);
-        }
-    }
+    static StaticFixedName onRead("OnRead");
 
     AutoMemContext tag(MC_VM_SYSTEM);
     uint16_t uniqueId = event->uniqueID;  // src: GUESS (confidence: medium)
@@ -1298,7 +1261,7 @@ BSEventNotifyControl SkyrimVM::ProcessEvent(TESBookReadEvent* event /* src: GUES
         unsigned long long objectHandle = sub_1409ba460((char*)(uintptr_t)uniqueId, (char*)(uintptr_t)event->baseFormID);  // src: GUESS (confidence: medium)
         BSScript__IVirtualMachine* virtualMachine = (BSScript__IVirtualMachine*)((SkyrimVM*)((char*)this - 0x28))->impl;  // src: GUESS (confidence: medium)
         ZeroFuncArgs args;
-        virtualMachine->SendEvent(objectHandle, &g_strOnRead, &args);
+        virtualMachine->SendEvent(objectHandle, &onRead.data, &args);
     }
 
     TESObjectREFR* obj = event->ref;
@@ -1308,11 +1271,11 @@ BSEventNotifyControl SkyrimVM::ProcessEvent(TESBookReadEvent* event /* src: GUES
             policy, obj->formType);
         ZeroFuncArgs args;
         if (uniqueId) {
-            SkyrimVM_RelayEvent((SkyrimVM*)((char*)this - 0x28), handle, &g_strOnRead, &args, nullptr);
+            SkyrimVM_RelayEvent((SkyrimVM*)((char*)this - 0x28), handle, &onRead.data, &args, nullptr);
         } else {
             BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)((SkyrimVM*)((char*)this - 0x28))->impl;
-            vm->SendEvent((uint64_t)handle, &g_strOnRead, &args);
-            SkyrimVM_RelayEvent((SkyrimVM*)((char*)this - 0x28), handle, &g_strOnRead, &args, nullptr);
+            vm->SendEvent((uint64_t)handle, &onRead.data, &args);
+            SkyrimVM_RelayEvent((SkyrimVM*)((char*)this - 0x28), handle, &onRead.data, &args, nullptr);
         }
     }
 
@@ -1345,16 +1308,7 @@ BSEventNotifyControl SkyrimVM::ProcessEvent(TESResetEvent* obj /* src: GUESS (me
 BSEventNotifyControl SkyrimVM::ProcessEvent_1409e0840(TESSwitchRaceCompleteEvent* event) {
     SKD_FN(1409e0840);
     Struct_1409e0840_self* self = (Struct_1409e0840_self*)this;
-    if (SkyrimVM_ProcessEvent_e0840_guard > _Init_thread_epoch) {
-        ((void (*)(void* guard))crt_Init_thread_header)(&SkyrimVM_ProcessEvent_e0840_guard);
-        if (SkyrimVM_ProcessEvent_e0840_guard == -1) {
-            UnwindInit u{&SkyrimVM_ProcessEvent_e0840_guard};
-            ((void* (*)(void* out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnRaceSwitchComplete, "OnRaceSwitchComplete");
-            crt_atexit(dtor_1417ae0c0);
-            u.g = nullptr;
-            ((void (*)(void* guard))crt_Init_thread_footer)(&SkyrimVM_ProcessEvent_e0840_guard);
-        }
-    }
+    static StaticFixedName onRaceSwitchComplete("OnRaceSwitchComplete");
 
     AutoMemContext tag(MC_VM_SYSTEM);
 
@@ -1365,8 +1319,8 @@ BSEventNotifyControl SkyrimVM::ProcessEvent_1409e0840(TESSwitchRaceCompleteEvent
 
     ZeroFunctionArguments_1409e0840 args;
     vm = self->virtualMachine;
-    (*(void (**)(void*, uint64_t, char**, void*))(*(char**)vm + 0x120))(vm, handle, &g_strOnRaceSwitchComplete, &args);
-    ((SkyrimVM*)((char*)self - 0x178))->RelayEvent((void*)handle, &g_strOnRaceSwitchComplete, &args, nullptr);
+    (*(void (**)(void*, uint64_t, char**, void*))(*(char**)vm + 0x120))(vm, handle, &onRaceSwitchComplete.data, &args);
+    ((SkyrimVM*)((char*)self - 0x178))->RelayEvent((void*)handle, &onRaceSwitchComplete.data, &args, nullptr);
 
     return BSEventNotifyControl::kContinue;
 }
@@ -1378,14 +1332,7 @@ BSEventNotifyControl SkyrimVM::ProcessEvent_1409e0990(void* ev__p) {
     SKD_FN(1409e0990);
     Struct_1409e0990_self* self = (Struct_1409e0990_self*)this;
     const AmiiboEvent* ev = (const AmiiboEvent*)ev__p;
-    if (SkyrimVM_ProcessEvent_e0990_guard > _Init_thread_epoch) {
-        ((void (*)(void* guard))crt_Init_thread_header)(&SkyrimVM_ProcessEvent_e0990_guard);
-        if (SkyrimVM_ProcessEvent_e0990_guard == -1) {
-            ((void* (*)(void* out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnAmiiboTouch, "OnAmiiboTouch");
-            crt_atexit(BSFixedString_Release_On_ae190);
-            ((void (*)(void* guard))crt_Init_thread_footer)(&SkyrimVM_ProcessEvent_e0990_guard);
-        }
-    }
+    static StaticFixedName onAmiiboTouch("OnAmiiboTouch");
 
     AutoMemContext tag(MC_VM_SYSTEM);
 
@@ -1397,8 +1344,8 @@ BSEventNotifyControl SkyrimVM::ProcessEvent_1409e0990(void* ev__p) {
     AmiiboTouchArguments args(ev, vm);
 
     (*(void (**)(void*, void*, char**, AmiiboTouchArguments*))(*(char**)vm + 0x120))(
-        vm, handle, &g_strOnAmiiboTouch, &args);
-    ((SkyrimVM*)((char*)self - 0x180))->RelayEvent(handle, &g_strOnAmiiboTouch, &args, nullptr);
+        vm, handle, &onAmiiboTouch.data, &args);
+    ((SkyrimVM*)((char*)self - 0x180))->RelayEvent(handle, &onAmiiboTouch.data, &args, nullptr);
 
     return BSEventNotifyControl::kContinue;
 }
@@ -1412,19 +1359,12 @@ void SkyrimVM::SendOnAnimationEvent(void* handle__p, unsigned formId /* src: GUE
     if (form) {
         TESObjectREFR* ref = form->AsReference2();  // src: GUESS (high) reference view of form
         if (ref) {
-            if (SkyrimVM_SendOnAnimationEvent_guard > _Init_thread_epoch) {
-                ((void (*)(void* guard))crt_Init_thread_header)(&SkyrimVM_SendOnAnimationEvent_guard);
-                if (SkyrimVM_SendOnAnimationEvent_guard == -1) {
-                    ((void* (*)(void* out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnAnimationEvent, "OnAnimationEvent");
-                    crt_atexit(BSFixedString_Release_On_ae120);
-                    ((void (*)(void* guard))crt_Init_thread_footer)(&SkyrimVM_SendOnAnimationEvent_guard);
-                }
-            }
+            static StaticFixedName onAnimationEvent("OnAnimationEvent");
 
             AutoMemContext tagScope(MC_VM_SYSTEM);
             BSScript__IVirtualMachine* vm = this->impl;
             AnimationEventArguments args((void*)ref, eventNameStr, (void*)vm);
-            vm->SendEvent((uint64_t)handle, &g_strOnAnimationEvent, &args);
+            vm->SendEvent((uint64_t)handle, &onAnimationEvent.data, &args);
         }
     }
 }
@@ -1433,16 +1373,7 @@ void SkyrimVM::SendOnAnimationEvent(void* handle__p, unsigned formId /* src: GUE
 // sub_1409e1880: SkyrimVM::QueueOnLycanthropyStateChangedEvent
 void SkyrimVM::QueueOnLycanthropyStateChangedEvent(void* actor, bool isLycanthrope /* src: GUESS (medium) */) {
     SKD_FN(1409e1880);
-    if (SkyrimVM_QueueOnLycanthropyStateChangedEvent_guard > _Init_thread_epoch) {
-        ((void (*)(void* guard))crt_Init_thread_header)(&SkyrimVM_QueueOnLycanthropyStateChangedEvent_guard);
-        if (SkyrimVM_QueueOnLycanthropyStateChangedEvent_guard == -1) {
-            InitGuard_1409e1880 ig{&SkyrimVM_QueueOnLycanthropyStateChangedEvent_guard};
-            ((void* (*)(void* out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnLycanthropyStateChanged, "OnLycanthropyStateChanged");
-            crt_atexit(BSFixedString_Release_On_adcc0);
-            ig.g = nullptr;
-            ((void (*)(void* guard))crt_Init_thread_footer)(&SkyrimVM_QueueOnLycanthropyStateChangedEvent_guard);
-        }
-    }
+    static StaticFixedName onLycanthropyStateChanged("OnLycanthropyStateChanged");
 
     AutoMemContext tagScope(MC_VM_SYSTEM);
 
@@ -1454,7 +1385,7 @@ void SkyrimVM::QueueOnLycanthropyStateChangedEvent(void* actor, bool isLycanthro
     BSScript__IVirtualMachine* vm = this->impl;
     SingleSimpleArgumentBool arg(isLycanthrope, (void*)vm);
 
-    vm->SendEvent((uint64_t)handle, &g_strOnLycanthropyStateChanged, &arg);
+    vm->SendEvent((uint64_t)handle, &onLycanthropyStateChanged.data, &arg);
 
-    this->RelayEvent(handle, &g_strOnLycanthropyStateChanged, &arg, nullptr);
+    this->RelayEvent(handle, &onLycanthropyStateChanged.data, &arg, nullptr);
 }

@@ -3361,15 +3361,8 @@ long long SkyrimVM::ProcessEvent(TESCellAttachDetachEvent* params /* src: GUESS 
     SKD_FN(1409db6c0);
     Struct_1409db6c0_self* self /* src: GUESS (medium) */ = (Struct_1409db6c0_self*)this;
     static StaticFixedName onCellAttach("OnCellAttach");
-    char** name = &g_SkyrimVM_ProcessEvent_db6c0_data_2;  // src: GUESS (medium) event name, defaults to OnCellDetach
-    if (SkyrimVM_ProcessEvent_db6c0_guard_2 > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_db6c0_guard_2);
-        if (SkyrimVM_ProcessEvent_db6c0_guard_2 == -1) {
-            BSFixedString_ctor_b0f90(&g_SkyrimVM_ProcessEvent_db6c0_data_2, "OnCellDetach");
-            crt_atexit(BSFixedString_Release_On_adf70);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_db6c0_guard_2);
-        }
-    }
+    static StaticFixedName onCellDetach("OnCellDetach");
+    char** name = &onCellDetach.data;  // src: GUESS (medium) event name, defaults to OnCellDetach
 
     AutoMemContext tagScope(MC_VM_SYSTEM);  // src: GUESS (low) RAII tag for this dispatch
 
@@ -3607,15 +3600,8 @@ int SkyrimVM::ProcessEvent(TESGrabReleaseEvent* ev /* src: GUESS (high) */, BSTE
     (void)source;
     int* epoch = &_Init_thread_epoch;  // src: GUESS (medium) thread-local epoch used for static init
     static StaticFixedName onGrab("OnGrab");
-    char* name = g_SkyrimVM_ProcessEvent_dcc60_data_2;  // src: GUESS (medium) event name, "OnRelease" unless grabbed
-    if (SkyrimVM_ProcessEvent_dcc60_guard_2 > *epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_dcc60_guard_2);
-        if (SkyrimVM_ProcessEvent_dcc60_guard_2 == -1) {
-            BSFixedString_ctor_b0f90((char**)g_SkyrimVM_ProcessEvent_dcc60_data_2, "OnRelease");
-            crt_atexit(BSFixedString_Release_On_ae290);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dcc60_guard_2);
-        }
-    }
+    static StaticFixedName onRelease("OnRelease");
+    char* name = (char*)&onRelease;  // src: GUESS (medium) event name, "OnRelease" unless grabbed
     char* vm = ((Struct_1409dcc60_sink*)sink)->virtualMachine;  // src: GUESS (medium) VM pointer, as read from sink
     char* policy = (*(char* (**)(char*))(*(char**)vm + 0x168))(vm);  // src: GUESS (medium) object bind policy from VM vfunc
     TESObjectREFR* ref = (TESObjectREFR*)*((char**)ev);  // src: GUESS (medium) event's reference
@@ -3751,15 +3737,8 @@ long long SkyrimVM::ProcessEvent(TESMoveAttachDetachEvent* formArg /* src: GUESS
     char* owner /* src: GUESS (low) */ = (char*)this;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium) thread-local storage block
     static StaticFixedName onAttachedToCell("OnAttachedToCell");
-    char* name = g_strOnDetachedFromCell;  // src: GUESS (medium) detach event name by default, attach name when formArg[8] is set
-    if (SkyrimVM_ProcessEvent_dd520_guard_2 > tls->initThreadEpoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_dd520_guard_2);
-        if (SkyrimVM_ProcessEvent_dd520_guard_2 == -1) {
-            BSFixedString_ctor_b0f90((char**)g_strOnDetachedFromCell, "OnDetachedFromCell");
-            crt_atexit(BSFixedString_Release_On_adf80);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dd520_guard_2);
-        }
-    }
+    static StaticFixedName onDetachedFromCell("OnDetachedFromCell");
+    char* name = (char*)&onDetachedFromCell;  // src: GUESS (medium) detach event name by default, attach name when formArg[8] is set
     AutoMemContext tag(MC_VM_SYSTEM);
     if (*(void**)formArg) {
         BSScript__IObjectHandlePolicy* vmObj = (BSScript__IObjectHandlePolicy*)(owner + 0x280);  // src: GUESS (medium) handle policy sub-object
@@ -3839,15 +3818,8 @@ long long SkyrimVM::ProcessEvent(TESOpenCloseEvent* evt /* src: GUESS (medium) *
     Struct_1409ddb90_self* self /* src: GUESS (medium) */ = (Struct_1409ddb90_self*)this;
     int* epoch /* src: GUESS (medium) */ = (int*)(((char**)__readgsqword(0x58))[(g_tls_index)] + 0x2a08);
     static StaticFixedName onOpen("OnOpen");
-    char* eventName /* src: GUESS (low) */ = g_SkyrimVM_ProcessEvent_ddb90_data;
-    if (SkyrimVM_ProcessEvent_ddb90_guard_2 > *epoch) {
-        crt_Init_thread_header(&SkyrimVM_ProcessEvent_ddb90_guard_2);
-        if (SkyrimVM_ProcessEvent_ddb90_guard_2 == -1) {
-            BSFixedString_ctor_b0f90((char**)g_SkyrimVM_ProcessEvent_ddb90_data, "OnClose");
-            crt_atexit(BSFixedString_Release_On_adf40);
-            crt_Init_thread_footer(&SkyrimVM_ProcessEvent_ddb90_guard_2);
-        }
-    }
+    static StaticFixedName onClose("OnClose");
+    char* eventName /* src: GUESS (low) */ = (char*)&onClose;
     BSScript__IVirtualMachine* manager /* src: GUESS (low) */ = (BSScript__IVirtualMachine*)self->manager;
     BSScript__IObjectHandlePolicy* manager2 /* src: GUESS (low) */ = (BSScript__IObjectHandlePolicy*)manager->GetObjectHandlePolicy1();
     // GetHandle(type, form): the form is passed in r8, so it must be read here.
