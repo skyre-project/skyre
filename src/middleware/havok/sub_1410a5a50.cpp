@@ -143,7 +143,7 @@ struct AgentTrack {
 extern "C" void sub_1410a5a50(void* basePart /* src: GUESS (low) */, hkpSimulationIsland* island /* src: GUESS (low) */) {
     const WholeObject<hkpSuspendInactiveAgentsUtil, 0x10> self(basePart);  // called through the hkpIslandActivationListener part at 10
     NeverCollideFilter neverFilter;
-    Struct_1410a5a50_world* world = (Struct_1410a5a50_world*)self->world;
+    Struct_1410a5a50_world* world = (Struct_1410a5a50_world*)self->world;  // src: GUESS (low)
     Clear1nTracksFilter clearFilter(world->unkD0);
 
     CollisionInput* srcInput = (CollisionInput*)world->collisionInput;

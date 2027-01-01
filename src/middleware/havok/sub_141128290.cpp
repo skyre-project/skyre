@@ -60,7 +60,7 @@ extern "C" Struct_141128290_triangleShape* sub_141128290(
     const WholeObject<hkpSimpleMeshShape, 0x20> self(basePart);  // called through the hkpShapeContainer part at 20
     Struct_141128290_triangleShape* result;
     if (out) {
-        const float weldTolerance = self->radius;
+        const float weldTolerance = self->radius;  // src: GUESS (confidence: medium) (copied into the child shape)
         const unsigned char meshMaterial = self->weldingType;
         const unsigned short triangleMaterial = ((Struct_141128290_triangle*)self->triangles.data)[index].material;
         out->weldTolerance = weldTolerance;

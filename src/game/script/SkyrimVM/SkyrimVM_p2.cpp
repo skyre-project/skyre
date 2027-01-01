@@ -1257,7 +1257,7 @@ BSEventNotifyControl SkyrimVM::ProcessEvent_1409e0990(void* ev__p) {
 
     AutoMemContext tag(MC_VM_SYSTEM);
 
-    void* vmRef = self->impl;
+    void* vmRef = self->impl;  // src: GUESS (low)
     void* policy = (*(void* (**)(void*))(*(char**)vmRef + 0x168))(vmRef);
     void* handle = (*(void* (**)(void*, uint32_t))(*(char**)policy + 0x20))(policy, (*(unsigned char**)&g_pPlayer)[0x1a]);
 

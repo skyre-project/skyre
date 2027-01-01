@@ -5301,7 +5301,7 @@ bool Actor::InitializeAnimationGraphVariables(char** graphHandle /* src: GUESS (
     FixedStrings* footIkVar = FixedStrings_GetSingleton();
     BShkbAnimationGraph_SetGraphVariableBool_d3040(*graphHandle, (long long*)&footIkVar->bHumanoidFootIKEnable, b);
 
-    Opaque_1406b0340_c0* processState = (Opaque_1406b0340_c0*)self->currentProcess;
+    Opaque_1406b0340_c0* processState = (Opaque_1406b0340_c0*)self->currentProcess;  // src: GUESS (low)
     if (processState) {
         unsigned long long leftHandForm = AIProcess_GetEquippedLeftHand((char*)processState);
         int leftTypeId = (short)BGSEquipType_GetEquipTypeID((char*)leftHandForm);

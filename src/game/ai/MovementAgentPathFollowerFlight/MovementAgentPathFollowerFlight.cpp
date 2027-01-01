@@ -660,7 +660,7 @@ void* MovementAgentPathFollowerFlight::GetPipelineStageInterface_141227ed0(const
 bool MovementAgentPathFollowerFlight::GetDistanceToCurrentGoal(float* remaining /* src: GUESS (medium) */) {
     SKD_FN(141228840);
     const WholeObject<MovementAgentPathFollowerFlight, 0x28> self(this);  // called through the IMovementQueryPathFollowing part at 28
-    int state = self->followState;
+    int state = self->followState;  // src: GUESS (low)
     bool result = (state == 1);
     *remaining = 0.0f;
     if (state == 1)

@@ -497,7 +497,7 @@ void BGSExplosion::QueueModelsImpl(void* queuedCollection /* src: GUESS (low) */
         local[1] = 3;
         local[2] = 0x1010001;
         void** collectionHandle = (void**)BSAutoQueuedResourceCollection_arrow_b3120(queuedCollection);
-        char* subObjectRef = (char*)&static_cast<TESModel&>(*self);
+        char* subObjectRef = (char*)&static_cast<TESModel&>(*self);  // src: GUESS (low)
         if ((char*)self == nullptr) {
             subObjectRef = nullptr;
         }

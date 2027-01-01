@@ -237,7 +237,7 @@ void MovementTweenerAgentNodeFollower::Update(void* /*unused*/, float* out /* sr
         t.pos[1] = 0.0f;
         t.pos[2] = 0.0f;
         ((TESObjectREFR*)ref.p)->GetTransform(&t);
-        const float* node = (const float*)self->nodeToFollow;
+        const float* node = (const float*)self->nodeToFollow;  // src: GUESS (medium)
         float dx = node[0x28] - t.pos[0];
         float dy = node[0x29] - t.pos[1];
         float dz = node[0x2a] - t.pos[2];
