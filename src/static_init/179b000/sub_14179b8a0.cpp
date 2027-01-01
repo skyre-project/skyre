@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_143245070;
 
-extern "C" void sub_14179b8a0() {
-    try {
-        event_source::DestroyAtExit(ShoutAttack_GetEventSource_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_14179b8a0() throw(...) {
+    event_source::DestroyAtExit(ShoutAttack_GetEventSource_static_data);
 }

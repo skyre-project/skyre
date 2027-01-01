@@ -143,7 +143,7 @@ struct MMArray8 {
 }
 extern "C" unsigned int _tls_index;
 extern "C" void TESFile_GetChunkData(char* a, char* b);
-extern "C" void BGSPackageDataList_DeleteData(BGSPackageDataList* self);
+extern "C" void BGSPackageDataList_DeleteData(BGSPackageDataList* self) throw(...);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);
 namespace {
@@ -653,10 +653,10 @@ uint8_t BGSPackageDataList::GetNextUID() {
 
 // sub_14044b580  name: BGSPackageDataList::~BGSPackageDataList  // src: LE_MAP (matched by hand, confidence: medium: body, callers; BGSPackageDataList::~BGSPackageDataList: destroys the package data of a list; the destructors of the custom package data call it for their member)
 // sub_14044b580: EH-framed forwarder to sub_14044c300(self)
-void BGSPackageDataList::Destruct_14044b580() {
+void BGSPackageDataList::Destruct_14044b580() noexcept {
     SKD_FN(14044b580);
     BGSPackageDataList* self = (BGSPackageDataList*)this;
-    ((void (*)(void* self))BGSPackageDataList_DeleteData)(self);
+    BGSPackageDataList_DeleteData(self);
 }
 
 // sub_14044bcd0  name: BGSPackageDataList::GetByUID  // src: FO4_PDB (BGSPackageDataList::GetByUID, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.919), agrees with candidate rank 1)

@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_143256230;
 
-extern "C" void sub_1417a55a0() {
-    try {
-        event_source::DestroyAtExit(ItemsPickpocketed_GetEventSource_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1417a55a0() throw(...) {
+    event_source::DestroyAtExit(ItemsPickpocketed_GetEventSource_static_data);
 }

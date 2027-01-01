@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_1432450d0;
 
-extern "C" void sub_14179b720() {
-    try {
-        event_source::DestroyAtExit(ActorStatics_GetInstance_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_14179b720() throw(...) {
+    event_source::DestroyAtExit(ActorStatics_GetInstance_static_data);
 }

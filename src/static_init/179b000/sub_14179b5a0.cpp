@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_143244dd0;
 
-extern "C" void sub_14179b5a0() {
-    try {
-        event_source::DestroyAtExit(LocationDiscovery_GetEventSource_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_14179b5a0() throw(...) {
+    event_source::DestroyAtExit(LocationDiscovery_GetEventSource_static_data);
 }

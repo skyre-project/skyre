@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_143258070;
 
-extern "C" void sub_1417a76f0() {
-    try {
-        event_source::DestroyAtExit(LocksPicked_func_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1417a76f0() throw(...) {
+    event_source::DestroyAtExit(LocksPicked_func_static_data);
 }

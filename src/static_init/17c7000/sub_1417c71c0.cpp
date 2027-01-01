@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_143699210;
 
-extern "C" void sub_1417c71c0() {
-    try {
-        event_source::DestroyAtExit(FrameCapturedEventSource);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1417c71c0() throw(...) {
+    event_source::DestroyAtExit(FrameCapturedEventSource);
 }

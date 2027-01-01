@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_143243150;
 
-extern "C" void sub_141798a20() {
-    try {
-        event_source::DestroyAtExit(Actor_GetStaticPairTable_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_141798a20() throw(...) {
+    event_source::DestroyAtExit(Actor_GetStaticPairTable_static_data);
 }

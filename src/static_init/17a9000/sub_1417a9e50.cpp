@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_143258a30;
 
-extern "C" void sub_1417a9e50() {
-    try {
-        event_source::DestroyAtExit(GetStaticMenuTable_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1417a9e50() throw(...) {
+    event_source::DestroyAtExit(GetStaticMenuTable_static_data);
 }

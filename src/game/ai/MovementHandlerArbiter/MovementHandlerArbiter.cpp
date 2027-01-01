@@ -20,6 +20,7 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 #include "array_element.h"
+extern "C" void BSFixedString_Release(void* string);  // 140eb1100
 #include "types/_nested.h"
 #include <xmmintrin.h>
 

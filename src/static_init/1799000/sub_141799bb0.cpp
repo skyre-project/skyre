@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_143243de0;
 
-extern "C" void sub_141799bb0() {
-    try {
-        event_source::DestroyAtExit(SoulsTrapped_GetEventSource_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_141799bb0() throw(...) {
+    event_source::DestroyAtExit(SoulsTrapped_GetEventSource_static_data);
 }

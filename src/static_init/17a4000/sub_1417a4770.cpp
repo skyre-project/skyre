@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_143255bd0;
 
-extern "C" void sub_1417a4770() {
-    try {
-        event_source::DestroyAtExit(TimesBartered_QEventSource_evtSource);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1417a4770() throw(...) {
+    event_source::DestroyAtExit(TimesBartered_QEventSource_evtSource);
 }

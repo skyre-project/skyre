@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_14331c3c0;
 
-extern "C" void sub_1417b1cc0() {
-    try {
-        event_source::DestroyAtExit(BSResource_CacheEventSource);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1417b1cc0() throw(...) {
+    event_source::DestroyAtExit(BSResource_CacheEventSource);
 }

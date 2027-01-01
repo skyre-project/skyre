@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_1431df5a0;
 
-extern "C" void sub_141749bb0() {
-    try {
-        event_source::DestroyAtExit(BGSDefaultObjectManager_GetStaticTable_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_141749bb0() throw(...) {
+    event_source::DestroyAtExit(BGSDefaultObjectManager_GetStaticTable_static_data);
 }

@@ -39,7 +39,7 @@ struct Struct_140ec08f0_out {
 };
 static_assert(sizeof(Struct_140ec08f0_out) == 0x20, "Struct_140ec08f0_out layout");
 }
-extern "C" void BSSystemFile_Close(void* self);  // 140ec0960
+extern "C" void BSSystemFile_Close(void* self) throw(...);  // 140ec0960
 struct BSResourceStreamCursor;
 extern "C" int BSSystemFile_DoSeek(BSResourceStreamCursor*, long long, unsigned int, void*);  // 140ec0670
 extern "C" int BSSystemFile_DoSetEndOfFile(BSResourceStreamCursor*);  // 140ec06e0
@@ -206,7 +206,7 @@ int BSSystemFile::DoGetInfo(void* out__p) {
 
 // sub_140ebfdc0  name: BSSystemFile::~BSSystemFile  // src: GUESS (confidence: medium) (calls BSFileHandle::Close; 24 callers with a file on the stack)
 // sub_140ebfdc0 -- thunk forwarding to 0x140ec0960 inside a C++ EH scope (-2 frame + nop).
-void BSSystemFile::Destruct_140ebfdc0() {
+void BSSystemFile::Destruct_140ebfdc0() noexcept {
     SKD_FN(140ebfdc0);
     BSSystemFile* self = (BSSystemFile*)this;
     BSSystemFile_Close(self);
