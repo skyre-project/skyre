@@ -20,7 +20,7 @@ public:
     __forceinline Whole& operator*() const { return *(Whole*)((char*)basePart - kOffset); }
     __forceinline operator Whole*() const { return (Whole*)((char*)basePart - kOffset); }
     template <class Other>
-    __forceinline explicit operator Other*() const { return (Other*)((char*)basePart - kOffset); }
+    __forceinline explicit operator Other*() const { return (Other*)operator Whole*(); }  // a real base class: the part of that base
     __forceinline explicit operator long long() const { return (long long)basePart - kOffset; }
 
     // `&self` would be the address of this helper, which holds the address of the base part: take a real pointer first
