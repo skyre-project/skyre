@@ -14,7 +14,7 @@ struct Variant {
 
 
 extern "C" bool BSTArray_T_SetSize(Arr* a, unsigned n);  // 1409d5630
-extern "C" unsigned long long* BSScript_Internal_VirtualMachine_GetPropertyValue_e88d0(unsigned long long* out, char* a2, char* ctx);  // 1409e88d0
+extern "C" unsigned long long* BSScript_TypeTraits_Actor_CreateVarFromValue(unsigned long long* out, char* a2, char* ctx);  // 1409e88d0
 extern "C" void* BSScript_Internal_VirtualMachine_FindBoundObject_e9e50(void* out, char* formKey, char* vm);  // 1409e9e50
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
@@ -38,7 +38,7 @@ extern "C" bool sub_1409ee780(LOSArgs* self, Arr* args) {
     BSTArray_T_SetSize(args, 2u);
     {
         Variant v;
-        BSScript_Internal_VirtualMachine_GetPropertyValue_e88d0(&v.w0, self->f8, self->vm);
+        BSScript_TypeTraits_Actor_CreateVarFromValue(&v.w0, self->f8, self->vm);
         BSScript_Variable_Assign(args->data, &v.w0);
         BSScript_Variable_Cleanup(&v);
     }

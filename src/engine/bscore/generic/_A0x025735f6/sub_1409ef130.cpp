@@ -22,7 +22,7 @@ struct Variant {
 }
 
 extern "C" bool BSTArray_T_SetSize(void* a, unsigned int n);  // 1409d5630
-extern "C" unsigned long long* sub_1409ea3b0(void* result, void* a2, void* host);
+extern "C" unsigned long long* BSScript_TypeTraits_TESPackage_CreateVarFromValue(void* result, void* a2, void* host);  // 1409ea3b0
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 extern "C" void BSScript_Variable_Cleanup(void* v) throw(...);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src) throw(...);  // 141491b00
@@ -31,7 +31,7 @@ namespace {
 
 struct ScopedVariant : Variant {
     __forceinline ScopedVariant(void* a2, void* a3) {
-        sub_1409ea3b0(this->data, a2, a3);
+        BSScript_TypeTraits_TESPackage_CreateVarFromValue(this->data, a2, a3);
     }
     __forceinline ~ScopedVariant() {
         BSScript_Variable_Cleanup(this);

@@ -24,7 +24,7 @@ extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30: BSScript_GetNone
 extern "C" void BSScript_Variable_Cleanup(void* v /* src: GUESS (low) */);  // 141491a00: BSScript::Variant::Clear
 extern "C" void BSScript_Variable_Assign(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */);  // 141491b00: BSScript::Variant::operator=
 extern "C" void* BSScript_Internal_VirtualMachine_FindBoundObject_e9e50(void* out /* src: GUESS (low) */, void* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */);  // 1409e9e50: BSScript::Internal::VirtualMachine::FindBoundObject
-extern "C" unsigned long long* BSScript_Internal_VirtualMachine_GetPropertyValue_e88d0(void* out /* src: GUESS (low) */, void* v /* src: GUESS (low) */, void* n /* src: GUESS (low) */);  // 1409e88d0: BSScript::Internal::VirtualMachine::GetPropertyValue
+extern "C" unsigned long long* BSScript_TypeTraits_Actor_CreateVarFromValue(void* out /* src: GUESS (low) */, void* v /* src: GUESS (low) */, void* n /* src: GUESS (low) */);  // 1409e88d0: BSScript::Internal::VirtualMachine::GetPropertyValue
 
 extern "C" char sub_1409eeb60(_A0x025735f6__PerkFragmentArguments* self /* src: GUESS (medium) */, Struct_1409eeb60_dst* dst /* src: GUESS (medium) */) {
     AutoMemContext tag(MC_VM_SYSTEM);
@@ -42,7 +42,7 @@ extern "C" char sub_1409eeb60(_A0x025735f6__PerkFragmentArguments* self /* src: 
         if (obj->formType == 0x3e)
             candidate = (TESForm*)*(long long*)&self->perkOwner;
         if (candidate) {
-            BSScript_Internal_VirtualMachine_GetPropertyValue_e88d0(tmp, obj, self->virtualMachine);
+            BSScript_TypeTraits_Actor_CreateVarFromValue(tmp, obj, self->virtualMachine);
             BSScript_Variable_Assign((unsigned long long*)((long long)dst->elements + 0x10), tmp);
             BSScript_Variable_Cleanup(tmp);
         } else {
