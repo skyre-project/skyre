@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_14102a6b0_slot) == 0x8, "Struct_14102a6b0_slot layou
 // Opaque_14102a6b0_ptr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14102a6b0_ptr;
 
-extern "C" void sub_14102a6b0(Struct_14102a6b0_slot* slot /* src: GUESS (medium) */) {
+extern "C" void sub_14102a6b0(Struct_14102a6b0_slot* slot /* src: GUESS (medium) */) noexcept {
     try {
         Opaque_14102a6b0_ptr* ptr = (Opaque_14102a6b0_ptr*)slot->unk00;  // src: GUESS (medium)
         if (ptr) {

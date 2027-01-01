@@ -10,7 +10,7 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char* sub_14139f910(Struct_141328320* self, char flags) {
+extern "C" char* sub_14139f910(Struct_141328320* self, unsigned flags) noexcept {
     typedef void (*Fn1)(void*);
     typedef void (*FnDel)(void*, unsigned int);
     self->unk00 = bnet_Wallet_ListWalletsRequest_Base_vftable;

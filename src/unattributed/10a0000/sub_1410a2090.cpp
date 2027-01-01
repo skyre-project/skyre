@@ -7,7 +7,7 @@ struct Opaque_1410a2090_item;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" void sub_1410a2090(Opaque_1410a2090_item* item /* src: GUESS (low) */) {
+extern "C" void sub_1410a2090(Opaque_1410a2090_item* item /* src: GUESS (low) */) noexcept {
     if (!item)
         return;
     try {

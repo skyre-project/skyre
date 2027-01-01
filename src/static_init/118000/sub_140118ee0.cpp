@@ -6,7 +6,7 @@
 extern "C" char DAT_141b58190[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" void* sub_140118ee0(ISEntry* entry /* src: GUESS (medium) */, char deleteFlag /* src: GUESS (medium) */) {
+extern "C" void* sub_140118ee0(ISEntry* entry /* src: GUESS (medium) */, unsigned deleteFlag /* src: GUESS (medium) */) {
   *(void**)entry = ISEntry_vftable;
   entry->Destruct();
   if (deleteFlag & 1)

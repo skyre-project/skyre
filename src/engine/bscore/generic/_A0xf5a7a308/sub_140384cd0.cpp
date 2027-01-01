@@ -19,7 +19,7 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void BSScript_IForEachScriptObjectFunctor_dtor(void* a);  // 141496d90
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
-extern "C" _A0xf5a7a308__SetPapyrusVarFunctor* sub_140384cd0(_A0xf5a7a308__SetPapyrusVarFunctor* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" _A0xf5a7a308__SetPapyrusVarFunctor* sub_140384cd0(_A0xf5a7a308__SetPapyrusVarFunctor* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     BSScript_Object_ReleaseHeld(&self->unk18);  // src: GUESS (low)
     BSFixedString_Release(&self->unk10);
     Struct_140384cd0_heldRef* heldRef = (Struct_140384cd0_heldRef*)self->unk08;  // src: GUESS (low)

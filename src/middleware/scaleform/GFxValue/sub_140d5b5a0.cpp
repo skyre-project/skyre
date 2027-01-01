@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141a23598[];
 
 // Releases the refcounted member at +8, resets vptr, optionally frees self (size 0x18).
-extern "C" GVClass_141a23598* sub_140d5b5a0(GVClass_141a23598* self, char flags) {
+extern "C" GVClass_141a23598* sub_140d5b5a0(GVClass_141a23598* self, unsigned flags) {
     Struct_140d1d870* p = (Struct_140d1d870*)self->unk08;
     if (p) {
         int v = p->refCount;

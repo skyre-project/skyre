@@ -3,7 +3,7 @@
 struct CII;
 extern "C" void CombatInventoryItem_dtor_2cd30(CII* self);  // 14082cd30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" CII* sub_140844be0(CII* self, char flags) {
+extern "C" CII* sub_140844be0(CII* self, unsigned flags) {
     CombatInventoryItem_dtor_2cd30(self);
     if (flags & 1)
         operator_delete_sized(self, 0x50);

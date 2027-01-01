@@ -5,11 +5,11 @@
 extern "C" char DAT_141a470e8[];
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100: BSFixedString::Release
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c: CRT_EHVectorDestructorIterator
-extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
+extern "C" void operator_delete_array_sized(void* block, unsigned long long size) throw(...);  // 1415a7f50
 
-extern "C" void** sub_140ee8ae0(clib::NiTLargeArray<void>* self /* src: GUESS (high) */) {
+extern "C" void** sub_140ee8ae0(clib::NiTLargeArray<void>* self /* src: GUESS (high) */) noexcept {
     void** vtbl;  // src: GUESS (medium) (value loaded from DAT_141a470e8, stored into self)
-    try {
+    {
         vtbl = (void**)NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_vftable;
         self->__vftable = NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_vftable;
         char* buffer = (char*)self->data;  // src: GUESS (medium) (element buffer pointer at self+8)
@@ -20,7 +20,5 @@ extern "C" void** sub_140ee8ae0(clib::NiTLargeArray<void>* self /* src: GUESS (h
             return ((void** (*)(void*, unsigned long long))operator_delete_array_sized)(allocHeader, 8ULL * *(unsigned long long*)allocHeader + 8);
         }
         return vtbl;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
 }

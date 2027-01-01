@@ -22,7 +22,7 @@ extern "C" char DAT_141afd3e0[];
 extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" char* sub_141463410(Struct_141463410_a1* self, char flags) {
+extern "C" char* sub_141463410(Struct_141463410_a1* self, unsigned flags) noexcept {
     *(void**)self = DAT_141b1cd40;
     self->unk18 = DAT_141b1cd78;
     bnet_Subscription_Detach((char*)&self->unk18);

@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "types/NiRefObject.h"
 
-extern "C" void sub_1401473f0(NiRefObject** pointer) {
+extern "C" void sub_1401473f0(NiRefObject** pointer) noexcept {
     NiRefObject* object = *pointer;
     if (object && _InterlockedExchangeAdd((volatile long*)&object->_refCount, -1) == 1)
         object->DeleteThis();

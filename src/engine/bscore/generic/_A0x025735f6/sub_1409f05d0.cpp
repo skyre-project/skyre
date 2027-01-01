@@ -4,7 +4,7 @@
 extern "C" void BSScript_IFunctionArguments_dtor(void* a);  // 141496cd0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" _A0x025735f6__ContainerEventArguments* sub_1409f05d0(_A0x025735f6__ContainerEventArguments* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" _A0x025735f6__ContainerEventArguments* sub_1409f05d0(_A0x025735f6__ContainerEventArguments* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     BSScript_IFunctionArguments_dtor(self);  // src: GUESS (low)
     // bit 0 requests freeing the 0x30-byte object after teardown
     if ((flags & 1) != 0)

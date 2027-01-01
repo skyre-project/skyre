@@ -20,7 +20,7 @@ struct Obj {
 static_assert(__builtin_offsetof(Obj, sub) == 0x78 && sizeof(Obj) == 0x340, "Obj layout");
 }
 
-extern "C" void* sub_14141da80(Obj* self, unsigned char flags) {
+extern "C" void* sub_14141da80(Obj* self, unsigned flags) noexcept {
     self->sub.~Sub78();
     void (*f)(void*) = self->fn;
     if (f)

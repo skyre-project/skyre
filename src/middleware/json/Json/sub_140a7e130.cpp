@@ -7,7 +7,7 @@ extern "C" char DAT_1419b59b0[];
 extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_140a7e130(Json__CharReaderBuilder* self, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_140a7e130(Json__CharReaderBuilder* self, unsigned flags /* src: GUESS (medium) */) {
     *(void**)self = Json_CharReaderBuilder_vftable;
     Json_Value_dtor((char*)&self->settings);
     *(void**)self = Json_CharReader_Factory_vftable;

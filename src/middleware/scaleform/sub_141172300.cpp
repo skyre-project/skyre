@@ -16,7 +16,7 @@ extern "C" char DAT_141a9a950[];
 extern "C" char DAT_141a9a8b0[];
 extern "C" void* DAT_14333bca8;
 
-extern "C" _A0x3b91968a__BSScaleformAllocatorPaged* sub_141172300(_A0x3b91968a__BSScaleformAllocatorPaged* self, char flags /* src: GUESS (medium) */) {
+extern "C" _A0x3b91968a__BSScaleformAllocatorPaged* sub_141172300(_A0x3b91968a__BSScaleformAllocatorPaged* self, unsigned flags /* src: GUESS (medium) */) {
     *(void**)self = BSScaleformAllocatorPaged_vftable;
     Struct_141172300_v* v = (Struct_141172300_v*)self->allocator;
     if (v) {

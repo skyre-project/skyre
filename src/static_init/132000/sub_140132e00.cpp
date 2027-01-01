@@ -3,7 +3,7 @@
 #include "types/UI_Text.h"
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" char* sub_140132e00(UI_Text* self, char flags) {
+extern "C" char* sub_140132e00(UI_Text* self, unsigned flags) {
   self->Destruct_1415f4d50();
   if ((flags & 1) != 0)
     operator_delete_sized((char*)self, 0xe8);

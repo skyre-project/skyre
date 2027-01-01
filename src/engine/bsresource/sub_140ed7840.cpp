@@ -9,9 +9,9 @@ struct Struct_140ed7840_lockHandle {
 static_assert(sizeof(Struct_140ed7840_lockHandle) == 0x8, "Struct_140ed7840_lockHandle layout");
 }
 
-extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
+extern "C" void BSReadWriteLock_UnlockForRead(void* p) throw(...);  // 140ce3510
 
 // Scope-guard cleanup: releases the read lock only if it was actually taken.
-extern "C" void sub_140ed7840(Struct_140ed7840_lockHandle* lockHandle /* src: GUESS (low) */) {
+extern "C" void sub_140ed7840(Struct_140ed7840_lockHandle* lockHandle /* src: GUESS (low) */) noexcept {
     if (lockHandle->lock != nullptr) BSReadWriteLock_UnlockForRead(lockHandle->lock);
 }

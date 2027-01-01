@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1414a14c0_slot) == 0x8, "Struct_1414a14c0_slot layou
 // Opaque_1414a14c0_block: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414a14c0_block;
 
-extern "C" void sub_1414a14c0(Struct_1414a14c0_slot* slot /* src: GUESS (medium) */) {
+extern "C" void sub_1414a14c0(Struct_1414a14c0_slot* slot /* src: GUESS (medium) */) noexcept {
     Opaque_1414a14c0_block* block = (Opaque_1414a14c0_block*)slot->allocation;  // src: GUESS (medium)
     if (block) {
         MemoryManager::Instance().Deallocate(block, false);

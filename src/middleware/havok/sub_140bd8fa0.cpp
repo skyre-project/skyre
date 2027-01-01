@@ -2,7 +2,7 @@
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 // Release the RefObj held in *a1 (if any) and null the slot.
-extern "C" void sub_140bd8fa0(RefObj** a1) {
+extern "C" void sub_140bd8fa0(RefObj** a1) noexcept {
     try {
         RefObj* v = *a1;
         if (v)

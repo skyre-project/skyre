@@ -4,11 +4,11 @@
 #include <stddef.h>
 
 extern "C" void BSScaleformExternalTexture_ReleaseRefs_Thunk(void* p);  // 1405763d0
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" void* sub_140577d00(BSScaleformExternalTexture* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+extern "C" void* sub_140577d00(BSScaleformExternalTexture* self /* src: GUESS (high) */, unsigned flags /* src: GUESS (high) */) noexcept {
     if ((flags & 2) != 0) {
         // Array form: element count is stored 8 bytes before the first element.
         CRT_EHVectorDestructorIterator(self, 0x28, *(unsigned long long*)((char*)self - 8), BSScaleformExternalTexture_ReleaseRefs_Thunk);  // src: GUESS (low)

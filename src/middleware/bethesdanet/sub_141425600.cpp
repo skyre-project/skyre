@@ -22,10 +22,10 @@ extern "C" char DAT_141afd3e0[];
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void bnet_Operation_dtor_03f90(void** self);  // 141303f90
 extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
-extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void operator_delete_sized() throw(...);  // 1415a743c
 extern "C" void bnet_Callback_dtor_03d50(void** self);  // 141303d50
 
-extern "C" void* sub_141425600(Struct_141425600_self* self, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_141425600(Struct_141425600_self* self, unsigned flags /* src: GUESS (medium) */) noexcept {
     self->vtbl = bnet_ListenOperation_vftable;
     self->unk18 = bnet_ListenOperation_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk18);

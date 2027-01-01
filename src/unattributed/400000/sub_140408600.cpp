@@ -21,7 +21,7 @@ __forceinline void rel_ctl(char* obj /* src: GUESS (medium) */) {
 }
 
 }  // namespace
-extern "C" void sub_140408600(Pair* pair /* src: GUESS (medium) */) {
+extern "C" void sub_140408600(Pair* pair /* src: GUESS (medium) */) noexcept {
     rel_ctl(pair->p1);
     rel_ctl(pair->p0);
 }

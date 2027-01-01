@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1409ed870_holder) == 0x10, "Struct_1409ed870_holder 
 extern "C" void BSScript_IFunctionArguments_dtor(void* holder /* src: GUESS (low) */);  // 141496cd0
 
 // Release refcounted member at a1->[8] (+0x20 count at +8, vtbl slot 1 on zero), then tail-call sub_141496cd0.
-extern "C" void sub_1409ed870(Struct_1409ed870_holder* holder /* src: GUESS (low) */) {
+extern "C" void sub_1409ed870(Struct_1409ed870_holder* holder /* src: GUESS (low) */) noexcept {
     Struct_1409ed870_refObj* refObj = (Struct_1409ed870_refObj*)holder->reference;  // src: GUESS (medium)
     if (refObj) {
         NiRefObject* refBlock = (NiRefObject*)&refObj->handleRefObject;  // src: GUESS (low)

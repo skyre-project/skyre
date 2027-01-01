@@ -3,7 +3,7 @@
 #include "types/NamedObjectRecord.h"
 extern "C" void MarketplaceContentCollection_dtor_bfad0(NamedObjectRecord* self) noexcept;  // 1415bfad0
 
-extern "C" char* sub_1401104e0(NamedObjectRecord* self, char deleteFlags /* src: GUESS (medium) */) {
+extern "C" char* sub_1401104e0(NamedObjectRecord* self, unsigned deleteFlags /* src: GUESS (medium) */) {
     MarketplaceContentCollection_dtor_bfad0(self);
     if ((deleteFlags & 1) != 0)
         operator_delete_sized((char*)self, 0xf8u);

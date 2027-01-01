@@ -9,14 +9,12 @@ struct CallbackSlot {
 };
 
 }  // namespace
-extern "C" void sub_14133e860(CallbackSlot* self /* src: GUESS (high) */) {
-    try {
+extern "C" void sub_14133e860(CallbackSlot* self /* src: GUESS (high) */) noexcept {
+    {
         void (*f)(void*) = self->fn;
         if (f) {
             f(self->obj);
         }
         self->obj = 0;
-    } catch (...) {
-        throw;
     }
 }

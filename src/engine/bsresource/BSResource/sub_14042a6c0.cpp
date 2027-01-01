@@ -5,7 +5,7 @@ extern "C" void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear(void* arr,
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" long long sub_14042a6c0(clib::BSTArray<void>* self) {
+extern "C" long long sub_14042a6c0(clib::BSTArray<void>* self) noexcept {
     try {
         BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear(self, 1);
         BSTArrayBase_dtor_e0ca0(&self->size);

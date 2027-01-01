@@ -16,9 +16,9 @@ extern "C" long long HttpConnection_Close(void*);  // 1413d2d70
 extern "C" long long DAT_143356368;
 extern "C" long long DAT_143356370;
 
-extern "C" long long sub_1413d2cf0(void* object /* src: GUESS (low) */) {
+extern "C" long long sub_1413d2cf0(void* object /* src: GUESS (low) */) noexcept {
     long long result;
-    try {
+    {
         result = HttpConnection_Close(object);
         Struct_1413d2cf0_self* self = (Struct_1413d2cf0_self*)object;
         void* unk18 = self->entriesBegin;
@@ -33,7 +33,5 @@ extern "C" long long sub_1413d2cf0(void* object /* src: GUESS (low) */) {
             return 0;
         }
         return result;
-    } catch (...) {
-        throw;
     }
 }

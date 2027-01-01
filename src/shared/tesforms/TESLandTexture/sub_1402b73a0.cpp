@@ -5,7 +5,7 @@ extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e
 extern "C" char DAT_141820e78[];
 extern "C" char DAT_1417df350[];
 
-extern "C" void** sub_1402b73a0(void** formFactory /* src: GUESS (medium) */) {
+extern "C" void** sub_1402b73a0(void** formFactory /* src: GUESS (medium) */) noexcept {
     try {
         *formFactory = ConcreteFormFactory_TESLandTexture_20_vftable;
         IFormFactory_UnregisterFormFactory(0x14);

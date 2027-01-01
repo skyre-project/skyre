@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_141338080_a1) == 0x18, "Struct_141338080_a1 layout")
 // Control-block release for a refcounted pointer at +0x10; optional sized free (0x18) when a2&1.
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_141338080(Struct_141338080_a1* self, char flags) {
+extern "C" void* sub_141338080(Struct_141338080_a1* self, unsigned flags) {
     Struct_141338080_v3* unk10 = (Struct_141338080_v3*)self->sharedControl;
     if (unk10) {
         if (_InterlockedExchangeAdd((volatile long*)&unk10->refCount, -1) == 1) {

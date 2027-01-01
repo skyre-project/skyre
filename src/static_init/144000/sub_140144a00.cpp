@@ -3,7 +3,7 @@
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
 
-extern "C" long long* sub_140144a00(long long* slotHandle /* src: GUESS (medium) */) {
+extern "C" long long* sub_140144a00(long long* slotHandle /* src: GUESS (medium) */) noexcept {
     try {
         long long p = *slotHandle;
         if (p) {

@@ -15,7 +15,7 @@ extern "C" char DAT_1418022a0[];
 extern "C" void NiTMap_RemoveAll_168f0(void* self);  // 1402168f0
 extern "C" void crt_NiFree(const char* child /* src: GUESS (low) */);  // 140eaca30
 
-extern "C" void sub_140216100(Struct_140216100_self* self) {
+extern "C" void sub_140216100(Struct_140216100_self* self) noexcept {
     try {
         self->vtbl = NiTMapBase_DFALL_NiTMapItem_NiTexture_Ptr_bool_NiTexture_Ptr_bool_vftable;
         NiTMap_RemoveAll_168f0(self);

@@ -2,12 +2,12 @@
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
-extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
+extern "C" void operator_delete_array_sized(void* block, unsigned long long size) throw(...);  // 1415a7f50
 extern "C" long long NiPointer_Release_b29d0(void*);  // 1401b29d0
 extern "C" char DAT_141b409f8[];
 
 // NiTArray<NiPointer<NiTexture>> destructor: reset vtable, destroy elements, free buffer.
-extern "C" void** sub_14152b280(clib::NiTArray<void>* self /* src: GUESS (high) */) {
+extern "C" void** sub_14152b280(clib::NiTArray<void>* self /* src: GUESS (high) */) noexcept {
     void** vtblPtr = (void**)NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_vftable;  // src: GUESS (medium) vtable pointer returned to caller
     self->__vftable = NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_vftable;
     char* elements = (char*)self->data;  // src: GUESS (medium) element buffer, header sits 8 bytes before it

@@ -22,7 +22,7 @@ static __forceinline void MoveInto(msvc::Function* empty, msvc::Function* other)
     }
 }
 
-extern "C" void sub_14012d590(msvc::Function* self, msvc::Function* other) {
+extern "C" void sub_14012d590(msvc::Function* self, msvc::Function* other) noexcept {
     if (!IsInline(self) && !IsInline(other)) {
         msvc::FunctionImplementation* callable = self->callable;
         self->callable = other->callable;

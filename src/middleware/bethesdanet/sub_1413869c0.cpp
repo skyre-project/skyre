@@ -6,15 +6,13 @@ struct Holder {
     void* obj;
     FnT fn;
 };
-extern "C" void sub_1413869c0(Holder* ownedSlot /* src: GUESS (medium) */) {
-    try {
+extern "C" void sub_1413869c0(Holder* ownedSlot /* src: GUESS (medium) */) noexcept {
+    {
         if (ownedSlot->fn) {
             ownedSlot->fn(ownedSlot->obj);
             ownedSlot->obj = 0;
         } else {
             ownedSlot->obj = 0;
         }
-    } catch (...) {
-        throw;
     }
 }

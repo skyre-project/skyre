@@ -18,7 +18,7 @@ struct Slot {
 };
 }
 
-extern "C" unsigned sub_14078ba50(clib::BSTArray<void>* array /* src: GUESS (medium) */) {
+extern "C" unsigned sub_14078ba50(clib::BSTArray<void>* array /* src: GUESS (medium) */) noexcept {
     AllocFn allocFn;  // src: GUESS (medium)
     allocFn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocFn.self = array;

@@ -7,7 +7,7 @@
 
 
 
-extern "C" void sub_1405ff7f0(_Ref_count_resource* resource /* src: GUESS (medium) */) {
+extern "C" void sub_1405ff7f0(_Ref_count_resource* resource /* src: GUESS (medium) */) noexcept {
     void* p = resource->resource;
     try {
         MemoryManager::Instance().Deallocate(p, false);

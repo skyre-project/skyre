@@ -5,7 +5,7 @@
 // One of the 178-byte 0x1401b0xxx-0x1401b2xxx sibling family (identical code, different callers).
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* arr);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* sizeHolder);  // 140ce0ca0
-extern "C" long long BSTArrayHeapAllocator_dtor(void* arr);  // 140ce0f30
+extern "C" long long BSTArrayHeapAllocator_dtor(void* arr) throw(...);  // 140ce0f30
 
 namespace {
 struct ArrBase {
@@ -34,6 +34,6 @@ struct Arrays3 {
 };
 }
 
-extern "C" void sub_1401b25d0(Arrays3* self) {
+extern "C" void sub_1401b25d0(Arrays3* self) noexcept {
     self->~Arrays3();
 }

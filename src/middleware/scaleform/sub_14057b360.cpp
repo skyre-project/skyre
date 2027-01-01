@@ -10,8 +10,8 @@ extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_14057b360(Opaque_14057b360_a1** self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
-    try {
+extern "C" void* sub_14057b360(Opaque_14057b360_a1** self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) noexcept {
+    {
         GRefCountImplCore_dtor_f3100((void**)self);
         if (flags & 1) {
             if (!(flags & 4)) {
@@ -21,7 +21,5 @@ extern "C" void* sub_14057b360(Opaque_14057b360_a1** self /* src: GUESS (medium)
             ((void (*)(void**, int))crt_global_delete)((void**)self, 0x10);
         }
         return self;
-    } catch (...) {
-        throw;
     }
 }

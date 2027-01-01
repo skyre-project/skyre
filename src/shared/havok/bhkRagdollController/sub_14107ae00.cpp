@@ -7,7 +7,7 @@ struct Opaque_14107ae00_payload;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" void sub_14107ae00(Opaque_14107ae00_payload* payload /* src: GUESS (low) */) {
+extern "C" void sub_14107ae00(Opaque_14107ae00_payload* payload /* src: GUESS (low) */) noexcept {
     if (payload) {
         try {
             char* tlsSink = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low)

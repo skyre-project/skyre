@@ -13,7 +13,7 @@ extern "C" void CRT_EHVectorDestructorIterator(void*, unsigned long long, unsign
 extern "C" void operator_delete_array_sized(void*, unsigned long long);  // 1415a7f50
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
-extern "C" void* sub_140ee3210(clib::NiTArray<void>* self, char flags) {
+extern "C" void* sub_140ee3210(clib::NiTArray<void>* self, unsigned flags) noexcept {
     try {
         self->__vftable = vtbl_141a46520;
         Opaque_140ee3210_data* data = (Opaque_140ee3210_data*)self->data;  // src: GUESS (medium) element block pointer held at self+8

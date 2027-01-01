@@ -2,8 +2,8 @@
 // Swaps two 16-byte {ptr, fn} records, invokes the fn now held in source[1] on the old dest[0], then nulls source[0]; returns dest.
 #include <windows.h>
 
-extern "C" long long* sub_141282690(long long* dest /* src: GUESS (medium) */, long long* source /* src: GUESS (medium) */) {
-    try {
+extern "C" long long* sub_141282690(long long* dest /* src: GUESS (medium) */, long long* source /* src: GUESS (medium) */) noexcept {
+    {
         long long t = dest[1];
         dest[1] = source[1];
         source[1] = t;
@@ -18,7 +18,5 @@ extern "C" long long* sub_141282690(long long* dest /* src: GUESS (medium) */, l
             source[0] = 0;
         }
         return dest;
-    } catch (...) {
-        throw;
     }
 }

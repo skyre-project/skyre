@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_14053e780_self) == 0x10, "Struct_14053e780_self layo
 }
 extern "C" void* DAT_143204590;
 extern "C" void* DAT_143204598;
-extern "C" void sub_14053e780(Struct_14053e780_self* self /* src: GUESS (medium) */) {
-    try {
+extern "C" void sub_14053e780(Struct_14053e780_self* self /* src: GUESS (medium) */) noexcept {
+    {
         g_BSTSmartPointer_ReleaseHeld_ptr = 0;
         NiRefObject* refObj = (NiRefObject*)self->refObject;  // src: GUESS (medium) refcounted object held at +8
         if (refObj) {
@@ -24,7 +24,5 @@ extern "C" void sub_14053e780(Struct_14053e780_self* self /* src: GUESS (medium)
                 refObj->DeleteThis();
         }
         g_BSTSmartPointer_ReleaseHeld_ptr_2 = 0;
-    } catch (...) {
-        throw;
     }
 }

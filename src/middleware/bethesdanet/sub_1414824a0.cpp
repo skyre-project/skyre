@@ -18,7 +18,7 @@ extern "C" char DAT_141b20a08[];
 extern "C" char DAT_141afd3e0[];
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1414824a0(Struct_1414824a0_self* self, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_1414824a0(Struct_1414824a0_self* self, unsigned flags /* src: GUESS (medium) */) noexcept {
     *(void**)self = bnet_BaseCallbackJob_SecureSocket_vftable;
     void (*fn)(void*) = *(void (**)(void*))(&self->deleter);
     if (fn)

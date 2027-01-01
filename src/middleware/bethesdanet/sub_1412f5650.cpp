@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_1412f5650_self) == 0x10, "Struct_1412f5650_self layo
 extern "C" void bnet_Callback_dtor_8b440(void* p);  // 14128b440
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1412f5650(Struct_1412f5650_self* self, char flags) {
+extern "C" void* sub_1412f5650(Struct_1412f5650_self* self, unsigned flags) {
     bnet_Callback_dtor_8b440(&self->callback);
     if ((flags & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x6e0);

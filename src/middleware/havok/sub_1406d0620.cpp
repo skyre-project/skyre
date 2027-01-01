@@ -20,7 +20,7 @@ extern "C" char DAT_14191d430[];
 extern "C" char DAT_141867d68[];
 extern "C" char DAT_1420bce08[];
 
-extern "C" void** sub_1406d0620(Struct_1406d0620_a1* self) {
+extern "C" void** sub_1406d0620(Struct_1406d0620_a1* self) noexcept {
     try {
         self->vtbl = hkpAllCdBodyPairCollector_vftable;
         self->hitCount = 0;

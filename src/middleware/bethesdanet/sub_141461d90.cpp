@@ -2,8 +2,8 @@
 // sub_141461d90: if self[1] is non-null, call it with self[0] and return its result; then zero self[0].
 #include <windows.h>
 
-extern "C" void* sub_141461d90(void** self /* src: GUESS (high) */) {
-    try {
+extern "C" void* sub_141461d90(void** self /* src: GUESS (high) */) noexcept {
+    {
         void* result = self[1];
         if (result) {
             result = ((void* (*)(void*))result)(*self);
@@ -12,7 +12,5 @@ extern "C" void* sub_141461d90(void** self /* src: GUESS (high) */) {
             self[0] = nullptr;
         }
         return result;
-    } catch (...) {
-        throw;
     }
 }

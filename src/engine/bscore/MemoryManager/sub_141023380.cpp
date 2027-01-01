@@ -16,7 +16,7 @@ struct Opaque_141023380_alloc;
 
 
 // MemoryManager::Deallocate is sub_140cde6a0; the call passes aligned=false.
-extern "C" void sub_141023380(Struct_141023380_slot* slot /* src: GUESS (medium) */) {
+extern "C" void sub_141023380(Struct_141023380_slot* slot /* src: GUESS (medium) */) noexcept {
     try {
         Opaque_141023380_alloc* alloc = (Opaque_141023380_alloc*)slot->alloc;  // src: GUESS (medium)
         if (alloc) {

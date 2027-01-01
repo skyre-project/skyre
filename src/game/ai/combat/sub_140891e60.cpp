@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140891e60_self) == 0x28, "Struct_140891e60_self layo
 
 extern "C" void CombatPathingGoalPolicyFindAttackLocation_dtor(void* elementArray /* src: GUESS (medium) (ClearAndFreeElementArray takes the array at +0x20) */);  // 140891cd0
 
-extern "C" void sub_140891e60(Struct_140891e60_self* self) {
+extern "C" void sub_140891e60(Struct_140891e60_self* self) noexcept {
     try {
         CombatPathingGoalPolicyFindAttackLocation_dtor(&self->goalPolicy);
         NiRefObject* obj = (NiRefObject*)self->unk00;  // src: GUESS (medium) (refcounted object pointer held at offset 0)

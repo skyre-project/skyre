@@ -14,7 +14,7 @@ struct EhGuard {
 };
 }
 
-extern "C" void* sub_1413a0f30(void* self, char flags) {
+extern "C" void* sub_1413a0f30(void* self, unsigned flags) noexcept {
     EhGuard g{(char*)self};
     Struct_141328320* p = (Struct_141328320*)self;
     p->unk00 = bnet_Mods_PurchaseRequest_Base_vftable;

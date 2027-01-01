@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_14082bc40_self) == 0x8, "Struct_14082bc40_self layou
 }
 
 // Releases a run of refcounted entries (16-byte stride) starting at idx; calls vfunc+8 on last release.
-extern "C" void sub_14082bc40(Struct_14082bc40_self* self, unsigned int startIndex /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
+extern "C" void sub_14082bc40(Struct_14082bc40_self* self, unsigned int startIndex /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) noexcept {
     if (!count)
         return;
     char* ent = (char*)self->entries + ((unsigned long long)startIndex << 4);  // src: GUESS (medium) (current 16-byte entry)

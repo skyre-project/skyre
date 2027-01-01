@@ -12,7 +12,7 @@ extern "C" char DAT_1419880d0[];
 typedef void (*FnThis)(void*);
 typedef void (*FnThisSz)(void*, unsigned int);
 
-extern "C" FavoriteItemHandler* sub_1409a3650(FavoriteItemHandler* obj /* src: GUESS (medium) */, char flags /* src: GUESS (low) */) {
+extern "C" FavoriteItemHandler* sub_1409a3650(FavoriteItemHandler* obj /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */) noexcept {
     FavoriteItemHandler* self = obj;  // src: GUESS (medium)
     try {
         if (obj->recentItems.data) {

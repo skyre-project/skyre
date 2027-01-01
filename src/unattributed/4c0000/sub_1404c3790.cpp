@@ -34,4 +34,4 @@ struct Owner : Pad, Cnt {
     }
 };
 }
-extern "C" void sub_1404c3790(Owner* self) { self->~Owner(); }
+extern "C" void sub_1404c3790(Owner* self) noexcept { self->~Owner(); }

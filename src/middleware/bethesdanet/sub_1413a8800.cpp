@@ -2,17 +2,15 @@
 // Reset {obj,deleter} holder: if deleter set, r = deleter(obj); obj = null; return r.
 #include <windows.h>
 
-extern "C" void* sub_1413a8800(void** ownedSlot /* src: GUESS (medium) */) {
+extern "C" void* sub_1413a8800(void** ownedSlot /* src: GUESS (medium) */) noexcept {
     void* r = ownedSlot[1];
-    try {
+    {
         if (r) {
             r = ((void* (*)(void*))r)(ownedSlot[0]);
             ownedSlot[0] = 0;
         } else {
             ownedSlot[0] = 0;
         }
-    } catch (...) {
-        throw;
     }
     return r;
 }

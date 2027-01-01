@@ -4,7 +4,7 @@ struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770: hkReferencedObject::RemoveReference
 
 // Releases the referenced object held in *slot and clears the slot.
-extern "C" void sub_140551540(RefObj** slot /* src: GUESS (medium) */) {
+extern "C" void sub_140551540(RefObj** slot /* src: GUESS (medium) */) noexcept {
     try {
         RefObj* obj = *slot;  // src: GUESS (medium)
         if (obj)

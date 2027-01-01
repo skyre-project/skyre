@@ -11,7 +11,7 @@ static_assert(sizeof(Struct_141338130_self) == 0x18, "Struct_141338130_self layo
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_141338130(Struct_141338130_self* self, char flags) {
+extern "C" void* sub_141338130(Struct_141338130_self* self, unsigned flags) {
     FreeBlockAndNull((void**)&self->unk10);
     if ((flags & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x20);

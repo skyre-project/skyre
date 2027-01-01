@@ -4,7 +4,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 typedef void (*FnP_1412ad600)(void*);
 
-extern "C" void* sub_1412ad600(Struct_1412817b0* self, char flags) {
+extern "C" void* sub_1412ad600(Struct_1412817b0* self, unsigned flags) noexcept {
     try {
         FnP_1412ad600 f = *(FnP_1412ad600*)&self->answerDeleter;
         if (f)

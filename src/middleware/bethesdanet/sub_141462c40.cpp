@@ -3,7 +3,7 @@
 extern "C" void destructor_61500(void*);  // 141461500
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_141462c40(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_141462c40(void* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     destructor_61500(self);
     if (flags & 1)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x2c0);

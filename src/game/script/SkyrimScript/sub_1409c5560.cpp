@@ -18,7 +18,7 @@ struct Variant;
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void BSScript_Variable_Cleanup(void* variant);  // 141491a00
 
-extern "C" long long sub_1409c5560(Struct_1409c5560_self* self /* src: GUESS (medium) */) {
+extern "C" long long sub_1409c5560(Struct_1409c5560_self* self /* src: GUESS (medium) */) noexcept {
     try {
         BSFixedString_Release(&self->unk28);
         BSFixedString_Release(&self->unk20);

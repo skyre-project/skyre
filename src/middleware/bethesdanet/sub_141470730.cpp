@@ -39,7 +39,7 @@ extern "C" char DAT_141b1e150[];
 extern "C" char DAT_141ae8920[];
 extern "C" char DAT_141ae63e8[];
 
-extern "C" void* sub_141470730(Struct_141470730_self* self, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_141470730(Struct_141470730_self* self, unsigned flags /* src: GUESS (medium) */) noexcept {
     self->unk00 = DAT_141b1e0f0;
     self->jobCollectionVtable = DAT_141b1e140;
     self->observable = DAT_141b1e150;

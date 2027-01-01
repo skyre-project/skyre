@@ -16,7 +16,7 @@ extern "C" char DAT_1418538d8[];
 extern "C" void* NiTPointerMap_RemoveAll_8c780(void* a);  // 14038c780
 extern "C" void crt_NiFree(const char* a);  // 140eaca30
 
-extern "C" void sub_14038c2c0(Struct_14038c2c0_self* self /* src: GUESS (high) */) {
+extern "C" void sub_14038c2c0(Struct_14038c2c0_self* self /* src: GUESS (high) */) noexcept {
     try {
         self->vtbl = NiTMap_char_bool_vftable;
         NiTPointerMap_RemoveAll_8c780(self);

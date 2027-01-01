@@ -5,7 +5,7 @@ extern "C" char DAT_14185b690[];
 extern "C" char DAT_1417df350[];
 extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
 
-extern "C" void** sub_1403b3260(void** self /* src: GUESS (high) */) {
+extern "C" void** sub_1403b3260(void** self /* src: GUESS (high) */) noexcept {
     try {
         self[0] = ConcreteFormFactory_TESEyes_13_vftable;
         IFormFactory_UnregisterFormFactory(0xD);

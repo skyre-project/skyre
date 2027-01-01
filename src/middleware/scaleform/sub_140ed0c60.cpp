@@ -9,7 +9,7 @@ extern "C" void* DAT_14331b550;
 extern "C" void BSTArray_BSFixedString_dtor(void*);  // 1401c6510
 extern "C" void operator_delete_sized(void* p, unsigned long long bytes);  // 1415a743c
 
-extern "C" BSResource___A0xac99f91c__GlobalPaths* sub_140ed0c60(BSResource___A0xac99f91c__GlobalPaths* self, char flags) {
+extern "C" BSResource___A0xac99f91c__GlobalPaths* sub_140ed0c60(BSResource___A0xac99f91c__GlobalPaths* self, unsigned flags) noexcept {
     try {
         *(void**)self = vtbl_141a44cd8;
         BSTArray_BSFixedString_dtor(&self->names);

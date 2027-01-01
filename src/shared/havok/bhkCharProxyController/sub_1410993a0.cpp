@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1410993a0_arr) == 0x28, "Struct_1410993a0_arr layout
 }
 extern "C" char DAT_1420bce08[];
 // Clears array count/pointer at this+0x18/0x20/0x24 after freeing the buffer via the global allocator's vtable slot 4.
-extern "C" void sub_1410993a0(Struct_1410993a0_arr* arr /* src: GUESS (medium) */) {
+extern "C" void sub_1410993a0(Struct_1410993a0_arr* arr /* src: GUESS (medium) */) noexcept {
     try {
         arr->count = 0;
         int capacityFlags = arr->capacityFlags;  // src: GUESS (medium)

@@ -8,7 +8,7 @@ extern "C" char DAT_141824460[];
 extern "C" void BSTHashMap_Clear_d5ba0(void* self);  // 1402d5ba0
 extern "C" void crt_NiFree(const char* a);  // 140eaca30
 
-extern "C" void sub_1402d1460(NiTMap* self) {
+extern "C" void sub_1402d1460(NiTMap* self) noexcept {
     try {
         // self[0] is the vtable pointer; it is swapped between two tables around each sub-call
         ((void**)self)[0] = NiTMap_BSUntypedPointerHandle_20_6_vftable;

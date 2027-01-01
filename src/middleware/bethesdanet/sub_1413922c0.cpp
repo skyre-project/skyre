@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_1413922c0_a1) == 0x10, "Struct_1413922c0_a1 layout")
 extern "C" void sub_141391370(void*);
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1413922c0(Struct_1413922c0_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_1413922c0(Struct_1413922c0_a1* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     sub_141391370(&self->unk08);
     if (flags & 1)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x40);

@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_1401267f0_self) == 0x30, "Struct_1401267f0_self layo
 
 extern "C" void ReleaseMenuTexture(void** slot);  // 1415d4d00
 
-extern "C" void sub_1401267f0(Struct_1401267f0_self* self) {
+extern "C" void sub_1401267f0(Struct_1401267f0_self* self) noexcept {
     void* p = self->unk18;
     MemoryManager::Instance().Deallocate(p, false);
     ReleaseMenuTexture((void**)&self->menuTexture);

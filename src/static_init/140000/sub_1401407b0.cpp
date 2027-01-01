@@ -10,7 +10,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void Sizing_mpSizer_DeleteAllChildren(char* self);  // 1415e6ae0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_1401407b0(SearchResultsPage* self, char flags) {
+extern "C" void* sub_1401407b0(SearchResultsPage* self, unsigned flags) noexcept {
     *(void**)self = (void*)SearchResultsPage_vftable;
     Sizing_mpSizer_DeleteAllChildren((char*)self->bottomBar);
     Opaque_1401407b0_v4* extraBuffer = (Opaque_1401407b0_v4*)(*(void**)&self->searchTitle);

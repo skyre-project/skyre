@@ -7,11 +7,11 @@
 struct Opaque_14152b3a0_data;
 extern "C" char DAT_141b409f8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 extern "C" long long NiPointer_Release_b29d0(void* p);  // 1401b29d0
 
-extern "C" void** sub_14152b3a0(clib::NiTArray<void>* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
+extern "C" void** sub_14152b3a0(clib::NiTArray<void>* self /* src: GUESS (high) */, unsigned flags /* src: GUESS (medium) */) noexcept {
     self->__vftable = NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_vftable;
     Opaque_14152b3a0_data* data = (Opaque_14152b3a0_data*)self->data;  // src: GUESS (medium)
     if (data) {

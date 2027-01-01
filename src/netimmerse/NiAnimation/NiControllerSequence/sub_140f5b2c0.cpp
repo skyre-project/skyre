@@ -3,12 +3,12 @@
 struct NiControllerSequence;
 struct BSStringPool__Entry;
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long) throw(...);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void*, unsigned long long);  // 1415a7f50
 extern "C" long long NiControllerSequence_IDTag_dtor(NiControllerSequence*);  // 140f5b0e0
 
-extern "C" void* sub_140f5b2c0(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_140f5b2c0(void* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) noexcept {
     char* base = (char*)self;  // src: GUESS (medium) - points at the first element; count header sits at base-8 for arrays
     if ((flags & 2) != 0) {
         CRT_EHVectorDestructorIterator(self, 0x28, *(unsigned long long*)(base - 8), (void (*)(void*))NiControllerSequence_IDTag_dtor);  // src: GUESS (low)

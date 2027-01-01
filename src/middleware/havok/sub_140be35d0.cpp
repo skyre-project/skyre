@@ -3,7 +3,7 @@
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 
-extern "C" void sub_140be35d0(RefObj** a1) {
+extern "C" void sub_140be35d0(RefObj** a1) noexcept {
     try {
         RefObj* v = *a1;
         if (v)

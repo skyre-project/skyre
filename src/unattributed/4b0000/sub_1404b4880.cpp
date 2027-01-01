@@ -17,7 +17,7 @@ struct FunctorLocal {
 };
 }
 
-extern "C" unsigned sub_1404b4880(clib::BSTArray<void>* array /* src: GUESS (medium) */, BSTempEffectSimpleDecal* obj /* src: GUESS (medium) */) {
+extern "C" unsigned sub_1404b4880(clib::BSTArray<void>* array /* src: GUESS (medium) */, BSTempEffectSimpleDecal* obj /* src: GUESS (medium) */) noexcept {
     unsigned result;  // src: GUESS (high)
     try {
         FunctorLocal functor;  // src: GUESS (medium)

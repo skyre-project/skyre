@@ -13,7 +13,7 @@ extern "C" char DAT_141b05610[];
 extern "C" char DAT_141ae8920[];
 extern "C" char DAT_141ae63e8[];
 
-extern "C" void* sub_1413b56c0(void* self, char flags) {
+extern "C" void* sub_1413b56c0(void* self, unsigned flags) noexcept {
     Struct_14130a390* p = (Struct_14130a390*)self;
     try {
         p->unk00 = DAT_141b055b0;

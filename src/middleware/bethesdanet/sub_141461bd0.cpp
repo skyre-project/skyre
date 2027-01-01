@@ -7,15 +7,13 @@ struct Holder {
 };
 }
 
-extern "C" void sub_141461bd0(Holder* holder /* src: GUESS (high) */) {
-    try {
+extern "C" void sub_141461bd0(Holder* holder /* src: GUESS (high) */) noexcept {
+    {
         if (holder->fn) {
             holder->fn(holder->obj);
             holder->obj = 0;
         } else {
             holder->obj = 0;
         }
-    } catch (...) {
-        throw;
     }
 }

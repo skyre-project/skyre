@@ -23,7 +23,7 @@ extern "C" void std_vector_dtor_6f540(void* self);  // 14146f540
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141afd3e0[];
 
-extern "C" void* sub_14146f830(Struct_14146f830_self* self, char flags) {
+extern "C" void* sub_14146f830(Struct_14146f830_self* self, unsigned flags) noexcept {
     std_shared_ptr_dtor_84e80((void**)&self->unk3A0);
     FixedVector_clear_9b8d0(&self->entries);
     std_vector_dtor_6f540(&self->entries);

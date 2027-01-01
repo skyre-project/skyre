@@ -9,7 +9,7 @@ extern "C" bool TESForm_IsCreated(char* self);  // 1401e6010
 extern "C" void BGSCreatedObjectManager_DecrementRef(void* owner, AlchemyItem* form);  // 14063f650
 extern "C" long long DAT_14219e588;
 
-extern "C" void sub_14036d550(s64* slot /* src: GUESS (low) */) {
+extern "C" void sub_14036d550(s64* slot /* src: GUESS (low) */) noexcept {
     MagicItem* entry = (MagicItem*)(*slot);  // src: GUESS (medium) (value loaded from *slot)
     try {
         // the '.' check at +0x1A only runs after the predicate passes

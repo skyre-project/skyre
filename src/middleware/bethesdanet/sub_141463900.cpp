@@ -42,7 +42,7 @@ extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void bnet_Buffer_dtor_ac4f0(char* self);  // 1413ac4f0
 
-extern "C" char* sub_141463900(Struct_141463900_a1* self, char flags) {
+extern "C" char* sub_141463900(Struct_141463900_a1* self, unsigned flags) noexcept {
     self->vtbl = DAT_141b1cc68;
     self->observable = DAT_141b1cca0;
     bnet_Subscription_Detach((char*)&self->observable);

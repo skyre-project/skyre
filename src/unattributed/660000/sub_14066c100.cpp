@@ -5,7 +5,7 @@ struct Actor;
 extern "C" int DAT_14219e55c;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void*, void*);  // 1402676c0
 extern "C" void Actor_Kill(Actor* s, Actor* obj, float x, char a, char b);  // 1406779c0
-extern "C" bool sub_14066c100(int* handle /* src: GUESS (medium) */) {
+extern "C" bool sub_14066c100(int* handle /* src: GUESS (medium) */) noexcept {
     // Skip the work when the handle equals the sentinel in DAT_14219e55c.
     if (*handle != BSUntypedPointerHandle_16_10_hNull) {
         char* ref = 0;  // src: GUESS (medium)

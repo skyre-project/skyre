@@ -3,7 +3,7 @@
 #include "types/Setting.h"
 struct Setting;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void* sub_140148010(Setting* self, char flags) {
+extern "C" void* sub_140148010(Setting* self, unsigned flags) {
     self->Destroy();
     if ((flags & 1) != 0)
         operator_delete_sized(self, 0x18);

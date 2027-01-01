@@ -18,7 +18,7 @@ extern "C" char DAT_141b006c0[];
 extern "C" char DAT_141afd3e0[];
 
 // Destructor-style thunk: reset vtable, invoke optional callback, reset vtable, conditional sized free.
-extern "C" void* sub_141392200(Struct_141392200_self* self, unsigned char flags) {
+extern "C" void* sub_141392200(Struct_141392200_self* self, unsigned flags) noexcept {
     *(void**)self = bnet_BaseCallbackJob_Job_vftable;
     void (*fn)(void*) = *(void (**)(void*))(&self->deleter);
     if (fn)

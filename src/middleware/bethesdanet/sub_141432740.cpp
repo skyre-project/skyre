@@ -23,7 +23,7 @@ extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
 extern "C" void bnet_SessionStepsBase_dtor(char* self);  // 1414321a0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" char* sub_141432740(Struct_141432740_self* self, char flag) {
+extern "C" char* sub_141432740(Struct_141432740_self* self, unsigned flag) noexcept {
     *(void**)self = bnet_SessionSteps_vftable;
     self->sessionStepsVtbl = bnet_SessionSteps_vftable_for_IJobCollection;
     self->unk120 = bnet_SessionSteps_vftable_for_Observable;

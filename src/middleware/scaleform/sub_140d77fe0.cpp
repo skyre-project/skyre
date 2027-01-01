@@ -21,7 +21,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void** sub_140d77fe0(GVClass_141a2dab0* self, char flags) {
+extern "C" void** sub_140d77fe0(GVClass_141a2dab0* self, unsigned flags) {
     uintptr_t unk30 = (uintptr_t)self->fileName;
     *(void**)self = GFxStream_vftable;
     if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d77fe0_uintptr_t*)(unk30 & ~(uintptr_t)3))->refCount[0], -1) == 1) {

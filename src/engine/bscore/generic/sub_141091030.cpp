@@ -19,8 +19,8 @@ extern "C" char DAT_1419f2798[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 
-extern "C" _A0x9334b8d7__bhkConstraintDisabler* sub_141091030(_A0x9334b8d7__bhkConstraintDisabler* self, unsigned char flags /* src: GUESS (medium) destructor flag bits */) {
-    try {
+extern "C" _A0x9334b8d7__bhkConstraintDisabler* sub_141091030(_A0x9334b8d7__bhkConstraintDisabler* self, unsigned char flags /* src: GUESS (medium) destructor flag bits */) noexcept {
+    {
         *(void**)self = hkpConstraintListener_vftable;
         if (flags & 1) {
             if (!(flags & 4)) {
@@ -33,7 +33,5 @@ extern "C" _A0x9334b8d7__bhkConstraintDisabler* sub_141091030(_A0x9334b8d7__bhkC
             crt_global_delete(self, 8);
         }
         return self;
-    } catch (...) {
-        throw;
     }
 }

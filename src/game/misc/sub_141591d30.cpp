@@ -5,7 +5,7 @@
 #include "types/BSCapsuleConstructor.h"
 
 extern "C" bool BSScrapArray_Resize_93c70(shape::Corners* corners, unsigned int size);  // 141593c70: Resize; new corners are zero
-extern "C" bool BSScrapArray_SetSize_c0c10(shape::Indices* indices, unsigned int size);  // 1404c0c10: SetSize
+extern "C" bool BSTArray_SetSize_c0c10(shape::Indices* indices, unsigned int size);  // 1404c0c10: SetSize
 
 namespace {
 
@@ -41,7 +41,7 @@ __forceinline void AddSide(IndexWriter& writer, int slice, int next, int slices,
 extern "C" bool sub_141591d30(const BSCapsuleConstructor* self, shape::Corners* corners /* src: GUESS (high) */, clib::BSScrapArray<clib::NiColorA>* colors /* src: FO4_PDB */, shape::Indices* indices /* src: GUESS (high) */) {
     const unsigned int cornerCount = self->slices * kRings + 2;  // src: GUESS (high)
     BSScrapArray_Resize_93c70(corners, cornerCount);
-    BSScrapArray_SetSize_c0c10(indices, self->slices * kRings * 6);
+    BSTArray_SetSize_c0c10(indices, self->slices * kRings * 6);
 
     const float tip = self->height * 0.5f;  // src: GUESS (high)
     const float straight = tip - self->radius;  // src: GUESS (high)

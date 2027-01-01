@@ -15,7 +15,7 @@ extern "C" void BSTHashMap_Clear_49b10(char* table);  // 140149b10
 extern "C" void crt_NiFree(char* a);  // 140eaca30
 extern "C" char DAT_1417e03c8[];
 
-extern "C" void sub_140149420(Struct_140149420_a1* table /* src: GUESS (medium) */) {
+extern "C" void sub_140149420(Struct_140149420_a1* table /* src: GUESS (medium) */) noexcept {
   try {
     table->vtbl = (void*)NiTMapBase_DFALL_NiTMapItem_char_const_ptr64_Setting_ptr64_char_const_ptr64_Setting_ptr64_vftable;
     BSTHashMap_Clear_49b10((char*)table);

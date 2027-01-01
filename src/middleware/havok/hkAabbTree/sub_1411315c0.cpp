@@ -20,7 +20,7 @@ extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_clear(
 extern "C" void hkAabbTreeNodeManager_dtor_310b0(void*);  // 1411310b0
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_1411315c0(void* a1, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_1411315c0(void* a1, unsigned flags /* src: GUESS (medium) */) {
     Struct_1411315c0_self* self = (Struct_1411315c0_self*)a1;
     self->vtbl = hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_vftable;
     hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_clear(self);

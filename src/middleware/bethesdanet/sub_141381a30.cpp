@@ -7,7 +7,7 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141aed4d8[];
 
-extern "C" void* sub_141381a30(Struct_14134b620* self, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_141381a30(Struct_14134b620* self, unsigned flags /* src: GUESS (medium) */) noexcept {
     try {
         self->unk00 = bnet_HttpRequest_Callback_Telemetry_EventResponse_vftable;
         void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);

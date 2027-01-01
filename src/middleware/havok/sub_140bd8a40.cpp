@@ -37,7 +37,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" long long hkLifoAllocator_slowBlockFree(void* arena, void* ptr, int size);  // 140aa3430
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140bd8a40(Struct_140bd8a40_p* p) {
+extern "C" long long sub_140bd8a40(Struct_140bd8a40_p* p) noexcept {
     long long unk10 = p->localStorage;
     if (unk10 == (long long)p->entries)
         p->count = 0;

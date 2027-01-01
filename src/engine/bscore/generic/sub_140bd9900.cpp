@@ -4,7 +4,7 @@
 extern "C" void BSSynchronizedClipGeneratorUtils_FindEventFunctor_dtor(void* a);  // 140bbc550
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" _A0xfa78e63f__BSHashMapEventFindFunctor* sub_140bd9900(_A0xfa78e63f__BSHashMapEventFindFunctor* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" _A0xfa78e63f__BSHashMapEventFindFunctor* sub_140bd9900(_A0xfa78e63f__BSHashMapEventFindFunctor* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     BSSynchronizedClipGeneratorUtils_FindEventFunctor_dtor(self);  // src: GUESS (low)
     if (flags & 1)
         operator_delete_sized(self, 0x10);

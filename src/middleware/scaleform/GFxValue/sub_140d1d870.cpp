@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141a23598[];
 
 // Scalar deleting dtor: release refcounted member at +8, set vptr, optionally free (size 0x18).
-extern "C" GVClass_141a291c8* sub_140d1d870(GVClass_141a291c8* self, char flags) {
+extern "C" GVClass_141a291c8* sub_140d1d870(GVClass_141a291c8* self, unsigned flags) {
     Struct_140d1d870* unk08 = (Struct_140d1d870*)self->unk08;
     if (unk08) {
         int unk10 = unk08->refCount;

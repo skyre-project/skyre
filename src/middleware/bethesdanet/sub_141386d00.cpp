@@ -3,16 +3,14 @@
 // sub_141386d00: scalar deleting destructor (vtable set, base dtor, optional free of 0x20-byte object)
 extern "C" char DAT_141afdf70[];
 extern "C" void sub_1413875b0(void*);
-extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void operator_delete_sized() throw(...);  // 1415a743c
 
-extern "C" void* sub_141386d00(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
-    try {
+extern "C" void* sub_141386d00(void* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) noexcept {
+    {
         *(void**)self = bnet_UserTimers_Base_vftable;
         sub_1413875b0(self);
         if ((flags & 1) != 0)
             ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x20);
-    } catch (...) {
-        throw;
     }
     return self;
 }

@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_141283050_a1) == 0x18, "Struct_141283050_a1 layout")
 // Release refcounted ptr at +0x10 (dispose/destroy-if-last), optional sized delete (size 0x18) when a2&1; returns a1.
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_141283050(Struct_141283050_a1* self, char flags) {
+extern "C" void* sub_141283050(Struct_141283050_a1* self, unsigned flags) {
     volatile long* unk10 = (volatile long*)self->controlBlock;
     if (unk10) {
         if (_InterlockedExchangeAdd(unk10 + 2, -1) == 1) {

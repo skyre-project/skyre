@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140243060_self) == 0x40, "Struct_140243060_self layo
 }
 
 // MemoryManager::Deallocate is sub_140cde6a0; the guard is initialised on first use.
-extern "C" void sub_140243060(Struct_140243060_self* self /* src: GUESS (medium) */) {
+extern "C" void sub_140243060(Struct_140243060_self* self /* src: GUESS (medium) */) noexcept {
     try {
         Struct_140243060_ptrAt10* slots = (Struct_140243060_ptrAt10*)self->slots;  // src: GUESS (medium)
         Opaque_140243060_first* first;  // src: GUESS (low)

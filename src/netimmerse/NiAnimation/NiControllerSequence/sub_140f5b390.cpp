@@ -8,11 +8,11 @@ struct VecDtorGuard {
 }
 
 extern "C" void NiControllerSequence_ReleaseMembers(void* p);  // 140f5b120: element dtor (NiControllerSequence::ReleaseMembers per name list)
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c: CRT_EHVectorDestructorIterator
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c: CRT_EHVectorDestructorIterator
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" void* sub_140f5b390(void* arr /* src: GUESS (medium) */, int flags /* src: GUESS (high) */) {
+extern "C" void* sub_140f5b390(void* arr /* src: GUESS (medium) */, int flags /* src: GUESS (high) */) noexcept {
     VecDtorGuard g{arr};  // src: GUESS (low)
     if (flags & 2) {
         // array form: element count is stored in the 8-byte cookie just before the data

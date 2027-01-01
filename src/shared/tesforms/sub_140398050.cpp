@@ -3,11 +3,11 @@
 struct Node;
 extern "C" void TESCondition_dtor(void* list);  // 1404a6810
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 
-extern "C" long long sub_140398050(long long data /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (high) */) {
-    try {
+extern "C" long long sub_140398050(long long data /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (high) */) noexcept {
+    {
         // flags&2: destroy array elements using the count stored in the cookie before data
         if ((flags & 2) != 0) {
             CRT_EHVectorDestructorIterator((void*)data, 8, *(unsigned long long*)(data - 8), (void (*)(void*))TESCondition_dtor);  // src: GUESS (low)
@@ -20,7 +20,5 @@ extern "C" long long sub_140398050(long long data /* src: GUESS (medium) */, uns
                 operator_delete_sized((void*)data, 8);
             return data;  // src: GUESS (low)
         }
-    } catch (...) {
-        throw;
     }
 }

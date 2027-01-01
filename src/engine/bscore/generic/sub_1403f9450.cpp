@@ -5,7 +5,7 @@
 extern "C" void bhkUnaryAction_dtor_90bb0(bhkUnaryAction* p);  // 141090bb0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" _A0x57720bd5__bhkWheelAction* sub_1403f9450(_A0x57720bd5__bhkWheelAction* self /* src: GUESS (medium) */, char flag /* src: GUESS (low) */) {
+extern "C" _A0x57720bd5__bhkWheelAction* sub_1403f9450(_A0x57720bd5__bhkWheelAction* self /* src: GUESS (medium) */, unsigned flag /* src: GUESS (low) */) {
     bhkUnaryAction_dtor_90bb0(self);
     // bit 0 of flag selects the extra call with 0x20
     if ((flag & 1) != 0)

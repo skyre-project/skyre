@@ -4,7 +4,7 @@
 #include "types/DescriptionBox.h"
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" void* sub_14012dd70(DescriptionBox* self, char flags) {
+extern "C" void* sub_14012dd70(DescriptionBox* self, unsigned flags) {
     self->Destruct();
     if ((flags & 1) != 0)
         operator_delete_sized((void*)self, 0xf8u);

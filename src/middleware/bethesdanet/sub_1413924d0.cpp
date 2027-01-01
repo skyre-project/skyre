@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1413924d0_p) == 0x90, "Struct_1413924d0_p layout");
 }
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1413924d0(Struct_1413924d0_p* p, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_1413924d0(Struct_1413924d0_p* p, unsigned flags /* src: GUESS (medium) */) noexcept {
     try {
         void (*f1)(void*) = *(void (**)(void*))p->otherDeleter;
         if (f1)

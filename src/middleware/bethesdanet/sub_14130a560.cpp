@@ -5,9 +5,9 @@
 
 extern "C" char DAT_141ae8920[];
 extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
-extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void operator_delete_sized() throw(...);  // 1415a743c
 
-extern "C" char* sub_14130a560(char* self, char flags) {
+extern "C" char* sub_14130a560(char* self, unsigned flags) noexcept {
     *(void**)self = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach(self);
     if ((flags & 1) != 0) {

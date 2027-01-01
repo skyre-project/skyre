@@ -9,7 +9,7 @@ struct Struct_141026c60_handle {
 static_assert(sizeof(Struct_141026c60_handle) == 0x8, "Struct_141026c60_handle layout");
 }
 
-extern "C" void sub_141026c60(Struct_141026c60_handle* handle /* src: GUESS (medium) */) {
+extern "C" void sub_141026c60(Struct_141026c60_handle* handle /* src: GUESS (medium) */) noexcept {
     try {
         void* obj = handle->unk00;  // src: GUESS (medium)
         if (obj) {

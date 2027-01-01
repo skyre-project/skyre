@@ -14,7 +14,7 @@ extern "C" char DAT_1419e6bb8[];
 extern "C" char DAT_1419e6b78[];
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" void* sub_140b36f10(hkpSingleShapeContainer* shape /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+extern "C" void* sub_140b36f10(hkpSingleShapeContainer* shape /* src: GUESS (high) */, unsigned flags /* src: GUESS (high) */) {
     void** self = (void**)shape;
     self[0] = hkpSingleShapeContainer_vftable;
     void* child = self[1];

@@ -18,7 +18,7 @@ struct Guard {
 };
 }
 
-extern "C" char* sub_14135c720(Struct_141328320* self, char flags) {
+extern "C" char* sub_14135c720(Struct_141328320* self, unsigned flags) noexcept {
     Guard g = {(char*)self};
     self->unk00 = bnet_Mods_GetUploadStatusRequest_Base_vftable;
     void (*function)(void*) = *(void (**)(void*))(&self->callbackDeleter);

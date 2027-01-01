@@ -14,19 +14,17 @@ static_assert(sizeof(Struct_1412fae20_self) == 0x100, "Struct_1412fae20_self lay
 }
 extern "C" char DAT_141ae63e8[];
 extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
-extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void operator_delete_sized() throw(...);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void bnet_JobShard_dtor_f9f20(void* p);  // 1412f9f20
 
-extern "C" void* sub_1412fae20(Struct_1412fae20_self* self, char flags) {
-    try {
+extern "C" void* sub_1412fae20(Struct_1412fae20_self* self, unsigned flags) noexcept {
+    {
         CRT_EHVectorDestructorIterator(&self->jobShards, 0x40, 2, bnet_JobShard_dtor_f9f20);
         self->iProducerConsumerQueueJobVtbl = bnet_IProducerConsumerQueue_Job_vftable;
         bnet_TaskList_dtor((void**)self);
         if (flags & 1)
             ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x178u);
-    } catch (...) {
-        throw;
     }
     return self;
 }

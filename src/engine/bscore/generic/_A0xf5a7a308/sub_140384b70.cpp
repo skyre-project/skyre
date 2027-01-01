@@ -4,7 +4,7 @@
 extern "C" void OutputInfoStream_dtor(void* self);  // 140383c90
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" _A0xf5a7a308__OutputInfoStream* sub_140384b70(_A0xf5a7a308__OutputInfoStream* self, char flag /* src: GUESS (high) (bit 0 tested as delete-flag) */) {
+extern "C" _A0xf5a7a308__OutputInfoStream* sub_140384b70(_A0xf5a7a308__OutputInfoStream* self, unsigned flag /* src: GUESS (high) (bit 0 tested as delete-flag) */) {
     OutputInfoStream_dtor(self);
     if ((flag & 1) != 0)
         operator_delete_sized(self, 0x238);

@@ -8,7 +8,7 @@
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1418d89f0[];
 
-extern "C" _A0xfb1f2ecb__PhysicsWorldHandler* sub_1404b86f0(_A0xfb1f2ecb__PhysicsWorldHandler* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
+extern "C" _A0xfb1f2ecb__PhysicsWorldHandler* sub_1404b86f0(_A0xfb1f2ecb__PhysicsWorldHandler* self /* src: GUESS (high) */, unsigned flags /* src: GUESS (medium) */) noexcept {
     // held ref at +8; drop it and free the target when the count hits zero
     NiRefObject* held = (NiRefObject*)self->world;  // src: GUESS (medium)
     if (held && _InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1)

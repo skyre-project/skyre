@@ -7,7 +7,7 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
 // Vtable-setting teardown: optional callback, member cleanups, conditional deleting thunk (size 0x23040).
-extern "C" char* sub_14135fec0(Struct_141328320* self, char flags) {
+extern "C" char* sub_14135fec0(Struct_141328320* self, unsigned flags) noexcept {
     self->unk00 = bnet_Mods_ListCategoriesRequest_Base_vftable;
     void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (fn)

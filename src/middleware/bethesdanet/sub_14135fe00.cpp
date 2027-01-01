@@ -2,9 +2,9 @@
 // Resets a {object, deleter} pair: calls deleter(object) if set, then nulls the object slot.
 #include <windows.h>
 
-extern "C" void sub_14135fe00(void** ownedSlot /* src: GUESS (medium) */) {
+extern "C" void sub_14135fe00(void** ownedSlot /* src: GUESS (medium) */) noexcept {
     typedef void (*Fn)(void*);
-    try {
+    {
         Fn f = (Fn)ownedSlot[1];
         if (f) {
             f(ownedSlot[0]);
@@ -12,7 +12,5 @@ extern "C" void sub_14135fe00(void** ownedSlot /* src: GUESS (medium) */) {
         } else {
             ownedSlot[0] = 0;
         }
-    } catch (...) {
-        throw;
     }
 }

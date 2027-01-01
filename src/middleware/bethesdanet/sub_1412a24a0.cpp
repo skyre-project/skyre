@@ -3,7 +3,7 @@
 #include "types/Struct_1412817b0.h"
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1412a24a0(void* block /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_1412a24a0(void* block /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) noexcept {
     try {
         Struct_1412817b0* self = (Struct_1412817b0*)block;
         void (*f1)(void*) = *(void (**)(void*))(&self->answerDeleter);

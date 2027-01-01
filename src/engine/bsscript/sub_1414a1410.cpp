@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1414a1410_slot) == 0x8, "Struct_1414a1410_slot layou
 struct Opaque_1414a1410_object;
 
 
-extern "C" void sub_1414a1410(Struct_1414a1410_slot* slot /* src: GUESS (medium) */) {
+extern "C" void sub_1414a1410(Struct_1414a1410_slot* slot /* src: GUESS (medium) */) noexcept {
     Opaque_1414a1410_object* object;  // src: GUESS (low)
     try {
         object = (Opaque_1414a1410_object*)slot->allocation;

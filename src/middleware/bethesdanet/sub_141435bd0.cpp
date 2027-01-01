@@ -24,7 +24,7 @@ extern "C" char DAT_141b16500[];
 extern "C" char DAT_141ae8920[];
 extern "C" char DAT_141afd3e0[];
 
-extern "C" void* sub_141435bd0(Struct_141435bd0_self* self, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_141435bd0(Struct_141435bd0_self* self, unsigned flags /* src: GUESS (medium) */) noexcept {
     *(void**)self = bnet_TerminateNotificationsOperation_vftable;
     self->unk18 = bnet_TerminateNotificationsOperation_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk18);

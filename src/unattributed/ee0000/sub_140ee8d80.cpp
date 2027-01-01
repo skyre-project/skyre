@@ -2,12 +2,12 @@
 // sub_140ee8d80: vector deleting destructor (array cookie at a1-8; flags bit1=free, bit2=array dtor)
 #include "types/_nested.h"
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long) throw(...);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void*, unsigned long long);  // 1415a7f50
 
-extern "C" char* sub_140ee8d80(char* self /* src: GUESS (medium) */, char flags /* src: GUESS (high) */) {
-    try {
+extern "C" char* sub_140ee8d80(char* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (high) */) noexcept {
+    {
         // flags bit 2: array, element count stored in the 8 bytes before self
         if ((flags & 2) != 0) {
             CRT_EHVectorDestructorIterator(self, 8, *(unsigned long long*)(self - 8), (void (*)(void*))BSFixedString_Release);  // src: GUESS (low)
@@ -22,7 +22,5 @@ extern "C" char* sub_140ee8d80(char* self /* src: GUESS (medium) */, char flags 
                 ((void (*)(void*, unsigned long long))operator_delete_sized)(self, 0x8);
             return self;  // src: GUESS (low)
         }
-    } catch (...) {
-        throw;
     }
 }

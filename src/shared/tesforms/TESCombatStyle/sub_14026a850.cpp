@@ -8,7 +8,7 @@ extern "C" char DAT_1418100b8[];
 extern "C" char DAT_1417df350[];
 
 // Stores the vtable pointer into the factory object before and after the size-0x50 allocation call.
-extern "C" void* sub_14026a850(void** factory /* src: GUESS (medium) */) {
+extern "C" void* sub_14026a850(void** factory /* src: GUESS (medium) */) noexcept {
     try {
         *factory = ConcreteFormFactory_TESCombatStyle_80_vftable;
         IFormFactory_UnregisterFormFactory(0x50);

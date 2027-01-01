@@ -7,7 +7,7 @@ extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e
 extern "C" char DAT_14181f2d8[];
 extern "C" char DAT_1417df350[];
 
-extern "C" void** sub_1402a67a0(void** self /* src: GUESS (medium) */) {
+extern "C" void** sub_1402a67a0(void** self /* src: GUESS (medium) */) noexcept {
     try {
         *self = ConcreteFormFactory_TESImageSpace_89_vftable;
         // sub_1401e2e40 = TESForm::ClearFormFactoryEntry; registers form type 0x59 for this factory

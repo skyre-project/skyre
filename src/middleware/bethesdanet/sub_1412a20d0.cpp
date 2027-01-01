@@ -17,8 +17,8 @@ extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_1412a20d0(Struct_1412a20d0_a1* item /* src: GUESS (medium) */) {
-    try {
+extern "C" long long sub_1412a20d0(Struct_1412a20d0_a1* item /* src: GUESS (medium) */) noexcept {
+    {
         void* ownedPtr = item->ownedPtr;
         if (ownedPtr) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
@@ -28,7 +28,5 @@ extern "C" long long sub_1412a20d0(Struct_1412a20d0_a1* item /* src: GUESS (medi
             item->unk5628 = 0;
         }
         return bnet_Catalog_BundlePreview_dtor(item);
-    } catch (...) {
-        throw;
     }
 }

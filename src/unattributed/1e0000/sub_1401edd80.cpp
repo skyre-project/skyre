@@ -3,12 +3,12 @@
 #include "types/_nested.h"
 extern "C" void TESModelTextureSwap_AlternateTexture_dtor(void* p);  // 1401edd70
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long) throw(...);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void*, unsigned long long);  // 1415a7f50
 
 // Array header sits 8 bytes before the element data when flag bit 1 is set.
-extern "C" char* sub_1401edd80(char* elements /* src: GUESS (medium) */, unsigned char flags /* src: GUESS (medium) */) {
+extern "C" char* sub_1401edd80(char* elements /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) noexcept {
     if ((flags & 2) != 0) {
         // CRT_EHVectorDestructorIterator: runs sub_1401edd70 over each element.
         CRT_EHVectorDestructorIterator(elements, 0x18, *(unsigned long long*)(elements - 8), (void (*)(void*))TESModelTextureSwap_AlternateTexture_dtor);  // src: GUESS (low)

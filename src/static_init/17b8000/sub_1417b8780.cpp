@@ -12,7 +12,7 @@ extern "C" long long DAT_143356b40;
 extern "C" char DAT_143356b28;
 extern "C" char DAT_143356b18;
 
-extern "C" void* sub_1417b8780() {
+extern "C" void* sub_1417b8780() noexcept {
     Opaque_1417b8780_result* result;
     try {
         result = (Opaque_1417b8780_result*)(std_Tree_clear_ff980(&DAT_143357f78));

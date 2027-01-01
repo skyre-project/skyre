@@ -11,7 +11,7 @@ static_assert(sizeof(Struct_140be37b0_self) == 0x10, "Struct_140be37b0_self layo
 }
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" void sub_140be37b0(Struct_140be37b0_self* self /* src: GUESS (high) */) {
+extern "C" void sub_140be37b0(Struct_140be37b0_self* self /* src: GUESS (high) */) noexcept {
     try {
         RefObj* ref = (RefObj*)self->ref;  // src: GUESS (medium)
         if (ref)

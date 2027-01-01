@@ -2,8 +2,8 @@
 // sub_141360fc0: if a1[1] is non-null, call it with a1[0], then zero a1[0]; return the result.
 typedef void* (*FnT)(void*);
 
-extern "C" void* sub_141360fc0(void** ownedSlot /* src: GUESS (medium) */) {
-    try {
+extern "C" void* sub_141360fc0(void** ownedSlot /* src: GUESS (medium) */) noexcept {
+    {
         void* result = ownedSlot[1];
         if (result) {
             result = ((FnT)result)(ownedSlot[0]);
@@ -12,7 +12,5 @@ extern "C" void* sub_141360fc0(void** ownedSlot /* src: GUESS (medium) */) {
             ownedSlot[0] = 0;
         }
         return result;
-    } catch (...) {
-        throw;
     }
 }

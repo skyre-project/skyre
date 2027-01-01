@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140a0d3b0_a1) == 0x20, "Struct_140a0d3b0_a1 layout")
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141994ec0[];
 
-extern "C" void* sub_140a0d3b0(Struct_140a0d3b0_a1* self, char flags) {
+extern "C" void* sub_140a0d3b0(Struct_140a0d3b0_a1* self, unsigned flags) {
     Struct_140a0d3b0_v4* unk18 = (Struct_140a0d3b0_v4*)self->unk18;
     if (unk18 && _InterlockedExchangeAdd((volatile long*)&unk18->refCount, -1) == 1)
         (*(void (**)(void*, int))(unk18->vtbl))(unk18, 1);

@@ -5,15 +5,13 @@ struct Slot {
     void (*fn)(void*);
 };
 
-extern "C" void sub_1413b9610(Slot* ownedSlot /* src: GUESS (medium) */) {
-    try {
+extern "C" void sub_1413b9610(Slot* ownedSlot /* src: GUESS (medium) */) noexcept {
+    {
         if (ownedSlot->fn) {
             ownedSlot->fn(ownedSlot->obj);
             ownedSlot->obj = 0;
         } else {
             ownedSlot->obj = 0;
         }
-    } catch (...) {
-        throw;
     }
 }

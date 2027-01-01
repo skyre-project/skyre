@@ -23,9 +23,9 @@ extern "C" void bnet_FixedVector_clear_74840(char* self);  // 141274840
 extern "C" void std_vector_dtor_6e7a0(void* self);  // 14126e7a0
 extern "C" void bnet_AccountRecord_dtor(char* self) noexcept;  // 14126ee30
 extern "C" long long bnet_Mods_ContentBase_dtor(char* self);  // 14126eab0
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
 
-extern "C" long long sub_14126ea10(Struct_14126ea10_a1* self /* src: GUESS (medium) */) {
+extern "C" long long sub_14126ea10(Struct_14126ea10_a1* self /* src: GUESS (medium) */) noexcept {
     std_vector_dtor_73d50((char*)&self->extraList);
     CRT_EHVectorDestructorIterator(&self->lists, 0x18, 0xC, (void (*)(void*))std_vector_dtor_6e7a0);
     bnet_FixedVector_clear_74840((char*)&self->items);

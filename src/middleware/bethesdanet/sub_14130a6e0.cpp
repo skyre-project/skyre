@@ -16,7 +16,7 @@ extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 
-extern "C" char* sub_14130a6e0(Struct_14130a390* self, char flags /* src: GUESS (medium) */) {
+extern "C" char* sub_14130a6e0(Struct_14130a390* self, unsigned flags /* src: GUESS (medium) */) noexcept {
     self->unk00 = DAT_141ae8948;
     self->unk18 = DAT_141ae8998;
     self->unk120 = DAT_141ae89a8;

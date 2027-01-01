@@ -4,7 +4,7 @@
 extern "C" void BSScript_IFunctionArguments_dtor(void* a);  // 141496cd0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" _A0x025735f6__PlayerBowShotArguments* sub_1409f0b60(_A0x025735f6__PlayerBowShotArguments* self /* src: GUESS (medium) */, char flags /* src: GUESS (low) */) {
+extern "C" _A0x025735f6__PlayerBowShotArguments* sub_1409f0b60(_A0x025735f6__PlayerBowShotArguments* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */) {
     BSScript_IFunctionArguments_dtor(self);  // src: GUESS (low)
     // flag bit 0 set: this is the deleting variant, so free the 0x18-byte block
     if ((flags & 1) != 0)

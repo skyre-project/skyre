@@ -4,7 +4,7 @@ struct CII;
 extern "C" void CombatInventoryItem_dtor_2cd30(void* self);  // 14082cd30
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
-extern "C" CII* sub_1408425c0(CII* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+extern "C" CII* sub_1408425c0(CII* self /* src: GUESS (high) */, unsigned flags /* src: GUESS (high) */) {
     CombatInventoryItem_dtor_2cd30(self);
     // flags bit 0 selects freeing the 0x50-byte block
     if ((flags & 1) != 0)

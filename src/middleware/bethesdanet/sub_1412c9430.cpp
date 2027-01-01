@@ -4,7 +4,7 @@
 #include "types/Struct_1412817b0.h"
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1412c9430(Struct_1412817b0* self, char flags) {
+extern "C" void* sub_1412c9430(Struct_1412817b0* self, unsigned flags) noexcept {
     try {
         void (*function)(void*) = *(void (**)(void*))(&self->answerDeleter);
         if (function)

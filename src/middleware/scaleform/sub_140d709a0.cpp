@@ -3,7 +3,7 @@
 extern "C" void GMsgFormat_dtor(char* self);  // 140d70780
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" char* sub_140d709a0(char* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" char* sub_140d709a0(char* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     GMsgFormat_dtor(self);
     if ((flags & 1) != 0)
         ((void (*)(char*, unsigned))operator_delete_sized)(self, 0x3f8);

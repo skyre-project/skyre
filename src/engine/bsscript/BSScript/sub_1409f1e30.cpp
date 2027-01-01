@@ -14,7 +14,7 @@ extern long long DAT_143259168;
 extern int DAT_143259170;  // thread-safe static guard
 }
 
-extern "C" void* sub_1409f1e30(void) {
+extern "C" void* sub_1409f1e30(void) noexcept {
     if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
         _Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {

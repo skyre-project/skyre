@@ -7,7 +7,7 @@
 struct Opaque_1406bb070_block;
 
 // Known as MemoryManager::Deallocate; the block is freed with the aligned flag set.
-extern "C" void sub_1406bb070(Opaque_1406bb070_block* block /* src: GUESS (medium) */) {
+extern "C" void sub_1406bb070(Opaque_1406bb070_block* block /* src: GUESS (medium) */) noexcept {
     try {
         MemoryManager::Instance().Deallocate(block, true);
     } catch (...) {

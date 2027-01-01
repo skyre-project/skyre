@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1409f0ca0_holder) == 0x28, "Struct_1409f0ca0_holder 
 extern "C" void BSScript_IFunctionArguments_dtor(void* a);  // 141496cd0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" _A0x025735f6__SingleObjectRefrHandleArgument* sub_1409f0ca0(_A0x025735f6__SingleObjectRefrHandleArgument* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" _A0x025735f6__SingleObjectRefrHandleArgument* sub_1409f0ca0(_A0x025735f6__SingleObjectRefrHandleArgument* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) noexcept {
     Struct_1409f0ca0_holder* holder = (Struct_1409f0ca0_holder*)self->refr;  // src: GUESS (medium) (pointer at +8 holds a refcounted block)
     if (holder) {
         NiRefObject* obj = (NiRefObject*)&holder->refCounted;  // src: GUESS (medium) (control block inside holder)

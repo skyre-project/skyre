@@ -6,7 +6,7 @@
 extern "C" char DAT_141b5aaf0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" void* sub_140144080(UI_topBar* self, char flags) {
+extern "C" void* sub_140144080(UI_topBar* self, unsigned flags) {
   *(void**)self = (void*)UI_bar_vftable;
   self->Destruct();
   if (flags & 1)

@@ -2,8 +2,8 @@
 // sub_14131fbc0: if p[1] is set, r = p[1](p[0]); then p[0] = 0; return r (p[1] when null)
 #include <windows.h>
 extern "C" void* sub_14131fbc0(void** self);
-extern "C" void* sub_14131fbc0(void** self /* src: GUESS (high) */) {
-    try {
+extern "C" void* sub_14131fbc0(void** self /* src: GUESS (high) */) noexcept {
+    {
         void* (*result)(void*) = (void* (*)(void*))self[1];
         if (result) {
             result = (void* (*)(void*))result(self[0]);
@@ -12,7 +12,5 @@ extern "C" void* sub_14131fbc0(void** self /* src: GUESS (high) */) {
             self[0] = 0;
         }
         return (void*)result;
-    } catch (...) {
-        throw;
     }
 }

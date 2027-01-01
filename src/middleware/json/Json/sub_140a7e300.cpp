@@ -6,7 +6,7 @@ extern "C" char DAT_1419b59c8[];
 extern "C" void Json_Reader_dtor_7c890(void*);  // 140a7c890
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_140a7e300(Json__OurCharReader* self, char flag) {
+extern "C" void* sub_140a7e300(Json__OurCharReader* self, unsigned flag) {
     Json_Reader_dtor_7c890(&self->reader_);
     *(void**)self = Json_CharReader_vftable;
     if ((flag & 1) != 0)

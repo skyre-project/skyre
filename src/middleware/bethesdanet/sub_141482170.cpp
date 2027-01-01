@@ -20,7 +20,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141b20a08[];
 extern "C" char DAT_141afd3e0[];
 
-extern "C" void* sub_141482170(Struct_141482170_a1* self, char flags) {
+extern "C" void* sub_141482170(Struct_141482170_a1* self, unsigned flags) noexcept {
     *(void**)self = bnet_BaseCallbackJob_SecureSocket_vftable;
     void (*function)(void*) = *(void (**)(void*))(&self->deleter);
     if (function)

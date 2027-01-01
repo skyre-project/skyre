@@ -22,8 +22,8 @@ typedef void* (*fn_t)(void*);
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_14128b440(Struct_14128b440_self* self) {
-    try {
+extern "C" void* sub_14128b440(Struct_14128b440_self* self) noexcept {
+    {
         void* p = self->itemsBegin;
         if (p) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
@@ -38,7 +38,5 @@ extern "C" void* sub_14128b440(Struct_14128b440_self* self) {
             r = f(self->resource);
         self->resource = 0;
         return r;
-    } catch (...) {
-        throw;
     }
 }

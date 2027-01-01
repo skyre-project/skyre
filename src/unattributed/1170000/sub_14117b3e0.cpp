@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_14117b3e0_self) == 0x20, "Struct_14117b3e0_self layo
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_14117b3e0(Struct_14117b3e0_self* obj /* src: GUESS (high) */) {
+extern "C" void sub_14117b3e0(Struct_14117b3e0_self* obj /* src: GUESS (high) */) noexcept {
     try {
         Struct_14117b3e0_self* self = obj;
         Opaque_14117b3e0_child* child = (Opaque_14117b3e0_child*)self->refObject;  // src: GUESS (medium) (field at +0x18 passed to release helper)

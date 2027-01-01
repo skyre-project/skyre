@@ -9,6 +9,6 @@ struct Callable {
 };
 }
 
-extern "C" void sub_1405761b0(const Callable* self, void* const* context, const bool* flag, const char* const* text, GFxValue& value) {
+extern "C" void sub_1405761b0(const Callable* self, void* const* context, const bool* flag, const char* const* text, GFxValue& value) noexcept {
     self->target(*context, *flag, *text, value);
 }

@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long* sub_14010fc00(long long* pointerSlot /* src: GUESS (medium) */) {
+extern "C" long long* sub_14010fc00(long long* pointerSlot /* src: GUESS (medium) */) noexcept {
     try {
         void* bufferBase = (void*)*pointerSlot;
         if (bufferBase) {

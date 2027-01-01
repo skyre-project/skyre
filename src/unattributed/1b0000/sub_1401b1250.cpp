@@ -3,7 +3,7 @@
 #include "types/BSTEventSource.h"
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
+extern "C" void BSTArrayHeapAllocator_dtor(void*) throw(...);  // 140ce0f30
 
 namespace {
 struct TailRelease {
@@ -13,7 +13,7 @@ struct TailRelease {
 };
 }
 
-extern "C" void sub_1401b1250(BSTEventSource* self /* src: GUESS (high) */) {
+extern "C" void sub_1401b1250(BSTEventSource* self /* src: GUESS (high) */) noexcept {
     TailRelease tail_guard(((char*)self));  // src: GUESS (medium) runs final release on scope exit
     if (self->pendingUnregisters.data) {
         BSTArrayHeapAllocator_Deallocate(&self->pendingUnregisters);

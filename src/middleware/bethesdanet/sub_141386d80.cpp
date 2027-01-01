@@ -41,7 +41,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void bnet_JobShard_dtor_f9f20(void* p);  // 1412f9f20
 
-extern "C" void* sub_141386d80(void* self, char flags) {
+extern "C" void* sub_141386d80(void* self, unsigned flags) noexcept {
     Struct_141386d80_b* b = (Struct_141386d80_b*)self;
     b->vtbl = bnet_UserProcessor_vftable;
     b->jobCollectionVtable = bnet_UserProcessor_vftable_for_IJobCollection;

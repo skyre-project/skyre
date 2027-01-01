@@ -60,7 +60,7 @@ struct Actor;
 struct TESForm;
 extern "C" unsigned int DAT_1420bb118;
 extern "C" char* DAT_143230778;
-extern "C" bool BSTArray_SetCount_7fe90(void* arr, unsigned int want);  // 14017fe90
+extern "C" bool BSTArray_SetSize_7fe90(void* arr, unsigned int want);  // 14017fe90
 extern "C" unsigned char Actor_HasSpell(void* self, TESForm* spell, Actor* a3);  // 1406d7710
 extern "C" unsigned char Actor_HasShout(char* a, __int64 aw2);  // 1406d7750
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
@@ -305,7 +305,7 @@ void MagicFavorites::ValidateFavorites() {
     Container* self = (Container*)this;
     unsigned int oldSize = self->arr2.size;
     if (oldSize < iNumHotkeys_Controls) {
-        BSTArray_SetCount_7fe90(&self->arr2, iNumHotkeys_Controls);
+        BSTArray_SetSize_7fe90(&self->arr2, iNumHotkeys_Controls);
         while (oldSize < self->arr2.size) {
             ((void**)self->arr2.data)[oldSize++] = nullptr;
         }

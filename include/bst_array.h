@@ -15,8 +15,12 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void* base, void* functor,
 extern "C" void* BSTArrayBase_ctor(void* base) throw(...);  // 140ce0970: BSTArrayBase::BSTArrayBase
 extern "C" void* BSTArrayHeapAllocator_ctor(void* allocator) throw(...);  // 140ce0cb0: BSTArrayHeapAllocator::BSTArrayHeapAllocator
 extern "C" void BSTArrayBase_dtor_e0ca0(void* base) throw(...);  // 140ce0ca0: BSTArrayBase::~BSTArrayBase
+extern "C" bool BSTArrayHeapAllocator_Allocate(void* array, unsigned int count, unsigned int itemSize) throw(...);  // 140ce0cd0
+extern "C" bool BSTArrayHeapAllocator_Reallocate(void* array, unsigned int count, unsigned int front, unsigned int gap, unsigned int tail, unsigned int itemSize) throw(...);  // 140ce0d50: keeps `front` items at the start and `tail` items at the end
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* array) throw(...);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* allocator);  // 140ce0f30: BSTArrayHeapAllocator::~BSTArrayHeapAllocator
+extern "C" bool BSScrapArrayAllocator_Allocate(void* array, unsigned int count, unsigned int itemSize) throw(...);  // 140ce1010
+extern "C" bool BSScrapArrayAllocator_Reallocate(void* array, unsigned int count, unsigned int front, unsigned int gap, unsigned int tail, unsigned int itemSize) throw(...);  // 140ce10a0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* array) throw(...);  // 140ce11f0
 
 namespace bst_array {
@@ -46,6 +50,8 @@ struct HeapAllocator {
     unsigned int capacity;  // 08
     unsigned int pad0C;     // 0C
     static __forceinline void** FunctorVtable() { return vtbl_1417e16e8; }
+    __forceinline bool Allocate(unsigned int count, unsigned int itemSize) { return BSTArrayHeapAllocator_Allocate(this, count, itemSize); }
+    __forceinline bool Reallocate(unsigned int count, unsigned int oldSize, unsigned int itemSize) { return BSTArrayHeapAllocator_Reallocate(this, count, oldSize, 0, 0, itemSize); }
     __forceinline void Deallocate() { BSTArrayHeapAllocator_Deallocate(this); }
     __forceinline HeapAllocator() { BSTArrayHeapAllocator_ctor(this); }
     __forceinline ~HeapAllocator() { BSTArrayHeapAllocator_dtor(this); }
@@ -57,6 +63,8 @@ struct ScrapAllocator {
     unsigned int capacity;  // 10
     unsigned int pad14;     // 14
     static __forceinline void** FunctorVtable() { return vtbl_1417efb40; }
+    __forceinline bool Allocate(unsigned int count, unsigned int itemSize) { return BSScrapArrayAllocator_Allocate(this, count, itemSize); }
+    __forceinline bool Reallocate(unsigned int count, unsigned int oldSize, unsigned int itemSize) { return BSScrapArrayAllocator_Reallocate(this, count, oldSize, 0, 0, itemSize); }
     __forceinline void Deallocate() { BSScrapArrayAllocator_Deallocate(this); }
 };
 
@@ -83,6 +91,21 @@ template <class T, class Allocator, class Base> struct Array : Allocator, Base {
         unsigned int index = AddUninitialized();
         if (index != kNoRoom) new (&((T*)this->data)[index]) T(item);
         return index;
+    }
+    // makes room for `count` items and counts them as there, without constructing them -> false: no memory
+    __forceinline bool SetSize(unsigned int count) {
+        bool done = true;
+        if (count) {
+            const unsigned int oldSize = this->size;
+            if (count == oldSize) {
+                this->size = count;
+                return done;
+            }
+            if (count > this->capacity)
+                done = this->capacity == 0 ? this->Allocate(count, sizeof(T)) : this->Reallocate(count, oldSize, sizeof(T));
+        }
+        if (done) this->size = count;
+        return done;
     }
     // for items that need no destructor of their own
     __forceinline ~Array() {

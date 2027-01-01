@@ -3,7 +3,7 @@
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" char* sub_1413dbb30(char* self, char flag) {
+extern "C" char* sub_1413dbb30(char* self, unsigned flag) {
     bnet_Request_dtor_283c0(self);
     if ((flag & 1) != 0)
         ((void (*)(char*, unsigned int))operator_delete_sized)(self, 0x21fc0u);

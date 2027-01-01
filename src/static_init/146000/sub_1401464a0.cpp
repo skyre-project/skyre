@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-extern "C" void MagicItem_dtor_500c0(char* self);  // 1401500c0
+extern "C" void MagicItem_dtor_500c0(char* self) throw(...);  // 1401500c0
 extern "C" void EnchantmentItem_ClearData_51700(char* self);  // 140151700
 extern "C" void* BGSDestructibleObjectForm_dtor_d26f0(void** self);  // 1401d26f0
 extern "C" void** BGSMessageIcon_dtor_d91a0(void** self);  // 1401d91a0
@@ -105,7 +105,7 @@ struct AlchemyItemLayout : B000, B090, B0C8, B0D8, B0F0, B100, B110, B120 {
 
 } // namespace
 
-extern "C" void* sub_1401464a0(AlchemyItemLayout* self, unsigned int flags) {
+extern "C" void* sub_1401464a0(AlchemyItemLayout* self, unsigned int flags) noexcept {
     self->AlchemyItemLayout::~AlchemyItemLayout();
     if (flags & 1) {
         operator_delete_sized(self, 0x168);

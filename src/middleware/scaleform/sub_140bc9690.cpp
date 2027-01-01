@@ -15,11 +15,11 @@ static_assert(sizeof(Struct_140bc9690_self) == 0x110, "Struct_140bc9690_self lay
 }
 extern "C" void BSTArray_NiPointer_dtor_d7de0(void* p);  // 140bd7de0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
-extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void operator_delete_sized() throw(...);  // 1415a743c
 extern "C" void NiPointer_Release_55d00(void* p);  // 140555d00
 extern "C" char DAT_141a06300[];
 
-extern "C" void* sub_140bc9690(Struct_140bc9690_self* self /* src: GUESS (medium) */, char flags) {
+extern "C" void* sub_140bc9690(Struct_140bc9690_self* self /* src: GUESS (medium) */, unsigned flags) noexcept {
     BSTArray_NiPointer_dtor_d7de0(&self->pointerArray);
     CRT_EHVectorDestructorIterator(&self->smartPointers, 8, 0x1E, NiPointer_Release_55d00);
     self->vtbl = bhkIWorldStepListener_vftable;

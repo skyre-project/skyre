@@ -21,7 +21,7 @@ extern "C" void BSFixedString_Release(void* e);  // 140eb1100
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* a);  // 140ce0ed0
 extern "C" void sub_140bec720(void* self);
 
-extern "C" void sub_140bebdd0(Struct_140bebdd0* self) {
+extern "C" void sub_140bebdd0(Struct_140bebdd0* self) noexcept {
     long long elementBuf = (long long)self->unk00;  // src: GUESS (medium) -- element buffer of the array at +0
     if (elementBuf != 0) {
         if (self->entryCount != 0) {

@@ -7,7 +7,7 @@ extern "C" void ShaderReferenceEffect_ClearRefPairArray(void* self, bool flag); 
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 
-extern "C" void sub_1405e1b70(clib::BSTArray<void>* self) {
+extern "C" void sub_1405e1b70(clib::BSTArray<void>* self) noexcept {
     typedef void (*Fn1)(void*);
     try {
         ShaderReferenceEffect_ClearRefPairArray(self, true);

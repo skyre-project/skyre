@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_14129a320_p) == 0x18, "Struct_14129a320_p layout");
 }
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_14129a320(void* self, char flags) {
+extern "C" void* sub_14129a320(void* self, unsigned flags) noexcept {
     Struct_14129a320_p* p = (Struct_14129a320_p*)self;
     void (*fn)(void*) = *(void (**)(void*))(&p->deleter);
     try {

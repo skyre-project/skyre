@@ -13,7 +13,7 @@ struct Dec {
     ~Dec() { _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
 };
 }
-extern "C" void* sub_140f89aa0(NiUVData* self /* src: GUESS (high) */) {
+extern "C" void* sub_140f89aa0(NiUVData* self /* src: GUESS (high) */) noexcept {
     Dec d;
     (*(void**)self) = NiUVData_vftable;
     void* obj18 = self->uOffsetKeys;  // src: GUESS (medium) held object released via slot unk20

@@ -22,7 +22,7 @@ struct Buf24;
 extern "C" void BGSTerrainVisibilityData_dtor(void* pp);  // 14051cf40
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" void sub_1402b7850(Struct_1402b7850_self* self /* src: GUESS (medium) */) {
+extern "C" void sub_1402b7850(Struct_1402b7850_self* self /* src: GUESS (medium) */) noexcept {
     Opaque_1402b7850_ownedBlock* ownedBlock = (Opaque_1402b7850_ownedBlock*)self->ownedBlock;  // src: GUESS (medium) // block owned by self, released below
     // MemoryManager::Deallocate(mm, ownedBlock, false)
     MemoryManager::Instance().Deallocate(ownedBlock, false);

@@ -3,12 +3,12 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_141a65d78[];
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
-extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
+extern "C" void operator_delete_array_sized(void* block, unsigned long long size) throw(...);  // 1415a7f50
 extern "C" long long NiPointer_Release_b46f0(void*);  // 140fb46f0
 
 // NiTArray<NiPointer<NiGeometry>> scalar-deleting-style dtor body: reset vtable, destroy elements, free block.
-extern "C" void** sub_140fb4780(clib::NiTArray<void>* self /* src: GUESS (high) */) {
-    try {
+extern "C" void** sub_140fb4780(clib::NiTArray<void>* self /* src: GUESS (high) */) noexcept {
+    {
         void** vtable = (void**)NiTArray_NiPointer_NiGeometry_NiTNewInterface_NiPointer_NiGeometry_vftable;  // src: GUESS (medium)
         self->__vftable = NiTArray_NiPointer_NiGeometry_NiTNewInterface_NiPointer_NiGeometry_vftable;
         unsigned long long dataPtr = (unsigned long long)self->data;  // src: GUESS (medium)
@@ -19,7 +19,5 @@ extern "C" void** sub_140fb4780(clib::NiTArray<void>* self /* src: GUESS (high) 
             return ((void** (*)(void*, unsigned long long))operator_delete_array_sized)(header, 8 * (*header) + 8);
         }
         return vtable;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
 }

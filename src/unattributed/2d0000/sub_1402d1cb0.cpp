@@ -6,7 +6,7 @@
 // Opaque_1402d1cb0_block: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402d1cb0_block;
 
-extern "C" void sub_1402d1cb0(Opaque_1402d1cb0_block* block /* src: GUESS (high) */) {
+extern "C" void sub_1402d1cb0(Opaque_1402d1cb0_block* block /* src: GUESS (high) */) noexcept {
     try {
         // Initialise the MemoryManager singleton on first use (state 2 means ready).
         MemoryManager::Instance().Deallocate(block, true);

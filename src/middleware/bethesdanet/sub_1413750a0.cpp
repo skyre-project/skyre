@@ -27,7 +27,7 @@ extern "C" void bnet_Buffer_Close_434a0(void*);  // 1413434a0
 extern "C" void BaseFileDownloader_dtor(void*);  // 14137a730
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1413750a0(Struct_1413750a0_p* p, unsigned char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_1413750a0(Struct_1413750a0_p* p, unsigned flags /* src: GUESS (medium) */) {
     p->vtbl = bnet_StreamRequest_vftable;
     p->streamRequestVtbl = bnet_StreamRequest_vftable_for_IJobCollection;
     p->unk120 = bnet_StreamRequest_vftable_for_Observable;

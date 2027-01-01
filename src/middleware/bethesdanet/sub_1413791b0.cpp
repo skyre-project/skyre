@@ -3,7 +3,7 @@
 extern "C" void bnet_SimpleDownloadRequest_dtor_78a40(char* self);  // 141378a40
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1413791b0(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_1413791b0(void* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     ((void (*)(void*))bnet_SimpleDownloadRequest_dtor_78a40)(self);
     if ((flags & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x21fe0u);

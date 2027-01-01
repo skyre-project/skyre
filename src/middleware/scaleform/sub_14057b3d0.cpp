@@ -6,7 +6,7 @@
 
 extern "C" char DAT_1418ef260[];  // vtable of GFxState
 
-extern "C" GFxFunctionHandler* sub_14057b3d0(GFxFunctionHandler* self, unsigned flags) {
+extern "C" GFxFunctionHandler* sub_14057b3d0(GFxFunctionHandler* self, unsigned flags) noexcept {
     self->__vftable = GFxFunctionHandler_vftable;
     GRefCountImplCore_dtor_f3100(self);
     gfx::FinishDelete(self, flags, 0x10);

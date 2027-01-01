@@ -27,7 +27,7 @@ extern "C" void UploadOperation_dtor(void*);  // 1413dc790
 extern "C" void operator_delete_sized();  // 1415a743c
 
 // Object init: set vtables at +0x0/+0x18/+0x120/+0x148, init members at +0x11d0 and +0x210, base init, optional thunk call (flag bit 0).
-extern "C" void* sub_1413436b0(Struct_1413436b0_self* self, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_1413436b0(Struct_1413436b0_self* self, unsigned flags /* src: GUESS (medium) */) {
     self->vtbl = bnet_WinHttpTransport_vftable;
     self->winHttpTransportVtbl = bnet_WinHttpTransport_vftable_for_IJobCollection;
     self->unk120 = bnet_WinHttpTransport_vftable_for_Observable;

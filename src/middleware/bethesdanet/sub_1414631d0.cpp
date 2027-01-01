@@ -18,7 +18,7 @@ extern "C" char DAT_141b1c918[];
 extern "C" char DAT_141b1c828[];
 extern "C" long long DAT_143356640;
 
-extern "C" void* sub_1414631d0(Struct_1414631d0_p* p, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_1414631d0(Struct_1414631d0_p* p, unsigned flags /* src: GUESS (medium) */) {
     void** self = (void**)p;
     ((void (*)(void*))&bnet_OwnedPointer_dtor_81d80)(&p->unk10);
     self[1] = bnet_SecureSocket_CounterBase_vftable;

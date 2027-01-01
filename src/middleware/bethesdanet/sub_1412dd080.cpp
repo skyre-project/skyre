@@ -2,8 +2,8 @@
 // Reset holder {obj, fn}: if fn, call fn(obj); zero obj; return fn's result.
 #include <windows.h>
 
-extern "C" void* sub_1412dd080(void** self /* src: GUESS (medium) */) {
-    try {
+extern "C" void* sub_1412dd080(void** self /* src: GUESS (medium) */) noexcept {
+    {
         void* result = self[1];
         if (result) {
             result = ((void* (*)(void*))result)(self[0]);
@@ -12,7 +12,5 @@ extern "C" void* sub_1412dd080(void** self /* src: GUESS (medium) */) {
             self[0] = 0;
         }
         return result;
-    } catch (...) {
-        throw;
     }
 }

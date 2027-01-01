@@ -26,7 +26,7 @@ extern "C" char DAT_141b20a08[];
 extern "C" char DAT_141afd3e0[];
 
 // Constructs/tears down an object with embedded subobjects; optionally frees it (flag bit 0).
-extern "C" char* sub_141482830(Struct_141482830_self* self, char flag) {
+extern "C" char* sub_141482830(Struct_141482830_self* self, unsigned flag) noexcept {
     self->vtbl = DAT_141b20a88;
     self->observable = DAT_141b20ac8;
     bnet_Subscription_Detach((char*)&self->observable);

@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_1412bc3b0_p) == 0x18, "Struct_1412bc3b0_p layout");
 }
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" long long sub_1412bc3b0(long long block /* src: GUESS (medium) */, char flags) {
+extern "C" long long sub_1412bc3b0(long long block /* src: GUESS (medium) */, unsigned flags) noexcept {
     Struct_1412bc3b0_p* p = (Struct_1412bc3b0_p*)block;
     try {
         void (*fn)(void*) = *(void (**)(void*))(&p->deleter);

@@ -5,7 +5,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" void sub_14091c560(clib::BSTArray<void>* list /* src: GUESS (medium) */) {
+extern "C" void sub_14091c560(clib::BSTArray<void>* list /* src: GUESS (medium) */) noexcept {
     try {
         void* slot;  // src: GUESS (low) address of the dword at +0x10
         if (list->data) {

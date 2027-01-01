@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_141379350_self) == 0x21FF0, "Struct_141379350_self l
 extern "C" void bnet_SimpleDownloadRequest_dtor_78a40(void* self);  // 141378a40
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_141379350(Struct_141379350_self* self, char flags) {
+extern "C" void* sub_141379350(Struct_141379350_self* self, unsigned flags) noexcept {
     try {
         void (*fn)(void*) = *(void (**)(void*))self->deleter;
         if (fn)

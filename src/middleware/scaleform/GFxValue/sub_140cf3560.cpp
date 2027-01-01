@@ -4,7 +4,7 @@
 extern "C" void GASFnCall_dtor(void*);  // 140cf3380
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_140cf3560(GASFnCall* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_140cf3560(GASFnCall* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     GASFnCall_dtor(self);
     if ((flags & 1) != 0)
         ((void (*)(void*, int))operator_delete_sized)(self, 0x40);

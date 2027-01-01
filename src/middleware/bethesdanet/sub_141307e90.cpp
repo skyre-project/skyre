@@ -2,9 +2,9 @@
 // sub_141307e90: if self[1] is set, call it with self[0], clear self[0], return the call result.
 #include <windows.h>
 
-extern "C" void* sub_141307e90(void** self /* src: GUESS (medium) */) {
+extern "C" void* sub_141307e90(void** self /* src: GUESS (medium) */) noexcept {
     void* result;
-    try {
+    {
         result = self[1];
         if (result) {
             result = ((void* (*)(void*))result)(self[0]);
@@ -12,8 +12,6 @@ extern "C" void* sub_141307e90(void** self /* src: GUESS (medium) */) {
         } else {
             self[0] = 0;
         }
-    } catch (...) {
-        throw;
     }
     return result;
 }

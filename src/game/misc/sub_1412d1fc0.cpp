@@ -4,7 +4,7 @@
 extern "C" void bnet_Callback_dtor_d1870(void* p);  // 1412d1870
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" Callback* sub_1412d1fc0(Callback* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
+extern "C" Callback* sub_1412d1fc0(Callback* self /* src: GUESS (high) */, unsigned flags /* src: GUESS (medium) */) {
     bnet_Callback_dtor_d1870(self);  // src: GUESS (low)
     if ((flags & 1) != 0)
         operator_delete_sized(self, 0xce0u);

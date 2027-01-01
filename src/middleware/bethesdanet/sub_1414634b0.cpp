@@ -35,7 +35,7 @@ extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141afd3e0[];
 
-extern "C" void* sub_1414634b0(Struct_1414634b0_a1* result, char flags) {
+extern "C" void* sub_1414634b0(Struct_1414634b0_a1* result, unsigned flags) noexcept {
     std_shared_ptr_dtor_84e80((void**)&result->unk70);
     void (*function)(void*) = *(void (**)(void*))(&result->unk58);
     if (function)

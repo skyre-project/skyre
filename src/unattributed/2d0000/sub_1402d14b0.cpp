@@ -8,7 +8,7 @@ extern "C" void crt_NiFree(const char* a);  // 140eaca30
 extern "C" char DAT_141824320[];
 extern "C" char DAT_1418242e0[];
 
-extern "C" void sub_1402d14b0(NiTMap* self /* src: GUESS (high) */) {
+extern "C" void sub_1402d14b0(NiTMap* self /* src: GUESS (high) */) noexcept {
     try {
         *((void**)self) = NiTMap_TESForm_Ptr_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6_vftable;
         BSTHashMap_Clear_d5c50(self);

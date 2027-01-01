@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1407a7ae0_self) == 0x30, "Struct_1407a7ae0_self layo
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 
-extern "C" void* sub_1407a7ae0(MovementPlannerAgentDirectControl* self /* src: GUESS (high) */) {
+extern "C" void* sub_1407a7ae0(MovementPlannerAgentDirectControl* self /* src: GUESS (high) */) noexcept {
     void* lock = ((Struct_1407a7ae0_self*)self)->lock;  // src: GUESS (medium)
     try {
         BSReadWriteLock_LockForRead(lock);

@@ -8,7 +8,7 @@ extern "C" char DAT_141832ba0[];
 extern "C" char DAT_1417df350[];
 
 // Constructor thunk: vptr is set to the concrete factory table, then reset to the base table after the call.
-extern "C" void** sub_140323320(void** self /* src: GUESS (medium) */) {
+extern "C" void** sub_140323320(void** self /* src: GUESS (medium) */) noexcept {
     try {
         *self = ConcreteFormFactory_BGSMenuIcon_8_vftable;
         IFormFactory_UnregisterFormFactory(8);

@@ -9,8 +9,8 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_141867170[];
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" void* sub_1407e9ce0(hkpFixedBufferCdPointCollector* self, char flags) {
-    try {
+extern "C" void* sub_1407e9ce0(hkpFixedBufferCdPointCollector* self, char flags) noexcept {
+    {
         *(void**)self = hkpCdPointCollector_vftable;
         if (flags & 1) {
             if (!(flags & 4)) {
@@ -20,8 +20,6 @@ extern "C" void* sub_1407e9ce0(hkpFixedBufferCdPointCollector* self, char flags)
             }
             ((void (*)(void*, int))crt_global_delete)(self, 0x20);
         }
-    } catch (...) {
-        throw;
     }
     return self;
 }

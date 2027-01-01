@@ -7,7 +7,7 @@ extern "C" void crt_NiFree(const char* a);  // 140eaca30
 extern "C" char DAT_141853898[];
 extern "C" char DAT_141853858[];
 
-extern "C" void sub_14038c310(NiTMap* self /* src: GUESS (high) */) {
+extern "C" void sub_14038c310(NiTMap* self /* src: GUESS (high) */) noexcept {
     try {
         // Install the first vtable, then run the base destructor (NiTMapBase::RemoveAll per known names).
         *(char**)self = NiTMap_NiAVObject_Ptr_bool_vftable;

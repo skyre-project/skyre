@@ -27,7 +27,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 extern "C" void* DAT_143243338;
 
-extern "C" void sub_1407dbdc0(Struct_1407dbdc0_self* self /* src: GUESS (medium) */) {
+extern "C" void sub_1407dbdc0(Struct_1407dbdc0_self* self /* src: GUESS (medium) */) noexcept {
     try {
         Struct_1407dbdc0_payload* payload = (Struct_1407dbdc0_payload*)&self->smallArray;  // src: GUESS (low)
         char* slot;  // src: GUESS (low)

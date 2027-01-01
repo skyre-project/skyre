@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140110680_v1) == 0x10, "Struct_140110680_v1 layout")
 extern "C" void* DAT_14369ad10;
 extern "C" void* DAT_14369ad18;
 extern "C" void std_Tree_Erase_10a30(void* root, long long* node);  // 140110a30
-extern "C" void* sub_140110680(void* object /* src: GUESS (low) */) {
+extern "C" void* sub_140110680(void* object /* src: GUESS (low) */) noexcept {
   try {
     Struct_140110680_v1* unk08 = (Struct_140110680_v1*)g_pNode_2;
     std_Tree_Erase_10a30(object, (long long*)unk08->root);

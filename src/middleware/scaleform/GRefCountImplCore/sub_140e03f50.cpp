@@ -16,7 +16,7 @@ extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void** sub_140e03f50(GFxLineStyle* self, char flags) {
+extern "C" void** sub_140e03f50(GFxLineStyle* self, unsigned flags) {
     GFxFillStyle* complexFill = self->pComplexFill;
     ((void**)self)[0] = GFxLineStyle_vftable;
     if (complexFill) {

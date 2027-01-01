@@ -3,7 +3,7 @@
 #include "types/Struct_1412817b0.h"
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
-extern "C" void* sub_141338400(void* self, char flags) {
+extern "C" void* sub_141338400(void* self, unsigned flags) noexcept {
     Struct_1412817b0* o = (Struct_1412817b0*)self;
     try {
         void (*f1)(void*) = *(void (**)(void*))(&o->answerDeleter);

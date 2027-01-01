@@ -4,8 +4,8 @@ struct Sub1413af2c0Obj {
     void* obj;
     void* (*fn)(void*);
 };
-extern "C" void* sub_1413af2c0(Sub1413af2c0Obj* ownedSlot /* src: GUESS (medium) */) {
-    try {
+extern "C" void* sub_1413af2c0(Sub1413af2c0Obj* ownedSlot /* src: GUESS (medium) */) noexcept {
+    {
         void* result = (void*)ownedSlot->fn;
         if (result) {
             result = ((void* (*)(void*))result)(ownedSlot->obj);
@@ -14,7 +14,5 @@ extern "C" void* sub_1413af2c0(Sub1413af2c0Obj* ownedSlot /* src: GUESS (medium)
             ownedSlot->obj = 0;
         }
         return result;
-    } catch (...) {
-        throw;
     }
 }

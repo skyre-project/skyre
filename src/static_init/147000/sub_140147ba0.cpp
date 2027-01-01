@@ -4,7 +4,7 @@
 #include "types/NiTStringMap.h"
 extern "C" void NiTStringTemplateMap_dtor_49460(NiTStringTemplateMap*);  // 140149460
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void* sub_140147ba0(NiTStringMap* self, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_140147ba0(NiTStringMap* self, unsigned flags /* src: GUESS (medium) */) {
     NiTStringTemplateMap_dtor_49460((NiTStringTemplateMap*)self);
     if (flags & 1)
         operator_delete_sized((void*)self, 0x28);

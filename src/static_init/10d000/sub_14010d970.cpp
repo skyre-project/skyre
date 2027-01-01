@@ -13,7 +13,7 @@ extern "C" void ClearRecordPool(void** v, bool release);  // 14010db70
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" void sub_14010d970(Struct_14010d970_self* self) {
+extern "C" void sub_14010d970(Struct_14010d970_self* self) noexcept {
   try {
     ClearRecordPool((void**)self, true);
     BSTArrayBase_dtor_e0ca0((char*)&self->count);

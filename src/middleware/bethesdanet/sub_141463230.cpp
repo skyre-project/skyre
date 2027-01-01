@@ -11,7 +11,7 @@ extern "C" void bnet_OwnedPointer_dtor_79b50(void*);  // 141479b50
 extern "C" void operator_delete_sized();  // 1415a743c
 
 // sub_141463230: vtable-init ctor with embedded sub-object and optional deleting-dtor
-extern "C" void* sub_141463230(void** self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_141463230(void** self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     *self = bnet_Socket_vftable;
     self[1] = bnet_Socket_vftable_for_CounterBase;
     bnet_OwnedPointer_dtor_79b50(self + 2);

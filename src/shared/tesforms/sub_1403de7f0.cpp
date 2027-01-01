@@ -24,7 +24,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" void sub_1403de7f0(Struct_1403de7f0_self* self /* src: GUESS (high) */) {
+extern "C" void sub_1403de7f0(Struct_1403de7f0_self* self /* src: GUESS (high) */) noexcept {
     Struct_1403de7f0_holder* holder = (Struct_1403de7f0_holder*)&self->entries;  // src: GUESS (medium) address of the optional holder at +0x8
     try {
         char* target;  // src: GUESS (medium) pointer handed to the first cleanup callback

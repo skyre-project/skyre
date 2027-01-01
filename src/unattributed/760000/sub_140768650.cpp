@@ -16,7 +16,7 @@ struct Opaque_140768650_self;
 extern "C" long long BSTSmallArray_NiPointer_bhkMouseSpringAction_4_Clear(void* self, char flag);  // 14076a620
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 
-extern "C" void sub_140768650(Opaque_140768650_self* self) {
+extern "C" void sub_140768650(Opaque_140768650_self* self) noexcept {
     try {
         BSTSmallArray_NiPointer_bhkMouseSpringAction_4_Clear(self, true);
         BSTArrayBase_dtor_e0ca0(((Struct_140768650_self*)self)->count);

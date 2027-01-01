@@ -15,7 +15,7 @@ extern "C" void operator_delete_sized(__int64*, unsigned long long);  // 1415a74
 extern "C" void ReleaseMenuTexture(void** slot);  // 1415d4d00
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64* sub_140127030(Struct_140127030_a1* cell /* src: GUESS (medium) */) {
+extern "C" __int64* sub_140127030(Struct_140127030_a1* cell /* src: GUESS (medium) */) noexcept {
   __int64 innerBuffer;
   try {
     innerBuffer = *(__int64*)cell;

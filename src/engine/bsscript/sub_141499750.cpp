@@ -6,7 +6,7 @@
 // Opaque_141499750_ptr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141499750_ptr;
 
-extern "C" void sub_141499750(Opaque_141499750_ptr* ptr /* src: GUESS (high) */) {
+extern "C" void sub_141499750(Opaque_141499750_ptr* ptr /* src: GUESS (high) */) noexcept {
     try {
         // once-init of the singleton is skipped once the flag reads 2
         // MemoryManager::Deallocate on the singleton, aligned = false

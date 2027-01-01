@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_141386c10_a1) == 0x20, "Struct_141386c10_a1 layout")
 
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_141386c10(Struct_141386c10_a1* self, char flags) {
+extern "C" void* sub_141386c10(Struct_141386c10_a1* self, unsigned flags) {
     Struct_141386c10_p* p = (Struct_141386c10_p*)self->sharedControl;
     if (p) {
         if (_InterlockedExchangeAdd((volatile long*)&p->refCount, -1) == 1) {

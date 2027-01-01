@@ -10,7 +10,7 @@ struct Opaque_1411754d0_buffer;
 // sub_140cde6a0 = MemoryManager::Deallocate
 
 
-extern "C" void sub_1411754d0(Opaque_1411754d0_buffer* buffer /* src: GUESS (medium) */) {
+extern "C" void sub_1411754d0(Opaque_1411754d0_buffer* buffer /* src: GUESS (medium) */) noexcept {
     if (buffer) {
         try {
             // one-time init of the memory manager before first use

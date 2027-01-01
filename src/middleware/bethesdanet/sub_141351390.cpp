@@ -9,7 +9,7 @@ extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_141351390(Struct_141328320* self, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_141351390(Struct_141328320* self, unsigned flags /* src: GUESS (medium) */) noexcept {
     void (*fn)(void*);
     self->unk00 = bnet_Mods_CreateReleaseNotesRequest_Base_vftable;
     fn = *(void (**)(void*))(&self->callbackDeleter);

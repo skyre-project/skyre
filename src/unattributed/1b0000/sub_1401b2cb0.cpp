@@ -8,7 +8,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" long long sub_1401b2cb0(clib::BSTArray<void>* array /* src: GUESS (medium) */) {
+extern "C" long long sub_1401b2cb0(clib::BSTArray<void>* array /* src: GUESS (medium) */) noexcept {
     try {
         if (array->data) {
             BSTArrayHeapAllocator_Deallocate(array);

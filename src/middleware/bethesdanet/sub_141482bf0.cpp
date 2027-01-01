@@ -14,7 +14,7 @@ extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void bnet_Buffer_Close_61830(char* self);  // 141461830
 
-extern "C" void* sub_141482bf0(Struct_14147dd00* self, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_141482bf0(Struct_14147dd00* self, unsigned flags /* src: GUESS (medium) */) noexcept {
     self->unk00 = bnet_SecureSocket_SendOp_vftable;
     self->unk18 = bnet_SecureSocket_SendOp_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk18);

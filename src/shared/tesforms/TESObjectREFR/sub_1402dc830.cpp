@@ -19,11 +19,11 @@ struct Struct_1402dc830_self {
 };
 static_assert(sizeof(Struct_1402dc830_self) == 0x10, "Struct_1402dc830_self layout");
 }
-extern "C" void operator_delete_sized(void* p, unsigned long long sz);  // 1415a743c
+extern "C" void operator_delete_sized(void* p, unsigned long long sz) throw(...);  // 1415a743c
 
-#define EHCALL(x) try { x; } catch (...) { throw; }
+#define EHCALL(x) { x; }
 
-extern "C" char* sub_1402dc830(char* self, unsigned flags) {
+extern "C" char* sub_1402dc830(char* self, unsigned flags) noexcept {
   Struct_1402dc830_node* node = (Struct_1402dc830_node*)((Struct_1402dc830_self*)self)->head;  // src: GUESS (medium) current list node, walked from head
   while (node != nullptr) {
     char** nextLink = (char**)&node->next;  // src: GUESS (medium) next-pointer slot inside node
