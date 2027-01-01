@@ -12,6 +12,17 @@
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_1418f9f10[];
+MADE_BY_WITH(ValueModifierEffect, 0x98, 1405e6dd0, (void*, void*, void*), "PEAX00");
+namespace made {
+namespace {
+struct ParalysisEffect : ValueModifierEffect {
+    __forceinline ParalysisEffect(void* a0, void* a1, void* a2) : ValueModifierEffect(a0, a1, a2) { vtable = ParalysisEffect_vftable; }
+};
+}
+}  // namespace made
 struct Actor;
 struct MagicTarget;
 struct ValueModifierEffect;
@@ -116,15 +127,10 @@ ParalysisEffect* ParalysisEffect::DeletingDtor(unsigned int deleteFlags /* src: 
 }
 
 // sub_1405d9b80  name: ParalysisEffect::Instantiate  // src: FO4_PDB (ParalysisEffect::Instantiate, grow rv6 G3)
-// sub_1405d9b80: TLS-tagged allocate-and-construct of a 0x98-byte ParalysisEffect (returns null on alloc failure).
+// Makes one ParalysisEffect.
 // static
 ParalysisEffect* ParalysisEffect::Instantiate_1405d9b80(Actor* initArg1 /* src: GUESS (low) */, MagicItem* initArg2 /* src: GUESS (low) */, Effect* initArg3 /* src: GUESS (low) */) {
     SKD_FN(1405d9b80);
-    AutoMemContext tag(MC_GAME_EFFECTS);  // src: GUESS (high) (RAII tag restore)
-    ValueModifierEffect* obj = (ValueModifierEffect*)MemoryManager::Instance().Allocate(0x98, 0, false);  // src: GUESS (medium) (allocated effect instance)
-    if (obj) {
-        obj->Construct(initArg1, initArg2, (long long)initArg3);
-        *(void**)obj = ParalysisEffect_vftable;
-    }
-    return (ParalysisEffect*)obj;
+    AutoMemContext context(MC_GAME_EFFECTS);
+    return (ParalysisEffect*)new made::ParalysisEffect(initArg1, initArg2, initArg3);
 }

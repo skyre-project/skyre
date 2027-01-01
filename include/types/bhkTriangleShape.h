@@ -127,8 +127,8 @@ struct bhkTriangleShape : public bhkConvexShape {
     __declspec(noinline) bhkTriangleShape* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_1410b2590
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* isNew /* src: GUESS (medium) */); // sub_1410b1e80
     SKD_METHOD void CopyCinfo(void* record__p);         // sub_1410b23c0
-    static SKD_METHOD bhkTriangleShape* Create_1410b1c80(); // sub_1410b1c80
-    static SKD_METHOD bhkTriangleShape* Create_1410b24a0(); // sub_1410b24a0
+    static __declspec(noinline) bhkTriangleShape* Create_1410b1c80(); // sub_1410b1c80
+    static __declspec(noinline) bhkTriangleShape* Create_1410b24a0(); // sub_1410b24a0
     SKD_METHOD bhkTriangleShape* Construct_1410b2530(); // sub_1410b2530
 };
 

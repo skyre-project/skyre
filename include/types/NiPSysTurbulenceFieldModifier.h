@@ -112,9 +112,9 @@ struct NiPSysTurbulenceFieldModifier : public NiPSysFieldModifier {
     SKD_METHOD NiPSysTurbulenceFieldModifier* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fbbeb0
     SKD_METHOD long long CopyMembers(NiPSysTurbulenceFieldModifier* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */); // sub_140fbb0a0
     SKD_METHOD void UpateNoAttenuationNoDistance(void* unusedArg /* src: GUESS (high) */, void* particleData__p); // sub_140fbba40
-    static SKD_METHOD NiPSysTurbulenceFieldModifier* CreateObject(); // sub_140fbb270
+    static __declspec(noinline) NiPSysTurbulenceFieldModifier* CreateObject(); // sub_140fbb270
     SKD_METHOD bool Update_140fbb3c0(float currentTime /* src: GUESS (medium) */, void* a3__p, const float* positions /* src: GUESS (medium) */); // sub_140fbb3c0
-    static SKD_METHOD NiPSysTurbulenceFieldModifier* Create(); // sub_140fbbdf0
+    static __declspec(noinline) NiPSysTurbulenceFieldModifier* Create(); // sub_140fbbdf0
 };
 
 static_assert(sizeof(NiPSysTurbulenceFieldModifier) == 0x58, "NiPSysTurbulenceFieldModifier layout");

@@ -11,6 +11,9 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(NiFogProperty, 0x50, 140f11f20);
 extern "C" void NiProperty_CopyMembers(void*, void*, void*);  // 140ef2650
 struct MemoryManager;
 extern "C" unsigned DAT_14369a278;
@@ -32,15 +35,10 @@ __int64 NiFogProperty::CopyMembers(BSFogProperty* dst /* src: GUESS (medium) */,
 }
 
 // sub_140f11e90  name: NiFogProperty::Create  // src: GUESS (confidence: medium) (Allocates 0x50 bytes, runs the NiFogProperty constructor on the block, and mirrors sub_140f11d10, wh)
-// sub_140f11e90: cloned from sub_140f11d10 (same instruction shape; address references re-pointed by shapeclone.py)
-// Lazy-inits MM singleton, sets TLS tag +0x768 to 0x3D for the scope, allocates 0x50 bytes and post-processes the result.
+// Makes one NiFogProperty.
 // static
 NiFogProperty* NiFogProperty::Create() {
     SKD_FN(140f11e90);
-    // per-thread tag slot at TLS block + 0x768; restored when scope ends
-    AutoMemContext tagScope(MC_GB_SYSTEM);  // src: GUESS (medium)
-    NiFogProperty* block = (NiFogProperty*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
-    if (block)
-        block = block->Construct();  // src: GUESS (low)
-    return block;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiFogProperty*)new made::NiFogProperty;
 }

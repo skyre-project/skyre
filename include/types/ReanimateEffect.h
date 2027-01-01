@@ -78,7 +78,7 @@ struct ReanimateEffect : public CommandEffect {
     SKD_METHOD char Finish_1405daa70();                 // sub_1405daa70
     SKD_METHOD ReanimateEffect* DeletingDtor(unsigned int flags);       // sub_1405dabf0
     static SKD_METHOD bool CheckTarget(MagicTargetRefHandle* handle /* src: GUESS (low) */); // sub_1405dada0
-    SKD_METHOD ReanimateEffect* Construct_1405dae00(MagicItem* spell /* src: GUESS (low) */, Effect* effectItem /* src: GUESS (low) */); // sub_1405dae00
+    __declspec(noinline) ReanimateEffect* Construct_1405dae00(MagicItem* spell /* src: GUESS (low) */, Effect* effectItem /* src: GUESS (low) */); // sub_1405dae00
 };
 
 static_assert(sizeof(ReanimateEffect) == 0xA0, "ReanimateEffect layout");

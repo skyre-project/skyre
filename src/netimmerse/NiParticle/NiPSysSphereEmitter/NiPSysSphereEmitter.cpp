@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include "types/NiPSysModifier.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" void NiPSysVolumeEmitter_CopyMembers(char* a, char* b, void* c);  // 140fc0300
 extern "C" char DAT_141a66df8[];
 // module TLS +0x768: the allocation-tag word
@@ -143,41 +144,33 @@ NiPSysSphereEmitter* NiPSysSphereEmitter::DeletingDtor(unsigned int deleteFlags 
     return this;
 }
 
+MADE_BY(NiPSysVolumeEmitter, 0x80, 140fc05f0);
+namespace made {
+namespace {
+struct NiPSysSphereEmitter : NiPSysVolumeEmitter {
+    __forceinline NiPSysSphereEmitter() {
+        ::NiPSysSphereEmitter* self = (::NiPSysSphereEmitter*)this;
+        (*(void**)self) = NiPSysSphereEmitter_vftable;
+        self->emitterRadius = 0;  // zero the trailing field (unk78) after construction
+    }
+};
+}
+}  // namespace made
+
 // sub_140fb9c40  name: NiPSysSphereEmitter::CreateObject  // src: FO4_PDB (NiPSysSphereEmitter::CreateObject, grow rv6 G3)
-// sub_140fb9c40: cloned from sub_140fba040 (same instruction shape; address references re-pointed by shapeclone.py)
-// Allocates and constructs a NiPSysSphereEmitter (0x80 bytes) under TLS alloc-tag scope 0x42.
+// Makes one NiPSysSphereEmitter.
 // static
 NiPSysSphereEmitter* NiPSysSphereEmitter::CreateObject() {
     SKD_FN(140fb9c40);
-    try {
-        AutoMemContext scope(MC_GB_PARTICLES);  // src: GUESS (medium)
-        NiPSysSphereEmitter* self = (NiPSysSphereEmitter*)MemoryManager::Instance().Allocate(0x80, 0, false);  // src: GUESS (medium)
-        if (self) {
-            self->Construct_140fc05f0();
-            (*(void**)self) = NiPSysSphereEmitter_vftable;
-            *(unsigned int*)&self->emitterRadius = 0;  // zero the trailing field (unk78) after construction
-        }
-        return self;
-    } catch (...) {
-        throw;
-    }
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysSphereEmitter*)new made::NiPSysSphereEmitter;
 }
 
 // sub_140fba040  name: NiPSysSphereEmitter::Create  // src: GUESS (confidence: medium) (allocates 0x80-byte object, calls the NiPSysVolumeEmitter constructor, sets the vtable, returns the )
-// Allocates and constructs a NiPSysSphereEmitter (0x80 bytes) under TLS alloc-tag scope 0x42.
+// Makes one NiPSysSphereEmitter.
 // static
 NiPSysSphereEmitter* NiPSysSphereEmitter::Create() {
     SKD_FN(140fba040);
-    try {
-        AutoMemContext scope(MC_GB_PARTICLES);  // src: GUESS (low)
-        NiPSysSphereEmitter* emitter = (NiPSysSphereEmitter*)MemoryManager::Instance().Allocate(0x80, 0, false);  // src: GUESS (medium)
-        if (emitter) {
-            emitter->Construct_140fc05f0();  // src: GUESS (low)
-            (*(void**)emitter) = NiPSysSphereEmitter_vftable;
-            *(unsigned int*)&emitter->emitterRadius = 0;  // reset the field at 0x78 to zero
-        }
-        return emitter;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysSphereEmitter*)new made::NiPSysSphereEmitter;
 }

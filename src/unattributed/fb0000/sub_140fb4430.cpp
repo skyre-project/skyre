@@ -1,28 +1,11 @@
 // name: CreateTaggedObject  // src: GUESS (confidence: low) (sets TLS alloc tag 0x42, news a 0xB8-byte object via MM pool, runs its constructor, restores tag)
-// sub_140fb4430: under alloc-tag scope 0x42, allocate 0xB8 bytes from the MM pool and run the constructor routine on it.
+#include "new_object.h"
 #include "mem_context.h"
-#include "types/MemoryManager.h"
-#include <windows.h>
-#include <intrin.h>
 
-#include <stdint.h>
-#include "global_names.h"  // global names
-struct MemoryManager;
-struct NiPSysMeshEmitter;
-extern "C" NiPSysMeshEmitter* NiPSysMeshEmitter_ctor_b3780(NiPSysMeshEmitter* p);  // 140fb3780
+MADE_BY(NiPSysMeshEmitter, 0xB8, 140fb3780);
 
-namespace {
-struct Obj {
-    char d[0xB8];
-    Obj() { NiPSysMeshEmitter_ctor_b3780((NiPSysMeshEmitter*)this); }
-    static void operator delete(void*) {}
-    static void* operator new(size_t n) {
-        return MemoryManager::Instance().Allocate(n, 0, false);
-    }
-};
-}
-
-extern "C" void* sub_140fb4430() {
-    AutoMemContext tagScope(MC_GB_PARTICLES);  // src: GUESS (high) RAII guard restoring the TLS alloc tag on return
-    return new Obj;
+// Makes one NiPSysMeshEmitter.
+extern "C" void* sub_140fb4430() throw(...) {
+    AutoMemContext context(MC_GB_PARTICLES);
+    return new made::NiPSysMeshEmitter;
 }

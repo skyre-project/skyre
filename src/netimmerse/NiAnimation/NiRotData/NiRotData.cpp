@@ -12,6 +12,7 @@
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct NiObject;
 struct Opaque_140f86cf0_keys;
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
@@ -40,15 +41,6 @@ struct MemoryManager;
 // 140edcbc0
 extern "C" long long NiAnimationKey_GuaranteeKeyAtStartAndEnd(long long, int, void*, void*, float, float);
 extern "C" int DAT_14369a278;
-namespace {
-// Restores the previous per-thread memory tag when the scope exits.
-struct TagScope_140f86c30 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140f86c30(unsigned* s) : slot(s), old(*s) { *s = 0x3F; }
-    ~TagScope_140f86c30() { *slot = old; }
-};
-}
 
 // sub_140f866e0  name: NiRotData::SaveBinary  // src: FO4_PDB (NiRotData::SaveBinary, Diaphora partial match (Local affinity, ratio 0.743), agrees with candidate rank 1)
 // sub_140f866e0: read count+index via stream vtable (v+0x18), then optional dispatch through DAT_14331e9a0[index].
@@ -155,27 +147,29 @@ void NiRotData::LoadBinary(NiStream* loadStream /* src: GUESS (medium) */) {
     }
 }
 
+MADE_BY(NiObject, 0x28, 140edcbc0);
+namespace made {
+namespace {
+struct NiRotData : NiObject {
+    __forceinline NiRotData() {
+        ::NiRotData* rotData = (::NiRotData*)this;
+        (*(void**)rotData) = NiRotData_vftable;
+        rotData->numKeys = 0;
+        rotData->pkKeys = 0;
+        rotData->type = 0;
+        rotData->keySize = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f86840  name: NiRotData::CreateObject  // src: FO4_PDB (order: between 140f867a0 and 140f86900; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 180, here 186)
-// sub_140f86840: cloned from sub_140f621f0 (same instruction shape; address references re-pointed by shapeclone.py)
-// Allocates and constructs a NiColorData (0x28 bytes) under the TLS alloc-tag scope 0x3f; null if allocation fails.
+// Makes one NiRotData.
 // static
 NiRotData* NiRotData::CreateObject() {
     SKD_FN(140f86840);
-    try {
-        AutoMemContext scope(MC_GB_ANIMATION);
-        NiRotData* rotData = (NiRotData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) (0x28-byte block with NiRotData field layout)
-        if (rotData) {
-            NiObject_ctor(rotData);  // src: GUESS (low)
-            (*(void**)rotData) = NiRotData_vftable;
-            rotData->numKeys = 0;
-            rotData->pkKeys = 0;
-            rotData->type = 0;
-            rotData->keySize = 0;
-        }
-        return rotData;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiRotData*)new made::NiRotData;
 }
 
 // sub_140f86a80  name: NiRotData::GuaranteeKeysAtStartAndEnd  // src: FO4_PDB (order: between 140f869a0 and 140f86ad0; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 73, here 67)
@@ -190,24 +184,10 @@ long long NiRotData::GuaranteeKeysAtStartAndEnd(float timeBegin /* src: GUESS (l
 }
 
 // sub_140f86c30  name: NiRotData::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes via MemoryManager, sets NiRotData vtable, zeroes keys/type fields)
-// sub_140f86c30: TLS-tagged allocation + init of NiRotData (0x28 bytes); returns object or nullptr.
+// Makes one NiRotData.
 // static
 NiObject* NiRotData::Create() {
     SKD_FN(140f86c30);
-    TagScope_140f86c30 tag((unsigned*)&tls_memContext);
-    NiRotData* result;  // src: GUESS (medium)
-    NiRotData* allocated = (NiRotData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
-    result = allocated;
-    if (allocated) {
-        NiObject_ctor(allocated);
-        NiRotData* obj = allocated;  // src: GUESS (medium)
-        (*(void**)obj) = NiRotData_vftable;
-        obj->numKeys = 0;
-        obj->pkKeys = 0;
-        obj->type = 0;
-        obj->keySize = 0;
-    } else {
-        result = nullptr;
-    }
-    return result;
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiObject*)new made::NiRotData;
 }

@@ -64,6 +64,9 @@ extern "C" void BSTArrayHeapAllocator_ctor(void*);  // 140ce0cb0
 extern "C" void BSTArrayBase_ctor(void*);  // 140ce0970
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(BSWaterShaderProperty, 0x100, 14152c530);
 struct BSWaterShader;
 struct BSShader;
 extern "C" char DAT_141b40d28[];
@@ -119,14 +122,6 @@ static_assert(sizeof(Struct_14152c1d0_oldRef) == 0xC, "Struct_14152c1d0_oldRef l
 }
 struct MemoryManager;
 extern "C" unsigned DAT_14369a278;
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* s) : slot(s), old(*s) { *s = 0x3D; }
-    ~TagScope() { *slot = old; }
-};
-}
 struct BSGeometry;
 struct BSRenderPass;
 struct BSShaderProperty;
@@ -560,28 +555,21 @@ __int64 BSWaterShaderProperty::CopyMembers_14152c1d0(BSWaterShaderProperty* dst 
 }
 
 // sub_14152c480  name: BSWaterShaderProperty::CreateObject  // src: FO4_PDB (order: between 14152c410 and 14152c530; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 135, here 142)
-// sub_14152c480: set TLS tag 0x3D around a lazily-initialised MM allocation, then call sub_14152c530 on the result.
+// Makes one BSWaterShaderProperty.
 // static
 BSWaterShaderProperty* BSWaterShaderProperty::CreateObject() {
     SKD_FN(14152c480);
-    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
-    TagScope tagGuard(tagSlot);  // src: GUESS (medium)
-    BSWaterShaderProperty* allocated = (BSWaterShaderProperty*)MemoryManager::Instance().Allocate(0x100, 0, false);  // src: GUESS (high)
-    if (allocated)
-        allocated = allocated->Construct_14152c530();  // src: GUESS (low)
-    return allocated;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSWaterShaderProperty*)new made::BSWaterShaderProperty;
 }
 
 // sub_14152d3c0  name: BSWaterShaderProperty::Create  // src: GUESS (confidence: medium) (0x100 size matches BSWaterShaderProperty, ctor call)
-// sub_14152d3c0: allocate a 0x100 byte object from the MemoryManager (alloc tag 0x3d) and run its ctor sub_14152c530.
+// Makes one BSWaterShaderProperty.
 // static
 BSWaterShaderProperty* BSWaterShaderProperty::Create() {
     SKD_FN(14152d3c0);
-    AutoMemContext g(MC_GB_SYSTEM);
-    BSWaterShaderProperty* r = (BSWaterShaderProperty*)MemoryManager::Instance().Allocate(0x100, 0, 0);  // src: GUESS (medium)
-    if (r)
-        r = r->Construct_14152c530();
-    return r;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSWaterShaderProperty*)new made::BSWaterShaderProperty;
 }
 
 // sub_14152cde0  name: BSWaterShaderProperty::GetEmbeddedData  // src: GUESS (confidence: low) (returns this+0x50 after lazily initializing it via sub_1414e78e0 when a flag bit is clear and the po)

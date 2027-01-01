@@ -26,6 +26,9 @@ extern "C" float DAT_14331c460;
 extern "C" void* BSLightingShaderMaterialBase_dtor_23680(void* self);  // 141523680
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(BSLightingShaderMaterialEye, 0xD0, 1415250e0);
 
 namespace {
 // Struct_1415250e0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -115,17 +118,10 @@ void* BSLightingShaderMaterialEye::Destruct() {
 }
 
 // sub_141525270  name: BSLightingShaderMaterialEye::Create  // src: COMMONLIB (vtable slot 0x1: BSShaderMaterial* Create() override)
-// sub_141525270: MM singleton guard, alloc 0xD0 bytes, construct via sub_1415250e0 if non-null, else 0.
+// Makes one BSLightingShaderMaterialEye.
 void* BSLightingShaderMaterialEye::Create() {
     SKD_FN(141525270);
-    try {
-        BSLightingShaderMaterialEye* mem = static_cast<BSLightingShaderMaterialEye*>(MemoryManager::Instance().Allocate(0xD0, 0, false));  // src: GUESS (medium) raw 0xD0-byte allocation, sized for BSLightingShaderMaterialEye (sizeof = 0xD0)
-        if (mem)
-            return mem->Construct();
-        return nullptr;
-    } catch (...) {
-        throw;
-    }
+    return new made::BSLightingShaderMaterialEye;
 }
 
 // sub_1415252e0  name: BSLightingShaderMaterialEye::CopyMembers  // src: COMMONLIB (vtable slot 0x2: void CopyMembers(BSShaderMaterial* a_other) override)

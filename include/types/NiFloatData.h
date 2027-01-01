@@ -104,7 +104,7 @@ struct NiFloatData : public NiObject {
     SKD_METHOD void SaveBinary_140f60a80(NiStream& stream); // sub_140f60a80
     SKD_METHOD void Destruct();                         // sub_140f60ca0
     SKD_METHOD void ReplaceAnim(NiFloatKey* pkKeys /* name src: FO4_PDB */, int uiNumKeys /* name src: FO4_PDB */, int eType /* name src: FO4_PDB */); // sub_140f60d00
-    static SKD_METHOD NiFloatData* CreateObject();      // sub_140f60be0
+    static __declspec(noinline) NiFloatData* CreateObject();      // sub_140f60be0
     SKD_METHOD void SetAnim(void* a2__p, unsigned int elementCount /* src: GUESS (medium) */, int keySizeIndex /* src: GUESS (medium) */); // sub_140f60d90
     SKD_METHOD long long GuaranteeKeysAtStartAndEnd(float x /* src: GUESS (low) */, float y /* src: GUESS (low) */); // sub_140f60df0
     SKD_METHOD __int64 GetSequenceData(float startTime /* src: GUESS (low) */, float endTime /* src: GUESS (low) */, volatile long** outRef /* src: GUESS (medium) */); // sub_140f60e40

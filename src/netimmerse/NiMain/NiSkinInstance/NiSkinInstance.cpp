@@ -18,6 +18,9 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/Struct_140f09490_unk10_el.h"
+#include "new_object.h"
+
+MADE_BY(Object_140f0a690, 0x88, 140f0a690);
 
 namespace {
 // Struct_140f096e0_bones: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -187,14 +190,6 @@ extern "C" char DAT_14331c470[];
 extern "C" char str_141a4b780[];
 extern "C" unsigned int DAT_14369a278;
 // 140cde250
-namespace {
-struct TagScope_140f0a4a0 {
-    int* p;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    TagScope_140f0a4a0(int* q /* src: GUESS (medium) */) : p(q), old(*q) { *q = 0x40; }
-    ~TagScope_140f0a4a0() { *p = old; }
-};
-}
 namespace {
 struct Node_140f0a150 {
     char pad[0x30];
@@ -574,16 +569,12 @@ void NiSkinInstance::UpdateBoneMatrices(float* outTransform /* src: GUESS (low) 
 }
 
 // sub_140f09a10  name: NiSkinInstance::CreateObject  // src: FO4_PDB (order: between 140f09990 and 140f09ab0; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 138, here 142)
-// sub_140f09a10 -- create function for NiSkinInstance: under allocation-tag scope 0x40 allocate
-// 0x88 bytes from the MemoryManager and run the NiSkinInstance constructor (sub_140f0a690);
-// returns null when the allocation fails.
+// Makes one Object_140f0a690.
 // static
 NiSkinInstance* NiSkinInstance::CreateObject() {
     SKD_FN(140f09a10);
-    AutoMemContext allocTag(MC_GB_SKIN);  // src: GUESS (high)
-    NiSkinInstance* instance = static_cast<NiSkinInstance*>(MMAlloc(0x88));  // src: GUESS (medium)
-    if (instance) instance = instance->Create();  // constructor returns the same object (src: GUESS (low))
-    return instance;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_SKIN);
+    return (NiSkinInstance*)new made::Object_140f0a690;
 }
 
 // sub_140f09ca0  name: NiSkinInstance::RenderImmediate  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x25 of NiSkinInstance; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
@@ -652,17 +643,12 @@ void* NiSkinInstance::InitRTTI() {
 }
 
 // sub_140f0a4a0  name: NiSkinInstance::CreateAllocated  // src: GUESS (confidence: medium) (allocates 0x88 = sizeof(NiSkinInstance), then calls sub_140f0a690 = NiSkinInstance::Create)
-// Scoped TLS-tag (0x40) allocate-0x88 + init wrapper; returns object or null.
+// Makes one Object_140f0a690.
 // static
 NiSkinInstance* NiSkinInstance::CreateAllocated() {
     SKD_FN(140f0a4a0);
-    // per-thread slot at +0x768 holds the allocation tag
-    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
-    TagScope_140f0a4a0 tag(tagSlot);
-    NiSkinInstance* instance = (NiSkinInstance*)MemoryManager::Instance().Allocate(0x88u, 0, 0);  // src: GUESS (medium)
-    if (instance)
-        instance = instance->Create();  // src: GUESS (low)
-    return instance;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_SKIN);
+    return (NiSkinInstance*)new made::Object_140f0a690;
 }
 
 // sub_140f0a150  name: NiSkinInstance::GetLowestCommonAncestor  // src: FO4_PDB (order: between 140f09990 and 140f0a770; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 40, here 39)

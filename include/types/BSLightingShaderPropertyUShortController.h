@@ -134,9 +134,9 @@ struct BSLightingShaderPropertyUShortController : public NiFloatInterpController
     SKD_METHOD BSLightingShaderPropertyUShortController* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14157b520
     SKD_METHOD unsigned int CopyMembers(char* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */); // sub_14157b170
     SKD_METHOD void* CreateClone_14157b090(__int64 cloningProcess); // sub_14157b090
-    static SKD_METHOD BSLightingShaderPropertyUShortController* CreateObject(); // sub_14157b2e0
+    static __declspec(noinline) BSLightingShaderPropertyUShortController* CreateObject(); // sub_14157b2e0
     SKD_METHOD void GetTargetFloatValue_14157b440(float* out); // sub_14157b440
-    static SKD_METHOD BSLightingShaderPropertyUShortController* Create(); // sub_14157b470
+    static __declspec(noinline) BSLightingShaderPropertyUShortController* Create(); // sub_14157b470
 };
 
 static_assert(sizeof(BSLightingShaderPropertyUShortController) == 0x58, "BSLightingShaderPropertyUShortController layout");

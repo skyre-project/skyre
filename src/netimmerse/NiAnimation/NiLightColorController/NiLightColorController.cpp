@@ -15,6 +15,7 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 #include "types/NiLight.h"
+#include "new_object.h"
 
 namespace {
 // Struct_140f7eaf0_kValue: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -112,14 +113,6 @@ struct NiLightColorController_140f7e4c0 {
 struct MemoryManager;
 // 140cde250
 extern "C" int DAT_14369a278;
-namespace {
-struct TagScope_140f7eb60 {
-    int* p;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    TagScope_140f7eb60(int* q /* src: GUESS (medium) */) : p(q), old(*q) { *q = 0x3F; }
-    ~TagScope_140f7eb60() { *p = old; }
-};
-}
 
 // sub_140f7e5d0  name: NiLightColorController::LoadBinary  // src: FO4_PDB (NiLightColorController::LoadBinary, vttail_end sim 0.89)
 // sub_140f7e5d0: call sub_140f97bd0, then invoke obj->fn(obj, a1+0x50, 2, &v, 1) and accumulate into obj->+8.
@@ -328,35 +321,33 @@ void* NiLightColorController::CreateClone_140f7e4c0(__int64 cloneProc) {
     return clone;
 }
 
+MADE_BY(NiPoint3InterpController, 0x58, 140f97e10);
+namespace made {
+namespace {
+struct NiLightColorController : NiPoint3InterpController {
+    __forceinline NiLightColorController() {
+        ::NiLightColorController* obj = (::NiLightColorController*)this;
+        (*(const NiLightColorController_vtbl**)(obj)) = (const NiLightColorController_vtbl*)NiLightColorController_vftable;
+        *(short*)&obj->targetColorFlags = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f7e710  name: NiLightColorController::CreateObject  // src: FO4_PDB (NiLightColorController::CreateObject, obj order: same position between paired neighbours, sim 0.78)
-// sub_140f7e710: TLS-tagged allocate of NiLightColorController (0x58 bytes), base ctor, vptr/flag init; returns obj or null.
+// Makes one NiLightColorController.
 // static
 NiLightColorController* NiLightColorController::CreateObject() {
     SKD_FN(140f7e710);
-    AutoMemContext scope(MC_GB_ANIMATION);
-    NiLightColorController* obj = (NiLightColorController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (high)
-    if (obj) {
-        obj->Construct();  // base ctor; src: GUESS (low)
-        (*(const NiLightColorController_vtbl**)(obj)) = (const NiLightColorController_vtbl*)NiLightColorController_vftable;
-        // 2-byte store covers targetColorFlags and the following pad byte
-        *(short*)&obj->targetColorFlags = 0;
-        return obj;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiLightColorController*)new made::NiLightColorController;
 }
 
 // sub_140f7eb60  name: NiLightColorController::Create  // src: GUESS (confidence: medium) (allocates 0x58-byte controller, then runs init call)
-// Allocates a 0x58-byte NiLightColorController under the TLS tag 0x3F guard; returns it or nullptr.
+// Makes one NiLightColorController.
 // static
 NiLightColorController* NiLightColorController::Create() {
     SKD_FN(140f7eb60);
-    int* tls = (int*)&tls_memContext;  // src: GUESS (medium)
-    TagScope_140f7eb60 g(tls);  // src: GUESS (low)
-    NiLightColorController* ctrl = (NiLightColorController*)MemoryManager::Instance().Allocate(0x58ull, 0u, false);  // src: GUESS (medium)
-    if (ctrl) {
-        ctrl->NiPoint3InterpController::Construct();  // src: GUESS (low)
-        (*(const NiLightColorController_vtbl**)(ctrl)) = (const NiLightColorController_vtbl*)NiLightColorController_vftable;  // vtable slot store
-        *(unsigned short*)&ctrl->targetColorFlags = 0;  // 16-bit clear of targetColorFlags area
-    }
-    return ctrl;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiLightColorController*)new made::NiLightColorController;
 }

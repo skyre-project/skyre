@@ -28,6 +28,9 @@
 #include "global_names.h"  // global names
 #include "types/BSAudio.h"
 #include "types/hkLoader.h"
+#include "new_object.h"
+
+MADE_BY(bhkSphereShape, 0x28, 141089e70);
 struct BSSmallBlockAllocator;
 struct CompactingStore__Store;
 struct MemoryManager;
@@ -247,17 +250,6 @@ __forceinline int* TlsTagPtr() {
     return (int*)&tls_memContext;
 }
 
-struct TagScope {
-    int* slot;  // src: GUESS (medium) TLS tag word
-    int old;  // src: GUESS (medium) saved tag value
-    TagScope() : slot(TlsTagPtr()) {
-        old = *slot;
-        *slot = 0x35;
-    }
-    ~TagScope() {
-        *slot = old;
-    }
-};
 }
 // Opaque_1415bb9b0_arr4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415bb9b0_arr4;
@@ -920,15 +912,12 @@ void MemoryManager::Destruct_140cdeaa0() {
 }
 
 // sub_141089de0  name: MemoryManager::AllocTaggedObject0x28  // src: GUESS (confidence: medium) (0x28 alloc from MM singleton, tag scope)
-// Allocates a 0x28-byte object from the MM singleton under a TLS tag scope, runs sub_141089e70 on it if non-null.
+// Makes one bhkSphereShape.
 // static
 bhkSphereShape* MemoryManager::AllocTaggedObject0x28() {
     SKD_FN(141089de0);
-    TagScope scope;  // src: GUESS (medium) RAII tag guard
-    bhkSphereShape* obj = (bhkSphereShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-    if (obj)
-        obj = obj->Construct();  // src: GUESS (low)
-    return obj;  // src: GUESS (low)
+    AutoMemContext context(MC_HAVOK_SHAPE);
+    return (bhkSphereShape*)new made::bhkSphereShape;
 }
 
 // sub_1415bb9b0  name: MemoryManager::Shutdown  // src: GUESS (confidence: medium) (tears down many global arrays, vectors, and refcounted objects; calls MemoryManager::Deallocate and )

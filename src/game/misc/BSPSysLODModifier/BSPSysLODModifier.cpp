@@ -15,6 +15,7 @@
 #include "types/NiParticleSystem.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" char vtbl_141b4dfb0[];
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self);  // 140fa12b0
 namespace {
@@ -241,23 +242,27 @@ void BSPSysLODModifier::CopyMembers_14157de20(BSPSysLODModifier* pkDest /* name 
     pkDest->endSizeScale = this->endSizeScale;
 }
 
-// sub_14157e110  name: BSPSysLODModifier::CreateObject  // src: FO4_PDB (order: between 14157e0a0 and 14157e330; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 185, here 192)
-// sub_14157e110: cloned from sub_14157e380 (same instruction shape; address references re-pointed by shapeclone.py)
-// BSPSysLODModifier factory: alloc 0x40, construct, set vtable and four 1.0f fields.
-// static
-void* BSPSysLODModifier::CreateObject() {
-    SKD_FN(14157e110);
-    AutoMemContext tag(MC_GB_SYSTEM);  // src: GUESS (medium)
-    BSPSysLODModifier* obj = (BSPSysLODModifier*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
-    BSPSysLODModifier* result = nullptr;  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_140fa12b0();
+MADE_BY(NiPSysModifier, 0x40, 140fa12b0);
+namespace made {
+namespace {
+struct BSPSysLODModifier : NiPSysModifier {
+    __forceinline BSPSysLODModifier() {
+        ::BSPSysLODModifier* obj = (::BSPSysLODModifier*)this;
         (*(void**)obj) = BSPSysLODModifier_vftable;
         obj->beginLODDist = 1.0f;  // float 1.0f bits
         obj->endLODDist = 1.0f;
         obj->endEmitScale = 1.0f;
         obj->endSizeScale = 1.0f;
-        result = obj;
     }
-    return result;
+};
+}
+}  // namespace made
+
+// sub_14157e110  name: BSPSysLODModifier::CreateObject  // src: FO4_PDB (order: between 14157e0a0 and 14157e330; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 185, here 192)
+// Makes one BSPSysLODModifier.
+// static
+void* BSPSysLODModifier::CreateObject() {
+    SKD_FN(14157e110);
+    AutoMemContext context(MC_GB_SYSTEM);
+    return new made::BSPSysLODModifier;
 }

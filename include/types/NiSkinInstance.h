@@ -126,12 +126,12 @@ struct NiSkinInstance : public NiObject {
     SKD_METHOD float GetBoneWorldTransform(Struct_140f0a0c0* outTransform /* src: GUESS (medium) */, unsigned int boneIndex /* src: GUESS (medium) */); // sub_140f09fe0
     SKD_METHOD unsigned int GetBoneToRPHelper(NiNode* chainNode /* src: GUESS (medium) */, char* chainEnd /* src: GUESS (medium) */, Struct_140f0a0c0* outRecord /* src: GUESS (medium) */);               // sub_140f0a0c0
     SKD_METHOD char NeedClone(void* table__p);            // sub_140f0a190
-    static SKD_METHOD NiSkinInstance* CreateObject();   // sub_140f09a10
+    static __declspec(noinline) NiSkinInstance* CreateObject();   // sub_140f09a10
     SKD_METHOD void RenderImmediate_140f09ca0();        // sub_140f09ca0
     SKD_METHOD long long PostCopy(NiSkinInstance* clone /* src: GUESS (high) */, NiCloningProcess* cloneMap /* src: GUESS (high) */); // sub_140f0a290
     SKD_METHOD int64_t BuildBoneWorldTranformArray();   // sub_140f0a420
     static SKD_METHOD void* InitRTTI();                 // sub_1400e54e0
-    static SKD_METHOD NiSkinInstance* CreateAllocated(); // sub_140f0a4a0
+    static __declspec(noinline) NiSkinInstance* CreateAllocated(); // sub_140f0a4a0
     SKD_METHOD void* GetLowestCommonAncestor(void* a2__p, void* a3__p); // sub_140f0a150
 };
 

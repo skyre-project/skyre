@@ -15,6 +15,17 @@
 #include "types/NiPSysModifierFloatCtlr.h"
 #include "types/NiPSysModifierCtlr.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a65498[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+namespace {
+struct NiPSysInitialRotSpeedCtlr : NiPSysModifierFloatCtlr {
+    __forceinline NiPSysInitialRotSpeedCtlr() { vtable = NiPSysInitialRotSpeedCtlr_vftable; }
+};
+}
+}  // namespace made
 
 namespace {
 // Struct_140fb2620_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -152,17 +163,10 @@ NiPSysInitialRotSpeedCtlr* NiPSysInitialRotSpeedCtlr::DeletingDtor(unsigned int 
 }
 
 // sub_140fb2510  name: NiPSysInitialRotSpeedCtlr::CreateObject  // src: FO4_PDB (order: between 140fb23e0 and 140fb2620; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
-// sub_140fb2510: set TLS tag 0x42, allocate 0x60-byte NiPSysInitialRotSpeedCtlr via MM, construct, restore tag.
+// Makes one NiPSysInitialRotSpeedCtlr.
 // static
 NiPSysInitialRotSpeedCtlr* NiPSysInitialRotSpeedCtlr::CreateObject() {
     SKD_FN(140fb2510);
-    AutoMemContext tag(MC_GB_PARTICLES);
-    void** ctlr = (void**)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium) (0x60-byte allocation)
-    if (ctlr) {
-        ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
-        *ctlr = NiPSysInitialRotSpeedCtlr_vftable;
-    } else {
-        ctlr = 0;
-    }
-    return (NiPSysInitialRotSpeedCtlr*)ctlr;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysInitialRotSpeedCtlr*)new made::NiPSysInitialRotSpeedCtlr;
 }

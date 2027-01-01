@@ -110,7 +110,7 @@ struct NiPSysColliderManager : public NiPSysModifier {
     SKD_METHOD NiPSysColliderManager* Construct_140faa030(); // sub_140faa030
     __declspec(noinline) NiPSysColliderManager* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) noexcept;       // sub_140faa120
     SKD_METHOD __int64 CopyFrom(NiPSysColliderManager* dst /* src: GUESS (high) */, void* kCloning /* name src: FO4_PDB */); // sub_140fa9ae0
-    static SKD_METHOD NiPSysColliderManager* CreateObject(); // sub_140fa9ce0
+    static __declspec(noinline) NiPSysColliderManager* CreateObject(); // sub_140fa9ce0
     static __declspec(noinline) NiPSysColliderManager* Create();  // sub_140faa060
 };
 

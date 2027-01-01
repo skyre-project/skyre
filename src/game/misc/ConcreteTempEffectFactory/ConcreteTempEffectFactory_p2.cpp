@@ -8,6 +8,9 @@
 #include <string.h>
 #include "types/SummonPlacementEffect.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(SummonPlacementEffect, 0xA0, 1405e5120);
 struct MemoryManager;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void* crt_memset(void* dest, int Val, unsigned long long Size);  // 1415a97f8
@@ -104,16 +107,8 @@ ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_1404a9690(uns
 }
 
 // sub_1405e2e20  name: ConcreteTempEffectFactory<SummonPlacementEffect,11>::Create  // src: LE_MAP (?Create@?$ConcreteTempEffectFactory@VSummonPlacementEffect@@$0L@@@UAEPAVBSTempEffect@@XZ, matched by vtable slot 0x1 of ?$ConcreteTempEffectFactory@VSummonPlacementEffect@@$0L@)
-// sub_1405e2e20: lazy-init MM singleton, allocate 0xA0 bytes, pass block to sub_1405e5120 (or return 0).
+// Makes one SummonPlacementEffect.
 void* ConcreteTempEffectFactory::Create_SummonPlacementEffect() {
     SKD_FN(1405e2e20);
-    try {
-        // MemoryManager::GetThreadScrapHeap: allocate a 0xA0-byte block
-        SummonPlacementEffect* block = (SummonPlacementEffect*)MemoryManager::Instance().Allocate(0xA0, 0, false);  // src: GUESS (medium)
-        if (block)
-            return block->Construct_1405e5120();
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return new made::SummonPlacementEffect;
 }

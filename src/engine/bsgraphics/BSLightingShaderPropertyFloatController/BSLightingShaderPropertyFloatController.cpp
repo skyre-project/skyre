@@ -20,6 +20,17 @@
 #include <windows.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141b4cdb0[];
+MADE_BY(NiFloatInterpController, 0x58, 140f980c0);
+namespace made {
+namespace {
+struct BSLightingShaderPropertyFloatController : NiFloatInterpController {
+    __forceinline BSLightingShaderPropertyFloatController() { vtable = BSLightingShaderPropertyFloatController_vftable; }
+};
+}
+}  // namespace made
 
 namespace {
 // Struct_14157ac20_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -109,14 +120,6 @@ struct NiFloatInterpController;
 // Opaque_14157a9d0_arg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14157a9d0_arg3;
 struct MemoryManager;
-namespace {
-struct TagScope_14157ab40 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_14157ab40(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_14157ab40() { *slot = old; }
-};
-}
 // 140cde250
 // sub_14157a8f0  name: BSLightingShaderPropertyFloatController::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141b4cdb0 (RTTI BSLightingShaderPropertyFloatController) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // BSLightingShaderPropertyFloatController::CreateClone (sub_14157a8f0)
@@ -274,20 +277,12 @@ unsigned int BSLightingShaderPropertyFloatController::CopyMembers_14157a9d0(BSLi
 }
 
 // sub_14157ab40  name: BSLightingShaderPropertyFloatController::CreateObject  // src: FO4_PDB (order: between 14157aa60 and 14157abf0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 172, here 170)
+// Makes one BSLightingShaderPropertyFloatController.
 // static
 void** BSLightingShaderPropertyFloatController::CreateObject() {
     SKD_FN(14157ab40);
-    unsigned tlsIndex = (*(int*)&g_tls_index);  // src: GUESS (medium) TLS slot index for thread-local block
-    ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) per-thread TLS array
-    unsigned* tagWord = &tlsBlock[tlsIndex]->memContext;  // src: GUESS (low) per-thread tag word
-    TagScope_14157ab40 tag(tagWord, 0x3D);  // src: GUESS (low) scoped tag restored on return
-    BSLightingShaderPropertyFloatController* obj = (BSLightingShaderPropertyFloatController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium) MemoryManager::GetThreadScrapHeap allocation
-    if (obj) {
-        obj->Construct();  // src: GUESS (low)
-        (*(void**)obj) = BSLightingShaderPropertyFloatController_vftable;  // store vtable pointer at offset 0
-        return (void**)obj;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (void**)new made::BSLightingShaderPropertyFloatController;
 }
 
 // sub_14157ad60  name: BSLightingShaderPropertyFloatController::InitSDM  // src: FO4_PDB (order: between 14157abf0 and 14157aed0; position, no other candidate close, 2 direct neighbours paired; FO4 size 257, here 350)
@@ -327,18 +322,10 @@ void BSLightingShaderPropertyFloatController::InitSDM() {
 }
 
 // sub_14157af50  name: BSLightingShaderPropertyFloatController::Create  // src: GUESS (confidence: medium) (allocates 0x58 bytes via MemoryManager, runs ctor, sets vtable, returns object or null)
-// sub_14157af50: TLS-tagged alloc (0x58) of BSLightingShaderPropertyFloatController; ctor + vtable set; returns ptr or null.
+// Makes one BSLightingShaderPropertyFloatController.
 // static
 BSLightingShaderPropertyFloatController* BSLightingShaderPropertyFloatController::Create() {
     SKD_FN(14157af50);
-    unsigned idx = (*(unsigned int*)&g_tls_index);
-    unsigned* slot = (unsigned*)(*((char**)__readgsqword(0x58) + idx) + 0x768);
-    AutoMemContext g(MC_GB_SYSTEM);
-    BSLightingShaderPropertyFloatController* obj = (BSLightingShaderPropertyFloatController*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->NiFloatInterpController::Construct();  // src: GUESS (low)
-        (*(void**)obj) = BSLightingShaderPropertyFloatController_vftable;  // vtable pointer at offset 0
-        return obj;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSLightingShaderPropertyFloatController*)new made::BSLightingShaderPropertyFloatController;
 }

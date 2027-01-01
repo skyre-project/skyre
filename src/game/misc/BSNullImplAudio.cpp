@@ -12,6 +12,9 @@
 // Opaque_140cd6180_initArg: an object the code only passes on; src: SHAPE (class not known)
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY_WITH(BSNullImplGameSound, 0xD8, 140cd6a20, (void*), "PEAX");
 struct MemoryManager;
 struct Opaque_140cd6180_initArg;
 extern "C" void* BSNullImplAudioListener_ctor(void* p);  // 140cd6850
@@ -42,14 +45,11 @@ char BSNullImplAudio::Init() {
 }
 
 // sub_140cd6180  name: BSNullImplAudio::GetGameSound  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of BSAudio; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// sub_140cd6180: TLS-tagged (0x2c) MM allocate 0xD8 bytes then init via sub_140cd6a20; restores tag.
+// Makes one BSNullImplGameSound.
 BSNullImplGameSound* BSNullImplAudio::GetGameSound(Opaque_140cd6180_initArg* initArg /* src: GUESS (low) */) {
     SKD_FN(140cd6180);
-    AutoMemContext tag(MC_AUDIO_SOUND);  // src: GUESS (medium) RAII restore of the TLS tag
-    BSNullImplGameSound* allocated = (BSNullImplGameSound*)MemoryManager::Instance().Allocate(0xD8, 0, 0);  // src: GUESS (medium) MemoryManager::GetThreadScrapHeap allocation result
-    if (allocated)
-        allocated = allocated->Construct_140cd6a20(initArg);  // src: GUESS (low)
-    return allocated;  // src: GUESS (low)
+    AutoMemContext context(MC_AUDIO_SOUND);
+    return (BSNullImplGameSound*)new made::BSNullImplGameSound(initArg);
 }
 
 // sub_140cd6230  name: BSNullImplAudio::ReleaseGameSound  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of BSAudio; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)

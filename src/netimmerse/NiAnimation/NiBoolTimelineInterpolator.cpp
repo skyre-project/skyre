@@ -11,6 +11,7 @@
 #include "types/NiParticleSystem.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140f76330_keyData: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -52,17 +53,6 @@ struct Struct_140f761f0_base {
 static_assert(sizeof(Struct_140f761f0_base) == 0x76C, "Struct_140f761f0_base layout");
 }
 // 140cde250
-namespace {
-struct TagScope_140f761f0 {
-    int* slot;
-    int old;
-    TagScope_140f761f0(int* s /* src: GUESS (high) */) : slot(s) {
-        old = *s;
-        *s = 0x3F;
-    }
-    ~TagScope_140f761f0() { *slot = old; }
-};
-}
 
 // sub_140f760b0  name: NiBoolTimelineInterpolator::CreateClone  // src: FO4_PDB (NiBoolTimelineInterpolator::CreateClone, vttail_end sim 0.67)
 // Allocates and initializes an NiBoolTimelineInterpolator under a TLS tag scope, calls sub_140f75760, returns the object.
@@ -225,21 +215,25 @@ NiBoolTimelineInterpolator* NiBoolTimelineInterpolator::DeletingDtor(unsigned in
     return this;
 }
 
-// sub_140f761f0  name: NiBoolTimelineInterpolator::CreateObject  // src: FO4_PDB (order: between 140f760b0 and 140f762b0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 178, here 183)
-// Allocates and initializes a 0x38-byte NiBoolTimelineInterpolator under a TLS tag scope; returns it or null.
-// static
-NiBoolTimelineInterpolator* NiBoolTimelineInterpolator::CreateObject() {
-    SKD_FN(140f761f0);
-    char* tls = (char*)__readgsqword(0x58);  // src: GUESS (high)
-    Struct_140f761f0_base* base = (Struct_140f761f0_base*)*(char**)(tls + (unsigned long long)(unsigned)(*(int*)&g_tls_index) * 8);  // src: GUESS (medium)
-    TagScope_140f761f0 tg((int*)&base->memContext);  // src: GUESS (high)
-    NiBoolTimelineInterpolator* obj = (NiBoolTimelineInterpolator*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (high)
-    if (obj) {
-        obj->Construct_140f75a80(0);
+MADE_BY_WITH(NiBoolInterpolator, 0x38, 140f75a80, (int), "H");
+namespace made {
+namespace {
+struct NiBoolTimelineInterpolator : NiBoolInterpolator {
+    __forceinline NiBoolTimelineInterpolator(int a0) : NiBoolInterpolator(a0) {
+        ::NiBoolTimelineInterpolator* obj = (::NiBoolTimelineInterpolator*)this;
         *(char**)obj = NiBoolTimelineInterpolator_vftable;
         obj->previousIdx = 0;
         obj->previousValue = 0;
-        return obj;
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_140f761f0  name: NiBoolTimelineInterpolator::CreateObject  // src: FO4_PDB (order: between 140f760b0 and 140f762b0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 178, here 183)
+// Makes one NiBoolTimelineInterpolator.
+// static
+NiBoolTimelineInterpolator* NiBoolTimelineInterpolator::CreateObject() {
+    SKD_FN(140f761f0);
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiBoolTimelineInterpolator*)new made::NiBoolTimelineInterpolator(0);
 }

@@ -11,6 +11,9 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(bhkConvexTranslateShape, 0x28, 1410ae090);
 extern "C" char DAT_141826ec8[];
 extern "C" char DAT_141827e28[];
 extern "C" char DAT_141827fe0[];
@@ -43,27 +46,19 @@ bhkConvexTranslateShape* bhkConvexTranslateShape::Construct() {
 }
 
 // sub_1410ad850  name: bhkConvexTranslateShape::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes from MemoryManager, runs a post-init on the block, returns it under the folder')
-// sub_1410ad850: set TLS tag 0x35 at +0x768, allocate 0x28 bytes from MM singleton, post-process via sub_1410ae090, restore tag.
+// Makes one bhkConvexTranslateShape.
 // static
 bhkConvexTranslateShape* bhkConvexTranslateShape::Create_1410ad850() {
     SKD_FN(1410ad850);
-    // Tag the thread-local block while allocating; restored by the guard's destructor.
-    AutoMemContext tagGuard(MC_HAVOK_SHAPE);  // src: GUESS (high)
-    // MemoryManager allocation of 0x28 bytes.
-    bhkConvexTranslateShape* block = (bhkConvexTranslateShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-    if (block)
-        block = block->Construct();  // src: GUESS (low)
-    return block;  // src: GUESS (low)
+    AutoMemContext context(MC_HAVOK_SHAPE);
+    return (bhkConvexTranslateShape*)new made::bhkConvexTranslateShape;
 }
 
 // sub_1410ae000  name: bhkConvexTranslateShape::Allocate  // src: GUESS (confidence: medium) (0x28 is sizeof(bhkConvexTranslateShape))
-// sub_1410ae000: MM-lazy-init allocate 0x28 bytes under TLS tag 0x35, then post-init if non-null.
+// Makes one bhkConvexTranslateShape.
 // static
 bhkConvexTranslateShape* bhkConvexTranslateShape::Allocate() {
     SKD_FN(1410ae000);
-    AutoMemContext tagScope(MC_HAVOK_SHAPE);  // src: GUESS (medium) sets the allocation tag for the scope
-    bhkConvexTranslateShape* block = (bhkConvexTranslateShape*)MemoryManager::Instance().Allocate(sizeof(bhkConvexTranslateShape), 0, false);  // src: GUESS (medium) raw storage for the object
-    if (block)
-        block = block->Construct();  // src: GUESS (low) post-init of the new object
-    return block;  // src: GUESS (low)
+    AutoMemContext context(MC_HAVOK_SHAPE);
+    return (bhkConvexTranslateShape*)new made::bhkConvexTranslateShape;
 }

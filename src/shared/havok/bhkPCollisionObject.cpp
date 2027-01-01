@@ -17,6 +17,17 @@
 #include "types/MemoryManager.h"
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141828518[];
+MADE_BY(bhkNiCollisionObject, 0x28, 14106add0);
+namespace made {
+namespace {
+struct bhkPCollisionObject : bhkNiCollisionObject {
+    __forceinline bhkPCollisionObject() { vtable = bhkPCollisionObject_vftable; }
+};
+}
+}  // namespace made
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" __m128 DAT_14181aba0;
 extern "C" __m128 DAT_141829430;
@@ -95,14 +106,6 @@ extern "C" char DAT_141828518[];
 // 140cde250
 extern "C" unsigned DAT_14369a278;
 // 140cde250
-namespace {
-struct TagScope_1410855d0 {
-    unsigned* p;
-    unsigned old;
-    TagScope_1410855d0(unsigned* s) : p(s), old(*s) { *s = 0x45; }
-    ~TagScope_1410855d0() { *p = old; }
-};
-}
 
 // sub_1402f93c0  name: bhkPCollisionObject::~bhkPCollisionObject  // src: COMMONLIB (vtable slot 0x0: ~bhkPCollisionObject() override)
 // sub_1402f93c0: scalar deleting-dtor shape (base dtor call, conditional free, returns this)
@@ -227,39 +230,19 @@ void* bhkPCollisionObject::CreateClone_141085180(NiCloningProcess* cloningProces
 }
 
 // sub_1410852a0  name: bhkPCollisionObject::Create  // src: GUESS (confidence: medium) (allocates 0x28-byte object via MemoryManager, runs init, writes vtable, returns it or null)
-// Allocates a bhkPCollisionObject (0x28 bytes) under a TLS tag scope; sets its vtable, or returns null.
+// Makes one bhkPCollisionObject.
 // static
 void* bhkPCollisionObject::Create() {
     SKD_FN(1410852a0);
-    AutoMemContext tagScope(MC_GB_COLLISION);  // src: GUESS (low)
-    bhkPCollisionObject* obj = (bhkPCollisionObject*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-    bhkPCollisionObject* result;  // src: GUESS (medium)
-    if (obj) {
-        // Runs the base constructor (bhkNiCollisionObject::bhkNiCollisionObject) on the new block.
-        obj->Construct_14106add0();
-        // Write the vtable pointer at offset 0 of the new object.
-        (*(void**)obj) = bhkPCollisionObject_vftable;
-        result = obj;
-    } else {
-        result = nullptr;
-    }
-    return result;
+    AutoMemContext context(MC_GB_COLLISION);
+    return new made::bhkPCollisionObject;
 }
 
 // sub_1410855d0  name: bhkPCollisionObject::Create  // src: GUESS (confidence: medium) (0x28-byte alloc, ctor call, vtable store)
-// Allocates and constructs a bhkPCollisionObject (0x28 bytes) under a TLS tag scope; returns it or null.
+// Makes one bhkPCollisionObject.
 // static
 bhkNiCollisionObject* bhkPCollisionObject::Create_1410855d0() {
     SKD_FN(1410855d0);
-    // per-thread slot table lookup; tag value 0x45 is set for the scope
-    TagScope_1410855d0 t((unsigned*)&tls_memContext);
-    bhkNiCollisionObject* raw = (bhkNiCollisionObject*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
-    bhkNiCollisionObject* obj = raw;  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_14106add0();  // src: GUESS (low)
-        (*(void**)obj) = bhkPCollisionObject_vftable;  // vtable store at offset 0
-    } else {
-        obj = 0;
-    }
-    return obj;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_COLLISION);
+    return (bhkNiCollisionObject*)new made::bhkPCollisionObject;
 }

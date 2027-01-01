@@ -12,6 +12,7 @@
 #include "types/NiObject.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140fb9820_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -290,23 +291,29 @@ long long NiPSysSpawnModifier::CopyMembers_140fb9200(NiPSysSpawnModifier* pkDest
     return value;
 }
 
-// sub_140fb9670  name: NiPSysSpawnModifier::CreateObject  // src: FO4_PDB (NiPSysSpawnModifier::CreateObject, grow rv6 G3)
-// sub_140fb9670: TLS-tagged allocation of an NiPSysSpawnModifier (0x50 bytes), ctor and field init; returns object or null.
-// static
-unsigned short* NiPSysSpawnModifier::CreateObject() {
-    SKD_FN(140fb9670);
-    AutoMemContext scope(MC_GB_PARTICLES);  // src: GUESS (medium)
-    NiPSysSpawnModifier* rawMem = (NiPSysSpawnModifier*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
-    NiPSysSpawnModifier* obj = rawMem;  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_140fa12b0();
+MADE_BY(NiPSysModifier, 0x50, 140fa12b0);
+namespace made {
+namespace {
+struct NiPSysSpawnModifier : NiPSysModifier {
+    __forceinline NiPSysSpawnModifier() {
+        ::NiPSysSpawnModifier* obj = (::NiPSysSpawnModifier*)this;
         (*(void**)obj) = NiPSysSpawnModifier_vftable;
         obj->numSpawnGenerations = 1;
         obj->percentageSpawned = 1.0f;  // unk34 float bits: 1.0f
         *(unsigned long long*)&obj->minNumToSpawn = 0x10001;  // unk38/unk3A packed pair
-        *(unsigned long long*)&obj->spawnDirChaos = 0;  // unk40/unk44 zeroed
-        *(unsigned int*)&obj->lifeSpanVar = 0;  // unk48 zeroed
-        return (unsigned short*)obj;
+        obj->spawnDirChaos = 0;  // unk40/unk44 zeroed
+        obj->lifeSpan = 0;
+        obj->lifeSpanVar = 0;  // unk48 zeroed
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_140fb9670  name: NiPSysSpawnModifier::CreateObject  // src: FO4_PDB (NiPSysSpawnModifier::CreateObject, grow rv6 G3)
+// Makes one NiPSysSpawnModifier.
+// static
+unsigned short* NiPSysSpawnModifier::CreateObject() {
+    SKD_FN(140fb9670);
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (unsigned short*)new made::NiPSysSpawnModifier;
 }

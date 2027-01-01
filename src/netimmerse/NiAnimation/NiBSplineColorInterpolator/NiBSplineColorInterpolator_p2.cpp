@@ -8,6 +8,7 @@
 #include "types/NiBSplineInterpolator.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct NiBSplineInterpolator;
 struct NiCloningProcess;
 extern "C" void* NiBSplineInterpolator_CopyMembers(NiBSplineInterpolator*, NiBSplineInterpolator*, NiCloningProcess*);  // 140f97450
@@ -25,24 +26,28 @@ unsigned int NiBSplineColorInterpolator::CopyMembers(NiBSplineColorInterpolator*
     return value;  // this: GUESS (low)
 }
 
+MADE_BY_WITH(NiBSplineInterpolator, 0x48, 140f97aa0, (int, int), "HH");
+namespace made {
+namespace {
+struct NiBSplineColorInterpolator : NiBSplineInterpolator {
+    __forceinline NiBSplineColorInterpolator(int a0, int a1) : NiBSplineInterpolator(a0, a1) {
+        ::NiBSplineColorInterpolator* obj = (::NiBSplineColorInterpolator*)this;
+        (*(void**)obj) = NiBSplineColorInterpolator_vftable;
+        obj->colorAValueR = 0;
+        obj->colorAValueG = 0;
+        obj->colorAValueB = 0;
+        obj->colorAValueA = 0;
+        obj->colorACPHandle = 0xffff;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f783f0  name: NiBSplineColorInterpolator::Create  // src: GUESS (confidence: medium) (allocates 0x48 bytes, stores vtable, sets fields 0x30/0x38/0x40)
-// Allocates and constructs a NiBSplineColorInterpolator (0x48 bytes) under TLS alloc-tag scope 0x3f.
+// Makes one NiBSplineColorInterpolator.
 // static
 NiBSplineColorInterpolator* NiBSplineColorInterpolator::Create() {
     SKD_FN(140f783f0);
-    try {
-        AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (medium)
-        NiBSplineColorInterpolator* obj = (NiBSplineColorInterpolator*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (high)
-        if (obj) {
-            obj->Construct_140f97aa0(0, 0);  // src: GUESS (low)
-            (*(void**)obj) = NiBSplineColorInterpolator_vftable;
-            // colorAValue (R,G,B,A) is zeroed as two 8-byte stores spanning two floats each
-            *(unsigned long long*)&obj->colorAValueR = 0;
-            *(unsigned long long*)&obj->colorAValueB = 0;
-            obj->colorACPHandle = 0xffff;
-        }
-        return obj;
-    } catch (...) {
-        throw;
-    }
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiBSplineColorInterpolator*)new made::NiBSplineColorInterpolator(0, 0);
 }

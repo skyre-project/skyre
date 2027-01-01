@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include "types/BSWArray.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 struct NiCloningProcess;
 struct NiExtraData;
@@ -97,21 +98,27 @@ NiIntegersExtraData* NiIntegersExtraData::Construct(unsigned int count /* src: G
     return this;
 }
 
-// sub_140f129b0  name: NiIntegersExtraData::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes via MemoryManager, runs base ctor, sets vtable, returns object or nullptr)
-// Allocates and constructs an NiIntegersExtraData under a TLS tag scope; returns it or nullptr.
-// static
-NiIntegersExtraData* NiIntegersExtraData::Create() {
-    SKD_FN(140f129b0);
-    AutoMemContext g(MC_GB_EXTRADATA);
-    NiIntegersExtraData* r = (NiIntegersExtraData*)MemoryManager::Instance().Allocate(0x28, 0, 0);
-    if (r) {
-        r->Construct_140ef9a70();
+MADE_BY(NiExtraData, 0x28, 140ef9a70);
+namespace made {
+namespace {
+struct NiIntegersExtraData : NiExtraData {
+    __forceinline NiIntegersExtraData() {
+        ::NiIntegersExtraData* r = (::NiIntegersExtraData*)this;
         *(void**)r = NiIntegersExtraData_vftable;
         ((void**)r)[4] = 0;
         r->size = 0;
-        return r;
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_140f129b0  name: NiIntegersExtraData::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes via MemoryManager, runs base ctor, sets vtable, returns object or nullptr)
+// Makes one NiIntegersExtraData.
+// static
+NiIntegersExtraData* NiIntegersExtraData::Create() {
+    SKD_FN(140f129b0);
+    AutoMemContext context(MC_GB_EXTRADATA);
+    return (NiIntegersExtraData*)new made::NiIntegersExtraData;
 }
 
 // sub_141002250  name: NiIntegersExtraData::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes, writes vtable, zeroes fields)

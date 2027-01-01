@@ -18,6 +18,7 @@
 #include "global_names.h"  // global names
 #include "types/Struct_BSStripPSysData_stripData_el.h"
 #include "types/ParticleBoundUpdateContext.h"
+#include "new_object.h"
 
 namespace {
 // Struct_140fbd4e0_table_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -422,29 +423,31 @@ void* BSStripPSysData::CreateClone_140fbd180(NiCloningProcess* cloningProcess /*
     return clone;
 }
 
+MADE_BY(NiPSysData, 0xC0, 140fab530);
+namespace made {
+namespace {
+struct BSStripPSysData : NiPSysData {
+    __forceinline BSStripPSysData() {
+        ::BSStripPSysData* strip = (::BSStripPSysData*)this;
+        *(void**)strip = BSStripPSysData_vftable;
+        strip->stripData = 0;
+        strip->startCapSize = 0;
+        strip->endCapSize = 0;
+        strip->pointLifetime = 0;
+        strip->maxPointCount = 0;
+        strip->doZPrepass = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140fbd880  name: BSStripPSysData::CreateObject  // src: FO4_PDB (order: between 140fbd800 and 140fbd9e0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 193, here 201)
-// sub_140fbd880: cloned from sub_140fbe300 (same instruction shape; address references re-pointed by shapeclone.py)
-// Allocates and constructs a BSStripPSysData (0xc0 bytes) under TLS alloc-tag scope 0x42.
+// Makes one BSStripPSysData.
 // static
 BSStripPSysData* BSStripPSysData::CreateObject() {
     SKD_FN(140fbd880);
-    try {
-        AutoMemContext scope(MC_GB_PARTICLES);
-        // BSStripPSysData object, 0xc0 bytes
-        BSStripPSysData* strip = (BSStripPSysData*)MemoryManager::Instance().Allocate(0xc0, 0, false);  // src: GUESS (medium)
-        if (strip) {
-            strip->NiPSysData::Construct();  // src: GUESS (low)
-            *(void**)strip = BSStripPSysData_vftable;
-            strip->stripData = 0;
-            *(u64*)&strip->startCapSize = 0;
-            *(unsigned int*)&strip->pointLifetime = 0;
-            strip->maxPointCount = 0;
-            strip->doZPrepass = 0;
-        }
-        return strip;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (BSStripPSysData*)new made::BSStripPSysData;
 }
 
 // sub_140fbdaa0  name: BSStripPSysData::InitializePoint  // src: FO4_PDB (order: between 140fbd9e0 and 140fbe2b0; same size, bytes alike, no other candidate close; FO4 size 110, here 110)

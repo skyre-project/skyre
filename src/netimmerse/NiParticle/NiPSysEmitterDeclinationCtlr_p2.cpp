@@ -8,34 +8,27 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a63050[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+namespace {
+struct NiPSysEmitterDeclinationCtlr : NiPSysModifierFloatCtlr {
+    __forceinline NiPSysEmitterDeclinationCtlr() { vtable = NiPSysEmitterDeclinationCtlr_vftable; }
+};
+}
+}  // namespace made
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
 extern "C" char DAT_141a63050[];
-extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self);  // 140fc0d30
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s) : slot(s), old(*s) { *s = 0x42; }
-    ~TagScope() { *slot = old; }
-};
-}
 
 // sub_140fadee0  name: NiPSysEmitterDeclinationCtlr::CreateClone  // src: GUESS (confidence: medium) (allocates 0x60-byte NiPSysEmitterDeclinationCtlr)
-// Allocates a 0x60-byte NiPSysEmitterDeclinationCtlr under the TLS 0x42 scope guard; returns it or null.
+// Makes one NiPSysEmitterDeclinationCtlr.
 // static
 NiPSysEmitterDeclinationCtlr* NiPSysEmitterDeclinationCtlr::CreateClone_140fadee0() {
     SKD_FN(140fadee0);
-    TagScope tag((unsigned*)&tls_memContext);
-    void** ctlr = (void**)MemoryManager::Instance().Allocate(0x60ull, 0u, false);  // src: GUESS (medium) (raw 0x60-byte allocation)
-    void** result;  // src: GUESS (high) (returned to caller)
-    if (ctlr) {
-        NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)ctlr);
-        *ctlr = NiPSysEmitterDeclinationCtlr_vftable;
-        result = ctlr;
-    } else {
-        result = 0;
-    }
-    return (NiPSysEmitterDeclinationCtlr*)result;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysEmitterDeclinationCtlr*)new made::NiPSysEmitterDeclinationCtlr;
 }

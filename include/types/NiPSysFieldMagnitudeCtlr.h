@@ -131,8 +131,8 @@ struct NiPSysFieldMagnitudeCtlr : public NiPSysModifierFloatCtlr {
     SKD_METHOD NiPSysFieldMagnitudeCtlr* NiParticle();  // sub_140fafdf0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* ctx /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140fafe20
     SKD_METHOD NiPSysFieldMagnitudeCtlr* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140faff90
-    static SKD_METHOD void** CreateObject();            // sub_140fafd10
-    static SKD_METHOD NiPSysFieldMagnitudeCtlr* CreateInstance(); // sub_140fafee0
+    static __declspec(noinline) void** CreateObject();            // sub_140fafd10
+    static __declspec(noinline) NiPSysFieldMagnitudeCtlr* CreateInstance(); // sub_140fafee0
 };
 
 static_assert(sizeof(NiPSysFieldMagnitudeCtlr) == 0x60, "NiPSysFieldMagnitudeCtlr layout");

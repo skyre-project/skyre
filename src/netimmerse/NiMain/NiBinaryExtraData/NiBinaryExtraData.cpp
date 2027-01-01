@@ -13,6 +13,7 @@
 #include "types/NiCloningProcess.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 // Opaque_140f0f830_buf: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f0f830_buf;
@@ -53,14 +54,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct MemoryManager;
 struct NiExtraData;
 extern "C" unsigned DAT_14369a278;
-namespace {
-struct TagScope_140f0fc30 {
-    volatile int* p;
-    int old;
-    TagScope_140f0fc30(volatile int* q) : p(q), old(*q) { *p = 0x3E; }
-    ~TagScope_140f0fc30() { *p = old; }
-};
-}
 
 // sub_140f0f830  name: NiBinaryExtraData::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a4cc80 (RTTI NiBinaryExtraData) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // NiBinaryExtraData::CreateClone
@@ -180,19 +173,25 @@ NiBinaryExtraData* NiBinaryExtraData::Create() {
     return (NiBinaryExtraData*)(new New140f0fb70);
 }
 
-// sub_140f0fc30  name: NiBinaryExtraData::Create  // src: GUESS (confidence: medium) (allocates 0x28-byte object, sets vtable, zeroes fields)
-// static
-NiBinaryExtraData* NiBinaryExtraData::Create_140f0fc30() {
-    SKD_FN(140f0fc30);
-    TagScope_140f0fc30 tag((volatile int*)&tls_memContext);  // src: GUESS (medium)
-    NiBinaryExtraData* mem = (NiBinaryExtraData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-    NiBinaryExtraData* obj = mem;  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_140ef9a70();
+MADE_BY(NiExtraData, 0x28, 140ef9a70);
+namespace made {
+namespace {
+struct NiBinaryExtraData : NiExtraData {
+    __forceinline NiBinaryExtraData() {
+        ::NiBinaryExtraData* obj = (::NiBinaryExtraData*)this;
         (*(void**)obj) = NiBinaryExtraData_vftable;
         obj->size = 0;
         obj->pcBinaryData = nullptr;
-        return obj;
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_140f0fc30  name: NiBinaryExtraData::Create  // src: GUESS (confidence: medium) (allocates 0x28-byte object, sets vtable, zeroes fields)
+// Makes one NiBinaryExtraData.
+// static
+NiBinaryExtraData* NiBinaryExtraData::Create_140f0fc30() {
+    SKD_FN(140f0fc30);
+    AutoMemContext context(MC_GB_EXTRADATA);
+    return (NiBinaryExtraData*)new made::NiBinaryExtraData;
 }

@@ -13,6 +13,18 @@
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+#include "mem_context.h"
+
+extern "C" char DAT_1418f6c80[];
+MADE_BY_WITH(ValueModifierEffect, 0x98, 1405e6dd0, (void*, void*, void*), "PEAX00");
+namespace made {
+namespace {
+struct DarknessEffect : ValueModifierEffect {
+    __forceinline DarknessEffect(void* a0, void* a1, void* a2) : ValueModifierEffect(a0, a1, a2) { vtable = DarknessEffect_vftable; }
+};
+}
+}  // namespace made
 struct Actor;
 struct MagicTarget;
 struct NiAVObject;
@@ -25,22 +37,9 @@ extern "C" float DAT_141b5bdd0;
 extern "C" void* ValueModifierEffect_Finish(ValueModifierEffect* p);  // 1405e7570
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 // Opaque_1405c5620_tls: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405c5620_tls;
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 // 140cde250
-namespace {
-// Temporarily sets a per-thread tag slot and restores it on scope exit.
-struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    TagScope(unsigned int* s) : slot(s) {
-        old = *s;
-        *s = 0x5F;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
 
 // sub_1405c55f0  name: DarknessEffect::DarknessEffect  // src: FO4_PDB (DarknessEffect::DarknessEffect, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.902), agrees with candidate rank 1)
 // DarknessEffect ctor: base ctor call, then set vptr, return this.
@@ -113,20 +112,10 @@ DarknessEffect* DarknessEffect::DeletingDtor(unsigned int deleteFlags /* src: GU
 }
 
 // sub_1405c5620  name: DarknessEffect::Instantiate  // src: FO4_PDB (DarknessEffect::Instantiate, grow rv6 G3)
+// Makes one DarknessEffect.
 // static
 DarknessEffect* DarknessEffect::Instantiate_1405c5620(Actor* initA /* src: GUESS (low) */, MagicItem* initB /* src: GUESS (low) */, Effect* initC /* src: GUESS (low) */) {
     SKD_FN(1405c5620);
-    Opaque_1405c5620_tls* tls = (Opaque_1405c5620_tls*)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned int* slot = (unsigned int*)(*((char**)tls + g_tls_index) + 0x768);  // src: GUESS (medium)
-    TagScope tag(slot);  // src: GUESS (medium) (RAII guard around the allocation and init)
-    DarknessEffect* alloc = (DarknessEffect*)MemoryManager::Instance().Allocate(0x98, 0, false);  // src: GUESS (medium)
-    void** obj = (void**)alloc;  // src: GUESS (medium)
-    if (alloc) {
-        // Construct the 0x98-byte object, then install its vtable pointer.
-        alloc->ValueModifierEffect::Construct(initA, initB, (long long)initC);
-        *obj = DarknessEffect_vftable;
-    } else {
-        obj = 0;
-    }
-    return (DarknessEffect*)obj;
+    AutoMemContext context(MC_GAME_EFFECTS);
+    return (DarknessEffect*)new made::DarknessEffect(initA, initB, initC);
 }

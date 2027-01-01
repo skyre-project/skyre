@@ -137,9 +137,9 @@ struct NiParticlesData : public NiObject {
     SKD_METHOD void SetRotationAxes(NiPoint3* newValue /* src: GUESS (medium) */); // sub_140f14d40
     SKD_METHOD void SetTextureIndices(void* newTextureIndices /* src: GUESS (medium) */); // sub_140f14db0
     SKD_METHOD void ReplaceSubTextureOffsets(NiColorA* subtextureOffsets /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_140f14df0
-    static SKD_METHOD NiParticlesData* CreateObject();  // sub_140f14550
+    static __declspec(noinline) NiParticlesData* CreateObject();  // sub_140f14550
     static SKD_METHOD NiParticlesData* CreateOldRotatingParticlesObject(); // sub_140f14f80
-    static SKD_METHOD NiParticlesData* Create();        // sub_140f15010
+    static __declspec(noinline) NiParticlesData* Create();        // sub_140f15010
 };
 
 static_assert(sizeof(NiParticlesData) == 0x90, "NiParticlesData layout");

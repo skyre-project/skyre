@@ -11,6 +11,7 @@
 #include "types/BSMultiBoundShape.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" void BSMultiBoundShape_CopyMembers(char* self, char* out, unsigned long long p);  // 140fe4f80
 extern "C" char DAT_141a72d88[];
 extern "C" void ReadNiPoint3(char* dst, NiStream* ctx);  // 140edbfb0
@@ -23,7 +24,6 @@ extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
 struct BSMultiBoundShape;
 struct MemoryManager;
-extern "C" BSMultiBoundShape* BSMultiBoundShape_ctor(BSMultiBoundShape* self);
 
 // sub_1410023a0  name: BSMultiBoundCapsule::CreateClone  // src: FO4_PDB (BSMultiBoundCapsule::CreateClone, vttail_end sim 0.77)
 // sub_1410023a0: allocate BSMultiBoundCapsule (0x38), ctor, copy a1[6..12] into it; returns capsule.
@@ -150,27 +150,27 @@ BSMultiBoundCapsule* BSMultiBoundCapsule::DeletingDtor(unsigned int deleteFlags 
     return this;  // src: GUESS (low)
 }
 
+MADE_BY(BSMultiBoundShape, 0x38, 140fe4fb0);
+namespace made {
+namespace {
+struct BSMultiBoundCapsule : BSMultiBoundShape {
+    __forceinline BSMultiBoundCapsule() {
+        void** capsule = (void**)this;
+        *capsule = BSMultiBoundCapsule_vftable;
+        capsule[3] = 0;
+        capsule[4] = 0;
+        capsule[5] = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_141002670  name: BSMultiBoundCapsule::CreateObject  // src: FO4_PDB (BSMultiBoundCapsule::CreateObject, grow rv6 G3)
-// Allocates a 0x38-byte BSMultiBoundCapsule from the MM singleton, runs its base ctor, sets vtable and zeroes fields.
+// Makes one BSMultiBoundCapsule.
 // static
 BSMultiBoundCapsule* BSMultiBoundCapsule::CreateObject() {
     SKD_FN(141002670);
-    try {
-        BSMultiBoundCapsule* allocated = (BSMultiBoundCapsule*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
-        void** capsule = (void**)allocated;  // src: GUESS (high)
-        if (capsule) {
-            BSMultiBoundShape_ctor((BSMultiBoundShape*)capsule);  // src: GUESS (low)
-            *capsule = BSMultiBoundCapsule_vftable;
-            // slots 3..5 (offsets 0x18-0x28) are cleared as 8-byte pointers
-            capsule[3] = 0;
-            capsule[4] = 0;
-            capsule[5] = 0;
-            return (BSMultiBoundCapsule*)capsule;  // src: GUESS (low)
-        }
-        return allocated;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (BSMultiBoundCapsule*)new made::BSMultiBoundCapsule;
 }
 
 // sub_141002880  name: BSMultiBoundCapsule::GetLength  // src: COMMONLIB (vtable slot 0x26)

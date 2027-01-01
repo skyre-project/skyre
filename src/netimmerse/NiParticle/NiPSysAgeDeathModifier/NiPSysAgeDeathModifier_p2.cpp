@@ -8,6 +8,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 struct NiPSysModifier;
 namespace {
@@ -21,21 +22,26 @@ struct Struct_140fa6a70_v {
 };
 static_assert(sizeof(Struct_140fa6a70_v) == 0x40, "Struct_140fa6a70_v layout");
 }
-extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(NiPSysModifier* self);
 extern "C" char DAT_141a61ba0[];
-// sub_140fa6a70  name: NiPSysAgeDeathModifier::Create  // src: GUESS (confidence: medium) (allocates 0x40 bytes via MemoryManager, runs a base ctor, sets the class vtable, returns the new obj)
-// Allocates a 0x40-byte NiPSysAgeDeathModifier under a TLS tag guard (0x42), with lazy MM init.
-// static
-NiPSysAgeDeathModifier* NiPSysAgeDeathModifier::Create() {
-    SKD_FN(140fa6a70);
-    AutoMemContext ts(MC_GB_PARTICLES);
-    Struct_140fa6a70_v* v = (Struct_140fa6a70_v*)MemoryManager::Instance().Allocate(0x40, 0, false);
-    if (v) {
-        NiPSysModifier_ctor_a12b0((NiPSysModifier*)v);
+MADE_BY(NiPSysModifier, 0x40, 140fa12b0);
+namespace made {
+namespace {
+struct NiPSysAgeDeathModifier : NiPSysModifier {
+    __forceinline NiPSysAgeDeathModifier() {
+        Struct_140fa6a70_v* v = (Struct_140fa6a70_v*)this;
         v->vtbl = NiPSysAgeDeathModifier_vftable;
         v->spawnOnDeath = 0;
         v->pkSpawnModifier = 0;
-        return (NiPSysAgeDeathModifier*)v;
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_140fa6a70  name: NiPSysAgeDeathModifier::Create  // src: GUESS (confidence: medium) (allocates 0x40 bytes via MemoryManager, runs a base ctor, sets the class vtable, returns the new obj)
+// Makes one NiPSysAgeDeathModifier.
+// static
+NiPSysAgeDeathModifier* NiPSysAgeDeathModifier::Create() {
+    SKD_FN(140fa6a70);
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysAgeDeathModifier*)new made::NiPSysAgeDeathModifier;
 }

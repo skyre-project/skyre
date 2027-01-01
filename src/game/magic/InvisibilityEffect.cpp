@@ -15,6 +15,17 @@
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_1418f7ed8[];
+MADE_BY_WITH(ValueModifierEffect, 0x98, 1405e6dd0, (void*, void*, void*), "PEAX00");
+namespace made {
+namespace {
+struct InvisibilityEffect : ValueModifierEffect {
+    __forceinline InvisibilityEffect(void* a0, void* a1, void* a2) : ValueModifierEffect(a0, a1, a2) { vtable = InvisibilityEffect_vftable; }
+};
+}
+}  // namespace made
 
 namespace {
 // Struct_1405c9030_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -46,7 +57,6 @@ extern "C" void* ValueModifierEffect_Start(ValueModifierEffect* p);  // 1405e72b
 extern "C" void ValueModifierEffect_Finish(ValueModifierEffect* self);  // 1405e7570
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
-extern "C" void ValueModifierEffect_ctor(ValueModifierEffect* self, Actor* a1, MagicItem* a2, void* a3, unsigned long long state);
 
 // sub_1405c8e40  name: InvisibilityEffect::InvisibilityEffect  // src: FO4_PDB (InvisibilityEffect::InvisibilityEffect, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.902), agrees with candidate rank 1)
 // InvisibilityEffect ctor: runs base ctor, sets vptr, returns this.
@@ -161,21 +171,10 @@ InvisibilityEffect* InvisibilityEffect::DeletingDtor(unsigned int flags) {
 }
 
 // sub_1405c8e70  name: InvisibilityEffect::Instantiate  // src: FO4_PDB (InvisibilityEffect::Instantiate, grow rv6 G3)
-// sub_1405c8e70: TLS-tag-scoped MM allocate + construct InvisibilityEffect (0x98 bytes); returns object or null.
+// Makes one InvisibilityEffect.
 // static
 ValueModifierEffect* InvisibilityEffect::Instantiate_1405c8e70(Actor* actor /* src: GUESS (low) */, MagicItem* magicItem /* src: GUESS (low) */, Effect* effectItem /* src: GUESS (low) */) {
     SKD_FN(1405c8e70);
-    AutoMemContext allocTag(MC_GAME_EFFECTS);  // src: GUESS (medium) scopes the MM allocation tag to this call
-    // lazily initialise the memory manager once
-    InvisibilityEffect* effect = (InvisibilityEffect*)MemoryManager::Instance().Allocate(0x98ULL, 0, false);  // src: GUESS (medium)
-    InvisibilityEffect* result;  // src: GUESS (medium)
-    if (effect) {
-        // 0xFFFF...FE is the init-state argument for the constructor
-        ValueModifierEffect_ctor(effect, actor, magicItem, effectItem, 0xFFFFFFFFFFFFFFFEULL);
-        *(void**)effect = InvisibilityEffect_vftable;  // vtable pointer
-        result = effect;
-    } else {
-        result = nullptr;
-    }
-    return result;
+    AutoMemContext context(MC_GAME_EFFECTS);
+    return (ValueModifierEffect*)new made::InvisibilityEffect(actor, magicItem, effectItem);
 }

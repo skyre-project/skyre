@@ -13,6 +13,17 @@
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a54ba0[];
+MADE_BY(NiBlendInterpolator, 0x48, 140f5ccf0);
+namespace made {
+namespace {
+struct NiBlendTransformInterpolator : NiBlendInterpolator {
+    __forceinline NiBlendTransformInterpolator() { vtable = NiBlendTransformInterpolator_vftable; }
+};
+}
+}  // namespace made
 
 namespace {
 // Struct_140f67d10_out: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -49,22 +60,7 @@ struct NiQuaternion {
 }
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagRestore {
-    volatile int* p;
-    int old;
-    ~TagRestore() { *p = old; }
-};
-}
 // 140cde250: src: GUESS (low) (mm, size, align, aligned: MemoryManager::GetThreadScrapHeap params)
-namespace {
-struct TagScope_140f68580 {
-    volatile int* slot;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    explicit TagScope_140f68580(volatile int* s /* src: GUESS (medium) */) : slot(s), old(*s) { *s = 0x3F; }
-    ~TagScope_140f68580() { *slot = old; }
-};
-}
 
 // sub_140f5e740  name: NiBlendTransformInterpolator::`vector deleting destructor'  // src: LE_MAP (??_ENiBlendTransformInterpolator@@UAEPAXI@Z, matched by vtable slot 0x0 of NiBlendTransformInterpolator; was: NiBlendTransformInterpolator::~NiBlendTransformInterpolator (src: FNV_XBOX_PDB))
 // Vector deleting destructor (elem size 0x48, count stored at p[-1]); flag bit1 = array cookie path, bit0 = free.
@@ -179,35 +175,19 @@ NiBlendTransformInterpolator* NiBlendTransformInterpolator::Construct_140f67ea0(
 }
 
 // sub_140f67c30  name: NiBlendTransformInterpolator::CreateObject  // src: FO4_PDB (order: between 140f67c10 and 140f67ea0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
-// sub_140f67c30: TLS-tagged alloc of 0x48-byte NiBlendTransformInterpolator, ctor, vtable set, tag restore
+// Makes one NiBlendTransformInterpolator.
 // static
 NiBlendTransformInterpolator* NiBlendTransformInterpolator::CreateObject() {
     SKD_FN(140f67c30);
-    // per-thread block; the tag slot at +0x768 is saved and restored around the allocation
-    volatile int* tagSlot = (volatile int*)&tls_memContext;  // src: GUESS (medium)
-    TagRestore g = {tagSlot, *tagSlot};  // src: GUESS (medium)
-    *tagSlot = 0x3F;
-    NiBlendTransformInterpolator* mem = (NiBlendTransformInterpolator*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
-    if (!mem)
-        return nullptr;
-    mem->Construct_140f5ccf0();  // src: GUESS (low)
-    *(void**)mem = NiBlendTransformInterpolator_vftable;
-    return mem;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiBlendTransformInterpolator*)new made::NiBlendTransformInterpolator;
 }
 
 // sub_140f68580  name: NiBlendTransformInterpolator::Create  // src: GUESS (confidence: medium) (allocates 0x48 bytes, runs ctor sub_140f5ccf0, sets vtable DAT_141a54ba0, returns object or null)
-// Allocates a 0x48-byte NiBlendTransformInterpolator under a TLS tag scope; returns it or null.
+// Makes one NiBlendTransformInterpolator.
 // static
 void** NiBlendTransformInterpolator::Create() {
     SKD_FN(140f68580);
-    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
-    TagScope_140f68580 scope((volatile int*)tagSlot);  // src: GUESS (medium)
-    NiBlendInterpolator* interp = (NiBlendInterpolator*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium) [retyped interp -> NiBlendInterpolator: GUESS (confidence: medium), read off the code]
-    void** out = nullptr;  // src: GUESS (medium)
-    if (interp) {
-        interp->Construct_140f5ccf0();
-        *(void**)interp = NiBlendTransformInterpolator_vftable;
-        out = (void**)interp;
-    }
-    return out;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (void**)new made::NiBlendTransformInterpolator;
 }

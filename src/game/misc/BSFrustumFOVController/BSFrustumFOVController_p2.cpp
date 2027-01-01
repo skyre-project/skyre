@@ -9,21 +9,25 @@
 #include "types/BSFrustumFOVController.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a5d070[];
+MADE_BY(NiFloatInterpController, 0x50, 140f980c0);
+namespace made {
+namespace {
+struct BSFrustumFOVController : NiFloatInterpController {
+    __forceinline BSFrustumFOVController() { vtable = BSFrustumFOVController_vftable; }
+};
+}
+}  // namespace made
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a5d070[];
 // sub_140f8d8c0  name: BSFrustumFOVController::Create  // src: GUESS (confidence: medium) (0x50 alloc, then ctor and vtable store)
-// Allocates and constructs a BSFrustumFOVController (0x50 bytes) under a TLS scope-guard tag of 0x3f.
+// Makes one BSFrustumFOVController.
 // static
 BSFrustumFOVController* BSFrustumFOVController::Create() {
     SKD_FN(140f8d8c0);
-    AutoMemContext tagGuard(MC_GB_ANIMATION);  // src: GUESS (medium)
-    BSFrustumFOVController* result = (BSFrustumFOVController*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
-    if (result) {
-        result->NiFloatInterpController::Construct();
-        (*(const BSFrustumFOVController_vtbl**)(result)) = (const BSFrustumFOVController_vtbl*)BSFrustumFOVController_vftable;
-    } else {
-        result = nullptr;
-    }
-    return result;
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (BSFrustumFOVController*)new made::BSFrustumFOVController;
 }

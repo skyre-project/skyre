@@ -56,6 +56,17 @@ static_assert(sizeof(Struct_140fb0220_owner) == 0x170, "Struct_140fb0220_owner l
 
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a646d0[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+namespace {
+struct NiPSysFieldMaxDistanceCtlr : NiPSysModifierFloatCtlr {
+    __forceinline NiPSysFieldMaxDistanceCtlr() { vtable = NiPSysFieldMaxDistanceCtlr_vftable; }
+};
+}
+}  // namespace made
 namespace {
 // Struct_140fb0220_candidate: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fb0220_candidate {
@@ -160,16 +171,10 @@ NiPSysFieldMaxDistanceCtlr* NiPSysFieldMaxDistanceCtlr::DeletingDtor(unsigned in
 }
 
 // sub_140fb0110  name: NiPSysFieldMaxDistanceCtlr::CreateObject  // src: FO4_PDB (order: between 140faffe0 and 140fb0220; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
-// sub_140fb0110: allocate 0x60-byte NiPSysFieldMaxDistanceCtlr under TLS alloc-tag scope, construct, set vtable.
+// Makes one NiPSysFieldMaxDistanceCtlr.
 // static
 NiPSysFieldMaxDistanceCtlr* NiPSysFieldMaxDistanceCtlr::CreateObject() {
     SKD_FN(140fb0110);
-    AutoMemContext tag(MC_GB_PARTICLES);
-    void** ctlr = (void**)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) (allocated 0x60-byte NiPSysFieldMaxDistanceCtlr)
-    if (ctlr) {
-        ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
-        *ctlr = NiPSysFieldMaxDistanceCtlr_vftable;  // vtable pointer
-        return (NiPSysFieldMaxDistanceCtlr*)ctlr;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysFieldMaxDistanceCtlr*)new made::NiPSysFieldMaxDistanceCtlr;
 }

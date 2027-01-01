@@ -19,6 +19,9 @@
 #include "types/NiStream.h"
 #include "types/BSStream.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(bhkConvexVerticesShape, 0x28, 1410af580);
 
 namespace {
 // Struct_Shape90_tls: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
@@ -491,37 +494,19 @@ bhkConvexVerticesShape* bhkConvexVerticesShape::DeletingDtor(int flags /* src: G
 }
 
 // sub_1410ae290  name: bhkConvexVerticesShape::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes via MemoryManager, runs init on the block, returns it, under the class folder)
-// Sets TLS tag 0x35, lazily inits MM singleton, allocates 0x28 bytes, post-processes via sub_1410af580, restores tag.
+// Makes one bhkConvexVerticesShape.
 // static
 bhkConvexVerticesShape* bhkConvexVerticesShape::Create() {
     SKD_FN(1410ae290);
-    int* tlsTag;  // src: GUESS (medium) per-thread tag slot at TEB->TLS[idx] + 0x768
-    int savedTag;  // src: GUESS (medium) previous tag value, restored on exit
-    bhkConvexVerticesShape* allocated;  // src: GUESS (medium) 0x28-byte block from MemoryManager
-    try {
-        unsigned idx = (*(int*)&g_tls_index);  // src: GUESS (low) TLS slot index
-        tlsTag = (int*)((char*)((void**)__readgsqword(0x58))[idx] + 0x768);
-        savedTag = *tlsTag;
-        *tlsTag = 0x35;
-        // Lazily initialise the memory manager singleton.
-        allocated = (bhkConvexVerticesShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (low)
-        if (allocated)
-            allocated = allocated->Construct_1410af580();  // src: GUESS (low) constructor runs on the block
-        *tlsTag = savedTag;
-    } catch (...) {
-        throw;
-    }
-    return allocated;  // src: GUESS (low)
+    AutoMemContext context(MC_HAVOK_SHAPE);
+    return (bhkConvexVerticesShape*)new made::bhkConvexVerticesShape;
 }
 
 // sub_1410af300  name: bhkConvexVerticesShape::Create  // src: GUESS (confidence: medium) (0x28 size matches the struct, allocates then runs ctor)
-// sub_1410af300 -- create fn: allocate a 0x28-byte object from the MemoryManager under allocation tag 0x35
-// and run its ctor sub_1410af580 (returns this); returns the new object (null if allocation failed).
+// Makes one bhkConvexVerticesShape.
 // static
 bhkConvexVerticesShape* bhkConvexVerticesShape::Create_1410af300() {
     SKD_FN(1410af300);
-    AutoMemContext g(MC_HAVOK_SHAPE);  // src: GUESS (low) (RAII guard restoring the TLS alloc tag)
-    bhkConvexVerticesShape* shape = (bhkConvexVerticesShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) (raw allocation before ctor)
-    if (shape) shape = shape->Construct_1410af580();  // src: GUESS (low)
-    return shape;  // src: GUESS (low)
+    AutoMemContext context(MC_HAVOK_SHAPE);
+    return (bhkConvexVerticesShape*)new made::bhkConvexVerticesShape;
 }

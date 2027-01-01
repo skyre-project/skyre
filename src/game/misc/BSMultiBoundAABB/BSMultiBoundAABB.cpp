@@ -19,6 +19,9 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include <stddef.h>
+#include "new_object.h"
+
+MADE_BY(BSMultiBoundAABB, 0x40, 140fcea20);
 
 namespace {
 // Struct_140fe4070_this: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -102,18 +105,7 @@ struct VolumeObj {
 
 }
 struct BSMultiBoundAABB;
-extern "C" BSMultiBoundAABB* BSMultiBoundAABB_ctor_cea20(BSMultiBoundAABB*);
 // 1415a743c
-namespace {
-struct Obj {
-    char d[0x40];
-    static void* operator new(unsigned long long n) {
-        return MemoryManager::Instance().Allocate(n, 0, 0);
-    }
-    static void operator delete(void* p, unsigned long long n) { operator_delete_sized(p, n); }
-    Obj() { BSMultiBoundAABB_ctor_cea20((BSMultiBoundAABB*)this); }
-};
-}
 namespace {
 // Struct_140fcf0a0_aPlanes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fcf0a0_aPlanes {
@@ -413,28 +405,19 @@ float BSMultiBoundAABB::GetLength() {
 }
 
 // sub_140fce9b0  name: BSMultiBoundAABB::CreateObject  // src: FO4_PDB (BSMultiBoundAABB::CreateObject, obj order: same position between paired neighbours, sim 0.68)
-// sub_140fce9b0: lazy-init MM singleton, allocate 0x40 bytes, construct via sub_140fcea20 (null -> 0)
+// Makes one BSMultiBoundAABB.
 // static
 BSMultiBoundAABB* BSMultiBoundAABB::CreateObject() {
     SKD_FN(140fce9b0);
-    try {
-        BSMultiBoundAABB* mem = (BSMultiBoundAABB*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
-        if (mem)
-            return mem->Construct_140fcea20();
-        return nullptr;
-    } catch (...) {
-        throw;
-    }
+    return (BSMultiBoundAABB*)new made::BSMultiBoundAABB;
 }
 
 // sub_140fcf4c0  name: BSMultiBoundAABB::Create  // src: GUESS (confidence: medium) (allocates 0x40 bytes and runs AABB ctor)
-// sub_140fcf4c0 - NiStream creator for BSMultiBoundAABB: allocate 0x40 bytes from the game
-// MemoryManager (lazy singleton) and run the AABB constructor (sub_140fcea20, which returns the
-// object); NULL when the allocation fails.
+// Makes one BSMultiBoundAABB.
 // static
 void* BSMultiBoundAABB::Create() {
     SKD_FN(140fcf4c0);
-    return new Obj;
+    return new made::BSMultiBoundAABB;
 }
 
 // sub_140fcf0a0  name: BSMultiBoundAABB::CompletelyWithinFrustum  // src: COMMONLIB (vtable slot 0x2a: bool CompletelyWithinFrustum(NiFrustumPlanes const&) override)

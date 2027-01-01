@@ -109,10 +109,10 @@ struct BSMultiBound : public NiObject {
     SKD_METHOD BSMultiBound* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140fcda50
     SKD_METHOD void Destruct();                         // sub_140fcd900
     SKD_METHOD long long CopyMembers(NiObjectNET* pDest /* name src: FO4_PDB */, NiCloningProcess* arCloneData /* name src: FO4_PDB */); // sub_140fcd630
-    static SKD_METHOD BSMultiBound* CreateObject();     // sub_140fcd820
+    static __declspec(noinline) BSMultiBound* CreateObject();     // sub_140fcd820
     SKD_METHOD char QWithinPoint_140fcd990(void* pos__p); // sub_140fcd990
     static SKD_METHOD void* RTTI_Init();                // sub_1400e7f80
-    static SKD_METHOD void* Create();                   // sub_140fcd9c0
+    static __declspec(noinline) void* Create();                   // sub_140fcd9c0
 };
 
 static_assert(sizeof(BSMultiBound) == 0x20, "BSMultiBound layout");

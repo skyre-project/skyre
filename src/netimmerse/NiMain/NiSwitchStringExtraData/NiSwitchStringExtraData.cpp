@@ -14,6 +14,7 @@
 #include "types/NiCloningProcess.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140f16660_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -67,14 +68,6 @@ extern "C" char DAT_141a4e950[];
 extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagGuard {
-    unsigned* p;
-    unsigned old;
-    TagGuard(unsigned* s) : p(s), old(*s) { *s = 0x3E; }
-    ~TagGuard() { *p = old; }
-};
-}
 
 // sub_140f16660  name: NiSwitchStringExtraData::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a4e950 (RTTI NiSwitchStringExtraData) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // NiSwitchStringExtraData::CreateClone
@@ -278,21 +271,26 @@ NiSwitchStringExtraData* NiSwitchStringExtraData::DeletingDtor(unsigned int dele
     return this;
 }
 
-// sub_140f16bb0  name: NiSwitchStringExtraData::CreateObject  // src: FO4_PDB (order: between 140f16b00 and 140f16dd0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 187, here 192)
-// Allocates and initialises an NiSwitchStringExtraData (0x30 bytes) under the TLS 0x3E scope tag; returns it or null.
-// static
-NiSwitchStringExtraData* NiSwitchStringExtraData::CreateObject_140f16bb0() {
-    SKD_FN(140f16bb0);
-    unsigned* tag = &tls_memContext;
-    TagGuard g(tag);
-    NiSwitchStringExtraData* p = (NiSwitchStringExtraData*)MemoryManager::Instance().Allocate(0x30, 0, false);
-    if (p) {
-        p->Construct_140ef9a70();
+MADE_BY(NiExtraData, 0x30, 140ef9a70);
+namespace made {
+namespace {
+struct NiSwitchStringExtraData : NiExtraData {
+    __forceinline NiSwitchStringExtraData() {
+        ::NiSwitchStringExtraData* p = (::NiSwitchStringExtraData*)this;
         *(void**)p = NiSwitchStringExtraData_vftable;
         ((void**)p)[4] = 0;
         ((int*)p)[6] = 0;
         ((int*)p)[10] = -1;
-        return p;
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_140f16bb0  name: NiSwitchStringExtraData::CreateObject  // src: FO4_PDB (order: between 140f16b00 and 140f16dd0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 187, here 192)
+// Makes one NiSwitchStringExtraData.
+// static
+NiSwitchStringExtraData* NiSwitchStringExtraData::CreateObject_140f16bb0() {
+    SKD_FN(140f16bb0);
+    AutoMemContext context(MC_GB_EXTRADATA);
+    return (NiSwitchStringExtraData*)new made::NiSwitchStringExtraData;
 }

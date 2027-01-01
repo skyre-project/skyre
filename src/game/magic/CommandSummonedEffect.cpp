@@ -12,6 +12,17 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_1418f6a18[];
+MADE_BY_WITH(ActiveEffect, 0x90, 1405baa30, (void*, void*, void*), "PEAX00");
+namespace made {
+namespace {
+struct CommandSummonedEffect : ActiveEffect {
+    __forceinline CommandSummonedEffect(void* a0, void* a1, void* a2) : ActiveEffect(a0, a1, a2) { vtable = CommandSummonedEffect_vftable; }
+};
+}
+}  // namespace made
 struct Actor;
 struct MagicTarget;
 
@@ -41,14 +52,6 @@ extern "C" long long Actor_TransferCommandedActor(Actor* a, void* b);  // 1406d8
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagScope {
-    int* slot;
-    int saved;
-    TagScope(int* s) : slot(s), saved(*s) { *s = 0x5F; }
-    ~TagScope() { *slot = saved; }
-};
-}
 
 // sub_1405c4ea0  name: CommandSummonedEffect::CommandSummonedEffect  // src: FO4_PDB (CommandSummonedEffect::CommandSummonedEffect, name bridge: our GUESS name, sim 1.00, call graph consistent)
 // sub_1405c4ea0: CommandSummonedEffect constructor. Calls base ctor, sets vptr, returns this.
@@ -98,17 +101,10 @@ CommandSummonedEffect* CommandSummonedEffect::DeletingDtor(unsigned int flags) {
 }
 
 // sub_1405c4ed0  name: CommandSummonedEffect::Instantiate  // src: FO4_PDB (CommandSummonedEffect::Instantiate, obj order: same position between paired neighbours, sim 0.71)
-// sub_1405c4ed0: allocate CommandSummonedEffect (0x90 bytes), init it, set vtable; TLS tag 0x768 saved/restored.
+// Makes one CommandSummonedEffect.
 // static
 CommandSummonedEffect* CommandSummonedEffect::Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */) {
     SKD_FN(1405c4ed0);
-    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
-    TagScope tg(tagSlot);  // src: GUESS (medium) (RAII guard restoring the TLS tag on exit)
-    ActiveEffect* effect = (ActiveEffect*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (medium)
-    if (effect) {
-        effect->Construct(apCaster, apSpell, (void*)apEffect);  // src: GUESS (low)
-        *(void**)effect = CommandSummonedEffect_vftable;
-        return (CommandSummonedEffect*)effect;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GAME_EFFECTS);
+    return (CommandSummonedEffect*)new made::CommandSummonedEffect(apCaster, apSpell, (void*)apEffect);
 }

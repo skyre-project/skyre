@@ -4,11 +4,21 @@
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a43070[];
+MADE_BY(NiSearchPath, 0x218, 140eaef80);
+namespace made {
+namespace {
+struct BSSearchPath : NiSearchPath {
+    __forceinline BSSearchPath() { vtable = BSSearchPath_vftable; }
+};
+}
+}  // namespace made
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long n, const char* src);
 extern "C" void NiSearchPath_dtor(void* a);  // 140eaefb0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct MemoryManager;
-extern "C" char* NiSearchPath_ctor(void* a);
 extern "C" char DAT_141a43070[];
 
 // sub_140ec3e60  name: BSSearchPath::GetNextSearchPath  // src: FO4_PDB (BSSearchPath::GetNextSearchPath, vtable sim 1.00)
@@ -32,18 +42,9 @@ BSSearchPath* BSSearchPath::DeletingDtor(unsigned int flags /* src: GUESS (mediu
 }
 
 // sub_140ec3eb0  name: BSSearchPath::GetBSSearchPath  // src: FO4_PDB (?GetBSSearchPath@BSSearchPath@@SAPEAVNiSearchPath@@XZ, matched within its source file (tools: small pool), confidence: medium: score 13.6, gap 13.6)
+// Makes one BSSearchPath.
 // static
 BSSearchPath* BSSearchPath::GetBSSearchPath() {
     SKD_FN(140ec3eb0);
-    try {
-        BSSearchPath* searchPath = (BSSearchPath*)MemoryManager::Instance().Allocate(0x218, 0, false);  // src: GUESS (medium)
-        if (!searchPath)
-            return nullptr;
-        NiSearchPath_ctor(searchPath);  // src: GUESS (low)
-        // store the vtable pointer at the start of the new object
-        *(void**)searchPath = BSSearchPath_vftable;
-        return searchPath;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (BSSearchPath*)new made::BSSearchPath;
 }

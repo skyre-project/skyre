@@ -131,8 +131,8 @@ struct NiPSysEmitterDeclinationCtlr : public NiPSysModifierFloatCtlr {
     SKD_METHOD NiPSysEmitterDeclinationCtlr* Construct_140faddf0(); // sub_140faddf0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* nodeOwner /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140fade20
     SKD_METHOD NiPSysEmitterDeclinationCtlr* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fadf90
-    static SKD_METHOD NiPSysEmitterDeclinationCtlr* CreateObject(); // sub_140fadd10
-    static SKD_METHOD NiPSysEmitterDeclinationCtlr* CreateClone_140fadee0(); // sub_140fadee0
+    static __declspec(noinline) NiPSysEmitterDeclinationCtlr* CreateObject(); // sub_140fadd10
+    static __declspec(noinline) NiPSysEmitterDeclinationCtlr* CreateClone_140fadee0(); // sub_140fadee0
 };
 
 static_assert(sizeof(NiPSysEmitterDeclinationCtlr) == 0x60, "NiPSysEmitterDeclinationCtlr layout");

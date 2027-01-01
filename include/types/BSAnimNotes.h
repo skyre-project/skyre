@@ -102,8 +102,8 @@ struct BSAnimNotes : public NiObject {
     SKD_METHOD BSAnimNotes* Construct();                // sub_140f8ab90
     SKD_METHOD BSAnimNotes* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) freeMemory flag */) noexcept;       // sub_140f8ae70
     SKD_METHOD void** Destruct();                       // sub_140f8abd0
-    static SKD_METHOD BSAnimNotes* CreateObject();      // sub_140f8aab0
-    static SKD_METHOD BSAnimNotes* Create();            // sub_140f8acb0
+    static __declspec(noinline) BSAnimNotes* CreateObject();      // sub_140f8aab0
+    static __declspec(noinline) BSAnimNotes* Create();            // sub_140f8acb0
 };
 
 static_assert(sizeof(BSAnimNotes) == 0x20, "BSAnimNotes layout");

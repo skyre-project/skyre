@@ -8,33 +8,26 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-struct MemoryManager;
-struct NiPSysModifierFloatCtlr;
-extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self);  // 140fc0d30
-extern "C" unsigned DAT_14369a278;
+#include "new_object.h"
+
 extern "C" char DAT_141a64450[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s) : slot(s), old(*s) { *s = 0x42; }
-    ~TagScope() { *slot = old; }
+struct NiPSysFieldMagnitudeCtlr : NiPSysModifierFloatCtlr {
+    __forceinline NiPSysFieldMagnitudeCtlr() { vtable = NiPSysFieldMagnitudeCtlr_vftable; }
 };
 }
+}  // namespace made
+struct MemoryManager;
+struct NiPSysModifierFloatCtlr;
+extern "C" char DAT_141a64450[];
 
 // sub_140fafee0  name: NiPSysFieldMagnitudeCtlr::CreateInstance  // src: GUESS (confidence: medium) (allocates 0x60 bytes via MemoryManager, runs the ctor, sets the vtable, returns the object)
-// sub_140fafee0: TLS-tagged once-guarded 0x60-byte alloc + NiPSysFieldMagnitudeCtlr ctor; returns object or null.
+// Makes one NiPSysFieldMagnitudeCtlr.
 // static
 NiPSysFieldMagnitudeCtlr* NiPSysFieldMagnitudeCtlr::CreateInstance() {
     SKD_FN(140fafee0);
-    // per-thread block indexed by DAT_14369a278
-    // tag the thread-local slot for the duration of the allocation
-    TagScope tagGuard((unsigned*)&tls_memContext);  // src: GUESS (medium)
-    void** obj = (void**)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)obj);  // src: GUESS (low)
-        *obj = NiPSysFieldMagnitudeCtlr_vftable;
-        return (NiPSysFieldMagnitudeCtlr*)obj;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysFieldMagnitudeCtlr*)new made::NiPSysFieldMagnitudeCtlr;
 }

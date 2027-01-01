@@ -124,7 +124,7 @@ struct BSMultiBoundOBB : public BSMultiBoundAABB {
     SKD_METHOD unsigned int WithinFrustum(char* planes /* src: GUESS (medium) */);           // sub_140fd02b0
     SKD_METHOD char CompletelyWithinFrustum_140fd0410(void* frustum /* src: GUESS (medium) */); // sub_140fd0410
     SKD_METHOD unsigned char CopyMembers(BSMultiBoundOBB* dst /* src: GUESS (medium) */, NiCloningProcess* extra /* src: GUESS (low) */); // sub_140fcf5e0
-    static SKD_METHOD BSMultiBoundOBB* CreateObject();  // sub_140fcf780
+    static __declspec(noinline) BSMultiBoundOBB* CreateObject();  // sub_140fcf780
     SKD_METHOD bool IsRotationAxisAligned();            // sub_140fd0af0
 };
 

@@ -18,6 +18,17 @@
 #include "types/NiObjectNET.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a553a0[];
+MADE_BY(NiSingleInterpController, 0x50, 140f63110);
+namespace made {
+namespace {
+struct NiTransformController : NiSingleInterpController {
+    __forceinline NiTransformController() { vtable = NiTransformController_vftable; }
+};
+}
+}  // namespace made
 
 namespace {
 // Struct_140f69a40_targetObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -150,18 +161,6 @@ extern "C" unsigned int DAT_1420cedb8;
 extern "C" char DAT_14331c4a8[];
 extern "C" void operator_delete_sized();  // 1415a743c
 struct MemoryManager;
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    TagScope() {
-        slot = (int*)(((char**)__readgsqword(0x58))[(*(int*)&g_tls_index)] + 0x768);
-        old = *slot;
-        *slot = 0x3F;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
 
 // sub_140f69540  name: NiTransformController::CreateClone  // src: FO4_PDB (NiTransformController::CreateClone, vttail_end sim 0.67)
 // sub_140f69540: TLS-tag scoped alloc+init of NiTransformController (0x50 bytes), then sub_140f62de0.
@@ -473,16 +472,10 @@ NiTransformController* NiTransformController::DeletingDtor(unsigned int flags /*
 }
 
 // sub_140f69680  name: NiTransformController::CreateObject  // src: FO4_PDB (NiTransformController::CreateObject, grow rv6 G3)
-// sub_140f69680: allocate and construct NiTransformController (0x50 bytes) under TLS tag 0x3F
+// Makes one NiTransformController.
 // static
 NiTransformController* NiTransformController::CreateObject() {
     SKD_FN(140f69680);
-    TagScope tag;
-    NiTransformController* ctrl = (NiTransformController*)MemoryManager::Instance().Allocate(0x50ull, 0u, false);  // src: GUESS (medium)
-    if (ctrl) {
-        ctrl->Construct();  // src: GUESS (low)
-        (*(void**)ctrl) = NiTransformController_vftable;  // vtable pointer of NiTransformController
-        return ctrl;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiTransformController*)new made::NiTransformController;
 }

@@ -102,9 +102,9 @@ struct NiExtraData : public NiObject {
     SKD_METHOD NiExtraData* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140ef9c50
     SKD_METHOD void Destruct_140ef9b00();               // sub_140ef9b00
     SKD_METHOD void CopyMembers(NiExtraData* pDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140ef9840
-    static SKD_METHOD NiExtraData* CreateObject();      // sub_140ef99b0
+    static __declspec(noinline) NiExtraData* CreateObject();      // sub_140ef99b0
     static SKD_METHOD void* InitRTTI();                 // sub_1400e5220
-    static SKD_METHOD NiExtraData* Create();            // sub_140ef9b90
+    static __declspec(noinline) NiExtraData* Create();            // sub_140ef9b90
 };
 
 static_assert(sizeof(NiExtraData) == 0x18, "NiExtraData layout");

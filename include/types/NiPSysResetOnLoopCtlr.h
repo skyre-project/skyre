@@ -113,7 +113,7 @@ struct NiPSysResetOnLoopCtlr : public NiTimeController {
     SKD_METHOD unsigned int Update(float* time /* src: GUESS (medium) */);           // sub_140fb8400
     SKD_METHOD NiPSysResetOnLoopCtlr* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fb85c0
     SKD_METHOD void* CreateClone_140fb81d0(void* cloneCtx__p); // sub_140fb81d0
-    static SKD_METHOD NiPSysResetOnLoopCtlr* CreateObject(); // sub_140fb8310
+    static __declspec(noinline) NiPSysResetOnLoopCtlr* CreateObject(); // sub_140fb8310
 };
 
 static_assert(sizeof(NiPSysResetOnLoopCtlr) == 0x50, "NiPSysResetOnLoopCtlr layout");

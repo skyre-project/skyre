@@ -34,12 +34,12 @@ struct ConcreteTempEffectFactory : public ITempEffectFactory {
     // flat union member was: const ConcreteTempEffectFactory_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSTempEffect* CreateTempEffect();        // sub_1404a9200
-    SKD_METHOD BSTempEffect* Create_1404a9300();           // sub_1404a9300
-    SKD_METHOD BSTempEffect* Create_1404a9400();        // sub_1404a9400
+    __declspec(noinline) BSTempEffect* CreateTempEffect();        // sub_1404a9200
+    __declspec(noinline) BSTempEffect* Create_1404a9300();           // sub_1404a9300
+    __declspec(noinline) BSTempEffect* Create_1404a9400();        // sub_1404a9400
     SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_1404a9490(unsigned int flags /* src: GUESS (medium) */); // sub_1404a9490
-    SKD_METHOD void* Create_1404a9500();                // sub_1404a9500
-    SKD_METHOD void* CreateEffect();                    // sub_1404a9600
+    __declspec(noinline) void* Create_1404a9500();                // sub_1404a9500
+    __declspec(noinline) void* CreateEffect();                    // sub_1404a9600
     SKD_METHOD BSTempEffect* Create_BSTempEffectSPG();     // sub_1404b4ae0
     SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_BSTempEffectSPG(unsigned int deleteFlag /* src: GUESS (high) */) noexcept; // sub_1404b4b70
     SKD_METHOD BSTerrainEffect* Create_BSTerrainEffect(); // sub_1404b6940
@@ -58,7 +58,7 @@ struct ConcreteTempEffectFactory : public ITempEffectFactory {
     SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_1404a9390(unsigned int flags /* src: GUESS (medium) */); // sub_1404a9390
     SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_1404a9590(unsigned int flags /* src: GUESS (medium) */); // sub_1404a9590
     SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_1404a9690(unsigned int deleteFlag /* src: GUESS (medium) */); // sub_1404a9690
-    SKD_METHOD void* Create_SummonPlacementEffect();    // sub_1405e2e20
+    __declspec(noinline) void* Create_SummonPlacementEffect();    // sub_1405e2e20
 };
 
 static_assert(sizeof(ConcreteTempEffectFactory) == 0x8, "ConcreteTempEffectFactory layout");

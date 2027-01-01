@@ -117,7 +117,7 @@ struct bhkCollisionObject : public bhkNiCollisionObject {
     SKD_METHOD bhkRigidBody* func();                    // sub_1402fa190
     SKD_METHOD unsigned long long SetCollisionGroup(char* info /* src: GUESS (low) */); // sub_14104daa0
     SKD_METHOD unsigned long long SetFilterFlagFromSource(char* source /* src: GUESS (low) */); // sub_14104dd50
-    static SKD_METHOD void* Create();                   // sub_14105cda0
+    static __declspec(noinline) void* Create();                   // sub_14105cda0
 };
 
 static_assert(sizeof(bhkCollisionObject) == 0x28, "bhkCollisionObject layout");

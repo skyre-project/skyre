@@ -93,8 +93,8 @@ struct NiSequenceStreamHelper : public NiObjectNET {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiSequenceStreamHelper* DeletingDtor(unsigned int flags);       // sub_140f88310
-    static SKD_METHOD NiSequenceStreamHelper* Create(); // sub_140f881b0
-    static SKD_METHOD NiSequenceStreamHelper* Create_140f88260(); // sub_140f88260
+    static __declspec(noinline) NiSequenceStreamHelper* Create(); // sub_140f881b0
+    static __declspec(noinline) NiSequenceStreamHelper* Create_140f88260(); // sub_140f88260
 };
 
 static_assert(sizeof(NiSequenceStreamHelper) == 0x30, "NiSequenceStreamHelper layout");

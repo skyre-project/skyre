@@ -105,7 +105,7 @@ struct NiFloatsExtraData : public NiExtraData {
     SKD_METHOD void SetArray(unsigned int count /* src: GUESS (medium) */, const float* src /* src: GUESS (medium) */); // sub_140f11720
     SKD_METHOD bool IsEqual_140f114c0(void* a2__p);     // sub_140f114c0
     static __declspec(noinline) NiFloatsExtraData* CreateObject_140f11520() throw(...); // sub_140f11520
-    static SKD_METHOD NiFloatsExtraData* Create_140f11890(); // sub_140f11890
+    static __declspec(noinline) NiFloatsExtraData* Create_140f11890(); // sub_140f11890
     SKD_METHOD bool SetValue(uint32_t index, float value); // sub_140f11850
     SKD_METHOD float GetValue(unsigned int index);      // sub_140f11870
 };

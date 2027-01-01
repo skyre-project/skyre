@@ -10,6 +10,17 @@
 #include <stdint.h>
 #include "types/NiSingleInterpController.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141b4db20[];
+MADE_BY(NiFloatInterpController, 0x50, 140f980c0);
+namespace made {
+namespace {
+struct BSNiAlphaPropertyTestRefController : NiFloatInterpController {
+    __forceinline BSNiAlphaPropertyTestRefController() { vtable = BSNiAlphaPropertyTestRefController_vftable; }
+};
+}
+}  // namespace made
 
 namespace {
 // Struct_14157ca50_target: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -53,14 +64,6 @@ extern "C" char DAT_14331c6d0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_14157c9a0 {
-    int* slot;
-    int old;
-    TagScope_14157c9a0(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_14157c9a0() { *slot = old; }
-};
-}
 
 // sub_14157c870  name: BSNiAlphaPropertyTestRefController::CreateClone  // src: FO4_PDB (BSNiAlphaPropertyTestRefController::CreateClone, vttail_end sim 0.67)
 BSNiAlphaPropertyTestRefController* BSNiAlphaPropertyTestRefController::CreateClone(Opaque_14157c870_extra* extra /* src: GUESS (low) */) {
@@ -171,22 +174,12 @@ BSNiAlphaPropertyTestRefController* BSNiAlphaPropertyTestRefController::Deleting
 }
 
 // sub_14157c9a0  name: BSNiAlphaPropertyTestRefController::CreateObject  // src: FO4_PDB (order: between 14157c870 and 14157cbb0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
-// Allocates a BSNiAlphaPropertyTestRefController (0x50 bytes) under a TLS tag scope; returns it or null.
+// Makes one BSNiAlphaPropertyTestRefController.
 // static
 NiSingleInterpController* BSNiAlphaPropertyTestRefController::CreateObject() {
     SKD_FN(14157c9a0);
-    char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium) TLS array base (retail: mov rax,gs:[0x58]; blk = [rax+idx*8])
-    int* slot = (int*)(*(char**)(tls + (unsigned)(*(volatile int*)&g_tls_index) * 8) + 0x768);  // src: GUESS (medium)
-    TagScope_14157c9a0 tag(slot, 0x3D);  // src: GUESS (medium) RAII tag set for the allocation
-    BSNiAlphaPropertyTestRefController* block = (BSNiAlphaPropertyTestRefController*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (high) raw allocation, 0x50 bytes
-    BSNiAlphaPropertyTestRefController* result = block;  // src: GUESS (high) return value
-    if (block) {
-        block->Construct();
-        *(void**)block = BSNiAlphaPropertyTestRefController_vftable;
-    } else {
-        result = nullptr;
-    }
-    return result;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiSingleInterpController*)new made::BSNiAlphaPropertyTestRefController;
 }
 
 // sub_14157cbb0  name: BSNiAlphaPropertyTestRefController::GetTargetFloatValue  // src: FO4_PDB (BSNiAlphaPropertyTestRefController::GetTargetFloatValue, Diaphora partial match (Local affinity, ratio 0.803), agrees with candidate rank 1)

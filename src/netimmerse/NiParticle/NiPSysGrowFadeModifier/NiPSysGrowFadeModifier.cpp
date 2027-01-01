@@ -15,6 +15,7 @@
 #include "types/MemoryManager.h"
 #include "types/NiCloningProcess.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140fb19b0_particleData: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -290,34 +291,28 @@ void NiPSysGrowFadeModifier::CopyMembers_140fb1530(NiPSysGrowFadeModifier* pkDes
     pkDest->baseScale = this->baseScale;
 }
 
+MADE_BY(NiPSysModifier, 0x48, 140fa12b0);
+namespace made {
+namespace {
+struct NiPSysGrowFadeModifier : NiPSysModifier {
+    __forceinline NiPSysGrowFadeModifier() {
+        ::NiPSysGrowFadeModifier* obj = (::NiPSysGrowFadeModifier*)this;
+        (*(const NiPSysGrowFadeModifier_vtbl**)(obj)) = (const NiPSysGrowFadeModifier_vtbl*)NiPSysGrowFadeModifier_vftable;
+        obj->growTime = 0;
+        obj->growGeneration = 0;
+        obj->fadeTime = 0;
+        obj->fadeGeneration = 0;
+        obj->baseScale = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140fb1850  name: NiPSysGrowFadeModifier::CreateObject  // src: FO4_PDB (NiPSysGrowFadeModifier::CreateObject, obj order: same position between paired neighbours, sim 0.76)
-// sub_140fb1850: TLS-tagged allocate+construct of a 0x48-byte NiPSysGrowFadeModifier-like object; returns it or null.
+// Makes one NiPSysGrowFadeModifier.
 // static
 NiPSysGrowFadeModifier* NiPSysGrowFadeModifier::CreateObject() {
     SKD_FN(140fb1850);
-    unsigned long tlsSlot = g_tls_index;  // src: GUESS (medium) (TLS slot index)
-    Struct_140fb1850_tlsData* tlsData = (Struct_140fb1850_tlsData*)*((void**)__readgsqword(0x58) + tlsSlot);  // src: GUESS (medium) (per-thread data block)
-    unsigned savedState = tlsData->memContext;  // src: GUESS (low) (saved flag word, restored on exit)
-    tlsData->memContext = 0x42;
-    NiPSysGrowFadeModifier* result;  // src: GUESS (medium) (returned object or null)
-    try {
-        NiPSysGrowFadeModifier* obj = (NiPSysGrowFadeModifier*)MemoryManager::Instance().Allocate(0x48ull, 0u, false);  // src: GUESS (medium) (new object)
-        if (obj) {
-            obj->Construct_140fa12b0();
-            (*(const NiPSysGrowFadeModifier_vtbl**)(obj)) = (const NiPSysGrowFadeModifier_vtbl*)NiPSysGrowFadeModifier_vftable;
-            *(unsigned int*)&obj->growTime = 0;
-            obj->growGeneration = 0;
-            *(unsigned int*)&obj->fadeTime = 0;
-            obj->fadeGeneration = 0;
-            *(unsigned int*)&obj->baseScale = 0;
-            result = obj;
-        } else {
-            result = 0;
-        }
-    } catch (...) {
-        tlsData->memContext = savedState;
-        throw;
-    }
-    tlsData->memContext = savedState;
-    return result;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysGrowFadeModifier*)new made::NiPSysGrowFadeModifier;
 }

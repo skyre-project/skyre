@@ -8,19 +8,14 @@
 #include "types/TESForm.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(BGSRagdoll, 0x1B8, 14039d8d0);
 struct MemoryManager;
 
 // sub_14039c7f0  name: ConcreteFormFactory<BGSRagdoll,106>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_14039c7f0: lazy-init MM singleton guard, allocate 0x1B8 bytes, and pass the block to sub_14039d8d0 if non-null.
+// Makes one BGSRagdoll.
 TESForm* ConcreteFormFactory::CreateImpl_BGSRagdoll() {
     SKD_FN(14039c7f0);
-    try {
-        // Run the one-time init unless the guard already reads 2 (done).
-        BGSRagdoll* block = (BGSRagdoll*)MemoryManager::Instance().Allocate(0x1B8, 0, false);  // src: GUESS (medium)
-        if (block)
-            return (TESForm*)(block->Construct());
-        return nullptr;
-    } catch (...) {
-        throw;
-    }
+    return (TESForm*)new made::BGSRagdoll;
 }

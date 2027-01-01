@@ -54,6 +54,17 @@ static_assert(sizeof(Struct_140faf220_cur) == 0x18, "Struct_140faf220_cur layout
 extern "C" unsigned int DAT_14369a278;
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a63cd0[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+namespace {
+struct NiPSysEmitterPlanarAngleVarCtlr : NiPSysModifierFloatCtlr {
+    __forceinline NiPSysEmitterPlanarAngleVarCtlr() { vtable = NiPSysEmitterPlanarAngleVarCtlr_vftable; }
+};
+}
+}  // namespace made
 extern "C" char DAT_141a63cd0[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
@@ -151,17 +162,10 @@ NiPSysEmitterPlanarAngleVarCtlr* NiPSysEmitterPlanarAngleVarCtlr::DeletingDtor(u
 }
 
 // sub_140faf110  name: NiPSysEmitterPlanarAngleVarCtlr::CreateObject  // src: FO4_PDB (order: between 140faefe0 and 140faf220; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
-// sub_140faf110: save TLS tag word (+0x768), allocate 0x60-byte NiPSysEmitterPlanarAngleVarCtlr, run ctor, set vtable, restore tag.
+// Makes one NiPSysEmitterPlanarAngleVarCtlr.
 // static
 NiPSysEmitterPlanarAngleVarCtlr* NiPSysEmitterPlanarAngleVarCtlr::CreateObject() {
     SKD_FN(140faf110);
-    AutoMemContext tagGuard(MC_GB_PARTICLES);  // src: GUESS (medium) restores the old tag on scope exit
-    void** emitter = (void**)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) raw 0x60-byte allocation
-    if (emitter) {
-        ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)emitter);  // src: GUESS (low)
-        *emitter = NiPSysEmitterPlanarAngleVarCtlr_vftable;
-    } else {
-        emitter = nullptr;
-    }
-    return (NiPSysEmitterPlanarAngleVarCtlr*)emitter;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysEmitterPlanarAngleVarCtlr*)new made::NiPSysEmitterPlanarAngleVarCtlr;
 }

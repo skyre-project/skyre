@@ -138,7 +138,7 @@ struct BSOrderedNode : public BSNiNode {
     SKD_METHOD BSOrderedNode* DeletingDtor(unsigned flags);       // sub_1415709a0
     SKD_METHOD BSOrderedNode* Construct_1415705d0(NiAVObject* baseArg /* src: GUESS (low) */, Struct_1415705d0* vec /* src: GUESS (medium) */); // sub_1415705d0
     SKD_METHOD __int64 CopyMembers_141570240(void* apDest__p, __int64 arCloneData /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_141570240
-    static SKD_METHOD void* Create();                   // sub_141570910
+    static __declspec(noinline) void* Create();                   // sub_141570910
 };
 
 static_assert(sizeof(BSOrderedNode) == 0x140, "BSOrderedNode layout");

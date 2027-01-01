@@ -22,6 +22,9 @@
 #include <string.h>
 #include "global_names.h"  // global names
 #include "array_element.h"
+#include "new_object.h"
+
+MADE_BY(BSMasterParticleSystem, 0x168, 140ffb520);
 
 namespace {
 // Struct_140ff0b10_particleArray: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -156,14 +159,6 @@ struct Struct_140ffbe80_particle {
 static_assert(sizeof(Struct_140ffbe80_particle) == 0x160, "Struct_140ffbe80_particle layout");
 }
 // 140cde250
-namespace {
-struct TagScope_140ffbf00 {
-    int* slot;
-    int old;
-    TagScope_140ffbf00(int* s) : slot(s), old(*s) { *s = 0x3d; }
-    ~TagScope_140ffbf00() { *slot = old; }
-};
-}
 namespace {
 // Struct_140ffc290_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ffc290_ctx {
@@ -350,18 +345,12 @@ void* BSMasterParticleSystem::CreateClone_140ffb0e0(NiCloningProcess* ctx) {
 }
 
 // sub_140ffb480  name: BSMasterParticleSystem::CreateObject  // src: FO4_PDB (BSMasterParticleSystem::CreateObject, grow rv6 G3)
-// sub_140ffb480: set TLS tag 0x3D, lazy-init MM singleton, allocate 0x168 bytes, construct if non-null, restore tag.
+// Makes one BSMasterParticleSystem.
 // static
 BSMasterParticleSystem* BSMasterParticleSystem::CreateObject() {
     SKD_FN(140ffb480);
-    unsigned* slot = &tls_memContext;  // src: GUESS (medium)
-    AutoMemContext tagGuard(MC_GB_SYSTEM);  // src: GUESS (low)
-    // allocate raw storage; sub_140ffb520 runs the constructor on it
-    BSMasterParticleSystem* particleSystem =  // src: GUESS (low)
-        (BSMasterParticleSystem*)MemoryManager::Instance().Allocate(0x168, 0, false);  // src: GUESS (medium)
-    if (particleSystem)
-        particleSystem = particleSystem->Construct();  // src: GUESS (low)
-    return particleSystem;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSMasterParticleSystem*)new made::BSMasterParticleSystem;
 }
 
 // sub_140ffb870  name: BSMasterParticleSystem::AddEmitterObj  // src: FO4_PDB (order: between 140ffb7c0 and 140ffb920; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 162, here 165)
@@ -565,15 +554,12 @@ char BSMasterParticleSystem::ChildHasActiveParticles() {
 }
 
 // sub_140ffbf00  name: BSMasterParticleSystem::CreateObject  // src: LE_MAP (?CreateObject@BSMasterParticleSystem@@SAPAVNiObject@@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.4, 2.3 above the next one)
-// sub_140ffbf00: set TLS tag 0x3d at module-TLS+0x768, lazy-init MM, allocate 0x168 bytes, post-process, restore tag.
+// Makes one BSMasterParticleSystem.
 // static
 BSMasterParticleSystem* BSMasterParticleSystem::CreateObject_140ffbf00() {
     SKD_FN(140ffbf00);
-    TagScope_140ffbf00 g((int*)((char*)*(char**)(__readgsqword(0x58) + (unsigned long long)(*(unsigned int*)&g_tls_index) * 8) + 0x768));
-    BSMasterParticleSystem* particleSystem = (BSMasterParticleSystem*)MemoryManager::Instance().Allocate(0x168, 0, false);  // src: GUESS (medium)
-    if (particleSystem)
-        particleSystem = particleSystem->Construct();  // src: GUESS (low)
-    return particleSystem;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSMasterParticleSystem*)new made::BSMasterParticleSystem;
 }
 
 // sub_140ffc290  name: BSMasterParticleSystem::RegisterParticleNodesRecursive  // src: GUESS (confidence: medium) (recursive child walk; virtual 0x80 predicate gates appending node to a ctx-owned array via ReserveSl)

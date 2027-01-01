@@ -10,32 +10,26 @@
 #include <stdint.h>
 #include "types/NiPSysFieldAttenuationCtlr.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a641d0[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+namespace {
+struct NiPSysFieldAttenuationCtlr : NiPSysModifierFloatCtlr {
+    __forceinline NiPSysFieldAttenuationCtlr() { vtable = NiPSysFieldAttenuationCtlr_vftable; }
+};
+}
+}  // namespace made
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a641d0[];
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* p /* src: GUESS (medium) pointer to the thread's tag word */) : slot(p), old(*p) { *p = 0x42; }
-    ~TagScope() { *slot = old; }
-};
-}
 
 // sub_140fafae0  name: NiPSysFieldAttenuationCtlr::CreateClone  // src: GUESS (confidence: medium) (allocates 0x60 bytes, runs ctor sub_140fc0d30, stores vtable, returns object)
-// sub_140fafae0: TLS-tagged allocation of a 0x60-byte NiPSysFieldAttenuationCtlr with ctor and vtable store.
+// Makes one NiPSysFieldAttenuationCtlr.
 // static
 void* NiPSysFieldAttenuationCtlr::CreateClone_140fafae0() {
     SKD_FN(140fafae0);
-    TagScope scope((unsigned*)&tls_memContext);  // src: GUESS (medium) RAII tag set for the duration of the allocation
-    NiPSysFieldAttenuationCtlr* obj = (NiPSysFieldAttenuationCtlr*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) raw 0x60-byte allocation
-    NiPSysFieldAttenuationCtlr* result;  // src: GUESS (medium) allocation result, null on failure
-    if (obj) {
-        obj->Construct();
-        *(void**)obj = NiPSysFieldAttenuationCtlr_vftable;
-        result = obj;
-    } else {
-        result = nullptr;
-    }
-    return result;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return new made::NiPSysFieldAttenuationCtlr;
 }

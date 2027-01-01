@@ -222,7 +222,7 @@ struct NiParticleSystem {
     uint32_t pad194;                          // 194  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    static SKD_METHOD NiParticleSystem* CreateObject(); // sub_140f99460
+    static __declspec(noinline) NiParticleSystem* CreateObject(); // sub_140f99460
     SKD_METHOD unsigned long long AddModifier(void* modifier__p); // sub_140f99790
     SKD_METHOD __int64 InitializeNewParticle(unsigned short updateFlags /* src: GUESS (low) */, clib::NiPoint3* context__p /* src: GUESS (low) */); // sub_140f999c0
     SKD_METHOD NiParticleSystem* Construct_140f99cb0(); // sub_140f99cb0
@@ -230,7 +230,7 @@ struct NiParticleSystem {
     SKD_METHOD char PerformSystemReset();               // sub_140f99e30
     SKD_METHOD void UpdateSystemTransform(NiUpdateData* data /* src: GUESS (low) */); // sub_140f99f40
     SKD_METHOD NiParticleSystem* Destruct_140f9a140(char deleteFlags /* src: GUESS (high) */); // sub_140f9a140
-    static SKD_METHOD void* Create();                   // sub_140f99ff0
+    static __declspec(noinline) void* Create();                   // sub_140f99ff0
 };
 
 static_assert(sizeof(NiParticleSystem) == 0x198, "NiParticleSystem layout");

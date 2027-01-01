@@ -24,6 +24,9 @@ struct Struct_140fcd6e0_newShape {
 
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(BSMultiBound, 0x20, 140fcd890);
 extern "C" long long NiCloningProcess_AddCloneMapping(long long self, long long value, char* owner);  // 140edc750
 extern "C" void NiObject_LoadBinary(void*);  // 140edc790
 extern "C" long long NiStream_ReadLinkID(NiStream*);  // 140ee50f0
@@ -55,18 +58,7 @@ extern "C" void* NiRTTI_ctor(void* rtti, const char* name, void* parent);
 extern "C" char DAT_143327808[];
 extern "C" char DAT_14331c470[];
 extern "C" char str_141a697a0[];
-extern "C" BSMultiBound* BSMultiBound_ctor(void*);
 // 140fcd890
-namespace {
-struct Obj {
-  char d[0x20];
-  static void* operator new(size_t n) {
-    return MemoryManager::Instance().Allocate(n, 0, 0);
-  }
-  static void operator delete(void*) {}
-  Obj() { BSMultiBound_ctor(this); }
-};
-}
 
 // sub_140fcd550  name: BSMultiBound::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // sub_140fcd550: lazy-init singleton lookup, allocate/attach a 0x20 record, rebind its refcounted ref at +0x18 to the vfunc+0xB8 result.
@@ -214,18 +206,11 @@ long long BSMultiBound::CopyMembers(NiObjectNET* pDest /* name src: FO4_PDB */, 
 }
 
 // sub_140fcd820  name: BSMultiBound::CreateObject  // src: FO4_PDB (order: between 140fcd7d0 and 140fcd990; position, same number of functions between, several like it, taken in order, 2 direct neighbours paired; FO4 size 131, here 94)
-// sub_140fcd820: lazy-init MM guard, allocate 0x20 bytes, forward non-null result to sub_140fcd890 (else return 0).
+// Makes one BSMultiBound.
 // static
 BSMultiBound* BSMultiBound::CreateObject() {
     SKD_FN(140fcd820);
-  try {
-    BSMultiBound* alloc = (BSMultiBound*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) (raw 0x20-byte allocation result)
-    if (alloc)
-      return alloc->Construct();
-    return nullptr;
-  } catch (...) {
-    throw;
-  }
+    return (BSMultiBound*)new made::BSMultiBound;
 }
 
 // sub_140fcd990  name: BSMultiBound::QWithinPoint  // src: COMMONLIB (vtable slot 0x25: virtual bool QWithinPoint(const NiPoint3& a_pos))
@@ -250,11 +235,9 @@ void* BSMultiBound::RTTI_Init() {
 }
 
 // sub_140fcd9c0  name: BSMultiBound::Create  // src: GUESS (confidence: high) (0x20 alloc matches BSMultiBound layout)
-// sub_140fcd9c0 -- create function for BSMultiBound: allocate 0x20 bytes from the MemoryManager
-// (no tag scope) and run the BSMultiBound constructor (sub_140fcd890); returns the object or
-// null when the allocation fails.
+// Makes one BSMultiBound.
 // static
 void* BSMultiBound::Create() {
     SKD_FN(140fcd9c0);
-  return new Obj;
+    return new made::BSMultiBound;
 }

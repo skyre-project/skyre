@@ -28,6 +28,9 @@ struct Struct_NiPSysData_particleInfo_el {
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "array_element.h"
+#include "new_object.h"
+
+MADE_BY(NiPSysDragModifier, 0x50, 140fad1e0);
 namespace {
 
 struct CloneObj {
@@ -339,14 +342,10 @@ NiPSysDragModifier* NiPSysDragModifier::DeletingDtor(unsigned int flags) {
 }
 
 // sub_140facaa0  name: NiPSysDragModifier::CreateObject  // src: FO4_PDB (NiPSysDragModifier::CreateObject, obj order: same position between paired neighbours, sim 0.78)
-// Sets TLS tag 0x42 (restored on exit), lazy-inits MM, allocates 0x50 bytes and runs sub_140fad1e0 on it.
+// Makes one NiPSysDragModifier.
 // static
 NiPSysDragModifier* NiPSysDragModifier::CreateObject() {
     SKD_FN(140facaa0);
-    AutoMemContext g(MC_GB_PARTICLES);  // src: GUESS (low) (RAII tag guard)
-    NiPSysDragModifier* obj = (NiPSysDragModifier*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium) (0x50 bytes = sizeof NiPSysDragModifier)
-    NiPSysDragModifier* result = obj;  // src: GUESS (medium) (returned allocation, or init result)
-    if (obj)
-        result = obj->Construct_140fad1e0();
-    return result;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysDragModifier*)new made::NiPSysDragModifier;
 }

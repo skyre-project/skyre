@@ -15,6 +15,7 @@
 #include "skd_ints.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" char vtbl_141a57da0[];
 extern "C" unsigned int NiBSplineFloatInterpolator_CopyMembers(char* self, char* pkDest, char* kCloning);  // 140f7a420
 extern "C" NiBSplineFloatInterpolator* NiBSplineFloatInterpolator_ctor_7a6c0(void* self, void* pkData, int kFloatCPHandle, void* pkBasisData);  // 140f7a6c0
@@ -168,21 +169,25 @@ NiBSplineCompFloatInterpolator* NiBSplineCompFloatInterpolator::DeletingDtor(uns
     return this;
 }
 
+MADE_BY_WITH(NiBSplineFloatInterpolator, 0x40, 140f7a6c0, (int, int, int), "HHH");
+namespace made {
+namespace {
+struct NiBSplineCompFloatInterpolator : NiBSplineFloatInterpolator {
+    __forceinline NiBSplineCompFloatInterpolator(int a0, int a1, int a2) : NiBSplineFloatInterpolator(a0, a1, a2) {
+        ::NiBSplineCompFloatInterpolator* p = (::NiBSplineCompFloatInterpolator*)this;
+        (*(const NiBSplineCompFloatInterpolator_vtbl**)(p)) = (const NiBSplineCompFloatInterpolator_vtbl*)NiBSplineCompFloatInterpolator_vftable;
+        p->compactOffset = 3.402823466e+38f;
+        p->compactRange = 3.402823466e+38f;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f78e50  name: NiBSplineCompFloatInterpolator::CreateObject  // src: FO4_PDB (NiBSplineCompFloatInterpolator::CreateObject, grow rv6 G3)
-// sub_140f78e50: allocate and init NiBSplineCompFloatInterpolator (0x40 bytes), tag-scoped; returns null on alloc failure.
+// Makes one NiBSplineCompFloatInterpolator.
 // static
 NiBSplineCompFloatInterpolator* NiBSplineCompFloatInterpolator::CreateObject() {
     SKD_FN(140f78e50);
-    AutoMemContext tag(MC_GB_ANIMATION);
-    NiBSplineCompFloatInterpolator* p = (NiBSplineCompFloatInterpolator*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
-    if (p) {
-        ((void (*)(NiBSplineFloatInterpolator* p, void*, unsigned b, void*, unsigned long long d))NiBSplineFloatInterpolator_ctor_7a6c0)(p, 0, 0xFFFF, 0, 0xFFFFFFFFFFFFFFFEULL);
-        // vtable pointer store
-        (*(const NiBSplineCompFloatInterpolator_vtbl**)(p)) = (const NiBSplineCompFloatInterpolator_vtbl*)NiBSplineCompFloatInterpolator_vftable;
-        // 0x7F7FFFFF is FLT_MAX stored as raw bits
-        *(uint32_t*)&p->compactOffset = 0x7F7FFFFF;
-        *(uint32_t*)&p->compactRange = 0x7F7FFFFF;
-        return p;
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiBSplineCompFloatInterpolator*)new made::NiBSplineCompFloatInterpolator(0, 65535, 0);
 }

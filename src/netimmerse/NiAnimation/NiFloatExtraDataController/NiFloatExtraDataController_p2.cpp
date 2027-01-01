@@ -9,34 +9,27 @@
 #include "types/NiFloatExtraDataController.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a550c0[];
+MADE_BY(NiExtraDataController, 0x60, 140f97260);
+namespace made {
+namespace {
+struct NiFloatExtraDataController : NiExtraDataController {
+    __forceinline NiFloatExtraDataController() { vtable = NiFloatExtraDataController_vftable; }
+};
+}
+}  // namespace made
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a550c0[];
 // module TLS +0x768
-namespace {
-struct TagScope {
-    int* p;
-    int old;
-    TagScope(int* slot) : p(slot), old(*slot) { *p = 0x3f; }
-    ~TagScope() { *p = old; }
-};
-}
 
 // sub_140f69440  name: NiFloatExtraDataController::CreateClone  // src: GUESS (confidence: medium) (allocates 0x60 bytes via MemoryManager, runs ctor, sets vtable, returns pointer or null)
-// sub_140f69440: allocate 0x60-byte NiFloatExtraDataController via MM, run ctor, set vtable; returns ptr or null.
+// Makes one NiFloatExtraDataController.
 // static
 void* NiFloatExtraDataController::CreateClone_140f69440() {
     SKD_FN(140f69440);
-    TagScope g((int*)&tls_memContext);
-    NiFloatExtraDataController* ret;  // src: GUESS (medium) return value
-    // allocation of sizeof(NiFloatExtraDataController) == 0x60
-    NiFloatExtraDataController* ctrl = (NiFloatExtraDataController*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
-    ret = ctrl;
-    if (ctrl) {
-        ctrl->CControlRectTracker();
-        *(char**)ctrl = NiFloatExtraDataController_vftable;
-    } else {
-        ret = nullptr;
-    }
-    return ret;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_ANIMATION);
+    return new made::NiFloatExtraDataController;
 }

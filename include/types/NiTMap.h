@@ -34,7 +34,7 @@ struct NiTMap : public NiTMapBase {
     SKD_METHOD void* NewItem_TESObjectREFR_NiNode();    // sub_1402d4900
     SKD_METHOD void* NewItem_TESObjectREFR_BSMultiBoundNode(); // sub_1402d4960
     SKD_METHOD NiTMap* DeletingDtor_TESObjectREFR_TESObjectREFR(unsigned int flag /* src: GUESS (medium) */); // sub_1402f8d10
-    SKD_METHOD void* NewItem_TESObjectREFR_TESObjectREFR(); // sub_1402fa450
+    __declspec(noinline) void* NewItem_TESObjectREFR_TESObjectREFR(); // sub_1402fa450
     SKD_METHOD NiTMap* DeletingDtor_UChar(unsigned int flags /* src: GUESS (medium) */);     // sub_14038c3f0
     SKD_METHOD NiTMap* DeletingDtor_NiAVObject_Bool(unsigned int flags /* src: GUESS (medium) */); // sub_14038c460
     SKD_METHOD void* NewItem_UChar();                   // sub_14038c700
@@ -47,9 +47,9 @@ struct NiTMap : public NiTMapBase {
     SKD_METHOD void* NewItem_unsignedlong();            // sub_140f02ab0
     SKD_METHOD NiTMap* DeletingDtor_NiAVObject(unsigned int flag /* src: GUESS (medium) (bit 0 gates the free) */); // sub_1402dc8c0
     SKD_METHOD void DeleteItem(char* self /* src: GUESS (medium) */);    // sub_1402dca60
-    SKD_METHOD void* NewItem_NiAVObject_QUEUED_ATTACH(); // sub_1402dcb90
+    __declspec(noinline) void* NewItem_NiAVObject_QUEUED_ATTACH(); // sub_1402dcb90
     SKD_METHOD void* NewItem_NiTexture_TEX_USER_DATA(); // sub_140216570
-    SKD_METHOD void* NewItem_BSMultiBoundNode();        // sub_1402d4840
+    __declspec(noinline) void* NewItem_BSMultiBoundNode();        // sub_1402d4840
     SKD_METHOD void Destruct_140636a60();               // sub_140636a60
     SKD_METHOD void Destruct_140fecd30();               // sub_140fecd30
 };

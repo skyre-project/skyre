@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "types/NiTMapBase.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_14038c460_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -416,16 +417,22 @@ NiTMap* NiTMap::DeletingDtor_TESObjectREFR_TESObjectREFR(unsigned int flag /* sr
     return (NiTMap*)self;
 }
 
+namespace made {
+namespace {
+struct Object : NewObject<0x10> {
+    __forceinline Object() {
+        Struct_1402fa450_block* block = (Struct_1402fa450_block*)this;
+        block->unk08 = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_1402fa450  name: NiTMap<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> > >::NewItem  // src: LE_MAP (by vtable slot, confidence: high: slot 0x5 of NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> > > >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> > >; the LE vtables of the classes with this slot have it there)
-// sub_1402fa450: lazy-init MM singleton, allocate 16 bytes, zero qword at +8 if non-null, return ptr.
+// Makes one Object.
 void* NiTMap::NewItem_TESObjectREFR_TESObjectREFR() {
     SKD_FN(1402fa450);
-    // Run the MemoryManager one-time init unless the once-flag already reads 2.
-    // MemoryManager::GetThreadScrapHeap: allocate a 16-byte block, unaligned.
-    Struct_1402fa450_block* block = (Struct_1402fa450_block*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
-    if (block)
-        block->unk08 = 0;
-    return block;  // src: GUESS (low)
+    return new made::Object;
 }
 
 // sub_14038c3f0  name: NiTMap::~NiTMap  // src: GUESS (confidence: high) (resets vtable twice, frees member at +0x10, deletes self when flags bit0 set)

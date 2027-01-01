@@ -1,30 +1,12 @@
 // name: AllocHavokObject  // src: GUESS (confidence: low) (Allocates 0x60 bytes via MM singleton under a tag scope, then post-processes the block)
-// Sets TLS+0x768 tag to 0x3E for the scope, lazily inits the MM singleton, allocates 0x60 bytes and post-processes the result.
+#include "new_object.h"
 #include "mem_context.h"
-#include "types/bhkRagdollTemplateData.h"
-#include "types/MemoryManager.h"
-#include <windows.h>
-#include <intrin.h>
-#include <stddef.h>
-#include <stdint.h>
-#include "global_names.h"  // global names
-struct MemoryManager;
 
-extern "C" unsigned DAT_14369a278;
+MADE_BY(bhkRagdollTemplateData, 0x60, 14109e070);
 
-namespace {
-struct TagScope {
-    int* slot;  // src: GUESS (high)
-    int old;  // src: GUESS (medium)
-    __forceinline TagScope(int* s /* src: GUESS (high) */) : slot(s), old(*s) { *s = 0x3E; }
-    __forceinline ~TagScope() { *slot = old; }
-};
-}
-
-extern "C" bhkRagdollTemplateData* sub_14109de30() {
-    TagScope scope((int*)&tls_memContext);  // src: GUESS (medium) RAII tag around the allocation
-    bhkRagdollTemplateData* block = (bhkRagdollTemplateData*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) 0x60-byte allocation
-    if (block)
-        block = block->Construct_14109e070();  // src: GUESS (low)
-    return block;  // src: GUESS (low)
+struct bhkRagdollTemplateData;
+// Makes one bhkRagdollTemplateData.
+extern "C" bhkRagdollTemplateData* sub_14109de30() throw(...) {
+    AutoMemContext context(MC_GB_EXTRADATA);
+    return (bhkRagdollTemplateData*)new made::bhkRagdollTemplateData;
 }

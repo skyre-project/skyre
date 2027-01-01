@@ -166,7 +166,7 @@ struct bhkRigidBody : public bhkEntity {
     SKD_METHOD char SetMotionType(int newState /* src: GUESS (medium) */); // sub_1410586b0
     SKD_METHOD void SetActive(unsigned char flag /* src: GUESS (medium) */); // sub_141058cd0
     static SKD_METHOD unsigned int CalculateTotalCenterOfMass(long long self /* src: GUESS (low) */, void* hitResult /* src: GUESS (medium) */, unsigned int* outFlag /* src: GUESS (low) */); // sub_14105a4e0
-    static SKD_METHOD bhkRigidBody* CreateObject();     // sub_141056de0
+    static __declspec(noinline) bhkRigidBody* CreateObject();     // sub_141056de0
     SKD_METHOD void RemoveActionConstraints();          // sub_14105a3e0
     SKD_METHOD long long GetAabbLocal(char* outBuffer /* src: GUESS (medium) */); // sub_141058c70
 };

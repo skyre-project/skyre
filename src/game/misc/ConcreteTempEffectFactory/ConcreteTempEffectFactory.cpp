@@ -15,6 +15,7 @@
 #include <stdint.h>
 #include <new>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1404b6940_part: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -211,69 +212,42 @@ BSTempEffect* ConcreteTempEffectFactory::Create() {
     }
 }
 
+MADE_BY(NiObject, 0x30, 140edcbc0);
+namespace made {
+namespace {
+struct BSTempEffect : NiObject {
+    __forceinline BSTempEffect() {
+        ::BSTempEffect* tempEffect = (::BSTempEffect*)this;
+        *(void**)tempEffect = BSTempEffect_vftable;  // vtable pointer
+        tempEffect->lifetime = 0;
+        tempEffect->cell = 0;
+        tempEffect->age = 0;
+        tempEffect->initialized = 0;
+        tempEffect->effectID = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_1404a9200  name: ConcreteTempEffectFactory<BSTempEffect,1>::Create  // src: FO4_PDB (ConcreteTempEffectFactory<BSTempEffect,1>::Create, vtable sim 0.94)
-// sub_1404a9200: allocate and construct a BSTempEffect (0x30 bytes), returns it or null
+// Makes one BSTempEffect.
 BSTempEffect* ConcreteTempEffectFactory::CreateTempEffect() {
     SKD_FN(1404a9200);
-    try {
-        NiObject* allocated = (NiObject*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
-        BSTempEffect* tempEffect = (BSTempEffect*)allocated;  // src: GUESS (medium)
-        if (allocated) {
-            NiObject_ctor(allocated);  // src: GUESS (low)
-            *(void**)tempEffect = BSTempEffect_vftable;  // vtable pointer
-            *(int*)&tempEffect->lifetime = 0;
-            tempEffect->cell = 0;
-            *(int*)&tempEffect->age = 0;
-            tempEffect->initialized = 0;
-            tempEffect->effectID = 0;
-            return tempEffect;  // src: GUESS (low)
-        }
-        return (BSTempEffect*)(allocated);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (BSTempEffect*)new made::BSTempEffect;
 }
 
 // sub_1404a9300  name: ConcreteTempEffectFactory<BSTempEffect,2>::Create  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of ITempEffectFactory; the LE vtable of the class has the same number of slots and this function there; 10 of 10 other sourced functions in this slot have the name)
-// sub_1404a9300: allocate and construct a BSTempEffect (0x30 bytes) via the MM singleton; returns it or null.
+// Makes one BSTempEffect.
 BSTempEffect* ConcreteTempEffectFactory::Create_1404a9300() {
     SKD_FN(1404a9300);
-    try {
-        NiObject* allocation = (NiObject*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (high) returned directly
-        BSTempEffect* tempEffect = (BSTempEffect*)allocation;  // src: GUESS (medium) holds the new BSTempEffect
-        if (allocation) {
-            NiObject_ctor(allocation);  // src: GUESS (low)
-            *(void**)tempEffect = BSTempEffect_vftable;  // vtable pointer
-            *(int*)&tempEffect->lifetime = 0;
-            tempEffect->cell = 0;
-            *(int*)&tempEffect->age = 0;
-            tempEffect->initialized = 0;
-            tempEffect->effectID = 0;
-            return tempEffect;  // src: GUESS (low)
-        }
-        return (BSTempEffect*)(allocation);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (BSTempEffect*)new made::BSTempEffect;
 }
 
 // sub_1404a9400  name: ConcreteTempEffectFactory<BSTempEffect,3>::Create  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of ITempEffectFactory; the LE vtable of the class has the same number of slots and this function there; 10 of 10 other sourced functions in this slot have the name)
-// BSTempEffect factory: MM-allocate 0x30 bytes, ctor, set vtable and zero fields; returns obj or null.
+// Makes one BSTempEffect.
 BSTempEffect* ConcreteTempEffectFactory::Create_1404a9400() {
     SKD_FN(1404a9400);
-    BSTempEffect* effect = (BSTempEffect*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) (MemoryManager allocation result)
-    BSTempEffect* obj = effect;  // src: GUESS (high) (copy of allocation result, null-checked below)
-    if (effect) {
-        NiObject_ctor(effect);  // src: GUESS (low)
-        (*(void**)obj) = BSTempEffect_vftable;
-        *(unsigned int*)&obj->lifetime = 0;
-        obj->cell = 0;
-        *(unsigned int*)&obj->age = 0;
-        obj->initialized = 0;
-        obj->effectID = 0;
-        return obj;  // src: GUESS (low)
-    }
-    return effect;  // src: GUESS (low)
+    return (BSTempEffect*)new made::BSTempEffect;
 }
 
 // sub_1404a9490  name: ConcreteTempEffectFactory<BSTempEffect,3>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteTempEffectFactory@VBSTempEffect@@$02@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteTempEffectFactory@VBSTempEffect@@$02)
@@ -291,44 +265,17 @@ ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_1404a9490(uns
 }
 
 // sub_1404a9500  name: ConcreteTempEffectFactory<BSTempEffect,4>::Create  // src: FO4_PDB (ConcreteTempEffectFactory<BSTempEffect,4>::Create, vtable sim 0.94)
+// Makes one BSTempEffect.
 void* ConcreteTempEffectFactory::Create_1404a9500() {
     SKD_FN(1404a9500);
-    ConcreteTempEffectFactory* mem = (ConcreteTempEffectFactory*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (high) (raw allocation result)
-    ConcreteTempEffectFactory* self = mem;  // src: GUESS (low)
-    if (mem) {
-        NiObject_ctor((NiObject*)mem);  // src: GUESS (low)
-        (*(void**)self) = BSTempEffect_vftable;
-        ((Struct_1404a9500_self*)self)->unk10 = 0;
-        ((Struct_1404a9500_self*)self)->unk18 = 0;
-        ((Struct_1404a9500_self*)self)->unk20 = 0;
-        ((Struct_1404a9500_self*)self)->unk24 = 0;
-        ((Struct_1404a9500_self*)self)->unk28 = 0;
-        return self;
-    }
-    return mem;  // src: GUESS (low)
+    return new made::BSTempEffect;
 }
 
 // sub_1404a9600  name: ConcreteTempEffectFactory<BSTempEffect,5>::Create  // src: FO4_PDB (ConcreteTempEffectFactory<BSTempEffect,5>::Create, vtable sim 0.94)
-// sub_1404a9600: allocate and init a 0x30-byte BSTempEffect (returns it or null)
+// Makes one BSTempEffect.
 void* ConcreteTempEffectFactory::CreateEffect() {
     SKD_FN(1404a9600);
-    try {
-        BSTempEffect* effect = (BSTempEffect*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
-        if (effect) {
-            NiObject_ctor(effect);  // src: GUESS (low)
-            // first qword is the vtable pointer for the effect class
-            *(void**)effect = BSTempEffect_vftable;
-            *(unsigned int*)&effect->lifetime = 0;
-            effect->cell = 0;
-            *(unsigned int*)&effect->age = 0;
-            effect->initialized = 0;
-            effect->effectID = 0;
-            return effect;  // src: GUESS (low)
-        }
-        return effect;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return new made::BSTempEffect;
 }
 
 // sub_1404b4ae0  name: ConcreteTempEffectFactory<BSTempEffectSPG,6>::Create  // src: LE_MAP (?Create@?$ConcreteTempEffectFactory@VBSTempEffectSPG@@$05@@UAEPAVBSTempEffect@@XZ, matched by vtable slot 0x1 of ?$ConcreteTempEffectFactory@VBSTempEffectSPG@@$05)

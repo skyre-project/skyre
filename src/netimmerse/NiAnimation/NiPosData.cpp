@@ -13,6 +13,7 @@
 #include "types/NiRefObject.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" void NiPosData_ReplaceAnim(NiPosData* a1, void* a2, unsigned a3, int a4, int a5);  // 140f71860
@@ -31,7 +32,6 @@ extern "C" char DAT_14331e730[];
 extern "C" long DAT_14331c620;
 struct MemoryManager;
 struct NiObject;
-extern "C" NiObject* NiObject_ctor(NiObject* self);
 // 140edcbc0: src: GUESS (low)
 // Opaque_140f718f0_buf: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f718f0_buf;
@@ -173,28 +173,29 @@ void NiPosData::ReplaceAnim(void* dataPtr /* src: GUESS (medium) */, int uiNumKe
     }
 }
 
+MADE_BY(NiObject, 0x28, 140edcbc0);
+namespace made {
+namespace {
+struct NiPosData : NiObject {
+    __forceinline NiPosData() {
+        ::NiPosData* colorData = (::NiPosData*)this;
+        *(void**)colorData = NiPosData_vftable;
+        colorData->numKeys = 0;
+        colorData->pkKeys = 0;
+        colorData->type = 0;
+        colorData->keySize = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f71740  name: NiPosData::CreateObject  // src: FO4_PDB (order: between 140f716a0 and 140f71800; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 180, here 186)
-// sub_140f71740: cloned from sub_140f621f0 (same instruction shape; address references re-pointed by shapeclone.py)
-// Allocates and constructs a NiColorData (0x28 bytes) under the TLS alloc-tag scope 0x3f; null if allocation fails.
+// Makes one NiPosData.
 // static
 NiPosData* NiPosData::CreateObject() {
     SKD_FN(140f71740);
-    try {
-        AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (high)
-        NiPosData* colorData = (NiPosData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-        if (colorData) {
-            NiObject_ctor(colorData);  // src: GUESS (low)
-            // first qword is the vtable pointer for NiColorData
-            *(void**)colorData = NiPosData_vftable;
-            colorData->numKeys = 0;
-            colorData->pkKeys = 0;
-            colorData->type = 0;
-            colorData->keySize = 0;
-        }
-        return colorData;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiPosData*)new made::NiPosData;
 }
 
 // sub_140f718f0  name: NiPosData::SetAnim  // src: FO4_PDB (NiPosData::SetAnim, Diaphora partial match (Local affinity, ratio 0.701), agrees with candidate rank 1)
@@ -287,23 +288,10 @@ long long NiPosData::GetSequenceData(float scaleY /* src: GUESS (low) */, float 
 }
 
 // sub_140f71af0  name: NiPosData::Create  // src: GUESS (confidence: medium) (allocates and constructs 0x28-byte NiPosData)
-// Allocates and constructs a NiPosData (0x28 bytes) under TLS alloc-tag scope 0x3f.
+// Makes one NiPosData.
 // static
 NiPosData* NiPosData::Create() {
     SKD_FN(140f71af0);
-    try {
-        AutoMemContext scope(MC_GB_ANIMATION);
-        NiPosData* posData = (NiPosData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-        if (posData) {
-            NiObject_ctor(posData);  // src: GUESS (low)
-            *(void**)posData = NiPosData_vftable;
-            posData->numKeys = 0;
-            posData->pkKeys = 0;
-            posData->type = 0;
-            posData->keySize = 0;
-        }
-        return posData;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiPosData*)new made::NiPosData;
 }

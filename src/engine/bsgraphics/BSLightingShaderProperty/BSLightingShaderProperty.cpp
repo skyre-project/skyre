@@ -42,6 +42,9 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/NiNode.h"
+#include "new_object.h"
+
+MADE_BY(BSLightingShaderProperty, 0x160, 141518dd0);
 
 namespace {
 // Struct_141518dd0_shadowMapOrMaskPasses: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -709,7 +712,6 @@ enum PassGroup : uint8_t {
     kGroupUnshadowed = 15,
     kGroupBlockedOut = 16,
 };
-
 
 // BSFadeNode::meshLODLevels and fadeStateFlags
 __forceinline uint8_t LODMode(const BSFadeNode* node) { return node->meshLODLevels & 0xF; }
@@ -1714,15 +1716,12 @@ unsigned int BSLightingShaderProperty::CopyMembers_141518700(BSLightingShaderPro
 }
 
 // sub_1415187c0  name: BSLightingShaderProperty::CreateObject  // src: FO4_PDB (order: between 1415185b0 and 141518860; position, no other candidate close, 2 direct neighbours paired; FO4 size 135, here 142)
-// sub_1415187c0 -- BSLightingShaderProperty create fn (size 0x160) under allocation tag 0x3D; the ctor
-// (sub_141518dd0, returns this) result is what the function returns (null if allocation failed).
+// Makes one BSLightingShaderProperty.
 // static
 BSLightingShaderProperty* BSLightingShaderProperty::CreateObject() {
     SKD_FN(1415187c0);
-    AutoMemContext g(MC_GB_SYSTEM);
-    BSLightingShaderProperty* instance = static_cast<BSLightingShaderProperty*>(MemoryManager::Instance().Allocate(0x160, 0, 0));  // src: GUESS (medium)
-    if (instance) instance = instance->Construct();  // src: GUESS (low)
-    return instance;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSLightingShaderProperty*)new made::BSLightingShaderProperty;
 }
 
 // sub_14151a0b0  name: BSLightingShaderProperty::DetermineUtilityShaderDecl  // src: COMMONLIB (vtable slot 0x3d: std::uint32_t DetermineUtilityShaderDecl() override)
@@ -1748,13 +1747,10 @@ unsigned int BSLightingShaderProperty::DetermineUtilityShaderDecl() {
 }
 
 // sub_14151d260  name: BSLightingShaderProperty::Create  // src: GUESS (confidence: medium) (allocates 0x160 bytes, then runs the constructor-like sub_141518dd0)
-// sub_14151d260: set TLS tag 0x3D, lazy-init MM, allocate 0x160 bytes, construct if non-null, restore tag, return ptr.
+// Makes one BSLightingShaderProperty.
 // static
 BSLightingShaderProperty* BSLightingShaderProperty::Create() {
     SKD_FN(14151d260);
-    AutoMemContext scope(MC_GB_SYSTEM);  // src: GUESS (medium)
-    BSLightingShaderProperty* instance = static_cast<BSLightingShaderProperty*>(MemoryManager::Instance().Allocate(0x160u, 0, false));  // src: GUESS (medium)
-    if (instance)
-        instance = instance->Construct();  // src: GUESS (low)
-    return instance;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSLightingShaderProperty*)new made::BSLightingShaderProperty;
 }

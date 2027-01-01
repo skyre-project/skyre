@@ -12,6 +12,17 @@
 #include <windows.h>
 #include "types/NiBlendFloatInterpolator.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a550c0[];
+MADE_BY(NiExtraDataController, 0x60, 140f97260);
+namespace made {
+namespace {
+struct NiFloatExtraDataController : NiExtraDataController {
+    __forceinline NiFloatExtraDataController() { vtable = NiFloatExtraDataController_vftable; }
+};
+}
+}  // namespace made
 
 namespace {
 // Struct_140f69300_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -39,14 +50,6 @@ __forceinline bool test_bit(uint16_t f, int shift) {
 extern "C" char DAT_14331ebb8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s) : slot(s), old(*s) { *s = 0x3F; }
-    ~TagScope() { *slot = old; }
-};
-}
 
 // sub_140f68f90  name: NiFloatExtraDataController::CreateClone  // src: FO4_PDB (NiFloatExtraDataController::CreateClone, vttail_end sim 0.67)
 // sub_140f68f90: TLS-tagged alloc of 0x60-byte NiFloatExtraDataController, init, then sub_140f96db0(owner, obj, initArg); returns obj. (src: GUESS (low))
@@ -204,16 +207,10 @@ NiFloatExtraDataController* NiFloatExtraDataController::DeletingDtor(unsigned in
 }
 
 // sub_140f690c0  name: NiFloatExtraDataController::CreateObject  // src: FO4_PDB (order: between 140f68f90 and 140f691a0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
+// Makes one NiFloatExtraDataController.
 // static
 NiFloatExtraDataController* NiFloatExtraDataController::CreateObject() {
     SKD_FN(140f690c0);
-    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium) tag word inside the thread block
-    TagScope tagScope(tagSlot);  // src: GUESS (medium) RAII guard that sets the tag for the duration of the call and restores it
-    NiExtraDataController* tracker = (NiExtraDataController*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) new object, 0x60 bytes
-    if (tracker) {
-        tracker->CControlRectTracker();  // src: GUESS (low) ctor CControlRectTracker::CControlRectTracker
-        *(void**)tracker = NiFloatExtraDataController_vftable;  // vtable store after construction
-        return (NiFloatExtraDataController*)tracker;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiFloatExtraDataController*)new made::NiFloatExtraDataController;
 }

@@ -13,6 +13,7 @@
 #include <xmmintrin.h>
 #include "types/NiPSysData.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 extern "C" char DAT_141a6b2d8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -127,19 +128,26 @@ unsigned int BSWindModifier::CopyMembers_140fd8ba0(void* apDest__p, NiCloningPro
     return value;  // src: GUESS (low)
 }
 
+MADE_BY(NiPSysModifier, 0x38, 140fa12b0);
+namespace made {
+namespace {
+struct BSWindModifier : NiPSysModifier {
+    __forceinline BSWindModifier() {
+        ::BSWindModifier* modifier = (::BSWindModifier*)this;
+        (*(const BSWindModifier_vtbl**)(modifier)) = (const BSWindModifier_vtbl*)BSWindModifier_vftable;
+        modifier->strength = 1.0f;
+        modifier->order = 0xfa0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140fd8d00  name: BSWindModifier::CreateObject  // src: FO4_PDB (BSWindModifier::CreateObject, grow rv6 G3)
-// sub_140fd8d00: allocate and construct a BSWindModifier (0x38 bytes); returns null on alloc failure.
+// Makes one BSWindModifier.
 // static
 BSWindModifier* BSWindModifier::CreateObject() {
     SKD_FN(140fd8d00);
-    BSWindModifier* modifier = (BSWindModifier*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
-    if (!modifier)
-        return nullptr;
-    modifier->Construct_140fa12b0();  // NiPSysModifier base ctor
-    (*(const BSWindModifier_vtbl**)(modifier)) = (const BSWindModifier_vtbl*)BSWindModifier_vftable;
-    modifier->strength = 1.0f;
-    modifier->order = 0xfa0;
-    return modifier;
+    return (BSWindModifier*)new made::BSWindModifier;
 }
 
 // sub_140fd8dd0  name: BSWindModifier::SetWind  // src: FO4_PDB (order: between 140fd8d90 and 140fd8e40; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 123, here 91)
@@ -180,21 +188,9 @@ bool BSWindModifier::Update_140fd8e40(float currentTime /* src: GUESS (medium) *
 }
 
 // sub_140fd8ed0  name: BSWindModifier::Create  // src: GUESS (confidence: medium) (allocates 0x38-byte object via MemoryManager, sets vtable, defaults strength 1.0 and order 4000)
-// Lazy-init MM allocation of a 0x38-byte BSWindModifier object: set vtable, +0x30=1.0f, +0x18=4000.
+// Makes one BSWindModifier.
 // static
 BSWindModifier* BSWindModifier::Create() {
     SKD_FN(140fd8ed0);
-    try {
-        NiPSysModifier* mem = (NiPSysModifier*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
-        if (!mem)
-            return nullptr;
-        BSWindModifier* obj = (BSWindModifier*)mem;  // src: GUESS (medium) (object at allocation)
-        mem->Construct_140fa12b0();  // src: GUESS (low)
-        (*(void**)obj) = BSWindModifier_vftable;
-        obj->strength = 1.0f;           // +0x30
-        obj->order = 0xFA0u;            // +0x18, 4000
-        return (BSWindModifier*)mem;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (BSWindModifier*)new made::BSWindModifier;
 }

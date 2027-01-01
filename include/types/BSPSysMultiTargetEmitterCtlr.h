@@ -143,8 +143,8 @@ struct BSPSysMultiTargetEmitterCtlr : public NiPSysEmitterCtlr {
     SKD_METHOD BSPSysMultiTargetEmitterCtlr* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140ff5a30
     SKD_METHOD unsigned short CopyMembers(BSPSysMultiTargetEmitterCtlr* pDest /* name src: FO4_PDB */, void* arCloneData /* name src: FO4_PDB */); // sub_140ff4f40
     SKD_METHOD void EmitParticles(float weight /* src: GUESS (low) */, float segEnd /* src: GUESS (low) */, float segStart /* src: GUESS (low) */, float windowStart /* src: GUESS (low) */, float windowEnd /* src: GUESS (low) */, float sampleRate /* src: GUESS (medium) */);        // sub_140ff56b0
-    static SKD_METHOD BSPSysMultiTargetEmitterCtlr* CreateObject(); // sub_140ff5120
-    static SKD_METHOD BSPSysMultiTargetEmitterCtlr* Create(); // sub_140ff5970
+    static __declspec(noinline) BSPSysMultiTargetEmitterCtlr* CreateObject(); // sub_140ff5120
+    static __declspec(noinline) BSPSysMultiTargetEmitterCtlr* Create(); // sub_140ff5970
     SKD_METHOD void Update_140ff53a0(float* timePtr /* src: GUESS (medium) */); // sub_140ff53a0
 };
 

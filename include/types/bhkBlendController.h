@@ -108,8 +108,8 @@ struct bhkBlendController : public NiTimeController {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkBlendController* Construct();           // sub_1410c17f0
     SKD_METHOD bhkBlendController* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1410c18d0
-    static SKD_METHOD bhkBlendController* CreateInstance(); // sub_1410c16c0
-    static SKD_METHOD bhkBlendController* Create();     // sub_1410c1820
+    static __declspec(noinline) bhkBlendController* CreateInstance(); // sub_1410c16c0
+    static __declspec(noinline) bhkBlendController* Create();     // sub_1410c1820
 };
 
 static_assert(sizeof(bhkBlendController) == 0x48, "bhkBlendController layout");

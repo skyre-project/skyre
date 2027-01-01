@@ -98,6 +98,9 @@ static_assert(sizeof(Struct_140eedda0_node) == 0xF8, "Struct_140eedda0_node layo
 }
 #include "types/_nested.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(NiSwitchNode, 0x150, 140eed630);
 extern "C" long long NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(clib::NiTArray<void>* self, unsigned int newSize);  // 140eee3f0
 extern "C" unsigned int DAT_14369a278;
 namespace {
@@ -221,14 +224,6 @@ extern "C" char DAT_14331c4c8[];
 extern "C" char DAT_14331c670[];
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_140eee1b0 {
-    int* slot;
-    int old;
-    TagScope_140eee1b0(int* s, int nv) : slot(s), old(*s) { *s = nv; }
-    ~TagScope_140eee1b0() { *slot = old; }
-};
-}
 
 // sub_140eed250  name: NiSwitchNode::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // sub_140eed250: TLS-tagged allocate+init of a 0x150-byte object, copies two fields from self, returns the new object.
@@ -745,15 +740,10 @@ void* NiSwitchNode::InitRTTI() {
 }
 
 // sub_140eee1b0  name: NiSwitchNode::Create  // src: GUESS (confidence: medium) (allocates 0x150 bytes via MemoryManager, then passes the block to the NiSwitchNode constructor calle)
-// sub_140eee1b0: set TLS tag 0x3d, allocate 0x150 bytes from MM singleton, post-init if non-null, restore tag.
+// Makes one NiSwitchNode.
 // static
 NiSwitchNode* NiSwitchNode::Create() {
     SKD_FN(140eee1b0);
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[(unsigned)(*(int*)&g_tls_index)];  // src: GUESS (medium) (TLS block for current thread)
-    int* tagSlot = (int*)&tlsBlock->memContext;  // src: GUESS (medium) (per-thread tag word at +0x768)
-    TagScope_140eee1b0 tagGuard(tagSlot, 0x3d);  // src: GUESS (medium) (RAII restore of previous tag)
-    NiSwitchNode* node = (NiSwitchNode*)MemoryManager::Instance().Allocate(0x150, 0, false);  // src: GUESS (medium) (allocated block, becomes the switch node)
-    if (node)
-        node = node->Construct();  // src: GUESS (low)
-    return node;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiSwitchNode*)new made::NiSwitchNode;
 }

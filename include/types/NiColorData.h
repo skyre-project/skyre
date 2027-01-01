@@ -104,11 +104,11 @@ struct NiColorData : public NiObject {
     __declspec(noinline) void SaveBinary_140f61ce0(NiStream* stream /* src: COMMONLIB (vtable slot 0x1b parameter name) */); // sub_140f61ce0
     SKD_METHOD long long ReplaceAnim(void* pkKeys /* name src: FO4_PDB */, int uiNumKeys /* name src: FO4_PDB */, int eType /* name src: FO4_PDB */); // sub_140f61f60
     SKD_METHOD void** Destruct();                       // sub_140f61f00
-    static SKD_METHOD void* CreateObject();             // sub_140f61e40
+    static __declspec(noinline) void* CreateObject();             // sub_140f61e40
     SKD_METHOD void SetAnim(void* data__p, uint32_t count, int32_t type); // sub_140f61ff0
     SKD_METHOD long long GuaranteeKeysAtStartAndEnd(float startTime /* src: GUESS (low) */, float endTime /* src: GUESS (low) */); // sub_140f62040
     SKD_METHOD void GetSequenceData(float hi /* src: GUESS (medium) */, float lo /* src: GUESS (medium) */, void* out__p); // sub_140f62090
-    static SKD_METHOD NiColorData* Create();            // sub_140f621f0
+    static __declspec(noinline) NiColorData* Create();            // sub_140f621f0
 };
 
 static_assert(sizeof(NiColorData) == 0x28, "NiColorData layout");

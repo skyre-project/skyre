@@ -10,6 +10,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 // Opaque_140fad900_emitterActiveKeys: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fad900_emitterActiveKeys;
@@ -40,17 +41,6 @@ struct Struct_140fad830_p {
 static_assert(sizeof(Struct_140fad830_p) == 0x40, "Struct_140fad830_p layout");
 }
 // 140edcbc0
-namespace {
-struct TagScope {
-    int* p;
-    int old;
-    TagScope(int* s) : p(s) {
-        old = *s;
-        *s = 0x42;
-    }
-    ~TagScope() { *p = old; }
-};
-}
 namespace {
 // Struct_140fada60_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fada60_p {
@@ -191,53 +181,40 @@ NiPSysEmitterCtlrData* NiPSysEmitterCtlrData::DeletingDtor(unsigned int flags) {
     return this;
 }
 
+MADE_BY(NiObject, 0x40, 140edcbc0);
+namespace made {
+namespace {
+struct NiPSysEmitterCtlrData : NiObject {
+    __forceinline NiPSysEmitterCtlrData() {
+        Struct_140fad830_p* p = (Struct_140fad830_p*)this;
+        *(void**)p = NiPSysEmitterCtlrData_vftable;
+        ((int*)p)[4] = 0;
+        p->pkBirthRateKeys = 0;
+        ((int*)p)[8] = 0;
+        *((char*)p->birthRateSize) = 0;
+        ((int*)p)[10] = 0;
+        p->pkEmitterActiveKeys = 0;
+        ((int*)p)[14] = 0;
+        *((char*)p->emitterActiveSize) = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140fad830  name: NiPSysEmitterCtlrData::CreateObject  // src: FO4_PDB (order: between 140fad740 and 140fad900; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 193, here 199)
-// sub_140fad830: cloned from sub_140fada60 (same instruction shape; address references re-pointed by shapeclone.py)
-// sub_140fad830: TLS-tagged allocate + construct NiPSysEmitterCtlrData (0x40 bytes), returns object or null.
+// Makes one NiPSysEmitterCtlrData.
 // static
 int* NiPSysEmitterCtlrData::CreateObject() {
     SKD_FN(140fad830);
-    int* slot = (int*)&tls_memContext;
-    TagScope tag(slot);
-    Struct_140fad830_p* p = (Struct_140fad830_p*)MemoryManager::Instance().Allocate(0x40, 0, false);
-    if (p) {
-        ((NiObject * (*)(NiObject * self)) NiObject_ctor)((NiObject*)p);
-        *(void**)p = NiPSysEmitterCtlrData_vftable;
-        ((int*)p)[4] = 0;
-        p->pkBirthRateKeys = 0;
-        ((int*)p)[8] = 0;
-        *((char*)p->birthRateSize) = 0;
-        ((int*)p)[10] = 0;
-        p->pkEmitterActiveKeys = 0;
-        ((int*)p)[14] = 0;
-        *((char*)p->emitterActiveSize) = 0;
-    } else {
-        p = nullptr;
-    }
-    return (int*)p;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (int*)new made::NiPSysEmitterCtlrData;
 }
 
 // sub_140fada60  name: NiPSysEmitterCtlrData::Create  // src: GUESS (confidence: medium) (allocates 0x40 bytes via MemoryManager, runs base ctor, sets vtable and zeroes fields, returns objec)
-// sub_140fada60: TLS-tagged allocate + construct NiPSysEmitterCtlrData (0x40 bytes), returns object or null.
+// Makes one NiPSysEmitterCtlrData.
 // static
 int* NiPSysEmitterCtlrData::Create() {
     SKD_FN(140fada60);
-    int* slot = (int*)&tls_memContext;
-    TagScope tag(slot);
-    Struct_140fada60_p* p = (Struct_140fada60_p*)MemoryManager::Instance().Allocate(0x40, 0, false);
-    if (p) {
-        ((NiObject * (*)(NiObject * self)) NiObject_ctor)((NiObject*)p);
-        *(void**)p = NiPSysEmitterCtlrData_vftable;
-        ((int*)p)[4] = 0;
-        p->pkBirthRateKeys = 0;
-        ((int*)p)[8] = 0;
-        *((char*)p->birthRateSize) = 0;
-        ((int*)p)[10] = 0;
-        p->pkEmitterActiveKeys = 0;
-        ((int*)p)[14] = 0;
-        *((char*)p->emitterActiveSize) = 0;
-    } else {
-        p = nullptr;
-    }
-    return (int*)p;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (int*)new made::NiPSysEmitterCtlrData;
 }

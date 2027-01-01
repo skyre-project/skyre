@@ -60,6 +60,17 @@ static_assert(sizeof(Struct_140fb2a20_entry) == 0x18, "Struct_140fb2a20_entry la
 
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a65718[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+namespace {
+struct NiPSysInitialRotSpeedVarCtlr : NiPSysModifierFloatCtlr {
+    __forceinline NiPSysInitialRotSpeedVarCtlr() { vtable = NiPSysInitialRotSpeedVarCtlr_vftable; }
+};
+}
+}  // namespace made
 namespace {
 // Struct_140fb2a20_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fb2a20_item {
@@ -168,18 +179,10 @@ NiPSysInitialRotSpeedVarCtlr* NiPSysInitialRotSpeedVarCtlr::DeletingDtor(unsigne
 }
 
 // sub_140fb2910  name: NiPSysInitialRotSpeedVarCtlr::CreateObject  // src: FO4_PDB (order: between 140fb27e0 and 140fb2a20; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
-// sub_140fb2910: TLS-tagged allocate of 0x60-byte NiPSysInitialRotSpeedVarCtlr, ctor, set vtable; returns ptr or null
+// Makes one NiPSysInitialRotSpeedVarCtlr.
 // static
 NiPSysInitialRotSpeedVarCtlr* NiPSysInitialRotSpeedVarCtlr::CreateObject() {
     SKD_FN(140fb2910);
-    unsigned int* tagSlot = &tls_memContext;  // src: GUESS (medium) per-thread allocator tag
-    // hold allocator tag 0x42 for the duration of this allocation
-    AutoMemContext scope(MC_GB_PARTICLES);
-    void** ctrl = (void**)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (high) allocated NiPSysInitialRotSpeedVarCtlr storage
-    if (ctrl) {
-        ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)ctrl);  // constructor (src: GUESS (low))
-        *ctrl = NiPSysInitialRotSpeedVarCtlr_vftable;  // set vtable
-        return (NiPSysInitialRotSpeedVarCtlr*)ctrl;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysInitialRotSpeedVarCtlr*)new made::NiPSysInitialRotSpeedVarCtlr;
 }

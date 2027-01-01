@@ -152,7 +152,7 @@ struct NiControllerManager : public NiTimeController {
     SKD_METHOD char HasSequence(void* const* nameKey /* src: GUESS (medium) */); // sub_140f51ce0
     SKD_METHOD bool TransitionSequences(void* const* keyA /* src: GUESS (medium) */, void* const* keyB /* src: GUESS (medium) */, float timeA /* src: GUESS (low) */, char blendFlag /* src: GUESS (low) */, float weight /* src: GUESS (low) */); // sub_140f51d80
     SKD_METHOD char StopSum(void* first /* src: GUESS (low) */, void* second /* src: GUESS (low) */, float time /* src: GUESS (medium) */);            // sub_140f52390
-    static SKD_METHOD NiControllerManager* CreateObject(); // sub_140f4f9e0
+    static __declspec(noinline) NiControllerManager* CreateObject(); // sub_140f4f9e0
     SKD_METHOD void RemoveSequence_140f50460(const void* wanted, void* result__p); // sub_140f50460
     SKD_METHOD char CrossFade(void* manager__p, NiControllerSequence* sequence /* src: GUESS (medium) */, float time /* src: GUESS (low) */, char flagA /* src: GUESS (low) */, char flagB /* src: GUESS (low) */, float weight /* src: GUESS (low) */, NiControllerSequence* animData /* src: GUESS (low) */); // sub_140f50b00
     SKD_METHOD bool StopBlendFromSequence_140f51160(void* first /* src: GUESS (low) */, void* second /* src: GUESS (low) */, float time /* src: GUESS (medium) */); // sub_140f51160

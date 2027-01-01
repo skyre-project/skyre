@@ -11,6 +11,17 @@
 #include <stdint.h>
 #include "types/NiPSysModifierCtlr.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a641d0[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+namespace {
+struct NiPSysFieldAttenuationCtlr : NiPSysModifierFloatCtlr {
+    __forceinline NiPSysFieldAttenuationCtlr() { vtable = NiPSysFieldAttenuationCtlr_vftable; }
+};
+}
+}  // namespace made
 
 namespace {
 struct Struct_140fafa20_node;
@@ -83,18 +94,6 @@ extern "C" char DAT_14331f530[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
-extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self /* src: GUESS (medium) */);  // 140fc0d30
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* s /* src: GUESS (medium) */, int v /* src: GUESS (medium) */) : slot(s) {
-        old = *s;
-        *s = v;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
 
 // sub_140faf7e0  name: NiPSysFieldAttenuationCtlr::CreateClone  // src: FO4_PDB (NiPSysFieldAttenuationCtlr::CreateClone, vttail_end sim 0.67)
 // sub_140faf7e0: TLS-tagged alloc (0x60) + ctor + vtable store, then sub_140fc0920(a1, obj, a2); returns obj. (src: GUESS (low))
@@ -180,20 +179,10 @@ NiPSysFieldAttenuationCtlr* NiPSysFieldAttenuationCtlr::DeletingDtor(unsigned in
 }
 
 // sub_140faf910  name: NiPSysFieldAttenuationCtlr::CreateObject  // src: FO4_PDB (order: between 140faf7e0 and 140fafa20; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
+// Makes one NiPSysFieldAttenuationCtlr.
 // static
 NiPSysFieldAttenuationCtlr* NiPSysFieldAttenuationCtlr::CreateObject() {
     SKD_FN(140faf910);
-    // Per-thread TLS block selected by a global index; the tag slot lives at +0x768.
-    unsigned tlsIndex = (*(unsigned*)&g_tls_index);  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsBase->memContext;  // src: GUESS (medium)
-    TagScope tagGuard(tagSlot, 0x42);  // src: GUESS (medium)
-    void** ctlr = (void**)MemoryManager::Instance().Allocate(0x60ull, 0u, false);  // src: GUESS (medium)
-    if (ctlr) {
-        NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
-        *ctlr = NiPSysFieldAttenuationCtlr_vftable;
-    } else {
-        ctlr = nullptr;
-    }
-    return (NiPSysFieldAttenuationCtlr*)ctlr;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysFieldAttenuationCtlr*)new made::NiPSysFieldAttenuationCtlr;
 }

@@ -115,8 +115,8 @@ struct BSPSysSubTexModifier : public NiPSysModifier {
     SKD_METHOD BSPSysSubTexModifier* Construct_141003630(); // sub_141003630
     SKD_METHOD BSPSysSubTexModifier* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141003710
     SKD_METHOD unsigned int CopyMembers_141002ed0(BSPSysSubTexModifier* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_141002ed0
-    static SKD_METHOD BSPSysSubTexModifier* CreateObject(); // sub_1410032d0
-    static SKD_METHOD BSPSysSubTexModifier* Create();   // sub_141003660
+    static __declspec(noinline) BSPSysSubTexModifier* CreateObject(); // sub_1410032d0
+    static __declspec(noinline) BSPSysSubTexModifier* Create();   // sub_141003660
 };
 
 static_assert(sizeof(BSPSysSubTexModifier) == 0x50, "BSPSysSubTexModifier layout");

@@ -9,6 +9,6 @@
 struct bhkCapsuleShape;  // classhdr: method type
 struct bhkBoxShape;  // classhdr: method type
 struct bhkWrapper {
-    static SKD_METHOD bhkCapsuleShape* Create();        // sub_141088ff0
-    static SKD_METHOD bhkBoxShape* Create_141089220();  // sub_141089220
+    static __declspec(noinline) bhkCapsuleShape* Create();        // sub_141088ff0
+    static __declspec(noinline) bhkBoxShape* Create_141089220();  // sub_141089220
 };

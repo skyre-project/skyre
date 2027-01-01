@@ -111,8 +111,8 @@ struct NiRollController : public NiFloatController {
     SKD_METHOD void Update(float* timeIn /* src: GUESS (high) */);           // sub_140f86180
     SKD_METHOD NiRollController* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140f86510
     SKD_METHOD void* CreateClone_140f85f80(NiCloningProcess* cloningProcess); // sub_140f85f80
-    static SKD_METHOD NiRollController* CreateObject(); // sub_140f860c0
-    static SKD_METHOD NiRollController* Create();       // sub_140f86410
+    static __declspec(noinline) NiRollController* CreateObject(); // sub_140f860c0
+    static __declspec(noinline) NiRollController* Create();       // sub_140f86410
 };
 
 static_assert(sizeof(NiRollController) == 0x58, "NiRollController layout");

@@ -121,7 +121,7 @@ struct BSPSysSimpleColorModifier : public NiPSysModifier {
     SKD_METHOD unsigned int CopyMembers_14157ce40(BSPSysSimpleColorModifier* dst /* src: GUESS (high) */, NiCloningProcess* cloning /* src: GUESS (medium) */); // sub_14157ce40
     static SKD_METHOD void* CreateObject();             // sub_14157d270
     SKD_METHOD void EnsureUniqueMaterials(unsigned long long dummy_visitor); // sub_14157d790
-    static SKD_METHOD BSPSysSimpleColorModifier* Create(); // sub_14157db30
+    static __declspec(noinline) BSPSysSimpleColorModifier* Create(); // sub_14157db30
 };
 
 static_assert(sizeof(BSPSysSimpleColorModifier) == 0x80, "BSPSysSimpleColorModifier layout");

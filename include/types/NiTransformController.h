@@ -138,8 +138,8 @@ struct NiTransformController : public NiSingleInterpController {
     SKD_METHOD NiBlendAccumTransformInterpolator* CreateBlendInterpolator(char* extra /* src: GUESS (low) */, unsigned char blendFlags /* src: GUESS (low) */, bool accumulate /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (medium) */);           // sub_140f69c90
     SKD_METHOD char InterpTargetIsCorrectType(char* pkTarget /* name src: FO4_PDB */);           // sub_140f69f40
     SKD_METHOD NiTransformController* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f6a170
-    static SKD_METHOD NiTransformController* CreateObject(); // sub_140f69680
-    static SKD_METHOD NiTransformController* Create();  // sub_140f69fb0
+    static __declspec(noinline) NiTransformController* CreateObject(); // sub_140f69680
+    static __declspec(noinline) NiTransformController* Create();  // sub_140f69fb0
 };
 
 static_assert(sizeof(NiTransformController) == 0x50, "NiTransformController layout");

@@ -69,6 +69,17 @@ static_assert(sizeof(Struct_140fafe20_match) == 0x18, "Struct_140fafe20_match la
 }
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a64450[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+namespace {
+struct NiPSysFieldMagnitudeCtlr : NiPSysModifierFloatCtlr {
+    __forceinline NiPSysFieldMagnitudeCtlr() { vtable = NiPSysFieldMagnitudeCtlr_vftable; }
+};
+}
+}  // namespace made
 extern "C" char DAT_141a64450[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
@@ -158,20 +169,10 @@ NiPSysFieldMagnitudeCtlr* NiPSysFieldMagnitudeCtlr::DeletingDtor(unsigned int de
 }
 
 // sub_140fafd10  name: NiPSysFieldMagnitudeCtlr::CreateObject  // src: FO4_PDB (order: between 140fafbe0 and 140fafe20; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
-// Allocates and constructs an NiPSysFieldMagnitudeCtlr (0x60 bytes) under a TLS scope guard; returns it or null.
+// Makes one NiPSysFieldMagnitudeCtlr.
 // static
 void** NiPSysFieldMagnitudeCtlr::CreateObject() {
     SKD_FN(140fafd10);
-    // per-thread slot at TLS+0x768, tagged 0x42 for the duration of the call
-    AutoMemContext tagGuard(MC_GB_PARTICLES);  // src: GUESS (low)
-    void** ctlr = (void**)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
-    void** result;  // src: GUESS (medium)
-    if (ctlr) {
-        ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)ctlr);
-        *ctlr = NiPSysFieldMagnitudeCtlr_vftable;
-        result = ctlr;
-    } else {
-        result = nullptr;
-    }
-    return result;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (void**)new made::NiPSysFieldMagnitudeCtlr;
 }

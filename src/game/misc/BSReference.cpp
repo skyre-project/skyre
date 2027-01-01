@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" char DAT_141a69fe0[];
 extern "C" char DAT_1417fffb8[];
 extern "C" volatile long DAT_14331c620;
@@ -86,22 +87,25 @@ bool BSReference::IsEqual(BSReference* apObject /* name src: FO4_PDB */) {
     return _stricmp(selfName, otherName) == 0;
 }
 
+MADE_BY(NiObject, 0x18, 140edcbc0);
+namespace made {
+namespace {
+struct BSReference : NiObject {
+    __forceinline BSReference() {
+        ::BSReference* reference = (::BSReference*)this;
+        *(void**)reference = BSReference_vftable;
+        reference->name = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_141000220  name: BSReference::CreateObject  // src: FO4_PDB (order: between 1410001c0 and 1410002a0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 105, here 121)
-// sub_141000220: lazy-init MM singleton, allocate 0x18-byte BSReference, run ctor, set vtable and +0x10=0.
+// Makes one BSReference.
 // static
 BSReference* BSReference::CreateObject() {
     SKD_FN(141000220);
-    try {
-        BSReference* reference = (BSReference*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) allocated BSReference
-        if (!reference)
-            return nullptr;
-        NiObject_ctor(reference);  // src: GUESS (low)
-        *(void**)reference = BSReference_vftable;
-        reference->name = 0;
-        return reference;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (BSReference*)new made::BSReference;
 }
 
 // sub_1410002a0  name: BSReference::SetName  // src: LE_MAP (?SetName@BSReference@@IAEXPBD@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1, Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)

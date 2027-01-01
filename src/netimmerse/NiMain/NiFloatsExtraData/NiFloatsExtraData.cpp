@@ -14,6 +14,7 @@
 #include "skd_ints.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140f115e0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -286,22 +287,27 @@ NiFloatsExtraData* NiFloatsExtraData::CreateObject_140f11520() throw(...) {
     return (NiFloatsExtraData*)new FactoryBlock140f11520;
 }
 
-// sub_140f11890  name: NiFloatsExtraData::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes via MemoryManager, runs ctor, sets vtable and fields, returns object)
-// NiFloatsExtraData factory: alloc 0x28 via MM, ctor, set vtable/fields, under TLS tag 0x3E scope.
-// static
-NiFloatsExtraData* NiFloatsExtraData::Create_140f11890() {
-    SKD_FN(140f11890);
-    unsigned* slot = &tls_memContext;
-    AutoMemContext g(MC_GB_EXTRADATA);
-    Struct_140f11890_r* r = (Struct_140f11890_r*)MemoryManager::Instance().Allocate(0x28, 0, 0);
-    if (r) {
-        ((NiExtraData * (*)(NiExtraData * self)) NiExtraData_ctor_f9a70)((NiExtraData*)r);
+MADE_BY(NiExtraData, 0x28, 140ef9a70);
+namespace made {
+namespace {
+struct NiFloatsExtraData : NiExtraData {
+    __forceinline NiFloatsExtraData() {
+        Struct_140f11890_r* r = (Struct_140f11890_r*)this;
         *(void**)r = NiFloatsExtraData_vftable;
         ((void**)r)[4] = 0;
         r->unk18 = 0;
-        return (NiFloatsExtraData*)r;
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_140f11890  name: NiFloatsExtraData::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes via MemoryManager, runs ctor, sets vtable and fields, returns object)
+// Makes one NiFloatsExtraData.
+// static
+NiFloatsExtraData* NiFloatsExtraData::Create_140f11890() {
+    SKD_FN(140f11890);
+    AutoMemContext context(MC_GB_EXTRADATA);
+    return (NiFloatsExtraData*)new made::NiFloatsExtraData;
 }
 
 // sub_140f11850  name: NiFloatsExtraData::SetValue  // src: FO4_PDB (order: between 140f114c0 and 140f11950; same size, bytes nearly identical, no other candidate close, 1 direct neighbour paired; FO4 size 22, here 22)

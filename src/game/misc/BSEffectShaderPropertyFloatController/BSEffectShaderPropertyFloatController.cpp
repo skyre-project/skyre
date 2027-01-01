@@ -15,6 +15,17 @@
 #include "types/NiBlendFloatInterpolator.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141b4d5f0[];
+MADE_BY(NiFloatInterpController, 0x58, 140f980c0);
+namespace made {
+namespace {
+struct BSEffectShaderPropertyFloatController : NiFloatInterpController {
+    __forceinline BSEffectShaderPropertyFloatController() { vtable = BSEffectShaderPropertyFloatController_vftable; }
+};
+}
+}  // namespace made
 
 namespace {
 // Struct_14157bed0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -211,21 +222,10 @@ BSEffectShaderPropertyFloatController* BSEffectShaderPropertyFloatController::De
 }
 
 // sub_14157bdf0  name: BSEffectShaderPropertyFloatController::CreateObject  // src: FO4_PDB (order: between 14157bcb0 and 14157bea0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 172, here 170)
-// sub_14157bdf0: cloned from sub_14157b2e0 (same instruction shape; address references re-pointed by shapeclone.py)
-// sub_14157bdf0: TLS-tagged lazy alloc of a 0x58-byte BSLightingShaderPropertyUShortController; returns it or null.
+// Makes one BSEffectShaderPropertyFloatController.
 // static
 BSEffectShaderPropertyFloatController* BSEffectShaderPropertyFloatController::CreateObject() {
     SKD_FN(14157bdf0);
-    AutoMemContext tag(MC_GB_SYSTEM);  // src: GUESS (medium)
-    BSEffectShaderPropertyFloatController* result;  // src: GUESS (medium)
-    NiFloatInterpController* allocated = (NiFloatInterpController*)MemoryManager::Instance().Allocate(0x58u, 0, 0);  // src: GUESS (medium)
-    result = (BSEffectShaderPropertyFloatController*)allocated;
-    if (allocated) {
-        // base constructor (NiFloatInterpController), then install this class's vtable
-        allocated->Construct();
-        (*(void**)result) = BSEffectShaderPropertyFloatController_vftable;
-    } else {
-        result = 0;
-    }
-    return result;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSEffectShaderPropertyFloatController*)new made::BSEffectShaderPropertyFloatController;
 }

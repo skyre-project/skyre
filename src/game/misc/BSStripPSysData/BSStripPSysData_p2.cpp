@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 extern "C" bool PackParticleStripUtil_GetVerts(float** prev, float* entry, float* pos, float width, float* edgesOut, float* axesOut,
                                                float* dirOut);
@@ -139,26 +140,29 @@ void BSStripPSysData::UpdatePoints(unsigned short particle, float now, float* po
     }
 }
 
+MADE_BY(NiPSysData, 0xC0, 140fab530);
+namespace made {
+namespace {
+struct BSStripPSysData : NiPSysData {
+    __forceinline BSStripPSysData() {
+        ::BSStripPSysData* strip = (::BSStripPSysData*)this;
+        *(void**)strip = BSStripPSysData_vftable;
+        strip->stripData = 0;
+        strip->startCapSize = 0;
+        strip->endCapSize = 0;
+        strip->pointLifetime = 0;
+        strip->maxPointCount = 0;
+        strip->doZPrepass = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140fbe300  name: BSStripPSysData::Create  // src: GUESS (confidence: medium) (0xc0 alloc, NiPSysData ctor call, returns the new object)
-// Allocates and constructs a BSStripPSysData (0xc0 bytes) under TLS alloc-tag scope 0x42.
+// Makes one BSStripPSysData.
 // static
 BSStripPSysData* BSStripPSysData::Create() {
     SKD_FN(140fbe300);
-    try {
-        // Scope restores the previous alloc tag on exit, including the throw path.
-        AutoMemContext scope(MC_GB_PARTICLES);  // src: GUESS (medium)
-        BSStripPSysData* strip = (BSStripPSysData*)MemoryManager::Instance().Allocate(0xc0, 0, false);  // src: GUESS (medium)
-        if (strip) {
-            strip->NiPSysData::Construct();  // src: GUESS (low)
-            *(void**)strip = BSStripPSysData_vftable;
-            strip->stripData = 0;
-            *(unsigned long long*)&strip->startCapSize = 0;
-            *(unsigned int*)&strip->pointLifetime = 0;
-            strip->maxPointCount = 0;
-            strip->doZPrepass = 0;
-        }
-        return strip;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (BSStripPSysData*)new made::BSStripPSysData;
 }

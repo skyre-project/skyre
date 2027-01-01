@@ -9,6 +9,8 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+#include "mem_context.h"
 struct NiBlendInterpolator;
 extern "C" long long NiBlendInterpolator_CopyMembers(NiBlendInterpolator*, NiBlendInterpolator*, void*);  // 140f5b7e0
 extern "C" char DAT_141a55908;
@@ -20,12 +22,6 @@ extern "C" char DAT_141a563d0[];
 namespace {
 extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s) : slot(s), old(*s) { *s = 0x3f; }
-    ~TagScope() { *slot = old; }
-};
 }
 
 // sub_140f729a0  name: NiBlendBoolInterpolator::CopyMembers  // src: FO4_PDB (NiBlendBoolInterpolator::CopyMembers, exact hash of the masked bytes, unique on both sides)
@@ -106,18 +102,24 @@ char NiBlendBoolInterpolator::BlendValues(float time /* src: GUESS (high) */, Ni
     return 0;
 }
 
+MADE_BY(NiBlendInterpolator, 0x50, 140f5ccf0);
+namespace made {
+namespace {
+struct NiBlendBoolInterpolator : NiBlendInterpolator {
+    __forceinline NiBlendBoolInterpolator() {
+        ::NiBlendBoolInterpolator* interp = (::NiBlendBoolInterpolator*)this;
+        *(void**)interp = NiBlendBoolInterpolator_vftable;
+        interp->boolValue = kInt8_2_copy2;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f72b00  name: NiBlendBoolInterpolator::CreateObject  // src: FO4_PDB (order: between 140f72ab0 and 140f72c00; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 175, here 180)
-// Allocates and initializes a NiBlendBoolInterpolator (0x50 bytes) under the TLS tag guard; returns it or null.
+// Makes one NiBlendBoolInterpolator.
 // static
 NiBlendBoolInterpolator* NiBlendBoolInterpolator::CreateObject() {
     SKD_FN(140f72b00);
-    TagScope scope(&tls_memContext);
-    NiBlendBoolInterpolator* interp = (NiBlendBoolInterpolator*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (high)
-    if (interp) {
-        interp->Construct_140f5ccf0();  // src: GUESS (low)
-        *(void**)interp = NiBlendBoolInterpolator_vftable;
-        interp->boolValue = kInt8_2_copy2;
-        return interp;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiBlendBoolInterpolator*)new made::NiBlendBoolInterpolator;
 }

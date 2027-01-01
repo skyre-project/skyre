@@ -20,6 +20,17 @@
 #include "types/NiObject.h"
 #include "types/TESObjectREFR.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141828388[];
+MADE_BY(bhkNiCollisionObject, 0x28, 14106add0);
+namespace made {
+namespace {
+struct bhkCollisionObject : bhkNiCollisionObject {
+    __forceinline bhkCollisionObject() { vtable = bhkCollisionObject_vftable; }
+};
+}
+}  // namespace made
 
 namespace {
 // Struct_14105d420_refdBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -862,19 +873,10 @@ void bhkCollisionObject::UpdateReferenceStatistics(void* counters__p) {
 }
 
 // sub_14105cda0  name: bhkCollisionObject::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes via MemoryManager, runs a constructor helper, sets vtable, returns or null)
-// sub_14105cda0: TLS-tagged allocate of a bhkCollisionObject (0x28 bytes), sets its vtable, returns it or null.
+// Makes one bhkCollisionObject.
 // static
 void* bhkCollisionObject::Create() {
     SKD_FN(14105cda0);
-    unsigned* slot = &tls_memContext;  // src: GUESS (medium)
-    AutoMemContext tag(MC_GB_COLLISION);  // src: GUESS (medium) -- scoped tag restored on return
-    bhkCollisionObject* obj = (bhkCollisionObject*)MemoryManager::Instance().Allocate(0x28u, 0, 0);  // src: GUESS (medium)
-    bhkCollisionObject* result = obj;  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_14106add0();
-        (*(void**)obj) = bhkCollisionObject_vftable;
-    } else {
-        result = nullptr;
-    }
-    return result;
+    AutoMemContext context(MC_GB_COLLISION);
+    return new made::bhkCollisionObject;
 }

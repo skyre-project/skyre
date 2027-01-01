@@ -102,8 +102,8 @@ struct BSBodyMorphOffsetsExtraData : public NiExtraData {
     SKD_METHOD BSBodyMorphOffsetsExtraData* Construct(unsigned int flag /* src: GUESS (high) */, Opaque_140feac00_data* data /* src: GUESS (medium) */);           // sub_140feac00
     SKD_METHOD void Destruct();                         // sub_140feac50
     SKD_METHOD BSBodyMorphOffsetsExtraData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140feaeb0
-    static SKD_METHOD BSBodyMorphOffsetsExtraData* Allocate(); // sub_140feab30
-    static SKD_METHOD BSBodyMorphOffsetsExtraData* Create(); // sub_140feace0
+    static __declspec(noinline) BSBodyMorphOffsetsExtraData* Allocate(); // sub_140feab30
+    static __declspec(noinline) BSBodyMorphOffsetsExtraData* Create(); // sub_140feace0
 };
 
 static_assert(sizeof(BSBodyMorphOffsetsExtraData) == 0x28, "BSBodyMorphOffsetsExtraData layout");

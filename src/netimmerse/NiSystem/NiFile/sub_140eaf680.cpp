@@ -6,25 +6,13 @@
 #include "types/NiFile.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" NiFile* NiFile_ctor_adb20(void* self, const char* path, int mode, unsigned bufsize);  // 140eadb20
-extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
+#include "new_object.h"
 
-namespace {
-struct FileObj {
-    char d[0x48];
-    static void* operator new(unsigned long long) {
-        return MemoryManager::Instance().Allocate(0x48, 0, 0);
-    }
-    static void operator delete(void* p) { operator_delete_sized(p, 0x48); }
-    FileObj(const char* path /* src: GUESS (medium) */, int mode /* src: GUESS (low) */,
-            unsigned bufsize /* src: GUESS (low) */) {
-        NiFile_ctor_adb20(this, path, mode, bufsize);
-    }
-};
-}  // namespace
+MADE_BY_WITH(NiFile, 0x48, 140eadb20, (void*, int, int), "PEAXHH");
 
+// Makes one NiFile.
 extern "C" void* sub_140eaf680(const char* path /* src: GUESS (medium) */,
                                int mode /* src: GUESS (low) */,
-                               unsigned bufsize /* src: GUESS (low) */) {
-    return new FileObj(path, mode, bufsize);
+                               unsigned bufsize /* src: GUESS (low) */) throw(...) {
+    return new made::NiFile((void*)path, mode, bufsize);
 }

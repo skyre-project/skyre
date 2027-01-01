@@ -17,6 +17,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
+#include "new_object.h"
 
 namespace {
 // Struct_140fd0510_buf_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -492,21 +493,27 @@ bool BSMultiBoundOBB::GetWithinPoint(void* a2__p) {
     return !(fabsf(((*(float*)&this->rotation.entry[1][0] * pointY + *(float*)&this->rotation.entry[0][0] * pointX) + *(float*)&this->rotation.entry[2][0] * pointZ) - ((*(float*)&this->center.y * *(float*)&this->rotation.entry[1][0] + centerX * *(float*)&this->rotation.entry[0][0]) + centerZ * *(float*)&this->rotation.entry[2][0])) - *(float*)&this->size.x > 0.01f) && !(fabsf(((pointY * *(float*)&this->rotation.entry[1][1] + axisBX * pointX) + pointZ * *(float*)&this->rotation.entry[2][1]) - centerAlongB) - *(float*)&this->size.y > 0.01f) && !(fabsf(((pointX * *(float*)&this->rotation.entry[0][2] + pointY * *(float*)&this->rotation.entry[1][2]) + pointZ * *(float*)&this->rotation.entry[2][2]) - centerAlongC) - *(float*)&this->size.z > 0.01f);
 }
 
+MADE_BY(BSMultiBoundAABB, 0x40, 140fcea20);
+namespace made {
+namespace {
+struct BSMultiBoundOBB : BSMultiBoundAABB {
+    char more[0x28];
+
+    __forceinline BSMultiBoundOBB() {
+        ::BSMultiBoundOBB* obb = (::BSMultiBoundOBB*)this;
+        (*(void**)obb) = BSMultiBoundOBB_vftable;  // OBB vtable
+        obb->isAxisAligned = true;  // flag byte at 0x64
+    }
+};
+}
+}  // namespace made
+
 // sub_140fcf780  name: BSMultiBoundOBB::CreateObject  // src: FO4_PDB (BSMultiBoundOBB::CreateObject, grow rv6 G3)
+// Makes one BSMultiBoundOBB.
 // static
 BSMultiBoundOBB* BSMultiBoundOBB::CreateObject() {
     SKD_FN(140fcf780);
-    try {
-        BSMultiBoundOBB* obb = (BSMultiBoundOBB*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (high) (allocated object is the OBB, size 0x68)
-        if (!obb)
-            return nullptr;
-        obb->Construct_140fcea20();  // src: GUESS (low)
-        (*(void**)obb) = BSMultiBoundOBB_vftable;  // OBB vtable
-        obb->isAxisAligned = true;  // flag byte at 0x64
-        return obb;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (BSMultiBoundOBB*)new made::BSMultiBoundOBB;
 }
 
 // sub_140fd0af0  name: BSMultiBoundOBB::IsRotationAxisAligned  // src: GUESS (confidence: medium) (checks rotation column sums against ±1 within 0.001 tolerance; returns bool; called from LoadBinary )

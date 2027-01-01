@@ -13,6 +13,17 @@
 #include "types/NiObjectNET.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a59d88[];
+MADE_BY(NiFloatInterpController, 0x50, 140f980c0);
+namespace made {
+namespace {
+struct NiLightDimmerController : NiFloatInterpController {
+    __forceinline NiLightDimmerController() { vtable = NiLightDimmerController_vftable; }
+};
+}
+}  // namespace made
 
 namespace {
 // Struct_140f7ef20_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -68,14 +79,6 @@ extern "C" void operator_delete_sized();  // 1415a743c
 struct MemoryManager;
 // 140cde250
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s) : slot(s), old(*s) { *s = 0x3F; }
-    ~TagScope() { *slot = old; }
-};
-}
-namespace {
 // Struct_140f7f0b0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f7f0b0_tls {
     unsigned char _pad_0[0x768];
@@ -85,13 +88,6 @@ struct Struct_140f7f0b0_tls {
 static_assert(sizeof(Struct_140f7f0b0_tls) == 0x770, "Struct_140f7f0b0_tls layout");
 }
 // 140cde250
-namespace {
-struct TagScope_140f7f0b0 {
-    unsigned* slot;
-    unsigned old;
-    ~TagScope_140f7f0b0() { *slot = old; }
-};
-}
 
 // sub_140f7eca0  name: NiLightDimmerController::CreateClone  // src: FO4_PDB (NiLightDimmerController::CreateClone, vttail_end sim 0.67)
 // sub_140f7eca0: TLS-tagged allocate of 0x50-byte NiLightDimmerController, set vtable, init via sub_140f97ed0.
@@ -249,36 +245,19 @@ NiLightDimmerController* NiLightDimmerController::DeletingDtor(unsigned int free
 }
 
 // sub_140f7edf0  name: NiLightDimmerController::CreateObject  // src: FO4_PDB (NiLightDimmerController::CreateObject, name bridge: our GUESS name, sim 0.74, call graph consistent)
-// sub_140f7edf0: TLS-tagged allocate+construct of NiLightDimmerController (0x50 bytes), returns object or null.
+// Makes one NiLightDimmerController.
 // static
 NiLightDimmerController* NiLightDimmerController::CreateObject() {
     SKD_FN(140f7edf0);
-    unsigned* slot = &tls_memContext;
-    TagScope tagScope(slot);  // src: GUESS (low) (RAII restore of TLS tag)
-    NiLightDimmerController* obj = (NiLightDimmerController*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium) (0x50-byte allocation)
-    if (obj) {
-        obj->Construct();  // src: GUESS (low)
-        (*(void**)obj) = NiLightDimmerController_vftable;
-        return obj;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiLightDimmerController*)new made::NiLightDimmerController;
 }
 
 // sub_140f7f0b0  name: NiLightDimmerController::Create  // src: GUESS (confidence: medium) (allocates 0x50-byte object via MemoryManager, runs constructor helper, installs class vftable, retur)
-// sub_140f7f0b0: allocate+construct NiLightDimmerController under TLS tag 0x3F guard; returns object or null.
+// Makes one NiLightDimmerController.
 // static
 NiLightDimmerController* NiLightDimmerController::Create() {
     SKD_FN(140f7f0b0);
-    Struct_140f7f0b0_tls* tls = (Struct_140f7f0b0_tls*)*((char**)__readgsqword(0x58) + (*(unsigned*)&g_tls_index));
-    // RAII guard restores the previous tag value on scope exit
-    TagScope_140f7f0b0 tagGuard = {(unsigned*)&tls->memContext, tls->memContext};  // src: GUESS (medium)
-    *tagGuard.slot = 0x3f;
-    NiLightDimmerController* object = (NiLightDimmerController*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
-    if (object) {
-        object->NiFloatInterpController::Construct();  // src: GUESS (low)
-        // install the class vftable at offset 0
-        (*(void**)object) = NiLightDimmerController_vftable;
-        return object;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiLightDimmerController*)new made::NiLightDimmerController;
 }

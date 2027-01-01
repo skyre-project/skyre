@@ -109,8 +109,8 @@ struct NiPSysEmitterCtlrData : public NiObject {
     SKD_METHOD NiPSysEmitterCtlrData* DeletingDtor(unsigned int flags);       // sub_140fadb30
     SKD_METHOD void** Destruct();                       // sub_140fad900
     SKD_METHOD __int64 GuaranteeKeysAtStartAndEnd(float deltaTime /* src: GUESS (low) */, float ageScale /* src: GUESS (low) */); // sub_140fad970
-    static SKD_METHOD int* CreateObject();              // sub_140fad830
-    static SKD_METHOD int* Create();                    // sub_140fada60
+    static __declspec(noinline) int* CreateObject();              // sub_140fad830
+    static __declspec(noinline) int* Create();                    // sub_140fada60
 };
 
 static_assert(sizeof(NiPSysEmitterCtlrData) == 0x40, "NiPSysEmitterCtlrData layout");

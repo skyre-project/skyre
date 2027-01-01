@@ -14,6 +14,7 @@
 #include "types/_nested.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140f18540_stripLengths_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -64,18 +65,6 @@ extern "C" unsigned DAT_14369a278;
 struct MemoryManager;
 // 140cde250
 // 140cde250
-namespace {
-struct TagScope_140f191c0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140f191c0() {
-        slot = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)(*(int*)&g_tls_index) * 8) + 0x768);
-        old = *slot;
-        *slot = 0x3d;
-    }
-    ~TagScope_140f191c0() { *slot = old; }
-};
-}
 
 // sub_140f18540  name: NiTriStripsData::LoadBinary  // src: FO4_PDB (NiTriStripsData::LoadBinary, vttail_end sim 0.67)
 // sub_140f18540: vcall-driven buffer setup on a1 (0x70/0x68 counts, 0x78/0x80 buffers) via stream at a2+0x298
@@ -520,22 +509,28 @@ unsigned long long NiTriStripsData::RecalcVertexNormals() {
     return sub_140efb0e0((char*)this, (char*)2);
 }
 
-// sub_140f18900  name: NiTriStripsData::CreateObject  // src: FO4_PDB (NiTriStripsData::CreateObject, obj order: same position between paired neighbours, sim 0.79)
-// NiTriStripsData allocating ctor: sets TLS tag 0x3D, allocates 0x88 bytes, runs base ctor, sets vtable/fields; returns object or null.
-// static
-NiTriStripsData* NiTriStripsData::CreateObject() {
-    SKD_FN(140f18900);
-    AutoMemContext tag(MC_GB_SYSTEM);
-    NiTriStripsData* obj = (NiTriStripsData*)MemoryManager::Instance().Allocate(0x88, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_140f1f020();  // src: GUESS (low)
+MADE_BY(NiTriBasedGeomData, 0x88, 140f1f020);
+namespace made {
+namespace {
+struct NiTriStripsData : NiTriBasedGeomData {
+    __forceinline NiTriStripsData() {
+        ::NiTriStripsData* obj = (::NiTriStripsData*)this;
         (*(void**)obj) = NiTriStripsData_vftable;
         obj->strips = 0;
         obj->pusStripLengths = 0;
         obj->pusStripLists = 0;
-        return obj;  // src: GUESS (low)
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_140f18900  name: NiTriStripsData::CreateObject  // src: FO4_PDB (NiTriStripsData::CreateObject, obj order: same position between paired neighbours, sim 0.79)
+// Makes one NiTriStripsData.
+// static
+NiTriStripsData* NiTriStripsData::CreateObject() {
+    SKD_FN(140f18900);
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiTriStripsData*)new made::NiTriStripsData;
 }
 
 // sub_140f18fb0  name: NiTriStripsData::GetStripLists  // src: FO4_PDB (order: between 140f18f10 and 140f19190; same size, bytes nearly identical, no other candidate close, 2 direct neighbours paired; FO4 size 8, here 8)
@@ -545,19 +540,10 @@ void* NiTriStripsData::GetStripLists() {
 }
 
 // sub_140f191c0  name: NiTriStripsData::CreateObject  // src: LE_MAP (?CreateObject@NiTriStripsData@@SAPAVNiObject@@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 10.5, 2.3 above the next one)
-// sub_140f191c0: TLS-tagged allocate+construct of NiTriStripsData (0x88 bytes), returns null on failure.
+// Makes one NiTriStripsData.
 // static
 unsigned short* NiTriStripsData::CreateObject_140f191c0() {
     SKD_FN(140f191c0);
-    TagScope_140f191c0 tag;
-    NiTriStripsData* data = (NiTriStripsData*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
-    if (data) {
-        data->Construct_140f1f020();
-        (*(void**)data) = NiTriStripsData_vftable;
-        data->strips = 0;
-        data->pusStripLengths = 0;
-        data->pusStripLists = 0;
-        return (unsigned short*)data;
-    }
-    return 0;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (unsigned short*)new made::NiTriStripsData;
 }

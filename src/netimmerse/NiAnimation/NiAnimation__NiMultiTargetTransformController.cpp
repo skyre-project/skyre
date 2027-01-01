@@ -9,35 +9,32 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" int DAT_14369a278;
 struct MemoryManager;
 extern "C" char DAT_141a52718[];
 // 140cde250
-namespace {
-struct TagScope {
-    int* p;
-    int old;
-    TagScope(int* q) : p(q), old(*q) { *q = 0x3f; }
-    ~TagScope() { *p = old; }
-};
-}
 
-// sub_140f5e670  name: NiAnimation::NiMultiTargetTransformController::Create  // src: GUESS (confidence: medium) (allocates 0x60 bytes, runs base controller ctor, sets vtable and default fields, returns object)
-// sub_140f5e670: TLS-tagged once-init allocate + construct NiMultiTargetTransformController (0x60 bytes)
-// static
-NiMultiTargetTransformController* NiAnimation__NiMultiTargetTransformController::Create() {
-    SKD_FN(140f5e670);
-    // TLS slot of the current thread's allocation tag; set for the duration of this call
-    int* tlsTag = (int*)&tls_memContext;  // src: GUESS (medium)
-    TagScope tagGuard(tlsTag);  // src: GUESS (medium)
-    NiMultiTargetTransformController* controller = (NiMultiTargetTransformController*)MemoryManager::Instance().Allocate(0x60ull, 0u, false);  // src: GUESS (medium)
-    if (controller) {
-        controller->Construct();  // src: GUESS (low)
-        // vtable pointer of the controller
+MADE_BY(NiInterpController, 0x60, 140f5fa00);
+namespace made {
+namespace {
+struct NiMultiTargetTransformController : NiInterpController {
+    __forceinline NiMultiTargetTransformController() {
+        ::NiMultiTargetTransformController* controller = (::NiMultiTargetTransformController*)this;
         *(void**)controller = NiMultiTargetTransformController_vftable;
         controller->blendInterps = 0;
         controller->targets = 0;
         controller->numInterps = 0;
     }
-    return controller;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_140f5e670  name: NiAnimation::NiMultiTargetTransformController::Create  // src: GUESS (confidence: medium) (allocates 0x60 bytes, runs base controller ctor, sets vtable and default fields, returns object)
+// Makes one NiMultiTargetTransformController.
+// static
+NiMultiTargetTransformController* NiAnimation__NiMultiTargetTransformController::Create() {
+    SKD_FN(140f5e670);
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiMultiTargetTransformController*)new made::NiMultiTargetTransformController;
 }

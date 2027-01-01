@@ -108,10 +108,10 @@ struct NiFogProperty : public NiProperty {
     SKD_METHOD NiFogProperty* Construct();              // sub_140f11f20
     SKD_METHOD NiFogProperty* DeletingDtor(unsigned int flag);       // sub_140f11f90
     SKD_METHOD __int64 CopyMembers(BSFogProperty* dst /* src: GUESS (medium) */, NiCloningProcess* cloning /* src: GUESS (medium) */); // sub_140f11ab0
-    static SKD_METHOD NiFogProperty* CreateObject();    // sub_140f11d10
+    static __declspec(noinline) NiFogProperty* CreateObject();    // sub_140f11d10
     static SKD_METHOD NiFogProperty* _SDMInit();        // sub_140f11db0
     static SKD_METHOD void _SDMShutdown();              // sub_140f11e50
-    static SKD_METHOD NiFogProperty* Create();          // sub_140f11e90
+    static __declspec(noinline) NiFogProperty* Create();          // sub_140f11e90
 };
 
 static_assert(sizeof(NiFogProperty) == 0x50, "NiFogProperty layout");

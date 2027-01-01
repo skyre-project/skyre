@@ -16,6 +16,9 @@ extern "C" NiSourceTexture* DAT_143336448;
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(BSEffectShaderMaterial, 0x88, 1415560a0);
 
 namespace {
 // Struct_141556270_other: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -139,18 +142,10 @@ void BSEffectShaderMaterial::Destruct() {
 }
 
 // sub_141556200  name: BSEffectShaderMaterial::Create  // src: COMMONLIB (vtable slot 0x1: BSShaderMaterial* Create() override)
-// Lazy-init MM singleton, allocate 0x88 bytes, and hand a non-null block to sub_1415560a0.
+// Makes one BSEffectShaderMaterial.
 void* BSEffectShaderMaterial::Create() {
     SKD_FN(141556200);
-    try {
-        // 0x88 matches sizeof(BSEffectShaderMaterial)
-        BSEffectShaderMaterial* material = (BSEffectShaderMaterial*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium) (0x88 block sized like BSEffectShaderMaterial)
-        if (material)
-            return material->Construct();
-        return nullptr;
-    } catch (...) {
-        throw;
-    }
+    return new made::BSEffectShaderMaterial;
 }
 
 // sub_141556270  name: BSEffectShaderMaterial::CopyMembers  // src: COMMONLIB (vtable slot 0x2: void CopyMembers(BSShaderMaterial* a_other) override)

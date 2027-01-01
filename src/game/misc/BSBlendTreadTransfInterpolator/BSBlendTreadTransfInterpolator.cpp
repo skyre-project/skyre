@@ -11,6 +11,7 @@
 #include "types/MemoryManager.h"
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140f6d060_subBytes: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -281,41 +282,33 @@ unsigned int BSBlendTreadTransfInterpolator::CopyMembers_140f6cfe0(BSBlendTreadT
     return value;  // src: GUESS (low)
 }
 
+MADE_BY(NiBlendInterpolator, 0x50, 140f5ccf0);
+namespace made {
+namespace {
+struct BSBlendTreadTransfInterpolator : NiBlendInterpolator {
+    __forceinline BSBlendTreadTransfInterpolator() {
+        ::BSBlendTreadTransfInterpolator* interp = (::BSBlendTreadTransfInterpolator*)this;
+        *(void**)interp = BSBlendTreadTransfInterpolator_vftable;  // vtable pointer
+        interp->currLerp = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f6ce40  name: BSBlendTreadTransfInterpolator::Create  // src: GUESS (confidence: medium) (0x50-byte alloc, vtable store, tag scope 0x3f)
-// sub_140f6ce40: cloned from sub_140f6d650 (same instruction shape; address references re-pointed by shapeclone.py)
-// Allocates and constructs a BSBlendTreadTransfInterpolator (0x50 bytes) under TLS alloc-tag scope 0x3f.
+// Makes one BSBlendTreadTransfInterpolator.
 // static
 BSBlendTreadTransfInterpolator* BSBlendTreadTransfInterpolator::Create() {
     SKD_FN(140f6ce40);
-    try {
-        AutoMemContext scope(MC_GB_ANIMATION);
-        BSBlendTreadTransfInterpolator* interp = (BSBlendTreadTransfInterpolator*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
-        if (interp) {
-            interp->Construct_140f5ccf0();  // src: GUESS (low)
-            *(void**)interp = BSBlendTreadTransfInterpolator_vftable;  // vtable pointer
-            *(unsigned int*)&interp->currLerp = 0;
-        }
-        return interp;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (BSBlendTreadTransfInterpolator*)new made::BSBlendTreadTransfInterpolator;
 }
 
 // sub_140f6d650  name: BSBlendTreadTransfInterpolator::Create  // src: GUESS (confidence: medium) (allocates 0x50-byte object and sets vtable)
-// Allocates and constructs a BSBlendTreadTransfInterpolator (0x50 bytes) under TLS alloc-tag scope 0x3f.
+// Makes one BSBlendTreadTransfInterpolator.
 // static
 BSBlendTreadTransfInterpolator* BSBlendTreadTransfInterpolator::Create_140f6d650() {
     SKD_FN(140f6d650);
-    try {
-        AutoMemContext scope(MC_GB_ANIMATION);
-        BSBlendTreadTransfInterpolator* interp = (BSBlendTreadTransfInterpolator*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
-        if (interp) {
-            interp->Construct_140f5ccf0();  // src: GUESS (low)
-            (*(void**)interp) = BSBlendTreadTransfInterpolator_vftable;
-            interp->currLerp = 0;  // default field value after construction
-        }
-        return interp;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (BSBlendTreadTransfInterpolator*)new made::BSBlendTreadTransfInterpolator;
 }

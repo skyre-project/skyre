@@ -117,8 +117,8 @@ struct BSLagBoneController : public NiTimeController {
     SKD_METHOD BSLagBoneController* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141004bb0
     SKD_METHOD void UpdateTargetTransform();            // sub_141004a70
     SKD_METHOD void CopyMembers_141003f30(BSLagBoneController* dst /* src: GUESS (medium) */, void* cloning__p); // sub_141003f30
-    static SKD_METHOD BSLagBoneController* CreateObject(); // sub_141004240
-    static SKD_METHOD BSLagBoneController* Create();    // sub_141004b20
+    static __declspec(noinline) BSLagBoneController* CreateObject(); // sub_141004240
+    static __declspec(noinline) BSLagBoneController* Create();    // sub_141004b20
 };
 
 static_assert(sizeof(BSLagBoneController) == 0x70, "BSLagBoneController layout");

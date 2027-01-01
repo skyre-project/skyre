@@ -121,7 +121,7 @@ struct BSMultiBoundCapsule : public BSMultiBoundShape {
     SKD_METHOD long long ProcessChildBound(BSMultiBound* aTargetBound /* name src: FO4_PDB */); // sub_141002760
     SKD_METHOD BSMultiBoundCapsule* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_141002830
     SKD_METHOD unsigned int CopyMembers(BSMultiBoundCapsule* pDest /* name src: FO4_PDB */, NiCloningProcess* cloneProcess /* src: GUESS (medium) */); // sub_141002480
-    static SKD_METHOD BSMultiBoundCapsule* CreateObject(); // sub_141002670
+    static __declspec(noinline) BSMultiBoundCapsule* CreateObject(); // sub_141002670
 };
 
 static_assert(sizeof(BSMultiBoundCapsule) == 0x38, "BSMultiBoundCapsule layout");

@@ -135,8 +135,8 @@ struct NiTriStrips : public NiTriBasedGeom {
     SKD_METHOD NiTriStrips* Destruct(NiSkinInstance* pkModelData /* name src: FO4_PDB */);           // sub_140f19d30
     SKD_METHOD NiTriStrips* Construct_140f19d60();      // sub_140f19d60
     SKD_METHOD NiTriStrips* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140f19e40
-    static SKD_METHOD NiTriStrips* CreateObject();      // sub_140f194a0
-    static SKD_METHOD NiTriStrips* Create_140f19d90();  // sub_140f19d90
+    static __declspec(noinline) NiTriStrips* CreateObject();      // sub_140f194a0
+    static __declspec(noinline) NiTriStrips* Create_140f19d90();  // sub_140f19d90
 };
 
 static_assert(sizeof(NiTriStrips) == 0x138, "NiTriStrips layout");

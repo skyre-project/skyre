@@ -38,6 +38,18 @@
 #include "types/MemoryManager.h"
 #include "types/bhkCollisionObject.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+#include "mem_context.h"
+
+extern "C" char DAT_141828388[];
+MADE_BY(bhkNiCollisionObject, 0x28, 14106add0);
+namespace made {
+namespace {
+struct bhkCollisionObject : bhkNiCollisionObject {
+    __forceinline bhkCollisionObject() { vtable = bhkCollisionObject_vftable; }
+};
+}
+}  // namespace made
 
 namespace {
 // Struct_14106afd0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -368,14 +380,6 @@ extern "C" unsigned char DAT_143337734;
 extern "C" void (*DAT_143337738)(char*, unsigned);
 struct MemoryManager;
 extern "C" char DAT_141828388[];
-namespace {
-struct TagScope_14105d780 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_14105d780(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }  // src: GUESS (high) s=slot pointer, v=tag value
-    ~TagScope_14105d780() { *slot = old; }
-};
-}
 namespace {
 // Struct_14106b6a0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14106b6a0_target {
@@ -841,20 +845,12 @@ void bhkNiCollisionObject::LinkObject(NiStream* stream /* src: GUESS (medium) */
 }
 
 // sub_14105d780  name: bhkNiCollisionObject::Allocate  // src: GUESS (confidence: medium) (0x28-byte TLS-tagged memory-manager allocation, then sets the object's vtable and returns it)
+// Makes one bhkCollisionObject.
 // static
 bhkNiCollisionObject* bhkNiCollisionObject::Allocate() {
     SKD_FN(14105d780);
-    // per-thread TLS block, indexed by the allocator's TLS slot
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(*(unsigned*)&g_tls_index) * 8);  // src: GUESS (medium)
-    // temporarily tag the thread's slot 0x768 with 0x45 for the allocation
-    TagScope_14105d780 tagGuard((unsigned*)&tls->memContext, 0x45);  // src: GUESS (medium)
-    bhkCollisionObject* collObj = (bhkCollisionObject*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
-    if (collObj) {
-        collObj->Construct_14106add0();  // src: GUESS (low)
-        (*(void**)collObj) = bhkCollisionObject_vftable;
-        return collObj;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_COLLISION);
+    return (bhkNiCollisionObject*)new made::bhkCollisionObject;
 }
 
 // sub_14106b6a0  name: bhkNiCollisionObject::GetGraphVariableBool  // src: GUESS (confidence: medium) (takes a name string, resolves it via vcall 0x150, returns float at +0x9C > 0)

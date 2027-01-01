@@ -165,8 +165,8 @@ struct BSWaterShaderProperty : public BSShaderProperty {
     SKD_METHOD BSRenderPass* GetOrCreateRenderPass_14152cfb0(BSTriShape* shaderInput /* src: GUESS (low) */); // sub_14152cfb0
     SKD_METHOD void* GetSimpleRenderPassArray(BSGeometry* obj);   // sub_14152d0a0
     SKD_METHOD __int64 CopyMembers_14152c1d0(BSWaterShaderProperty* dst /* src: GUESS (medium) copy target */, NiCloningProcess* cloneProcess /* src: GUESS (low) forwarded to base copy */); // sub_14152c1d0
-    static SKD_METHOD BSWaterShaderProperty* CreateObject(); // sub_14152c480
-    static SKD_METHOD BSWaterShaderProperty* Create();  // sub_14152d3c0
+    static __declspec(noinline) BSWaterShaderProperty* CreateObject(); // sub_14152c480
+    static __declspec(noinline) BSWaterShaderProperty* Create();  // sub_14152d3c0
     SKD_METHOD char* GetEmbeddedData();                 // sub_14152cde0
     SKD_METHOD long long PrecacheVariantKeys();         // sub_14152d1e0
 };

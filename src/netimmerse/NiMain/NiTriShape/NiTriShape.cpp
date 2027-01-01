@@ -15,6 +15,17 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a4ee60[];
+MADE_BY(NiTriBasedGeom, 0x138, 140f1f450);
+namespace made {
+namespace {
+struct NiTriShape : NiTriBasedGeom {
+    __forceinline NiTriShape() { vtable = NiTriShape_vftable; }
+};
+}
+}  // namespace made
 struct MemoryManager;
 struct NiTriBasedGeom;
 extern "C" char DAT_141a4ee60[];
@@ -25,18 +36,8 @@ extern "C" NiTriShapeData* NiTriShapeData_ctor_17780(void* p /* src: GUESS (low)
 extern "C" void NiTriBasedGeom_dtor(void* self /* src: GUESS (high) */);  // 140f1f3c0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // Opaque_140f17be0_memBlock: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f17be0_memBlock;
 extern "C" int DAT_14369a278;
-extern "C" NiTriBasedGeom* NiTriBasedGeom_ctor_1f450(NiTriBasedGeom* self /* src: GUESS (low) */);
 // 140f1f450
-namespace {
-struct TagScope_140f18420 {
-    unsigned* p;
-    unsigned old;
-    TagScope_140f18420(unsigned* q /* src: GUESS (medium) */) : p(q), old(*q) { *q = 0x3d; }
-    ~TagScope_140f18420() { *p = old; }
-};
-}
 
 // sub_140f17ab0  name: NiTriShape::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone([[maybe_unused]] NiCloningProcess& a_cloning) override)
 // sub_140f17ab0: TLS-tagged allocate + construct of a 0x138-byte NiTriShape-style object, then init helper.
@@ -123,35 +124,19 @@ void** NiTriShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
 }
 
 // sub_140f17be0  name: NiTriShape::CreateObject  // src: FO4_PDB (order: between 140f17ab0 and 140f18390; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 169, here 171)
-// sub_140f17be0: TLS-tag-guarded NiTriShape allocate + construct + vtable set; returns object or null.
+// Makes one NiTriShape.
 // static
 void* NiTriShape::CreateObject() {
     SKD_FN(140f17be0);
-    AutoMemContext tagGuard(MC_GB_SYSTEM);  // src: GUESS (medium)
-    Opaque_140f17be0_memBlock* memBlock = (Opaque_140f17be0_memBlock*)MemoryManager::Instance().Allocate(0x138, 0, false);  // src: GUESS (medium)
-    void** object = (void**)memBlock;  // src: GUESS (medium)
-    if (object) {
-        NiTriBasedGeom_ctor_1f450((NiTriBasedGeom*)object);  // src: GUESS (low)
-        *object = NiTriShape_vftable;
-        return object;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return new made::NiTriShape;
 }
 
 // sub_140f18420  name: NiTriShape::Create  // src: GUESS (confidence: medium) (allocates 0x138-byte block via MemoryManager, runs constructor body, sets NiTriShape vtable, returns)
-// sub_140f18420: TLS-tagged alloc of 0x138-byte NiTriShape, construct and set vtable; returns null on failure.
+// Makes one NiTriShape.
 // static
 void* NiTriShape::Create() {
     SKD_FN(140f18420);
-    unsigned tlsIndex = (*(unsigned*)&g_tls_index);  // src: GUESS (medium) TLS slot index global
-    ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TEB->ThreadLocalStoragePointer
-    unsigned* threadSlot = &tlsBlocks[tlsIndex]->memContext;  // src: GUESS (low) per-thread flag at +0x768
-    TagScope_140f18420 g(threadSlot);  // src: GUESS (low) RAII guard; restores the flag on every return path
-    NiTriShape* obj = (NiTriShape*)MemoryManager::Instance().Allocate(0x138, 0, false);  // src: GUESS (medium) allocate NiTriShape-sized block
-    if (obj) {
-        obj->Construct_140f1f450();  // constructor body
-        *(void**)obj = NiTriShape_vftable;  // NiTriShape vtable
-        return obj;
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return new made::NiTriShape;
 }

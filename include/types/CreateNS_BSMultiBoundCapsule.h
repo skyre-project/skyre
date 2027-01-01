@@ -9,5 +9,5 @@
 // a namespace in the original
 struct BSMultiBoundCapsule;  // classhdr: method type
 struct CreateNS_BSMultiBoundCapsule {
-    static SKD_METHOD BSMultiBoundCapsule* Create();    // sub_1410027b0
+    static __declspec(noinline) BSMultiBoundCapsule* Create();    // sub_1410027b0
 };

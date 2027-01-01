@@ -16,6 +16,7 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct NiFloatController;
 
 namespace {
@@ -160,36 +161,34 @@ void* NiRollController::CreateClone_140f85f80(NiCloningProcess* cloningProcess) 
     return p;
 }
 
-// sub_140f860c0  name: NiRollController::CreateObject  // src: FO4_PDB (order: between 140f860b0 and 140f86180; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 180, here 185)
-// sub_140f860c0: TLS-tagged allocate of 0x58-byte NiRollController (ctor sub_140ef8230), returns it or null.
-// static
-NiRollController* NiRollController::CreateObject() {
-    SKD_FN(140f860c0);
-    AutoMemContext tagScope(MC_GB_ANIMATION);  // src: GUESS (medium) allocation tag, restored on exit
-    NiFloatController* rollController = (NiFloatController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (high) allocation of 0x58 bytes
-    if (rollController) {
-        rollController->Construct();  // src: GUESS (low)
+MADE_BY(NiTimeController, 0x58, 140ef8230);
+namespace made {
+namespace {
+struct NiRollController : NiTimeController {
+    __forceinline NiRollController() {
+        NiFloatController* rollController = (NiFloatController*)this;
         rollController->floatData = 0;
         rollController->lastIdx = 0;
         *(void**)rollController = NiRollController_vftable;  // vtable pointer
-        return (NiRollController*)rollController;  // src: GUESS (low)
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_140f860c0  name: NiRollController::CreateObject  // src: FO4_PDB (order: between 140f860b0 and 140f86180; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 180, here 185)
+// Makes one NiRollController.
+// static
+NiRollController* NiRollController::CreateObject() {
+    SKD_FN(140f860c0);
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiRollController*)new made::NiRollController;
 }
 
 // sub_140f86410  name: NiRollController::Create  // src: GUESS (confidence: medium) (factory: 0x58-byte alloc, base ctor, vtable store)
-// NiRollController factory: TLS-tagged MM allocate + base ctor + vtable/field init
+// Makes one NiRollController.
 // static
 NiRollController* NiRollController::Create() {
     SKD_FN(140f86410);
-    AutoMemContext t(MC_GB_ANIMATION);  // src: GUESS (low) (RAII allocation tag scope)
-    NiFloatController* obj = (NiFloatController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium) (new object being constructed)
-    if (obj) {
-        obj->Construct();  // base controller ctor (NiTimeController::Construct)
-        obj->floatData = 0;
-        obj->lastIdx = 0;
-        *(void**)obj = vtbl_141a5b180;
-        return (NiRollController*)obj;
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiRollController*)new made::NiRollController;
 }

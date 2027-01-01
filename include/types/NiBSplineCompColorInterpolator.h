@@ -140,8 +140,8 @@ struct NiBSplineCompColorInterpolator : public NiBSplineColorInterpolator {
     SKD_METHOD char Update(float t /* src: GUESS (medium) */, void* unusedArg /* src: GUESS (low) */, float* outValue /* src: GUESS (medium) */); // sub_140f78920
     SKD_METHOD NiBSplineCompColorInterpolator* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140f78b30
     SKD_METHOD unsigned int CopyMembers(NiBSplineCompColorInterpolator* dst /* src: GUESS (medium) */, void* kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_140f78640
-    static SKD_METHOD NiBSplineCompColorInterpolator* CreateObject_140f787d0(); // sub_140f787d0
-    static SKD_METHOD NiBSplineCompColorInterpolator* Create(); // sub_140f78a70
+    static __declspec(noinline) NiBSplineCompColorInterpolator* CreateObject_140f787d0(); // sub_140f787d0
+    static __declspec(noinline) NiBSplineCompColorInterpolator* Create(); // sub_140f78a70
 };
 
 static_assert(sizeof(NiBSplineCompColorInterpolator) == 0x50, "NiBSplineCompColorInterpolator layout");

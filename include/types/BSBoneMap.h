@@ -105,7 +105,7 @@ struct BSBoneMap : public NiExtraData {
     SKD_METHOD long long RefreshMap(void* tree);        // sub_140ff3c70
     static SKD_METHOD void Create_140ff3d10(BSFadeNode* self /* src: GUESS (medium) */); // sub_140ff3d10
     SKD_METHOD long long CreateBoneMap(BSBoneMap* target /* src: GUESS (low) */); // sub_140ff3e70
-    static SKD_METHOD BSBoneMap* CreateObject();        // sub_140ff3910
+    static __declspec(noinline) BSBoneMap* CreateObject();        // sub_140ff3910
     SKD_METHOD int AddTreeToPalette(void* ctx__p);      // sub_140ff3ea0
     SKD_METHOD unsigned char GetBone(void* b, void* c); // sub_140ff3b30
 };

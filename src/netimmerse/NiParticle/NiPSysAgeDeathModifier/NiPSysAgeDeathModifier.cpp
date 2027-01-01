@@ -15,6 +15,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140fa6950_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -86,14 +87,6 @@ struct Struct_140fa66b0_p {
 static_assert(sizeof(Struct_140fa66b0_p) == 0x40, "Struct_140fa66b0_p layout");
 }
 extern "C" int DAT_14369a278;
-namespace {
-struct TagScope_140fa66b0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140fa66b0(unsigned* s) : slot(s), old(*s) { *s = 0x42; }
-    ~TagScope_140fa66b0() { *slot = old; }
-};
-}
 
 // sub_140fa63e0  name: NiPSysAgeDeathModifier::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a61ba0 (RTTI NiPSysAgeDeathModifier) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // NiPSysAgeDeathModifier::CreateClone
@@ -293,19 +286,25 @@ long long NiPSysAgeDeathModifier::CopyMembers_140fa64c0(NiPSysAgeDeathModifier* 
     return result;
 }
 
-// sub_140fa66b0  name: NiPSysAgeDeathModifier::CreateObject  // src: FO4_PDB (NiPSysAgeDeathModifier::CreateObject, grow rv6 G3)
-// sub_140fa66b0: TLS-tagged allocation of a 0x40-byte NiPSysAgeDeathModifier-style object (base ctor + vptr + zeroed fields), returns null on alloc failure.
-// static
-NiPSysAgeDeathModifier* NiPSysAgeDeathModifier::CreateObject() {
-    SKD_FN(140fa66b0);
-    TagScope_140fa66b0 t(&tls_memContext);
-    Struct_140fa66b0_p* p = (Struct_140fa66b0_p*)MemoryManager::Instance().Allocate(0x40, 0, false);
-    if (p) {
-        ((NiPSysModifier * (*)(NiPSysModifier * self)) NiPSysModifier_ctor_a12b0)((NiPSysModifier*)p);
+MADE_BY(NiPSysModifier, 0x40, 140fa12b0);
+namespace made {
+namespace {
+struct NiPSysAgeDeathModifier : NiPSysModifier {
+    __forceinline NiPSysAgeDeathModifier() {
+        Struct_140fa66b0_p* p = (Struct_140fa66b0_p*)this;
         p->vtbl = NiPSysAgeDeathModifier_vftable;
         ((char*)p)[0x30] = 0;
         p->unk38 = 0;
-        return (NiPSysAgeDeathModifier*)p;
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_140fa66b0  name: NiPSysAgeDeathModifier::CreateObject  // src: FO4_PDB (NiPSysAgeDeathModifier::CreateObject, grow rv6 G3)
+// Makes one NiPSysAgeDeathModifier.
+// static
+NiPSysAgeDeathModifier* NiPSysAgeDeathModifier::CreateObject() {
+    SKD_FN(140fa66b0);
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysAgeDeathModifier*)new made::NiPSysAgeDeathModifier;
 }

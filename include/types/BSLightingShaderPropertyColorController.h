@@ -132,9 +132,9 @@ struct BSLightingShaderPropertyColorController : public NiPoint3InterpController
     SKD_METHOD char InterpTargetIsCorrectType(void* source /* src: GUESS (low) */); // sub_14157b9e0
     SKD_METHOD BSLightingShaderPropertyColorController* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14157bb10
     SKD_METHOD unsigned int CopyMembers(BSLightingShaderPropertyColorController* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */); // sub_14157b690
-    static SKD_METHOD BSLightingShaderPropertyColorController* CreateObject(); // sub_14157b7b0
+    static __declspec(noinline) BSLightingShaderPropertyColorController* CreateObject(); // sub_14157b7b0
     SKD_METHOD void GetTargetPoint3Value_14157ba30(void* a2__p); // sub_14157ba30
-    static SKD_METHOD void* Create();                   // sub_14157ba60
+    static __declspec(noinline) void* Create();                   // sub_14157ba60
 };
 
 static_assert(sizeof(BSLightingShaderPropertyColorController) == 0x58, "BSLightingShaderPropertyColorController layout");

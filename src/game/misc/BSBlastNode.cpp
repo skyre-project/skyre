@@ -6,6 +6,17 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a6c138[];
+MADE_BY(BSRangeNode, 0x130, 140fdd7e0);
+namespace made {
+namespace {
+struct BSBlastNode : BSRangeNode {
+    __forceinline BSBlastNode() { vtable = BSBlastNode_vftable; }
+};
+}
+}  // namespace made
 extern "C" char DAT_141a6c138[];
 extern "C" void BSNiNode_dtor_05370(void** a);  // 141005370
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -54,37 +65,17 @@ BSBlastNode* BSBlastNode::DeletingDtor(unsigned int deleteFlags /* src: GUESS (h
 }
 
 // sub_140fdfb00  name: BSBlastNode::Create  // src: GUESS (confidence: medium) (factory comment, 0x130-byte allocation)
-// BSBlastNode factory: lazy-init MM, allocate 0x130 bytes, construct, set vtable.
+// Makes one BSBlastNode.
 // static
 BSBlastNode* BSBlastNode::Create() {
     SKD_FN(140fdfb00);
-    // one-time MemoryManager init unless the once-flag already reads 2
-    BSRangeNode* node = (BSRangeNode*)MemoryManager::Instance().Allocate(0x130, 0, false);  // src: GUESS (medium)
-    if (!node)
-        return nullptr;
-    // base constructor (BSRangeNode::BSRangeNode)
-    node->Construct();  // src: GUESS (low)
-    *(void**)node = BSBlastNode_vftable;  // sets the vtable pointer
-    return (BSBlastNode*)node;  // src: GUESS (low)
+    return (BSBlastNode*)new made::BSBlastNode;
 }
 
 // sub_140fdfb80  name: BSBlastNode::Create  // src: GUESS (confidence: medium) (allocates 0x130-byte block via MemoryManager, calls BSRangeNode ctor, sets vtable, returns node or n)
-// sub_140fdfb80: allocate and construct a BSBlastNode (0x130 bytes) via the MM singleton; null on failure.
+// Makes one BSBlastNode.
 // static
 BSBlastNode* BSBlastNode::Create_140fdfb80() {
     SKD_FN(140fdfb80);
-    try {
-        // MemoryManager::OneTimeInit, run once until the init flag reads 2
-        // MemoryManager::GetThreadScrapHeap: allocate raw node memory from the MM singleton
-        BSRangeNode* blastNode = (BSRangeNode*)MemoryManager::Instance().Allocate(0x130, 0, false);  // src: GUESS (medium)
-        if (!blastNode)
-            return nullptr;
-        // BSRangeNode::BSRangeNode base constructor
-        blastNode->Construct();  // src: GUESS (low)
-        // first qword is the vtable pointer of the new node
-        *(void**)blastNode = BSBlastNode_vftable;
-        return (BSBlastNode*)blastNode;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (BSBlastNode*)new made::BSBlastNode;
 }

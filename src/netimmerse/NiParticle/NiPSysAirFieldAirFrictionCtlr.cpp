@@ -56,6 +56,17 @@ static_assert(sizeof(Struct_140fa43c0_candidate) == 0x18, "Struct_140fa43c0_cand
 }
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a61228[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+namespace {
+struct NiPSysAirFieldAirFrictionCtlr : NiPSysModifierFloatCtlr {
+    __forceinline NiPSysAirFieldAirFrictionCtlr() { vtable = NiPSysAirFieldAirFrictionCtlr_vftable; }
+};
+}
+}  // namespace made
 extern "C" char DAT_141a61228[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
@@ -65,31 +76,12 @@ extern "C" unsigned long DAT_14369a278;
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
 namespace {
-struct TagScope_140fa42b0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140fa42b0(unsigned* s /* src: GUESS (medium) */, unsigned v /* src: GUESS (medium) */) : slot(s) {
-        old = *s;
-        *s = v;
-    }
-    ~TagScope_140fa42b0() { *slot = old; }
-};
-}
-namespace {
 // Struct_140fa4470_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fa4470_p {
     unsigned char _pad_0[0x78];
     float airFriction;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa4470_p) == 0x7C, "Struct_140fa4470_p layout");
-}
-namespace {
-struct TagScope_140fa4490 {
-    int* slot;
-    int old;
-    TagScope_140fa4490(int* s) : slot(s), old(*s) { *s = 0x42; }
-    ~TagScope_140fa4490() { *slot = old; }
-};
 }
 
 // sub_140fa4180  name: NiPSysAirFieldAirFrictionCtlr::CreateClone  // src: FO4_PDB (NiPSysAirFieldAirFrictionCtlr::CreateClone, vttail_end sim 0.67)
@@ -173,19 +165,12 @@ NiPSysAirFieldAirFrictionCtlr* NiPSysAirFieldAirFrictionCtlr::DeletingDtor(unsig
 }
 
 // sub_140fa42b0  name: NiPSysAirFieldAirFrictionCtlr::CreateObject  // src: FO4_PDB (order: between 140fa4180 and 140fa43c0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
-// Sets TLS tag 0x42 around MM allocation of a 0x60-byte NiPSysAirFieldAirFrictionCtlr; returns it or null.
+// Makes one NiPSysAirFieldAirFrictionCtlr.
 // static
 NiPSysAirFieldAirFrictionCtlr* NiPSysAirFieldAirFrictionCtlr::CreateObject() {
     SKD_FN(140fa42b0);
-    TagScope_140fa42b0 tag((unsigned*)&tls_memContext, 0x42);  // src: GUESS (medium) (scoped TLS tag 0x42)
-    void** ctlr = (void**)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium) (allocated controller object)
-    if (ctlr) {
-        ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self /* src: GUESS (medium) */)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
-        *ctlr = NiPSysAirFieldAirFrictionCtlr_vftable;
-    } else {
-        ctlr = nullptr;
-    }
-    return (NiPSysAirFieldAirFrictionCtlr*)ctlr;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysAirFieldAirFrictionCtlr*)new made::NiPSysAirFieldAirFrictionCtlr;
 }
 
 // sub_140fa4470  name: NiPSysAirFieldAirFrictionCtlr::SetTargetFloatValue  // src: LE_MAP (?SetTargetFloatValue@NiPSysAirFieldAirFrictionCtlr@@MAEXM@Z, LE matcher vttail_head candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
@@ -200,21 +185,10 @@ void NiPSysAirFieldAirFrictionCtlr::SetTargetFloatValue_140fa4470(float friction
 }
 
 // sub_140fa4490  name: NiPSysAirFieldAirFrictionCtlr::Create  // src: GUESS (confidence: medium) (allocates 0x60 bytes via MemoryManager, runs ctor, sets vtable, returns object or null)
-// sub_140fa4490: TLS-tagged allocate of 0x60-byte NiPSysAirFieldAirFrictionCtlr, ctor, set vtable; returns object or null.
+// Makes one NiPSysAirFieldAirFrictionCtlr.
 // static
 void** NiPSysAirFieldAirFrictionCtlr::Create() {
     SKD_FN(140fa4490);
-    unsigned int tlsIndex = (*(unsigned int*)&g_tls_index);  // src: GUESS (medium)
-    // thread-local slot for this allocation's tag
-    int* tlsSlot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (medium)
-    TagScope_140fa4490 tagScope(tlsSlot);  // src: GUESS (low)
-    // one-time init of the memory manager when not yet ready
-    void** obj = (void**)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (high)
-    void** result = nullptr;  // src: GUESS (high)
-    if (obj) {
-        ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)obj);
-        *obj = NiPSysAirFieldAirFrictionCtlr_vftable;
-        result = obj;
-    }
-    return result;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (void**)new made::NiPSysAirFieldAirFrictionCtlr;
 }

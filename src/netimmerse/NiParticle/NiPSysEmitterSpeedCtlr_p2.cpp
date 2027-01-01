@@ -9,23 +9,26 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a63f50[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+namespace {
+struct NiPSysEmitterSpeedCtlr : NiPSysModifierFloatCtlr {
+    __forceinline NiPSysEmitterSpeedCtlr() { vtable = NiPSysEmitterSpeedCtlr_vftable; }
+};
+}
+}  // namespace made
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
-extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self);  // 140fc0d30
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141a63f50[];
 // sub_140faf6e0  name: NiPSysEmitterSpeedCtlr::CreateObject  // src: GUESS (confidence: medium) (allocates 0x60 bytes via MemoryManager, runs ctor, sets vtable, returns new object)
-// sub_140faf6e0: allocate 0x60-byte NiPSysEmitterSpeedCtlr under TLS tag 0x42 guard; construct and set vtable.
+// Makes one NiPSysEmitterSpeedCtlr.
 // static
 NiPSysEmitterSpeedCtlr* NiPSysEmitterSpeedCtlr::CreateObject_140faf6e0() {
     SKD_FN(140faf6e0);
-    // TLS block for this thread; the tag slot lives at +0x768
-    AutoMemContext tagGuard(MC_GB_PARTICLES);  // src: GUESS (medium)
-    void** ctlr = (void**)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
-    if (ctlr) {
-        NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
-        *ctlr = NiPSysEmitterSpeedCtlr_vftable;
-        return (NiPSysEmitterSpeedCtlr*)ctlr;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysEmitterSpeedCtlr*)new made::NiPSysEmitterSpeedCtlr;
 }

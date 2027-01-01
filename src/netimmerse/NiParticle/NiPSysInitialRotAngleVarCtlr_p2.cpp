@@ -9,23 +9,26 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a65218[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+namespace {
+struct NiPSysInitialRotAngleVarCtlr : NiPSysModifierFloatCtlr {
+    __forceinline NiPSysInitialRotAngleVarCtlr() { vtable = NiPSysInitialRotAngleVarCtlr_vftable; }
+};
+}
+}  // namespace made
 extern "C" unsigned DAT_14369a278;
 struct MemoryManager;
 extern "C" char DAT_141a65218[];
 // 140cde250
 // sub_140fb22e0  name: NiPSysInitialRotAngleVarCtlr::Create  // src: GUESS (confidence: medium) (allocates 0x60-byte ctlr, runs ctor, sets vftable)
-// Allocates a 0x60-byte NiPSysInitialRotAngleVarCtlr via MM, runs its ctor, sets vftable; TLS tag 0x768 scoped to 0x42.
+// Makes one NiPSysInitialRotAngleVarCtlr.
 // static
 NiPSysInitialRotAngleVarCtlr* NiPSysInitialRotAngleVarCtlr::Create() {
     SKD_FN(140fb22e0);
-    AutoMemContext tag(MC_GB_PARTICLES);  // src: GUESS (low) RAII guard restoring the TLS tag on exit
-    NiPSysInitialRotAngleVarCtlr* alloc = (NiPSysInitialRotAngleVarCtlr*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
-    NiPSysInitialRotAngleVarCtlr* result = alloc;  // src: GUESS (medium)
-    if (alloc) {
-        alloc->Construct();
-        *(void**)result = NiPSysInitialRotAngleVarCtlr_vftable;  // set vftable
-    } else {
-        result = nullptr;
-    }
-    return result;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysInitialRotAngleVarCtlr*)new made::NiPSysInitialRotAngleVarCtlr;
 }

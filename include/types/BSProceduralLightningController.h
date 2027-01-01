@@ -158,11 +158,11 @@ struct BSProceduralLightningController : public NiInterpController {
     SKD_METHOD void SetOwnedObject(void* newval /* src: GUESS (high) */); // sub_140ffdf10
     SKD_METHOD BSProceduralLightningController* Init(); // sub_140ffe000
     SKD_METHOD void Destruct_140ffe280();               // sub_140ffe280
-    static SKD_METHOD BSProceduralLightningController* CreateObject(); // sub_140ffcbb0
+    static __declspec(noinline) BSProceduralLightningController* CreateObject(); // sub_140ffcbb0
     SKD_METHOD void* GetInterpolatorID_140ffd7d0(uint16_t interpIndex /* src: GUESS (high) */); // sub_140ffd7d0
     SKD_METHOD void SetInterpolator_140ffd8a0(void* obj__p, uint16_t index); // sub_140ffd8a0
     SKD_METHOD BSGeometry* GetPropertyHolder();         // sub_140ffdd10
-    static SKD_METHOD BSProceduralLightningController* CreateObject_140ffdf50(); // sub_140ffdf50
+    static __declspec(noinline) BSProceduralLightningController* CreateObject_140ffdf50(); // sub_140ffdf50
     SKD_METHOD void Destruct_140ffe0c0();               // sub_140ffe0c0
     SKD_METHOD unsigned int CopyMembers_140ffc740(ProceduralLightningState* dst /* src: GUESS (medium) */, void* ctx__p); // sub_140ffc740
     SKD_METHOD __int64 UpdateColorChannels(float time /* src: GUESS (medium) */); // sub_140ffdb70

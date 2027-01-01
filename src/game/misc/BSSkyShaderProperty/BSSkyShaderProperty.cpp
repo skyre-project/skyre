@@ -22,7 +22,9 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 #include "types/NiSourceTexture.h"
+#include "new_object.h"
 
+MADE_BY(BSSkyShaderProperty, 0xC8, 141553390);
 
 namespace {
 // Struct_141552f50_clone: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -80,14 +82,6 @@ extern "C" unsigned int BSShaderProperty_CopyMembers(BSShaderProperty* self, BSS
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_1415537b0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1415537b0(unsigned* s) : slot(s), old(*s) { *s = 0x3d; }
-    ~TagScope_1415537b0() { *slot = old; }
-};
-}
 
 // sub_141552f50  name: BSSkyShaderProperty::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 NiObject* BSSkyShaderProperty::CreateClone(NiCloningProcess* cloning__p /* src: GUESS (medium) */) {
@@ -348,21 +342,12 @@ long long BSSkyShaderProperty::CopyMembers_141553050(Struct_1414e72d0* pDest /* 
 }
 
 // sub_141553260  name: BSSkyShaderProperty::CreateObject  // src: FO4_PDB (order: between 1415531e0 and 141553300; position, no other candidate close, 1 direct neighbour paired; FO4 size 135, here 142)
-// sub_141553260: TLS-tagged MemoryManager alloc(0xC8) + ctor sub_141553390, tag restored on exit.
+// Makes one BSSkyShaderProperty.
 // static
 BSSkyShaderProperty* BSSkyShaderProperty::CreateObject() {
     SKD_FN(141553260);
-    try {
-        // per-thread flag at TLS offset 0x768, set for the duration of the allocation
-        AutoMemContext tag(MC_GB_SYSTEM);
-        // 0xC8 bytes: size of the object being constructed
-        BSSkyShaderProperty* allocation = (BSSkyShaderProperty*)MemoryManager::Instance().Allocate(0xC8u, 0, 0);  // src: GUESS (medium)
-        if (allocation)
-            allocation = allocation->Construct_141553390();  // src: GUESS (low)
-        return allocation;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSSkyShaderProperty*)new made::BSSkyShaderProperty;
 }
 
 // sub_141553930  name: BSSkyShaderProperty::GetBaseTexture  // src: COMMONLIB (vtable slot 0x37)
@@ -372,17 +357,12 @@ NiSourceTexture* BSSkyShaderProperty::GetBaseTexture() {
 }
 
 // sub_1415537b0  name: BSSkyShaderProperty::Create  // src: GUESS (confidence: medium) (allocates 0xC8 bytes via MemoryManager, then runs an init on the block and returns it, a factory pat)
-// sub_1415537b0: TLS-tagged MM allocate(0xC8) + init; restores TLS tag word on exit.
+// Makes one BSSkyShaderProperty.
 // static
 BSSkyShaderProperty* BSSkyShaderProperty::Create() {
     SKD_FN(1415537b0);
-    unsigned* tagWord = &tls_memContext;  // src: GUESS (medium)
-    TagScope_1415537b0 tagGuard(tagWord);  // src: GUESS (medium) (RAII restore of tag word on exit)
-    // block is typed as the property it is initialised into
-    BSSkyShaderProperty* allocation = (BSSkyShaderProperty*)MemoryManager::Instance().Allocate(0xC8, 0, false);  // src: GUESS (medium)
-    if (allocation)
-        allocation = allocation->Construct_141553390();  // src: GUESS (low)
-    return allocation;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSSkyShaderProperty*)new made::BSSkyShaderProperty;
 }
 
 // sub_14041a070  name: BSSkyShaderProperty::SetTexture  // src: LE_MAP (matched by hand, confidence: medium: body, callers; BSSkyShaderProperty::SetTexture: exchanges the texture in the given slot of the sky property; the sky sets the textures of a climate with it)

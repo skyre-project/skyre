@@ -226,8 +226,8 @@ struct BSStripParticleSystem {
     SKD_METHOD BSStripParticleSystem* Construct();      // sub_140f9fc80
     SKD_METHOD BSStripParticleSystem* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_140f9fd70
     SKD_METHOD void* CreateClone_140f9fa70(NiCloningProcess* cloningProcess); // sub_140f9fa70
-    static SKD_METHOD NiParticleSystem* CreateObject(); // sub_140f9fbb0
-    static SKD_METHOD char* Create();                   // sub_140f9fcb0
+    static __declspec(noinline) NiParticleSystem* CreateObject(); // sub_140f9fbb0
+    static __declspec(noinline) char* Create();                   // sub_140f9fcb0
 };
 
 static_assert(sizeof(BSStripParticleSystem) == 0x198, "BSStripParticleSystem layout");

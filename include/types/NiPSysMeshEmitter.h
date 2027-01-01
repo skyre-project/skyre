@@ -121,7 +121,7 @@ struct NiPSysMeshEmitter : public NiPSysEmitter {
     SKD_METHOD unsigned int CopyMembers(NiPSysMeshEmitter* dst /* src: GUESS (medium) */, long long kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_140fb2cf0
     SKD_METHOD void AddGeometryEmitter(volatile long* entry /* src: GUESS (medium) */); // sub_140fb3540
     SKD_METHOD long long CreateClone(volatile long* refObj /* src: GUESS (medium) */);           // sub_140fb3610
-    static SKD_METHOD NiPSysMeshEmitter* CreateObject(); // sub_140fb32b0
+    static __declspec(noinline) NiPSysMeshEmitter* CreateObject(); // sub_140fb32b0
 };
 
 static_assert(sizeof(NiPSysMeshEmitter) == 0xB8, "NiPSysMeshEmitter layout");

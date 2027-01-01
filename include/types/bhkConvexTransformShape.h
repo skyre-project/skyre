@@ -132,7 +132,7 @@ struct bhkConvexTransformShape : public bhkConvexShape {
     SKD_METHOD bhkConvexTransformShape* DeletingDtor(int flags /* src: GUESS (medium) */) noexcept;       // sub_1410ad5c0
     SKD_METHOD void CreateHavokShape(char* initData /* src: GUESS (low) */); // sub_1410ad080
     SKD_METHOD bhkConvexTransformShape* Construct();           // sub_1410ad500
-    static SKD_METHOD bhkConvexTransformShape* Create_1410ad470(); // sub_1410ad470
+    static __declspec(noinline) bhkConvexTransformShape* Create_1410ad470(); // sub_1410ad470
 };
 
 static_assert(sizeof(bhkConvexTransformShape) == 0x28, "bhkConvexTransformShape layout");

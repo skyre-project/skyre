@@ -135,7 +135,7 @@ struct NiCollisionData : public NiCollisionObject {
     SKD_METHOD void SetModelSpaceABV(void* collisionObject /* src: GUESS (medium) */);   // sub_140f23b00
     SKD_METHOD __int64 FindCollisionProcessing(NiCollisionContactRecord* kIntr /* name src: FO4_PDB */, unsigned int ePropagationMode1 /* name src: FO4_PDB */, unsigned int ePropagationMode2 /* name src: FO4_PDB */); // sub_140f23b90
     SKD_METHOD void* CreateClone_140f23290(__int64 cloneContext /* src: GUESS (medium) */); // sub_140f23290
-    static SKD_METHOD void* CreateObject();             // sub_140f236a0
+    static __declspec(noinline) void* CreateObject();             // sub_140f236a0
     SKD_METHOD void DestroyWorldVertices();             // sub_140f23920
     SKD_METHOD void DestroyWorldNormals();              // sub_140f239b0
     SKD_METHOD void Convert_140f23a70(unsigned int version); // sub_140f23a70
@@ -143,7 +143,7 @@ struct NiCollisionData : public NiCollisionObject {
     SKD_METHOD long long TestOBBCollisions(float deltaTime /* src: GUESS (medium) */, Struct_140f22760* pkTestData /* name src: FO4_PDB */, void* pThisObj__p, void* pOtherObj__p, int iMaxDepth /* name src: FO4_PDB */, int iTestMaxDepth /* name src: FO4_PDB */); // sub_140f24010
     SKD_METHOD long long FindOBBCollisions(float deltaTime /* src: GUESS (medium) */, NiCollisionData* pkTestData /* name src: FO4_PDB */, long long pThisRoot /* name src: FO4_PDB */, long long pOtherRoot /* name src: FO4_PDB */, long long pThisObj /* name src: FO4_PDB */, void* pOtherObj__p, int iMaxDepth /* name src: FO4_PDB */, int iTestMaxDepth /* name src: FO4_PDB */, long long bCollision /* name src: FO4_PDB */); // sub_140f240d0
     static SKD_METHOD int GetCollisionTestType(const NiCollisionTarget* first, const NiCollisionTarget* second); // sub_140f241d0
-    static SKD_METHOD void* Create();                   // sub_140f243c0
+    static __declspec(noinline) void* Create();                   // sub_140f243c0
     SKD_METHOD void* FindAncestorWithCollisionData(void* start /* src: GUESS (high) (node whose ancestors are searched) */); // sub_140f24380
 };
 

@@ -12,6 +12,17 @@
 #include "skd_ints.h"
 #include <string.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a4bcb8[];
+MADE_BY(NiExtraData, 0x18, 140ef9a70);
+namespace made {
+namespace {
+struct NiVertWeightsExtraData : NiExtraData {
+    __forceinline NiVertWeightsExtraData() { vtable = NiVertWeightsExtraData_vftable; }
+};
+}
+}  // namespace made
 struct MemoryManager;
 struct NiCloningProcess;
 extern "C" void NiExtraData_CopyMembers(NiExtraData* self, NiExtraData* dst, NiCloningProcess* ctx);  // 140ef9840
@@ -21,23 +32,7 @@ extern "C" void* NiRTTI_ctor(void* rtti, const char* name, void* parent);
 extern "C" char DAT_14331d7a0[];
 extern "C" char DAT_14331d9c0[];
 extern "C" unsigned int DAT_14369a278;
-extern "C" char vtbl_141a4bcb8[];
 // 140cde250
-namespace {
-struct TagScope_140f092e0 {
-    int* slot;  // src: GUESS (medium)
-    int saved;  // src: GUESS (medium)
-    ~TagScope_140f092e0() { *slot = saved; }
-};
-}
-namespace {
-struct TagScope_140f09390 {
-    int* p;  // src: GUESS (low) saved tag slot pointer
-    int old;  // src: GUESS (low) previous tag value
-    TagScope_140f09390(int* q /* src: GUESS (low) */) : p(q), old(*q) { *q = 0x3E; }
-    ~TagScope_140f09390() { *p = old; }
-};
-}
 
 // sub_140f091a0  name: NiVertWeightsExtraData::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
 // sub_140f091a0: TLS-tagged alloc of NiVertWeightsExtraData (0x18 bytes), vtable init, then sub_140ef9840(a1, obj, a2). (src: GUESS (low))
@@ -81,36 +76,19 @@ void* NiVertWeightsExtraData::InitializeRTTI() {
 }
 
 // sub_140f092e0  name: NiVertWeightsExtraData::Create  // src: GUESS (confidence: medium) (allocates 0x18 via MemoryManager, runs ctor, sets vtable, returns instance)
-// sub_140f092e0: NiVertWeightsExtraData factory; saves/sets TLS tag 0x3e at +0x768, allocates 0x18 via MM, runs ctor and sets vftable.
+// Makes one NiVertWeightsExtraData.
 // static
 NiVertWeightsExtraData* NiVertWeightsExtraData::Create() {
     SKD_FN(140f092e0);
-    TagScope_140f092e0 tagGuard;  // src: GUESS (medium)
-    tagGuard.slot = (int*)&tls_memContext;
-    tagGuard.saved = *tagGuard.slot;
-    *tagGuard.slot = 0x3e;
-    NiExtraData* instance = (NiExtraData*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
-    if (instance) {
-        instance->Construct_140ef9a70();  // src: GUESS (low)
-        *(void**)instance = vtbl_141a4bcb8;
-        return (NiVertWeightsExtraData*)instance;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_EXTRADATA);
+    return (NiVertWeightsExtraData*)new made::NiVertWeightsExtraData;
 }
 
 // sub_140f09390  name: NiVertWeightsExtraData::Create  // src: GUESS (confidence: medium) (allocates 0x18 bytes via MemoryManager, sets vtable to DAT_141a4bcb8, returns object or null)
-// Allocates a NiVertWeightsExtraData (0x18 bytes) under a TLS tag scope; returns it or null.
+// Makes one NiVertWeightsExtraData.
 // static
 NiVertWeightsExtraData* NiVertWeightsExtraData::Create_140f09390() {
     SKD_FN(140f09390);
-    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium) TLS slot holding the current tag
-    TagScope_140f09390 tagScope(tagSlot);  // src: GUESS (medium) RAII restore of the tag on exit
-    NiExtraData* extra = (NiExtraData*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) NiVertWeightsExtraData allocation
-    if (extra) {
-        extra->Construct_140ef9a70();  // src: GUESS (low)
-        *(void**)extra = NiVertWeightsExtraData_vftable;  // vtable pointer for the new object
-    } else {
-        extra = nullptr;
-    }
-    return (NiVertWeightsExtraData*)extra;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_EXTRADATA);
+    return (NiVertWeightsExtraData*)new made::NiVertWeightsExtraData;
 }

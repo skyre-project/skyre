@@ -9,5 +9,5 @@
 // a namespace in the original
 struct BSMultiBoundSphere;  // classhdr: method type
 struct CreateNS_BSMultiBoundSphere {
-    static SKD_METHOD BSMultiBoundSphere* Create();     // sub_140fe5a20
+    static __declspec(noinline) BSMultiBoundSphere* Create();     // sub_140fe5a20
 };

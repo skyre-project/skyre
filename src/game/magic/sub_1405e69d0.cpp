@@ -10,37 +10,32 @@
 #include <stdint.h>
 #include "types/TESObjectREFR.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1418fcc48[];
 
-
+MADE_BY_WITH(ActiveEffect, 0xB0, 1405baa30, (void*, void*, void*), "PEAX00");
+namespace made {
 namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    TagScope(unsigned* q) : p(q) {
-        old = *q;
-        *q = 0x5F;
-    }
-    ~TagScope() { *p = old; }
-};
-}
-
-extern "C" void* sub_1405e69d0(TESObjectREFR* initArg0 /* src: GUESS (low) */, MagicItem* initArg1 /* src: GUESS (low) */, long long initArg2 /* src: GUESS (low) */) {
-    // per-thread slot; TagScope sets 0x5F here and restores it on return
-    TagScope tag((unsigned*)&tls_memContext);  // src: GUESS (low) RAII guard for the TLS tag
-    TelekinesisEffect* effect = (TelekinesisEffect*)MemoryManager::Instance().Allocate(0xB0, 0, false);  // src: GUESS (medium) new TelekinesisEffect instance
-    if (effect) {
-        effect->Construct(initArg0, initArg1, (void*)initArg2);  // src: GUESS (low)
+struct TelekinesisEffect : ActiveEffect {
+    __forceinline TelekinesisEffect(void* a0, void* a1, void* a2) : ActiveEffect(a0, a1, a2) {
+        ::TelekinesisEffect* effect = (::TelekinesisEffect*)this;
         *(void**)effect = TelekinesisEffect_vftable;  // vtable
         effect->unk90 = 0;
-        *(long long*)&effect->moveVelocity = 0;
-        *(long long*)&effect->grabbedObject = 0;
+        effect->moveVelocity = 0;
+        effect->throwVelocity = 0;
+        effect->grabbedObject = 0;
+        effect->state = 0;
         *(unsigned short*)&effect->throwObject = 0;
-    } else {
-        effect = 0;
     }
-    return effect;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// Makes one TelekinesisEffect.
+extern "C" void* sub_1405e69d0(TESObjectREFR* initArg0 /* src: GUESS (low) */, MagicItem* initArg1 /* src: GUESS (low) */, long long initArg2 /* src: GUESS (low) */) throw(...) {
+    AutoMemContext context(MC_GAME_EFFECTS);
+    return new made::TelekinesisEffect(initArg0, initArg1, (void*)initArg2);
 }

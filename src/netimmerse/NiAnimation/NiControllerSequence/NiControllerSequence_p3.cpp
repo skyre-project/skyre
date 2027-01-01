@@ -32,6 +32,9 @@
 #include "types/NiAVObjectPalette.h"
 #include "types/NiMultiTargetTransformController.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(NiControllerSequence, 0xB8, 140f593e0);
 
 namespace {
 // Struct_140f55450_interpData: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -1866,16 +1869,12 @@ void NiControllerSequence::SetState(int newState /* src: GUESS (medium) */) {
 }
 
 // sub_140f55160  name: NiControllerSequence::CreateObject  // src: FO4_PDB (order: between 140f54f40 and 140f55d90; position, no other candidate close, 2 direct neighbours paired; FO4 size 135, here 142)
-// sub_140f55160: cloned from sub_140f5add0 (same instruction shape; address references re-pointed by shapeclone.py)
-// sub_140f55160: sets TLS tag 0x3F, allocates 0xB8 bytes from MM singleton, constructs via sub_140f593e0, restores tag.
+// Makes one NiControllerSequence.
 // static
 NiControllerSequence* NiControllerSequence::CreateObject() {
     SKD_FN(140f55160);
-    AutoMemContext g(MC_GB_ANIMATION);  // temporarily set the TLS tag for the allocation
-    NiControllerSequence* sequence = (NiControllerSequence*)MemoryManager::Instance().Allocate(0xB8, 0, false);  // src: GUESS (medium) (raw block for NiControllerSequence)
-    if (sequence)
-        sequence = sequence->Construct_140f593e0();  // src: GUESS (low)
-    return sequence;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiControllerSequence*)new made::NiControllerSequence;
 }
 
 // sub_140f55640  name: NiControllerSequence::CreateSequenceFromFile  // src: FO4_PDB (order: between 140f54f40 and 140f55d90; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 229, here 262)

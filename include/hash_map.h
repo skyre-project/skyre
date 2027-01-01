@@ -173,6 +173,42 @@ template <class Key, class Value, class Self> struct Table {
         return false;
     }
 
+    // The same as Find, but as the lookups that are functions of their own are compiled: one way out, through a flag.
+    __forceinline bool GetAt(const Key& key, Value& value) const {
+        const unsigned hash = HashOf(key);
+        bool found = false;
+        if (Entries()) {
+            const EntryType* entry = &Entries()[hash & (capacity - 1)];
+            if (!entry->IsFree()) {
+                do {
+                    if (entry->value.first == key) {
+                        value = entry->value.second;
+                        found = true;
+                    } else {
+                        entry = entry->next;
+                    }
+                } while (!found && entry != end);
+            }
+        }
+        return found;
+    }
+
+    // The value of the key; zero when the map does not have it.
+    __forceinline Value ValueOf(const Key& key) const {
+        const unsigned hash = HashOf(key);
+        if (Entries()) {
+            const EntryType* entry = &Entries()[hash & (capacity - 1)];
+            if (!entry->IsFree()) {
+                do {
+                    if (entry->value.first == key)
+                        return entry->value.second;
+                    entry = entry->next;
+                } while (entry != end);
+            }
+        }
+        return Value();
+    }
+
     __forceinline EntryType* TakeFree(EntryType* entries) {
         EntryType* entry = nullptr;
         if (free) {
@@ -302,6 +338,31 @@ template <class Key, class Value, class Self> struct Table {
                 self->entries = nullptr;
                 lastFree = 0;
                 return;
+            }
+        } else {
+            capacity = 0;
+        }
+        free = capacity;
+        lastFree = capacity;
+    }
+
+    // The same with the function for the key and value as a parameter. // src: FO4_PDB (KillTable)
+    __forceinline void KillTable(void (*functor)(void* key, void* value), bool freeArray) {
+        EntryType* entry = Entries();
+        if (entry) {
+            unsigned count = capacity;
+            while (count--) {
+                if (!entry->IsFree()) {
+                    functor(&entry->value.first, entry->value.ValueAddress());
+                    entry->Free();
+                }
+                ++entry;
+            }
+            if (freeArray) {
+                Self* self = static_cast<Self*>(this);
+                self->FreeArray(self->entries);
+                capacity = 0;
+                self->entries = nullptr;
             }
         } else {
             capacity = 0;

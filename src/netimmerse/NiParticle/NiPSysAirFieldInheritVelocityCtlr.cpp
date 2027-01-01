@@ -70,6 +70,17 @@ static_assert(sizeof(Struct_140fa47d0_entry) == 0x18, "Struct_140fa47d0_entry la
 }
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a614a8[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+namespace {
+struct NiPSysAirFieldInheritVelocityCtlr : NiPSysModifierFloatCtlr {
+    __forceinline NiPSysAirFieldInheritVelocityCtlr() { vtable = NiPSysAirFieldInheritVelocityCtlr_vftable; }
+};
+}
+}  // namespace made
 extern "C" char DAT_141a614a8[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" char DAT_14331f228[];
@@ -77,7 +88,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
 extern "C" unsigned int DAT_14369a278;
-extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self /* src: GUESS (medium) */);  // 140fc0d30
 // sub_140fa4590  name: NiPSysAirFieldInheritVelocityCtlr::CreateClone  // src: FO4_PDB (NiPSysAirFieldInheritVelocityCtlr::CreateClone, vttail_end sim 0.67)
 // sub_140fa4590: cloned from sub_140fb1be0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140fa4590: TLS-tagged allocate+construct NiPSysInitialRotAngleCtlr (0x60 bytes), call helper, restore tag.
@@ -156,21 +166,12 @@ NiPSysAirFieldInheritVelocityCtlr* NiPSysAirFieldInheritVelocityCtlr::DeletingDt
 }
 
 // sub_140fa46c0  name: NiPSysAirFieldInheritVelocityCtlr::CreateObject  // src: FO4_PDB (order: between 140fa4590 and 140fa47d0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
-// sub_140fa46c0: TLS-tagged (0x42) lazy-init alloc of 0x60-byte NiPSysAirFieldInheritVelocityCtlr; returns ptr or null.
+// Makes one NiPSysAirFieldInheritVelocityCtlr.
 // static
 NiPSysAirFieldInheritVelocityCtlr* NiPSysAirFieldInheritVelocityCtlr::CreateObject() {
     SKD_FN(140fa46c0);
-    // Temporarily tag the thread's allocation slot (0x768) with 0x42; restored on scope exit.
-    AutoMemContext tag(MC_GB_PARTICLES);
-    void** ctlr;  // src: GUESS (medium)
-    ctlr = (void**)MemoryManager::Instance().Allocate(0x60, 0, 0);  // MemoryManager::GetThreadScrapHeap (src: GUESS (low))
-    if (ctlr) {
-        NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
-        *ctlr = NiPSysAirFieldInheritVelocityCtlr_vftable;
-    } else {
-        ctlr = nullptr;
-    }
-    return (NiPSysAirFieldInheritVelocityCtlr*)ctlr;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysAirFieldInheritVelocityCtlr*)new made::NiPSysAirFieldInheritVelocityCtlr;
 }
 
 // sub_140fa4880  name: NiPSysAirFieldInheritVelocityCtlr::SetTargetFloatValue  // src: FO4_PDB (?SetTargetFloatValue@NiPSysAirFieldInheritVelocityCtlr@@MEAAXM@Z, matching code)

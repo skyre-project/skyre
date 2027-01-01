@@ -14,20 +14,23 @@ extern "C" char DAT_1418f7560[];
 struct Obj;
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_1418f7560[];
+MADE_BY_WITH(ActiveEffect, 0x90, 1405baa30, (void*, void*, void*), "PEAX00");
+namespace made {
+namespace {
+struct EtherealizationEffect : ActiveEffect {
+    __forceinline EtherealizationEffect(void* a0, void* a1, void* a2) : ActiveEffect(a0, a1, a2) { vtable = EtherealizationEffect_vftable; }
+};
+}
+}  // namespace made
 struct Actor;
 struct MagicTarget;
 extern "C" Actor* MagicTarget_GetTargetAsActor(MagicTarget* p);  // 1405d26e0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* s) : slot(s), old(*s) { *s = 0x5F; }
-    ~TagScope() { *slot = old; }
-};
-}
 
 // sub_1405c6ce0  name: EtherealizationEffect::EtherealizationEffect  // src: FO4_PDB (EtherealizationEffect::EtherealizationEffect, name bridge: our GUESS name, sim 1.00, call graph consistent)
 // EtherealizationEffect ctor: base ctor call, then vftable store, returns this.
@@ -73,19 +76,10 @@ EtherealizationEffect* EtherealizationEffect::DeletingDtor(unsigned int flags) {
 }
 
 // sub_1405c6d10  name: EtherealizationEffect::Instantiate  // src: FO4_PDB (EtherealizationEffect::Instantiate, grow rv6 G3)
+// Makes one EtherealizationEffect.
 // static
 EtherealizationEffect* EtherealizationEffect::Instantiate(TESObjectREFR* param1 /* src: GUESS (low) */, MagicItem* param2 /* src: GUESS (low) */, Effect* param3 /* src: GUESS (low) */) {
     SKD_FN(1405c6d10);
-    // Scoped tag written to the thread-local slot for the duration of the call.
-    TagScope tag((int*)&tls_memContext);
-    EtherealizationEffect* effect;  // src: GUESS (medium)
-    EtherealizationEffect* alloc = (EtherealizationEffect*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (medium)
-    effect = alloc;
-    if (alloc) {
-        alloc->ActiveEffect::Construct(param1, param2, param3);
-        *(void**)effect = EtherealizationEffect_vftable;
-    } else {
-        effect = nullptr;
-    }
-    return effect;  // src: GUESS (low)
+    AutoMemContext context(MC_GAME_EFFECTS);
+    return (EtherealizationEffect*)new made::EtherealizationEffect(param1, param2, param3);
 }

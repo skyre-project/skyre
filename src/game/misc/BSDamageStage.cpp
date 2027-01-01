@@ -8,6 +8,17 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a6c628[];
+MADE_BY(BSRangeNode, 0x130, 140fdd7e0);
+namespace made {
+namespace {
+struct BSDamageStage : BSRangeNode {
+    __forceinline BSDamageStage() { vtable = BSDamageStage_vftable; }
+};
+}
+}  // namespace made
 struct MemoryManager;
 extern "C" char DAT_141a6c628[];
 extern "C" void BSNiNode_dtor_05370(void* a);  // 141005370
@@ -48,37 +59,17 @@ BSDamageStage* BSDamageStage::DeletingDtor(unsigned int deleteFlags /* src: GUES
 }
 
 // sub_140fdffc0  name: BSDamageStage::Create  // src: GUESS (confidence: medium) (0x130-byte allocation, vtable set after init)
-// sub_140fdffc0: lazy-init MM, allocate 0x130-byte BSDamageStage, run sub_140fdd7e0, set vtable.
+// Makes one BSDamageStage.
 // static
 BSDamageStage* BSDamageStage::Create() {
     SKD_FN(140fdffc0);
-    try {
-        BSRangeNode* stage = (BSRangeNode*)MemoryManager::Instance().Allocate(0x130, 0, false);  // src: GUESS (medium)
-        if (!stage)
-            return nullptr;
-        stage->Construct();  // src: GUESS (low)
-        *(void**)stage = BSDamageStage_vftable;
-        return (BSDamageStage*)stage;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (BSDamageStage*)new made::BSDamageStage;
 }
 
 // sub_140fe00a0  name: BSDamageStage::Create  // src: GUESS (confidence: medium) (allocates 0x130-byte object via MemoryManager, runs base ctor BSRangeNode, sets vtable, returns it)
-// sub_140fe00a0: lazy-init MM singleton, allocate 0x130-byte BSDamageStage, run init, set vtable; returns object or null.
+// Makes one BSDamageStage.
 // static
 BSDamageStage* BSDamageStage::Create_140fe00a0() {
     SKD_FN(140fe00a0);
-    try {
-        // one-time init of the memory manager singleton
-        BSRangeNode* stage = (BSRangeNode*)MemoryManager::Instance().Allocate(0x130, 0, false);  // src: GUESS (medium)
-        if (!stage)
-            return nullptr;
-        stage->Construct();  // src: GUESS (low)
-        // install the class vtable
-        *(void**)stage = BSDamageStage_vftable;
-        return (BSDamageStage*)stage;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (BSDamageStage*)new made::BSDamageStage;
 }

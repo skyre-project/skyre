@@ -31,6 +31,9 @@ static_assert(sizeof(Struct_140fb0a90_node) == 0x18, "Struct_140fb0a90_node layo
 }
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(NiPSysGravityFieldModifier, 0x68, 140fb0b70);
 namespace {
 
 struct CloneObj {
@@ -58,14 +61,6 @@ extern "C" float DAT_14331c460;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 extern "C" unsigned DAT_14369a278;
-namespace {
-struct TagScope_140fb0610 {
-    int* p;
-    int old;
-    TagScope_140fb0610(int* q) : p(q), old(*q) { *q = 0x42; }
-    ~TagScope_140fb0610() { *p = old; }
-};
-}
 
 // sub_140fb03f0  name: NiPSysGravityFieldModifier::CreateClone  // src: FO4_PDB (NiPSysGravityFieldModifier::CreateClone, vttail_end sim 0.68)
 // Clones a 0x68-byte object under TLS alloc tag 0x42.
@@ -205,15 +200,10 @@ NiPSysGravityFieldModifier* NiPSysGravityFieldModifier::DeletingDtor(unsigned in
 }
 
 // sub_140fb0610  name: NiPSysGravityFieldModifier::CreateObject  // src: FO4_PDB (NiPSysGravityFieldModifier::CreateObject, obj order: same position between paired neighbours, sim 0.78)
-// sub_140fb0610: cloned from sub_140fb0ea0 (same instruction shape; address references re-pointed by shapeclone.py)
-// sub_140fb0610: sets TLS tag 0x42, ensures MM once-init, allocates 0x68 bytes, calls sub_140fb0b70 on success, restores tag.
+// Makes one NiPSysGravityFieldModifier.
 // static
 NiPSysGravityFieldModifier* NiPSysGravityFieldModifier::CreateObject() {
     SKD_FN(140fb0610);
-    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium) per-thread tag slot
-    TagScope_140fb0610 tagGuard(tagSlot);  // src: GUESS (medium) RAII restore of tag
-    NiPSysGravityFieldModifier* mem = (NiPSysGravityFieldModifier*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium) 0x68-byte allocation sized for the class
-    if (mem)
-        return mem->Construct_140fb0b70();  // src: GUESS (low)
-    return mem;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysGravityFieldModifier*)new made::NiPSysGravityFieldModifier;
 }

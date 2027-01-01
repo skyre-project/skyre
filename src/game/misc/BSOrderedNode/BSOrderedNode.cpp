@@ -16,6 +16,9 @@
 #include "types/NiAVObject.h"
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(BSOrderedNode, 0x140, 141570530);
 
 // Opaque_141570750_updateData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141570750_updateData;
@@ -47,16 +50,6 @@ extern "C" void operator_delete_sized(void* p, unsigned long long n);  // 1415a7
 extern "C" char vtbl_141b4b6f8[];
 struct BSNiNode;
 struct MemoryManager;
-namespace {
-struct OrderedNode {
-    char d[0x140];
-    void* operator new(size_t n /* src: GUESS (high) */) {
-        return MemoryManager::Instance().Allocate(n, 0, 0);
-    }
-    void operator delete(void*) {}
-    OrderedNode() {}
-};
-}
 
 // sub_141570130  name: BSOrderedNode::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // BSSubIndexTriShape::CreateClone
@@ -219,14 +212,10 @@ __int64 BSOrderedNode::CopyMembers_141570240(void* apDest__p, __int64 arCloneDat
 }
 
 // sub_141570910  name: BSOrderedNode::Create  // src: GUESS (confidence: medium) (alloc tag 0x3d, then ctor call sub_141570530)
-// sub_141570910 -- BSOrderedNode create fn: under alloc tag 0x3d allocates 0x140 bytes from the
-// MemoryManager and, when the allocation succeeded, runs the BSOrderedNode ctor (sub_141570530)
-// and returns its result (the object).
+// Makes one BSOrderedNode.
 // static
 void* BSOrderedNode::Create() {
     SKD_FN(141570910);
-    AutoMemContext guard(MC_GB_SYSTEM);  // src: GUESS (low) (RAII restore of alloc tag)
-    BSOrderedNode* node = (BSOrderedNode*)OrderedNode::operator new(sizeof(OrderedNode));  // src: GUESS (medium) (raw allocation before ctor)
-    if (node) node = node->Construct_141570530();  // ctor runs only on successful allocation (src: GUESS (low))
-    return node;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_SYSTEM);
+    return new made::BSOrderedNode;
 }

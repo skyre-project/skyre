@@ -9,6 +9,7 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140fb8400_targetRaw: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -158,23 +159,24 @@ void* NiPSysResetOnLoopCtlr::CreateClone_140fb81d0(void* cloneCtx__p) {
     return obj;
 }
 
+MADE_BY(NiTimeController, 0x50, 140ef8230);
+namespace made {
+namespace {
+struct NiPSysResetOnLoopCtlr : NiTimeController {
+    __forceinline NiPSysResetOnLoopCtlr() {
+        ::NiPSysResetOnLoopCtlr* particle = (::NiPSysResetOnLoopCtlr*)this;
+        *(void**)particle = NiPSysResetOnLoopCtlr_vftable;
+        particle->lastScaledTime = -3.402823466e+38f;
+    }
+};
+}
+}  // namespace made
+
 // sub_140fb8310  name: NiPSysResetOnLoopCtlr::CreateObject  // src: FO4_PDB (order: between 140fb81d0 and 140fb83d0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 164, here 171)
-// sub_140fb8310: cloned from sub_140fb8510 (same instruction shape; address references re-pointed by shapeclone.py)
-// Allocates and constructs a NiParticle object (0x50 bytes) under TLS alloc-tag scope 0x42.
+// Makes one NiPSysResetOnLoopCtlr.
 // static
 NiPSysResetOnLoopCtlr* NiPSysResetOnLoopCtlr::CreateObject() {
     SKD_FN(140fb8310);
-    try {
-        AutoMemContext scope(MC_GB_PARTICLES);
-        NiPSysResetOnLoopCtlr* particle = (NiPSysResetOnLoopCtlr*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
-        if (particle) {
-            particle->NiTimeController::Construct();  // src: GUESS (low)
-            // first qword is the vtable pointer; +0x48 holds the -FLT_MAX field
-            *(void**)particle = NiPSysResetOnLoopCtlr_vftable;
-            *(unsigned int*)&particle->lastScaledTime = 0xff7fffff;
-        }
-        return particle;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysResetOnLoopCtlr*)new made::NiPSysResetOnLoopCtlr;
 }

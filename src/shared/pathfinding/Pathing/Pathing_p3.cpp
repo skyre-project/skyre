@@ -40,6 +40,9 @@
 #include "types/Actor.h"
 #include <new>
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
+#include "new_object.h"
+
+MADE_BY_WITH(PathingDoor, 0x78, 1404e0e00, (int), "H");
 
 namespace {
 // Struct_1404db240_plVar1_el: the fields this code uses; src: SHAPE (6 accesses, class not known)
@@ -1552,17 +1555,10 @@ PathingSpace* Pathing::MakePathingSpace(unsigned key /* src: GUESS (medium) look
 }
 
 // sub_1404db760  name: Pathing::MakePathingDoor  // src: FO4_PDB (Pathing::MakePathingDoor, Diaphora partial match (Local affinity, ratio 0.548) below 0.7, agrees with candidate rank 1+Haiku, and the LE name triangle closes (SE -> LE -> FO4 by Bethesda name))
-// Lazily init MM singleton, allocate 0x78 bytes, and forward to sub_1404e0e00 (0 if alloc fails).
+// Makes one PathingDoor.
 PathingDoor* Pathing::MakePathingDoor(unsigned int arg /* src: GUESS (low) */) {
     SKD_FN(1404db760);
-    try {
-        PathingDoor* allocated = (PathingDoor*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (low)
-        if (allocated)
-            return allocated->Construct(arg);  // PathingDoor-style constructor of the 0x78-byte block
-        return nullptr;
-    } catch (...) {
-        throw;
-    }
+    return (PathingDoor*)new made::PathingDoor(arg);
 }
 
 // sub_1404d6b80  name: Pathing::Pathing  // src: FO4_PDB (Pathing::Pathing, callerprop (fixpoint) sim 0.72)

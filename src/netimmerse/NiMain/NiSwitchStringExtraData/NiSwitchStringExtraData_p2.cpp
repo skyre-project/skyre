@@ -12,6 +12,7 @@
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess* cloningProcess);  // 140ef9840
 extern "C" void crt_NiFree(const char* a);  // 140eaca30
@@ -20,14 +21,6 @@ extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 extern "C" char DAT_141a4e950[];
 // 140cde250: src: GUESS (low)
-namespace {
-struct TagScope {
-    int* slot;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    TagScope(int* s) : slot(s), old(*s) { *s = 0x3E; }  // src: GUESS (medium)
-    ~TagScope() { *slot = old; }
-};
-}
 
 // sub_140f16820  name: NiSwitchStringExtraData::CopyMembers  // src: GAMEBRYO_SRC (CoreLibs/NiMain/NiSwitchStringExtraData.cpp)
 // NiSwitchStringExtraData::CopyMembers
@@ -110,20 +103,26 @@ long long NiSwitchStringExtraData::SetValue(unsigned int auiSize /* name src: FO
     return retval;  // src: GUESS (low)
 }
 
-// sub_140f16ef0  name: NiSwitchStringExtraData::Create  // src: GUESS (confidence: medium) (allocates 0x30-byte object, stores vtable)
-// sub_140f16ef0: TLS-tagged allocate+construct of a 0x30-byte NiSwitchStringExtraData-style object; returns it or null.
-// static
-NiSwitchStringExtraData* NiSwitchStringExtraData::Create_140f16ef0() {
-    SKD_FN(140f16ef0);
-    TagScope g((int*)&tls_memContext);  // src: GUESS (medium)
-    NiSwitchStringExtraData* object = (NiSwitchStringExtraData*)MemoryManager::Instance().Allocate(0x30u, 0, 0);  // src: GUESS (medium)
-    if (object) {
-        object->Construct_140ef9a70();  // src: GUESS (low)
+MADE_BY(NiExtraData, 0x30, 140ef9a70);
+namespace made {
+namespace {
+struct NiSwitchStringExtraData : NiExtraData {
+    __forceinline NiSwitchStringExtraData() {
+        ::NiSwitchStringExtraData* object = (::NiSwitchStringExtraData*)this;
         (*(void**)object) = NiSwitchStringExtraData_vftable;
         object->ppcValue = 0;
         object->size = 0;
         object->index = -1;
-        return object;  // src: GUESS (low)
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_140f16ef0  name: NiSwitchStringExtraData::Create  // src: GUESS (confidence: medium) (allocates 0x30-byte object, stores vtable)
+// Makes one NiSwitchStringExtraData.
+// static
+NiSwitchStringExtraData* NiSwitchStringExtraData::Create_140f16ef0() {
+    SKD_FN(140f16ef0);
+    AutoMemContext context(MC_GB_EXTRADATA);
+    return (NiSwitchStringExtraData*)new made::NiSwitchStringExtraData;
 }

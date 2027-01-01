@@ -132,8 +132,8 @@ struct NiTriShape : public NiTriBasedGeom {
     SKD_METHOD NiTriShape* Construct_140f18390(NiSkinInstance* pkModelData /* name src: FO4_PDB */); // sub_140f18390
     SKD_METHOD NiTriShape* Construct_140f183f0();       // sub_140f183f0
     SKD_METHOD void** DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f184d0
-    static SKD_METHOD void* CreateObject();             // sub_140f17be0
-    static SKD_METHOD void* Create();                   // sub_140f18420
+    static __declspec(noinline) void* CreateObject();             // sub_140f17be0
+    static __declspec(noinline) void* Create();                   // sub_140f18420
 };
 
 static_assert(sizeof(NiTriShape) == 0x138, "NiTriShape layout");

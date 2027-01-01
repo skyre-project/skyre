@@ -15,6 +15,9 @@
 #include <math.h>
 #include "types/NiObjectNET.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(BSLagBoneController, 0x70, 1410042e0);
 
 namespace {
 // Struct_141004350_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -133,7 +136,6 @@ __forceinline void Read4(NiBinaryStream_141003fe0* bs, void* dst) {
 
 }
 struct MemoryManager;
-extern "C" unsigned int DAT_14369a278;
 // 140cde250
 // sub_141003e20  name: BSLagBoneController::CreateClone  // src: FO4_PDB (BSLagBoneController::CreateClone, vttail_end sim 0.61)
 // sub_141003e20: BSLagBoneController::CreateClone(NiCloningProcess&) -- allocate a 0x70-byte controller under alloc
@@ -468,28 +470,19 @@ void BSLagBoneController::LoadBinary(NiStream* stream) {
 }
 
 // sub_141004240  name: BSLagBoneController::CreateObject  // src: FO4_PDB (BSLagBoneController::CreateObject, obj order: same position between paired neighbours, sim 0.78)
-// sub_141004240: under TLS tag 0x3F, lazily init the MM singleton, allocate 0x70 bytes, and construct via sub_1410042e0 if non-null.
+// Makes one BSLagBoneController.
 // static
 BSLagBoneController* BSLagBoneController::CreateObject() {
     SKD_FN(141004240);
-    // per-thread block looked up through the TLS index in DAT_14369a278
-    // restores the previous tag value when the function returns
-    AutoMemContext tlsGuard(MC_GB_ANIMATION);  // src: GUESS (medium)
-    BSLagBoneController* allocated = (BSLagBoneController*)MemoryManager::Instance().Allocate(0x70, 0, false);  // src: GUESS (medium)
-    if (allocated)
-        allocated = allocated->Construct_1410042e0();  // src: GUESS (low)
-    return allocated;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (BSLagBoneController*)new made::BSLagBoneController;
 }
 
 // sub_141004b20  name: BSLagBoneController::Create  // src: GUESS (confidence: medium) (allocates 0x70 bytes via MemoryManager, then runs an init call on the block, returns it)
-// sub_141004b20: TLS-tag-guarded lazy allocation of 0x70 bytes followed by init call.
+// Makes one BSLagBoneController.
 // static
 BSLagBoneController* BSLagBoneController::Create() {
     SKD_FN(141004b20);
-    AutoMemContext tag(MC_GB_ANIMATION);
-    // Run the one-time init for the allocator before the first use.
-    BSLagBoneController* allocated = (BSLagBoneController*)MemoryManager::Instance().Allocate(0x70ULL, 0, false);  // src: GUESS (medium) 0x70-byte block from the memory manager
-    if (allocated)
-        allocated = allocated->Construct_1410042e0();  // src: GUESS (low) constructor runs on the new block
-    return allocated;  // src: GUESS (low) returned as opaque pointer
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (BSLagBoneController*)new made::BSLagBoneController;
 }

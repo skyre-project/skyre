@@ -9,21 +9,26 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a65718[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+namespace {
+struct NiPSysInitialRotSpeedVarCtlr : NiPSysModifierFloatCtlr {
+    __forceinline NiPSysInitialRotSpeedVarCtlr() { vtable = NiPSysInitialRotSpeedVarCtlr_vftable; }
+};
+}
+}  // namespace made
 extern "C" char DAT_141a65718[];
 extern "C" unsigned DAT_14369a278;
 struct MemoryManager;
 // 140cde250
 // sub_140fb2ae0  name: NiPSysInitialRotSpeedVarCtlr::Create  // src: GUESS (confidence: medium) (0x60-byte alloc, ctor call, vtable store)
-// Allocates and constructs NiPSysInitialRotSpeedVarCtlr (0x60 bytes) under TLS tag 0x42; returns null on alloc failure.
+// Makes one NiPSysInitialRotSpeedVarCtlr.
 // static
 NiPSysInitialRotSpeedVarCtlr* NiPSysInitialRotSpeedVarCtlr::Create() {
     SKD_FN(140fb2ae0);
-    AutoMemContext tagScope(MC_GB_PARTICLES);  // src: GUESS (medium) RAII restore of the tag on exit
-    NiPSysModifierFloatCtlr* ctlr = (NiPSysModifierFloatCtlr*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (high) 0x60-byte allocation
-    if (ctlr) {
-        ctlr->Construct();  // src: GUESS (low)
-        *(void***)ctlr = (void**)NiPSysInitialRotSpeedVarCtlr_vftable;
-        return (NiPSysInitialRotSpeedVarCtlr*)ctlr;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysInitialRotSpeedVarCtlr*)new made::NiPSysInitialRotSpeedVarCtlr;
 }

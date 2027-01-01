@@ -71,7 +71,7 @@ struct SlowTimeEffect : public ScriptEffect {
     SKD_METHOD SlowTimeEffect* Construct(long long baseArg2 /* src: GUESS (low) */, char* baseArg3 /* src: GUESS (low) */, void* baseArg4 /* src: GUESS (low) */);           // sub_1405e2460
     SKD_METHOD void Destruct();                         // sub_1405e24b0
     SKD_METHOD SlowTimeEffect* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405e2750
-    static SKD_METHOD SlowTimeEffect* Instantiate_1405e2500(void* initA__p, void* initB__p, Effect* initC /* src: GUESS (low) */); // sub_1405e2500
+    static __declspec(noinline) SlowTimeEffect* Instantiate_1405e2500(void* initA__p, void* initB__p, Effect* initC /* src: GUESS (low) */); // sub_1405e2500
 };
 
 static_assert(sizeof(SlowTimeEffect) == 0xB0, "SlowTimeEffect layout");

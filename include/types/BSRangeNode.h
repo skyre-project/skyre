@@ -141,7 +141,7 @@ struct BSRangeNode : public BSNiNode {
     SKD_METHOD unsigned long long ParseNameRange();     // sub_140fdd8c0
     SKD_METHOD BSRangeNode* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fdd9c0
     SKD_METHOD unsigned char SetCurrent(unsigned char value /* src: GUESS (medium) */);       // sub_140fdd820
-    static SKD_METHOD BSRangeNode* CreateObject();      // sub_140fdd750
+    static __declspec(noinline) BSRangeNode* CreateObject();      // sub_140fdd750
 };
 
 static_assert(sizeof(BSRangeNode) == 0x130, "BSRangeNode layout");

@@ -95,8 +95,8 @@ struct NiVertWeightsExtraData : public NiExtraData {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiVertWeightsExtraData* DeletingDtor(unsigned int flags);       // sub_140f09440
     static SKD_METHOD void* InitializeRTTI();           // sub_1400e54c0
-    static SKD_METHOD NiVertWeightsExtraData* Create(); // sub_140f092e0
-    static SKD_METHOD NiVertWeightsExtraData* Create_140f09390(); // sub_140f09390
+    static __declspec(noinline) NiVertWeightsExtraData* Create(); // sub_140f092e0
+    static __declspec(noinline) NiVertWeightsExtraData* Create_140f09390(); // sub_140f09390
 };
 
 static_assert(sizeof(NiVertWeightsExtraData) == 0x18, "NiVertWeightsExtraData layout");

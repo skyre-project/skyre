@@ -65,7 +65,7 @@ struct LockEffect : public ActiveEffect {
     SKD_METHOD LockEffect* Construct(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */);           // sub_1405c9d00
     SKD_METHOD void Start_1405c9e10();                  // sub_1405c9e10
     SKD_METHOD LockEffect* DeletingDtor(unsigned int flags);       // sub_1405c9f10
-    static SKD_METHOD LockEffect* Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB */ /* src: GUESS (low) */, MagicItem* apSpell /* name src: FO4_PDB */ /* src: GUESS (low) */, long long apEffect /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_1405c9d30
+    static __declspec(noinline) LockEffect* Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB */ /* src: GUESS (low) */, MagicItem* apSpell /* name src: FO4_PDB */ /* src: GUESS (low) */, long long apEffect /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_1405c9d30
 };
 
 static_assert(sizeof(LockEffect) == 0x90, "LockEffect layout");

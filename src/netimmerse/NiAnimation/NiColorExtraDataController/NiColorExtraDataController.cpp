@@ -16,6 +16,17 @@
 #include <stdint.h>
 #include "types/NiColorInterpolator.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a58d60[];
+MADE_BY(NiExtraDataController, 0x60, 140f97260);
+namespace made {
+namespace {
+struct NiColorExtraDataController : NiExtraDataController {
+    __forceinline NiColorExtraDataController() { vtable = NiColorExtraDataController_vftable; }
+};
+}
+}  // namespace made
 
 namespace {
 // Struct_140f7c280_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -42,14 +53,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void NiExtraDataController_dtor_96f40(NiExtraDataController* self);  // 140f96f40
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 
 // sub_140f7bf00  name: NiColorExtraDataController::CreateClone  // src: FO4_PDB (NiColorExtraDataController::CreateClone, vttail_end sim 0.67)
 // sub_140f7bf00: sets TLS tag 0x3f, lazily inits the 0x60-byte NiColorExtraDataController via the MM allocator, runs sub_140f96db0, restores tag, returns the object.
@@ -208,19 +211,10 @@ NiColorExtraDataController* NiColorExtraDataController::DeletingDtor(char delete
 }
 
 // sub_140f7c030  name: NiColorExtraDataController::CreateObject  // src: FO4_PDB (order: between 140f7bf00 and 140f7c110; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
-// sub_140f7c030: allocate+construct NiColorExtraDataController-derived object under TLS tag 0x3F scope (0x60 bytes)
+// Makes one NiColorExtraDataController.
 // static
 NiExtraDataController* NiColorExtraDataController::CreateObject() {
     SKD_FN(140f7c030);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(*(unsigned*)&g_tls_index)];  // src: GUESS (medium) per-thread storage block
-    TagScope tag((unsigned*)&tls->memContext, 0x3F);  // src: GUESS (medium) RAII restore of tag slot
-    NiColorExtraDataController* mem = (NiColorExtraDataController*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (high) raw allocation of 0x60 bytes
-    NiColorExtraDataController* result = mem;  // src: GUESS (high) returned to caller
-    if (mem) {
-        mem->CControlRectTracker();
-        (*(void**)mem) = NiColorExtraDataController_vftable;  // installs vtable
-    } else {
-        result = nullptr;
-    }
-    return result;
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiExtraDataController*)new made::NiColorExtraDataController;
 }

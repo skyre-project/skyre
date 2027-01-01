@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct NiPSysVolumeEmitter;
 extern "C" unsigned int NiPSysVolumeEmitter_CopyMembers(NiPSysVolumeEmitter*, NiPSysVolumeEmitter*, void*);  // 140fc0300
 struct MemoryManager;
@@ -23,22 +24,25 @@ unsigned int NiPSysCylinderEmitter::CopyMembers(NiPSysCylinderEmitter* pkDest /*
     return value;  // this: GUESS (low)
 }
 
+MADE_BY(NiPSysVolumeEmitter, 0x80, 140fc05f0);
+namespace made {
+namespace {
+struct NiPSysCylinderEmitter : NiPSysVolumeEmitter {
+    __forceinline NiPSysCylinderEmitter() {
+        ::NiPSysCylinderEmitter* obj = (::NiPSysCylinderEmitter*)this;
+        (*(void**)obj) = NiPSysCylinderEmitter_vftable;
+        obj->emitterRadius = 0;
+        obj->emitterHeight = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f9f960  name: NiPSysCylinderEmitter::Create  // src: GUESS (confidence: medium) (allocates 0x80-byte object under tag 0x42)
-// Allocates and constructs a NiPSysCylinderEmitter (0x80 bytes) under TLS alloc-tag scope 0x42.
+// Makes one NiPSysCylinderEmitter.
 // static
 NiPSysCylinderEmitter* NiPSysCylinderEmitter::Create() {
     SKD_FN(140f9f960);
-    try {
-        AutoMemContext scope(MC_GB_PARTICLES);
-        NiPSysCylinderEmitter* obj = (NiPSysCylinderEmitter*)MemoryManager::Instance().Allocate(0x80, 0, false);  // src: GUESS (medium)
-        if (obj) {
-            obj->Construct_140fc05f0();  // src: GUESS (low)
-            (*(void**)obj) = NiPSysCylinderEmitter_vftable;
-            // zero the two float fields at 0x78/0x7C in one 8-byte store
-            *(unsigned long long*)&obj->emitterRadius = 0;
-        }
-        return obj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysCylinderEmitter*)new made::NiPSysCylinderEmitter;
 }

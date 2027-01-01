@@ -103,9 +103,9 @@ struct NiRotData : public NiObject {
     SKD_METHOD void** Destruct();                       // sub_140f86940
     SKD_METHOD void GetSequenceData(float keyTime /* src: GUESS (low) */, float keyScale /* src: GUESS (low) */, volatile long** outRef /* src: GUESS (medium) */); // sub_140f86ad0
     SKD_METHOD void ReplaceAnim(void* keys /* src: GUESS (medium) */, unsigned int numKeys /* src: GUESS (medium) */, int type /* src: GUESS (medium) */); // sub_140f869a0
-    static SKD_METHOD NiRotData* CreateObject();        // sub_140f86840
+    static __declspec(noinline) NiRotData* CreateObject();        // sub_140f86840
     SKD_METHOD long long GuaranteeKeysAtStartAndEnd(float timeBegin /* src: GUESS (low) */, float timeEnd /* src: GUESS (low) */); // sub_140f86a80
-    static SKD_METHOD NiObject* Create();               // sub_140f86c30
+    static __declspec(noinline) NiObject* Create();               // sub_140f86c30
 };
 
 static_assert(sizeof(NiRotData) == 0x28, "NiRotData layout");

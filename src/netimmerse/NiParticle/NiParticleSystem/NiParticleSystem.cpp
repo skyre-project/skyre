@@ -29,6 +29,9 @@
 #include "types/NiMeshParticleSystem.h"
 #include "global_names.h"  // global names
 #include "types/NiTransform.h"
+#include "new_object.h"
+
+MADE_BY(NiParticleSystem, 0x198, 140f99cb0);
 
 struct NiStream;
 extern "C" void NiParticles_LoadBinary(void* a, NiStream* b);  // 140f04ef0
@@ -110,7 +113,6 @@ struct Struct_140f99390_otherNode {
 static_assert(sizeof(Struct_140f99390_otherNode) == 0x18, "Struct_140f99390_otherNode layout");
 }
 extern "C" void NiParticles_IsEqual();  // 140f05370
-extern "C" NiParticleSystem* NiParticleSystem_ctor(NiParticleSystem* p);  // 140f99cb0
 namespace {
 // Struct_140f99510_resetData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f99510_resetData {
@@ -335,18 +337,6 @@ extern "C" long long NiParticleSystem_ClearNodeList(void*);  // 140f9a0b0
 extern "C" void NiParticles_dtor_05520(void*);  // 140f05520
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct NiParticleSystem;
-namespace {
-struct Obj {
-    union {
-        NiParticleSystem d;
-    };  // in a union: only the constructor called below runs; 0x198 bytes, matches NiParticleSystem size (last member at 0x194)
-    Obj() { NiParticleSystem_ctor((NiParticleSystem*)this); }
-    static void operator delete(void*) {}
-    static void* operator new(size_t n) {
-        return MemoryManager::Instance().Allocate(n, 0, false);
-    }
-};
-}
 
 // sub_140f98f50  name: NiParticleSystem::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
 // sub_140f98f50: calls sub_140f04ef0, invokes fn-ptr at obj->+0x298 (accumulating its int result into +8), stores flag at +0x192, conditionally calls sub_140ef5b60, returns sub_140ee51a0((NiStream*)a2).
@@ -528,16 +518,12 @@ char NiParticleSystem::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
 }
 
 // sub_140f99460  name: NiParticleSystem::CreateObject  // src: FO4_PDB (order: between 140f99390 and 140f99510; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 138, here 142)
-// Sets TLS tag 0x42, allocates 0x198 bytes from the MM singleton, constructs it if non-null, restores tag.
+// Makes one NiParticleSystem.
 // static
 NiParticleSystem* NiParticleSystem::CreateObject() {
     SKD_FN(140f99460);
-    AutoMemContext tag(MC_GB_PARTICLES);
-    // Raw allocation from MM; the object is constructed in place below.
-    NiParticleSystem* particleSystem = static_cast<NiParticleSystem*>(MemoryManager::Instance().Allocate(0x198, 0, false));  // src: GUESS (medium)
-    if (particleSystem)
-        particleSystem = NiParticleSystem_ctor(particleSystem);  // src: GUESS (low)
-    return particleSystem;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiParticleSystem*)new made::NiParticleSystem;
 }
 
 // sub_140f99510  name: NiParticleSystem::Do_UpdateSystem  // src: COMMONLIB (vtable slot 0x39: virtual void Do_UpdateSystem(float a_time))
@@ -936,10 +922,10 @@ NiParticleSystem* NiParticleSystem::Destruct_140f9a140(char deleteFlags /* src: 
 }
 
 // sub_140f99ff0  name: NiParticleSystem::Create  // src: GUESS (confidence: medium) (sets alloc tag 0x42, MM-allocates 0x198 bytes, runs NiParticleSystem constructor, returns instance)
-// sub_140f99ff0: under alloc-tag scope 0x42, allocate 0x198 bytes from the MM pool and run the constructor routine on it.
+// Makes one NiParticleSystem.
 // static
 void* NiParticleSystem::Create() {
     SKD_FN(140f99ff0);
-    AutoMemContext g(MC_GB_PARTICLES);
-    return new Obj;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return new made::NiParticleSystem;
 }

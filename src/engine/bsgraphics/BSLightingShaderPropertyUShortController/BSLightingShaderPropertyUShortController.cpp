@@ -13,6 +13,17 @@
 #include <stdint.h>
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141b4d098[];
+MADE_BY(NiFloatInterpController, 0x58, 140f980c0);
+namespace made {
+namespace {
+struct BSLightingShaderPropertyUShortController : NiFloatInterpController {
+    __forceinline BSLightingShaderPropertyUShortController() { vtable = BSLightingShaderPropertyUShortController_vftable; }
+};
+}
+}  // namespace made
 struct NiFloatInterpController;
 struct NiStream;
 
@@ -149,23 +160,12 @@ void* BSLightingShaderPropertyUShortController::CreateClone_14157b090(__int64 cl
 }
 
 // sub_14157b2e0  name: BSLightingShaderPropertyUShortController::CreateObject  // src: FO4_PDB (order: between 14157b200 and 14157b390; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 172, here 170)
-// sub_14157b2e0: TLS-tagged lazy alloc of a 0x58-byte BSLightingShaderPropertyUShortController; returns it or null.
+// Makes one BSLightingShaderPropertyUShortController.
 // static
 BSLightingShaderPropertyUShortController* BSLightingShaderPropertyUShortController::CreateObject() {
     SKD_FN(14157b2e0);
-    AutoMemContext tag(MC_GB_SYSTEM);
-    BSLightingShaderPropertyUShortController* obj;  // src: GUESS (medium)
-    BSLightingShaderPropertyUShortController* alloc = (BSLightingShaderPropertyUShortController*)MemoryManager::Instance().Allocate(0x58u, 0, 0);  // src: GUESS (high)
-    obj = alloc;
-    if (alloc) {
-        // runs NiFloatInterpController::NiFloatInterpController on the new block
-        alloc->Construct();
-        // install the class vtable at offset 0
-        (*(void**)obj) = BSLightingShaderPropertyUShortController_vftable;
-    } else {
-        obj = 0;
-    }
-    return obj;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSLightingShaderPropertyUShortController*)new made::BSLightingShaderPropertyUShortController;
 }
 
 // sub_14157b440  name: BSLightingShaderPropertyUShortController::GetTargetFloatValue  // src: FO4_PDB (order: between 14157b390 and 14157b520; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 39, here 39)
@@ -181,23 +181,10 @@ void BSLightingShaderPropertyUShortController::GetTargetFloatValue_14157b440(flo
 }
 
 // sub_14157b470  name: BSLightingShaderPropertyUShortController::Create  // src: GUESS (confidence: medium) (allocates 0x58 bytes via MemoryManager, sets vtable at offset 0, returns object; called from Registe)
-// sub_14157b470: TLS-tagged allocation of 0x58-byte BSLightingShaderPropertyUShortController with vtable set
+// Makes one BSLightingShaderPropertyUShortController.
 // static
 BSLightingShaderPropertyUShortController* BSLightingShaderPropertyUShortController::Create() {
     SKD_FN(14157b470);
-    BSLightingShaderPropertyUShortController* result;  // src: GUESS (high)
-    {
-        AutoMemContext g(MC_GB_SYSTEM);
-        BSLightingShaderPropertyUShortController* alloc = (BSLightingShaderPropertyUShortController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
-        result = alloc;
-        if (alloc) {
-            alloc->NiFloatInterpController::Construct();
-            // Store the vtable pointer at offset 0 of the new object.
-            BSLightingShaderPropertyUShortController* obj = alloc;  // src: GUESS (medium)
-            (*(void**)obj) = BSLightingShaderPropertyUShortController_vftable;
-        } else {
-            result = nullptr;
-        }
-    }
-    return result;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSLightingShaderPropertyUShortController*)new made::BSLightingShaderPropertyUShortController;
 }

@@ -16,6 +16,9 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/NiSkinData.h"
+#include "new_object.h"
+
+MADE_BY_WITH(BSDismemberSkinInstance, 0xA0, 140ef64b0, (void*, void*), "PEAX0");
 
 namespace {
 // Struct_BSDismemberSkinInstanceObj_tbl_el: the fields this code uses; src: SHAPE (8 accesses, class not known)
@@ -246,19 +249,10 @@ static_assert(sizeof(Struct_140ef6a10_node) == 0x18, "Struct_140ef6a10_node layo
 }
 
 // sub_140ef5e20  name: BSDismemberSkinInstance::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
-// sub_140ef5e20: lazy-init MemoryManager, allocate 0xA0 bytes, construct object via sub_140ef64b0 if non-null.
+// Makes one BSDismemberSkinInstance.
 NiObject* BSDismemberSkinInstance::CreateClone(void* cloning__p /* src: GUESS (high) */) {
     SKD_FN(140ef5e20);
-    __int64 cloning = (__int64)cloning__p;
-    try {
-        // Lazy-init the memory manager on first use (sentinel value 2 means ready).
-        BSDismemberSkinInstance* clone = (BSDismemberSkinInstance*)MemoryManager::Instance().Allocate(0xA0u, 0, 0);  // src: GUESS (medium)
-        if (clone)
-            return (NiObject*)clone->Construct(this, (char*)cloning);
-        return nullptr;
-    } catch (...) {
-        throw;
-    }
+    return (NiObject*)new made::BSDismemberSkinInstance(this, cloning__p);
 }
 
 // sub_140ef6000  name: BSDismemberSkinInstance::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)

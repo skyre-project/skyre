@@ -9,23 +9,25 @@
 #include <stdint.h>
 #include "types/NiTriStrips.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a4f418[];
+MADE_BY(NiTriBasedGeom, 0x138, 140f1f450);
+namespace made {
+namespace {
+struct NiTriStrips : NiTriBasedGeom {
+    __forceinline NiTriStrips() { vtable = NiTriStrips_vftable; }
+};
+}
+}  // namespace made
 struct MemoryManager;
 extern "C" char DAT_141a4f418[];
 // 140cde250
 // sub_140f19d90  name: NiTriStrips::Create  // src: GUESS (confidence: high) (TLS alloc tag 0x3D, 0x138-byte alloc, vtable store)
-// NiTriStrips factory: TLS-tagged MM allocate (0x138) + sub-init + vtable set; returns object or null.
+// Makes one NiTriStrips.
 // static
 NiTriStrips* NiTriStrips::Create_140f19d90() {
     SKD_FN(140f19d90);
-    AutoMemContext tag(MC_GB_SYSTEM);  // src: GUESS (medium) (RAII restore of alloc tag)
-    NiTriStrips* obj = (NiTriStrips*)MemoryManager::Instance().Allocate(0x138ULL, 0, false);  // src: GUESS (high)
-    NiTriStrips* created;  // src: GUESS (medium) (returned object or null)
-    if (obj) {
-        obj->Construct_140f1f450();
-        (*(void**)obj) = NiTriStrips_vftable;  // set vtable at offset 0
-        created = obj;
-    } else {
-        created = nullptr;
-    }
-    return created;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiTriStrips*)new made::NiTriStrips;
 }

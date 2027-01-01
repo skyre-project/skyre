@@ -158,7 +158,7 @@ struct BSGrassShaderProperty : public BSLightingShaderProperty {
     SKD_METHOD unsigned int QClampMode_14151de70();     // sub_14151de70
     SKD_METHOD void SetClampMode_14151de80(unsigned int b); // sub_14151de80
     SKD_METHOD void* GetRenderPasses_ShadowMapOrMask_14151db90(void* b, unsigned int c, void* d); // sub_14151db90
-    static SKD_METHOD void* Create_14151dcd0();         // sub_14151dcd0
+    static __declspec(noinline) void* Create_14151dcd0();         // sub_14151dcd0
 };
 
 static_assert(sizeof(BSGrassShaderProperty) == 0x1D0, "BSGrassShaderProperty layout");

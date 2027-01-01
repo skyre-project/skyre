@@ -16,6 +16,7 @@ static_assert(sizeof(Struct_1402d4840_block) == 0x18, "Struct_1402d4840_block la
 }
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 
 // sub_140216570  name: NiTMap<NiTexture *,TEX_USER_DATA *>::NewItem  // src: LE_MAP (by vtable slot, confidence: high: slot 0x5 of NiTMapBase<DFALL<NiTMapItem<NiTexture *,TEX_USER_DATA *> >,NiTexture *,TEX_USER_DATA *>; the LE vtables of the classes with this slot have it there)
@@ -25,11 +26,20 @@ void* NiTMap::NewItem_NiTexture_TEX_USER_DATA() {
     return MemoryManager::Instance().Allocate(0x18, 0, false);
 }
 
+namespace made {
+namespace {
+struct Object : NewObject<0x18> {
+    __forceinline Object() {
+        Struct_1402d4840_block* block = (Struct_1402d4840_block*)this;
+        block->unk10 = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_1402d4840  name: NiTMap<BSMultiBoundNode *,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> > >::NewItem  // src: LE_MAP (by vtable slot, confidence: high: slot 0x5 of NiTMapBase<DFALL<NiTMapItem<BSMultiBoundNode *,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> > > >,BSMultiBoundNode *,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> > >; the LE vtables of the classes with this slot have it there)
+// Makes one Object.
 void* NiTMap::NewItem_BSMultiBoundNode() {
     SKD_FN(1402d4840);
-    Struct_1402d4840_block* block = (Struct_1402d4840_block*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (low) (0x18-byte allocation, shape only)
-    if (block)
-        block->unk10 = 0;
-    return block;  // src: GUESS (low)
+    return new made::Object;
 }

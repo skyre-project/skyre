@@ -87,7 +87,7 @@ struct EnhanceWeaponEffect : public DualValueModifierEffect, public BSTEventSink
     virtual SKD_METHOD BSEventNotifyControl ProcessEvent(const ActorInventoryEvent* eventCode_ /* src: GUESS (medium) */, BSTEventSourceT<ActorInventoryEvent>* a_eventSource) override; // base BSTEventSink<ActorInventoryEvent> at A0, slot 001  sub_14064d2e0
     SKD_METHOD EnhanceWeaponEffect* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14064d410
     SKD_METHOD void UpdateEnchantment(long long earlyOutArg /* src: GUESS (medium) */, char flagArg /* src: GUESS (low) */); // sub_14022a220
-    static SKD_METHOD EnhanceWeaponEffect* Instantiate_14064d630(Actor* ctorArg1 /* src: GUESS (low) */, MagicItem* ctorArg2 /* src: GUESS (low) */, void* ctorArg3__p); // sub_14064d630
+    static __declspec(noinline) EnhanceWeaponEffect* Instantiate_14064d630(Actor* ctorArg1 /* src: GUESS (low) */, MagicItem* ctorArg2 /* src: GUESS (low) */, void* ctorArg3__p); // sub_14064d630
     SKD_METHOD char SetWeaponEnchantment();             // sub_14064d720
     SKD_METHOD bool ClearWeaponEnchantment();           // sub_14064d460
 };

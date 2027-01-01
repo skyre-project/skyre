@@ -124,7 +124,7 @@ struct NiDirectionalLight : public NiLight {
     SKD_METHOD NiLight* Ctor();                         // sub_140f04570
     SKD_METHOD NiDirectionalLight* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f046d0
     SKD_METHOD unsigned int CopyMembers_140f04400(void* dst, NiCloningProcess* cloneContext /* src: GUESS (low) */); // sub_140f04400
-    static SKD_METHOD NiLight* CreateObject();          // sub_140f044a0
+    static __declspec(noinline) NiLight* CreateObject();          // sub_140f044a0
 };
 
 static_assert(sizeof(NiDirectionalLight) == 0x158, "NiDirectionalLight layout");

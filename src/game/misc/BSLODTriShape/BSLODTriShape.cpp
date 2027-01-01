@@ -13,6 +13,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 struct NiStream;
 struct NiTriShape;
@@ -163,22 +164,25 @@ unsigned BSLODTriShape::GetNumPrimitivesAtLodMode(unsigned mode) {
     return sum;
 }
 
+MADE_BY(NiTriShape, 0x148, 140f183f0);
+namespace made {
+namespace {
+struct BSLODTriShape : NiTriShape {
+    __forceinline BSLODTriShape() {
+        ::BSLODTriShape* lodTriShape = (::BSLODTriShape*)this;
+        *(void**)lodTriShape = BSLODTriShape_vftable;
+        ((char*)lodTriShape)[0x108] = 3;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f1b780  name: BSLODTriShape::Create  // src: GUESS (confidence: medium) (allocates 0x148 bytes via MemoryManager, calls init, writes vtable DAT_141a4f990 and type byte, retu)
+// Makes one BSLODTriShape.
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140f1b780: TLS-tagged allocate+construct BSLODTriShape (0x148 bytes), returns object or null.
 // static
 BSLODTriShape* BSLODTriShape::Create() {
     SKD_FN(140f1b780);
-    AutoMemContext g(MC_GB_SYSTEM);
-    BSLODTriShape* lodTriShape = (BSLODTriShape*)MemoryManager::Instance().Allocate(0x148, 0, false);
-    BSLODTriShape* shape;
-    if (lodTriShape) {
-        lodTriShape->Construct_140f183f0();
-        *(void**)lodTriShape = BSLODTriShape_vftable;
-        ((char*)lodTriShape)[0x108] = 3;
-        shape = lodTriShape;
-    } else {
-        shape = nullptr;
-    }
-    return shape;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSLODTriShape*)new made::BSLODTriShape;
 }

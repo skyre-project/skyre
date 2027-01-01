@@ -106,10 +106,10 @@ struct BSWindModifier : public NiPSysModifier {
     SKD_METHOD BSWindModifier* Ctor();                  // sub_140fd8d90
     SKD_METHOD BSWindModifier* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140fd8f50
     SKD_METHOD unsigned int CopyMembers_140fd8ba0(void* apDest__p, NiCloningProcess* arCloneData /* name src: FO4_PDB */); // sub_140fd8ba0
-    static SKD_METHOD BSWindModifier* CreateObject();   // sub_140fd8d00
+    static __declspec(noinline) BSWindModifier* CreateObject();   // sub_140fd8d00
     static SKD_METHOD void SetWind(float scale /* src: GUESS (medium) */, float angle /* src: GUESS (medium) */, float unused /* src: GUESS (low) */); // sub_140fd8dd0
     SKD_METHOD bool Update_140fd8e40(float currentTime /* src: GUESS (medium) */, NiPSysData* particleData); // sub_140fd8e40
-    static SKD_METHOD BSWindModifier* Create();         // sub_140fd8ed0
+    static __declspec(noinline) BSWindModifier* Create();         // sub_140fd8ed0
 };
 
 static_assert(sizeof(BSWindModifier) == 0x38, "BSWindModifier layout");

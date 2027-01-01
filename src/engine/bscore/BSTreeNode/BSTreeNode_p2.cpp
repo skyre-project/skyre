@@ -6,25 +6,15 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(BSTreeNode, 0x1B8, 1414e9100);
 struct BSTreeNode;
 
 extern "C" char sub_1414e8810(BSTreeNode*, BSTreeNode*, void*);
 extern "C" char BSTArray_BSTreeBone_Assign(void* dst, void* src);  // 1414e9930
 struct MemoryManager;
-extern "C" BSTreeNode* BSTreeNode_ctor_e9100(void* self);
 // 1414e9100
-namespace {
-struct Node {
-    char d[0x1b8];
-    static void* operator new(size_t n) throw() {
-        return MemoryManager::Instance().Allocate((unsigned)n, 0, 0);
-    }
-    static void operator delete(void*) {}
-    Node() {
-        BSTreeNode_ctor_e9100(this);
-    }
-};
-}
 
 // sub_1414e8c40  name: BSTreeNode::CopyMembers  // src: FO4_PDB (BSTreeNode::CopyMembers, obj order: same position between paired neighbours, sim 1.00)
 unsigned int BSTreeNode::CopyMembers(char* pDest /* name src: FO4_PDB */, long long arCloneData /* name src: FO4_PDB */ /* src: GUESS (low) */) {
@@ -41,11 +31,9 @@ unsigned int BSTreeNode::CopyMembers(char* pDest /* name src: FO4_PDB */, long l
 }
 
 // sub_1414e98d0  name: BSTreeNode::Create  // src: GUESS (confidence: medium) (size 0x1b8 alloc plus ctor chain)
-// sub_1414e98d0 -- BSTreeNode create fn (size 0x1b8): allocates and runs the full constructor chain.
-// Modelled as a class-scope MemoryManager operator new + user ctor (null-checked) so the -2 EH frame /
-// allocator spill of retail is reproduced.
+// Makes one BSTreeNode.
 // static
 void* BSTreeNode::Create_1414e98d0() {
     SKD_FN(1414e98d0);
-    return new Node();
+    return new made::BSTreeNode;
 }

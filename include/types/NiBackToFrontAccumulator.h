@@ -113,7 +113,7 @@ struct NiBackToFrontAccumulator : public NiAccumulator {
     SKD_METHOD void ClearItemsList();                   // sub_141520990
     SKD_METHOD void SortObjectsByDepth(int lo /* src: GUESS (high) */, int hi /* src: GUESS (high) */); // sub_140f1e990
     SKD_METHOD void** Destruct_140f1e7c0();             // sub_140f1e7c0
-    static SKD_METHOD NiBackToFrontAccumulator* CreateObject(); // sub_140f1eb40
+    static __declspec(noinline) NiBackToFrontAccumulator* CreateObject(); // sub_140f1eb40
     SKD_METHOD long long CopyMembers(void* b, void* c); // sub_140f1e630
 };
 

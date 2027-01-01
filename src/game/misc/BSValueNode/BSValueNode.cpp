@@ -29,6 +29,7 @@ struct Struct_140fd3550_rtti;
 
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 namespace {
 // Struct_140fd3550_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd3550_rtti {
@@ -282,24 +283,27 @@ long long BSValueNode::CopyMembers_140fd3220(BSValueNode* pDest /* name src: FO4
     return newObj;  // src: GUESS (low)
 }
 
-// sub_140fd3470  name: BSValueNode::CreateObject  // src: FO4_PDB (BSValueNode::CreateObject, grow rv6 G3)
-// BSValueNode factory: allocate 0x138-byte node, run base ctor, set vtable and zero fields; returns null on alloc failure.
-// static
-BSValueNode* BSValueNode::CreateObject() {
-    SKD_FN(140fd3470);
-    try {
-        BSValueNode* node = (BSValueNode*)MemoryManager::Instance().Allocate(0x138, 0, 0);  // src: GUESS (medium)
-        if (!node)
-            return nullptr;
-        node->Construct_141005040();  // src: GUESS (low)
+MADE_BY(BSNiNode, 0x138, 141005040);
+namespace made {
+namespace {
+struct BSValueNode : BSNiNode {
+    __forceinline BSValueNode() {
+        ::BSValueNode* node = (::BSValueNode*)this;
         (*(void**)node) = BSValueNode_vftable;
         node->associatedObject = 0;
         node->value = 0;
         node->flags_128 = 0;
-        return node;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+};
+}
+}  // namespace made
+
+// sub_140fd3470  name: BSValueNode::CreateObject  // src: FO4_PDB (BSValueNode::CreateObject, grow rv6 G3)
+// Makes one BSValueNode.
+// static
+BSValueNode* BSValueNode::CreateObject() {
+    SKD_FN(140fd3470);
+    return (BSValueNode*)new made::BSValueNode;
 }
 
 // sub_140fd35f0  name: BSValueNode::ParseNameForValue  // src: FO4_PDB (BSValueNode::ParseNameForValue, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.833), agrees with candidate rank 1)

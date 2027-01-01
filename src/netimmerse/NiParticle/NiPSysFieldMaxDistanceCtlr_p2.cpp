@@ -9,22 +9,26 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a646d0[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+namespace {
+struct NiPSysFieldMaxDistanceCtlr : NiPSysModifierFloatCtlr {
+    __forceinline NiPSysFieldMaxDistanceCtlr() { vtable = NiPSysFieldMaxDistanceCtlr_vftable; }
+};
+}
+}  // namespace made
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
-extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self);  // 140fc0d30
 extern "C" char DAT_141a646d0[];
 // module TLS +0x768: the allocation-tag word
 // sub_140fb02f0  name: NiPSysFieldMaxDistanceCtlr::Create  // src: GUESS (confidence: medium) (0x60-byte allocation, vtable store)
-// Allocates a 0x60-byte NiPSysFieldMaxDistanceCtlr under a TLS tag scope; returns null on failure.
+// Makes one NiPSysFieldMaxDistanceCtlr.
 // static
 NiPSysFieldMaxDistanceCtlr* NiPSysFieldMaxDistanceCtlr::Create() {
     SKD_FN(140fb02f0);
-    AutoMemContext tag(MC_GB_PARTICLES);
-    void** ctlr = (void**)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
-    if (ctlr) {
-        NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
-        *ctlr = NiPSysFieldMaxDistanceCtlr_vftable;
-        return (NiPSysFieldMaxDistanceCtlr*)ctlr;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysFieldMaxDistanceCtlr*)new made::NiPSysFieldMaxDistanceCtlr;
 }

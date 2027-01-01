@@ -114,7 +114,7 @@ struct Pathing {
     SKD_METHOD char GetPathingCell(TESObjectCELL* cell /* src: GUESS (medium) */, long long outParam /* src: GUESS (low) */);     // sub_1404daf00
     __declspec(noinline) bool GetPathingCell(int* arCellInfo /* name src: FO4_PDB */, long long* aspRetCell /* name src: FO4_PDB */);          // sub_1404db240
     SKD_METHOD PathingSpace* MakePathingSpace(unsigned key /* src: GUESS (medium) lookup key */, volatile long** outEntry /* src: GUESS (medium) refcounted out-pointer */); // sub_1404db5d0
-    SKD_METHOD PathingDoor* MakePathingDoor(unsigned int arg /* src: GUESS (low) */); // sub_1404db760
+    __declspec(noinline) PathingDoor* MakePathingDoor(unsigned int arg /* src: GUESS (low) */); // sub_1404db760
     SKD_METHOD void* MakePathingLocation(void* out /* src: GUESS (medium) */, void* pos /* src: GUESS (low) */, TESObjectCELL* dir /* src: GUESS (low) */, TESWorldSpace* flags /* src: GUESS (low) */);          // sub_1404d75a0
     SKD_METHOD bool FindPointOnNavMesh(TESWorldSpace* auxA /* src: GUESS (low) */, TESObjectCELL* auxB /* src: GUESS (low) */, float* pos /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */);         // sub_1404d7ac0
     SKD_METHOD unsigned char GetPathingCell(TESObjectREFR* obj, void* callbackData /* src: GUESS (low) */); // sub_1404dae30

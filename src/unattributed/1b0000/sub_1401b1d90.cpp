@@ -1,38 +1,18 @@
 // name: RecordThreeArrays::~RecordThreeArrays  // src: GUESS (confidence: low) (destroys three BSTArray members at +0x00/+0x18/+0x30 in reverse order; owning class unknown)
-// sub_1401b1d90 -- destructor of a record holding three BSTArray-style members at +0x00/+0x18/+0x30
-// (heap allocator {data,capacity} + base {size} at +0x10).  Members are destroyed in reverse
-// order; each array frees its buffer (sub_140ce0ed0) and zeroes its size when non-empty, then
-// runs the base (sub_140ce0ca0) and allocator (sub_140ce0f30) dtors.
-extern "C" void BSTArrayHeapAllocator_Deallocate(void*);  // 140ce0ed0
-extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_dtor(void*) throw(...);  // 140ce0f30
+// Destroys the 3 arrays of an object.
+#include "bst_array.h"
 
 namespace {
-struct ArrAlloc {
-    void* data;
-    unsigned long long cap;
-    ~ArrAlloc() { BSTArrayHeapAllocator_dtor(this); }
+// src: SHAPE (class not known; the items of the arrays need no destructor)
+struct Arrays {
+    bst_array::HeapArray<void*> array00;  // 00
+    bst_array::HeapArray<void*> array18;  // 18
+    bst_array::HeapArray<void*> array30;  // 30
 };
-struct ArrBase {
-    unsigned size;
-    unsigned pad;
-    ~ArrBase() { BSTArrayBase_dtor_e0ca0(this); }
-};
-struct Arr : ArrAlloc, ArrBase {
-    ~Arr() {
-        if (data) {
-            BSTArrayHeapAllocator_Deallocate(this);
-            size = 0;
-        }
-    }
-};
-struct Rec {
-    Arr a0;                             // +0x00
-    Arr a18;                            // +0x18
-    Arr a30;                            // +0x30
-};
-}
+}  // namespace
 
-extern "C" void sub_1401b1d90(Rec* r /* src: GUESS (medium) record being destroyed */) noexcept {
-    r->Rec::~Rec();
+extern "C" void sub_1401b1d90(Arrays* self) noexcept {
+    bst_array::Destroy(&self->array30);
+    bst_array::Destroy(&self->array18);
+    bst_array::Destroy(&self->array00);
 }

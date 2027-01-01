@@ -106,7 +106,7 @@ struct NiAlphaProperty : public NiProperty {
     SKD_METHOD __int64 CopyMembers(NiAlphaProperty* pkDest /* name src: FO4_PDB */, __int64 kCloning /* name src: FO4_PDB */); // sub_140ef27f0
     static SKD_METHOD NiAlphaProperty* _SDMInit();      // sub_140ef2ae0
     static SKD_METHOD void* InitRTTI();                 // sub_1400e5120
-    static SKD_METHOD unsigned short* Create();         // sub_140ef2be0
+    static __declspec(noinline) unsigned short* Create();         // sub_140ef2be0
 };
 
 static_assert(sizeof(NiAlphaProperty) == 0x38, "NiAlphaProperty layout");

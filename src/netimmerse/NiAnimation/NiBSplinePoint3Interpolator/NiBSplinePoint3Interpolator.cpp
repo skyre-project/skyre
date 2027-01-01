@@ -12,6 +12,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 extern "C" void* vtbl_141a587f0[];
 extern "C" void* NiBSplineInterpolator_CopyMembers(char* self, char* a2, void* kCloning);  // 140f97450
@@ -195,26 +196,29 @@ NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::DeletingDtor(unsigned 
     return this;
 }
 
+MADE_BY_WITH(NiBSplineInterpolator, 0x40, 140f97aa0, (int, int), "HH");
+namespace made {
+namespace {
+struct NiBSplinePoint3Interpolator : NiBSplineInterpolator {
+    __forceinline NiBSplinePoint3Interpolator(int a0, int a1) : NiBSplineInterpolator(a0, a1) {
+        ::NiBSplinePoint3Interpolator* obj = (::NiBSplinePoint3Interpolator*)this;
+        (*(const NiBSplinePoint3Interpolator_vtbl**)(obj)) = (const NiBSplinePoint3Interpolator_vtbl*)NiBSplinePoint3Interpolator_vftable;
+        obj->point3Value.x = 0;  // 64-bit zeroing of unk30/unk34
+        obj->point3Value.y = 0;
+        obj->point3Value.z = 0;
+        obj->point3CPHandle = 0xffff;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f7ad10  name: NiBSplinePoint3Interpolator::CreateObject  // src: FO4_PDB (NiBSplinePoint3Interpolator::CreateObject, grow rv6 G3)
-// sub_140f7ad10: cloned from sub_140f7b060 (same instruction shape; address references re-pointed by shapeclone.py)
-// Allocates and constructs a NiBSplinePoint3Interpolator (0x40 bytes) under TLS alloc-tag scope 0x3f.
+// Makes one NiBSplinePoint3Interpolator.
 // static
 NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::CreateObject() {
     SKD_FN(140f7ad10);
-    try {
-        AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (low)
-        NiBSplinePoint3Interpolator* obj = (NiBSplinePoint3Interpolator*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
-        if (obj) {
-            obj->Construct_140f97aa0(0, 0);  // src: GUESS (low)
-            (*(const NiBSplinePoint3Interpolator_vtbl**)(obj)) = (const NiBSplinePoint3Interpolator_vtbl*)NiBSplinePoint3Interpolator_vftable;
-            *(unsigned long long*)&obj->point3Value.x = 0;  // 64-bit zeroing of unk30/unk34
-            obj->point3Value.z = 0;
-            obj->point3CPHandle = 0xffff;
-        }
-        return obj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiBSplinePoint3Interpolator*)new made::NiBSplinePoint3Interpolator(0, 0);
 }
 
 // sub_140f7afc0  name: NiBSplinePoint3Interpolator::GetDimension  // src: FO4_PDB (?GetDimension@NiBSplinePoint3Interpolator@@UEBAIG@Z, matching code)

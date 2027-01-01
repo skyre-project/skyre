@@ -150,11 +150,11 @@ struct BSTreeNode : public BSLeafAnimNode {
     SKD_METHOD void ProcessClone(NiCloningProcess* arCloneData /* name src: FO4_PDB */);    // sub_1414e9670
     SKD_METHOD BSTreeNode* DeletingDtor(unsigned int flag) noexcept;       // sub_1414e9d20
     SKD_METHOD unsigned int CopyMembers(char* pDest /* name src: FO4_PDB */, long long arCloneData /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_1414e8c40
-    static SKD_METHOD BSTreeNode* CreateObject();       // sub_1414e9090
+    static __declspec(noinline) BSTreeNode* CreateObject();       // sub_1414e9090
     SKD_METHOD void KillSkinnedTreeData();              // sub_1414e9450
     SKD_METHOD BSMultiBoundNode* GetMultiBoundNode();   // sub_1414e9650
     SKD_METHOD int FindBones(BSTreeNode* context /* src: GUESS (low) */); // sub_1414e9890
-    static SKD_METHOD void* Create_1414e98d0();         // sub_1414e98d0
+    static __declspec(noinline) void* Create_1414e98d0();         // sub_1414e98d0
 };
 
 static_assert(sizeof(BSTreeNode) == 0x1B8, "BSTreeNode layout");

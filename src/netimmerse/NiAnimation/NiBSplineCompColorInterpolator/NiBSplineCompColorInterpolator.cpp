@@ -15,6 +15,7 @@
 #include "skd_ints.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" char vtbl_141a57b10[];
 extern "C" unsigned int NiBSplineColorInterpolator_CopyMembers(void* self, void* dst, void* a3);  // 140f77f10
 extern "C" NiBSplineColorInterpolator* NiBSplineColorInterpolator_ctor_781a0(void* self, void* a2, int a3, void* a4);  // 140f781a0
@@ -46,26 +47,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 // 140cde250
-namespace {
-// Saves the TLS tag field at +0x768 and restores it on scope exit.
-struct TagScope_140f787d0 {
-    char* base;
-    unsigned old;
-    TagScope_140f787d0(char* b) : base(b) {
-        old = *(unsigned*)(b + 0x768);
-        *(unsigned*)(b + 0x768) = 0x3F;
-    }
-    ~TagScope_140f787d0() { *(unsigned*)(base + 0x768) = old; }
-};
-}
-namespace {
-struct TagScope_140f78a70 {
-    char* p;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TagScope_140f78a70(char* t) : p(t), old(*(unsigned*)(t + 0x768)) { *(unsigned*)(t + 0x768) = 0x3F; }
-    ~TagScope_140f78a70() { *(unsigned*)(p + 0x768) = old; }
-};
-}
 
 // sub_140f78550  name: NiBSplineCompColorInterpolator::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a57b10 (RTTI NiBSplineCompColorInterpolator) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // NiBSplineCompColorInterpolator::CreateClone
@@ -187,43 +168,34 @@ NiBSplineCompColorInterpolator* NiBSplineCompColorInterpolator::DeletingDtor(uns
     return this;
 }
 
+MADE_BY_WITH(NiBSplineColorInterpolator, 0x50, 140f781a0, (int, int, int), "HHH");
+namespace made {
+namespace {
+struct NiBSplineCompColorInterpolator : NiBSplineColorInterpolator {
+    __forceinline NiBSplineCompColorInterpolator(int a0, int a1, int a2) : NiBSplineColorInterpolator(a0, a1, a2) {
+        ::NiBSplineCompColorInterpolator* interp = (::NiBSplineCompColorInterpolator*)this;
+        (*(void**)interp) = NiBSplineCompColorInterpolator_vftable;
+        interp->compactOffset = 3.402823466e+38f;
+        interp->compactRange = 3.402823466e+38f;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f787d0  name: NiBSplineCompColorInterpolator::CreateObject  // src: FO4_PDB (NiBSplineCompColorInterpolator::CreateObject, grow rv6 G3)
-// Allocates and initializes an NiBSplineCompColorInterpolator (0x50 bytes) under a TLS tag scope; returns null on failure.
+// Makes one NiBSplineCompColorInterpolator.
 // static
 NiBSplineCompColorInterpolator* NiBSplineCompColorInterpolator::CreateObject_140f787d0() {
     SKD_FN(140f787d0);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
-    TagScope_140f787d0 g((char*)tls);
-    NiBSplineCompColorInterpolator* alloc = (NiBSplineCompColorInterpolator*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
-    NiBSplineCompColorInterpolator* interp = alloc;  // src: GUESS (medium)
-    if (interp) {
-        interp->Construct_140f781a0(0, 0xFFFF, 0);  // src: GUESS (low)
-        (*(void**)interp) = NiBSplineCompColorInterpolator_vftable;
-        // FLT_MAX bit pattern written to the two float fields (compactOffset, compactRange)
-        *(unsigned int*)&interp->compactOffset = 0x7F7FFFFF;
-        *(unsigned int*)&interp->compactRange = 0x7F7FFFFF;
-        return interp;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiBSplineCompColorInterpolator*)new made::NiBSplineCompColorInterpolator(0, 65535, 0);
 }
 
 // sub_140f78a70  name: NiBSplineCompColorInterpolator::Create  // src: GUESS (confidence: medium) (allocates and constructs the class)
-// Allocates and constructs NiBSplineCompColorInterpolator under a TLS tag scope (0x768 = 0x3F); returns it or null.
+// Makes one NiBSplineCompColorInterpolator.
 // static
 NiBSplineCompColorInterpolator* NiBSplineCompColorInterpolator::Create() {
     SKD_FN(140f78a70);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[(*(unsigned*)&g_tls_index)];  // src: GUESS (medium)
-    TagScope_140f78a70 ts((char*)tls);  // src: GUESS (medium)
-    NiBSplineCompColorInterpolator* mem = (NiBSplineCompColorInterpolator*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
-    NiBSplineCompColorInterpolator* obj = mem;  // src: GUESS (medium)
-    if (mem) {
-        mem->Construct_140f781a0(0, 0xFFFF, 0);
-        (*(void**)obj) = NiBSplineCompColorInterpolator_vftable;
-        // 0x7F7FFFFF is FLT_MAX bit pattern, written to the two float fields compactOffset/compactRange
-        *(unsigned*)&obj->compactOffset = 0x7F7FFFFF;
-        *(unsigned*)&obj->compactRange = 0x7F7FFFFF;
-    } else {
-        obj = nullptr;
-    }
-    return obj;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiBSplineCompColorInterpolator*)new made::NiBSplineCompColorInterpolator(0, 65535, 0);
 }

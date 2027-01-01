@@ -13,6 +13,9 @@
 #include "skd_ints.h"
 #include "types/NiObjectNET.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(NiBlendAccumTransformInterpolator, 0x78, 140f6cb30);
 
 namespace {
 // Struct_140f6ae40_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -224,18 +227,6 @@ extern "C" float DAT_1417f4248;
 struct MemoryManager;
 // 140cde250
 namespace {
-struct TagScope_140f6af70 {
-    int* slot;
-    int old;
-    TagScope_140f6af70() {
-        slot = (int*)(((char**)__readgsqword(0x58))[(*(unsigned*)&g_tls_index)] + 0x768);
-        old = *slot;
-        *slot = 0x3f;
-    }
-    ~TagScope_140f6af70() { *slot = old; }
-};
-}
-namespace {
 // Struct_140f6b530_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f6b530_entry {
     float time;                        // 00  src: GUESS (low)
@@ -291,14 +282,6 @@ inline void copyRec(char* dst, const char* src) {
 }
 }
 // 140cde250
-namespace {
-struct TagScope_140f6caa0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140f6caa0(unsigned* s) : slot(s), old(*s) { *s = 0x3f; }
-    ~TagScope_140f6caa0() { *slot = old; }
-};
-}
 
 // sub_140f6a130  name: NiBlendAccumTransformInterpolator::`scalar deleting destructor'  // src: LE_MAP (??_GNiBlendAccumTransformInterpolator@@UAEPAXI@Z, matched by vtable slot 0x0 of NiBlendAccumTransformInterpolator; was: NiBlendAccumTransformInterpolator::~NiBlendAccumTransformInterpolator (src: FNV_XBOX_PDB))
 // Deleting-dtor thunk: runs sub_140f6b010 on this, then frees 0x78-byte object via sub_1415a743c if (flags & 1).
@@ -586,15 +569,12 @@ NiBlendAccumTransformInterpolator* NiBlendAccumTransformInterpolator::Construct(
 }
 
 // sub_140f6af70  name: NiBlendAccumTransformInterpolator::CreateObject  // src: FO4_PDB (order: between 140f6aed0 and 140f6b010; position, no other candidate close, 2 direct neighbours paired; FO4 size 134, here 141)
-// Allocates a 0x78-byte object from the MemoryManager under a TLS tag scope (0x3f), then passes it to sub_140f6cb30.
+// Makes one NiBlendAccumTransformInterpolator.
 // static
 NiBlendAccumTransformInterpolator* NiBlendAccumTransformInterpolator::CreateObject() {
     SKD_FN(140f6af70);
-    TagScope_140f6af70 t;
-    NiBlendAccumTransformInterpolator* obj = (NiBlendAccumTransformInterpolator*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium)
-    if (obj)
-        obj = obj->Construct();  // src: GUESS (low)
-    return obj;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiBlendAccumTransformInterpolator*)new made::NiBlendAccumTransformInterpolator;
 }
 
 // sub_140f6b530  name: NiBlendAccumTransformInterpolator::StoreSingleValue  // src: LE_MAP (?StoreSingleValue@NiBlendAccumTransformInterpolator@@IAE_NMPAVNiObjectNET@@AAVNiQuatTransform@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -672,15 +652,10 @@ char NiBlendAccumTransformInterpolator::StoreSingleValue(float time /* src: GUES
 }
 
 // sub_140f6caa0  name: NiBlendAccumTransformInterpolator::Create  // src: GUESS (confidence: medium) (allocates 0x78 bytes via MemoryManager, runs a post-init on the object, returns it; a static factory)
-// sub_140f6caa0: set TLS tag 0x3f, lazily init MM, allocate 0x78 bytes, post-process, restore tag.
+// Makes one NiBlendAccumTransformInterpolator.
 // static
 NiBlendAccumTransformInterpolator* NiBlendAccumTransformInterpolator::Create() {
     SKD_FN(140f6caa0);
-    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
-    TagScope_140f6caa0 tag(tlsTag);
-    // DAT_14369ac98 == 2 means the memory manager is already initialised
-    NiBlendAccumTransformInterpolator* obj = (NiBlendAccumTransformInterpolator*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)
-    if (obj)
-        obj = obj->Construct();  // src: GUESS (low)
-    return obj;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiBlendAccumTransformInterpolator*)new made::NiBlendAccumTransformInterpolator;
 }

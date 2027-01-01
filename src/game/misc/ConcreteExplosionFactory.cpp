@@ -9,6 +9,9 @@
 #include <new>
 #include "types/Explosion.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY_WITH(Explosion, 0x148, 1407e3d50, (void*), "PEAX");
 extern "C" unsigned ChainExplosion_SetCurrentTarget(char* self, long long ref);  // 14064c130
 extern "C" void* Explosion_ctor_e3d50(void* self, char* srcRef);  // 1407e3d50
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -148,11 +151,6 @@ struct ChainExplosionObj : BasePart {
 extern "C" void IExplosionFactory_UnregisterFactory(bool a) throw(...);  // 1407e35d0
 extern "C" void IExplosionFactory_dtor_e3530(void** a) throw(...);  // 1407e3530
 extern "C" char DAT_14190de90[];
-namespace {
-struct Guard {
-    ~Guard() {}
-};
-}
 extern "C" char DAT_14190de78[];
 extern "C" char DAT_143252940;
 extern "C" long long DAT_143252948;
@@ -210,15 +208,10 @@ void ConcreteExplosionFactory::Destruct() {
 }
 
 // sub_1407e3470  name: ConcreteExplosionFactory<Explosion,0>::Create  // src: LE_MAP (?Create@?$ConcreteExplosionFactory@VExplosion@@$0A@@@UAEPAVExplosion@@AAUSpawnExplosionData@@@Z, matched by vtable slot 0x1 of ?$ConcreteExplosionFactory@VExplosion@@$0A@)
-// sub_1407e3470: lazy-init MM guard, allocate 0x148 bytes, then call sub_1407e3d50(obj, a2) if allocated.
+// Makes one Explosion.
 __int64 ConcreteExplosionFactory::Create(__int64 arData /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(1407e3470);
-    Guard g;
-    Explosion* alloc = (Explosion*)MemoryManager::Instance().Allocate(0x148, 0, false);  // src: GUESS (medium)
-    // sub_1407e3d50 is the Explosion::Explosion constructor path, run on the fresh block
-    if (alloc)
-        return (__int64)alloc->Construct_1407e3d50((char*)arData);
-    return 0;
+    return (__int64)new made::Explosion((void*)arData);
 }
 
 // sub_1407e34e0  name: ConcreteExplosionFactory<Explosion,0>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteExplosionFactory@VExplosion@@$0A@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteExplosionFactory@VExplosion@@$0A@)

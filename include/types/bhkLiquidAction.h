@@ -135,8 +135,8 @@ struct bhkLiquidAction : public bhkUnaryAction {
     SKD_METHOD unsigned long long CopyFrom(unsigned int* dst /* src: GUESS (low) */); // sub_1410bedd0
     SKD_METHOD bhkLiquidAction* Construct();            // sub_1410bf080
     SKD_METHOD unsigned long long* SetTargetObject(unsigned long long key /* src: GUESS (medium) */); // sub_1410bddf0
-    static SKD_METHOD bhkLiquidAction* Create_1410be870(); // sub_1410be870
-    static SKD_METHOD bhkLiquidAction* Create_1410bee10(); // sub_1410bee10
+    static __declspec(noinline) bhkLiquidAction* Create_1410be870(); // sub_1410be870
+    static __declspec(noinline) bhkLiquidAction* Create_1410bee10(); // sub_1410bee10
 };
 
 static_assert(sizeof(bhkLiquidAction) == 0x58, "bhkLiquidAction layout");

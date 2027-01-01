@@ -11,6 +11,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 // Opaque_140f8abd0_noteArray: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f8abd0_noteArray;
@@ -19,16 +20,7 @@ extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
-extern "C" NiObject* NiObject_ctor(NiObject* self);
 // 140edcbc0
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s) : slot(s), old(*s) { *s = 0x3F; }
-    ~TagScope() { *slot = old; }
-};
-}
 
 // sub_140f8abd0  name: BSAnimNotes::~BSAnimNotes  // src: EXE (RTTI BSAnimNotes; destructor stores vtbl_141a5c388)
 void** BSAnimNotes::Destruct() {
@@ -46,20 +38,25 @@ void** BSAnimNotes::Destruct() {
     return (void**)NiRefObject_vftable;
 }
 
-// sub_140f8acb0  name: BSAnimNotes::Create  // src: GUESS (confidence: medium) (allocates 0x20 bytes via MemoryManager, runs ctor, sets vtable, returns object or null)
-// sub_140f8acb0: TLS-tagged MM allocate of 0x20-byte BSAnimNotes, ctor, vtable set; returns object or null.
-// static
-BSAnimNotes* BSAnimNotes::Create() {
-    SKD_FN(140f8acb0);
-    // per-thread block; the allocation tag is set for the duration of the call
-    TagScope tag((unsigned*)&tls_memContext);  // src: GUESS (medium)
-    BSAnimNotes* obj = (BSAnimNotes*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (high)
-    if (obj) {
-        NiObject_ctor(obj);  // src: GUESS (low)
+MADE_BY(NiObject, 0x20, 140edcbc0);
+namespace made {
+namespace {
+struct BSAnimNotes : NiObject {
+    __forceinline BSAnimNotes() {
+        ::BSAnimNotes* obj = (::BSAnimNotes*)this;
         (*(void**)obj) = BSAnimNotes_vftable;
         obj->noteA = 0;
         obj->numNotes = 0;
-        return obj;  // src: GUESS (low)
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_140f8acb0  name: BSAnimNotes::Create  // src: GUESS (confidence: medium) (allocates 0x20 bytes via MemoryManager, runs ctor, sets vtable, returns object or null)
+// Makes one BSAnimNotes.
+// static
+BSAnimNotes* BSAnimNotes::Create() {
+    SKD_FN(140f8acb0);
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (BSAnimNotes*)new made::BSAnimNotes;
 }

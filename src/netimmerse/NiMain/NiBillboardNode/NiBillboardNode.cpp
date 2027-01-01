@@ -17,6 +17,7 @@
 #include <xmmintrin.h>
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 struct NiNode;
 extern "C" void NiNode_dtor_e19d0(NiNode*);  // 140ee19d0
@@ -57,7 +58,6 @@ extern "C" char DAT_14331d828[];
 struct Node;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_14186a6b0[];
-extern "C" NiNode* NiNode_Ctor(NiNode* self, unsigned short n);
 // 140ee1940
 // sub_14041cc60  name: NiBillboardNode::~NiBillboardNode  // src: COMMONLIB (vtable slot 0x0: ~NiBillboardNode() override)
 // sub_14041cc60 -- NiBillboardNode scalar deleting destructor (vtable slot 0): base dtor, then sized free (0x130) if bit 0 of flags.
@@ -413,18 +413,24 @@ void* NiBillboardNode::InitRTTI() {
     return NiRTTI_ctor(NiBillboardNode_ms_RTTI, "NiBillboardNode", NiNode_ms_RTTI);
 }
 
+MADE_BY_WITH(NiNode, 0x130, 140ee1940, (int), "H");
+namespace made {
+namespace {
+struct NiBillboardNode : NiNode {
+    __forceinline NiBillboardNode(int a0) : NiNode(a0) {
+        ::NiBillboardNode* node = (::NiBillboardNode*)this;
+        *(char**)node = NiBillboardNode_vftable;  // NiBillboardNode vtable
+        node->userFlags = 1;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f04220  name: NiBillboardNode::Create  // src: GUESS (confidence: medium) (allocates 0x130-byte NiBillboardNode, sets vtable and flag)
-// Allocates and constructs a NiBillboardNode (0x130 bytes) under TLS tag 0x3d; returns null on allocation failure.
+// Makes one NiBillboardNode.
 // static
 NiBillboardNode* NiBillboardNode::Create() {
     SKD_FN(140f04220);
-    AutoMemContext tag(MC_GB_SYSTEM);
-    NiBillboardNode* node = (NiBillboardNode*)MemoryManager::Instance().Allocate(0x130, 0, false);  // src: GUESS (medium) (NiBillboardNode instance)
-    if (node) {
-        NiNode_Ctor(node, 0);  // NiNode base constructor (src: GUESS (low))
-        *(char**)node = NiBillboardNode_vftable;  // NiBillboardNode vtable
-        node->userFlags = 1;
-        return node;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiBillboardNode*)new made::NiBillboardNode(0);
 }

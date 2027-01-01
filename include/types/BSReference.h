@@ -97,7 +97,7 @@ struct BSReference : public NiObject {
     SKD_METHOD void* Load(NiStream* stream /* src: GUESS (medium) */); // sub_141000110
     SKD_METHOD void SaveBinary_141000180(NiStream* arStream /* name src: FO4_PDB */); // sub_141000180
     SKD_METHOD bool IsEqual(BSReference* apObject /* name src: FO4_PDB */);    // sub_1410001c0
-    static SKD_METHOD BSReference* CreateObject();      // sub_141000220
+    static __declspec(noinline) BSReference* CreateObject();      // sub_141000220
     SKD_METHOD void SetName(const char* apName /* name src: FO4_PDB */); // sub_1410002a0
     static __declspec(noinline) BSReference* Create();            // sub_1410006b0
 };

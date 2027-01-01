@@ -118,8 +118,8 @@ struct NiPSysRotationModifier : public NiPSysModifier {
     SKD_METHOD NiPSysRotationModifier* Construct_140fb8f90(); // sub_140fb8f90
     SKD_METHOD NiPSysRotationModifier* DeletingDtor(unsigned int flags);       // sub_140fb9080
     SKD_METHOD unsigned long long CopyMembers_140fb8710(NiPSysRotationModifier* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140fb8710
-    static SKD_METHOD NiPSysRotationModifier* CreateObject(); // sub_140fb8b10
-    static SKD_METHOD NiPSysRotationModifier* Create(); // sub_140fb8ff0
+    static __declspec(noinline) NiPSysRotationModifier* CreateObject(); // sub_140fb8b10
+    static __declspec(noinline) NiPSysRotationModifier* Create(); // sub_140fb8ff0
 };
 
 static_assert(sizeof(NiPSysRotationModifier) == 0x50, "NiPSysRotationModifier layout");

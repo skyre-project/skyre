@@ -146,8 +146,8 @@ struct NiLookAtInterpolator : public NiInterpolator {
     SKD_METHOD __int64 GetActiveTimeRange(float* minTime /* src: GUESS (medium) */, float* maxTime /* src: GUESS (medium) */);           // sub_140f80e80
     __declspec(noinline) NiLookAtInterpolator* DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) noexcept;       // sub_140f81120
     SKD_METHOD void CopyMembers(void* pkDest__p, __int64 kCloning /* name src: FO4_PDB */); // sub_140f7fe50
-    static SKD_METHOD NiLookAtInterpolator* CreateObject(); // sub_140f80290
-    static SKD_METHOD NiLookAtInterpolator* CreateObject_140f81070(); // sub_140f81070
+    static __declspec(noinline) NiLookAtInterpolator* CreateObject(); // sub_140f80290
+    static __declspec(noinline) NiLookAtInterpolator* CreateObject_140f81070(); // sub_140f81070
     SKD_METHOD bool Update(float time /* src: GUESS (high) */, NiAVObject* target /* src: GUESS (high) */, void* value__p); // sub_140f80500
 };
 

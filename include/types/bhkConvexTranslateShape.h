@@ -134,8 +134,8 @@ struct bhkConvexTranslateShape : public bhkConvexShape {
     SKD_METHOD void UpdateChildRefCount(char acquire /* src: GUESS (high) */); // sub_1410adf30
     SKD_METHOD bhkConvexTranslateShape* DeletingDtor(unsigned int flags /* src: GUESS (high) */) noexcept;       // sub_1410ae150
     SKD_METHOD bhkConvexTranslateShape* Construct();           // sub_1410ae090
-    static SKD_METHOD bhkConvexTranslateShape* Create_1410ad850(); // sub_1410ad850
-    static SKD_METHOD bhkConvexTranslateShape* Allocate(); // sub_1410ae000
+    static __declspec(noinline) bhkConvexTranslateShape* Create_1410ad850(); // sub_1410ad850
+    static __declspec(noinline) bhkConvexTranslateShape* Allocate(); // sub_1410ae000
 };
 
 static_assert(sizeof(bhkConvexTranslateShape) == 0x28, "bhkConvexTranslateShape layout");

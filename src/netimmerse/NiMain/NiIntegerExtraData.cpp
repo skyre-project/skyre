@@ -14,6 +14,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 struct NiExtraData;
 
@@ -145,23 +146,24 @@ void* NiIntegerExtraData::Create() {
     return new Obj;
 }
 
+MADE_BY(NiExtraData, 0x20, 140ef9a70);
+namespace made {
+namespace {
+struct NiIntegerExtraData : NiExtraData {
+    __forceinline NiIntegerExtraData() {
+        ::NiIntegerExtraData* extraData = (::NiIntegerExtraData*)this;
+        *(void**)extraData = NiIntegerExtraData_vftable;
+        *((int*)extraData + 6) = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f122c0  name: NiIntegerExtraData::Create  // src: GUESS (confidence: medium) (allocates 0x20-byte integer extra data)
-// Allocates and constructs a NiIntegerExtraData (0x20 bytes) under a TLS scope tag 0x3E; returns it or nullptr.
+// Makes one NiIntegerExtraData.
 // static
 void* NiIntegerExtraData::Create_140f122c0() {
     SKD_FN(140f122c0);
-    // Tag 0x3E marks the allocation scope for the memory manager.
-    AutoMemContext tag(MC_GB_EXTRADATA);  // src: GUESS (medium)
-    NiIntegerExtraData* extraData = (NiIntegerExtraData*)MemoryManager::Instance().Allocate(0x20ULL, 0u, false);  // src: GUESS (high)
-    NiIntegerExtraData* result;  // src: GUESS (medium)
-    if (extraData) {
-        extraData->Construct_140ef9a70();
-        *(void**)extraData = NiIntegerExtraData_vftable;
-        // Zero the integer value field (dword at +0x18).
-        *((int*)extraData + 6) = 0;
-        result = extraData;
-    } else {
-        result = nullptr;
-    }
-    return result;
+    AutoMemContext context(MC_GB_EXTRADATA);
+    return new made::NiIntegerExtraData;
 }

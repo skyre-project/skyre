@@ -126,10 +126,10 @@ struct NiTriShapeData : public NiTriBasedGeomData {
     SKD_METHOD NiTriShapeData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f17a10
     SKD_METHOD unsigned long long CalculateNormals_140f1f0a0(); // sub_140f1f0a0
     SKD_METHOD unsigned int Replace(int auiTriangles /* name src: FO4_PDB */, void* newTriList /* src: GUESS (medium) */);    // sub_140f178c0
-    static SKD_METHOD NiTriShapeData* CreateObject();   // sub_140f17350
+    static __declspec(noinline) NiTriShapeData* CreateObject();   // sub_140f17350
     SKD_METHOD void GetTriangleIndices_140f17880(unsigned short triangle, unsigned short* vertexA /* src: GUESS (high) */, unsigned short* vertexB /* src: GUESS (high) */, unsigned short* vertexC /* src: GUESS (high) */); // sub_140f17880
     SKD_METHOD void* GetTriList();                      // sub_140f17860
-    static SKD_METHOD NiTriShapeData* Create();         // sub_140f17950
+    static __declspec(noinline) NiTriShapeData* Create();         // sub_140f17950
 };
 
 static_assert(sizeof(NiTriShapeData) == 0x80, "NiTriShapeData layout");

@@ -105,8 +105,8 @@ struct NiIntegersExtraData : public NiExtraData {
     SKD_METHOD NiIntegersExtraData* Construct(unsigned int count /* src: GUESS (high) */, void* src /* src: GUESS (high) */);           // sub_140f12830
     SKD_METHOD long long CopyMembers(NiIntegersExtraData* pDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140f12500
     SKD_METHOD void SetArray(unsigned int count /* src: GUESS (high) */, const int* src /* src: GUESS (medium) */); // sub_140f128e0
-    static SKD_METHOD NiIntegersExtraData* CreateObject_140f12770(); // sub_140f12770
-    static SKD_METHOD NiIntegersExtraData* Create();    // sub_140f129b0
+    static __declspec(noinline) NiIntegersExtraData* CreateObject_140f12770(); // sub_140f12770
+    static __declspec(noinline) NiIntegersExtraData* Create();    // sub_140f129b0
     static SKD_METHOD NiIntegersExtraData* Create_141002250(); // sub_141002250
 };
 

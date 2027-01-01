@@ -8,6 +8,9 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(NiPSysGravityFieldModifier, 0x68, 140fb0b70);
 struct NiCloningProcess;
 struct NiPSysFieldModifier;
 struct NiPoint3;
@@ -23,14 +26,6 @@ extern "C" float DAT_1420ced60;
 extern "C" float DAT_141b5c730;
 struct MemoryManager;
 extern "C" unsigned DAT_14369a278;
-namespace {
-struct TagScope {
-    int* p;
-    int old;
-    TagScope(int* q) : p(q), old(*q) { *q = 0x42; }
-    ~TagScope() { *p = old; }
-};
-}
 
 // sub_140fb04c0  name: NiPSysGravityFieldModifier::CopyMembers  // src: FO4_PDB (NiPSysGravityFieldModifier::CopyMembers, obj order: same position between paired neighbours, sim 1.00)
 // sub_140fb04c0: calls sub_140fc0dc0(this, a2, a3), then tail-calls sub_140fb0f80(a2, this + 0x50).
@@ -64,14 +59,10 @@ void NiPSysGravityFieldModifier::SetDirection(unsigned int* kDirection /* name s
 }
 
 // sub_140fb0ea0  name: NiPSysGravityFieldModifier::Create  // src: GUESS (confidence: medium) (allocates 0x68 bytes, matching the class size, then calls sub_140fb0b70)
-// sub_140fb0ea0: sets TLS tag 0x42, ensures MM once-init, allocates 0x68 bytes, calls sub_140fb0b70 on success, restores tag.
+// Makes one NiPSysGravityFieldModifier.
 // static
 NiPSysGravityFieldModifier* NiPSysGravityFieldModifier::Create() {
     SKD_FN(140fb0ea0);
-    int* tlsTag = (int*)&tls_memContext;  // src: GUESS (medium)
-    TagScope tagScope(tlsTag);  // src: GUESS (medium)
-    NiPSysGravityFieldModifier* mem = (NiPSysGravityFieldModifier*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium)
-    if (mem)
-        return mem->Construct_140fb0b70();  // src: GUESS (low)
-    return mem;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysGravityFieldModifier*)new made::NiPSysGravityFieldModifier;
 }

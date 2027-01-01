@@ -8,5 +8,5 @@
 
 struct bhkBoxShape;  // classhdr: method type
 struct Havok {
-    static SKD_METHOD bhkBoxShape* CreateObject0x28();  // sub_141089880
+    static __declspec(noinline) bhkBoxShape* CreateObject0x28();  // sub_141089880
 };

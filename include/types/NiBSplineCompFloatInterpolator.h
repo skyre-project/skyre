@@ -141,8 +141,8 @@ struct NiBSplineCompFloatInterpolator : public NiBSplineFloatInterpolator {
     SKD_METHOD bool Update(float time /* src: GUESS (high) */, void* unkArg3 /* src: GUESS (low) */, int* outValue /* src: GUESS (medium) */); // sub_140f78fa0
     SKD_METHOD NiBSplineCompFloatInterpolator* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140f791a0
     SKD_METHOD unsigned int CopyMembers(NiBSplineCompFloatInterpolator* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */); // sub_140f78cc0
-    static SKD_METHOD NiBSplineCompFloatInterpolator* CreateObject(); // sub_140f78e50
-    static SKD_METHOD unsigned int* Create();           // sub_140f790e0
+    static __declspec(noinline) NiBSplineCompFloatInterpolator* CreateObject(); // sub_140f78e50
+    static __declspec(noinline) unsigned int* Create();           // sub_140f790e0
 };
 
 static_assert(sizeof(NiBSplineCompFloatInterpolator) == 0x40, "NiBSplineCompFloatInterpolator layout");

@@ -119,8 +119,8 @@ struct NiAmbientLight : public NiLight {
     SKD_METHOD NiLight* Construct_140f0f700();                    // sub_140f0f700
     SKD_METHOD NiAmbientLight* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f0f7e0
     SKD_METHOD void* CreateClone_140f0f510(NiCloningProcess* ctx); // sub_140f0f510
-    static SKD_METHOD NiLight* CreateObject();          // sub_140f0f640
-    static SKD_METHOD NiLight* Create();                // sub_140f0f730
+    static __declspec(noinline) NiLight* CreateObject();          // sub_140f0f640
+    static __declspec(noinline) NiLight* Create();                // sub_140f0f730
 };
 
 static_assert(sizeof(NiAmbientLight) == 0x140, "NiAmbientLight layout");

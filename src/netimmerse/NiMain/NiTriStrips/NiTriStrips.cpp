@@ -14,6 +14,17 @@
 #include <stddef.h>
 #include "types/NiSkinInstance.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a4f418[];
+MADE_BY(NiTriBasedGeom, 0x138, 140f1f450);
+namespace made {
+namespace {
+struct NiTriStrips : NiTriBasedGeom {
+    __forceinline NiTriStrips() { vtable = NiTriStrips_vftable; }
+};
+}
+}  // namespace made
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiGeometry_CopyMembers_Thunk();  // 140f1f360
 extern "C" unsigned int DAT_14369a278;
@@ -35,14 +46,6 @@ extern "C" void NiTriBasedGeom_dtor(void** a);  // 140f1f3c0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_140f194a0 {
-    int* p;  // src: GUESS (low)
-    int old;  // src: GUESS (low)
-    TagScope_140f194a0(int* s /* src: GUESS (medium) */) : p(s), old(*s) { *p = 0x3D; }
-    ~TagScope_140f194a0() { *p = old; }
-};
-}
 
 // sub_140f19370  name: NiTriStrips::CreateClone  // src: FO4_PDB (NiTriStrips::CreateClone, vttail_end sim 0.63)
 // sub_140f19370: TLS-tagged allocate+construct NiTriStrips (0x138) and run sub_140f1f360 init; returns object.
@@ -216,18 +219,10 @@ NiTriStrips* NiTriStrips::DeletingDtor(unsigned int deleteFlags /* src: GUESS (h
 }
 
 // sub_140f194a0  name: NiTriStrips::CreateObject  // src: FO4_PDB (order: between 140f19370 and 140f19560; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 169, here 171)
-// Allocates and constructs a NiTriStrips (0x138 bytes) under the TLS tag scope guard at +0x768.
+// Makes one NiTriStrips.
 // static
 NiTriStrips* NiTriStrips::CreateObject() {
     SKD_FN(140f194a0);
-    ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(*(int*)&g_tls_index)];  // src: GUESS (medium)
-    TagScope_140f194a0 tag((int*)&base->memContext);  // src: GUESS (medium)
-    // MemoryManager::GetThreadScrapHeap
-    NiTriStrips* triStrips = (NiTriStrips*)MemoryManager::Instance().Allocate(0x138, 0, false);  // src: GUESS (medium)
-    if (triStrips) {
-        triStrips->Construct_140f1f450();
-        (*(void**)triStrips) = NiTriStrips_vftable;
-        return triStrips;
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiTriStrips*)new made::NiTriStrips;
 }

@@ -1,29 +1,23 @@
 // name: VampireLordEffect::Create  // src: GUESS (confidence: medium) (allocates 0x90-byte object via MemoryManager, calls init, installs vtable, returns it or null)
-// Allocates and constructs a VampireLordEffect (0x90 bytes) under a TLS tag scope; returns it or null.
-// Known callee: sub_1405baa30 = ActiveEffect::ActiveEffect (constructor-style init of the base).
+#include "new_object.h"
 #include "mem_context.h"
-#include "mem_context.h"
-#include "types/ActiveEffect.h"
-#include "types/VampireLordEffect.h"
-#include "types/MemoryManager.h"
-#include "types/MagicItem.h"
-#include <intrin.h>
-#include "types/TESObjectREFR.h"
-
-#include <stdint.h>
 #include "global_names.h"  // global names
-struct MemoryManager;
 
-extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1418f78e8[];
+MADE_BY_WITH(ActiveEffect, 0x90, 1405baa30, (void*, void*, void*), "PEAX00");
+namespace made {
+namespace {
+struct VampireLordEffect : ActiveEffect {
+    __forceinline VampireLordEffect(void* a0, void* a1, void* a2) : ActiveEffect(a0, a1, a2) { vtable = VampireLordEffect_vftable; }
+};
+}
+}  // namespace made
 
-extern "C" VampireLordEffect* sub_1405c7ca0(TESObjectREFR* initArg0 /* src: GUESS (low) (forwarded to effect init) */, MagicItem* initPtr /* src: GUESS (low) (forwarded to effect init) */, long long initArg2 /* src: GUESS (low) (forwarded to effect init) */) {
-    AutoMemContext tag(MC_GAME_EFFECTS);  // src: GUESS (medium) (RAII guard restoring the TLS allocation tag)
-    ActiveEffect* effect = (ActiveEffect*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (medium) (0x90-byte VampireLordEffect)
-    if (effect) {
-        effect->Construct(initArg0, initPtr, (void*)initArg2);  // src: GUESS (low)
-        *(void**)effect = VampireLordEffect_vftable;  // install vtable pointer
-        return (VampireLordEffect*)effect;  // src: GUESS (low)
-    }
-    return nullptr;
+struct VampireLordEffect;
+struct MagicItem;
+struct TESObjectREFR;
+// Makes one VampireLordEffect.
+extern "C" VampireLordEffect* sub_1405c7ca0(TESObjectREFR* initArg0 /* src: GUESS (low) (forwarded to effect init) */, MagicItem* initPtr /* src: GUESS (low) (forwarded to effect init) */, long long initArg2 /* src: GUESS (low) (forwarded to effect init) */) throw(...) {
+    AutoMemContext context(MC_GAME_EFFECTS);
+    return (VampireLordEffect*)new made::VampireLordEffect(initArg0, initPtr, (void*)initArg2);
 }

@@ -7,6 +7,9 @@
 #include <stdint.h>
 #include "types/TESForm.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(TESPackage, 0xE0, 140496ca0);
 struct MemoryManager;
 extern "C" char DAT_1418d44c0[];
 extern "C" char DAT_1417df350[];
@@ -20,18 +23,10 @@ struct Scope {
 }
 
 // sub_140496940  name: PackageCreator::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140496940: lazy-init MemoryManager, allocate 0xE0 bytes, construct object (returns ptr or 0)
+// Makes one TESPackage.
 TESForm* PackageCreator::CreateImpl_140496940() {
     SKD_FN(140496940);
-    try {
-        // allocate 0xE0-byte block from MemoryManager (sub_140cde250)
-        TESPackage* newPackage = static_cast<TESPackage*>(MemoryManager::Instance().Allocate(0xE0, 0, false));  // src: GUESS (medium)
-        if (newPackage)
-            return newPackage->Construct();
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (TESForm*)new made::TESPackage;
 }
 
 // sub_1404969f0  name: PackageCreator::~PackageCreator  // src: EXE (stores the vtables PackageCreator -> IFormFactory into its object in this order (RTTI))

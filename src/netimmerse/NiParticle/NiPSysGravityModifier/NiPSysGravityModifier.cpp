@@ -16,6 +16,9 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(NiPSysGravityModifier, 0x60, 140f9d550);
 
 namespace {
 // Struct_140f9d470_clonedSelf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -89,17 +92,6 @@ extern "C" float DAT_1420ced4c;
 extern "C" float DAT_1420ced50;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
-namespace {
-struct TagScope_140f9c680 {
-    volatile unsigned* slot;
-    unsigned old;
-    TagScope_140f9c680(volatile unsigned* s, unsigned v) : slot(s) {
-        old = *s;
-        *s = v;
-    }
-    ~TagScope_140f9c680() { *slot = old; }
-};
-}
 
 // sub_140f9c120  name: NiPSysGravityModifier::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // locals: src: GUESS (confidence: high) (named from their use)
@@ -520,13 +512,10 @@ NiPSysGravityModifier* NiPSysGravityModifier::DeletingDtor(unsigned int deleteFl
 }
 
 // sub_140f9c680  name: NiPSysGravityModifier::CreateObject  // src: FO4_PDB (NiPSysGravityModifier::CreateObject, obj order: same position between paired neighbours, sim 0.78)
-// sub_140f9c680: TLS-tagged (0x42) MM allocate of 0x60 bytes with optional init via sub_140f9d550.
+// Makes one NiPSysGravityModifier.
 // static
 NiPSysGravityModifier* NiPSysGravityModifier::CreateObject() {
     SKD_FN(140f9c680);
-    TagScope_140f9c680 tag(&tls_memContext, 0x42);
-    NiPSysGravityModifier* obj = (NiPSysGravityModifier*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
-    if (obj)
-        obj = obj->Construct_140f9d550();  // src: GUESS (low)
-    return obj;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysGravityModifier*)new made::NiPSysGravityModifier;
 }

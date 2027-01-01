@@ -12,6 +12,9 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(NiCollisionData, 0x78, 140f242c0);
 
 namespace {
 // Struct_140f23b90_savedQ1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -56,17 +59,6 @@ extern "C" void NiCollisionObject_CopyMembers(void*, void*, long long);  // 1415
 extern "C" long long NiCollisionData_SetModelSpaceABV(NiCollisionData* a, void* b);  // 140f23b00
 typedef int (*Fn140f23b90)(long long*);
 struct MemoryManager;
-extern "C" NiCollisionData* NiCollisionData_ctor_242c0(void* p);  // 140f242c0
-namespace {
-struct Obj {
-    char d[0x78];
-    Obj() { NiCollisionData_ctor_242c0(this); }
-    static void operator delete(void*) {}
-    static void* operator new(size_t n) {
-        return MemoryManager::Instance().Allocate(n, 0, false);
-    }
-};
-}
 
 // sub_140f23380  name: NiCollisionData::CopyMembers  // src: FO4_PDB (NiCollisionData::CopyMembers, obj order: same position between paired neighbours, sim 1.00)
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -223,11 +215,10 @@ __int64 NiCollisionData::FindCollisionProcessing(NiCollisionContactRecord* kIntr
 }
 
 // sub_140f243c0  name: NiCollisionData::Create  // src: GUESS (confidence: medium) (sets alloc tag 0x3d, allocates 0x78-byte object via MM pool, runs constructor routine)
-// sub_140f243c0: cloned from sub_140f236a0 (same instruction shape; address references re-pointed by shapeclone.py)
-// sub_140f243c0: under alloc-tag scope 0x3d, allocate 0x78 bytes from the MM pool and run the constructor routine on it.
+// Makes one NiCollisionData.
 // static
 void* NiCollisionData::Create() {
     SKD_FN(140f243c0);
-    AutoMemContext g(MC_GB_SYSTEM);
-    return new Obj;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return new made::NiCollisionData;
 }

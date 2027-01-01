@@ -16,6 +16,9 @@
 #include "types/NiParticlesData.h"
 #include "global_names.h"  // global names
 #include "types/Struct_140f09490_unk10_el.h"
+#include "new_object.h"
+
+MADE_BY(BSPSysRecycleBoundModifier, 0x50, 140fbf270);
 
 namespace {
 // Struct_140fbeeb0_lookup_fbf830_n: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -91,14 +94,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct MemoryManager;
 // 140cde250
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagScope_140fbf930 {
-    unsigned* slot;  // src: GUESS (low)
-    unsigned old;  // src: GUESS (low)
-    TagScope_140fbf930(unsigned* s /* src: GUESS (low) */, unsigned v /* src: GUESS (low) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140fbf930() { *slot = old; }
-};
-}
 
 // sub_140fbeeb0  name: BSPSysRecycleBoundModifier::CreateClone  // src: FO4_PDB (BSPSysRecycleBoundModifier::CreateClone, vttail_end sim 0.79)
 // NiPSysModifier subclass CreateClone (alloc 0x50 under tag 0x42, ctor sub_140fbf270, CopyMembers)
@@ -328,29 +323,19 @@ unsigned int BSPSysRecycleBoundModifier::CopyMembers_140fbefa0(BSPSysRecycleBoun
 }
 
 // sub_140fbf1d0  name: BSPSysRecycleBoundModifier::CreateObject  // src: FO4_PDB (BSPSysRecycleBoundModifier::CreateObject, obj order: same position between paired neighbours, sim 0.78)
-// sub_140fbf1d0: cloned from sub_140fb8b10 (same instruction shape; address references re-pointed by shapeclone.py)
-// sub_140fbf1d0: set TLS tag 0x42, lazy-init MM, allocate 0x50 bytes, construct via sub_140fbf270, restore tag.
+// Makes one BSPSysRecycleBoundModifier.
 // static
 BSPSysRecycleBoundModifier* BSPSysRecycleBoundModifier::CreateObject() {
     SKD_FN(140fbf1d0);
-    AutoMemContext tag(MC_GB_PARTICLES);
-    // 0x50-byte block is sized for BSPSysRecycleBoundModifier
-    BSPSysRecycleBoundModifier* allocation = static_cast<BSPSysRecycleBoundModifier*>(MemoryManager::Instance().Allocate(0x50, 0, false));  // src: GUESS (medium)
-    if (allocation)
-        allocation = allocation->Construct();  // constructs the object in the 0x50-byte block (src: GUESS (low))
-    return allocation;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (BSPSysRecycleBoundModifier*)new made::BSPSysRecycleBoundModifier;
 }
 
 // sub_140fbf930  name: BSPSysRecycleBoundModifier::Create  // src: GUESS (confidence: medium) (allocates 0x50 bytes via MemoryManager, then post-processes the result in a factory-like sequence)
-// sub_140fbf930: TLS-tagged once-init + 0x50-byte alloc, then post-process result via sub_140fbf270.
+// Makes one BSPSysRecycleBoundModifier.
 // static
 BSPSysRecycleBoundModifier* BSPSysRecycleBoundModifier::Create() {
     SKD_FN(140fbf930);
-    unsigned* threadTag = &tls_memContext;  // src: GUESS (medium)
-    // Temporarily tag the thread-local slot while the allocation runs; restored by TagScope_140fbf930.
-    TagScope_140fbf930 scope(threadTag, 0x42);
-    BSPSysRecycleBoundModifier* allocated = (BSPSysRecycleBoundModifier*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
-    if (allocated)
-        allocated = allocated->Construct();  // src: GUESS (low)
-    return allocated;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (BSPSysRecycleBoundModifier*)new made::BSPSysRecycleBoundModifier;
 }

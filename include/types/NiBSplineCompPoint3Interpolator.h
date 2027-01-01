@@ -192,7 +192,7 @@ struct NiBSplineCompPoint3Interpolator {
     float compScalarPoint3Range;              // 44  // src: GAMEBRYO_SRC +0x44 (old: unk44)
 
     // ---- class methods (classhdr.py) ----
-    static SKD_METHOD NiBSplineCompPoint3Interpolator* CreateObject(); // sub_140f794c0
+    static __declspec(noinline) NiBSplineCompPoint3Interpolator* CreateObject(); // sub_140f794c0
     SKD_METHOD NiBSplineCompPoint3Interpolator* Construct_140f79590(NiObject* splineData /* src: GUESS (low) */, int channelHandle /* src: GUESS (low) */, NiObject* basisData /* src: GUESS (low) */); // sub_140f79590
     SKD_METHOD NiBSplineCompPoint3Interpolator* Construct_140f795d0(unsigned int* ctorArg /* src: GUESS (low) */); // sub_140f795d0
     SKD_METHOD NiBSplineCompPoint3Interpolator* Destruct_140f79850(unsigned int deleteFlags /* src: GUESS (high) */); // sub_140f79850

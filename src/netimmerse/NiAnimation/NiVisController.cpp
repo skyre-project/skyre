@@ -12,6 +12,17 @@
 #include <stdint.h>
 #include "types/NiBoolInterpolator.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a5c0e0[];
+MADE_BY(NiBoolInterpController, 0x50, 140f98950);
+namespace made {
+namespace {
+struct NiVisController : NiBoolInterpController {
+    __forceinline NiVisController() { vtable = NiVisController_vftable; }
+};
+}
+}  // namespace made
 
 namespace {
 // Struct_140f8a340_timeAndFlags: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -45,19 +56,6 @@ extern "C" float DAT_141a53190;
 extern "C" char DAT_14331c4a8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
-namespace {
-// Sets the per-thread allocation tag to 0x3F for the scope and restores the previous tag on exit.
-struct TagScope_140f8a260 {
-    int* slot;  // src: GUESS (medium)
-    int old;  // src: GUESS (high)
-    TagScope_140f8a260() {
-        slot = (int*)(((char**)__readgsqword(0x58))[(*(int*)&g_tls_index)] + 0x768);
-        old = *slot;
-        *slot = 0x3F;
-    }
-    ~TagScope_140f8a260() { *slot = old; }
-};
-}
 
 // sub_140f8a130  name: NiVisController::CreateClone  // src: FO4_PDB (NiVisController::CreateClone, vttail_end sim 0.67)
 // Allocates an NiVisController (0x50 bytes) under a TLS tag scope, runs sub_140f98760 on it, and returns it.
@@ -202,17 +200,10 @@ NiVisController* NiVisController::DeletingDtor(unsigned int deleteFlags /* src: 
 }
 
 // sub_140f8a260  name: NiVisController::CreateObject  // src: FO4_PDB (order: between 140f8a130 and 140f8a310; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
-// sub_140f8a260: cloned from sub_140f69680 (same instruction shape; address references re-pointed by shapeclone.py)
-// sub_140f8a260: allocate and construct NiTransformController (0x50 bytes) under TLS tag 0x3F
+// Makes one NiVisController.
 // static
 NiVisController* NiVisController::CreateObject() {
     SKD_FN(140f8a260);
-    TagScope_140f8a260 tag;  // src: GUESS (medium)
-    NiBoolInterpController* controller = (NiBoolInterpController*)MemoryManager::Instance().Allocate(0x50ull, 0u, false);  // src: GUESS (medium)
-    if (controller) {
-        controller->Construct();  // src: GUESS (low)
-        *(void**)controller = NiVisController_vftable;
-        return (NiVisController*)controller;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiVisController*)new made::NiVisController;
 }

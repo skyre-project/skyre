@@ -32,34 +32,24 @@
 #include "global_names.h"  // global names
 
 // Opaque_14083e4a0_block: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14083e4a0_block;
 
 // Opaque_14083e7b0_mem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14083e7b0_mem;
 
 // Opaque_14083eaa0_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14083eaa0_obj;
 
 // Opaque_14083ed20_block: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14083ed20_block;
 
 // Opaque_140847270_alloc: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140847270_alloc;
 
 // Opaque_140847540_block: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140847540_block;
 
 // Opaque_1408477c0_mem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408477c0_mem;
 
 // Opaque_140847a00_mem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140847a00_mem;
 
 // Opaque_140848df0_alloc: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140848df0_alloc;
 
 // Opaque_1408493b0_newObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408493b0_newObj;
 
 namespace {
 // Struct_140843630_srcBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -180,6 +170,7 @@ extern "C" bool CombatMagicCasterScript_CheckShouldEquip(CombatInventoryItemMagi
 extern "C" void CombatInventoryItem_dtor_2cd30(CII* self);  // 14082cd30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 #include "game_heap_new.h"
+#include "new_object.h"
 namespace {
 // the copy that Clone builds: the CombatInventoryItem part by its copy constructor, then the magic part
 struct MagicItemCopyBase : GameHeapObject {
@@ -225,7 +216,6 @@ extern "C" bool CombatInventoryItemShout_CheckShouldEquip(CombatInventoryItem*, 
 extern "C" char DAT_14194a7a0[];
 // sub_14083d1d0: run CII_14083d1d0 base teardown on self; if (flag & 1) release with size 0x50; return self.
 struct CII_14083d1d0;
-extern "C" long long CombatMagicCasterParalyze_ctor_4caf0(CombatMagicCaster* ctorThis, CombatInventoryItemMagic* refObj);  // 14084caf0
 // Allocates a 0x50-byte CombatInventoryItemMagic and copy-constructs it from srcItem.
 struct CII_14083d300;
 extern "C" char DAT_14194a8c0[];
@@ -249,7 +239,6 @@ extern "C" char DAT_14194b360[];
 extern "C" char DAT_14194b498[];
 // sub_14083eef0: scalar deleting-dtor shape; base cleanup, optional sized free (0x50) when flag bit0 set, returns self.
 struct CII_14083eef0;
-extern "C" CombatMagicCaster* CombatMagicCasterTargetEffect_ctor(CombatMagicCaster* self, volatile long* target);  // 14084ccb0
 extern "C" char DAT_14194b630[];
 extern "C" bool CombatMagicCasterTargetEffect_CheckShouldEquip(char* a1, CombatInventoryItemMagicT* a2);  // 140837440
 // sub_14083f2b0: scalar deleting destructor for CII_14083f2b0 (dtor, then sized free of 0x50 bytes if flag bit0 set)
@@ -259,19 +248,12 @@ extern "C" char DAT_14194b788[];
 struct CII_14083f640;
 extern "C" char DAT_14194b920[];
 extern "C" char DAT_14194ba98[];
-namespace {
-struct Guard {
-    long long v;
-    ~Guard() {}
-};
-}
 extern "C" char DAT_14194bc30[];
 extern "C" bool CombatMagicCasterArmor_CheckShouldEquip(CombatController* self, CombatInventoryItemMagicT* other);  // 140836f60
 extern "C" char DAT_14194bf20[];
 extern "C" char DAT_14194c020[];
 extern "C" char DAT_14194c120[];
 extern "C" char DAT_14194c2b8[];
-extern "C" CombatMagicCaster* CombatMagicCasterBoundItem_ctor(CombatMagicCaster* self, volatile long* ref);  // 14084c840
 struct Obj_14084c840 {
     char d[0x20];
     Obj_14084c840(void* a);
@@ -330,7 +312,6 @@ extern "C" char DAT_14194d6b8[];
 struct CII_140844060;
 extern "C" char DAT_14194d798[];
 extern "C" char DAT_14194d8b8[];
-extern "C" CombatMagicCaster* CombatMagicCasterDisarm_ctor(CombatMagicCaster* self, volatile long* refObj);  // 14084c920
 extern "C" char DAT_14194d9d8[];
 extern "C" bool CombatMagicCasterDisarm_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatInventoryItemMagicT* owner);  // 140835d50
 extern "C" char DAT_14194dab8[];
@@ -348,7 +329,6 @@ struct CII_140845170;
 extern "C" char DAT_14194ddd8[];
 // Scalar deleting dtor wrapper: run dtor (sub_14082cd30); if flag&1, free 0x50-byte block; return self.
 struct CII_1408453d0;
-extern "C" void* CombatMagicCasterStagger_ctor(CombatMagicCaster* obj, volatile long* refCounted);  // 14084cbd0
 extern "C" char DAT_14194df78[];
 extern "C" bool CombatController_IsFleeing(char* a);  // 140561300
 // Deleting-dtor style wrapper: run base teardown on self, free 0x50-byte object if (flags & 1), return self.
@@ -361,7 +341,6 @@ extern "C" char DAT_14194e238[];
 extern "C" char DAT_14194e338[];
 // Scalar deleting dtor thunk for CII_140846050 (size 0x50): base dtor, then optional sized free when flags&1.
 struct CII_140846050;
-extern "C" CombatInventoryItemMagicT* CombatInventoryItemMagicT_ctor_4cc40(CombatInventoryItemMagicT* self, volatile long* holder);  // 14084cc40
 extern "C" char DAT_14194e458[];
 extern "C" bool CombatMagicCasterSummon_CheckShouldEquip(void* a, void* b);  // 1408356e0
 // sub_140846390: deleting-dtor style wrapper; runs sub_14082cd30(this), frees 0x50-byte block if (flags&1), returns this.
@@ -407,19 +386,13 @@ struct CII_1408492a0;
 extern "C" char DAT_14194f718[];
 extern "C" char DAT_14194f838[];
 
+MADE_BY_WITH(CombatMagicCasterScript, 0x20, 14084cb60, (void*), "PEAX");
+
 // sub_14083c550  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterScript>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterScript>::CreateCaster, vtable sim 0.60)
-// sub_14083c550: lazy-init MM singleton, allocate 0x20 bytes, forward to sub_14084cb60(obj, a1) or return 0.
+// Makes one CombatMagicCasterScript.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_CombatMagicCasterScript() {
     SKD_FN(14083c550);
-    try {
-        // Initialise the memory manager once; state 2 means it is ready.
-        Struct_14084cb60* obj = (Struct_14084cb60*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-        if (obj)
-            return ((long long)CombatMagicCasterScript_ctor(obj, (volatile long*)this));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterScript(this);
 }
 
 // sub_14083c5e0  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterScript>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemScroll@@VCombatMagicCasterScript@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemScroll@@VCombatMagicCasterScript@@)
@@ -464,17 +437,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_14083c7a0  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterScript>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterScript>::CreateCaster, vtable sim 0.60)
-// Lazy-init MM singleton, allocate 0x20 bytes, and forward the allocation with a1 to sub_14084cb60 (NULL if alloc fails).
+// Makes one CombatMagicCasterScript.
 void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_CombatMagicCasterScript() {
     SKD_FN(14083c7a0);
-    try {
-        Struct_14084cb60* block = (Struct_14084cb60*)MemoryManager::Instance().Allocate(0x20, 0u, false);  // src: GUESS (medium) raw 0x20-byte allocation from MemoryManager::GetThreadScrapHeap
-        if (block)
-            return CombatMagicCasterScript_ctor(block, (volatile long*)this);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return new made::CombatMagicCasterScript(this);
 }
 
 struct MagicItemCopy_14083c830 : MagicItemCopy {
@@ -499,17 +465,10 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemPotion_Comba
 }
 
 // sub_14083c9b0  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterScript>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterScript>::CreateCaster, vtable sim 0.60)
-// sub_14083c9b0: lazy-init MM singleton, allocate 0x20 bytes, forward to sub_14084cb60(ptr, a1) or return 0.
+// Makes one CombatMagicCasterScript.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatMagicCasterScript() {
     SKD_FN(14083c9b0);
-    try {
-        Struct_14084cb60* alloc = (Struct_14084cb60*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-        if (alloc)
-            return ((long long)CombatMagicCasterScript_ctor(alloc, (volatile long*)this));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterScript(this);
 }
 
 struct MagicItemCopy_14083ca40 : MagicItemCopy {
@@ -573,17 +532,10 @@ bool CombatInventoryItemMagicT::CheckShouldEquip(CombatInventoryItemMagicT* acto
 }
 
 // sub_14083cfd0  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterScript>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterScript>::CreateCaster, vtable sim 0.60)
-// sub_14083cfd0: lazy-init MM singleton, allocate 0x20 bytes, and call sub_14084cb60(alloc, a1) if non-null (else return 0).
+// Makes one CombatMagicCasterScript.
 void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatMagicCasterScript() {
     SKD_FN(14083cfd0);
-    try {
-        Struct_14084cb60* alloc = (Struct_14084cb60*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) (0x20-byte allocation)
-        if (alloc)
-            return CombatMagicCasterScript_ctor(alloc, (volatile long*)this);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return new made::CombatMagicCasterScript(this);
 }
 
 struct MagicItemCopy_14083d060 : MagicItemCopy {
@@ -618,18 +570,13 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
     return (CombatInventoryItemMagicT*)self;
 }
 
+MADE_BY_WITH(CombatMagicCasterParalyze, 0x20, 14084caf0, (void*), "PEAX");
+
 // sub_14083d270  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterParalyze>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterParalyze>::CreateCaster, vtable sim 0.60)
-// sub_14083d270: lazy-init MM, allocate 0x20-byte object, construct via sub_14084caf0(obj, a1); null on failure.
+// Makes one CombatMagicCasterParalyze.
 void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_CombatMagicCasterParalyze() {
     SKD_FN(14083d270);
-    try {
-        CombatMagicCasterParalyze* object = (CombatMagicCasterParalyze*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-        if (object)
-            return ((void*)CombatMagicCasterParalyze_ctor_4caf0(object, (CombatInventoryItemMagic*)this));
-        return 0;  // allocation failed
-    } catch (...) {
-        throw;
-    }
+    return new made::CombatMagicCasterParalyze(this);
 }
 
 struct MagicItemCopy_14083d300 : MagicItemCopy {
@@ -666,13 +613,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_14083d580  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterParalyze>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterParalyze>::CreateCaster, vtable sim 0.60)
-// sub_14083d580: lazy-init MM singleton, allocate 0x20 bytes, construct via sub_14084caf0 (or return 0).
+// Makes one CombatMagicCasterParalyze.
 __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_CombatMagicCasterParalyze() {
     SKD_FN(14083d580);
-    CombatMagicCaster* mem = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) (allocated 0x20-byte object)
-    if (mem)
-        return CombatMagicCasterParalyze_ctor_4caf0((CombatMagicCaster*)mem, (CombatInventoryItemMagic*)this);
-    return 0;
+    return (__int64)new made::CombatMagicCasterParalyze(this);
 }
 
 struct MagicItemCopy_14083d610 : MagicItemCopy {
@@ -697,19 +641,10 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemPotion_Comba
 }
 
 // sub_14083d820  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterParalyze>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterParalyze>::CreateCaster, vtable sim 0.60)
-// sub_14083d820: lazy-init MM singleton, allocate 0x20 bytes, forward to sub_14084caf0 (else 0)
+// Makes one CombatMagicCasterParalyze.
 __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatMagicCasterParalyze() {
     SKD_FN(14083d820);
-    try {
-        // MemoryManager::OneTimeInit runs once; the guard value 2 means already initialised
-        // 0x20-byte block from the memory manager (MemoryManager::GetThreadScrapHeap per known names)
-        CombatMagicCaster* block = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-        if (block)
-            return CombatMagicCasterParalyze_ctor_4caf0((CombatMagicCaster*)block, (CombatInventoryItemMagic*)this);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (__int64)new made::CombatMagicCasterParalyze(this);
 }
 
 struct MagicItemCopy_14083d8b0 : MagicItemCopy {
@@ -745,17 +680,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_14083db00  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterParalyze>::CreateCaster  // src: LE_MAP (by vtable slot, confidence: high: slot 0x15 of CombatInventoryItemMagic; the LE vtable of the class has the same number of slots and this function there; 60 of 60 other sourced functions in this slot have the name)
-// sub_14083db00: lazy-init MM singleton, allocate 0x20 bytes, construct via sub_14084caf0 (or return 0).
+// Makes one CombatMagicCasterParalyze.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMagicCasterParalyze() {
     SKD_FN(14083db00);
-    try {
-        CombatMagicCaster* obj = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-        if (obj)
-            return CombatMagicCasterParalyze_ctor_4caf0((CombatMagicCaster*)obj, (CombatInventoryItemMagic*)this);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterParalyze(this);
 }
 
 struct MagicItemCopy_14083db90 : MagicItemCopy {
@@ -794,18 +722,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_14083dda0  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterParalyze>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterParalyze>::CreateCaster, vtable sim 0.60)
-// Lazy-init guard, allocate 0x20 bytes from the MM singleton, forward to sub_14084caf0 or return 0.
+// Makes one CombatMagicCasterParalyze.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatMagicCasterParalyze() {
     SKD_FN(14083dda0);
-    try {
-        // One-time MM init; state 2 means already initialised.
-        CombatMagicCaster* obj = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-        if (obj)
-            return CombatMagicCasterParalyze_ctor_4caf0((CombatMagicCaster*)obj, (CombatInventoryItemMagic*)this);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterParalyze(this);
 }
 
 struct MagicItemCopy_14083de30 : MagicItemCopy {
@@ -865,19 +785,13 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemScroll_Comba
     return CombatInventoryItemMagic_CheckShouldEquip() && CombatMagicCasterReanimate_CheckShouldEquip(controller, this);
 }
 
+MADE_BY_WITH(CombatMagicCasterReanimate, 0x30, 140837660, (void*), "PEAX");
+
 // sub_14083e4a0  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterReanimate>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterReanimate>::CreateCaster, vtable sim 0.71)
-// sub_14083e4a0: lazy-init MM guard, allocate 0x30 bytes, and forward to sub_140837660 (0 if alloc failed)
+// Makes one CombatMagicCasterReanimate.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_CombatMagicCasterReanimate() {
     SKD_FN(14083e4a0);
-    volatile CombatInventoryItemMagicT* owner /* src: GUESS (low) */ = this;
-    try {
-        Opaque_14083e4a0_block* block = (Opaque_14083e4a0_block*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
-        if (block)
-            return ((long long)((CombatMagicCasterReanimate*)block)->Construct((volatile long*)owner));
-    } catch (...) {
-        throw;
-    }
-    return 0;
+    return (long long)new made::CombatMagicCasterReanimate(this);
 }
 
 struct MagicItemCopy_14083e530 : MagicItemCopy {
@@ -911,19 +825,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_14083e7b0  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterReanimate>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterReanimate>::CreateCaster, vtable sim 0.71)
-// sub_14083e7b0: lazily init the MM singleton once, allocate 0x30 bytes and construct via sub_140837660 (null on failure).
+// Makes one CombatMagicCasterReanimate.
 void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatMagicCasterReanimate() {
     SKD_FN(14083e7b0);
-    volatile CombatInventoryItemMagicT* refCount /* src: GUESS (low) */ = this;
-    try {
-        // Init the memory manager once; state 2 means already initialised.
-        Opaque_14083e7b0_mem* mem = (Opaque_14083e7b0_mem*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
-        if (mem)
-            return ((CombatMagicCasterReanimate*)mem)->Construct((volatile long*)refCount);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return new made::CombatMagicCasterReanimate(this);
 }
 
 struct MagicItemCopy_14083e840 : MagicItemCopy {
@@ -960,20 +865,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_14083eaa0  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterReanimate>::CreateCaster  // src: LE_MAP (by vtable slot, confidence: high: slot 0x15 of CombatInventoryItemMagic; the LE vtable of the class has the same number of slots and this function there; 60 of 60 other sourced functions in this slot have the name)
-// sub_14083eaa0: lazy-init MM singleton, allocate 0x30 bytes, forward to sub_140837660 or return 0.
+// Makes one CombatMagicCasterReanimate.
 __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMagicCasterReanimate() {
     SKD_FN(14083eaa0);
-    volatile CombatInventoryItemMagicT* ctx /* src: GUESS (low) */ = this;
-    try {
-        // DAT_14369ac98 is a one-time init guard; 2 means the MM singleton is ready.
-        // sub_140cde250 is MemoryManager::GetThreadScrapHeap (allocation); 0x30 is the caster size.
-        Opaque_14083eaa0_obj* obj = (Opaque_14083eaa0_obj*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
-        if (obj)
-            return ((__int64)((CombatMagicCasterReanimate*)obj)->Construct((volatile long*)ctx));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (__int64)new made::CombatMagicCasterReanimate(this);
 }
 
 // sub_14083eb30  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterReanimate>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemShout@@VCombatMagicCasterReanimate@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemShout@@VCombatMagicCasterReanimate@@)
@@ -1004,14 +899,10 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemShout_Combat
 }
 
 // sub_14083ed20  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterReanimate>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterReanimate>::CreateCaster, vtable sim 0.71)
-// Lazy-init MM allocate 0x30 bytes; if non-null, forward to sub_140837660(obj, a1), else return 0.
+// Makes one CombatMagicCasterReanimate.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatMagicCasterReanimate() {
     SKD_FN(14083ed20);
-    volatile CombatInventoryItemMagicT* param /* src: GUESS (low) */ = this;
-    Opaque_14083ed20_block* block = (Opaque_14083ed20_block*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) 0x30-byte allocation
-    if (block)
-        return ((long long)((CombatMagicCasterReanimate*)block)->Construct((volatile long*)param));
-    return 0;
+    return (long long)new made::CombatMagicCasterReanimate(this);
 }
 
 namespace {
@@ -1072,19 +963,13 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
     return (CombatInventoryItemMagicT*)self;
 }
 
+MADE_BY_WITH(CombatMagicCasterTargetEffect, 0x20, 14084ccb0, (void*), "PEAX");
+
 // sub_14083f070  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterTargetEffect>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterTargetEffect>::CreateCaster, vtable sim 0.60)
-// sub_14083f070: lazy-init MM singleton guard, allocate 0x20 bytes, forward to sub_14084ccb0 (else return 0).
+// Makes one CombatMagicCasterTargetEffect.
 void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_CombatMagicCasterTargetEffect() {
     SKD_FN(14083f070);
-    try {
-        // MemoryManager::GetThreadScrapHeap: 0x20-byte allocation
-        CombatMagicCasterTargetEffect* block = (CombatMagicCasterTargetEffect*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-        if (block)
-            return CombatMagicCasterTargetEffect_ctor(block, (volatile long*)this);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return new made::CombatMagicCasterTargetEffect(this);
 }
 
 // sub_14083f110  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterTargetEffect>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemScroll@@VCombatMagicCasterTargetEffect@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemScroll@@VCombatMagicCasterTargetEffect@@)
@@ -1135,17 +1020,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_14083f390  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterTargetEffect>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterTargetEffect>::CreateCaster, vtable sim 0.60)
-// sub_14083f390: lazy-init MM singleton, allocate 0x20 bytes, forward to sub_14084ccb0 if non-null.
+// Makes one CombatMagicCasterTargetEffect.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_CombatMagicCasterTargetEffect() {
     SKD_FN(14083f390);
-    try {
-        CombatMagicCaster* block = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) 0x20-byte allocation from MM
-        if (block)
-            return ((long long)CombatMagicCasterTargetEffect_ctor((CombatMagicCaster*)block, (volatile long*)this));  // CombatMagicCasterTargetEffect ctor
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterTargetEffect(this);
 }
 
 // sub_14083f430  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterTargetEffect>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemPotion@@VCombatMagicCasterTargetEffect@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemPotion@@VCombatMagicCasterTargetEffect@@)
@@ -1194,18 +1072,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_14083f720  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterTargetEffect>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterTargetEffect>::CreateCaster, vtable sim 0.60)
-// sub_14083f720: lazy-init MM singleton, allocate 0x20 bytes, forward to sub_14084ccb0 if allocation succeeded.
+// Makes one CombatMagicCasterTargetEffect.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatMagicCasterTargetEffect() {
     SKD_FN(14083f720);
-    try {
-        // MemoryManager::GetThreadScrapHeap: allocates the 0x20-byte block
-        CombatMagicCaster* mem = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-        if (mem)
-            return ((long long)CombatMagicCasterTargetEffect_ctor((CombatMagicCaster*)mem, (volatile long*)this));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterTargetEffect(this);
 }
 
 // sub_14083f7c0  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterTargetEffect>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemStaff@@VCombatMagicCasterTargetEffect@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemStaff@@VCombatMagicCasterTargetEffect@@)
@@ -1251,18 +1121,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_14083fa10  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterTargetEffect>::CreateCaster  // src: LE_MAP (by vtable slot, confidence: high: slot 0x15 of CombatInventoryItemMagic; the LE vtable of the class has the same number of slots and this function there; 60 of 60 other sourced functions in this slot have the name)
-// sub_14083fa10: lazy-init MM singleton, allocate 0x20 bytes, construct via sub_14084ccb0 or return null.
+// Makes one CombatMagicCasterTargetEffect.
 void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMagicCasterTargetEffect() {
     SKD_FN(14083fa10);
-    try {
-        // Run the one-time MemoryManager init unless the once-flag is already set to 2.
-        CombatMagicCasterTargetEffect* allocation = (CombatMagicCasterTargetEffect*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-        if (allocation)
-            return CombatMagicCasterTargetEffect_ctor(allocation, (volatile long*)this);
-        return nullptr;
-    } catch (...) {
-        throw;
-    }
+    return new made::CombatMagicCasterTargetEffect(this);
 }
 
 // sub_14083fb30  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterTargetEffect>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemShout@@VCombatMagicCasterTargetEffect@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemShout@@VCombatMagicCasterTargetEffect@@)
@@ -1295,15 +1157,10 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemShout_Combat
 }
 
 // sub_14083fda0  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterTargetEffect>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterTargetEffect>::CreateCaster, vtable sim 0.60)
-// sub_14083fda0: lazy-init the MM singleton, allocate 0x20 bytes, and forward the block to sub_14084ccb0.
+// Makes one CombatMagicCasterTargetEffect.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatMagicCasterTargetEffect() {
     SKD_FN(14083fda0);
-    Guard g = {((long long)this)};
-    // one-time init of the MM singleton; state 2 means already initialised
-    CombatMagicCaster* block = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-    if (block)
-        return ((long long)CombatMagicCasterTargetEffect_ctor((CombatMagicCaster*)block, (volatile long*)this));
-    return 0;
+    return (long long)new made::CombatMagicCasterTargetEffect(this);
 }
 
 // sub_14083fe40  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterTargetEffect>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemMagic@@VCombatMagicCasterTargetEffect@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemMagic@@VCombatMagicCasterTargetEffect@@)
@@ -1336,19 +1193,13 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemMagic_Combat
     return ((bool (*)(void*, void*))CombatInventoryItemMagic_CheckShouldEquip)(this, second) && CombatMagicCasterTargetEffect_CheckShouldEquip((char*)second, this);
 }
 
+MADE_BY_WITH(CombatMagicCasterArmor, 0x20, 14084c7d0, (void*), "PEAX");
+
 // sub_140840160  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterArmor>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterArmor>::CreateCaster, vtable sim 0.60)
-// sub_140840160: lazy-init MM singleton, allocate 0x20 bytes, forward to sub_14084c7d0 or return 0.
+// Makes one CombatMagicCasterArmor.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_CombatMagicCasterArmor() {
     SKD_FN(140840160);
-    try {
-        // MemoryManager is lazily initialised; state 2 means it is ready.
-        CombatMagicCasterArmor* block = (CombatMagicCasterArmor*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-        if (block)
-            return (long long)block->Construct((volatile long*)this);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterArmor(this);
 }
 
 // sub_1408402b0  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterArmor>::CheckShouldEquip  // src: LE_MAP (by vtable slot, confidence: high: slot 0xf of CombatInventoryItem; the LE vtable of the class has the same number of slots and this function there; 26 of 26 other sourced functions in this slot have the name)
@@ -1359,19 +1210,10 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemScroll_Comba
 }
 
 // sub_140840440  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterArmor>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterArmor>::CreateCaster, vtable sim 0.60)
-// sub_140840440: lazy-init MM singleton, allocate 0x20 bytes, forward to sub_14084c7d0 (else return 0).
+// Makes one CombatMagicCasterArmor.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_CombatMagicCasterArmor() {
     SKD_FN(140840440);
-    try {
-        // Run the MM init once; the flag at DAT_14369ac98 == 2 means already initialised.
-        CombatMagicCasterArmor* block = (CombatMagicCasterArmor*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-        if (block)
-            // Known as CombatMagicCasterArmor::CombatMagicCasterArmor: builds the caster in the block for this.
-            return (long long)block->Construct((volatile long*)this);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterArmor(this);
 }
 
 // sub_1408404d0  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterArmor>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemPotion@@VCombatMagicCasterArmor@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemPotion@@VCombatMagicCasterArmor@@)
@@ -1422,17 +1264,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_140840750  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterArmor>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterArmor>::CreateCaster, vtable sim 0.60)
-// sub_140840750: lazy-init MM singleton, allocate 0x20 bytes, forward to sub_14084c7d0 (else return 0).
+// Makes one CombatMagicCasterArmor.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatMagicCasterArmor() {
     SKD_FN(140840750);
-    try {
-        CombatMagicCasterArmor* obj = (CombatMagicCasterArmor*)MemoryManager::Instance().Allocate(0x20ULL, 0, false);  // src: GUESS (medium)
-        if (obj)
-            return (long long)obj->Construct((volatile long*)this);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterArmor(this);
 }
 
 // sub_1408407e0  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterArmor>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemStaff@@VCombatMagicCasterArmor@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemStaff@@VCombatMagicCasterArmor@@)
@@ -1466,18 +1301,10 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemStaff_Combat
 }
 
 // sub_1408409f0  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterArmor>::CreateCaster  // src: LE_MAP (by vtable slot, confidence: high: slot 0x15 of CombatInventoryItemMagic; the LE vtable of the class has the same number of slots and this function there; 60 of 60 other sourced functions in this slot have the name)
-// sub_1408409f0: lazy-init MM singleton, allocate 0x20 bytes, and forward to sub_14084c7d0 (returns 0 if alloc fails).
+// Makes one CombatMagicCasterArmor.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMagicCasterArmor() {
     SKD_FN(1408409f0);
-    try {
-        // Run the MM singleton init once; state 2 means already initialised.
-        CombatMagicCasterArmor* block = (CombatMagicCasterArmor*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-        if (block)
-            return (long long)block->Construct((volatile long*)this);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterArmor(this);
 }
 
 // sub_140840a80  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterArmor>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemShout@@VCombatMagicCasterArmor@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemShout@@VCombatMagicCasterArmor@@)
@@ -1526,19 +1353,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_140840d40  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterArmor>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterArmor>::CreateCaster, vtable sim 0.60)
-// sub_140840d40: lazy-init MM singleton, allocate 0x20 bytes, and dispatch to sub_14084c7d0(v, a1) (0 if alloc fails).
+// Makes one CombatMagicCasterArmor.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatMagicCasterArmor() {
     SKD_FN(140840d40);
-    try {
-        // 0x20-byte block from the MemoryManager; null means the allocation failed
-        CombatMagicCasterArmor* allocated = (CombatMagicCasterArmor*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-        if (allocated)
-            return (long long)allocated->Construct((volatile long*)this);
-        else
-            return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterArmor(this);
 }
 
 // sub_140840e00  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterArmor>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemMagic@@VCombatMagicCasterArmor@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemMagic@@VCombatMagicCasterArmor@@)
@@ -1631,18 +1449,13 @@ unsigned long long* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemS
     return ((unsigned long long*)this);  // src: GUESS (low)
 }
 
+MADE_BY_WITH(CombatMagicCasterBoundItem, 0x20, 14084c840, (void*), "PEAX");
+
 // sub_1408412a0  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterBoundItem>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterBoundItem>::CreateCaster, vtable sim 0.60)
-// sub_1408412a0: lazy-init MM allocate 0x20 bytes, then forward result and a1 to sub_14084c840.
+// Makes one CombatMagicCasterBoundItem.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_CombatMagicCasterBoundItem() {
     SKD_FN(1408412a0);
-    try {
-        CombatMagicCaster* alloc = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) MemoryManager allocation of 0x20 bytes
-        if (alloc)
-            return ((long long)CombatMagicCasterBoundItem_ctor((CombatMagicCaster*)alloc, (volatile long*)this));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterBoundItem(this);
 }
 
 // sub_140841330  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterBoundItem>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemPotion@@VCombatMagicCasterBoundItem@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemPotion@@VCombatMagicCasterBoundItem@@)
@@ -1690,17 +1503,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_140841550  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterBoundItem>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterBoundItem>::CreateCaster, vtable sim 0.60)
-// sub_140841550: lazy-init MM singleton, allocate 0x20 bytes, forward to sub_14084c840 (0 on failure)
+// Makes one CombatMagicCasterBoundItem.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatMagicCasterBoundItem() {
     SKD_FN(140841550);
-    try {
-        CombatMagicCaster* allocated = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-        if (allocated)
-            return ((long long)CombatMagicCasterBoundItem_ctor((CombatMagicCaster*)allocated, (volatile long*)this));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterBoundItem(this);
 }
 
 // sub_1408415e0  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterBoundItem>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemStaff@@VCombatMagicCasterBoundItem@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemStaff@@VCombatMagicCasterBoundItem@@)
@@ -1742,17 +1548,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_1408417f0  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterBoundItem>::CreateCaster  // src: LE_MAP (by vtable slot, confidence: high: slot 0x15 of CombatInventoryItemMagic; the LE vtable of the class has the same number of slots and this function there; 60 of 60 other sourced functions in this slot have the name)
-// sub_1408417f0: lazy-init MM singleton once-flag, alloc 0x20 bytes, forward to sub_14084c840 if non-null.
+// Makes one CombatMagicCasterBoundItem.
 __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMagicCasterBoundItem() {
     SKD_FN(1408417f0);
-    try {
-        CombatMagicCaster* alloc = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) 0x20-byte allocation from MM
-        if (alloc)
-            return ((__int64)CombatMagicCasterBoundItem_ctor((CombatMagicCaster*)alloc, (volatile long*)this));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (__int64)new made::CombatMagicCasterBoundItem(this);
 }
 
 // sub_140841880  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterBoundItem>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemShout@@VCombatMagicCasterBoundItem@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemShout@@VCombatMagicCasterBoundItem@@)
@@ -1792,18 +1591,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_140841ad0  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterBoundItem>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterBoundItem>::CreateCaster, vtable sim 0.60)
-// sub_140841ad0: lazy-init MM singleton, allocate 0x20 bytes, forward a1 to sub_14084c840 (else return 0).
+// Makes one CombatMagicCasterBoundItem.
 __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatMagicCasterBoundItem() {
     SKD_FN(140841ad0);
-    try {
-        // Run MM singleton init once; the flag is checked against 2.
-        CombatMagicCaster* block = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-        if (block)
-            return ((__int64)CombatMagicCasterBoundItem_ctor((CombatMagicCaster*)block, (volatile long*)this));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (__int64)new made::CombatMagicCasterBoundItem(this);
 }
 
 // sub_140841b60  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterBoundItem>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemMagic@@VCombatMagicCasterBoundItem@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemMagic@@VCombatMagicCasterBoundItem@@)
@@ -1838,19 +1629,13 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemMagic_Combat
     return CombatInventoryItemMagic_CheckShouldEquip() && CombatMagicCasterBoundItem_CheckShouldEquip(second, this);
 }
 
+MADE_BY_WITH(CombatMagicCasterInvisibility, 0x20, 14084c990, (void*), "PEAX");
+
 // sub_140841da0  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterInvisibility>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterInvisibility>::CreateCaster, vtable sim 0.60)
-// sub_140841da0: lazy-init MM singleton, allocate 0x20 bytes, forward a1 to sub_14084c990 (else return 0)
+// Makes one CombatMagicCasterInvisibility.
 void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_CombatMagicCasterInvisibility() {
     SKD_FN(140841da0);
-    try {
-        // one-time MemoryManager init guard (state 2 = ready)
-        Struct_14084c990* alloc = (Struct_14084c990*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-        if (alloc)
-            return CombatMagicCasterInvisibility_ctor_4c990(alloc, (CombatInventoryItemMagic*)this);
-        return nullptr;
-    } catch (...) {
-        throw;
-    }
+    return new made::CombatMagicCasterInvisibility(this);
 }
 
 // sub_140841e30  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterInvisibility>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemScroll@@VCombatMagicCasterInvisibility@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemScroll@@VCombatMagicCasterInvisibility@@)
@@ -1894,19 +1679,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_140842080  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterInvisibility>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterInvisibility>::CreateCaster, vtable sim 0.60)
-// sub_140842080: lazy-init MM singleton, alloc 0x20 bytes, forward to sub_14084c990(obj, a1); else return 0.
+// Makes one CombatMagicCasterInvisibility.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_CombatMagicCasterInvisibility() {
     SKD_FN(140842080);
-    try {
-        // Initialise the memory manager once before allocating.
-        Struct_14084c990* allocated = (Struct_14084c990*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-        if (allocated)
-            // Constructs a CombatMagicCasterInvisibility in the new block (per known callee name).
-            return ((long long)CombatMagicCasterInvisibility_ctor_4c990(allocated, (CombatInventoryItemMagic*)this));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterInvisibility(this);
 }
 
 // sub_140842140  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterInvisibility>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemPotion@@VCombatMagicCasterInvisibility@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemPotion@@VCombatMagicCasterInvisibility@@)
@@ -1996,18 +1772,10 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemStaff_Combat
 }
 
 // sub_140842630  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterInvisibility>::CreateCaster  // src: LE_MAP (by vtable slot, confidence: high: slot 0x15 of CombatInventoryItemMagic; the LE vtable of the class has the same number of slots and this function there; 60 of 60 other sourced functions in this slot have the name)
-// sub_140842630: lazy-init MM singleton guard, allocate 0x20 bytes, and forward to sub_14084c990 with a1.
+// Makes one CombatMagicCasterInvisibility.
 void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMagicCasterInvisibility() {
     SKD_FN(140842630);
-    try {
-        // MemoryManager one-time this, guarded by DAT_14369ac98 == 2
-        Struct_14084c990* block = (Struct_14084c990*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-        if (block)
-            return CombatMagicCasterInvisibility_ctor_4c990(block, (CombatInventoryItemMagic*)this);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return new made::CombatMagicCasterInvisibility(this);
 }
 
 // sub_1408426c0  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterInvisibility>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemShout@@VCombatMagicCasterInvisibility@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemShout@@VCombatMagicCasterInvisibility@@)
@@ -2055,17 +1823,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_140842920  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterInvisibility>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterInvisibility>::CreateCaster, vtable sim 0.60)
-// sub_140842920: lazy-init MM allocate (0x20 bytes) and forward to sub_14084c990 if non-null, else return 0.
+// Makes one CombatMagicCasterInvisibility.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatMagicCasterInvisibility() {
     SKD_FN(140842920);
-    try {
-        Struct_14084c990* mem = (Struct_14084c990*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-        if (mem)
-            return ((long long)CombatMagicCasterInvisibility_ctor_4c990(mem, (CombatInventoryItemMagic*)this));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterInvisibility(this);
 }
 
 // sub_1408429d0  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterInvisibility>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemMagic@@VCombatMagicCasterInvisibility@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemMagic@@VCombatMagicCasterInvisibility@@)
@@ -2645,18 +2406,13 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemMagic_Combat
     return CombatInventoryItemMagic_CheckShouldEquip() && CombatMagicCasterCloak_CheckShouldEquip(second, this);
 }
 
+MADE_BY_WITH(CombatMagicCasterDisarm, 0x20, 14084c920, (void*), "PEAX");
+
 // sub_1408446f0  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterDisarm>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterDisarm>::CreateCaster, vtable sim 0.60)
-// Lazy-init MM singleton, allocate 0x20 bytes, forward (alloc, a1) to sub_14084c920; else return 0.
+// Makes one CombatMagicCasterDisarm.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_CombatMagicCasterDisarm() {
     SKD_FN(1408446f0);
-    try {
-        CombatMagicCasterDisarm* allocated = (CombatMagicCasterDisarm*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (high)
-        if (allocated)
-            return ((long long)CombatMagicCasterDisarm_ctor(allocated, (volatile long*)this));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterDisarm(this);
 }
 
 struct MagicItemCopy_140844770 : MagicItemCopy {
@@ -2683,19 +2439,10 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemScroll_Comba
 }  // src: GUESS (confidence: low) (read off the code: ctx -> CombatInventoryItemMagicT)
 
 // sub_140844980  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterDisarm>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterDisarm>::CreateCaster, vtable sim 0.60)
-// sub_140844980: lazy-init MM singleton, allocate 0x20 bytes, forward to sub_14084c920(p, a1); else return 0.
+// Makes one CombatMagicCasterDisarm.
 long long CombatInventoryItemMagicT::Create_140844980() {
     SKD_FN(140844980);
-    try {
-        // MemoryManager::GetThreadScrapHeap: allocate a 0x20-byte block
-        CombatMagicCasterDisarm* allocation = (CombatMagicCasterDisarm*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) holds the new block
-        if (allocation)
-            // sub_14084c920 is CombatMagicCasterDisarm's constructor; it initialises the new block from this
-            return ((long long)CombatMagicCasterDisarm_ctor(allocation, (volatile long*)this));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterDisarm(this);
 }
 
 struct MagicItemCopy_140844a00 : MagicItemCopy {
@@ -2722,17 +2469,10 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemPotion_Comba
 }
 
 // sub_140844c80  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterDisarm>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterDisarm>::CreateCaster, vtable sim 0.60)
-// sub_140844c80: lazy-init MM singleton, allocate 0x20 bytes, construct via sub_14084c920 (returns 0 on alloc failure)
+// Makes one CombatMagicCasterDisarm.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatMagicCasterDisarm() {
     SKD_FN(140844c80);
-    try {
-        CombatMagicCasterDisarm* mem = (CombatMagicCasterDisarm*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) 0x20-byte allocation
-        if (mem)
-            return ((long long)CombatMagicCasterDisarm_ctor(mem, (volatile long*)this));  // placement ctor (CombatMagicCasterDisarm, known name)
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterDisarm(this);
 }
 
 struct MagicItemCopy_140844d00 : MagicItemCopy {
@@ -2767,17 +2507,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_140844ee0  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterDisarm>::CreateCaster  // src: LE_MAP (by vtable slot, confidence: high: slot 0x15 of CombatInventoryItemMagic; the LE vtable of the class has the same number of slots and this function there; 60 of 60 other sourced functions in this slot have the name)
-// sub_140844ee0: ensure MM singleton init, allocate 0x20 bytes, and forward to sub_14084c920 (returns 0 on alloc failure).
+// Makes one CombatMagicCasterDisarm.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMagicCasterDisarm() {
     SKD_FN(140844ee0);
-    try {
-        CombatMagicCaster* alloc = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-        if (alloc)
-            return ((long long)CombatMagicCasterDisarm_ctor((CombatMagicCaster*)alloc, (volatile long*)this));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterDisarm(this);
 }
 
 struct MagicItemCopy_140844f60 : MagicItemCopy {
@@ -2813,18 +2546,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_1408451e0  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterDisarm>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterDisarm>::CreateCaster, vtable sim 0.60)
-// sub_1408451e0: lazy-init MM singleton, alloc 0x20 bytes, forward to sub_14084c920 (returns 0 on null).
+// Makes one CombatMagicCasterDisarm.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatMagicCasterDisarm() {
     SKD_FN(1408451e0);
-    try {
-        // 0x20-byte block that the caster constructor is run on
-        CombatMagicCaster* obj = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) 0x20-byte allocation
-        if (obj)
-            return ((long long)CombatMagicCasterDisarm_ctor((CombatMagicCaster*)obj, (volatile long*)this));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterDisarm(this);
 }
 
 struct MagicItemCopy_140845260 : MagicItemCopy {
@@ -2859,20 +2584,13 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
     return (CombatInventoryItemMagicT*)self;
 }
 
+MADE_BY_WITH(CombatMagicCasterStagger, 0x20, 14084cbd0, (void*), "PEAX");
+
 // sub_140845480  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterStagger>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterStagger>::CreateCaster, vtable sim 0.60)
-// sub_140845480: lazy-init MM singleton, allocate 0x20 bytes, forward to sub_14084cbd0(p, a1) or return 0.
+// Makes one CombatMagicCasterStagger.
 void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_CombatMagicCasterStagger() {
     SKD_FN(140845480);
-    CombatMagicCaster* block;  // src: GUESS (medium) allocated 0x20-byte object
-    try {
-        // Run MemoryManager one-time init until the once-flag reads 2.
-        block = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, false);
-        if (block)
-            return CombatMagicCasterStagger_ctor(block, (volatile long*)this);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return new made::CombatMagicCasterStagger(this);
 }
 
 struct MagicItemCopy_140845510 : MagicItemCopy {
@@ -2908,19 +2626,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_140845670  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterStagger>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterStagger>::CreateCaster, vtable sim 0.60)
-// sub_140845670: lazy-init MM singleton, allocate 0x20 bytes, and forward to sub_14084cbd0 (or return 0 on failure).
+// Makes one CombatMagicCasterStagger.
 __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_CombatMagicCasterStagger() {
     SKD_FN(140845670);
-    try {
-        // Run the one-time init unless the once-flag already reads 2.
-        // Allocate the 0x20-byte object block from the MemoryManager singleton.
-        CombatMagicCaster* block = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) (0x20-byte allocation)
-        if (block)
-            return ((__int64)CombatMagicCasterStagger_ctor((CombatMagicCaster*)block, (volatile long*)this));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (__int64)new made::CombatMagicCasterStagger(this);
 }
 
 struct MagicItemCopy_140845700 : MagicItemCopy {
@@ -2946,18 +2655,10 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemPotion_Comba
 }
 
 // sub_140845900  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterStagger>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterStagger>::CreateCaster, vtable sim 0.60)
+// Makes one CombatMagicCasterStagger.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatMagicCasterStagger() {
     SKD_FN(140845900);
-    try {
-        CombatMagicCaster* obj;  // src: GUESS (medium) (32-byte allocation passed to sub_14084cbd0)
-        // one-time MemoryManager init; the guard value 2 means already initialised
-        obj = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, false);
-        if (obj)
-            return ((long long)CombatMagicCasterStagger_ctor((CombatMagicCaster*)obj, (volatile long*)this));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterStagger(this);
 }
 
 struct MagicItemCopy_1408459c0 : MagicItemCopy {
@@ -2993,17 +2694,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_140845b80  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterStagger>::CreateCaster  // src: LE_MAP (by vtable slot, confidence: high: slot 0x15 of CombatInventoryItemMagic; the LE vtable of the class has the same number of slots and this function there; 60 of 60 other sourced functions in this slot have the name)
-// sub_140845b80: lazy-init MM singleton, allocate 0x20 bytes, forward to sub_14084cbd0(block, a1) or return 0.
+// Makes one CombatMagicCasterStagger.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMagicCasterStagger() {
     SKD_FN(140845b80);
-    try {
-        CombatMagicCaster* block = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // 0x20-byte allocation  // src: GUESS (medium)
-        if (block)
-            return ((long long)CombatMagicCasterStagger_ctor((CombatMagicCaster*)block, (volatile long*)this));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterStagger(this);
 }
 
 struct MagicItemCopy_140845c10 : MagicItemCopy {
@@ -3031,18 +2725,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_140845e70  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterStagger>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterStagger>::CreateCaster, vtable sim 0.60)
-// sub_140845e70: MM-guarded 0x20-byte allocation, then forwards allocation and arg to sub_14084cbd0 (or returns 0).
+// Makes one CombatMagicCasterStagger.
 void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatMagicCasterStagger() {
     SKD_FN(140845e70);
-    CombatMagicCaster* block;  // src: GUESS (medium)
-    try {
-        block = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, false);
-        if (block)
-            return CombatMagicCasterStagger_ctor(block, (volatile long*)this);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return new made::CombatMagicCasterStagger(this);
 }
 
 struct MagicItemCopy_140845f00 : MagicItemCopy {
@@ -3078,18 +2764,13 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
     return (CombatInventoryItemMagicT*)self;
 }
 
+MADE_BY_WITH(CombatInventoryItemMagicT, 0x20, 14084cc40, (void*), "PEAX");
+
 // sub_1408460f0  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterSummon>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterSummon>::CreateCaster, vtable sim 0.60)
-// sub_1408460f0: lazy-init MM singleton, allocate 0x20 bytes, forward to sub_14084cc40(obj, a1); 0 on failure.
+// Makes one CombatInventoryItemMagicT.
 void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_CombatMagicCasterSummon() {
     SKD_FN(1408460f0);
-    try {
-        CombatMagicCasterSummon* obj = (CombatMagicCasterSummon*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) new 0x20-byte object
-        if (obj)
-            return CombatInventoryItemMagicT_ctor_4cc40((CombatInventoryItemMagicT*)obj, (volatile long*)this);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return new made::CombatInventoryItemMagicT(this);
 }
 
 namespace {
@@ -3148,18 +2829,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_140846400  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterSummon>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterSummon>::CreateCaster, vtable sim 0.60)
-// Lazy-init MM singleton, allocate 0x20 bytes, forward to sub_14084cc40 or return null.
+// Makes one CombatInventoryItemMagicT.
 void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_CombatMagicCasterSummon() {
     SKD_FN(140846400);
-    try {
-        // Init guard: 2 means the MemoryManager singleton is already set up.
-        CombatMagicCasterSummon* allocated = (CombatMagicCasterSummon*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (high)
-        if (allocated)
-            return CombatInventoryItemMagicT_ctor_4cc40((CombatInventoryItemMagicT*)allocated, (volatile long*)this);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return new made::CombatInventoryItemMagicT(this);
 }
 
 // sub_140846550  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterSummon>::CheckShouldEquip  // src: LE_MAP (by vtable slot, confidence: high: slot 0xf of CombatInventoryItem; the LE vtable of the class has the same number of slots and this function there; 26 of 26 other sourced functions in this slot have the name)
@@ -3170,18 +2843,10 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemPotion_Comba
 }
 
 // sub_140846710  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterSummon>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterSummon>::CreateCaster, vtable sim 0.60)
-// sub_140846710: lazy MM singleton init, allocate 0x20 bytes, forward a1 to sub_14084cc40 if allocation succeeded
+// Makes one CombatInventoryItemMagicT.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatMagicCasterSummon() {
     SKD_FN(140846710);
-    try {
-        CombatMagicCasterSummon* block = (CombatMagicCasterSummon*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-        if (block)
-            // forwards to CombatInventoryItemMagicT::CombatInventoryItemMagicT (known name)
-            return ((long long)CombatInventoryItemMagicT_ctor_4cc40((CombatInventoryItemMagicT*)block, (volatile long*)this));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatInventoryItemMagicT(this);
 }
 
 struct MagicItemCopy_1408467a0 : MagicItemCopy {
@@ -3206,17 +2871,10 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemStaff_Combat
 }
 
 // sub_140846980  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterSummon>::CreateCaster  // src: LE_MAP (by vtable slot, confidence: high: slot 0x15 of CombatInventoryItemMagic; the LE vtable of the class has the same number of slots and this function there; 60 of 60 other sourced functions in this slot have the name)
+// Makes one CombatInventoryItemMagicT.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMagicCasterSummon() {
     SKD_FN(140846980);
-    try {
-        CombatMagicCasterSummon* block = (CombatMagicCasterSummon*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-        if (block)
-            return (long long)CombatInventoryItemMagicT_ctor_4cc40((CombatInventoryItemMagicT*)block, (volatile long*)this);
-        else
-            return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatInventoryItemMagicT(this);
 }
 
 struct MagicItemCopy_140846a40 : MagicItemCopy {
@@ -3257,18 +2915,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_140846c90  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterSummon>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterSummon>::CreateCaster, vtable sim 0.60)
-// sub_140846c90: lazy-init MM singleton, allocate 0x20 bytes, forward to sub_14084cc40(block, a1) or return 0.
+// Makes one CombatInventoryItemMagicT.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatMagicCasterSummon() {
     SKD_FN(140846c90);
-    try {
-        CombatMagicCasterSummon* block = (CombatMagicCasterSummon*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-        if (block)
-            return ((long long)CombatInventoryItemMagicT_ctor_4cc40((CombatInventoryItemMagicT*)block, (volatile long*)this));
-        else
-            return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatInventoryItemMagicT(this);
 }
 
 struct MagicItemCopy_140846d20 : MagicItemCopy {
@@ -3303,20 +2953,13 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
     return (CombatInventoryItemMagicT*)self;
 }
 
+MADE_BY_WITH(CombatMagicCasterRestore, 0x30, 140834c00, (void*), "PEAX");
+
 // sub_140846f30  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterRestore>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterRestore>::CreateCaster, vtable sim 0.71)
-// sub_140846f30: ensure MM once-init, allocate 0x30 bytes from MM, and forward to sub_140834c00 (else return 0).
+// Makes one CombatMagicCasterRestore.
 __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_CombatMagicCasterRestore() {
     SKD_FN(140846f30);
-    try {
-        // one-time MemoryManager init; state 2 means already initialised
-        CombatMagicCasterRestore* block = (CombatMagicCasterRestore*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) 0x30-byte allocation
-        if (block)
-            // hand the fresh block and this to the constructor-like routine
-            return (__int64)block->Construct(this);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (__int64)new made::CombatMagicCasterRestore(this);
 }
 
 struct MagicItemCopy_140846fe0 : MagicItemCopy {
@@ -3369,18 +3012,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_140847270  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterRestore>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterRestore>::CreateCaster, vtable sim 0.71)
-// sub_140847270: lazy-init MM singleton, allocate 0x30 bytes, construct object from a1 (returns 0 on alloc failure)
+// Makes one CombatMagicCasterRestore.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_CombatMagicCasterRestore() {
     SKD_FN(140847270);
-    try {
-        Opaque_140847270_alloc* alloc = (Opaque_140847270_alloc*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
-        // Construct the object in the fresh block (CombatMagicCasterRestore ctor per known names).
-        if (alloc)
-            return ((long long)((CombatMagicCasterRestore*)alloc)->Construct(this));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterRestore(this);
 }
 
 struct MagicItemCopy_1408472f0 : MagicItemCopy {
@@ -3419,17 +3054,10 @@ __int64 CombatInventoryItemMagicT::Unequip_CombatInventoryItemPotion(CombatContr
 }
 
 // sub_140847540  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterRestore>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterRestore>::CreateCaster, vtable sim 0.71)
-// sub_140847540: lazy-init MM singleton, allocate 0x30 bytes, forward to sub_140834c00(obj, a1); 0 if alloc fails.
+// Makes one CombatMagicCasterRestore.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatMagicCasterRestore() {
     SKD_FN(140847540);
-    try {
-        Opaque_140847540_block* block = (Opaque_140847540_block*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
-        if (block)
-            return ((long long)((CombatMagicCasterRestore*)block)->Construct(this));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterRestore(this);
 }
 
 struct MagicItemCopy_1408475c0 : MagicItemCopy {
@@ -3467,18 +3095,10 @@ void CombatInventoryItemMagicT::Unequip_CombatInventoryItemStaff(CombatControlle
 }
 
 // sub_1408477c0  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterRestore>::CreateCaster  // src: LE_MAP (by vtable slot, confidence: high: slot 0x15 of CombatInventoryItemMagic; the LE vtable of the class has the same number of slots and this function there; 60 of 60 other sourced functions in this slot have the name)
-// sub_1408477c0: lazy-init MM singleton, allocate 0x30 bytes, call sub_140834c00(obj, a1); 0 if alloc fails
+// Makes one CombatMagicCasterRestore.
 void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMagicCasterRestore() {
     SKD_FN(1408477c0);
-    Opaque_1408477c0_mem* mem;  // src: GUESS (medium) allocated 0x30-byte object
-    try {
-        mem = (Opaque_1408477c0_mem*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // MemoryManager::GetThreadScrapHeap
-        if (mem)
-            return ((CombatMagicCasterRestore*)mem)->Construct(this);  // CombatMagicCasterRestore ctor on the new block
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return new made::CombatMagicCasterRestore(this);
 }
 
 struct MagicItemCopy_140847840 : MagicItemCopy {
@@ -3529,18 +3149,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_140847a00  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterRestore>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterRestore>::CreateCaster, vtable sim 0.71)
-// sub_140847a00: lazy-init MM singleton, allocate 0x30 bytes, and call sub_140834c00 on it (else return 0).
+// Makes one CombatMagicCasterRestore.
 void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatMagicCasterRestore() {
     SKD_FN(140847a00);
-    Opaque_140847a00_mem* mem = (Opaque_140847a00_mem*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) 0x30-byte block from MM
-    if (mem) {
-        try {
-            return ((CombatMagicCasterRestore*)mem)->Construct(this);
-        } catch (...) {
-            throw;
-        }
-    }
-    return 0;
+    return new made::CombatMagicCasterRestore(this);
 }
 
 struct MagicItemCopy_140847a80 : MagicItemCopy {
@@ -3631,18 +3243,13 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
     return (CombatInventoryItemMagicT*)self;
 }
 
+MADE_BY_WITH(CombatMagicCasterWard, 0x28, 14084cd20, (void*), "PEAX");
+
 // sub_140848050  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterWard>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterWard>::CreateCaster, vtable sim 0.71)
-// sub_140848050: lazy-init MM singleton, allocate 0x28 bytes, and forward to sub_14084cd20(ptr, a1) (0 if alloc fails).
+// Makes one CombatMagicCasterWard.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_CombatMagicCasterWard() {
     SKD_FN(140848050);
-    try {
-        CombatMagicCasterWard* alloc = (CombatMagicCasterWard*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) 0x28-byte object from MM
-        if (alloc)
-            return CombatMagicCasterWard_ctor(alloc, (long long)this);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterWard(this);
 }
 
 struct MagicItemCopy_1408480e0 : MagicItemCopy {
@@ -3726,17 +3333,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_140848600  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterWard>::CreateCaster  // src: LE_MAP (by vtable slot, confidence: high: slot 0x15 of CombatInventoryItemMagic; the LE vtable of the class has the same number of slots and this function there; 60 of 60 other sourced functions in this slot have the name)
-// sub_140848600: lazily init MM singleton, allocate 0x28 bytes, and construct a CombatMagicCasterWard for this item (or return 0).
+// Makes one CombatMagicCasterWard.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMagicCasterWard() {
     SKD_FN(140848600);
-    try {
-        CombatMagicCasterWard* obj = (CombatMagicCasterWard*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) allocated 0x28-byte object
-        if (obj)
-            return CombatMagicCasterWard_ctor(obj, (long long)this);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterWard(this);
 }
 
 struct MagicItemCopy_140848690 : MagicItemCopy {
@@ -3773,16 +3373,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_140848870  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterWard>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterWard>::CreateCaster, vtable sim 0.71)
+// Makes one CombatMagicCasterWard.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatMagicCasterWard() {
     SKD_FN(140848870);
-    try {
-        CombatMagicCasterWard* obj = (CombatMagicCasterWard*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
-        if (obj)
-            return CombatMagicCasterWard_ctor(obj, (long long)this);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterWard(this);
 }
 
 // sub_1408489c0  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterWard>::CheckShouldEquip  // src: LE_MAP (by vtable slot, confidence: high: slot 0xf of CombatInventoryItem; the LE vtable of the class has the same number of slots and this function there; 26 of 26 other sourced functions in this slot have the name)
@@ -3791,19 +3385,13 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemMagic_Combat
     return CombatInventoryItemMagic_CheckShouldEquip() && CombatMagicCasterWard_CheckShouldEquip(second, this);
 }
 
+MADE_BY_WITH(CombatMagicCasterOffensive, 0x30, 14084ca70, (void*), "PEAX");
+
 // sub_140848bb0  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterOffensive>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterOffensive>::CreateCaster, vtable sim 0.71)
-// sub_140848bb0: lazy-init MM singleton, allocate 0x30 bytes, call sub_14084ca70(p, a1) or return 0
+// Makes one CombatMagicCasterOffensive.
 __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_CombatMagicCasterOffensive() {
     SKD_FN(140848bb0);
-    try {
-        CombatMagicCasterOffensive* obj = (CombatMagicCasterOffensive*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
-        if (obj)
-            // sub_14084ca70 is the CombatMagicCasterOffensive constructor; it takes the new object and this
-            return (__int64)obj->Construct((volatile long*)this);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (__int64)new made::CombatMagicCasterOffensive(this);
 }
 
 struct MagicItemCopy_140848c30 : MagicItemCopy {
@@ -3838,20 +3426,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_140848df0  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterOffensive>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterOffensive>::CreateCaster, vtable sim 0.71)
-// sub_140848df0: lazily init MM singleton, allocate 0x30 bytes, and forward to sub_14084ca70 (else return 0).
+// Makes one CombatMagicCasterOffensive.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_CombatMagicCasterOffensive() {
     SKD_FN(140848df0);
-    try {
-        Opaque_140848df0_alloc* alloc;  // src: GUESS (medium) (0x30-byte allocation from MemoryManager)
-        // Run the one-time MemoryManager init unless the once-flag is already 2.
-        alloc = (Opaque_140848df0_alloc*)MemoryManager::Instance().Allocate(0x30, 0, false);
-        if (alloc)
-            // sub_14084ca70 is CombatMagicCasterOffensive's constructor; it takes the new block and this.
-            return ((long long)((CombatMagicCasterOffensive*)alloc)->Construct((volatile long*)this));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterOffensive(this);
 }
 
 struct MagicItemCopy_140848ef0 : MagicItemCopy {
@@ -3934,19 +3512,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_1408493b0  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterOffensive>::CreateCaster  // src: LE_MAP (by vtable slot, confidence: high: slot 0x15 of CombatInventoryItemMagic; the LE vtable of the class has the same number of slots and this function there; 60 of 60 other sourced functions in this slot have the name)
-// sub_1408493b0: lazy-init MM allocation of 0x30 bytes + construct via sub_14084ca70, else return 0
+// Makes one CombatMagicCasterOffensive.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMagicCasterOffensive() {
     SKD_FN(1408493b0);
-    try {
-        Opaque_1408493b0_newObj* newObj;  // src: GUESS (medium) newly allocated 0x30-byte object
-        newObj = (Opaque_1408493b0_newObj*)MemoryManager::Instance().Allocate(0x30, 0, 0);
-        if (newObj)
-            return (long long)((CombatMagicCasterOffensive*)newObj)->Construct((volatile long*)this);
-        else
-            return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::CombatMagicCasterOffensive(this);
 }
 
 struct MagicItemCopy_140849430 : MagicItemCopy {
@@ -3974,17 +3543,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_140849620  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterOffensive>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterOffensive>::CreateCaster, vtable sim 0.71)
-// sub_140849620: lazily init MM singleton, allocate 0x30 bytes, and forward to sub_14084ca70 (0 if alloc fails).
+// Makes one CombatMagicCasterOffensive.
 __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatMagicCasterOffensive() {
     SKD_FN(140849620);
-    try {
-        CombatMagicCasterOffensive* allocated = (CombatMagicCasterOffensive*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) 0x30-byte block passed on as obj
-        if (allocated)
-            return (__int64)allocated->Construct((volatile long*)this);  // likely CombatMagicCasterOffensive ctor on the new block
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (__int64)new made::CombatMagicCasterOffensive(this);
 }
 
 struct MagicItemCopy_1408496a0 : MagicItemCopy {
