@@ -10,6 +10,7 @@
 #include "global_names.h"  // global names
 #include "creator_managers.h"
 
+extern "C" void BSFixedString_Release(void* string);  // 140eb1100
 namespace {
 // Struct_140606ec0_cloned: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140606ec0_cloned {

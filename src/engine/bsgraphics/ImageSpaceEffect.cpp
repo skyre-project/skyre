@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "types/ImageSpaceShaderParam.h"
 #include "types/BSTriShape.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 namespace {
 // Struct_ImageSpaceEffect_input: the fields this code uses; src: SHAPE (class not known)
@@ -69,7 +70,7 @@ __forceinline void initPrimArray(char* volatile* slot /* src: GUESS (medium) */,
 }
 extern "C" void sub_141555120(char* a, unsigned int b);
 extern "C" void* crt_NiMalloc(unsigned long long bytes);  // 140eac790
-extern "C" long long crt_NiFree(void* p);  // 140eaca30
+extern "C" long long crt_NiFree(void* p) throw(...);  // 140eaca30
 namespace {
 template <typename T>
 __forceinline long long Resize(char* self /* src: GUESS (medium) */, unsigned n, unsigned capOff) {
@@ -312,7 +313,7 @@ ImageSpaceEffect* ImageSpaceEffect::DeletingDtor(unsigned int flags /* src: GUES
         unsigned long long byteOffset = 8ULL * index;  // src: GUESS (medium)
         Opaque_141554d20_entry* entry = (Opaque_141554d20_entry*)*(void**)(byteOffset + (char*)this->effectInputs.data);  // src: GUESS (medium)
         if (entry) {
-            MemoryManager::Instance().Deallocate(entry, false);  // MemoryManager::Deallocate
+            FreeGameBlock(entry);  // MemoryManager::Deallocate
             char* table;  // src: GUESS (medium)
             if (index < this->effectInputs.freeIdx) {
                 table = (char*)this->effectInputs.data;
@@ -369,14 +370,10 @@ long long ImageSpaceEffect::Render_141553b90(BSTriShape* shape, ImageSpaceShader
 
 // sub_141551e30  name: ImageSpaceEffect::~ImageSpaceEffect  // src: GUESS (confidence: medium) (resets a NiTArray<bool> member at +0x90, frees +0x98, then tail-calls ImageSpaceEffect::Teardown)
 // Sets NiTArray<bool> vtable at +0x90, releases +0x98 via sub_140eaca30, then tail-calls sub_141553a30.
-void ImageSpaceEffect::Destruct_141551e30() {
+void ImageSpaceEffect::Destruct_141551e30() noexcept {
     SKD_FN(141551e30);
     Struct_141551e30_self* self /* src: GUESS (medium) */ = (Struct_141551e30_self*)this;
     self->unk90 = NiTArray_bool_NiTMallocInterface_bool_vftable;
-    try {
-        ((void (*)(const char* a))crt_NiFree)((char*)self->entries);
-    } catch (...) {
-        throw;
-    }
+    ((void (*)(const char* a))crt_NiFree)((char*)self->entries);
     ImageSpaceEffect_dtor_53a30((ImageSpaceEffect*)self);
 }

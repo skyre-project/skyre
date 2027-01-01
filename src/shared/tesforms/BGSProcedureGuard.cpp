@@ -1,5 +1,6 @@
 // BGSProcedureGuard: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureGuard.h
+#include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
 #include "types/PackageTarget.h"
 #include "ref_handle.h"
@@ -151,30 +152,12 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 struct Opaque_140473540_factoryKey;
 // Opaque_140473540_factoryObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140473540_factoryObj;
-namespace {
-// Struct_140473540_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140473540_tlsSlot {
-    unsigned char _pad_0[0x2A08];
-    unsigned int tlsValue;  // 2A08  src: GUESS (low)
-    unsigned char _pad_2A0C[0x4];
-};
-static_assert(sizeof(Struct_140473540_tlsSlot) == 0x2A10, "Struct_140473540_tlsSlot layout");
-}
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(ProcedureFactory::CreatorMap* self, clib::BSFixedString* key, long long* value);
-extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 struct BSStringPool__Entry;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_AutoRegisterFactory_8b740(void);  // 14178b740
 extern "C" char DAT_1418c887c[];
 extern "C" char DAT_1431ec828[];
-extern "C" int DAT_1431ec838;
-extern "C" unsigned int DAT_14369a278;
-extern "C" void* DAT_1420b1720;
 extern "C" char DAT_1418ccd58[];
 namespace {
 struct TmpGuard {
@@ -371,19 +354,5 @@ void BGSProcedureGuard::InitSDM() {
         BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureGuardParamTypes_ProcedureTypeName, keyResult);
     }
     // Per-thread slot lookup for the guard's current value
-    Struct_140473540_tlsSlot* tlsSlot = (Struct_140473540_tlsSlot*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) TLS block pointer
-    unsigned int tlsValue = tlsSlot->tlsValue;  // src: GUESS (medium) per-thread counter
-    if (BGSProcedureGuard_InitSDM_guard > (int)tlsValue) {
-        crt_Init_thread_header(&BGSProcedureGuard_InitSDM_guard);
-        if (BGSProcedureGuard_InitSDM_guard == -1) {
-            // Register the factory entry and its atexit cleanup once
-            Opaque_140473540_factoryKey* factoryKey = (Opaque_140473540_factoryKey*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_14;  // src: GUESS (low) factory table key slot
-            Opaque_140473540_factoryObj* factoryObj = (Opaque_140473540_factoryObj*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators;  // src: GUESS (low) factory instance
-            ((unsigned long long (*)(long long, long long*, long long*, char**))BSTScatterTable_InsertOrAssign_5c9f0)(
-                (long long)factoryObj, (long long*)BGSProcedureTyped_BGSProcedureBase_kProcedureGuardParamTypes_ProcedureTypeName, (long long*)&factoryKey, &key);
-            g_AutoRegisterFactory_BSFixedString_IProcedure_256_14 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_14;
-            crt_atexit(AtExit_AutoRegisterFactory_8b740);
-            crt_Init_thread_footer(&BGSProcedureGuard_InitSDM_guard);
-        }
-    }
+    static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureGuardParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_14);
 }

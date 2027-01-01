@@ -1,5 +1,6 @@
 // BGSProcedureSit: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureSit.h
+#include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
 #include "types/BGSPackageDataList.h"
 #include "types/NiRefObject.h"
@@ -65,16 +66,6 @@ static_assert(sizeof(Struct_140485a50_ent) == 0x10, "Struct_140485a50_ent layout
 struct Opaque_1404859e0_singleton;
 
 namespace {
-// Struct_140485a50_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140485a50_target {
-    unsigned char _pad_0[0x44];
-    unsigned char unk44;  // 44
-    unsigned char _pad_45[0x3];
-};
-static_assert(sizeof(Struct_140485a50_target) == 0x48, "Struct_140485a50_target layout");
-}
-
-namespace {
 // Struct_140485e60_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140485e60_heldRef {
     unsigned char _pad_0[0x20];
@@ -132,18 +123,10 @@ struct Opaque_140486090_factoryNode;
 extern "C" char DAT_1418a80e8[];
 extern "C" char DAT_1418d0aa8[];
 extern "C" char DAT_1431ec950[];
-extern "C" int DAT_1431ec968;
-extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1420b1cf0;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
-extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long self, long long* key, long long* value);  // 14045c9f0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void BGSProcedureSit_StaticDtor(void);  // 14178ba20
 namespace {
 struct StrTmp {
     char* s;
@@ -415,19 +398,7 @@ void BGSProcedureSit::InitSDM() {
         BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureSitParamTypes_ProcedureTypeName, (char*)strOut);
     }
     // per-thread TLS slot value, compared against the guard
-    unsigned int threadCounter = *(unsigned int*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x2A08);  // src: GUESS (low)
-    if (BGSProcedureSit_InitSDM_guard > (int)threadCounter) {
-        crt_Init_thread_header(&BGSProcedureSit_InitSDM_guard);
-        if (BGSProcedureSit_InitSDM_guard == -1) {
-            Opaque_140486090_factoryNode* factoryNode = (Opaque_140486090_factoryNode*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_26;  // src: GUESS (low)
-            ProcedureFactory::CreatorMap* factory = &((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators;  // src: GUESS (low)
-            // registers the factory entry in the procedure table
-            BSTScatterTable_InsertOrAssign_5c9f0((long long)factory, (long long*)BGSProcedureTyped_BGSProcedureBase_kProcedureSitParamTypes_ProcedureTypeName, (long long*)&factoryNode);
-            g_AutoRegisterFactory_BSFixedString_IProcedure_256_26 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_25;
-            crt_atexit(BGSProcedureSit_StaticDtor);
-            crt_Init_thread_footer(&BGSProcedureSit_InitSDM_guard);
-        }
-    }
+    static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureSitParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_25);
 }
 
 // sub_14178ba20  name: BGSProcedureSit::StaticDtor  // src: GUESS (confidence: medium) (atexit-registered dtor for a static object; only resets its vptr to a base vtable; caller is BGSProc)

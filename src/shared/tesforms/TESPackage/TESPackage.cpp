@@ -1861,19 +1861,15 @@ unsigned char TESPackage::CopyAllFlags(TESPackage* src /* src: GUESS (high) */) 
 void TESPackage::SetPackageSchedule(void* value__p) {
     SKD_FN(140498390);
     Opaque_140498390_value* value /* src: GUESS (low) */ = (Opaque_140498390_value*)value__p;
-    try {
-        if (value) {
-            // packSched sits at +0x50; the callee writes into it directly
-            sub_1404a5700(&this->packSched, value);
-            return;
-        }
-        char defaultValue[32];  // src: GUESS (low) (32-byte temp built when no value is given)
-        ((char* (*)(char* a))sub_1404a5660)(defaultValue);
-        sub_1404a5700(&this->packSched, defaultValue);
-        ((void (*)(char*))&PackageSchedule_dtor)(defaultValue);
-    } catch (...) {
-        throw;
+    if (value) {
+        // packSched sits at +0x50; the callee writes into it directly
+        sub_1404a5700(&this->packSched, value);
+        return;
     }
+    char defaultValue[32];  // src: GUESS (low) (32-byte temp built when no value is given)
+    ((char* (*)(char* a))sub_1404a5660)(defaultValue);
+    sub_1404a5700(&this->packSched, defaultValue);
+    ((void (*)(char*))&PackageSchedule_dtor)(defaultValue);
 }
 
 // sub_140499a20  name: TESPackage::IsReadyToRun  // src: FO4_PDB (TESPackage::IsReadyToRun, Diaphora partial match (Local affinity, ratio 0.856), agrees with candidate rank 1)

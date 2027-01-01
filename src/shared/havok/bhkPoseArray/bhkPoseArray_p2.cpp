@@ -12,6 +12,7 @@
 #include <string.h>
 #include "types/hkaBone.h"
 #include "types/hkaSkeleton.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -89,7 +90,7 @@ void bhkPoseArray::Destruct() {
                 }
             }
             Opaque_1410c2af0_poseBase* p = (Opaque_1410c2af0_poseBase*)this->poseA;  // src: GUESS (medium)
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
     b->~Base();

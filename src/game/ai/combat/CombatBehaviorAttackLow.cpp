@@ -6,6 +6,7 @@
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_1408b2d00_unk158: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -26,18 +27,11 @@ struct Struct_1408b2d00_currentThread {
 static_assert(sizeof(Struct_1408b2d00_currentThread) == 0x160, "Struct_1408b2d00_currentThread layout");
 }
 extern "C" __declspec(thread) char* tls_currentThread;
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" int DAT_14219f1dc;
-extern "C" char DAT_14219e810[];
-extern "C" void AtExit_SharedRandomGenerator(void);  // 14173f640
 extern "C" float DAT_1420a5210;
 extern "C" float DAT_1420a51f8;
 extern "C" float DAT_1417f7cf0;
 extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
+extern "C" unsigned int BSRandom_UnsignedInt(BSRandom* rng, unsigned int n);  // 140ce44e0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" float Actor_GetCachedDPS(Actor* actor);  // 14068c020
 extern "C" void* HitData_ctor_ef7d0(void* rec);  // 1407ef7d0
@@ -98,15 +92,8 @@ void CombatBehaviorAttackLow::Update() {
     }
     float power = Actor_GetCachedDPS(attacker);  // src: GUESS (medium)
     float chance = target->IsFleeing() ? fCombatLowFleeingTargetHitPercent : fCombatLowTargetHitPercent;  // src: GUESS (medium)
-    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            MersenneTwister_ctor(g_MersenneTwister);
-            crt_atexit(AtExit_SharedRandomGenerator);
-            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-        }
-    }
-    unsigned rng_value = BSRandom_UnsignedInt(g_MersenneTwister, 0xffffffffu);  // src: GUESS (medium)
+    BSRandom* random = QInstance<BSRandom>();
+    unsigned rng_value = BSRandom_UnsignedInt(random, 0xffffffffu);  // src: GUESS (medium)
     float roll = (float)(long long)(unsigned long long)rng_value * kFloat_2p328306em10;  // src: GUESS (medium)
     if (!(roll > chance)) {
         __declspec(align(16)) unsigned char hit_record[0xb0];  // src: GUESS (medium)

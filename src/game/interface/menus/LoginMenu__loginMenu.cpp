@@ -8,6 +8,7 @@
 #include "types/GMemoryHeap.h"
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 struct ControlMap;
 
 // Opaque_14057b4a0_params__p: an object the code only passes on; src: SHAPE (class not known)
@@ -134,7 +135,6 @@ extern "C" LoginMenu__loginMenu* LoginMenu_loginMenu_dtor_7b830(void** self, cha
 // sub_14057b4a0: Scaleform function handler dispatch for BNet quick-account and login operations
 void LoginMenu__loginMenu::HandleGFxFunction(Opaque_14057b4a0_params__p* params__p) {
     SKD_FN(14057b4a0);
-    LoginMenu__loginMenu* unused /* src: GUESS (high) */ = this;  // src: GUESS (confidence: low) (read off the code: unused -> LoginMenu__loginMenu)
     GFxParams* params /* src: GUESS (high) */ = (GFxParams*)params__p;
     switch (params->FunctionId) {
     case 0: {
@@ -329,6 +329,6 @@ void LoginMenu__loginMenu::Destruct_14057def0() {
 // sub_14057b484: adjuster thunk (-0x30) to sub_14057b830
 LoginMenu__loginMenu* LoginMenu__loginMenu::Destruct_14057b484(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14057b484);
-    void** subobject = (void**)this;
-    return LoginMenu_loginMenu_dtor_7b830(subobject - 6, deleteFlags);
+    const WholeObject<LoginMenu__loginMenu, 0x30> self(this);  // called through the GFxFunctionHandler part at 30
+    return LoginMenu_loginMenu_dtor_7b830((void**)self, deleteFlags);
 }

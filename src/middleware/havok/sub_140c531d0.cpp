@@ -4,24 +4,11 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" unsigned int _tls_index;
-extern "C" int DAT_143272f78;
-extern "C" float DAT_143272f74;
 extern "C" const float DAT_141a162f0;
 extern "C" const __m128 DAT_1417f3db0;
 
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-
 extern "C" int16_t sub_140c531d0(const __m128* quat /* src: GUESS (medium) */, uint16_t* outPacked /* src: GUESS (medium) */) {
-    int epoch = *(int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned int)_tls_index * 8) + 0x2A08);
-    if (hkaSignedQuaternion_Pack48_guard > epoch) {
-        crt_Init_thread_header(&hkaSignedQuaternion_Pack48_guard);
-        if (hkaSignedQuaternion_Pack48_guard == -1) {
-            DAT_143272f74 = DAT_141a162f0;
-            crt_Init_thread_footer(&hkaSignedQuaternion_Pack48_guard);
-        }
-    }
+    static const float scale = DAT_141a162f0;
 
     __m128 v = _mm_and_ps(*quat, kMask_AllA_copy2);
     __declspec(align(16)) float absV[4];
@@ -35,7 +22,6 @@ extern "C" int16_t sub_140c531d0(const __m128* quat /* src: GUESS (medium) */, u
     if (absV[3] > absV[maxIdx])
         maxIdx = 3;
 
-    float scale = DAT_143272f74;
     const float* comp = (const float*)quat;
     int m = maxIdx;
     int i0 = (m == 0) ? 1 : 0;

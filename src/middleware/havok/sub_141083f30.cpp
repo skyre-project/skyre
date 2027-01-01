@@ -1,6 +1,7 @@
 // name: hkNiTriStripsShape::getNextKey  // src: EXE (RTTI: slot 3 of the hkpShapeContainer base at +0x20; the next triangle key that is not degenerate)
 // Reconstructed sub_141083f30: hkNiTriStripsShape::getNextKey
 #include "types/hkNiTriStripsShape.h"
+#include "second_base.h"
 #include <stdint.h>
 
 namespace {
@@ -33,9 +34,10 @@ static_assert(sizeof(Struct_141083f30_stripData) == 0x70, "Struct_141083f30_stri
 extern "C" unsigned long long NiTriStripsData_GetStripLists(char* a);  // 140f18fb0
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" uint32_t sub_141083f30(hkNiTriStripsShape* stripShape /* src: GUESS (low) */, uint32_t triCursor /* src: GUESS (low) */) {
+extern "C" uint32_t sub_141083f30(void* basePart /* src: GUESS (low) */, uint32_t triCursor /* src: GUESS (low) */) {
+    const WholeObject<hkNiTriStripsShape, 0x20> self(basePart);  // called through the hkpShapeContainer part at 20
     while (true) {
-        uint64_t arr = stripShape->unk90;
+        uint64_t arr = self->stripsData;
         ++triCursor;
         uint32_t part = triCursor >> 20;
         Struct_141083f30_stripData* stripData = (Struct_141083f30_stripData*)((Struct_141083f30_arr_el*)arr)[part].stripsData;
@@ -43,7 +45,7 @@ extern "C" uint32_t sub_141083f30(hkNiTriStripsShape* stripShape /* src: GUESS (
         if ((triCursor & 0xFFFFF) >= numTris) {
             triCursor = (part + 1) << 20;
         }
-        if (static_cast<int32_t>(triCursor >> 20) >= stripShape->unk9C) {
+        if (static_cast<int32_t>(triCursor >> 20) >= self->stripsDataCount) {
             break;
         }
         Struct_141083f30_data* data = (Struct_141083f30_data*)((Struct_141083f30_arr_el*)arr)[(static_cast<uint64_t>(triCursor) >> 20)].stripsData;

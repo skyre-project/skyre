@@ -1498,53 +1498,49 @@ void CombatInventory::Clear() {
     SKD_FN(140823df0);
     CombatInventory* self /* src: GUESS (medium) */ = this;
     CombatInventory* base = self;  // src: GUESS (medium)
-    try {
-        CombatEquipment_Clear(&base->desiredEquipment);
-        CombatEquipment_Clear(&base->currentEquipment);
-        char* refEntries = (char*)base->equippedItemArray.data;  // src: GUESS (medium)
-        if (refEntries) {
-            unsigned refCount = base->equippedItemArray.size;  // src: GUESS (medium)
-            if (refCount) {
-                unsigned refRemaining = refCount;  // src: GUESS (high)
-                do {
-                    NiRefObject* entryObj = (NiRefObject*)*(void**)refEntries;  // src: GUESS (medium)
-                    // Drop one reference; run the vtable release slot when it was the last.
-                    if (entryObj && _InterlockedExchangeAdd((volatile long*)&entryObj->_refCount, -1) == 1)
-                        entryObj->DeleteThis();
-                    refEntries += 0x10;
-                    --refRemaining;
-                } while (refRemaining);
-            }
-            ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&base->equippedItemArray);
-            base->equippedItemArray.size = 0;
+    CombatEquipment_Clear(&base->desiredEquipment);
+    CombatEquipment_Clear(&base->currentEquipment);
+    char* refEntries = (char*)base->equippedItemArray.data;  // src: GUESS (medium)
+    if (refEntries) {
+        unsigned refCount = base->equippedItemArray.size;  // src: GUESS (medium)
+        if (refCount) {
+            unsigned refRemaining = refCount;  // src: GUESS (high)
+            do {
+                NiRefObject* entryObj = (NiRefObject*)*(void**)refEntries;  // src: GUESS (medium)
+                // Drop one reference; run the vtable release slot when it was the last.
+                if (entryObj && _InterlockedExchangeAdd((volatile long*)&entryObj->_refCount, -1) == 1)
+                    entryObj->DeleteThis();
+                refEntries += 0x10;
+                --refRemaining;
+            } while (refRemaining);
         }
-        Struct_140823df0_arraySlot* arraySlot = (Struct_140823df0_arraySlot*)&base->inventoryArray;  // src: GUESS (medium)
-        int arrayIdx = 7;  // src: GUESS (high)
-        do {
-            char* entryArray = *(char**)arraySlot;  // src: GUESS (medium)
-            if (entryArray) {
-                unsigned arrayCount = arraySlot->arrayCount;  // src: GUESS (medium)
-                if (arrayCount) {
-                    unsigned arrayRemaining = arrayCount;  // src: GUESS (high)
-                    char* arrayEntry = entryArray;  // src: GUESS (medium)
-                    do {
-                        NiRefObject* arrayEntryObj = (NiRefObject*)*(void**)arrayEntry;  // src: GUESS (medium)
-                        // Drop one reference; run the vtable release slot when it was the last.
-                        if (arrayEntryObj && _InterlockedExchangeAdd((volatile long*)&arrayEntryObj->_refCount, -1) == 1)
-                            arrayEntryObj->DeleteThis();
-                        arrayEntry += 8;
-                        --arrayRemaining;
-                    } while (arrayRemaining);
-                }
-                ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(arraySlot);
-                arraySlot->arrayCount = 0;
-            }
-            ++arraySlot;
-            --arrayIdx;
-        } while (arrayIdx);
-    } catch (...) {
-        throw;
+        ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&base->equippedItemArray);
+        base->equippedItemArray.size = 0;
     }
+    Struct_140823df0_arraySlot* arraySlot = (Struct_140823df0_arraySlot*)&base->inventoryArray;  // src: GUESS (medium)
+    int arrayIdx = 7;  // src: GUESS (high)
+    do {
+        char* entryArray = *(char**)arraySlot;  // src: GUESS (medium)
+        if (entryArray) {
+            unsigned arrayCount = arraySlot->arrayCount;  // src: GUESS (medium)
+            if (arrayCount) {
+                unsigned arrayRemaining = arrayCount;  // src: GUESS (high)
+                char* arrayEntry = entryArray;  // src: GUESS (medium)
+                do {
+                    NiRefObject* arrayEntryObj = (NiRefObject*)*(void**)arrayEntry;  // src: GUESS (medium)
+                    // Drop one reference; run the vtable release slot when it was the last.
+                    if (arrayEntryObj && _InterlockedExchangeAdd((volatile long*)&arrayEntryObj->_refCount, -1) == 1)
+                        arrayEntryObj->DeleteThis();
+                    arrayEntry += 8;
+                    --arrayRemaining;
+                } while (arrayRemaining);
+            }
+            ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(arraySlot);
+            arraySlot->arrayCount = 0;
+        }
+        ++arraySlot;
+        --arrayIdx;
+    } while (arrayIdx);
 }
 
 // sub_140823ef0  name: CombatInventory::Init  // src: FO4_PDB (?Init@CombatInventory@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 15.7, gap 12.1)
@@ -1847,33 +1843,32 @@ void CombatInventory::CalculateCurrentMaximumRanges(void* aeCategory__p, float* 
 // sub_140824f90: form-type switch dispatcher
 float CombatInventory::CalculateItemScore(TESObjectWEAP* self /* src: GUESS (high) */, TESAmmo* extra /* src: GUESS (low) */) {
     SKD_FN(140824f90);
-    Struct_140824a00* ctxPtr /* src: GUESS (low) */ = (Struct_140824a00*)this;
     switch (self->formType) {
     case FormType::kSpell:
-        return CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->combatController, (MagicItem*)self, 4);
+        return CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)this->combatController, (MagicItem*)self, 4);
     case FormType::kScroll:
-        return CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->combatController, (MagicItem*)self, 8);
+        return CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)this->combatController, (MagicItem*)self, 8);
     case FormType::kArmor:
-        return CombatInventoryItemShield_CalculateScore_2ddd0((CombatController*)ctxPtr->combatController, self);
+        return CombatInventoryItemShield_CalculateScore_2ddd0((CombatController*)this->combatController, self);
     case FormType::kLight:
-        return CombatInventoryItemTorch_CalculateScore_2e420((char*)ctxPtr->combatController);
+        return CombatInventoryItemTorch_CalculateScore_2e420((char*)this->combatController);
     case FormType::kWeapon:
         // 0x19D is inside the weaponData blob; no named member covers it
         switch (*(int8_t*)&self->weaponData.animationType) {
         case 7:
         case 9:
-            return CombatInventoryItemRanged_CalculateScore_2d7b0((CombatController*)ctxPtr->combatController, self, extra);
+            return CombatInventoryItemRanged_CalculateScore_2d7b0((CombatController*)this->combatController, self, extra);
         case 8:
-            return CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->combatController, (MagicItem*)self->formEnchanting, 6);
+            return CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)this->combatController, (MagicItem*)self->formEnchanting, 6);
         default:
-            return CombatInventoryItemMelee_CalculateScore_2d3c0((CombatController*)ctxPtr->combatController, self);
+            return CombatInventoryItemMelee_CalculateScore_2d3c0((CombatController*)this->combatController, self);
         }
     case FormType::kAlchemyItem:
-        return CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->combatController, (MagicItem*)self, 7);
+        return CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)this->combatController, (MagicItem*)self, 7);
     case FormType::kShout: {
         int idx = TESShout_GetHighestVariation((TESShout*)self);  // src: GUESS (medium)
-        CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->combatController, (MagicItem*)(((Struct_140824f90_self_el*)((Struct_140824f90_self_h*)self)->variations)[(intptr_t)idx].spell), 5);
-        return CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->combatController, (MagicItem*)self, 8);
+        CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)this->combatController, (MagicItem*)(((Struct_140824f90_self_el*)((Struct_140824f90_self_h*)self)->variations)[(intptr_t)idx].spell), 5);
+        return CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)this->combatController, (MagicItem*)self, 8);
     }
     default:
         return 0.0f;
@@ -2083,7 +2078,7 @@ void CombatInventory::SaveGame(BGSSaveGameBuffer* saveBuffer /* src: GUESS (medi
 // sub_140825900: deserializes object fields, ref-counted arrays, and hash table entries from stream
 void CombatInventory::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(140825900);
-    Struct_140825900_inner* inner = ((Struct_140825900_self*)this)->controller;  // src: GUESS (low) -- pointer stored at offset 0
+    Struct_140825900_inner* inner = (Struct_140825900_inner*)this->combatController;  // src: GUESS (low) -- pointer stored at offset 0
     Struct_140825900_basePtr* basePtr;  // src: GUESS (low) -- resolved owner pointer
     unsigned int handleVal;  // src: GUESS (low) -- handle used to resolve basePtr
     if (inner->cacheCount != 0) {
@@ -2105,23 +2100,23 @@ void CombatInventory::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
     }
     guard.p2 = (char*)basePtr;
 
-    ((Struct_140825900_self*)this)->equipSlotArray = basePtr->unk1F8 + 0x410;
+    this->equipSlotArray = basePtr->unk1F8 + 0x410;
 
-    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->maxRange, 4);
-    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->optimalMinRange, 4);
-    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->optimalMaxRange, 4);
-    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->actorExtents, 4);
-    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->actorCollisionExtents, 4);
-    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->effectiveDistanceMin, 4);
-    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->effectiveDistanceMax, 4);
-    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->maximumOffensiveRange, 4);
-    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->maximumOptimalOffensiveRange, 4);
-    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->minimumRange, 4);
-    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->isUpdateNeeded, 1);
-    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->itemRestrictions, 4);
-    AITimer_LoadGame((float*)&((Struct_140825900_self*)this)->updateTimer, apLoadGameBuffer);
+    apLoadGameBuffer->LoadDataEndian(&this->maxRange, 4);
+    apLoadGameBuffer->LoadDataEndian(&this->optimalMinRange, 4);
+    apLoadGameBuffer->LoadDataEndian(&this->optimalMaxRange, 4);
+    apLoadGameBuffer->LoadDataEndian(&this->actorExtents, 4);
+    apLoadGameBuffer->LoadDataEndian(&this->actorCollisionExtents, 4);
+    apLoadGameBuffer->LoadDataEndian(&this->effectiveDistanceMin, 4);
+    apLoadGameBuffer->LoadDataEndian(&this->effectiveDistanceMax, 4);
+    apLoadGameBuffer->LoadDataEndian(&this->maximumOffensiveRange, 4);
+    apLoadGameBuffer->LoadDataEndian(&this->maximumOptimalOffensiveRange, 4);
+    apLoadGameBuffer->LoadDataEndian(&this->minimumRange, 4);
+    apLoadGameBuffer->LoadDataEndian(&this->isUpdateNeeded, 1);
+    apLoadGameBuffer->LoadDataEndian(&this->itemRestrictions, 4);
+    AITimer_LoadGame(&this->updateTimer.startTime, apLoadGameBuffer);
 
-    char* arrPtr = (char*)&((Struct_140825900_self*)this)->inventoryArray;
+    char* arrPtr = (char*)this->inventoryArray;
     for (int group = 0; group < 7; ++group, arrPtr += 0x18) {
         unsigned int count = apLoadGameBuffer->ReadVarCount();
         BSTArray_SetSize_2c870(arrPtr, count);
@@ -2147,11 +2142,11 @@ void CombatInventory::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
         }
     }
 
-    CombatEquipment_LoadGame((char*)&((Struct_140825900_self*)this)->desiredEquipment, apLoadGameBuffer);
-    CombatEquipment_LoadGame((char*)&((Struct_140825900_self*)this)->currentEquipment, apLoadGameBuffer);
+    CombatEquipment_LoadGame((char*)&this->desiredEquipment, apLoadGameBuffer);
+    CombatEquipment_LoadGame((char*)&this->currentEquipment, apLoadGameBuffer);
 
     unsigned int want1 = apLoadGameBuffer->ReadVarCount();
-    BSTArray* arr1 = (BSTArray*)&((Struct_140825900_self*)this)->equippedItemArray;
+    BSTArray* arr1 = (BSTArray*)&this->equippedItemArray;
     if (want1 == 0) {
         Elem16* data = (Elem16*)arr1->data;
         if (data && arr1->size != 0) {
@@ -2214,7 +2209,7 @@ void CombatInventory::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
     }
 
     unsigned int want2 = apLoadGameBuffer->ReadVarCount();
-    BSTArray* arr2 = (BSTArray*)&((Struct_140825900_self*)this)->primaryItemArray;
+    BSTArray* arr2 = (BSTArray*)&this->primaryItemArray;
     if (want2 == 0 || want2 == arr2->size || want2 <= arr2->cap ||
         (arr2->cap == 0 ? sub_140ce0cd0(&arr2->data, want2, 8)
                         : BSTArrayHeapAllocator_Reallocate(&arr2->data, want2, arr2->size, 0, 0, 8))) {
@@ -2228,7 +2223,7 @@ void CombatInventory::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
     }
 
     unsigned int want3 = apLoadGameBuffer->ReadVarCount();
-    BSTArray* arr3 = (BSTArray*)&((Struct_140825900_self*)this)->secondaryItemArray;
+    BSTArray* arr3 = (BSTArray*)&this->secondaryItemArray;
     if (want3 == 0 || want3 == arr3->size || want3 <= arr3->cap ||
         (arr3->cap == 0 ? sub_140ce0cd0(&arr3->data, want3, 8)
                         : BSTArrayHeapAllocator_Reallocate(&arr3->data, want3, arr3->size, 0, 0, 8))) {

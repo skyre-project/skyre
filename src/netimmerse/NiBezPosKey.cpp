@@ -10,6 +10,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 struct NiStream;
 namespace {
@@ -30,7 +31,6 @@ static_assert(sizeof(Struct_140f8e4e0_block) == 0x10, "Struct_140f8e4e0_block la
 }
 extern "C" void ReadNiPoint3(void* dst, NiStream* ctx);
 extern "C" void NiPosKey_LoadBinary(void* dst, NiStream* ctx);
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
 extern "C" void __cdecl sub_140f8f240(void* p);
 extern "C" void __cdecl EmptyFunction_8f270(void* p);
 namespace {
@@ -87,27 +87,14 @@ extern "C" char DAT_141b5be74[];
 struct Opaque_140f8ef40_reserved;
 extern "C" bool NiPosKey_Equal_6fd50(void* a, void* b);
 
+MADE_BY_ARRAY(Element_140f8f240, 0x40, 140f8f240, 140f8f270);
+
 // sub_140f8e4e0  name: NiBezPosKey::CreateFromStream  // src: LE_MAP (?CreateFromStream@NiBezPosKey@@KAPAVNiAnimationKey@@AAVNiStream@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // static
 void* NiBezPosKey::CreateFromStream(BSStream* self /* src: GUESS (medium) */, unsigned int count /* src: GUESS (high) */) {
     SKD_FN(140f8e4e0);
     u64 elemCount = count;  // src: GUESS (high)
-    u64 mulHi;  // src: GUESS (high)
-    unsigned long long byteSize = _umul128(0x40, elemCount, &mulHi);  // src: GUESS (medium)
-    if (mulHi)
-        byteSize = 0xFFFFFFFFFFFFFFFFull;
-    u64 allocSize = byteSize + 8;  // src: GUESS (medium)
-    if (allocSize < byteSize)
-        allocSize = 0xFFFFFFFFFFFFFFFFull;
-    Struct_140f8e4e0_block* block = (Struct_140f8e4e0_block*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
-    Struct_140f8e4e0_base* base;  // src: GUESS (medium)
-    if (block) {
-        block->elemCount = elemCount;
-        base = (Struct_140f8e4e0_base*)&block->keys;
-        EHVectorConstructorIterator(base, 0x40, elemCount, sub_140f8f240, EmptyFunction_8f270);  // src: GUESS (low)
-    } else {
-        base = 0;
-    }
+    Struct_140f8e4e0_base* base = (Struct_140f8e4e0_base*)new made::Element_140f8f240[elemCount];  // src: GUESS (low)
     if (count) {
         char* elem = (char*)&base->outTangent;  // src: GUESS (medium)
         u64 remaining = elemCount;  // src: GUESS (medium)
@@ -285,21 +272,7 @@ void NiBezPosKey::Copy(unsigned int* dst, const unsigned int* src) {
 // static
 unsigned long long* NiBezPosKey::CreateArray(unsigned int elementCount /* src: GUESS (medium) */) {
     SKD_FN(140f8e750);
-    u64 count = elementCount;  // src: GUESS (high) element count, also stored in header
-    u64 mulHigh;  // src: GUESS (high) high half of count * 0x40
-    unsigned long long byteSize = _umul128(count, 0x40ULL, &mulHigh);  // src: GUESS (medium) payload bytes
-    if (mulHigh)
-        byteSize = 0xFFFFFFFFFFFFFFFFULL;  // overflow saturates
-    u64 allocSize = byteSize + 8;  // src: GUESS (medium) payload plus 8-byte count header
-    if (allocSize < byteSize)
-        allocSize = 0xFFFFFFFFFFFFFFFFULL;  // overflow saturates
-    u64* block = (u64*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium) raw allocation
-    if (!block)
-        return nullptr;
-    *block = count;
-    unsigned long long* elements = block + 1;  // src: GUESS (medium) array base after header
-    EHVectorConstructorIterator(elements, 0x40, count, sub_140f8f240, EmptyFunction_8f270);  // src: GUESS (low)
-    return elements;  // src: GUESS (low)
+    return (unsigned long long*)new made::Element_140f8f240[elementCount];
 }
 
 // sub_140f8ef40  name: NiBezPosKey::Interpolate  // src: FO4_PDB (order: between 140f8e6a0 and 140f8fe00; same size, bytes alike, no other candidate close; FO4 size 111, here 111)

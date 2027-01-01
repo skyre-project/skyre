@@ -12,6 +12,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "types/Script.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -463,7 +464,7 @@ extern "C" char sub_140352100(Script* apParameters /* name src: FO4_PDB */, char
             }
 
             if (statusStr.data) {
-                MemoryManager::Instance().Deallocate(statusStr.data, false);
+                FreeGameBlock(statusStr.data);
                 statusStr.data = nullptr;
             }
 

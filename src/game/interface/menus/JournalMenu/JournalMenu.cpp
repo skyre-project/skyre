@@ -17,6 +17,7 @@
 #include "types/Struct_1409112b0.h"
 #include "types/MemoryManager.h"
 #include "types/FxDelegateArgs.h"
+#include "second_base.h"
 
 namespace {
 // Struct_BSString_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -26,14 +27,6 @@ struct Struct_BSString_p {
 };
 }
 
-namespace {
-// Struct_1409acd90_menu: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409acd90_menu {
-    unsigned char _pad_0[0xA0];
-    unsigned long long lastRepeatTime;  // A0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409acd90_menu) == 0xA8, "Struct_1409acd90_menu layout");
-}
 struct UI3DSceneManager;
 extern "C" int IMenu_AdvanceMovie(IMenu* self, float interval, unsigned int currentTime);  // 14116ee30
 extern "C" int UISaveLoadManager_UpdateSaveLoadListLoading(char* self, char* p, bool b);  // 14098fcc0
@@ -280,7 +273,6 @@ void JournalMenu::Accept(FxDelegateHandler__CallbackProcessor* processor__p) {
 // sub_1409acd50: returns true iff sub_14060e990(1) is false and a2 has fields +0xC == 3 and +0x20 == 0xC.
 bool JournalMenu::CanProcess(ButtonEvent* event /* src: GUESS (high) */) {
     SKD_FN(1409acd50);
-    JournalMenu* reserved /* src: GUESS (low) */ = this;  // src: GUESS (confidence: low) (read off the code: reserved -> JournalMenu)
     if (sub_14060e990(1))
         return false;
     // Only events of type 3 with idCode 0xC qualify.
@@ -295,15 +287,15 @@ bool JournalMenu::CanProcess(ButtonEvent* event /* src: GUESS (high) */) {
 // sub_1409acd90: sends onRightStickInput with stick X/Y values when throttled by GetTickCount
 char JournalMenu::ProcessThumbstick(ButtonEvent* event) {
     SKD_FN(1409acd90);
-    Struct_1409acd90_menu* menu /* src: GUESS (low) */ = (Struct_1409acd90_menu*)this;
+    const WholeObject<JournalMenu, 0x30> self(this);  // called through the MenuEventHandler part at 30
     if (!BSInputManager_QUsingGamepad(g_Main_ctor_ptr)) {
         return 1;
     }
     if (event->value == 0.0f && event->heldDownSecs == 0.0f) {
-        menu->lastRepeatTime = 0;
+        self->unkD0 = 0;
         return 1;
     }
-    if ((unsigned long long)GetTickCount() - menu->lastRepeatTime <= (unsigned long long)iRightStickRepeatRate_MapMenu) {
+    if ((unsigned long long)GetTickCount() - self->unkD0 <= (unsigned long long)iRightStickRepeatRate_MapMenu) {
         return 1;
     }
 
@@ -317,8 +309,8 @@ char JournalMenu::ProcessThumbstick(ButtonEvent* event) {
         GFxVal stickY((double)event->heldDownSecs);  // src: GUESS (medium) (stick Y value)
         args.Add(stickY);
     }
-    FxValue_AssignAndInvokeCall(*(void**)((char*)menu - 0x20), (int*)"onRightStickInput", (Provider*)&args);
-    menu->lastRepeatTime = (unsigned int)GetTickCount();
+    FxValue_AssignAndInvokeCall(self->uiMovie, (int*)"onRightStickInput", (Provider*)&args);
+    self->unkD0 = (unsigned int)GetTickCount();
     return 1;
 }
 

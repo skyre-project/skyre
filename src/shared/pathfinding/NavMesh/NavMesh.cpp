@@ -811,18 +811,6 @@ __forceinline uint32_t find_u16(const uint16_t* data, uint32_t size, uint16_t va
 }
 }
 // sub_1404bc4b0: for each 12-byte entry in a1 (count at +0x48, base at +0x38), scale by a2->0x30 and call sub_140eded80; then tail-call sub_1411e1040(a1+0x28).
-namespace {
-// Struct_1404bc4b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404bc4b0_self {
-    unsigned char _pad_0[0x28];
-    unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
-    void* vertices;                        // 38  src: GUESS (medium)
-    unsigned char _pad_40[0x8];
-    unsigned int count;                 // 48  src: GUESS (low)
-    unsigned char _pad_4C[0x4];
-};
-static_assert(sizeof(Struct_1404bc4b0_self) == 0x50, "Struct_1404bc4b0_self layout");
-}
 extern "C" long long BSNavmesh_CreateGrid(void* p);  // 1411e1040
 extern "C" void NiMatrix3_TransformVertices(const void* a, void* b, unsigned int c, void* d, void* e);  // 140eded80
 // Opaque_1404bfb90_callbackCtx: an object the code only passes on; src: SHAPE (class not known)
@@ -2144,10 +2132,9 @@ void NavMesh::ExtractTriangleSubset(void* tri_list__p, Struct_1404b9ca0** target
 // sub_1404bc4b0: for each 12-byte entry in a1 (count at +0x48, base at +0x38), scale by a2->0x30 and call sub_140eded80; then tail-call sub_1411e1040(a1+0x28).
 long long NavMesh::ScaleVerticesAndBuildGrid(float* ctx /* src: GUESS (low) */) {
     SKD_FN(1404bc4b0);
-    Struct_1404bc4b0_self* self /* src: GUESS (medium) */ = (Struct_1404bc4b0_self*)this;  // src: GUESS (confidence: low) (read off the code: ctx -> float*)
-    unsigned int count = self->count;  // src: GUESS (medium)
+    unsigned int count = this->vertices.size;  // src: GUESS (medium)
     if (count) {
-        float* entry = (float*)self->vertices;  // src: GUESS (medium)
+        float* entry = (float*)this->vertices.data;  // src: GUESS (medium)
         float* end = &entry[3 * count];  // src: GUESS (medium)
         for (; entry != end; entry += 3) {
             float scale = ctx[12];  // src: GUESS (medium)
@@ -2159,7 +2146,7 @@ long long NavMesh::ScaleVerticesAndBuildGrid(float* ctx /* src: GUESS (low) */) 
         }
     }
     // Tail call: the BSNavmesh::BuildGrid step runs on the sub-object at +0x28.
-    return BSNavmesh_CreateGrid(&self->unk28);
+    return BSNavmesh_CreateGrid(&this->__vftable_BSNavmesh_);
 }
 
 // sub_1404bfb90  name: NavMesh::FloodFillVisit  // src: GUESS (confidence: medium) (recursive walk over 3 neighbor indices per 16-byte triangle record; visited bit 0x800 and per-edge m)

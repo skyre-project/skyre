@@ -1,6 +1,7 @@
 // name: LoadFilesOfDownload  // src: GUESS (confidence: medium) (its callers install a mod or Creation; the list names the files that belong to it)
 // sub_140647dd0: reads the list of files of a downloaded mod and makes the game use each of them: plugins and archives. The list has
 // the length of a name in two bytes, then the name.
+#include "singletons.h"
 #include <intrin.h>
 #include "crt_static_once.h"
 #include "types/BSSystemFileStorage.h"
@@ -48,11 +49,7 @@ struct ScrapBuffer {
 };
 
 __forceinline const char** EmptyString() {
-    InitStaticOnce(&PathFollowerStatePlayIdle_LoadGame_guard, [] {
-        BSFixedString_ctor_b0f90(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-        crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
-    });
-    return &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString;
+    return (const char**)QEmptyString<BSFixedString>();
 }
 
 __forceinline unsigned int ReadLength(BSStorage* file, unsigned short* length) {

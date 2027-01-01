@@ -3,9 +3,11 @@
 #include "types/hkpCharacterRigidBodyListener.h"
 #include "types/hkpWorld.h"
 #include "types/hkpCharacterRigidBody.h"
+#include "second_base.h"
 
 
-extern "C" void* sub_140b99910(hkpCharacterRigidBody* callbackOwner /* src: GUESS (medium) */, hkpWorld* world) {
-    void* obj = callbackOwner->__vftable_hkpEntityListener_;
-    return ((void* (*)(void*, void*, void*))(*(const hkpCharacterRigidBodyListener_vtbl**)obj)->CharacterCallback)(obj, world, (char*)callbackOwner - 0x18);
+extern "C" void* sub_140b99910(void* basePart /* src: GUESS (medium) */, hkpWorld* world) {
+    const WholeObject<hkpCharacterRigidBody, 0x18> self(basePart);  // called through the hkpWorldPostSimulationListener part at 18
+    void* obj = self->listener;
+    return ((void* (*)(void*, void*, void*))(*(const hkpCharacterRigidBodyListener_vtbl**)obj)->CharacterCallback)(obj, world, self);
 }

@@ -20,13 +20,7 @@
 #include "types/MovementPathRecord.h"
 #include "types/IMovementSelectIdle.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1411cd150_a1_b: the fields this code uses; src: SHAPE (6 accesses, class not known)
-struct Struct_1411cd150_a1_b {
-    char* owner;  // 00  src: GUESS (medium)
-};
-}
+#include "second_base.h"
 
 namespace {
 // Struct_1411cd150_pathPtrAddr: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -42,25 +36,6 @@ struct Struct_MovementAgentPathFollowerStandard_registerInterface {
     unsigned char _pad_0[0xC0];
     float unkC0;  // C0
 };
-}
-
-namespace {
-// Struct_1411cd150_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411cd150_a1_2 {
-    unsigned char _pad_0[0x68];
-    unsigned char followPathState[0x40];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char idleReachedFunctor[0x8];           // A8  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    float idleParameter;                        // B0  src: GUESS (low)
-    unsigned char _pad_B4[0x4];
-    unsigned char endReachedFunctor[0x1C];          // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int turnDeltaY;                 // D4  src: GUESS (low)
-    unsigned char _pad_D8[0x4];
-    unsigned char closestPoint[0x60];          // DC  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    float endParameter;                       // 13C  src: GUESS (medium)
-    unsigned char _pad_140[0x4];
-    unsigned int nodeIndex;  // 144  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411cd150_a1_2) == 0x148, "Struct_1411cd150_a1_2 layout");
 }
 
 namespace {
@@ -401,30 +376,29 @@ struct Blk {
 // On exit publishes turnRecord's turn data (turnRecord[1..3]) when turnRecord[0] > 0.
 void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* deltaTime /* src: GUESS (medium) */, float* turnRecord /* src: GUESS (medium) */) {
     SKD_FN(1411cd150);
-    MovementAgentPathFollowerStandard* follower = this;
-    LockGuard guard((&follower->lastPointOnPathY));
+    const WholeObject<MovementAgentPathFollowerStandard, 0x18> self(this);  // called through the IMovementPlannerAgent part at 18
+    LockGuard guard(&self->lock);
 
-    if (!follower->registerInterface)
+    if (!self->request)
         return;
-    void** pathPtrAddr = (void**)&follower->lock[0];  // src: GUESS (medium) slot holding the path pointer
+    void** pathPtrAddr = (void**)&self->path;  // src: GUESS (medium) slot holding the path pointer
     Struct_1411cd150_path* path = (Struct_1411cd150_path*)*pathPtrAddr;  // src: GUESS (medium) current path object
     if (!path)
         return;
     if (path->pointCount == 0)
         return;
 
-    MovementAgentPathFollowerStandard* agent = (MovementAgentPathFollowerStandard*)((char*)follower - 0x18);  // src: GUESS (medium) primary agent behind the sub-object
-    IMovementState* ownerObj = (IMovementState*)((Struct_1411cd150_a1_b*)follower)[-1].owner;  // src: GUESS (medium) owner controller
+    IMovementState* ownerObj = (IMovementState*)self->movementState;  // src: GUESS (medium) owner controller
 
     float cur[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium) current position
     ownerObj->DoGetLocation((clib::NiPoint3*)cur);
-    ownerObj = (IMovementState*)((Struct_1411cd150_a1_b*)follower)[-1].owner;
+    ownerObj = (IMovementState*)self->movementState;
     int flag88 = ownerObj->DoGetCharacterState();  // src: GUESS (low) mode flag from owner
-    float* cursor = &follower->lastMovementEulerX;  // src: GUESS (medium) path cursor
+    float* cursor = &self->lastParameter;  // src: GUESS (medium) path cursor
     if (flag88)
-        BSPathingSolution_FindClosestPointOnPath(*pathPtrAddr, cur, *cursor, cursor, ((Struct_1411cd150_a1_2*)follower)->closestPoint);
+        BSPathingSolution_FindClosestPointOnPath(*pathPtrAddr, cur, *cursor, cursor, &self->lastPointOnPathX);
     else
-        BSPathingSolution_FindClosestPointOnPathXY(*pathPtrAddr, cur, *cursor, cursor, ((Struct_1411cd150_a1_2*)follower)->closestPoint);
+        BSPathingSolution_FindClosestPointOnPathXY(*pathPtrAddr, cur, *cursor, cursor, &self->lastPointOnPathX);
 
     float lastSeg = (float)(unsigned long long)(unsigned int)(((Struct_1411cd150_pathPtrAddr*)(*pathPtrAddr))->pointCount - 1);  // src: GUESS (medium) last segment index
     float clampedCursor = *cursor;
@@ -434,63 +408,63 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* deltaTime /* src
     }
 
     alignas(16) char req[0x50];  // src: GUESS (high) follow request buffer
-    PathFollowerStateUpdateData_ctor(req, &follower->registerInterface, pathPtrAddr, *(void**)&((Struct_1411cd150_a1_b*)follower)[-1].owner, *(char**)&follower->lastMovementEulerZ, ((Struct_1411cd150_a1_2*)follower)->closestPoint, clampedCursor, *deltaTime);
+    PathFollowerStateUpdateData_ctor(req, &self->request, pathPtrAddr, (void*)self->movementState, (char*)self->registerInterface, &self->lastPointOnPathX, clampedCursor, *deltaTime);
 
     const float zero = 0.0f;  // src: GUESS (high) constant 0
     for (;;) {
         {
-            char* sub = (char*)follower->storedIdle;  // src: GUESS (medium) active sub-controller
+            char* sub = (char*)self->currentState;  // src: GUESS (medium) active sub-controller
             if (sub) {
                 int r = ((int (*)(char*, char*, float*))(*(const IPathFollowerState_vtbl**)sub)->Update)(sub, req, turnRecord);  // src: GUESS (low) accept result
                 if (r != 1)
                     break;
             }
         }
-        switch ((*(unsigned int*)&follower->lastParameter)) {
+        switch (self->state) {
         case 0:
         case 9:
         case 0xb:
         case 0xc:
             goto done;
         case 1: {
-            (*(float*)&follower->parameterReachedFunctor) = (*(float*)&follower->pathDebugGeometry);
-            char* o = (char*)((Struct_1411cd150_a1_2*)follower)->endReachedFunctor;  // src: GUESS (low) sub-controller at +0xb8
+            *(float*)&self->goalReachedParameter = self->pointOnRadiusParameter;
+            char* o = (char*)&self->goalReachedFunctor;  // src: GUESS (low) sub-controller at +0xb8
             if (!((unsigned char (*)(char*, char*))(*(const ICheckEndReachedFunctor_vtbl**)o)->IsEndReached)(o, req)) {
                 float stopDistance = 0.0f;  // src: GUESS (low) out value
                 float k = ((Struct_1411cd150_DAT_1420d3e40*)Setting_fShortPathRadiusMult_Pathfinding)->settingValue;  // src: GUESS (medium) setting scale
-                if (IMovementState_CanStrafe(*(long long**)&((Struct_1411cd150_a1_b*)follower)[-1].owner) &&
-                    ((IMovementQueryPathFollowing*)&*(char**)&follower->movementState)->GetDistanceToStoppingPoint(&stopDistance) &&
-                    stopDistance < ((Struct_MovementAgentPathFollowerStandard_registerInterface*)(*(long long*)&follower->registerInterface))->unkC0 * k) {
+                if (IMovementState_CanStrafe((long long*)self->movementState) &&
+                    ((IMovementQueryPathFollowing*)&self->__vftable_IMovementQueryPathFollowing_)->GetDistanceToStoppingPoint(&stopDistance) &&
+                    stopDistance < ((Struct_MovementAgentPathFollowerStandard_registerInterface*)(long long)self->request)->unkC0 * k) {
                     char* idleObject;  // src: GUESS (low) chosen sub-controller
                     char* reachFunctor;  // src: GUESS (low) secondary sub-controller
                     float goalParameter;  // src: GUESS (low) speed value
-                    if (MovementAgentPathFollowerStandard_ShouldRotateAtGoal(agent)) {
-                        bool ok = MovementAgentPathFollowerStandard_PickPathEndIdle((char*)agent);  // src: GUESS (low) idle check result
-                        goalParameter = (((Struct_1411cd150_a1_2*)follower)->endParameter);
-                        idleObject = (char*)((Struct_1411cd150_a1_2*)follower)->followPathState;
+                    if (MovementAgentPathFollowerStandard_ShouldRotateAtGoal(self)) {
+                        bool ok = MovementAgentPathFollowerStandard_PickPathEndIdle((char*)self);  // src: GUESS (low) idle check result
+                        goalParameter = self->nextActionParameter;
+                        idleObject = (char*)&self->followPathToParameterState;
                         if (ok) {
-                            (((Struct_1411cd150_a1_2*)follower)->idleParameter) = goalParameter;
-                            reachFunctor = (char*)((Struct_1411cd150_a1_2*)follower)->idleReachedFunctor;
+                            *(float*)&self->parameterReachedFunctorParameter = goalParameter;
+                            reachFunctor = (char*)&self->parameterReachedFunctor;
                         } else {
-                            (*(float*)&follower->parameterReachedFunctor) = goalParameter;
-                            reachFunctor = (char*)((Struct_1411cd150_a1_2*)follower)->endReachedFunctor;
+                            *(float*)&self->goalReachedParameter = goalParameter;
+                            reachFunctor = (char*)&self->goalReachedFunctor;
                         }
                     } else {
-                        goalParameter = (((Struct_1411cd150_a1_2*)follower)->endParameter);
-                        (*(float*)&follower->parameterReachedFunctor) = goalParameter;
-                        idleObject = (char*)((Struct_1411cd150_a1_2*)follower)->followPathState;
-                        reachFunctor = (char*)((Struct_1411cd150_a1_2*)follower)->endReachedFunctor;
+                        goalParameter = self->nextActionParameter;
+                        *(float*)&self->goalReachedParameter = goalParameter;
+                        idleObject = (char*)&self->followPathToParameterState;
+                        reachFunctor = (char*)&self->goalReachedFunctor;
                     }
-                    sub_141245e50(idleObject, req, goalParameter, (*(float*)&follower->currentStateDebugGeometry), goalParameter, reachFunctor);
-                    *(unsigned int*)&follower->lastParameter = 0xd;
-                    follower->storedIdle = idleObject;
+                    sub_141245e50(idleObject, req, goalParameter, self->nextActionSpeed, goalParameter, reachFunctor);
+                    self->state = 0xd;
+                    self->currentState = (IPathFollowerState*)idleObject;
                 } else {
-                    if (!MovementAgentPathFollowerStandard_ShouldRotateTowardsPath(agent))
+                    if (!MovementAgentPathFollowerStandard_ShouldRotateTowardsPath(self))
                         goto label50;
-                    if (MovementAgentPathFollowerStandard_PickPathStartIdle(agent)) {
-                        if ((*(int*)&follower->currentState)) {
-                            *(unsigned int*)&follower->lastParameter = 0xe;
-                            follower->storedIdle = nullptr;
+                    if (MovementAgentPathFollowerStandard_PickPathStartIdle(self)) {
+                        if (self->cannedTurnState) {
+                            self->state = 0xe;
+                            self->currentState = nullptr;
                         } else {
                             goto label44;
                         }
@@ -514,21 +488,21 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* deltaTime /* src
                         s54.v[2] = ((Struct_1411cd150_DAT_14331c458*)NiPoint3_INFINITY_POINT3)->z;
                         s54.ang = ang;
                         s54.lim = lim * 0.017453292f;
-                        PathFollowerStateTurnToAngle_Init((char*)&follower->playIdleState, (char*)&s54);
-                        *(unsigned int*)&follower->lastParameter = 3;
-                        follower->storedIdle = &follower->playIdleState;
+                        PathFollowerStateTurnToAngle_Init((char*)&self->turnToAngleState, (char*)&s54);
+                        self->state = 3;
+                        self->currentState = (IPathFollowerState*)&self->turnToAngleState;
                     }
                 }
                 continue;
             }
-            if (!MovementAgentPathFollowerStandard_ShouldRotateAtGoal(agent))
+            if (!MovementAgentPathFollowerStandard_ShouldRotateAtGoal(self))
                 goto label69;
             {
-                char* mgr = (*(char**)&follower->lastMovementEulerZ);  // src: GUESS (medium) animation manager
+                char* mgr = (char*)self->registerInterface;  // src: GUESS (medium) animation manager
                 bool ok = mgr != 0;  // src: GUESS (low) manager present
                 if (mgr) {
                     IMovementSelectIdle* selectIdle = (IMovementSelectIdle*)((char* (*)(char*, void*))(*(const MovementControllerAI_vtbl**)mgr)->GetInterface_3)(mgr, IMovementSelectIdle_TypeString);  // src: GUESS (low) first lookup
-                    char* mgr2 = (*(char**)&follower->lastMovementEulerZ);  // src: GUESS (low) manager reloaded
+                    char* mgr2 = (char*)self->registerInterface;  // src: GUESS (low) manager reloaded
                     Opaque_1411cd150_v22* stateInterface = (Opaque_1411cd150_v22*)((char* (*)(char*, void*))(*(const MovementControllerAI_vtbl**)mgr2)->GetInterface_3)(mgr2, MovementManager_CurrentMovementStateInterfaceName);  // src: GUESS (low) second lookup
                     if (!selectIdle || !stateInterface)
                         goto label76;
@@ -536,14 +510,14 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* deltaTime /* src
                     alignas(16) char idleResult[0xb0];  // src: GUESS (low) scratch block B
                     MovementAgentPathFollowerStandard_ctor_d25d0((void**)idleRequest);
                     ZeroInit_0x78(idleResult);
-                    ok = sub_141234bd0(stateInterface, selectIdle, &*(char**)&follower->movementState, idleRequest, idleResult) != 0;
+                    ok = sub_141234bd0(stateInterface, selectIdle, &self->__vftable_IMovementQueryPathFollowing_, idleRequest, idleResult) != 0;
                     if (ok) {
                         char* p = (char*)MemoryManager::Instance().Allocate(0xf8, 0, false);  // src: GUESS (medium) new object
                         if (p)
                             p = PathIdleData_ctor(p);
-                        BSTSmartPointer_PathIdleData_assign((volatile long**)&(*(char**)&follower->state), (volatile long*)p);
-                        IdleResultMovementData_assign((*(char**)&follower->state) + 0x90, idleRequest);
-                        MovementCorrection_assign((int*)((*(char**)&follower->state) + 4), (int*)idleResult);
+                        BSTSmartPointer_PathIdleData_assign((volatile long**)&self->storedIdle, (volatile long*)p);
+                        IdleResultMovementData_assign((char*)self->storedIdle + 0x90, idleRequest);
+                        MovementCorrection_assign((int*)((char*)self->storedIdle + 4), (int*)idleResult);
                     }
                     EmptyDtor(idleResult);
                     BSFixedString_Release((clib::BSFixedString*)(idleRequest + 0x58));
@@ -551,108 +525,108 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* deltaTime /* src
                 if (!ok)
                     goto label76;
             }
-            if (MovementAgentPathFollowerStandard_IsReadyToPlayEndIdle(agent))
+            if (MovementAgentPathFollowerStandard_IsReadyToPlayEndIdle(self))
                 goto label30;
             goto label31;
         }
         case 2:
-            MovementAgentPathFollowerStandard_FlushStoredIdle(agent);
+            MovementAgentPathFollowerStandard_FlushStoredIdle(self);
             goto label50;
         case 3:
             goto label50;
         case 4: {
-            sub_1411d1c80(agent, req, (((Struct_1411cd150_a1_2*)follower)->nodeIndex));
+            sub_1411d1c80(self, req, self->nextNodeWithAction);
             Struct_1411cd150_p* p = (Struct_1411cd150_p*)*pathPtrAddr;  // src: GUESS (medium) current path
             bool early = false;  // src: GUESS (medium) early-switch flag
-            if (p && (((Struct_1411cd150_a1_2*)follower)->nodeIndex) < (unsigned int)(p->pointCount - 1))
+            if (p && self->nextNodeWithAction < (unsigned int)(p->pointCount - 1))
                 early = true;
-            else if (MovementAgentPathFollowerStandard_ShouldRotateAtGoal(agent) && MovementAgentPathFollowerStandard_PickPathEndIdle((char*)agent))
+            else if (MovementAgentPathFollowerStandard_ShouldRotateAtGoal(self) && MovementAgentPathFollowerStandard_PickPathEndIdle((char*)self))
                 early = true;
-            float endParameter = (((Struct_1411cd150_a1_2*)follower)->endParameter);  // src: GUESS (low) speed value
+            float endParameter = self->nextActionParameter;  // src: GUESS (low) speed value
             char* stopFunctor;  // src: GUESS (low) secondary sub-controller
             if (early) {
-                (((Struct_1411cd150_a1_2*)follower)->idleParameter) = endParameter;
-                stopFunctor = (char*)((Struct_1411cd150_a1_2*)follower)->idleReachedFunctor;
+                *(float*)&self->parameterReachedFunctorParameter = endParameter;
+                stopFunctor = (char*)&self->parameterReachedFunctor;
             } else {
-                (*(float*)&follower->parameterReachedFunctor) = endParameter;
-                stopFunctor = (char*)((Struct_1411cd150_a1_2*)follower)->endReachedFunctor;
+                *(float*)&self->goalReachedParameter = endParameter;
+                stopFunctor = (char*)&self->goalReachedFunctor;
             }
-            sub_141245e50((char*)((Struct_1411cd150_a1_2*)follower)->followPathState, req, endParameter, (*(float*)&follower->currentStateDebugGeometry), endParameter, stopFunctor);
-            *(unsigned int*)&follower->lastParameter = 0xd;
-            follower->storedIdle = ((Struct_1411cd150_a1_2*)follower)->followPathState;
+            sub_141245e50((char*)&self->followPathToParameterState, req, endParameter, self->nextActionSpeed, endParameter, stopFunctor);
+            self->state = 0xd;
+            self->currentState = (IPathFollowerState*)&self->followPathToParameterState;
             continue;
         }
         case 6:
-            MovementAgentPathFollowerStandard_FlushStoredIdle(agent);
+            MovementAgentPathFollowerStandard_FlushStoredIdle(self);
             goto label78;
         case 7:
             goto label78;
         case 8:
             goto label69;
         case 0xa: {
-            MovementAgentPathFollowerStandard_PlayActionAtNode(agent, req, ((MovementPathRecord*)agent->path)->pathNodes.size - 1);
+            MovementAgentPathFollowerStandard_PlayActionAtNode(self, req, ((MovementPathRecord*)self->path)->pathNodes.size - 1);
             Struct_1411cd150_p* p = (Struct_1411cd150_p*)*pathPtrAddr;  // src: GUESS (medium) current path
             if (p->hasPathAction) {
-                PathFollower_SetTargetLocation((char*)&follower->followerState, req, (char*)&(*(unsigned int*)&follower->goalReachedFunctor), zero, (unsigned long long)&follower->parameterReachedFunctorParameter);
-                *(unsigned int*)&follower->lastParameter = 9;
-                follower->storedIdle = &follower->followerState;
+                PathFollower_SetTargetLocation((char*)&self->unkA0, req, (char*)&self->lastMovementEulerX, zero, (unsigned long long)&self->stoppedMovingFunctor);
+                self->state = 9;
+                self->currentState = (IPathFollowerState*)&self->unkA0;
             } else if (p->nodeIndex == p->nodeCount - 1) {
-                *(unsigned int*)&follower->lastParameter = 0xc;
-                follower->storedIdle = nullptr;
+                self->state = 0xc;
+                self->currentState = nullptr;
             } else {
-                PathFollower_SetTargetLocation((char*)&follower->followerState, req, (char*)&(*(unsigned int*)&follower->goalReachedFunctor), zero, (unsigned long long)&follower->parameterReachedFunctorParameter);
-                *(unsigned int*)&follower->lastParameter = 0xb;
-                follower->storedIdle = &follower->followerState;
+                PathFollower_SetTargetLocation((char*)&self->unkA0, req, (char*)&self->lastMovementEulerX, zero, (unsigned long long)&self->stoppedMovingFunctor);
+                self->state = 0xb;
+                self->currentState = (IPathFollowerState*)&self->unkA0;
             }
             continue;
         }
         case 0xd: {
             Struct_1411cd150_p* p = (Struct_1411cd150_p*)*pathPtrAddr;  // src: GUESS (medium) current path
             if (p) {
-                unsigned int idx = (((Struct_1411cd150_a1_2*)follower)->nodeIndex);  // src: GUESS (medium) segment index
+                unsigned int idx = self->nextNodeWithAction;  // src: GUESS (medium) segment index
                 if (idx < (unsigned int)(p->pointCount - 1)) {
-                    MovementAgentPathFollowerStandard_PlayActionAtNode(agent, req, idx);
-                    MovementAgentPathFollowerStandard_SetNextActionParameter(agent);
+                    MovementAgentPathFollowerStandard_PlayActionAtNode(self, req, idx);
+                    MovementAgentPathFollowerStandard_SetNextActionParameter(self);
                     goto label50;
                 }
             }
-            if (MovementAgentPathFollowerStandard_ShouldRotateAtGoal(agent)) {
-                Struct_1411cd150_v40* stateObject = (Struct_1411cd150_v40*)(*(char**)&follower->state);  // src: GUESS (low) turn helper object
+            if (MovementAgentPathFollowerStandard_ShouldRotateAtGoal(self)) {
+                Struct_1411cd150_v40* stateObject = (Struct_1411cd150_v40*)self->storedIdle;  // src: GUESS (low) turn helper object
                 if (!stateObject)
                     goto label76;
-                if ((*(int*)&follower->currentState))
+                if (self->cannedTurnState)
                     goto label31;
                 if (stateObject->isStopRequired) {
-                    char* o = ((Struct_1411cd150_a1_b*)follower)[-1].owner;  // src: GUESS (low) owner controller
+                    char* o = (char*)self->movementState;  // src: GUESS (low) owner controller
                     float sp = ((IMovementState*)o)->DoGetMovementSpeed();  // src: GUESS (low) speed from owner
                     if (sp >= 5.0f)
                         goto label31;
                 }
                 goto label30;
             }
-            MovementAgentPathFollowerStandard_FlushStoredIdle(agent);
-            if (MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(agent) > zero)
+            MovementAgentPathFollowerStandard_FlushStoredIdle(self);
+            if (MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(self) > zero)
                 goto label69;
             goto label78;
         }
         case 0xe:
-            if (!(*(int*)&follower->currentState))
+            if (!self->cannedTurnState)
                 goto label44;
             goto done;
         case 0xf: {
-            Struct_1411cd150_v40* stateRecord = (Struct_1411cd150_v40*)(*(char**)&follower->state);  // src: GUESS (low) turn helper object
+            Struct_1411cd150_v40* stateRecord = (Struct_1411cd150_v40*)self->storedIdle;  // src: GUESS (low) turn helper object
             if (stateRecord) {
-                if ((*(int*)&follower->currentState))
+                if (self->cannedTurnState)
                     goto done;
                 if (stateRecord->isStopRequired) {
-                    char* o = ((Struct_1411cd150_a1_b*)follower)[-1].owner;  // src: GUESS (low) owner controller
+                    char* o = (char*)self->movementState;  // src: GUESS (low) owner controller
                     float sp = ((IMovementState*)o)->DoGetMovementSpeed();  // src: GUESS (low) speed from owner
                     if (sp >= 5.0f)
                         goto done;
                 }
                 goto label30;
             }
-            if (MovementAgentPathFollowerStandard_ShouldRotateAtGoal(agent))
+            if (MovementAgentPathFollowerStandard_ShouldRotateAtGoal(self))
                 goto label76;
             goto label69;
         }
@@ -661,40 +635,40 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* deltaTime /* src
         }
         // targets shared by several cases; each ends by re-entering the loop
     label30:
-        MovementAgentPathFollowerStandard_StartPlayingEndIdle(agent, req);
+        MovementAgentPathFollowerStandard_StartPlayingEndIdle(self, req);
         continue;
     label31:
-        *(unsigned int*)&follower->lastParameter = 0xf;
-        follower->storedIdle = nullptr;
+        self->state = 0xf;
+        self->currentState = nullptr;
         continue;
     label44:
-        MovementAgentPathFollowerStandard_StartPlayStartIdleState(agent, (long long)req);
+        MovementAgentPathFollowerStandard_StartPlayStartIdleState(self, (long long)req);
         continue;
     label50:
-        MovementAgentPathFollowerStandard_StartMovingTowardsHalfwayPoint(agent, req);
+        MovementAgentPathFollowerStandard_StartMovingTowardsHalfwayPoint(self, req);
         continue;
     label69: {
-        float f = MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(agent);  // src: GUESS (low) distance value
-        PathFollower_SetTargetLocation((char*)&follower->followerState, req, (char*)&(*(unsigned int*)&follower->goalReachedFunctor), f, (unsigned long long)&follower->parameterReachedFunctorParameter);
-        *(unsigned int*)&follower->lastParameter = 0xa;
-        follower->storedIdle = &follower->followerState;
+        float f = MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(self);  // src: GUESS (low) distance value
+        PathFollower_SetTargetLocation((char*)&self->unkA0, req, (char*)&self->lastMovementEulerX, f, (unsigned long long)&self->stoppedMovingFunctor);
+        self->state = 0xa;
+        self->currentState = (IPathFollowerState*)&self->unkA0;
     }
         continue;
     label76:
-        MovementAgentPathFollowerStandard_StartRotatingTowardsGoal((char*)agent);
+        MovementAgentPathFollowerStandard_StartRotatingTowardsGoal((char*)self);
         continue;
     label78:
-        PathFollower_SetTargetLocation((char*)&follower->followerState, req, (char*)&(*(unsigned int*)&follower->goalReachedFunctor), zero, (unsigned long long)&follower->parameterReachedFunctorParameter);
-        *(unsigned int*)&follower->lastParameter = 8;
-        follower->storedIdle = &follower->followerState;
+        PathFollower_SetTargetLocation((char*)&self->unkA0, req, (char*)&self->lastMovementEulerX, zero, (unsigned long long)&self->stoppedMovingFunctor);
+        self->state = 8;
+        self->currentState = (IPathFollowerState*)&self->unkA0;
         continue;
     }
 
 done:
     if (!(zero >= turnRecord[0])) {
-        (*(unsigned int*)&follower->goalReachedFunctor) = ((unsigned int*)turnRecord)[1];
-        (((Struct_1411cd150_a1_2*)follower)->turnDeltaY) = ((unsigned int*)turnRecord)[2];
-        follower->goalReachedParameter = ((unsigned int*)turnRecord)[3];
+        *(unsigned int*)&self->lastMovementEulerX = ((unsigned int*)turnRecord)[1];
+        *(unsigned int*)&self->lastMovementEulerY = ((unsigned int*)turnRecord)[2];
+        *(uint32_t*)&self->lastMovementEulerZ = ((unsigned int*)turnRecord)[3];
     }
     PathFollowerStateUpdateData_dtor(req);
 }
@@ -703,25 +677,25 @@ done:
 // sub_1411ce290: release refs at +0x100/+0x108 under lock at +0xF0, reset state at +0xF8.
 void MovementAgentPathFollowerStandard::ClearPath() {
     SKD_FN(1411ce290);
-    MovementAgentPathFollowerStandard* self = this;
-    LockGuard_1411ce290 g((char*)&(*(unsigned char(*)[8])(&self->lastMovementEulerZ)));  // src: GUESS (medium) (scoped write lock on +0xF0)
-    Struct_1411ce290_refA* refA = (Struct_1411ce290_refA*)(*(void**)&self->lastParameter);  // src: GUESS (medium) (ref object at +0x100)
+    const WholeObject<MovementAgentPathFollowerStandard, 0x20> self(this);  // called through the IMovementPathManagerAgent part at 20
+    LockGuard_1411ce290 g((char*)self->lock);  // src: GUESS (medium) (scoped write lock on +0xF0)
+    Struct_1411ce290_refA* refA = (Struct_1411ce290_refA*)self->request;  // src: GUESS (medium) (ref object at +0x100)
     if (refA) {
-        (*(void**)&self->lastParameter) = 0;
+        self->request = 0;
         // refcount release; last ref calls the object's vtable dtor slot 0
         if (_InterlockedExchangeAdd((volatile long*)&refA->refCount, -1) == 1)
             ((PolymorphicObject*)refA)->DeletingDtor(1);
     }
-    volatile long* refB = (volatile long*)self->registerInterface;  // src: GUESS (medium) (refcounted object at +0x108)
+    volatile long* refB = (volatile long*)self->path;  // src: GUESS (medium) (refcounted object at +0x108)
     if (refB) {
-        self->registerInterface = 0;
+        self->path = 0;
         if (_InterlockedExchangeAdd(refB, -1) == 1) {
             BSPathingSolution_dtor((char*)refB);
             operator_delete_sized((void*)refB, 0xB0);
         }
     }
-    (*(int*)&self->stoppedMovingFunctor) = 0;
-    switch ((*(int*)&self->lastPointOnPathY)) {
+    *(int*)&self->lastParameter = 0;
+    switch ((int)self->state) {
     case 1:
     case 3:
     case 4:
@@ -736,12 +710,12 @@ void MovementAgentPathFollowerStandard::ClearPath() {
     case 0xD:
     case 0xE:
     case 0xF:
-        MovementAgentPathFollowerStandard_FlushStoredIdle((MovementAgentPathFollowerStandard*)((char*)self - 0x20));
+        MovementAgentPathFollowerStandard_FlushStoredIdle(self);
     LABEL_9:
-        *(int*)&self->lastPointOnPathY = 9;
+        self->state = 9;
         break;
     case 0xC:
-        *(int*)&self->lastPointOnPathY = 0;
+        self->state = 0;
         break;
     default:
         break;
@@ -753,11 +727,11 @@ void MovementAgentPathFollowerStandard::ClearPath() {
 // locals: src: GUESS (confidence: medium) (named from their use)
 unsigned int MovementAgentPathFollowerStandard::GetCurrentGoalAngle(NiPoint3* point) {
     SKD_FN(1411ce6f0);
-    MovementAgentPathFollowerStandard* pathFollowerStandard = this;
+    const WholeObject<MovementAgentPathFollowerStandard, 0x28> self(this);  // called through the IMovementQueryPathFollowing part at 28
     unsigned char v;
     {
-        LockGuard_1411ce6f0 g((unsigned*)&pathFollowerStandard->lastMovementEulerX);
-        v = MovementAgentPathFollowerStandard_TryComputeTargetAngles((char*)pathFollowerStandard - 0x28, (*(char**)&pathFollowerStandard->lastPointOnPathY) + 0x58, NiPoint3_ZERO, point);
+        LockGuard_1411ce6f0 g((unsigned int*)self->lock);
+        v = MovementAgentPathFollowerStandard_TryComputeTargetAngles(self, (char*)self->request + 0x58, NiPoint3_ZERO, point);
     }
     return (unsigned int)(unsigned char)(v);
 }
@@ -766,27 +740,26 @@ unsigned int MovementAgentPathFollowerStandard::GetCurrentGoalAngle(NiPoint3* po
 // sub_1411cf220: validate owner state, fetch record at index +0x134, on success write float index and copy record.
 unsigned int MovementAgentPathFollowerStandard::GetNextAction(void** ctx /* src: GUESS (low) */, float* outIndex /* src: GUESS (medium) */, Opaque_1411cf220_outRec__p* outRec__p) {
     SKD_FN(1411cf220);
-    // `this` is the IMovementQueryPathFollowing sub-object at +0x28 (retail: MovementAgentPathFollowerStandard's vtable for IMovementQueryPathFollowing, slot 0x12); the object is `outer`
-    MovementAgentPathFollowerStandard* outer = reinterpret_cast<MovementAgentPathFollowerStandard*>(reinterpret_cast<char*>(this) - 0x28);
+    const WholeObject<MovementAgentPathFollowerStandard, 0x28> self(this);  // called through the IMovementQueryPathFollowing part at 28
     Rec* outRec /* src: GUESS (medium) */ = (Rec*)outRec__p;
-    int stateKind = (outer->state);  // src: GUESS (low)
+    int stateKind = self->state;  // src: GUESS (low)
     // Accept state kinds 1..8 and 0xD only.
     if ((unsigned)(stateKind - 1) > 7 && stateKind != 0xD)
         return 0;
-    MovementPathRecord* pathData = outer->path;  // src: GUESS (low)
+    MovementPathRecord* pathData = self->path;  // src: GUESS (low)
     if (!pathData)
         return 0;
     unsigned recordCount = pathData->pathNodes.size;  // src: GUESS (medium)
     if (!recordCount)
         return 0;
-    unsigned recordIndex = outer->nextNodeWithAction;  // src: GUESS (medium)
+    unsigned recordIndex = self->nextNodeWithAction;  // src: GUESS (medium)
     if (recordIndex >= recordCount)
         return 0;
     BSPathingNode* record = (BSPathingNode*)((Struct_1411cf220_unk90_el*)pathData->pathNodes.data)[(unsigned long long)recordIndex].location;  // src: GUESS (medium)
     char ok = BSPathingNode_GetActionAtNode(record, ctx);  // src: GUESS (medium)
     if (ok) {
         // Publish the index only when the record was accepted.
-        *outIndex = outer->nextNodeWithAction;
+        *outIndex = self->nextNodeWithAction;
         BSPathingLocation_assign(outRec, (Rec*)record);
     }
     return (unsigned int)(unsigned char)(ok);

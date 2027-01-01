@@ -32,6 +32,7 @@
 #include "global_names.h"  // global names
 #include "win_macro_names.h"
 #include "types/BSPathManager.h"
+#include "second_base.h"
 
 namespace {
 // Struct_relObj_1407a9f20_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -289,20 +290,6 @@ struct Struct_1407a9a10_unk70 {
 static_assert(sizeof(Struct_1407a9a10_unk70) == 0xC8, "Struct_1407a9a10_unk70 layout");
 }
 namespace {
-// Struct_1407a9a10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407a9a10_self {
-    unsigned char _pad_0[0x8];
-    unsigned char lastFailureLocation[0x68];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    Struct_1407a9a10_unk70* actor;      // 70  src: GUESS (medium)
-    unsigned char backwardSolution[0x8];           // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char forwardSolution[0x10];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int state;                          // 90  src: GUESS (low)
-    unsigned int pathFailureCount;                 // 94  src: GUESS (medium)
-    unsigned char lock[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407a9a10_self) == 0xA0, "Struct_1407a9a10_self layout");
-}
-namespace {
 // Struct_1407a9a10_targetRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a9a10_targetRef {
     void* pathingRequest;  // 00  src: GUESS (medium)
@@ -374,30 +361,26 @@ struct NiPointer {
 // MovementPlannerAgentWarp ctor: base/member init, two refcounted 0x30-byte allocations, zeroed tail fields.
 MovementPlannerAgentWarp* MovementPlannerAgentWarp::Construct_1407a8fe0() {
     SKD_FN(1407a8fe0);
-    try {
-        this->Construct();
-        (*(void**)this) = MovementPlannerAgentWarp_vftable;
-        this->__vftable_IMovementPlannerAgent_ = MovementPlannerAgentWarp_vftable_IMovementPlannerAgent;
-        (*(void**)&static_cast<IMovementSetWarp&>(*this)) = MovementPlannerAgentWarp_vftable_IMovementSetWarp;
-        BSPathingLocation_ctor_b65c0(&this->lastFailureLocation[0]);
-        BSPathingLocation_ctor_b65c0(&this->warpLocation[0]);
-        *(int*)&this->warpTimer = 0;  // float field zeroed as raw bits
-        this->actor = nullptr;
-        char* backwardQueue = AllocRC();  // src: GUESS (medium)
-        this->backwardPathQueue = backwardQueue;
-        if (backwardQueue)
-            _InterlockedIncrement((volatile long*)backwardQueue);
-        char* rcA0 = AllocRC();  // src: GUESS (medium)
-        this->forwardPathQueue = rcA0;
-        if (rcA0)
-            _InterlockedIncrement((volatile long*)rcA0);
-        this->registerInterface = nullptr;
-        *(long long*)&this->state = 0;
-        this->lock = 0;
-        return this;
-    } catch (...) {
-        throw;
-    }
+    this->Construct();
+    (*(void**)this) = MovementPlannerAgentWarp_vftable;
+    this->__vftable_IMovementPlannerAgent_ = MovementPlannerAgentWarp_vftable_IMovementPlannerAgent;
+    (*(void**)&static_cast<IMovementSetWarp&>(*this)) = MovementPlannerAgentWarp_vftable_IMovementSetWarp;
+    BSPathingLocation_ctor_b65c0(&this->lastFailureLocation[0]);
+    BSPathingLocation_ctor_b65c0(&this->warpLocation[0]);
+    *(int*)&this->warpTimer = 0;  // float field zeroed as raw bits
+    this->actor = nullptr;
+    char* backwardQueue = AllocRC();  // src: GUESS (medium)
+    this->backwardPathQueue = backwardQueue;
+    if (backwardQueue)
+        _InterlockedIncrement((volatile long*)backwardQueue);
+    char* rcA0 = AllocRC();  // src: GUESS (medium)
+    this->forwardPathQueue = rcA0;
+    if (rcA0)
+        _InterlockedIncrement((volatile long*)rcA0);
+    this->registerInterface = nullptr;
+    *(long long*)&this->state = 0;
+    this->lock = 0;
+    return this;
 }
 
 // sub_1407a9260  name: MovementPlannerAgentWarp::RegisterWithController  // src: LE_MAP (?RegisterWithController@MovementPlannerAgentWarp@@UAEXAAVIMovementControllerRegisterInterface@@@Z, matched by vtable slot 0x4 of MovementPlannerAgentWarp)
@@ -600,14 +583,12 @@ void MovementPlannerAgentWarp::UpdateSmallDelta(float* deltaTime /* src: GUESS (
 // Recursive-lock-guarded virtual query; bumps state 3->4 when owner id differs, then releases the guard.
 unsigned long MovementPlannerAgentWarp::OnNewPath(void** aspRequest /* name src: FO4_PDB */) {
     SKD_FN(1407a9c80);
-    // `this` is the IMovementSetWarp sub-object at +0x20 (retail: MovementPlannerAgentWarp's vtable for IMovementSetWarp, slot 0x2); the object is `outer`
-    MovementPlannerAgentWarp* outer = reinterpret_cast<MovementPlannerAgentWarp*>(reinterpret_cast<char*>(this) - 0x20);
-    MovementPlannerAgentWarp* a1 = this;
-    LockGuard g((char*)&outer->lock);
+    const WholeObject<MovementPlannerAgentWarp, 0x20> self(this);  // called through the IMovementSetWarp part at 20
+    LockGuard g((char*)&self->lock);
     int v = ((BSPathingRequest*)*aspRequest)->GetType();
     DWORD result = PathingRequestStopMoving_GetClassType();
-    if (v != (int)result && outer->state == 3)
-        outer->state = 4;
+    if (v != (int)result && self->state == 3)
+        self->state = 4;
     return result;
 }
 
@@ -615,13 +596,14 @@ unsigned long MovementPlannerAgentWarp::OnNewPath(void** aspRequest /* name src:
 // sub_1407a9d30: recursive-owner lock guard acquire, vtable compare, and release by owner thread id
 unsigned long MovementPlannerAgentWarp::OnPathComplete(void** aspRequest /* name src: FO4_PDB */) {
     SKD_FN(1407a9d30);
+    const WholeObject<MovementPlannerAgentWarp, 0x20> self(this);  // called through the IMovementSetWarp part at 20
     Opaque_1407a9d30_guardLock* guardLock;  // src: GUESS (low)  -- filled by sub_140199fa0, holds OwnerLock*
-    BSAutoLock_BSSpinLock_ctor((void**)&guardLock, (volatile unsigned long*)&this->backwardPathQueue);
+    BSAutoLock_BSSpinLock_ctor((void**)&guardLock, (volatile unsigned long*)&self->lock);
     BSPathingRequest* obj = (BSPathingRequest*)*aspRequest;  // src: GUESS (medium) -- object loaded from objRef
     int expected = obj->GetType();  // src: GUESS (low) -- vtable slot 1 result
     unsigned long ret = PathingRequestStopMoving_GetClassType();  // src: GUESS (low) -- stop-moving id to compare against
     if ((unsigned long)expected != ret)
-        ret = ((unsigned long (*)(void* p))MovementPlannerAgentWarp_ResetStateToIdle)((char*)this - 0x20);  // base object passed to callee (src: GUESS (low))
+        ret = ((unsigned long (*)(void* p))MovementPlannerAgentWarp_ResetStateToIdle)(self);  // base object passed to callee (src: GUESS (low))
     OwnerLock* p = (OwnerLock*)guardLock;  // src: GUESS (medium) -- recursive lock struct from guard
     if (p) {
         _mm_lfence();
@@ -985,7 +967,7 @@ void* MovementPlannerAgentWarp::Destruct_1407a9150() {
 // Reconstruct sub_1407a9a10: updates state machine and attaches Havok/NavMesh data under spinlock
 void MovementPlannerAgentWarp::OnPathFailed_1407a9a10(void* targetRef__p, volatile long** navHandle /* src: GUESS (medium) */) {
     SKD_FN(1407a9a10);
-    Struct_1407a9a10_self* self /* src: GUESS (high) */ = (Struct_1407a9a10_self*)this;
+    const WholeObject<MovementPlannerAgentWarp, 0x20> self(this);  // called through the IMovementSetWarp part at 20
     Struct_1407a9a10_targetRef* targetRef /* src: GUESS (medium) */ = (Struct_1407a9a10_targetRef*)targetRef__p;
     SpinLockGuard guard((volatile unsigned long*)&self->lock);  // spinlock lives at +0x98
 
@@ -993,7 +975,7 @@ void MovementPlannerAgentWarp::OnPathFailed_1407a9a10(void* targetRef__p, volati
         BSPathingRequest* refObj = (BSPathingRequest*)targetRef->pathingRequest;  // src: GUESS (medium)
         unsigned int flags = refObj->actorAttributes.data;  // src: GUESS (medium)
         if (((unsigned char)(flags >> 10) & 1) == 0) {
-            ((void (*)(char* a1))MovementPlannerAgentWarp_ResetStateToIdle)((char*)self - 0x20);
+            ((void (*)(char* a1))MovementPlannerAgentWarp_ResetStateToIdle)((char*)self);
             return;
         }
 
@@ -1015,7 +997,7 @@ void MovementPlannerAgentWarp::OnPathFailed_1407a9a10(void* targetRef__p, volati
         }
 
         Rec rec;  // src: GUESS (medium) (scratch record filled by owner vfunc)
-        ActorState* ownerIface = (ActorState*)(self->actor)->unkC0;  // src: GUESS (medium) [retyped ownerIface -> ActorState: GUESS (confidence: medium), read off the code]
+        ActorState* ownerIface = (ActorState*)((Struct_1407a9a10_unk70*)self->actor)->unkC0;  // src: GUESS (medium) [retyped ownerIface -> ActorState: GUESS (confidence: medium), read off the code]
         ((void (*)(char*, Rec*))(*(const IMovementState_vtbl**)ownerIface)->DoGetPathingLocation)((char*)ownerIface, &rec);
 
         if (self->pathFailureCount > 0) {
@@ -1024,9 +1006,9 @@ void MovementPlannerAgentWarp::OnPathFailed_1407a9a10(void* targetRef__p, volati
             }
         }
 
-        ((Rec * (*)(Rec * self, const Rec* src)) BSPathingLocation_assign)((Rec*)&self->lastFailureLocation, &rec);
+        ((Rec * (*)(Rec * self, const Rec* src)) BSPathingLocation_assign)((Rec*)self->lastFailureLocation, &rec);
 
-        if (++(self->pathFailureCount) >= iWarpMaxPathFailureCount_Pathfinding) {
+        if ((int)++self->pathFailureCount >= iWarpMaxPathFailureCount_Pathfinding) {
             NiPointer navPtrA;  // src: GUESS (medium)
             NiPointer navPtrB;  // src: GUESS (medium)
 
@@ -1036,12 +1018,12 @@ void MovementPlannerAgentWarp::OnPathFailed_1407a9a10(void* targetRef__p, volati
                 _InterlockedIncrement(navCur);
             }
 
-            if (MovementPlannerAgentWarp_BuildBackwardRequest((char*)self - 0x20, &navPtrA.p, targetRef->pathingRequest, &navRef) &&
-                MovementPlannerAgentWarp_BuildForwardRequest((char*)self - 0x20, &navPtrB.p, targetRef->pathingRequest)) {
+            if (MovementPlannerAgentWarp_BuildBackwardRequest((char*)self, &navPtrA.p, targetRef->pathingRequest, &navRef) &&
+                MovementPlannerAgentWarp_BuildForwardRequest((char*)self, &navPtrB.p, targetRef->pathingRequest)) {
                 BSPathManager* pathManager = (BSPathManager*)BSPathManager_GetSingleton();
-                BSPathManager_BuildPath(pathManager, (char**)&navPtrA.p, (char**)&self->backwardSolution, true);
+                BSPathManager_BuildPath(pathManager, (char**)&navPtrA.p, (char**)&self->backwardPathQueue, true);
                 BSPathManager* secondManager = (BSPathManager*)BSPathManager_GetSingleton();
-                BSPathManager_BuildPath(secondManager, (char**)&navPtrB.p, (char**)&self->forwardSolution, true);
+                BSPathManager_BuildPath(secondManager, (char**)&navPtrB.p, (char**)&self->forwardPathQueue, true);
                 self->state = 2;
             }
         }

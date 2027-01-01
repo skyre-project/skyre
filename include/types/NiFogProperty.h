@@ -104,7 +104,7 @@ struct NiFogProperty : public NiProperty {
     clib::NiColor farColor;                   // 44  NiColor
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long SaveBinary_140f11bd0(NiStream* kStream /* name src: FO4_PDB */); // sub_140f11bd0
+    SKD_METHOD void SaveBinary_140f11bd0(NiStream* kStream /* name src: FO4_PDB */); // sub_140f11bd0
     SKD_METHOD NiFogProperty* Construct();              // sub_140f11f20
     SKD_METHOD NiFogProperty* DeletingDtor(unsigned int flag);       // sub_140f11f90
     SKD_METHOD __int64 CopyMembers(BSFogProperty* dst /* src: GUESS (medium) */, NiCloningProcess* cloning /* src: GUESS (medium) */); // sub_140f11ab0

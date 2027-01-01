@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -170,7 +171,7 @@ struct ScrapGuard : ScrapAllocGuard {
                 do {
                     char* s = p->data;
                     if (s) {
-                        MemoryManager::Instance().Deallocate(s, false);
+                        FreeGameBlock(s);
                         p->data = nullptr;
                     }
                     ++p;

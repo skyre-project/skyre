@@ -195,7 +195,7 @@ struct TESObjectCELL : public TESForm, public TESFullName {
     SKD_METHOD char* QueryCellCenterSpatial();          // sub_1402be9d0
     SKD_METHOD void* Pick(void* target /* src: GUESS (low) */);              // sub_1402beb40
     SKD_METHOD unsigned char GetLandHeight(void* b /* src: GUESS (low) */, unsigned* out /* src: GUESS (medium) */); // sub_1402bec10
-    SKD_METHOD TESRegionList* GetRegionList(bool create /* src: GUESS (medium) */); // sub_1402bec60
+    __declspec(noinline) TESRegionList* GetRegionList(bool create /* src: GUESS (medium) */); // sub_1402bec60
     SKD_METHOD bool GetWaterHeight(const float* pos /* src: GUESS (medium) */, float* outHeight /* src: GUESS (medium) */); // sub_1402bee50
     SKD_METHOD unsigned long long GetMusicType();       // sub_1402bf1e0
     SKD_METHOD void* GetImageSpaceBaseData();           // sub_1402bf340

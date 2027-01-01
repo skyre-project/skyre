@@ -12,6 +12,7 @@
 #include "types/PlayerCharacter__PlayerSkills.h"
 #include "types/BSAudioManager.h"
 #include "skd_ints.h"
+#include "singletons.h"
 
 namespace {
 // Struct_14078e940_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -52,17 +53,11 @@ extern "C" BGSStoryEventManager* BGSStoryEventManager_ctor_32f90(void* self);  /
 extern "C" unsigned int BGSStoryEventManager_AddEvent_Impl(BGSStoryEventManager* self, unsigned int a, void* b);  // 1405339b0
 extern "C" long long SkillIncrease_NotifyOfSkillUp(void* a, unsigned int b);  // 14073af50
 extern "C" HUDData* HUDNotifications_ShowNotification(int a1, const char* a2, TESQuest* a3, BGSQuestObjective* a4);  // 1409364b0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void dtor_14174a530();
 extern "C" float DAT_1420a8ca8;
 extern "C" float DAT_1420a8cf0;
 extern "C" const char* DAT_1420acdd0;
 extern "C" unsigned int DAT_1420b3a9c;
-extern "C" char DAT_1431dfd00[];
-extern "C" int DAT_1431dfd68;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct InitGuard {
     int* g;
@@ -170,18 +165,8 @@ void CharacterProgression::UseSkill(unsigned int skillId /* src: GUESS (high) */
         char eventData[8];  // src: GUESS (low) story event payload
         sub_140530970(eventData, (char*)(uintptr_t)skillId);
 
-        if (Papyrus_Actor_SetRelationshipRank_guard > _Init_thread_epoch) {
-            InitGuard guard;
-            crt_Init_thread_header(&Papyrus_Actor_SetRelationshipRank_guard);
-            guard.g = &Papyrus_Actor_SetRelationshipRank_guard;
-            if (Papyrus_Actor_SetRelationshipRank_guard == -1) {
-                BGSStoryEventManager_ctor_32f90(g_BGSStoryEventManager);
-                crt_atexit(dtor_14174a530);
-                guard.g = nullptr;
-                crt_Init_thread_footer(&Papyrus_Actor_SetRelationshipRank_guard);
-            }
-        }
-        BGSStoryEventManager_AddEvent_Impl((BGSStoryEventManager*)g_BGSStoryEventManager, BGSIncreaseSkillEvent_uiIndex, eventData);
+        BGSStoryEventManager* storyEvents = QInstance<BGSStoryEventManager>();
+        BGSStoryEventManager_AddEvent_Impl((BGSStoryEventManager*)storyEvents, BGSIncreaseSkillEvent_uiIndex, eventData);
 
         float nextLevel = curLevel + 1.0f;  // src: GUESS (high) level after this step
         float nextReq;  // src: GUESS (medium) XP required for nextLevel

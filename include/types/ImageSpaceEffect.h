@@ -74,7 +74,7 @@ struct ImageSpaceEffect {
     SKD_METHOD __int64 AddEffectInput_141554550(unsigned int index /* src: GUESS (high) */, int field0 /* src: GUESS (low) */, int field2 /* src: GUESS (low) */, int field4 /* src: GUESS (low) */, int field6 /* src: GUESS (low) */, int field8 /* src: GUESS (low) */, int field1 /* src: GUESS (low) */, int field3 /* src: GUESS (low) */, int field5 /* src: GUESS (low) */, int field7 /* src: GUESS (low) */, int field9 /* src: GUESS (low) */); // sub_141554550
     SKD_METHOD unsigned int IsActive_14150b480();       // sub_14150b480
     __declspec(noinline) long long Render_141553b90(BSTriShape* shape, ImageSpaceShaderParam* renderParam /* src: GUESS (medium) */); // sub_141553b90
-    SKD_METHOD void Destruct_141551e30();               // sub_141551e30
+    __declspec(noinline) void Destruct_141551e30() noexcept;               // sub_141551e30
 };
 
 static_assert(sizeof(ImageSpaceEffect) == 0x90, "ImageSpaceEffect layout");

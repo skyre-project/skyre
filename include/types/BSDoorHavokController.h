@@ -110,7 +110,7 @@ struct BSDoorHavokController : public NiTimeController {
     SKD_METHOD BSDoorHavokController* Construct_140737a20();           // sub_140737a20
     SKD_METHOD BSDoorHavokController* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140737ef0
     SKD_METHOD unsigned int CopyMembers_1407379f0(BSDoorHavokController* pkDest /* name src: FO4_PDB */, void* kCloning__p); // sub_1407379f0
-    static SKD_METHOD void AttachController(TESObjectREFR* apDoor /* name src: FO4_PDB */); // sub_140737a70
+    static __declspec(noinline) void AttachController(TESObjectREFR* apDoor /* name src: FO4_PDB */); // sub_140737a70
     static SKD_METHOD void* ReenableDoors();            // sub_140737d40
     static SKD_METHOD void ReleaseDoor(TESObjectREFR* apDoor /* name src: FO4_PDB */); // sub_140737dd0
 };

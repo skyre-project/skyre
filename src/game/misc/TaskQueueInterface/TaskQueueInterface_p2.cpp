@@ -28,6 +28,7 @@
 #include "types/ShaderReferenceEffect.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_scriptFunctions_el.h"
+#include "static_fixed_name.h"
 
 namespace {
 // Struct_TES_interiorCell_el_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -88,17 +89,11 @@ static_assert(sizeof(Struct_1406676f0_probe_node) == 0x10, "Struct_1406676f0_pro
 }
 // Opaque_1406676f0_t: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406676f0_t;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_1420b64b0;
 extern "C" char DAT_1420b64f8[];
 extern "C" char DAT_1420b6528[];
 extern "C" volatile long DAT_143242660;
 extern "C" volatile long DAT_143242664;
-extern "C" int DAT_143242698;
-extern "C" char* DAT_143242690;
-extern "C" void crt_Init_thread_header(void* guard);
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" int crt_atexit(void (*func)(void));
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
 extern "C" void BSFixedString_Release_On_97c80(void);
 extern "C" char sub_14066c970(void* table, void* key, void* key2, void* out);
@@ -402,18 +397,6 @@ struct Struct_140668d10_event {
 static_assert(sizeof(Struct_140668d10_event) == 0x24, "Struct_140668d10_event layout");
 }
 // 14066bfc0
-namespace {
-struct Args {
-    int a;
-    int b;
-    int c;
-    int d;
-    long long e;
-    long long f;
-    void* root;  // +0x20: the AddRef'd attach root -- the task releases it (retail stores it; this never did until
-        // 2026-11-11, so the task released whatever stale pointer was on the stack, and the root was never released)
-};
-}
 // 14066bfc0
 namespace {
 struct Task49 {
@@ -534,14 +517,7 @@ unsigned TaskQueueInterface::QueueCellTransformChildTask(NiAVObject* queuedNode 
     unsigned savedTag = tls_memContext;  // src: GUESS (medium)
     tls_memContext = MC_GAME_SYSTEM;
     if (bTaskletCellTransformsUpdate_General) {
-        if (TaskQueueInterface_QueueCellTransformChildTask_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&TaskQueueInterface_QueueCellTransformChildTask_guard);
-            if (TaskQueueInterface_QueueCellTransformChildTask_guard == -1) {
-                BSFixedString_ctor_b0f90(&g_strDynamicNode_2, "DynamicNode");
-                crt_atexit(BSFixedString_Release_On_97c80);
-                crt_Init_thread_footer(&TaskQueueInterface_QueueCellTransformChildTask_guard);
-            }
-        }
+        static StaticFixedName dynamicNode("DynamicNode");
         // acquire the recursive spin lock
         unsigned tid = GetCurrentThreadId();  // src: GUESS (high)
         _mm_lfence();
@@ -577,7 +553,7 @@ unsigned TaskQueueInterface::QueueCellTransformChildTask(NiAVObject* queuedNode 
             _InterlockedIncrement(&queuedNode->_refCount);
             rec = queuedNode->parent;
         }
-        if (!rec || rec->name.data != g_strDynamicNode_2) {
+        if (!rec || rec->name.data != dynamicNode.data) {
             bool found = probe(g_TaskQueueInterface_QueueCellTransformChildTask_data + 0x00, (char*)obj);  // src: GUESS (medium)
             if (!found) {
                 found = probe(g_TaskQueueInterface_data, (char*)obj);

@@ -420,7 +420,7 @@ unsigned BSJobs__JobListLocal::Reset() {
     }
     ResetEvent((HANDLE)self->threadSignOffEvent);
     unsigned flags = self->flags & 0xfffffffbu;  // src: GUESS (high) flags word with bit 2 cleared
-    self->unkC8 = 0;
+    self->activeCountIndex = 0;
     flags |= 3;
     self->flags = flags;
     return flags;  // src: GUESS (low)

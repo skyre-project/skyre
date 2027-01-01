@@ -148,27 +148,23 @@ uint32_t SaveStorageWrapper::Write(unsigned int numBytes /* src: GUESS (high) */
 // SaveStorageWrapper-style reset: set vtable, copy buffer via indirect fn ptr, finalize, optional free(0x30).
 void* SaveStorageWrapper::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14063a700);
-    try {
-        SaveStorageWrapper* base = this;  // byte-level view for raw offsets below (src: GUESS (low))
-        *(void**)base = SaveStorageWrapper_vftable;
-        SaveBufferedWriter* unkData = (SaveBufferedWriter*)(this->streamBuffer);  // UnkData* per header (src: GUESS (low))
-        if (unkData && (long long)unkData->cursor != (long long)unkData->buffer) {
-            base->useStreamBuffer = 0;
-            ((void (*)(void*, long long, const void*))SaveStorageWrapper_vftable_slot5)(
-                base,
-                (long long)unkData->cursor - (long long)unkData->buffer,
-                unkData->buffer);
-            base->useStreamBuffer = 1;
-            this->streamBuffer->head =
-                this->streamBuffer->buffer;
-        }
-        base->BSStorage::Destruct();  // src: GUESS (low)
-        if ((freeFlags & 1) != 0)
-            ((void (*)(void*, unsigned))operator_delete_sized)(base, 0x30);
-        return base;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    SaveStorageWrapper* base = this;  // byte-level view for raw offsets below (src: GUESS (low))
+    *(void**)base = SaveStorageWrapper_vftable;
+    SaveBufferedWriter* unkData = (SaveBufferedWriter*)(this->streamBuffer);  // UnkData* per header (src: GUESS (low))
+    if (unkData && (long long)unkData->cursor != (long long)unkData->buffer) {
+        base->useStreamBuffer = 0;
+        ((void (*)(void*, long long, const void*))SaveStorageWrapper_vftable_slot5)(
+            base,
+            (long long)unkData->cursor - (long long)unkData->buffer,
+            unkData->buffer);
+        base->useStreamBuffer = 1;
+        this->streamBuffer->head =
+            this->streamBuffer->buffer;
     }
+    base->BSStorage::Destruct();  // src: GUESS (low)
+    if ((freeFlags & 1) != 0)
+        ((void (*)(void*, unsigned))operator_delete_sized)(base, 0x30);
+    return base;  // src: GUESS (low)
 }
 
 // sub_14063a4d0  name: SaveStorageWrapper::GetPosition  // src: COMMONLIB (vtable slot 0x2: std::size_t GetPosition() const override)

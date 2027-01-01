@@ -122,7 +122,7 @@ struct TESTopicInfo : public TESForm {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESTopicInfo* Construct();               // sub_1403f11f0
-    SKD_METHOD void** Destruct();                       // sub_1403f1340
+    __declspec(noinline) void Destruct() noexcept;                       // sub_1403f1340
     SKD_METHOD unsigned int BelongsInGroup(int* groupForm /* src: GUESS (medium) */, bool allowParents /* src: GUESS (medium) */);           // sub_1403f24f0
     SKD_METHOD TESTopicInfo* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1403f45f0
     SKD_METHOD char** GetResponseList(char** apList /* name src: FO4_PDB */); // sub_1403f3300

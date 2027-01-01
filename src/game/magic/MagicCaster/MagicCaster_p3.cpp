@@ -1,6 +1,7 @@
 // MagicCaster: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MagicCaster.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with MagicCaster.cpp.
+#include "singletons.h"
 #include "types/MagicTarget__AddTargetData.h"
 #include <math.h>
 #include "types/_enums.h"
@@ -358,13 +359,7 @@ bool MagicCaster::CastSpell(MagicItem* spell /* src: GUESS (medium) */, Actor* t
         if (liveOwner != nullptr && liveOwner->IsInActiveCombat() == 0) {
             BGSLocation* location = liveOwner->GetCurrentLocation();  // src: GUESS (medium)
             BGSCastMagicEvent_ctor(&loc, liveOwner, target, location, spell);
-            _Init_thread_header(&Papyrus_Actor_SetRelationshipRank_guard);
-            if (Papyrus_Actor_SetRelationshipRank_guard == -1) {
-                BGSStoryEventManager_ctor_32f90(&g_BGSStoryEventManager);
-                atexit(dtor_14174a530);
-                _Init_thread_footer(&Papyrus_Actor_SetRelationshipRank_guard);
-            }
-            BGSStoryEventManager_AddEvent_Impl(&g_BGSStoryEventManager, BGSCastMagicEvent_uiIndex, &loc);
+            BGSStoryEventManager_AddEvent_Impl(QInstance<BGSStoryEventManager>(), BGSCastMagicEvent_uiIndex, &loc);
         }
         spellCleared = (this->currentSpell == nullptr);
     }

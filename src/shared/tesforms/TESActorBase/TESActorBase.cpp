@@ -27,22 +27,7 @@
 #include "types/TESObjectWEAP.h"
 #include "types/_enums.h"
 #include "types/TESBoundObject.h"
-
-namespace {
-// Struct_1403b00c0_self: the fields this code uses; src: SHAPE (5 accesses, class not known)
-struct Struct_1403b00c0_self {
-    unsigned char _pad_0[0x4];
-    short unk04;                        // 04
-    short unk06;                        // 06
-    unsigned char _pad_8[0x6];
-    unsigned short unk0E;  // 0E
-    unsigned char _pad_10[0x4];
-    short unk14;  // 14
-    unsigned char _pad_16[0x6A];
-    unsigned int unk80;                 // 80
-    unsigned char _pad_84[0x2C];        // 84
-};
-}
+#include "second_base.h"
 
 namespace {
 // Struct_1403b0350_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -145,38 +130,38 @@ extern "C" float CombatFormulas_CalcWeaponDamage(void* a, TESObjectWEAP* b, floa
 // sub_1403b00c0: switch on field id a2 over record a1, returns the field value as float.
 float TESActorBase::GetActorValue_1403b00c0(int fieldId /* src: GUESS (high) */) {
     SKD_FN(1403b00c0);
-    ActorValueOwner* self /* src: GUESS (high) */ = (ActorValueOwner*)(void*)this;
+    const WholeObject<TESActorBase, 0xE8> self(this);  // called through the ActorValueOwner part at E8
     int value = 0;  // src: GUESS (medium)
     switch (fieldId) {
     case 0:
-        value = sub_1401de960((char*)self - 0x38);
+        value = sub_1401de960((char*)&static_cast<TESAIForm&>(*self));
         return value;
     case 1:
-        value = TESAIForm_GetConfidence((char*)self - 0x38);
+        value = TESAIForm_GetConfidence((char*)&static_cast<TESAIForm&>(*self));
         return value;
     case 2:
-        value = (unsigned char)TESAIForm_GetEnergy((char*)self - 0x38);
+        value = (unsigned char)TESAIForm_GetEnergy((char*)&static_cast<TESAIForm&>(*self));
         return value;
     case 3:
-        value = (((Struct_1403b00c0_self*)self)[-1].unk80 >> 0xD) & 3;
+        value = (*(unsigned int*)&self->aiData.aggression1 >> 0xD) & 3;
         return value;
     case 4:
-        value = sub_1401debb0((char*)self - 0x38);
+        value = sub_1401debb0((char*)&static_cast<TESAIForm&>(*self));
         return value;
     case 5:
-        value = sub_1401de9a0((char*)self - 0x38);
+        value = sub_1401de9a0((char*)&static_cast<TESAIForm&>(*self));
         return value;
     case 0x18:
-        value = ((Struct_1403b00c0_self*)self)[-1].unk14;
+        value = self->actorData.healthOffset;
         return value;
     case 0x19:
-        value = ((Struct_1403b00c0_self*)self)[-1].unk04;
+        value = self->actorData.magickaOffset;
         return value;
     case 0x1A:
-        value = ((Struct_1403b00c0_self*)self)[-1].unk06;
+        value = self->actorData.staminaOffset;
         return value;
     case 0x1E:
-        value = ((Struct_1403b00c0_self*)self)[-1].unk0E;
+        value = self->actorData.speedMult;
         return value;
     default:
         return 0.0f;
@@ -187,10 +172,9 @@ float TESActorBase::GetActorValue_1403b00c0(int fieldId /* src: GUESS (high) */)
 // Reads the current value through vtable slot 3, then writes back value + delta through slot 4.
 __int64 TESActorBase::ModBaseActorValue(unsigned int actorValue /* src: GUESS (medium) */, float delta /* src: GUESS (high) */) {
     SKD_FN(1403b0350);
-    ActorValueOwner* self = (ActorValueOwner*)(void*)this;
-    Struct_1403b0350_vt* vt = (Struct_1403b0350_vt*)*(void**)self;  // src: GUESS (medium)
-    float baseValue = (*(float (**)(void*))vt->unk18)(self);  // src: GUESS (medium)
-    return ((long long (*)(void*, unsigned int, float))((const ActorValueOwner_vtbl*)vt)->SetBaseActorValue)(self, actorValue, baseValue + delta);
+    Struct_1403b0350_vt* vt = (Struct_1403b0350_vt*)*(void**)this;  // src: GUESS (medium)
+    float baseValue = (*(float (**)(void*))vt->unk18)(this);  // src: GUESS (medium)
+    return ((long long (*)(void*, unsigned int, float))((const ActorValueOwner_vtbl*)vt)->SetBaseActorValue)(this, actorValue, baseValue + delta);
 }
 
 namespace {

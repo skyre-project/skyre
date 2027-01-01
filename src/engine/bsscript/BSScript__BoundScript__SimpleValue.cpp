@@ -10,6 +10,7 @@
 #include "array_element.h"
 #include <stddef.h>
 #include <string.h>
+#include "free_global_block.h"
 #include "types/ScriptVariableRange.h"
 
 namespace {
@@ -527,7 +528,7 @@ void BSScript__BoundScript__SimpleValue::DestructValue(VariantBufferDescriptor* 
                 } while (remaining);
             }
             void* store = obj->allowOtherContextAllocs;  // src: GUESS (medium) pointer slot released below
-            MemoryManager::Instance().Deallocate(store, false);
+            FreeGameBlock(store);
         } else {
             MemoryManager_Free_0bac0(obj->allowOtherContextAllocs);
         }

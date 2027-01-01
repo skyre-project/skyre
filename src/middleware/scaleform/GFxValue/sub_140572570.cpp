@@ -2,6 +2,7 @@
 // sub_140572570: initiates BNet login and stores credentials
 #include "types/MemoryManager.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -49,7 +50,7 @@ struct TempBSStr {
     __forceinline ~TempBSStr() {
         char* p = s.data;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };

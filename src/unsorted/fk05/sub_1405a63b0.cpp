@@ -2,6 +2,7 @@
 // sub_1405a63b0: parses JPEG SOF header and allocates component buffers (stb_image stbi__process_frame_header)
 #include "types/MemoryManager.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_1405a63b0_raw: an object the code only passes on; src: SHAPE (class not known)
@@ -81,7 +82,7 @@ __forceinline void* mm_alloc(unsigned long long size) {
 }
 
 __forceinline void mm_free(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 }  // namespace

@@ -133,7 +133,7 @@ void CombatTargetLocationSearchResult::SaveGame(BGSSaveGameBuffer* stream) {
 
 // sub_14085a9d0  name: CombatTargetLocationSearchResult::LoadGame  // src: LE_MAP (?LoadGame@CombatTargetLocationSearchResult@@UAEXPAVBGSLoadGameBuffer@@@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
 // sub_14085a9d0: swap two refcounted pointers at a1+0x10/+0x18 from sub_140855090(a2), releasing old values.
-long long CombatTargetLocationSearchResult::LoadBinary(BGSLoadGameBuffer* stream /* src: FO4_PDB */ /* src: GUESS (medium) */) {
+void CombatTargetLocationSearchResult::LoadGame(BGSLoadGameBuffer* stream /* src: FO4_PDB */ /* src: GUESS (medium) */) {
     SKD_FN(14085a9d0);
     CombatProjectileAimController* newRef10 = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     CombatObject* oldRef10 = this->targetLocationSearch;  // src: GUESS (medium)
@@ -154,10 +154,9 @@ long long CombatTargetLocationSearchResult::LoadBinary(BGSLoadGameBuffer* stream
         this->targetLocation = newRef18;
         if (oldRef18) {
             if (_InterlockedExchangeAdd((volatile long*)&oldRef18->_refCount, -1) == 1)
-                return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)oldRef18)->DeleteThis)((volatile long*)oldRef18);
+                ((void (*)(volatile long*))(*(const NiRefObject_vtbl**)oldRef18)->DeleteThis)((volatile long*)oldRef18);
         }
     }
-    return (long long)newRef18;
 }
 
 // sub_14085d380  name: CombatTargetLocationSearchResult::~CombatTargetLocationSearchResult  // src: EXE (RTTI CombatTargetLocationSearchResult; destructor slot 0 of vtbl_141954728)

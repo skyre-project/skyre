@@ -9,6 +9,7 @@
 #include <stddef.h>
 #include "types/SkyrimSpeechRecognition.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_140a66b80_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -23,15 +24,6 @@ struct ControlMap;
 // Opaque_140a66b80_events__p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a66b80_events__p;
 
-namespace {
-// Struct_140a66b80_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140a66b80_ctx {
-    unsigned char _pad_0[0x18];
-    void* foundForm;                        // 18  src: GUESS (low)
-    unsigned long long previousShout;           // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140a66b80_ctx) == 0x28, "Struct_140a66b80_ctx layout");
-}
 extern "C" long long QueueMenuMessage(int recordType);  // 14098e710
 extern "C" __declspec(dllimport) unsigned long strtoul(const char* str, char** endptr, int base);
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
@@ -96,7 +88,6 @@ extern "C" long long DAT_1432113e8;
 // sub_140a66ad0: switch on *a2 (1..6) -> sub_14098e710(mapped), returns 0
 BSEventNotifyControl SkyrimSpeechRecognition::ProcessEvent(unsigned int* kind /* src: GUESS (medium) */) {
     SKD_FN(140a66ad0);
-    BSTEventSink* self /* src: GUESS (high) */ = (BSTEventSink*)this;
     // Maps the 1..6 code in *kind to a different value before calling sub_14098e710.
     switch (*kind) {
     case 1: QueueMenuMessage(2); break;
@@ -115,7 +106,7 @@ BSEventNotifyControl SkyrimSpeechRecognition::ProcessEvent(unsigned int* kind /*
 // sub_140a66b80: evaluates voice recognition results, logs pronunciation confidence, and dispatches shout/command actions.
 BSEventNotifyControl SkyrimSpeechRecognition::ProcessEvent(Opaque_140a66b80_events__p* events__p) {
     SKD_FN(140a66b80);
-    Struct_140a66b80_ctx* ctx /* src: GUESS (low) */ = (Struct_140a66b80_ctx*)this;
+    const WholeObject<SkyrimSpeechRecognition, 0x18> self(this);  // called through the BSTEventSink<SpeechRecognitionEvents::Recognition> part at 18
     RecogEvent* events /* src: GUESS (medium) */ = (RecogEvent*)events__p;
     bool handled = false;  // src: GUESS (medium)
     uint32_t entryIdx = 0;  // src: GUESS (high)
@@ -194,7 +185,7 @@ BSEventNotifyControl SkyrimSpeechRecognition::ProcessEvent(Opaque_140a66b80_even
 
                         bool ok = false;  // src: GUESS (medium)
                         if (foundForm && (((Struct_140a66b80_DAT_1431a5690*)ControlMap_pInstance)->enabledControls & 0x840) == 0x840 && *(uint8_t*)&g_pMenuControls->beastForm == 0 && (*((uint8_t*)foundForm->variations[0].word + 0x12) & 1) != 0 && Actor_GetCurrentVoiceState(g_pPlayer) == 0) {
-                            ctx->foundForm = foundForm;
+                            self->lastShout = (TESForm*)foundForm;
                             int level = -1;  // src: GUESS (medium)
                             if (power == 1)
                                 level = 0;
@@ -204,21 +195,21 @@ BSEventNotifyControl SkyrimSpeechRecognition::ProcessEvent(Opaque_140a66b80_even
                                 level = 2;
 
                             if (level > TESShout_GetHighestUnlockedVariation(foundForm))
-                                level = TESShout_GetHighestUnlockedVariation(ctx->foundForm);
+                                level = TESShout_GetHighestUnlockedVariation(self->lastShout);
 
                             unsigned long long cachedVal = Actor_GetEquippedShout(g_pPlayer);  // src: GUESS (medium)
-                            ctx->previousShout = cachedVal;
+                            self->previousEquipped = cachedVal;
                             if (!cachedVal)
-                                ctx->previousShout = Actor_GetEquippedPower(g_pPlayer);
+                                self->previousEquipped = Actor_GetEquippedPower(g_pPlayer);
 
-                            ActorEquipManager_EquipShout(ActorEquipManager_pInstance, g_pPlayer, ctx->foundForm);
-                            Actor_Shout(g_pPlayer, (char*)ctx->foundForm, level, nullptr);
+                            ActorEquipManager_EquipShout(ActorEquipManager_pInstance, g_pPlayer, self->lastShout);
+                            Actor_Shout(g_pPlayer, (char*)self->lastShout, level, nullptr);
                             ok = true;
                         }
                         Menu_SendUserEvent(entry, ok ? 1 : 0);
                         handled = true;
                     } else if (k == 3) {
-                        FavoritesMenu_ProcessHotkeyEvent((char*)ctx - 0x18, entry);
+                        FavoritesMenu_ProcessHotkeyEvent(self, entry);
                         handled = true;
                     } else if (k == 8) {
                         handled = true;

@@ -12,6 +12,7 @@
 #include "types/TESFile.h"
 #include <windows.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "types/TESDataHandler.h"
 
 namespace {
@@ -297,7 +298,7 @@ bool BGSMaterialObject::Load(TESFile* mod /* src: GUESS (high) */) {
                     *(Blob*)((Struct_1403212d0_data_el*)this->fileData.data)[i].buffer = b;
                 b.data = 0;
             }
-            MemoryManager::Instance().Deallocate(b.data, false);
+            FreeGameBlock(b.data);
             break;
         }
         case 0x444E424F:  // OBND

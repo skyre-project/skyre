@@ -6,6 +6,7 @@
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/Actor.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct ActorValueInfo;
 struct BSScript__IVirtualMachine;
@@ -48,7 +49,7 @@ struct TempBSString {
     __forceinline ~TempBSString() {
         char* p = data;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };

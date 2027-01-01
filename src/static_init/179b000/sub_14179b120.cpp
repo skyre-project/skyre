@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_143244fb0;
 
-extern "C" void sub_14179b120() {
-    try {
-        event_source::DestroyAtExit(PlayerCharacter_GetCrimeGoldTable_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_14179b120() throw(...) {
+    event_source::DestroyAtExit(PlayerCharacter_GetCrimeGoldTable_static_data);
 }

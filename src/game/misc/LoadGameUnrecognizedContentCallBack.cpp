@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <new>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -83,7 +84,7 @@ struct BSStringGuard {
     }
     __forceinline ~BSStringGuard() {
         if (s.data) {
-            MemoryManager::Instance().Deallocate(s.data, false);
+            FreeGameBlock(s.data);
             s.data = nullptr;
         }
     }
@@ -97,7 +98,7 @@ struct BSStringGuardNoZero {
     }
     __forceinline ~BSStringGuardNoZero() {
         if (s.data) {
-            MemoryManager::Instance().Deallocate(s.data, false);
+            FreeGameBlock(s.data);
         }
     }
 };
@@ -170,7 +171,7 @@ struct CallbackObj {
         return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) noexcept {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 
     __forceinline CallbackObj(char* a1) {

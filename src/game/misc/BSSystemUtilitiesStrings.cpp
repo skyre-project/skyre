@@ -2,6 +2,7 @@
 // Layout: types/BSSystemUtilitiesStrings.h
 #include "types/MemoryManager.h"
 #include "types/BSSystemUtilitiesStrings.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -27,7 +28,7 @@ void BSSystemUtilitiesStrings::ReleaseEntries() {
     do {
         Opaque_14159dc30_p* p = (Opaque_14159dc30_p*)*slot;  // src: GUESS (medium) entry to release
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
             *slot = nullptr;
         }
         ++slot;

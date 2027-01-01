@@ -2,6 +2,7 @@
 // sub_1409c0c40: release refcounted entries of a {count, array} table, free the array via MM, zero count.
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "array_element.h"
 
 namespace {
@@ -51,7 +52,7 @@ extern "C" void sub_1409c0c40(Struct_1409c0c40_table* table /* src: GUESS (mediu
         } while (index < table->count);
         // free the entry array through the memory manager
         Opaque_1409c0c40_array* array = (Opaque_1409c0c40_array*)table->entries;  // src: GUESS (medium)
-        MemoryManager::Instance().Deallocate(array, false);
+        FreeGameBlock(array);
         *(unsigned long long*)table = 0;
     }
 }

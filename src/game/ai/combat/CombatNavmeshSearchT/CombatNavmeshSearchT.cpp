@@ -1,5 +1,6 @@
 // CombatNavmeshSearchT: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatNavmeshSearchT.h
+#include "combat_type_hashes.h"
 #include "types/CombatArea.h"
 #include "placeholder_slots.h"
 #include "types/BSPathingRequest.h"
@@ -259,24 +260,6 @@ static_assert(sizeof(Struct_140888a90_self) == 0x210, "Struct_140888a90_self lay
 }
 
 namespace {
-// Struct_140888b90_this: the part of an object this function uses; src: SHAPE (a view, used as CombatNavmeshSearchT by the code it comes from or goes to, field names from there)
-struct Struct_140888b90_this {
-    unsigned char _pad_0[0x1E8];
-    float goalPolicy;  // 1E8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140888b90_this) == 0x1EC, "Struct_140888b90_this layout");
-}
-
-namespace {
-// Struct_140889b60_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140889b60_this {
-    unsigned char _pad_0[0x1E8];
-    unsigned char goalPolicy[0x8];  // 1E8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatNavmeshSearchT)
-};
-static_assert(sizeof(Struct_140889b60_this) == 0x1F0, "Struct_140889b60_this layout");
-}
-
-namespace {
 struct Struct_140889c80_prevNode;
 }
 namespace {
@@ -506,15 +489,6 @@ static_assert(sizeof(Struct_1408963e0_this) == 0x278, "Struct_1408963e0_this lay
 
 namespace {
 struct Struct_140896bd0_cached;
-}
-namespace {
-// Struct_140896bd0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140896bd0_this {
-    unsigned char _pad_0[0x1E8];
-    unsigned char goalPolicy[0x20];         // 1E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    Struct_140896bd0_cached* cachedCandidate;    // 208  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140896bd0_this) == 0x210, "Struct_140896bd0_this layout");
 }
 
 namespace {
@@ -1407,31 +1381,6 @@ struct BaseInitGuard {
 }
 extern "C" float CombatPathingGoalPolicyRetreat_GetHeuristic(const float* sphere, const char* candidate);  // 1408ee680
 extern "C" int CombatPathingGoalPolicyRetreat_GetClassType();  // 140889a80
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" unsigned int DAT_143254ecc;
-extern "C" int DAT_143254ed0;
-extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-namespace {
-struct InitThreadGuard {
-    int* guard;
-    __forceinline InitThreadGuard(int* g) : guard(g) {
-        crt_Init_thread_header(g);
-    }
-    __forceinline void complete() {
-        int* g = guard;
-        guard = nullptr;
-        crt_Init_thread_footer(g);
-    }
-    __forceinline ~InitThreadGuard() {
-        if (guard) {
-            // Unwind path (e.g. _Init_thread_abort)
-            crt_Init_thread_footer(guard);
-        }
-    }
-};
-}
 namespace {
 
 struct IAllocatorFunctor {
@@ -2063,7 +2012,7 @@ CombatNavmeshSearchT* CombatNavmeshSearchT::Construct_140860490(void* ctx /* src
     void* owner = (void*)this->request;  // src: GUESS (low) (object at 0x168 queried for validity)
     if (!(*(unsigned char (**)(void*, void*))(*(char**)owner + 0x38))(owner, this))
         this->state = 2;
-    CombatPathingGoalPolicyFindTargetLocation_Setup((char*)((Struct_140860490_this*)this)->goalPolicy, (CombatNavmeshSearch*)this);  // src: GUESS (low)
+    CombatPathingGoalPolicyFindTargetLocation_Setup((char*)&this->goalPolicy, (CombatNavmeshSearch*)this);  // src: GUESS (low)
     CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&((Struct_140860490_this*)this)->searchPolicy, this);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
@@ -2218,28 +2167,15 @@ long long CombatNavmeshSearchT::GetGoalPolicy_CombatPathingGoalPolicyRetreat(int
     SKD_FN(140889b60);
     if ((int)CombatPathingGoalPolicyRetreat_GetClassType() != expected)
         return 0;
-    return this ? (long long)((Struct_140889b60_this*)this)->goalPolicy : 0;
+    return this ? (long long)&this->goalPolicy : 0;
 }
 
 // sub_140889bb0  name: CombatNavmeshSearchT<CombatPathingGoalPolicyStandard,CombatPathingSearchPolicyStandard>::GetGoalPolicy  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of CombatNavmeshSearch; the LE vtable of the class has the same number of slots and this function there; 12 of 12 other sourced functions in this slot have the name)
 // sub_140889bb0: CombatPathingGoalPolicyLocation RTTI interface cast (+0x1E8)
 void* CombatNavmeshSearchT::GetGoalPolicy_CombatPathingGoalPolicyStandard(unsigned int typeId /* src: GUESS (medium) */) {
     SKD_FN(140889bb0);
-    if (GetCombatPathingGoalPolicyLocation_guard > _Init_thread_epoch) {
-        try {
-            crt_Init_thread_header(&GetCombatPathingGoalPolicyLocation_guard);
-            if (GetCombatPathingGoalPolicyLocation_guard == -1) {
-                unsigned int crc = 0;  // src: GUESS (medium)
-                BSCRC32_GenerateCRC_e2240(&crc, "CombatPathingGoalPolicyLocation", 0);
-                GetCombatPathingGoalPolicyLocation_static_int = crc;
-                crt_Init_thread_footer(&GetCombatPathingGoalPolicyLocation_guard);
-            }
-        } catch (...) {
-            throw;
-        }
-    }
-    if (GetCombatPathingGoalPolicyLocation_static_int == typeId) {
-        return this ? ((char*)((Struct_140889b60_this*)this)->goalPolicy) : nullptr;
+    if (CombatPathingGoalPolicyLocationType() == typeId) {
+        return this ? (char*)&this->goalPolicy : nullptr;
     }
     return nullptr;
 }
@@ -3081,7 +3017,7 @@ long long CombatNavmeshSearchT::GetGoalPolicy_CombatPathingGoalPolicyFlankDistan
         return 0;
     if (!this)
         return 0;
-    return (long long)((Struct_140889b60_this*)this)->goalPolicy;
+    return (long long)&this->goalPolicy;
 }
 
 // sub_140895690  name: CombatNavmeshSearchT<CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard>::GetSearchPolicy  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of CombatNavmeshSearch; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
@@ -3221,7 +3157,7 @@ unsigned int CombatNavmeshSearchT::Search_CombatPathingGoalPolicyFlank() {
             goto L14;
         }
     }
-    if (!CombatPathingGoalPolicyFindTargetLocation_GetGoalLocation((char*)((Struct_1408960f0_this*)this)->goalPolicy, pos)) goto L21;
+    if (!CombatPathingGoalPolicyFindTargetLocation_GetGoalLocation((char*)&this->goalPolicy, pos)) goto L21;
     posX = pos[0];
 L14:
     if (this->nodeArraySize == 1) {
@@ -3559,7 +3495,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFlank(char*
 // body: MUDCRAB (skyrim/ai/combat/CombatNavmeshSearchT_896bd0.cpp)
 bool CombatNavmeshSearchT::IsGoalNode(Opaque_140896bd0_request* request /* src: GUESS (low) */) {
     SKD_FN(140896bd0);
-    Struct_140896bd0* subObj = (Struct_140896bd0*)((Struct_140896bd0_this*)this)->goalPolicy;  // src: GUESS (medium) (+0x1e8 sub-object)
+    Struct_140896bd0* subObj = (Struct_140896bd0*)&this->goalPolicy;  // src: GUESS (medium) (+0x1e8 sub-object)
     Struct_140896bd0_cached* cached = (Struct_140896bd0_cached*)subObj->unk20;  // src: GUESS (medium) (cached object, type field at +0x68)
     unsigned int goal;  // src: GUESS (high)
     if (cached)
@@ -3619,7 +3555,7 @@ CombatNavmeshSearchT* CombatNavmeshSearchT::Construct_14089c3c0(void* owner /* s
         this->state = 2;
     // Copy goal fields from the source block at +0x168.
     Struct_14089c3c0_goalSrc* goalSrc = (Struct_14089c3c0_goalSrc*)*(char**)&this->request;  // src: GUESS (low)
-    *(int*)&((Struct_14089c3c0_this*)this)->goalPolicy = goalSrc->goalPolicy;
+    this->goalPolicy = goalSrc->goalPolicy;
     *(int*)&this->targetY = goalSrc->targetY;
     *(int*)&((Struct_14089c3c0_this*)this)->targetZ = goalSrc->targetZ;
     Struct_14089c3c0_extraSrc* extraSrc = (Struct_14089c3c0_extraSrc*)*(char**)&this->request;  // src: GUESS (low)
@@ -3638,7 +3574,7 @@ void* CombatNavmeshSearchT::AddStartNode(char* arStartNode__p /* name src: FO4_P
     BSNavmesh* obj = arStartNode->owner;  // src: GUESS (medium); first field of src holds an object pointer
     unsigned int hi = obj->QNavmeshID();  // src: GUESS (medium); vtable slot 1, no header yet
     unsigned int key = (hi << 0x10) | arStartNode->navNodeIndex;  // src: GUESS (medium); packs hi word with short at +8 [retyped member CombatNavSearchSource: GUESS (confidence: medium), read off the code]
-    float extra = CombatPathingGoalPolicyRetreat_GetHeuristic(&((Struct_140888b90_this*)this)->goalPolicy, (char*)arStartNode);  // src: GUESS (medium); helper result
+    float extra = CombatPathingGoalPolicyRetreat_GetHeuristic((const float*)&this->goalPolicy, (char*)arStartNode);  // src: GUESS (medium); helper result
     float* result = CombatNavmeshSearchT_UpdateOrAddNode((AStarSearch*)this, key, arStartNode, afCost, extra);  // src: GUESS (medium)
     if (!this->startAStarNode)  // cache the first result in the owner
         *(void**)&this->startAStarNode = result;
@@ -3654,7 +3590,7 @@ float* CombatNavmeshSearchT::AddNode(unsigned short* srcRecord /* src: GUESS (me
     float base = *anchor;  // src: GUESS (low)
     void* obj = *(void**)srcRecord;  // src: GUESS (low)
     unsigned int key = ((unsigned int)(*(unsigned int (**)(void*))(*(char**)obj + 8))(obj) << 0x10) | srcRecord[4];  // src: GUESS (low)
-    float extra = CombatPathingGoalPolicyRetreat_GetHeuristic(&((Struct_1408a26c0_this*)this)->goalPolicy, (char*)srcRecord);  // src: GUESS (low)
+    float extra = CombatPathingGoalPolicyRetreat_GetHeuristic((const float*)&this->goalPolicy, (char*)srcRecord);  // src: GUESS (low)
     CombatNavmeshSearchNode* record = (CombatNavmeshSearchNode*)CombatNavmeshSearchT_UpdateOrAddNode((AStarSearch*)this, key, (CombatNavSearchSource*)srcRecord, base + scaled, extra);  // src: GUESS (medium) [retyped record -> CombatNavmeshSearchNode: GUESS (confidence: medium), read off the code]
     // Only fill the record when the node lookup/insert succeeded.
     if (record) {
@@ -3681,7 +3617,7 @@ void* CombatNavmeshSearchT::GetGoalPolicy_CombatPathingGoalPolicyFlee(int expect
     // Returns the sub-object at +0x1E8 only when the global state matches `expected`.
     if ((int)CombatPathingGoalPolicyFlee_GetClassType() != expected)
         return 0;
-    return this ? (char*)((Struct_140889b60_this*)this)->goalPolicy : 0;
+    return this ? (char*)&this->goalPolicy : 0;
 }
 
 // sub_1408a28e0  name: CombatNavmeshSearchT<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>::GetSearchPolicy  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of CombatNavmeshSearch; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
@@ -3931,7 +3867,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFlee(char* 
                     float ez = entry->z;
                     node->positionZ = ez;
 
-                    node->hVal = CombatPathingGoalPolicyRetreat_GetHeuristic(&((Struct_1408a2930_this*)this)->goalSphere, (char*)&node->navmesh);
+                    node->hVal = CombatPathingGoalPolicyRetreat_GetHeuristic((const float*)&this->goalPolicy, (char*)&node->navmesh);
                     node->fromNavmesh = entry->srcMesh;
                     node->fromTriangle = entry->srcTri;
                     node->edge = entry->srcEdge;
@@ -3967,7 +3903,7 @@ unsigned CombatNavmeshSearchT::IsGoalNode_CombatPathingGoalPolicyFlee(char* cand
     CombatNavmeshSearchCandidate* candidate = (CombatNavmeshSearchCandidate*)candidate__p;
     SKD_FN(1408a3090);
     Struct_1408a3090_pos* pos = (Struct_1408a3090_pos*)&candidate->target;  // navmesh position embedded in the candidate  // src: GUESS (medium)
-    Struct_1408a3090_filter* filter = (Struct_1408a3090_filter*)((Struct_140889b60_this*)this)->goalPolicy;  // src: GUESS (medium)
+    Struct_1408a3090_filter* filter = (Struct_1408a3090_filter*)&this->goalPolicy;  // src: GUESS (medium)
     if (!CombatPathingGoalPolicyRetreat_IsGoal(filter, (unsigned short*)pos))
         return 0;
     Struct_1408a3090_navmesh* navmesh = pos->navmesh;  // src: GUESS (medium)
@@ -4150,7 +4086,7 @@ void* CombatNavmeshSearchT::GetGoalPolicy_CombatPathingGoalPolicyFindHideCover(i
         return 0;
     if (!this)
         return 0;
-    return ((Struct_140889b60_this*)this)->goalPolicy;
+    return &this->goalPolicy;
 }
 
 // sub_1408a3560  name: CombatNavmeshSearchT<CombatPathingGoalPolicyFindHideCover,CombatPathingSearchPolicyStandard>::GetSearchPolicy  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of CombatNavmeshSearch; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
@@ -4492,22 +4428,18 @@ CombatNavmeshSearchT* CombatNavmeshSearchT::DeletingDtor_CombatPathingGoalPolicy
 // Combat navmesh search (FindHideCover policy) constructor: init fields, set vtable, query vfunc+0x38, call finalizer.
 CombatNavmeshSearchT* CombatNavmeshSearchT::Construct_FindHideCover(void* searchParams /* src: GUESS (low) */, long long* ctx /* src: GUESS (low) */) {
     SKD_FN(1408a6470);
-    try {
-        ((CombatNavmeshSearch*)this)->Construct(searchParams, ctx);  // src: GUESS (low)
-        // Reset the search result state before the vtable is installed.
-        ((Struct_1408a6470_this*)this)->goalPolicy = 0;
-        ((Struct_1408a6470_this*)this)->searchPolicy = 0;
-        ((Struct_1408a6470_this*)this)->unk1F8 = 0;
-        this->unk1FB = 0;
-        *(void**)this = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicyFindHideCover_CombatPa_vftable;
-        void* query = (void*)this->request;  // src: GUESS (low)
-        // Vfunc+0x38 is a validity check; on failure the state is set to 2.
-        if (!(*(unsigned char (**)(void*, void*))(*(char**)query + 0x38))(query, this))
-            this->state = 2;
-        CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&((Struct_1408a6470_this*)this)->searchPolicy, this);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    ((CombatNavmeshSearch*)this)->Construct(searchParams, ctx);  // src: GUESS (low)
+    // Reset the search result state before the vtable is installed.
+    ((Struct_1408a6470_this*)this)->goalPolicy = 0;
+    ((Struct_1408a6470_this*)this)->searchPolicy = 0;
+    this->unk1F8 = 0;
+    this->unk1FB = 0;
+    *(void**)this = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicyFindHideCover_CombatPa_vftable;
+    void* query = (void*)this->request;  // src: GUESS (low)
+    // Vfunc+0x38 is a validity check; on failure the state is set to 2.
+    if (!(*(unsigned char (**)(void*, void*))(*(char**)query + 0x38))(query, this))
+        this->state = 2;
+    CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&((Struct_1408a6470_this*)this)->searchPolicy, this);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -4642,7 +4574,7 @@ void* CombatNavmeshSearchT::GetGoalPolicy_CombatPathingGoalPolicyExitWater(int e
     // Id must match the callee's current exit-water id before any sub-object is returned.
     if ((int)CombatPathingGoalPolicyExitWater_GetClassType() != exitWaterId)
         return 0;
-    char* exitWaterSubobject = (char*)((Struct_140889b60_this*)this)->goalPolicy;  // src: GUESS (medium) (sub-object at +0x1E8)
+    char* exitWaterSubobject = (char*)&this->goalPolicy;  // src: GUESS (medium) (sub-object at +0x1E8)
     if (!this)
         return 0;
     return exitWaterSubobject;  // src: GUESS (low)
@@ -5016,7 +4948,7 @@ char* CombatNavmeshSearchT::GetGoalPolicy_CombatPathingGoalPolicySearchWander(in
     SKD_FN(1408ca3f0);
     if (CombatPathingGoalPolicySearchWander_GetClassType() != expected)
         return 0;
-    return this ? (char*)((Struct_140889b60_this*)this)->goalPolicy : 0;
+    return this ? (char*)&this->goalPolicy : 0;
 }
 
 namespace {
@@ -5091,7 +5023,7 @@ DONE:
 // sub_1408cad50: conditional teardown of object at this+0x1e8 and this, optional sized free (0x230), returns this
 CombatNavmeshSearchT* CombatNavmeshSearchT::DeletingDtor_CombatPathingGoalPolicySearchWander(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(1408cad50);
-    CombatPathingGoalPolicySearchWander_dtor(((Struct_140889b60_this*)this)->goalPolicy);  // src: GUESS (low)
+    CombatPathingGoalPolicySearchWander_dtor(&this->goalPolicy);  // src: GUESS (low)
     CombatNavmeshSearchT_dtor((CombatNavmeshSearch*)this);  // src: GUESS (low)
     // bit 0 of the flag requests a sized free of the object (size 0x230)
     if (freeSelf & 1)
@@ -5172,7 +5104,7 @@ char* CombatNavmeshSearchT::GetGoalPolicy_CombatPathingGoalPolicySearch(unsigned
     SKD_FN(1408cb090);
     if (CombatPathingGoalPolicySearch_GetClassType(this) != expectedId)
         return 0;
-    char* fieldPtr = (char*)((Struct_140889b60_this*)this)->goalPolicy;  // src: GUESS (medium)
+    char* fieldPtr = (char*)&this->goalPolicy;  // src: GUESS (medium)
     if (!this)
         return 0;
     return fieldPtr;  // src: GUESS (low)
@@ -5469,7 +5401,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicySearch(char
 CombatNavmeshSearchT* CombatNavmeshSearchT::DeletingDtor_CombatPathingGoalPolicySearch(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1408cba50);
     // member at +0x1e8 is destroyed first, then the base dtor runs
-    CombatPathingGoalPolicySearch_dtor(((Struct_140889b60_this*)this)->goalPolicy);  // src: GUESS (low)
+    CombatPathingGoalPolicySearch_dtor(&this->goalPolicy);  // src: GUESS (low)
     CombatNavmeshSearchT_dtor((CombatNavmeshSearch*)this);  // src: GUESS (low)
     // bit 0 of the flag selects the sized delete (0x240 bytes)
     if ((freeMemory & 1) != 0)
@@ -5481,7 +5413,7 @@ CombatNavmeshSearchT* CombatNavmeshSearchT::DeletingDtor_CombatPathingGoalPolicy
 CombatNavmeshSearchT* CombatNavmeshSearchT::Construct_CombatPathingGoalPolicySearch(void* owner /* src: GUESS (low) */, long long* initData /* src: GUESS (low) */) {
     SKD_FN(1408ce1e0);
     ((CombatNavmeshSearch*)this)->Construct(owner, initData);  // src: GUESS (low)
-    CombatPathingRequestGeneric_ctor(((Struct_1408ce1e0_this*)this)->goalPolicy);
+    CombatPathingRequestGeneric_ctor(&this->goalPolicy);
     ((Struct_1408ce1e0_this*)this)->searchPolicy = 0;
     ((Struct_1408ce1e0_this*)this)->unk238 = 0;
     ((Struct_1408ce1e0_this*)this)->unk23B = 0;
@@ -5491,7 +5423,7 @@ CombatNavmeshSearchT* CombatNavmeshSearchT::Construct_CombatPathingGoalPolicySea
     // query on the linked object; a false result sets state 2
     if (!(*(unsigned char (**)(void*, void*))(*(char**)obj + 0x38))(obj, this))
         this->state = 2;
-    CombatPathingGoalPolicySearch_Setup(((Struct_1408ce1e0_this*)this)->goalPolicy, this);  // src: GUESS (low)
+    CombatPathingGoalPolicySearch_Setup(&this->goalPolicy, this);  // src: GUESS (low)
     CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&((Struct_1408ce1e0_this*)this)->searchPolicy, this);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
@@ -5500,12 +5432,8 @@ CombatNavmeshSearchT* CombatNavmeshSearchT::Construct_CombatPathingGoalPolicySea
 // Constructor for a navmesh search object: zero-initialises fields, sets the vtable, runs a virtual check and two sub-initialisers, returns this.
 CombatNavmeshSearchT* CombatNavmeshSearchT::Construct_1408ce290(void* parent /* src: GUESS (low) */, long long* initParams /* src: GUESS (low) */) {
     SKD_FN(1408ce290);
-    try {
-        ((CombatNavmeshSearch*)this)->Construct(parent, initParams);
-    } catch (...) {
-        throw;
-    }
-    ((Struct_1408ce290_this*)this)->goalPolicy = 0;
+    ((CombatNavmeshSearch*)this)->Construct(parent, initParams);
+    this->goalPolicy = 0;
     ((Struct_1408ce290_this*)this)->unk1F0 = 0;
     ((Struct_1408ce290_this*)this)->unk1F8 = 0;
     ((Struct_1408ce290_this*)this)->unk200 = 0;
@@ -5517,7 +5445,7 @@ CombatNavmeshSearchT* CombatNavmeshSearchT::Construct_1408ce290(void* parent /* 
     void* obj = (void*)this->request;  // src: GUESS (low) - sub-object at +0x168
     if (!(*(bool (**)(void*, void*))(*(char**)obj + 0x38))(obj, this))  // virtual check, slot 0x38
         this->state = 2;
-    CombatPathingGoalPolicySearchWander_Setup(&((Struct_1408ce290_this*)this)->goalPolicy, this);  // src: GUESS (low)
+    CombatPathingGoalPolicySearchWander_Setup(&this->goalPolicy, this);  // src: GUESS (low)
     CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&((Struct_1408ce290_this*)this)->searchPolicy, this);  // src: GUESS (low)
     return this;
 }
@@ -5545,7 +5473,7 @@ float* CombatNavmeshSearchT::AddNode(unsigned short* target /* src: GUESS (low) 
     float scaled = weight * scale;  // src: GUESS (medium)
     float baseVal = *base;  // src: GUESS (medium)
     unsigned int packed_key = ((*(unsigned int (**)(void*))(**(char***)target + 8))(*(void**)target) << 0x10) | ((Struct_140896bd0_request*)target)->triangleIndex;  // src: GUESS (medium)
-    float extra = ComputeSphericalShellDistance(&((Struct_1408d2450_this*)this)->goalShell, (const float*)target);  // src: GUESS (medium)
+    float extra = ComputeSphericalShellDistance((char**)&this->goalPolicy, (const float*)target);  // src: GUESS (medium)
     float prio = baseVal + scaled;  // src: GUESS (medium)
     float* record = CombatNavmeshSearchT_UpdateOrAddNode((AStarSearch*)this, packed_key, (CombatNavSearchSource*)target, prio, extra);  // src: GUESS (high)
     if (record) {
@@ -5646,7 +5574,7 @@ bool CombatNavmeshSearchT::Search_CombatPathingGoalPolicyFindCover() {
 // sub_1408d2720: returns a1+0x1E8 (or 0) if sub_1408d71e0(a1)==a2, else 0
 __int64 CombatNavmeshSearchT::GetGoalPolicy_CombatPathingGoalPolicyFindCover(int expectedId /* src: GUESS (medium) */) {
     SKD_FN(1408d2720);
-    char* subobject = (char*)((Struct_140889b60_this*)this)->goalPolicy;  // src: GUESS (medium) (embedded block at +0x1E8)
+    char* subobject = (char*)&this->goalPolicy;  // src: GUESS (medium) (embedded block at +0x1E8)
     if ((int)CombatPathingGoalPolicyFindCover_GetClassType(this) != expectedId)
         return 0;
     if (!this)
@@ -5714,7 +5642,7 @@ CombatNavmeshSearchT* CombatNavmeshSearchT::Construct_1408d6610(void* arg2 /* sr
     ((CombatNavmeshSearch*)this)->Construct(arg2, arg3);  // src: GUESS (low)
     ((Struct_1408d6610_this*)this)->goalPolicy = 0;
     ((Struct_1408d6610_this*)this)->searchPolicy = 0;
-    ((Struct_1408d6610_this*)this)->unk1F8 = 0;
+    this->unk1F8 = 0;
     this->unk1FB = 0;
     (*(void**)this) = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicyFindCover_CombatPathin_vftable;
     void* obj = (void*)this->request;  // src: GUESS (low)
@@ -5809,7 +5737,7 @@ void* CombatNavmeshSearchT::GetGoalPolicy_CombatPathingGoalPolicyLocation(int ex
     // State check comes first; the null test on this is applied after the field address is formed.
     if (GetCombatPathingGoalPolicyLocation() != expected)
         return 0;
-    field = (char*)((Struct_140889b60_this*)this)->goalPolicy;
+    field = (char*)&this->goalPolicy;
     if (!this)
         return 0;
     return field;  // src: GUESS (low)

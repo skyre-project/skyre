@@ -100,7 +100,7 @@ struct BSShaderTextureSet : public BSTextureSet {
 
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) BSShaderTextureSet* DeletingDtor(unsigned int flags /* src: GUESS (high) (bit 0 selects freeing the object) */);       // sub_14032df20
-    SKD_METHOD long long LoadBinary_14153b1b0(NiStream* stream /* src: GUESS (high) */); // sub_14153b1b0
+    SKD_METHOD void LoadBinary_14153b1b0(NiStream* stream /* src: GUESS (high) */); // sub_14153b1b0
     static SKD_METHOD void* Create();                   // sub_14153b520
     static SKD_METHOD NiObject* CreateObject();         // sub_14153b2e0
 };

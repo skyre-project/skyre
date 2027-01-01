@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 // Opaque_1404e3f70_ret: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404e3f70_ret;
@@ -22,14 +23,7 @@ extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);  // 14173dc40
-extern "C" int DAT_14219e548;
-extern "C" char* DAT_14219e540;
-extern "C" char DAT_141b58020[];
-extern "C" unsigned int DAT_14369a278;
 
 // sub_1404e3b40  name: PathingStreamMasterFileRead::DoRead  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x9 of BSPathingStreamRead; Fallout 4's class has the same number of slots and this function there, and LE's vtable has it too)
 // sub_1404e3b40 -- PathingStreamMasterFileRead::Read(1 byte): memcpy_s(out, 1, cursor, 1) from the
@@ -306,15 +300,8 @@ char PathingStreamMasterFileRead::DoRead(__int64 dst /* src: GUESS (medium) */) 
         BSFixedString_Release((clib::BSFixedString*)&tmp);
         return 1;
     }
-    if (PathFollowerStatePlayIdle_LoadGame_guard > *(int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2a08)) {
-        crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-        if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-            BSFixedString_ctor_b0f90(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-            crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
-            crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-        }
-    }
-    BSFixedString_assign_b11e0((char**)dst, &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
+    BSFixedString* emptyString = QEmptyString<BSFixedString>();
+    BSFixedString_assign_b11e0((char**)dst, (char**)emptyString);
     return 1;
 }
 

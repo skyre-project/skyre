@@ -17,10 +17,6 @@ extern "C" void BSModelDB_QueuedHandles_AddRequest(void*, void*, void*);  // (se
 extern "C" void QueuedFile_QueueMe(void*);
 extern "C" int BSTextureDB_Demand(char*, RefObj**, int, int, int, int, int);
 extern "C" int crt_sprintf_s_18990(char*, u64, const char*, ...);  // sprintf_s
-extern "C" void __cdecl _Init_thread_header(int*);
-extern "C" void __cdecl _Init_thread_footer(int*);
-extern "C" extern __declspec(thread) int _Init_thread_epoch;
-extern "C" extern int DAT_14219f200;
 extern "C" extern void* DAT_14219f1f0[2];
 extern "C" extern void* PTR_s_Effects_BloodSpray_nif_1420a66b0;
 extern "C" extern void* PTR_s_Effects_waterSplash_NIF_1420a94e8;
@@ -121,14 +117,7 @@ void TES::LoadEffectModels() {
     SKD_FN(1401a8650);
     if ((u64)this->preloadedDefaultModels != 0) return;
     AutoMemContext tag(MC_GAME_EFFECTS);
-    if (_Init_thread_epoch < TES_LoadEffectModels_guard) {
-        _Init_thread_header(&TES_LoadEffectModels_guard);
-        if (TES_LoadEffectModels_guard == -1) {
-            TES_PreloadDefaultModels_pnamesA[0] = PTR_s_Effects_BloodSpray_nif_1420a66b0;
-            TES_PreloadDefaultModels_pnamesA[1] = PTR_s_Effects_waterSplash_NIF_1420a94e8;
-            _Init_thread_footer(&TES_LoadEffectModels_guard);
-        }
-    }
+    static void* modelNames[2] = { PTR_s_Effects_BloodSpray_nif_1420a66b0, PTR_s_Effects_waterSplash_NIF_1420a94e8 };
     QueuedFile* mem = (QueuedFile*)MMAlloc(0x38);  // src: GUESS (medium) raw allocation for the handle set
     RefObj* handles = 0;  // src: GUESS (medium) TESQueuedHandles set
     if (mem) handles = (RefObj*)QueuedFile_ctor(mem, 5, 0);
@@ -146,7 +135,7 @@ void TES::LoadEffectModels() {
         unsigned flags;
     } desc = {0, 3, 0x1010001};
     RefObj* effectColl = 0;  // src: GUESS (medium) effect-model collection
-    void** nifPath = TES_PreloadDefaultModels_pnamesA;  // src: GUESS (high) walks the two nif path slots
+    void** nifPath = modelNames;  // src: GUESS (high) walks the two nif path slots
     i64 remaining = 2;  // src: GUESS (high) loop count of two nifs
     do {
         if (effectColl == 0) {

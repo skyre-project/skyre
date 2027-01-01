@@ -29,6 +29,7 @@
 #include "types/SoundMessageStack.h"
 #include "global_names.h"  // global names
 #include "types/Struct_140ccbe60_unk10_el.h"
+#include "free_global_block.h"
 #include "creator_managers.h"
 
 namespace {
@@ -733,17 +734,6 @@ struct Struct_140cd0ad0_unk00 {
     char* unk08;  // 08
 };
 static_assert(sizeof(Struct_140cd0ad0_unk00) == 0x10, "Struct_140cd0ad0_unk00 layout");
-}
-namespace {
-// Struct_140cd0ad0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BSAudioManager at the same offsets
-struct Struct_140cd0ad0_self {
-    unsigned char _pad_0[0xE8];
-    void* audioCache;                        // E8
-    unsigned int currentCacheSize;      // F0  // src: FO4_PDB (confidence: medium) (BSAudioManager::uiCurrentCacheSize)
-    unsigned char _pad_F4[0x4];
-};
-static_assert(sizeof(Struct_140cd0ad0_self) == 0xF8, "Struct_140cd0ad0_self layout");
 }
 namespace {
 // Struct_140cd0ad0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -2181,7 +2171,6 @@ label_after_loops:
 // sub_140cd0ad0: TLS-tagged spin-lock drain of intrusive list at a1+0xE8; restores TLS tag on exit.
 unsigned long BSAudioManager::ClearCache() {
     SKD_FN(140cd0ad0);
-    Struct_140cd0ad0_self* self /* src: GUESS (medium) */ = (Struct_140cd0ad0_self*)this;
     // Per-thread tag slot in TLS; saved old value is restored by TagScope_140cd0ad0 dtor.
     unsigned* threadTag = &tls_memContext;  // src: GUESS (high)
     TagScope_140cd0ad0 tag(threadTag, 0x2C);  // src: GUESS (high)
@@ -2190,7 +2179,7 @@ unsigned long BSAudioManager::ClearCache() {
 
     ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(&(*(unsigned*)&CacheSpinLock), 0);
 
-    char* listHead = (char*)self->audioCache;  // src: GUESS (medium)
+    char* listHead = (char*)this->audioCache.unk00;  // src: GUESS (medium)
     Struct_140cd0ad0_node* node = (Struct_140cd0ad0_node*)(listHead ? *(char**)listHead : nullptr);  // src: GUESS (medium)
     char* nextNode = nullptr;  // src: GUESS (medium)
     if ((char*)node != listHead) {
@@ -2201,14 +2190,14 @@ unsigned long BSAudioManager::ClearCache() {
             node->nextNode->unk08 = (char*)node->prevNode;
             node->prevNode = nullptr;
             node->nextNode = nullptr;
-            MemoryManager::Instance().Deallocate(node, false);
+            FreeGameBlock(node);
             node = (Struct_140cd0ad0_node*)nextNode;
             BSXAudio2Audio* obj = (BSXAudio2Audio*)(*(void**)&tPlatformInstanceS);  // src: GUESS (low)
             obj->ReleaseGameSound(nodeData);
-        } while (nextNode != (char*)self->audioCache);
+        } while (nextNode != (char*)this->audioCache.unk00);
     }
 
-    self->currentCacheSize = 0;
+    this->audioCacheSize = 0;
     _mm_lfence();
     unsigned long threadId = GetCurrentThreadId();  // src: GUESS (high)
     if ((*(unsigned*)&CacheSpinLock) == threadId) {

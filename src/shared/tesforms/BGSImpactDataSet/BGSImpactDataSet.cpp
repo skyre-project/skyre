@@ -20,6 +20,7 @@
 #include "types/BGSDebris.h"
 #include "global_names.h"  // global names
 #include "types/TESModel.h"
+#include "new_object.h"
 
 namespace {
 // Struct_14031e300_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -122,14 +123,6 @@ extern "C" char DAT_1420dbd08[];
 extern "C" char DAT_141831b40[];
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" unsigned long long TESDataHandler_AddFormToDataHandler(char* self, char* form);  // 1401b6a70
-namespace {
-struct TagScope_14031e1e0 {
-    int* slot;
-    int old;
-    __forceinline TagScope_14031e1e0(int* s) : slot(s), old(*s) { *s = 0x65; }
-    __forceinline ~TagScope_14031e1e0() { *slot = old; }
-};
-}
 namespace {
 struct Struct_14031e7a0_entryRef;
 }
@@ -464,19 +457,19 @@ BGSImpactDataSet* BGSImpactDataSet::DeletingDtor(unsigned int deleteFlags /* src
     return this;
 }
 
+MADE_BY(BGSImpactDataSet, 0x58, 14031e120);
+
 // sub_14031e1e0  name: BGSImpactDataSet::CreateDefaultImpactDataSet  // src: LE_MAP (?CreateDefaultImpactDataSet@BGSImpactDataSet@@SAXXZ, matched by unique string "DefaultImpactDataSet")
 // sub_14031e1e0: TLS-tagged lookup of the DefaultImpactDataSet form (create on miss), returns low byte of result.
 // static
 char BGSImpactDataSet::CreateDefaultImpactDataSet() {
     SKD_FN(14031e1e0);
-    TagScope_14031e1e0 tag((int*)&tls_memContext);  // src: GUESS (high) (RAII guard that sets and restores the TLS tag)
+    AutoMemContext context(MC_GAME_FORMS);
     TESForm* form = (TESForm*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(0x276), 0, TESForm_TypeDescriptor, BGSImpactDataSet_TypeDescriptor, 0);  // src: GUESS (medium)
     BGSImpactDataSet_pDefaultImpactDataSet = form;
     if (!form) {
         TESForm* newForm = 0;  // src: GUESS (medium)
-        BGSImpactDataSet* mem = (BGSImpactDataSet*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (low)
-        if (mem)
-            newForm = mem->Construct();
+        newForm = (TESForm*)new made::BGSImpactDataSet;
         BGSImpactDataSet_pDefaultImpactDataSet = newForm;
         newForm->SetFormID(0x276, true);
         (*(const TESForm_vtbl**)BGSImpactDataSet_pDefaultImpactDataSet)->SetFormEditorID((TESForm*)BGSImpactDataSet_pDefaultImpactDataSet, str_DefaultImpactDataSet);

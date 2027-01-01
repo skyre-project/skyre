@@ -43,6 +43,7 @@
 #include "types/InterfaceStrings.h"
 #include "types/VATS.h"
 #include "crt_static_once.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -745,7 +746,7 @@ struct MissingLists {
 __forceinline void FreeBSString(BSStr& s) {
     char* p = s.data;
     if (p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 }
 
@@ -1844,50 +1845,46 @@ void* BGSSaveLoadManager::LoadSaveFiles() {
     // writes the pointer there (as a separate local it stayed 0 and sub_1401c9b20 got "")
     using slf_v13_t2 = const char* volatile;
     slf_v13_t2& pathStr = *reinterpret_cast<slf_v13_t2*>(slf_v13 + 0x0 + 0x108);  // src: GUESS (medium) (path string pointer in record)
-    try {
-        for (index = 0; index < this->pendingPluginNames.size; ++index) {
-            const char* saveName = ((const char**)this->pendingPluginNames.data)[index];  // src: GUESS (medium) (name from list entry)
-            TESFile* existing = TESDataHandler_GetListFile((*(char**)&g_pTESDataHandler), saveName);  // src: GUESS (medium) (lookup by name)
-            if (!existing) {
-                pathStr = 0;
-                pathLen = 0;
-                BSGameDataSystemUtility* dataBuf = BSGameDataSystemUtility_QInstance();  // src: GUESS (low) (buffer owner)
-                BSString_Format_c9390(pathRec, str_SData, (char*)&dataBuf->modsStagingDirectory);
-                lastResult = (TESFile*)MemoryManager::Instance().Allocate(0x4C8, 0, 0);  // src: GUESS (low)
-                TESFile* loaded;  // src: GUESS (medium) (opened file object)
-                if (lastResult) {
-                    const char* dirPath = str_Empty_19;  // src: GUESS (medium) (default "data/" directory)
-                    if (pathStr)
-                        dirPath = pathStr;
-                    lastResult = lastResult->Construct(dirPath, saveName, 0x4000, 0, 0);  // src: GUESS (low)
-                    loaded = lastResult;
-                } else {
-                    loaded = 0;
-                }
-                if (loaded->file) {
-                    TESFile_AddToDataHandler(loaded);
-                    lastResult = (TESFile*)TESFile_SetChecked((char*)loaded, (char*)1);  // src: GUESS (low)
-                }
+    for (index = 0; index < this->pendingPluginNames.size; ++index) {
+        const char* saveName = ((const char**)this->pendingPluginNames.data)[index];  // src: GUESS (medium) (name from list entry)
+        TESFile* existing = TESDataHandler_GetListFile((*(char**)&g_pTESDataHandler), saveName);  // src: GUESS (medium) (lookup by name)
+        if (!existing) {
+            pathStr = 0;
+            pathLen = 0;
+            BSGameDataSystemUtility* dataBuf = BSGameDataSystemUtility_QInstance();  // src: GUESS (low) (buffer owner)
+            BSString_Format_c9390(pathRec, str_SData, (char*)&dataBuf->modsStagingDirectory);
+            lastResult = (TESFile*)MemoryManager::Instance().Allocate(0x4C8, 0, 0);  // src: GUESS (low)
+            TESFile* loaded;  // src: GUESS (medium) (opened file object)
+            if (lastResult) {
+                const char* dirPath = str_Empty_19;  // src: GUESS (medium) (default "data/" directory)
+                if (pathStr)
+                    dirPath = pathStr;
+                lastResult = lastResult->Construct(dirPath, saveName, 0x4000, 0, 0);  // src: GUESS (low)
+                loaded = lastResult;
             } else {
-                lastResult = (TESFile*)TESFile_SetChecked((char*)existing, (char*)1);  // src: GUESS (low)
+                loaded = 0;
             }
-        }
-        char* listCursor = (char*)this->pendingPluginNames.data;  // src: GUESS (medium) (walks the list entries)
-        if (listCursor) {
-            unsigned int count = this->pendingPluginNames.size;  // src: GUESS (high) (number of entries)
-            if (count) {
-                s64 remaining = count;  // src: GUESS (medium) (entries left to release)
-                do {
-                    BSFixedString_Release((clib::BSFixedString*)listCursor);
-                    listCursor += 8;
-                    --remaining;
-                } while (remaining);
+            if (loaded->file) {
+                TESFile_AddToDataHandler(loaded);
+                lastResult = (TESFile*)TESFile_SetChecked((char*)loaded, (char*)1);  // src: GUESS (low)
             }
-            BSTArrayHeapAllocator_Deallocate((void**)&this->pendingPluginNames);
-            this->pendingPluginNames.size = 0;
+        } else {
+            lastResult = (TESFile*)TESFile_SetChecked((char*)existing, (char*)1);  // src: GUESS (low)
         }
-    } catch (...) {
-        throw;
+    }
+    char* listCursor = (char*)this->pendingPluginNames.data;  // src: GUESS (medium) (walks the list entries)
+    if (listCursor) {
+        unsigned int count = this->pendingPluginNames.size;  // src: GUESS (high) (number of entries)
+        if (count) {
+            s64 remaining = count;  // src: GUESS (medium) (entries left to release)
+            do {
+                BSFixedString_Release((clib::BSFixedString*)listCursor);
+                listCursor += 8;
+                --remaining;
+            } while (remaining);
+        }
+        BSTArrayHeapAllocator_Deallocate((void**)&this->pendingPluginNames);
+        this->pendingPluginNames.size = 0;
     }
     return lastResult;  // src: GUESS (low)
 }

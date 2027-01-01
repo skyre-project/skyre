@@ -13,6 +13,8 @@
 #include "types/ArchiveFile.h"
 #include "mem_tag_ref8_release_rwlock.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
+#include "second_base.h"
 struct Archive;
 struct BSFile;
 struct NiFile;
@@ -203,19 +205,6 @@ static_assert(sizeof(Struct_140eb9500_unk1B8_el) == 0x18, "Struct_140eb9500_unk1
 struct Opaque_140eb9500_entry;
 // Opaque_140eb9500_last: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140eb9500_last;
-namespace {
-// Struct_140eb9500_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140eb9500_self {
-    unsigned char _pad_0[0x1A0];
-    unsigned int directories;  // 1A0  src: GUESS (low) (field of Archive)
-    unsigned char _pad_1A4[0x14];
-    Struct_140eb9500_unk1B8_el* directoryEntries;  // 1B8  src: GUESS (low) (field of Archive)
-    unsigned char _pad_1C0[0x48];
-    char archiveFlags;  // 208  src: GUESS (low) (field of Archive)
-    unsigned char _pad_209[0x7];
-};
-static_assert(sizeof(Struct_140eb9500_self) == 0x210, "Struct_140eb9500_self layout");
-}
 // sub_140eb90e0: find the section whose [base, base+16*count) range contains ptr; return sub_140eb8db0(self, idx, (ptr-base)>>4) or 0.
 extern "C" long long Archive_dtor(void*, unsigned);
 
@@ -531,18 +520,17 @@ void Archive::DeleteFilenameStringArray(bool keepList /* src: GUESS (medium) */)
 // sub_140eb9500: if not flagged (+0x208 bit 2) and list at +0x1b8 is non-null, release each entry via the MM, then clear +0x1b8.
 void Archive::DeleteFileData() {
     SKD_FN(140eb9500);
-    Struct_140eb9500_self* self = (Struct_140eb9500_self*)this;
     // Bit 2 of the flags byte at +0x208 marks the list as not owned here; skip cleanup.
-    if (!(self->archiveFlags & 4)) {
-        if (self->directoryEntries) {
-            for (unsigned entryIndex = 0; entryIndex < self->directories; ++entryIndex) {  // src: GUESS (low)
-                Opaque_140eb9500_entry* entry = (Opaque_140eb9500_entry*)(self->directoryEntries)[(size_t)entryIndex].unk10;  // src: GUESS (medium)
-                MemoryManager::Instance().Deallocate(entry, false);
+    if (!((char)this->archiveFlags & 4)) {
+        if (this->directoryEntries) {
+            for (unsigned entryIndex = 0; entryIndex < this->directories; ++entryIndex) {  // src: GUESS (low)
+                Opaque_140eb9500_entry* entry = (Opaque_140eb9500_entry*)((Struct_140eb9500_unk1B8_el*)this->directoryEntries)[(size_t)entryIndex].unk10;  // src: GUESS (medium)
+                FreeGameBlock(entry);
             }
-            Opaque_140eb9500_last* last = (Opaque_140eb9500_last*)self->directoryEntries;  // src: GUESS (medium)
-            MemoryManager::Instance().Deallocate(last, false);
+            Opaque_140eb9500_last* last = (Opaque_140eb9500_last*)this->directoryEntries;  // src: GUESS (medium)
+            FreeGameBlock(last);
         }
-        self->directoryEntries = 0;
+        this->directoryEntries = 0;
     }
 }
 
@@ -576,6 +564,6 @@ char* Archive::GetFileNameForFileEntry(unsigned long long ptr /* src: GUESS (med
 // sub_140eba4b8 -- this-adjustor thunk: step back 0x180 bytes to the primary base and tail-call sub_140eba4d0.
 long long Archive::dtor(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140eba4b8);
-    unsigned long long self = (unsigned long long)this;
-    return Archive_dtor((void*)(self - 0x180), flags);
+    const WholeObject<Archive, 0x180> self(this);  // called through the NiRefObject part at 180
+    return Archive_dtor(self, flags);
 }

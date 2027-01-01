@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_14055a530_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -18,11 +19,8 @@ struct Struct_14055a530_list {
 static_assert(sizeof(Struct_14055a530_list) == 0x18, "Struct_14055a530_list layout");
 }
 
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
-extern "C" char DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
 
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* arr, void* functor, unsigned int n, unsigned int a);  // 140ce09f0
@@ -30,11 +28,7 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void* arr, void* functor, 
 extern "C" void BSTArrayBase_dtor_e0ca0(void* arr);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* scrap);  // 140ce11f0
 extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
-extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void AtExit_SharedRandomGenerator(void);  // 14173f640
+extern "C" unsigned int BSRandom_UnsignedInt(BSRandom* rng, unsigned int n);  // 140ce44e0
 
 namespace {
 struct Scrap {
@@ -92,15 +86,8 @@ extern "C" unsigned sub_14055a530(unsigned* outPick /* src: GUESS (high) */,
     unsigned char ok = 0;  // src: GUESS (medium)
     if (found) {
         unsigned total = idxArr[0];  // src: GUESS (medium)
-        if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-            if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                MersenneTwister_ctor(g_MersenneTwister);
-                crt_atexit(AtExit_SharedRandomGenerator);
-                crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-            }
-        }
-        unsigned pick = BSRandom_UnsignedInt(g_MersenneTwister, total);  // src: GUESS (medium)
+        BSRandom* random = QInstance<BSRandom>();
+        unsigned pick = BSRandom_UnsignedInt(random, total);  // src: GUESS (medium)
         *outPick = scrap.data[pick];
         ok = 1;
     }

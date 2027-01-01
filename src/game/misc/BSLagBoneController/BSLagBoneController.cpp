@@ -130,11 +130,6 @@ struct NiBinaryStream_141003fe0 {
     uint32_t (*readFn)(NiBinaryStream_141003fe0*, void*, uint32_t, uint32_t*, uint32_t);
 };
 
-__forceinline void Read4(NiBinaryStream_141003fe0* bs, void* dst) {
-    uint32_t comp = 4;
-    bs->pos += bs->readFn(bs, dst, 4, &comp, 1);
-}
-
 }
 struct MemoryManager;
 // 140cde250
@@ -162,7 +157,7 @@ NiObject* BSLagBoneController::CreateClone(void* cloning__p /* src: GUESS (mediu
     clone->localPosition.x = this->localPosition.x;
     clone->localPosition.y = this->localPosition.y;
     clone->localPosition.z = this->localPosition.z;
-    _mm_storeu_ps(&((Struct_141003e20_clone*)clone)->localPosition, _mm_loadu_ps(&((Struct_141003e20_clone*)this)->localPosition));
+    _mm_storeu_ps(&((Struct_141003e20_clone*)clone)->localPosition, _mm_loadu_ps(&this->localRotation.w));
     *(uint32_t*)&this->lastTime = 0xFF7FFFFF;  // source gets -FLT_MAX in lastTime (+0x28)
     *tlsTag = savedTag;
     return clone;
@@ -363,7 +358,7 @@ void BSLagBoneController::Update(void* arUpdateData /* name src: FO4_PDB */) {
     q[3] = q[3] * n;
 
     __m128 blended;
-    NiQuaternion_Slerp(&blended, t, q, &((Struct_141003e20_clone*)this)->localPosition);
+    NiQuaternion_Slerp(&blended, t, q, &this->localRotation.w);
     float r[4];
     _mm_storeu_ps(r, blended);
     const float scalarPart = r[0], q1 = r[1], q2 = r[2], q3 = r[3];
@@ -443,7 +438,7 @@ void BSLagBoneController::CopyMembers_141003f30(BSLagBoneController* dst /* src:
     dst->localPosition.y = this->localPosition.y;
     dst->localPosition.z = this->localPosition.z;
     // copies the 16-byte block at 0x48 (_pad_48) unchanged
-    _mm_storeu_ps(&((Struct_141003f30_dst*)dst)->unk48, _mm_loadu_ps(&((Struct_141003f30_dst*)this)->unk48));
+    _mm_storeu_ps(&((Struct_141003f30_dst*)dst)->unk48, _mm_loadu_ps(&this->localRotation.w));
     // 0xFF7FFFFF is -FLT_MAX, written to the source's lastTime (0x28) as a bit pattern
     *(uint32_t*)&this->lastTime = 0xFF7FFFFFu;
 }
@@ -456,9 +451,9 @@ void BSLagBoneController::LoadBinary(NiStream* stream) {
     this->NiTimeController::LoadBinary(stream);
 
     NiBinaryStream_141003fe0** pStream = (NiBinaryStream_141003fe0**)&((NiStream*)stream)->iStr;
-    Read4(*pStream, &this->linVelocity);
-    Read4(*pStream, &this->rotVelocity);
-    Read4(*pStream, &this->maxDistance);
+    NiStreamLoadBinary(*(NiBinaryStream*)*pStream, this->linVelocity);
+    NiStreamLoadBinary(*(NiBinaryStream*)*pStream, this->rotVelocity);
+    NiStreamLoadBinary(*(NiBinaryStream*)*pStream, this->maxDistance);
 }
 
 // sub_141004240  name: BSLagBoneController::CreateObject  // src: FO4_PDB (BSLagBoneController::CreateObject, obj order: same position between paired neighbours, sim 0.78)

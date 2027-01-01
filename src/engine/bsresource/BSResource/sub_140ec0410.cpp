@@ -10,7 +10,7 @@
 namespace {
 // Struct_140ec0410_file: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ec0410_file {
-    int unk00;  // 00
+    int openFlags;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;  // 08
 };
@@ -22,7 +22,7 @@ extern "C" __declspec(dllimport) int __stdcall SetFilePointerEx(void*, long long
 extern "C" long long BSTranslateFileError(int code);  // 140ec4de0
 
 extern "C" int sub_140ec0410(BSSystemFile* file /* src: GUESS (medium) */, const char* path /* src: GUESS (medium) */, int access /* src: GUESS (medium) */, int disposition /* src: GUESS (medium) */) {
-    int flags = file->unk00;  // src: GUESS (medium)
+    int flags = file->openFlags;  // src: GUESS (medium)
     unsigned long access_flags = 0;  // src: GUESS (medium)
     unsigned long create_disp = 0;  // src: GUESS (medium)
     switch (access) {
@@ -54,7 +54,7 @@ extern "C" int sub_140ec0410(BSSystemFile* file /* src: GUESS (medium) */, const
     }
     if (disposition == 1 && flags >= 0) {
         result = 7;
-        if ((int)file->unk00 >= 0) {
+        if ((int)file->openFlags >= 0) {
             void* cur_handle = file->fileHandle;  // src: GUESS (medium)
             s64 new_pos = 0;  // src: GUESS (medium)
             if (SetFilePointerEx(cur_handle, 0, &new_pos, 2)) {

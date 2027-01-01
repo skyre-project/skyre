@@ -20,9 +20,9 @@ struct Struct_1408ef630_self {
 };
 static_assert(sizeof(Struct_1408ef630_self) == 0x48, "Struct_1408ef630_self layout");
 }
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
 
 extern "C" long long sub_1408ef630(Struct_1408ef630_self* self /* src: GUESS (medium) */) noexcept {
     try {

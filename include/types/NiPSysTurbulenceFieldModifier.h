@@ -105,9 +105,8 @@ struct NiPSysTurbulenceFieldModifier : public NiPSysFieldModifier {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiPSysTurbulenceFieldModifier* CreateField(void* kCloning /* name src: FO4_PDB */); // sub_140fbaf90
-    SKD_METHOD void LoadBinary_140fbb1c0(NiStream* stream /* src: GUESS (high) */); // sub_140fbb1c0
+    SKD_METHOD void SaveBinary_140fbb1c0(NiStream* stream /* src: GUESS (high) */); // sub_140fbb1c0
     SKD_METHOD NiPSysTurbulenceFieldModifier* Construct_140fbb330(const char* name /* src: GUESS (low) */, void* param3 /* src: GUESS (low) */, float param4 /* src: GUESS (low) */, float param5 /* src: GUESS (low) */, char param6 /* src: GUESS (low) */, float param7 /* src: GUESS (low) */, float frequency /* src: GUESS (high) */); // sub_140fbb330
-    SKD_METHOD unsigned long long ProcessClone(NiCloningProcess* kCloning /* name src: FO4_PDB */);           // sub_140fbb920
     SKD_METHOD NiPSysTurbulenceFieldModifier* Construct_140fbba00(); // sub_140fbba00
     SKD_METHOD NiPSysTurbulenceFieldModifier* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fbbeb0
     SKD_METHOD long long CopyMembers(NiPSysTurbulenceFieldModifier* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */); // sub_140fbb0a0

@@ -1,6 +1,7 @@
 // MovementHandlerAgentSprintActionTrigger: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementHandlerAgentSprintActionTrigger.h
 #include "static_fixed_name.h"
+#include "auto_register_creator.h"
 #include <stddef.h>
 #include "types/IMovementQueryPathFollowing.h"
 #include "types/NiRefObject.h"
@@ -20,19 +21,15 @@
 #include "types/PathingStreamLoadGame.h"
 #include <new>
 #include "global_names.h"  // global names
+#include "singletons.h"
+extern "C" void BSFixedString_Release(void* string);  // 140eb1100: releases a BSFixedString
+#include "second_base.h"
 
 namespace {
 // Struct_1407a61e0_g_BGSDefaultObjectManager_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407a61e0_g_BGSDefaultObjectManager_h {
     unsigned char _pad_0[0x228];
     unsigned char sprintActions[0x8];  // 228  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1407a5d00_self_b: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_1407a5d00_self_b {
-    void* movementState;  // 00  src: GUESS (medium)
 };
 }
 
@@ -50,20 +47,6 @@ struct Struct_1407a61e0_g_BGSDefaultObjectManager {
     unsigned char _pad_0[0xC01];
     unsigned char hasSprintAction;  // C01  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_1407a5d00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407a5d00_self {
-    unsigned char _pad_0[0x14];
-    unsigned char actorHandle[0x4];           // 14  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    void* handlerAgent;                        // 18  src: GUESS (low)
-    unsigned int unk20;                 // 20
-    unsigned char isSprintRequested;                // 24  src: GUESS (low)
-    unsigned char isSprinting;                // 25  src: GUESS (medium)
-    unsigned char _pad_26[0x2];
-};
-static_assert(sizeof(Struct_1407a5d00_self) == 0x28, "Struct_1407a5d00_self layout");
 }
 
 // Opaque_1407963c0_argument: an object the code only passes on; src: SHAPE (class not known)
@@ -161,15 +144,8 @@ extern "C" void ActionInput_dtor_f3900(ActionInput_1407a61e0* self);  // 1401f39
 extern "C" void* ActionInput_ctor(ActionInput_1407a61e0* self, unsigned int a2, void* refA, void* a4, void* refB);  // 1401f3a20
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" void TESActionData_Process(char* a);  // 14078db80
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_14173c080(void);
 extern "C" char vtbl_1418058c0[];
 extern "C" char vtbl_1418058f8[];
-extern "C" char DAT_14219d180[];
-extern "C" int DAT_14219deb8;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 struct ActionInput_1407a61e0 {
     void* vftable;
     char pad[0x20];
@@ -233,9 +209,6 @@ struct RefGuard_1407a61e0 {
 };
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" char DAT_14324fdc8[];
-extern "C" int DAT_14324fdd0;
-extern "C" void dtor_14179de70(void);
 
 // sub_1407a5a70  name: MovementHandlerAgentSprintActionTrigger::MovementHandlerAgentSprintActionTrigger  // src: FO4_PDB (MovementHandlerAgentSprintActionTrigger::MovementHandlerAgentSprintActionTrigger, exact hash of the masked bytes, unique on both sides)
 // sub_1407a5a70: MovementHandlerAgentSprintActionTrigger ctor (base ctor + vtables + field zeroing), returns this
@@ -322,32 +295,32 @@ TESForm* MovementHandlerAgentSprintActionTrigger::ResolveTriggerForm() {
 // sub_1407a5d00: evaluates furniture/package idle state and distance/angle thresholds
 void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(void** targetRef /* src: GUESS (low) */) {
     SKD_FN(1407a5d00);
-    Struct_1407a5d00_self* self /* src: GUESS (high) */ = (Struct_1407a5d00_self*)this;
-    if (self->unk20 != 0)
+    const WholeObject<MovementHandlerAgentSprintActionTrigger, 0x18> self(this);  // called through the IMovementHandlerAgent part at 18
+    if (self->state != 0)
         return;
 
     float speedScale = fSprintAccelerationMult_Pathfinding;  // src: GUESS (medium)
     float angleLimit = fSprintAngleToPathThreshold_Pathfinding;  // src: GUESS (medium)
     float rangeScale = fSprintDistToPathThresholdRadiusMult_Pathfinding;  // src: GUESS (medium)
-    bool wantsSprint = self->isSprinting != 0 || self->isSprintRequested != 0;  // src: GUESS (medium)
+    bool wantsSprint = self->crippled != 0 || self->wantSprinting != 0;  // src: GUESS (medium)
 
     char* resolvedRef = nullptr;  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)&self->actorHandle, &resolvedRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&self->actor, &resolvedRef);
     RefGuard g{resolvedRef};
     Actor* actorRef = (Actor*)resolvedRef;  // src: GUESS (medium)
 
     if (actorRef && wantsSprint) {
-        if (self->isSprinting != 0 && self->isSprintRequested == 0) {
-            MovementHandlerAgentSprintActionTrigger_DoSprintAction((char*)self - 0x18, false);
+        if (self->crippled != 0 && self->wantSprinting == 0) {
+            MovementHandlerAgentSprintActionTrigger_DoSprintAction((char*)self, false);
         } else {
             bool inRange = false;  // src: GUESS (medium)
             Data70 movementRecord;
             if (Actor_ComputeMovementType(actorRef, (char*)5, (char*)&movementRecord)) {
-                IMovementControllerRegisterInterface* handlerAgent = (IMovementControllerRegisterInterface*)self->handlerAgent;  // src: GUESS (medium)
+                IMovementControllerRegisterInterface* handlerAgent = (IMovementControllerRegisterInterface*)self->registerInterface;  // src: GUESS (medium)
                 void* agentIface = handlerAgent->GetInterface_3(IMovementQueryPathFollowing_TypeString);  // src: GUESS (low)
                 if (agentIface) {
                     float out50 = 0.0f;
-                    IMovementState* controller = *(IMovementState**)&((Struct_1407a5d00_self_b*)self)[-1].movementState;  // src: GUESS (medium)
+                    IMovementState* controller = self->movementState;  // src: GUESS (medium)
                     float rotationSpeed = controller->DoGetRotationSpeed();
                     Struct_1407a5d00_p* rcx_a2 = (Struct_1407a5d00_p*)*targetRef;
                     float targetHeading = rcx_a2->targetHeading;
@@ -357,13 +330,13 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(void** targetRef 
                         float thresh = ((Struct_1407a5d00_d70*)(&movementRecord))->speedThreshold;
                         inRange = (out50 >= thresh);
                         if (inRange) {
-                            if (!self->isSprinting) {
+                            if (!self->crippled) {
                                 Vec3 pos1 = {0.0f, 0.0f, 0.0f};
-                                IMovementState* m8_1 = (IMovementState*)((Struct_1407a5d00_self_b*)self)[-1].movementState;
+                                IMovementState* m8_1 = (IMovementState*)self->movementState;
                                 m8_1->DoGetLocation((clib::NiPoint3*)&pos1);
 
                                 Vec3 rot1 = {0.0f, 0.0f, 0.0f};
-                                void* m8_2 = ((Struct_1407a5d00_self_b*)self)[-1].movementState;
+                                void* m8_2 = self->movementState;
                                 ((IMovementState*)m8_2)->DoGetEulerAngles((clib::NiPoint3*)&rot1);
 
                                 Vec3 pos2 = pos1;
@@ -379,7 +352,7 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(void** targetRef 
                                     float dx = pos2.x - pos1.x;
                                     float distSq = dx * dx + dy * dy + dz * dz;
 
-                                    void* m8_3 = ((Struct_1407a5d00_self_b*)self)[-1].movementState;
+                                    void* m8_3 = self->movementState;
                                     float r = ((IMovementState*)m8_3)->DoGetMovementRadius();
                                     float maxDist = r * rangeScale;
                                     float maxDistSq = maxDist * maxDist;
@@ -404,17 +377,17 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(void** targetRef 
                 }
             }
 
-            if (self->isSprinting) {
+            if (self->crippled) {
                 if (!inRange) {
-                    MovementHandlerAgentSprintActionTrigger_DoSprintAction((char*)self - 0x18, false);
+                    MovementHandlerAgentSprintActionTrigger_DoSprintAction((char*)self, false);
                 }
             } else {
                 if (inRange) {
-                    MovementHandlerAgentSprintActionTrigger_DoSprintAction((char*)self - 0x18, true);
+                    MovementHandlerAgentSprintActionTrigger_DoSprintAction((char*)self, true);
                 }
             }
 
-            if (self->isSprinting) {
+            if (self->crippled) {
                 Struct_1407a5d00_p* p = (Struct_1407a5d00_p*)*targetRef;
                 p->unk78 = 0;
                 float f = *(float*)&movementRecord.xmm;
@@ -456,18 +429,11 @@ __int64 MovementHandlerAgentSprintActionTrigger::LoadGame(PathingStreamLoadGame*
 void MovementHandlerAgentSprintActionTrigger::DoSprintAction(bool sprinting /* src: GUESS (medium) */) {
     SKD_FN(1407a61e0);
     unsigned char idx = (unsigned char)sprinting ^ 1;  // src: GUESS (medium)
-    if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-        if (Papyrus_ObjectReference_Say_guard == -1) {
-            BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
-            crt_atexit(dtor_14173c080);
-            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-        }
-    }
+    BGSDefaultObjectManager* defaultObjects = QInstance<BGSDefaultObjectManager>();
 
     Opaque_1407a61e0_action* action = nullptr;  // src: GUESS (medium)
-    if (((Struct_1407a61e0_g_BGSDefaultObjectManager*)((char*)g_BGSDefaultObjectManager + idx))->hasSprintAction)
-        action = (Opaque_1407a61e0_action*)((void**)((Struct_1407a61e0_g_BGSDefaultObjectManager_h*)g_BGSDefaultObjectManager)->sprintActions)[(size_t)idx];
+    if (((Struct_1407a61e0_g_BGSDefaultObjectManager*)((char*)defaultObjects + idx))->hasSprintAction)
+        action = (Opaque_1407a61e0_action*)((void**)((Struct_1407a61e0_g_BGSDefaultObjectManager_h*)defaultObjects)->sprintActions)[(size_t)idx];
 
     RefGuard_1407a61e0 ref;  // src: GUESS (medium)
     ref.p = nullptr;

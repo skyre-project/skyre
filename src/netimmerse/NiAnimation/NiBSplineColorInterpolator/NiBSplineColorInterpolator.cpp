@@ -106,8 +106,7 @@ bool NiBSplineColorInterpolator::RegisterStreamables_140f77fd0(NiStream* context
 }
 
 // sub_140f77ff0  name: NiBSplineColorInterpolator::SaveBinary  // src: LE_MAP (?SaveBinary@NiBSplineColorInterpolator@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_140f77ff0: calls two helpers, then virtual dispatch on a2->+0x2A0 (vtbl+0x18) and accumulates the result into its +8 counter.
-void NiBSplineColorInterpolator::LoadBinary_140f77ff0(NiStream* stream /* src: GUESS (medium) */) {
+void NiBSplineColorInterpolator::SaveBinary_140f77ff0(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f77ff0);
     this->NiBSplineInterpolator::SaveBinary(stream);
     NiColorA_SaveBinary_f32b0(&this->colorAValueR, stream);

@@ -1,5 +1,6 @@
 // PlayerCharacter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PlayerCharacter.h
+#include "singletons.h"
 #include "mem_context.h"
 struct BipedAnim;
 struct TESObjectREFR;
@@ -114,6 +115,9 @@ struct TESObjectREFR;
 #include "types/ItemChange.h"
 #include "types/BGSSaveLoadGame.h"
 #include "types/hkpEntity.h"
+#include "static_fixed_name.h"
+#include "free_global_block.h"
+#include "second_base.h"
 
 namespace {
 // Struct_RefGuard_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -212,15 +216,6 @@ namespace {
 struct Struct_140754de0_false {
     unsigned char _pad_0[0xF4];
     unsigned char flags;  // F4  src: GUESS (low) (field of NiAVObject)
-};
-}
-
-namespace {
-// Struct_14075ea90_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14075ea90_self {
-    unsigned char _pad_0[0x4];
-    unsigned int weaponState;                 // 04  src: GUESS (low)
-    unsigned char _pad_8[0x1F8];        // 08
 };
 }
 
@@ -330,30 +325,12 @@ static_assert(sizeof(Struct_14075a390_calendarMgr) == 0x1138, "Struct_14075a390_
 }
 
 namespace {
-// Struct_1407397e0_weaponForm: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407397e0_weaponForm {
-    unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
-};
-static_assert(sizeof(Struct_1407397e0_weaponForm) == 0x1B, "Struct_1407397e0_weaponForm layout");
-}
-
-namespace {
 // Struct_140742410_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140742410_this {
     unsigned char _pad_0[0x7DC];
     unsigned char playerActionObjects[0x4];  // 7DC  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140742410_this) == 0x7E0, "Struct_140742410_this layout");
-}
-
-namespace {
-// Struct_1407482b0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407482b0_this {
-    unsigned char _pad_0[0x484];
-    unsigned char lastGoodPosition[0x4];  // 484  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407482b0_this) == 0x488, "Struct_1407482b0_this layout");
 }
 
 namespace {
@@ -430,15 +407,6 @@ static_assert(sizeof(Struct_140754bb0_p) == 0x38, "Struct_140754bb0_p layout");
 }
 
 namespace {
-// Struct_140754de0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140754de0_entry {
-    unsigned char _pad_0[0xE0];
-    int unkE0;  // E0
-};
-static_assert(sizeof(Struct_140754de0_entry) == 0xE4, "Struct_140754de0_entry layout");
-}
-
-namespace {
 // Struct_1407580c0_DAT_1432113e8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407580c0_DAT_1432113e8 {
     unsigned char _pad_0[0x30];
@@ -481,15 +449,6 @@ struct Struct_1407600f0_p {
     unsigned int stateFlags;  // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407600f0_p) == 0xCC, "Struct_1407600f0_p layout");
-}
-
-namespace {
-// Struct_1407600f0_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407600f0_p_2 {
-    unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407600f0_p_2) == 0xC8, "Struct_1407600f0_p_2 layout");
 }
 
 namespace {
@@ -575,15 +534,6 @@ static_assert(sizeof(Struct_14073f670_map) == 0x20, "Struct_14073f670_map layout
 }
 
 namespace {
-// Struct_1407482b0_space: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407482b0_space {
-    unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
-};
-static_assert(sizeof(Struct_1407482b0_space) == 0x1B, "Struct_1407482b0_space layout");
-}
-
-namespace {
 // Struct_140754110_lastOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140754110_lastOwner {
     unsigned char _pad_0[0x430];
@@ -601,15 +551,6 @@ struct Struct_140754bb0_v14 {
     long long lightRef;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140754bb0_v14) == 0x50, "Struct_140754bb0_v14 layout");
-}
-
-namespace {
-// Struct_140776fc0_bestRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140776fc0_bestRef {
-    unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
-};
-static_assert(sizeof(Struct_140776fc0_bestRef) == 0x2C, "Struct_140776fc0_bestRef layout");
 }
 
 // Opaque_14075a390_uiData: an object the code only passes on; src: SHAPE (class not known)
@@ -728,17 +669,6 @@ static_assert(sizeof(Struct_140759310_node) == 0x20, "Struct_140759310_node layo
 
 // Opaque_14017f760_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14017f760_arg;
-
-namespace {
-// Struct_1407482b0_node0: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407482b0_node0 {
-    unsigned char _pad_0[0x6C];
-    unsigned int unk6C;                 // 6C
-    unsigned int unk70;                 // 70
-    unsigned int unk74;                 // 74
-};
-static_assert(sizeof(Struct_1407482b0_node0) == 0x78, "Struct_1407482b0_node0 layout");
-}
 
 namespace {
 // Struct_140751870_hkObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1577,7 +1507,6 @@ extern "C" char DAT_1420ced68[];
 extern "C" IOManager* DAT_14331f570;
 extern "C" char* DAT_1433508d0;
 extern "C" char* DAT_1433d40a0;
-extern "C" float DAT_1417f4248;
 extern "C" float DAT_14219e5f0;
 extern "C" void TESObjectCELL_TestObjectAgainstMultibounds(long long self, long long* param_2, char param_3, char param_4);  // 1402ca230
 extern "C" bool BGSSaveLoadManager_HasMostRecentSaveGame(char* a);  // 140624d50
@@ -1637,7 +1566,6 @@ inline void storeMat(char* node, const Mat3& m) {
 }
 extern "C" long long Actor_SetWeaponMagicDrawn(char* self, unsigned char b);  // 1406d9a20
 extern "C" void* BShkbAnimationGraph_ctor(void* obj, void* arg, int flag);  // 140bc9aa0
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void Actor_InitializeAnimationGraphVariables(void* self, char** graphHandle);  // 1406b0340
 extern "C" bool BShkbAnimationGraph_SetGraphVariableBool_d3040(char* self, long long* key, unsigned char val);  // 140bd3040
@@ -1651,14 +1579,6 @@ extern "C" void BSFixedString_Release_On_9c750();  // 14179c750
 extern "C" float DAT_1420b72d8;
 extern "C" float DAT_1420b72f0;
 extern "C" float DAT_1420b7308;
-extern "C" char* DAT_1432452b8;
-extern "C" int DAT_1432452c0;
-extern "C" long long DAT_1432452c8;
-extern "C" int DAT_1432452d0;
-extern "C" long long DAT_1432452d8;
-extern "C" int DAT_1432452e0;
-extern "C" long long DAT_1432452e8;
-extern "C" int DAT_1432452f0;
 extern "C" char Actor_ModifyAnimationUpdateData(Actor* self, void* a2);  // 1406b6300
 extern "C" void Actor_EffectAdded(TESObjectREFR* self, ActiveEffect* effect);  // 1406d50c0
 extern "C" int DAT_14324532c;
@@ -2363,21 +2283,11 @@ long long PlayerCharacter::ClearCellsIfTargetNotLoaded(TESObjectCELL* target /* 
                     (*(void (**)(void*, void*))(*(char**)ctrl + 0x1C0))(ctrl, compCopy);
             }
         }
-        unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
-        ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsSlot * 8);  // src: GUESS (medium)
-        int curCount = tlsBlock->initThreadEpoch;  // src: GUESS (low)
-        if (PlayerCharacter_PositionPlayerExterior_guard > curCount) {
-            crt_Init_thread_header(&PlayerCharacter_PositionPlayerExterior_guard);
-            if (PlayerCharacter_PositionPlayerExterior_guard == -1) {
-                MemoryLevelManager_ctor((int*)PlayerCharacter_PositionPlayerExterior_static_data);
-                crt_atexit(EmptyFunction_3e920);
-                crt_Init_thread_footer(&PlayerCharacter_PositionPlayerExterior_guard);
-            }
-        }
-        MemoryLevelManager_BeginMemoryFree(PlayerCharacter_PositionPlayerExterior_static_data, scratch, 0, 1);
+        char* const memoryLevel = (char*)QInstance<MemoryLevelManager>();
+        MemoryLevelManager_BeginMemoryFree(memoryLevel, scratch, 0, 1);
         g_tes->ClearAllCells(0, 1);
-        ((char (*)(char*))MemoryLevelManager_FreeReleasedObjects)(PlayerCharacter_PositionPlayerExterior_static_data);
-        MemoryLevelManager_EndMemoryFree(PlayerCharacter_PositionPlayerExterior_static_data, scratch);
+        ((char (*)(char*))MemoryLevelManager_FreeReleasedObjects)(memoryLevel);
+        MemoryLevelManager_EndMemoryFree(memoryLevel, scratch);
         return 0;
     }
     return lookupResult;  // src: GUESS (low)
@@ -2612,8 +2522,8 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool defer) {
         }
 
         unsigned int unk = (BSUntypedPointerHandle_16_10_hNull);
-        float posX = (*(clib::NiPoint3*)((Struct_1407482b0_this*)this)->lastGoodPosition).y;
-        float posY = (*(clib::NiPoint3*)((Struct_1407482b0_this*)this)->lastGoodPosition).z;
+        float posX = this->lastKnownGoodPosition.x;
+        float posY = this->lastKnownGoodPosition.y;
         float posZ = (*(clib::NiPoint3*)&this->lastKnownGoodPosition.z).x;
         float rotX = this->data.angle.x;
         float rotY = this->data.angle.y;
@@ -2675,7 +2585,7 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool defer) {
             }
             int cellX = (int)ix >> 12;
 
-            float y = (*(clib::NiPoint3*)((Struct_1407482b0_this*)this)->lastGoodPosition).z;
+            float y = this->lastKnownGoodPosition.y;
             float iy = (float)(int)y;
             if (y - iy < 0.0f) {
                 iy -= 1.0f;
@@ -2916,10 +2826,10 @@ void PlayerCharacter::Resurrect(bool resetInventory, bool attach3D) {
 // sub_14074a500: if global flag set return 1; else return (sub_1406756b0(self-0xa0) != 0)
 char PlayerCharacter::IsInvulnerable_14074a500() {
     SKD_FN(14074a500);
+    const WholeObject<PlayerCharacter, 0xA0> self(this);  // called through the MagicTarget part at A0
     if (g_SetGlobal_4a4c0_flag)
         return 1;
-    // -0xa0 is a byte offset from PlayerCharacter to its Actor base subobject
-    unsigned char isGhost = Actor_IsGhost((char*)this - 0xa0);  // src: GUESS (high)
+    unsigned char isGhost = Actor_IsGhost((char*)self);  // src: GUESS (high)
     if (isGhost)
         return 1;
     return isGhost;  // src: GUESS (low)
@@ -3841,7 +3751,7 @@ unsigned PlayerCharacter::UpdateCrosshairs() {
                 hud->crosshairRef = crosshairHandle;
                 char* nameData = nameBuf.data;  // src: GUESS (medium)
                 if (nameData) {
-                    MemoryManager::Instance().Deallocate(nameData, false);
+                    FreeGameBlock(nameData);
                 }
             } else {
                 *(unsigned char*)&hud->show = 0;
@@ -3852,7 +3762,7 @@ unsigned PlayerCharacter::UpdateCrosshairs() {
             g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->hudMenu, 0, hud);
             Opaque_140757a70_promptData* promptData = (Opaque_140757a70_promptData*)promptBuf.data;  // src: GUESS (medium)
             if (promptData) {
-                MemoryManager::Instance().Deallocate(promptData, false);
+                FreeGameBlock(promptData);
             }
         }
     }
@@ -4394,23 +4304,19 @@ float* PlayerCharacter::GetLookingAtLocation(float* position /* src: GUESS (medi
 // Fetches a refcounted object from this+0xB0C, releases it, then tail-dispatches via vtable slot 0x7C8 or falls back to sub_14069df00.
 char PlayerCharacter::IsInFaction(TESFaction* faction /* src: GUESS (high) */) {
     SKD_FN(14075ba60);
-    try {
-        Actor* target = 0;  // src: GUESS (low) out-pointer filled by BSPointerHandle::get
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->assumedIdentity, (char**)&target);
-        Actor* obj = target;  // src: GUESS (medium) same object, re-read after the release block
-        if (target) {
-            BSHandleRefObject* base = &static_cast<BSHandleRefObject&>(*target);  // src: GUESS (medium) embedded BSHandleRefObject subobject
-            long oldCount = _InterlockedExchangeAdd((volatile long*)&target->_refCount, -1);  // src: GUESS (medium) refcount before decrement
-            if (((oldCount - 1) & 0x3FF) == 0)
-                base->DeleteThis();  // src: COMMONLIB (NiRefObject::DeleteThis, slot 1)
-            obj = target;
-        }
-        if (obj)
-            return obj->IsInFaction(faction);
-        return this->Actor::IsInFaction(faction);
-    } catch (...) {
-        throw;
+    Actor* target = 0;  // src: GUESS (low) out-pointer filled by BSPointerHandle::get
+    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->assumedIdentity, (char**)&target);
+    Actor* obj = target;  // src: GUESS (medium) same object, re-read after the release block
+    if (target) {
+        BSHandleRefObject* base = &static_cast<BSHandleRefObject&>(*target);  // src: GUESS (medium) embedded BSHandleRefObject subobject
+        long oldCount = _InterlockedExchangeAdd((volatile long*)&target->_refCount, -1);  // src: GUESS (medium) refcount before decrement
+        if (((oldCount - 1) & 0x3FF) == 0)
+            base->DeleteThis();  // src: COMMONLIB (NiRefObject::DeleteThis, slot 1)
+        obj = target;
     }
+    if (obj)
+        return obj->IsInFaction(faction);
+    return this->Actor::IsInFaction(faction);
 }
 
 // sub_14075bb00  name: PlayerCharacter::ForEachPerk  // src: COMMONLIB (vtable slot 0xfa: virtual void ForEachPerk(PerkEntryVisitor& a_visitor) const)
@@ -4564,14 +4470,14 @@ void* PlayerCharacter::CreateMovementController_14075e410() {
 // sub_14075e4a0: set 4-bit field at +8 (bits 14..17) from a2; for a2 in {0,3,7} call sub_140756950(self-0xC0, 0.0f); return 1
 char PlayerCharacter::DoSetSitSleepState(unsigned int sitSleepState /* src: GUESS (high) */) {
     SKD_FN(14075e4a0);
-    ActorState* self /* src: GUESS (high) */ = (ActorState*)(void*)this;
+    const WholeObject<PlayerCharacter, 0xC0> self(this);  // called through the ActorState part at C0
     self->actorState1.lifeState &= 0xFFFC3FFFu;
     self->actorState1.lifeState |= (sitSleepState & 0xFu) << 0xE;
     if (sitSleepState <= 7) {
         // Bitmask of states {0, 3, 7} that trigger the follow-up call.
         long sitSleepMask = 0x89;  // src: GUESS (medium)
         if (_bittest(&sitSleepMask, sitSleepState))
-            PlayerCharacter_ShowStealthMeter((Actor*)((char*)self - 0xC0), 0.0f);
+            PlayerCharacter_ShowStealthMeter((Actor*)self, 0.0f);
     }
     return 1;
 }
@@ -4601,29 +4507,29 @@ void PlayerCharacter::ClearQueuedBipedObjects() {
 // sub_14075ea90: conditional init/flush of object at a1 (tests *a2 flags), sets a1+0x924 |= 2, returns 0.
 long long PlayerCharacter::ProcessEvent(int* flagsPtr /* src: GUESS (medium) */) {
     SKD_FN(14075ea90);
-    char* self /* src: GUESS (medium) */ = (char*)this;
+    const WholeObject<PlayerCharacter, 0x2C8> self(this);  // called through the BSTEventSink<UserEventEnabledEvent> part at 2C8
     int flags = *flagsPtr;  // src: GUESS (medium)
     if ((signed char)flags >= 0) {
-        // Sneak-off control action is sent only when the sub-object test passes
-        if (ActorState_DoGetMoveModeBits(self - 0x208, (char*)0x200))
+        // Sneak-off control action is sent only when the actor state says so
+        if (ActorState_DoGetMoveModeBits((char*)&static_cast<ActorState&>(*self), (char*)0x200))
             PlayerControls_DoAction(((long long)PlayerControls_pInstance), 0x3b, 2);
-        // Actor::SetSneaking(false) on the sub-object at self-0x2c8
-        Actor_SetSneaking((Actor*)(self - 0x2c8), 0);
-        Actor_ResetAIProcessFlags((Actor*)(self - 0x2c8));
+        Actor_SetSneaking((Actor*)self, 0);
+        Actor_ResetAIProcessFlags((Actor*)self);
         flags = *flagsPtr;
     }
-    if (!(flags & 0x40) && (*(unsigned*)&((Struct_14075ea90_self*)self)[-1].weaponState & 0xe0) >= 0x60)
+    if (!(flags & 0x40) && (self->actorState2.weaponState & 0xe0) >= 0x60)
         PlayerControls_DoAction(((long long)PlayerControls_pInstance), 0x44, 1);
-    *((char*)&this->lastRiddenMount) |= 2;
+    *(char*)&self->playerFlags.goToJailQueued |= 2;
     return 0;
 }
 
 // sub_14075ecd0  name: PlayerCharacter::ProcessEvent  // src: FO4_PDB (order: between 14075e410 and 140760b50; same size, bytes alike, no other candidate close, callees or strings agree; FO4 size 58, here 58)
 long long PlayerCharacter::ProcessEvent(char* src /* src: GUESS (low) */) {
     SKD_FN(14075ecd0);
+    const WholeObject<PlayerCharacter, 0x2C0> self(this);  // called through the BSTEventSink<MenuModeChangeEvent> part at 2C0
     if (((Struct_14075ecd0_a1*)src)->enteringMenuMode) {
         iDeferredHitEffectCount = 0;
-        Actor_ClearCachedActorValues((char*)this - 0x2c0, 0);
+        Actor_ClearCachedActorValues((char*)self, 0);
     } else {
         iDeferredHitEffectCount = -1;
     }
@@ -5013,24 +4919,24 @@ void PlayerCharacter::UpdateActor3DPosition_140760b50() {
 // sub_140760e00: conditionally sets a byte flag in the global object, clears float field +0x968, then tail-calls sub_1406d9a20.
 long long PlayerCharacter::SetWeaponMagicDrawn(unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(140760e00);
-    char* self /* src: GUESS (medium) */ = (char*)this;
+    const WholeObject<PlayerCharacter, 0xC0> self(this);  // called through the ActorState part at C0
     PlayerCamera* camera = ((PlayerCamera*)PlayerCamera_pInstance);  // src: GUESS (medium)
     unsigned targetHandle;  // src: GUESS (medium)
     // Sheathed flag is only updated when the player is the camera target or the check below passes.
-    if (*Actor_GetActorHandle(self - 0xC0, &targetHandle) == camera->cameraTarget || Actor_IsOnHorse((Actor*)(self - 0xC0)))
+    if (*Actor_GetActorHandle((char*)self, &targetHandle) == camera->cameraTarget || Actor_IsOnHorse((Actor*)self))
         *(unsigned char*)&((PlayerCamera*)PlayerCamera_pInstance)->isWeapSheathed = flag ^ 1;
-    this->crimeCounts[4] = 0xFF7FFFFF;
-    return Actor_SetWeaponMagicDrawn(self, flag);
+    *(uint32_t*)&self->drawSheatheSafetyTimer = 0xFF7FFFFF;
+    return Actor_SetWeaponMagicDrawn((char*)this, flag);
 }
 
 // sub_140760e90  name: PlayerCharacter::ConstructAnimationGraph  // src: COMMONLIB (vtable slot 0x5: bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph>& a_out) override)
 bool PlayerCharacter::ConstructAnimationGraph(void** outGraph /* src: GUESS (high) */) {
     SKD_FN(140760e90);
-    IAnimationGraphManagerHolder* self /* src: GUESS (medium) */ = (IAnimationGraphManagerHolder*)(void*)this;
+    const WholeObject<PlayerCharacter, 0x38> self(this);  // called through the IAnimationGraphManagerHolder part at 38
     BShkbAnimationGraph* resolved = (BShkbAnimationGraph*)MemoryManager::Instance().Allocate(0x250, 0x10, true);  // src: GUESS (medium)
     if (resolved)
         // Likely BSIRagdollDriver construction on the object at self - 0x38.
-        resolved = (BShkbAnimationGraph*)BShkbAnimationGraph_ctor(resolved, (char*)self - 0x38, 0);
+        resolved = (BShkbAnimationGraph*)BShkbAnimationGraph_ctor(resolved, self, 0);
     void* prev = *outGraph;  // src: GUESS (medium)
     if (resolved != prev) {
         // Take a reference on the new object before dropping the old one.
@@ -5047,14 +4953,7 @@ bool PlayerCharacter::ConstructAnimationGraph(void** outGraph /* src: GUESS (hig
 // sub_140761170: initializes animation graph variables for FirstPerson and attack parameters
 bool PlayerCharacter::InitializeAnimationGraphVariables(char** graphHandle /* src: GUESS (medium) */) {
     SKD_FN(140761170);
-    if (PlayerCharacter_InitializeAnimationGraphVariables_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&PlayerCharacter_InitializeAnimationGraphVariables_guard);
-        if (PlayerCharacter_InitializeAnimationGraphVariables_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strFirstPerson, "FirstPerson");
-            crt_atexit(BSFixedString_Release_On_9c750);
-            crt_Init_thread_footer(&PlayerCharacter_InitializeAnimationGraphVariables_guard);
-        }
-    }
+    static StaticFixedName firstPerson("FirstPerson");
 
     Actor_InitializeAnimationGraphVariables(this, graphHandle);
     if (!*graphHandle)
@@ -5071,7 +4970,7 @@ bool PlayerCharacter::InitializeAnimationGraphVariables(char** graphHandle /* sr
     BShkbAnimationGraph_SetGraphVariableInt_d31d0(*graphHandle, (long long*)&animVars3->iIsPlayer, 1);
 
     // Only applies when the graph's state at +0x1F0 matches the FirstPerson name.
-    if (((BShkbAnimationGraph*)(*graphHandle))->projectName.data == g_strFirstPerson) {
+    if (((BShkbAnimationGraph*)(*graphHandle))->projectName.data == firstPerson.data) {
         FixedStrings* animVars4 = FixedStrings_GetSingleton();  // src: GUESS (low)
         BShkbAnimationGraph_SetGraphVariableBool_d3040(*graphHandle, (long long*)&animVars4->isFirstPerson, 1);
 
@@ -5082,40 +4981,15 @@ bool PlayerCharacter::InitializeAnimationGraphVariables(char** graphHandle /* sr
         BShkbAnimationGraph_SetGraphVariableFloat_d3100(*graphHandle, (long long*)&animVars6->fIsFirstPerson, (*(float*)&kFloat_1_copy10));
     }
 
-    if (PlayerCharacter_InitializeAnimationGraphVariables_guard_2 > _Init_thread_epoch) {
-        crt_Init_thread_header(&PlayerCharacter_InitializeAnimationGraphVariables_guard_2);
-        if (PlayerCharacter_InitializeAnimationGraphVariables_guard_2 == -1) {
-            try {
-                BSFixedString_ctor_b0f90((char**)&g_strattackPowerStartTime, "attackPowerStartTime");
-                crt_atexit(BSFixedString_Release_On_9ace0);
-            } catch (...) {
-                throw;
-            }
-            crt_Init_thread_footer(&PlayerCharacter_InitializeAnimationGraphVariables_guard_2);
-        }
-    }
+    static StaticFixedName attackPowerStartTime("attackPowerStartTime");
 
-    if (PlayerCharacter_InitializeAnimationGraphVariables_guard_3 > _Init_thread_epoch) {
-        crt_Init_thread_header(&PlayerCharacter_InitializeAnimationGraphVariables_guard_3);
-        if (PlayerCharacter_InitializeAnimationGraphVariables_guard_3 == -1) {
-            BSFixedString_ctor_b0f90((char**)&g_strattackIntroLength, "attackIntroLength");
-            crt_atexit(BSFixedString_Release_On_9acd0);
-            crt_Init_thread_footer(&PlayerCharacter_InitializeAnimationGraphVariables_guard_3);
-        }
-    }
+    static StaticFixedName attackIntroLength("attackIntroLength");
 
-    if (PlayerCharacter_InitializeAnimationGraphVariables_guard_4 > _Init_thread_epoch) {
-        crt_Init_thread_header(&PlayerCharacter_InitializeAnimationGraphVariables_guard_4);
-        if (PlayerCharacter_InitializeAnimationGraphVariables_guard_4 == -1) {
-            BSFixedString_ctor_b0f90((char**)&g_strattackComboStartFraction, "attackComboStartFraction");
-            crt_atexit(BSFixedString_Release_On_9acc0);
-            crt_Init_thread_footer(&PlayerCharacter_InitializeAnimationGraphVariables_guard_4);
-        }
-    }
+    static StaticFixedName attackComboStartFraction("attackComboStartFraction");
 
-    BShkbAnimationGraph_SetGraphVariableFloat_d3100(*graphHandle, &g_strattackPowerStartTime, fPlayerCharacterPowerAttackStartTime_Animation);
-    BShkbAnimationGraph_SetGraphVariableFloat_d3100(*graphHandle, &g_strattackIntroLength, fPlayerCharacterAttackIntroLength_Animation);
-    BShkbAnimationGraph_SetGraphVariableFloat_d3100(*graphHandle, &g_strattackComboStartFraction, fPlayerCharacterAttackComboStartFraction_Animation);
+    BShkbAnimationGraph_SetGraphVariableFloat_d3100(*graphHandle, (long long*)&attackPowerStartTime, fPlayerCharacterPowerAttackStartTime_Animation);
+    BShkbAnimationGraph_SetGraphVariableFloat_d3100(*graphHandle, (long long*)&attackIntroLength, fPlayerCharacterAttackIntroLength_Animation);
+    BShkbAnimationGraph_SetGraphVariableFloat_d3100(*graphHandle, (long long*)&attackComboStartFraction, fPlayerCharacterAttackComboStartFraction_Animation);
     return true;
 }
 

@@ -7,6 +7,7 @@
 #include "types/SCRIPT_PARAMETER.h"
 #include "types/TESObjectREFR.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct Script;
 struct ScriptLocals;
@@ -25,7 +26,7 @@ struct Rel {
     BSString* s;
     ~Rel() {
         if (s->p) {
-            MemoryManager::Instance().Deallocate((void*)s->p, false);
+            FreeGameBlock((void*)s->p);
         }
     }
 };

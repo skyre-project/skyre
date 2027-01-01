@@ -48,16 +48,11 @@ extern "C" char DAT_141a70878[];
 extern "C" void NiNode_dtor_e19d0(NiNode* self);  // 140ee19d0
 extern "C" void crt_NiFree(char* a);  // 140eaca30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void NiCamera_SetViewFrustum(char* self, const char* src);  // 140eefae0
 extern "C" char DAT_1420cfa10;
 extern "C" int DAT_1420cfa28;
 extern "C" int DAT_1420cfa40;
 extern "C" int DAT_1420cfa58;
-extern "C" int DAT_14332e414;
-extern "C" float DAT_14332e410;
 struct Node;
 struct NiAVObject;
 struct NiUpdateData;
@@ -187,13 +182,7 @@ void BSSceneGraph::SetViewDistanceBasedOnFrameRate(float frameRate /* src: COMMO
     SKD_FN(140ff4bc0);
     if (!bAutoViewDistance_Display)
         return;
-    if (BSSceneGraph_SetViewDistanceBasedOnFrameRate_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSSceneGraph_SetViewDistanceBasedOnFrameRate_guard);
-        if (BSSceneGraph_SetViewDistanceBasedOnFrameRate_guard == -1) {
-            BSSceneGraph_SetViewDistanceBasedOnFrameRate_static_float = this->GetFarDistance();
-            crt_Init_thread_footer(&BSSceneGraph_SetViewDistanceBasedOnFrameRate_guard);
-        }
-    }
+    static float smoothedViewDistance = this->GetFarDistance();
     if (frameRate > 1.0f / (float)iAutoViewLowFrameRate_Display || frameRate < 1.0f / (float)iAutoViewHiFrameRate_Display) {
         float farDistance = this->GetFarDistance();  // src: GUESS (medium)
         float targetValue = (float)iAutoViewMinDistance_Display;  // src: GUESS (medium)
@@ -205,7 +194,7 @@ void BSSceneGraph::SetViewDistanceBasedOnFrameRate(float frameRate /* src: COMMO
         }
         targetValue = farDistance;
     L9:
-        float delta = targetValue - BSSceneGraph_SetViewDistanceBasedOnFrameRate_static_float;  // src: GUESS (medium)
+        float delta = targetValue - smoothedViewDistance;  // src: GUESS (medium)
         if (fabsf(delta) > 10.0f) {
             NiCamera* camera = this->camera;  // src: GUESS (medium)
             // snapshot the camera frustum block so the callee gets a 7-float copy, with the smoothed value patched in
@@ -217,8 +206,8 @@ void BSSceneGraph::SetViewDistanceBasedOnFrameRate(float frameRate /* src: COMMO
             frustumArgs[4] = camera->viewFrustum.fNear;
             frustumArgs[5] = camera->viewFrustum.fFar;
             frustumArgs[6] = *(float*)&camera->viewFrustum.bOrtho;
-            BSSceneGraph_SetViewDistanceBasedOnFrameRate_static_float = BSSceneGraph_SetViewDistanceBasedOnFrameRate_static_float + delta * frameRate;
-            frustumArgs[5] = BSSceneGraph_SetViewDistanceBasedOnFrameRate_static_float;
+            smoothedViewDistance = smoothedViewDistance + delta * frameRate;
+            frustumArgs[5] = smoothedViewDistance;
             NiCamera_SetViewFrustum((char*)camera, (const char*)frustumArgs);
         }
     }

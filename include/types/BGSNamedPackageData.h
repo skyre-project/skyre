@@ -29,3 +29,12 @@ struct BGSNamedPackageData {
 };
 
 static_assert(sizeof(BGSNamedPackageData) == 0x8, "BGSNamedPackageData layout");
+
+// BGSNamedPackageData<X> for an X of its own (IAITarget, IPackageDataAIWorldLocationHandle): X is the first base, IPackageData the
+// second at 08, and the name follows both. BGSNamedPackageData<IPackageData> has one base and the name at 08.
+struct BGSNamedPackageData_TwoBases {
+    void* __vftable_X_;                       // 00
+    void* __vftable_IPackageData_;            // 08
+    uint64_t nameAndFlags;                    // 10  std::uint64_t  // src: GUESS (confidence: medium) (shared string pointer with two flag bits at the bottom)
+};
+static_assert(sizeof(BGSNamedPackageData_TwoBases) == 0x18, "BGSNamedPackageData_TwoBases layout");

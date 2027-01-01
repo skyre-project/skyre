@@ -15,7 +15,7 @@ extern "C" void ReadNiPoint3(void* dst, NiStream* ctx);
 extern "C" void NiMatrix3_LoadBinary(void* m, NiStream* owner);
 namespace {
 }
-extern "C" unsigned int NiMatrix3_SaveBinary(void* m, NiStream* owner);
+extern "C" void NiMatrix3_SaveBinary(void* m, NiStream* owner);
 extern "C" void NiPoint3_SaveBinary(void* dst, NiStream* ctx);
 extern "C" float DAT_1420ced98[9];
 extern "C" float DAT_14331c458[3];
@@ -71,7 +71,6 @@ void NiTransform::Invert(float* inverse /* src: GUESS (medium) */) {
 }
 
 // sub_140ef5d50  name: NiTransform::LoadBinary  // src: FO4_PDB (order: between 140ef5b60 and 140ef5dc0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 74, here 91)
-// sub_140ef5d50: calls two init helpers, then invokes the function pointer at obj+0x10 on a2->+0x298 and accumulates the result into obj+8.
 void NiTransform::LoadBinary(NiStream* ctx /* src: GUESS (medium) */) {
     SKD_FN(140ef5d50);
     NiTransform* obj /* src: GUESS (medium) */ = this;
@@ -81,13 +80,11 @@ void NiTransform::LoadBinary(NiStream* ctx /* src: GUESS (medium) */) {
 }
 
 // sub_140ef5dc0  name: NiTransform::SaveBinary  // src: FO4_PDB (NiTransform::SaveBinary, grow rv6 G1)
-// sub_140ef5dc0: calls sub_140edfb70 and sub_140edc070, then calls obj->fn(obj, a1+0x30, 4, &v, 1) and adds the result to obj->+8.
 void NiTransform::SaveBinary(NiStream* stream /* name src: FO4_PDB */) {
     SKD_FN(140ef5dc0);
     NiTransform* base /* src: GUESS (low) */ = this;
     NiMatrix3_SaveBinary(base, stream);
     NiPoint3_SaveBinary(&base->translate, stream);
-    // Stream object is not typed here; +0x18 is a function-pointer slot read directly from it.
     NiStreamSaveBinary(*stream, base->scale);
 }
 

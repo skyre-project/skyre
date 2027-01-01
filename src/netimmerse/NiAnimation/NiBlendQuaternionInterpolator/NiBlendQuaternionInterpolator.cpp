@@ -40,8 +40,8 @@ struct BlendQuatInterpInstance {  // src: GUESS (low)
 };
 
 }
-extern "C" int NiQuaternion_LoadBinary(void* self, NiStream* stream);  // 140ef9490
-extern "C" int NiQuaternion_SaveBinary(void* self, NiStream* stream);  // 140ef9580
+extern "C" void NiQuaternion_LoadBinary(void* self, NiStream* stream);  // 140ef9490
+extern "C" void NiQuaternion_SaveBinary(void* self, NiStream* stream);  // 140ef9580
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140f74550  name: NiBlendQuaternionInterpolator::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a56b08 (RTTI NiBlendQuaternionInterpolator) = NiObject::CreateClone in include/RE/N/NiObject.h)
@@ -57,7 +57,6 @@ NiObject* NiBlendQuaternionInterpolator::CreateClone(void* cloningProcess__p /* 
 }
 
 // sub_140f74660  name: NiBlendQuaternionInterpolator::LoadBinary  // src: FO4_PDB (NiBlendQuaternionInterpolator::LoadBinary, vttail_end sim 1.00)
-// sub_140f74660: calls sub_140f5b9c0((NiBlendInterpolator*)this, a2), then tail-jumps sub_140ef9490(this+0x48,a2).
 void NiBlendQuaternionInterpolator::LoadBinary(NiStream* context__p /* src: GUESS (low) (passed through to both callees unchanged) */) {
     SKD_FN(140f74660);
     BSStream* context = (BSStream*)context__p;
@@ -66,11 +65,9 @@ void NiBlendQuaternionInterpolator::LoadBinary(NiStream* context__p /* src: GUES
 }
 
 // sub_140f746c0  name: NiBlendQuaternionInterpolator::SaveBinary  // src: FO4_PDB (NiBlendQuaternionInterpolator::SaveBinary, Diaphora partial match (Local affinity, ratio 0.736), agrees with candidate rank 1)
-// sub_140f746c0: calls sub_140f5be50((NiBlendInterpolator*)this, a2), then tail-returns sub_140ef9580(this+0x48, a2).
 void NiBlendQuaternionInterpolator::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f746c0);
     this->NiBlendInterpolator::SaveBinary((char*)kStream);  // src: GUESS (low)
-    // Second base sub-object lives at +0x48 (unk48 block of the quaternion interpolator).
     return (void)(NiQuaternion_SaveBinary(&this->quaternionValueW, kStream));  // src: GUESS (low)
 }
 

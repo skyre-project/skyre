@@ -8,14 +8,6 @@
 #include <stddef.h>
 #include <new>
 #include "global_names.h"  // global names
-namespace {
-// Struct_1410b66c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410b66c0_a1 {
-    unsigned char _pad_0[0x8];
-    void* constraintData;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410b66c0_a1) == 0x10, "Struct_1410b66c0_a1 layout");
-}
 extern "C" unsigned int DAT_14325a844;
 extern "C" char* hkpBallSocketChainData_ctor_76830(char* self);
 // 140b76830
@@ -52,10 +44,9 @@ struct HkAllocObj {
 // Lazily allocates and constructs an 0x50-byte object at [self + 8] under TLS tag 0x32, returning 0x50.
 __int64 hkBallSocketChainCinfo::CreateData_1410b66c0() {
     SKD_FN(1410b66c0);
-    Struct_1410b66c0_a1* self = (Struct_1410b66c0_a1*)this;
     AutoMemContext scope(MC_HAVOK_CONSTRAINT);
-    if (!self->constraintData) {
-        self->constraintData = new HkAllocObj();
+    if (!this->constraintData) {
+        this->constraintData = (char*)new HkAllocObj();
     }
     return 0x50;
 }

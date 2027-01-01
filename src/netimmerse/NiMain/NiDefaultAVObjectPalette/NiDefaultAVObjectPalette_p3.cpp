@@ -4,6 +4,7 @@
 #include "types/MemoryManager.h"
 #include "types/NiDefaultAVObjectPalette.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -126,5 +127,5 @@ void NiDefaultAVObjectPalette::Resize() {
             home->next = (HNode*)this->paletteMap.pad00;
         }
     }
-    MemoryManager::Instance().Deallocate(oldBuckets, false);
+    FreeGameBlock(oldBuckets);
 }

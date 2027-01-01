@@ -24,15 +24,6 @@ static_assert(sizeof(Struct_14099ec70_this) == 0x30308, "Struct_14099ec70_this l
 }
 
 namespace {
-// Struct_14099ee30_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14099ee30_this {
-    unsigned char _pad_0[0x30585];
-    unsigned char unk30585;  // 30585
-};
-static_assert(sizeof(Struct_14099ee30_this) == 0x30586, "Struct_14099ee30_this layout");
-}
-
-namespace {
 // Struct_14099ee30_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099ee30_DAT_14219e5c0 {
     unsigned char _pad_0[0x1C1];
@@ -144,7 +135,7 @@ char MapMenu::ResetState() {
     if (result) {
         UIUtils_PlayMenuSound_920a0(g_pInterfaceStrings->uiMenuCancel.data);
         MapCamera_ResetCamera((char*)&this->camera);
-        ((Struct_14099ee30_this*)this)->unk30585 = 0;
+        this->unk30585 = 0;
         MapMenu_bPrevLocalMap = this->localMapMenu.unk303FC;
         menu->SetRenderLocalMap(0);
         MapMenu_RefreshMarkers(menu);

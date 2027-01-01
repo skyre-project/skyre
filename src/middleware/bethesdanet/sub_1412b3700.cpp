@@ -2,13 +2,14 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 namespace {
 struct OldRelease {
     void* p;
     ~OldRelease() {
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };

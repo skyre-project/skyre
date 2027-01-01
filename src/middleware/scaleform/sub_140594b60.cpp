@@ -4,6 +4,7 @@
 #include "types/MemoryManager.h"
 #include <cstdint>
 #include <cstddef>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -103,7 +104,7 @@ __forceinline void SetString(Struct_140594b60_string* s, const char* text, unsig
         s->length = length <= 0xFFFF ? length : 0xFFFF;
     }
     if (old != s->data && old) {
-        MemoryManager::Instance().Deallocate(old, false);
+        FreeGameBlock(old);
     }
 }
 }

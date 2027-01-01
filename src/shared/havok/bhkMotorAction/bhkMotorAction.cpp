@@ -126,8 +126,8 @@ struct RefObj;
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* hkpMotorAction_ctor(void* self, void* a2, const __m128* axisIn, float a4, int gainIn);  // 140ba2cc0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" char* bhkUnaryAction_LoadBinary(bhkUnaryAction* self, NiStream* stream /* src: GUESS (medium) */);  // 141090a30
-extern "C" long long bhkUnaryAction_SaveBinary(bhkUnaryAction* self, NiStream* stream /* src: GUESS (medium) */);  // 141090af0
+extern "C" void bhkUnaryAction_LoadBinary(bhkUnaryAction* self, NiStream* stream /* src: GUESS (medium) */);  // 141090a30
+extern "C" void bhkUnaryAction_SaveBinary(bhkUnaryAction* self, NiStream* stream /* src: GUESS (medium) */);  // 141090af0
 extern "C" void operator_delete_sized(void**, unsigned long long) throw(...);  // 1415a743c
 struct MemoryManager;
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
@@ -262,10 +262,9 @@ uint64_t bhkMotorAction::InitFromBlock(char* src /* src: GUESS (low) */) {
 
 // sub_1410bfcb0  name: bhkMotorAction::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
 // body: MUDCRAB (unmapped/support/Obj10bfcb0.cpp)
-unsigned int bhkMotorAction::LoadBinary_1410bfcb0(NiStream* stream /* src: GUESS (medium) */) {
+void bhkMotorAction::LoadBinary_1410bfcb0(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(1410bfcb0);
-    unsigned int loadResult = (unsigned int)(__int64)bhkUnaryAction_LoadBinary(this, stream);  // src: GUESS (low)
-    // Byte-swap the trailing fields only when the stream flag at +0x20d is not 1.
+    bhkUnaryAction_LoadBinary(this, stream);
     if (stream->sourceIsLittleEndian != 1) {
         char buf[8];  // src: GUESS (low)
         unsigned int* dwords = (unsigned int*)this->CreateCinfo((bool*)buf);  // src: GUESS (low)
@@ -276,20 +275,16 @@ unsigned int bhkMotorAction::LoadBinary_1410bfcb0(NiStream* stream /* src: GUESS
         dwords[8] = _byteswap_ulong(dwords[8]);
         unsigned int swapped = _byteswap_ulong(dwords[9]);
         dwords[9] = swapped;
-        loadResult = swapped;
     }
-    return loadResult;  // src: GUESS (low)
 }
 
 // sub_1410bfd30  name: bhkMotorAction::SaveBinary  // src: FNV_XBOX_PDB (vtable slot 0x1b of bhkMotorAction, by order between named slots)
 // Byte-swaps a 6-dword big-endian record around sub_141090af0 ((bhkUnaryAction*)(conditional on a2+0x20C != 1)).
-long long bhkMotorAction::SaveBinary_1410bfd30(NiStream* stream /* src: GUESS (medium) */) {
+void bhkMotorAction::SaveBinary_1410bfd30(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(1410bfd30);
     char scratch;  // src: GUESS (low)
     unsigned int* record = (unsigned int*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (low)
     unsigned int* recordOut = record;  // src: GUESS (low)
-    long long saveResult;  // src: GUESS (low)
-    // Swap to big-endian before the base save when the stream flag at +0x20C is not 1.
     if (stream->saveLittleEndian != 1) {
         record[4] = _byteswap_ulong(record[4]);
         record[5] = _byteswap_ulong(record[5]);
@@ -298,7 +293,7 @@ long long bhkMotorAction::SaveBinary_1410bfd30(NiStream* stream /* src: GUESS (m
         record[8] = _byteswap_ulong(record[8]);
         record[9] = _byteswap_ulong(record[9]);
     }
-    saveResult = bhkUnaryAction_SaveBinary(this, stream);  // src: GUESS (low)
+    bhkUnaryAction_SaveBinary(this, stream);
     // Swap back after the base save, under the same condition.
     if (stream->saveLittleEndian != 1) {
         recordOut[4] = _byteswap_ulong(recordOut[4]);
@@ -306,10 +301,8 @@ long long bhkMotorAction::SaveBinary_1410bfd30(NiStream* stream /* src: GUESS (m
         recordOut[6] = _byteswap_ulong(recordOut[6]);
         recordOut[7] = _byteswap_ulong(recordOut[7]);
         recordOut[8] = _byteswap_ulong(recordOut[8]);
-        saveResult = _byteswap_ulong(recordOut[9]);
-        recordOut[9] = saveResult;
+        recordOut[9] = _byteswap_ulong(recordOut[9]);
     }
-    return saveResult;  // src: GUESS (low)
 }
 
 namespace {

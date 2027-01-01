@@ -134,7 +134,7 @@ struct NiBSplineCompFloatInterpolator : public NiBSplineFloatInterpolator {
     float compactRange;                       // 3C  // src: GUESS (confidence: high) (passed after the offset as the range for decompressing compact control points)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD int SaveBinary_140f78d00(NiStream* stream /* src: GUESS (medium) */); // sub_140f78d00
+    SKD_METHOD void LoadBinary_140f78d00(NiStream* stream /* src: GUESS (medium) */); // sub_140f78d00
     SKD_METHOD bool ResolveSplineChannel(NiStream* value /* src: GUESS (low) (forwarded unchanged to sub_140f7a500) */); // sub_140f78d70
     SKD_METHOD NiBSplineCompFloatInterpolator* Construct_140f78f20(NiObject* pkData /* name src: FO4_PDB */, int kFloatCPHandle /* name src: FO4_PDB */, NiObject* pkBasisData /* name src: FO4_PDB */); // sub_140f78f20
     SKD_METHOD NiBSplineCompFloatInterpolator* Construct_140f78f60(float baseArg /* src: GUESS (low) */); // sub_140f78f60

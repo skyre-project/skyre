@@ -2,6 +2,8 @@
 #include "creator_managers.h"
 #include "global_names.h"
 
+extern "C" void* BSFixedString_ctor_b0f90(void* string, const char* text);  // 140eb0f90
+extern "C" void BSFixedString_Release(void* string);  // 140eb1100
 extern "C" auto_register::Creator DAT_1431e91c8;
 extern "C" char vtbl_1418c5078[];
 extern "C" char vtbl_1418c5098[];

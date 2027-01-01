@@ -8,6 +8,7 @@
 #include "types/BGSTextureSet.h"
 #include "mem_tag_ref8_release_rwlock.h"
 #include "types/NiSourceTexture.h"
+#include "types/BSTextureSet.h"
 #include <string.h>
 #include <intrin.h>
 #include "skd_ints.h"
@@ -115,7 +116,7 @@ void BGSTextureSet::ClearData() {
 // Loads "Data\Textures\<a1->path>" via sub_1414ec0a0 and swaps the refcounted pointer in *a3.
 void BGSTextureSet::SetTexture(Opaque_14032d910_texture* texture /* src: GUESS (low) */, NiSourceTexture* srcTexture) {
     SKD_FN(14032d910);
-    const char* texPath = ((const char* (*)(void*))(*(const BGSTextureSet_vtbl**)this)->SaveObjectBound)(this);  // src: GUESS (medium)
+    const char* texPath = ((const char* (*)(void*))(*(const BSTextureSet_vtbl**)this)->GetTexturePath)(this);  // src: GUESS (medium)
     char fullPath[0x130];  // src: GUESS (medium)
     RcObj* newTex = nullptr;  // src: GUESS (medium)
     if (texPath && *texPath) {

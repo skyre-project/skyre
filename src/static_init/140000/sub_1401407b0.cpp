@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include "types/UI_element.h"
 #include "types/SearchResultsPage.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct Opaque_1401407b0_v4;
 extern "C" char DAT_141b5b168[];
@@ -15,7 +16,7 @@ extern "C" void* sub_1401407b0(SearchResultsPage* self, unsigned flags) noexcept
     Sizing_mpSizer_DeleteAllChildren((char*)self->bottomBar);
     Opaque_1401407b0_v4* extraBuffer = (Opaque_1401407b0_v4*)(*(void**)&self->searchTitle);
     if (extraBuffer) {
-        MemoryManager::Instance().Deallocate(extraBuffer, false);
+        FreeGameBlock(extraBuffer);
         *(void**)&self->searchTitle = 0;
     }
     self->UI_element::Destruct();

@@ -1,6 +1,7 @@
 // name: ReleaseRefCountedBuffer  // src: GUESS (confidence: low) (atomic decrement at +0x20, on zero frees +0x30 block and sized-deletes 0x38 bytes)
 #include "types/MemoryManager.h"
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_14100d660_block: an object the code only passes on; src: SHAPE (class not known)
@@ -35,6 +36,6 @@ extern "C" long long sub_14100d660(void* ctx /* src: GUESS (low) */, Struct_1410
         (*(void (**)(void*))(*(char**)owner + 0x10))(owner);
     Opaque_14100d660_block* block = (Opaque_14100d660_block*)refObj->memoryBlock;  // src: GUESS (medium)
     // lazy one-time init of the memory manager state before freeing
-    MemoryManager::Instance().Deallocate(block, false);
+    FreeGameBlock(block);
     return ((long long (*)(void*, unsigned))operator_delete_sized)(refObj, 0x38);
 }

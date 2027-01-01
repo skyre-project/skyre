@@ -1368,28 +1368,16 @@ bool NiAVObject::RegisterStreamables(NiStream* stream) {
   return true;
 }
 
-namespace {
-// writes one value through the stream's write callback and advances the stream position
-template <class T>
-void WriteValue_140ee0750(NiBinaryStream* out, const T& value) {
-    unsigned int componentSize = sizeof(T);
-    unsigned int written = ((unsigned int (*)(NiBinaryStream*, const void*, unsigned int, unsigned int*, unsigned int))out->_writeFn)(out, &value, sizeof(T), &componentSize, 1);
-    out->_absoluteCurrentPos += written;
-}
-}
-
 // sub_140ee0750  name: NiAVObject::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_140ee0750 -- serialise (save): base step sub_140eea880, then write the dword at +0xf4 through the
-// stream's write callback (stream->+0x2a0 object, fn ptr at +0x18, accumulates bytes into its +8), the
-// sub-objects at +0x6c / +0x48, the dword at +0x78, and finally tail-calls stream->vtbl[0x60](stream, self->+0x40).
+// the flags, the local transform, the scale and the link to the collision object
 // body: MUDCRAB (unmapped/support/NiAVObject_ee0750.cpp)
 void NiAVObject::SaveBinary(NiStream* stream) {
     SKD_FN(140ee0750);
   this->NiObjectNET::SaveBinary(stream);
-  WriteValue_140ee0750(stream->oStr, this->flags);  // src: GUESS (medium) write-stream object from +0x2a0
+  NiStreamSaveBinary(*stream, this->flags);
   NiPoint3_SaveBinary(&this->local.translate, stream);
   NiMatrix3_SaveBinary(&this->local, stream);
-  WriteValue_140ee0750(stream->oStr, this->local.scale);
+  NiStreamSaveBinary(*stream, this->local.scale);
   stream->SaveLinkID(this->collisionObject);
 }
 

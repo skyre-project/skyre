@@ -10,7 +10,7 @@ struct Struct_140666d10_slot {
 static_assert(sizeof(Struct_140666d10_slot) == 0x8, "Struct_140666d10_slot layout");
 }
 
-extern "C" void sub_140666d10(Struct_140666d10_slot* slot /* src: GUESS (low) */) {
+extern "C" void sub_140666d10(Struct_140666d10_slot* slot /* src: GUESS (low) */) noexcept {
     ActorCause* obj = (ActorCause*)(slot->actorCause);  // src: GUESS (medium)
     try {
         if (obj) obj->DecRefCount();

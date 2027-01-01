@@ -2,6 +2,7 @@
 #include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -64,7 +65,7 @@ extern "C" void sub_1414c4e10(clib::BSTScatterTableBody* self /* src: GUESS (med
         }
         if (freeBuffer) {
             Opaque_1414c4e10_oldBuf* oldBuf = (Opaque_1414c4e10_oldBuf*)self->entries;  // src: GUESS (medium) buffer to free
-            MemoryManager::Instance().Deallocate(oldBuf, false);
+            FreeGameBlock(oldBuf);
             self->capacity = 0;
             count = 0;
             self->entries = 0;

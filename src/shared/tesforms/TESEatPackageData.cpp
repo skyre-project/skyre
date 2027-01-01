@@ -18,6 +18,7 @@ extern "C" char DAT_1420f9550[];
 extern "C" PackageLocation* PackageLocation_ctor_a3370(void* a);  // 1404a3370
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 struct PackageLocation;
 extern "C" bool PackageLocation_Compare(PackageLocation*, PackageLocation*);  // 1404a39f0
@@ -87,16 +88,16 @@ void TESEatPackageData::SaveGame(void* buf__p /* src: GUESS (high) */) {
         this->searchLocation->SaveGame(buf);
 }
 
+MADE_BY(PackageLocation, 0x18, 1404a3370);
+
 // sub_1404a0830  name: TESEatPackageData::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x5 of TESPackageData; the LE vtable of the class has the same number of slots and this function there; 5 of 5 other sourced functions in this slot have the name)
 // Conditionally allocates a 0x18-byte object via the MM singleton, stores it at self->unk08, and runs sub_1404a5460 on it.
 void TESEatPackageData::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (medium) */) {
     SKD_FN(1404a0830);
-    char bhasLocation /* name src: FO4_PDB */ = 0;  // name was: loadedFlag (GUESS medium) (byte read from the load buffer)
+    char bhasLocation = 0;  // name was: loadedFlag (GUESS medium) (byte read from the load buffer)
     buffer->LoadDataEndian(&bhasLocation, 1);
     if (bhasLocation) {
-        PackageLocation* item = (PackageLocation*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (low) (0x18-byte allocation)
-        if (item)
-            item = PackageLocation_ctor_a3370(item);
+        PackageLocation* item = (PackageLocation*)new made::PackageLocation;  // src: GUESS (low) (0x18-byte allocation)
         this->searchLocation = item;
         item->LoadGame(buffer);
     }

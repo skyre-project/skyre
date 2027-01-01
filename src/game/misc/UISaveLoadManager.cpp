@@ -7,6 +7,7 @@
 #include "types/BSWin32SaveDataSystemUtility.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_14098efd0_msg_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -175,16 +176,14 @@ L15:
 // sub_14098f110: conditional dispatch on record type byte at a2[0] and flag a2[1], calls sub_14116ec00(a1+0x40,0,n); returns 0
 BSEventNotifyControl UISaveLoadManager::ProcessEvent(Struct_14098f110* event /* src: GUESS (high) */) {
     SKD_FN(14098f110);
-    // `this` is the BSTEventSink sub-object at +0x8 (retail: UISaveLoadManager's vtable for BSTEventSink, slot 0x1); the object is `outer`
-    UISaveLoadManager* outer = reinterpret_cast<UISaveLoadManager*>(reinterpret_cast<char*>(this) - 0x8);
-    UISaveLoadManager* self /* src: GUESS (high) */ = this;
+    const WholeObject<UISaveLoadManager, 0x8> self(this);  // called through the BSTEventSink<BGSSaveLoadManagerEvent> part at 08
     // event[0] is the record type, event[1] is a flag; both select which notification is sent
     if (event->unk00) {
         if (event->unk00 == 4 && event->unk01 == 1) {
-            PostUIMessage(&outer->menuName.data, 0, 6);
+            PostUIMessage(&self->menuName, 0, 6);
         }
     } else if (event->unk01 == 1) {
-        PostUIMessage(&outer->menuName.data, 0, 4);
+        PostUIMessage(&self->menuName, 0, 4);
     }
     return BSEventNotifyControl::kContinue;
 }

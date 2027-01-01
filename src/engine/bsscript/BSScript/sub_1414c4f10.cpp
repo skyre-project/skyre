@@ -1,6 +1,7 @@
 // name: BSTScatterTableBase::KillTable  // src: GUESS (confidence: medium) (calls the functor per live slot, releases the counted value, optionally frees the entries; clears objectTable)
 // sub_1414c4f10: clear an array of 0x18-byte entries (calling a2 and sub_1409c00e0 per live entry); optionally release the buffer via the MM allocator; set count fields.
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -55,7 +56,7 @@ extern "C" void sub_1414c4f10(Struct_1414c4f10_self* self, void (*onClear)(char*
         }
         if (releaseBuffer) {
             char* buffer = (char*)self->entries;  // src: GUESS (medium) buffer to free
-            MemoryManager::Instance().Deallocate(buffer, false);
+            FreeGameBlock(buffer);
             self->capacity = 0;
             liveCount = 0;
             self->entries = 0;

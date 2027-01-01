@@ -358,8 +358,7 @@ NiObject* NiControllerManager::CreateClone(void* cloning /* src: GUESS (low) */)
 }
 
 // sub_140f4f360  name: NiControllerManager::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_140f4f360: calls sub_140ef7e30, reads a vfunc result into a2->0x298 refcount, sets a1+0xa8 flag, swaps refcounted ptr at a1+0xc0.
-__int64 NiControllerManager::LoadBinary_140f4f360(NiStream* stream /* src: GUESS (high) */) {
+void NiControllerManager::LoadBinary_140f4f360(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f4f360);
     char cumulativeByte;  // src: GUESS (medium)
     // base class load first, then the cumulative flag is read from the input stream
@@ -377,14 +376,12 @@ __int64 NiControllerManager::LoadBinary_140f4f360(NiStream* stream /* src: GUESS
         if (oldPalette) {
             newPalette = (unsigned)_InterlockedExchangeAdd(&oldPalette->_refCount, -1);
             if ((int)newPalette == 1)
-                return ((__int64 (*)(void*))(*(NiAVObjectPalette_vtbl**)(oldPalette))->DeleteThis)(oldPalette);
+                ((__int64 (*)(void*))(*(NiAVObjectPalette_vtbl**)(oldPalette))->DeleteThis)(oldPalette);
         }
     }
-    return newPalette;  // src: GUESS (low)
 }
 
 // sub_140f4f420  name: NiControllerManager::LinkObject  // src: COMMONLIB (vtable slot 0x19: void LinkObject(NiStream& a_stream) override)
-// sub_140f4f420: init self from a2, then loop sub_140f501f0 over sub_140ee53f0((NiStream*)a2) iterations.
 void NiControllerManager::LinkObject(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f4f420);
     this->NiTimeController::LinkObject(stream);
@@ -473,7 +470,6 @@ bool NiControllerManager::RegisterStreamables(NiStream* stream) {
 }
 
 // sub_140f4f680  name: NiControllerManager::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_140f4f680: serializes a1's byte and word fields through a2's stream vtable, then invokes per-slot vfunc +0x60 over a1's pointer array and finishes with a vfunc call on a1+0xC0.
 void NiControllerManager::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f4f680);
     this->NiTimeController::SaveBinary(stream);

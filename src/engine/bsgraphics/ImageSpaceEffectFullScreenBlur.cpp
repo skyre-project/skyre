@@ -230,49 +230,45 @@ void ImageSpaceEffectFullScreenBlur::Destruct() {
 void ImageSpaceEffectFullScreenBlur::Setup(ImageSpaceManager* src__p /* src: GUESS (low) */, ImageSpaceEffectParam* param) {
     SKD_FN(141583fa0);
     ImageSpaceManager* src = src__p;
-    try {
-        ImageSpaceEffect_SetEffectCount(this, 0xB);
-        char* recTarget /* src: GUESS (medium) */;
-        ImageSpaceShaderParam* record /* src: GUESS (medium) */ = (ImageSpaceShaderParam*)MakeRecord((char*)src, recTarget);
-        this->SetEffect(0, (__int64)Targ(recTarget), record, 2);
-        SetAt((char*)this, 0, record);
-        this->SetEffectInputs(0, 1, 1);
-        SetAt((char*)this, 1, 0);
-        this->SetEffectInputs(1, 2, 3, 0, 0);
-        this->SetEffect(1, (__int64)SrcTarget((char*)src, 9), 0, 2);
-        SetAt((char*)this, 2, 0);
-        this->SetEffectInputs(2, 2, 3, 0, 0);
-        this->SetEffect(2, (__int64)SrcTarget((char*)src, 10), 0, 2);
-        SetAt((char*)this, 3, 0);
-        this->SetEffectInputs(3, 2, 3, 0, 0);
-        this->SetEffect(3, (__int64)SrcTarget((char*)src, 11), 0, 2);
-        SetAt((char*)this, 4, 0);
-        this->SetEffectInputs(4, 2, 3, 0, 0);
-        this->SetEffect(4, (__int64)SrcTarget((char*)src, 12), 0, 2);
-        SetAt((char*)this, 5, 0);
-        this->SetEffectInputs(5, 2, 3, 0, 0);
-        this->SetEffect(5, (__int64)SrcTarget((char*)src, 13), 0, 2);
-        SetAt((char*)this, 6, 0);
-        this->SetEffectInputs(6, 2, 3, 0, 0);
-        this->SetEffect(6, (__int64)SrcTarget((char*)src, 14), 0, 2);
-        SetAt((char*)this, 7, 0);
-        this->SetEffectInputs(7, 2, 3, 0, 0);
-        this->SetEffect(7, (__int64)SrcTarget((char*)src, 15), 0, 2);
+    ImageSpaceEffect_SetEffectCount(this, 0xB);
+    char* recTarget /* src: GUESS (medium) */;
+    ImageSpaceShaderParam* record /* src: GUESS (medium) */ = (ImageSpaceShaderParam*)MakeRecord((char*)src, recTarget);
+    this->SetEffect(0, (__int64)Targ(recTarget), record, 2);
+    SetAt((char*)this, 0, record);
+    this->SetEffectInputs(0, 1, 1);
+    SetAt((char*)this, 1, 0);
+    this->SetEffectInputs(1, 2, 3, 0, 0);
+    this->SetEffect(1, (__int64)SrcTarget((char*)src, 9), 0, 2);
+    SetAt((char*)this, 2, 0);
+    this->SetEffectInputs(2, 2, 3, 0, 0);
+    this->SetEffect(2, (__int64)SrcTarget((char*)src, 10), 0, 2);
+    SetAt((char*)this, 3, 0);
+    this->SetEffectInputs(3, 2, 3, 0, 0);
+    this->SetEffect(3, (__int64)SrcTarget((char*)src, 11), 0, 2);
+    SetAt((char*)this, 4, 0);
+    this->SetEffectInputs(4, 2, 3, 0, 0);
+    this->SetEffect(4, (__int64)SrcTarget((char*)src, 12), 0, 2);
+    SetAt((char*)this, 5, 0);
+    this->SetEffectInputs(5, 2, 3, 0, 0);
+    this->SetEffect(5, (__int64)SrcTarget((char*)src, 13), 0, 2);
+    SetAt((char*)this, 6, 0);
+    this->SetEffectInputs(6, 2, 3, 0, 0);
+    this->SetEffect(6, (__int64)SrcTarget((char*)src, 14), 0, 2);
+    SetAt((char*)this, 7, 0);
+    this->SetEffectInputs(7, 2, 3, 0, 0);
+    this->SetEffect(7, (__int64)SrcTarget((char*)src, 15), 0, 2);
 
-        char* recTarget2 /* src: GUESS (medium) */;
-        ImageSpaceShaderParam* record2 /* src: GUESS (medium) */ = (ImageSpaceShaderParam*)MakeRecord((char*)src, recTarget2);
-        this->SetEffect(8, (__int64)Targ(recTarget2), record2, 0);
-        SetAt((char*)this, 8, record2);
-        this->SetEffectInputs(8, 2, 1);
-        this->SetEffect(9, (__int64)SrcTarget((char*)src, 34), 0, 0);
-        SetAt((char*)this, 9, 0);
-        this->SetEffectInputs(9, 1, 0);
-        this->SetEffect(0xA, (__int64)SrcTarget((char*)src, 35), 0, 0);
-        SetAt((char*)this, 0xA, 0);
-        return (void)(this->SetEffectInputs(0xA, 1, 0));
-    } catch (...) {
-        throw;
-    }
+    char* recTarget2 /* src: GUESS (medium) */;
+    ImageSpaceShaderParam* record2 /* src: GUESS (medium) */ = (ImageSpaceShaderParam*)MakeRecord((char*)src, recTarget2);
+    this->SetEffect(8, (__int64)Targ(recTarget2), record2, 0);
+    SetAt((char*)this, 8, record2);
+    this->SetEffectInputs(8, 2, 1);
+    this->SetEffect(9, (__int64)SrcTarget((char*)src, 34), 0, 0);
+    SetAt((char*)this, 9, 0);
+    this->SetEffectInputs(9, 1, 0);
+    this->SetEffect(0xA, (__int64)SrcTarget((char*)src, 35), 0, 0);
+    SetAt((char*)this, 0xA, 0);
+    return (void)(this->SetEffectInputs(0xA, 1, 0));
 }
 
 // sub_141584580  name: ImageSpaceEffectFullScreenBlur::Render  // src: FNV_XBOX_PDB (vtable slot 0x1 of ImageSpaceEffectFullScreenBlur, by order between named slots)

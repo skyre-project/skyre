@@ -22,6 +22,8 @@
 #include "types/_nested.h"
 #include "creator_managers.h"
 
+extern "C" void BSFixedString_Release(void* string);  // 140eb1100
+extern "C" void* BSFixedString_ctor_b0f90(void* string, const char* text);  // 140eb0f90
 namespace {
 // Struct_BGSProcedureTreeBranch_conditions_10_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_BGSProcedureTreeBranch_conditions_10_data_el {

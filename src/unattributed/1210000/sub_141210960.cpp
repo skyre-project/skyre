@@ -59,7 +59,7 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" long long DAT_143230010;
 
 extern "C" long long sub_141210960(MovementAvoidBoxManager* self /* src: GUESS (medium) */) {
-    Struct_141210960_recursiveLock* recursiveLock = (Struct_141210960_recursiveLock*)&self->unk04;  // src: GUESS (medium) lock word at +4: owner thread id, then recount
+    Struct_141210960_recursiveLock* recursiveLock = (Struct_141210960_recursiveLock*)&self->lockOwnerThread;  // src: GUESS (medium) lock word at +4: owner thread id, then recount
     BSRecursiveLock_Lock(recursiveLock, 0);
     unsigned int slotIndex = 0;  // src: GUESS (high) loop index over slot count
     for (; slotIndex < self->pendingOperationCount; ++slotIndex) {

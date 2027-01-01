@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include "types/BSMapBase.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_140303f90_buffer: an object the code only passes on; src: SHAPE (class not known)
@@ -34,7 +35,7 @@ void BSMapBase::Destruct_1401edc50() {
     *(char**)this = BSMapBase_int_TEX_SWAP_Ptr_vftable;
     char* heapBuffer = (char*)this->buckets;  // src: GUESS (medium) (pointer at +0x10 freed by MM)
     if (heapBuffer) {
-        MemoryManager::Instance().Deallocate(heapBuffer, false);  // MemoryManager::Deallocate
+        FreeGameBlock(heapBuffer);  // MemoryManager::Deallocate
     }
 }
 
@@ -47,7 +48,7 @@ BSMapBase* BSMapBase::DeletingDtor_Int(unsigned int flags /* src: GUESS (medium)
     if (heldPtr) {
         // one-time init guard for the allocator before first use
         // MemoryManager::Deallocate
-        MemoryManager::Instance().Deallocate(heldPtr, false);
+        FreeGameBlock(heldPtr);
     }
     if (flags & 1)
         operator_delete_sized(this, 0x20);
@@ -62,7 +63,7 @@ void** BSMapBase::Destruct_1402d0c00() {
     (*(void**)this) = BSMapBase_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6_bool_vftable;  // vtable slot at +0x00
     void* heapPtr = ((void**)this)[2];  // src: GUESS (medium) (ptr at +0x10, freed below)
     if (heapPtr) {
-        MemoryManager::Instance().Deallocate(heapPtr, false);
+        FreeGameBlock(heapPtr);
         return vtable;  // src: GUESS (low)
     }
     return vtable;  // src: GUESS (low)
@@ -75,7 +76,7 @@ BSMapBase* BSMapBase::DeletingDtor_TESObjectREFR_Bool(unsigned int deleteFlags /
     *(char**)this = BSMapBase_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6_bool_vftable;  // reset vtable before freeing storage
     char* buffer = (char*)this->buckets;  // src: GUESS (medium)
     if (buffer) {
-        MemoryManager::Instance().Deallocate(buffer, false);
+        FreeGameBlock(buffer);
     }
     // bit 0 set: deleting dtor also frees the object itself
     if (deleteFlags & 1)
@@ -93,7 +94,7 @@ void** BSMapBase::Destruct_140303f90() {
         (*(void**)self) = vtbl;
         Opaque_140303f90_buffer* buffer = (Opaque_140303f90_buffer*)self->buckets;  // src: GUESS (medium) owned allocation at +0x10
         if (buffer) {
-            MemoryManager::Instance().Deallocate(buffer, false);
+            FreeGameBlock(buffer);
         }
         return vtbl;  // src: GUESS (low)
     }
@@ -108,7 +109,7 @@ void** BSMapBase::sub_140303ff0() {
         void* heap = ((void**)this)[2];  // src: GUESS (medium) (+0x10 owned allocation, freed below)
         if (heap) {
             // Init-once guard for the MemoryManager instance before freeing.
-            MemoryManager::Instance().Deallocate(heap, false);
+            FreeGameBlock(heap);
             return vtable;  // src: GUESS (low)
         }
         return vtable;  // src: GUESS (low)
@@ -125,7 +126,7 @@ struct BucketsGuard_140304230 {
     ~BucketsGuard_140304230() throw(...) {
         void* buckets = owner->buckets;  // src: GUESS (medium)
         if (buckets) {
-            MemoryManager::Instance().Deallocate(buckets, false);
+            FreeGameBlock(buckets);
         }
     }
 };
@@ -183,7 +184,7 @@ void** BSMapBase::Reset() {
     *((void**)this) = BSMapBase_BGSImpactData_Ptr_bool_vftable;
     void* node = ((void**)this)[2];  // src: GUESS (medium) (held node pointer freed below)
     if (node) {
-        MemoryManager::Instance().Deallocate(node, false);  // MemoryManager::Deallocate
+        FreeGameBlock(node);  // MemoryManager::Deallocate
     }
     return vtbl;  // src: GUESS (low)
 }
@@ -197,7 +198,7 @@ void BSMapBase::Destruct_14031f190() {
     void* heapBlock = this->buckets;  // src: GUESS (medium) buffer pointer at +0x10, freed below
     if (heapBlock) {
         // MemoryManager::Deallocate(heapBlock, false)
-        MemoryManager::Instance().Deallocate(heapBlock, false);
+        FreeGameBlock(heapBlock);
     }
 }
 
@@ -210,7 +211,7 @@ struct DtorBody14031f480 {
     ~DtorBody14031f480() noexcept {
         void* memory = buffer;
         if (memory) {
-            MemoryManager::Instance().Deallocate(memory, false);
+            FreeGameBlock(memory);
         }
     }
 };
@@ -235,7 +236,7 @@ BSMapBase* BSMapBase::DeletingDtor_BGSTextureSet(unsigned int shouldFree /* src:
     (*(void**)this) = vtbl_141831be0;
     void* buffer = this->buckets;  // src: GUESS (high)
     if (buffer) {
-        MemoryManager::Instance().Deallocate(buffer, false);
+        FreeGameBlock(buffer);
     }
     if (shouldFree & 1)
         operator_delete_sized(this, 0x20);
@@ -250,7 +251,7 @@ void** BSMapBase::Destruct_TESGlobal() {
     *((void**)this) = vtable;
     void* buffer = ((void**)this)[2];  // src: GUESS (medium) pointer at offset 0x10, freed if set
     if (buffer) {
-        MemoryManager::Instance().Deallocate(buffer, false);
+        FreeGameBlock(buffer);
     }
     return vtable;  // src: GUESS (low)
 }
@@ -263,7 +264,7 @@ struct Buckets_14061e890 {
     void* buckets;
     // gives a block back to the memory manager; the caller has checked that it is non-null
     static void Release_14061e890(void* memory) {
-        MemoryManager::Instance().Deallocate(memory, false);
+        FreeGameBlock(memory);
     }
     ~Buckets_14061e890() {
         if (void* memory = buckets) {
@@ -292,13 +293,13 @@ void BSMapBase::Destruct_14086f000() {
     *(void**)this = BSMapBase_int_CombatBehaviorThread_Ptr_vftable;
     void* buffer = this->buckets;  // src: GUESS (low) (heap pointer at +0x10, released below)
     if (buffer) {
-        MemoryManager::Instance().Deallocate(buffer, false);  // MemoryManager::Deallocate
+        FreeGameBlock(buffer);  // MemoryManager::Deallocate
     }
 }
 
 namespace {
 void Free_14086f250(void* block) noexcept {
-    MemoryManager::Instance().Deallocate(block, false);
+    FreeGameBlock(block);
 }
 // the destructor body of BSMapBase<uint, CombatBehaviorThread*>: frees the bucket array at +0x10
 struct DtorBody_14086f250 {
@@ -334,7 +335,7 @@ void** BSMapBase::Destruct_1409959e0() {
     (*(void**)this) = BSMapBase_int_int_vftable;
     void* bucketArray = ((void**)this)[2];  // src: GUESS (medium) (bucket array pointer at offset 16)
     if (bucketArray) {
-        MemoryManager::Instance().Deallocate(bucketArray, false);
+        FreeGameBlock(bucketArray);
     }
     return vtbl;  // src: GUESS (low)
 }
@@ -346,7 +347,7 @@ struct MMRelease140995dd0 {
     explicit MMRelease140995dd0(void* b) noexcept : block(b) {
     }
     ~MMRelease140995dd0() noexcept {
-        MemoryManager::Instance().Deallocate(block, false);  // MemoryManager::Deallocate
+        FreeGameBlock(block);  // MemoryManager::Deallocate
     }
 };
 // the object's own storage is released with its size when the guard leaves scope
@@ -380,14 +381,14 @@ void BSMapBase::Destruct_141521a70() {
     void* ownedPtr = this->buckets;  // src: GUESS (medium) (pointer at +0x10 that is freed in dtor)
     if (ownedPtr) {
         // one-time init of the MM singleton before the free
-        MemoryManager::Instance().Deallocate(ownedPtr, false);
+        FreeGameBlock(ownedPtr);
     }
 }
 
 namespace {
 // Gives a block back to the memory manager; the one-time init guard runs first.
 void Free_141521d20(void* block) noexcept {
-    MemoryManager::Instance().Deallocate(block, false);
+    FreeGameBlock(block);
 }
 }
 

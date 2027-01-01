@@ -12,7 +12,7 @@ struct BSScript__MergedBoundScript {
     SKD_METHOD uint32_t GetPropertyCount();             // sub_141498c90
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                              // 00
-    void* unk08;                              // 08
+    void* primaryScript;                      // 00  // src: GUESS (confidence: low) (the name its methods used for it)
+    void* fallbackScript;                     // 08  // src: GUESS (confidence: low) (the name its methods used for it)
 };
-static_assert(offsetof(BSScript__MergedBoundScript, unk08) == 0x08, "BSScript__MergedBoundScript layout");
+static_assert(offsetof(BSScript__MergedBoundScript, fallbackScript) == 0x08, "BSScript__MergedBoundScript layout");

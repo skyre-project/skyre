@@ -107,17 +107,6 @@ struct StrTmp {
     ~StrTmp() { BSFixedString_Release(this); }
 };
 }
-namespace {
-// Struct_140614660_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BGSSaveLoadFileEntry at the same offsets
-struct Struct_140614660_state {
-    void* fileName;  // 00
-    unsigned char _pad_8[0x58];
-    int deviceID;  // 60
-    unsigned char _pad_64[0x4];
-};
-static_assert(sizeof(Struct_140614660_state) == 0x68, "Struct_140614660_state layout");
-}
 extern "C" long long BGSSaveLoadManager_Load_Impl(void* manager /* src: GUESS (low) */, void* data /* src: GUESS (low) */, int slot /* src: GUESS (low) */, int flags /* src: GUESS (low) */, char zero /* src: GUESS (low) */);
 extern "C" long long BGSSaveLoadManager_RemoveSaveGameEntry(void*, void*);
 namespace {
@@ -258,9 +247,8 @@ Struct_140629280* BGSSaveLoadFileEntry::ctor(const char* str /* src: GUESS (medi
 // Forwards a1's fields and a global to sub_140622f30 (5 args, last one a zero byte on the stack).
 long long BGSSaveLoadFileEntry::LoadGame() {
     SKD_FN(140614660);
-    Struct_140614660_state* state /* src: GUESS (low) */ = (Struct_140614660_state*)this;
     // state holds a pointer at +0 and an int at +0x60; no header type is available for it
-    return BGSSaveLoadManager_Load_Impl(pSaveLoadManager, state->fileName, state->deviceID, 0, 0);
+    return BGSSaveLoadManager_Load_Impl(pSaveLoadManager, this->fileName.data, this->deviceID, 0, 0);
 }
 
 // sub_140614690  name: BGSSaveLoadFileEntry::DeleteGame  // src: FO4_PDB (order: between 140614490 and 140614870; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 51, here 48)

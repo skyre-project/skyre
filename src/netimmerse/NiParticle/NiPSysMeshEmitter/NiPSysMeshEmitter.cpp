@@ -1,5 +1,6 @@
 // NiPSysMeshEmitter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysMeshEmitter.h
+#include "shared_empty_slots.h"
 #include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/NiTObjectArray.h"
@@ -102,13 +103,6 @@ extern "C" void NiPSysEmitter_LinkObject(char* self /* src: GUESS (medium) */, c
 extern "C" unsigned NiStream_GetNumberOfLinkIDs(NiStream* stream /* src: GUESS (medium) */);  // 140ee53f0
 extern "C" char* NiStream_GetObjectFromLinkID(char* stream /* src: GUESS (medium) */);  // 140ee5390
 extern "C" void NiTObjectArray_SetSize_b5360(char* arr /* src: GUESS (medium) */, unsigned n /* src: GUESS (medium) */);  // 140fb5360
-extern "C" void crt_Init_thread_header(int* guard /* src: GUESS (medium) */);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard /* src: GUESS (medium) */);  // 1415a7cac
-extern "C" int crt_atexit(void (*fn)(void));  // 1415a7930
-extern "C" void ReleaseStaticRefCountedObject_b2170();  // 1417b2170
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" int DAT_14331f420;
-extern "C" char* DAT_14331f418;
 namespace {
 __forceinline void IncRef(char* o) { _InterlockedIncrement((volatile long*)&((NiRefObject*)o)->_refCount); }
 __forceinline void DecRef(char* o) {
@@ -149,7 +143,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 struct MemoryManager;
-extern "C" unsigned DAT_14369a278;
 // 140cde250
 
 // sub_140fb2be0  name: NiPSysMeshEmitter::CreateClone  // src: FO4_PDB (NiPSysMeshEmitter::CreateClone, vttail_end sim 0.63)
@@ -187,7 +180,7 @@ void NiPSysMeshEmitter::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
 // the array at +0x70 and then, n times, reads a refcounted object reference: stream version >= 0x64 hands it to
 // sub_140fb3540; older versions place it into the first empty slot of the NiTPrimitiveArray-style pointer array at
 // +0x88 {data @+8, cap u16 @+0x10, size u16 @+0x12, count u16 @+0x14, grow u16 @+0x16}, growing/appending as needed and
-// keeping the "non-null object" count (@+0x14) in step with the shared null-object pointer DAT_14331f418.
+// keeping the "non-null object" count (@+0x14) in step with the shared null-object pointer EmptyAddSlot().
 void NiPSysMeshEmitter::LinkObject(BSStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fb2e30);
     NiPSysEmitter_LinkObject((char*)this, (char*)stream);
@@ -226,24 +219,16 @@ void NiPSysMeshEmitter::LinkObject(BSStream* stream /* src: GUESS (medium) */) {
                 unsigned pos = size;  // src: GUESS (medium)
                 if (pos >= arr->_capacity)
                     NiTObjectArray_SetSize_b5360((char*)arr, (unsigned)arr->_growthSize + pos);
-                if (NiTObjectArray_NiPointer_AddFirstEmpty_guard > _Init_thread_epoch) {
-                    crt_Init_thread_header(&NiTObjectArray_NiPointer_AddFirstEmpty_guard);
-                    if (NiTObjectArray_NiPointer_AddFirstEmpty_guard == -1) {
-                        g_pNiRefObject_3 = 0;
-                        crt_atexit(ReleaseStaticRefCountedObject_b2170);
-                        crt_Init_thread_footer(&NiTObjectArray_NiPointer_AddFirstEmpty_guard);
-                    }
-                }
                 if (pos >= arr->size) {
                     arr->size = size + 1;
-                    if (obj != g_pNiRefObject_3)
+                    if (obj != (char*)EmptyAddSlot())
                         ++arr->_size;
                 } else {
                     char** data = (char**)arr->_data;  // src: GUESS (medium)
-                    if (obj == g_pNiRefObject_3) {
-                        if (data[pos] != g_pNiRefObject_3)
+                    if (obj == (char*)EmptyAddSlot()) {
+                        if (data[pos] != (char*)EmptyAddSlot())
                             --arr->_size;
-                    } else if (data[pos] == g_pNiRefObject_3) {
+                    } else if (data[pos] == (char*)EmptyAddSlot()) {
                         ++arr->_size;
                     }
                 }

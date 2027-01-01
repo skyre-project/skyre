@@ -40,6 +40,7 @@ extern "C" int DAT_143337a68;
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/Struct_bhkConstraint_vftable.h"
+#include "new_object.h"
 extern "C" char DAT_141864f78[];
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
@@ -172,6 +173,22 @@ void bhkLimitedHingeConstraint::ReleaseSerializableData(char flag /* src: GUESS 
     }
 }
 
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkLimitedHingeConstraint_2 : bhkRefObject {
+    __forceinline bhkLimitedHingeConstraint_2() {
+        ::bhkLimitedHingeConstraint* obj = (::bhkLimitedHingeConstraint*)this;  // src: GUESS (low)
+        obj->serializable = 0;
+        *(void* volatile*)obj = vtbl_141864f78;
+        ++bhkConstraint_iCount;
+        *(void* volatile*)obj = vtbl_141a82c38;
+        ++g_WeaponObject_Constrain_count;
+    }
+};
+}
+}  // namespace made
+
 // sub_14108fc60  name: bhkLimitedHingeConstraint::Create  // src: GUESS (confidence: medium) (allocating create, vtable setup in ctor chain)
 // sub_14108fc60 -- allocating create for bhkLimitedHingeConstraint (0x20 bytes, alloc tag 0x32): MemoryManager allocate(0x20), then the
 // inlined ctor chain: bhkRefObject base ctor sub_141082510, field +0x18 = 0, bhkConstraint vptr (vtbl_141864f78,
@@ -179,16 +196,7 @@ void bhkLimitedHingeConstraint::ReleaseSerializableData(char flag /* src: GUESS 
 // static
 bhkLimitedHingeConstraint* bhkLimitedHingeConstraint::Create_14108fc60() {
     SKD_FN(14108fc60);
-    AutoMemContext tag(MC_HAVOK_CONSTRAINT);  // src: GUESS (medium) allocation tag scope, restores previous tag on exit
-    bhkLimitedHingeConstraint* obj = (bhkLimitedHingeConstraint*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) newly allocated object
-    if (obj) {
-        obj->Construct();  // src: GUESS (low)
-        obj->serializable = 0;
-        *(void* volatile*)obj = vtbl_141864f78;
-        ++bhkConstraint_iCount;
-        *(void* volatile*)obj = vtbl_141a82c38;
-        ++g_WeaponObject_Constrain_count;
-        return obj;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
+    bhkLimitedHingeConstraint* obj = (bhkLimitedHingeConstraint*)new made::bhkLimitedHingeConstraint_2;  // src: GUESS (low)
+    return obj;
 }

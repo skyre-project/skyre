@@ -73,7 +73,7 @@ struct DisguiseEffect : public ActiveEffect {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long InitiateDetectionCheck();      // sub_1405c5d70
     SKD_METHOD DisguiseEffect* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1405c64a0
-    static SKD_METHOD DisguiseEffect* Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */); // sub_1405c5f80
+    static __declspec(noinline) DisguiseEffect* Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */); // sub_1405c5f80
     static SKD_METHOD unsigned int CheckTarget(void* arArgs__p); // sub_1405c6070
 };
 

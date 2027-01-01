@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_140629280_blob: an object the code only passes on; src: SHAPE (class not known)
@@ -109,7 +110,7 @@ struct TempStr {
     __forceinline ~TempStr() {
         char* p = s.data;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };
@@ -123,7 +124,7 @@ void BSSaveDataSystemUtility__Entry::Destruct() {
     Opaque_140629280_blob* slotData = (Opaque_140629280_blob*)this->headerData;  // src: GUESS (low)
     if (slotData) {
         // one-time init guard before releasing through the global memory manager
-        MemoryManager::Instance().Deallocate(slotData, false);
+        FreeGameBlock(slotData);
     }
     // release the embedded string/pointer members (FreeBlockAndNull on each slot)
     FreeBlockAndNull((void**)&this->characterName);

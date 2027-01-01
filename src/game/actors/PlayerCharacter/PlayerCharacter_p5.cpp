@@ -94,6 +94,7 @@
 #include "global_names.h"  // global names
 #include "types/ViewCaster.h"
 #include "types/_nested.h"
+#include "singletons.h"
 
 namespace {
 // Struct_140756e50_this_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -556,15 +557,6 @@ struct Struct_140751460_slots {
     Struct_140751460_slots* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140751460_slots) == 0x8, "Struct_140751460_slots layout");
-}
-
-namespace {
-// Struct_140751a50_lockObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140751a50_lockObj {
-    unsigned char _pad_0[0x430];
-    void* unk430;  // 430
-};
-static_assert(sizeof(Struct_140751a50_lockObj) == 0x438, "Struct_140751a50_lockObj layout");
 }
 
 namespace {
@@ -1378,15 +1370,8 @@ extern "C" void Actor_ForceDetectEvent(void* actor, void* target);  // 1406a2580
 extern "C" void BSTEventSource_Pickpocket_Event_Notify(void* source, void* event);  // 14076c690
 extern "C" void* Pickpocket_QEventSource();  // 14076ef70
 extern "C" char* MersenneTwister_ctor(char* rng);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
-extern "C" int DAT_14219f1dc;
-extern "C" unsigned DAT_14219e810[];
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" char DAT_1420ad650[];
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void ProcessLists_MoveActorsToJailMarker(void*, void*, void*, int);  // 140781620
 extern "C" char* TESObjectREFR_GetTeleport(char* a);  // 140301090
 extern "C" void sub_140772a10(char* a);
@@ -1697,10 +1682,6 @@ extern "C" unsigned char DAT_1432303b2;
 extern "C" unsigned char DAT_1432303b3;
 extern "C" unsigned char DAT_143244a94;
 extern "C" long long DAT_143244a98;
-extern "C" unsigned char DAT_1432452f8;
-extern "C" int DAT_1432452fc;
-extern "C" float DAT_143245300;
-extern "C" int DAT_143245304;
 extern "C" char* DAT_143254a78;
 namespace {
 struct ArrAlloc {
@@ -2334,35 +2315,31 @@ notify:
 // Looks up a state record; if byte +0x19D == 7, allocates an 8-byte slot in the BST array at +0xBB0 and zeroes it.
 long long PlayerCharacter::AllocateStateSlot() {
     SKD_FN(1407513d0);
-    try {
-        // sub_1406ca140 is Actor::GetCurrentWeapon; called through a cast to keep the call shape
-        TESObjectWEAP* state = this->GetCurrentWeapon(0);  // src: GUESS (medium)
-        if (state) {
-            if ((char)state->weaponData.animationType == 7) {
-                unsigned* bstHeader = (unsigned*)&this->bowDrawTimers;  // src: GUESS (medium)
-                void* allocFunctor[4];  // src: GUESS (low)
-                allocFunctor[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
-                allocFunctor[1] = bstHeader;
-                unsigned capacity = *bstHeader & 0x7fffffffu;  // src: GUESS (low)
-                unsigned slot = BSTArrayBase_AddUninitialized(bstHeader + 0xa, allocFunctor, capacity, 0x10);  // src: GUESS (medium)
-                long long ret = slot;  // src: GUESS (low)
-                if (slot != 0xffffffffu) {
-                    unsigned* slots;  // src: GUESS (low)
-                    if ((*bstHeader & 0x80000000u) == 0)
-                        slots = *((unsigned**)(bstHeader + 2));
-                    else
-                        slots = bstHeader + 2;
-                    ret = 2LL * (long long)slot;
-                    slots[2 * ret] = 0;
-                    *(unsigned long long*)&slots[2 * ret + 2] = 0;
-                }
-                return ret;  // src: GUESS (low)
+    // sub_1406ca140 is Actor::GetCurrentWeapon; called through a cast to keep the call shape
+    TESObjectWEAP* state = this->GetCurrentWeapon(0);  // src: GUESS (medium)
+    if (state) {
+        if ((char)state->weaponData.animationType == 7) {
+            unsigned* bstHeader = (unsigned*)&this->bowDrawTimers;  // src: GUESS (medium)
+            void* allocFunctor[4];  // src: GUESS (low)
+            allocFunctor[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
+            allocFunctor[1] = bstHeader;
+            unsigned capacity = *bstHeader & 0x7fffffffu;  // src: GUESS (low)
+            unsigned slot = BSTArrayBase_AddUninitialized(bstHeader + 0xa, allocFunctor, capacity, 0x10);  // src: GUESS (medium)
+            long long ret = slot;  // src: GUESS (low)
+            if (slot != 0xffffffffu) {
+                unsigned* slots;  // src: GUESS (low)
+                if ((*bstHeader & 0x80000000u) == 0)
+                    slots = *((unsigned**)(bstHeader + 2));
+                else
+                    slots = bstHeader + 2;
+                ret = 2LL * (long long)slot;
+                slots[2 * ret] = 0;
+                *(unsigned long long*)&slots[2 * ret + 2] = 0;
             }
+            return ret;  // src: GUESS (low)
         }
-        return (long long)state;
-    } catch (...) {
-        throw;
     }
+    return (long long)state;
 }
 
 // sub_140751460  name: PlayerCharacter::SetZeroTaggedSlotValues  // src: GUESS (confidence: low) (checks weapon-type byte 7 on callee result, then writes fillValue into float slots whose second qwor)
@@ -3396,36 +3373,32 @@ void PlayerCharacter::UpdateIdleDOF() {
 // sub_1407575a0: unlink node with key from list at this+0x4b0/0x4b8, release via sub_140772120, then sub_1415a743c(node,16)
 void PlayerCharacter::RemoveNote(__int64 key) {
     SKD_FN(1407575a0);
-    try {
-        if (!key) return;
-        ListNode* hn = (ListNode*)&this->unusedNote;
-        BGSNote* rdi = this->unusedNote2;
-        if (!rdi && !hn->key) return;
-        ListNode* prev = hn;
-        ListNode* rbx = hn;
-        while (rbx->key != key) {
-            prev = rbx;
-            rbx = rbx->next;
-            if (!rbx) return;
+    if (!key) return;
+    ListNode* hn = (ListNode*)&this->unusedNote;
+    BGSNote* rdi = this->unusedNote2;
+    if (!rdi && !hn->key) return;
+    ListNode* prev = hn;
+    ListNode* rbx = hn;
+    while (rbx->key != key) {
+        prev = rbx;
+        rbx = rbx->next;
+        if (!rbx) return;
+    }
+    if (rbx == hn) {
+        if (!rdi) {
+            hn->key = 0;
+            return;
         }
-        if (rbx == hn) {
-            if (!rdi) {
-                hn->key = 0;
-                return;
-            }
-            *(ListNode**)&this->unusedNote2 = (ListNode*)rdi->sourceFiles.array;
-            hn->key = (*(long long*)rdi);
-            rdi->sourceFiles.array = 0;
-            ClearLinkedListNodes_72120(rdi, 0, 0);
-            ((void (*)(void*, int))operator_delete_sized)(rdi, 16);
-        } else {
-            prev->next = rbx->next;
-            rbx->next = 0;
-            ClearLinkedListNodes_72120(rbx, 0, 0);
-            ((void (*)(void*, int))operator_delete_sized)(rbx, 16);
-        }
-    } catch (...) {
-        throw;
+        *(ListNode**)&this->unusedNote2 = (ListNode*)rdi->sourceFiles.array;
+        hn->key = (*(long long*)rdi);
+        rdi->sourceFiles.array = 0;
+        ClearLinkedListNodes_72120(rdi, 0, 0);
+        ((void (*)(void*, int))operator_delete_sized)(rdi, 16);
+    } else {
+        prev->next = rbx->next;
+        rbx->next = 0;
+        ClearLinkedListNodes_72120(rbx, 0, 0);
+        ((void (*)(void*, int))operator_delete_sized)(rbx, 16);
     }
 }
 
@@ -4067,16 +4040,9 @@ bool PlayerCharacter::AttemptPickpocket(TESObjectREFR* targetRef /* src: GUESS (
     float thiefSkill = ActorValueOwner_GetClampedActorValue(&static_cast<ActorValueOwner&>(*this), 0xd);  // src: GUESS (medium)
     int chance = AiFormulas_ComputePickpocketSuccess(thiefSkill, targetSkill, value, weight, player, target, detected, item);  // src: GUESS (high)
 
-    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            MersenneTwister_ctor((char*)g_MersenneTwister);
-            crt_atexit(AtExit_SharedRandomGenerator);
-            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-        }
-    }
+    BSRandom* random = QInstance<BSRandom>();
 
-    if ((int)BSRandom_UnsignedInt(g_MersenneTwister, 0x64) < chance) {
+    if ((int)BSRandom_UnsignedInt(random, 0x64) < chance) {
         void* event[2] = {(char*)this, (char*)target};  // src: GUESS (medium)
         BSTEventSource_Pickpocket_Event_Notify(Pickpocket_QEventSource(), event);
         this->valueStolen += value;
@@ -4977,26 +4943,14 @@ __forceinline void UpdateChase() {
 
 // The settings do not change while the game runs, so these two are static.
 __forceinline bool DependsOnHealth() {
-    if (PlayerCharacter_UpdateTimers_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&PlayerCharacter_UpdateTimers_guard);
-        if (PlayerCharacter_UpdateTimers_guard == -1) {
-            PlayerCharacter_UpdateTimers_static_flag = fPlayerHealthHeartbeatSlow != fPlayerHealthHeartbeatFast && fLowHealthIModStrengthMax_Display != fLowHealthIModStrengthMin_Display;
-            crt_Init_thread_footer(&PlayerCharacter_UpdateTimers_guard);
-        }
-    }
-    return PlayerCharacter_UpdateTimers_static_flag != 0;
+    static const bool dependsOnHealth = fPlayerHealthHeartbeatSlow != fPlayerHealthHeartbeatFast && fLowHealthIModStrengthMax_Display != fLowHealthIModStrengthMin_Display;
+    return dependsOnHealth;
 }
 __forceinline float StrengthPerHealth(bool dependsOnHealth) {
-    if (PlayerCharacter_UpdateTimers_guard_2 > _Init_thread_epoch) {
-        crt_Init_thread_header(&PlayerCharacter_UpdateTimers_guard_2);
-        if (PlayerCharacter_UpdateTimers_guard_2 == -1) {
-            PlayerCharacter_UpdateTimers_static_float = dependsOnHealth
-                                                            ? (fLowHealthIModStrengthMax_Display - fLowHealthIModStrengthMin_Display) / (fPlayerHealthHeartbeatFast - fPlayerHealthHeartbeatSlow)
-                                                            : 1.0f;
-            crt_Init_thread_footer(&PlayerCharacter_UpdateTimers_guard_2);
-        }
-    }
-    return PlayerCharacter_UpdateTimers_static_float;
+    static const float strengthPerHealth = dependsOnHealth
+        ? (fLowHealthIModStrengthMax_Display - fLowHealthIModStrengthMin_Display) / (fPlayerHealthHeartbeatFast - fPlayerHealthHeartbeatSlow)
+        : 1.0f;
+    return strengthPerHealth;
 }
 
 // With little health left the picture pulses, the stronger the less there is.
@@ -5278,7 +5232,6 @@ char PlayerCharacter::AddPerkImpl(BGSPerk* perk /* src: GUESS (medium) */, bool 
                 return 0;
         }
     }
-
 
     Struct_140761800_newEntry* newEntry = (Struct_140761800_newEntry*)MemoryManager::Instance().Allocate(16, 0, false);  // src: GUESS (medium)
     if (newEntry) {

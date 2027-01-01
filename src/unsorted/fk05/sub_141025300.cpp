@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_141025300_buf: an object the code only passes on; src: SHAPE (class not known)
@@ -57,7 +58,7 @@ struct ScopedBuffer {
     __forceinline ScopedBuffer(void* ptr) : p(ptr) {}
     __forceinline ~ScopedBuffer() {
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };

@@ -375,22 +375,18 @@ void BGSQuestInstanceText::Destruct_140398e80() {
     SKD_FN(140398e80);
     BGSQuestInstanceText* obj /* src: GUESS (low) */ = (BGSQuestInstanceText*)this;
     BGSQuestInstanceText* self = obj;  // src: GUESS (low) - byte-offset view, object type not known from this shape
-    try {
-        if (self->valueDatas.data) {
-            BSTArrayHeapAllocator_Deallocate(&self->valueDatas.data);
-            self->valueDatas.size = 0;
-        }
-        call_ca0(&self->valueDatas.size);
-        call_f30(&self->valueDatas.data);
-        if (self->stringDatas.data) {
-            BSTArrayHeapAllocator_Deallocate(&self->stringDatas.data);
-            self->stringDatas.size = 0;
-        }
-        call_ca0(&self->stringDatas.size);
-        call_f30(&self->stringDatas.data);
-    } catch (...) {
-        throw;
+    if (self->valueDatas.data) {
+        BSTArrayHeapAllocator_Deallocate(&self->valueDatas.data);
+        self->valueDatas.size = 0;
     }
+    call_ca0(&self->valueDatas.size);
+    call_f30(&self->valueDatas.data);
+    if (self->stringDatas.data) {
+        BSTArrayHeapAllocator_Deallocate(&self->stringDatas.data);
+        self->stringDatas.size = 0;
+    }
+    call_ca0(&self->stringDatas.size);
+    call_f30(&self->stringDatas.data);
 }
 
 // sub_140398f10  name: BGSQuestInstanceText::SaveGame  // src: LE_MAP (?SaveGame@BGSQuestInstanceText@@QBEXPAVBGSSaveFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -563,14 +559,13 @@ after_resize2:
 // {vtbl_1417e16e8, array}) via sub_140ce0a20. Restores the tag. Returns the last computed value.
 unsigned long long BGSQuestInstanceText::AddAlias(BGSBaseAlias* entry /* src: GUESS (medium) */, TESQuest* arg /* src: GUESS (medium) */) {
     SKD_FN(140399680);
-    Struct_140398e80* list /* src: GUESS (medium) */ = (Struct_140398e80*)this;
     AutoMemContext tag(MC_GAME_QUESTS);
     unsigned lo = entry->aliasID;  // src: GUESS (high)
     // helper is TESQuest::GetAliasedBaseFormID
     unsigned hi = BGSQuestInstanceText_GetFullNameFormIDForAlias(entry, arg);  // src: GUESS (medium)
     unsigned long long result = hi;  // src: GUESS (medium)
     if (hi) {
-        Struct_140399680_arr* arr = (Struct_140399680_arr*)&list->unk08;  // src: GUESS (high)
+        Struct_140399680_arr* arr = (Struct_140399680_arr*)&this->stringDatas;  // src: GUESS (high)
         Functor f;  // src: GUESS (medium)
         f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         f.owner = arr;

@@ -2,6 +2,7 @@
 // sub_1403af650: selects an entry from bucket a2 using a thread-safe lazy-initialized RNG
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_1403af650_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -14,15 +15,8 @@ static_assert(sizeof(Struct_1403af650_item) == 0x10, "Struct_1403af650_item layo
 }
 
 extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
-extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
+extern "C" unsigned int BSRandom_UnsignedInt(BSRandom* rng, unsigned int n);  // 140ce44e0
 
-extern "C" unsigned DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 struct Bucket {
@@ -47,20 +41,12 @@ extern "C" uint64_t sub_1403af650(Bucket** buckets /* src: GUESS (medium) */, ui
         return 0;
 
     // per-thread epoch; compared against the shared guard below
-    int* tlsEpoch = &_Init_thread_epoch;  // src: GUESS (medium)
     do {
         Struct_1403af650_item* item = (Struct_1403af650_item*)*cur;  // src: GUESS (medium)
         if (item) {
-            if (ImageSpaceEffectTemporalAA_Render_guard > *tlsEpoch) {
-                crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-                if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                    MersenneTwister_ctor(g_MersenneTwister);
-                    crt_atexit(AtExit_SharedRandomGenerator);
-                    crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-                }
-            }
+            BSRandom* random = QInstance<BSRandom>();
             // roll 0..99 (RNG::NextUInt) against the entry weight at item[8]
-            if (BSRandom_UnsignedInt(g_MersenneTwister, 100) < item->chance)
+            if (BSRandom_UnsignedInt(random, 100) < item->chance)
                 return item->unk00;
         }
         ++cur;

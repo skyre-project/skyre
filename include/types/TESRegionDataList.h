@@ -10,12 +10,12 @@
 struct Struct_140250f40;  // classhdr: method type
 struct TESRegionData;  // classhdr: method type
 struct TESRegionDataList {
-    SKD_METHOD char Add(Struct_140250f40* apData /* name src: FO4_PDB */); // sub_140250f40
+    __declspec(noinline) char Add(Struct_140250f40* apData /* name src: FO4_PDB */); // sub_140250f40
     SKD_METHOD int Clear();                             // sub_140251260
     SKD_METHOD TESRegionData* Find(int key /* src: GUESS (medium) */); // sub_140251400
     SKD_METHOD char Validate();                         // sub_140251470
     SKD_METHOD long long Initialize(long long apRegion /* name src: FO4_PDB */); // sub_1402514b0
-    SKD_METHOD Struct_140250f40* Copy(void* apCopyIntoList__p); // sub_140251310
+    __declspec(noinline) Struct_140250f40* Copy(void* apCopyIntoList__p); // sub_140251310
     __declspec(noinline) char RemoveItem(TESRegionData* apData /* name src: FO4_PDB */); // sub_140251000
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known

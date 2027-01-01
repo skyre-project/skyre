@@ -470,15 +470,6 @@ struct Struct_140876dd0_dest {
 };
 static_assert(sizeof(Struct_140876dd0_dest) == 0x38, "Struct_140876dd0_dest layout");
 }
-namespace {
-// Struct_140876dd0_req: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140876dd0_req {
-    long long goals;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x10];
-    Struct_140876dd0_refObj* ref;  // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140876dd0_req) == 0x20, "Struct_140876dd0_req layout");
-}
 extern "C" void CombatPath_Update(void* s);  // 1408d8da0
 extern "C" int CombatPathUtilities_GetGoalIndex(CombatPathT* s);  // 1408eddc0
 extern "C" unsigned int DAT_14369a278;
@@ -528,9 +519,8 @@ void CombatBehaviorFindWeapon::Enter() {
 // sub_140876dd0: TLS-slot dispatch; copies a 0x38-byte record into the thread's slot and swaps a refcounted ref
 void CombatBehaviorFindWeapon::Update() {
     SKD_FN(140876dd0);
-    Struct_140876dd0_req* req /* src: GUESS (medium) */ = (Struct_140876dd0_req*)this;
-    CombatPath_Update(req->ref);  // CombatBehaviorTreeNodeObjectBase::Update
-    Struct_140876dd0_refObj* refObj = req->ref;  // src: GUESS (medium)
+    CombatPath_Update((Struct_140876dd0_refObj*)this->ref);  // CombatBehaviorTreeNodeObjectBase::Update
+    Struct_140876dd0_refObj* refObj = (Struct_140876dd0_refObj*)this->ref;  // src: GUESS (medium)
     unsigned int kind = refObj->pathState;  // src: GUESS (medium)
     unsigned int kindIdx = kind - 4;  // src: GUESS (low)
     if (kindIdx <= 1) {
@@ -549,18 +539,18 @@ void CombatBehaviorFindWeapon::Update() {
                                                 (unsigned long long)*((unsigned int*)&slotPair + 2));
             else
                 dest = 0;
-            unsigned int index = CombatPathUtilities_GetGoalIndex((CombatPathT*)req->ref);  // CombatController::GetMultiGoalPathingRequest
+            unsigned int index = CombatPathUtilities_GetGoalIndex((CombatPathT*)this->ref);  // CombatController::GetMultiGoalPathingRequest
             unsigned long long recOffset = 0x38ULL * index;  // src: GUESS (medium)
             // copy the 0x38-byte record into the slot
-            dest->unk00 = *(unsigned int*)(recOffset + req->goals);
-            dest->unk08 = *(unsigned long long*)(recOffset + req->goals + 8);
-            dest->unk10 = *(unsigned int*)(recOffset + req->goals + 0x10);
-            dest->unk18 = *(unsigned int*)(recOffset + req->goals + 0x18);
-            dest->unk20 = *(unsigned long long*)(recOffset + req->goals + 0x20);
-            dest->unk28 = *(unsigned int*)(recOffset + req->goals + 0x28);
+            dest->unk00 = *(unsigned int*)(recOffset + this->goals);
+            dest->unk08 = *(unsigned long long*)(recOffset + this->goals + 8);
+            dest->unk10 = *(unsigned int*)(recOffset + this->goals + 0x10);
+            dest->unk18 = *(unsigned int*)(recOffset + this->goals + 0x18);
+            dest->unk20 = *(unsigned long long*)(recOffset + this->goals + 0x20);
+            dest->unk28 = *(unsigned int*)(recOffset + this->goals + 0x28);
             // swap the refcounted ref held at +0x30
             NiRefObject* oldRef = (NiRefObject*)dest->ref;  // src: GUESS (medium)
-            volatile long* newRef = (volatile long*)req->ref;  // src: GUESS (medium)
+            volatile long* newRef = (volatile long*)this->ref;  // src: GUESS (medium)
             if ((volatile long*)oldRef != newRef) {
                 if (newRef)
                     _InterlockedIncrement(newRef + 2);

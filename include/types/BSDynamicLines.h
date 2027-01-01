@@ -132,12 +132,12 @@ struct BSDynamicLines : public BSLines {
     SKD_METHOD void Destruct_141571350();                         // sub_141571350
     SKD_METHOD BSDynamicLines* DeletingDtor_141571880(unsigned flags);       // sub_141571880
     SKD_METHOD void CopyMembers_141570f10(BSDynamicLines* dst /* src: GUESS (medium) */, NiCloningProcess* ctx /* src: GUESS (low) */); // sub_141570f10
-    static SKD_METHOD BSDynamicLines* CreateObject();   // sub_141571190
+    static __declspec(noinline) BSDynamicLines* CreateObject();   // sub_141571190
     SKD_METHOD void* Construct_141571260(void* a2__p, uint16_t vertexCount /* src: GUESS (medium) */, uint16_t lineCount /* src: GUESS (medium) */, unsigned int vertexFlags /* src: GUESS (medium) */); // sub_141571260
     SKD_METHOD void SetDynamicDataSize(unsigned int auiDynamicDataSize /* name src: FO4_PDB */); // sub_1415714f0
     SKD_METHOD long long UpdateDynamicPositions(char* dst /* src: GUESS (low) */, bool computeBound /* src: GUESS (medium) */); // sub_141571550
     SKD_METHOD long long UpdateDynamicColors(char* outBuffer /* src: GUESS (low) */); // sub_141571670
-    static SKD_METHOD BSDynamicLines* AllocateAndConstruct(); // sub_1415717b0
+    static __declspec(noinline) BSDynamicLines* AllocateAndConstruct(); // sub_1415717b0
     SKD_METHOD unsigned long Unlock();                  // sub_141571490
 };
 

@@ -1,6 +1,7 @@
 // name: MemoryManager_FreeIfNonNull  // src: GUESS (confidence: medium) (reads *slot, skips null, lazily inits the global MM once-flag, then calls Deallocate with aligned=fa)
 // sub_14102a6b0: if *slot is non-null, ensure the MM once-flag is initialised, then release *slot via sub_140cde6a0 (aligned=false).
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -18,6 +19,6 @@ extern "C" void sub_14102a6b0(Struct_14102a6b0_slot* slot /* src: GUESS (medium)
     Opaque_14102a6b0_ptr* ptr = (Opaque_14102a6b0_ptr*)slot->unk00;  // src: GUESS (medium)
     if (ptr) {
         // Initialise the MemoryManager once-flag before the first use (2 = done).
-        MemoryManager::Instance().Deallocate(ptr, false);
+        FreeGameBlock(ptr);
     }
 }

@@ -43,15 +43,6 @@ static_assert(sizeof(Struct_14047bfa0_ref48) == 0x10, "Struct_14047bfa0_ref48 la
 }
 
 namespace {
-// Struct_14047bfa0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14047bfa0_this {
-    unsigned char _pad_0[0x51];
-    unsigned char completed[0x7];  // 51  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSProcedurePatrolExecState)
-};
-static_assert(sizeof(Struct_14047bfa0_this) == 0x58, "Struct_14047bfa0_this layout");
-}
-
-namespace {
 // Struct_14047bbc0_embedded: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047bbc0_embedded {
     void* vtbl;                        // 00  src: GUESS (medium)
@@ -275,7 +266,7 @@ void BGSProcedurePatrolExecState::SaveGame(BGSSaveGameBuffer* stream /* src: GUE
         _InterlockedIncrement((volatile long*)&ref48->refCount);  // refcount AddRef
     (*(void (**)(char*, char**))(scope.d[0] + 0x60))((char*)&scope, (char**)&ref48);
     stream->SaveDataEndian(&this->pathThroughMarker, 1);
-    stream->SaveDataEndian(((Struct_14047bfa0_this*)this)->completed, 1);
+    stream->SaveDataEndian(&this->completed, 1);
     stream->SaveDataEndian(&this->initInFlight, 1);
     // Release the ref taken above; free via vslot 0 when the count hits zero.
     if (ref48 && _InterlockedExchangeAdd((volatile long*)&ref48->refCount, -1) == 1)

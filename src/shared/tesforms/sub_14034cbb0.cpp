@@ -8,6 +8,7 @@
 #include "types/TESObjectREFR.h"
 #include <stdint.h>
 #include <string.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct Script;
 struct ScriptLocals;
@@ -45,7 +46,7 @@ struct BSStr {
     __forceinline ~BSStr() {
         char* p = data;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
     __forceinline const char* c_str() const {

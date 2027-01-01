@@ -10,6 +10,7 @@
 #include "types/BSScript__ObjectTypeInfo.h"
 #include "types/MemoryManager.h"
 #include "types/PropertyBindContext.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -79,7 +80,7 @@ struct ScriptObject {  // BSTSmartPointer<BSScript::Object>
     __forceinline ~ScriptObject() {
         if (!object || object->DecRef()) return;
         object->Dtor();
-        MemoryManager::Instance().Deallocate(object, false);
+        FreeGameBlock(object);
     }
 };
 

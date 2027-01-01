@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -55,7 +56,7 @@ extern "C" long long sub_14027a770(Struct_14027a770_list* list /* src: GUESS (lo
         if (flushPool) {
             // return the array memory to the global pool and reset the list
             Opaque_14027a770_arr* arr = (Opaque_14027a770_arr*)list->elems;  // src: GUESS (medium)
-            MemoryManager::Instance().Deallocate(arr, false);
+            FreeGameBlock(arr);
             list->capacity = 0;
             count = 0;
             list->elems = 0;

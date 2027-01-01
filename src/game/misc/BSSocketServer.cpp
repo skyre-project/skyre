@@ -9,14 +9,6 @@ extern "C" char* BSSocket_ctor(BSSocket* a);  // 1415b98c0
 extern "C" char DAT_141b54418[];
 extern "C" __declspec(dllimport) int closesocket(uintptr_t s);
 namespace {
-// Struct_1415b9aa0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415b9aa0_self {
-    unsigned char _pad_0[0x10];
-    unsigned long long serverSocket;  // 10  // src: FO4_PDB (confidence: medium) (BSSocketServer::ServerSocket)
-};
-static_assert(sizeof(Struct_1415b9aa0_self) == 0x18, "Struct_1415b9aa0_self layout");
-}
-namespace {
 struct AddrInfoW {
     int ai_flags;
     int ai_family;
@@ -57,7 +49,6 @@ int BSSocketServer::CloseSocket() {
 // sub_1415b9aa0: resolve port and bind socket
 void BSSocketServer::Bind(int port /* src: GUESS (medium) */) {
     SKD_FN(1415b9aa0);
-    Struct_1415b9aa0_self* self = (Struct_1415b9aa0_self*)this;
     wchar_t portStr[10];  // src: GUESS (medium)
     AddrInfoW hints;  // src: GUESS (high)
     AddrInfoW* result;  // src: GUESS (high)
@@ -73,6 +64,6 @@ void BSSocketServer::Bind(int port /* src: GUESS (medium) */) {
 
     _itow_s(port, portStr, 10, 10);
     GetAddrInfoW(nullptr, portStr, &hints, &result);
-    bind(self->serverSocket, result->ai_addr, (int)result->ai_addrlen);
+    bind((unsigned long long)this->serverSocket, result->ai_addr, (int)result->ai_addrlen);
     FreeAddrInfoW(result);
 }

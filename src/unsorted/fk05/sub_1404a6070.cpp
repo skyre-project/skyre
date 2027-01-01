@@ -7,6 +7,7 @@
 #include "types/PackageTarget.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -62,7 +63,7 @@ struct BSStrLocal {
     __forceinline BSStrLocal() : data(nullptr), len_cap(0) {}
     __forceinline ~BSStrLocal() {
         if (data) {
-            MemoryManager::Instance().Deallocate(data, false);
+            FreeGameBlock(data);
         }
     }
     __forceinline const char* c_str() const {

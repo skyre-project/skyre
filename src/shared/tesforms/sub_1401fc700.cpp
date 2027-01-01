@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -113,7 +114,7 @@ extern "C" __int64 sub_1401fc700(Struct_1401fc700_container* container /* src: G
                                 innerHeader = (char*)&innerNode->tableBody;
                             }
                             // Release the inner table through the allocator.
-                            MemoryManager::Instance().Deallocate(innerTable, false);
+                            FreeGameBlock(innerTable);
                             innerNode->innerTable = 0;
                         }
                         innerNode->innerCount = 0;
@@ -130,7 +131,7 @@ extern "C" __int64 sub_1401fc700(Struct_1401fc700_container* container /* src: G
         }
         if (clearOuter) {
             Opaque_1401fc700_outerTable* outerTableCopy = (Opaque_1401fc700_outerTable*)container->outerTable;  // src: GUESS (medium)
-            MemoryManager::Instance().Deallocate(outerTableCopy, false);
+            FreeGameBlock(outerTableCopy);
             container->capacity = 0;
             container->outerTable = 0;
             outerCount = 0;

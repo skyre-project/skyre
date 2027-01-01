@@ -320,51 +320,47 @@ void* CombatPathT_Generic_FindAttackLocation_Standard_None::UpdatePathingRequest
 // Allocates a CombatPathingRequest copy of *(a1+0x38), swaps it into a1+0x38, releases the old one.
 void* CombatPathT_Generic_FindAttackLocation_Standard_None::CloneRequest() {
     SKD_FN(140890ac0);
-    try {
-        Struct_140890ac0_copy* copy = (Struct_140890ac0_copy*)MemoryManager::Instance().Allocate(0x170, 0, false);  // src: GUESS (medium)
-        if (copy) {
-            Struct_140890ac0_src* src = (Struct_140890ac0_src*)this->request;  // src: GUESS (medium)
-            PathingRequest_ctor_e32b0(copy, src);  // src: GUESS (low)
-            copy->vtbl = CombatPathingRequest_vftable;
-            copy->unk100 = src->unk100;
-            copy->unk104 = src->unk104;
-            copy->unk108 = src->unk108;
-            copy->lockPtr = src->lockPtr;
-            Struct_140890ac0_lockPtr* lockPtr = (Struct_140890ac0_lockPtr*)src->lockPtr;  // src: GUESS (low)
-            if (lockPtr)
-                _InterlockedIncrement((volatile long*)lockPtr);
-            copy->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindAttackLocat_vftable;
-            Struct_140890ac0_subPtr* subPtr = (Struct_140890ac0_subPtr*)&copy->unk118;  // src: GUESS (low)
-            *(void**)subPtr = src->unk118;
-            Opaque_140890ac0_subReq* subReq = (Opaque_140890ac0_subReq*)src->unk118;  // src: GUESS (low)
-            if (subReq)
-                _InterlockedIncrement((volatile long*)((Struct_140890610_holder*)subReq)->refCount);
-            *(void**)subPtr = subReq;
-            subPtr->unk08 = src->unk120;
-            subPtr->unk0C = src->unk124;
-            subPtr->unk10 = src->unk128;
-            subPtr->unk14 = src->unk12C;
-            ++subPtr;
-            CopyScatterTable(&copy->unk130, &src->unk130);  // src: GUESS (low)
-            *(__m128i*)&copy->unk160 = *(__m128i*)((Struct_140890ac0_src_2*)src)->unk160;
-        } else {
-            copy = nullptr;
-        }
-        char* oldRequest = (char*)this->request;  // src: GUESS (medium)
-        if ((char*)copy == oldRequest)
-            return this->request;
-        if (copy)
-            _InterlockedIncrement((volatile long*)&copy->refCount);
-        this->request = copy;
-        if (!oldRequest)
-            return copy;  // src: GUESS (low)
-        if (_InterlockedExchangeAdd((volatile long*)(oldRequest + 8), -1) == 1)
-            // vtbl slot 0 (__vecDelDtor), flags=1 frees the object
-            ((PolymorphicObject*)oldRequest)->DeletingDtor(1);
-        return this->request;
-    } catch (...) {
-        throw;
+    Struct_140890ac0_copy* copy = (Struct_140890ac0_copy*)MemoryManager::Instance().Allocate(0x170, 0, false);  // src: GUESS (medium)
+    if (copy) {
+        Struct_140890ac0_src* src = (Struct_140890ac0_src*)this->request;  // src: GUESS (medium)
+        PathingRequest_ctor_e32b0(copy, src);  // src: GUESS (low)
+        copy->vtbl = CombatPathingRequest_vftable;
+        copy->unk100 = src->unk100;
+        copy->unk104 = src->unk104;
+        copy->unk108 = src->unk108;
+        copy->lockPtr = src->lockPtr;
+        Struct_140890ac0_lockPtr* lockPtr = (Struct_140890ac0_lockPtr*)src->lockPtr;  // src: GUESS (low)
+        if (lockPtr)
+            _InterlockedIncrement((volatile long*)lockPtr);
+        copy->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindAttackLocat_vftable;
+        Struct_140890ac0_subPtr* subPtr = (Struct_140890ac0_subPtr*)&copy->unk118;  // src: GUESS (low)
+        *(void**)subPtr = src->unk118;
+        Opaque_140890ac0_subReq* subReq = (Opaque_140890ac0_subReq*)src->unk118;  // src: GUESS (low)
+        if (subReq)
+            _InterlockedIncrement((volatile long*)((Struct_140890610_holder*)subReq)->refCount);
+        *(void**)subPtr = subReq;
+        subPtr->unk08 = src->unk120;
+        subPtr->unk0C = src->unk124;
+        subPtr->unk10 = src->unk128;
+        subPtr->unk14 = src->unk12C;
+        ++subPtr;
+        CopyScatterTable(&copy->unk130, &src->unk130);  // src: GUESS (low)
+        *(__m128i*)&copy->unk160 = *(__m128i*)((Struct_140890ac0_src_2*)src)->unk160;
+    } else {
+        copy = nullptr;
     }
+    char* oldRequest = (char*)this->request;  // src: GUESS (medium)
+    if ((char*)copy == oldRequest)
+        return this->request;
+    if (copy)
+        _InterlockedIncrement((volatile long*)&copy->refCount);
+    this->request = copy;
+    if (!oldRequest)
+        return copy;  // src: GUESS (low)
+    if (_InterlockedExchangeAdd((volatile long*)(oldRequest + 8), -1) == 1)
+        // vtbl slot 0 (__vecDelDtor), flags=1 frees the object
+        ((PolymorphicObject*)oldRequest)->DeletingDtor(1);
+    return this->request;
 }
 // sub_140890c50  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@)
 namespace {

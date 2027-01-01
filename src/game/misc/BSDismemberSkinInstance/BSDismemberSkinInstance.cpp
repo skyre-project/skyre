@@ -17,6 +17,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/NiSkinData.h"
+#include "free_global_block.h"
 #include "new_object.h"
 
 MADE_BY_WITH(BSDismemberSkinInstance, 0xA0, 140ef64b0, (void*, void*), "PEAX0");
@@ -257,21 +258,16 @@ NiObject* BSDismemberSkinInstance::CreateClone(void* cloning__p /* src: GUESS (h
 }
 
 // sub_140ef6000  name: BSDismemberSkinInstance::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_140ef6000: sized scratch-buffer fill via stream vtable calls, then OR-reduce of the buffer into a status byte.
-char BSDismemberSkinInstance::LoadBinary_140ef6000(NiStream* stream /* src: GUESS (medium) */) {
+// the body part list; visiblePartitions becomes the OR of the flags
+void BSDismemberSkinInstance::LoadBinary_140ef6000(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140ef6000);
     this->NiSkinInstance::LoadBinary(stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
-    unsigned long long tmp;  // src: GUESS (low)
-    *(unsigned*)&tmp = 4;
     NiStreamLoadBinary(*stream, this->numPartitions);
     unsigned partCount = this->numPartitions;  // src: GUESS (medium)
     u64 mulHi;  // src: GUESS (low)
     unsigned long long mulLo = _umul128(4, partCount, &mulHi);  // src: GUESS (low)
     u64 allocSize = mulHi ? 0xFFFFFFFFFFFFFFFFull : mulLo;  // src: GUESS (medium)
-    tmp = partCount;
     char* partBuf = (char*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
-    tmp = (unsigned long long)partBuf;
     char* partOut = partBuf;  // src: GUESS (low)
     if (partBuf) {
         if (partCount) {
@@ -288,19 +284,13 @@ char BSDismemberSkinInstance::LoadBinary_140ef6000(NiStream* stream /* src: GUES
     }
     unsigned numParts = this->numPartitions;  // src: GUESS (medium)
     *(char**)&this->partitions = partOut;
-    binStream = stream->iStr;
-    unsigned sizes[3];  // src: GUESS (low)
-    sizes[0] = 1;
-    sizes[1] = 1;
-    sizes[2] = 2;
-    int written = (((int (*)(void*, void*, unsigned int, void*, int))binStream->_readFn))(binStream, partOut, 4u * numParts, sizes, 3);  // src: GUESS (medium)
-    *(int*)&binStream->_absoluteCurrentPos += written;
+    unsigned sizes[3] = { 1, 1, 2 };  // the two flag bytes and the body part number of each entry  // src: GUESS (low)
+    NiStreamRead(*stream, partOut, 4u * numParts, sizes, 3);
     unsigned visCount = this->numPartitions;  // src: GUESS (medium)
     *(char*)&this->visiblePartitions = 0;
-    unsigned char visibleAcc = written;  // src: GUESS (medium)
     if (visCount) {
         unsigned char* partPtr = (unsigned char*)this->partitions;  // src: GUESS (medium)
-        visibleAcc = 0;
+        unsigned char visibleAcc = 0;  // src: GUESS (medium)
         do {
             visibleAcc = *partPtr | visibleAcc;
             partPtr += 4;
@@ -308,7 +298,6 @@ char BSDismemberSkinInstance::LoadBinary_140ef6000(NiStream* stream /* src: GUES
             --visCount;
         } while (visCount);
     }
-    return visibleAcc;
 }
 
 // sub_140ef6180  name: BSDismemberSkinInstance::RegisterStreamables  // src: COMMONLIB (vtable slot 0x1a: bool RegisterStreamables(NiStream& a_stream) override)
@@ -320,16 +309,14 @@ bool BSDismemberSkinInstance::RegisterStreamables(NiStream* stream) {
 }
 
 // sub_140ef61a0  name: BSDismemberSkinInstance::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_140ef61a0: stream count + big-endian swap of 4-byte records (ROR16 at +2, BSWAP32 at +0).
-short BSDismemberSkinInstance::SaveBinary_140ef61a0(NiStream* stream /* src: GUESS (high) */) {
+// the body part list, swapped for the other byte order around the write
+void BSDismemberSkinInstance::SaveBinary_140ef61a0(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140ef61a0);
     this->NiSkinInstance::SaveBinary(stream);
-    int written;  // src: GUESS (medium)
     NiStreamSaveBinary(*stream, this->numPartitions);
     if (this->numPartitions) {
         unsigned int count = this->numPartitions;  // src: GUESS (medium)
         unsigned int idx = 0;  // src: GUESS (medium)
-        // Byte-swap records only when the stream's byte-order flag at +0x20C is not 1.
         if (stream->saveLittleEndian != 1) {
             unsigned int j = 0;  // src: GUESS (medium)
             do {
@@ -351,12 +338,10 @@ short BSDismemberSkinInstance::SaveBinary_140ef61a0(NiStream* stream /* src: GUE
                 *(unsigned int*)((char*)this->partitions + offset2) =
                     _byteswap_ulong(*(unsigned int*)((char*)this->partitions + offset2));
                 char* data = (char*)this->partitions;  // src: GUESS (medium)
-                written = (written & 0xFFFF0000) | _rotr16(*(unsigned short*)(data + offset2 + 2), 8);
-                *(unsigned short*)(data + offset2 + 2) = written;
+                *(unsigned short*)(data + offset2 + 2) = _rotr16(*(unsigned short*)(data + offset2 + 2), 8);
             } while (idx < (unsigned int)this->numPartitions);
         }
     }
-    return written;
 }
 
 // sub_140ef6310  name: BSDismemberSkinInstance::IsEqual  // src: COMMONLIB (vtable slot 0x1c: bool IsEqual(NiObject* a_object) override)
@@ -425,7 +410,7 @@ void* BSDismemberSkinInstance::Destruct() {
     DismemberPartitionEntry* partitions = this->partitions;
     if (partitions) {
         // one-time init of the memory manager before freeing the partition array
-        MemoryManager::Instance().Deallocate(partitions, false);
+        FreeGameBlock(partitions);
         this->partitions = 0;
         this->numPartitions = 0;
     }
@@ -441,7 +426,7 @@ char* BSDismemberSkinInstance::DeletingDtor(unsigned int flags /* src: GUESS (hi
     DismemberPartitionEntry* partitions = this->partitions;
     if (partitions) {
         // one-time init of the memory manager before freeing
-        MemoryManager::Instance().Deallocate(partitions, false);
+        FreeGameBlock(partitions);
         this->partitions = 0;
         this->numPartitions = 0;
     }

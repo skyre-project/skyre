@@ -1,11 +1,13 @@
 // name: MapMarker::SetMarkerDescription  // src: LE_MAP (?SetMarkerDescription@MapMarker@@SAXAAVGFxValue@@ABV?$BSTArray@VMapMarker@@VBSTArrayHeapAllocator@@@@IPAVGFxMovieView@@@Z, matched by unique string "SetDescription")
 // sub_140999d20: fills the map marker description ("SetDescription") for the marker under the cursor
+#include "default_objects.h"
 #include "types/NiRefObject.h"
 #include "types/BGSLocation.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_140999d20_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -50,19 +52,10 @@ extern "C" unsigned int GFxValue_ObjectInterface_GetArraySize(char* a, char* b);
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" char GFxValue_ObjectInterface_RemoveElements(void* unused, char* o, unsigned start, int count);  // 140cf6f40
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
-extern "C" void dtor_14173c080();
 
 extern "C" int* DAT_1420ad3a0;
-extern "C" void* DAT_14219d848;
-extern "C" unsigned char DAT_14219de15;
-extern "C" int DAT_14219deb8;
-extern "C" void* DAT_14219d180;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 
@@ -220,17 +213,10 @@ extern "C" void sub_140999d20(Struct_140999d20_a1* descriptionHost /* src: GUESS
         if (entry->type18 == 0 && refPtr) {
             BGSLocation* obj = ((TESObjectREFR*)refPtr)->GetCurrentLocation();
             if (obj) {
-                if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-                    crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-                    if (Papyrus_ObjectReference_Say_guard == -1) {
-                        BGSDefaultObjectManager_ctor(&g_BGSDefaultObjectManager);
-                        crt_atexit(dtor_14173c080);
-                        crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-                    }
-                }
-                if (DAT_14219de15 && DAT_14219d848) {
+                BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
+                if (defaults->objectInit[DefaultObject::kKeywordClearableLocation] && (void*)defaults->objects[DefaultObject::kKeywordClearableLocation]) {
                     char* subObj = (char*)((Struct_140999d20_obj*)obj)->keywordForm;
-                    if ((*(unsigned char (**)(char*, void*))(*(uint64_t*)subObj + 0x20))(subObj, DAT_14219d848)) {
+                    if ((*(unsigned char (**)(char*, void*))(*(uint64_t*)subObj + 0x20))(subObj, (void*)defaults->objects[DefaultObject::kKeywordClearableLocation])) {
                         if ((unsigned char)obj->everCleared != 0) {
                             GFxTempVal tmp(sCleared);
                             MapMarker_AddDescriptionItem((char*)&descArray, nullptr, &tmp, movieView);

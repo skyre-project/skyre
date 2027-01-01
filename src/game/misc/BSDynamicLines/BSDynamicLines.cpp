@@ -19,6 +19,7 @@
 #include <intrin.h>
 #include <new>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 // Opaque_141570d50_dstData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141570d50_dstData;
@@ -267,26 +268,32 @@ void BSDynamicLines::CopyMembers_141570f10(BSDynamicLines* dst /* src: GUESS (me
     }
 }
 
+MADE_BY(BSLines, 0x178, 141570c10);
+namespace made {
+namespace {
+struct BSDynamicLines : BSLines {
+    __forceinline BSDynamicLines() {
+        ::BSDynamicLines* obj = (::BSDynamicLines*)this;  // src: GUESS (medium)
+        (*(void**)obj) = BSDynamicLines_vftable;
+        *(unsigned long long*)&obj->dynamicDataSize = 0;  // dynamicDataSize + dynamicDataAccessSpinLock zeroed as one 8-byte write
+        obj->dynamicDataAccessSpinLockLockCount = 0;
+        obj->dynamicData = nullptr;
+        obj->type = 0xd;
+    }
+};
+}
+}  // namespace made
+
 // sub_141571190  name: BSDynamicLines::CreateObject  // src: FO4_PDB (order: between 141570d50 and 141571350; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 205, here 201)
 // sub_141571190: cloned from sub_1415717b0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_141571190: allocate and init a BSDynamicLines object under a TLS tag scope (0x3d).
 // static
 BSDynamicLines* BSDynamicLines::CreateObject() {
     SKD_FN(141571190);
-    unsigned* slot = &tls_memContext;  // src: GUESS (medium) (TLS per-thread tag slot)
+    AutoMemContext context(MC_GB_SYSTEM);
     BSDynamicLines* result = nullptr;  // src: GUESS (high) (returned value)
     {
-        AutoMemContext tag(MC_GB_SYSTEM);  // src: GUESS (high) (RAII tag scope restored on exit)
-        BSDynamicLines* obj = (BSDynamicLines*)MemoryManager::Instance().Allocate(0x178, 0, 0);  // src: GUESS (high) (allocated object, size 0x178)
-        if (obj) {
-            obj->Construct_141570c10();
-            (*(void**)obj) = BSDynamicLines_vftable;
-            *(unsigned long long*)&obj->dynamicDataSize = 0;  // dynamicDataSize + dynamicDataAccessSpinLock zeroed as one 8-byte write
-            obj->dynamicDataAccessSpinLockLockCount = 0;
-            obj->dynamicData = nullptr;
-            obj->type = 0xd;
-            result = obj;
-        }
+        result = (BSDynamicLines*)new made::BSDynamicLines;
     }
     return result;
 }
@@ -355,20 +362,10 @@ long long BSDynamicLines::UpdateDynamicColors(char* outBuffer /* src: GUESS (low
 // static
 BSDynamicLines* BSDynamicLines::AllocateAndConstruct() {
     SKD_FN(1415717b0);
-    unsigned* slot = &tls_memContext;  // src: GUESS (medium) (TLS tag slot)
+    AutoMemContext context(MC_GB_SYSTEM);
     BSDynamicLines* r = nullptr;  // src: GUESS (high) (return value)
     {
-        AutoMemContext tag(MC_GB_SYSTEM);  // src: GUESS (medium) (scoped tag restore)
-        BSDynamicLines* obj = (BSDynamicLines*)MemoryManager::Instance().Allocate(0x178, 0, 0);  // src: GUESS (medium)
-        if (obj) {
-            obj->Construct_141570c10();
-            (*(void**)obj) = BSDynamicLines_vftable;
-            *(unsigned long long*)&obj->dynamicDataSize = 0;
-            obj->dynamicDataAccessSpinLockLockCount = 0;
-            obj->dynamicData = nullptr;
-            obj->type = 0xd;
-            r = obj;
-        }
+        r = (BSDynamicLines*)new made::BSDynamicLines;
     }
     return r;
 }

@@ -22,16 +22,6 @@ struct Struct_141554f90_refObj {
 };
 static_assert(sizeof(Struct_141554f90_refObj) == 0xC, "Struct_141554f90_refObj layout");
 }
-namespace {
-// Struct_141554f90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of ImageSpaceTexture at the same offsets
-struct Struct_141554f90_self {
-    void* texture;                        // 00
-    int renderTarget;                          // 08
-    unsigned int depthBuffer;                 // 0C
-};
-static_assert(sizeof(Struct_141554f90_self) == 0x10, "Struct_141554f90_self layout");
-}
 extern "C" char DAT_143335600[];
 namespace {
 struct EntryRef {
@@ -72,7 +62,7 @@ static_assert(sizeof(Struct_1415550d0_self) == 0x18, "Struct_1415550d0_self layo
 void ImageSpaceTexture::SetTextureRenderTarget(int value /* src: GUESS (low) */) {
     SKD_FN(141554f40);
     ImageSpaceTexture* self = (ImageSpaceTexture*)this;
-    self->unk08 = value;
+    self->renderTarget = value;
     Struct_141554f40_obj* obj = (Struct_141554f40_obj*)*(char**)self;  // src: GUESS (medium) refcounted pointer held at +0
     if (obj) {
         *(void**)self = 0;
@@ -80,25 +70,24 @@ void ImageSpaceTexture::SetTextureRenderTarget(int value /* src: GUESS (low) */)
         if (refCountBefore == 1)
             ((NiRefObject*)obj)->DeleteThis();  // last reference: vtbl slot 1
     }
-    self->unk0C = -1;
+    self->depthBuffer = -1;
 }
 
 // sub_141554f90  name: ImageSpaceTexture::SetTextureDepthBuffer  // src: FO4_PDB (matched by hand, confidence: medium: body, callers; ImageSpaceTexture::SetTextureDepthBuffer: the counterpart of SetTextureRenderTarget beside it: stores the number of a depth buffer and sets the render target to -1)
 // Releases refcounted ptr at +0 (vtbl slot 1 on last ref), sets +8 = -1 and +0xC = arg.
 unsigned long long ImageSpaceTexture::SetTextureDepthBuffer(unsigned value /* src: GUESS (low) */) {
     SKD_FN(141554f90);
-    Struct_141554f90_self* self /* src: GUESS (high) object whose +0 holds the refcounted ptr */ = (Struct_141554f90_self*)this;
     unsigned long long result = 0xFFFFFFFFull;  // src: GUESS (medium) return value, defaults to -1
-    self->renderTarget = -1;
-    volatile Struct_141554f90_refObj* refObj = (Struct_141554f90_refObj*)self->texture;  // src: GUESS (medium) refcounted object at +0
+    this->renderTarget = -1;
+    volatile Struct_141554f90_refObj* refObj = (Struct_141554f90_refObj*)this->texture;  // src: GUESS (medium) refcounted object at +0
     if (refObj) {
-        self->texture = 0;
+        this->texture = 0;
         result = (unsigned)_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);
         // Last reference dropped: call the object's slot-1 destructor/release.
         if ((int)result == 1)
             result = ((unsigned long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&refObj->unk00)->DeleteThis)(&refObj->unk00);
     }
-    self->depthBuffer = value;
+    this->depthBuffer = value;
     return result;
 }
 

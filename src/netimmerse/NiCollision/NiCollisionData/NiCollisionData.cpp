@@ -21,6 +21,7 @@
 #include "types/CollisionBvhNode.h"
 #include "types/NiCollisionTarget.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "new_object.h"
 
 MADE_BY(NiCollisionData, 0x78, 140f242c0);
@@ -203,20 +204,19 @@ void NiCollisionData::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f234e0);
     this->NiCollisionObject::SaveBinary(stream);
     // oStr is the binary output stream; its vtable slot 0x18 is the write call
-    int dataSize = 4;  // src: GUESS (medium)
     NiStreamSaveBinary(*stream, this->propagationMode);  // src: GUESS (medium)
-    dataSize = 4;
     NiStreamSaveBinary(*stream, this->collisionMode);  // src: GUESS (medium)
+    unsigned char present;
     if (this->modelABV) {
         // unk38 is an optional child: write a presence flag, then let the child save itself
-        *(unsigned char*)&dataSize = 1;
-        NiStreamSaveBinary(*stream, (const unsigned char*)(&dataSize), 1);
+        present = 1;
+        NiStreamSaveBinary(*stream, present);
         NiBoundingVolume* unk38Obj = (NiBoundingVolume*)this->modelABV;  // src: GUESS (medium)
         return (void)((*(int (**)(void*, void*))(*(char**)unk38Obj + 8))(unk38Obj, stream));
     }
     // no child: write a zero flag
-    *(unsigned char*)&dataSize = 0;
-    NiStreamSaveBinary(*stream, (const unsigned char*)(&dataSize), 1);
+    present = 0;
+    NiStreamSaveBinary(*stream, present);
     return;
 }
 
@@ -285,9 +285,9 @@ long long NiCollisionData::Destruct() {
     SKD_FN(140f23800);
     (*(void**)this) = NiCollisionData_vftable;
     Opaque_140f23800_buf60* buf60 = (Opaque_140f23800_buf60*)this->worldVertex;  // src: GUESS (low) buffer at +0x60, freed first
-    MemoryManager::Instance().Deallocate(buf60, false);
+    FreeGameBlock(buf60);
     Opaque_140f23800_buf68* buf68 = (Opaque_140f23800_buf68*)this->worldNormal;  // src: GUESS (low) buffer at +0x68, freed second
-    MemoryManager::Instance().Deallocate(buf68, false);
+    FreeGameBlock(buf68);
     NiBoundingVolume* obj38 = (NiBoundingVolume*)this->modelABV;  // src: GUESS (low) owned object, released via slot 2
     if (obj38)
         (*(void (**)(void*, int))(*(char**)obj38 + 0x10))(obj38, 1);
@@ -403,7 +403,7 @@ NiCollisionData* NiCollisionData::Construct_140f242c0() {
 namespace {
 // free through the memory manager, initialising it on first use
 inline void FreeCollisionBlock140f24670(void* block) {
-    MemoryManager::Instance().Deallocate(block, false);
+    FreeGameBlock(block);
 }
 struct CollisionObjectBase140f24670 {
     ~CollisionObjectBase140f24670() { ((void (*)(void* self))NiCollisionObject_dtor)(this); }
@@ -472,7 +472,7 @@ void NiCollisionData::DestroyWorldVertices() {
     SKD_FN(140f23920);
     Opaque_140f23800_buf60* block = (Opaque_140f23800_buf60*)this->worldVertex;  // src: GUESS (medium) (value of unk60 being freed)
     // MemoryManager::Deallocate, not aligned
-    MemoryManager::Instance().Deallocate(block, false);
+    FreeGameBlock(block);
     this->worldVertex = 0;
     // byte store: only the low byte of unk70 is cleared
     *(unsigned char*)&this->worldVerticesNeedUpdate = 0;
@@ -483,11 +483,7 @@ void NiCollisionData::DestroyWorldVertices() {
 void NiCollisionData::DestroyWorldNormals() {
     SKD_FN(140f239b0);
     Opaque_140f23800_buf68* buffer = (Opaque_140f23800_buf68*)this->worldNormal;  // src: GUESS (medium)
-    try {
-        MemoryManager::Instance().Deallocate(buffer, false);
-    } catch (...) {
-        throw;
-    }
+    FreeGameBlock(buffer);
     this->worldNormal = nullptr;
     ((Struct_140f239b0_self*)this)->unk71 = 0;
 }

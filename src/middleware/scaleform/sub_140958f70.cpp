@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 // Opaque_140958f70_str: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140958f70_str;
@@ -60,7 +61,7 @@ struct RawBuf {
     __forceinline ~RawBuf() {
         void* b = p;
         if (b) {
-            MemoryManager::Instance().Deallocate(b, false);
+            FreeGameBlock(b);
             p = nullptr;
         }
     }

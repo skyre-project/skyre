@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_140362ab0_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -77,22 +78,6 @@ static_assert(sizeof(Struct_140362ab0_t) == 0x68, "Struct_140362ab0_t layout");
 }
 
 namespace {
-// Struct_140362ab0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140362ab0_node {
-    unsigned char _pad_0[0x48];
-    float unk48;  // 48
-    unsigned char _pad_4C[0xC];
-    float unk58;  // 58
-    unsigned char _pad_5C[0xC];
-    float unk68;                        // 68
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
-};
-static_assert(sizeof(Struct_140362ab0_node) == 0x78, "Struct_140362ab0_node layout");
-}
-
-namespace {
 struct TES;
 // ONE stack object in retail (rbp-0x60): allocator +0, data +8, capacity +0x10, size +0x18 (the size sub-object is
 // what sub_140ce0970 / sub_140ce09f0 / sub_140ce0ca0 get; sub_1401e90f0 gets the whole array).
@@ -123,12 +108,8 @@ extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsig
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
 
 extern "C" void* vtbl_1417e1408;
 extern "C" void* vtbl_1417efb40;
@@ -140,11 +121,8 @@ extern "C" __m128 DAT_1419ba670;
 extern "C" float DAT_141b5bf14;
 extern "C" uint64_t DAT_14219ded8;
 extern "C" unsigned int DAT_14219e55c;
-extern "C" unsigned int DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
 extern "C" unsigned int DAT_1421a4280[];
 extern "C" char* DAT_1432303b8;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 
@@ -267,16 +245,9 @@ extern "C" unsigned int* sub_140362ab0(unsigned int* outRef /* src: GUESS (mediu
     pts[1] = pos[1];
     pts[2] = pos[2];
 
-    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            MersenneTwister_ctor((char*)g_MersenneTwister);
-            crt_atexit(AtExit_SharedRandomGenerator);
-            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-        }
-    }
+    BSRandom* random = QInstance<BSRandom>();
 
-    unsigned int rval = BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFF);
+    unsigned int rval = BSRandom_UnsignedInt(random, 0xFFFFFFFF);
     float angle = (float)(int64_t)rval * kFloat_1p828648em10;
     float baseZ = pos[2];
 

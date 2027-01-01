@@ -1,5 +1,6 @@
 // BGSProcedureWander: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureWander.h
+#include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
 #include "types/BGSPackageDataList.h"
 #include "types/BGSProcedureFleeExecState.h"
@@ -91,19 +92,6 @@ struct Struct_140494b80_inner {
 static_assert(sizeof(Struct_140494b80_inner) == 0x10, "Struct_140494b80_inner layout");
 }
 
-namespace {
-// Struct_140494c00_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140494c00_state {
-    unsigned char _pad_0[0x8];
-    void* unk08;  // 08
-    unsigned char _pad_10[0x4];
-    float unk14;  // 14
-    unsigned char _pad_18[0x8];
-    unsigned char unk20;  // 20
-    unsigned char _pad_21[0x7];
-};
-static_assert(sizeof(Struct_140494c00_state) == 0x28, "Struct_140494c00_state layout");
-}
 extern "C" long long BGSProcedureBase_ParameterArray_GetParam(void* self, unsigned index, BGSPackageDataList* ctx);  // 14045c380
 extern "C" __int64 BGSProcedureWanderExecState_ProcessHigh(void* a, void* b, bool c);  // 140495370
 extern "C" __int64 BGSProcedureWanderExecState_ProcessLow(void* a, void* b, bool c);  // 140495d10
@@ -113,28 +101,10 @@ extern "C" char DAT_1418d2c08[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // Opaque_140494cd0_factoryEntry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140494cd0_factoryEntry;
-namespace {
-// Struct_140494cd0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140494cd0_tlsBlock {
-    unsigned char _pad_0[0x2A08];
-    unsigned int tlsCount;  // 2A08  src: GUESS (low)
-    unsigned char _pad_2A0C[0x4];
-};
-static_assert(sizeof(Struct_140494cd0_tlsBlock) == 0x2A10, "Struct_140494cd0_tlsBlock layout");
-}
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long self, long long* key, long long* value);  // 14045c9f0
-extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_AutoRegisterFactory_8bbf0(void);  // 14178bbf0
 extern "C" char DAT_1431eca30[];
-extern "C" int DAT_1431eca40;
-extern "C" unsigned int DAT_14369a278;
-extern "C" void* DAT_1420b22c0;
 extern "C" char DAT_1418d2e08[];
 
 // sub_140494aa0  name: BGSProcedureWander::Process  // src: LE_MAP (?Process@BGSProcedureWander@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xc of BGSProcedureWander)
@@ -237,37 +207,14 @@ BGSProcedureWander* BGSProcedureWander::DeletingDtor(unsigned int deleteFlags /*
 // static
 void BGSProcedureWander::InitSDM() {
     SKD_FN(140494cd0);
-    try {
-        char* fixedStr[1];  // src: GUESS (medium) BSFixedString out-param for "Wander"
-        Opaque_140494cd0_factoryEntry* factoryEntry;  // src: GUESS (medium) pointer to the static factory slot
-        ProcedureFactory::CreatorMap* entry;  // src: GUESS (medium) factory object + 8 passed to registration
-        char** nameStr;  // src: GUESS (medium) fixed string returned by ctor
-        unsigned int tlsIndex;  // src: GUESS (medium) TLS slot index for this thread
-        Struct_140494cd0_tlsBlock* tlsBlock;  // src: GUESS (medium) per-thread data block
-        unsigned int tlsCount;  // src: GUESS (low) per-thread counter at +0x2a08
+    char* fixedStr[1];  // src: GUESS (medium) BSFixedString out-param for "Wander"
+    char** nameStr;  // src: GUESS (medium) fixed string returned by ctor
 
-        // BSFixedString::ctor8 builds "Wander"
-        nameStr = BSFixedString_ctor_b0f90(fixedStr, "Wander");
-        BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_ProcedureTypeName, (char*)nameStr);
-        // BSFixedString::Release on the temporary
-        BSFixedString_Release((clib::BSFixedString*)fixedStr);
-        tlsIndex = g_tls_index;
-        tlsBlock = (Struct_140494cd0_tlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];
-        tlsCount = tlsBlock->tlsCount;
-        // Init_thread guard: run registration only once
-        if (BGSProcedureWander_InitSDM_guard > (int)tlsCount) {
-            crt_Init_thread_header(&BGSProcedureWander_InitSDM_guard);
-            if (BGSProcedureWander_InitSDM_guard == -1) {
-                factoryEntry = (Opaque_140494cd0_factoryEntry*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_33;
-                // ProcedureFactory::GetSingleton, then BSTScatterTable::InsertOrAssign
-                entry = &((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators;
-                BSTScatterTable_InsertOrAssign_5c9f0((long long)entry, (long long*)BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_ProcedureTypeName, (long long*)&factoryEntry);
-                g_AutoRegisterFactory_BSFixedString_IProcedure_256_33 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_32;
-                crt_atexit(AtExit_AutoRegisterFactory_8bbf0);  // register atexit dtor
-                crt_Init_thread_footer(&BGSProcedureWander_InitSDM_guard);
-            }
-        }
-    } catch (...) {
-        throw;
-    }
+    // BSFixedString::ctor8 builds "Wander"
+    nameStr = BSFixedString_ctor_b0f90(fixedStr, "Wander");
+    BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_ProcedureTypeName, (char*)nameStr);
+    // BSFixedString::Release on the temporary
+    BSFixedString_Release((clib::BSFixedString*)fixedStr);
+    // Init_thread guard: run registration only once
+    static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_32);
 }

@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -140,7 +141,7 @@ __forceinline void BSString_Set(BSString* str, const char* src) {
             str->len = 0;
         }
         if (oldData != cur && oldData) {
-            MemoryManager::Instance().Deallocate(oldData, false);
+            FreeGameBlock(oldData);
         }
     }
 }
@@ -201,7 +202,7 @@ extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* magicItem /* src: G
                 descriptionOut->len = 0;
             }
             if (oldData != cur && oldData) {
-                MemoryManager::Instance().Deallocate(oldData, false);
+                FreeGameBlock(oldData);
             }
         }
     }

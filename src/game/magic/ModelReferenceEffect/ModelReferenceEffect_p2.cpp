@@ -21,6 +21,7 @@
 #include <windows.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_RelGuard_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -28,14 +29,6 @@ struct Struct_RelGuard_p {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x8];  // +20
     unsigned char unk28[0x8];  // 28
-};
-}
-
-namespace {
-// Struct_1405d82e0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1405d82e0_self {
-    unsigned int targetHandle;                 // 00  src: GUESS (medium)
-    unsigned char _pad_4[0xC];          // 04
 };
 }
 
@@ -282,13 +275,13 @@ void ModelReferenceEffect::UpdatePosition() {
 // sub_1405d82e0  name: ModelReferenceEffect::SetupAnimEventSinks  // src: COMMONLIB (vtable slot 0x8: bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph>& a_animGraph) override)
 bool ModelReferenceEffect::SetupAnimEventSinks(long long* animGraphRef /* src: GUESS (medium) */) {
     SKD_FN(1405d82e0);
-    SimpleAnimationGraphManagerHolder* self /* src: GUESS (medium) */ = (SimpleAnimationGraphManagerHolder*)(void*)this;
+    const WholeObject<ModelReferenceEffect, 0x48> self(this);  // called through the SimpleAnimationGraphManagerHolder part at 48
     long long animGraph = *animGraphRef;  // src: GUESS (medium) (value read from the smart pointer argument)
     if (!animGraph)
         return 0;
-    long long sinkBase = (((long long)self) == 0x48) ? 0 : (long long)self + 0x18;  // src: GUESS (low) (base offset of holder)
+    long long sinkBase = ((long long)this == 0x48) ? 0 : (long long)&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*self);  // src: GUESS (low) (base offset of holder)
     BSTEventSource_BSAnimationGraphEvent_RegisterSink((long long*)(animGraph + 0x68), sinkBase);
-    unsigned handle = *(unsigned*)&((Struct_1405d82e0_self*)self)[-1].targetHandle;  // src: GUESS (high) (target handle at self+0x38, passed by pointer to the lookup)
+    unsigned handle = self->target;  // src: GUESS (high) (target handle at self+0x38, passed by pointer to the lookup)
     long long smartPtr = 0;  // src: GUESS (medium) (out-param of the handle lookup)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&smartPtr);
     {

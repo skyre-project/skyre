@@ -2,6 +2,7 @@
 // Layout: types/GridCellArray.h
 #include "types/MemoryManager.h"
 #include "types/GridCellArray.h"
+#include "free_global_block.h"
 #include "skd_ints.h"
 struct TESDataHandler;
 
@@ -81,7 +82,7 @@ void GridCellArray::Destruct() {
     if ((unsigned char)TESDataHandler_GetClearingData(g_pTESDataHandler))
         TESObjectCELL_KillStatics();
     TESObjectCELL** cells = this->cells;
-    MemoryManager::Instance().Deallocate(cells, false);
+    FreeGameBlock(cells);
     return GridArray_dtor_26c20(this);
 }
 

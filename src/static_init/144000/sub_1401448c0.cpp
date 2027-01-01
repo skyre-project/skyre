@@ -2,6 +2,7 @@
 // Walks n 16-byte slots from index a2 in *a1, frees each non-null pointer via the MM and nulls the slot.
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 
@@ -12,7 +13,7 @@ extern "C" void sub_1401448c0(char** slotArray /* src: GUESS (medium) */, unsign
     do {
         void* p = *v;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
             *v = 0;
         }
         v += 2;

@@ -205,7 +205,7 @@ struct FixedStrings {
     clib::BSFixedString pathTweenerEnd;       // 5E8  BSFixedString
 
     // ---- class methods (classhdr.py) ----
-    static SKD_METHOD FixedStrings* GetSingleton();     // sub_1401544f0
+    static __declspec(noinline) FixedStrings* GetSingleton();     // sub_1401544f0
     SKD_METHOD char* Construct_140224be0();             // sub_140224be0
 };
 

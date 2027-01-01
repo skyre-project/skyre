@@ -70,19 +70,16 @@ NiObject* BSOrderedNode::CreateClone(void* kCloning /* name src: FO4_PDB */) {
 }
 
 // sub_1415702b0  name: BSOrderedNode::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_1415702b0: calls sub_140ee1560/sub_140eff4a0, dispatches vtable+0x10 into counter at [a2+0x298]+8, then sets/clears bit 0x2000 of [a1+0xF4] based on [a1+0x138]/[a1+0x134].
-unsigned int BSOrderedNode::LoadBinary_1415702b0(NiStream* stream) {
+void BSOrderedNode::LoadBinary_1415702b0(NiStream* stream) {
     SKD_FN(1415702b0);
     this->NiNode::LoadBinary(stream);
     NiBound_LoadBinary(&this->orderedBound, stream);
     NiStreamLoadBinary(*stream, this->useStaticBound);
     bool hasStaticBound = this->useStaticBound && this->orderedBound.radius != 0.0f;  // src: GUESS (medium) selects flag 0x2000
-    unsigned int result = this->flags & 0xFFFFDFFFu;
     unsigned int newFlags = this->flags | 0x2000u;  // src: GUESS (low)
     if (!hasStaticBound)
         newFlags = this->flags & 0xFFFFDFFFu;
     this->flags = newFlags;
-    return result;
 }
 
 // sub_141570370  name: BSOrderedNode::RegisterStreamables  // src: COMMONLIB (vtable slot 0x1a: bool RegisterStreamables(NiStream& a_stream) override)
@@ -94,7 +91,6 @@ bool BSOrderedNode::RegisterStreamables(NiStream* stream) {
 }
 
 // sub_141570390  name: BSOrderedNode::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_141570390: calls sub_140ee16e0 and sub_140eff500, then invokes obj->fn(obj+0x138, 1, &one, 1) and adds the result to obj->field8.
 void BSOrderedNode::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(141570390);
     this->NiNode::SaveBinary(kStream);

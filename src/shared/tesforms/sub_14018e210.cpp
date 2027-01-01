@@ -14,6 +14,7 @@
 #include <string.h>
 #include <ctype.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 extern "C" void crt_memcpy_s_0c240(void*, unsigned long long, void*, unsigned long long);  // 14010c240
@@ -49,7 +50,7 @@ __forceinline void Clear(clib::BSString* string) {
         string->data[0] = '\0';
         string->size = 0;
         if (old && old != string->data) {
-            MemoryManager::Instance().Deallocate(old, false);
+            FreeGameBlock(old);
         }
     } else if (string->data) {
         crt_memcpy_s_0c240(string->data, string->capacity, str_Empty_19, 0);

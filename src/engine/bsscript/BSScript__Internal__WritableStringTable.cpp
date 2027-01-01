@@ -163,8 +163,7 @@ void BSScript__Internal__WritableStringTable::Clear() throw(...) {
 // sub_1414ab550  name: BSScript::Internal::WritableStringTable::WriteString  // src: FO4_PDB (?WriteString@WritableStringTable@Internal@BSScript@@QEBA_NAEAVBSStorage@@AEBVBSFixedString@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.6, gap 5.1)
 unsigned BSScript__Internal__WritableStringTable::WriteString(SaveStorageWrapper* target /* src: GUESS (low) */, u64* key /* src: GUESS (high) */) {
     SKD_FN(1414ab550);
-    Struct_1414ab550* self /* src: GUESS (medium) */ = (Struct_1414ab550*)this;
-    Struct_1414ab550_map* map = (Struct_1414ab550_map*)self->unk08;  // src: GUESS (medium) hash table owner
+    Struct_1414ab550_map* map = (Struct_1414ab550_map*)this->strReferenceMap;  // src: GUESS (medium) hash table owner
     unsigned value = 0;  // src: GUESS (medium) found entry payload
     unsigned hash;  // src: GUESS (medium) CRC of *key
     BSCRC32_CRC_8Bytes(&hash, *key);
@@ -187,7 +186,7 @@ unsigned BSScript__Internal__WritableStringTable::WriteString(SaveStorageWrapper
 notfound:
     if (!found)
         return 0;
-    int mode = self->unk10;  // src: GUESS (high)
+    int mode = this->indexSize;  // src: GUESS (high)
     if (mode) {
         if (mode == 1)
             return BSStream_WriteUInt32(target, value) == 0;
@@ -255,14 +254,10 @@ void* BSScript__Internal__WritableStringTable::WritableStringTable(int value /* 
 void BSScript__Internal__WritableStringTable::AddToStringTable(void* const* name /* src: GUESS (low) */) {
     SKD_FN(1414ab270);
     BSScript__Internal__WritableStringTable* out /* src: GUESS (low) */ = (BSScript__Internal__WritableStringTable*)this;
-    try {
-        void* temp;  // src: GUESS (medium) temp string built from name, freed below
-        Opaque_1414ab270_built* built = (Opaque_1414ab270_built*)BSFixedString_ctor_b1040(&temp, (void*)name);  // src: GUESS (medium) returned temp handle
-        BSScriptHashTable_FindOrInsert(out, built);
-        BSFixedString_Release(&temp);  // retail 0x1414ab29e: rcx = &temp (rsp+0x50)
-    } catch (...) {
-        throw;
-    }
+    void* temp;  // src: GUESS (medium) temp string built from name, freed below
+    Opaque_1414ab270_built* built = (Opaque_1414ab270_built*)BSFixedString_ctor_b1040(&temp, (void*)name);  // src: GUESS (medium) returned temp handle
+    BSScriptHashTable_FindOrInsert(out, built);
+    BSFixedString_Release(&temp);  // retail 0x1414ab29e: rcx = &temp (rsp+0x50)
 }
 
 // sub_1414ab620  name: BSScript::Internal::WritableStringTable::WriteString  // src: LE_MAP (matched by hand, confidence: medium: body, callers; BSScript::Internal::WritableStringTable::WriteString: the second overload of the .obj, between the first and WriteStringCI: converts the string and calls the first)

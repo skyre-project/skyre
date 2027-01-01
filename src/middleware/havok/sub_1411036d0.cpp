@@ -91,7 +91,7 @@ struct TagScope {
 extern "C" void sub_1411036d0(hkPointToPathConstraintCinfo* self /* src: GUESS (medium) */, char* oldData /* src: GUESS (medium) */, Struct_1411036d0_a3* cloneOpts /* src: GUESS (medium) */) {
     Struct_1411036d0_v6* tlsBlock = (Struct_1411036d0_v6*)((void**)__readgsqword(0x58))[g_tls_index];
     TagScope tag((unsigned*)&tlsBlock->memContext, 0x32);
-    Struct_1411036d0_v8* unk08 = (Struct_1411036d0_v8*)self->unk08;
+    Struct_1411036d0_v8* unk08 = (Struct_1411036d0_v8*)self->constraintData;
     Struct_1411036d0_v4* pathConstraintData = (Struct_1411036d0_v4*)oldData;
     if (!oldData) {
         hkMemoryAllocator* allocator = (hkMemoryAllocator*)(*(void**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58));

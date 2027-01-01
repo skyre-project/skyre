@@ -15,6 +15,7 @@
 #include "ref_release.h"
 #include "global_names.h"  // global names
 #include <windows.h>
+#include "free_global_block.h"
 #include <stddef.h>
 struct Opaque_140eb46a0_cachedPtr;
 extern "C" void* DAT_1433017d8;
@@ -300,18 +301,14 @@ extern "C" __declspec(dllimport) int __cdecl _stricmp(const char*, const char*);
 // static
 void ArchiveManager::Shutdown() {
     SKD_FN(140eb46a0);
-    try {
-        Opaque_140eb46a0_cachedPtr* cachedPtr = (Opaque_140eb46a0_cachedPtr*)(ArchiveManager_sArchiveInvalidationFile);  // src: GUESS (medium)
-        if (cachedPtr) {
-            // once-flag value 2 means the MM singleton is already initialised
-            MemoryManager::Instance().Deallocate(cachedPtr, false);
-        }
-        cachedPtr = (Opaque_140eb46a0_cachedPtr*)(ArchiveManager_sMasterArchiveList);
-        if (cachedPtr) {
-            MemoryManager::Instance().Deallocate(cachedPtr, false);
-        }
-    } catch (...) {
-        throw;
+    Opaque_140eb46a0_cachedPtr* cachedPtr = (Opaque_140eb46a0_cachedPtr*)(ArchiveManager_sArchiveInvalidationFile);  // src: GUESS (medium)
+    if (cachedPtr) {
+        // once-flag value 2 means the MM singleton is already initialised
+        FreeGameBlock(cachedPtr);
+    }
+    cachedPtr = (Opaque_140eb46a0_cachedPtr*)(ArchiveManager_sMasterArchiveList);
+    if (cachedPtr) {
+        FreeGameBlock(cachedPtr);
     }
 }
 
@@ -567,7 +564,7 @@ void ArchiveManager::AddToFileList(Struct_140eb3600* nodeList /* src: GUESS (med
                         --nodeCount;
                     } while (nodeCount);
                 }
-                MemoryManager::Instance().Deallocate(matches, false);  // MemoryManager::Deallocate
+                FreeGameBlock(matches);  // MemoryManager::Deallocate
             }
         }
     }
@@ -677,29 +674,25 @@ char* ArchiveManager::TrimFileName(char* apFileName /* name src: FO4_PDB */) {
 void ArchiveManager::RegisterGlobalRefCountedObject() {
     SKD_FN(140eb4e20);
     ArchiveManager* obj /* src: GUESS (medium) */ = this;
-    try {
-        BArr* arr = (BArr*)ArchiveManager_pArchiveList;  // src: GUESS (medium)
-        if (arr) {
-            void** elems = arr->data;  // src: GUESS (medium)
-            __int64 count64 = (__int64)(unsigned)arr->count;  // src: GUESS (medium)
-            unsigned idx = 0;  // src: GUESS (medium)
-            // idx = current element count, computed as a pointer-span in 8-byte slots
-            if (arr->count)
-                idx = (((__int64)(elems + count64)) - (__int64)elems) >> 3;
-            BFunctor functor;  // src: GUESS (medium)
-            functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            functor.owner = arr;
-            bool grew = BSTArrayBase_InsertUninitialized(&arr->count, &functor, elems, arr->cap, idx, 8);  // src: GUESS (medium)
-            functor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
-            if (grew) {
-                arr->data[idx] = obj;
-                // AddRef on the appended object (refcount at +0x188)
-                if (obj)
-                    _InterlockedIncrement((volatile long*)((Struct_140eb4e20_obj*)obj)->refCount);
-            }
+    BArr* arr = (BArr*)ArchiveManager_pArchiveList;  // src: GUESS (medium)
+    if (arr) {
+        void** elems = arr->data;  // src: GUESS (medium)
+        __int64 count64 = (__int64)(unsigned)arr->count;  // src: GUESS (medium)
+        unsigned idx = 0;  // src: GUESS (medium)
+        // idx = current element count, computed as a pointer-span in 8-byte slots
+        if (arr->count)
+            idx = (((__int64)(elems + count64)) - (__int64)elems) >> 3;
+        BFunctor functor;  // src: GUESS (medium)
+        functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        functor.owner = arr;
+        bool grew = BSTArrayBase_InsertUninitialized(&arr->count, &functor, elems, arr->cap, idx, 8);  // src: GUESS (medium)
+        functor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (grew) {
+            arr->data[idx] = obj;
+            // AddRef on the appended object (refcount at +0x188)
+            if (obj)
+                _InterlockedIncrement((volatile long*)((Struct_140eb4e20_obj*)obj)->refCount);
         }
-    } catch (...) {
-        throw;
     }
 }
 

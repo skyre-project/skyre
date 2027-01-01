@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include "types/UI_element.h"
 #include "types/DownloadProgressBar.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -41,7 +42,7 @@ extern "C" void* sub_140119920(DownloadProgressBar* progressBar /* src: GUESS (m
     ReleaseEntryArray_0bf00((char*)&progressBar->callbacks);
     char* b = *(char**)&progressBar->unk78;
     if (b) {
-        MemoryManager::Instance().Deallocate(b, false);
+        FreeGameBlock(b);
         *(void**)&progressBar->unk78 = 0;
     }
     progressBar->UI_element::Destruct();

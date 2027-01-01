@@ -18,16 +18,16 @@ struct CombatTargetMap {
 
     // members: what the code uses; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0xC];
-    int32_t unk0C;                            // 0C  std::int32_t
+    int32_t tableCapacity;                    // 0C  std::int32_t  // src: GUESS (confidence: low) (the name its methods used for it)
     unsigned char _pad_10[0x4];
     uint32_t unk14;                           // 14  std::uint32_t
-    void* unk18;                              // 18
+    void* chainEnd;                           // 18  // src: GUESS (confidence: low) (the name its methods used for it)
     unsigned char _pad_20[0x8];
-    uint64_t unk28;                           // 28  std::uint64_t
+    uint64_t entries;                         // 28  std::uint64_t  // src: GUESS (confidence: low) (the name its methods used for it)
     uint8_t lock[8];                          // 30  std::uint8_t [0x8]  // src: FO4_PDB (confidence: medium) CombatTargetMap::Lock (old: unk30)
 };
-static_assert(offsetof(CombatTargetMap, unk0C) == 0x0C, "CombatTargetMap layout");
+static_assert(offsetof(CombatTargetMap, tableCapacity) == 0x0C, "CombatTargetMap layout");
 static_assert(offsetof(CombatTargetMap, unk14) == 0x14, "CombatTargetMap layout");
-static_assert(offsetof(CombatTargetMap, unk18) == 0x18, "CombatTargetMap layout");
-static_assert(offsetof(CombatTargetMap, unk28) == 0x28, "CombatTargetMap layout");
+static_assert(offsetof(CombatTargetMap, chainEnd) == 0x18, "CombatTargetMap layout");
+static_assert(offsetof(CombatTargetMap, entries) == 0x28, "CombatTargetMap layout");
 static_assert(offsetof(CombatTargetMap, lock) == 0x30, "CombatTargetMap layout");

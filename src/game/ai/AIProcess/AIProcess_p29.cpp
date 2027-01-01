@@ -294,14 +294,6 @@ struct Struct_1406f6560_owner_unk10 {
 };
 static_assert(sizeof(Struct_1406f6560_owner_unk10) == 0x2DA, "Struct_1406f6560_owner_unk10 layout");
 }
-namespace {
-// Struct_1406f6560_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406f6560_owner {
-    unsigned char _pad_0[0x10];
-    Struct_1406f6560_owner_unk10* high;  // 10  // src: FO4_PDB (confidence: medium) (AIProcess::pHigh)
-};
-static_assert(sizeof(Struct_1406f6560_owner) == 0x18, "Struct_1406f6560_owner layout");
-}
 extern "C" float Actor_IsPointDeepUnderWater(Actor* self, float thr, TESObjectCELL* p);  // 140685c30
 extern "C" TESPackage* Actor_GetCurrentPackage_a15c0(Actor* a);  // 1406a15c0
 extern "C" unsigned char Actor_Request360LOS(Actor* self, Actor* a, unsigned int b);  // 1406a2460
@@ -733,9 +725,8 @@ uint8_t AIProcess::fk03_GetParentByte472() {
 // sub_1406f6560: predicate over a1->+0x10 (object), a2 (candidate), and global 0x143230778; returns bool.
 bool AIProcess::CanForceGreet(Actor* candidate /* src: GUESS (medium) */) {
     SKD_FN(1406f6560);
-    Struct_1406f6560_owner* owner /* src: GUESS (low) */ = (Struct_1406f6560_owner*)this;
     bool ok = false;  // src: GUESS (low)
-    if (owner->high) {
+    if (this->high) {
         // global at DAT_1431a5720 gates the check; nonzero dword at +0x20 means it is disabled
         if ((int)((VATS*)VATS_pInstance)->mode == 0) {
             if (Actor_Request360LOS(candidate, g_pPlayer, 3u)) {
@@ -744,7 +735,7 @@ bool AIProcess::CanForceGreet(Actor* candidate /* src: GUESS (medium) */) {
                 if ((!linked || *(unsigned char*)((char*)Actor_GetCurrentPackage_a15c0(g_pPlayer) + 0x24) != 6) &&
                     (!shapeBits || shapeBits == 3) &&
                     Actor_IsPointDeepUnderWater(g_pPlayer, g_pPlayer->data.location.z, g_pPlayer->parentCell) < 0.875f &&
-                    ((((int)owner->high->unk2D8 + 1) & (int)0xfffffff7) == 0)) {
+                    ((((int)((Struct_1406f6560_owner_unk10*)this->high)->unk2D8 + 1) & (int)0xfffffff7) == 0)) {
                     unsigned flags = candidate->actorState1.lifeState;  // src: GUESS (medium)
                     if ((flags & 0x3c000) == 0 || (flags & 0x3c000) == 0xc000 || (flags & 0x3c000) == 0x1c000)
                         return true;

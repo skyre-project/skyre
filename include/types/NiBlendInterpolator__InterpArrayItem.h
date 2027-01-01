@@ -9,7 +9,7 @@
 struct NiStream;  // classhdr: method type
 struct NiBlendInterpolator__InterpArrayItem {
     SKD_METHOD void LoadBinary(NiStream* stream /* src: GUESS (high) */); // sub_140f5d110
-    SKD_METHOD int SaveBinary(void* ctx__p);            // sub_140f5d220
+    SKD_METHOD void SaveBinary(void* ctx__p);            // sub_140f5d220
     SKD_METHOD bool IsEqual(void* rhs__p);              // sub_140f5d340
     __declspec(noinline) void** ctor();                // sub_140f5d440
 

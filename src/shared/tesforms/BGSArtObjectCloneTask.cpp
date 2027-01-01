@@ -190,25 +190,21 @@ char BGSArtObjectCloneTask::RefreshCachedObject() {
 // BGSArtObjectCloneTask scalar dtor: reset vtables, release refcounted member, destroy subobjects, optional free.
 BGSArtObjectCloneTask* BGSArtObjectCloneTask::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14025d780);
-    try {
-        *(void**)this = BGSArtObjectCloneTask_vftable;
-        this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = BGSArtObjectCloneTask_vftable_BSResource_IEntryDB_PostFlushNotify;
-        this->artObject = 0;
-        // Drop our reference on the refcounted member; call its release slot when the count hits zero.
-        NiRefObject* refObj = (NiRefObject*)(*(void**)&this->entryCount);  // src: GUESS (medium)
-        if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
-            refObj->DeleteThis();
-        // Member at 0x58 is cleared via BSSmallArray::Clear.
-        BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear(&this->entryCapacity);  // src: GUESS (low)
-        BSResource_IEntryDB_PostFlushNotify_dtor(&this->__vftable_BSResource__IEntryDB__PostFlushNotify_);  // src: GUESS (low)
-        QueuedFile_dtor_c79a0((QueuedFile*)this);  // src: GUESS (low)
-        // Bit 0 of flags requests freeing the object itself (size 0x90).
-        if (flags & 1)
-            operator_delete_sized(this, 0x90);
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = BGSArtObjectCloneTask_vftable;
+    this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = BGSArtObjectCloneTask_vftable_BSResource_IEntryDB_PostFlushNotify;
+    this->artObject = 0;
+    // Drop our reference on the refcounted member; call its release slot when the count hits zero.
+    NiRefObject* refObj = (NiRefObject*)(*(void**)&this->entryCount);  // src: GUESS (medium)
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
+        refObj->DeleteThis();
+    // Member at 0x58 is cleared via BSSmallArray::Clear.
+    BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear(&this->entryCapacity);  // src: GUESS (low)
+    BSResource_IEntryDB_PostFlushNotify_dtor(&this->__vftable_BSResource__IEntryDB__PostFlushNotify_);  // src: GUESS (low)
+    QueuedFile_dtor_c79a0((QueuedFile*)this);  // src: GUESS (low)
+    // Bit 0 of flags requests freeing the object itself (size 0x90).
+    if (flags & 1)
+        operator_delete_sized(this, 0x90);
+    return this;  // src: GUESS (low)
 }
 
 // sub_14025d220  name: BGSArtObjectCloneTask::Create  // src: FO4_PDB (BGSArtObjectCloneTask::Create, grow rv6 G1)

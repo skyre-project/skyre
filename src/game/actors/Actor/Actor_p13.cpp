@@ -1302,19 +1302,15 @@ void Actor::RemoveExtraArrows3D() {
 // sub_1406acc10: returns false if flag bit1 of +0x204 set; else lock +0x88, test +0x70 idx 0xA9, unlock, return !result
 bool Actor::CanUseMount() {
     SKD_FN(1406acc10);
-    try {
-        if ((this->boolFlags >> 1) & 1)
-            return false;
-        BaseExtraList* extraListPtr = (BaseExtraList*)(&this->extraList);  // src: GUESS (low)
-        clib::BSReadWriteLock* lock = &this->extraList._lock;  // src: COMMONLIB (ExtraDataList::_lock)
-        BSReadWriteLock_LockForRead(lock);
-        bool isBlocked = BaseExtraList_HasExtra(extraListPtr, 0xA9u);  // src: GUESS (medium)
-        if (lock)
-            BSReadWriteLock_UnlockForRead(lock);
-        return !isBlocked;
-    } catch (...) {
-        throw;
-    }
+    if ((this->boolFlags >> 1) & 1)
+        return false;
+    BaseExtraList* extraListPtr = (BaseExtraList*)(&this->extraList);  // src: GUESS (low)
+    clib::BSReadWriteLock* lock = &this->extraList._lock;  // src: COMMONLIB (ExtraDataList::_lock)
+    BSReadWriteLock_LockForRead(lock);
+    bool isBlocked = BaseExtraList_HasExtra(extraListPtr, 0xA9u);  // src: GUESS (medium)
+    if (lock)
+        BSReadWriteLock_UnlockForRead(lock);
+    return !isBlocked;
 }
 
 // sub_1406ad910  name: Actor::UnloadRaceData  // src: FO4_PDB (Actor::UnloadRaceData, obj order: same position between paired neighbours, sim 0.73)
@@ -1626,36 +1622,32 @@ char Actor::SetSwimming(char enable /* src: GUESS (medium) */) {
     char(&reqStr28)[8] = req.s28;  // src: GUESS (low)
     char(&reqStr30)[0x28] = req.s30;  // src: GUESS (low)
     int& reqFlag58 = req.f58;  // src: GUESS (low)
-    try {
-        prevState = ActorState_DoGetMoveModeBits((char*)&static_cast<ActorState&>(*this), (char*)0x400);
-        flags = &static_cast<ActorState&>(*this);
-        if (enable)
-            ActorState_DoSetMoveModeBits((char*)flags, (char*)0x400);
-        else
-            ActorState_DoClearMoveModeBits((char*)flags, (char*)0x400);
-        // unchanged state: nothing to dispatch
-        if (prevState == enable)
-            return 1;
-        if (((char*)this) == (char*)TESObjectREFR_pPlayerRefr)
-            return PlayerControls_pInstance->DoAction(0x2B, 2);
-        defaultObjMgr = BGSDefaultObjectManager_func();
-        if (*((unsigned char*)((Struct_1406ae890_defaultObjMgr*)defaultObjMgr)->isDefaultObjectSet))
-            extraArg = ((Struct_1406ae890_defaultObjMgr*)defaultObjMgr)->swimAction;
-        else
-            extraArg = 0;
-        ((void (*)(void* self, int k, Actor* a, long long b, long long c))ActionInput_ctor)(&req, 2, this, extraArg, 0);
-        ((Obj * (*)(Obj * self)) ActionOutput_ctor)((Obj*)reqStr28);
-        reqFlag58 = 0;
-        reqBase[0] = (unsigned long long)TESActionData_vftable;
-        result = ((unsigned char (*)(char*))TESActionData_Process)((char*)&req);
-        reqBase[0] = (unsigned long long)BGSActionData_vftable;
-        BSFixedString_Release(reqStr30);
-        BSFixedString_Release(reqStr28);
-        ActionInput_dtor_f3900(&req);
-        return result;
-    } catch (...) {
-        throw;
-    }
+    prevState = ActorState_DoGetMoveModeBits((char*)&static_cast<ActorState&>(*this), (char*)0x400);
+    flags = &static_cast<ActorState&>(*this);
+    if (enable)
+        ActorState_DoSetMoveModeBits((char*)flags, (char*)0x400);
+    else
+        ActorState_DoClearMoveModeBits((char*)flags, (char*)0x400);
+    // unchanged state: nothing to dispatch
+    if (prevState == enable)
+        return 1;
+    if (((char*)this) == (char*)TESObjectREFR_pPlayerRefr)
+        return PlayerControls_pInstance->DoAction(0x2B, 2);
+    defaultObjMgr = BGSDefaultObjectManager_func();
+    if (*((unsigned char*)((Struct_1406ae890_defaultObjMgr*)defaultObjMgr)->isDefaultObjectSet))
+        extraArg = ((Struct_1406ae890_defaultObjMgr*)defaultObjMgr)->swimAction;
+    else
+        extraArg = 0;
+    ((void (*)(void* self, int k, Actor* a, long long b, long long c))ActionInput_ctor)(&req, 2, this, extraArg, 0);
+    ((Obj * (*)(Obj * self)) ActionOutput_ctor)((Obj*)reqStr28);
+    reqFlag58 = 0;
+    reqBase[0] = (unsigned long long)TESActionData_vftable;
+    result = ((unsigned char (*)(char*))TESActionData_Process)((char*)&req);
+    reqBase[0] = (unsigned long long)BGSActionData_vftable;
+    BSFixedString_Release(reqStr30);
+    BSFixedString_Release(reqStr28);
+    ActionInput_dtor_f3900(&req);
+    return result;
 }
 
 // sub_1406aec50  name: Actor::GetWantSprinting  // src: FO4_PDB (order: between 1406ae9c0 and 1406aeca0; position, no other candidate close, 1 direct neighbour paired; FO4 size 48, here 63)

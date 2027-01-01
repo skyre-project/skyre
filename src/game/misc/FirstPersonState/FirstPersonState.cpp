@@ -1,5 +1,6 @@
 // FirstPersonState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/FirstPersonState.h
+#include "default_objects.h"
 #include "types/ButtonEvent.h"
 #include "types/Struct_1407b5140.h"
 #include "types/ExtraDataList.h"
@@ -27,14 +28,8 @@
 #include "types/IAnimationGraphManagerHolder.h"
 #include "types/Actor.h"
 #include "array_element.h"
-
-namespace {
-// Struct_1408f54b0_self: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1408f54b0_self {
-    char* camera;                        // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];          // 08
-};
-}
+#include "singletons.h"
+#include "second_base.h"
 
 namespace {
 // Struct_1408f46d0_handleValid_obj: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -43,15 +38,6 @@ struct Struct_1408f46d0_handleValid_obj {
     unsigned int unk08;  // 08
 };
 static_assert(sizeof(Struct_1408f46d0_handleValid_obj) == 0xC, "Struct_1408f46d0_handleValid_obj layout");
-}
-
-namespace {
-// Struct_1408f46d0_this: the part of an object this function uses; src: SHAPE (a view, used as FirstPersonState by the code it comes from or goes to, field names from there)
-struct Struct_1408f46d0_this {
-    unsigned char _pad_0[0x20];
-    unsigned char __vftable_PlayerInputHandler_[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408f46d0_this) == 0x28, "Struct_1408f46d0_this layout");
 }
 
 namespace {
@@ -122,17 +108,12 @@ struct Actor;
 extern "C" float DAT_14331c460;
 extern "C" void PlayerCharacter_Show1stPerson(PlayerCharacter* self, unsigned char open);  // 140748d10
 extern "C" void PlayerControls_RegisterHandler(void* a, char* b, int c);  // 1407af240
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" ControlMap* DAT_1431a5690;
 extern "C" char* DAT_1431a5720;
 extern "C" float DAT_1420ba068;
 extern "C" float DAT_1420ba050;
 extern "C" float DAT_143275608;
 extern "C" float DAT_1420ba080;
-extern "C" int DAT_14219deb8;
-extern "C" unsigned char DAT_14219dd41;
-extern "C" TESGlobal* DAT_14219d1a8;  // class: TESGlobal (te: heap scan)
-extern "C" char DAT_14219d180[];
 extern "C" float DAT_1420ba110;
 extern "C" float DAT_1417ff7d0;
 extern "C" float DAT_14196c2f4;
@@ -151,9 +132,6 @@ extern "C" float DAT_141b5be2c;
 extern "C" float DAT_141b5be44;
 extern "C" void PlayerCamera_UpdateTargetLooking(char* self);  // 1408fb2e0
 extern "C" bool sub_1407517d0(char* a);
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
 extern "C" void DestroyDefaultObjectManagerAtExit();  // 14173c080
 extern "C" bool Actor_IsCasting(char* self, long long key);  // 1406d6780
@@ -252,7 +230,6 @@ struct Struct_1408f57c0_DAT_1431a5690 {
 };
 static_assert(sizeof(Struct_1408f57c0_DAT_1431a5690) == 0x124, "Struct_1408f57c0_DAT_1431a5690 layout");
 }
-extern "C" int DAT_14369a278;
 
 // sub_1408f46d0  name: FirstPersonState::Begin  // src: COMMONLIB (vtable slot 0x1: void Begin() override)
 // sub_1408f46d0: init routine; calls two helpers, copies 3 dwords from global, stores float defaults.
@@ -262,7 +239,7 @@ unsigned int FirstPersonState::Begin(unsigned char unused /* src: GUESS (low) */
     // Opens the player state via the global PlayerCharacter (SetOpenState).
     PlayerCharacter_Show1stPerson((PlayerCharacter*)g_pPlayer, 1);
     // 0x20 is the PlayerInputHandler subobject inside FirstPersonState.
-    char* inputHandler /* src: GUESS (low) */ = this ? (char*)((Struct_1408f46d0_this*)this)->__vftable_PlayerInputHandler_ : 0;
+    char* inputHandler /* src: GUESS (low) */ = this ? (char*)&this->__vftable_PlayerInputHandler_ : 0;
     PlayerControls_RegisterHandler(PlayerControls_pInstance, inputHandler, 0);
     this->cameraPitchOverride = false;
     PlayerCharacter* globalState /* src: GUESS (medium) */ = (PlayerCharacter*)g_pPlayer;
@@ -321,16 +298,9 @@ void FirstPersonState::Update() {
             }
         }
         float sittingLimit = fFirstPersonSittingAngleLimit_Camera;
-        if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-            if (Papyrus_ObjectReference_Say_guard == -1) {
-                BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-                crt_atexit(DestroyDefaultObjectManagerAtExit);
-                crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-            }
-        }
-        if (g_FirstPersonState_flag && g_pTESGlobal && g_pTESGlobal->value > 0.0f)
-            sittingLimit = g_pTESGlobal->value;
+        BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
+        if (defaults->objectInit[DefaultObject::kSittingAngleLimit] && (TESGlobal*)defaults->objects[DefaultObject::kSittingAngleLimit] && ((TESGlobal*)defaults->objects[DefaultObject::kSittingAngleLimit])->value > 0.0f)
+            sittingLimit = ((TESGlobal*)defaults->objects[DefaultObject::kSittingAngleLimit])->value;
         float negativeLimit = -sittingLimit;
         float sittingCopy = this->sittingRotation;
         if (sittingCopy <= sittingLimit) {
@@ -587,8 +557,7 @@ void FirstPersonState::GetTranslation(void* out__p /* src: GUESS (medium) */) {
 // sub_1408f5430: gated double vtable-pointer identity check against two global-object slots
 bool FirstPersonState::CanProcess(InputEvent* event /* src: GUESS (medium) */) {
     SKD_FN(1408f5430);
-    PlayerInputHandler* self /* src: GUESS (medium) */ = (PlayerInputHandler*)this;
-    (void)((void*)self);
+    (void)this;
     bool matched = false;  // src: GUESS (medium)
     // Gate: only proceed when the global check passes.
     if (PlayerControls_IsPOVSwitchAllowed(PlayerControls_pInstance)) {
@@ -611,7 +580,7 @@ bool FirstPersonState::CanProcess(InputEvent* event /* src: GUESS (medium) */) {
 // sub_1408f8f40 is PlayerCamera::ForceThirdPerson (known name, comment use only).
 void* FirstPersonState::ProcessButton(float* input /* src: GUESS (low) */) {
     SKD_FN(1408f54b0);
-    FirstPersonState* self /* src: GUESS (low) */ = this;
+    const WholeObject<FirstPersonState, 0x20> self(this);  // called through the PlayerInputHandler part at 20
     void** handle;  // src: GUESS (low)
     UserEvents* cameraSingleton;  // src: GUESS (medium)
     UserEvents* singletonB;  // src: GUESS (low)
@@ -620,7 +589,7 @@ void* FirstPersonState::ProcessButton(float* input /* src: GUESS (low) */) {
         cameraSingleton = g_pUserEvents;
         handle = (void**)((InputEvent*)input)->QUserEvent();
         if (*handle == (void*)cameraSingleton->zoomOut.data) {
-            PlayerCamera_ForceThirdPerson(((Struct_1408f54b0_self*)self)[-1].camera);  // retail: mov rcx,[rsi-0x10] (the pointer stored there)
+            PlayerCamera_ForceThirdPerson((char*)self->camera);  // retail: mov rcx,[rsi-0x10] (the pointer stored there)
             return handle;  // src: GUESS (low)
         }
     }
@@ -631,27 +600,27 @@ void* FirstPersonState::ProcessButton(float* input /* src: GUESS (low) */) {
         rate = ((ButtonEvent*)input)->value;
         // self[0x6c] is the latch byte (FirstPersonState::unk6C region)
         if (rate == 0.0f || ((ButtonEvent*)input)->heldDownSecs != 0.0f) {
-            if (!*(char*)&self->currPitchOffsetMult)
+            if (!self->unk8C)
                 goto LABEL_16;
         } else {
-            *(char*)&self->currPitchOffsetMult = 1;
+            self->unk8C = 1;
             rate = ((ButtonEvent*)input)->value;
         }
         if (rate == 0.0f) {
             if (fTogglePOVDelay_Controls <= ((ButtonEvent*)input)->heldDownSecs) {
-                sub_1408f8ed0(((Struct_1408f54b0_self*)self)[-1].camera);
+                sub_1408f8ed0((char*)self->camera);
                 goto LABEL_16;
             }
             goto LABEL_16;
         }
         if (f1st3rdSwitchDelay_Camera <= ((ButtonEvent*)input)->heldDownSecs)
-            PlayerCamera_ForceThirdPerson(((Struct_1408f54b0_self*)self)[-1].camera);  // retail: mov rcx,[rsi-0x10] (the pointer stored there)
+            PlayerCamera_ForceThirdPerson((char*)self->camera);  // retail: mov rcx,[rsi-0x10] (the pointer stored there)
         goto LABEL_16;
     }
     return handle;  // src: GUESS (low)
 LABEL_16:
     if (((ButtonEvent*)input)->value == 0.0f && ((ButtonEvent*)input)->heldDownSecs >= 0.0f)
-        *(char*)&self->currPitchOffsetMult = 0;
+        self->unk8C = 0;
     return handle;  // src: GUESS (low)
 }
 
@@ -854,17 +823,9 @@ void FirstPersonState::UpdateSittingRotation() {
             }
         }
         float limit = fFirstPersonSittingAngleLimit_Camera;  // src: GUESS (medium) clamp bound, may be overridden below
-        ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) thread-local storage block
-        if (Papyrus_ObjectReference_Say_guard > tls[g_tls_index]->initThreadEpoch) {
-            ((void (*)(void* guard))crt_Init_thread_header)(&Papyrus_ObjectReference_Say_guard);
-            if (Papyrus_ObjectReference_Say_guard == -1) {
-                ((BGSDefaultObjectManager * (*)(void* self)) BGSDefaultObjectManager_ctor)(g_BGSDefaultObjectManager);
-                crt_atexit(DestroyDefaultObjectManagerAtExit);
-                ((void (*)(void* guard))crt_Init_thread_footer)(&Papyrus_ObjectReference_Say_guard);
-            }
-        }
-        if ((*(char*)&g_FirstPersonState_flag) && g_pTESGlobal && g_pTESGlobal->value > 0.0f)
-            limit = g_pTESGlobal->value;
+        BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
+        if ((defaults->objectInit[DefaultObject::kSittingAngleLimit]) && (TESGlobal*)defaults->objects[DefaultObject::kSittingAngleLimit] && ((TESGlobal*)defaults->objects[DefaultObject::kSittingAngleLimit])->value > 0.0f)
+            limit = ((TESGlobal*)defaults->objects[DefaultObject::kSittingAngleLimit])->value;
         float negLimit = -limit;  // src: GUESS (medium) symmetric lower bound
         float current = obj->sittingRotation;  // src: GUESS (medium) value after decay
         if (current <= limit) {

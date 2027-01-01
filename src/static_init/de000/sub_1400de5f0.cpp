@@ -1,6 +1,8 @@
 // name: hkVis_AutoRegisterFactory_StaticInit  // src: GUESS (confidence: medium) (TLS-guarded table init, registers factory by name, then atexit teardown; a static-init thunk)
 #include "creator_managers.h"
 
+extern "C" void* BSFixedString_ctor_b0f90(void* string, const char* text);  // 140eb0f90
+extern "C" void BSFixedString_Release(void* string);  // 140eb1100
 extern "C" auto_register::Creator DAT_14326fba0;
 extern "C" char DAT_141a08110[];
 extern "C" char DAT_141a08130[];

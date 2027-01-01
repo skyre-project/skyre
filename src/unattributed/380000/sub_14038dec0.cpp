@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_14038dec0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -29,16 +30,10 @@ static_assert(sizeof(Struct_14038dec0_nameRef) == 0x10, "Struct_14038dec0_nameRe
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);  // 14173dc40
 
 extern "C" int DAT_14209a204;
-extern "C" int DAT_14219e548;
-extern "C" char* DAT_14219e540;
 extern "C" char DAT_141b58020[];
-extern "C" unsigned int DAT_14369a278;
 
 namespace {
 struct Key {
@@ -83,15 +78,8 @@ extern "C" void sub_14038dec0(PlayerCharacter* ctx /* src: GUESS (low) */, int a
         const char* keyStr = str ? (const char*)str : (const char*)str_Empty_19;  // src: GUESS (medium)
         Key key(keyStr);  // src: GUESS (medium)
         if (!keyStr) {
-            if (PathFollowerStatePlayIdle_LoadGame_guard > *(int*)(((char*)((char**)__readgsqword(0x58))[g_tls_index]) + 0x2a08)) {
-                crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-                if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-                    BSFixedString_ctor_b0f90(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-                    crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
-                    crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-                }
-            }
-            BSFixedString_assign_b11e0(&key, &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
+            BSFixedString* emptyString = QEmptyString<BSFixedString>();
+            BSFixedString_assign_b11e0(&key, emptyString);
         }
         target->SetGraphVariableBool((long long*)&key, 1);
     }

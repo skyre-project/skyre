@@ -9,6 +9,7 @@
 #include <stddef.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 namespace {
 // Struct_140f92470_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -18,27 +19,13 @@ struct Struct_140f92470_block {
 };
 static_assert(sizeof(Struct_140f92470_block) == 0x10, "Struct_140f92470_block layout");
 }
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr /* src: GUESS (low) */, unsigned long long size /* src: GUESS (low) */, unsigned long long count /* src: GUESS (low) */, void(__cdecl* ctor)(void*) /* src: GUESS (low) */, void(__cdecl* dtor)(void*) /* src: GUESS (low) */);
-extern "C" void sub_140f92770(void* p /* src: GUESS (low) */);
-extern "C" void EmptyFunction_92780(void* p /* src: GUESS (low) */);
+
+MADE_BY_ARRAY(NiStepColorKey, 0x14, 140f92770, 140f92780);
 
 // sub_140f92470  name: NiStepColorKey::CreateArray  // src: FO4_PDB (?CreateArray@NiStepColorKey@@KAPEAVNiAnimationKey@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 3.4 above the next one)
 // Allocates a 0x14-stride array of a1 elements with a leading count qword, constructs it, returns payload.
 // static
 void* NiStepColorKey::CreateArray(unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f92470);
-    unsigned long long n = count;  // src: GUESS (medium)
-    unsigned long long hi;  // src: GUESS (high) (high half of 128-bit product)
-    unsigned long long lo = _umul128(0x14, n, &hi);  // src: GUESS (medium) (low half of 128-bit product)
-    unsigned long long size = hi ? ~0ULL : lo;  // src: GUESS (medium) (saturates on overflow)
-    unsigned long long total = size + 8;  // src: GUESS (medium) (size plus count header)
-    if (total < size)
-        total = ~0ULL;
-    Struct_140f92470_block* block = (Struct_140f92470_block*)MemoryManager::Instance().Allocate(total, 0, 0);  // src: GUESS (medium)
-    if (!block)
-        return nullptr;
-    block->count = n;
-    void* payload = &block->keys;  // src: GUESS (medium) (element data after count header)
-    EHVectorConstructorIterator(&block->keys, 0x14, n, sub_140f92770, EmptyFunction_92780);
-    return payload;  // src: GUESS (low)
+    return new made::NiStepColorKey[count];
 }

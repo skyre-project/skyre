@@ -103,7 +103,7 @@ struct NiStream {
     uint32_t link;                            // 2E4  std::uint32_t
     uint32_t postLink;                        // 2E8  std::uint32_t
     unsigned char _pad_2EC[0x4];
-    void* unk2F0;                             // 2F0
+    void* loadThread;                         // 2F0  // src: GUESS (confidence: low) (the name its methods used for it)
     void* backgroundLoadProcedure;            // 2F8  // src: GUESS (confidence: high) (holds the NiStream BackgroundLoadProcedure created for the load thread)
     uint32_t unk300;                          // 300  std::uint32_t
     uint32_t unk304;                          // 304  std::uint32_t
@@ -200,7 +200,7 @@ static_assert(offsetof(NiStream, backgroundLoadExitStatus) == 0x2DC, "NiStream l
 static_assert(offsetof(NiStream, load) == 0x2E0, "NiStream layout");
 static_assert(offsetof(NiStream, link) == 0x2E4, "NiStream layout");
 static_assert(offsetof(NiStream, postLink) == 0x2E8, "NiStream layout");
-static_assert(offsetof(NiStream, unk2F0) == 0x2F0, "NiStream layout");
+static_assert(offsetof(NiStream, loadThread) == 0x2F0, "NiStream layout");
 static_assert(offsetof(NiStream, backgroundLoadProcedure) == 0x2F8, "NiStream layout");
 static_assert(offsetof(NiStream, unk300) == 0x300, "NiStream layout");
 static_assert(offsetof(NiStream, unk304) == 0x304, "NiStream layout");

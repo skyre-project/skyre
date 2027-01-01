@@ -1,5 +1,6 @@
 // BSFaceGenAnimationData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSFaceGenAnimationData.h
+#include "static_fixed_name.h"
 #include "types/BSFaceGenKeyframe.h"
 #include "types/BSFaceGenKeyframeMultiple.h"
 #include "types/Struct_140423010.h"
@@ -383,11 +384,8 @@ void BSFaceGenAnimationData::UpdateBlinking(float deltaTime /* src: GUESS (mediu
 char* BSFaceGenAnimationData::Construct() {
     SKD_FN(1404237c0);
     BSFaceGenAnimationData* self /* src: GUESS (high) */ = this;
-    Struct_1404237c0_blk* blk = (Struct_1404237c0_blk*)*(char**)(__readgsqword(0x58) + (unsigned long long)_tls_index * 8);  // src: GUESS (medium) (TLS static block)
-    if (BSFaceGenAnimationData_guard > blk->initEpoch)
-        goto slow;
-back:
-    new ((char*)self) FaceGen(g_strFAD);
+    static StaticFixedName facialAnimationData("FAD");
+    new ((char*)self) FaceGen(&facialAnimationData);
 
     *(unsigned long long*)&(self->unk1A0) = 0;
     *(unsigned int*)&(self->unk1A8) = 0;
@@ -424,14 +422,6 @@ back:
     unsigned r = BSRandom_UnsignedInt(GetSharedRandomGenerator(), 0xFFFFFFFFu);  // src: GUESS (medium) (random roll)
     (self->eyesBlinkingTimer) = ((hi - lo) * (float)r) * kFloat_2p328306em10 + lo;  // initial blink timer
     return (char*)self;  // src: GUESS (low)
-slow:
-    crt_Init_thread_header(&BSFaceGenAnimationData_guard);
-    if (BSFaceGenAnimationData_guard == -1) {
-        BSFixedString_ctor_b0f90(g_strFAD, str_FAD);
-        crt_atexit((void*)dtor_141789d00);
-        crt_Init_thread_footer(&BSFaceGenAnimationData_guard);
-    }
-    goto back;
 }
 
 // sub_140423ae0  name: BSFaceGenAnimationData::~BSFaceGenAnimationData  // src: EXE (RTTI BSFaceGenAnimationData; destructor stores vtbl_1418bdcb8)

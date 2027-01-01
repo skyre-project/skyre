@@ -47,8 +47,8 @@ struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj);  // 140aa2770
 extern "C" char DAT_141827120[];
 extern "C" int DAT_143337880;
-extern "C" void* bhkWorldObject_LoadBinary(bhkWorldObject* a, NiStream* b);  // 1410477d0
-extern "C" short bhkWorldObject_SaveBinary(bhkWorldObject* object /* src: GUESS (low) */, NiStream* stream /* src: GUESS (medium) */);  // 141047980
+extern "C" void bhkWorldObject_LoadBinary(bhkWorldObject* a, NiStream* b);  // 1410477d0
+extern "C" void bhkWorldObject_SaveBinary(bhkWorldObject* object /* src: GUESS (low) */, NiStream* stream /* src: GUESS (medium) */);  // 141047980
 
 // sub_1402f9380  name: bhkEntity::~bhkEntity  // src: COMMONLIB (vtable slot 0x0: ~bhkEntity() override)
 // Calls sub_141082fd0, then sub_1415a743c(a1, 0x28) if (deleteFlags & 1); returns a1.
@@ -94,10 +94,10 @@ void bhkEntity::Kill(__int64 unused /* src: GUESS (low) */) {
 }
 
 // sub_141083110  name: bhkEntity::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_141083110: call sub_1410477d0; if byte [a2+0x20d]!=1, vcall slot 0x178 and rotate word at +0x2a by 8.
-void* bhkEntity::LoadBinary_141083110(NiStream* stream /* src: GUESS (high) */) {
+void bhkEntity::LoadBinary_141083110(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(141083110);
-    Struct_141083110_object* object = (Struct_141083110_object*)bhkWorldObject_LoadBinary(this, stream);  // src: GUESS (low)
+    bhkWorldObject_LoadBinary(this, stream);
+    Struct_141083110_object* object;  // src: GUESS (medium)
     // byte 0x20D of NiStream (just past inputFilePath) gates the post-load fixup
     if (stream->sourceIsLittleEndian != 1) {
         char flag;  // src: GUESS (low)
@@ -105,11 +105,9 @@ void* bhkEntity::LoadBinary_141083110(NiStream* stream /* src: GUESS (high) */) 
         uint16_t word = object->unk2A;  // src: GUESS (low)
         object->unk2A = _rotr16(word, 8);
     }
-    return object;  // src: GUESS (low)
 }
 
 // sub_141083160  name: bhkEntity::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_141083160: vtable-slot 0x178 lookup, conditional ROR8 swaps of word +0x2a around sub_141047980.
 void bhkEntity::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(141083160);
     char scratch;  // src: GUESS (low) out-param passed to vtable slot 0x2F
@@ -118,10 +116,9 @@ void bhkEntity::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     // stream byte at 0x20C acts as a flag; swap only when it is not 1
     if (((char*)stream)[0x20c] != 1)
         rec->unk2A = _rotr16(rec->unk2A, 8);
-    short result = bhkWorldObject_SaveBinary(this, stream);  // src: GUESS (medium) status word returned by callee
+    bhkWorldObject_SaveBinary(this, stream);
     if (((char*)stream)[0x20c] != 1) {
-        result = _rotr16(recSaved->unk2A, 8);
-        recSaved->unk2A = result;
+        recSaved->unk2A = _rotr16(recSaved->unk2A, 8);
     }
     return;
 }

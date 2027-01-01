@@ -106,14 +106,13 @@ struct NiPSysDragFieldModifier : public NiPSysFieldModifier {
     clib::NiPoint3 direction;                 // 54  NiPoint3  // src: GAMEBRYO_SRC +0x54 (old: unk54, unk58, unk5C)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void LoadBinary_140fab8e0(NiStream* stream /* src: GUESS (medium) */); // sub_140fab8e0
+    SKD_METHOD void SaveBinary_140fab8e0(NiStream* stream /* src: GUESS (medium) */); // sub_140fab8e0
     SKD_METHOD NiPSysDragFieldModifier* Construct_140fabab0(const char* name /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, float magnitude /* src: GUESS (low) */, float attenuation /* src: GUESS (low) */, char useMaxDistance /* src: GUESS (low) */, float maxDistance /* src: GUESS (low) */, char flag50 /* src: GUESS (low) */, unsigned int* src /* src: GUESS (medium) */); // sub_140fabab0
-    SKD_METHOD long long ProcessClone(NiCloningProcess* kCloning /* name src: FO4_PDB */);           // sub_140fac190
     SKD_METHOD NiPSysDragFieldModifier* Construct_140fac270(); // sub_140fac270
     SKD_METHOD NiPSysDragFieldModifier* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fac660
     SKD_METHOD unsigned long long CopyMembers_140fab800(NiPSysDragFieldModifier* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140fab800
-    static SKD_METHOD NiPSysDragFieldModifier* CreateObject(); // sub_140fab9d0
-    static SKD_METHOD float* Create();                  // sub_140fac590
+    static __declspec(noinline) NiPSysDragFieldModifier* CreateObject(); // sub_140fab9d0
+    static __declspec(noinline) float* Create();                  // sub_140fac590
 };
 
 static_assert(sizeof(NiPSysDragFieldModifier) == 0x60, "NiPSysDragFieldModifier layout");

@@ -88,20 +88,19 @@ __forceinline void UnlockSpin() {
 // sub_14116bbf0: updates audio category/entry state and dispatches state transition notifications
 void UI::UpdateFocusedEntry(void* target__p) {
     SKD_FN(14116bbf0);
-    Struct_1411693c0* self /* src: GUESS (high) */ = (Struct_1411693c0*)this;
     Node* target /* src: GUESS (medium) */ = (Node*)target__p;
     AutoMemContext tagScope(MC_UI_SYSTEM);  // src: GUESS (medium) RAII tag for the TLS allocation tag
 
     EntryGuard entry;  // src: GUESS (medium) current entry lookup result
-    BSTCRC32Map_Find(&self->menuMap[0], &g_pInterfaceStrings->cursorMenu, &entry);
+    BSTCRC32Map_Find(&this->menuMap, &g_pInterfaceStrings->cursorMenu, &entry);
 
     if (!target) {
         // Scan the node list under the spin lock for the best unflagged candidate.
         LockSpin();
 
-        unsigned int count = self->menuCount;  // src: GUESS (medium) node list count
-        for (Node** it = count ? (Node**)self->menuStack + (count - 1) : nullptr;  // src: GUESS (medium) iterator over node list
-             !target && it != (count ? (Node**)self->menuStack - 1 : nullptr);
+        unsigned int count = this->menuStack.size;  // src: GUESS (medium) node list count
+        for (Node** it = count ? (Node**)this->menuStack.data + (count - 1) : nullptr;  // src: GUESS (medium) iterator over node list
+             !target && it != (count ? (Node**)this->menuStack.data - 1 : nullptr);
              --it) {
             Node* cur = *it;  // src: GUESS (medium) node at iterator
             if (cur->prio < 0xBu && (cur->flags & 0x10000u) == 0)
@@ -129,7 +128,7 @@ check_second:
     bool hasFlag40;  // src: GUESS (medium) whether the re-checked entry has flag 0x40
     {
         EntryGuard probe;  // src: GUESS (medium) re-check of entry state
-        BSTCRC32Map_Find(&self->menuMap[0], &g_pInterfaceStrings->cursorMenu, &probe);
+        BSTCRC32Map_Find(&this->menuMap, &g_pInterfaceStrings->cursorMenu, &probe);
         hasFlag40 = probe.p && (probe.p->flags & 0x40u) != 0;
     }
 

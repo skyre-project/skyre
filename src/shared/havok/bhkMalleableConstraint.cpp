@@ -13,6 +13,7 @@
 #include <stdint.h>
 #include "types/NiStream.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_141090450_cinfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -37,13 +38,6 @@ extern "C" void bhkConstraint_CopyMembers(bhkSerializable* self, void* obj, void
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_143337a68;
 extern "C" char DAT_141864f78[];
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" char DAT_141a85b00[];
 extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, char* p);  // 141092320
 namespace {
@@ -104,27 +98,28 @@ long long bhkMalleableConstraint::DeletingDtor_141090310(long long unused /* src
     return bhkConstraint_dtor_91830(this);
 }
 
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkMalleableConstraint : bhkRefObject {
+    __forceinline bhkMalleableConstraint() {
+        void** obj = (void**)this;  // src: GUESS (medium)
+        obj[3] = 0;
+        obj[0] = bhkConstraint_vftable;
+        ++bhkConstraint_iCount;
+        obj[0] = bhkMalleableConstraint_vftable;
+        ++g_bhkMalleableConstraint_count;
+    }
+};
+}
+}  // namespace made
+
 // sub_141090350  name: bhkMalleableConstraint::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
 // sub_141090350: TLS-tagged allocation of a bhkMalleableConstraint, init, and attach via sub_141091ca0.
 void** bhkMalleableConstraint::AttachNewRefObject(void* arg /* src: GUESS (low) */) {
     SKD_FN(141090350);
-    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
-    int savedTag = *tagSlot;  // src: GUESS (medium)
-    *tagSlot = 0x32;
-    // restores the previous TLS tag when the function returns
-    TagScope tagGuard{tagSlot, savedTag};  // src: GUESS (low)
-    void** obj = (void**)MemoryManager::Instance().Allocate(0x20u, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        bhkRefObject_ctor(obj);
-        obj[3] = 0;
-        obj[0] = bhkConstraint_vftable;
-        ++bhkConstraint_iCount;
-        // the second vtable assignment replaces the first (most-derived vtable wins)
-        obj[0] = bhkMalleableConstraint_vftable;
-        ++g_bhkMalleableConstraint_count;
-    } else {
-        obj = nullptr;
-    }
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
+    void** obj = (void**)new made::bhkMalleableConstraint;  // src: GUESS (medium)
     SpinLock_Acquire();
     bhkConstraint_CopyMembers(this, obj, arg);
     SpinLock_Release();
@@ -178,7 +173,7 @@ void bhkMalleableConstraint::ReleaseSerializable(char release /* src: GUESS (med
 }
 
 // sub_1410906e0  name: bhkMalleableConstraint::LinkObject  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x19 of NiObject; 112 of 116 other sourced functions in this slot have the name)
-void* bhkMalleableConstraint::LinkObject_1410906e0(NiStream* stream /* src: GUESS (medium) */) {
+void bhkMalleableConstraint::LinkObject_1410906e0(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(1410906e0);
     char flag;  // src: GUESS (low)
     // virtual slot 0x2F is read here before the base-class load runs
@@ -186,7 +181,7 @@ void* bhkMalleableConstraint::LinkObject_1410906e0(NiStream* stream /* src: GUES
     this->bhkConstraint::LinkObject(stream);
     NiStream_GetNumberOfLinkIDs(stream);
     NiStream_GetObjectFromLinkID(stream);
-    return NiStream_GetObjectFromLinkID(stream);
+    NiStream_GetObjectFromLinkID(stream);
 }
 
 namespace {

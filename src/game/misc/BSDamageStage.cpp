@@ -24,18 +24,22 @@ extern "C" char DAT_141a6c628[];
 extern "C" void BSNiNode_dtor_05370(void* a);  // 141005370
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
+namespace made {
+namespace {
+struct BSDamageStage_2 : BSRangeNode {
+    __forceinline BSDamageStage_2() {
+        ::BSDamageStage* stage = (::BSDamageStage*)this;  // src: GUESS (low)
+        (*(void**)(stage)) = BSDamageStage_vftable;  // install BSDamageStage vtable
+    }
+};
+}
+}  // namespace made
+
 // sub_140fdfeb0  name: BSDamageStage::CreateClone  // src: FO4_PDB (BSDamageStage::CreateClone, vttail_end sim 0.78)
 // BSDamageStage factory: lazy-init MM, allocate 0x130 object, set vtable, call sub_140fdd480.
 BSDamageStage* BSDamageStage::CreateClone(NiCloningProcess* arCloneData /* name src: FO4_PDB */) {
     SKD_FN(140fdfeb0);
-    BSDamageStage* stage;  // src: GUESS (medium)
-    stage = (BSDamageStage*)MemoryManager::Instance().Allocate(0x130u, 0, 0);  // src: GUESS (low)
-    if (stage) {
-        stage->Construct();  // src: GUESS (low)
-        (*(void**)(stage)) = BSDamageStage_vftable;  // install BSDamageStage vtable
-    } else {
-        stage = 0;
-    }
+    BSDamageStage* stage = (BSDamageStage*)new made::BSDamageStage_2;  // src: GUESS (low)
     this->CopyMembers(stage, arCloneData);  // src: GUESS (low)
     return stage;  // src: GUESS (low)
 }

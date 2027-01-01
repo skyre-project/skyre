@@ -99,7 +99,7 @@ struct NiSkinData : public NiObject {
     uint32_t pad5C;                           // 5C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long SaveBinary_140f0db80(NiStream* stream); // sub_140f0db80
+    SKD_METHOD void SaveBinary_140f0db80(NiStream* stream); // sub_140f0db80
     SKD_METHOD NiSkinData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f0ebc0
     SKD_METHOD void** Destruct_140f0e240();             // sub_140f0e240
     __declspec(noinline) void FreeBoneVertData();                 // sub_140f0e720

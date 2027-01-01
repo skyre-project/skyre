@@ -12,6 +12,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 // Opaque_1404a0d70_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404a0d70_mem;
@@ -97,20 +98,20 @@ void TESFollowPackageData::SaveGame(void* buf__p /* src: GUESS (medium) */) {
         this->startLocation->SaveGame(buf);
 }
 
+MADE_BY(PackageLocation, 0x18, 1404a3370);
+
 // sub_1404a0f50  name: TESFollowPackageData::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x5 of TESPackageData; the LE vtable of the class has the same number of slots and this function there; 5 of 5 other sourced functions in this slot have the name)
 // sub_1404a0f50: read 4-byte header and flag from stream a2, allocate 0x18-byte object into a1+8 and initialise it.
 void TESFollowPackageData::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */) {
     SKD_FN(1404a0f50);
-    char bhasLocation /* name src: FO4_PDB */;  // name was: hasLocation (GUESS medium)
+    char bhasLocation;  // name was: hasLocation (GUESS medium)
     PackageLocation* location;  // src: GUESS (medium)
     // read the float radius header, then the presence flag
     loadBuffer->LoadDataEndian(&this->triggerRadius, 4);
     bhasLocation = 0;
     loadBuffer->LoadDataEndian(&bhasLocation, 1);
     if (bhasLocation) {
-        location = (PackageLocation*)MemoryManager::Instance().Allocate(0x18, 0, 0);
-        if (location)
-            location = (PackageLocation*)PackageLocation_ctor_a3370((char*)location);
+        location = (PackageLocation*)new made::PackageLocation;
         this->startLocation = location;
         location->LoadGame(loadBuffer);
     }

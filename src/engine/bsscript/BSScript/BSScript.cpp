@@ -27,6 +27,7 @@
 #include "types/_nested.h"
 #include "types/BSScript__IFunction.h"
 #include "types/BSScript__ObjectTypeInfo.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -36,7 +37,6 @@ struct Struct_141496e70_unk00 {
     unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
-extern "C" unsigned long DAT_14369a278;
 struct BSScript__Internal__VirtualMachine;
 struct MemoryManager;
 namespace {
@@ -82,10 +82,6 @@ extern "C" const char DAT_141b23ec0[];
 extern "C" const char* DAT_1420d64d0;
 extern "C" const char* DAT_1420d64d8;
 extern "C" void* DAT_1433d3818;
-extern "C" unsigned long long DAT_1433d3870;
-extern "C" int DAT_1433d3878;
-extern "C" unsigned long long DAT_1433d3880;
-extern "C" int DAT_1433d3888;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 __forceinline unsigned long long slen(const char* s) {
@@ -95,7 +91,6 @@ __forceinline unsigned long long slen(const char* s) {
     } while (s[i] != '\0');
     return i;
 }
-
 
 struct FixedStr {
     const char* data;
@@ -206,11 +201,6 @@ struct StrGuard {
 }
 extern "C" void BSScript_Array_dtor(void* a1) throw(...);
 namespace {
-struct ReleaseGuard {
-    ~ReleaseGuard() {}
-};
-}
-namespace {
 // Struct_1409c0d30_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c0d30_src {
     unsigned char _pad_0[0x8];
@@ -281,7 +271,7 @@ struct ObjGuard {
         long long b = p;
         if (b && !BSScript_Object_DecRef((BSScript__Object*)b)) {
             BSScript_Object_Dtor((Rec*)b);
-            MemoryManager::Instance().Deallocate((void*)b, false);
+            FreeGameBlock((void*)b);
         }
     }
 };
@@ -379,20 +369,8 @@ unsigned char BSScript::CreateVirtualMachine(void* refHolder__p, s64* outA /* sr
 // static
 void BSScript::FormatError(BSScript__Stack* apStack /* name src: FO4_PDB */, const char* asText /* name src: FO4_PDB */, int aeSeverity /* name src: FO4_PDB */, char* apOut /* name src: FO4_PDB */, unsigned auiStringSize /* name src: FO4_PDB */) {
     SKD_FN(14149ab10);
-    if (BSScript_FormatError_9ab10_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_FormatError_9ab10_guard);
-        if (BSScript_FormatError_9ab10_guard == -1) {
-            BSScript_FormatError_9ab10_static_qword = slen(g_BSScript_FormatError_9ab10_ptr);
-            crt_Init_thread_footer(&BSScript_FormatError_9ab10_guard);
-        }
-    }
-    if (BSScript_FormatError_9ab10_guard_2 > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_FormatError_9ab10_guard_2);
-        if (BSScript_FormatError_9ab10_guard_2 == -1) {
-            g_BSScript_FormatError_9ab10_qword = slen(g_BSScript_FormatError_9ab10_ptr_2);
-            crt_Init_thread_footer(&BSScript_FormatError_9ab10_guard_2);
-        }
-    }
+    static const u64 overflowMarkLength = slen(g_BSScript_FormatError_9ab10_ptr);
+    static const u64 stackHeaderLength = slen(g_BSScript_FormatError_9ab10_ptr_2);
     if (!apOut)
         return;
 
@@ -401,7 +379,7 @@ void BSScript::FormatError(BSScript__Stack* apStack /* name src: FO4_PDB */, con
     BSScript_ErrorLogger_SeverityAsString(aeSeverity, &sevStr.data);
 
     u64 sevLen = slen(sevStr.data);  // src: GUESS (medium) length of severity label
-    u64 minNeed = g_BSScript_FormatError_9ab10_qword + BSScript_FormatError_9ab10_static_qword + sevLen;  // src: GUESS (medium) space for fixed text
+    u64 minNeed = stackHeaderLength + overflowMarkLength + sevLen;  // src: GUESS (medium) space for fixed text
     u64 cap = auiStringSize;  // src: GUESS (medium) buffer capacity
     if (cap < minNeed) {
         if (auiStringSize)
@@ -434,7 +412,7 @@ void BSScript::FormatError(BSScript__Stack* apStack /* name src: FO4_PDB */, con
     }
 
     unsigned long long curLen = slen(apOut);  // src: GUESS (medium) current output length
-    u64 maxLen = cap - BSScript_FormatError_9ab10_static_qword;  // src: GUESS (medium) limit for appended frames
+    u64 maxLen = cap - overflowMarkLength;  // src: GUESS (medium) limit for appended frames
     bool overflow = curLen >= maxLen;  // src: GUESS (medium) true once no more text fits
     unsigned i = 0;  // src: GUESS (medium) frame loop index
     if (frames.arr.size > 0) {
@@ -851,7 +829,7 @@ long long BSScript::ClearEntries(void* self__p) {
             } while (count);
             entries = (Struct_140a18520_entries*)self->entries;
         }
-        MemoryManager::Instance().Deallocate(entries, false);
+        FreeGameBlock(entries);
         *(long long*)&self->count = 0;
         self->entries = 0;
         self->unk0C = 0;

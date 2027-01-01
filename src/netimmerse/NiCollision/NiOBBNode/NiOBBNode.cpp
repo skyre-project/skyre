@@ -11,6 +11,7 @@
 #include "game_memory.h"
 #include <utility>
 #include "ni_obb_tree.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct Opaque_140f3ebf0_defaultRet;
 extern "C" char DAT_141a513e0[];
@@ -68,11 +69,11 @@ struct NiPoint3 {
     }
 
     static __forceinline void operator delete[](void* p) noexcept {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 
     static __forceinline void operator delete(void* p) noexcept {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 };
 

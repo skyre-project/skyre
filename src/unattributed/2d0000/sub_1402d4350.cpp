@@ -2,6 +2,7 @@
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Frees every node of a sentinel-headed list, releasing each node's refcounted payload.
@@ -18,7 +19,7 @@ extern "C" void** sub_1402d4350(void*** list /* src: GUESS (medium) */) {
                 if (payload && _InterlockedExchangeAdd((volatile long*)&payload->_refCount, -1) == 1)
                     payload->DeleteThis();
                 // Lazily initialise the allocator once.
-                MemoryManager::Instance().Deallocate(cur, false);
+                FreeGameBlock(cur);
                 cur = next;
                 node = *list;
             } while (next != *list);

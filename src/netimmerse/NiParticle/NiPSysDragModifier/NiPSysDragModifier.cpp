@@ -30,6 +30,7 @@ struct Struct_NiPSysData_particleInfo_el {
 #include "global_names.h"  // global names
 #include "array_element.h"
 #include "new_object.h"
+#include "ni_clone_map.h"
 
 MADE_BY(NiPSysDragModifier, 0x50, 140fad1e0);
 namespace {
@@ -53,14 +54,6 @@ extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char DAT_141a62ca8[];
 extern "C" float* NiTransform_times(float* A /* src: GUESS (low) */, float* out /* src: GUESS (low) */, float* B /* src: GUESS (low) */);  // 1403059a0
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-namespace {
-struct MapNode {
-    void* key;
-    void* value;
-    MapNode* next;
-};
-}
 extern "C" float DAT_1420ced48;
 extern "C" float DAT_1420ced4c;
 extern "C" float DAT_1420ced50;
@@ -247,52 +240,13 @@ char NiPSysDragModifier::Update(float currentTime /* src: GUESS (medium) */, NiP
 
 // sub_140fad100  name: NiPSysDragModifier::ProcessClone  // src: FO4_PDB (NiPSysDragModifier::ProcessClone, vttail_end sim 0.74)
 void NiPSysDragModifier::ProcessClone(long long kCloning /* name src: FO4_PDB */) {
-    clib::BSTScatterTable* cloning = (clib::BSTScatterTable*)kCloning;
     SKD_FN(140fad100);
-    unsigned hash;  // src: GUESS (medium) (CRC32 of the object key)
-    NiPSysDragModifier* dragState;  // src: GUESS (low) (value mapped from this in the clone map)
-    char* buckets;  // src: GUESS (medium) (hash bucket array of the clone map)
-    NiAVObject* dragObj;  // src: GUESS (medium) (pkDragObj of this)
-    MapNode* node;  // src: GUESS (low) (chain walk for this)
-    MapNode* dragNode;  // src: GUESS (low) (chain walk for pkDragObj)
-    NiAVObject* dragValue;  // src: GUESS (low) (clone of pkDragObj from the map)
-    this->NiPSysModifier::ProcessClone((long long)cloning);
-    dragState = 0;
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);
-    buckets = (char*)cloning->entries;
-    if (buckets) {
-        node = ARRAY_ELEMENT(MapNode, buckets, (hash & (cloning->capacity - 1)));
-        if (node->next) {
-            while (node->key != (void*)this) {
-                node = node->next;
-                if (node == (MapNode*)cloning->sentinel)
-                    goto L7;
-            }
-            dragState = (NiPSysDragModifier*)node->value;
-        }
-    }
-L7:
-    dragObj = this->pkDragObj;
-    if (dragObj) {
-        BSCRC32_CRC_8Bytes(&hash, (unsigned long long)dragObj);
-        buckets = (char*)cloning->entries;
-        if (buckets) {
-            dragNode = ARRAY_ELEMENT(MapNode, buckets, (hash & (cloning->capacity - 1)));
-            if (dragNode->next) {
-                while (dragNode->key != dragObj) {
-                    dragNode = dragNode->next;
-                    if (dragNode == (MapNode*)cloning->sentinel)
-                        goto L12;
-                }
-                dragValue = (NiAVObject*)dragNode->value;
-                goto L13;
-            }
-        }
-    L12:
-        dragValue = this->pkDragObj;
-    L13:
-        dragState->pkDragObj = dragValue;
-    }
+    const NiCloningProcess& cloning = *(const NiCloningProcess*)kCloning;
+    this->NiPSysModifier::ProcessClone(kCloning);
+    NiPSysDragModifier* clone = nullptr;
+    NiCloneMapGetAt(cloning, this, clone);
+    if (this->pkDragObj)
+        clone->pkDragObj = NiCloneMapGet(cloning, this->pkDragObj);
 }
 
 // sub_140fad1e0  name: NiPSysDragModifier::NiPSysDragModifier  // src: LE_MAP (??0NiPSysDragModifier@@IAE@XZ, LE les pick agreed by les+leq, LE-FO4 name edge closes with the accepted FO4 pair (lever D))

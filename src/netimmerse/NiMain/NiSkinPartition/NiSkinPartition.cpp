@@ -210,7 +210,7 @@ extern "C" void NiSkinPartition_Partition_ReleaseBuffers(void*);  // 140f074d0
 extern "C" void NiSkinPartition_Partition_LoadBinary(char* elem, char* stream, void* v13);  // 140f075f0
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" int NiSkinPartition_Partition_SaveBinary(char* e, NiStream* ctx);  // 140f07b20
+extern "C" void NiSkinPartition_Partition_SaveBinary(char* e, NiStream* ctx);  // 140f07b20
 extern "C" unsigned int NiSkinPartition_Partition_GetStripLengthSum(void* p);  // 140f08160
 extern "C" void* NiObject_ctor(NiObject* self /* src: GUESS (low) */);  // 140edcbc0
 extern "C" char DAT_141a4bb08[];
@@ -236,31 +236,24 @@ extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 // 140edcbc0
 // sub_140f06bd0  name: NiSkinPartition::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// NiSkinPartition::LoadBinary (outer): reads count (u32 @+0x10), allocates count*0x50 partition array (@+0x18, ctor 140f07490/dtor 140f074d0),
-// for version >= 0x64 reads (totalVertexBytes u32, vertexStride u32, vertexDesc u64), builds the per-attribute element-size table,
-// reads the raw vertex block, hands it to BSShaderResourceManager (DAT_14331d7c0 vtbl[0x1e]), then loads each partition (sub_140f075f0).
-// NOTE the stream read functions are stored directly at stream+0x10 (no vtable indirection).
-// (draft: build per-slot descriptor table (0x50-byte records), allocate and dispatch via backend vtable.
+// the partitions; from version 0x64 the vertex data they share comes first, described by vertexDesc
 void NiSkinPartition::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f06bd0);
     NiObject_LoadBinary();
-    u64 totalVertexBytes;  // src: GUESS (medium)
+    unsigned totalVertexBytes;  // src: GUESS (medium)
     unsigned vertexStride;  // src: GUESS (medium)
     u64 vertexDesc;  // src: GUESS (medium)
-    u64* scratchSize;  // src: GUESS (low)
     unsigned attribSizes[80];  // src: GUESS (medium)
     NiStreamLoadBinary(*stream, this->numPartitions);
     unsigned partCount = this->numPartitions;  // src: GUESS (high)
     if (partCount) {
         u64 partCount64 = partCount;  // src: GUESS (medium)
-        totalVertexBytes = partCount;
         u64 mulHi;  // src: GUESS (low)
         u64 allocSize = _umul128(0x50ull, partCount, &mulHi);  // src: GUESS (medium)
         if (mulHi) allocSize = ~0ull;
         u64 allocBytes = allocSize + 8;  // src: GUESS (medium)
         if (allocBytes < allocSize) allocBytes = ~0ull;
         Struct_140f06bd0_allocBlock* allocBlock = (Struct_140f06bd0_allocBlock*)MemoryManager::Instance().Allocate(allocBytes, 0, 0);  // src: GUESS (medium)
-        scratchSize = (u64*)allocBlock;
         unsigned partIdx = 0;  // src: GUESS (high)
         char* partArray;  // src: GUESS (medium)
         if (allocBlock) {
@@ -273,7 +266,7 @@ void NiSkinPartition::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
         this->partitions.unk00 = partArray;
         Opaque_140f06bd0_vertexBlock* vertexBlock = nullptr;  // src: GUESS (medium)
         if (stream->header.version >= 0x64u) {
-            NiStreamLoadBinary(*stream, (unsigned&)totalVertexBytes);
+            NiStreamLoadBinary(*stream, totalVertexBytes);
             NiStreamLoadBinary(*stream, vertexStride);
             NiStreamLoadBinary(*stream, vertexDesc);
             this->vertexCount = (unsigned)totalVertexBytes / vertexStride;
@@ -326,8 +319,7 @@ void NiSkinPartition::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
             unsigned vertexBytes = totalVertexBytes;  // src: GUESS (medium)
             ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
             u64 vertexBuf = (u64)heap->Allocate(vertexBytes, 8);  // src: GUESS (medium)
-            NiBinaryStream* ioStream5 = stream->iStr;  // src: GUESS (low)
-            ioStream5->_absoluteCurrentPos += (((int (*)(char*, u64, unsigned int, unsigned int*, unsigned int))ioStream5->_readFn))((char*)ioStream5, vertexBuf, totalVertexBytes, attribSizes, attribIdx);
+            NiStreamRead(*stream, (void*)vertexBuf, totalVertexBytes, attribSizes, attribIdx);
             vertexBlock = (Opaque_140f06bd0_vertexBlock*)((void* (*)(char*, unsigned int, unsigned long long, unsigned long long))(*(const IRendererResourceManager_vtbl**)IRendererResourceManager_pInstance)->CreateSkinPartitionBuffer)(IRendererResourceManager_pInstance, totalVertexBytes, vertexBuf, vertexDesc);
             ScrapHeap* heap2 = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
             heap2->Deallocate(vertexBuf);
@@ -349,9 +341,7 @@ void NiSkinPartition::SaveBinary(NiStream* stream /* src: COMMONLIB (param a_str
     SKD_FN(140f07040);
     int writeSize;  // src: GUESS (low) byte count passed to stream write
     int stride;  // src: GUESS (low) derived from partition header value
-    int written;  // src: GUESS (medium) bytes-written result of stream calls
     NiObject_SaveBinary();
-    // Stream write goes through the NiBinaryStream vtable slot at +0x18; bytes-written is added to the stream counter at +8.
     writeSize = 4;
     NiStreamSaveBinary(*stream, this->numPartitions);
     Struct_140f07040_partitionData* partitionData = (Struct_140f07040_partitionData*)*(char**)&this->partitions;  // src: GUESS (medium) partition table pointer
@@ -368,9 +358,9 @@ void NiSkinPartition::SaveBinary(NiStream* stream /* src: COMMONLIB (param a_str
         tmpBuf->rawVertices = data;
         tmpBuf->unk08 = geom->unk28;
         NiStreamSaveBinary(*stream, (const unsigned char*)data, writeSize);
-        written = ((int (*)(char*, unsigned))operator_delete_sized)((char*)tmpBuf, 16);
+        ((int (*)(char*, unsigned))operator_delete_sized)((char*)tmpBuf, 16);
         for (unsigned idx = 0; idx < (unsigned)(int)this->numPartitions; idx++)
-            written = NiSkinPartition_Partition_SaveBinary((char*)&((Struct_NiSkinPartition_partitions_el*)(*(char**)&this->partitions))[(size_t)idx], stream);  // src: GUESS (low)
+            NiSkinPartition_Partition_SaveBinary((char*)&((Struct_NiSkinPartition_partitions_el*)(*(char**)&this->partitions))[(size_t)idx], stream);  // src: GUESS (low)
     }
     return;  // src: GUESS (low)
 }

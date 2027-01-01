@@ -1,5 +1,6 @@
 // name: bhkCharacterController::InitSDM  // src: LE_MAP (?InitSDM@bhkCharacterController@@SAXXZ, matched by unique string "CharacterBumper")
 // Lazy per-thread-slot static init for "CharacterBumper" string, then tail-call into sub_140ce2240.
+#include "static_fixed_name.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -15,13 +16,6 @@ extern "C" char* DAT_143337720;
 extern "C" char DAT_1433376c8[];
 
 extern "C" int sub_141063de0() throw(...) {
-    if (bhkCharacterController_InitSDM_guard > *(int*)(((char*)((void**)__readgsqword(0x58))[g_tls_index]) + 0x2a08)) {
-        crt_Init_thread_header(&bhkCharacterController_InitSDM_guard);
-        if (bhkCharacterController_InitSDM_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strCharacterBumper, "CharacterBumper");
-            crt_atexit(dtor_1417b3e00);
-            crt_Init_thread_footer(&bhkCharacterController_InitSDM_guard);
-        }
-    }
-    return BSCRC32_GenerateCRC_e2240((unsigned*)g_bhkCollisionFilter_isCollisionEnabled_7c720_data, g_strCharacterBumper, 1);
+    static StaticFixedName characterBumper("CharacterBumper");
+    return BSCRC32_GenerateCRC_e2240((unsigned*)g_bhkCollisionFilter_isCollisionEnabled_7c720_data, characterBumper.data, 1);
 }

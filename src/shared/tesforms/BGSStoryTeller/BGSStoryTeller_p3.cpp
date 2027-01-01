@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 extern "C" unsigned char TESQuest_GetAllMatchingInfos(void* self, void* m);  // 1403d90a0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
@@ -15,15 +16,8 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
-extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
+extern "C" unsigned int BSRandom_UnsignedInt(BSRandom* rng, unsigned int n);  // 140ce44e0
 extern "C" unsigned DAT_14219e55c;
-extern "C" unsigned DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct ArrAlloc {
@@ -104,15 +98,8 @@ TESTopicInfo* BGSStoryTeller::GetRunningQuestTopicInfo(unsigned topicId /* src: 
     unsigned n = arr.size;  // src: GUESS (medium) number of collected candidates
     TESTopicInfo* res;  // src: GUESS (medium) result node
     if (n) {
-        if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-            if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                MersenneTwister_ctor(g_MersenneTwister);
-                crt_atexit(AtExit_SharedRandomGenerator);
-                crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-            }
-        }
-        unsigned idx = BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFFu) % n;  // src: GUESS (medium) random pick index
+        BSRandom* random = QInstance<BSRandom>();
+        unsigned idx = BSRandom_UnsignedInt(random, 0xFFFFFFFFu) % n;  // src: GUESS (medium) random pick index
         res = (TESTopicInfo*)((char**)arr.data)[idx];
         picked = res;
     } else {

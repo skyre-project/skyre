@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 typedef uint64_t u64;
@@ -110,7 +111,7 @@ extern "C" void sub_1401e1710(BSStr* dst /* src: GUESS (medium) */, BSStr* out /
                 dst->len = 0;
             }
             if (oldData != curData && oldData) {
-                MemoryManager::Instance().Deallocate(oldData, false);
+                FreeGameBlock(oldData);
             }
         }
     }
@@ -169,7 +170,7 @@ extern "C" void sub_1401e1710(BSStr* dst /* src: GUESS (medium) */, BSStr* out /
                     }
                     out->len = setLen;
                     if (oldData2 != curData2 && oldData2) {
-                        MemoryManager::Instance().Deallocate(oldData2, false);
+                        FreeGameBlock(oldData2);
                     }
                 }
             }

@@ -54,7 +54,6 @@ struct MemoryManager;
 struct NiNode;
 
 // sub_140f15280  name: NiParticleMeshesData::LoadBinary  // src: FO4_PDB (NiParticleMeshesData::LoadBinary, vttail_end sim 1.00)
-// sub_140f15280: calls sub_140f137b0((NiParticlesData*)a1, a2) then tail-jumps to sub_140ee50f0(a2).
 void NiParticleMeshesData::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f15280);
     this->NiParticlesData::LoadBinary(stream);
@@ -62,7 +61,7 @@ void NiParticleMeshesData::LoadBinary(NiStream* stream /* src: GUESS (medium) */
 }
 
 // sub_140f152b0  name: NiParticleMeshesData::LinkObject  // src: FO4_PDB (NiParticleMeshesData::LinkObject, vttail_end sim 0.92)
-long long NiParticleMeshesData::LinkObject_140f152b0(NiStream* kStream /* name src: FO4_PDB */) {
+void NiParticleMeshesData::LinkObject_140f152b0(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f152b0);
     long long newRef;  // src: GUESS (medium)
     volatile NiNode* oldRef;  // src: GUESS (medium)
@@ -76,10 +75,9 @@ long long NiParticleMeshesData::LinkObject_140f152b0(NiStream* kStream /* name s
         if (oldRef) {
             newRef = (unsigned int)_InterlockedExchangeAdd((volatile long*)&*(volatile int*)&oldRef->_refCount, -1);
             if ((int)newRef == 1)
-                return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&(*(volatile long*)oldRef))->DeleteThis)(&(*(volatile long*)oldRef));
+                ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&(*(volatile long*)oldRef))->DeleteThis)(&(*(volatile long*)oldRef));
         }
     }
-    return newRef;  // src: GUESS (low)
 }
 
 // sub_140f15320  name: NiParticleMeshesData::RegisterStreamables  // src: FO4_PDB (NiParticleMeshesData::RegisterStreamables, vttail_end sim 1.00)
@@ -97,11 +95,9 @@ char NiParticleMeshesData::ProcessChildObject(NiStream* kStream /* name src: FO4
 }
 
 // sub_140f15370  name: NiParticleMeshesData::SaveBinary  // src: FO4_PDB (NiParticleMeshesData::SaveBinary, obj order: same position between paired neighbours, sim 0.92)
-// sub_140f15370: call sub_140f14060((NiParticlesData*)a1, a2), then tail-dispatch a2->vfunc[0x60](a2, a1->qword[0x90]).
 void NiParticleMeshesData::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f15370);
     this->NiParticlesData::SaveBinary(kStream);
-    // SaveLinkID slot (0x60 / 8 = 0x0C); the cast keeps the original tail-call signature.
     return (void)(kStream->SaveLinkID((NiObject*)(*(long long*)&this->particleMeshes)));
 }
 

@@ -9,6 +9,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_14049fcf0_dataList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -38,7 +39,6 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 struct MemoryManager;
 struct PackageLocation;
 // Opaque_14049f880_alloc: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14049f880_alloc;
 namespace {
 // Struct_14049f880_obj0: a record only this function uses (the mode-0 sub-object); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_14049f880_obj0 {
@@ -67,7 +67,6 @@ extern "C" long long sub_1404508f0(void* g);
 extern "C" void PackageLocation_SetLocType(PackageLocation* p, int v);  // 1404a3490
 extern "C" long long BGSPackageDataList_Add(char* self, void* p, unsigned char mode);  // 14044bf20
 extern "C" void BGSPackageDataList_DeleteData(void* self);  // 14044c300
-extern "C" PackageLocation* PackageLocation_ctor_a3370(void* a);  // 1404a3370
 
 // sub_14049ee70  name: TESCustomPackageData::~TESCustomPackageData  // src: LE_MAP (??1TESCustomPackageData@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void* TESCustomPackageData::Destruct() {
@@ -90,6 +89,8 @@ void* TESCustomPackageData::Destruct() {
     return TESPackageData_vftable;
 }
 
+MADE_BY(PackageLocation, 0x18, 1404a3370);
+
 // sub_14049f880  name: TESCustomPackageData::InitWaitForDialoguePackageData  // src: LE_MAP (order: between 14049f730 and 14049f9a0, callees or strings agree)
 // sub_14049f880: builds three Gfx-style sub-objects into a node, registers them on self+8 via sub_14044bf20 (modes 0/1/2).
 long long TESCustomPackageData::InitWaitForDialoguePackageData() {
@@ -108,9 +109,7 @@ long long TESCustomPackageData::InitWaitForDialoguePackageData() {
         slot = (PackageLocation**)0x18;  // retail null-adjusted sentinel
         obj2Arg = (Struct_14049f880_obj2*)8;
     }
-    Opaque_14049f880_alloc* alloc = (Opaque_14049f880_alloc*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) (MemoryManager::GetThreadScrapHeap allocation)
-    if (alloc)
-        wrapper = PackageLocation_ctor_a3370(alloc);
+    wrapper = (PackageLocation*)new made::PackageLocation;
     PackageLocation_SetLocType(wrapper, 2);
     *slot = wrapper;
     BGSPackageDataList_DeleteData(&this->data);  // clear the registration list before re-adding

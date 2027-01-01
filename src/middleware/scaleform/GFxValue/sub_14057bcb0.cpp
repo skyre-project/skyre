@@ -8,6 +8,7 @@
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "types/_nested.h"
 
 namespace {
@@ -62,7 +63,7 @@ __forceinline void* MMAlloc(unsigned long long n) {
     return MemoryManager::Instance().Allocate(n, 0, 0);
 }
 __forceinline void MMFree(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 // Bounded copy of a literal that tolerates overlap (memmove-style when the buffers alias).
 __forceinline void CopyLit(char* dst, unsigned long long dstSize, const char* lit, unsigned n) {

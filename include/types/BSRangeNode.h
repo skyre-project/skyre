@@ -135,7 +135,7 @@ struct BSRangeNode : public BSNiNode {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* CreateClone(NiCloningProcess* initArg /* src: GUESS (low) */); // sub_140fdd3b0
     SKD_METHOD unsigned char CopyMembers(BSRangeNode* node /* src: GUESS (medium) */, void* arCloneData /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_140fdd480
-    SKD_METHOD unsigned int LoadBinary_140fdd4d0(NiStream* stream /* src: GUESS (high) */); // sub_140fdd4d0
+    SKD_METHOD void LoadBinary_140fdd4d0(NiStream* stream /* src: GUESS (high) */); // sub_140fdd4d0
     SKD_METHOD char IsEqual_140fdd6e0(NiObject* rhs /* src: GUESS (medium) */); // sub_140fdd6e0
     SKD_METHOD BSRangeNode* Construct();                // sub_140fdd7e0
     SKD_METHOD unsigned long long ParseNameRange();     // sub_140fdd8c0

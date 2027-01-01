@@ -21,7 +21,7 @@ struct Struct_1412eeb90_a1 {
 };
 static_assert(sizeof(Struct_1412eeb90_a1) == 0x219C0, "Struct_1412eeb90_a1 layout");
 }
-extern "C" void* bnet_FixedVector_dtor_93bc0(void*);  // 141293bc0
+extern "C" void* bnet_FixedVector_dtor_93bc0(void*) throw(...);  // 141293bc0
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 

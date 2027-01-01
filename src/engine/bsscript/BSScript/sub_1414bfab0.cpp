@@ -8,6 +8,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -93,7 +94,7 @@ struct ArrayPtr {
         if (p && _InterlockedExchangeAdd((volatile long*)p, -1) == 1) {
             volatile int* tmp = p;
             BSScript_Array_dtor((long long)tmp);
-            MemoryManager::Instance().Deallocate((void*)tmp, false);
+            FreeGameBlock((void*)tmp);
         }
     }
 };

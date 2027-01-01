@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_141081fc0_mm: an object the code only passes on; src: SHAPE (class not known)
@@ -29,7 +30,7 @@ extern "C" void** sub_141081fc0(Opaque_141081fc0_mm* mm /* src: GUESS (high) */,
     // Drop one reference on the owner; destroy it when the count hits zero.
     if (rc && _InterlockedExchangeAdd((long*)(rc + 2), -1) == 1)
         ((NiRefObject*)rc)->DeleteThis();
-    MemoryManager::Instance().Deallocate(node, false);
+    FreeGameBlock(node);
     *outNext = nextNode;
     return outNext;  // src: GUESS (low)
 }

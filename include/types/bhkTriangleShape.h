@@ -118,11 +118,11 @@ struct bhkTriangleShape : public bhkConvexShape {
 
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) void** Destruct(__int64 flags /* src: GUESS (medium) */);           // sub_1410b1c40
-    SKD_METHOD bhkTriangleShape* Clone(void* cloning /* src: GUESS (low) */); // sub_1410b1d20
+    __declspec(noinline) bhkTriangleShape* Clone(void* cloning /* src: GUESS (low) */); // sub_1410b1d20
     SKD_METHOD __int64 GetScaledTransform(bhkShape* unusedArg /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */); // sub_1410b1df0
     __declspec(noinline) void KillCinfo(bool teardown /* src: GUESS (low) */);           // sub_1410b1f80
     SKD_METHOD __int64 Init(uint32_t* srcData /* src: GUESS (low) */);           // sub_1410b2030
-    SKD_METHOD void* LoadBinary(BSStream* stream /* src: GUESS (low) */);           // sub_1410b21a0
+    SKD_METHOD void LoadBinary(BSStream* stream /* src: GUESS (low) */);           // sub_1410b21a0
     SKD_METHOD void SaveBinary_1410b22a0(NiStream* stream /* src: GUESS (medium) */); // sub_1410b22a0
     __declspec(noinline) bhkTriangleShape* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_1410b2590
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* isNew /* src: GUESS (medium) */); // sub_1410b1e80

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "types/BSScript__IFunction.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_Holder_cap_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -24,9 +25,6 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void BSScript_Variant_AtExit(void);  // 1417ad9c0
-extern "C" int DAT_143259170;
-extern "C" unsigned long long DAT_143259160;
-extern "C" unsigned long long DAT_143259168;
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void dtor_1417c0950(void);
 extern "C" char DAT_1433d3a90[];
@@ -64,16 +62,8 @@ long long BSScript__Internal__NativeFunctionStub::Execute(unsigned long long* ou
     crt_sprintf_s_18990(msg, 0x400, "error: Unbound native function \"%s\" called", (const char*)(*(void**)&this->name));
     BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)target, msg, 2);
     // Lazy init of the magic static Variant, guarded by DAT_143259170.
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
-    BSScript_Variable_Assign((unsigned long long*)(*outSlot + 0x70), &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+    unsigned long long* none = (unsigned long long*)QNoneValue();
+    BSScript_Variable_Assign((unsigned long long*)(*outSlot + 0x70), none);
     return 0;
 }
 

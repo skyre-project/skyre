@@ -1,5 +1,6 @@
 // VATS: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/VATS.h
+#include "default_objects.h"
 #include "types/VATS.h"
 #include "types/ActorEquipManager.h"
 #include "types/Struct_1405574f0.h"
@@ -25,6 +26,7 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/Struct_14032f6c0.h"
+#include "singletons.h"
 extern "C" char DAT_1432755f0[];
 extern "C" void BSTimer_SetGlobalTimeMultiplier(void* g, float v, int z);  // 140ce3970
 struct ImageSpaceModifierInstanceDOF;
@@ -184,12 +186,6 @@ extern "C" unsigned short Actor_GetLevel(void*);  // 1406797a0
 extern "C" bool BaseExtraList_HasExtra(BaseExtraList*, unsigned int);  // 1401573e0
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void*);  // 14031b830
 extern "C" void DestroyDefaultObjectManagerAtExit();  // 14173c080
-extern "C" char DAT_14219d180[];
-extern "C" int DAT_14219deb8;
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*func)());  // 1415a7930
 extern "C" void BSReadWriteLock_UnlockForRead(void*);  // 140ce3510
 extern "C" void BSReadWriteLock_LockForRead(void*);  // 140ce3250
 extern "C" unsigned __int64 TESObjectREFR_GetLocationRefType(void*);  // 140301f50
@@ -200,8 +196,6 @@ extern "C" float DAT_1420b9640;
 extern "C" float DAT_1420b9658;
 extern "C" float DAT_1420b9670;
 extern "C" float DAT_1420b9688;
-extern "C" char DAT_14219dd62;
-extern "C" unsigned __int64 DAT_14219d2b0;
 namespace {
 struct Lk {
     void* p;
@@ -584,16 +578,9 @@ bool VATS::DoVATSRangedKillCamera(Actor* target /* src: GUESS (medium) */, Actor
     if (raceData) {
         if ((unsigned)((int)raceData->data.raceSize - 2) <= 1) return true;
     }
-    if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-        if (Papyrus_ObjectReference_Say_guard == -1) {
-            BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-            crt_atexit(DestroyDefaultObjectManagerAtExit);
-            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-        }
-    }
+    BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
     u64 flagsMask /* src: GUESS (low) */ = 0;
-    if (g_VATS_DoVATSRangedKillCamera_flag) flagsMask = g_VATS_DoVATSRangedKillCamera_qword;
+    if (defaults->objectInit[DefaultObject::kLocRefTypeBoss]) flagsMask = (unsigned __int64)defaults->objects[DefaultObject::kLocRefTypeBoss];
     if (TESObjectREFR_GetLocationRefType(actor) == flagsMask) return true;
     int actionKind /* src: GUESS (low) */ = 0;
     if (options) actionKind = (signed char)options->weaponData.animationType;
@@ -808,20 +795,19 @@ float* VATS::GetTargetPercentagePos(float* outPos /* src: GUESS (high) */, float
 // replacement through the global manager, ref it into +0x70, and notify the manager (vtbl+0x1a8).
 void VATS::SetVATSLight(NiPointLight* id /* src: GUESS (medium) */, bool drop /* src: GUESS (medium) */) {
     SKD_FN(140808bf0);
-    Struct_140805d50* self = (Struct_140805d50*)this;
     if (drop) {
-        long long* oldRef = (long long*)self->vatsLight;  // src: GUESS (medium)
+        long long* oldRef = (long long*)this->VATSLight;  // src: GUESS (medium)
         if (oldRef) {
-            self->vatsLight = 0;
+            this->VATSLight = 0;
             relRef_140808bf0(oldRef);
         }
     }
     if (id != 0) {
         long long* newRef = (long long*)g_pMainShadowSceneNode->AddLight(id, true);  // src: GUESS (medium)
-        long long* oldRef = (long long*)self->vatsLight;  // src: GUESS (medium)
+        long long* oldRef = (long long*)this->VATSLight;  // src: GUESS (medium)
         if (oldRef != newRef) {
             if (newRef) _InterlockedIncrement((long*)(newRef + 1));
-            self->vatsLight = newRef;
+            this->VATSLight = (BSLight*)newRef;
             if (oldRef) relRef_140808bf0(oldRef);
         }
         ((void (*)(void*, long long, bool))(*(const ShadowSceneNode_vtbl**)g_pMainShadowSceneNode)->AttachChild)(g_pMainShadowSceneNode, (long long)id, true);  // class: GUESS (confidence: medium) (read, not recorded)

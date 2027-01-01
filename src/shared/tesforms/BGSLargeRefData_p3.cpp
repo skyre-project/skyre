@@ -15,6 +15,7 @@
 #include "types/BGSLargeRefData.h"
 #include "global_names.h"  // global names
 #include <windows.h>
+#include "free_global_block.h"
 #include "types/ExtraLargeRefOwnerCells.h"
 extern "C" void crt_memcpy_s_0c240(void* destination, unsigned long long destinationSize, const void* source, unsigned long long count);  // 14010c240
 // 14010c240: memcpy_s
@@ -274,7 +275,7 @@ void BGSLargeRefData::ClearAllOverlapData() {
             } while (thirdCount);
             thirdTable = (Entry16*)self->thirdTable;
         }
-        MemoryManager::Instance().Deallocate(thirdTable, false);
+        FreeGameBlock(thirdTable);
         self->thirdTable = nullptr;
     }
     self->thirdCount = 0;

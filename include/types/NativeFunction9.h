@@ -11,6 +11,12 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct BSScript__StackFrame;
+namespace script {
+struct Variable;
+struct VirtualMachine;
+}
+// the parameter names arSelf, arVM, auiStackID, arRetVal, arStackFrame: src: FO4_PDB
 struct NativeFunction9;
 
 struct NativeFunction9_vtbl {
@@ -88,9 +94,9 @@ struct NativeFunction9 {
     SKD_METHOD NativeFunction9* DeletingDtor_BGSMessage(unsigned int flags /* src: GUESS (medium) */); // sub_140a1a580
     SKD_METHOD NativeFunction9* Construct(const char* name /* src: GUESS (high) */, const char* className /* src: GUESS (medium) */, void* owner /* src: GUESS (low) */);           // sub_140a2a060
     SKD_METHOD NativeFunction9* DeletingDtor_StaticFunctionTag(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140a2abb0
-    SKD_METHOD char MarshallAndDispatch(void* unk2 /* src: GUESS (low) */, void* callee /* src: GUESS (low) */, unsigned stackId /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, char* args__p /* src: GUESS (medium) */);  // sub_140a2e4d0
+    __declspec(noinline) bool MarshallAndDispatch_Global_BoolBoolBoolBoolBoolBoolBoolBoolUInt(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame);  // sub_140a2e4d0
     SKD_METHOD NativeFunction9* DeletingDtor_TESObjectREFR(unsigned int flags /* src: GUESS (medium) */); // sub_140a55d90
-    SKD_METHOD unsigned int MarshallAndDispatch(unsigned* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, void* arStackFrame__p /* name src: FO4_PDB */); // sub_140a5cea0
+    __declspec(noinline) bool MarshallAndDispatch_TESObjectREFR_FloatFloatFloatFloatFloatFloatFloatFloatFloat(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame); // sub_140a5cea0
 };
 
 static_assert(sizeof(NativeFunction9) == 0x58, "NativeFunction9 layout");

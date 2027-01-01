@@ -30,6 +30,7 @@
 #include "types/TESBoundObject.h"
 #include "types/_enums.h"
 #include "types/IProcedureTreeExecState.h"
+#include "free_global_block.h"
 #include "types/BGSLightingTemplate.h"
 
 namespace {
@@ -279,7 +280,7 @@ __forceinline void* MMAlloc_14030d450(unsigned long long size) {
 }
 
 __forceinline void MMFree(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 struct CellGridHeader {
@@ -404,7 +405,7 @@ TESWorldSpace* TESWorldSpace::CreateDuplicateForm(Opaque_14030b7a0_unused* unuse
             } while (count);
             entries = (MapEntry*)ws->cellMap.entries;
         }
-        MemoryManager::Instance().Deallocate(entries, false);
+        FreeGameBlock(entries);
         ws->cellMap.capacity = 0;
         ws->cellMap.entries = nullptr;
     } else {

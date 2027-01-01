@@ -13,6 +13,7 @@
 #include <stddef.h>
 #include <new>
 #include "types/InventoryChanges.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -84,7 +85,7 @@ struct BSString {
     __forceinline BSString() : data(nullptr), len(0) {}
     __forceinline ~BSString() {
         if (data) {
-            MemoryManager::Instance().Deallocate((void*)data, false);
+            FreeGameBlock((void*)data);
         }
     }
 };

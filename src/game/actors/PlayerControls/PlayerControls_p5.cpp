@@ -1,6 +1,7 @@
 // PlayerControls: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PlayerControls.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with PlayerControls.cpp.
+#include "default_objects.h"
 #include "crt_static_once.h"
 #include "types/ActorValueOwner.h"
 #include "ref_handle.h"
@@ -48,8 +49,6 @@ extern "C" long long DAT_143230778;
 extern "C" int DAT_1421a3cb8;
 extern "C" char DAT_1421a3cb0[];
 extern "C" int DAT_143230774;
-extern "C" char DAT_14219dd40[];
-extern "C" long long DAT_14219d1a0[];
 
 namespace {
 
@@ -105,11 +104,8 @@ __forceinline void SetToUserEvent(char** text) {  // to nothing: these inputs ha
 
 // The default objects are made at their first use; each action of the player is one of them.
 __forceinline BGSKeyword* ActionObject(int action) {
-    InitStaticOnce(&Papyrus_ObjectReference_Say_guard, [] {
-        BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-        atexit(dtor_14173c080);
-    });
-    return g_PlayerControls_data[action] ? (BGSKeyword*)g_PlayerControls_pBGSKeyword[action] : nullptr;
+    BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
+    return defaults->objectInit[action] ? (BGSKeyword*)defaults->objects[action] : nullptr;
 }
 
 // Attacks and blocks, with either hand: these need a target.

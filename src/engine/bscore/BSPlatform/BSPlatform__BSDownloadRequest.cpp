@@ -3,6 +3,7 @@
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
 #include "types/BSPlatform__BSDownloadRequest.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -37,7 +38,7 @@ __int64 BSPlatform__BSDownloadRequest::Destruct_1412b27b0() {
         ((PolymorphicObject*)pendingB)->DeletingDtor(1);
     Opaque_1412b27b0_block* block = (Opaque_1412b27b0_block*)this->unk88;  // src: GUESS (medium) heap block freed via MemoryManager
     if (block) {
-        MemoryManager::Instance().Deallocate(block, false);
+        FreeGameBlock(block);
     }
     return BSPlatform_BSAsyncRequestBase_dtor_b35d0(this);
 }
@@ -76,7 +77,7 @@ struct Buffer_1412b38c0 {
     ~Buffer_1412b38c0() {
         Opaque_1412b27b0_block* const block = ptr00;
         if (block) {
-            MemoryManager::Instance().Deallocate(block, false);
+            FreeGameBlock(block);
         }
     }
 };

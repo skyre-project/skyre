@@ -1,6 +1,7 @@
 // AIProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AIProcess.h
 // Part 13: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
+#include "shared_names.h"
 #include "mem_context.h"
 #include "game_memory.h"
 #include "types/BSHandleRefObject.h"
@@ -3974,41 +3975,16 @@ char AIProcess::SetAnimationEventResponse(void* newRef__p) {
 // bed and then tail-calls it with sleep.
 unsigned char AIProcess::RemoveQueuedAnimationGetupEvents(Actor* actor /* src: GUESS (medium) */) {
     SKD_FN(140722bf0);
-    try {
-        if (PlayFurnitureAnimation_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&PlayFurnitureAnimation_guard);
-            if (PlayFurnitureAnimation_guard == -1) {
-                BSFixedString_ctor_b0f90(g_stridleChairGetUp, "idleChairGetUp");
-                crt_atexit(BSFixedString_Release_On_9a6e0);
-                crt_Init_thread_footer(&PlayFurnitureAnimation_guard);
-            }
-        }
-        if (PlayFurnitureAnimation_guard_2 > _Init_thread_epoch) {
-            crt_Init_thread_header(&PlayFurnitureAnimation_guard_2);
-            if (PlayFurnitureAnimation_guard_2 == -1) {
-                BSFixedString_ctor_b0f90(g_stridleBedGetUp, "idleBedGetUp");
-                crt_atexit(BSFixedString_Release_On_9a6d0);
-                crt_Init_thread_footer(&PlayFurnitureAnimation_guard_2);
-            }
-        }
-        if (PlayFurnitureAnimation_guard_3 > _Init_thread_epoch) {
-            crt_Init_thread_header(&PlayFurnitureAnimation_guard_3);
-            if (PlayFurnitureAnimation_guard_3 == -1) {
-                BSFixedString_ctor_b0f90(g_stridleSleepGetUp, "idleSleepGetUp");
-                crt_atexit(BSFixedString_Release_On_9a8e0);
-                crt_Init_thread_footer(&PlayFurnitureAnimation_guard_3);
-            }
-        }
-        unsigned int stateFlags = *(unsigned int*)(&actor->actorState1);  // src: GUESS (medium)
-        // bits 14..17 of the state word select the get-up idle: chair range vs. bed/sleep
-        unsigned int stateBits = stateFlags & 0x3C000u;  // src: GUESS (medium)
-        if (stateBits >= 0x4000u && stateBits <= 0x10000u)
-            return sub_140547c60((IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*actor), g_stridleChairGetUp);
-        sub_140547c60((IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*actor), g_stridleBedGetUp);
-        return sub_140547c60((IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*actor), g_stridleSleepGetUp);
-    } catch (...) {
-        throw;
-    }
+    StaticFixedName& idleChairGetUp = shared_names::IdleChairGetUp();
+    StaticFixedName& idleBedGetUp = shared_names::IdleBedGetUp();
+    StaticFixedName& idleSleepGetUp = shared_names::IdleSleepGetUp();
+    unsigned int stateFlags = *(unsigned int*)(&actor->actorState1);  // src: GUESS (medium)
+    // bits 14..17 of the state word select the get-up idle: chair range vs. bed/sleep
+    unsigned int stateBits = stateFlags & 0x3C000u;  // src: GUESS (medium)
+    if (stateBits >= 0x4000u && stateBits <= 0x10000u)
+        return sub_140547c60((IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*actor), (char*)&idleChairGetUp);
+    sub_140547c60((IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*actor), (char*)&idleBedGetUp);
+    return sub_140547c60((IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*actor), (char*)&idleSleepGetUp);
 }
 
 // sub_1407233d0  name: AIProcess::GetPitch  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; AIProcess::GetPitch: gives rotation.z of the middle-high data, 0 without it; the player's aim help takes it for the target)
@@ -4361,11 +4337,7 @@ __int64 AIProcess::AddActorToDeadBodyArray(unsigned int* value /* src: GUESS (me
         unsigned idx;  // src: GUESS (high)
         allocInfo[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocInfo[1] = &owner->deadBodyHandles;
-        try {
-            idx = BSTArrayBase_AddUninitialized(&owner->count, allocInfo, owner->capacity, 4);
-        } catch (...) {
-            throw;
-        }
+        idx = BSTArrayBase_AddUninitialized(&owner->count, allocInfo, owner->capacity, 4);
         result = idx;
         // 0xFFFFFFFF means not found; nothing is stored in that case
         if (idx != 0xFFFFFFFFu) {

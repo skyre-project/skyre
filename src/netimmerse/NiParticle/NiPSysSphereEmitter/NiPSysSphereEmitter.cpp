@@ -25,21 +25,26 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct MemoryManager;
 // 140cde250
 // 140cde250
+MADE_BY(NiPSysVolumeEmitter, 0x80, 140fc05f0);
+namespace made {
+namespace {
+struct NiPSysSphereEmitter_2 : NiPSysVolumeEmitter {
+    __forceinline NiPSysSphereEmitter_2() {
+        ::NiPSysSphereEmitter* obj = (::NiPSysSphereEmitter*)this;  // src: GUESS (low)
+        (*(void**)obj) = NiPSysSphereEmitter_vftable;
+        *(int*)&obj->emitterRadius = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140fb9a00  name: NiPSysSphereEmitter::CreateClone  // src: FO4_PDB (NiPSysSphereEmitter::CreateClone, vttail_end sim 0.74)
 // sub_140fb9a00: allocate NiPSysSphereEmitter (0x80 bytes), init it, call sub_140fc0300 under TLS tag 0x42.
 NiObject* NiPSysSphereEmitter::CreateClone(void* initArg /* src: GUESS (low) */) {
     SKD_FN(140fb9a00);
-    AutoMemContext tag(MC_GB_PARTICLES);  // src: GUESS (high) (RAII guard around the allocation tag word)
-    NiPSysSphereEmitter* alloc = (NiPSysSphereEmitter*)MemoryManager::Instance().Allocate(0x80, 0, false);  // src: GUESS (medium)
+    AutoMemContext context(MC_GB_PARTICLES);
     NiPSysSphereEmitter* obj;  // src: GUESS (medium)
-    if (alloc) {
-        obj = alloc;
-        obj->Construct_140fc05f0();  // src: GUESS (low)
-        (*(void**)obj) = NiPSysSphereEmitter_vftable;
-        *(int*)&obj->emitterRadius = 0;
-    } else {
-        obj = nullptr;
-    }
+    obj = (NiPSysSphereEmitter*)new made::NiPSysSphereEmitter_2;
     NiPSysVolumeEmitter_CopyMembers((char*)this, (char*)obj, initArg);  // src: GUESS (low)
     obj->emitterRadius = this->emitterRadius;
     return obj;  // src: GUESS (low)
@@ -138,7 +143,6 @@ NiPSysSphereEmitter* NiPSysSphereEmitter::DeletingDtor(unsigned int deleteFlags 
     return this;
 }
 
-MADE_BY(NiPSysVolumeEmitter, 0x80, 140fc05f0);
 namespace made {
 namespace {
 struct NiPSysSphereEmitter : NiPSysVolumeEmitter {

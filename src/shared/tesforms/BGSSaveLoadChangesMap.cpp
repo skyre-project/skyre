@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include <stddef.h>
+#include "free_global_block.h"
 #include <emmintrin.h>
 // Constructor: zero fields, set vtable-like ptr at +0x18, construct member at +0x30, return this.
 extern "C" unsigned int* BSReadWriteLock_ctor(void* member /* src: GUESS (medium) */);
@@ -282,7 +283,7 @@ void BGSSaveLoadChangesMap::RemoveAllChanges() {
                 if (*(void**)entry) {
                     Opaque_140613140_ptr* ptr = (Opaque_140613140_ptr*)*(void**)(entry - 8);  // src: GUESS (medium)
                     // one-time init of the memory manager guard before freeing
-                    MemoryManager::Instance().Deallocate(ptr, false);
+                    FreeGameBlock(ptr);
                     *(void**)(entry - 8) = 0;
                     *(void**)entry = 0;
                 }

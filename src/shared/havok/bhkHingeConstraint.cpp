@@ -37,21 +37,11 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141864f78[];
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" int DAT_143337a68;
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkConstraint_CopyMembers(bhkSerializable* a, bhkConstraint* b, void* c);  // 141091ca0
-namespace {
-struct TagScope {
-    int* p;
-    int old;
-    TagScope(int* q) : p(q) {
-        old = *p;
-        *p = 0x32;
-    }
-    ~TagScope() { *p = old; }
-};
-}
 // sub_1410a0070: lazily creates hkHingeConstraintCinfo at this+0x18 under a TLS tag scope; writes out-bool = (was null)
 typedef unsigned long long u64;
 extern "C" char DAT_141941550[];
@@ -78,15 +68,6 @@ struct TagScope_1410a0160 {
 };
 }
 struct MemoryManager;
-namespace {
-// Restores the per-thread tag word when the scope exits.
-struct TagScope_14109fea0 {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TagScope_14109fea0(unsigned* s /* src: GUESS (medium) */) : slot(s), old(*s) { *s = 0x32; }
-    ~TagScope_14109fea0() { *slot = old; }
-};
-}
 // 140cde250
 namespace {
 struct TlsRestore {
@@ -117,23 +98,28 @@ void* bhkHingeConstraint::Destruct() noexcept {
     return bhkConstraint_dtor_91830(this);
 }
 
-// sub_14109ff70  name: bhkHingeConstraint::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
-// Allocates a 0x20-byte bhkHingeConstraint under a TLS tag guard, runs sub_141091ca0 on it, and returns it (null on alloc failure).
-bhkHingeConstraint* bhkHingeConstraint::Create(void* param2 /* src: GUESS (low) */) {
-    SKD_FN(14109ff70);
-    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (low)
-    TagScope guard(tagSlot);  // src: GUESS (medium)
-    bhkHingeConstraint* hinge = (bhkHingeConstraint*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-    if (hinge) {
-        hinge->Construct();
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkHingeConstraint_2 : bhkRefObject {
+    __forceinline bhkHingeConstraint_2() {
+        ::bhkHingeConstraint* hinge = (::bhkHingeConstraint*)this;  // src: GUESS (medium)
         hinge->serializable = nullptr;
         (*(void**)(hinge)) = bhkConstraint_vftable;
         ++bhkConstraint_iCount;
         (*(void**)(hinge)) = bhkHingeConstraint_vftable;
         ++bhkHingeConstraint_iCount;
-    } else {
-        hinge = nullptr;
     }
+};
+}
+}  // namespace made
+
+// sub_14109ff70  name: bhkHingeConstraint::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
+// Allocates a 0x20-byte bhkHingeConstraint under a TLS tag guard, runs sub_141091ca0 on it, and returns it (null on alloc failure).
+bhkHingeConstraint* bhkHingeConstraint::Create(void* param2 /* src: GUESS (low) */) {
+    SKD_FN(14109ff70);
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
+    bhkHingeConstraint* hinge = (bhkHingeConstraint*)new made::bhkHingeConstraint_2;  // src: GUESS (medium)
     SpinLock_Acquire();
     bhkConstraint_CopyMembers(this, hinge, param2);
     SpinLock_Release();
@@ -185,26 +171,29 @@ void bhkHingeConstraint::KillCinfo(bool release /* src: GUESS (medium) */) {
     }
 }
 
-// sub_14109fea0  name: bhkHingeConstraint::Create  // src: GUESS (confidence: medium) (allocates 0x20 bytes via MemoryManager, runs bhkRefObject ctor, sets vtable, bumps counters, returns)
-// sub_14109fea0: TLS-tagged lazy-singleton alloc of a bhkHingeConstraint (0x20 bytes), restores TLS tag word on exit
-// static
-bhkHingeConstraint* bhkHingeConstraint::Create_14109fea0() {
-    SKD_FN(14109fea0);
-    unsigned idx = (*(unsigned*)&g_tls_index);  // src: GUESS (low)
-    // TLS slot index selects this thread's tag word at offset 0x768.
-    unsigned* slot = (unsigned*)((char*)((char**)__readgsqword(0x58))[idx] + 0x768);  // src: GUESS (medium)
-    TagScope_14109fea0 tag(slot);  // src: GUESS (medium)
-    bhkConstraint* o = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20ull, 0u, false);  // src: GUESS (medium)
-    if (o) {
-        o->Construct();
+namespace made {
+namespace {
+struct bhkHingeConstraint : bhkRefObject {
+    __forceinline bhkHingeConstraint() {
+        bhkConstraint* o = (bhkConstraint*)this;  // src: GUESS (medium)
         ((void**)o)[3] = 0;
         *(void**)o = bhkConstraint_vftable;
         ++bhkConstraint_iCount;
         *(void**)o = bhkHingeConstraint_vftable;
         ++bhkHingeConstraint_iCount;
-        return (bhkHingeConstraint*)o;
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_14109fea0  name: bhkHingeConstraint::Create  // src: GUESS (confidence: medium) (allocates 0x20 bytes via MemoryManager, runs bhkRefObject ctor, sets vtable, bumps counters, returns)
+// sub_14109fea0: TLS-tagged lazy-singleton alloc of a bhkHingeConstraint (0x20 bytes), restores TLS tag word on exit
+// static
+bhkHingeConstraint* bhkHingeConstraint::Create_14109fea0() {
+    SKD_FN(14109fea0);
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
+    bhkConstraint* o = (bhkConstraint*)new made::bhkHingeConstraint;  // src: GUESS (medium)
+    return (bhkHingeConstraint*)o;
 }
 
 // sub_1410a0220  name: bhkHingeConstraint::Create  // src: GUESS (confidence: medium) (allocates 0x20 bytes via MemoryManager, runs bhkRefObject ctor, sets bhkConstraint then bhkHinge vta)

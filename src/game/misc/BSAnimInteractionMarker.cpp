@@ -29,8 +29,7 @@ struct NiCloningProcess;
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess*);
 
 // sub_140ff42b0  name: BSAnimInteractionMarker::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-// sub_140ff42b0: vtable-dispatch update of a 16-bit angle field, normalised to [0,2pi) when negative
-int BSAnimInteractionMarker::LoadBinary_140ff42b0(NiStream* stream /* src: GUESS (medium) */) {
+void BSAnimInteractionMarker::LoadBinary_140ff42b0(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140ff42b0);
     this->NiExtraData::LoadBinary(stream);
     ReadNiPoint3(&this->markerOffset.x, stream);
@@ -45,7 +44,6 @@ int BSAnimInteractionMarker::LoadBinary_140ff42b0(NiStream* stream /* src: GUESS
         angleRaw = (unsigned int)(int)(float)(angle * 1000.0f);
         this->markerAngle = angleRaw;
     }
-    return angleRaw;
 }
 
 // sub_140ff4390  name: BSAnimInteractionMarker::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
@@ -53,7 +51,6 @@ void BSAnimInteractionMarker::SaveBinary(NiStream* ctx /* src: GUESS (medium) */
     SKD_FN(140ff4390);
     this->NiExtraData::SaveBinary(ctx);
     NiPoint3_SaveBinary(&this->markerOffset.x, ctx);
-    // Stream-side call-through at +0x18 has no vtbl struct here; keep the raw pointer call.
     NiStreamSaveBinary(*ctx, this->markerAngle);
     return;
 }

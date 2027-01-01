@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 namespace {
 // Struct_140f94270_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -17,25 +18,12 @@ struct Struct_140f94270_block {
 };
 static_assert(sizeof(Struct_140f94270_block) == 0x10, "Struct_140f94270_block layout");
 }
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
-extern "C" void __cdecl sub_140f94820(void* p);
-extern "C" void __cdecl EmptyFunction_94830(void* p);
+
+MADE_BY_ARRAY(NiTCBFloatKey, 0x1C, 140f94820, 140f94830);
 
 // sub_140f94270  name: NiTCBFloatKey::CreateArray  // src: FO4_PDB (?CreateArray@NiTCBFloatKey@@KAPEAVNiAnimationKey@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 3.4 above the next one)
 // static
 void* NiTCBFloatKey::CreateArray(unsigned int elementCount /* src: GUESS (high) */) {
     SKD_FN(140f94270);
-    unsigned long long overflowHi;  // src: GUESS (medium) (high half of 128-bit product)
-    unsigned long long productLo = _umul128(elementCount, 0x1cULL, &overflowHi);  // src: GUESS (medium) (low half of product)
-    unsigned long long dataBytes = overflowHi ? 0xFFFFFFFFFFFFFFFFULL : productLo;  // src: GUESS (medium) (saturated byte count)
-    unsigned long long allocBytes = dataBytes + 8;  // src: GUESS (medium) (data plus count header)
-    if (allocBytes < dataBytes)
-        allocBytes = 0xFFFFFFFFFFFFFFFFULL;
-    Struct_140f94270_block* block = (Struct_140f94270_block*)MemoryManager::Instance().Allocate(allocBytes, 0, 0);  // src: GUESS (medium) (raw allocation)
-    if (!block)
-        return nullptr;
-    block->elementCount = elementCount;  // store count in header
-    void* elements = &block->keys;  // src: GUESS (medium) (array begins after header)
-    EHVectorConstructorIterator(elements, 0x1cULL, elementCount, sub_140f94820, EmptyFunction_94830);  // src: GUESS (low)
-    return elements;  // src: GUESS (low)
+    return new made::NiTCBFloatKey[elementCount];
 }

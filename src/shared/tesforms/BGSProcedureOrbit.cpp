@@ -1,5 +1,6 @@
 // BGSProcedureOrbit: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureOrbit.h
+#include "procedure_creator.h"
 #include "mem_context.h"
 #include "types/BGSProcessContext.h"
 #include "types/IAIWorldLocation.h"
@@ -11,7 +12,6 @@
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
 #include <intrin.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <windows.h>
 #include <string.h>
 #include <stdint.h>
@@ -30,6 +30,7 @@
 #include "types/IMovementQueryPathingState.h"
 #include "creator_managers.h"
 
+extern "C" void* BSFixedString_ctor_b0f90(void* string, const char* text);  // 140eb0f90
 namespace {
 // Struct_140477f70_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140477f70_arContext {
@@ -117,20 +118,12 @@ extern "C" __int64 BGSProcedureOrbit_ProcessHigh(void* self, void** context);  /
 extern "C" int Actor_GetProcessLevel_af250(Actor* obj);  // 1406af250
 extern "C" __int64 BGSProcedureOrbit_ProcessLow(void* self, void** a2);  // 1404786a0
 extern "C" char DAT_1418ce3d8[];
-extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 // Opaque_140478010_creatorEntry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140478010_creatorEntry;
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long table /* src: GUESS (medium) */, long long* key /* src: GUESS (medium) */, long long* value /* src: GUESS (medium) */);  // 14045c9f0
 extern "C" char* BSFixedString_MoveAssign(char* dst /* src: GUESS (low) */, char* src /* src: GUESS (low) */);  // 140eb1250
-extern "C" void crt_Init_thread_footer(int* guard /* src: GUESS (medium) */);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard /* src: GUESS (medium) */);  // 1415a7d0c
-extern "C" void StaticObjectAtExitDtor(void);  // 14178b850
 extern "C" char DAT_1418c88bc[];
 extern "C" char DAT_1418ce5d8[];
-extern "C" char DAT_1420b18c0[];
 extern "C" char DAT_1431ec8a8[];
-extern "C" int DAT_14369a278;
-extern "C" int DAT_1431ec8b8;
 namespace {
 struct StrTemp {
     char* s;
@@ -500,7 +493,7 @@ BGSProcedureOrbit* BGSProcedureOrbit::DeletingDtor(unsigned int flags /* src: GU
     this->Destruct();
     // bit 0 set: the deleting variant also frees the object
     if ((flags & 1) != 0)
-        operator_delete_sized((void**)this, 0x38);
+        operator_delete_sized(this, 0x38);
     return this;
 }
 
@@ -516,20 +509,7 @@ void BGSProcedureOrbit::InitSDM() {
         BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureOrbitParamTypes_ProcedureTypeName, name);
     }
     // per-thread TLS slot base, indexed by the TLS index global
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned)g_tls_index * 8);  // src: GUESS (medium)
-    int* tlsCounter = &tlsBase->initThreadEpoch;  // src: GUESS (low)
-    if (BGSProcedureOrbit_InitSDM_guard > *tlsCounter) {
-        crt_Init_thread_header(&BGSProcedureOrbit_InitSDM_guard);
-        if (BGSProcedureOrbit_InitSDM_guard == -1) {
-            creator_managers::Procedures* procedures = creator_managers::Procedures::GetSingleton();
-            Opaque_140478010_creatorEntry* creatorEntry = (Opaque_140478010_creatorEntry*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_20;  // src: GUESS (low)
-            BSTScatterTable_InsertOrAssign_5c9f0((long long)&procedures->creators, (long long*)BGSProcedureTyped_BGSProcedureBase_kProcedureOrbitParamTypes_ProcedureTypeName, (long long*)&creatorEntry);
-            *(void**)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_20 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_19;
-            crt_atexit(StaticObjectAtExitDtor);
-            crt_Init_thread_footer(&BGSProcedureOrbit_InitSDM_guard);
-            return;
-        }
-    }
+    static ProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureOrbitParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_19);
 }
 
 // sub_140478170  name: BGSProcedureOrbit::ProcessHigh  // src: LE_MAP (?ProcessHigh@BGSProcedureOrbit@@IBEXAAVBGSProcessContext@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

@@ -49,18 +49,6 @@ extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkConstraint_CopyMembers(bhkSerializable* target /* src: GUESS (low) */, void* obj /* src: GUESS (low) */, void* data /* src: GUESS (low) */);  // 141091ca0
-namespace {
-struct TagScope {
-    int* slot;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    TagScope() {
-        slot = (int*)&tls_memContext;
-        old = *slot;
-        *slot = 0x32;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
 typedef unsigned long long u64;
 extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, char* p);  // 141092320
 extern "C" char DAT_141a900f8[];
@@ -90,35 +78,37 @@ struct TagScope_1410bc630 {
 
 // sub_1410bc200  name: bhkBreakableConstraint::~bhkBreakableConstraint  // src: GUESS (confidence: high) (sets the class vptr, calls base cleanup, decrements a global counter, then tail-calls the bhkConstra)
 // sub_1410bc200: bhkBreakableConstraint deleting-chain step: set vptr, base dtor, dec global counter, tail-call.
-void** bhkBreakableConstraint::Destruct() {
+void** bhkBreakableConstraint::Destruct() noexcept {
     SKD_FN(1410bc200);
-    try {
-        *((void**)this) = bhkBreakableConstraint_vftable;
-        this->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    *((void**)this) = bhkBreakableConstraint_vftable;
+    this->bhkSerializable::Kill();
     --g_bhkBreakableConstraint_count;
     return bhkConstraint_dtor_91830(this);
 }
 
-// sub_1410bc240  name: bhkBreakableConstraint::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
-// Sets TLS tag 0x32, allocates and constructs a bhkBreakableConstraint (0x20 bytes), runs post-init calls, restores tag, returns object.
-void** bhkBreakableConstraint::Create(void* initData /* src: GUESS (low) */) {
-    SKD_FN(1410bc240);
-    TagScope tag;  // src: GUESS (medium)
-    // MemoryManager::GetThreadScrapHeap: allocate 0x20-byte constraint
-    void** constraint = (void**)MemoryManager::Instance().Allocate(0x20ull, 0u, false);  // src: GUESS (medium)
-    if (constraint) {
-        bhkRefObject_ctor(constraint);  // src: GUESS (low)
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkBreakableConstraint_2 : bhkRefObject {
+    __forceinline bhkBreakableConstraint_2() {
+        void** constraint = (void**)this;  // src: GUESS (low)
         *(void**)&((bhkSphereShape*)constraint)->serializable = 0;
         *(void* volatile*)constraint = bhkConstraint_vftable;
         ++bhkConstraint_iCount;
         *(void* volatile*)constraint = bhkBreakableConstraint_vftable;
         ++g_bhkBreakableConstraint_count;
-    } else {
-        constraint = nullptr;
     }
+};
+}
+}  // namespace made
+
+// sub_1410bc240  name: bhkBreakableConstraint::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
+// Sets TLS tag 0x32, allocates and constructs a bhkBreakableConstraint (0x20 bytes), runs post-init calls, restores tag, returns object.
+void** bhkBreakableConstraint::Create(void* initData /* src: GUESS (low) */) {
+    SKD_FN(1410bc240);
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
+    // MemoryManager::GetThreadScrapHeap: allocate 0x20-byte constraint
+    void** constraint = (void**)new made::bhkBreakableConstraint_2;  // src: GUESS (low)
     SpinLock_Acquire();
     bhkConstraint_CopyMembers(this, constraint, initData);  // src: GUESS (low)
     SpinLock_Release();
@@ -170,15 +160,14 @@ void bhkBreakableConstraint::KillCinfo(bool releaseSerial /* src: GUESS (medium)
 }
 
 // sub_1410bc5d0  name: bhkBreakableConstraint::LinkObject  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x19 of NiObject; 112 of 116 other sourced functions in this slot have the name)
-// sub_1410bc5d0: vtable-dispatched init of self via out-slot, then helper calls on a2 (returns sub_140ee5390 result)
-void* bhkBreakableConstraint::LinkObject(BSStream* stream /* src: GUESS (low) */) {
+void bhkBreakableConstraint::LinkObject(BSStream* stream /* src: GUESS (low) */) {
     SKD_FN(1410bc5d0);
     char outFlag;  // src: GUESS (low) -- out-param filled by vtable slot 2F
     this->CreateCinfo((bool*)&outFlag);
     this->bhkConstraint::LinkObject(stream);
     NiStream_GetNumberOfLinkIDs(stream);
     NiStream_GetObjectFromLinkID(stream);
-    return NiStream_GetObjectFromLinkID(stream);
+    NiStream_GetObjectFromLinkID(stream);
 }
 
 namespace {
@@ -208,7 +197,6 @@ bhkBreakableConstraint* bhkBreakableConstraint::DeletingDtor(int flags /* src: G
     return this;
 }
 
-MADE_BY(bhkRefObject, 0x20, 141082510);
 namespace made {
 namespace {
 struct bhkBreakableConstraint : bhkRefObject {

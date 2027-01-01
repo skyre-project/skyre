@@ -4,6 +4,7 @@
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_14014d550_v3: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -15,7 +16,6 @@ static_assert(sizeof(Struct_14014d550_v3) == 0xE4, "Struct_14014d550_v3 layout")
 }
 
 extern "C" void* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" char* EffectSetting_ctor(char* self);  // 140149d30
 extern "C" unsigned long long TESDataHandler_AddFormToDataHandler(char* self, char* form);  // 1401b6a70
 extern "C" void EffectSetting_SetEffectName(char* self, const char* name);  // 14014b150
 
@@ -24,18 +24,16 @@ extern "C" char str_1417e1858[];
 extern "C" char* DAT_14219ded8;
 extern "C" char* DAT_14219dee0;
 
+MADE_BY(EffectSetting, 0x198, 140149d30);
+
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_14014d550() {
+extern "C" long long sub_14014d550() throw(...) {
     long long result = (long long)TESForm_GetFormByNumericID(0x14B);
     if (result) {
         DAT_14219dee0 = 0;
     } else {
-        char* rawEffect = (char*)MemoryManager::Instance().Allocate(0x198ull, 0u, false);
-        EffectSetting* /* src: FO4_PDB */ effectSetting;
-        if (rawEffect)
-            effectSetting = (EffectSetting*)EffectSetting_ctor(rawEffect);
-        else
-            effectSetting = 0;
+        EffectSetting* effectSetting;
+        effectSetting = (EffectSetting*)new made::EffectSetting;
         effectSetting->SetFormID(0x14B, true);
         effectSetting->SetFormEditorID(str_UMON);
         *(int*)&(*(clib::EffectSetting__EffectSettingData*)&effectSetting->data).flags = 2;

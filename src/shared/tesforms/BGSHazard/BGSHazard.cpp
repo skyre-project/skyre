@@ -17,6 +17,7 @@
 #include "global_names.h"  // global names
 #include "types/Struct_140261400.h"
 #include "types/BGSImpactDataSet.h"
+#include "second_base.h"
 
 namespace {
 // Struct_140262530_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -60,14 +61,6 @@ struct Struct_140262530_cache {
 static_assert(sizeof(Struct_140262530_cache) == 0x88, "Struct_140262530_cache layout");
 }
 
-namespace {
-// Struct_140262530_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140262530_self {
-    unsigned char _pad_0[0x40];
-    Struct_140262530_child* lightForm;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140262530_self) == 0x48, "Struct_140262530_self layout");
-}
 struct MemoryManager;
 
 // Opaque_140262530_extra: an object the code only passes on; src: SHAPE (class not known)
@@ -283,15 +276,15 @@ long long BGSHazard::InitItemImpl_1402622f0() {
 // sub_140262530  name: BGSHazard::QueueModelsImpl  // src: LE_MAP (?QueueModelsImpl@BGSHazard@@EAEXAAV?$BSAutoQueuedResourceCollection@VTESQueuedHandles@TESModelDB@@@@W4IO_TASK_PRIORITY@@PAVQueuedFile@@@Z, matched by vtable slot 0x4 of BGSHazard (+0x68))
 long long BGSHazard::QueueModelsImpl(Struct_140262530* ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, Opaque_140262530_extra* extra /* src: GUESS (low) */) {
     SKD_FN(140262530);
-    Struct_140262530_self* self /* src: GUESS (medium) */ = (Struct_140262530_self*)this;
-    long long ret = BSFixedString_length((char* const*)((char*)self - 0x20));  // src: GUESS (low)
+    const WholeObject<BGSHazard, 0x68> self(this);  // called through the BGSPreloadable part at 68
+    long long ret = BSFixedString_length(&self->model.data);  // src: GUESS (low)
     char* cacheRef = 0;  // src: GUESS (medium)
     Rec rec;  // src: GUESS (medium)
     if ((int)ret) {
-        TESModel* sub = (TESModel*)((char*)self - 0x28);  // src: GUESS (low)
-        if ((char*)self == (char*)0x68)
+        TESModel* sub = &static_cast<TESModel&>(*self);  // src: GUESS (low)
+        if ((char*)this == (char*)0x68)
             sub = 0;
-        rec.lo = TES_GetLODMult((char*)self - 0x68);
+        rec.lo = TES_GetLODMult(self);
         rec.hi = 3;
         rec.c = 0x1010001;
         if (ctx->queuedHandles == nullptr) {
@@ -319,7 +312,7 @@ long long BGSHazard::QueueModelsImpl(Struct_140262530* ctx /* src: GUESS (low) *
         }
         TESModelDB_TESQueuedHandles_AddRequest(ctx->queuedHandles, sub, &rec);
     }
-    Struct_140262530_child* child = self->lightForm;  // src: GUESS (medium)
+    Struct_140262530_child* child = (Struct_140262530_child*)self->data.impactDataSet;  // src: GUESS (medium)
     if (child) {
         char* childObj = (char*)&child->modelComponent;  // src: GUESS (medium)
         typedef long long (*Fn)(char*, char*, unsigned, void*, unsigned long long, char*, unsigned long long, int);

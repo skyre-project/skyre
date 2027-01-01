@@ -13,7 +13,7 @@ struct GParagraph {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint64_t unk00;                          // 00
-    uint64_t unk08;                          // 08
+    uint64_t length;                         // 08  // src: GUESS (confidence: low) (the name its methods used for it)
     uint64_t unk10;                          // 10
     uint64_t unk18;                          // 18
     uint64_t unk20;                          // 20
@@ -21,6 +21,6 @@ struct GParagraph {
     uint64_t unk30;                          // 30
     uint64_t startIndex;                     // 38  // src: GUESS (confidence: medium) (added to a run's index to get its position in the text)
     uint32_t uniqueID;                       // 40  // src: GUESS (confidence: medium) (assigned from an incrementing counter in the constructor context)
-    uint16_t unk44;                          // 44
+    uint16_t modCount;                       // 44  // src: GUESS (confidence: low) (the name its methods used for it)
 };
-static_assert(offsetof(GParagraph, unk44) == 0x44, "GParagraph layout");
+static_assert(offsetof(GParagraph, modCount) == 0x44, "GParagraph layout");

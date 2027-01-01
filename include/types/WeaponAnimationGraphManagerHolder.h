@@ -49,7 +49,7 @@ struct WeaponAnimationGraphManagerHolder : public IAnimationGraphManagerHolder, 
     virtual ~WeaponAnimationGraphManagerHolder(); // slot 000
     virtual bool GetAnimationGraphManagerImpl(void* out) override; // slot 002  retail: sub_140556bc0
     virtual SKD_METHOD bool SetAnimationGraphManagerImpl(void* arspAnimGraphMgr /* name src: FO4_PDB */) override; // slot 003  sub_140556c20
-    virtual SKD_METHOD bool ConstructAnimationGraph(void* out__p /* src: GUESS (high) */) override; // slot 005  sub_140556c70
+    virtual __declspec(noinline) bool ConstructAnimationGraph(void* out__p /* src: GUESS (high) */) override; // slot 005  sub_140556c70
     virtual SKD_METHOD long long SetManagerAsDependent(char* source /* src: GUESS (low) */); // slot 013  sub_140556d20
     virtual void DetachWeaponManagerImpl();             // slot 014  signature unknown
 

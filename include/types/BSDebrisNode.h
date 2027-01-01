@@ -126,7 +126,7 @@ struct BSDebrisNode : public BSRangeNode {
     // flat union member was: const BSDebrisNode_vtbl* vtbl;                // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSDebrisNode* CreateClone(NiCloningProcess* bindCtx /* src: GUESS (low) */); // sub_140fdfc50
+    __declspec(noinline) BSDebrisNode* CreateClone(NiCloningProcess* bindCtx /* src: GUESS (low) */); // sub_140fdfc50
     SKD_METHOD BSDebrisNode* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fdfe60
 };
 

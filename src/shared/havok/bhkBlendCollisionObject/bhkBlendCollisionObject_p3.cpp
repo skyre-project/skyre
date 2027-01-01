@@ -9,6 +9,7 @@
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" long long bhkNiCollisionObject_CloneBodyReference_Thunk_5cd50(void*, void*, void*);  // 14105cd50
 extern "C" void bhkBlendCollisionObject_ForceUpdateWorldData(bhkNiCollisionObject* self);  // 14108d570
 extern "C" void sub_14108d610(bhkBlendCollisionObject* self);
@@ -41,14 +42,14 @@ void bhkBlendCollisionObject::AddRef() {
     }
 }
 
-// sub_14108d860  name: bhkBlendCollisionObject::Create  // src: GUESS (confidence: high) (allocating create, alloc tag 0x45, sets vtable and fields)
-// static
-bhkBlendCollisionObject* bhkBlendCollisionObject::Create_14108d860() {
-    SKD_FN(14108d860);
-    AutoMemContext tag(MC_GB_COLLISION);  // src: GUESS (medium) -- scoped allocation tag for this create
-    bhkBlendCollisionObject* obj = (bhkBlendCollisionObject*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_14106add0();
+MADE_BY(bhkNiCollisionObject, 0x28, 14106add0);
+namespace made {
+namespace {
+struct bhkBlendCollisionObject_3 : bhkNiCollisionObject {
+    char more[0x20];
+
+    __forceinline bhkBlendCollisionObject_3() {
+        ::bhkBlendCollisionObject* obj = (::bhkBlendCollisionObject*)this;  // src: GUESS (medium)
         (*(const bhkBlendCollisionObject_vtbl**)(obj)) = (const bhkBlendCollisionObject_vtbl*)vtbl_141a85198;
         ++g_bhkBlendCollisionObject_count;
         *(unsigned int*)&obj->heirGain = 0;
@@ -57,7 +58,16 @@ bhkBlendCollisionObject* bhkBlendCollisionObject::Create_14108d860() {
         obj->storedWorld = 0;
         obj->forceAddCount = 0;
         *(unsigned short*)&obj->flags &= 0xfeff;
-        return obj;
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_14108d860  name: bhkBlendCollisionObject::Create  // src: GUESS (confidence: high) (allocating create, alloc tag 0x45, sets vtable and fields)
+// static
+bhkBlendCollisionObject* bhkBlendCollisionObject::Create_14108d860() {
+    SKD_FN(14108d860);
+    AutoMemContext context(MC_GB_COLLISION);
+    bhkBlendCollisionObject* obj = (bhkBlendCollisionObject*)new made::bhkBlendCollisionObject_3;  // src: GUESS (medium)
+    return obj;
 }

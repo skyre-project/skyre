@@ -92,7 +92,7 @@ struct NiPSysSphericalCollider : public NiPSysCollider {
     virtual bool RegisterStreamables(NiStream* stream /* src: GUESS (medium) */) override; // slot 01A  retail: sub_140fba310
     virtual SKD_METHOD void SaveBinary(NiStream* kStream /* name src: FO4_PDB */) override; // slot 01B  sub_140fba320
     virtual bool IsEqual(NiObject* other__p /* src: GUESS (high) */) override; // slot 01C  retail: sub_140fba390
-    virtual void ProcessClone(long long b) override;    // slot 01D  retail: sub_140fbad70
+    virtual SKD_METHOD void ProcessClone(long long b) override;    // slot 01D  retail: sub_140fbad70
     virtual NiPSysCollider* Resolve(float a2, float* a3, NiPSysData* a4, uint16_t a5, void* a6) override; // slot 025  retail: sub_140fba5f0
     virtual void Update() override;                     // slot 026  retail: sub_140fba870
     virtual void SetResolveConstants() override;        // slot 027  retail: sub_140fba980
@@ -119,14 +119,13 @@ struct NiPSysSphericalCollider : public NiPSysCollider {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char* CreateClone(char* ctx /* src: GUESS (low) */); // sub_140fba140
-    SKD_METHOD void SaveBinary_140fba260(NiStream* kStream /* name src: FO4_PDB */); // sub_140fba260
-    SKD_METHOD void* LinkObject_140fba2d0(NiStream* kStream /* name src: FO4_PDB */); // sub_140fba2d0
+    SKD_METHOD void LoadBinary_140fba260(NiStream* kStream /* name src: FO4_PDB */); // sub_140fba260
+    SKD_METHOD void LinkObject_140fba2d0(NiStream* kStream /* name src: FO4_PDB */); // sub_140fba2d0
     SKD_METHOD bool IsEqual(NiPSysSphericalCollider* pkObject /* name src: FO4_PDB */); // sub_140fba390
     SKD_METHOD NiPSysSphericalCollider* Construct(float bounce /* src: GUESS (low) */, int spawnOnCollide /* src: GUESS (low) */, int dieOnCollide /* src: GUESS (low) */, long long spawnModifier /* src: GUESS (low) */, long long colliderNode /* src: GUESS (low) */, float radius /* src: GUESS (medium) */); // sub_140fba4c0
     SKD_METHOD void* Resolve(float dt, float* fCollisionTime /* name src: FO4_PDB */, NiPSysData* pkData /* name src: FO4_PDB */, unsigned short usCurParticle /* name src: FO4_PDB */, float* arPosition /* name src: FO4_PDB */);         // sub_140fba5f0
     SKD_METHOD long long Update(float extraFloat /* src: GUESS (low) */, NiPSysData* particleData /* src: GUESS (medium) */, unsigned short index /* src: GUESS (medium) */, int* ctx /* src: GUESS (low) */, int ctxFlags /* src: GUESS (low) */, void* extra /* src: GUESS (low) */);            // sub_140fba870
     SKD_METHOD char UpdateCachedTransforms();           // sub_140fba980
-    SKD_METHOD unsigned long long ProcessClone(char* kCloning /* name src: FO4_PDB */);     // sub_140fbad70
     __declspec(noinline) NiPSysSphericalCollider* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fbaf10
     SKD_METHOD unsigned int CopyMembers(NiPSysSphericalCollider* pkDest /* name src: FO4_PDB */, __int64 kCloning /* name src: FO4_PDB */); // sub_140fba230
     static SKD_METHOD NiPSysSphericalCollider* CreateObject(); // sub_140fba400

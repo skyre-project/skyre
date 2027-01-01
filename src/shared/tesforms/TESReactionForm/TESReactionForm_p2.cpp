@@ -99,22 +99,6 @@ extern "C" void BGSSaveGameBuffer_SaveDataEndian(void*, void*, int, int, int);  
 extern "C" void BGSSaveGameBuffer_WriteVariableSizedInt(void*, int, unsigned int);  // 140639de0
 struct MemoryManager;
 namespace {
-// Struct_1401f0130_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401f0130_a1_3 {
-    unsigned char _pad_0[0x10];
-    void* nextReaction;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401f0130_a1_3) == 0x18, "Struct_1401f0130_a1_3 layout");
-}
-namespace {
-// Struct_1401f0130_a1_2: the part of an object this function uses; src: SHAPE (a view, used as TESReactionForm by the code it comes from or goes to, field names from there)
-struct Struct_1401f0130_a1_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char reactions[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1401f0130_a1_2) == 0x10, "Struct_1401f0130_a1_2 layout");
-}
-namespace {
 // Struct_1401f0130_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f0130_a1 {
     unsigned char _pad_0[0x10];
@@ -269,12 +253,11 @@ void TESReactionForm::SaveGame(char* apSaveGameBuffer /* name src: FO4_PDB */) {
 // sub_1401f0130: update item count in list, adding or removing entry as needed
 void TESReactionForm::ModReaction(void* modTarget /* src: GUESS (medium) */, int modDelta /* src: GUESS (medium) */) {
     SKD_FN(1401f0130);
-    Struct_1401f0130_a1_2* modHolder = (Struct_1401f0130_a1_2*)this;
     AutoMemContext tag(MC_GAME_FORMS);
     if (!modTarget || !modDelta)
         return;
 
-    ListNode_1401f0130* head = (ListNode_1401f0130*)modHolder->reactions;
+    ListNode_1401f0130* head = (ListNode_1401f0130*)&this->reactions;
     ListNode_1401f0130* cur = head;
     Entry* found = nullptr;
     if (head) {
@@ -307,7 +290,7 @@ void TESReactionForm::ModReaction(void* modTarget /* src: GUESS (medium) */, int
     if (found->count != 0)
         return;
 
-    ListNode_1401f0130* nextHead = (ListNode_1401f0130*)(((Struct_1401f0130_a1_3*)modHolder)->nextReaction);
+    ListNode_1401f0130* nextHead = (ListNode_1401f0130*)this->reactions.next;
     if (!nextHead && !head->item) {
         operator_delete_sized((__int64)found);
         return;
@@ -330,7 +313,7 @@ void TESReactionForm::ModReaction(void* modTarget /* src: GUESS (medium) */, int
     }
     if (n == head) {
         if (nextHead) {
-            (((Struct_1401f0130_a1_3*)modHolder)->nextReaction) = nextHead->next;
+            this->reactions.next = (clib::BSSimpleList<GROUP_REACTION*>*)nextHead->next;
             head->item = nextHead->item;
             nextHead->next = nullptr;
             delete nextHead;

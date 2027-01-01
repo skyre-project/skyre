@@ -12,7 +12,7 @@ extern "C" char DAT_141a2c6b8[];
 extern "C" GASArrayObject* sub_140d6aa50(GASArrayObject* self, long long* ctx, char* ref) {
     GASObject_ctor_10ff0((Obj*)self, (void**)ctx);
     *(void**)self = GASArrayObject_vftable;
-    self->unk68 = 0;
+    self->log = 0;
     self->unk20 = GASArrayObject_vftable_GASObjectInterface;
     self->elements = 0;
     self->elementCount = 0;

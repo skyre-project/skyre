@@ -8,6 +8,7 @@
 #include <string.h>
 #include "types/BSScript__Stack.h"
 #include "types/BSScript__ErrorLogger.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -167,7 +168,7 @@ struct ObjectPtr {
         BSScript__Object* obj = p;
         if (obj && !BSScript_Object_DecRef(obj)) {
             BSScript_Object_Dtor((Rec*)obj);
-            MemoryManager::Instance().Deallocate(obj, false);
+            FreeGameBlock(obj);
         }
     }
 };

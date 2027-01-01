@@ -19,6 +19,7 @@
 #include "types/Actor.h"
 #include "array_allocator_functor.h"
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -37,7 +38,7 @@ extern "C" char vtbl_1417f7ee8[];
 namespace {
 
 __forceinline void MMFree(void* p) noexcept {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 }
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
@@ -115,7 +116,7 @@ struct BGSIdleCollection_1401d84c0 : BaseFormComponent_1401d84c0 {
         vftable = vtbl_1417f7ee8;
         AutoMemContext tag(MC_GAME_FORMS);
         void* p = idles;
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
         count = 0;
         idles = nullptr;
     }
@@ -209,7 +210,7 @@ void BGSIdleCollection::InitItem(BGSIdleMarker* loadFile /* src: GUESS (medium) 
                 if ((unsigned char)count == 1) {
                     this->idleCount = 0;
                     Opaque_1401d77a0_newIdles* oldEntries = (Opaque_1401d77a0_newIdles*)this->idles;  // src: GUESS (medium) buffer to free
-                    MemoryManager::Instance().Deallocate(oldEntries, false);
+                    FreeGameBlock(oldEntries);
                     this->idles = nullptr;
                 } else {
                     unsigned char newCount = count - 1;  // src: GUESS (high) count after removal
@@ -224,7 +225,7 @@ void BGSIdleCollection::InitItem(BGSIdleMarker* loadFile /* src: GUESS (medium) 
                         crt_memcpy(&newEntries[8ULL * index], &((unsigned long long*)this->idles)[srcIndex],
                                    8LL * ((int)*(unsigned char*)&this->idleCount - (int)index));
                     Opaque_1401d77a0_newIdles* oldEntries2 = (Opaque_1401d77a0_newIdles*)this->idles;  // src: GUESS (medium) old buffer to free
-                    MemoryManager::Instance().Deallocate(oldEntries2, false);
+                    FreeGameBlock(oldEntries2);
                     *(char**)&this->idles = newEntries;
                 }
             }

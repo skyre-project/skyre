@@ -21,13 +21,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/MovementAgentPathFollowerStandard.h"
-
-namespace {
-// Struct_14122d770_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14122d770_self_b {
-    void* movementState;                        // 00  src: GUESS (medium)
-};
-}
+#include "second_base.h"
 
 namespace {
 // Struct_14122d770_begin_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -41,27 +35,6 @@ namespace {
 struct Struct_14122d8d0_aspRequest {
     unsigned char _pad_0[0xF8];
     char* defaultParameters;                        // F8  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14122d980_a0: the fields this code uses; src: SHAPE (7 accesses, class not known)
-struct Struct_14122d980_a0 {
-    unsigned char _pad_0[0x20];
-    int unk20;                          // 20
-    float normalizedAcceleration;                        // 24  src: GUESS (medium)
-    unsigned char _pad_28[0x2B8];
-    int obstacleCount;                         // 2E0  src: GUESS (medium)
-    unsigned char _pad_2E4[0xC];
-    float normalizedSpeed;                       // 2F0  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14122d980_this: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_14122d980_this {
-    void* movementState;                        // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];          // 08
 };
 }
 
@@ -286,16 +259,6 @@ extern "C" int DAT_143351140;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void dtor_1417b76f0(void);
 
-namespace {
-// Struct_14122d770_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14122d770_self {
-    unsigned char _pad_0[0x48];
-    unsigned char obstacles[0x2A0];         // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned int count;                // 2E8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14122d770_self) == 0x2EC, "Struct_14122d770_self layout");
-}
-
 // sub_14122d340  name: MovementPlannerAgentNavmeshBounds::MovementPlannerAgentNavmeshBounds  // src: GUESS (confidence: high) (writes three vtables into self, initializes fields to defaults, then swaps a refcounted child)
 // MovementPlannerAgentNavmeshBounds ctor: init fields, allocate/attach refcounted child, release old child.
 MovementPlannerAgentNavmeshBounds* MovementPlannerAgentNavmeshBounds::Construct() {
@@ -404,14 +367,12 @@ int MovementPlannerAgentNavmeshBounds::CacheSubObjectValue() {
 // copy-construct + the dword at +0xa0).
 char MovementPlannerAgentNavmeshBounds::UpdateSmallDelta(Opaque_14122d770_arg2* arg2 /* src: GUESS (low) */, Struct_14122d770* output /* src: GUESS (low) */) {
     SKD_FN(14122d770);
-    // `this` is the IMovementPlannerAgent sub-object at +0x18 (retail: MovementPlannerAgentNavmeshBounds's vtable for IMovementPlannerAgent, slot 0x2); the object is `outer`
-    MovementPlannerAgentNavmeshBounds* outer = reinterpret_cast<MovementPlannerAgentNavmeshBounds*>(reinterpret_cast<char*>(this) - 0x18);
-    Struct_14122d770_self* self /* src: GUESS (low) */ = (Struct_14122d770_self*)this;
-    ActorState* owner = *(ActorState**)&((Struct_14122d770_self_b*)self)[-1].movementState;  // src: GUESS (medium) owner sits 8 bytes before self [retyped owner -> ActorState: GUESS (confidence: medium), read off the code]
+    const WholeObject<MovementPlannerAgentNavmeshBounds, 0x18> self(this);  // called through the IMovementPlannerAgent part at 18
+    ActorState* owner = (ActorState*)self->movementState;  // src: GUESS (medium) owner sits 8 bytes before self [retyped owner -> ActorState: GUESS (confidence: medium), read off the code]
     unsigned result = ((unsigned char (*)(char *))(*(const IMovementState_vtbl**)owner)->DoGetCollisionFilter)((char*)owner);
     if ((unsigned char)result) {
         Struct_14122d770_scrap* scrap = (Struct_14122d770_scrap*)output->unk40;  // src: GUESS (medium) scrap array object
-        unsigned needed = scrap->size + self->count;  // src: GUESS (medium) required slots
+        unsigned needed = scrap->size + self->currentObstaclesSize;  // src: GUESS (medium) required slots
         unsigned capacity = scrap->capacity;  // src: GUESS (medium) current capacity
         bool grown = true;  // src: GUESS (medium) reservation succeeded
         if (capacity < needed) {
@@ -421,11 +382,11 @@ char MovementPlannerAgentNavmeshBounds::UpdateSmallDelta(Opaque_14122d770_arg2* 
             grown = (unsigned char)result != 0;
         }
         if (grown) {
-            unsigned long long count = self->count;  // src: GUESS (medium) entry count
+            unsigned long long count = self->currentObstaclesSize;  // src: GUESS (medium) entry count
             if (count) {
-                char* begin = (char*)&self->obstacles;  // src: GUESS (medium) inline or heap data start
-                Struct_14122d770_cur* cur = (Struct_14122d770_cur*)&self->obstacles;  // src: GUESS (medium) iterator over source entries
-                if ((outer->boundPolygonCapacity) >= 0) {
+                char* begin = (char*)&self->boundPolygons;  // src: GUESS (medium) inline or heap data start
+                Struct_14122d770_cur* cur = (Struct_14122d770_cur*)&self->boundPolygons;  // src: GUESS (medium) iterator over source entries
+                if (self->boundPolygonCapacity >= 0) {
                     cur = (Struct_14122d770_cur*)*(char**)begin;
                     begin = *(char**)begin;
                 }
@@ -452,35 +413,35 @@ char MovementPlannerAgentNavmeshBounds::UpdateSmallDelta(Opaque_14122d770_arg2* 
 // sub_14122d8d0: caches two float getters from a2's object and swaps a refcounted pointer at this+0x2E8.
 void MovementPlannerAgentNavmeshBounds::SetNewPath(void** aspRequest /* name src: FO4_PDB */ /* src: GUESS (low) */, volatile long** aspSolution /* name src: FO4_PDB */ /* src: GUESS (medium) */) {
     SKD_FN(14122d8d0);
-    // `this` is the IMovementPathManagerAgent sub-object at +0x20 (retail: MovementPlannerAgentNavmeshBounds's vtable for IMovementPathManagerAgent, slot 0x2); the object is `outer`
-    MovementPlannerAgentNavmeshBounds* outer = reinterpret_cast<MovementPlannerAgentNavmeshBounds*>(reinterpret_cast<char*>(this) - 0x20);
+    const WholeObject<MovementPlannerAgentNavmeshBounds, 0x20> self(this);  // called through the IMovementPathManagerAgent part at 20
     MovementParameters* obj = (MovementParameters*)((Struct_14122d8d0_aspRequest*)(*aspRequest))->defaultParameters;  // src: GUESS (medium) [retyped obj -> MovementParameters: GUESS (confidence: medium), read off the code]
-    outer->normalizedDeceleration = obj->GetDeceleration();
-    (*(int32_t*)&outer->timeSinceLastRequest) = 0x7F7FFFFF;  // max-float sentinel
+    self->normalizedDeceleration = obj->GetDeceleration();
+    *(int32_t*)&self->timeSinceLastRequest = 0x7F7FFFFF;  // max-float sentinel
     volatile long* newRef = *aspSolution;  // src: GUESS (medium)
-    volatile long* oldRef = *(volatile long**)&outer->path;  // src: GUESS (medium)
+    volatile long* oldRef = (volatile long*)self->path;  // src: GUESS (medium)
     if (newRef != oldRef) {
         if (newRef)
             _InterlockedIncrement(newRef);
-        *(volatile long**)&outer->path = newRef;
+        self->path = (void*)newRef;
         if (oldRef && _InterlockedExchangeAdd(oldRef, -1) == 1) {
             BSPathingSolution_dtor((char*)oldRef);
             operator_delete_sized((void*)oldRef, 0xB0);
         }
     }
     obj = (MovementParameters*)((Struct_14122d8d0_aspRequest*)(*aspRequest))->defaultParameters;
-    *(float*)&outer->normalizedPathSpeed = obj->GetMaxSpeed();
+    *(float*)&self->normalizedPathSpeed = obj->GetMaxSpeed();
 }
 
 // sub_14122d980  name: MovementPlannerAgentNavmeshBounds::PathManagerUpdate  // src: FO4_PDB (order: between 14122d8d0 and 14122dc90; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 628, here 751)
 // sub_14122d980: updates actor movement/pathing state under lock and advances step
 void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(float* dt /* src: GUESS (medium) */, int* result /* src: GUESS (medium) */) {
     SKD_FN(14122d980);
-    LockGuard guard(((char*)this) + 0x18);
+    const WholeObject<MovementPlannerAgentNavmeshBounds, 0x20> self(this);  // called through the IMovementPathManagerAgent part at 20
+    LockGuard guard((char*)self->lock);
     *result = 0;
-    *(float*)&this->myID += *dt;
+    self->timeSinceLastRequest += *dt;
 
-    IMovementControllerRegisterInterface* obj10 = *(IMovementControllerRegisterInterface**)&this->movementState;  // src: GUESS (low) component at ((char*)this)+0x10
+    IMovementControllerRegisterInterface* obj10 = (IMovementControllerRegisterInterface*)self->registerInterface;  // src: GUESS (low) component at ((char*)this)+0x10
     void* res = obj10->GetInterface_3(IMovementQueryPathFollowing_TypeString);
     if (!res)
         return;
@@ -488,11 +449,11 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(float* dt /* src: GUES
         return;
 
     PosObj pos;  // src: GUESS (medium) current actor position
-    IMovementState* ownerObj = (IMovementState*)((Struct_14122d980_this*)this)[-1].movementState;  // src: GUESS (low) owner object
+    IMovementState* ownerObj = (IMovementState*)self->movementState;  // src: GUESS (low) owner object
     ((void (*)(void *, PosObj *))(*(const IMovementState_vtbl**)ownerObj)->DoGetPathingLocation)(ownerObj, &pos);
 
-    float speed = IMovementState_DenormalizeSpeed(*(void***)&((Struct_14122d980_this*)this)[-1].movementState, ((Struct_14122d980_a0*)this)->normalizedSpeed);  // src: GUESS (low) speed scale
-    float queryDelta = IMovementState_DenormalizeAcceleration(*(char**)&((Struct_14122d980_this*)this)[-1].movementState, ((Struct_14122d980_a0*)this)->normalizedAcceleration);  // src: GUESS (low) query delta
+    float speed = IMovementState_DenormalizeSpeed((void**)self->movementState, *(float*)&self->normalizedPathSpeed);  // src: GUESS (low) speed scale
+    float queryDelta = IMovementState_DenormalizeAcceleration((char*)self->movementState, self->normalizedDeceleration);  // src: GUESS (low) query delta
 
     float outA = 0.0f;  // src: GUESS (low) out component
     float dispLen = 0.0f;  // src: GUESS (low) displacement length
@@ -502,23 +463,23 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(float* dt /* src: GUES
         dispLen = outB;
     }
 
-    int state = ((Struct_14122d980_a0*)this)->unk20;  // src: GUESS (medium) movement state
+    int state = self->state;  // src: GUESS (medium) movement state
     if (state == -1) {
-        MovementPlannerAgentNavmeshBounds_RequestObstacleSet(((char*)this) - 0x20, &pos, dispLen);
+        MovementPlannerAgentNavmeshBounds_RequestObstacleSet((char*)self, &pos, dispLen);
     } else if (state == 0) {
-        Struct_14122d980_movementData* movementData = (Struct_14122d980_movementData*)*(char**)&this->registerInterface;  // src: GUESS (low) movement data block
+        Struct_14122d980_movementData* movementData = (Struct_14122d980_movementData*)self->pendingObstacles;  // src: GUESS (low) movement data block
         int subState = movementData->subState;  // src: GUESS (low) sub-state
         if (subState == 0) {
             Struct_14122d980_srcArray* srcArray = (Struct_14122d980_srcArray*)&movementData->obstacles;  // src: GUESS (low) source small array
-            int bufFlag = *(int*)&this->lock[0];  // src: GUESS (low) heap-buffer flag
-            char* elemPtr = (char*)&this->state;  // src: GUESS (low) inline element storage
+            int bufFlag = self->boundPolygonCapacity;  // src: GUESS (low) heap-buffer flag
+            char* elemPtr = (char*)&self->boundPolygons;  // src: GUESS (low) inline element storage
             char* heapPtr = elemPtr;  // src: GUESS (low) heap element pointer
             if (bufFlag >= 0)
                 heapPtr = *(char**)elemPtr;
             if (heapPtr) {
                 if (bufFlag >= 0)
                     elemPtr = *(char**)elemPtr;
-                uint32_t elemCount = ((Struct_14122d980_a0*)this)->obstacleCount;  // src: GUESS (low) element count
+                uint32_t elemCount = (int)self->currentObstaclesSize;  // src: GUESS (low) element count
                 if (elemCount) {
                     size_t remaining = elemCount;  // src: GUESS (low) loop counter
                     do {
@@ -527,25 +488,25 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(float* dt /* src: GUES
                         --remaining;
                     } while (remaining);
                 }
-                ((Struct_14122d980_a0*)this)->obstacleCount = 0;
+                self->currentObstaclesSize = 0;
             }
-            BSTSmallArrayHeapAllocatorCore_Adopt((char*)&this->lock[0], (char*)srcArray, srcArray->obstacleCount, 0xa8, 0x2a0u);
-            ((Struct_14122d980_a0*)this)->obstacleCount = srcArray->obstacleCount;
+            BSTSmallArrayHeapAllocatorCore_Adopt((char*)&self->boundPolygonCapacity, (char*)srcArray, srcArray->obstacleCount, 0xa8, 0x2a0u);
+            self->currentObstaclesSize = srcArray->obstacleCount;
             srcArray->obstacleCount = 0;
-            ((Struct_14122d980_a0*)this)->unk20 = 1;
+            self->state = 1;
         } else if (subState == 1) {
-            MovementPlannerAgentNavmeshBounds_RequestObstacleSet(((char*)this) - 0x20, &pos, dispLen);
+            MovementPlannerAgentNavmeshBounds_RequestObstacleSet((char*)self, &pos, dispLen);
         }
     } else if (state == 1) {
-        float* target = *(float**)&this->registerInterface;  // src: GUESS (low) target position array
+        float* target = (float*)self->pendingObstacles;  // src: GUESS (low) target position array
         float dz = target[0xb2] - pos.z;  // src: GUESS (low) z delta to target
         float dy = target[0xb1] - pos.y;  // src: GUESS (low) y delta to target
         float dx = target[0xb0] - pos.x;  // src: GUESS (low) x delta to target
         float distSq = dx * dx + dy * dy + dz * dz;  // src: GUESS (low) squared distance
         if (speed > 0.0f) {
             float t = dispLen / speed;  // src: GUESS (low) time to target
-            if (distSq > dispLen * dispLen * kFloat_0p25 || t < *(float*)&this->myID) {
-                MovementPlannerAgentNavmeshBounds_RequestObstacleSet(((char*)this) - 0x20, &pos, dispLen);
+            if (distSq > dispLen * dispLen * kFloat_0p25 || t < self->timeSinceLastRequest) {
+                MovementPlannerAgentNavmeshBounds_RequestObstacleSet((char*)self, &pos, dispLen);
             }
         }
     }
@@ -553,12 +514,12 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(float* dt /* src: GUES
     Vec3 step;  // src: GUESS (low) per-frame displacement
     *(uint64_t*)&step.x = 0;
     step.z = 0.0f;
-    IMovementState_GetDirectionVector(((Struct_14122d980_this*)this)[-1].movementState, (long long)&step, 0);
+    IMovementState_GetDirectionVector(self->movementState, (long long)&step, 0);
     step.x *= speed;
     step.y *= speed;
     step.z *= speed;
 
-    if (!MovementPlannerAgentNavmeshBounds_CheckVelocity(((char*)this) - 0x20, &pos, &step, queryDelta, outB, fNavmeshBoundsMinTimeOfImpact_Pathfinding))
+    if (!MovementPlannerAgentNavmeshBounds_CheckVelocity((char*)self, &pos, &step, queryDelta, outB, fNavmeshBoundsMinTimeOfImpact_Pathfinding))
         *result = 3;
 }
 
@@ -567,12 +528,11 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(float* dt /* src: GUES
 // body: MUDCRAB (unmapped/support/FreeFunction_122dc90.cpp)
 void MovementPlannerAgentNavmeshBounds::ClearPath() {
     SKD_FN(14122dc90);
-    // `this` is the IMovementPathManagerAgent sub-object at +0x20 (retail: MovementPlannerAgentNavmeshBounds's vtable for IMovementPathManagerAgent, slot 0x6); the object is `outer`
-    MovementPlannerAgentNavmeshBounds* outer = reinterpret_cast<MovementPlannerAgentNavmeshBounds*>(reinterpret_cast<char*>(this) - 0x20);
+    const WholeObject<MovementPlannerAgentNavmeshBounds, 0x20> self(this);  // called through the IMovementPathManagerAgent part at 20
     // 0x2E8 is not a typed member in the header, so the access stays as a raw offset.
-    volatile long* refObj = *(volatile long**)&outer->path;  // src: GUESS (medium)
+    volatile long* refObj = (volatile long*)self->path;  // src: GUESS (medium)
     if (refObj) {
-        outer->path = 0;
+        self->path = 0;
         if (_InterlockedExchangeAdd(refObj, -1) == 1) {
             // last reference: sub_1411d7300 is PathingTaskData::Clear, then the block is freed
             BSPathingSolution_dtor((char*)refObj);

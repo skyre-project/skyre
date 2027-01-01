@@ -1,5 +1,6 @@
 // BGSProcedureEatExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureEatExecState.h
+#include "default_objects.h"
 #include "mem_context.h"
 #include "types/BGSProcedureEatExecState.h"
 #include "types/AIProcess.h"
@@ -15,6 +16,7 @@
 #include "types/BGSProcessContext.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 // Opaque_140464cf0_container: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140464cf0_container;
@@ -50,21 +52,9 @@ extern "C" bool AIProcess_FindSpecialIdletoPlay(AIProcess* self, Actor* actor, i
 extern "C" unsigned char AIProcess_GetEating(char* a);  // 1407235c0
 extern "C" bool PlayerCharacter_IsSleepingorResting(char* a);  // 140741350
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_14173c080();
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" char* DAT_143230778;
 extern "C" void* DAT_1431a42f8;
-extern "C" int DAT_14219deb8;
-extern "C" void* DAT_14219d180;
-extern "C" unsigned char DAT_14219dd52;
-extern "C" char* DAT_14219d230;
-extern "C" int DAT_14219f1dc;
-extern "C" unsigned int DAT_14219e810[];
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct OwnerGuard {
     Owner* p;
@@ -219,19 +209,12 @@ void BGSProcedureEatExecState::ProcessHigh(char** ctxPtr /* src: GUESS (low) */)
     } else {
         TESForm* pkgItem = (TESForm*)self_->targetFoodObject;  // src: GUESS (medium) [retyped pkgItem -> TESForm: GUESS (confidence: medium), read off the code]
         if (!pkgItem) {
-            if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-                if (Papyrus_ObjectReference_Say_guard == -1) {
-                    BGSDefaultObjectManager_ctor(&g_BGSDefaultObjectManager);
-                    crt_atexit(&dtor_14173c080);
-                    crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-                }
-            }
-            if (!g_BGSProcedureEatExecState_ProcessHigh_flag) {
+            BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
+            if (!defaults->objectInit[DefaultObject::kEatPackageDefaultFood]) {
                 BGSProcessContext_SetNodeFailed((char*)ctxPtr);
                 return;
             }
-            pkgItem = (TESForm*)g_BGSProcedureEatExecState_ProcessHigh_pTESForm;
+            pkgItem = (TESForm*)defaults->objects[DefaultObject::kEatPackageDefaultFood];
             if (!pkgItem) {
                 BGSProcessContext_SetNodeFailed((char*)ctxPtr);
                 return;
@@ -239,15 +222,8 @@ void BGSProcedureEatExecState::ProcessHigh(char** ctxPtr /* src: GUESS (low) */)
         }
         if (pkgItem->formType == 0x5B) {
             unsigned int hash = BGSListForm_QSizeOfArray((char*)pkgItem);  // src: GUESS (low)
-            if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-                if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                    MersenneTwister_ctor((char*)g_MersenneTwister);
-                    crt_atexit(&AtExit_SharedRandomGenerator);
-                    crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-                }
-            }
-            unsigned int rolled = BSRandom_UnsignedInt(g_MersenneTwister, hash);  // src: GUESS (low)
+            BSRandom* random = QInstance<BSRandom>();
+            unsigned int rolled = BSRandom_UnsignedInt(random, hash);  // src: GUESS (low)
             pkgItem = (TESForm*)BGSListForm_GetItemAtFormListIndex((char*)pkgItem, rolled);
             if (!pkgItem) {
                 BGSProcessContext_SetNodeFailed((char*)ctxPtr);

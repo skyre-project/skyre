@@ -3,6 +3,7 @@
 #include "types/BSPlatform__ContentId.h"
 #include "types/MarketplaceContent.h"
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct InstalledContent;
 struct MarketplaceContent;
@@ -43,7 +44,7 @@ extern "C" int sub_140597400(BSPlatform__ContentId* owner /* src: GUESS (low) */
     const char* ownedName = nameOut.p;  // src: GUESS (low)
     if (ownedName) {
         // Lazily initialise the allocator guard once, then release the name buffer.
-        MemoryManager::Instance().Deallocate((void*)ownedName, false);
+        FreeGameBlock((void*)ownedName);
     }
     return status;
 }

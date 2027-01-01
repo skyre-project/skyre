@@ -2,6 +2,7 @@
 // sub_1405673f0: loop-dispatch over pointer table, then two tail entries, each via sub_140cde6a0 with lazy-once guard
 // sub_140cde6a0 is MemoryManager::Deallocate (comment only; the name stays as an address)
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct Opaque_1405673f0_firstEntry;
 
@@ -19,10 +20,10 @@ extern "C" void sub_1405673f0() throw(...) {
     for (unsigned int idx = 0; idx < g_InitCollisionPairDispatchTable_int; ++idx) {  // src: GUESS (high)
         Opaque_1405673f0_entry* entry = (Opaque_1405673f0_entry*)g_pDispatchFn[idx];  // src: GUESS (medium)
         // lazy-once init guard before each release
-        MemoryManager::Instance().Deallocate(entry, false);
+        FreeGameBlock(entry);
     }
     Opaque_1405673f0_firstEntry* firstEntry = (Opaque_1405673f0_firstEntry*)g_pDispatchFn;  // src: GUESS (medium)
-    MemoryManager::Instance().Deallocate(firstEntry, false);
+    FreeGameBlock(firstEntry);
     Opaque_1405673f0_tailEntry* tailEntry = (Opaque_1405673f0_tailEntry*)g_InitCollisionPairDispatchTable_ptr;  // src: GUESS (low)
-    MemoryManager::Instance().Deallocate(tailEntry, false);
+    FreeGameBlock(tailEntry);
 }

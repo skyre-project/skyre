@@ -1,6 +1,7 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 // Part 9: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
+#include "static_fixed_name.h"
 #include "mem_context.h"
 #include "types/PlayerCharacter.h"
 #include "types/BSHandleRefObject.h"
@@ -66,6 +67,7 @@
 #include "types/InventoryChanges.h"
 #include "types/TESActorBase.h"
 #include "array_element.h"
+#include "singletons.h"
 namespace {
 // Struct_Actor_p9_subRec: the fields this code uses; src: SHAPE (class not known)
 struct Struct_Actor_p9_subRec {
@@ -90,8 +92,8 @@ struct Struct_140672a70_defaultObjs {
     signed char isInitialized;  // C31  src: GUESS (low)
 };
 }
+extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" long long* BaseExtraList_GetExtraByType(long long self, unsigned long long typeId);  // 14017e840
-extern "C" float DAT_1417e2820;
 namespace {
 // Struct_1401649e0_extraData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401649e0_extraData {
@@ -118,16 +120,6 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" __int64 TESObjectREFRSync_REFRSyncController_Add(__int64, __int64, __int64, __int64, void*, bool);  // 140305550
 extern "C" char DAT_1420cefc0[];
 extern "C" int DAT_14209a1f0;
-namespace {
-// Struct_1403a7de0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403a7de0_self {
-    unsigned char _pad_0[0xB5];
-    unsigned char unkB5[0x1];           // B5  src: SHAPE (embedded object: address only)
-    unsigned char unkB6[0x1];           // B6  src: SHAPE (embedded object: address only)
-    unsigned char unkB7[0x1];           // B7  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403a7de0_self) == 0xB8, "Struct_1403a7de0_self layout");
-}
 extern "C" int BGSScene_GetReferencesSceneID(void* self, TESObjectREFR* p);  // 1403a9f60
 extern "C" void BGSScene_ProcessActions_a9420(void* self);  // 1403a9420
 extern "C" void BGSScene_SetSceneActive(void* self, int a);  // 1403a8060
@@ -155,36 +147,6 @@ extern "C" char DAT_141b5be28[];
 namespace {
 __forceinline float fmax0(float x) { return x > 0.0f ? x : 0.0f; }
 }
-namespace {
-// Struct_14041d570_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14041d570_entry {
-    unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
-};
-static_assert(sizeof(Struct_14041d570_entry) == 0x8, "Struct_14041d570_entry layout");
-}
-namespace {
-// Struct_14041d570_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14041d570_list {
-    unsigned char _pad_0[0x10];
-    void* unk10;  // 10
-    unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_14041d570_list) == 0x28, "Struct_14041d570_list layout");
-}
-namespace {
-// Struct_14041d570_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14041d570_rec {
-    void* unk00;                        // 00
-    float unk08;                        // 08
-    unsigned int unk0C;                 // 0C
-    float unk10;                        // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14041d570_rec) == 0x18, "Struct_14041d570_rec layout");
-}
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* lock);  // 140ce3510
 extern "C" void* ExtraDataList_GetFollowerExtra(void* p);  // 140162d00
@@ -197,7 +159,6 @@ extern "C" float Actor_GetBoundRadius(void* o);  // 140685900
 extern "C" void sub_14041e000(void* arr, void* cmp, unsigned lo, unsigned hi);
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
-extern "C" float DAT_1420a0dc0;
 
 extern "C" char DAT_1420aa400[];
 extern "C" char DAT_1420aa3e8[];
@@ -217,23 +178,11 @@ extern "C" unsigned long long sub_14043d930(void** self, char* flag);
 extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
 extern "C" void BSShaderProperty_SetFadeNodeRecurse(void* p1, unsigned long long p2);  // 1414e7f80
-extern "C" void* DAT_14219e5e0;
-extern "C" ShadowSceneNode* DAT_1420d68b0;
-extern "C" char DAT_1420b0748;
-extern "C" char DAT_1420b0760;
 extern "C" float AnimationSystemUtils_GetAnimationEndTime(MovementWeightedPoseTrack*);  // 140548290
 extern "C" unsigned char AnimationSystemUtils_GetAnimationDataAtTime(MovementWeightedPoseTrack*, float, float*, float*);  // 140547cf0
 extern "C" void NiQuaternion_ToRotation(float*, float*);  // 1402fbdf0
 extern "C" void NiMatrix3_ToEulerAnglesZXY(float*, float*, float*, float*);  // 140edf800
 extern "C" float* NiMatrix3_TransposeTimes(float*, float*, float*);  // 140edebf0
-namespace {
-struct M9 {
-    float f[9];
-};
-}
-extern "C" float DAT_1418e992c;
-extern "C" float DAT_1418e9934;
-extern "C" float DAT_1418e9938;
 namespace {
 // Struct_1405606e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405606e0_self {
@@ -260,14 +209,6 @@ struct RefRel {
     }
 };
 }
-namespace {
-// Struct_140560bf0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140560bf0_self {
-    unsigned char _pad_0[0xD8];
-    char* unkD8;  // D8
-};
-static_assert(sizeof(Struct_140560bf0_self) == 0xE0, "Struct_140560bf0_self layout");
-}
 extern "C" void CombatController_StartBehaviorController(Actor* self);  // 140563850
 extern "C" void TaskQueueInterface_QueueActorSetPosition(void* a, char* obj, float* v, float f, unsigned char c);  // 140668bd0
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
@@ -275,8 +216,6 @@ extern "C" void sub_14081fab0(char* a, char* b, char* c, char* d);
 extern "C" void EmptyFunction_55b80();  // 140855b80
 extern "C" void CombatBehaviorController_Abort(void** self);  // 14086de50
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
-extern "C" float DAT_1420a1720;
-extern "C" void* DAT_143242650;
 namespace {
 struct RefPair {
     unsigned int handle;
@@ -305,7 +244,6 @@ extern "C" void CombatState_TargetChanged(void*);  // 1408564d0
 extern "C" void* CombatManager_SplitPlayerCombatGroup(void*, void*);  // 140854300
 extern "C" void CombatGroup_AddTarget(void*, void*);  // 140818870
 extern "C" void** DAT_143230778;
-extern "C" void* DAT_143254a78;
 namespace {
 // Struct_140561b10_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140561b10_self {
@@ -427,16 +365,6 @@ struct Struct_140566970_record {
 };
 static_assert(sizeof(Struct_140566970_record) == 0x28, "Struct_140566970_record layout");
 }
-namespace {
-// Struct_140566970_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140566970_node {
-    unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-};
-static_assert(sizeof(Struct_140566970_node) == 0x60, "Struct_140566970_node layout");
-}
 extern "C" float Actor_GetHeight(void** self);  // 140685a30
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 extern "C" float Actor_GetAngleX(char* a);  // 140692ea0
@@ -500,16 +428,7 @@ struct CountActorValueEffects : ForEachActiveEffectVisitor {
     }
 };
 }
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" int DAT_14219e520;
-extern "C" char DAT_14219df30[];
-extern "C" char DAT_14219df60[];
-extern "C" void AtExit_FixedStrings(void);  // 14173cf60
 extern "C" void* FixedStrings_ctor(char* a);  // 140224be0
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" NiNode* BSUtilities_GetObjectByName(NiAVObject* root, char** name, bool fallback);  // 140fddac0
 namespace {
@@ -600,14 +519,6 @@ struct ActionObj {
 extern "C" char ActorState_DoGetMoveModeBits(void*, int);  // 1406e1530
 extern "C" char* AIProcess_GetLocationOffsetByWaterLevel(AIProcess*, TESObjectREFR*);  // 1406f6420
 extern "C" float DAT_1417f4248;
-namespace {
-// Struct_140672a70_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140672a70_form {
-    unsigned char _pad_0[0x150];
-    void* unk150;  // 150
-};
-static_assert(sizeof(Struct_140672a70_form) == 0x158, "Struct_140672a70_form layout");
-}
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" char DAT_1420dbc30[];
 extern "C" unsigned char AIProcess_QTalkingtoPC(void*);  // 1406f5180
@@ -645,9 +556,6 @@ struct Struct_140673d40_threadBase {
 static_assert(sizeof(Struct_140673d40_threadBase) == 0x2A10, "Struct_140673d40_threadBase layout");
 }
 extern "C" char ActorMover_IsPathValid(ActorMover* self);  // 140791db0
-extern "C" void BSFixedString_Release_On_98280(void);  // 141798280
-extern "C" char DAT_143243270[];
-extern "C" int DAT_143243278;
 namespace {
 // Struct_140673ea0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140673ea0_entry {
@@ -1265,17 +1173,10 @@ NiNode* Actor::GetNamedNodeOr3D() {
     // vf+0x380 virtual call returns the reference's 3D root
     NiAVObject* root = (this->Get3D2());  // src: GUESS (medium)
     // one-time init of the static BSFixedString holder (guarded)
-    if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&StatsMenu_InitSkills_guard);
-        if (StatsMenu_InitSkills_guard == -1) {
-            FixedStrings_ctor(g_FixedStrings);
-            crt_atexit(AtExit_FixedStrings);
-            crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
-        }
-    }
+    FixedStrings* const strings = QInstance<FixedStrings>();
     // stack BSFixedString temp for the lookup key
     char* fixedStr[1];  // src: GUESS (medium) stack BSFixedString temp
-    char** nameKey = BSFixedString_ctor_b0f90(fixedStr, *(const char**)g_Actor_GetNamedNodeOr3D_ptr);  // src: GUESS (medium)
+    char** nameKey = BSFixedString_ctor_b0f90(fixedStr, *(const char**)&strings->npcSpine2);  // src: GUESS (medium)
     // lookup under the 3D root; fallback flag set so a miss is handled here
     NiNode* node = BSUtilities_GetObjectByName(root, nameKey, true);  // src: GUESS (medium)
     BSFixedString_Release(fixedStr);
@@ -1728,16 +1629,8 @@ bool Actor::CheckActorStuckPathingWhileAnimationDriven() {
     char* tebTls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
     // per-thread slot lookup for the lazily initialised setting key
     Struct_140673d40_threadBase* threadBase = (Struct_140673d40_threadBase*)*ARRAY_ELEMENT(char*, tebTls, tlsSlot);  // src: GUESS (low)
-    if (Actor_CheckActorStuckPathingWhileAnimationDriven_guard > threadBase->initThreadEpoch) {
-        crt_Init_thread_header(&Actor_CheckActorStuckPathingWhileAnimationDriven_guard);
-        if (Actor_CheckActorStuckPathingWhileAnimationDriven_guard == -1) {
-            char** fixedStr = BSFixedString_ctor_b0f90((char**)&g_strbAnimationDrivenDialogue, "bAnimationDrivenDialogue");  // src: GUESS (low)
-            (void)fixedStr;
-            crt_atexit(BSFixedString_Release_On_98280);
-            crt_Init_thread_footer(&Actor_CheckActorStuckPathingWhileAnimationDriven_guard);
-        }
-    }
-    subObj->GetGraphVariableImpl3(g_strbAnimationDrivenDialogue, &dialogueOut);
+    static StaticFixedName animationDrivenDialogueName("bAnimationDrivenDialogue");
+    subObj->GetGraphVariableImpl3((char*)&animationDrivenDialogueName.data, &dialogueOut);
     return canTalk && hasFlag && (dialogueOut != 0);
 }
 

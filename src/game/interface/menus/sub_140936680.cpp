@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "types/InterfaceStrings.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct BSSysInfoSystemUtility;
 struct MemoryManager;
@@ -86,7 +87,7 @@ extern "C" void sub_140936680(const char* text /* src: GUESS (medium) */, int pa
             msg->text.size = 0;
         }
         if (oldText != newText && oldText) {
-            MemoryManager::Instance().Deallocate(oldText, false);
+            FreeGameBlock(oldText);
         }
     }
 

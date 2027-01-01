@@ -1,6 +1,7 @@
 // BGSDestructibleObjectForm: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSDestructibleObjectForm.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BGSDestructibleObjectForm.cpp.
+#include "singletons.h"
 #include "types/BGSDestructibleObjectForm.h"
 #include "types/_nested.h"
 #include "ref_release.h"
@@ -40,6 +41,7 @@
 #include "ni_point_copy.h"
 #include "types/Struct_1401d3420.h"
 #include "types/TESBoundObject.h"
+#include "free_global_block.h"
 #include "types/DestructibleObjectData.h"
 
 namespace {
@@ -206,7 +208,6 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 extern "C" TES* DAT_1432303b8;
 extern "C" char* DAT_143254a78;
-extern "C" char DAT_14219f618[];
 extern "C" float DAT_1420a45f8;
 extern "C" float DAT_1420a4610;
 extern "C" float DAT_1420a4fb8;
@@ -768,7 +769,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
                 unsigned tmp;
                 SP sp;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(ref->GetHandle(&tmp), &sp.p);
-                ScriptEventSourceHolder::GetSingleton();
+                ScriptEventSourceHolder* const events = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();
                 struct Entry {
                     char* p;
                     unsigned a;
@@ -779,7 +780,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
                     _InterlockedIncrement((volatile long*)&((Struct_1401d36e0_p*)e.p)->refCount[0]);
                 e.a = stA;
                 e.b = stB;
-                BSTEventSource_Notify_d6b10(g_BGSDestructibleObjectForm_DamageObject_data, &e);
+                BSTEventSource_Notify_d6b10((char*)&static_cast<BSTEventSourceT<TESDestructionStageChangedEvent>&>(*events), &e);
                 SP tmpSp;
                 tmpSp.p = e.p;
                 tmpSp.release();
@@ -826,7 +827,7 @@ void* BGSDestructibleObjectForm::AddStage(char* entry /* src: GUESS (medium) */)
         sub = obj->sub;
     }
     Opaque_1401d31e0_oldItems* oldItems = (Opaque_1401d31e0_oldItems*)sub->items;  // src: GUESS (medium)
-    MemoryManager::Instance().Deallocate(oldItems, false);
+    FreeGameBlock(oldItems);
     obj->sub->count = newCount;
     SubObj* res = obj->sub;  // src: GUESS (medium)
     res->items = newItems;
@@ -966,21 +967,17 @@ long long BGSDestructibleObjectForm::ClearStages() {
     BGSDestructibleObjectForm* node /* src: GUESS (medium) */ = (BGSDestructibleObjectForm*)this;
     DestructibleObjectData* record;  // src: GUESS (low) node->link target, cleared and returned
     long long allocation;  // src: GUESS (medium) payload pointer passed to MM free
-    try {
+    record = node->data;
+    if (record) {
+        // clear the record's flag byte before releasing its payload
+        record->numStages = 0;
+        allocation = (long long)node->data->stagesArray;  // src: GUESS (confidence: low) (read off the code: member DestructibleObjectData)
+        // one-time init of the memory manager guard before freeing
+        // MemoryManager::Deallocate(payload, unaligned)
+        FreeGameBlock((void*)allocation);
         record = node->data;
-        if (record) {
-            // clear the record's flag byte before releasing its payload
-            record->numStages = 0;
-            allocation = (long long)node->data->stagesArray;  // src: GUESS (confidence: low) (read off the code: member DestructibleObjectData)
-            // one-time init of the memory manager guard before freeing
-            // MemoryManager::Deallocate(payload, unaligned)
-            MemoryManager::Instance().Deallocate((void*)allocation, false);
-            record = node->data;
-            // unlink the payload from the record
-            record->stagesArray = 0;
-        }
-    } catch (...) {
-        throw;
+        // unlink the payload from the record
+        record->stagesArray = 0;
     }
     return (long long)record;  // src: GUESS (low)
 }

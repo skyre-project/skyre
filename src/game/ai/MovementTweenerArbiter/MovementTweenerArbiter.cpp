@@ -17,38 +17,13 @@
 #include "types/PathingStreamSaveGame.h"
 #include "types/IMovementState.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141230e70_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141230e70_base {
-    char* owner;  // 00  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_141230f20_base_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_141230f20_base_b {
-    void* movementState;  // 00  src: GUESS (medium)
-};
-}
+#include "second_base.h"
 
 namespace {
 // Struct_141231110_a1_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141231110_a1_el {
     unsigned char unk00[0x40];  // 00
 };
-}
-
-namespace {
-// Struct_141230f20_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141230f20_base_2 {
-    unsigned char _pad_0[0x78];
-    unsigned int initialTransform;  // 78  src: GUESS (low)
-    unsigned char _pad_7C[0x20];
-    unsigned char initialPosition[0x20];          // 9C  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char correctionSource[0x4];           // BC  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_141230f20_base_2) == 0xC0, "Struct_141230f20_base_2 layout");
 }
 
 namespace {
@@ -73,35 +48,12 @@ static_assert(sizeof(Struct_141230990_subobj90_2) == 0x28, "Struct_141230990_sub
 }
 
 namespace {
-// Struct_141230e50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141230e50_self {
-    unsigned char _pad_0[0xBC];
-    unsigned char correction[0x4];  // BC  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141230e50_self) == 0xC0, "Struct_141230e50_self layout");
-}
-
-namespace {
 // Struct_141230e70_c: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141230e70_c {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
 };
 static_assert(sizeof(Struct_141230e70_c) == 0xC, "Struct_141230e70_c layout");
-}
-
-namespace {
-// Struct_141230f20_base: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141230f20_base {
-    unsigned char _pad_0[0x98];
-    unsigned int initialScale;  // 98  src: GUESS (low)
-    unsigned char _pad_9C[0xAC];
-    char* agents;  // 148  src: GUESS (medium)
-    unsigned char _pad_150[0x8];
-    unsigned int agentCount;  // 158  src: GUESS (medium)
-    unsigned char _pad_15C[0x4];
-};
-static_assert(sizeof(Struct_141230f20_base) == 0x160, "Struct_141230f20_base layout");
 }
 
 namespace {
@@ -370,8 +322,8 @@ long long MovementTweenerArbiter::Reset() {
 // sub_141230e50: calls sub_141218990(this+0xBC, a2) and returns 1.
 char MovementTweenerArbiter::SetupTweenerForNextAnim(Opaque_141230e50_a2* arCorrection /* name src: FO4_PDB */) {
     SKD_FN(141230e50);
-    IMovementSetTweener* self = (IMovementSetTweener*)this;
-    MovementCorrection_assign(((Struct_141230e50_self*)self)->correction, arCorrection);
+    const WholeObject<MovementTweenerArbiter, 0x18> self(this);  // called through the IMovementSetTweener part at 18
+    MovementCorrection_assign(&self->movementCorrection, arCorrection);
     return 1;
 }
 
@@ -379,17 +331,15 @@ char MovementTweenerArbiter::SetupTweenerForNextAnim(Opaque_141230e50_a2* arCorr
 // locals: src: GUESS (confidence: medium) (named from their use)
 __int64 MovementTweenerArbiter::ClearTweenerData() {
     SKD_FN(141230e70);
-    // `this` is the IMovementSetTweener sub-object at +0x18 (retail: MovementTweenerArbiter's vtable for IMovementSetTweener, slot 0x2); the object is `outer`
-    MovementTweenerArbiter* outer = reinterpret_cast<MovementTweenerArbiter*>(reinterpret_cast<char*>(this) - 0x18);
-    char* base = (char*)this;  // src: GUESS (medium)
+    const WholeObject<MovementTweenerArbiter, 0x18> self(this);  // called through the IMovementSetTweener part at 18
     struct Frame {
         __m128i a[2];
         unsigned int b;
         unsigned char c[16];
     };
     Frame frame;  // src: GUESS (medium)
-    sub_141218ca0((char*)&outer->movementCorrection[0]);
-    MovementTweenerArbiter* owner = (MovementTweenerArbiter*)((Struct_141230e70_base*)base)[-1].owner;  // src: GUESS (low)
+    sub_141218ca0((char*)self->movementCorrection);
+    MovementTweenerArbiter* owner = (MovementTweenerArbiter*)self->movementState;  // src: GUESS (low)
     *(unsigned long long*)frame.c = 0;
     ((Struct_141230e70_c*)frame.c)->unk08 = 0;
     IMovementState_GetTransform(owner, (char*)&frame);
@@ -397,15 +347,15 @@ __int64 MovementTweenerArbiter::ClearTweenerData() {
     unsigned int i = 0;
     __m128i transformLow = _mm_loadu_si128(&frame.a[0]);
     __m128i transformHigh = _mm_loadu_si128(&frame.a[1]);
-    _mm_storeu_si128((__m128i*)&outer->initialTransform[0], transformLow);
+    _mm_storeu_si128((__m128i*)self->initialTransform, transformLow);
     __m128i frameCopy = _mm_loadu_si128((__m128i*)frame.c);  // src: GUESS (confidence: low)
-    _mm_storeu_si128((__m128i*)(&outer->initialTransform[16]), transformHigh);  // src: GUESS (confidence: medium) (read off the code: member MovementTweenerArbiter)
-    outer->unkB0 = result;
-    _mm_storeu_si128((__m128i*)&outer->initialTranslationX, frameCopy);
+    _mm_storeu_si128((__m128i*)&self->initialTransform[16], transformHigh);  // src: GUESS (confidence: medium) (read off the code: member MovementTweenerArbiter)
+    self->unkB0 = result;
+    _mm_storeu_si128((__m128i*)&self->initialTranslationX, frameCopy);
     // each 0x40-byte element is updated in place by the virtual call below
-    for (i = 0; i < outer->agentsA.size; ++i) {
+    for (i = 0; i < self->agentsA.size; ++i) {
         // retail: r8 = the 0x40-byte element itself (the callee, e.g. sub_1412329c0, copies the 0x34-byte state into it)
-        Struct_141230e70_elem* elem = &((Struct_141230e70_elem*)outer->agentsA.data)[(unsigned long long)i];
+        Struct_141230e70_elem* elem = &((Struct_141230e70_elem*)self->agentsA.data)[(unsigned long long)i];
         IMovementTweenerAgent* target = (IMovementTweenerAgent*)elem->agent;  // src: GUESS (low) [retyped target -> IMovementTweenerAgent: GUESS (confidence: medium), read off the code]
         result = ((long long (*)(void*, void*, void*))(*(const IMovementTweenerAgent_vtbl**)target)->GetInitialXForm)(target, &frame, elem);
     }
@@ -415,8 +365,7 @@ __int64 MovementTweenerArbiter::ClearTweenerData() {
 // sub_141230f20  name: MovementTweenerArbiter::InitTweeningCorrection  // src: FO4_PDB (MovementTweenerArbiter::InitTweeningCorrection, vtable sim 0.73)
 long long MovementTweenerArbiter::InitTweeningCorrection() {
     SKD_FN(141230f20);
-    MovementTweenerArbiter* self = (MovementTweenerArbiter*)((char*)this - 0x18);  // `this` is the IMovementSetTweener part
-    Struct_141230f20_base* base = (Struct_141230f20_base*)this;  // src: GUESS (medium)
+    const WholeObject<MovementTweenerArbiter, 0x18> self(this);  // called through the IMovementSetTweener part at 18
     Tr A;  // src: GUESS (medium)
     Tween B;  // src: GUESS (medium)
     // zeroed fields as in retail (everything else is written by the converter)
@@ -442,9 +391,9 @@ long long MovementTweenerArbiter::InitTweeningCorrection() {
     B.f[29] = 0;                        // +0x70 qword
     B.f[30] = 0;                        // +0x78 dword
     long long result;  // src: GUESS (medium)
-    if (bUseTweenedAnimations_Pathfinding && sub_141218cb0(((Struct_141230f20_base_2*)base)->correctionSource, ((Struct_141230f20_base_b*)base)[-1].movementState, &B)) {
-        result = MovementTweenerArbiter_SetInitialAgentXForms((MovementTweenerArbiter*)((char*)base - 0x18), (Struct_141232870*)&B);
-        IMovementControllerRegisterInterface* iface = *(IMovementControllerRegisterInterface**)&self->registerInterface;  // src: GUESS (medium)
+    if (bUseTweenedAnimations_Pathfinding && sub_141218cb0(&self->movementCorrection, self->movementState, &B)) {
+        result = MovementTweenerArbiter_SetInitialAgentXForms(self, (Struct_141232870*)&B);
+        IMovementControllerRegisterInterface* iface = (IMovementControllerRegisterInterface*)self->registerInterface;  // src: GUESS (medium)
         if (iface) {
             result = (long long)iface->GetInterface_3(IMovementSetCorrectionData_TypeString);
             if (result)
@@ -455,13 +404,13 @@ long long MovementTweenerArbiter::InitTweeningCorrection() {
     A.f[9] = 0;
     A.f[10] = 0;
     A.f[11] = 0;
-    IMovementState_GetTransform((MovementTweenerArbiter*)((Struct_141230f20_base_b*)base)[-1].movementState, (char*)&A);
-    unsigned* dst = &((Struct_141230f20_base_2*)base)->initialTransform;  // src: GUESS (medium)
+    IMovementState_GetTransform((MovementTweenerArbiter*)self->movementState, (char*)&A);
+    unsigned* dst = (unsigned int*)self->initialTransform;  // src: GUESS (medium)
     for (int i = 0; i < 8; ++i) dst[i] = A.f[i];  // src: GUESS (low)
-    base->initialScale = A.f[8];
-    for (int i = 0; i < 4; ++i) ((unsigned*)(((Struct_141230f20_base_2*)base)->initialPosition))[i] = A.f[9 + i];  // src: GUESS (low)
-    for (unsigned idx = 0; idx < base->agentCount; ++idx) {  // src: GUESS (medium)
-        Struct_141230e70_elem* ent = &((Struct_141230e70_elem*)base->agents)[(unsigned long long)idx];  // src: GUESS (medium)
+    self->unkB0 = A.f[8];
+    for (int i = 0; i < 4; ++i) (&self->initialTranslationX)[i] = A.f[9 + i];  // src: GUESS (low)
+    for (unsigned idx = 0; idx < self->agentsA.size; ++idx) {  // src: GUESS (medium)
+        Struct_141230e70_elem* ent = &((Struct_141230e70_elem*)self->agentsA.data)[(unsigned long long)idx];  // src: GUESS (medium)
         void* obj = ent->agent;  // src: GUESS (medium)
         // retail +0x120..0x139: r8 = the 0x40-byte element (mov r8d,edi; shl r8,6; add r8,[rbx+0x148]) -- the channel
         // vfunc +0x10 is (obj, in, out element) and writes the 0x34-byte state through r8

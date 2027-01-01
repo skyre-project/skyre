@@ -156,7 +156,6 @@ BSIStateManagerModifier* BSIStateManagerModifier::DeletingDtor(unsigned int flag
 // sub_140bb2d60: matches node pointer and id in [a1+0x58] table and sets [a1+0x50]
 void BSIStateManagerModifier::OnStateEntry(void* arContext__p, hkbStateMachine* arStateMachine /* name src: FO4_PDB */) {
     SKD_FN(140bb2d60);
-    Struct_140bb2d60* self /* src: GUESS (medium) */ = (Struct_140bb2d60*)this;
     Struct_140bb2d60_arContext* arContext /* name src: FO4_PDB */ = (Struct_140bb2d60_arContext*)arContext__p;
     Opaque_140bb2d60_node* node = (Opaque_140bb2d60_node*)(arContext->character)->unk58;  // src: GUESS (medium)
     int count = arStateMachine->activeTransitions.size;  // src: GUESS (low)
@@ -169,18 +168,18 @@ void BSIStateManagerModifier::OnStateEntry(void* arContext__p, hkbStateMachine* 
     }
 
     // clear low bit of flags before the lookup loop
-    self->unk30 &= ~1ULL;
+    this->userData &= ~1ULL;
     bool found = false;
     int i = 0;
     do {
-        if (!node || i >= self->unk60)
+        if (!node || i >= (int32_t)this->stateDataSize)
             break;
         char* match = hkbBehaviorGraph_getNodeClone_ce660((char*)node, (char*)arStateMachine);  // src: GUESS (medium)
-        Entry* entries = (Entry*)self->unk58;
+        Entry* entries = (Entry*)this->stateDataData;
         if (match == entries[i].ptr && id == entries[i].id) {
             int val = entries[i].val;
             found = true;
-            self->stateVar = val;
+            this->stateVar = val;
         }
         ++i;
     } while (!found);

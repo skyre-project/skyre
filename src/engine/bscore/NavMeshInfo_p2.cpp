@@ -11,6 +11,7 @@
 #include "array_functor.h"
 #include <intrin.h>
 #include <stddef.h>
+#include "free_global_block.h"
 #include "skd_ints.h"
 extern "C" {
 extern char* DAT_1431df208;  // pathing-space manager
@@ -77,7 +78,7 @@ __forceinline void* Allocate(size_t size) {
     return MemoryManager::Instance().Allocate(size, 0, false);
 }
 __forceinline void Free(void* block) {
-    MemoryManager::Instance().Deallocate(block, false);
+    FreeGameBlock(block);
 }
 
 template <class T>

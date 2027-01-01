@@ -44,6 +44,7 @@
 #include "skd_ints.h"
 #include "types/_nested.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -537,7 +538,7 @@ struct FramePtr {
         if (p) {
             if (!BSScript_Object_DecRef(p)) {
                 ((BSScript__Object*)p)->Dtor();
-                MemoryManager::Instance().Deallocate(p, false);
+                FreeGameBlock(p);
             }
         }
     }
@@ -630,7 +631,7 @@ struct ObjectPtr {
         char* p = ptr;
         if (p && !BSScript_Object_DecRef(p)) {
             ((BSScript__Object*)p)->Dtor();
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };
@@ -1237,7 +1238,7 @@ struct FunctorWrap {
 __forceinline void ReleaseObject(BSScript__Object* obj) {
     if (obj && !obj->DecRef()) {
         obj->Dtor();
-        MemoryManager::Instance().Deallocate(obj, false);
+        FreeGameBlock(obj);
     }
 }
 
@@ -1344,7 +1345,7 @@ struct ArrayPtr {
         if (p && _InterlockedExchangeAdd(p, -1) == 1) {
             volatile long* v = p;
             BSScript_Array_dtor((long long)v);
-            MemoryManager::Instance().Deallocate((void*)v, false);
+            FreeGameBlock((void*)v);
         }
     }
 };
@@ -3877,7 +3878,7 @@ bool BSScript__Internal__VirtualMachine::LoadUnbindQueue(BSMemStorage* stream /*
     entry = pendingObj;
     if (entry && !entry->DecRef()) {
         entry->Dtor();
-        MemoryManager::Instance().Deallocate(entry, false);
+        FreeGameBlock(entry);
     }
     return readOk;  // src: GUESS (low)
 }

@@ -125,10 +125,10 @@ struct bhkLiquidAction : public bhkUnaryAction {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_1410bdad0
     SKD_METHOD void Update(float dt /* src: GUESS (medium) */);           // sub_1410bdfe0
-    SKD_METHOD void* Clone(void* data /* src: GUESS (low) */); // sub_1410be910
+    __declspec(noinline) void* Clone(void* data /* src: GUESS (low) */); // sub_1410be910
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* outWasEmpty /* src: GUESS (medium) */); // sub_1410be9e0
     __declspec(noinline) void KillCinfo(bool doFree /* src: GUESS (high) */);           // sub_1410beb10
-    SKD_METHOD unsigned int* LoadBinary_1410becd0(NiStream* ctx /* src: GUESS (low) */); // sub_1410becd0
+    SKD_METHOD void LoadBinary_1410becd0(NiStream* ctx /* src: GUESS (low) */); // sub_1410becd0
     SKD_METHOD void SaveBinary_1410bed30(NiStream* stream /* src: GUESS (medium) */); // sub_1410bed30
     SKD_METHOD bhkLiquidAction* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1410bf2a0
     SKD_METHOD uint64_t ApplyBlock(char* block /* src: GUESS (medium) */); // sub_1410bebc0

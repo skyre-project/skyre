@@ -146,11 +146,11 @@ extern "C" __m128* sub_140a9fc60(hkaPose* self, int boneIdx, int propagateOrNot)
                                 P = hkaPose_calculateBoneModelSpace(self, par);
                             else
                                 P = (__m128*)&((Struct_hkpCdBody_motion_el*)base)[par];
-                            mulInv(P, (const __m128*)(boneOffset + base), (__m128*)(boneOffset + (long long)self->unk08));
+                            mulInv(P, (const __m128*)(boneOffset + base), (__m128*)(boneOffset + (long long)self->localPose));
                             *(unsigned*)&((Struct_140aa0a10_unk28_el*)self->boneFlags)[chainIndex].unk00 &= ~1u;
                         }
                         *(unsigned*)&((Struct_140aa0a10_unk28_el*)self->boneFlags)[chainIndex].unk00 |= 4u;
-                        self->unk38 = 0;
+                        self->isModelInSync = 0;
                     }
                 }
                 ++chainIndex;

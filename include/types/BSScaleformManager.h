@@ -40,7 +40,7 @@ struct BSScaleformManager {
     SKD_METHOD void SetupTextManager(char* ctorArg /* src: GUESS (low) ctor argument forwarded to HeapObj */); // sub_141171cb0
     static SKD_METHOD char FileExists(const char* path /* src: COMMONLIB */); // sub_141174660
     SKD_METHOD long long SetValueAndForwardToChild(long long value /* src: GUESS (low) */); // sub_141170310
-    SKD_METHOD long long UpdateRefCountedSlotAndNotify(void* slot__p, StatsMenu* initName /* src: GUESS (low) */, long long initParam /* src: GUESS (low) */, long long initParam2 /* src: GUESS (low) */, int initFlags /* src: GUESS (low) */, float initScale /* src: GUESS (low) */); // sub_141170220
+    __declspec(noinline) long long UpdateRefCountedSlotAndNotify(void* slot__p, StatsMenu* initName /* src: GUESS (low) */, long long initParam /* src: GUESS (low) */, long long initParam2 /* src: GUESS (low) */, int initFlags /* src: GUESS (low) */, float initScale /* src: GUESS (low) */); // sub_141170220
 };
 
 static_assert(sizeof(BSScaleformManager) == 0x40, "BSScaleformManager layout");

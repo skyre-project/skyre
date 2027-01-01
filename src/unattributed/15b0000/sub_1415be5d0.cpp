@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -165,7 +166,7 @@ extern "C" void sub_1415be5d0(Struct_1415be5d0_arg_slot* slot /* src: GUESS (med
     Opaque_1415be5d0_p* p = (Opaque_1415be5d0_p*)slot->collectionName;  // src: GUESS (medium) (pointer to release)
     if (p) {
         // MemoryManager::Deallocate
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
         slot->collectionName = nullptr;
     }
 }

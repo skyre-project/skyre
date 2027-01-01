@@ -13,6 +13,10 @@ __forceinline void NiStreamRead(NiStream& stream, void* buffer, unsigned bytes, 
     NiBinaryStream* const input = stream.iStr;
     input->_absoluteCurrentPos += ((NiStreamFunction)input->_readFn)(input, buffer, bytes, componentSizes, componentCount);
 }
+__forceinline void NiStreamWrite(NiStream& stream, const void* buffer, unsigned bytes, unsigned* componentSizes, unsigned componentCount) {
+    NiBinaryStream* const output = stream.oStr;
+    output->_absoluteCurrentPos += ((NiStreamFunction)output->_writeFn)(output, (void*)buffer, bytes, componentSizes, componentCount);
+}
 
 template <class T> __forceinline void NiStreamLoadBinary(NiBinaryStream& stream, T* values, unsigned count) {
     unsigned componentSize = sizeof(T);

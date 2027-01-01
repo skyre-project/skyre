@@ -4,6 +4,7 @@
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct BSScript__Object;
 struct BSScript__ObjectTypeInfo;
@@ -92,7 +93,7 @@ extern "C" int sub_1414c3130(Struct_1414c3130_list* list /* src: GUESS (medium) 
                         target->resolvedEntry = item;
                         if (prevEntry && !BSScript_Object_DecRef((BSScript__Object*)prevEntry)) {
                             BSScript_Object_Dtor(prevEntry);
-                            MemoryManager::Instance().Deallocate(prevEntry, false);
+                            FreeGameBlock(prevEntry);
                         }
                     }
                 } else {

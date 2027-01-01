@@ -1,5 +1,6 @@
 // BGSSaveLoadManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSaveLoadManager.h
+#include "types/ScriptEventSourceHolder.h"
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSRandom.h"
@@ -40,6 +41,10 @@
 #include "types/SceneGraph.h"
 #include <new>
 #include "global_names.h"  // global names
+#include "singletons.h"
+#include "new_object.h"
+#include "free_global_block.h"
+#include "second_base.h"
 
 namespace {
 // Struct_140621be0_a0: the fields this code uses; src: SHAPE (5 accesses, class not known)
@@ -160,30 +165,6 @@ struct Struct_1406227f0_saveEntry {
 static_assert(sizeof(Struct_1406227f0_saveEntry) == 0xBD0, "Struct_1406227f0_saveEntry layout");
 }
 
-namespace {
-// Struct_140626ab0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140626ab0_self {
-    unsigned char _pad_0[0x6C];
-    int mapCapacity;                          // 6C  src: GUESS (medium)
-    int mapFreeCount;                          // 70  src: GUESS (low)
-    int mapLastFreeIndex;                          // 74  src: GUESS (low)
-    unsigned char _pad_78[0x10];
-    void* records;  // 88  src: GUESS (low)
-    unsigned char _pad_90[0x30];
-    unsigned char characterId[0x8];           // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int packed;                          // C8  src: GUESS (low)
-    unsigned char isCharacterFlagged;                // CC  src: GUESS (low)
-    unsigned char _pad_CD[0xB];
-    void* entries;  // D8  src: GUESS (low)
-    unsigned char _pad_E0[0x8];
-    unsigned int entryCount;  // E8  src: GUESS (low)
-    unsigned char _pad_EC[0x34];
-    unsigned char simulatedMode;  // 120  src: GUESS (low) (field of BGSSaveLoadManager)
-    unsigned char _pad_121[0x21B];
-    unsigned char busyFlag[0x4];  // 33C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140626ab0_self) == 0x340, "Struct_140626ab0_self layout");
-}
 namespace {
 struct EventSource;
 }
@@ -333,17 +314,10 @@ extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" const char* DAT_1420ae4b0;
 extern "C" char DAT_141b58020[];
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" unsigned char SaveCharacterID_Equal(char* a, char* b);  // 140632c40
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
-extern "C" char DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" bool BSString_Assign_9ebc0(char* self, const char* src, unsigned want);  // 14019ebc0
 extern "C" unsigned char sub_14062ea10(char* self, unsigned long long* key, char* out);
 extern "C" void BGSSaveLoadManager_GenerateCharacterID(void* p);  // 140624840
@@ -432,9 +406,6 @@ extern "C" long long DAT_1420d68b0;
 extern "C" char* DAT_14219e570;
 extern "C" long long DAT_14219e5d0;
 extern "C" long long DAT_14219e5e8;
-extern "C" char DAT_14219f250[];
-extern "C" char DAT_14219f8d8[];
-extern "C" int DAT_1421a0590;
 extern "C" void* DAT_1421a05a8;
 extern "C" BGSStoryTeller* DAT_1421a36e8;
 extern "C" TES* DAT_1432303b8;
@@ -461,16 +432,6 @@ extern "C" void VATS_ClearCommandList(char* self);  // 140808760
 extern "C" long long* BSWin32GamerProfile_GetSingleton();  // 140cfac80
 extern "C" void FlushDeferredReleaseQueue(char flag);  // 140eec730
 extern "C" long long* ShadowSceneNode_ProcessQueuedLights(long long self, long long camera);  // 14150d410
-extern "C" void AtExit_EventSourceHolder();  // 14173f650
-namespace {
-struct InitGuard {
-    int* g;
-    __forceinline InitGuard() : g(nullptr) {}
-    __forceinline ~InitGuard() {
-        if (g) crt_Init_thread_footer(g);
-    }
-};
-}
 namespace {
 // Struct_140629000_outBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140629000_outBase {
@@ -508,29 +469,29 @@ struct AllocFunctor : IAllocatorFunctor {
     }
 };
 
-struct BSFixedString {
+struct OwnedString {
     char* data;
 
-    __forceinline BSFixedString(const char* s /* src: GUESS (medium) */) {
+    __forceinline OwnedString(const char* s /* src: GUESS (medium) */) {
         ((char** (*)(char** out /* src: GUESS (medium) */, const char* str /* src: GUESS (medium) */))BSFixedString_ctor_b0f90)(&data, s);
     }
-    __forceinline BSFixedString(const BSFixedString& o /* src: GUESS (low) */) {
+    __forceinline OwnedString(const OwnedString& o /* src: GUESS (low) */) {
         BSFixedString_ctor_b1040((void**)&data, (void* const*)&o.data);
     }
-    __forceinline ~BSFixedString() {
+    __forceinline ~OwnedString() {
         ((float (*)(void* p /* src: GUESS (low) */))BSFixedString_Release)(&data);
     }
-    __forceinline BSFixedString& operator=(const BSFixedString& o /* src: GUESS (low) */) {
+    __forceinline OwnedString& operator=(const OwnedString& o /* src: GUESS (low) */) {
         ((char* (*)(char* lhs /* src: GUESS (low) */, char* rhs /* src: GUESS (low) */))BSFixedString_MoveAssign)((char*)&data, (char*)&o.data);
         return *this;
     }
 };
 
 struct StringPair {
-    BSFixedString first;
-    BSFixedString second;
+    OwnedString first;
+    OwnedString second;
 
-    __forceinline StringPair(const BSFixedString& a /* src: GUESS (low) */, const BSFixedString& b /* src: GUESS (low) */)
+    __forceinline StringPair(const OwnedString& a /* src: GUESS (low) */, const OwnedString& b /* src: GUESS (low) */)
         : first(a), second(b) {}
 
     static __forceinline void* operator new(size_t, void* p /* src: GUESS (low) */) noexcept {
@@ -547,7 +508,7 @@ struct ArrayHeader {
     unsigned pad14;
 };
 
-__forceinline void PushPair(ArrayHeader* arr /* src: GUESS (medium) */, const BSFixedString& a /* src: GUESS (low) */, const BSFixedString& b /* src: GUESS (low) */) {
+__forceinline void PushPair(ArrayHeader* arr /* src: GUESS (medium) */, const OwnedString& a /* src: GUESS (low) */, const OwnedString& b /* src: GUESS (low) */) {
     unsigned idx;  // src: GUESS (medium)
     {
         AllocFunctor fn(arr);  // src: GUESS (medium)
@@ -1066,7 +1027,7 @@ struct HexText {  // BSString
     __forceinline ~HexText() {
         if (!string.data)
             return;
-        MemoryManager::Instance().Deallocate(string.data, false);
+        FreeGameBlock(string.data);
     }
     __forceinline const char* Text() const { return string.data ? string.data : str_Empty_19; }
     __forceinline unsigned int Length() const {
@@ -1210,7 +1171,7 @@ void BGSSaveLoadManager::GenerateSaveFileName(char* name, int kind) {
 char* BGSSaveLoadManager::GenerateCharacterID() {
     SKD_FN(140624840);
     BSRandom* rng = (BSRandom*)GetSharedRandomGenerator();  // src: GUESS (medium) RNG engine handle
-    unsigned characterID = BSRandom_UnsignedInt((unsigned*)rng, 0xFFFFFFFFu);  // src: GUESS (medium) candidate ID
+    unsigned characterID = BSRandom_UnsignedInt(rng, 0xFFFFFFFFu);  // src: GUESS (medium) candidate ID
     char modFlag = TESDataHandler_CheckModsLoaded(g_pTESDataHandler, 1);  // src: GUESS (low) mod-enabled flag
 
     unsigned long long key;  // src: GUESS (medium) packed {ID, modded} key
@@ -1238,19 +1199,8 @@ char* BGSSaveLoadManager::GenerateCharacterID() {
                 } while ((char*)entry != sentinel);
 
                 if (collision && characterID == 0xFFFFFFFFu) {
-                    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-                        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-                        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                            try {
-                                MersenneTwister_ctor(g_MersenneTwister);
-                                crt_atexit(AtExit_SharedRandomGenerator);
-                            } catch (...) {
-                                throw;
-                            }
-                            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-                        }
-                    }
-                    characterID = BSRandom_UnsignedInt((unsigned*)g_MersenneTwister, 0xFFFFFFFFu);
+                    BSRandom* random = QInstance<BSRandom>();
+                    characterID = BSRandom_UnsignedInt(random, 0xFFFFFFFFu);
                     *(unsigned*)&key = characterID;
                     continue;
                 }
@@ -1333,14 +1283,15 @@ bool BGSSaveLoadManager::LoadMostRecentSaveGame() {
 // sub_1406269b0: conditional lookup of string-keyed entry; conditional release of temporaries; optional a1[-8] call.
 BSEventNotifyControl BGSSaveLoadManager::ProcessEvent(unsigned long long* eventKey /* src: GUESS (medium) */) {
     SKD_FN(1406269b0);
+    const WholeObject<BGSSaveLoadManager, 0x8> self(this);  // called through the BSTEventSink<RaceSexMenuEvent::NameChangedEvent> part at 08
     Slot12 nameGuard;  // src: GUESS (medium)
     char* defaultNameTmp;  // src: GUESS (low)
     char* keyNameTmp;  // src: GUESS (low)
     unsigned cleanupMask = 0;  // src: GUESS (medium)
     bool needGenerate = true;  // src: GUESS (medium)
     nameGuard.v = 0;
-    if (*(int*)(((char*)this) + 0xc8)) {
-        if (!sub_14062ea10(((char*)this) + 0x68, (unsigned long long*)(((char*)this) + 0xc8), (char*)&nameGuard.v) || !BSFixedString_length(&nameGuard.v)) {
+    if (self->currentCharacterID) {
+        if (!sub_14062ea10((char*)self->_pad_70, (unsigned long long*)&self->currentCharacterID, (char*)&nameGuard.v) || !BSFixedString_length(&nameGuard.v)) {
             needGenerate = false;
         } else {
             Struct_140624b40_lastEntry* keyStr = (Struct_140624b40_lastEntry*)BSFixedString_ctor_b0f90(&keyNameTmp, (const char*)*eventKey);  // src: GUESS (low)
@@ -1362,7 +1313,7 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessEvent(unsigned long long* eventK
     if (cleanupMask & 1)
         BSFixedString_Release((clib::BSFixedString*)&keyNameTmp);
     if (needGenerate)
-        BGSSaveLoadManager_GenerateCharacterID(((char*)this) - 8);
+        BGSSaveLoadManager_GenerateCharacterID(self);
     return BSEventNotifyControl::kContinue;
 }
 
@@ -1370,21 +1321,21 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessEvent(unsigned long long* eventK
 // sub_140626ab0: resets/flushes per-object state; returns 0 (type 0 full reset, type 2 quick clear).
 BSEventNotifyControl BGSSaveLoadManager::ResetState(BSSystemEvent* options /* src: GUESS (medium) */) {
     SKD_FN(140626ab0);
-    Struct_140626ab0_self* self /* src: GUESS (medium) */ = (Struct_140626ab0_self*)this;
+    const WholeObject<BGSSaveLoadManager, 0x10> self(this);  // called through the BSTEventSink<BSSystemEvent> part at 10
     int mode = (options->eventType);  // src: GUESS (high) switch-like mode selector
     if (mode) {
         if (mode == 2) {
             // quick clear: mark busy flag, then clear the 0x120 state byte
-            _InterlockedExchange((volatile long*)&self->busyFlag, 1);
-            self->simulatedMode = 0;
+            _InterlockedExchange((volatile long*)&self->unk34C, 1);
+            self->savingAllowed = 0;
             return BSEventNotifyControl::kContinue;
         }
         return BSEventNotifyControl::kContinue;
     }
-    BGSSaveLoadManager_ClearSaveEntries((char*)self - 0x10, (char*)self - 0x10 + 0x100);
-    Struct_140626ab0_entries* entries = (Struct_140626ab0_entries*)self->entries;  // src: GUESS (medium) array of 0x48-byte entries
+    BGSSaveLoadManager_ClearSaveEntries(self, &self->saveGameList);
+    Struct_140626ab0_entries* entries = (Struct_140626ab0_entries*)self->loadedEntries.data;  // src: GUESS (medium) array of 0x48-byte entries
     if (entries) {
-        unsigned int entryCount = self->entryCount;  // src: GUESS (medium) entry count
+        unsigned int entryCount = self->loadedEntries.size;  // src: GUESS (medium) entry count
         if (entryCount) {
             char* entry = (char*)&entries->nameMap;  // src: GUESS (low) first entry payload
             u64 remaining = entryCount;  // src: GUESS (medium) loop counter
@@ -1395,25 +1346,25 @@ BSEventNotifyControl BGSSaveLoadManager::ResetState(BSSystemEvent* options /* sr
                 --remaining;
             } while (remaining);
         }
-        BSTArrayHeapAllocator_Deallocate(&self->entries);
-        self->entryCount = 0;
+        BSTArrayHeapAllocator_Deallocate(&self->loadedEntries.data);
+        self->loadedEntries.size = 0;
     }
     unsigned int key[2];  // src: GUESS (low) sentinel pair
     key[0] = 0xFFFFFFFF;
     key[1] = 0;
-    if (SaveCharacterID_NotEqual((char*)&self->characterId, (char*)key))
-        SaveCharacterID_Assign((char*)&self->characterId, (char*)key);
-    if (SaveCharacterID_NotEqual((char*)key, (char*)&self->packed))
-        SaveCharacterID_Assign((char*)&self->packed, (char*)key);
+    if (SaveCharacterID_NotEqual((char*)&self->currentCharacterID, (char*)key))
+        SaveCharacterID_Assign((char*)&self->currentCharacterID, (char*)key);
+    if (SaveCharacterID_NotEqual((char*)key, (char*)&self->displayCharacterID))
+        SaveCharacterID_Assign((char*)&self->displayCharacterID, (char*)key);
     s64 packed;  // src: GUESS (low) packed ID plus modded flag
-    *(int*)&packed = self->packed;
-    *((unsigned char*)&packed + 4) = self->isCharacterFlagged & 1;
+    *(int*)&packed = self->displayCharacterID;
+    *((unsigned char*)&packed + 4) = *(unsigned char*)&self->displayCharacterModded & 1;
     BSWin32SaveDataSystemUtility* utility = BSWin32SaveDataSystemUtility_GetSingleton();  // src: GUESS (medium) singleton holding character ID
     *(long long*)&utility->currentCharacterID = packed;
-    char* records = (char*)self->records;  // src: GUESS (medium) array of 0x18-byte records
+    char* records = (char*)self->characterIDNameMap.unk20;  // src: GUESS (medium) array of 0x18-byte records
     int recordCount;  // src: GUESS (medium) number of records
     if (records) {
-        recordCount = self->mapCapacity;
+        recordCount = self->characterIDNameMap.unk04;
         if (recordCount) {
             Struct_140626ab0_record* record = (Struct_140626ab0_record*)(records + 8);  // src: GUESS (low) record payload
             do {
@@ -1426,28 +1377,28 @@ BSEventNotifyControl BGSSaveLoadManager::ResetState(BSSystemEvent* options /* sr
                 records += 0x18;
                 ++record;
             } while (recordCount);
-            recordCount = self->mapCapacity;
+            recordCount = self->characterIDNameMap.unk04;
         }
     } else {
-        self->mapCapacity = 0;
+        self->characterIDNameMap.unk04 = 0;
         recordCount = 0;
     }
-    self->mapFreeCount = recordCount;
-    self->mapLastFreeIndex = recordCount;
+    self->characterIDNameMap.unk08 = recordCount;
+    *(int*)&self->characterIDNameMap._pad_C = recordCount;
     // clear busy flag and mark state ready
-    _InterlockedExchange((volatile long*)&self->busyFlag, 0);
-    self->simulatedMode = 1;
+    _InterlockedExchange((volatile long*)&self->unk34C, 0);
+    self->savingAllowed = 1;
     return BSEventNotifyControl::kContinue;
 }
+
+MADE_BY(BGSSaveLoadManager, 0x418, 140621be0);
 
 // sub_140622290  name: BGSSaveLoadManager::Create  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BGSSaveLoadManager::Create: makes the save manager of 0x418 bytes and stores it as the singleton; TES::TES calls it once)
 // Init: builds the 0x418-byte object into DAT_143223e60, then sets its +0x254 flag from a "Saves/" probe.
 // static
 void* BGSSaveLoadManager::Create() {
     SKD_FN(140622290);
-    BGSSaveLoadManager* save = (BGSSaveLoadManager*)MemoryManager::Instance().Allocate(0x418, 0, 0);  // src: GUESS (medium) 0x418-byte object
-    if (save)
-        save = save->Construct();
+    BGSSaveLoadManager* save = (BGSSaveLoadManager*)new made::BGSSaveLoadManager;  // src: GUESS (medium) 0x418-byte object
     pSaveLoadManager = save;
     PostUIMessage((char*)&g_pInterfaceStrings->loadWaitSpinner, 0, 3);
     BSWin32SaveDataSystemUtility* util = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium) save-utility singleton
@@ -1688,17 +1639,9 @@ long long BGSSaveLoadManager::EndLoadGame() {
     SkyrimVM_EndSaveLoad(GameVM_pInstance);
     LoadGameCleanUp();
 
-    if (BookMenu_InitBook_guard > _Init_thread_epoch) {
-        InitGuard guard;
-        crt_Init_thread_header(&BookMenu_InitBook_guard);
-        if (BookMenu_InitBook_guard == -1) {
-            guard.g = &BookMenu_InitBook_guard;
-            ScriptEventSourceHolder_ctor((Table*)g_ScriptEventSourceHolder);
-            crt_atexit(AtExit_EventSourceHolder);
-        }
-    }
+    ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
 
-    BSTEventSource_Notify_2f530(g_BGSSaveLoadManager_EndLoadGame_data, &updateFlag);
+    BSTEventSource_Notify_2f530((char*)&static_cast<BSTEventSourceT<TESLoadGameEvent>&>(*events), &updateFlag);
 
     BGSStoryTeller* storyTeller = BGSStoryTeller_pInstance;
     uint32_t questIndex = 0;  // src: GUESS (high) (loop index over infoClearQuests)
@@ -1736,16 +1679,16 @@ void BGSSaveLoadManager::PartitionStringList(void* src__p, void* outBase__p) {
     (void)(this);
     for (unsigned i = 0; i < src->size; ++i) {  // src: GUESS (high)
         char* s = ((char**)src->data)[i];  // src: GUESS (medium)
-        BSFixedString resolvedName(s);  // src: GUESS (medium)
-        BSFixedString originalName(s);  // src: GUESS (medium)
+        OwnedString resolvedName(s);  // src: GUESS (medium)
+        OwnedString originalName(s);  // src: GUESS (medium)
         char* found = sub_14159a3c0(s);  // src: GUESS (medium)
         if (found) {
-            resolvedName = BSFixedString(found);
+            resolvedName = OwnedString(found);
             PushPair((ArrayHeader*)outBase, resolvedName, originalName);
         } else {
             const char* alt = sub_140a68c40(g_Main_Init_ptr, s);  // src: GUESS (medium)
             if (alt) {
-                resolvedName = BSFixedString(alt);
+                resolvedName = OwnedString(alt);
             }
             if (sub_140a68cc0(g_Main_Init_ptr, s)) {
                 PushPair((ArrayHeader*)&outBase->unk18, resolvedName, originalName);

@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <string.h>
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -267,7 +268,7 @@ extern "C" long long sub_1412ceef0(
 
                             std_shared_ptr_dtor_84e80(upRes.sub);
                             if (allocatedStr) {
-                                MemoryManager::Instance().Deallocate(allocatedStr, false);
+                                FreeGameBlock(allocatedStr);
                             }
                             bnet_Buffer_Close_6dff0(req.fc0);
                             void (*freeFn)(void*) = g_bnet_ModDetails_dtor_ptr;

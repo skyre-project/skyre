@@ -180,17 +180,15 @@ void EnhanceWeaponEffect::Revert(BGSLoadGameBuffer* buf) {
 BSEventNotifyControl EnhanceWeaponEffect::ProcessEvent(const ActorInventoryEvent* eventCode_ /* src: GUESS (medium) */, BSTEventSourceT<ActorInventoryEvent>* a_eventSource) {
     SKD_FN(14064d2e0);
     ActorInventoryEvent* eventCode = (ActorInventoryEvent*)eventCode_;  // EVID1 w10: the typed parameter, read as before
-    BSTEventSink* self /* src: GUESS (low) */ = (BSTEventSink*)(&static_cast<BSTEventSinkT<ActorInventoryEvent>&>(*this));
-    ActiveEffect* owner = (ActiveEffect*)((char*)self - 0xA0);  // src: GUESS (medium) base object behind the sink
-    Actor* actor = MagicTarget_GetTargetAsActor(*(Obj**)((char*)self - 0x50));  // src: GUESS (medium)
-    int otherType = (*(int (**)(void*))(*(char**)owner + 0x108))(owner);  // src: GUESS (low)
+    Actor* actor = MagicTarget_GetTargetAsActor((Obj*)this->target);  // src: GUESS (medium)
+    int otherType = (*(int (**)(void*))(*(char**)this + 0x108))(this);  // src: GUESS (low)
     bool isSpecial;  // src: GUESS (low) true when either side is type 0x84
-    if (*(int*)((char*)self - 0x10) == 0x84 || otherType == 0x84)
+    if ((int)this->actorValue == 0x84 || otherType == 0x84)
         isSpecial = true;
     else
         isSpecial = false;
     if (*((int*)eventCode) == 0) {
-        ActiveEffect_Dispel(owner, 1);
+        ActiveEffect_Dispel((ActiveEffect*)this, 1);
         return BSEventNotifyControl::kContinue;
     }
     if (*((int*)eventCode) != 2)
@@ -212,7 +210,7 @@ BSEventNotifyControl EnhanceWeaponEffect::ProcessEvent(const ActorInventoryEvent
                 ItemChange_SetEnchantment(weaponOff, 0, 0);
         }
     }
-    ActiveEffect_Dispel(owner, 1);
+    ActiveEffect_Dispel((ActiveEffect*)this, 1);
     return BSEventNotifyControl::kContinue;
 }
 

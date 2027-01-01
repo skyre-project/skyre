@@ -7,6 +7,7 @@
 // was set, in which case the slot is cleared. Returns true on success.
 #include "nif_stream_loader_model.h"
 #include "global_names.h"  // global names
+#include "ni_stream_binary.h"
 
 extern "C" {
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long);  // 140cddf40
@@ -27,17 +28,14 @@ struct Scrap {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140ee71d0(NiStreamData* s /* src: GUESS (medium) */) {
     unsigned short count;  // src: GUESS (medium) (class count read from stream)
-    unsigned countSize = 2;  // src: GUESS (low) (read cursor/size for count)
-    Rd(s->in, &count, 2, &countSize);
+    NiStreamLoadBinary(*s->in, count);
     Scrap tab(8ull * count);
     void** table = (void**)tab.p;  // src: GUESS (medium) (create fn pointers per class index)
     for (unsigned i = 0; i < count; ++i) {  // src: GUESS (high) (loop over classes)
         unsigned len;  // src: GUESS (high) (length prefix of class name)
         char src[320];  // src: GUESS (medium) (class name buffer)
-        unsigned lengthSize = 4;  // src: GUESS (low) (read size for length prefix)
-        Rd(s->in, &len, 4, &lengthSize);
-        unsigned byteSize = 1;  // src: GUESS (low) (read size for name bytes)
-        Rd(s->in, src, len, &byteSize);
+        NiStreamLoadBinary(*s->in, len);
+        NiStreamLoadBinary(*s->in, src, len);
         src[len] = 0;
         PtrMap* m = NiStream_ms_pkLoaders;  // src: GUESS (medium) (create-function registry)
         Node* n = m->buckets[m->Hash(src)];  // src: GUESS (medium) (hash bucket chain)
@@ -58,8 +56,7 @@ extern "C" bool sub_140ee71d0(NiStreamData* s /* src: GUESS (medium) */) {
     for (unsigned j = 0; j < s->objs.cap; ++j) {  // src: GUESS (high) (loop over object slots)
         bool nullable = false;  // src: GUESS (high) (bit 15 of class index)
         unsigned short w;  // src: GUESS (medium) (class index read from stream)
-        unsigned indexSize = 2;  // src: GUESS (low) (read size for class index)
-        Rd(s->in, &w, 2, &indexSize);
+        NiStreamLoadBinary(*s->in, w);
         if (w & 0x8000) {
             nullable = true;
             w &= 0x7fff;

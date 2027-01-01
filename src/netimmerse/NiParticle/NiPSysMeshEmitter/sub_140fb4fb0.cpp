@@ -6,25 +6,11 @@
 #include "skd_ints.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
-extern "C" void __cdecl ctor_140fb46e0(void* p);
-extern "C" void __cdecl dtor_140fb46f0(void* p);
+MADE_BY_ARRAY(Element_140fb46e0, 0x8, 140fb46e0, 140fb46f0);
 
-extern "C" void* sub_140fb4fb0(unsigned int count /* src: GUESS (high) */) {
-    u64 n = count;  // src: GUESS (high)
-    u64 hi;  // src: GUESS (medium) high half of the 128-bit product
-    unsigned long long lo = _umul128(n, 8ULL, &hi);  // src: GUESS (medium) low half of the product
-    u64 sz = hi ? ~0ULL : lo;  // src: GUESS (medium) byte size, saturated on overflow
-    unsigned long long total = sz + 8;  // src: GUESS (medium) size plus the count prefix
-    if (total < sz)
-        total = ~0ULL;
-    unsigned long long* prefix = (unsigned long long*)MemoryManager::Instance().Allocate(total, 0, 0);  // src: GUESS (medium) allocation with count prefix
-    if (!prefix)
-        return nullptr;
-    *prefix = n;
-    void* elements = prefix + 1;  // src: GUESS (high) element base after the prefix
-    EHVectorConstructorIterator(elements, 8, n, ctor_140fb46e0, dtor_140fb46f0);  // src: GUESS (low)
-    return elements;  // src: GUESS (low)
+extern "C" void* sub_140fb4fb0(unsigned int count /* src: GUESS (high) */) throw(...) {
+    return new made::Element_140fb46e0[count];
 }

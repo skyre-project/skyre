@@ -46,6 +46,21 @@ bhkAabbPhantom* bhkAabbPhantom::Create_1410832e0() {
     return (bhkAabbPhantom*)new made::bhkAabbPhantom;
 }
 
+namespace made {
+namespace {
+struct bhkAabbPhantom_3 : bhkWorldObject {
+    __forceinline bhkAabbPhantom_3() {
+        ::bhkAabbPhantom* phantom = (::bhkAabbPhantom*)this;  // src: GUESS (low)
+        *(void* volatile*)phantom = vtbl_1418272c0;
+        ++bhkPhantom_iCount;
+        *(void* volatile*)phantom = vtbl_141827460;
+        ++bhkAabbPhantom_iCount;
+        phantom->phantomFlags = 0;  // flag byte cleared on create
+    }
+};
+}
+}  // namespace made
+
 // sub_141083a30  name: bhkAabbPhantom::Create  // src: GUESS (confidence: high) (0x30 alloc, bhkPhantom and bhkAabbPhantom vtbl chain)
 // sub_141083a30 -- allocating create for bhkAabbPhantom (0x30 bytes, alloc tag 0x34): MemoryManager allocate(0x30),
 // then the inlined ctor chain: bhkWorldObject-level base ctor sub_141047aa0, bhkPhantom vptr (vtbl_1418272c0,
@@ -53,16 +68,7 @@ bhkAabbPhantom* bhkAabbPhantom::Create_1410832e0() {
 // static
 bhkAabbPhantom* bhkAabbPhantom::Create_141083a30() {
     SKD_FN(141083a30);
-    AutoMemContext tag(MC_HAVOK_PHANTOM);
-    bhkAabbPhantom* phantom = (bhkAabbPhantom*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
-    if (phantom) {
-        phantom->Construct();  // src: GUESS (low)
-        *(void* volatile*)phantom = vtbl_1418272c0;
-        ++bhkPhantom_iCount;
-        *(void* volatile*)phantom = vtbl_141827460;
-        ++bhkAabbPhantom_iCount;
-        phantom->phantomFlags = 0;  // flag byte cleared on create
-        return phantom;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_HAVOK_PHANTOM);
+    bhkAabbPhantom* phantom = (bhkAabbPhantom*)new made::bhkAabbPhantom_3;  // src: GUESS (low)
+    return phantom;
 }

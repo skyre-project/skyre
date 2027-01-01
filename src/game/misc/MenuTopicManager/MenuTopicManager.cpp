@@ -90,15 +90,6 @@ static_assert(sizeof(Struct_1405f1110_handleRef) == 0x30, "Struct_1405f1110_hand
 }
 
 namespace {
-// Struct_1405ee8e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405ee8e0_self {
-    unsigned char _pad_0[0xAB];
-    unsigned char unkAB[0x5];  // AB  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1405ee8e0_self) == 0xB0, "Struct_1405ee8e0_self layout");
-}
-
-namespace {
 // Struct_1405ee360_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405ee360_self_2 {
     unsigned char _pad_0[0xB7];
@@ -311,6 +302,7 @@ extern "C" char* DAT_14219e5c0;
 #include "global_names.h"  // global names
 #include "types/ExtraSayToTopicInfo.h"
 #include "types/Struct_1403ef3c0_DAT_14209ce58_el.h"
+#include "second_base.h"
 struct PlayerCharacter;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, TESObjectREFR** out);  // 14017ebe0
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
@@ -878,24 +870,20 @@ MenuTopicManager* MenuTopicManager::ctor() {
 // sub_1405ee850: guarded lookup into a1+0x68, set flags, release refcounted object if returned non-null.
 long long MenuTopicManager::ProcessEvent(MenuOpenCloseEvent* request /* src: GUESS (low) */) {
     SKD_FN(1405ee850);
-    try {
-        if (*(char**)request == g_pInterfaceStrings->dialogueMenu.data && !*(&request->opening)) {
-            Struct_1405ee850_outObj* outObj = 0;  // src: GUESS (medium) out param of lookup
-            // resolve the speaker handle at +0x68 (BSPointerHandle::GetAndInvalidate)
-            BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (TESObjectREFR**)&outObj);
-            Struct_1405ee850_outObj* refObj = outObj;  // src: GUESS (medium) refcounted result
-            if (outObj)
-                this->shutMenu = true;
-            this->isStoppingDialogue = false;
-            if (refObj) {
-                // drop the reference taken by the lookup; release when the count hits zero
-                long oldRefCount = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);  // src: GUESS (medium) value before decrement
-                if (((oldRefCount - 1) & 0x3ff) == 0)
-                    ((NiRefObject*)&refObj->handleRefObject)->DeleteThis();
-            }
+    if (*(char**)request == g_pInterfaceStrings->dialogueMenu.data && !*(&request->opening)) {
+        Struct_1405ee850_outObj* outObj = 0;  // src: GUESS (medium) out param of lookup
+        // resolve the speaker handle at +0x68 (BSPointerHandle::GetAndInvalidate)
+        BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (TESObjectREFR**)&outObj);
+        Struct_1405ee850_outObj* refObj = outObj;  // src: GUESS (medium) refcounted result
+        if (outObj)
+            this->shutMenu = true;
+        this->isStoppingDialogue = false;
+        if (refObj) {
+            // drop the reference taken by the lookup; release when the count hits zero
+            long oldRefCount = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);  // src: GUESS (medium) value before decrement
+            if (((oldRefCount - 1) & 0x3ff) == 0)
+                ((NiRefObject*)&refObj->handleRefObject)->DeleteThis();
         }
-    } catch (...) {
-        throw;
     }
     return 0;
 }
@@ -904,10 +892,10 @@ long long MenuTopicManager::ProcessEvent(MenuOpenCloseEvent* request /* src: GUE
 // sub_1405ee8e0: if (!a1->byte[0xAB] && !*a2) sub_1405f0ad0(a1-8, 0, true); return 0;
 int MenuTopicManager::ProcessEvent(int* event /* src: GUESS (medium) */, long long eventSource /* src: GUESS (low) */) {
     SKD_FN(1405ee8e0);
-    Struct_1405ee8e0_self* self /* src: GUESS (medium) */ = (Struct_1405ee8e0_self*)this;
+    const WholeObject<MenuTopicManager, 0x8> self(this);  // called through the BSTEventSink<PositionPlayerEvent> part at 08
     // Close the menu only when the owner flag at +0xAB is clear and the event flag is zero.
-    if (!*(char*)&self->unkAB && !*event) {
-        MenuTopicManager_SpeakerShutMenu((char*)self - 8, 0, true);
+    if (!self->shutMenu && !*event) {
+        MenuTopicManager_SpeakerShutMenu((char*)self, 0, true);
     }
     return 0;
 }
@@ -1429,52 +1417,48 @@ bool MenuTopicManager::GetSpeakerAsActor(void** outObj /* src: GUESS (medium) */
 // Resolves a handle at a1+0x68 and, if it is a valid ref with type 0x3E, walks the a1+0x18 list.
 long long MenuTopicManager::SetTargetFromHandle(TESTopic* other /* src: GUESS (low) */) {
     SKD_FN(1405f1110);
-    try {
-        Struct_1405f1110_validRef* validRef = 0;  // src: GUESS (medium) (set only when type byte at +0x1A is 0x3E)
-        Struct_1405f0a50_foundObj* handleRef = 0;  // src: GUESS (medium) (ref resolved from this+0x68)
-        BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (TESObjectREFR**)&handleRef);
-        long long result = (long long)handleRef;  // src: GUESS (low) (return value, defaults to the resolved ref)
-        if (handleRef && handleRef->formType == 0x3E)
-            validRef = (Struct_1405f1110_validRef*)handleRef;
-        if (handleRef) {
-            // Drop the reference; the last release calls the object's destructor slot.
-            NiRefObject* releaseOwner = (NiRefObject*)((Struct_1405f1110_handleRef*)handleRef)->handleRefObject;  // src: GUESS (low) (sub-object holding a release vfunc)
-            long rc = _InterlockedExchangeAdd((volatile long*)((Struct_1405f1110_handleRef*)handleRef)->refCount, -1) - 1;  // src: GUESS (medium) (refcount after decrement)
-            result = (unsigned)rc;
-            if ((rc & 0x3FF) == 0)
-                result = ((long long (*)(char*))(*(const NiRefObject_vtbl**)releaseOwner)->DeleteThis)((char*)releaseOwner);
-        }
-        if (validRef && other) {
-            MenuTopicManager_CreateMenuTopic(this, other, 0, true);
-            void** listHeadSlot = (void**)&this->selectedResponseNode;  // src: GUESS (medium) (list head pointer)
-            Struct_1405f1110* listHead = (Struct_1405f1110*)*listHeadSlot;  // src: GUESS (medium) (current head of the list)
-            if (!listHead || !listHead->dialogue) {
-                Struct_1405f1110* firstNode = (Struct_1405f1110*)this->dialogueList;  // src: GUESS (medium) (first node of the list)
-                *listHeadSlot = firstNode;
-                Struct_1405f1110* cursor = firstNode;  // src: GUESS (medium) (list iteration cursor)
-                if (*(unsigned char*)&this->skipFirstDialogue && firstNode) {
-                    cursor = firstNode->unk08;
-                    *listHeadSlot = cursor;
-                }
-                while (cursor) {
-                    if (!cursor->dialogue)
-                        break;
-                    Struct_1405eec80* node = (Struct_1405eec80*)cursor->dialogue;  // src: GUESS (medium) (node under cursor)
-                    Struct_1405ef4c0* baseForm = node->unk50;  // src: GUESS (low) (form referenced by node)
-                    if (!baseForm || *(int*)(((char*)g_BGSTopicSubtypeUnion_GetTopicInfo_pTopicSubtype) + 0x28 * (unsigned long long)baseForm->unk32) != 1)
-                        break;
-                    cursor = cursor->unk08;
-                    *listHeadSlot = cursor;
-                }
-            }
-            float ratio = AIProcess_GetGreetingTimer(validRef->currentProcess);  // src: GUESS (low) (value compared against 0.5)
-            this->ProcessCurrentTopic(ratio <= 0.5f, 0);
-            return MenuTopicManager_LoadNextTopicList(this);
-        }
-        return result;
-    } catch (...) {
-        throw;
+    Struct_1405f1110_validRef* validRef = 0;  // src: GUESS (medium) (set only when type byte at +0x1A is 0x3E)
+    Struct_1405f0a50_foundObj* handleRef = 0;  // src: GUESS (medium) (ref resolved from this+0x68)
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (TESObjectREFR**)&handleRef);
+    long long result = (long long)handleRef;  // src: GUESS (low) (return value, defaults to the resolved ref)
+    if (handleRef && handleRef->formType == 0x3E)
+        validRef = (Struct_1405f1110_validRef*)handleRef;
+    if (handleRef) {
+        // Drop the reference; the last release calls the object's destructor slot.
+        NiRefObject* releaseOwner = (NiRefObject*)((Struct_1405f1110_handleRef*)handleRef)->handleRefObject;  // src: GUESS (low) (sub-object holding a release vfunc)
+        long rc = _InterlockedExchangeAdd((volatile long*)((Struct_1405f1110_handleRef*)handleRef)->refCount, -1) - 1;  // src: GUESS (medium) (refcount after decrement)
+        result = (unsigned)rc;
+        if ((rc & 0x3FF) == 0)
+            result = ((long long (*)(char*))(*(const NiRefObject_vtbl**)releaseOwner)->DeleteThis)((char*)releaseOwner);
     }
+    if (validRef && other) {
+        MenuTopicManager_CreateMenuTopic(this, other, 0, true);
+        void** listHeadSlot = (void**)&this->selectedResponseNode;  // src: GUESS (medium) (list head pointer)
+        Struct_1405f1110* listHead = (Struct_1405f1110*)*listHeadSlot;  // src: GUESS (medium) (current head of the list)
+        if (!listHead || !listHead->dialogue) {
+            Struct_1405f1110* firstNode = (Struct_1405f1110*)this->dialogueList;  // src: GUESS (medium) (first node of the list)
+            *listHeadSlot = firstNode;
+            Struct_1405f1110* cursor = firstNode;  // src: GUESS (medium) (list iteration cursor)
+            if (*(unsigned char*)&this->skipFirstDialogue && firstNode) {
+                cursor = firstNode->unk08;
+                *listHeadSlot = cursor;
+            }
+            while (cursor) {
+                if (!cursor->dialogue)
+                    break;
+                Struct_1405eec80* node = (Struct_1405eec80*)cursor->dialogue;  // src: GUESS (medium) (node under cursor)
+                Struct_1405ef4c0* baseForm = node->unk50;  // src: GUESS (low) (form referenced by node)
+                if (!baseForm || *(int*)(((char*)g_BGSTopicSubtypeUnion_GetTopicInfo_pTopicSubtype) + 0x28 * (unsigned long long)baseForm->unk32) != 1)
+                    break;
+                cursor = cursor->unk08;
+                *listHeadSlot = cursor;
+            }
+        }
+        float ratio = AIProcess_GetGreetingTimer(validRef->currentProcess);  // src: GUESS (low) (value compared against 0.5)
+        this->ProcessCurrentTopic(ratio <= 0.5f, 0);
+        return MenuTopicManager_LoadNextTopicList(this);
+    }
+    return result;
 }
 
 // sub_1405f1560  name: MenuTopicManager::CreateMenuTopic  // src: LE_MAP (?CreateMenuTopic@MenuTopicManager@@IAEPAVMenuTopic@@PAVTESTopic@@0_N@Z, matched within its source file (tools: small pool), confidence: medium: score 10.6, gap 3.8)

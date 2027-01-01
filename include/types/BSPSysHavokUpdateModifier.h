@@ -110,7 +110,7 @@ struct BSPSysHavokUpdateModifier : public NiPSysMeshUpdateModifier {
     NiPSysRotationModifier* rotationModifier; // 50  (FO4_PDB: NiPSysRotationModifier)  // src: FO4_PDB +0x50 (old: unk50)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSPSysHavokUpdateModifier* CreateClone(Opaque_140f9d7c0_arg* arg /* src: GUESS (low) */); // sub_140f9d7c0
+    __declspec(noinline) BSPSysHavokUpdateModifier* CreateClone(Opaque_140f9d7c0_arg* arg /* src: GUESS (low) */); // sub_140f9d7c0
     SKD_METHOD void* SetRefObject(NiStream* refObj /* src: GUESS (low) */); // sub_140f9d990
     SKD_METHOD unsigned int RegisterStreamables_140f9d9f0(NiStream* context /* src: GUESS (low) */); // sub_140f9d9f0
     SKD_METHOD BSPSysHavokUpdateModifier* Construct();           // sub_140f9dbe0

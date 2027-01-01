@@ -27,6 +27,7 @@
 #include "types/TESFile.h"
 #include <intrin.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include <stdint.h>
 
 namespace {
@@ -198,7 +199,7 @@ inline void* mmAlloc(unsigned long long size) {
     return MemoryManager::Instance().Allocate(size, 0, false);
 }
 inline void mmFree(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 }
 namespace {

@@ -18,6 +18,7 @@ extern void* vtbl_141a47558[];  // NiTPointerMap<char const *,unsigned short>
 struct MemoryManager;
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "ni_stream_binary.h"
 struct MemoryManager;
 void* crt_NiMalloc(unsigned long long size);
 void crt_NiFree(void* p);
@@ -159,8 +160,7 @@ void NiStream::SaveRTTI() {
         arr[val] = key;
     }
 
-    unsigned countSize = 2;
-    Wr(s->out, &count16, 2, &countSize);
+    NiStreamSaveBinary(*s->out, count16);
     unsigned nameLength;
     for (unsigned j = 0; j < count16; ++j) {
         const char* p = arr[j];
@@ -173,11 +173,9 @@ void NiStream::SaveRTTI() {
         } else {
             nameLength = 0;
         }
-        unsigned lengthSize = 4;
-        Wr(s->out, &nameLength, 4, &lengthSize);
+        NiStreamSaveBinary(*s->out, nameLength);
         if (nameLength) {
-            unsigned byteSize = 1;
-            Wr(s->out, p, nameLength, &byteSize);
+            NiStreamSaveBinary(*s->out, p, nameLength);
         }
     }
     crt_NiFree(arr);
@@ -189,7 +187,6 @@ void NiStream::SaveRTTI() {
         while (n && !m.Equals(name, n->key)) n = n->next;
         if (n) *(unsigned short*)&nameLength = *(unsigned short*)&n->val;
         if (CallSlot<bool>(&NiObject_vtbl::StreamCanSkip, o)) *(unsigned short*)&nameLength |= 0x8000;  // class: GUESS (confidence: medium) (read, not recorded)
-        unsigned indexSize = 2;
-        Wr(s->out, &nameLength, 2, &indexSize);
+        NiStreamSaveBinary(*s->out, *(unsigned short*)&nameLength);
     }
 }

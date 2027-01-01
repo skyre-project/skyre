@@ -8,6 +8,6 @@
 
 struct NiStream;  // classhdr: method type
 struct NiBox {
-    SKD_METHOD int LoadBinary(NiStream* ctx /* src: GUESS (medium) */); // sub_140f43540
-    SKD_METHOD int SaveBinary(NiStream* stream /* name src: FO4_PDB */); // sub_140f435d0
+    SKD_METHOD void LoadBinary(NiStream* ctx /* src: GUESS (medium) */); // sub_140f43540
+    SKD_METHOD void SaveBinary(NiStream* stream /* name src: FO4_PDB */); // sub_140f435d0
 };

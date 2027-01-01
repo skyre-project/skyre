@@ -64,6 +64,8 @@
 #include "array_element.h"
 #include "types/TESActorBaseData.h"
 #include "types/TESModelTri.h"
+#include "free_global_block.h"
+#include "new_object.h"
 
 namespace {
 // Struct_1403c39c0_race_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -1117,6 +1119,28 @@ void TESNPC::ResetFaceData() {
     }
 }
 
+namespace made {
+namespace {
+struct Struct_1403bf230_table : NewObject<0x5C> {
+    __forceinline Struct_1403bf230_table() {
+        ::Struct_1403bf230_table* table = (::Struct_1403bf230_table*)this;  // src: GUESS (low)
+        table->morphValues = 0x7F7FFFFF7F7FFFFFULL;
+        table->unk08 = 0x7F7FFFFF7F7FFFFFULL;
+        table->unk10 = 0x7F7FFFFF7F7FFFFFULL;
+        table->unk18 = 0x7F7FFFFF7F7FFFFFULL;
+        table->unk20 = 0x7F7FFFFF7F7FFFFFULL;
+        table->unk28 = 0x7F7FFFFF7F7FFFFFULL;
+        table->unk30 = 0x7F7FFFFF7F7FFFFFULL;
+        table->unk38 = 0x7F7FFFFF7F7FFFFFULL;
+        table->unk40 = 0x7F7FFFFF7F7FFFFFULL;
+        table->unk48 = 0x7F7FFFFFu;
+        *(unsigned long long*)((Struct_1403bf230_table_2*)table)->firstPresets = 0xFFFFFFFFFFFFFFFFULL;
+        *(unsigned long long*)((Struct_1403bf230_table_2*)table)->lastPresets = 0xFFFFFFFFFFFFFFFFULL;
+    }
+};
+}
+}  // namespace made
+
 // sub_1403bf230  name: TESNPC::SetFaceMorphValue  // src: GUESS (confidence: medium) (lazily allocates 0x5C float table at faceData with FLT_MAX fill, then stores value at index)
 // sub_1403bf230: lazily allocates a 0x5C-byte float table at this+0x258 (FLT_MAX-filled) and stores v at index idx.
 void* TESNPC::SetFaceMorphValue(int index /* src: GUESS (medium) */, float value /* src: GUESS (medium) */) {
@@ -1125,22 +1149,7 @@ void* TESNPC::SetFaceMorphValue(int index /* src: GUESS (medium) */, float value
     long long idx = index;  // src: GUESS (low) widened index
     if ((char*)table == g_TESNPC_data_2) {
         // MemoryManager::GetThreadScrapHeap: allocate 0x5C bytes
-        table = (Struct_1403bf230_table*)MemoryManager::Instance().Allocate(0x5c, 0, 0);  // src: GUESS (low)
-        if (table) {
-            // fill with FLT_MAX (0x7F7FFFFF) as the "unset" marker; tail 0x4C..0x5B is all-ones
-            table->morphValues = 0x7F7FFFFF7F7FFFFFULL;
-            table->unk08 = 0x7F7FFFFF7F7FFFFFULL;
-            table->unk10 = 0x7F7FFFFF7F7FFFFFULL;
-            table->unk18 = 0x7F7FFFFF7F7FFFFFULL;
-            table->unk20 = 0x7F7FFFFF7F7FFFFFULL;
-            table->unk28 = 0x7F7FFFFF7F7FFFFFULL;
-            table->unk30 = 0x7F7FFFFF7F7FFFFFULL;
-            table->unk38 = 0x7F7FFFFF7F7FFFFFULL;
-            table->unk40 = 0x7F7FFFFF7F7FFFFFULL;
-            table->unk48 = 0x7F7FFFFFu;
-            *(unsigned long long*)((Struct_1403bf230_table_2*)table)->firstPresets = 0xFFFFFFFFFFFFFFFFULL;
-            *(unsigned long long*)((Struct_1403bf230_table_2*)table)->lastPresets = 0xFFFFFFFFFFFFFFFFULL;
-        }
+        table = (Struct_1403bf230_table*)new made::Struct_1403bf230_table;
         this->faceData = table;
     }
     ((float*)table)[idx] = value;
@@ -1183,6 +1192,18 @@ void* TESNPC::SetMorphPreset(int index /* src: GUESS (medium) */, int value /* s
     return record;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct Object_1403bf6d0 : NewObject<0x10> {
+    __forceinline Object_1403bf6d0() {
+        void** slot = (void**)this;  // src: GUESS (low)
+        slot[0] = 0;
+        ((Struct_TESNPC_headRelatedData*)slot)->unk08 = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_1403bf6d0  name: TESNPC::SetHeadRelatedData  // src: GUESS (confidence: medium) (lazily allocates 16-byte headRelatedData slot via MM, stores value into slot[0], returns slot)
 // sub_1403bf6d0: lazily allocate 16-byte slot at this+0x1c8 (via MM singleton), store a2 into slot[0]; returns slot.
 void** TESNPC::SetHeadRelatedData(BGSColorForm* value /* src: GUESS (low) */) {
@@ -1191,11 +1212,7 @@ void** TESNPC::SetHeadRelatedData(BGSColorForm* value /* src: GUESS (low) */) {
     if (slot)
         goto LABEL_8;
     if (value) {
-        slot = (void**)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (low)
-        if (slot) {
-            slot[0] = 0;
-            ((Struct_TESNPC_headRelatedData*)slot)->unk08 = 0;
-        }
+        slot = (void**)new made::Object_1403bf6d0;
         this->headRelatedData = slot;
         if (slot)
         LABEL_8:
@@ -2048,44 +2065,40 @@ float TESNPC::GetFaceMorphValue(unsigned short id /* src: GUESS (medium) */) {
 // sub_1403c8ac0: conditionally frees the container at self+0x260 (element frees, holder reset, block free) and clears the slot.
 void TESNPC::ClearTintLayers() {
     SKD_FN(1403c8ac0);
-    try {
-        if (!((unsigned char)(this->actorData.actorBaseFlags >> 2) & 1) && bUseFaceGenPreprocessedHeads_General) {
-            // first pass: free each element, then the holder's block
-            clib::BSTArray<void*>* tintArr = (clib::BSTArray<void*>*)this->tintLayers;  // src: GUESS (medium)
-            if (tintArr) {
-                unsigned count = tintArr->size;  // src: GUESS (medium) (count field at +0x10)
-                if (count) {
-                    void** it = (void**)tintArr->data;  // src: GUESS (medium) (data pointer at +0x0)
-                    void** end = it + count;  // src: GUESS (medium)
-                    if (it != end) {
-                        do {
-                            operator_delete_sized(*it, 0xc);
-                            ++it;
-                        } while (it != end);
-                    }
-                }
-                if (tintArr->data) {
-                    BSTArrayHeapAllocator_Deallocate((void**)tintArr);
-                    tintArr->size = 0;
+    if (!((unsigned char)(this->actorData.actorBaseFlags >> 2) & 1) && bUseFaceGenPreprocessedHeads_General) {
+        // first pass: free each element, then the holder's block
+        clib::BSTArray<void*>* tintArr = (clib::BSTArray<void*>*)this->tintLayers;  // src: GUESS (medium)
+        if (tintArr) {
+            unsigned count = tintArr->size;  // src: GUESS (medium) (count field at +0x10)
+            if (count) {
+                void** it = (void**)tintArr->data;  // src: GUESS (medium) (data pointer at +0x0)
+                void** end = it + count;  // src: GUESS (medium)
+                if (it != end) {
+                    do {
+                        operator_delete_sized(*it, 0xc);
+                        ++it;
+                    } while (it != end);
                 }
             }
-            // second pass: release the holder and free the container block
-            clib::BSTArray<void*>* tintArrFinal = (clib::BSTArray<void*>*)this->tintLayers;  // src: GUESS (medium)
-            if (tintArrFinal) {
-                if (tintArrFinal->data) {
-                    BSTArrayHeapAllocator_Deallocate((void**)tintArrFinal);
-                    tintArrFinal->size = 0;
-                    BSTArrayBase_dtor_e0ca0(&tintArrFinal->size);
-                } else {
-                    BSTArrayBase_dtor_e0ca0(&tintArrFinal->size);
-                }
-                BSTArrayHeapAllocator_dtor(tintArrFinal);
-                operator_delete_sized(tintArrFinal, 0x18);
+            if (tintArr->data) {
+                BSTArrayHeapAllocator_Deallocate((void**)tintArr);
+                tintArr->size = 0;
             }
-            this->tintLayers = 0;
         }
-    } catch (...) {
-        throw;
+        // second pass: release the holder and free the container block
+        clib::BSTArray<void*>* tintArrFinal = (clib::BSTArray<void*>*)this->tintLayers;  // src: GUESS (medium)
+        if (tintArrFinal) {
+            if (tintArrFinal->data) {
+                BSTArrayHeapAllocator_Deallocate((void**)tintArrFinal);
+                tintArrFinal->size = 0;
+                BSTArrayBase_dtor_e0ca0(&tintArrFinal->size);
+            } else {
+                BSTArrayBase_dtor_e0ca0(&tintArrFinal->size);
+            }
+            BSTArrayHeapAllocator_dtor(tintArrFinal);
+            operator_delete_sized(tintArrFinal, 0x18);
+        }
+        this->tintLayers = 0;
     }
 }
 
@@ -2608,7 +2621,7 @@ void TESNPC::RebuildNodeListExcludingMatch(int nodeId /* src: GUESS (high) */) {
     Opaque_1403c5eb0_oldPtr* oldPtr = (Opaque_1403c5eb0_oldPtr*)*arrPtr;  // src: GUESS (medium) previous node array
     unsigned char newCount = this->numHeadParts;  // src: GUESS (medium) count after rebuild
     if (oldPtr) {
-        MemoryManager::Instance().Deallocate(oldPtr, false);
+        FreeGameBlock(oldPtr);
         *arrPtr = 0;
         newCount = 0;
     }

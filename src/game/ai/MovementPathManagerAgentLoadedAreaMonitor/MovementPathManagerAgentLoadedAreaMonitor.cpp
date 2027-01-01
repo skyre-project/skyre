@@ -14,20 +14,7 @@
 #include "types/PathingStreamLoadGame.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
-
-namespace {
-// Struct_141227770_self: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_141227770_self {
-    char* movementState;  // 00  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1412277d0_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1412277d0_self_b {
-    char* movementState;  // 00  src: GUESS (medium)
-};
-}
+#include "second_base.h"
 
 namespace {
 // Struct_1412277d0_nodes2_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -154,14 +141,13 @@ int MovementPathManagerAgentLoadedAreaMonitor::RefreshCachedState() {
 // body: MUDCRAB (skyrim/ai/movement/MovementPathManagerAgentLoadedAreaMonitor_1227710.cpp)
 void MovementPathManagerAgentLoadedAreaMonitor::SetNewPath(long long aspRequest /* name src: FO4_PDB */ /* src: GUESS (low) */, long long* refSlot /* src: GUESS (medium) */) {
     SKD_FN(141227710);
-    // `this` is the IMovementPathManagerAgent sub-object at +0x18 (retail: MovementPathManagerAgentLoadedAreaMonitor's vtable for IMovementPathManagerAgent, slot 0x2); the object is `outer`
-    MovementPathManagerAgentLoadedAreaMonitor* outer = reinterpret_cast<MovementPathManagerAgentLoadedAreaMonitor*>(reinterpret_cast<char*>(this) - 0x18);
+    const WholeObject<MovementPathManagerAgentLoadedAreaMonitor, 0x18> self(this);  // called through the IMovementPathManagerAgent part at 18
     long long newPtr = *refSlot;  // src: GUESS (medium)
-    volatile long* oldPtr = (*(volatile long**)&outer->pathingSolution);  // src: GUESS (medium)
+    volatile long* oldPtr = (volatile long*)self->pathingSolution;  // src: GUESS (medium)
     if ((volatile long*)newPtr != oldPtr) {
         if (newPtr)
             _InterlockedIncrement((volatile long*)newPtr);
-        (*(long long*)&outer->pathingSolution) = newPtr;
+        *(long long*)&self->pathingSolution = newPtr;
         if (oldPtr) {
             // Slot +0x10 is not a header member here (inside _pad_8), so the raw offset stays.
             unsigned int refs = (unsigned int)_InterlockedExchangeAdd(oldPtr, -1);
@@ -178,12 +164,12 @@ void MovementPathManagerAgentLoadedAreaMonitor::SetNewPath(long long aspRequest 
 // sub_141227770: stores scaled vfunc+0x50 result at +0xC0 and vfunc+0x60 result at +0xC4 of *outPtr; returns *outPtr.
 long long MovementPathManagerAgentLoadedAreaMonitor::AddRestrictionsForRepath(void** outPtr /* src: GUESS (low) */) {
     SKD_FN(141227770);
-    IMovementPathManagerAgent* self /* src: GUESS (low) */ = (IMovementPathManagerAgent*)this;
-    char* ownerObj = *(char**)&((Struct_141227770_self*)self)[-1].movementState;  // src: GUESS (medium) back-adjusted owner pointer
+    const WholeObject<MovementPathManagerAgentLoadedAreaMonitor, 0x18> self(this);  // called through the IMovementPathManagerAgent part at 18
+    char* ownerObj = (char*)self->movementState;  // src: GUESS (medium) back-adjusted owner pointer
     float scaledValue = ((IMovementState*)ownerObj)->DoGetMovementWidth();  // src: GUESS (medium) vfA result
     Struct_141227770_dest* dest = (Struct_141227770_dest*)*outPtr;  // src: GUESS (low)
     dest->agentRadius = scaledValue * 0.5f;
-    char* ownerObj2 = *(char**)&((Struct_141227770_self*)self)[-1].movementState;  // src: GUESS (low)
+    char* ownerObj2 = (char*)self->movementState;  // src: GUESS (low)
     float rawValue = ((IMovementState*)ownerObj2)->DoGetMovementHeight();  // src: GUESS (medium) vfC result
     Struct_141227770_dest* dest2 = (Struct_141227770_dest*)*outPtr;  // src: GUESS (low)
     dest2->agentHeight = rawValue;
@@ -194,22 +180,22 @@ long long MovementPathManagerAgentLoadedAreaMonitor::AddRestrictionsForRepath(vo
 // sub_1412277d0: classify a path-edge query between two nodes; sets *outClass to 0 (none), 3 (fail).
 void MovementPathManagerAgentLoadedAreaMonitor::PathManagerUpdate(Opaque_1412277d0_a2* a2, int* outClass /* src: GUESS (medium) */) {
     SKD_FN(1412277d0);
-    MovementPathManagerAgentLoadedAreaMonitor* self /* src: GUESS (medium) */ = this;
+    const WholeObject<MovementPathManagerAgentLoadedAreaMonitor, 0x18> self(this);  // called through the IMovementPathManagerAgent part at 18
     *outClass = 0;
-    if (self->movementState) {
+    if (self->pathingSolution) {
         Blob48 from;  // src: GUESS (medium)
-        IMovementState* owner = (IMovementState*)*(char**)&((Struct_1412277d0_self_b*)self)[-1].movementState;  // src: GUESS (low)
+        IMovementState* owner = (IMovementState*)self->movementState;  // src: GUESS (low)
         ((void (*)(void*, void*))(*(const IMovementState_vtbl**)owner)->DoGetPathingLocation)(owner, &from);
         Struct_1412277d0_aNode* fromNode = (Struct_1412277d0_aNode*)BSPathingLocation_GetCell((char*)&from);  // src: GUESS (low)
         Blob96 to;  // src: GUESS (medium)
         unsigned bits = 0x7F7FFFFF;  // src: GUESS (medium)
         float t = *(float*)&bits;  // src: GUESS (medium)
-        if (BSPathingSolution_FindClosestPointOnVirtualPath((Path*)self->movementState, (Loc*)&from, (Loc*)&to, &t)) {
+        if (BSPathingSolution_FindClosestPointOnVirtualPath((Path*)self->pathingSolution, (Loc*)&from, (Loc*)&to, &t)) {
             int idxA = 0x7FFFFFFF;  // src: GUESS (medium)
             int idxB = 0x7FFFFFFF;  // src: GUESS (medium)
-            BSPathingSolution_GetPrevAndNextNodeIndex((void*)self->movementState, t, &idxA, &idxB);
+            BSPathingSolution_GetPrevAndNextNodeIndex((void*)(IMovementState*)self->pathingSolution, t, &idxA, &idxB);
             int edgeKind = 2;  // src: GUESS (medium)
-            Struct_1412277d0_path* path = (Struct_1412277d0_path*)self->movementState;  // src: GUESS (medium)
+            Struct_1412277d0_path* path = (Struct_1412277d0_path*)self->pathingSolution;  // src: GUESS (medium)
             int startIdx = path->startIndex;  // src: GUESS (medium)
             int endIdx = path->endIndex;  // src: GUESS (medium)
             if (startIdx != -1 && endIdx != -1 && idxA >= startIdx) {
@@ -222,7 +208,7 @@ void MovementPathManagerAgentLoadedAreaMonitor::PathManagerUpdate(Opaque_1412277
             if (path->capacity >= 0)
                 nodes = (char*)path->nodes;
             Struct_1412277d0_aNode* aNode = (Struct_1412277d0_aNode*)BSPathingLocation_GetCell((char*)ARRAY_ELEMENT(Struct_1412277d0_nodes2_el, nodes, (unsigned)idxA));  // src: GUESS (low)
-            Struct_1412277d0_path* path2 = (Struct_1412277d0_path*)self->movementState;  // src: GUESS (low)
+            Struct_1412277d0_path* path2 = (Struct_1412277d0_path*)self->pathingSolution;  // src: GUESS (low)
             char* nodes2 = (char*)&path2->nodes;  // src: GUESS (low)
             if (path2->capacity >= 0)
                 nodes2 = (char*)path2->nodes;
@@ -246,14 +232,13 @@ void MovementPathManagerAgentLoadedAreaMonitor::PathManagerUpdate(Opaque_1412277
 // sub_1412279b0  name: MovementPathManagerAgentLoadedAreaMonitor::ClearPath  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of IMovementPathManagerAgent; 6 of 6 other functions with a known name in this slot have it; the LE vtable of the class too)
 long long MovementPathManagerAgentLoadedAreaMonitor::ClearPath() {
     SKD_FN(1412279b0);
-    // `this` is the IMovementPathManagerAgent sub-object at +0x18 (retail: MovementPathManagerAgentLoadedAreaMonitor's vtable for IMovementPathManagerAgent, slot 0x6); the object is `outer`
-    MovementPathManagerAgentLoadedAreaMonitor* outer = reinterpret_cast<MovementPathManagerAgentLoadedAreaMonitor*>(reinterpret_cast<char*>(this) - 0x18);
+    const WholeObject<MovementPathManagerAgentLoadedAreaMonitor, 0x18> self(this);  // called through the IMovementPathManagerAgent part at 18
     // +0x10 holds a refcounted pointer; it falls in the header's _pad_8 range, so offset access is kept.
-    volatile long* refCounter = (*(volatile long**)&outer->pathingSolution);  // src: GUESS (medium)
+    volatile long* refCounter = (volatile long*)self->pathingSolution;  // src: GUESS (medium)
     s64 prevCount = 0;  // src: GUESS (medium)
     if (refCounter) {
         // Clear the slot before dropping the reference.
-        outer->pathingSolution = nullptr;
+        self->pathingSolution = nullptr;
         prevCount = (unsigned int)_InterlockedExchangeAdd(refCounter, -1);
         if ((int)prevCount == 1) {
             // Last reference: tear down and free the object.

@@ -5,6 +5,7 @@
 #include <string.h>
 #include "types/ControlMap.h"
 #include "types/InterfaceStrings.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -64,7 +65,7 @@ struct TempBSString : BSStr {
     __forceinline ~TempBSString() {
         char* p = data;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };

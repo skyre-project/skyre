@@ -1,6 +1,7 @@
 // TESNPC: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESNPC.h
 // Part 6: methods whose helper headers / declarations cannot share a translation unit with TESNPC.cpp.
+#include "types/ScriptEventSourceHolder.h"
 #include "types/TESActorBaseData.h"
 #include "types/MemoryManager.h"
 #include "types/TESRace.h"
@@ -17,6 +18,8 @@
 #include "global_names.h"  // global names
 #include "types/BGSAssociationType.h"
 #include "types/IProcedureTreeExecState.h"
+#include "singletons.h"
+#include "second_base.h"
 
 struct MemoryManager;
 namespace {
@@ -25,11 +28,7 @@ struct CreatureSounds;
 }
 extern "C" {
 extern char* DAT_14219ded8;
-extern char DAT_14219f250[];
-extern char DAT_14219fe00[];
-extern int DAT_1421a0590;
 extern char* DAT_1431e0458;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 
 Table* ScriptEventSourceHolder_ctor(Table* self) throw(...);
 void* TESDataHandler_GetFormOfTypeAtIndex(char* a1, unsigned char a2, unsigned int a3);
@@ -76,8 +75,6 @@ void BSTEventSource_Notify_ccba0(char* source, const unsigned* formId) throw(...
 char** BSFixedString_assign_b11e0(char** self, char** other);
 void operator_delete_sized(void* p, unsigned long long size);
 int crt_atexit(void (*func)(void));
-void crt_Init_thread_footer(int* guard);
-void crt_Init_thread_header(int* guard);
 void AtExit_EventSourceHolder();
 }
 namespace {
@@ -313,22 +310,15 @@ extern "C" void BGSDefaultObjectManager_GetDefaultObject();  // 140154440
 // The function is one of TESActorBaseData: `this` is that part of the NPC.
 void TESNPC::CopyFromTemplateForms(TESForm* templateForm /* src: GUESS (medium) */) throw(...) {
     SKD_FN(1403c1e30);
-    TESActorBaseData& base = *(TESActorBaseData*)(void*)this;
-    TESNPC& npc = *(TESNPC*)((char*)this - 0x30);
+    TESNPC& npc = *WholeObject<TESNPC, 0x30>(this);  // called through the TESActorBaseData part at 30
+    TESActorBaseData& base = npc;
 
     if (!TESActorBaseData_QBaseTemplateForm(base) && !templateForm)
         return;
 
     const unsigned formId = npc.formID;
-    if (BookMenu_InitBook_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BookMenu_InitBook_guard);
-        if (BookMenu_InitBook_guard == -1) {
-            ScriptEventSourceHolder_ctor((Table*)g_ScriptEventSourceHolder);
-            crt_atexit(AtExit_EventSourceHolder);
-            crt_Init_thread_footer(&BookMenu_InitBook_guard);
-        }
-    }
-    BSTEventSource_Notify_ccba0(g_TESNPC_CopyFromTemplateForms_data, &formId);  // a TESResolveNPCTemplatesEvent
+    ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
+    BSTEventSource_Notify_ccba0((char*)&static_cast<BSTEventSourceT<TESResolveNPCTemplatesEvent>&>(*events), &formId);  // a TESResolveNPCTemplatesEvent
 
     TESNPC* source = nullptr;
     if (!sub_1401dcb80(base))

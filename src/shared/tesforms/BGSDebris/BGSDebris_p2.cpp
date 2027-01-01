@@ -13,6 +13,8 @@
 #include <windows.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
+#include "singletons.h"
 
 namespace {
 // Struct_14025fae0_nn: the fields this code uses; src: SHAPE (5 accesses, class not known)
@@ -79,7 +81,7 @@ struct DebrisData {
 
     __forceinline ~DebrisData() {
         void* p = ptr8;
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 };
 
@@ -145,14 +147,7 @@ struct BGSDebris_14025eb70 : Base1, Base2 {
 extern "C" long long BSTempEffectDebris_ctor_aa290(char* self, void* a2, float a3, void* fileName, long long a5, int* a6, float* direction, float* a8, float* a9, float a10, char a11, char forceFlag);  // 1404aa290
 extern "C" void BSTempEffectParticle_Spawn_ae870(TESObjectCELL* self, float a2, void* a3, void* src, void* a5, float a6, int a7, void* a8);  // 1404ae870
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" unsigned DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
@@ -190,20 +185,8 @@ struct SpawnObj {
     }
 };
 
-__forceinline unsigned* get_rng() {
-    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            MersenneTwister_ctor((char*)g_MersenneTwister);
-            crt_atexit(AtExit_SharedRandomGenerator);
-            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-        }
-    }
-    return g_MersenneTwister;
-}
-
 __forceinline float rand_unit_coord() {
-    unsigned r = BSRandom_UnsignedInt(get_rng(), 0xFFFFFFFFu);
+    unsigned r = BSRandom_UnsignedInt(QInstance<BSRandom>(), 0xFFFFFFFFu);
     float f = (float)r * 2.3283064365386963e-10f;
     return (f + f) - 1.0f;
 }

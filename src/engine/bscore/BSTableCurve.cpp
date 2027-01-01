@@ -11,6 +11,7 @@
 #include <new>
 #include "types/NiStream.h"
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -225,7 +226,7 @@ void** BSTableCurve::Destruct() {
     *(void**)this = BSTableCurve_vftable;
     Opaque_141007670_entry* entry = (Opaque_141007670_entry*)this->pfTableA;  // src: GUESS (medium) (table entry released by dtor)
     if (entry) {
-        MemoryManager::Instance().Deallocate(entry, false);
+        FreeGameBlock(entry);
     }
     this->pfTableA = 0;
     this->tableSize = 0;
@@ -252,7 +253,7 @@ BSTableCurve* BSTableCurve::DeletingDtor(unsigned int flags /* src: GUESS (mediu
     (*(void**)this) = BSTableCurve_vftable;
     Opaque_141007670_entry* entry = (Opaque_141007670_entry*)this->pfTableA;  // src: GUESS (medium)
     if (entry) {
-        MemoryManager::Instance().Deallocate(entry, false);
+        FreeGameBlock(entry);
     }
     this->pfTableA = 0;
     this->tableSize = 0;

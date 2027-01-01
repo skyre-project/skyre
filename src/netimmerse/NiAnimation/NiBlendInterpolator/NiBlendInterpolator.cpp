@@ -15,6 +15,8 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/Struct_NiBlendInterpolator_interpArray_el.h"
+#include "new_object.h"
+#include "ni_stream_binary.h"
 
 namespace {
 // Struct_140f5b7e0_dstArray: the fields this code uses; src: SHAPE (5 accesses, class not known)
@@ -147,25 +149,8 @@ extern "C" void** NiBlendInterpolator_InterpArrayItem_ctor(void** self);  // 140
 extern "C" __int64 NiPointer_DecRefAndRelease(volatile long** refPtr);  // 140f5d460
 extern "C" void NiInterpolator_CopyMembers(void* self, void* a2, void* a3);  // 140f6cba0
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
-namespace {
-struct AllocGuard {
-    void* p;
-    __forceinline AllocGuard(void* ptr) : p(ptr) {}
-    __forceinline ~AllocGuard() { _ReadWriteBarrier(); }
-};
-}
 extern "C" void NiInterpolator_RegisterStreamables();  // 140f6cbd0
 extern "C" void NiInterpolator_SaveBinary(void* self, void* stream);  // 140f6cbe0
-namespace {
-// stream->binary->Write(data, count, &elemSize, 1) accumulating the byte count at binary+8.
-__forceinline int Put(char* stream, const void* data, int size) {
-    char* bin = *(char**)(stream + 0x2a0);
-    int elem = size;
-    int n = (*(int (**)(char*, const void*, long long, int*, int))((char*)bin + 0x18))(bin, data, size, &elem, 1);
-    *(int*)(bin + 8) += n;
-    return n;
-}
-}
 extern "C" void NiInterpolator_IsEqual();  // 140f6cbf0
 namespace {
 struct ChannelEntry {
@@ -215,6 +200,8 @@ struct CtorGuard {
 extern "C" char vtbl_141a52ad8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
+MADE_BY_ARRAY(NiBlendInterpolator_InterpArrayItem, 0x20, 140f5d440, 140f5d460);
+
 // sub_140f5b7e0  name: NiBlendInterpolator::CopyMembers  // src: LE_MAP (?CopyMembers@NiBlendInterpolator@@IAEXPAV1@AAVNiCloningProcess@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140f5b7e0: clone an animation-sequence block (NiAnimation) from a1 into a2.
 long long NiBlendInterpolator::CopyMembers(char* dst__p /* src: GUESS (medium) */, char* ctx /* src: GUESS (low) */) {
@@ -227,27 +214,7 @@ long long NiBlendInterpolator::CopyMembers(char* dst__p /* src: GUESS (medium) *
     void* arrayData;  // src: GUESS (medium)
     if (count) {
         u64 count64 = count;  // src: GUESS (medium)
-        u64 hi = 0;  // src: GUESS (medium)
-        unsigned long long bytes = _umul128(count64, 0x20ULL, &hi);  // src: GUESS (medium)
-        if (hi)
-            bytes = ~0ULL;
-        unsigned long long allocSize = bytes + 8;  // src: GUESS (medium)
-        if (allocSize < bytes)
-            allocSize = ~0ULL;
-        unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
-        AllocGuard guard(block);  // src: GUESS (high)
-        if (block) {
-            *block = count64;
-            arrayData = block + 1;
-            EHVectorConstructorIterator(
-                arrayData,
-                0x20,
-                count64,
-                (void(__cdecl*)(void*))NiBlendInterpolator_InterpArrayItem_ctor,
-                (void(__cdecl*)(void*))NiPointer_DecRefAndRelease);
-        } else {
-            arrayData = 0;
-        }
+        arrayData = (void*)new made::NiBlendInterpolator_InterpArrayItem[count64];
     } else {
         arrayData = 0;
     }
@@ -323,29 +290,14 @@ struct BlendEntry_140f5be50 {
 static_assert(sizeof(BlendEntry_140f5be50) == 0x20, "NiBlendInterpolator entry stride");
 
 struct SaveStream_140f5be50;
-// the output sink: a running byte count and the write callback
-struct SaveSink_140f5be50 {
-    unsigned char unknown00[8];   // 00
-    unsigned int position;        // 08
-    unsigned char unknown0C[12];  // 0C
-    unsigned int (*write)(SaveSink_140f5be50* sink, const void* data, unsigned int size, unsigned int* count, unsigned int mode);  // 18
-
-    template <class T>
-    void WriteScalar(const T& value) {
-        unsigned int size = sizeof(T);
-        position += write(this, &value, sizeof(T), &size, 1);
-    }
-};
 // the link callbacks: 12 slots, then the link writer at 60
 struct SaveStreamOps_140f5be50 {
     void (*preceding[12])();                                        // 00
     void (*writeLink)(SaveStream_140f5be50* stream, void* object);  // 60
 };
-// the save stream: the callback table at 00, the output sink at 2A0
+// the save stream: the callback table at 00
 struct SaveStream_140f5be50 {
     SaveStreamOps_140f5be50* ops;     // 00
-    unsigned char unknown08[0x298];   // 08
-    SaveSink_140f5be50* output;       // 2A0
 };
 }
 
@@ -358,27 +310,27 @@ void NiBlendInterpolator::SaveBinary(char* stream) {
     SKD_FN(140f5be50);
     NiInterpolator_SaveBinary(this, stream);
     SaveStream_140f5be50* out = (SaveStream_140f5be50*)stream;
-    out->output->WriteScalar(this->flags);
-    out->output->WriteScalar(this->arraySize);
-    out->output->WriteScalar(this->weightThreshold);
+    NiStreamSaveBinary(*(NiStream*)stream, this->flags);
+    NiStreamSaveBinary(*(NiStream*)stream, this->arraySize);
+    NiStreamSaveBinary(*(NiStream*)stream, this->weightThreshold);
     if (this->flags & 1)
         return;
-    out->output->WriteScalar(this->interpCount);
-    out->output->WriteScalar(this->singleIdx);
-    out->output->WriteScalar(this->highPriority);
-    out->output->WriteScalar(this->nextHighPriority);
-    out->output->WriteScalar(this->singleTime);
-    out->output->WriteScalar(this->highSumOfWeights);
-    out->output->WriteScalar(this->nextHighSumOfWeights);
-    out->output->WriteScalar(this->highEaseSpinner);
+    NiStreamSaveBinary(*(NiStream*)stream, this->interpCount);
+    NiStreamSaveBinary(*(NiStream*)stream, this->singleIdx);
+    NiStreamSaveBinary(*(NiStream*)stream, this->highPriority);
+    NiStreamSaveBinary(*(NiStream*)stream, this->nextHighPriority);
+    NiStreamSaveBinary(*(NiStream*)stream, this->singleTime);
+    NiStreamSaveBinary(*(NiStream*)stream, this->highSumOfWeights);
+    NiStreamSaveBinary(*(NiStream*)stream, this->nextHighSumOfWeights);
+    NiStreamSaveBinary(*(NiStream*)stream, this->highEaseSpinner);
     // arraySize is the entry count for the 0x20-byte array at interpArray; the array pointer is read again on each pass
     for (unsigned char i = 0; i < this->arraySize; i++) {
         BlendEntry_140f5be50& entry = ((BlendEntry_140f5be50*)this->interpArray)[i];
         out->ops->writeLink(out, entry.interpolator);
-        out->output->WriteScalar(entry.weight);
-        out->output->WriteScalar(entry.normalizedWeight);
-        out->output->WriteScalar(entry.priority);
-        out->output->WriteScalar(entry.updateTime);
+        NiStreamSaveBinary(*(NiStream*)stream, entry.weight);
+        NiStreamSaveBinary(*(NiStream*)stream, entry.normalizedWeight);
+        NiStreamSaveBinary(*(NiStream*)stream, entry.priority);
+        NiStreamSaveBinary(*(NiStream*)stream, entry.updateTime);
     }
     out->ops->writeLink(out, this->singleInterpolator);
 }

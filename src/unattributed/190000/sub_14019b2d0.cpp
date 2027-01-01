@@ -2,6 +2,7 @@
 // Iterates a table of entries (destroying each), runs once-guarded teardown on the shared MM, then frees the TLS slot.
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -41,6 +42,6 @@ extern "C" BOOL sub_14019b2d0(Struct_14019b2d0_table* table /* src: GUESS (mediu
     }
     entryArray = (long long)table->entryArray;
     // Once-guard: the MM teardown init runs unless the flag is already 2.
-    MemoryManager::Instance().Deallocate((void*)entryArray, false);
+    FreeGameBlock((void*)entryArray);
     return TlsFree(table->tlsIndex);
 }

@@ -84,12 +84,11 @@ NiObject* NiStringsExtraData::CreateClone(void* cloning__p /* src: GUESS (medium
 
 // sub_140eee790  name: NiStringsExtraData::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
 // Allocates a per-entry pointer table on a1 and initialises each slot via sub_140ee4820.
-long long NiStringsExtraData::LoadBinary_140eee790(NiStream* stream) {
+void NiStringsExtraData::LoadBinary_140eee790(NiStream* stream) {
     SKD_FN(140eee790);
     unsigned int i;  // src: GUESS (high) loop index over size entries
     long long retval;  // src: GUESS (medium) last return value / allocation result
     this->NiExtraData::LoadBinary(stream);
-    // Reads the 4-byte count into this->size via the stream's read vfunc.
     NiStreamLoadBinary(*stream, this->size);
     retval = this->size;
     if ((unsigned int)retval) {
@@ -103,11 +102,9 @@ long long NiStringsExtraData::LoadBinary_140eee790(NiStream* stream) {
     } else {
         this->value = nullptr;
     }
-    return retval;  // src: GUESS (low)
 }
 
 // sub_140eee870  name: NiStringsExtraData::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_140eee870: calls sub_140ef9920, dispatches a 4-byte record write via a2->+0x2a0 vfunc, then forwards each entry of a1's pointer array to sub_140ee48e0.
 void NiStringsExtraData::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140eee870);
     this->NiExtraData::SaveBinary(stream);

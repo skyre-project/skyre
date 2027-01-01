@@ -1,6 +1,7 @@
 // name: TESFormArray::Clear  // src: GUESS (confidence: low) (loops over 0x18-stride slots freeing non-null pointers, then resets count at +0x10)
 // sub_140530040: release each non-null slot of a 0x18-stride array at *a1 (count at a1+0x10), then reset and tail-call sub_140ce0f30.
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -31,7 +32,7 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 namespace {
 // Releases one element block through the process allocator; runs its one-time setup first while the fence is not yet 2.
 inline void Release_140530040(void* a_ptr) noexcept {
-    MemoryManager::Instance().Deallocate(a_ptr, false);
+    FreeGameBlock(a_ptr);
 }
 }
 

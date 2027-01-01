@@ -14,19 +14,12 @@
 #include "bhk_convert.h"
 #include "bhk_ragdoll_nodes.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a82a78[];
 extern "C" bhkBlendCollisionObject* bhkBlendCollisionObject_ctor_8cd10(bhkBlendCollisionObject* self);  // 14108cd10
 // bhkBlendCollisionObject::CopyFrom
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" char vtbl_141a82a78[];
 struct NiAVObject;
 extern "C" char bhkWorld_RemoveObjects(NiAVObject* self, unsigned char b, unsigned char force);  // 14104ca70
@@ -173,18 +166,24 @@ extern "C" void GetTransformRecursive(void* node, void* above, void* transform);
 extern "C" float* NiTransform_times(void* a, void* result, void* b);  // 1403059a0
 extern "C" void NiQuaternion_FromRotation(void* quaternion, const void* rotation);  // 140ef9250
 
+MADE_BY(bhkBlendCollisionObject, 0x48, 14108cd10);
+namespace made {
+namespace {
+struct WeaponObject : bhkBlendCollisionObject {
+    __forceinline WeaponObject() {
+        void* weapon = (void*)this;  // src: GUESS (low)
+        *(void**)weapon = WeaponObject_vftable;  // vtable pointer
+    }
+};
+}
+}  // namespace made
+
 // sub_14107fa10  name: WeaponObject::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
 // sub_14107fa10: TLS-tagged allocate+construct WeaponObject (0x48 bytes), then sub_14108ca00(a1, obj, a2); returns obj.
 void* WeaponObject::WeaponObject::CreateClone(NiCloningProcess* initParam /* src: GUESS (low) */) {
     SKD_FN(14107fa10);
-    TagScope tag((int*)&tls_memContext, 0x45);  // src: GUESS (low) (TLS slot tag, restored on scope exit)
-    void* weapon = MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
-    if (weapon) {
-        bhkBlendCollisionObject_ctor_8cd10((bhkBlendCollisionObject*)weapon);  // constructs the object in place
-        *(void**)weapon = WeaponObject_vftable;  // vtable pointer
-    } else {
-        weapon = 0;
-    }
+    AutoMemContext context(MC_GB_COLLISION);
+    void* weapon = new made::WeaponObject;  // src: GUESS (low)
     this->CopyFrom((bhkBlendCollisionObject*)weapon, initParam);  // copies source into new object
     return weapon;  // src: GUESS (low)
 }

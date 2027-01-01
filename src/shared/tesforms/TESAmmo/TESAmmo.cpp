@@ -1,5 +1,7 @@
 // TESAmmo: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESAmmo.h
+#include "types/FixedStrings.h"
+#include "singletons.h"
 #include "mem_context.h"
 #include "types/TESTexture.h"
 #include "types/TESModelTextureSwap.h"
@@ -24,6 +26,7 @@
 #include "types/NiAVObject.h"
 #include "types/TESObjectREFR.h"
 #include "types/BaseExtraList.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_140268b00_editorId: an object the code only passes on; src: SHAPE (class not known)
@@ -108,7 +111,6 @@ extern "C" void AtExit_FixedStrings();  // 14173cf60
 extern "C" char DAT_141b58020[];
 extern "C" int DAT_14207a958;
 extern "C" char DAT_14219df30[];
-extern "C" char DAT_14219e048[];
 extern "C" int DAT_14219e520;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
@@ -121,19 +123,19 @@ struct BSString {
     __forceinline ~BSString() {
         const char* p = data;
         if (p) {
-            MemoryManager::Instance().Deallocate((void*)p, false);
+            FreeGameBlock((void*)p);
             data = nullptr;
         }
     }
 };
 
-struct BSFixedString {
+struct ScopedString {
     char* data;
 
-    __forceinline BSFixedString(const char* s) {
+    __forceinline ScopedString(const char* s) {
         BSFixedString_ctor_b0f90(&data, s);
     }
-    __forceinline ~BSFixedString() {
+    __forceinline ~ScopedString() {
         BSFixedString_Release((clib::BSFixedString*)(&data));
     }
 };
@@ -392,15 +394,7 @@ NiAVObject* TESAmmo::Clone3D(TESObjectREFR* ref, bool arg3) {
         }
         if (arrowIdx < iMaxArrowsInQuiver) {
             if (arrowIdx == 1) {
-                if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
-                    InitGuard ig(&StatsMenu_InitSkills_guard);
-                    if (StatsMenu_InitSkills_guard == -1) {
-                        FixedStrings_ctor(g_FixedStrings);
-                        crt_atexit(AtExit_FixedStrings);
-                        crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
-                    }
-                }
-                NiAVObject* node = clone->GetObjectByName(g_strArrowQuiver);  // src: GUESS (medium)
+                NiAVObject* node = clone->GetObjectByName(&QInstance<FixedStrings>()->arrowQuiver);  // src: GUESS (medium)
                 if (node) {
                     NiNode* parent = node->parent;
                     parent->DetachChild2(node);
@@ -413,7 +407,7 @@ NiAVObject* TESAmmo::Clone3D(TESObjectREFR* ref, bool arg3) {
                     const char* s = str.data ? str.data : str_Empty_19;
                     NiAVObject* arrow;  // src: GUESS (medium)
                     {
-                        BSFixedString fs(s);
+                        ScopedString fs(s);
                         arrow = clone->GetObjectByName(&fs);
                     }
                     if (arrow) {

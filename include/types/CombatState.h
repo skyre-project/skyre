@@ -41,7 +41,7 @@ struct CombatState {
     unsigned char _pad_48[0x4];
     float threatScore;                        // 4C  src: SHAPE (gap member)  // src: FO4_PDB (confidence: medium) CombatState::fThreatScore (result of the anticipated threat search in Update)
     clib::BSTArray<void*> anticipatedThreatArray; // 50  // src: FO4_PDB (confidence: high) CombatState::AnticipatedThreatArray (array filled by FindAnticipatedThreats and saved as form ids)
-    float unk68;                              // 68  src: SHAPE (gap member)
+    float lastThreatListChangeTime;           // 68  src: SHAPE (gap member)  // src: GUESS (confidence: low) (the name its methods used for it)
     uint8_t startingConfidence;               // 6C  src: SHAPE (gap member)  // src: FO4_PDB (confidence: high) CombatState::cStartingConfidence (set together with the current confidence in DoInitialUpdate)
     uint8_t currentConfidence;                // 6D  // src: FO4_PDB (confidence: high) CombatState::cCurrentConfidence (confidence value tested in CheckShouldFlee in both games)
     unsigned char _pad_6E[0x2];
@@ -52,9 +52,9 @@ struct CombatState {
     clib::BSTArray<void> unreachableLocations;// 80  // src: FO4_PDB (confidence: high) CombatState::UnreachableLocations (location and time stamp records read by IsLocationUnreachable)
     CombatController* combatController;       // 98  // src: FO4_PDB (confidence: high) CombatState::pCombatController (constructor argument used by the methods as the combat controller)
     uint32_t unkA0;                           // A0  src: SHAPE (gap member)
-    float unkA4;                              // A4  src: SHAPE (gap member)
+    float lastStrengthUpdateTime;             // A4  src: SHAPE (gap member)  // src: GUESS (confidence: low) (the name its methods used for it)
     float combatStrengthUpdateTime;           // A8  src: EXE (the setting it is loaded from)
-    float unkAC;                              // AC  src: SHAPE (gap member)
+    float lastThreatRatioUpdateTime;          // AC  src: SHAPE (gap member)  // src: GUESS (confidence: low) (the name its methods used for it)
     float combatThreatRatioUpdateTime;        // B0  src: EXE (the setting it is loaded from)
     clib::AITimer threatUpdateTimer;          // B4  AITimer  // src: FO4_PDB (confidence: high) CombatState::ThreatUpdateTimer (start time of the timer that uses the threat update interval in Update)
     unsigned char _pad_BC[0x4];
@@ -104,7 +104,7 @@ static_assert(offsetof(CombatState, bleedoutDialogueTimerStart) == 0x3C, "Combat
 static_assert(offsetof(CombatState, fleeDialogueTimerStart) == 0x44, "CombatState layout");
 static_assert(offsetof(CombatState, threatScore) == 0x4C, "CombatState layout");
 static_assert(offsetof(CombatState, anticipatedThreatArray) == 0x50, "CombatState layout");
-static_assert(offsetof(CombatState, unk68) == 0x68, "CombatState layout");
+static_assert(offsetof(CombatState, lastThreatListChangeTime) == 0x68, "CombatState layout");
 static_assert(offsetof(CombatState, startingConfidence) == 0x6C, "CombatState layout");
 static_assert(offsetof(CombatState, currentConfidence) == 0x6D, "CombatState layout");
 static_assert(offsetof(CombatState, threatRatio) == 0x70, "CombatState layout");
@@ -113,8 +113,8 @@ static_assert(offsetof(CombatState, continuousDamageTaken) == 0x78, "CombatState
 static_assert(offsetof(CombatState, unreachableLocations) == 0x80, "CombatState layout");
 static_assert(offsetof(CombatState, combatController) == 0x98, "CombatState layout");
 static_assert(offsetof(CombatState, unkA0) == 0xA0, "CombatState layout");
-static_assert(offsetof(CombatState, unkA4) == 0xA4, "CombatState layout");
+static_assert(offsetof(CombatState, lastStrengthUpdateTime) == 0xA4, "CombatState layout");
 static_assert(offsetof(CombatState, combatStrengthUpdateTime) == 0xA8, "CombatState layout");
-static_assert(offsetof(CombatState, unkAC) == 0xAC, "CombatState layout");
+static_assert(offsetof(CombatState, lastThreatRatioUpdateTime) == 0xAC, "CombatState layout");
 static_assert(offsetof(CombatState, combatThreatRatioUpdateTime) == 0xB0, "CombatState layout");
 static_assert(offsetof(CombatState, threatUpdateTimer) == 0xB4, "CombatState layout");

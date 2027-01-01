@@ -2,6 +2,7 @@
 // sub_1410d05d0: calls sub_1411040e0(a2,a1), then two vtable writes (+0x20, +0x24) of 4 bytes accumulating into stream+8; returns second result
 #include "types/Struct_1410cfe30.h"
 #include "types/HavokSerializeContext.h"
+#include "ni_stream_binary.h"
 struct HavokSerializeContext;
 
 namespace {
@@ -13,18 +14,10 @@ struct Struct_1410d05d0_obj {
 };
 static_assert(sizeof(Struct_1410d05d0_obj) == 0x28, "Struct_1410d05d0_obj layout");
 }
-extern "C" int bhkLimitedForceConstraintMotor_SaveBinary(HavokSerializeContext*, void*);  // 1411040e0
+extern "C" void bhkLimitedForceConstraintMotor_SaveBinary(NiStream* stream, void* source /* src: GUESS (medium) */);  // 1411040e0
 
-extern "C" int sub_1410d05d0(Struct_1410d05d0_obj* obj /* src: GUESS (medium) */, HavokSerializeContext* ctx /* src: GUESS (medium) */) {
-    bhkLimitedForceConstraintMotor_SaveBinary(ctx, obj);
-    Struct_1410cfe30* stream = ctx->stream;  // src: GUESS (medium) stream pointer loaded from ctx+0x2a0
-    int size;  // src: GUESS (medium) byte count passed by pointer to the stream call
-    size = 4;
-    int written = (((int (*)(void*, char*, int, int*, int))stream->transferFunction))(stream, (char*)&obj->unk20, 4, &size, 1);  // src: GUESS (medium) bytes written by the first stream call
-    size = 4;
-    stream->processedSize += written;  // accumulate written count into stream+8
-    Struct_1410cfe30* stream2 = ctx->stream;  // src: GUESS (medium) stream reloaded for second write
-    int result = (((int (*)(void*, char*, int, int*, int))stream2->transferFunction))(stream2, (char*)&obj->unk24, 4, &size, 1);  // src: GUESS (medium) bytes written by the second stream call
-    stream2->processedSize += result;  // accumulate second count into stream+8
-    return result;
+extern "C" void sub_1410d05d0(Struct_1410d05d0_obj* obj /* src: GUESS (medium) */, NiStream* stream) {
+    bhkLimitedForceConstraintMotor_SaveBinary(stream, obj);
+    NiStreamSaveBinary(*stream, *(float*)&obj->unk20);
+    NiStreamSaveBinary(*stream, *(float*)&obj->unk24);
 }

@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "types/InterfaceStrings.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct ActorValueInfo;
 struct BGSSkillPerkTreeNode;
@@ -71,7 +72,7 @@ struct BSStringGuard : BSStr {
     __forceinline ~BSStringGuard() {
         char* p = data;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };

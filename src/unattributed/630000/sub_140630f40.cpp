@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 struct BSStr {
@@ -67,7 +68,7 @@ __forceinline void ClearStr(BSStr* s) {
             s->len = len <= 0xFFFF ? (uint16_t)len : 0xFFFF;
         }
         if (oldData != s->data && oldData) {
-            MemoryManager::Instance().Deallocate(oldData, false);
+            FreeGameBlock(oldData);
         }
     }
 }

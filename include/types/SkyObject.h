@@ -25,7 +25,7 @@ struct SkyObject {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~SkyObject();                        // slot 000
     virtual SKD_METHOD NiNode* GetRoot();               // slot 001  sub_14041a200
-    virtual SKD_METHOD void Init(NiNode* root);         // slot 002  sub_14041a210
+    virtual __declspec(noinline) void Init(NiNode* root);         // slot 002  sub_14041a210
     virtual void Update(Sky* sky, float arg2);          // slot 003
 
     // flat union member was: const SkyObject_vtbl* vtbl;                   // classhdr: vtable access

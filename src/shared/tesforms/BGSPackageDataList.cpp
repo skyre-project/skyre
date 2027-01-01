@@ -22,6 +22,8 @@
 #include "array_element.h"
 #include "types/BGSPackageDataTargetSelector.h"
 #include "creator_managers.h"
+extern "C" void* BSFixedString_ctor_b0f90(void* string, const char* text);  // 140eb0f90
+extern "C" void BSFixedString_Release(void* string);  // 140eb1100
 namespace {
 // Struct_14044b5a0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14044b5a0_unk00 {
@@ -141,7 +143,7 @@ struct MMArray8 {
 }
 extern "C" unsigned int _tls_index;
 extern "C" void TESFile_GetChunkData(char* a, char* b);
-extern "C" void BGSPackageDataList_DeleteData(BGSPackageDataList* self);
+extern "C" void BGSPackageDataList_DeleteData(BGSPackageDataList* self) throw(...);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);
 namespace {
@@ -479,16 +481,15 @@ void BGSPackageDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */
     SKD_FN(14044c4d0);
     Struct_14044c4d0* srcPairs /* src: GUESS (medium) */ = (Struct_14044c4d0*)this;
     Opaque_14044c4d0_dstPairs* dstPairs /* src: GUESS (medium) */ = (Opaque_14044c4d0_dstPairs*)dstPairs__p;
-    Struct_14044c4d0* srcTab = srcPairs;  // src: GUESS (medium)
     PairTab* dstTab = (PairTab*)dstPairs;  // src: GUESS (medium)
     IPackageData* match = 0;  // src: GUESS (medium)
     unsigned mismatchCount = 0;  // src: GUESS (medium)
     unsigned startOff = buf->StartVariableSizedValue();  // src: GUESS (medium)
     unsigned i = 0;  // src: GUESS (high)
-    if (srcTab->dataSize) {
+    if (this->dataSize) {
         do {
-            IPackageData* rec = (IPackageData*)((void**)srcTab->unk00)[i];  // src: GUESS (medium)
-            unsigned char key = ((unsigned char*)srcTab->unk08)[i];  // src: GUESS (medium)
+            IPackageData* rec = (IPackageData*)((void**)this->data)[i];  // src: GUESS (medium)
+            unsigned char key = ((unsigned char*)this->uids)[i];  // src: GUESS (medium)
             char* recName = (char*)rec->GetTypeName();  // src: GUESS (low)
             unsigned j = 0;  // src: GUESS (high)
             unsigned cnt = dstTab->count;  // src: GUESS (medium)
@@ -515,7 +516,7 @@ void BGSPackageDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */
                 match = 0;
             }
             ++i;
-        } while (i < srcTab->dataSize);
+        } while (i < this->dataSize);
     }
     buf->WriteVariableSizedInt(mismatchCount, startOff);
 }
@@ -524,19 +525,18 @@ void BGSPackageDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */
 // sub_14044c610: iterate a's entries, emit per-entry byte + string + virtual calls, then finish via sub_140639de0.
 void BGSPackageDataList::SaveGameAllData(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(14044c610);
-    Struct_14044c4d0* self /* src: GUESS (high) */ = (Struct_14044c4d0*)this;
     unsigned startOffset = buf->StartVariableSizedValue();  // src: GUESS (low) (value returned by buf helper, passed on to finish)
-    unsigned count = self->dataSize;  // src: GUESS (medium) (entry count, re-read each loop)
+    unsigned count = this->dataSize;  // src: GUESS (medium) (entry count, re-read each loop)
     unsigned i = 0;  // src: GUESS (high) (loop index)
     if ((unsigned short)count) {
         do {
-            char* entry = *(char**)((char*)self->unk00 + 8 * i);  // src: GUESS (medium) (entry pointer from array at self+0)
-            char kind = *(char*)(i + (char*)self->unk08);  // src: GUESS (low) (per-entry byte from array at self+8)
+            char* entry = *(char**)((char*)this->data + 8 * i);  // src: GUESS (medium) (entry pointer from array at self+0)
+            char kind = *(char*)(i + (char*)this->uids);  // src: GUESS (low) (per-entry byte from array at self+8)
             Struct_14044c610_namePtr* namePtr = (Struct_14044c610_namePtr*)(*(void* (**)(void*))(*(char**)entry + 0x58))(entry);  // src: GUESS (low) (result of vcall slot 0x58)
             buf->SaveDataEndian(&kind, 1);
             buf->SaveString((char*)namePtr->name);
             (*(void (**)(void*, char*))(*(char**)entry + 0x38))(entry, (char*)buf);
-            count = self->dataSize;
+            count = this->dataSize;
             ++i;
         } while (i < count);
     }
@@ -651,14 +651,10 @@ uint8_t BGSPackageDataList::GetNextUID() {
 
 // sub_14044b580  name: BGSPackageDataList::~BGSPackageDataList  // src: LE_MAP (matched by hand, confidence: medium: body, callers; BGSPackageDataList::~BGSPackageDataList: destroys the package data of a list; the destructors of the custom package data call it for their member)
 // sub_14044b580: EH-framed forwarder to sub_14044c300(self)
-void BGSPackageDataList::Destruct_14044b580() {
+void BGSPackageDataList::Destruct_14044b580() noexcept {
     SKD_FN(14044b580);
     BGSPackageDataList* self = (BGSPackageDataList*)this;
-    try {
-        ((void (*)(void* self))BGSPackageDataList_DeleteData)(self);
-    } catch (...) {
-        throw;
-    }
+    BGSPackageDataList_DeleteData(self);
 }
 
 // sub_14044bcd0  name: BGSPackageDataList::GetByUID  // src: FO4_PDB (BGSPackageDataList::GetByUID, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.919), agrees with candidate rank 1)

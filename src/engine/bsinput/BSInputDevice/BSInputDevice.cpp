@@ -11,6 +11,7 @@
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include "types/_nested.h"
+#include "free_global_block.h"
 #include <stdint.h>
 
 namespace {
@@ -374,6 +375,6 @@ void BSInputDevice::ParseRecord(const char* recordStr /* src: GUESS (high) */) {
         BSScatterTable_Insert_6f630(
             (char*)SCATTER_BODY(&self->deviceButtons), &parsedHex, ptrSlots, &outSlot, tag.old, tokenCtx);
         BSTHashMap_Insert_0e3d0((char*)SCATTER_BODY(&self->buttonNameIDMap), outRec, &parsedHex);
-        MemoryManager::Instance().Deallocate(recordCopy, false);
+        FreeGameBlock(recordCopy);
     }
 }

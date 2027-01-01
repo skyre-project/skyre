@@ -79,15 +79,7 @@
 #include "skd_ints.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
-namespace {
-// Struct_1408f1ef0_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408f1ef0_tlsBase {
-    unsigned char _pad_0[0x2A08];
-    unsigned int unk2A08;  // 2A08
-    unsigned char _pad_2A0C[0x4];
-};
-}
-extern "C" char DAT_14369a278[];
+#include "singletons.h"
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
@@ -135,15 +127,9 @@ struct ScrapArr {
 };
 }
 extern "C" char* DAT_1431df300;
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" float CombatAIFormulas_Interpolate_ByFactor(float a, float b, float c);  // 1408f1b70
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
-extern "C" void AtExit_SharedRandomGenerator(void);  // 14173f640
-extern "C" char DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" float DAT_1420a1df8;
 extern "C" float DAT_1420a1de0;
 extern "C" float DAT_1417f7cf0;
@@ -159,21 +145,8 @@ float CombatAIFormulas::CalcCircleAngle(TESObjectREFR* self, float* rhs /* src: 
     TESCombatStyle* owner = ((Actor*)lhs)->GetCombatStyle();  // src: GUESS (low)
     float blendHi = CombatAIFormulas_Interpolate_ByFactor(owner->closeRangeData.circleMult, fCombatCircleAngleMin, fCombatCircleAngleMax);  // src: GUESS (low)
     float blendLo = fCombatCircleAngleMin;  // src: GUESS (low)
-    Struct_1408f1ef0_tlsBase* tlsBase = (Struct_1408f1ef0_tlsBase*)((char**)__readgsqword(0x58))[(*(unsigned*)&g_tls_index)];  // src: GUESS (medium)
-    try {
-        // Lazily initialise the RNG guard once per thread.
-        if (ImageSpaceEffectTemporalAA_Render_guard > (int)tlsBase->unk2A08) {
-            crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-            if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                MersenneTwister_ctor(g_MersenneTwister);
-                crt_atexit(AtExit_SharedRandomGenerator);
-                crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-            }
-        }
-    } catch (...) {
-        throw;
-    }
-    float rngTerm = (float)(long long)(unsigned)BSRandom_UnsignedInt((unsigned*)g_MersenneTwister, 0xFFFFFFFFu);  // src: GUESS (medium)
+    BSRandom* random = QInstance<BSRandom>();
+    float rngTerm = (float)(long long)(unsigned)BSRandom_UnsignedInt(random, 0xFFFFFFFFu);  // src: GUESS (medium)
     rngTerm = rngTerm * kFloat_2p328306em10;
     rngTerm = rngTerm * (blendHi - blendLo) + blendLo;
     if (rhs && (void*)rhs == ((void*)TESObjectREFR_pPlayerRefr))

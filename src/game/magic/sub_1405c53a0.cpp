@@ -11,6 +11,7 @@
 #include "types/TESObjectREFR.h"
 
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"
 struct MemoryManager;
 
@@ -33,7 +34,7 @@ struct CureEffectPart {
         return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
     unsigned char bytes[0x98];
     CureEffectPart(TESObjectREFR* initArg, MagicItem* owner, void* extraArg) {

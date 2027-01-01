@@ -32,17 +32,15 @@ long long HUDData_CreateHUDData_8dab0(int, const char*);
 void UIUtils_PlayMenuSound_920a0(void*);
 }
 // retail's thread-safe static cache: object DAT_143258b80 (0x40 bytes, zero-filled), guard DAT_143258bc0, no atexit
-extern "C" char DAT_143258b80[];
-extern "C" int DAT_143258bc0;
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c: _Init_thread_header
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac: _Init_thread_footer
 namespace {
 struct Entry {
     unsigned hash, time;
 };
 struct Cache {
     Entry e[8];
+    Cache() {
+        for (int i = 0; i < 8; ++i) *(unsigned long long*)&e[i] = 0;
+    }
 };
 }
 extern "C" void sub_140991a30(const char* text /* src: GUESS (high) */, const char* ctx /* src: GUESS (medium) */, bool dedupe /* src: GUESS (high) */) {
@@ -50,14 +48,7 @@ extern "C" void sub_140991a30(const char* text /* src: GUESS (high) */, const ch
     if (UI_pInstance != 0 && g_pUIMessageQueue != 0 && g_pInterfaceStrings != 0) {
         bool emit = true;  // src: GUESS (high) (cleared when a duplicate is found)
         if (dedupe) {
-            if (SendHUDMessage_ShowHUDMessage_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&SendHUDMessage_ShowHUDMessage_guard);
-                if (SendHUDMessage_ShowHUDMessage_guard == -1) {
-                    for (int i = 0; i < 8; ++i) ((unsigned long long*)SendHUDMessage_ShowHUDMessage_static_data)[i] = 0;  // src: GUESS (low) (slot index)
-                    crt_Init_thread_footer(&SendHUDMessage_ShowHUDMessage_guard);
-                }
-            }
-            Cache& cache = *reinterpret_cast<Cache*>(SendHUDMessage_ShowHUDMessage_static_data);  // src: GUESS (high)
+            static Cache cache;
             int now = ((Struct_140991a30_DAT_14219e5c0*)UI_pInstance)->currentTime;  // src: GUESS (medium) (frame clock)
             unsigned h;  // src: GUESS (medium) (text hash)
             BSCRC32_GenerateCRC_e2240(&h, text, 0);

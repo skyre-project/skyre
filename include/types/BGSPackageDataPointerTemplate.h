@@ -70,3 +70,9 @@ struct BGSPackageDataPointerTemplate : public BGSNamedPackageData {
 };
 
 static_assert(sizeof(BGSPackageDataPointerTemplate) == 0x8, "BGSPackageDataPointerTemplate layout");
+
+// The instance for a target (first template argument IAITarget), see BGSNamedPackageData_TwoBases.
+struct BGSPackageDataPointerTemplate_TwoBases : BGSNamedPackageData_TwoBases {
+    void* target;                             // 18  // src: GUESS (confidence: high) (PackageTarget*, from the template argument)
+};
+static_assert(sizeof(BGSPackageDataPointerTemplate_TwoBases) == 0x20, "BGSPackageDataPointerTemplate_TwoBases layout");

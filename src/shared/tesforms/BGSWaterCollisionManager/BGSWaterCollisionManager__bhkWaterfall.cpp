@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 #include "havok_b_delete.h"
+#include "second_base.h"
 
 namespace {
 // Struct_140526290_children_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -67,11 +68,11 @@ BGSWaterCollisionManager__bhkWaterfall* BGSWaterCollisionManager__bhkWaterfall::
 // (dec at node+0x28; (new & 0x3ff) == 0 -> destroy via vtbl[1] on node+0x20).
 void BGSWaterCollisionManager__bhkWaterfall::ProcessCollisionEntries(float f /* src: GUESS (low) */) {
     SKD_FN(140526290);
-    BGSWaterCollisionManager__BGSWaterUpdateI* self = (BGSWaterCollisionManager__BGSWaterUpdateI*)this;
-    unsigned count = self->collisionEntries.size;  // src: GUESS (medium)
+    const WholeObject<BGSWaterCollisionManager__bhkWaterfall, 0x20> self(this);  // called through the BGSWaterCollisionManager::BGSWaterUpdateI part at 20
+    unsigned count = self->unk10.size;  // src: GUESS (medium)
     for (unsigned long long byteOff = 0; count; byteOff += 8, --count) {  // src: GUESS (medium)
-        Struct_140526290_item* item = (Struct_140526290_item*)*(char**)(*(char**)&self->collisionEntries + byteOff);  // src: GUESS (medium)
-        Struct_140fcca40* ctx = (Struct_140fcca40*)*(char**)&self->currentActions;  // src: GUESS (low)
+        Struct_140526290_item* item = (Struct_140526290_item*)*(char**)((char*)self->unk10.data + byteOff);  // src: GUESS (medium)
+        Struct_140fcca40* ctx = (Struct_140fcca40*)self->unk38;  // src: GUESS (low)
         if (!ctx)
             continue;
         TESObjectREFR* node = 0;  // src: GUESS (medium)
@@ -109,6 +110,6 @@ void** BGSWaterCollisionManager__bhkWaterfall::bhkWaterfall() {
 // sub_1402f8c18: this-adjusting thunk (-0x20) to sub_1402f96a0
 BGSWaterCollisionManager__bhkWaterfall* BGSWaterCollisionManager__bhkWaterfall::Destruct_1402f8c18(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402f8c18);
-    BGSWaterCollisionManager__bhkWaterfall* subobject = this;
-    return BGSWaterCollisionManager_bhkWaterfall_delete((char*)subobject - 0x20, deleteFlags);
+    const WholeObject<BGSWaterCollisionManager__bhkWaterfall, 0x20> self(this);  // called through the BGSWaterCollisionManager::BGSWaterUpdateI part at 20
+    return BGSWaterCollisionManager_bhkWaterfall_delete(self, deleteFlags);
 }

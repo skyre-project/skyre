@@ -43,6 +43,7 @@
 #include "types/Struct_14040d030.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "types/TESBoundObject.h"
 
 namespace {
@@ -790,7 +791,7 @@ void Sky::HandleClimateChange() {
                 flagNode->flags &= ~0x20u;
         }
         if (nameStr.data) {
-            MemoryManager::Instance().Deallocate(nameStr.data, false);
+            FreeGameBlock(nameStr.data);
         }
     }
 
@@ -1390,7 +1391,7 @@ void Sky::ReloadAllTextures() {
         }
         release_ref_1404173f0(out1);
         if (s.data) {
-            MemoryManager::Instance().Deallocate(s.data, false);
+            FreeGameBlock(s.data);
         }
     }
 

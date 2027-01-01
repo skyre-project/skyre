@@ -2,6 +2,7 @@
 // sub_140582850: dispatches command codes 0x2C and 0x3B, looking up a named entry or forwarding to the manager.
 #include "types/MemoryManager.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -31,7 +32,7 @@ struct BSStr {
     __forceinline ~BSStr() {
         const char* p = data;
         if (p) {
-            MemoryManager::Instance().Deallocate((void*)p, false);
+            FreeGameBlock((void*)p);
         }
     }
 };

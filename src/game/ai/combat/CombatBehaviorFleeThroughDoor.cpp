@@ -16,6 +16,7 @@
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_14089fa20_unk158: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -83,9 +84,6 @@ struct Struct_14089fa20_map {
 static_assert(sizeof(Struct_14089fa20_map) == 0x38, "Struct_14089fa20_map layout");
 }
 extern "C" __declspec(thread) char* tls_currentThread;
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" int DAT_14219f1dc;
-extern "C" char DAT_14219e810[];
 extern "C" char DAT_1420b9ea8[];
 extern "C" char DAT_1420a3538[];
 extern "C" char DAT_1420a3640[];
@@ -97,12 +95,8 @@ extern "C" Pathing* DAT_1431df208;
 extern "C" char DAT_14331c458[];
 extern "C" char DAT_14331c45c[];
 extern "C" char DAT_14331c460[];
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_SharedRandomGenerator(void);  // 14173f640
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" unsigned* TESObjectREFR_GetWorldLocation(char* self, unsigned* out);  // 1402f0b70
@@ -202,15 +196,8 @@ void CombatBehaviorFleeThroughDoor::Enter() {
 
     if (!((attacker->race->data.flags >> 20) & 1)) {
         float chance = *(float*)fCombatFleeUseDoorChance;
-        if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-            if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                MersenneTwister_ctor(g_MersenneTwister);
-                crt_atexit(AtExit_SharedRandomGenerator);
-                crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-            }
-        }
-        unsigned r = BSRandom_UnsignedInt((unsigned*)g_MersenneTwister, 0xffffffffu);
+        BSRandom* random = QInstance<BSRandom>();
+        unsigned r = BSRandom_UnsignedInt(random, 0xffffffffu);
         unsigned kb = 0x2f800000u;  // 2^-32
         if (!((float)(unsigned long long)r * *(float*)&kb > chance)) {
             TESWorldSpace* cellT = target->GetSpace();  // src: GUESS (confidence: medium) (read off the code: cellT -> TESWorldSpace)

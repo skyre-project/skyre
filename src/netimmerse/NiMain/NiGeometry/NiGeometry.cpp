@@ -123,13 +123,6 @@ struct StrGuard {
     }
 };
 
-__forceinline void StreamRead(char* stream, void* buf, unsigned int size, int elemSize) {
-    NiBinaryStream* s = (NiBinaryStream*)((NiStream*)stream)->iStr;
-    int es = elemSize;
-    typedef int(__fastcall * ReadFn)(char*, void*, unsigned int, int*, int);
-    int r = (*(ReadFn*)&s->_readFn)((char*)s, buf, size, &es, 1);
-    s->_absoluteCurrentPos += r;
-}
 }
 // sub_140f0abb0: refresh three refcounted ref slots from a2, default-init +0x120 block, tail-call vfunc 0x138.
 struct NiStream;
@@ -371,7 +364,6 @@ inline void setRef(char** field, char* nw, bool nullCheckNew) {
 }
 
 // sub_140f0aa30  name: NiGeometry::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_140f0aa30: stream loader reading string-value pairs and trailing fields
 void NiGeometry::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f0aa30);
     this->NiAVObject::LoadBinary(stream);
@@ -379,20 +371,20 @@ void NiGeometry::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     NiStream_ReadLinkID((char*)stream);
 
     unsigned int count = 0;
-    StreamRead((char*)stream, &count, 4, 4);
+    NiStreamLoadBinary(*stream, count);
 
     for (unsigned int i = 0; i < count; ++i) {
         StrGuard str;
         stream->LoadFixedString((long long*)&str.p);
-        int tmp1;
-        StreamRead((char*)stream, &tmp1, 4, 4);
+        int unused;
+        NiStreamLoadBinary(*stream, unused);
     }
 
-    int tmp2;
-    StreamRead((char*)stream, &tmp2, 4, 4);
+    int unused2;
+    NiStreamLoadBinary(*stream, unused2);
 
-    char tmp3 = 0;
-    StreamRead((char*)stream, &tmp3, 1, 1);
+    unsigned char unused3 = 0;
+    NiStreamLoadBinary(*stream, unused3);
 
     NiStream_ReadLinkID((char*)stream);
     NiStream_ReadLinkID((char*)stream);
@@ -451,7 +443,6 @@ bool NiGeometry::RegisterStreamables(NiStream* stream /* src: GUESS (high) */) {
 }
 
 // sub_140f0adb0  name: NiGeometry::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_140f0adb0: serialize object fields to stream a2 (counted writes via a2+0x2a0), then dispatch vfuncs.
 void NiGeometry::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f0adb0);
     unsigned char zeroByte;  // src: GUESS (medium)
@@ -461,7 +452,6 @@ void NiGeometry::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     this->NiAVObject::SaveBinary(stream);
     stream->SaveLinkID(this->spModelData);
     stream->SaveLinkID(this->spSkinInstance);
-    // oStr is the binary output stream; slot 3 (+0x18) writes a counted buffer
     zeroWordA = 0;
     NiStreamSaveBinary(*stream, zeroWordA);
     zeroWordB = 0;
@@ -761,7 +751,6 @@ LABEL_7:
 }
 
 // sub_140f0b9c0  name: NiGeometry::PostLinkObject  // src: COMMONLIB (vtable slot 0x1e: void PostLinkObject([[maybe_unused]] NiStream& a_stream) override)
-// sub_140f0b9c0: calls sub_140eeb800, then sets flag 0x40000 in self+0xf4 if either self+0x118 or self+0x110 is non-null with a non-null field at +0x18; returns self+0x110.
 void NiGeometry::PostLinkObject(NiStream* stream) {
     SKD_FN(140f0b9c0);
     NiObjectNET_PostLinkObject(this);

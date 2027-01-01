@@ -2,6 +2,7 @@
 // sub_140613050: lock a1+0x30, release and zero live slots in a1->0x28 array, reset count, unlock, tail-call sub_140613c00(a1+8).
 #include "types/MemoryManager.h"
 #include "types/_nested.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -60,7 +61,7 @@ extern "C" __int64 sub_140613050(clib::BSTScatterTable* self /* src: GUESS (high
                     if (*(void**)slot) {
                         Opaque_140613050_ptr* ptr = (Opaque_140613050_ptr*)((Struct_140613050_slot*)slot)[-1].buffer;  // src: GUESS (low) (object released through MemoryManager)
                         // one-time init of the memory manager singleton before first use
-                        MemoryManager::Instance().Deallocate(ptr, false);
+                        FreeGameBlock(ptr);
                         ((Struct_140613050_slot*)slot)[-1].buffer = 0;
                         *(void**)slot = 0;
                     }

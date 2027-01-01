@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -89,6 +90,6 @@ extern "C" void sub_14063da50(Table* table /* src: GUESS (medium) */) {
                 Insert(table, src);
             ++src;
         }
-        MemoryManager::Instance().Deallocate(oldEntries, false);  // src: GUESS (low)
+        FreeGameBlock(oldEntries);  // src: GUESS (low)
     }
 }

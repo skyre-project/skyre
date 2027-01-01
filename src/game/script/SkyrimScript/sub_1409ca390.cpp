@@ -2,6 +2,7 @@
 // Releases refcounted entries at self+0x20 (count at +4), optionally frees the block via MM, updates count fields.
 #include "types/MemoryManager.h"
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -73,7 +74,7 @@ extern "C" __int64 sub_1409ca390(Struct_1409ca390_self* self /* src: GUESS (medi
     }
     if (freeBlock) {
         Struct_1409ca390_block* block = (Struct_1409ca390_block*)self->entries;  // src: GUESS (medium) block to free
-        MemoryManager::Instance().Deallocate(block, false);
+        FreeGameBlock(block);
         self->capacity = 0;
         remaining = 0;
         self->entries = 0;

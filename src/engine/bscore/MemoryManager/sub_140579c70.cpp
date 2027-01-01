@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <string.h>
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_140579c70_dest: an object the code only passes on; src: SHAPE (class not known)
@@ -107,7 +108,7 @@ static __forceinline void* mm_alloc(size_t sz) {
 
 // sub_140cde6a0 = MemoryManager::Deallocate.
 static __forceinline void mm_free(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 static __forceinline char* zlib_decode_malloc_guesssize_headerflag(const char* buffer, int len, int initial_size, int* outlen, int parse_header) {

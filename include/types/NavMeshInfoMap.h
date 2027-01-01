@@ -116,11 +116,11 @@ struct NavMeshInfoMap : public TESForm, public BSNavmeshInfoMap {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NavMeshInfoMap* Construct_1404c3a50();             // sub_1404c3a50
-    SKD_METHOD void Destruct_1404c3b10();                         // sub_1404c3b10
+    __declspec(noinline) void Destruct_1404c3b10() noexcept;                         // sub_1404c3b10
     SKD_METHOD long long GetNavMeshInfoFixID_1404c4e10(unsigned formID /* src: GUESS (medium) */);           // sub_1404c4e10
     SKD_METHOD long long GetNavmeshInfo_1404c4ed0(unsigned int key /* src: GUESS (high) */);           // sub_1404c4ed0
     SKD_METHOD void BuildListOfConnectedInfos_1404c5190(char* apNavMeshInfo /* name src: FO4_PDB */, void* a3__p);           // sub_1404c5190
-    SKD_METHOD NavMeshInfoMap* DeletingDtor_1404c78b0(unsigned int flags);       // sub_1404c78b0
+    __declspec(noinline) NavMeshInfoMap* DeletingDtor_1404c78b0(unsigned int flags) noexcept;       // sub_1404c78b0
     SKD_METHOD void RemapKeys(char* visitor /* src: GUESS (medium) */); // sub_1404c45c0
     SKD_METHOD unsigned char Find(unsigned formKey /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */); // sub_1404c4f70
     SKD_METHOD void Remove(unsigned int key /* src: GUESS (medium) */); // sub_1404c5810

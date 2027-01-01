@@ -116,7 +116,7 @@ struct bhkSphereShape : public bhkConvexShape {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkSphereShape* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1402f9660
     __declspec(noinline) void** Destruct(void* flags /* src: GUESS (medium) */);           // sub_141089970
-    SKD_METHOD void* Clone(void* cloning /* src: GUESS (low) */); // sub_141089a50
+    __declspec(noinline) void* Clone(void* cloning /* src: GUESS (low) */); // sub_141089a50
     SKD_METHOD void GetScaledBounds(bhkSphereShape* destShape /* src: GUESS (low) */, void* copyParams /* src: GUESS (low) */);     // sub_141089b20
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* outCreated /* src: GUESS (high) */); // sub_141089b80
     SKD_METHOD void ReleaseSerializable(char flag /* src: GUESS (medium) */); // sub_141089c60

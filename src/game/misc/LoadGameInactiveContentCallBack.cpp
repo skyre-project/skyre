@@ -11,6 +11,7 @@
 #include <windows.h>
 #include "types/Main.h"
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -105,7 +106,7 @@ struct BSStringHolder : BSStr {
     }
     __forceinline ~BSStringHolder() {
         if (data) {
-            MemoryManager::Instance().Deallocate(data, false);
+            FreeGameBlock(data);
             data = nullptr;
         }
     }
@@ -186,7 +187,7 @@ struct CallbackObj {
         return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) noexcept {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 
     __forceinline CallbackObj(char* a1) {

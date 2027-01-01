@@ -52,6 +52,7 @@ extern "C" unsigned DAT_14219e55c;
 extern "C" ProcessLists* DAT_14219e570;
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct Obj;
 extern "C" void DetectionCollector_ctor(void* p, unsigned n);  // 1407c4d10
 extern "C" Actor* MagicTarget_GetTargetAsActor(Obj* p);  // 1405d26e0
@@ -67,14 +68,6 @@ extern "C" int DAT_14369a278;
 extern "C" char DAT_1418f7198[];
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* s) : slot(s), old(*s) { *s = 0x5F; }
-    ~TagScope() { *slot = old; }
-};
-}
 struct Actor;
 struct MagicTarget;
 // Opaque_1405c6070_srcObj: an object the code only passes on; src: SHAPE (class not known)
@@ -242,22 +235,26 @@ DisguiseEffect* DisguiseEffect::DeletingDtor(unsigned int flags /* src: GUESS (h
     return this;
 }
 
+namespace made {
+namespace {
+struct DisguiseEffect : NewObject<0x98> {
+    __forceinline DisguiseEffect(TESObjectREFR* apCaster, MagicItem* apSpell, long long apEffect) {
+        ::DisguiseEffect* effect = (::DisguiseEffect*)this;  // src: GUESS (low)
+        effect->Construct(apCaster, apSpell, (void*)apEffect);  // src: GUESS (low)
+        *(void**)effect = DisguiseEffect_vftable;
+        *(int*)&effect->state = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_1405c5f80  name: DisguiseEffect::Instantiate  // src: FO4_PDB (DisguiseEffect::Instantiate, obj order: same position between paired neighbours, sim 0.70)
 // Allocates a DisguiseEffect (0x98 bytes) under a TLS tag scope, runs its init, and finalizes via sub_1405c5d70.
 // static
 DisguiseEffect* DisguiseEffect::Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */) {
     SKD_FN(1405c5f80);
-    int* tagSlot = (int*)(*(((char**)__readgsqword(0x58))) + 0);  // src: GUESS (low) TLS tag slot
-    tagSlot = (int*)&tls_memContext;  // src: GUESS (medium) per-thread tag slot
-    TagScope ts(tagSlot);
-    DisguiseEffect* effect = (DisguiseEffect*)MemoryManager::Instance().Allocate(0x98, 0, false);  // src: GUESS (medium) DisguiseEffect allocation
-    if (effect) {
-        effect->Construct(apCaster, apSpell, (void*)apEffect);  // src: GUESS (low)
-        *(void**)effect = DisguiseEffect_vftable;
-        *(int*)&effect->state = 0;
-    } else {
-        effect = 0;
-    }
+    AutoMemContext context(MC_GAME_EFFECTS);
+    DisguiseEffect* effect = (DisguiseEffect*)new made::DisguiseEffect(apCaster, apSpell, apEffect);  // src: GUESS (low)
     effect->InitiateDetectionCheck();  // src: GUESS (low)
     return effect;  // src: GUESS (low)
 }

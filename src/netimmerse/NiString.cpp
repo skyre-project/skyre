@@ -352,19 +352,15 @@ long long* NiString::Construct_14156b6c0(void* src__p) {
 void NiString::Destruct_14156b700() {
     SKD_FN(14156b700);
     NiString* handle /* src: GUESS (high) */ = this;
-    try {
-        char* payload = (char*)handle->handle;  // src: GUESS (medium)
-        if (payload) {
-            _InterlockedDecrement64((volatile long long*)(payload - 0x10));
-            if (!*(volatile long long*)(payload - 0x10)) {
-                char* reloaded = (char*)handle->handle;  // src: GUESS (medium)
-                if (reloaded)
-                    crt_NiFree(reloaded - 0x18);
-            }
-            handle->handle = 0;
+    char* payload = (char*)handle->handle;  // src: GUESS (medium)
+    if (payload) {
+        _InterlockedDecrement64((volatile long long*)(payload - 0x10));
+        if (!*(volatile long long*)(payload - 0x10)) {
+            char* reloaded = (char*)handle->handle;  // src: GUESS (medium)
+            if (reloaded)
+                crt_NiFree(reloaded - 0x18);
         }
-    } catch (...) {
-        throw;
+        handle->handle = 0;
     }
 }
 

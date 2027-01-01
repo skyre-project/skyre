@@ -21,42 +21,16 @@ struct Struct_1410b9eb0_v4 {
 static_assert(sizeof(Struct_1410b9eb0_v4) == 0xC8, "Struct_1410b9eb0_v4 layout");
 }
 
-extern "C" __int64 hkConstraintCinfo_LoadBinary(__int64 self, NiStream* stream);  // 141091110
+extern "C" void hkConstraintCinfo_LoadBinary(__int64 self, NiStream* stream);  // 141091110
 
-extern "C" __int64 sub_1410b9eb0(hkRagdollLimitsConstraintCinfo* self /* src: GUESS (medium) */, NiStream* stream) {
+extern "C" void sub_1410b9eb0(hkRagdollLimitsConstraintCinfo* self /* src: GUESS (medium) */, NiStream* stream) {
     hkConstraintCinfo_LoadBinary((__int64)self, stream);
     Struct_1410b9eb0_v4* unk08 = (Struct_1410b9eb0_v4*)self->unk08;
-    int componentSize;
-    NiBinaryStream* obj;
-    int r;
-
-    obj = stream->iStr;
-    componentSize = 0x30;
     NiStreamLoadBinary(*stream, unk08->firstFrame);
-    componentSize = 0x30;
-
-    obj = stream->iStr;
-    r = (((int (*)(void*, long long, int, int*, int))obj->_readFn))(obj, (__int64)&unk08->secondFrame, 0x30, &componentSize, 1);
-    componentSize = 4;
-    *(int*)&obj->_absoluteCurrentPos += r;
-
-    obj = stream->iStr;
+    NiStreamLoadBinary(*stream, *(NiStreamBlock<0x30>*)&unk08->secondFrame);
     NiStreamLoadBinary(*stream, (unsigned int*)(&unk08->unkB0), 1);
-    componentSize = 4;
-
-    obj = stream->iStr;
     NiStreamLoadBinary(*stream, unk08->unkC0);
-    componentSize = 4;
-
-    obj = stream->iStr;
     NiStreamLoadBinary(*stream, unk08->unkC4);
-    componentSize = 4;
-
-    obj = stream->iStr;
     NiStreamLoadBinary(*stream, unk08->maxFriction);
-    componentSize = 4;
-
-    obj = stream->iStr;
     NiStreamLoadBinary(*stream, (unsigned int*)(&unk08->unk9C), 1);
-    return r;
 }

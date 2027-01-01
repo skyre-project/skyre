@@ -98,7 +98,7 @@ struct NiFloatsExtraData : public NiExtraData {
     void* value;                              // 20  float*
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD unsigned long long LoadBinary_140f11340(NiStream* kStream /* name src: FO4_PDB */); // sub_140f11340
+    SKD_METHOD void LoadBinary_140f11340(NiStream* kStream /* name src: FO4_PDB */); // sub_140f11340
     SKD_METHOD NiFloatsExtraData* Construct(unsigned int count /* src: GUESS (medium) */, char* src /* src: GUESS (medium) */);           // sub_140f115e0
     SKD_METHOD NiFloatsExtraData* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) noexcept;       // sub_140f11950
     SKD_METHOD long long CopyMembers(NiFloatsExtraData* dst /* src: GUESS (medium) */, NiCloningProcess* ctx /* src: GUESS (low) */); // sub_140f112b0

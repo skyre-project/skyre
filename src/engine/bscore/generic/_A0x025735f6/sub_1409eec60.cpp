@@ -60,7 +60,7 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" bool BSTArray_T_SetSize(void* a, unsigned int n);  // 1409d5630
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
-extern "C" void* sub_1409ea100(void* out, TESForm* p, void* q);
+extern "C" void* BSScript_TypeTraits_TESObjectWEAP_CreateVarFromValue(void* out, TESForm* p, void* q);  // 1409ea100
 extern "C" unsigned long long* sub_1409e98f0(void* out, TESForm* p, void* q);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -87,7 +87,7 @@ extern "C" char sub_1409eec60(_A0x025735f6__PlayerBowShotArguments* self /* src:
     BSTArray_T_SetSize(dstContainer, 4);
 
     unsigned long long variant[2];  // src: GUESS (medium)
-    sub_1409ea100(variant, firstForm, self->virtualMachine);
+    BSScript_TypeTraits_TESObjectWEAP_CreateVarFromValue(variant, firstForm, self->virtualMachine);
     BSScript_Variable_Assign(dstContainer->elements, variant);
     BSScript_Variable_Cleanup(variant);
 

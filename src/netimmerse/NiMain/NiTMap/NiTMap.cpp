@@ -227,17 +227,13 @@ void* NiTMap::NewItem_TESObjectREFR_UInt() {
 void* NiTMap::DeletingDtor_TESForm(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401de390);
     Struct_1401de390_obj* obj = (Struct_1401de390_obj*)this;  // src: GUESS (medium) — same object as self, viewed as bytes
-    try {
-        obj->vtbl = NiTMap_TESForm_Ptr_bool_vftable;
-        NiTMapBase_DFALL_TESForm_ptr64_bool_RemoveAll((void**)obj);  // src: GUESS (low)
-        obj->vtbl = NiTMapBase_DFALL_NiTMapItem_TESForm_Ptr_bool_TESForm_Ptr_bool_vftable;
-        NiTMapBase_DFALL_TESForm_ptr64_bool_RemoveAll((void**)obj);  // src: GUESS (low)
-        crt_NiFree(obj->buckets);  // src: GUESS (low)
-        if ((flags & 1) != 0)
-            operator_delete_sized(obj, 0x20);  // bit 0 requests the sized free
-    } catch (...) {
-        throw;
-    }
+    obj->vtbl = NiTMap_TESForm_Ptr_bool_vftable;
+    NiTMapBase_DFALL_TESForm_ptr64_bool_RemoveAll((void**)obj);  // src: GUESS (low)
+    obj->vtbl = NiTMapBase_DFALL_NiTMapItem_TESForm_Ptr_bool_TESForm_Ptr_bool_vftable;
+    NiTMapBase_DFALL_TESForm_ptr64_bool_RemoveAll((void**)obj);  // src: GUESS (low)
+    crt_NiFree(obj->buckets);  // src: GUESS (low)
+    if ((flags & 1) != 0)
+        operator_delete_sized(obj, 0x20);  // bit 0 requests the sized free
     return obj;  // src: GUESS (low)
 }
 
@@ -297,17 +293,13 @@ void* NiTMap::NewItem_NiTexture_Bool() {
 NiTMap* NiTMap::DeletingDtor_BSMultiBoundNode(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1402d34f0);
     void** self = (void**)this;
-    try {
-        *self = NiTMap_BSUntypedPointerHandle_20_6_vftable;
-        BSTHashMap_Clear_d5ba0(self);
-        *self = NiTMapBase_BSUntypedPointerHandle_20_6_vftable_2;
-        BSTHashMap_Clear_d5ba0(self);
-        crt_NiFree((char*)self[2]);
-        if (flags & 1)
-            operator_delete_sized(self, 0x20);
-    } catch (...) {
-        throw;
-    }
+    *self = NiTMap_BSUntypedPointerHandle_20_6_vftable;
+    BSTHashMap_Clear_d5ba0(self);
+    *self = NiTMapBase_BSUntypedPointerHandle_20_6_vftable_2;
+    BSTHashMap_Clear_d5ba0(self);
+    crt_NiFree((char*)self[2]);
+    if (flags & 1)
+        operator_delete_sized(self, 0x20);
     return (NiTMap*)self;
 }
 
@@ -316,18 +308,14 @@ NiTMap* NiTMap::DeletingDtor_BSMultiBoundNode(unsigned int flags /* src: GUESS (
 NiTMap* NiTMap::DeletingDtor_TESForm_TESObjectREFR(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1402d3560);
     void** self /* src: GUESS (high) */ = (void**)this;
-    try {
-        *self = NiTMap_TESForm_Ptr_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6_vftable;
-        BSTHashMap_Clear_d5c50(self);
-        *self = NiTMapBase_BSUntypedPointerHandle_20_6_vftable;
-        BSTHashMap_Clear_d5c50(self);
-        crt_NiFree((char*)self[2]);
-        // Scalar deleting dtor: bit 0 requests freeing the object (size 0x20).
-        if (flags & 1)
-            operator_delete_sized(self, 0x20);
-    } catch (...) {
-        throw;
-    }
+    *self = NiTMap_TESForm_Ptr_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6_vftable;
+    BSTHashMap_Clear_d5c50(self);
+    *self = NiTMapBase_BSUntypedPointerHandle_20_6_vftable;
+    BSTHashMap_Clear_d5c50(self);
+    crt_NiFree((char*)self[2]);
+    // Scalar deleting dtor: bit 0 requests freeing the object (size 0x20).
+    if (flags & 1)
+        operator_delete_sized(self, 0x20);
     return (NiTMap*)self;
 }
 
@@ -350,17 +338,13 @@ NiTMap* NiTMap::DeletingDtor_TESObjectREFR_NiNode(unsigned int flags /* src: GUE
 NiTMap* NiTMap::DeletingDtor_TESObjectREFR_BSMultiBoundNode(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(1402d3640);
     void** self /* src: GUESS (high) */ = (void**)this;
-    try {
-        self[0] = NiTMap_6_NiPointer_BSMultiBoundNode_vftable;
-        NiTPointerMap_RemoveAll_d5db0(self);
-        self[0] = NiTMapBase_6_NiPointer_BSMultiBoundNode_vftable;
-        NiTPointerMap_RemoveAll_d5db0(self);
-        crt_NiFree((char*)self[2]);
-        if ((freeSelf & 1) != 0)
-            operator_delete_sized(self, 0x20u);
-    } catch (...) {
-        throw;
-    }
+    self[0] = NiTMap_6_NiPointer_BSMultiBoundNode_vftable;
+    NiTPointerMap_RemoveAll_d5db0(self);
+    self[0] = NiTMapBase_6_NiPointer_BSMultiBoundNode_vftable;
+    NiTPointerMap_RemoveAll_d5db0(self);
+    crt_NiFree((char*)self[2]);
+    if ((freeSelf & 1) != 0)
+        operator_delete_sized(self, 0x20u);
     return (NiTMap*)self;
 }
 
@@ -386,17 +370,24 @@ void* NiTMap::NewItem_TESObjectREFR_NiNode() {
     return block;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct Struct_1402d4960_block : NewObject<0x18> {
+    __forceinline Struct_1402d4960_block() {
+        ::Struct_1402d4960_block* block = (::Struct_1402d4960_block*)this;  // src: GUESS (low)
+        block->unk08 = 0;
+        block->unk10 = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_1402d4960  name: NiTMap<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,NiPointer<BSMultiBoundNode> >::NewItem  // src: LE_MAP (by vtable slot, confidence: high: slot 0x5 of NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,NiPointer<BSMultiBoundNode> > >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,NiPointer<BSMultiBoundNode> >; the LE vtables of the classes with this slot have it there)
 // sub_1402d4960: lazily initialises the MM singleton, allocates 0x18 bytes, and zeroes fields +8 and +0x10 of the result.
 void* NiTMap::NewItem_TESObjectREFR_BSMultiBoundNode() {
     SKD_FN(1402d4960);
     // Run the one-time MM init unless the once-flag already reads 2.
-    Struct_1402d4960_block* block = (Struct_1402d4960_block*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) (0x18-byte allocation)
-    if (block) {
-        // Clear the two fields of the new block before it is handed out.
-        block->unk08 = 0;
-        block->unk10 = 0;
-    }
+    Struct_1402d4960_block* block = (Struct_1402d4960_block*)new made::Struct_1402d4960_block;  // src: GUESS (low)
     return block;  // src: GUESS (low)
 }
 
@@ -440,21 +431,17 @@ void* NiTMap::NewItem_TESObjectREFR_TESObjectREFR() {
 NiTMap* NiTMap::DeletingDtor_UChar(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14038c3f0);
     Struct_14038c3f0_self* self /* src: GUESS (high) */ = (Struct_14038c3f0_self*)this;
-    try {
-        // first vtable stage, then base-class teardown
-        self->vtbl = NiTMap_char_bool_vftable;
-        NiTPointerMap_RemoveAll_8c780((char*)self);  // src: GUESS (low)
-        // second vtable stage
-        self->vtbl = NiTMapBase_DFALL_NiTMapItem_char_bool_char_bool_vftable;
-        NiTPointerMap_RemoveAll_8c780((char*)self);  // src: GUESS (low)
-        // free the member at +0x10
-        crt_NiFree(self->buckets);  // src: GUESS (low)
-        // bit0 of flags requests the deleting-destructor path
-        if ((flags & 1) != 0)
-            operator_delete_sized(self, 0x20);
-    } catch (...) {
-        throw;
-    }
+    // first vtable stage, then base-class teardown
+    self->vtbl = NiTMap_char_bool_vftable;
+    NiTPointerMap_RemoveAll_8c780((char*)self);  // src: GUESS (low)
+    // second vtable stage
+    self->vtbl = NiTMapBase_DFALL_NiTMapItem_char_bool_char_bool_vftable;
+    NiTPointerMap_RemoveAll_8c780((char*)self);  // src: GUESS (low)
+    // free the member at +0x10
+    crt_NiFree(self->buckets);  // src: GUESS (low)
+    // bit0 of flags requests the deleting-destructor path
+    if ((flags & 1) != 0)
+        operator_delete_sized(self, 0x20);
     return (NiTMap*)self;  // src: GUESS (low)
 }
 
@@ -463,17 +450,13 @@ NiTMap* NiTMap::DeletingDtor_UChar(unsigned int flags /* src: GUESS (medium) */)
 NiTMap* NiTMap::DeletingDtor_NiAVObject_Bool(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14038c460);
     NiTMap* self /* src: GUESS (medium) */ = this;
-    try {
-        *(void**)self = NiTMap_NiAVObject_Ptr_bool_vftable;
-        NiTMapBase_RemoveAll_8c830(self);  // src: GUESS (low)
-        *(void**)self = NiTMapBase_DFALL_NiTMapItem_NiAVObject_Ptr_bool_NiAVObject_Ptr_bool_vftable;
-        NiTMapBase_RemoveAll_8c830(self);  // src: GUESS (low)
-        crt_NiFree(((Struct_14038c460_self*)self)->buckets);  // frees the map's buffer at +0x10
-        if ((flags & 1) != 0)
-            operator_delete_sized(self, 0x20);  // delete-this path
-    } catch (...) {
-        throw;
-    }
+    *(void**)self = NiTMap_NiAVObject_Ptr_bool_vftable;
+    NiTMapBase_RemoveAll_8c830(self);  // src: GUESS (low)
+    *(void**)self = NiTMapBase_DFALL_NiTMapItem_NiAVObject_Ptr_bool_NiAVObject_Ptr_bool_vftable;
+    NiTMapBase_RemoveAll_8c830(self);  // src: GUESS (low)
+    crt_NiFree(((Struct_14038c460_self*)self)->buckets);  // frees the map's buffer at +0x10
+    if ((flags & 1) != 0)
+        operator_delete_sized(self, 0x20);  // delete-this path
     return self;  // src: GUESS (low)
 }
 
@@ -596,13 +579,9 @@ void* NiTMap::NewItem_unsignedlong() {
 void NiTMap::Destruct_140636a60() {
     SKD_FN(140636a60);
     NiTMapBase* self /* src: GUESS (high) */ = (NiTMapBase*)this;
-    try {
-        *((void**)self) = NiTMapBase_SavedFormData_Ptr_vftable;
-        ((void (*)(BGSSaveLoadStatsMap* a))NiTMapBase_RemoveAll_372b0)((BGSSaveLoadStatsMap*)self);
-        ((void (*)(const char* a))crt_NiFree)((char*)((void**)self)[2]);
-    } catch (...) {
-        throw;
-    }
+    *((void**)self) = NiTMapBase_SavedFormData_Ptr_vftable;
+    ((void (*)(BGSSaveLoadStatsMap* a))NiTMapBase_RemoveAll_372b0)((BGSSaveLoadStatsMap*)self);
+    ((void (*)(const char* a))crt_NiFree)((char*)((void**)self)[2]);
 }
 
 // sub_140fecd30  name: NiTMap::~NiTMap  // src: GUESS (confidence: medium) (sets vptr, calls base dtor sub_140fed410, then frees member at +0x10 on scope exit)

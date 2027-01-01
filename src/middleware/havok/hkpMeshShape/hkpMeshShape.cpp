@@ -1,6 +1,7 @@
 // hkpMeshShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkpMeshShape.h
 #include "types/hkpMeshShape.h"
+#include "second_base.h"
 #include <stdint.h>
 namespace {
 struct Entry50 {
@@ -54,9 +55,9 @@ void hkpMeshShape::SetWeldingInfo_140c55fa0(unsigned int idx, uint16_t val) {
 // sub_140c56530: two-level indexed table lookup returning 32-bit value at slot or 0
 uint32_t hkpMeshShape::getCollisionFilterInfo_140c56530(uint32_t key) {
     SKD_FN(140c56530);
-    const Table* table = (const Table*)this;
-    uint32_t shift = table->shift;
-    const Bucket* bucket = &table->buckets[(int32_t)(key >> (32 - shift))];
+    const WholeObject<hkpMeshShape, 0x20> self(this);  // called through the hkpShapeContainer part at 20
+    uint32_t shift = self->numBitsForSubpartIndex;
+    const Bucket* bucket = &((Bucket*const)self->subparts.data)[(int32_t)(key >> (32 - shift))];
     const uint8_t* indices = bucket->indices;
     if (indices) {
         uint32_t offset = (key & (0xFFFFFFFFu >> shift)) * (uint32_t)bucket->idxStride;

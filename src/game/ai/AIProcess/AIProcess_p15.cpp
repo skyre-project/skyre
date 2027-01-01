@@ -63,6 +63,8 @@
 #include "skd_ints.h"
 #include "ref_handle.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
+#include "static_fixed_name.h"
 
 namespace {
 // Struct_14072c6b0_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -99,15 +101,6 @@ static_assert(sizeof(Struct_140721110_payloadObj) == 0x10, "Struct_140721110_pay
 }
 
 namespace {
-// Struct_1407246a0_stateRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407246a0_stateRef {
-    unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407246a0_stateRef) == 0x40, "Struct_1407246a0_stateRef layout");
-}
-
-namespace {
 // Struct_1407300e0_follow: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407300e0_follow {
     unsigned char _pad_0[0x58];
@@ -125,45 +118,6 @@ struct Struct_1406e8920_p {
     float positionZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406e8920_p) == 0x60, "Struct_1406e8920_p layout");
-}
-
-namespace {
-// Struct_1407246a0_v16: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407246a0_v16 {
-    unsigned char _pad_0[0x204];
-    unsigned int unk204;                // 204
-};
-static_assert(sizeof(Struct_1407246a0_v16) == 0x208, "Struct_1407246a0_v16 layout");
-}
-
-namespace {
-// Struct_1407246a0_q: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407246a0_q {
-    unsigned char _pad_0[0x58];
-    unsigned char unk58[0x4D0];         // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk528[0x8];          // 528  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407246a0_q) == 0x530, "Struct_1407246a0_q layout");
-}
-
-namespace {
-// Struct_1407246a0_v30: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407246a0_v30 {
-    unsigned char _pad_0[0x1A];
-    unsigned char unk1A;                // 1A
-    unsigned char _pad_1B[0xCD];
-    char* unkE8;                        // E8
-};
-static_assert(sizeof(Struct_1407246a0_v30) == 0xF0, "Struct_1407246a0_v30 layout");
-}
-
-namespace {
-// Struct_1407246a0_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407246a0_DAT_1431a5690 {
-    unsigned char _pad_0[0x120];
-    unsigned int unk120;                // 120
-};
-static_assert(sizeof(Struct_1407246a0_DAT_1431a5690) == 0x124, "Struct_1407246a0_DAT_1431a5690 layout");
 }
 
 namespace {
@@ -259,30 +213,6 @@ struct Opaque_1407300e0_hreq;
 
 // Opaque_1407300e0_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407300e0_p;
-
-namespace {
-// Struct_1407246a0_v44: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407246a0_v44 {
-    unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-};
-static_assert(sizeof(Struct_1407246a0_v44) == 0x20, "Struct_1407246a0_v44 layout");
-}
-
-namespace {
-// Struct_1407246a0_v92: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407246a0_v92 {
-    unsigned char _pad_0[0x40];
-    int unk40;                          // 40
-    unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
-    unsigned int unk50;                 // 50
-    unsigned char _pad_54[0x4C];
-    unsigned int unkA0;                 // A0
-    unsigned int unkA4;                 // A4
-};
-static_assert(sizeof(Struct_1407246a0_v92) == 0xA8, "Struct_1407246a0_v92 layout");
-}
 
 namespace {
 // Struct_140725ef0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -518,35 +448,6 @@ struct Guard {
 }
 extern "C" char PlayerCharacter_IsSleepingorResting(void*);  // 140741350
 extern "C" char AIProcess_SitOrSleep(AIProcess*, void*);  // 140722310
-namespace {
-// Struct_1407246a0_v36: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407246a0_v36 {
-    unsigned char _pad_0[0x758];
-    void* unk758;                       // 758
-    unsigned char _pad_760[0x547];
-    char unkCA7;                        // CA7
-};
-static_assert(sizeof(Struct_1407246a0_v36) == 0xCA8, "Struct_1407246a0_v36 layout");
-}
-namespace {
-// Struct_1407246a0_v54: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407246a0_v54 {
-    unsigned char _pad_0[0x40];
-    int unk40;                          // 40
-    unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
-    unsigned int unk50;                 // 50
-    unsigned char _pad_54[0x4C];
-    unsigned unkA0;                     // A0
-    unsigned int unkA4;                 // A4
-};
-static_assert(sizeof(Struct_1407246a0_v54) == 0xA8, "Struct_1407246a0_v54 layout");
-}
-extern "C" char* DAT_1431df300;
-extern "C" void* DAT_143242650;
-extern "C" void* DAT_1431e0b60;
-extern "C" char DAT_1420d1769;
-extern "C" ControlMap* DAT_1431a5690;
 extern "C" NiNode* TESObjectREFR_Get3D2(void* ref);  // 1402ebce0
 extern "C" bool TESObjectREFR_SetMarkerUsed(long long* self, unsigned param_2, void** expectedOwner, char create, char skipOwnerCheck);  // 1402ff270
 extern "C" unsigned char Actor_IsHandleValid(Actor* actor);  // 1407361e0
@@ -610,15 +511,8 @@ extern "C" bool Actor_IsPathValid(Actor*);  // 1406a6920
 extern "C" float Actor_GetCurrentMovementSpeed_Process(void*);  // 1406af0d0
 extern "C" void sub_140703bf0(AIProcess*);
 extern "C" void BSFixedString_ctor_b0f90(void*, const char*);  // 140eb0f90
-extern "C" void dtor_14179a8d0();
 extern "C" const float DAT_141b5be6c;
 extern "C" const float DAT_1418121c8;
-extern "C" char DAT_143244300[];
-extern "C" int DAT_143244308;
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" volatile unsigned DAT_1432442a0;
 extern "C" volatile long DAT_1432442a4;
@@ -816,15 +710,12 @@ extern "C" float DAT_14209fe78;
 extern "C" float DAT_14209fe90;
 extern "C" char* DAT_1431df268;
 extern "C" char* DAT_1431df270;
-extern "C" int DAT_14219f1dc;
-extern "C" char DAT_14219e810[];
-extern "C" void AtExit_SharedRandomGenerator(void);  // 14173f640
 extern "C" bool AIProcess_GetCurrentActionComplete(void* proc);  // 1406e96e0
 extern "C" void AIProcess_SetupSpecialIdle(AIProcess*, void*, int, void*, bool, bool, void*);  // 1406f0a20
 extern "C" TESForm* TESObjectREFR_GetOwner(TESObjectREFR* ref);  // 140300440
 extern "C" unsigned BSSimpleList_CountNonNullItems(void* list);  // 14071e790
 extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(void* rng, unsigned n);  // 140ce44e0
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" void AIProcess_ProcessActivate_MiddleHigh(AIProcess* proc, char* actor, int advances);  // 14072f420
 extern "C" bool Actor_DidPathingFail(Actor* actor);  // 1406a69e0
 extern "C" void SitSleepIdleHandlerHelper_SetActorSitSleepState(AIProcess* proc, char* actor, int newState, unsigned* handle, int a5);  // 1407246a0
@@ -1577,15 +1468,8 @@ void AIProcess::UpdateAnimationTimers(Actor* actor /* src: GUESS (medium) */, fl
       MiddleHighProcessData* gate = this->middleHigh;  // src: GUESS (medium) motion-gate owner
       gate->isIdleClearTimerRunning = gate->isIdleClearTimerRunning || inRange || absValue >= kFloat_0p01745329;
     } else if (!this->middleHigh->isIdleClearTimerRunning) {
-      if (AIProcess_UpdateAnimationTimers_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&AIProcess_UpdateAnimationTimers_guard);
-        if (AIProcess_UpdateAnimationTimers_guard == -1) {
-          BSFixedString_ctor_b0f90(g_strStartIdleAnimationDriven, "StartIdleAnimationDriven");
-          crt_atexit(dtor_14179a8d0);
-          crt_Init_thread_footer(&AIProcess_UpdateAnimationTimers_guard);
-        }
-      }
-      bool notFound = ((bool (*)(void*, void*))(*(const IAnimationGraphManagerHolder_vtbl**)&static_cast<IAnimationGraphManagerHolder&>(*actor))->NotifyAnimationGraph)(&static_cast<IAnimationGraphManagerHolder&>(*actor), g_strStartIdleAnimationDriven) == 0;  // src: GUESS (low)
+      static StaticFixedName startIdleAnimationDriven("StartIdleAnimationDriven");
+      bool notFound = ((bool (*)(void*, void*))(*(const IAnimationGraphManagerHolder_vtbl**)&static_cast<IAnimationGraphManagerHolder&>(*actor))->NotifyAnimationGraph)(&static_cast<IAnimationGraphManagerHolder&>(*actor), (char*)&startIdleAnimationDriven) == 0;  // src: GUESS (low)
       MiddleHighProcessData* mhFlag = this->middleHigh;  // src: GUESS (medium)
       if (notFound) mhFlag->isIdleClearTimerRunning = true;
       else mhFlag->idleChangeClearTime = 0;
@@ -2774,15 +2658,8 @@ void AIProcess::ProcessEat_MiddleHigh(char* actor, char* refArg /* src: GUESS (m
                 } else {
                     // random entry of the list
                     const unsigned n = BSSimpleList_CountNonNullItems(&this->middleHigh->refListChairBed);  // src: GUESS (medium) (candidate count)
-                    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-                        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-                        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                            MersenneTwister_ctor(g_MersenneTwister);
-                            crt_atexit(AtExit_SharedRandomGenerator);
-                            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-                        }
-                    }
-                    int pick = BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFFu) % n;  // src: GUESS (medium) (random index)
+                    BSRandom* random = QInstance<BSRandom>();
+                    int pick = BSRandom_UnsignedInt(random, 0xFFFFFFFFu) % n;  // src: GUESS (medium) (random index)
                     if (pick >= (int)n)
                         pick = n;
                     ListNode_1407319d0* node = (ListNode_1407319d0*)&this->middleHigh->refListChairBed;  // src: GUESS (medium) (picked node)

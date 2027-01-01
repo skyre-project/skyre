@@ -54,6 +54,7 @@ extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 #include "types/_nested.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void NiExtraData_CopyMembers(NiExtraData* a, char* b, char* c);  // 140ef9840
 extern "C" void BSTArray_NiPointer_Resize(char* arr, unsigned n);  // 1410c25f0
@@ -185,19 +186,6 @@ struct bhkExtraData_1410c2330 : Mid {
 struct MemoryManager;
 struct NiExtraData;
 extern "C" char DAT_14331d820[];
-namespace {
-struct TagScope_1410c1e50 {
-    int* slot;
-    int old;
-    explicit TagScope_1410c1e50(int v) {
-        char** tls = (char**)__readgsqword(0x58);
-        slot = (int*)(tls[(*(unsigned int*)&g_tls_index)] + 0x768);
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope_1410c1e50() { *slot = old; }
-};
-}
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 namespace {
 struct TagScope_1410c2080 {
@@ -362,19 +350,17 @@ void* bhkExtraData::Construct() {
     return new ((void*)this) bhkExtraData_1410c2330();
 }
 
+MADE_BY(bhkExtraData, 0x30, 1410c2330);
+
 // sub_1410c1e50  name: bhkExtraData::Create  // src: GUESS (confidence: medium) (allocates 0x30 bytes, then runs bhkExtraData ctor sub_1410c2330)
 // sub_1410c1e50: TLS-tagged (0x3E) lazy alloc via MM singleton, then init call on result; returns object ptr.
 // static
 bhkExtraData* bhkExtraData::Create() {
     SKD_FN(1410c1e50);
-    TagScope_1410c1e50 tag(0x3E);  // src: GUESS (medium) (RAII allocation-tag scope)
+    AutoMemContext context(MC_GB_EXTRADATA);
     // lazily initialise the memory manager's once-flag before first use
-    bhkExtraData* alloc = (bhkExtraData*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
     bhkExtraData* obj;  // src: GUESS (medium)
-    if (alloc)
-        obj = (bhkExtraData*)alloc->Construct();  // src: GUESS (low)
-    else
-        obj = 0;
+    obj = (bhkExtraData*)new made::bhkExtraData;  // src: GUESS (low)
     ((void* (*)(NiExtraData*, void*))NiExtraData_SetName)(obj, g_EmptyFS);
     return obj;  // src: GUESS (low)
 }
@@ -418,12 +404,8 @@ void* bhkExtraData::Create_1410c2280() {
     SKD_FN(1410c2280);
     // per-thread tag slot, set to 0x3E for the duration of this call
     AutoMemContext tagScope(MC_GB_EXTRADATA);  // src: GUESS (medium)
-    bhkExtraData* allocation = (bhkExtraData*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
     Struct_1410c2280_result* result;  // src: GUESS (medium)
-    if (allocation)
-        result = (Struct_1410c2280_result*)allocation->Construct();
-    else
-        result = 0;
+    result = (Struct_1410c2280_result*)new made::bhkExtraData;
     ((void* (*)(NiExtraData* a, void*))NiExtraData_SetName)((NiExtraData*)result, g_EmptyFS);
     return result;
 }

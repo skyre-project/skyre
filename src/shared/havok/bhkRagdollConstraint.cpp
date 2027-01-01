@@ -76,22 +76,28 @@ void** bhkRagdollConstraint::Destruct() {
     return bhkConstraint_dtor_91830(this);
 }
 
-// sub_1410b9910  name: bhkRagdollConstraint::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
-// sub_1410b9910: TLS-tagged allocate+construct of bhkRagdollConstraint (0x20 bytes), then attach to arg.
-bhkRagdollConstraint* bhkRagdollConstraint::Create(void* arg /* src: GUESS (medium) */) {
-    SKD_FN(1410b9910);
-    AutoMemContext tag(MC_HAVOK_CONSTRAINT);  // src: GUESS (medium)
-    bhkRagdollConstraint* obj = (bhkRagdollConstraint*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct();
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkRagdollConstraint_2 : bhkRefObject {
+    __forceinline bhkRagdollConstraint_2() {
+        ::bhkRagdollConstraint* obj = (::bhkRagdollConstraint*)this;  // src: GUESS (medium)
         obj->serializable = 0;
         (*(const bhkRagdollConstraint_vtbl**)(obj)) = (const bhkRagdollConstraint_vtbl*)bhkConstraint_vftable;
         ++bhkConstraint_iCount;
         (*(const bhkRagdollConstraint_vtbl**)(obj)) = (const bhkRagdollConstraint_vtbl*)bhkRagdollConstraint_vftable;
         ++g_bhkRagdollConstraint_count;
-    } else {
-        obj = 0;
     }
+};
+}
+}  // namespace made
+
+// sub_1410b9910  name: bhkRagdollConstraint::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
+// sub_1410b9910: TLS-tagged allocate+construct of bhkRagdollConstraint (0x20 bytes), then attach to arg.
+bhkRagdollConstraint* bhkRagdollConstraint::Create(void* arg /* src: GUESS (medium) */) {
+    SKD_FN(1410b9910);
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);  // src: GUESS (medium)
+    bhkRagdollConstraint* obj = (bhkRagdollConstraint*)new made::bhkRagdollConstraint_2;  // src: GUESS (medium)
     SpinLock_Acquire();
     bhkConstraint_CopyMembers(this, obj, arg);
     SpinLock_Release();
@@ -145,7 +151,6 @@ void bhkRagdollConstraint::ReleaseSerializable(char flag /* src: GUESS (medium) 
     }
 }
 
-MADE_BY(bhkRefObject, 0x20, 141082510);
 namespace made {
 namespace {
 struct bhkRagdollConstraint : bhkRefObject {

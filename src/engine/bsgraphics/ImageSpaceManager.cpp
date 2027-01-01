@@ -1286,43 +1286,39 @@ void ImageSpaceManager::InitEffects() {
 void* ImageSpaceManager::Construct_1414ed370() {
     SKD_FN(1414ed370);
     Struct_1414ed370_base* self /* src: GUESS (medium) */ = (Struct_1414ed370_base*)this;
-    try {
-        Struct_1414ed370_base* base = self;  // src: GUESS (medium)
-        base->unk00 = 0;
-        base->unk08 = 0;
-        base->unk10 = 0;
-        base->unk18 = 0;
-        // embedded array object at +0x20, vtable swapped after its slots are set up
-        Struct_1414ed370_embedded* embedded = (Struct_1414ed370_embedded*)&base->effects;  // src: GUESS (medium)
-        embedded->vtbl = vtbl_141b32938;
-        base->effectCapacity = 0x9F;
-        base->unk34 = 0x10000;
-        embedded->elements = crt_NiMalloc(0x4F8);
-        embedded->vtbl = vtbl_141b32948;
-        base->unk38 = 0;
-        base->unk40 = 0xFFFFFFFFu;
-        base->unk48 = 0;
-        base->unk50 = 0;
-        base->unk58 = 0;
-        base->unk78 = 0;
-        base->unk80 = 0xFFFFFFFFu;
-        *(void**)&base->unk84 = 0;
-        base->unk8C = 0;
-        base->unk90 = 0;
-        base->unk98 = 0;
-        base->unkA0 = 0;
-        base->unkA8 = 0;
-        base->unkB0 = 0;
-        base->unkB8 = 0;
-        base->unkC0 = 0;
-        ImageSpaceBaseData_ctor(&base->baseData);
-        base->unk210 = 1;
-        base->unk218 = 0;
-        ImageSpaceManager_Initialize(self);  // src: GUESS (low)
-        return self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    Struct_1414ed370_base* base = self;  // src: GUESS (medium)
+    base->unk00 = 0;
+    base->unk08 = 0;
+    base->unk10 = 0;
+    base->unk18 = 0;
+    // embedded array object at +0x20, vtable swapped after its slots are set up
+    Struct_1414ed370_embedded* embedded = (Struct_1414ed370_embedded*)&base->effects;  // src: GUESS (medium)
+    embedded->vtbl = vtbl_141b32938;
+    base->effectCapacity = 0x9F;
+    base->unk34 = 0x10000;
+    embedded->elements = crt_NiMalloc(0x4F8);
+    embedded->vtbl = vtbl_141b32948;
+    base->unk38 = 0;
+    base->unk40 = 0xFFFFFFFFu;
+    base->unk48 = 0;
+    base->unk50 = 0;
+    base->unk58 = 0;
+    base->unk78 = 0;
+    base->unk80 = 0xFFFFFFFFu;
+    *(void**)&base->unk84 = 0;
+    base->unk8C = 0;
+    base->unk90 = 0;
+    base->unk98 = 0;
+    base->unkA0 = 0;
+    base->unkA8 = 0;
+    base->unkB0 = 0;
+    base->unkB8 = 0;
+    base->unkC0 = 0;
+    ImageSpaceBaseData_ctor(&base->baseData);
+    base->unk210 = 1;
+    base->unk218 = 0;
+    ImageSpaceManager_Initialize(self);  // src: GUESS (low)
+    return self;  // src: GUESS (low)
 }
 
 // sub_1414ed620  name: ImageSpaceManager::Initialize  // src: LE_MAP (?Initialize@ImageSpaceManager@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -1432,18 +1428,17 @@ void ImageSpaceManager::AddEffect(unsigned idx /* src: GUESS (high) */, void* p_
 // sub_1414edb70  name: ImageSpaceManager::ReloadShaders  // src: LE_MAP (?ReloadShaders@ImageSpaceManager@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 long long ImageSpaceManager::ReloadShaders() {
     SKD_FN(1414edb70);
-    Struct_14043c9d0* self = (Struct_14043c9d0*)this;
     s64 off = 0x110;  // src: GUESS (medium) byte offset of the next array slot
     s64 remaining = 0x7d;  // src: GUESS (medium) loop count, 125 slots
     Struct_1414ea2d0* container;  // src: GUESS (medium) array holder read from self+0x28
     do {
         // Reload the holder each pass, since a flush call may replace it.
-        container = self->effects;
+        container = (Struct_1414ea2d0*)this->effects.data;
         char* entry = *(char**)((char*)container + off);  // src: GUESS (medium) element pointer
         if (entry) {
             entry -= 0x90;  // element sits 0x90 bytes before its base sub-object
             (*(void (**)(void*, long long))(*(char**)entry + 0x48))(entry, 0);
-            container = self->effects;
+            container = (Struct_1414ea2d0*)this->effects.data;
         }
         off += 8;
         --remaining;
@@ -1474,20 +1469,19 @@ void ImageSpaceManager::RenderEffect(unsigned int index /* src: GUESS (medium) *
 // Lazily allocates and copies a 0x50-byte block from this+0xA8 to this+0xC0, sets this+0xB0 to it, and returns it.
 void* ImageSpaceManager::GetConsoleBaseData() {
     SKD_FN(1414eeb20);
-    Struct_14043c9d0* self = (Struct_14043c9d0*)this;
     AutoMemContext scope(MC_RENDER_IMAGESPACE);
-    Block50* p = (Block50*)self->consoleBaseData;
+    Block50* p = (Block50*)this->consoleBaseData;
     if (!p) {
         Block50* mem = (Block50*)MemoryManager::Instance().Allocate(sizeof(Block50), 0, false);
         if (mem) {
-            *mem = *(const Block50*)self->unkA8;
+            *mem = *(const Block50*)this->currentBaseData;
             p = mem;
         } else {
             p = nullptr;
         }
-        self->consoleBaseData = p;
+        this->consoleBaseData = (ImageSpaceBaseData*)p;
     }
-    self->unkB0 = p;
+    this->overrideBaseData = (ImageSpaceBaseData*)p;
     return p;
 }
 

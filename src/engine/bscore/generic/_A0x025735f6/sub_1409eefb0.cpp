@@ -32,7 +32,7 @@ extern "C" bool BSTArray_T_SetSize(void* a, unsigned int n);  // 1409d5630
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
-extern "C" unsigned long long* BSScript_Internal_VirtualMachine_GetPropertyValue_e88d0(void* out, void* a, void* b);  // 1409e88d0
+extern "C" unsigned long long* BSScript_TypeTraits_Actor_CreateVarFromValue(void* out, void* a, void* b);  // 1409e88d0
 extern "C" unsigned int DAT_14369a278;
 
 namespace {
@@ -55,7 +55,7 @@ extern "C" char sub_1409eefb0(_A0x025735f6__SingleActorArgument* self /* src: GU
         TESForm* validObj = (TESForm*)((obj->formType == 0x3e) ? ((char*)obj) : 0);  // src: GUESS (medium)
         if (validObj) {
             VGuard guard;  // src: GUESS (medium)
-            BSScript_Internal_VirtualMachine_GetPropertyValue_e88d0(guard.v, obj, self->virtualMachine);
+            BSScript_TypeTraits_Actor_CreateVarFromValue(guard.v, obj, self->virtualMachine);
             BSScript_Variable_Assign(out->elements, guard.v);
         } else {
             unsigned long long* dst = (unsigned long long*)out->elements;  // src: GUESS (medium)

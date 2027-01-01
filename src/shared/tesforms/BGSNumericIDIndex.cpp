@@ -36,8 +36,7 @@ void BGSNumericIDIndex::SetNumericID(unsigned value /* src: GUESS (medium) */) {
 //   alpha forced to 0xff unless bit 22 was set.
 unsigned int BGSNumericIDIndex::func() {
     SKD_FN(140632cc0);
-    const Struct_140620220* color /* src: GUESS (medium) */ = (const Struct_140620220*)this;
-    unsigned int packed = (const unsigned char)color->unk02 + ((unsigned int)(const unsigned char)color->unk00 << 16) + ((unsigned int)(const unsigned char)color->unk01 << 8);  // src: GUESS (medium)
+    unsigned int packed = (const unsigned char)this->data3 + ((unsigned int)(const unsigned char)this->data1 << 16) + ((unsigned int)(const unsigned char)this->data2 << 8);  // src: GUESS (medium)
     if ((packed & 0xC00000) == 0)
         return BGSNumericIDIndex_LookupFormIDMapping(&pSaveLoadGame->formIDMap, packed);
     // Alpha is forced opaque unless bit 22 is set.

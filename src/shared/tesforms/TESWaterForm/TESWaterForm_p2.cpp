@@ -11,6 +11,7 @@ extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" void TESForm_SetTemporary(char* self);  // 1401e6260
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140307460_out: the part of an object this function uses; src: SHAPE (a view, used as BSWaterShaderMaterial by the code it comes from or goes to, field names from there)
@@ -36,7 +37,6 @@ struct Struct_140307460_this {
 };
 static_assert(sizeof(Struct_140307460_this) == 0x1B0, "Struct_140307460_this layout");
 }
-extern "C" void* TESObjectACTI_ctor(char* self);  // 140279580
 namespace {
 __forceinline float f32(const char* p) { return *(const float*)p; }
 __forceinline float fmin_(float a, float b) { return a < b ? a : b; }
@@ -62,15 +62,15 @@ long long TESWaterForm::GetNoiseTextureNameLength(int idx) {
     }
 }
 
+MADE_BY(TESObjectACTI, 0xC8, 140279580);
+
 // sub_140307300  name: TESWaterForm::GetProceduralWater  // src: LE_MAP (?GetProceduralWater@TESWaterForm@@QAEPAVTESObjectACTI@@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140307300: lazily allocate and init the 0xC8-byte object at self+0x220, set flag 4 and back-pointer.
 TESObjectACTI* TESWaterForm::GetProceduralWater() {
     SKD_FN(140307300);
     TESObjectACTI* result = this->placeableAutoWater;  // src: GUESS (medium)
     if (!result) {
-        TESObjectACTI* newObj = (TESObjectACTI*)MemoryManager::Instance().Allocate(0xC8, 0, false);  // src: GUESS (medium)
-        if (newObj)
-            newObj = newObj->Construct();
+        TESObjectACTI* newObj = (TESObjectACTI*)new made::TESObjectACTI;  // src: GUESS (medium)
         this->placeableAutoWater = newObj;
         TESForm_SetTemporary((char*)newObj);
         // flag 4 at +0xC0 marks the object as set up; back-pointer at +0xB8 to the owner
@@ -87,9 +87,7 @@ TESBoundObject* TESWaterForm::GetPlaceableLODWater() {
     SKD_FN(1403073b0);
     TESObjectACTI* cached = this->placeableLODWater;  // src: GUESS (medium)
     if (!cached) {
-        void* obj = MemoryManager::Instance().Allocate(0xC8, 0, false);  // src: GUESS (medium)
-        if (obj)
-            obj = TESObjectACTI_ctor((char*)obj);
+        void* obj = new made::TESObjectACTI;  // src: GUESS (medium)
         this->placeableLODWater = (TESObjectACTI*)obj;
         TESForm_SetTemporary((char*)obj);
         // flag 0x8 at +0xC0 of the new object; back-pointer to owner at +0xB8

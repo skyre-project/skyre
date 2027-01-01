@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_143245010;
 
-extern "C" void sub_14179ba20() {
-    try {
-        event_source::DestroyAtExit(PlayerCharacter_GetSwingTrackerStatics_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_14179ba20() throw(...) {
+    event_source::DestroyAtExit(PlayerCharacter_GetSwingTrackerStatics_static_data);
 }

@@ -1,6 +1,7 @@
 // name: MemoryManager_DeallocateAndNull  // src: GUESS (confidence: medium) (frees *slot via MemoryManager::Deallocate after lazy init, then nulls the slot)
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -19,7 +20,7 @@ extern "C" void sub_140ec1fb0(Struct_140ec1fb0_slot* slot /* src: GUESS (medium)
     Opaque_140ec1fb0_obj* obj = (Opaque_140ec1fb0_obj*)slot->unk00;  // src: GUESS (medium)
     if (obj) {
         // Lazily initialise the MM singleton before first use.
-        MemoryManager::Instance().Deallocate(obj, false);
+        FreeGameBlock(obj);
         slot->unk00 = nullptr;
     }
 }

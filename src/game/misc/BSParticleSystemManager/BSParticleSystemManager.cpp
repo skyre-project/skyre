@@ -21,6 +21,7 @@
 #include "types/NiParticleSystem.h"
 #include "global_names.h"  // global names
 #include "types/NiParticles.h"
+#include "new_object.h"
 
 namespace {
 // Struct_SmartPtr_a0_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -441,17 +442,6 @@ struct RefGuard {
 }
 // Opaque_140ff03c0_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ff03c0_target;
-namespace {
-// Struct_140ff03c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ff03c0_self {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140ff03c0_self) == 0x128, "Struct_140ff03c0_self layout");
-}
 namespace {
 struct LockGuard_140ff03c0 {
     LockGuard_140ff03c0() { ((void (*)(void* lock))BSReadWriteLock_LockForRead)(ParticleSystemManagerLock); }
@@ -1048,6 +1038,8 @@ void BSParticleSystemManager::UpdateAll(void* data__p) {
     self->UpdateUpwardPass();
 }
 
+MADE_BY(BSMasterParticleSystem, 0x168, 140ffb520);
+
 // sub_140ff0020  name: BSParticleSystemManager::MakeMasterParticleSystem  // src: FO4_PDB (order: between 140fef9a0 and 140ff00d0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 147, here 160)
 // Lazily creates a 0x168-byte object via the MM allocator, runs its vtable slot 0x1a8 on it, and returns it.
 // static
@@ -1055,9 +1047,7 @@ BSMasterParticleSystem* BSParticleSystemManager::MakeMasterParticleSystem(NiPart
     SKD_FN(140ff0020);
     BSMasterParticleSystem* result = 0;  // src: GUESS (medium) (returned object, starts null)
     if (BSParticleSystemManager_CheckEmitterRecurse(self, false)) {
-        BSMasterParticleSystem* mem = (BSMasterParticleSystem*)MemoryManager::Instance().Allocate(0x168, 0, false);  // src: GUESS (medium) (raw 0x168-byte allocation)
-        if (mem)
-            result = mem->Construct();
+        result = (BSMasterParticleSystem*)new made::BSMasterParticleSystem;
         BSParticleSystemManager_ReplaceEmitterRecurse(self, result);
         // vtable slot 0x1a8 is the object's init hook, run with the owner and true
         result->AttachChild((NiAVObject*)self, true);
@@ -1103,15 +1093,14 @@ void BSParticleSystemManager::RemoveMasterParticleSystem(unsigned index /* src: 
 // sub_140ff03c0: lock global, find pointer a2 in self->array[0x118] (count u16 @0x122), unlock; return index or -1.
 int BSParticleSystemManager::FindChildIndex(void* target__p) {
     SKD_FN(140ff03c0);
-    Struct_140ff03c0_self* self /* src: GUESS (medium) */ = (Struct_140ff03c0_self*)this;
     Opaque_140ff03c0_target* target /* src: GUESS (medium) */ = (Opaque_140ff03c0_target*)target__p;
     LockGuard_140ff03c0 guard;  // src: GUESS (high)  // RAII: releases the global RW lock on every return
     unsigned idx = 0;  // src: GUESS (high)
-    if (self->childCount) {
+    if (this->children.freeIdx) {
         // Linear scan; the u16 count at +0x122 bounds the search.
-        while (*(void**)((char*)self->children + 8 * idx) != target) {
+        while (*(void**)((char*)this->children.data + 8 * idx) != target) {
             idx = idx + 1;
-            if (idx >= self->childCount) {
+            if (idx >= this->children.freeIdx) {
                 idx = 0xFFFFFFFF;
                 break;
             }

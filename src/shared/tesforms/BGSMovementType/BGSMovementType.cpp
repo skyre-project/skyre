@@ -53,7 +53,7 @@ long long* BGSMovementType::Construct() {
     this->TESForm::Construct();
     *(void**)this = BGSMovementType_vftable;
     this->movementTypeData.typeName.data = nullptr;  // movementTypeData starts at 0x20
-    slot = &((Struct_140393250_this*)this)->unk28;
+    slot = (unsigned long long*)this->movementTypeData.defaultData;
     remaining = 5;
     do {
         *slot++ = 0;

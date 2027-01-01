@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -113,7 +114,7 @@ extern "C" void sub_140949e40(BSStr* textOut /* src: GUESS (low) */, void* tagCo
                 textOut->len = 0;
             }
             if (oldData != newData && oldData) {
-                MemoryManager::Instance().Deallocate(oldData, false);
+                FreeGameBlock(oldData);
             }
         }
     }

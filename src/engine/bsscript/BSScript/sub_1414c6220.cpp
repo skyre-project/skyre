@@ -3,6 +3,7 @@
 #include "types/BSScript__Object.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct BSScript__Object;
 
@@ -26,7 +27,7 @@ struct Rec {
         BSScript_Object_Dtor(this);
     }
     static void operator delete(void* p) noexcept {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 };
 

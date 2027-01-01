@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -153,7 +154,7 @@ extern "C" void sub_140a6cb50(
             }
 
             if (allocatedStr) {
-                MemoryManager::Instance().Deallocate(allocatedStr, false);
+                FreeGameBlock(allocatedStr);
                 fmtStr.data = nullptr;
             }
             ++fileIdx;

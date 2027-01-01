@@ -4,6 +4,7 @@
 #include "types/NonActorMagicTarget.h"
 #include "types/MagicTarget.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 struct MagicTarget;
 
 namespace {
@@ -40,9 +41,9 @@ void* NonActorMagicTarget::DeletingDtor(unsigned int flags /* src: GUESS (high) 
 // sub_1405d98a0: call sub_1405d1da0; if true, call sub_1405d2080(a1, DAT_141b5be28); return result
 unsigned int NonActorMagicTarget::AddTarget(HitData* arData /* name src: FO4_PDB */) {
     SKD_FN(1405d98a0);
-    MagicTarget* self /* src: GUESS (high) */ = (MagicTarget*)(void*)this;
-    bool hasTarget = MagicTarget_AddTarget(self, arData);  // src: GUESS (medium)
+    const WholeObject<NonActorMagicTarget, 0x10> self(this);  // called through the MagicTarget part at 10
+    bool hasTarget = MagicTarget_AddTarget(&static_cast<MagicTarget&>(*self), arData);  // src: GUESS (medium)
     if (hasTarget)
-        MagicTarget_UpdateTarget(self, kFloat_1_copy10);
+        MagicTarget_UpdateTarget(&static_cast<MagicTarget&>(*self), kFloat_1_copy10);
     return (unsigned int)(bool)(hasTarget);
 }

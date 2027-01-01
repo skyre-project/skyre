@@ -36,9 +36,9 @@ static_assert(sizeof(Struct_140f14060_this) == 0x8A, "Struct_140f14060_this layo
 extern "C" void NiObject_LoadBinary(char* a1, char* a2);  // 140edc790
 extern "C" void* crt_NiMalloc(unsigned long long size);  // 140eac790
 extern "C" void NiStream_GetGroupFromID(char* self, int v);  // 140ee54b0
-extern "C" int NiBound_LoadBinary(char* self, NiStream* kStream);  // 140eff4a0
+extern "C" void NiBound_LoadBinary(char* self, NiStream* kStream);  // 140eff4a0
 extern "C" void NiStream_ReadLinkID(NiStream* self);  // 140ee50f0
-extern "C" int NiQuaternion_LoadBinary(char* self, NiStream* stream);  // 140ef9490
+extern "C" void NiQuaternion_LoadBinary(char* self, NiStream* stream);  // 140ef9490
 extern "C" void ReadNiPoint3(char* dst, NiStream* ctx);  // 140edbfb0
 extern "C" void NiColorA_LoadBinary_f31c0(char* self, NiStream* stream);  // 140ef31c0
 extern "C" void* crt_memset(void* d, int c, unsigned long long n);  // 1415a97f8
@@ -55,27 +55,8 @@ __forceinline unsigned long long Mul(unsigned long long count, unsigned long lon
 }
 }
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
-extern "C" int NiColorA_SaveBinary_f32b0(char* self, NiStream* niStream);  // 140ef32b0
-extern "C" int NiBound_SaveBinary(char* self, NiStream* kStream);  // 140eff500
-namespace {
-
-struct OutputStream {
-    char pad00[0x08];
-    uint32_t totalWritten;
-    uint32_t pad0C;
-    void* readFn;
-    uint32_t (*writeFn)(OutputStream*, const void*, uint32_t, uint32_t*, uint32_t);
-};
-
-template <typename T>
-__forceinline void StreamWrite(char* stream /* src: GUESS (high) */, const T& val) {
-    OutputStream* ostr = *(OutputStream**)(stream + 0x2A0);  // src: GUESS (medium) output stream at NiStream+0x2A0
-    uint32_t size = sizeof(T);  // src: GUESS (medium) byte count passed by pointer to writeFn
-    uint32_t written = ostr->writeFn(ostr, &val, sizeof(T), &size, 1);  // src: GUESS (medium)
-    ostr->totalWritten += written;
-}
-
-}
+extern "C" void NiColorA_SaveBinary_f32b0(char* self, NiStream* niStream);  // 140ef32b0
+extern "C" void NiBound_SaveBinary(char* self, NiStream* kStream);  // 140eff500
 extern "C" void* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" char DAT_141a4e0b8[];
 extern "C" float DAT_14331c458;
@@ -218,51 +199,51 @@ void NiParticlesData::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     NiObject_SaveBinary();
 
     uint32_t zero32_a = 0;  // src: GUESS (medium) written as a zero placeholder
-    StreamWrite((char*)stream, zero32_a);
-    StreamWrite((char*)stream, this->maxNumVertices);
+    NiStreamSaveBinary(*stream, zero32_a);
+    NiStreamSaveBinary(*stream, this->maxNumVertices);
 
     uint8_t zero8_a = 0;  // src: GUESS (medium) written as a zero placeholder
-    StreamWrite((char*)stream, zero8_a);
-    StreamWrite((char*)stream, zero8_a);
+    NiStreamSaveBinary(*stream, zero8_a);
+    NiStreamSaveBinary(*stream, zero8_a);
 
     uint8_t one8 = 1;  // src: GUESS (medium) constant 1 flag
-    StreamWrite((char*)stream, one8);
+    NiStreamSaveBinary(*stream, one8);
 
     uint16_t zero16 = 0;  // src: GUESS (medium) zero placeholder reused below
-    StreamWrite((char*)stream, zero16);
+    NiStreamSaveBinary(*stream, zero16);
 
     uint32_t zero32_b = 0;  // src: GUESS (medium) zero placeholder
-    StreamWrite((char*)stream, zero32_b);
+    NiStreamSaveBinary(*stream, zero32_b);
 
     uint8_t zero8_b = 0;  // src: GUESS (medium) zero placeholder
-    StreamWrite((char*)stream, zero8_b);
+    NiStreamSaveBinary(*stream, zero8_b);
 
     NiBound_SaveBinary((char*)&this->bound, stream);  // bound block at 0x14
 
-    StreamWrite((char*)stream, (bool)(this->color != nullptr));
-    StreamWrite((char*)stream, zero16);
+    NiStreamSaveBinary(*stream, (bool)(this->color != nullptr));
+    NiStreamSaveBinary(*stream, zero16);
 
     stream->SaveLinkID(nullptr);
 
-    StreamWrite((char*)stream, (bool)(this->radii != nullptr));
-    StreamWrite((char*)stream, this->active);
-    StreamWrite((char*)stream, (bool)(this->sizes != nullptr));
-    StreamWrite((char*)stream, (bool)(this->rotations != nullptr));
-    StreamWrite((char*)stream, (bool)(this->rotationAngles != nullptr));
-    StreamWrite((char*)stream, (bool)(this->rotationAxes != nullptr));
-    StreamWrite((char*)stream, (bool)(this->textureIndices != nullptr));
+    NiStreamSaveBinary(*stream, (bool)(this->radii != nullptr));
+    NiStreamSaveBinary(*stream, this->active);
+    NiStreamSaveBinary(*stream, (bool)(this->sizes != nullptr));
+    NiStreamSaveBinary(*stream, (bool)(this->rotations != nullptr));
+    NiStreamSaveBinary(*stream, (bool)(this->rotationAngles != nullptr));
+    NiStreamSaveBinary(*stream, (bool)(this->rotationAxes != nullptr));
+    NiStreamSaveBinary(*stream, (bool)(this->textureIndices != nullptr));
 
-    StreamWrite((char*)stream, this->subTextureOffsetsCount);
+    NiStreamSaveBinary(*stream, this->subTextureOffsetsCount);
     for (uint32_t i = 0; i < this->subTextureOffsetsCount; ++i) {  // src: GUESS (high) loop over sub-texture offsets
         NiColorA_SaveBinary_f32b0((char*)this->subtextureOffsets + ((uintptr_t)i << 4), stream);
     }
 
-    StreamWrite((char*)stream, *(uint32_t*)&this->aspectRatio);
-    StreamWrite((char*)stream, *(uint8_t*)&this->velocityAlignStretchFlags);
-    StreamWrite((char*)stream, ((Struct_140f14060_this*)this)->unk89);
-    StreamWrite((char*)stream, *(uint32_t*)&this->speedToAspectAspect2);
-    StreamWrite((char*)stream, *(uint32_t*)&this->speedToAspectAspect1);
-    StreamWrite((char*)stream, *(uint32_t*)&this->speedToAspectSpeed2);
+    NiStreamSaveBinary(*stream, *(uint32_t*)&this->aspectRatio);
+    NiStreamSaveBinary(*stream, *(uint8_t*)&this->velocityAlignStretchFlags);
+    NiStreamSaveBinary(*stream, ((Struct_140f14060_this*)this)->unk89);
+    NiStreamSaveBinary(*stream, *(uint32_t*)&this->speedToAspectAspect2);
+    NiStreamSaveBinary(*stream, *(uint32_t*)&this->speedToAspectAspect1);
+    NiStreamSaveBinary(*stream, *(uint32_t*)&this->speedToAspectSpeed2);
 }
 
 // sub_140f145f0  name: NiParticlesData::NiParticlesData  // src: LE_MAP (??0NiParticlesData@@QAE@XZ, grow rv6 G1)

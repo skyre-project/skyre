@@ -8,6 +8,7 @@
 #include "types/TESObjectCELL.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 // Opaque_1404ae870_arg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404ae870_arg3;
@@ -19,20 +20,15 @@ struct Opaque_1404ae870_arg5;
 struct Opaque_1404ae870_srcTransform;
 
 extern "C" {
-extern int DAT_14219f1dc;  // thread-safe-static guard
-extern char DAT_14219e810[];  // BSRandom (function static)
 void AtExit_SharedRandomGenerator(void);  // its atexit destructor thunk
-void crt_Init_thread_header(int*);  // _Init_thread_header
-void crt_Init_thread_footer(int*);  // _Init_thread_footer
 int crt_atexit(void*);  // atexit
 void MersenneTwister_ctor(void*);
-unsigned BSRandom_UnsignedInt(void*, unsigned);
+unsigned BSRandom_UnsignedInt(BSRandom*, unsigned);
 __m128 sincosf_a8050(float);  // sincos -> {sin, cos}
 void BSUtilities_GetRotationZToVectorTranspose(void*, void*);
 void BSTempEffectParticle_Spawn_aeaf0(void*, float, void*, void*, void*, float, int, void*);
 }
 
-extern "C" __declspec(thread) int _Init_thread_epoch;  // CRT thread-static epoch (retail TLS +0x2a08)
 
 namespace {
 struct Mat3 {
@@ -44,15 +40,8 @@ extern "C" void sub_1404ae870(TESObjectCELL* self, float lifetime /* src: GUESS 
                               Opaque_1404ae870_srcTransform* srcTransform /* src: GUESS (medium) */, Opaque_1404ae870_arg5* spawnData /* src: GUESS (low) */,
                               float spawnWidth /* src: GUESS (low) */, int spawnFlags /* src: GUESS (low) */,
                               NiObject* parentObject /* src: GUESS (low) */) {
-    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            MersenneTwister_ctor(g_MersenneTwister);
-            crt_atexit((void*)AtExit_SharedRandomGenerator);
-            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-        }
-    }
-    unsigned rnd = BSRandom_UnsignedInt(g_MersenneTwister, 0xffffffff);  // src: GUESS (high)
+    BSRandom* random = QInstance<BSRandom>();
+    unsigned rnd = BSRandom_UnsignedInt(random, 0xffffffff);  // src: GUESS (high)
     __m128 sincos = sincosf_a8050((float)rnd * 1.4629181e-09f);  // src: GUESS (medium)
     float sinAngle = _mm_cvtss_f32(sincos);  // src: GUESS (high)
     float cosAngle = _mm_cvtss_f32(_mm_shuffle_ps(sincos, sincos, 1));  // src: GUESS (high)

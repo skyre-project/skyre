@@ -49,15 +49,6 @@ struct TagScope {
     }
 };
 
-struct Stream {
-    void** vtbl;
-    unsigned pos;
-    __forceinline void Read32(void* dst) {
-        unsigned sz = 4;
-        pos += (*(unsigned(__fastcall**)(Stream*, void*, unsigned, unsigned*, int))((char*)this + 0x10))(this, dst, 4, &sz, 1);  // NiBinaryStream::_readFn (member, not a virtual)
-    }
-};
-
 struct CinfoBase {
     void* vtbl;
     uint64_t f08;
@@ -180,14 +171,14 @@ void bhkRagdollTemplateData::LoadBinary(NiStream* stream /* src: GUESS (high) (N
     ((void(__fastcall*)(char*))NiObject_LoadBinary)((char*)this);
     stream->LoadFixedString((long long*)&this->name);
 
-    ((Stream*)stream->iStr)->Read32(&this->unk48[0]);
-    ((Stream*)stream->iStr)->Read32(&this->unk4C[0]);
-    ((Stream*)stream->iStr)->Read32(&this->unk50[0]);
-    ((Stream*)stream->iStr)->Read32(&this->unk54[0]);
-    ((Stream*)stream->iStr)->Read32(&this->unk58[0]);
+    NiStreamLoadBinary(*stream, *(unsigned*)&this->unk48[0]);
+    NiStreamLoadBinary(*stream, *(unsigned*)&this->unk4C[0]);
+    NiStreamLoadBinary(*stream, *(unsigned*)&this->unk50[0]);
+    NiStreamLoadBinary(*stream, *(unsigned*)&this->unk54[0]);
+    NiStreamLoadBinary(*stream, *(unsigned*)&this->unk58[0]);
 
     unsigned count = 0;
-    ((Stream*)stream->iStr)->Read32(&count);
+    NiStreamLoadBinary(*stream, count);
 
     unsigned cinfoCount = count;
     if (cinfoCount != 0) {
@@ -227,7 +218,7 @@ after_arr2:
     if (count != 0) {
         do {
             int val;
-            ((Stream*)stream->iStr)->Read32(&val);
+            NiStreamLoadBinary(*stream, val);
             ((int*)(*(void**)&this->constraintTypes))[i] = val;
             ++i;
         } while (i < count);
@@ -276,8 +267,7 @@ bool bhkRagdollTemplateData::RegisterStreamables(NiStream* stream /* src: GUESS 
 }
 
 // sub_14109ca40  name: bhkRagdollTemplateData::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
-// sub_14109ca40: serialize fields a1+0x28/0x10..0x58 via stream vtable (+0x18), then iterate child list calling vfunc +0x18.
-long long bhkRagdollTemplateData::SaveBinary_14109ca40(NiStream* stream /* src: GUESS (high) */) {
+void bhkRagdollTemplateData::SaveBinary_14109ca40(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(14109ca40);
     unsigned int childCount;  // src: GUESS (medium)
     int id;  // src: GUESS (low)
@@ -318,7 +308,6 @@ long long bhkRagdollTemplateData::SaveBinary_14109ca40(NiStream* stream /* src: 
             childIdx = (unsigned int)(childIdx + 1);
         } while ((unsigned int)childIdx < childCount);
     }
-    return ret;  // src: GUESS (low)
 }
 
 // sub_14109ccd0  name: bhkRagdollTemplateData::bhkRagdollTemplateData  // src: GUESS (confidence: high) (placement-new into self, sets vtable, assigns BSFixedString name from src)

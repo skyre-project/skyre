@@ -120,11 +120,11 @@ struct bhkConvexTransformShape : public bhkConvexShape {
     // flat union member was: const bhkConvexTransformShape_vtbl* vtbl;     // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* LoadBinary(BSStream* stream /* src: GUESS (medium) */);           // sub_1410ac950
+    SKD_METHOD void LoadBinary(BSStream* stream /* src: GUESS (medium) */);           // sub_1410ac950
     SKD_METHOD long long UpdateChildShape(NiStream* param2 /* src: GUESS (low) */); // sub_1410acad0
-    SKD_METHOD long long SaveBinary_1410acb20(NiStream* stream /* src: GUESS (medium) */); // sub_1410acb20
+    SKD_METHOD void SaveBinary_1410acb20(NiStream* stream /* src: GUESS (medium) */); // sub_1410acb20
     __declspec(noinline) void** Destruct(__int64 a2 /* src: GUESS (low) (unused in body) */);           // sub_1410acd50
-    SKD_METHOD void* Clone(void* cloning /* src: GUESS (low) */); // sub_1410acd90
+    __declspec(noinline) void* Clone(void* cloning /* src: GUESS (low) */); // sub_1410acd90
     SKD_METHOD bhkSerializable* GetOrCreateState(bool* outIsNull /* src: GUESS (medium) out flag: state was absent */); // sub_1410ace60
     SKD_METHOD void KillCinfo(bool freeSerializable /* src: GUESS (low) */);        // sub_1410acfd0
     SKD_METHOD long long CopyMembers(bhkConvexTransformShape* extra /* src: GUESS (low) */, char* ctx /* src: GUESS (low) */); // sub_1410ad170

@@ -7,13 +7,7 @@
 #include <math.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14122cb80_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14122cb80_self {
-    void* actorState;  // 00  src: GUESS (medium)
-};
-}
+#include "second_base.h"
 
 extern "C" char DAT_141ac8a38[];
 extern "C" char DAT_141ac8aa8[];
@@ -45,7 +39,7 @@ MovementHandlerAgentStrafing* MovementHandlerAgentStrafing::Construct() {
 // sub_14120eb60  name: MovementUtils::CanStrafe  // src: GUESS (confidence: high) (True when all four left and right speeds of the MaxSpeeds are above zero; strafing agent and controls ask it)
 void MovementHandlerAgentStrafing::UpdateSmallDelta(float** owner /* src: GUESS (medium) */) {
     SKD_FN(14122cb80);
-    IMovementHandlerAgent* self /* src: GUESS (medium) */ = (IMovementHandlerAgent*)this;
+    const WholeObject<MovementHandlerAgentStrafing, 0x18> self(this);  // called through the IMovementHandlerAgent part at 18
     float probe[12];  // src: GUESS (medium) 10 floats zeroed, 2 spare
     float* cursor = probe;  // src: GUESS (high)
     s64 count = 5;  // src: GUESS (high)
@@ -54,7 +48,7 @@ void MovementHandlerAgentStrafing::UpdateSmallDelta(float** owner /* src: GUESS 
         cursor += 2;
         --count;
     } while (count);
-    ActorState* target = *(ActorState**)&((Struct_14122cb80_self*)self)[-1].actorState;  // src: GUESS (medium) [retyped target -> ActorState: GUESS (confidence: medium), read off the code]
+    ActorState* target = (ActorState*)self->movementState;  // src: GUESS (medium) [retyped target -> ActorState: GUESS (confidence: medium), read off the code]
     probe[10] = 0.0f;
     // query through the object's vtable slot 0x40
     if (target->DoGetCurrentMaxSpeeds(probe)) {
@@ -92,6 +86,6 @@ MovementHandlerAgentStrafing* MovementHandlerAgentStrafing::DeletingDtor(unsigne
 // Adjustor thunk (-0x18) forwarding to sub_14122cce0
 MovementHandlerAgentStrafing* MovementHandlerAgentStrafing::Destruct_14122cccc(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14122cccc);
-    IMovementHandlerAgent* agent = (IMovementHandlerAgent*)this;
-    return MovementHandlerAgentStrafing_dtor_2cce0((char*)agent - 0x18, deleteFlags);
+    const WholeObject<MovementHandlerAgentStrafing, 0x18> self(this);  // called through the IMovementHandlerAgent part at 18
+    return MovementHandlerAgentStrafing_dtor_2cce0(self, deleteFlags);
 }

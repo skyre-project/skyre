@@ -114,7 +114,7 @@ struct bhkRagdollConstraint : public bhkConstraint {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkRagdollConstraint* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14109e620
     SKD_METHOD void** Destruct();                       // sub_1410b9800
-    SKD_METHOD bhkRagdollConstraint* Create(void* arg /* src: GUESS (medium) */); // sub_1410b9910
+    __declspec(noinline) bhkRagdollConstraint* Create(void* arg /* src: GUESS (medium) */); // sub_1410b9910
     SKD_METHOD __int64 GetOrCreateCinfo(bool* outWasNull /* src: GUESS (medium) */); // sub_1410b9a10
     __declspec(noinline) void ReleaseSerializable(char flag /* src: GUESS (medium) */) throw(...); // sub_1410b9b00
     static __declspec(noinline) bhkRagdollConstraint* Create_1410b9840(); // sub_1410b9840

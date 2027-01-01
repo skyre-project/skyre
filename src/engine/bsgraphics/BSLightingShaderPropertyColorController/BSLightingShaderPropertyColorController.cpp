@@ -105,24 +105,27 @@ struct Vec3 {
 };
 }
 
+namespace made {
+namespace {
+struct BSLightingShaderPropertyColorController_2 : NiPoint3InterpController {
+    __forceinline BSLightingShaderPropertyColorController_2() {
+        ::BSLightingShaderPropertyColorController* allocated = (::BSLightingShaderPropertyColorController*)this;  // src: GUESS (medium) raw allocation
+        *(void**)allocated = BSLightingShaderPropertyColorController_vftable;
+    }
+};
+}
+}  // namespace made
+
 // sub_14157b5b0  name: BSLightingShaderPropertyColorController::CreateClone  // src: FO4_PDB (BSLightingShaderPropertyColorController::CreateClone, vttail_end sim 0.69)
 // sub_14157b5b0 -- clone: with alloc tag 0x3d, allocate+construct a BSLightingShaderPropertyColorController (0x58 bytes),
 // copy-init from a1 via sub_140f97bc0(a1, new, a2), copy the dword at +0x50. Returns the new object.
 // (If the allocation fails retail still calls on / writes through null; kept.)
 NiObject* BSLightingShaderPropertyColorController::CreateClone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(14157b5b0);
-    Opaque_14157b5b0_cloning* cloning = (Opaque_14157b5b0_cloning*)kCloning;
     AutoMemContext g(MC_GB_SYSTEM);  // src: GUESS (low) RAII guard restoring the alloc tag on exit
-    BSLightingShaderPropertyColorController* allocated = (BSLightingShaderPropertyColorController*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium) raw allocation
     BSLightingShaderPropertyColorController* result;  // src: GUESS (high) new object or null on failure
-    if (allocated) {
-        allocated->NiPoint3InterpController::Construct();
-        *(void**)allocated = BSLightingShaderPropertyColorController_vftable;
-        result = allocated;
-    } else {
-        result = 0;
-    }
-    NiPoint3InterpController_CopyMembers((char*)this, (char*)result, (char*)cloning);
+    result = (BSLightingShaderPropertyColorController*)new made::BSLightingShaderPropertyColorController_2;
+    NiPoint3InterpController_CopyMembers((char*)this, (char*)result, (char*)((Opaque_14157b5b0_cloning*)kCloning));
     result->type = this->type;  // copy the +0x50 dword
     return result;
 }

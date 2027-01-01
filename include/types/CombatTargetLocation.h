@@ -43,7 +43,7 @@ struct CombatTargetLocation : public CombatObject {
     uint8_t locationOffset[16];               // 28  std::uint8_t [0x10]  // src: FO4_PDB (confidence: medium) CombatTargetLocation::LocationOffset (old: unk28)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** Destruct();                       // sub_140858a40
+    __declspec(noinline) void** Destruct() noexcept;                       // sub_140858a40
     SKD_METHOD long long Load(BGSLoadGameBuffer* buf /* src: GUESS (low) (passed as the stream to the load helpers) */); // sub_140858d30
     SKD_METHOD CombatTargetLocation* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14085d260
     SKD_METHOD bool CheckAngle(float* from /* src: GUESS (medium) */, float* to /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */);    // sub_140858be0

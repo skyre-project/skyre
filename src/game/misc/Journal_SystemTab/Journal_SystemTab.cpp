@@ -18,6 +18,7 @@
 #include <stddef.h>
 #include "skd.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 namespace {
 struct TaggedRef {
     unsigned char _pad_0[0x8];
@@ -313,7 +314,6 @@ void Journal_SystemTab::Accept(FxDelegateHandler__CallbackProcessor* cbReg__p /*
 // sub_1409a7b20  name: Journal_SystemTab::ProcessEvent  // src: GUESS (confidence: medium) (by vtable slot: slot 0x1 of BSTEventSink<BGSSaveLoadManagerEvent>; 1 of 1 other sourced functions in this slot have the name)
 BSEventNotifyControl Journal_SystemTab::ProcessEvent_a7b20(unsigned char* eventType /* src: GUESS (medium) */) {
     SKD_FN(1409a7b20);
-    BSTEventSink* self /* src: GUESS (low) */ = (BSTEventSink*)this;
     if (*eventType == 3)
         UIMessageQueue_AddMessage(g_pUIMessageQueue, &g_pInterfaceStrings->journalMenu, 3, 0);
     return BSEventNotifyControl::kContinue;
@@ -437,7 +437,6 @@ BSEventNotifyControl Journal_SystemTab::ProcessEvent_1409a78d0(void* a2__p) {
 // sub_1409a7a90: dispatch on sub_140cfac70/sub_140cfac60 result; optional sub_1409625f0 call, then sub_14116eaa0 tail.
 BSEventNotifyControl Journal_SystemTab::ProcessEvent_1409a7a90(void* ref__p) {
     SKD_FN(1409a7a90);
-    BSTEventSink* ctx /* src: GUESS (low) */ = (BSTEventSink*)this;
     Opaque_1409a7a90_ref* ref /* src: GUESS (low) */ = (Opaque_1409a7a90_ref*)ref__p;
     unsigned short status;  // src: GUESS (medium)
     if (sub_140cfac70(ref) == 1) {
@@ -460,8 +459,8 @@ L5:
 // Adjustor thunk subtracting 0x20 from `this` and tail-calling sub_1409a7f90.
 Journal_SystemTab* Journal_SystemTab::Destruct_1409a7f38(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1409a7f38);
-    Journal_SystemTab* adjustedThis = this;
-    return Journal_SystemTab_dtor_a7f90((Journal_SystemTab*)((char*)adjustedThis - 0x20), deleteFlags);
+    const WholeObject<Journal_SystemTab, 0x20> self(this);  // called through the BSTEventSink<BSGamerProfileEvent> part at 20
+    return Journal_SystemTab_dtor_a7f90(self, deleteFlags);
 }
 
 // sub_1409a81d0  name: Journal_SystemTab::RegisterFxCallbacks  // src: GUESS (confidence: medium) (four string-keyed callback dispatches via a processor vtable, called from Journal_SystemTab::Accept)

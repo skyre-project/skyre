@@ -3,6 +3,7 @@
 #include "types/BSScript__Object.h"
 #include "types/ScriptBoundObjectRef.h"
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -113,6 +114,6 @@ extern "C" void sub_14149c330(Struct_14149c330_owner* owner /* src: GUESS (low) 
 L38:
     if (pendingRelease && !pendingRelease->DecRef()) {
         BSScript_Object_Dtor(pendingRelease);
-        MemoryManager::Instance().Deallocate(pendingRelease, false);
+        FreeGameBlock(pendingRelease);
     }
 }

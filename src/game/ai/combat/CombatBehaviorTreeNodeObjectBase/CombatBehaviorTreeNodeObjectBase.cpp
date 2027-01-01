@@ -2783,19 +2783,15 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorDisableAim(Co
 // sub_140879d40: fill 0x20-byte record, init sub-object at base+off, tail-call sub_140876fc0
 __int64 CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFindWeapon(CombatBehaviorThread* self /* src: GUESS (medium) */, BGSLoadGameBuffer* tail /* src: GUESS (low) */) {
     SKD_FN(140879d40);
-    try {
-        // record is read through ByteBuffer; its offset field selects the sub-object
-        unsigned char recordBuf[0x20];  // src: GUESS (medium) 0x20-byte record filled by sub_14055f110
-        ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)recordBuf, 0x20);
-        unsigned int recordOffset = ((clib::CombatBehaviorStack__ObjectPtr*)recordBuf)->pos;  // src: GUESS (medium) offset read from record [retyped member clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
-        Struct_140879d40_subObj* subObj = (Struct_140879d40_subObj*)(self->stack.buffer + recordOffset);  // src: GUESS (medium) sub-object inside self's base
-        BSTArrayHeapAllocator_ctor((char*)subObj);
-        BSTArrayBase_ctor((char*)&subObj->entryCount);
-        subObj->unk18 = 0;
-        return sub_140876fc0(self->stack.buffer + self->stackPos, tail);
-    } catch (...) {
-        throw;
-    }
+    // record is read through ByteBuffer; its offset field selects the sub-object
+    unsigned char recordBuf[0x20];  // src: GUESS (medium) 0x20-byte record filled by sub_14055f110
+    ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)recordBuf, 0x20);
+    unsigned int recordOffset = ((clib::CombatBehaviorStack__ObjectPtr*)recordBuf)->pos;  // src: GUESS (medium) offset read from record [retyped member clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
+    Struct_140879d40_subObj* subObj = (Struct_140879d40_subObj*)(self->stack.buffer + recordOffset);  // src: GUESS (medium) sub-object inside self's base
+    BSTArrayHeapAllocator_ctor((char*)subObj);
+    BSTArrayBase_ctor((char*)&subObj->entryCount);
+    subObj->unk18 = 0;
+    return sub_140876fc0(self->stack.buffer + self->stackPos, tail);
 }
 
 // sub_140879dc0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFollowPath>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 64 of 64 other sourced functions in this slot have the name)
@@ -3093,12 +3089,8 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSpawnParallel(Com
     char reserved[0x28];  // src: GUESS (medium) ReserveAdvance output buffer
     ByteBuffer_ReserveAdvance((void**)holder, (clib::CombatBehaviorStack__ObjectPtr*)reserved, 0x28);
     Struct_14087d7a0_entry* entry = (Struct_14087d7a0_entry*)(*(char**)holder + ((Struct_140879be0_rec*)reserved)->bufferOffset);  // src: GUESS (medium) entry object resolved from holder
-    try {
-        BSTArrayHeapAllocator_ctor((char*)entry);
-        BSTArrayBase_ctor((char*)&entry->threadCount);
-    } catch (...) {
-        throw;
-    }
+    BSTArrayHeapAllocator_ctor((char*)entry);
+    BSTArrayBase_ctor((char*)&entry->threadCount);
     entry->count = 0;
     entry->growthSize = 2;
     return CombatBehaviorTreeNodeObjectBase_Load(*(char**)holder + holder->stackPos, loadArg);
@@ -3632,19 +3624,15 @@ void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorAdvance(CombatBehavior
 // sub_140889830  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorBackoff>::Exit  // src: FO4_PDB (CombatBehaviorTreeNodeObjectBase<CombatBehaviorBackoff>::Exit, vtable sim 0.83)
 long long CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorBackoff(CombatBehaviorThread* array /* src: GUESS (medium) */) {
     SKD_FN(140889830);
-    try {
-        volatile long* obj = *(volatile long**)(*(char**)array + (unsigned int)(array->stack.size - 0x10));  // src: GUESS (medium)
-        long long ret;  // src: GUESS (medium)
-        if (obj && (ret = (unsigned int)_InterlockedExchangeAdd(obj + 2, -1)) == 1) {
-            ret = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)obj)->DeleteThis)(obj);
-            array->stack.size -= 0x10;
-        } else {
-            array->stack.size -= 0x10;
-        }
-        return ret;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    volatile long* obj = *(volatile long**)(*(char**)array + (unsigned int)(array->stack.size - 0x10));  // src: GUESS (medium)
+    long long ret;  // src: GUESS (medium)
+    if (obj && (ret = (unsigned int)_InterlockedExchangeAdd(obj + 2, -1)) == 1) {
+        ret = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)obj)->DeleteThis)(obj);
+        array->stack.size -= 0x10;
+    } else {
+        array->stack.size -= 0x10;
     }
+    return ret;  // src: GUESS (low)
 }
 
 namespace {
@@ -3671,17 +3659,13 @@ __int64 CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorCircleDistant(Comba
     SKD_FN(1408898d0);
     // array layout: data pointer at +0, byte size at +0xc (no array header type available)
     __int64 callResult = 0;  // src: GUESS (medium)
-    try {
-        volatile Struct_1408898d0_refObj* refObj = (Struct_1408898d0_refObj*)*(volatile long**)(*(char**)array + (unsigned)(array->stack.size - 8));  // src: GUESS (medium)
-        if (refObj && (callResult = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1), (long)callResult == 1)) {
-            // Last reference: call the object's release vfunc (slot 1).
-            callResult = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&refObj->unk00)->DeleteThis)(&refObj->unk00);
-            array->stack.size -= 8;
-        } else {
-            array->stack.size -= 8;
-        }
-    } catch (...) {
-        throw;
+    volatile Struct_1408898d0_refObj* refObj = (Struct_1408898d0_refObj*)*(volatile long**)(*(char**)array + (unsigned)(array->stack.size - 8));  // src: GUESS (medium)
+    if (refObj && (callResult = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1), (long)callResult == 1)) {
+        // Last reference: call the object's release vfunc (slot 1).
+        callResult = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&refObj->unk00)->DeleteThis)(&refObj->unk00);
+        array->stack.size -= 8;
+    } else {
+        array->stack.size -= 8;
     }
     return callResult;  // src: GUESS (low)
 }
@@ -3718,16 +3702,12 @@ long long CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorFallbackToRanged(
     unsigned int tailOffset = arr->stack.size - 0x10u;  // src: GUESS (medium)
     volatile long* elem = *(volatile long**)(*(char**)arr + tailOffset);  // src: GUESS (medium)
     long long result = 0;  // src: GUESS (medium)
-    try {
-        // Drop one reference; if this was the last one, call the object's release slot.
-        if (elem && (result = (unsigned int)_InterlockedExchangeAdd(elem + 2, -1)) == 1) {
-            result = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)elem)->DeleteThis)(elem);
-            *(int*)&arr->stack.size -= 0x10;
-        } else {
-            *(int*)&arr->stack.size -= 0x10;
-        }
-    } catch (...) {
-        throw;
+    // Drop one reference; if this was the last one, call the object's release slot.
+    if (elem && (result = (unsigned int)_InterlockedExchangeAdd(elem + 2, -1)) == 1) {
+        result = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)elem)->DeleteThis)(elem);
+        *(int*)&arr->stack.size -= 0x10;
+    } else {
+        *(int*)&arr->stack.size -= 0x10;
     }
     return result;
 }
@@ -4205,18 +4185,14 @@ CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::DeletingDtor
 long long CombatBehaviorTreeNodeObjectBase::PopBack(CombatBehaviorThread* buffer /* src: GUESS (medium) */) {
     SKD_FN(1408925f0);
     s64 releaseResult;  // src: GUESS (low)
-    try {
-        // Element pointer lives at data + (size - 0x10); the refcount is at +0x8 of the object.
-        volatile long* refObj = *(volatile long**)(*(char**)buffer + (unsigned int)(buffer->stack.size - 0x10));  // src: GUESS (medium)
-        if (refObj && (releaseResult = (unsigned int)_InterlockedExchangeAdd(refObj + 2, 0xFFFFFFFF), (int)releaseResult == 1)) {
-            // Last reference dropped: call the object's virtual slot 1 to destroy it.
-            releaseResult = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);
-            *(int*)&buffer->stack.size -= 0x10;
-        } else {
-            *(int*)&buffer->stack.size -= 0x10;
-        }
-    } catch (...) {
-        throw;
+    // Element pointer lives at data + (size - 0x10); the refcount is at +0x8 of the object.
+    volatile long* refObj = *(volatile long**)(*(char**)buffer + (unsigned int)(buffer->stack.size - 0x10));  // src: GUESS (medium)
+    if (refObj && (releaseResult = (unsigned int)_InterlockedExchangeAdd(refObj + 2, 0xFFFFFFFF), (int)releaseResult == 1)) {
+        // Last reference dropped: call the object's virtual slot 1 to destroy it.
+        releaseResult = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);
+        *(int*)&buffer->stack.size -= 0x10;
+    } else {
+        *(int*)&buffer->stack.size -= 0x10;
     }
     return releaseResult;  // src: GUESS (low)
 }
@@ -4227,17 +4203,13 @@ long long CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorFindAttackLocatio
     SKD_FN(140892640);
     CombatBehaviorThread* container = thread;  // src: GUESS (medium)
     long long result;  // src: GUESS (low)
-    try {
-        volatile long* refObj = *(volatile long**)(container->stack.buffer + (unsigned long long)(container->stack.size - 8));  // src: GUESS (medium)
-        if (refObj && (result = _InterlockedExchangeAdd(refObj + 2, -1)) == 1) {
-            // Last reference: destroy the object through its vtable.
-            result = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);
-            container->stack.size -= 8;
-        } else {
-            container->stack.size -= 8;
-        }
-    } catch (...) {
-        throw;
+    volatile long* refObj = *(volatile long**)(container->stack.buffer + (unsigned long long)(container->stack.size - 8));  // src: GUESS (medium)
+    if (refObj && (result = _InterlockedExchangeAdd(refObj + 2, -1)) == 1) {
+        // Last reference: destroy the object through its vtable.
+        result = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);
+        container->stack.size -= 8;
+    } else {
+        container->stack.size -= 8;
     }
     return result;
 }
@@ -4919,17 +4891,13 @@ long long CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorFlee(CombatBehavi
     SKD_FN(1408a7750);
     volatile Struct_1408a7750_element* element;  // src: GUESS (medium) refcounted tail element
     long long releaseResult = 0;  // src: GUESS (medium) refcount result, then free return value
-    try {
-        element = (Struct_1408a7750_element*)*(volatile long**)(*(char**)array + (unsigned)(array->stack.size - 0x10));
-        // Drop one reference; free the element via its vtable slot 1 when the count hits zero.
-        if (element && (releaseResult = _InterlockedExchangeAdd((volatile long*)&element->refCount, -1), releaseResult == 1)) {
-            releaseResult = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&element->unk00)->DeleteThis)(&element->unk00);
-            array->stack.size -= 0x10;
-        } else {
-            array->stack.size -= 0x10;
-        }
-    } catch (...) {
-        throw;
+    element = (Struct_1408a7750_element*)*(volatile long**)(*(char**)array + (unsigned)(array->stack.size - 0x10));
+    // Drop one reference; free the element via its vtable slot 1 when the count hits zero.
+    if (element && (releaseResult = _InterlockedExchangeAdd((volatile long*)&element->refCount, -1), releaseResult == 1)) {
+        releaseResult = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&element->unk00)->DeleteThis)(&element->unk00);
+        array->stack.size -= 0x10;
+    } else {
+        array->stack.size -= 0x10;
     }
     return releaseResult;  // src: GUESS (low)
 }
@@ -4968,19 +4936,15 @@ void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorFleeThroughDoor(Combat
 void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorFleeToAlly(CombatBehaviorThread* arrayObj /* src: GUESS (medium) */) {
     SKD_FN(1408a77f0);
     (void)(this);
-    try {
-        char* elements = *(char**)arrayObj;  // src: GUESS (medium)
-        unsigned lastByteOffset = arrayObj->stack.size - 8;  // src: GUESS (high)
-        NiRefObject* refCounted = (NiRefObject*)*(volatile long**)(elements + lastByteOffset);  // src: GUESS (medium)
-        // drop one reference; destroy the object when the count hits zero
-        if (refCounted && _InterlockedExchangeAdd(&refCounted->_refCount, -1) == 1) {
-            refCounted->DeleteThis();
-            arrayObj->stack.size -= 8;
-        } else {
-            arrayObj->stack.size -= 8;
-        }
-    } catch (...) {
-        throw;
+    char* elements = *(char**)arrayObj;  // src: GUESS (medium)
+    unsigned lastByteOffset = arrayObj->stack.size - 8;  // src: GUESS (high)
+    NiRefObject* refCounted = (NiRefObject*)*(volatile long**)(elements + lastByteOffset);  // src: GUESS (medium)
+    // drop one reference; destroy the object when the count hits zero
+    if (refCounted && _InterlockedExchangeAdd(&refCounted->_refCount, -1) == 1) {
+        refCounted->DeleteThis();
+        arrayObj->stack.size -= 8;
+    } else {
+        arrayObj->stack.size -= 8;
     }
 }
 
@@ -6641,21 +6605,17 @@ void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorExitWater(CombatBehavi
 long long CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorReturnToCombatArea(CombatBehaviorThread* container /* src: GUESS (medium) */) {
     SKD_FN(1408c1d50);
     long long ret = 0;  // src: GUESS (medium)
-    try {
-        volatile long** entry = (volatile long**)(*(char**)container + (unsigned)(container->stack.size - 0x10));  // src: GUESS (medium)
-        volatile long* ctrlBlock = entry[1];  // src: GUESS (medium)
-        if (ctrlBlock) {
-            ret = (unsigned)_InterlockedExchangeAdd(ctrlBlock + 2, -1);
-            if ((int)ret == 1)
-                ret = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)ctrlBlock)->DeleteThis)(ctrlBlock);
-        }
-        volatile long* obj = *entry;  // src: GUESS (medium)
-        if (obj && _InterlockedExchangeAdd(obj + 2, -1) == 1)
-            ret = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)obj)->DeleteThis)(obj);
-        container->stack.size -= 0x10;
-    } catch (...) {
-        throw;
+    volatile long** entry = (volatile long**)(*(char**)container + (unsigned)(container->stack.size - 0x10));  // src: GUESS (medium)
+    volatile long* ctrlBlock = entry[1];  // src: GUESS (medium)
+    if (ctrlBlock) {
+        ret = (unsigned)_InterlockedExchangeAdd(ctrlBlock + 2, -1);
+        if ((int)ret == 1)
+            ret = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)ctrlBlock)->DeleteThis)(ctrlBlock);
     }
+    volatile long* obj = *entry;  // src: GUESS (medium)
+    if (obj && _InterlockedExchangeAdd(obj + 2, -1) == 1)
+        ret = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)obj)->DeleteThis)(obj);
+    container->stack.size -= 0x10;
     return ret;  // src: GUESS (low)
 }
 
@@ -7522,32 +7482,28 @@ long long CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorAttackFromCover(C
 // sub_1408d6eb0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindCover>::Exit  // src: LE_MAP (?Exit@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFindCover@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x3 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFindCover@@ +1 more)
 __int64 CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorFindCover(CombatBehaviorThread* container /* src: GUESS (medium) */) {
     SKD_FN(1408d6eb0);
-    try {
-        // Trailing 0x20-byte entry at the end of the container's buffer.
-        Struct_1408b22d0_entry* entry = (Struct_1408b22d0_entry*)(*(char**)container + (unsigned)(container->stack.size - 0x20));  // src: GUESS (medium)
-        s64 relRet = 0;  // src: GUESS (medium)
-        // Each slot is a refcounted object: decrement, and on last ref call vtable slot 1 (Release/Destroy).
-        volatile long* ownerB = (volatile long*)entry->combatObject;  // src: GUESS (low)
-        if (ownerB) {
-            relRet = (unsigned)_InterlockedExchangeAdd(ownerB + 2, -1);
-            if ((int)relRet == 1)
-                ((NiRefObject*)ownerB)->DeleteThis();
-        }
-        volatile long* ownerA = (volatile long*)entry->ownerA;  // src: GUESS (low)
-        if (ownerA) {
-            relRet = (unsigned)_InterlockedExchangeAdd(ownerA + 2, -1);
-            if ((int)relRet == 1)
-                ((NiRefObject*)ownerA)->DeleteThis();
-        }
-        volatile long* ownerC = (volatile long*)entry->ownerC;  // src: GUESS (low)
-        if (ownerC && _InterlockedExchangeAdd(ownerC + 2, -1) == 1)
-            ((NiRefObject*)ownerC)->DeleteThis();
-        // Pop the entry from the container.
-        container->stack.size -= 0x20;
-        return relRet;
-    } catch (...) {
-        throw;
+    // Trailing 0x20-byte entry at the end of the container's buffer.
+    Struct_1408b22d0_entry* entry = (Struct_1408b22d0_entry*)(*(char**)container + (unsigned)(container->stack.size - 0x20));  // src: GUESS (medium)
+    s64 relRet = 0;  // src: GUESS (medium)
+    // Each slot is a refcounted object: decrement, and on last ref call vtable slot 1 (Release/Destroy).
+    volatile long* ownerB = (volatile long*)entry->combatObject;  // src: GUESS (low)
+    if (ownerB) {
+        relRet = (unsigned)_InterlockedExchangeAdd(ownerB + 2, -1);
+        if ((int)relRet == 1)
+            ((NiRefObject*)ownerB)->DeleteThis();
     }
+    volatile long* ownerA = (volatile long*)entry->ownerA;  // src: GUESS (low)
+    if (ownerA) {
+        relRet = (unsigned)_InterlockedExchangeAdd(ownerA + 2, -1);
+        if ((int)relRet == 1)
+            ((NiRefObject*)ownerA)->DeleteThis();
+    }
+    volatile long* ownerC = (volatile long*)entry->ownerC;  // src: GUESS (low)
+    if (ownerC && _InterlockedExchangeAdd(ownerC + 2, -1) == 1)
+        ((NiRefObject*)ownerC)->DeleteThis();
+    // Pop the entry from the container.
+    container->stack.size -= 0x20;
+    return relRet;
 }
 
 // sub_1408d6f40  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitBehindCover>::Exit  // src: LE_MAP (?Exit@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorWaitBehindCover@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x3 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorWaitBehindCover@@ +1 more)

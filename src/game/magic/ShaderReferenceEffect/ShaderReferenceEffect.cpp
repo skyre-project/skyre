@@ -1,5 +1,6 @@
 // ShaderReferenceEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ShaderReferenceEffect.h
+#include "default_objects.h"
 #include "mem_context.h"
 #include "engine_slots.h"
 #include "slot_call.h"
@@ -42,6 +43,7 @@
 #include "array_functor.h"  // BSTArrayAllocatorFunctorImage: stack image of a BSTArrayAllocatorFunctor
 #include "global_names.h"  // global names
 #include "types/_nested.h"
+#include "singletons.h"
 namespace {
 // Struct_ShaderReferenceEffect_shaderData: the fields this code uses; src: SHAPE (class not known)
 struct Struct_ShaderReferenceEffect_shaderData {
@@ -117,18 +119,6 @@ struct Struct_1405e07b0_f8_2 {
     float rotationRowY;                        // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e07b0_f8_2) == 0x5C, "Struct_1405e07b0_f8_2 layout");
-}
-
-namespace {
-// Struct_1405e07b0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405e07b0_node {
-    unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    unsigned char _pad_C[0x14];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1405e07b0_node) == 0x30, "Struct_1405e07b0_node layout");
 }
 
 namespace {
@@ -325,7 +315,6 @@ static_assert(sizeof(Struct_1405dfee0_resolvedData) == 0x110, "Struct_1405dfee0_
 }
 
 
-
 namespace {
 // Struct_1405e07b0_v28: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e07b0_v28 {
@@ -354,18 +343,6 @@ struct Struct_1405de900_root {
     unsigned char _pad_134[0x4];
 };
 static_assert(sizeof(Struct_1405de900_root) == 0x138, "Struct_1405de900_root layout");
-}
-
-namespace {
-// Struct_1405df880_attachedRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405df880_attachedRef {
-    void* unk00;                        // 00
-    unsigned char _pad_8[0x18];
-    void* unk20;                        // 20
-    long unk28;                         // 28
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_1405df880_attachedRef) == 0x30, "Struct_1405df880_attachedRef layout");
 }
 
 namespace {
@@ -570,8 +547,6 @@ extern "C" void* vtbl_1417e16e8[];
 extern "C" char DAT_142079514[];
 extern "C" char DAT_142079518[];
 extern "C" unsigned char DAT_1420cedf4;
-extern "C" char DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
@@ -590,19 +565,15 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, u
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void* alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(void* rng, unsigned n);  // 140ce44e0
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char* NiObject_Clone_dc920(NiAVObject* self, void* x);  // 140edc920
 extern "C" void NiObjectNET_SetName(char* a, char** b);  // 140eeac80
 extern "C" void NiTimeController_StartAnimations(char* self);  // 140ef84e0
 extern "C" int BSModelDB_Demand_c8fe0(char* param_1, void* param_2, void* param_3);  // 140fc8fe0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (__cdecl* dtor)(void*));  // 1415a7e5c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (__cdecl* ctor)(void*), void (__cdecl* dtor)(void*));  // 1415a7fc4
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
 namespace {
 
 struct RefGuard_1405e07b0 {
@@ -696,17 +667,11 @@ extern "C" char* BSParticleShaderGeometryEmitter_ctor(char* self);  // 1405e1910
 extern "C" void sub_141533280(void* self, void* a2);
 extern "C" void BSParticleShaderEmitter_InitParticleData(void* self);  // 141534ef0
 extern "C" void BSParticleShaderRayEmitter_CollectObjects();  // 141536270
-extern "C" void dtor_14173c080();
 extern "C" char vtbl_1417fffb8[];
 extern "C" char vtbl_1418fb580[];
 extern "C" char vtbl_1418fb590[];
 extern "C" char vtbl_1418fb5d0[];
-extern "C" void* DAT_14219d180;
-extern "C" void* DAT_14219d6a0;
-extern "C" unsigned char DAT_14219dde0;
-extern "C" int DAT_14219deb8;
 extern "C" volatile long DAT_14331c620;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct RefGuard_1405e1440 {
@@ -1920,17 +1885,8 @@ void ShaderReferenceEffect::StartParticleShaders() {
                         char* targetNode = ((char * (*)(char *, unsigned int))(*(ParticleShaderTargets_vtbl**)addonTargets)->GetAt)(addonTargets, targetIndex);  // class: GUESS (confidence: low) (read, not recorded)
                         if (((NiObject*)targetNode)->AsNode()) {  // class: GUESS (confidence: medium) (read, not recorded)
                             uint32_t tw = table.totalWeight;
-                            ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
-                            int epoch = tlsBase->initThreadEpoch;
-                            if (ImageSpaceEffectTemporalAA_Render_guard > epoch) {
-                                crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-                                if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                                    MersenneTwister_ctor(g_MersenneTwister);
-                                    crt_atexit(AtExit_SharedRandomGenerator);
-                                    crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-                                }
-                            }
-                            unsigned r = BSRandom_UnsignedInt(g_MersenneTwister, tw);
+                            BSRandom* random = QInstance<BSRandom>();
+                            unsigned r = BSRandom_UnsignedInt(random, tw);
                             unsigned k = 0;
                             BSResourceEntry* chosen = nullptr;
                             if (table.count) {
@@ -2039,16 +1995,9 @@ BSParticleShaderObjectEmitter* ShaderReferenceEffect::CreateEmitter(BSShaderProp
                 if (!shaderObj) {
                     goto label_35;
                 }
-                if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-                    crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-                    if (Papyrus_ObjectReference_Say_guard == -1) {
-                        BGSDefaultObjectManager_ctor(&g_BGSDefaultObjectManager);
-                        crt_atexit(dtor_14173c080);
-                        crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-                    }
-                }
-                if (g_ShaderReferenceEffect_CreateEmitter_flag && g_ShaderReferenceEffect_CreateEmitter_ptr &&
-                    (*(bool (**)(char*, void*))((uintptr_t)shaderObj->keywordForm + 0x20))((char*)&shaderObj->keywordForm, g_ShaderReferenceEffect_CreateEmitter_ptr)) {
+                BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
+                if (defaults->objectInit[DefaultObject::kKeywordUseGeometryEmitter] && (void*)defaults->objects[DefaultObject::kKeywordUseGeometryEmitter] &&
+                    (*(bool (**)(char*, void*))((uintptr_t)shaderObj->keywordForm + 0x20))((char*)&shaderObj->keywordForm, (void*)defaults->objects[DefaultObject::kKeywordUseGeometryEmitter])) {
                 label_30:
                     emitter = (Struct_1405e1440_emitter*)new GeometryEmitterMM();
                 } else {

@@ -47,6 +47,7 @@
 #include <malloc.h>
 #include <string.h>
 #include "types/TESObjectLIGH.h"
+#include "free_global_block.h"
 #include "array_element.h"
 namespace {
 // Struct_EffectShaderData: the fields this code uses; src: SHAPE (class not known)
@@ -246,15 +247,6 @@ struct Struct_1401e7910_entries {
 static_assert(sizeof(Struct_1401e7910_entries) == 0x18, "Struct_1401e7910_entries layout");
 }
 
-namespace {
-// Struct_140312f10_listNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140312f10_listNode {
-    unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    long long unk10;                    // 10
-};
-static_assert(sizeof(Struct_140312f10_listNode) == 0x18, "Struct_140312f10_listNode layout");
-}
 struct BGSSaveLoadGame;
 
 // Opaque_140310d90_a2: an object the code only passes on; src: SHAPE (class not known)
@@ -262,27 +254,6 @@ struct Opaque_140310d90_a2;
 
 // Opaque_1401e5d60_none: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401e5d60_none;
-
-namespace {
-// Struct_140312f10_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140312f10_entry {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x14];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-};
-static_assert(sizeof(Struct_140312f10_entry) == 0x38, "Struct_140312f10_entry layout");
-}
-
-namespace {
-// Struct_140312f10_subEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140312f10_subEntry {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-};
-static_assert(sizeof(Struct_140312f10_subEntry) == 0x10, "Struct_140312f10_subEntry layout");
-}
 
 namespace {
 // Struct_140310d90_form: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -341,14 +312,6 @@ extern "C" BGSDynamicPersistenceManager* DAT_14219e5b8;
 extern "C" void BGSDynamicPersistenceManager_QueuePausedTasks(void* obj);  // 140205510
 extern "C" void* GetMagicStaticSingleton(void);  // 14019d810
 extern "C" void MemoryLevelManager_CheckMemoryLevel(void* obj, unsigned int flag);  // 140664950
-namespace {
-// Struct_1401d3690_srcObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401d3690_srcObj {
-    unsigned char _pad_0[0xB8];
-    long long unkB8;  // B8
-};
-static_assert(sizeof(Struct_1401d3690_srcObj) == 0xC0, "Struct_1401d3690_srcObj layout");
-}
 typedef float (*VFf)(void*, int);
 namespace {
 // Struct_1401e0ea0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -389,6 +352,7 @@ extern "C" char DAT_1420dff08[];
 extern "C" __declspec(dllimport) int _stricmp(const char*, const char*);
 extern "C" void* PTR_DAT_142078218[];
 #include "form_components.h"
+#include "singletons.h"
 namespace {
 // Struct_1401e6eb0_tbl2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401e6eb0_tbl2 {
@@ -433,14 +397,7 @@ extern "C" void NiTMap_RemoveAll_168f0(long long);  // 1402168f0
 extern "C" int TESContainer_GetObjectCount(void*, void*);  // 1401e0b10
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void MersenneTwister_ctor(void*);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(void*, unsigned);  // 140ce44e0
-extern "C" void crt_Init_thread_header(void*);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(void*);  // 1415a7cac
-extern "C" int crt_atexit(void (*)());  // 1415a7930
-extern "C" void dtor_14173f640();
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" int DAT_14219f1dc;
-extern "C" char DAT_14219e810[];
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom*, unsigned);  // 140ce44e0
 struct ScrapArray;
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
@@ -470,7 +427,7 @@ struct BSString {
 };
 
 __forceinline void FreeOld(char* oldData) noexcept {
-    MemoryManager::Instance().Deallocate(oldData, false);
+    FreeGameBlock(oldData);
 }
 }
 namespace {
@@ -536,7 +493,6 @@ extern "C" unsigned char TESQuest_IsFormReserved(unsigned v);  // 1403d5810
 extern "C" unsigned char TESObjectREFR_GetRefRespawns(char* self);  // 1402f3830
 extern "C" unsigned Calendar_GetHoursPassed(void* p);  // 140646040
 extern "C" unsigned char Actor_ShouldReset(char* self, unsigned a, char flag);  // 1406a0e40
-extern "C" void* DAT_1421a05d0;
 extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
 extern "C" unsigned long long sub_14043d7f0(unsigned long long a, void* b);
 namespace {
@@ -747,14 +703,6 @@ struct Struct_1401e5ce0_out {
 };
 static_assert(sizeof(Struct_1401e5ce0_out) == 0x8, "Struct_1401e5ce0_out layout");
 }
-namespace {
-// Struct_1401e6190_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401e6190_unk00 {
-    unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1401e6190_unk00) == 0x58, "Struct_1401e6190_unk00 layout");
-}
 extern "C" unsigned DAT_142078250;
 namespace {
 // Struct_1401d8a50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -876,7 +824,7 @@ TESForm* TESForm::DeletingDtor(int flags /* src: GUESS (medium) */) {
                     } while (count);
                     entries = (Struct_1401e7910_entries*)instance->entries;
                 }
-                MemoryManager::Instance().Deallocate(entries, false);
+                FreeGameBlock(entries);
                 instance->entries = 0;
             }
             instance->unk0C = 0;
@@ -1249,15 +1197,8 @@ int TESForm::ModPlayerItemCount(int signedCount /* src: GUESS (low) */, char fla
 unsigned TESForm::GetNextAvailableID() {
     SKD_FN(140273390);
     // Per-thread epoch check: take the init lock only when this thread's epoch is stale.
-    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            MersenneTwister_ctor(g_MersenneTwister);
-            crt_atexit(dtor_14173f640);
-            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-        }
-    }
-    return BSRandom_UnsignedInt(g_MersenneTwister, 0xffffffffu);
+    BSRandom* random = QInstance<BSRandom>();
+    return BSRandom_UnsignedInt(random, 0xffffffffu);
 }
 
 // sub_14028e2a0  name: TESForm::ResetSourceFiles  // src: GUESS (confidence: low) (tests sourceFiles.array, clears count at +0x18, then tail-calls a no-op)

@@ -15,35 +15,18 @@ extern "C" void (*DAT_14331e700[])(void*, int64_t);
 extern "C" void (*DAT_14331ea60[])(void*, uint32_t, uint32_t);
 extern "C" uint8_t DAT_14331eb80[];
 
-namespace {
-
-struct Stream {
-    uint32_t pad0;
-    uint32_t pad4;
-    uint32_t pos;
-    uint32_t padC;
-    int (*read)(Stream*, void*, uint32_t, int*, int);
-};
-
-}  // namespace
-
 // Four slots, each: read a count; if nonzero, read a type index and fill/replace the slot.
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140f89100(NiUVData* self, NiStream* ctx /* src: GUESS (low) */) {
     uint32_t count;  // src: GUESS (medium) slot element count read from stream
-    int elemSize;  // src: GUESS (medium) byte size passed to read()
     int typeIdx;  // src: GUESS (medium) element type index read from stream
 
     NiObject_LoadBinary();
 
-    elemSize = 4;
     NiStreamLoadBinary(*ctx, count);
     if (count > 0) {
-        Stream* secondStream = (Stream*)ctx->iStr;
-        elemSize = 4;
-        int r = secondStream->read(secondStream, &typeIdx, 4, &elemSize, 1);
+        NiStreamLoadBinary(*ctx, typeIdx);
         ptrdiff_t idx = typeIdx;
-        secondStream->pos += r;
         uint32_t n = count;
         self->uOffsetSize = NiAnimationKey_ms_keysizes[idx];
         void* buf = g_NiUVData_LoadBinary_data[idx](ctx, n);
@@ -67,14 +50,10 @@ extern "C" void sub_140f89100(NiUVData* self, NiStream* ctx /* src: GUESS (low) 
         }
     }
 
-    elemSize = 4;
     NiStreamLoadBinary(*ctx, count);
     if (count > 0) {
-        Stream* secondStream = (Stream*)ctx->iStr;
-        elemSize = 4;
-        int r = secondStream->read(secondStream, &typeIdx, 4, &elemSize, 1);
+        NiStreamLoadBinary(*ctx, typeIdx);
         int64_t idx = typeIdx;
-        secondStream->pos += r;
         uint32_t n = count;
         self->vOffsetSize = NiAnimationKey_ms_keysizes[idx];
         void* buf = g_NiUVData_LoadBinary_data[idx](ctx, n);
@@ -98,14 +77,10 @@ extern "C" void sub_140f89100(NiUVData* self, NiStream* ctx /* src: GUESS (low) 
         }
     }
 
-    elemSize = 4;
     NiStreamLoadBinary(*ctx, count);
     if (count > 0) {
-        Stream* secondStream = (Stream*)ctx->iStr;
-        elemSize = 4;
-        int r = secondStream->read(secondStream, &typeIdx, 4, &elemSize, 1);
+        NiStreamLoadBinary(*ctx, typeIdx);
         int64_t idx = typeIdx;
-        secondStream->pos += r;
         self->uTilingSize = NiAnimationKey_ms_keysizes[idx];
         void* buf = g_NiUVData_LoadBinary_data[idx](ctx, count);
         NiAnimationKey_ms_fillderived[idx](buf, count, self->uTilingSize);
@@ -128,14 +103,10 @@ extern "C" void sub_140f89100(NiUVData* self, NiStream* ctx /* src: GUESS (low) 
         }
     }
 
-    elemSize = 4;
     NiStreamLoadBinary(*ctx, count);
     if (count > 0) {
-        Stream* secondStream = (Stream*)ctx->iStr;
-        elemSize = 4;
-        int r = secondStream->read(secondStream, &typeIdx, 4, &elemSize, 1);
+        NiStreamLoadBinary(*ctx, typeIdx);
         int64_t idx = typeIdx;
-        secondStream->pos += r;
         uint32_t n = count;
         self->vTilingSize = NiAnimationKey_ms_keysizes[idx];
         void* buf = g_NiUVData_LoadBinary_data[idx](ctx, n);

@@ -5,6 +5,7 @@
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -43,7 +44,7 @@ struct NodePtrGuard {
     Node* p;
     __forceinline NodePtrGuard(Node* n) : p(n) {}
     __forceinline ~NodePtrGuard() {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 };
 }

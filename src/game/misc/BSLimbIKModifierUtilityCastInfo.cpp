@@ -104,29 +104,25 @@ BSLimbIKModifierUtilityCastInfo* BSLimbIKModifierUtilityCastInfo::Construct() {
 // Reconstructed BSLimbIKModifierUtilityCastInfo destructor (sub_140552600)
 void BSLimbIKModifierUtilityCastInfo::Destruct() {
     SKD_FN(140552600);
-    try {
-        // Install this class's vtable at offset 0.
-        (*(void**)this) = vtbl_1418eab48;
-        char* buffer = (char*)this->aabbCache;  // src: GUESS (medium)
-        if (buffer) {
-            // Round the allocation size up to 0x80 granularity.
-            int32_t allocSize = ((int32_t)this->aabbCacheSize + 0x7F) & 0xFFFFFF80;  // src: GUESS (medium)
-            hkMemoryRouter* scrapHeap = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
-            int32_t roundedSize = (allocSize + 0x0F) & 0xFFFFFFF0;  // src: GUESS (medium)
-            // Free to the scrap heap unless the block can be returned to its tail.
-            if (allocSize > scrapHeap->stack.slabSize ||
-                buffer + (int64_t)roundedSize != (char*)scrapHeap->stack.cur ||
-                (char*)scrapHeap->stack.firstNonLifoEnd == buffer) {
-                hkLifoAllocator_slowBlockFree(scrapHeap, buffer, (uint32_t)roundedSize);
-            } else {
-                scrapHeap->stack.cur = buffer;
-            }
+    // Install this class's vtable at offset 0.
+    (*(void**)this) = vtbl_1418eab48;
+    char* buffer = (char*)this->aabbCache;  // src: GUESS (medium)
+    if (buffer) {
+        // Round the allocation size up to 0x80 granularity.
+        int32_t allocSize = ((int32_t)this->aabbCacheSize + 0x7F) & 0xFFFFFF80;  // src: GUESS (medium)
+        hkMemoryRouter* scrapHeap = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
+        int32_t roundedSize = (allocSize + 0x0F) & 0xFFFFFFF0;  // src: GUESS (medium)
+        // Free to the scrap heap unless the block can be returned to its tail.
+        if (allocSize > scrapHeap->stack.slabSize ||
+            buffer + (int64_t)roundedSize != (char*)scrapHeap->stack.cur ||
+            (char*)scrapHeap->stack.firstNonLifoEnd == buffer) {
+            hkLifoAllocator_slowBlockFree(scrapHeap, buffer, (uint32_t)roundedSize);
+        } else {
+            scrapHeap->stack.cur = buffer;
         }
-        this->aabbCache = nullptr;
-        this->aabbCacheSize = 0;
-    } catch (...) {
-        throw;
     }
+    this->aabbCache = nullptr;
+    this->aabbCacheSize = 0;
     BSLimbIKModifierCastInfo_dtor(this);
 }
 

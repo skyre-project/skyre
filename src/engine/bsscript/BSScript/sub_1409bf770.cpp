@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct BSScript__Object;
 
@@ -103,7 +104,7 @@ extern "C" void sub_1409bf770(Table* self, Opaque_1409bf770_unused* unused /* sr
         }
         if (freeMem) {
             Entry* buf = self->entries;
-            MemoryManager::Instance().Deallocate(buf, false);  // MemoryManager::Deallocate(buf)
+            FreeGameBlock(buf);  // MemoryManager::Deallocate(buf)
             self->cap = 0;
             self->entries = nullptr;
             count = 0;

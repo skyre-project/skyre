@@ -1,5 +1,6 @@
 // ActivateHandler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActivateHandler.h
+#include "static_fixed_name.h"
 #include "types/NiRefObject.h"
 #include "types/InputEvent.h"
 #include "types/UserEvents.h"
@@ -23,17 +24,10 @@ extern "C" Actor* PlayerCharacter_GetActorDoingPlayerCommand(PlayerCharacter* se
 extern "C" void PlayerCharacter_GetAutoAimActor(PlayerCharacter* self, void* out);  // 140777b20
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" long long UIMessageQueue_HasMessage(void* queue, void* key, int id);  // 14116e0d0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void dtor_14179fb20();
 extern "C" const char* DAT_1420af488;
 extern "C" float DAT_1420b8640;
 extern "C" char* DAT_1421a05c0;
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" long long DAT_143250768;
-extern "C" int DAT_143250770;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct RefGuard {
     char* p;
@@ -97,15 +91,8 @@ void ActivateHandler::ProcessButton(ButtonEvent* buttonEvent /* src: GUESS (medi
 
 after_ref:
     if (0.0f == buttonEvent->value && 0.0f <= buttonEvent->heldDownSecs) {
-        if (ActivateHandler_ProcessButton_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&ActivateHandler_ProcessButton_guard);
-            if (ActivateHandler_ProcessButton_guard == -1) {
-                ActivateHandler_ProcessButton_static_data = 0;
-                crt_atexit(dtor_14179fb20);
-                crt_Init_thread_footer(&ActivateHandler_ProcessButton_guard);
-            }
-        }
-        if (!this->heldButtonActionSuccess && !(uint8_t)UIMessageQueue_HasMessage(g_pUIMessageQueue, &ActivateHandler_ProcessButton_static_data, 1)) {
+        static StaticFixedName menuName;
+        if (!this->heldButtonActionSuccess && !(uint8_t)UIMessageQueue_HasMessage(g_pUIMessageQueue, &menuName.data, 1)) {
             if (g_pPlayer->grabType == 1) {
                 sub_140751a30(g_pPlayer);
                 *(uint16_t*)&this->buttonHoldDebounceGrab = 0;

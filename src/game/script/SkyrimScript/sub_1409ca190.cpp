@@ -2,6 +2,7 @@
 // sub_1409ca190: release refcounted entry array (a2 callback per entry), optional table clear, reset counts.
 #include "types/MemoryManager.h"
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -78,7 +79,7 @@ extern "C" long long sub_1409ca190(Struct_1409ca190_self* self /* src: GUESS (hi
         }
         if (clearTable) {
             Struct_1409ca190_entry* table = (Struct_1409ca190_entry*)self->table;  // src: GUESS (medium) table to free
-            MemoryManager::Instance().Deallocate(table, false);  // MemoryManager::Deallocate
+            FreeGameBlock(table);  // MemoryManager::Deallocate
             self->capacity = 0;
             remaining = 0;
             self->table = 0;

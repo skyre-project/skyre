@@ -122,7 +122,7 @@ struct DispatchArg {
     int pad;
 };
 }
-extern "C" void BSPrecomputedNavmeshInfoPathMap_ClearPrecomputedPaths(void* p);  // 1411f0a70
+extern "C" void BSPrecomputedNavmeshInfoPathMap_ClearPrecomputedPaths(void* p) throw(...);  // 1411f0a70
 extern "C" void sub_1411f05f0(void* p);
 namespace {
 // Struct_1411f0590_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -251,14 +251,10 @@ void PrecomputedNavmeshInfoPathMap::PrecomputePathsFromRoadMarkers() {
 
 // sub_1404c8380  name: PrecomputedNavmeshInfoPathMap::~PrecomputedNavmeshInfoPathMap  // src: FO4_PDB (??1PrecomputedNavmeshInfoPathMap@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: low: score 7.3, 7.3 above the next one)
 // sub_1404c8380: call sub_1411f0a70(a1), then tail-jump to sub_1411f05f0(a1).
-void PrecomputedNavmeshInfoPathMap::Destruct_1404c8380() {
+void PrecomputedNavmeshInfoPathMap::Destruct_1404c8380() noexcept {
     SKD_FN(1404c8380);
     NavMeshInfoMap* self /* src: GUESS (medium) (file lives in NavMeshInfoMap dir) */ = (NavMeshInfoMap*)this;
-    try {
-        BSPrecomputedNavmeshInfoPathMap_ClearPrecomputedPaths(self);
-    } catch (...) {
-        throw;
-    }
+    BSPrecomputedNavmeshInfoPathMap_ClearPrecomputedPaths(self);
     sub_1411f05f0(self);
 }
 

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 
@@ -82,7 +83,7 @@ struct TargetObj {
     __forceinline ~TargetObj() {
         void* p60 = m60;
         if (p60) {
-            MemoryManager::Instance().Deallocate(p60, false);
+            FreeGameBlock(p60);
         }
         SubObj160* p88 = m88;
         if (p88) {

@@ -9,6 +9,7 @@
 #include "types/IOManager.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 namespace {
 // Struct_141170220_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -35,18 +36,16 @@ struct Struct_141170220_slot {
 static_assert(sizeof(Struct_141170220_slot) == 0x8, "Struct_141170220_slot layout");
 }
 extern "C" IOManager* DAT_14331f570;
-extern "C" void* BSScaleformMovieLoadTask_ctor(void* self, char* a3, void* a4, long long a5, int a6, float a7);
+
+MADE_BY_WITH(BSScaleformMovieLoadTask, 0x38, 14117f4b0, (void*, void*, __int64, int, float), "PEAX0_JHM");
 
 // sub_141170220  name: BSScaleformManager::UpdateRefCountedSlotAndNotify  // src: GUESS (confidence: low) (lazily allocates 0x38 object, swaps it into *slot with interlocked refcounts, then dispatches vslot )
 long long BSScaleformManager::UpdateRefCountedSlotAndNotify(void* slot__p, StatsMenu* initName /* src: GUESS (low) */, long long initParam /* src: GUESS (low) */, long long initParam2 /* src: GUESS (low) */, int initFlags /* src: GUESS (low) */, float initScale /* src: GUESS (low) */) {
     SKD_FN(141170220);
-    Struct_141170220_slot* slot /* src: GUESS (medium) */ = (Struct_141170220_slot*)slot__p;
+    Struct_141170220_slot* slot = (Struct_141170220_slot*)slot__p;  // src: GUESS (medium)
     Struct_141170220_obj* obj;  // src: GUESS (medium) // newly built 0x38-byte object, refcount at +8
     Struct_141170220_old* old;  // src: GUESS (medium) // previous occupant of *slot
-    // one-time init of the allocator before first use
-    obj = (Struct_141170220_obj*)MemoryManager::Instance().Allocate(0x38, 0, 0);
-    if (obj)
-        obj = (Struct_141170220_obj*)BSScaleformMovieLoadTask_ctor(obj, (char*)initName, (void*)initParam, initParam2, initFlags, initScale);
+    obj = (Struct_141170220_obj*)new made::BSScaleformMovieLoadTask((void*)(char*)initName, (void*)initParam, initParam2, initFlags, initScale);
     old = (Struct_141170220_old*)slot->loadTask;
     // swap the slot; take a ref on the new object and release the old one
     if ((char*)old != (char*)obj) {

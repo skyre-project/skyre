@@ -36,6 +36,7 @@
 #include "types/TESAttackDamageForm.h"
 #include "global_names.h"  // global names
 #include "types/TESValueForm.h"
+#include "second_base.h"
 
 namespace {
 // Struct_14028c330_refForm: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -128,18 +129,6 @@ struct Struct_140289810_rangeData {
 static_assert(sizeof(Struct_140289810_rangeData) == 0x38, "Struct_140289810_rangeData layout");
 }
 
-namespace {
-// Struct_14028d7f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14028d7f0_self {
-    unsigned char _pad_0[0xAE];
-    char weaponFlags;  // AE  src: GUESS (medium)
-    unsigned char _pad_AF[0x19];
-    void* model;  // C8  src: GUESS (low)
-    unsigned char _pad_D0[0x38];
-    void* dispatchObj;  // 108  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14028d7f0_self) == 0x110, "Struct_14028d7f0_self layout");
-}
 extern "C" char DAT_1417e1430[];
 extern "C" char DAT_14180c3b8[];
 extern "C" char DAT_14181a620[];
@@ -1184,8 +1173,8 @@ void TESObjectWEAP::LoadGame(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
 void TESObjectWEAP::QueueModelsImpl(Opaque_14028d7f0_payload__p* payload__p /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, QueuedFile* ctx /* src: GUESS (low) */) {
     clib::BSScrapArray<void>* payload = (clib::BSScrapArray<void>*)payload__p;
     SKD_FN(14028d7f0);
-    Struct_14028d7f0_self* self /* src: GUESS (low) */ = (Struct_14028d7f0_self*)this;
-    if ((self->weaponFlags & 4) != 0 && self->model) {
+    const WholeObject<TESObjectWEAP, 0xF0> self(this);  // called through the BGSPreloadable part at F0
+    if (((char)self->weaponData.flags & 4) != 0 && self->scopeArt) {
         Arg arg = {0u, 3u, 0x1010001};  // src: GUESS (low)
         if (payload->data == 0) {
             BSQueuedResourceCollection* resource;  // src: GUESS (medium)
@@ -1212,9 +1201,9 @@ void TESObjectWEAP::QueueModelsImpl(Opaque_14028d7f0_payload__p* payload__p /* s
                     ((PolymorphicObject*)oldResource)->DeletingDtor(1);
             }
         }
-        TESModelDB_TESQueuedHandles_AddRequest(payload->data, self->model, &arg);
+        TESModelDB_TESQueuedHandles_AddRequest(payload->data, self->scopeArt, &arg);
     }
-    Struct_14028d7f0_dispatchObj* dispatchObj = (Struct_14028d7f0_dispatchObj*)self->dispatchObj;  // src: GUESS (medium)
+    Struct_14028d7f0_dispatchObj* dispatchObj = (Struct_14028d7f0_dispatchObj*)self->impactDataSet;  // src: GUESS (medium)
     if (dispatchObj) {
         BGSPreloadable* dispatchSub = (BGSPreloadable*)&dispatchObj->preloadable;  // src: GUESS (medium) [retyped dispatchSub -> BGSPreloadable: GUESS (confidence: medium), read off the code]
         ((void (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)dispatchSub)->QueueModelsImpl)(dispatchSub, payload, flags, ctx);

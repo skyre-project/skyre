@@ -30,7 +30,7 @@ static_assert(sizeof(TESFullName_vtbl) == 0x30, "TESFullName vtable");
 struct TESFullName : public BaseFormComponent {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~TESFullName();                      // slot 000
-    virtual SKD_METHOD void InitializeDataComponent() override; // slot 001  sub_1401e81f0
+    virtual __declspec(noinline) void InitializeDataComponent() override; // slot 001  sub_1401e81f0
     virtual void ClearDataComponent() override;         // slot 002  retail: sub_1401e82c0
     virtual SKD_METHOD void CopyComponent(BaseFormComponent* rhs /* src: COMMONLIB (vtable slot 0x3 parameter a_rhs) */) override; // slot 003  sub_1401e82d0
     virtual uint32_t GetFullNameLength();               // slot 004

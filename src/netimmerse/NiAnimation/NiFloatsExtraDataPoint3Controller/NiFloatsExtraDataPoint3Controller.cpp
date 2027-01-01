@@ -15,6 +15,7 @@
 #include "types/NiBlendPoint3Interpolator.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 struct Struct_140f7d2e0_node;
@@ -58,36 +59,33 @@ extern "C" char DAT_141a59278[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 extern "C" int DAT_14369a278;
+
+namespace made {
 namespace {
-struct TagScope_140f7cfa0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140f7cfa0(unsigned* s) : slot(s), old(*s) { *s = 0x3F; }
-    ~TagScope_140f7cfa0() { *slot = old; }
+struct NiFloatsExtraDataPoint3Controller : NewObject<0x70> {
+    __forceinline NiFloatsExtraDataPoint3Controller() {
+        ::NiFloatsExtraDataPoint3Controller* obj = (::NiFloatsExtraDataPoint3Controller*)this;  // src: GUESS (medium)
+        obj->CControlRectTracker();  // src: GUESS (low)
+        (*(const NiFloatsExtraDataPoint3Controller_vtbl**)(obj)) = (const NiFloatsExtraDataPoint3Controller_vtbl*)NiFloatsExtraDataPoint3Controller_vftable;
+        obj->floatsExtraDataIndex = -1;
+        *(int64_t*)&obj->ctlrID = 0;
+    }
 };
 }
+}  // namespace made
 
 // sub_140f7cd60  name: NiFloatsExtraDataPoint3Controller::CreateClone  // src: FO4_PDB (NiFloatsExtraDataPoint3Controller::CreateClone, vttail_end sim 0.68)
 // sub_140f7cd60: TLS-tag-guarded alloc+construct of NiFloatsExtraDataPoint3Controller, then init from a1
 NiFloatsExtraDataPoint3Controller* NiFloatsExtraDataPoint3Controller::Clone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f7cd60);
     AutoMemContext tag(MC_GB_ANIMATION);  // src: GUESS (low) (RAII guard around the allocation)
-    NiFloatsExtraDataPoint3Controller* obj = (NiFloatsExtraDataPoint3Controller*)MemoryManager::Instance().Allocate(0x70u, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        obj->CControlRectTracker();  // src: GUESS (low)
-        (*(const NiFloatsExtraDataPoint3Controller_vtbl**)(obj)) = (const NiFloatsExtraDataPoint3Controller_vtbl*)NiFloatsExtraDataPoint3Controller_vftable;
-        obj->floatsExtraDataIndex = -1;
-        *(int64_t*)&obj->ctlrID = 0;
-    } else {
-        obj = nullptr;
-    }
+    NiFloatsExtraDataPoint3Controller* obj = (NiFloatsExtraDataPoint3Controller*)new made::NiFloatsExtraDataPoint3Controller;  // src: GUESS (medium)
     NiExtraDataController_CopyMembers(this, obj, kCloning);  // src: GUESS (low)
     obj->floatsExtraDataIndex = this->floatsExtraDataIndex;
     return obj;
 }
 
 // sub_140f7ce70  name: NiFloatsExtraDataPoint3Controller::LoadBinary  // src: FO4_PDB (NiFloatsExtraDataPoint3Controller::LoadBinary, vttail_end sim 0.89)
-// sub_140f7ce70: calls sub_140f96df0, then the fn ptr at obj+0x10 (obj = a2->[0x298]) with (obj, a1+0x60, 4, &v, 1); adds result to obj->[+8].
 void NiFloatsExtraDataPoint3Controller::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f7ce70);
     this->NiExtraDataController::LoadBinary(kStream);
@@ -96,10 +94,9 @@ void NiFloatsExtraDataPoint3Controller::LoadBinary(NiStream* kStream /* name src
 }
 
 // sub_140f7cef0  name: NiFloatsExtraDataPoint3Controller::SaveBinary  // src: FO4_PDB (order: between 140f7ce70 and 140f7cf50; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 62, here 79)
-// sub_140f7cef0: calls sub_140f96e90, then vfunc+0x18 on a2->[0x2a0] with (a1+0x60, 4, &v, 1) and adds the result into obj->[+8].
-void NiFloatsExtraDataPoint3Controller::LoadBinary_140f7cef0(NiStream* ctx /* src: GUESS (low) */) {
+void NiFloatsExtraDataPoint3Controller::SaveBinary_140f7cef0(NiStream* ctx /* src: GUESS (low) */) {
     SKD_FN(140f7cef0);
-    this->LoadBinary_140f96e90(ctx);
+    this->SaveBinary_140f96e90(ctx);
     NiStreamSaveBinary(*ctx, this->floatsExtraDataIndex);
 }
 
@@ -295,20 +292,26 @@ NiFloatsExtraDataPoint3Controller* NiFloatsExtraDataPoint3Controller::DeletingDt
     return this;
 }
 
+namespace made {
+namespace {
+struct NiFloatsExtraDataPoint3Controller_2 : NewObject<0x70> {
+    __forceinline NiFloatsExtraDataPoint3Controller_2() {
+        ::NiFloatsExtraDataPoint3Controller* ctrl = (::NiFloatsExtraDataPoint3Controller*)this;  // src: GUESS (low)
+        ctrl->CControlRectTracker();  // src: GUESS (low)
+        (*(void**)ctrl) = NiFloatsExtraDataPoint3Controller_vftable;
+        ctrl->floatsExtraDataIndex = -1;
+        *(int64_t*)&ctrl->ctlrID = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f7cfa0  name: NiFloatsExtraDataPoint3Controller::CreateObject  // src: FO4_PDB (NiFloatsExtraDataPoint3Controller::CreateObject, grow rv6 G3)
 // Allocates and initializes a NiFloatsExtraDataPoint3Controller under a TLS tag scope; returns it or null.
 // static
 NiFloatsExtraDataPoint3Controller* NiFloatsExtraDataPoint3Controller::CreateObject() {
     SKD_FN(140f7cfa0);
-    unsigned* tagSlot = &tls_memContext;  // src: GUESS (low)
-    TagScope_140f7cfa0 scope(tagSlot);
-    NiFloatsExtraDataPoint3Controller* ctrl = (NiFloatsExtraDataPoint3Controller*)MemoryManager::Instance().Allocate(0x70ULL, 0u, false);  // src: GUESS (medium)
-    if (ctrl) {
-        ctrl->CControlRectTracker();  // src: GUESS (low)
-        (*(void**)ctrl) = NiFloatsExtraDataPoint3Controller_vftable;
-        ctrl->floatsExtraDataIndex = -1;
-        *(int64_t*)&ctrl->ctlrID = 0;
-        return ctrl;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_ANIMATION);
+    NiFloatsExtraDataPoint3Controller* ctrl = (NiFloatsExtraDataPoint3Controller*)new made::NiFloatsExtraDataPoint3Controller_2;  // src: GUESS (low)
+    return ctrl;
 }

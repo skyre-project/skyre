@@ -11,7 +11,7 @@ struct NiStringPalette;  // classhdr: method type
 struct NiControllerSequence__IDTag {
     SKD_METHOD long long Destruct_140f5b0e0();          // sub_140f5b0e0
     SKD_METHOD long long RegisterStreamables(NiStream* visitor /* src: FO4_PDB */ /* src: GUESS (medium) */); // sub_140f56fd0
-    SKD_METHOD void* SaveBinary(NiStream* kStream /* name src: FO4_PDB */); // sub_140f570a0
+    SKD_METHOD void LoadBinary_140f570a0(NiStream* kStream /* name src: FO4_PDB */); // sub_140f570a0
     SKD_METHOD void HandleDeprecatedExtraData(NiStringPalette* stringTable /* src: GUESS (medium) */); // sub_140f57100
     SKD_METHOD __int64 ClearValues();                   // sub_140f5b5c0
     SKD_METHOD char** IDTag();                          // sub_140f5b430

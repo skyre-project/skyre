@@ -108,19 +108,25 @@ struct TagScope_140faa060 {
 };
 }
 
+MADE_BY(NiPSysModifier, 0x38, 140fa12b0);
+namespace made {
+namespace {
+struct NiPSysColliderManager_2 : NiPSysModifier {
+    __forceinline NiPSysColliderManager_2() {
+        ::NiPSysColliderManager* created = (::NiPSysColliderManager*)this;  // src: GUESS (low)
+        (*(void**)created) = NiPSysColliderManager_vftable;
+        created->colliders = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140fa99c0  name: NiPSysColliderManager::CreateClone  // src: FO4_PDB (NiPSysColliderManager::CreateClone, vttail_end sim 0.81)
 // sub_140fa99c0: TLS-tagged allocation of a 0x38 NiPSysColliderManager-like object, then refcounted source attach.
 NiPSysColliderManager* NiPSysColliderManager::CreateClone(char* cloning /* src: GUESS (medium) */) {
     SKD_FN(140fa99c0);
     AutoMemContext ts(MC_GB_PARTICLES);
-    NiPSysColliderManager* created = (NiPSysColliderManager*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
-    if (created) {
-        created->Construct_140fa12b0();  // src: GUESS (low)
-        (*(void**)created) = NiPSysColliderManager_vftable;
-        created->colliders = 0;
-    } else {
-        created = 0;
-    }
+    NiPSysColliderManager* created = (NiPSysColliderManager*)new made::NiPSysColliderManager_2;  // src: GUESS (low)
     this->CopyMembers(created, cloning);  // src: GUESS (low)
     NiPSysCollider* src = this->colliders;
     if (src) {
@@ -138,16 +144,14 @@ NiPSysColliderManager* NiPSysColliderManager::CreateClone(char* cloning /* src: 
 }
 
 // sub_140fa9b60  name: NiPSysColliderManager::LoadBinary  // src: FO4_PDB (NiPSysColliderManager::LoadBinary, vttail_end sim 1.00)
-// sub_140fa9b60: calls sub_140fa0f40((NiPSysModifier*)a1, a2) then tail-jumps to sub_140ee50f0(a2).
 void NiPSysColliderManager::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fa9b60);
-    // Base-class LoadBinary runs first, then the stream is handed to the tail call.
     this->NiPSysModifier::LoadBinary(stream);
     return NiStream_ReadLinkID((char*)stream);
 }
 
 // sub_140fa9b90  name: NiPSysColliderManager::LinkObject  // src: FO4_PDB (NiPSysColliderManager::LinkObject, vttail_end sim 0.92)
-__int64 NiPSysColliderManager::LinkObject_140fa9b90(NiStream* stream /* src: GUESS (high) */) {
+void NiPSysColliderManager::LinkObject_140fa9b90(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fa9b90);
     this->NiPSysModifier::LinkObject(stream);
     __int64 linked = (__int64)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium) linked object from stream
@@ -159,10 +163,9 @@ __int64 NiPSysColliderManager::LinkObject_140fa9b90(NiStream* stream /* src: GUE
         if (oldCollider) {
             linked = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldCollider->_refCount, -1);
             if ((unsigned int)linked == 1)
-                return ((__int64 (*)(volatile long*))(*(NiPSysCollider_vtbl**)(oldCollider))->DeleteThis)((volatile long*)oldCollider);
+                ((__int64 (*)(volatile long*))(*(NiPSysCollider_vtbl**)(oldCollider))->DeleteThis)((volatile long*)oldCollider);
         }
     }
-    return linked;  // src: GUESS (low)
 }
 
 // sub_140fa9bf0  name: NiPSysColliderManager::RegisterStreamables  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1a of NiObject; 107 of 109 other sourced functions in this slot have the name)
@@ -180,11 +183,9 @@ bool NiPSysColliderManager::RegisterStreamables(NiStream* stream /* src: GUESS (
 }
 
 // sub_140fa9c40  name: NiPSysColliderManager::SaveBinary  // src: FO4_PDB (NiPSysColliderManager::SaveBinary, obj order: same position between paired neighbours, sim 0.92)
-// sub_140fa9c40: call sub_140fa1090((NiPSysModifier*)a1, a2), then tail-dispatch a2->vfunc[+0x60](a2, a1->[+0x30]).
 void NiPSysColliderManager::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fa9c40);
     this->NiPSysModifier::SaveBinary(stream);
-    // Tail-dispatch to the stream's SaveLinkID slot, passing the collider stored at +0x30.
     return (void)(stream->SaveLinkID(this->colliders));
 }
 
@@ -309,7 +310,6 @@ NiPSysColliderManager* NiPSysColliderManager::DeletingDtor(unsigned int deleteFl
     return this;
 }
 
-MADE_BY(NiPSysModifier, 0x38, 140fa12b0);
 namespace made {
 namespace {
 struct NiPSysColliderManager : NiPSysModifier {

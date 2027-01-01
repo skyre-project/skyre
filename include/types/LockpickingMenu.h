@@ -70,9 +70,14 @@ struct LockpickingMenu : public IMenu, public MenuEventHandler, public BSTEventS
     float pickAngle;                          // DC
     float lockAngle;                          // E0
     float damagePickAngle;                    // E4
-    float unkE8;                              // E8
-    clib::BSSoundHandle unkEC;                // EC  BSSoundHandle
-    float unkF8;                              // F8
+    float sixaxisPickAnchor;                  // E8  // src: GUESS (confidence: high) (tilt of the controller when picking began; 0 = not taken yet) (old: unkE8)
+    float sixaxisLockAnchor;                  // EC  // src: GUESS (confidence: high) (tilt of the controller when turning the lock began; 0 = not taken yet) (old: unkEC, a sound handle)
+    float sixaxisLockOffset;                  // F0  // src: GUESS (confidence: high) (largest tilt away from sixaxisLockAnchor so far)
+    bool isSixaxisLeftEngaged;                // F4  // src: GUESS (confidence: high) (set while the SixaxisEngageLockL button is held)
+    bool isSixaxisRightEngaged;               // F5  // src: GUESS (confidence: high) (set while the SixaxisEngageLockR button is held)
+    bool skipNextSixaxisPick;                 // F6  // src: GUESS (confidence: medium) (when set, the next tilt of the pick is ignored and the flag cleared)
+    uint8_t padF7;                            // F7  std::uint8_t
+    float sixaxisStartPickAngle;              // F8  // src: GUESS (confidence: high) (pickAngle when sixaxisPickAnchor was taken; the tilt is added to it) (old: unkF8)
     float pickBreakSecs;                      // FC  // src: FO4_PDB (confidence: high) LockpickingMenu::fPickBreakSecs (pick health divisor in DamageLockpick, set from GetPickBreakSeconds in both games)
     float pickTensionSoundHandle;             // 100  // src: FO4_PDB (confidence: high) LockpickingMenu::hPickTensionSound (tension sound stopped, played and released in the same functions)
     uint32_t unk104;                          // 104  std::uint32_t
@@ -167,9 +172,10 @@ static_assert(offsetof(LockpickingMenu, lockKeyTime) == 0xD8, "LockpickingMenu l
 static_assert(offsetof(LockpickingMenu, pickAngle) == 0xDC, "LockpickingMenu layout");
 static_assert(offsetof(LockpickingMenu, lockAngle) == 0xE0, "LockpickingMenu layout");
 static_assert(offsetof(LockpickingMenu, damagePickAngle) == 0xE4, "LockpickingMenu layout");
-static_assert(offsetof(LockpickingMenu, unkE8) == 0xE8, "LockpickingMenu layout");
-static_assert(offsetof(LockpickingMenu, unkEC) == 0xEC, "LockpickingMenu layout");
-static_assert(offsetof(LockpickingMenu, unkF8) == 0xF8, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, sixaxisPickAnchor) == 0xE8, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, sixaxisLockAnchor) == 0xEC, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, isSixaxisLeftEngaged) == 0xF4, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, sixaxisStartPickAngle) == 0xF8, "LockpickingMenu layout");
 static_assert(offsetof(LockpickingMenu, pickBreakSecs) == 0xFC, "LockpickingMenu layout");
 static_assert(offsetof(LockpickingMenu, pickTensionSoundHandle) == 0x100, "LockpickingMenu layout");
 static_assert(offsetof(LockpickingMenu, unk104) == 0x104, "LockpickingMenu layout");

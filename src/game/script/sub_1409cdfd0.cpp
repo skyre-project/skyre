@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -78,7 +79,7 @@ extern "C" long long sub_1409cdfd0(Struct_1409cdfd0_slotTable* slotTable /* src:
         }
         if (freeArray) {
             Struct_1409cdfd0_arrayToFree* arrayToFree = (Struct_1409cdfd0_arrayToFree*)slotTable->arrayToFree;  // src: GUESS (medium) (slot array base)
-            MemoryManager::Instance().Deallocate(arrayToFree, false);  // MemoryManager::Deallocate
+            FreeGameBlock(arrayToFree);  // MemoryManager::Deallocate
             slotTable->capacity = 0;
             remaining = 0;
             slotTable->arrayToFree = 0;

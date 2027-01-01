@@ -2470,24 +2470,20 @@ LABEL_40:
 void BSPathSmootherPOVSearch::ClearPOVList() {
     SKD_FN(141238da0);
     BSPathSmootherPOVSearch* self /* src: GUESS (high) */ = (BSPathSmootherPOVSearch*)this;
-    try {
-        ScrapArray_Clear_3ce60(&self->leftPOVs, true);
-        ScrapArray_Clear_3ce60(&self->rightPOVs, true);
-        ScrapArray_Clear_3ce60(&self->avoidNodePOVs, true);
-        ScrapArray_Clear_3ce60(&self->startEdgeHelperPOVs, true);
-        ScrapArray_Clear_3ce60(&self->goalEdgeHelperPOVs, true);
-        ScrapArray_Clear_3ce60(&self->avoidNodeHelpers, true);
-        unsigned long long oldPtrE0 = (*(unsigned long long*)&self->startPov);  // src: GUESS (low) pointer value read before release
-        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) heap manager lookup result
-        heap->Deallocate(oldPtrE0);  // ScrapHeap::Deallocate
-        (*(unsigned long long*)&self->startPov) = 0;
-        unsigned long long oldPtrE8 = (*(unsigned long long*)&self->goalPov);  // src: GUESS (low) pointer value read before release
-        ScrapHeap* heap2 = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) heap manager lookup result
-        heap2->Deallocate(oldPtrE8);  // ScrapHeap::Deallocate
-        (*(unsigned long long*)&self->goalPov) = 0;
-    } catch (...) {
-        throw;
-    }
+    ScrapArray_Clear_3ce60(&self->leftPOVs, true);
+    ScrapArray_Clear_3ce60(&self->rightPOVs, true);
+    ScrapArray_Clear_3ce60(&self->avoidNodePOVs, true);
+    ScrapArray_Clear_3ce60(&self->startEdgeHelperPOVs, true);
+    ScrapArray_Clear_3ce60(&self->goalEdgeHelperPOVs, true);
+    ScrapArray_Clear_3ce60(&self->avoidNodeHelpers, true);
+    unsigned long long oldPtrE0 = (*(unsigned long long*)&self->startPov);  // src: GUESS (low) pointer value read before release
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) heap manager lookup result
+    heap->Deallocate(oldPtrE0);  // ScrapHeap::Deallocate
+    (*(unsigned long long*)&self->startPov) = 0;
+    unsigned long long oldPtrE8 = (*(unsigned long long*)&self->goalPov);  // src: GUESS (low) pointer value read before release
+    ScrapHeap* heap2 = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) heap manager lookup result
+    heap2->Deallocate(oldPtrE8);  // ScrapHeap::Deallocate
+    (*(unsigned long long*)&self->goalPov) = 0;
 }
 
 // sub_141238eb0  name: BSPathSmootherPOVSearch::AddStartPOV  // src: FO4_PDB (order: between 141238da0 and 141238fb0; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 235, here 250)

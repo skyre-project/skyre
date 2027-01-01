@@ -116,7 +116,6 @@ struct NiPSysAirFieldModifier : public NiPSysFieldModifier {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiPSysAirFieldModifier* CreateClone(__int64 kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_140fa49a0
     SKD_METHOD NiPSysAirFieldModifier* Construct_140fa4ef0(const char* name /* src: GUESS (low) */, void* node /* src: GUESS (low) */, float minRange /* src: GUESS (low) */, float maxRange /* src: GUESS (low) */, char flagA /* src: GUESS (low) */, float weight /* src: GUESS (low) */, void* particleSystem /* src: GUESS (low) */, float strength /* src: GUESS (low) */, float falloff /* src: GUESS (low) */, char mode /* src: GUESS (low) */, char flagB /* src: GUESS (low) */, char flagC /* src: GUESS (low) */, float drag /* src: GUESS (low) */); // sub_140fa4ef0
-    SKD_METHOD unsigned long long ProcessClone(NiCloningProcess* table /* src: GUESS (low) */);  // sub_140fa5670
     SKD_METHOD NiPSysAirFieldModifier* Construct_140fa5750(); // sub_140fa5750
     SKD_METHOD NiPSysAirFieldModifier* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fa5ed0
     SKD_METHOD long long CopyMembers(NiPSysAirFieldModifier* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */);          // sub_140fa4a70

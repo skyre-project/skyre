@@ -14,6 +14,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 namespace {
 // Struct_140f93e40_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -31,7 +32,6 @@ struct Struct_140f93e40_elems {
 };
 static_assert(sizeof(Struct_140f93e40_elems) == 0x10, "Struct_140f93e40_elems layout");
 }
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr /* src: GUESS (medium) first element */, unsigned long long size /* src: GUESS (medium) element size */, unsigned long long count /* src: GUESS (medium) element count */, void(__cdecl* ctor)(void*) /* src: GUESS (low) */, void(__cdecl* dtor)(void*) /* src: GUESS (low) */);
 extern "C" void NiFloatKey_LoadBinary(char* elem /* src: GUESS (medium) element being loaded */, NiStream* self /* src: GUESS (medium) stream owner */);
 extern "C" void sub_140f94820(void* elem /* src: GUESS (low) */);
 extern "C" void EmptyFunction_94830(void* elem /* src: GUESS (low) */);
@@ -87,26 +87,15 @@ struct Key1C_140f94600 {
 };
 }
 
+MADE_BY_ARRAY(NiTCBFloatKey, 0x1C, 140f94820, 140f94830);
+
 // sub_140f93e40  name: NiTCBFloatKey::CreateFromStream  // src: FO4_PDB (?CreateFromStream@NiTCBFloatKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 13.8, gap 11.3)
 // sub_140f93e40: allocate count*0x1c+8 bytes (count stored at head), placement-init 0x1c-byte elements, and stream-read three 4-byte fields per element.
 // static
 void* NiTCBFloatKey::CreateFromStream(NiStream* self, unsigned int count /* src: GUESS (high) */) {
     SKD_FN(140f93e40);
     u64 remaining = count;  // src: GUESS (medium) loop counter
-    u64 mulHi;  // src: GUESS (medium) high half of 128-bit product
-    unsigned long long elemBytes = _umul128(0x1cULL, count, &mulHi);  // src: GUESS (medium) 0x1c * count
-    if (mulHi) elemBytes = 0xFFFFFFFFFFFFFFFFULL;  // saturate on overflow
-    u64 allocSize = elemBytes + 8;  // src: GUESS (medium) count header + elements
-    if (allocSize < elemBytes) allocSize = 0xFFFFFFFFFFFFFFFFULL;
-    Struct_140f93e40_block* block = (Struct_140f93e40_block*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium) raw allocation
-    Struct_140f93e40_elems* elems;  // src: GUESS (medium) first element, after count header
-    if (block) {
-        block->count = count;
-        elems = (Struct_140f93e40_elems*)&block->keys;
-        EHVectorConstructorIterator(elems, 0x1c, count, sub_140f94820, EmptyFunction_94830);  // src: GUESS (low)
-    } else {
-        elems = 0;
-    }
+    Struct_140f93e40_elems* elems = (Struct_140f93e40_elems*)new made::NiTCBFloatKey[count];  // src: GUESS (low)
     if (count) {
         char* cursor = (char*)&elems->continuity;  // src: GUESS (medium) points at field 2 of current element
         do {
@@ -126,7 +115,6 @@ void NiTCBFloatKey::LoadBinary(NiStream* niStream /* src: GUESS (medium) */) {
     SKD_FN(140f93fc0);
     char* self /* src: GUESS (medium) */ = (char*)this;
     ((void (*)(void* a, NiStream* b))NiFloatKey_LoadBinary)(self, niStream);
-    // _readFn is a raw function pointer stored in the stream object, not a vtable slot
     NiStreamLoadBinary(*niStream, (unsigned int*)(self + 8), 1);  // src: GUESS (medium)
     NiStreamLoadBinary(*niStream, (unsigned int*)(self + 0xC), 1);  // src: GUESS (medium)
     NiStreamLoadBinary(*niStream, (unsigned int*)(self + 0x10), 1);
@@ -140,20 +128,11 @@ void NiTCBFloatKey::SaveToStream(NiStream* self /* src: GUESS (medium) */, void*
     if (recordCount) {
         char* cursor = (char*)&records->continuity;  // src: GUESS (medium) first 0x1C record field block, +0xC points at the 3 ints
         unsigned int remaining = recordCount;  // src: GUESS (medium) loop counter
-        int readSize;  // src: GUESS (low) byte count passed to the stream vtable
         do {
             NiFloatKey_SaveBinary(self, cursor - 0xC);
-            Struct_140f6ebf0* stream = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium) stream object from +0x2A0
-            readSize = 4;
-            int bytesRead = (((int (*)(void*, void*, int, int*, int))stream->writeFunction))(stream, cursor - 4, 4, &readSize, 1);  // src: GUESS (medium) byte count returned by stream read
-            readSize = 4;
-            stream->position += bytesRead;
-            Struct_140f6ebf0* stream2 = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium) same stream object reloaded
-            int bytesRead2 = (((int (*)(void*, void*, int, int*, int))stream2->writeFunction))(stream2, cursor, 4, &readSize, 1);  // src: GUESS (medium) byte count returned by stream read
-            readSize = 4;
-            stream2->position += bytesRead2;
-            Struct_140f6ebf0* stream3 = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium) same stream object reloaded
-            stream3->position += (((int (*)(void*, void*, int, int*, int))stream3->writeFunction))(stream3, cursor + 4, 4, &readSize, 1);
+            NiStreamSaveBinary(*self, *(float*)(cursor - 4));
+            NiStreamSaveBinary(*self, *(float*)cursor);
+            NiStreamSaveBinary(*self, *(float*)(cursor + 4));
             cursor += 0x1C;
             --remaining;
         } while (remaining);
@@ -161,24 +140,13 @@ void NiTCBFloatKey::SaveToStream(NiStream* self /* src: GUESS (medium) */, void*
 }
 
 // sub_140f94180  name: NiTCBFloatKey::SaveBinary  // src: LE_MAP (?SaveBinary@NiTCBFloatKey@@KAXAAVNiStream@@PAVNiAnimationKey@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140f94180: init call, then three virtual calls (vtbl+0x18) on this->+0x2a0, accumulating results into obj+8.
 // static
-int NiTCBFloatKey::SaveBinary(NiStream* self /* src: GUESS (medium) */, char* data /* src: GUESS (low) */) {
+void NiTCBFloatKey::SaveBinary(NiStream* self /* src: GUESS (medium) */, char* data /* src: GUESS (low) */) {
     SKD_FN(140f94180);
     NiFloatKey_SaveBinary(self, data);  // base init: NiAnimation::LoadBinary
-    Struct_140f6ebf0* child1 = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium)
-    int size = 4;  // src: GUESS (low) out-size for the call
-    int res1 = (((int (*)(void*, void*, int, int*, int))child1->writeFunction))(child1, data + 8, 4, &size, 1);  // src: GUESS (medium)
-    size = 4;
-    child1->position += res1;
-    Struct_140f6ebf0* child2 = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium)
-    int res2 = (((int (*)(void*, void*, int, int*, int))child2->writeFunction))(child2, data + 0xC, 4, &size, 1);  // src: GUESS (medium)
-    size = 4;
-    child2->position += res2;
-    Struct_140f6ebf0* child3 = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium)
-    int res3 = (((int (*)(void*, void*, int, int*, int))child3->writeFunction))(child3, data + 0x10, 4, &size, 1);  // src: GUESS (medium)
-    child3->position += res3;
-    return res3;  // src: GUESS (low)
+    NiStreamSaveBinary(*self, *(float*)(data + 8));
+    NiStreamSaveBinary(*self, *(float*)(data + 0xC));
+    NiStreamSaveBinary(*self, *(float*)(data + 0x10));
 }
 
 // sub_140f94380  name: NiTCBFloatKey::Insert  // src: FO4_PDB (?Insert@NiTCBFloatKey@@KA_NMAEAPEAVNiAnimationKey@@AEAI@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)

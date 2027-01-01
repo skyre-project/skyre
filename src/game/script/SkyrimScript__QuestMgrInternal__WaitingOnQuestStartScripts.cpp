@@ -54,17 +54,6 @@ struct Struct_1409c83f0_p {
 static_assert(sizeof(Struct_1409c83f0_p) == 0x1C, "Struct_1409c83f0_p layout");
 }
 namespace {
-// Struct_1409c83f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409c83f0_a1 {
-    unsigned char _pad_0[0x8];
-    Struct_1409c83f0_unk08_el* entries;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned int count;  // 18  src: GUESS (low)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_1409c83f0_a1) == 0x20, "Struct_1409c83f0_a1 layout");
-}
-namespace {
 // Struct_1409c83f0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409c83f0_arr {
     Struct_1409c83f0_data* entries;  // 00  src: GUESS (medium)
@@ -156,12 +145,11 @@ struct ScopedVariant {
 // sub_1409c83f0: processes pending script query entries, updating or invoking completion callbacks, then clears the array
 void SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts::ResumeAllScripts(TESForm* quest /* src: GUESS (medium) */, bool checkStage /* src: GUESS (medium) */, bool forceResume /* src: GUESS (medium) */) {
     SKD_FN(1409c83f0);
-    Struct_1409c83f0_a1* waitingScripts = (Struct_1409c83f0_a1*)this;
     unsigned int idx = 0;
-    if (waitingScripts->count != 0) {
+    if (this->count != 0) {
         bool not_a4 = !forceResume;
         do {
-            Entry* entry = (Entry*)(waitingScripts->entries)[(size_t)idx].unk00;
+            Entry* entry = (Entry*)((Struct_1409c83f0_unk08_el*)this->entries)[(size_t)idx].unk00;
             unsigned int stageId = entry->field4;
             bool res = not_a4;
 
@@ -207,13 +195,13 @@ void SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts::ResumeAllScript
 
         next_iter:
             ++idx;
-        } while (idx < waitingScripts->count);
+        } while (idx < this->count);
     }
 
-    Struct_1409c83f0_arr* arr = (Struct_1409c83f0_arr*)&waitingScripts->entries;
+    Struct_1409c83f0_arr* arr = (Struct_1409c83f0_arr*)&this->entries;
     Struct_1409c83f0_data* data = arr->entries;
     if (data) {
-        unsigned int count = waitingScripts->count;
+        unsigned int count = this->count;
         if (count) {
             void** pObj = (void**)&data->unk10;
             size_t rem = count;

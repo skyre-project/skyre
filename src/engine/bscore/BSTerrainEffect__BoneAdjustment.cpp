@@ -15,16 +15,6 @@ struct Struct_1404b6b40_self_unk28 {
 };
 static_assert(sizeof(Struct_1404b6b40_self_unk28) == 0xA8, "Struct_1404b6b40_self_unk28 layout");
 }
-namespace {
-// Struct_1404b6b40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404b6b40_self {
-    unsigned char _pad_0[0x28];
-    Struct_1404b6b40_self_unk28* bone;  // 28  // src: FO4_PDB (confidence: medium) (BSTerrainEffect::BoneAdjustment::pBone)
-    float height;                        // 30  src: GUESS (medium)
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_1404b6b40_self) == 0x38, "Struct_1404b6b40_self layout");
-}
 extern "C" TES* DAT_1432303b8;
 struct TES;
 extern "C" const clib::NiPoint3 DAT_1420ced68;
@@ -66,11 +56,10 @@ __forceinline clib::NiMatrix3 RotationAbout(const clib::NiPoint3& axis, float an
 // sub_1404b6b40: calls sub_1401a53d0 with this->[0x28]+0xa0 and stores (out - a2) into this->[0x30]
 char BSTerrainEffect__BoneAdjustment::SampleHeight(float offset /* src: GUESS (low) */) {
     SKD_FN(1404b6b40);
-    Struct_1404b6b40_self* self /* src: GUESS (medium) */ = (Struct_1404b6b40_self*)this;
     float landHeight;  // src: GUESS (medium)  // land height output of TES::GetLandHeight
     // TES::GetLandHeight writes the land height to landHeight and returns a success flag
-    char found = g_tes->GetLandHeight((float*)&self->bone->unkA0, (unsigned*)&landHeight);  // src: GUESS (low)
-    self->height = landHeight - offset;
+    char found = g_tes->GetLandHeight((float*)&((Struct_1404b6b40_self_unk28*)this->bone)->unkA0, (unsigned*)&landHeight);  // src: GUESS (low)
+    this->height = landHeight - offset;
     return found;  // src: GUESS (low)
 }
 

@@ -135,7 +135,6 @@ NiObject* BSLightingShaderPropertyFloatController::CreateClone(void* kCloning /*
 }
 
 // sub_14157aa00  name: BSLightingShaderPropertyFloatController::LoadBinary  // src: FO4_PDB (BSLightingShaderPropertyFloatController::LoadBinary, vttail_end sim 0.89)
-// sub_14157aa00: calls sub_140f97ee0, then vtable[+0x10] on a2->0x298 with a1+0x50, accumulates into obj+8.
 void BSLightingShaderPropertyFloatController::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(14157aa00);
     NiFloatInterpController_LoadBinary((char*)this, (char*)kStream);
@@ -144,21 +143,18 @@ void BSLightingShaderPropertyFloatController::LoadBinary(NiStream* kStream /* na
 }
 
 // sub_14157aa60  name: BSLightingShaderPropertyFloatController::LinkObject  // src: FO4_PDB (BSLightingShaderPropertyFloatController::LinkObject, vttail_end sim 0.86)
-long long BSLightingShaderPropertyFloatController::LinkObject(BSStream* kStream /* name src: FO4_PDB */ /* src: GUESS (low) */) {
+void BSLightingShaderPropertyFloatController::LinkObject(BSStream* kStream /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(14157aa60);
     unsigned* slot = &tls_memContext;  // src: GUESS (medium) module TLS tag slot
     int old = *slot;  // src: GUESS (medium) previous tag, restored on exit
     *slot = MC_RENDER_PROPERTY;
-    long long result;  // src: GUESS (medium) value returned by the wrapped call
     // The tag is restored only on normal return; the catch rethrows unchanged.
-    result = ((long long (*)(long long, long long))&NiFloatInterpController_LinkObject)((long long)this, (long long)kStream);
+    ((long long (*)(long long, long long))&NiFloatInterpController_LinkObject)((long long)this, (long long)kStream);
     *slot = old;
-    return result;
 }
 
 // sub_14157aad0  name: BSLightingShaderPropertyFloatController::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
-// sub_14157aad0: forwards to sub_140f97f10, then calls obj->fn(a1+0x50, 4, &v, 1) on a2->[0x2a0] and accumulates into obj+8.
-void BSLightingShaderPropertyFloatController::LoadBinary_14157aad0(NiStream* stream /* src: GUESS (low) */) {
+void BSLightingShaderPropertyFloatController::SaveBinary_14157aad0(NiStream* stream /* src: GUESS (low) */) {
     SKD_FN(14157aad0);
     ((void (*)(char*, char*))NiFloatInterpController_SaveBinary)((char*)this, (char*)stream);
     NiStreamSaveBinary(*stream, this->type);

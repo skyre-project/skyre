@@ -123,7 +123,7 @@ struct bhkTransformShape : public bhkShape {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void LinkObject(BSStream* key /* src: GUESS (low) */);             // sub_1410b3730
     SKD_METHOD long long DetachChildShape(NiStream* extra /* src: GUESS (low) */); // sub_1410b3850
-    SKD_METHOD __int64 SaveBinary_1410b38a0(NiStream* stream /* src: GUESS (high) (SaveBinary callee takes stream) */); // sub_1410b38a0
+    SKD_METHOD void SaveBinary_1410b38a0(NiStream* stream /* src: GUESS (high) (SaveBinary callee takes stream) */); // sub_1410b38a0
     __declspec(noinline) void** Destruct();                       // sub_1410b3b20
     SKD_METHOD void* Create(void* initArg /* src: GUESS (low) */); // sub_1410b3b60
     SKD_METHOD long long GetOrCreateSerializable(bool* outWasNull /* src: GUESS (medium) */); // sub_1410b3c60

@@ -1,6 +1,7 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 // Part 8: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
+#include "static_fixed_name.h"
 #include "mem_context.h"
 #include "types/VATS.h"
 #include "slot_call.h"
@@ -394,17 +395,9 @@ __forceinline float RandomBetween(float least, float most) {
     return range * (float)(long long)BSRandom_UnsignedInt(GetSharedRandomGenerator(), 0xFFFFFFFF) * (1.0f / 4294967296.0f) + least;
 }
 }
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" void _Init_thread_header(int*);
-extern "C" void _Init_thread_footer(int*);
-extern "C" int atexit(void (*)());
 extern "C" PlayerControls* DAT_1431a5698;
-extern "C" int DAT_143243dc8;
-extern "C" char DAT_143243dc0[];
 extern "C" char str_14191d488[];
-extern "C" void dtor_1417998a0();
 extern "C" void** AIProcess_GetCurrentWeapon(void*, int);  // 140720660
-extern "C" void BSFixedString_ctor_b0f90(void*, const char*);  // 140eb0f90
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int);  // 140154440
 extern "C" void BSFixedString_assign_b11e0(void*, void*);  // 140eb11e0
 extern "C" void TESActionData_Process(void*);  // 14078db80
@@ -1051,7 +1044,7 @@ long long Actor::ConstructorInitialize(bool registerActor /* src: GUESS (medium)
 // process (+0xf8).  States 9/10: the player additionally notifies sub_1407ae440(DAT_1431a5698,
 // 0x34, 2); the nibble is cleared and, if the process's current package (sub_140720660) is of
 // kind 7 or 9, vfunc 0x670 is tail-called with vfunc 0x3f0(self, 0).  Other non-zero states:
-// fire the "attackStop" action (function-local magic-static BSFixedString DAT_143243dc0)
+// fire the "attackStop" action (function-local magic-static BSFixedString (char*)&attackStopName.data)
 // through a stack TESActionData (ActionInput base ctor sub_1401f3a20 / dtor sub_1401f3900,
 // string pair at +0x28) via sub_14078db80, then clear the nibble.
 void Actor::StopAttack() {
@@ -1076,16 +1069,9 @@ void Actor::StopAttack() {
         return;
     }
     {
-        if (Actor_StopAttack_guard > _Init_thread_epoch) {
-            _Init_thread_header(&Actor_StopAttack_guard);
-            if (Actor_StopAttack_guard == -1) {
-                BSFixedString_ctor_b0f90(g_strattackStop, str_attackStop);
-                atexit(dtor_1417998a0);
-                _Init_thread_footer(&Actor_StopAttack_guard);
-            }
-        }
+        static StaticFixedName attackStopName("attackStop");
         ActionData d(1, (void**)this, BGSDefaultObjectManager_GetDefaultObject(0x40), 0);  // src: GUESS (medium) (stack attackStop action data)
-        BSFixedString_assign_b11e0(&d.s, g_strattackStop);
+        BSFixedString_assign_b11e0(&d.s, (char*)&attackStopName.data);
         TESActionData_Process(&d);
         ((Actor*)((void**)this))->actorState1.lifeState &= 0xfffffff;
     }

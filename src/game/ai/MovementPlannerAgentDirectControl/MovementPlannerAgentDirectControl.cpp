@@ -6,6 +6,7 @@
 #include <windows.h>
 #include "types/_nested.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 extern "C" unsigned int* BSReadWriteLock_ctor(void* p);  // 140ce3230
 extern "C" char DAT_141931360[];
 extern "C" char DAT_1419313d0[];
@@ -112,16 +113,16 @@ void* MovementPlannerAgentDirectControl::GetAgentType_1407a78d0() {
 // (entry of the table 0x1419313e0). From the retail asm (2026-11-26); it was a trap stub.
 void MovementPlannerAgentDirectControl::UpdateSmallDelta(void* /*unused*/, float* out /* src: GUESS (medium) */) {
     SKD_FN(1407a7990);
-    char* self = (char*)this;
+    const WholeObject<MovementPlannerAgentDirectControl, 0x18> self(this);  // called through the IMovementPlannerAgent part at 18
     struct ReadLockGuard {
         unsigned* lock;
         ~ReadLockGuard() {
             if (lock)
                 BSReadWriteLock_UnlockForRead(lock);
         }
-    } guard = {(unsigned*)(self + 0x10)};
+    } guard = {(unsigned int*)&self->lock};
     BSReadWriteLock_LockForRead(guard.lock);
-    const float* in = (const float*)(self + 0x18);
+    const float* in = &self->targetVectorEulerAnglesX;
     out[0] = 1.0f;
     out[1] = in[0];
     out[2] = in[1];

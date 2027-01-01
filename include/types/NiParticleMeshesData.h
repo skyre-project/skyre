@@ -101,7 +101,7 @@ struct NiParticleMeshesData : public NiParticlesData {
     NiNode* particleMeshes;                   // 90  (retail code: NiNode)  // src: FO4_PDB +0x90 (old: unk90)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long LinkObject_140f152b0(NiStream* kStream /* name src: FO4_PDB */); // sub_140f152b0
+    SKD_METHOD void LinkObject_140f152b0(NiStream* kStream /* name src: FO4_PDB */); // sub_140f152b0
     SKD_METHOD char ProcessChildObject(NiStream* kStream /* name src: FO4_PDB */); // sub_140f15320
     SKD_METHOD NiParticleMeshesData* Construct();           // sub_140f15530
     SKD_METHOD void** Destruct();                       // sub_140f15600

@@ -4,6 +4,7 @@
 #include "types/ExtraSavedAnimation.h"
 #include "types/BSExtraData.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct Opaque_140184f80_allocation;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -29,7 +30,7 @@ void** ExtraSavedAnimation::Destruct() {
     ExtraSavedAnimation* self = this;
     (*(void**)self) = ExtraSavedAnimation_vftable;
     Opaque_140184f80_allocation* allocation = (Opaque_140184f80_allocation*)(self->animationBuffer.buffer.buffer);  // src: GUESS (medium) heap block at +0x10 owned by this object
-    MemoryManager::Instance().Deallocate(allocation, false);
+    FreeGameBlock(allocation);
     self->animationBuffer.buffer.buffer = 0;
     (*(void**)self) = BSExtraData_vftable;
     return (void**)BSExtraData_vftable;

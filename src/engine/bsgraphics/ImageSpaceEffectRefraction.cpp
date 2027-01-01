@@ -96,29 +96,25 @@ ImageSpaceEffectRefraction* ImageSpaceEffectRefraction::Construct() {
 // ImageSpaceEffectRefraction dtor body: release +0x30 slot, helpers on +0x90, tail-call base dtor.
 void ImageSpaceEffectRefraction::Destruct() {
     SKD_FN(141565500);
-    try {
-        *(void**)this = ImageSpaceEffectRefraction_vftable;
-        ImageSpaceEffectParam** slotPtr = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (medium)
-        void* obj = slotPtr[0];  // src: GUESS (medium)
-        if (obj) {
-            ((PolymorphicObject*)obj)->DeletingDtor(1);
-            if (this->effectParams.freeIdx) {
-                ImageSpaceEffectParam** slotPtr2 = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (low)
-                if (slotPtr2[0])
-                    this->effectParams.size += 0xFFFF;
-            } else {
-                this->effectParams.freeIdx = 1;
-            }
-            ImageSpaceEffectParam** slotPtr3 = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (low)
-            slotPtr3[0] = 0;
+    *(void**)this = ImageSpaceEffectRefraction_vftable;
+    ImageSpaceEffectParam** slotPtr = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (medium)
+    void* obj = slotPtr[0];  // src: GUESS (medium)
+    if (obj) {
+        ((PolymorphicObject*)obj)->DeletingDtor(1);
+        if (this->effectParams.freeIdx) {
+            ImageSpaceEffectParam** slotPtr2 = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (low)
+            if (slotPtr2[0])
+                this->effectParams.size += 0xFFFF;
+        } else {
+            this->effectParams.freeIdx = 1;
         }
-        // +0x90 is a RefHandle: release it if it is bound, then release its ref-counted slot.
-        if (sub_1415550a0((char*)&this->refractionNormalBuffer))
-            ImageSpaceTexture_ClearTexture((char*)&this->refractionNormalBuffer);
-        ReleaseRefCountedSlot_54ed0((volatile long**)&this->refractionNormalBuffer.texture);
-    } catch (...) {
-        throw;
+        ImageSpaceEffectParam** slotPtr3 = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (low)
+        slotPtr3[0] = 0;
     }
+    // +0x90 is a RefHandle: release it if it is bound, then release its ref-counted slot.
+    if (sub_1415550a0((char*)&this->refractionNormalBuffer))
+        ImageSpaceTexture_ClearTexture((char*)&this->refractionNormalBuffer);
+    ReleaseRefCountedSlot_54ed0((volatile long**)&this->refractionNormalBuffer.texture);
     // Tail call to the base class teardown (ImageSpaceEffect::Destruct).
     this->ImageSpaceEffect::Destruct();
 }

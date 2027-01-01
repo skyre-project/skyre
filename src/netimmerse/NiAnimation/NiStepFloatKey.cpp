@@ -11,6 +11,7 @@
 #include <new>
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
 extern "C" void NiFloatKey_LoadBinary(char* elem, NiStream* stream);
@@ -49,43 +50,23 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void operator_delete_array_sized(void*, unsigned long long);
 extern "C" void* crt_memcpy(void* d, const void* s, unsigned long long n);
 
+MADE_BY_ARRAY(NiStepFloatKey, 0x8, 140f92e10, 140f92e20);
+
 // sub_140f92970  name: NiStepFloatKey::CreateFromStream  // src: FO4_PDB (?CreateFromStream@NiStepFloatKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 11.1, gap 5.7)
 // sub_140f92970: allocate cookie-prefixed array of a2 elements (8-byte each), construct them, return element base
 // static
 unsigned long long* NiStepFloatKey::CreateFromStream(NiStream* ctx /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f92970);
-    unsigned long long hi;  // src: GUESS (medium) (high half of 128-bit product)
-    unsigned long long lo = _umul128(8, count, &hi);  // src: GUESS (medium) (low half of 128-bit product)
-    unsigned long long size = hi ? 0xFFFFFFFFFFFFFFFFULL : lo;  // src: GUESS (medium) (payload bytes, saturated)
-    unsigned long long totalSize = size + 8;  // src: GUESS (medium) (payload plus count cookie)
-    if (totalSize < size)
-        totalSize = 0xFFFFFFFFFFFFFFFFULL;
-    unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(totalSize, 0, false);  // src: GUESS (medium) (raw allocation)
-    unsigned long long* elements;  // src: GUESS (medium) (element base after cookie)
-    if (block) {
-        *block = count;
-        elements = block + 1;
-        EHVectorConstructorIterator(elements, 8, count, sub_140f92e10, EmptyFunction_92e20);  // src: GUESS (low)
-    } else {
-        elements = 0;
-    }
-    if (count) {
-        u64 remaining = count;  // src: GUESS (high) (loop counter, do-while on count)
-        char* cursor = (char*)elements;  // src: GUESS (high) (walks elements, 8 bytes each)
-        do {
-            NiFloatKey_LoadBinary(cursor, ctx);
-            cursor += 8;
-            --remaining;
-        } while (remaining);
-    }
-    return elements;  // src: GUESS (low)
+    made::NiStepFloatKey* elements = new made::NiStepFloatKey[count];  // src: GUESS (low)
+    for (unsigned int i = 0; i < count; i++)
+        NiFloatKey_LoadBinary((char*)&elements[i], ctx);
+    return (unsigned long long*)elements;
 }
 
 // sub_140f92a80  name: NiStepFloatKey::SaveToStream  // src: FO4_PDB (?SaveToStream@NiStepFloatKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 11.9, gap 10.0)
 // static
-__int64 NiStepFloatKey::SaveToStream(NiStream* target /* src: GUESS (low) */, ptrdiff_t entries /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
+void NiStepFloatKey::SaveToStream(NiStream* target /* src: GUESS (low) */, ptrdiff_t entries /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f92a80);
-    s64 returnValue;  // src: GUESS (low) // never assigned on the count == 0 path, kept as-is
     if (count) {
         u64 remaining = count;  // src: GUESS (medium)
         do {
@@ -94,7 +75,6 @@ __int64 NiStepFloatKey::SaveToStream(NiStream* target /* src: GUESS (low) */, pt
             --remaining;
         } while (remaining);
     }
-    return returnValue;  // src: GUESS (low)
 }
 
 // sub_140f92b00  name: NiStepFloatKey::CreateArray  // src: FO4_PDB (?CreateArray@NiStepFloatKey@@KAPEAVNiAnimationKey@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.7, 5.4 above the next one)

@@ -24,6 +24,7 @@
 #include "types/BSTEventSink.h"
 #include "types/BGSSaveGameBuffer.h"
 #include <string.h>
+#include "singletons.h"
 
 namespace {
 // Struct_14053c0c0_ret_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -78,7 +79,6 @@ struct ScrapArray {
     unsigned int size;
 };
 }
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];
 extern "C" void* vtbl_1417efb40[];
@@ -86,8 +86,6 @@ extern "C" unsigned int DAT_1420b3ad8;
 extern "C" unsigned char DAT_1420b3b80;
 extern "C" float DAT_1420b3b90;
 extern "C" float DAT_1420ccad4;
-extern "C" char DAT_14219f250[];
-extern "C" int DAT_1421a0590;
 extern "C" char* DAT_1421a3700;
 extern "C" unsigned int DAT_143204588;
 extern "C" volatile long DAT_14320458c;
@@ -111,10 +109,6 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, u
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_14173f650();
 namespace {
 
 struct HeapFunctor : IAllocatorFunctor {
@@ -195,7 +189,6 @@ struct Msg68 {
 struct IAllocatorFunctor_14053aa50;
 struct TESQuest;
 extern "C" char DAT_1417e16e8[];
-extern "C" unsigned DAT_14369a278;
 extern "C" long DAT_143204580;
 extern "C" long DAT_143204584;
 namespace {
@@ -207,8 +200,6 @@ struct TagScope_14053aa50 {
 };
 }
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
-extern "C" char DAT_14219fc48[];
-extern "C" char DAT_14219fd50[];
 extern "C" char* DAT_1431df408;
 extern "C" void TESQuest_RunShutDownStage(TESForm* self);  // 1403d0bb0
 extern "C" void TESQuest_ProcessPendingStages(void* p);  // 1403d0b20
@@ -223,7 +214,6 @@ extern "C" void SiftDownHeap(char* arr, unsigned idx, unsigned count, void* cmp)
 extern "C" void sub_14053c730();
 extern "C" unsigned long MenuTopicManager_Shutdown(char* self);  // 1405f0fa0
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
-extern "C" void AtExit_EventSourceHolder(void);  // 14173f650
 namespace {
 struct AllocFunctor {
     void* vt;
@@ -694,15 +684,8 @@ __forceinline void Announce(const Event& event, bool isAnyStarted) {
     Msg68 message;
     message.a = event.id;
     message.b = isAnyStarted;
-    if (BookMenu_InitBook_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BookMenu_InitBook_guard);
-        if (BookMenu_InitBook_guard == -1) {
-            ScriptEventSourceHolder_ctor(g_ScriptEventSourceHolder);
-            crt_atexit(dtor_14173f650);
-            crt_Init_thread_footer(&BookMenu_InitBook_guard);
-        }
-    }
-    sub_14053d510(g_ScriptEventSourceHolder, &message);
+    ScriptEventSourceHolder* eventSources = QInstance<ScriptEventSourceHolder>();
+    sub_14053d510(eventSources, &message);
 }
 
 }  // namespace story_events
@@ -857,23 +840,12 @@ __forceinline bool IsWaitingOnStage(BGSStoryTeller* teller, unsigned int questID
     return entry && entry->value && entry->value->size;
 }
 
-__forceinline void EnsureEventSources() {  // ScriptEventSourceHolder::GetSingleton
-    if (BookMenu_InitBook_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BookMenu_InitBook_guard);
-        if (BookMenu_InitBook_guard == -1) {
-            ScriptEventSourceHolder_ctor(g_ScriptEventSourceHolder);
-            crt_atexit(AtExit_EventSourceHolder);
-            crt_Init_thread_footer(&BookMenu_InitBook_guard);
-        }
-    }
-}
-
 // Lets a quest run whose aliases are there and whose first stages are done. False: not yet.
 __forceinline bool Start(BGSStoryTeller* teller, Quests& running, TESQuest* quest, bool& isChanged) {
     if (!(quest->data.flags & kStageWait) && !quest->promoteTask) {
         unsigned int initEvent = quest->formID;  // TESQuestInitEvent
-        EnsureEventSources();
-        BSTEventSource_SendEvent_3d760(g_BGSStoryTeller_UpdateRunningQuests_data, &initEvent);
+        ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
+        BSTEventSource_SendEvent_3d760((char*)&static_cast<BSTEventSourceT<TESQuestInitEvent>&>(*events), &initEvent);
         quest->data.flags |= kStageWait;
         TESQuest_ProcessPendingStages(quest);
     }
@@ -888,8 +860,8 @@ __forceinline bool Start(BGSStoryTeller* teller, Quests& running, TESQuest* ques
         bool isStarted;
         bool hasFailed;
     } event = {quest->formID, true, false};  // TESQuestStartStopEvent
-    EnsureEventSources();
-    BSTEventSource_Notify_dfc60(g_TESQuest_Disable_data, &event);
+    ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
+    BSTEventSource_Notify_dfc60((char*)&static_cast<BSTEventSourceT<TESQuestStartStopEvent>&>(*events), &event);
     return true;
 }
 

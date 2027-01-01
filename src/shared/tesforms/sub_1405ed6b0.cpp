@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -113,7 +114,7 @@ extern "C" void* sub_1405ed6b0(Struct_1405ed6b0_self* self /* src: GUESS (medium
     LABEL20:
     // Release the previous buffer if it was replaced.
     if (oldBuf != self->buffer && oldBuf) {
-        MemoryManager::Instance().Deallocate(oldBuf, false);
+        FreeGameBlock(oldBuf);
     }
 
     LABEL25:

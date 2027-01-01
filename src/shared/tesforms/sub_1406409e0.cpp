@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include "types/TESForm.h"
 #include <stddef.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -99,7 +100,7 @@ extern "C" void sub_1406409e0(Opaque_1406409e0_owner* owner /* src: GUESS (low) 
             } while (count);
             arrayBase = (Struct_1406409e0_arrayBase*)container->entries;
         }
-        MemoryManager::Instance().Deallocate(arrayBase, false);  // free the array
+        FreeGameBlock(arrayBase);  // free the array
         container->entries = 0;
     }
     *(unsigned long long*)&container->count = 0;

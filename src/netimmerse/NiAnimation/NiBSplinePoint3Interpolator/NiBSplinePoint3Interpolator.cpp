@@ -81,7 +81,6 @@ NiObject* NiBSplinePoint3Interpolator::CreateClone(void* cloning /* src: GUESS (
 }
 
 // sub_140f7ab90  name: NiBSplinePoint3Interpolator::LoadBinary  // src: FO4_PDB (NiBSplinePoint3Interpolator::LoadBinary, vttail_end sim 0.91)
-// sub_140f7ab90: calls two helpers, then invokes fn-ptr at obj+0x10 with (obj, a1+0x3C, 4, &v, 1) and accumulates the result into obj+8.
 void NiBSplinePoint3Interpolator::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f7ab90);
     this->NiBSplineInterpolator::LoadBinary(stream);
@@ -99,7 +98,7 @@ bool NiBSplinePoint3Interpolator::IsBaseSplineValid(NiStream* arg /* src: GUESS 
 }
 
 // sub_140f7ac30  name: NiBSplinePoint3Interpolator::SaveBinary  // src: LE_MAP (?SaveBinary@NiBSplinePoint3Interpolator@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-void NiBSplinePoint3Interpolator::LoadBinary_140f7ac30(NiStream* stream /* src: GUESS (medium) */) {
+void NiBSplinePoint3Interpolator::SaveBinary_140f7ac30(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f7ac30);
     this->NiBSplineInterpolator::SaveBinary(stream);
     NiPoint3_SaveBinary((char*)&this->point3Value, stream);

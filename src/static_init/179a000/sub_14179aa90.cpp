@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_143244920;
 
-extern "C" void sub_14179aa90() {
-    try {
-        event_source::DestroyAtExit(LevelIncrease_GetEventSource_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_14179aa90() throw(...) {
+    event_source::DestroyAtExit(LevelIncrease_GetEventSource_static_data);
 }

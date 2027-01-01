@@ -154,14 +154,10 @@ static_assert(sizeof(Struct_14149bce0_self_el) == 0x10, "Struct_14149bce0_self_e
 void BSScript__Array::Destruct_14149bce0() {
     SKD_FN(14149bce0);
     BSScript__Array* self /* src: GUESS (medium) */ = this;
-    try {
-        unsigned int index = 0;  // src: GUESS (medium)
-        // Slots start at +0x20; the loop bound is the count stored at +0x10.
-        for (; index < self->elementCount; ++index)
-            BSScript_Variable_Cleanup(ARRAY_ELEMENT(Struct_14149bce0_self_el, self, (index + 2)));
-    } catch (...) {
-        throw;
-    }
+    unsigned int index = 0;  // src: GUESS (medium)
+    // Slots start at +0x20; the loop bound is the count stored at +0x10.
+    for (; index < self->elementCount; ++index)
+        BSScript_Variable_Cleanup(ARRAY_ELEMENT(Struct_14149bce0_self_el, self, (index + 2)));
 }
 
 // sub_14149bd30  name: BSScript::Array::CastToString  // src: LE_MAP (?CastToString@Array@BSScript@@QBEXPADI@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

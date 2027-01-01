@@ -841,9 +841,8 @@ void BSFaceGenManager::ApplyCharGenMorphToHead(Struct_140432b90* dest /* src: GU
 // sub_140432b70  name: BSFaceGenManager::GetCameraPosition  // src: FO4_PDB (?GetCameraPosition@BSFaceGenManager@@QEBAAEBVNiPoint3@@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.2, gap 7.1)
 char* BSFaceGenManager::GetCameraPosition() {
     SKD_FN(140432b70);
-    Struct_140376100* self /* src: GUESS (medium) */ = (Struct_140376100*)this;
     // Sub-object at +0x10; fall back to the global default when it is null.
-    Struct_140372ec0* inner = self->unk10;  // src: GUESS (medium)
+    Struct_140372ec0* inner = (Struct_140372ec0*)this->unk10;  // src: GUESS (medium)
     if (inner)
         return (char*)&inner->positionX;
     return NiPoint3_ZERO;

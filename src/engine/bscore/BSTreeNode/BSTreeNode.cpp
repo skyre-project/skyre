@@ -92,7 +92,7 @@ extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int el
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 extern "C" void BSLeafAnimNode_LoadBinary(char*, char*);  // 1414e8820
-extern "C" void* BSLeafAnimNode_LinkObject(char* self, void* stream);  // 1414e8830
+extern "C" void BSLeafAnimNode_LinkObject(char* self, void* stream);  // 1414e8830
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* stream);  // 140ee5390
 extern "C" void BSLeafAnimNode_SaveBinary(char*, char*);  // 1414e8860
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
@@ -274,28 +274,23 @@ NiObject* BSTreeNode::CreateClone(void* arCloneData /* name src: FO4_PDB */) {
     SKD_FN(1414e8b50);
     unsigned long long cloneData = (unsigned long long)arCloneData;
     BSTreeNode* newNode;  // src: GUESS (medium)
-    try {
-        BSTreeNode* mem = (BSTreeNode*)MemoryManager::Instance().Allocate(0x1b8, 0, false);  // src: GUESS (high)
-        if (mem)
-            newNode = mem->Construct();  // placement-construct a node in the block; src: GUESS (low)
-        else
-            newNode = 0;
-        ((void (*)(char*, char*, unsigned long long))&sub_1414e8810)((char*)this, (char*)newNode, cloneData);
-        BSTArray_BSTreeBone_Assign(&this->trunkBones, &newNode->trunkBones);  // src: GUESS (low)
-        BSTArray_BSTreeBone_Assign(&this->branchBones, &newNode->branchBones);  // src: GUESS (low)
-        // copy the three trailing fields into the new node
-        newNode->distanceBetweenLODTrees = this->distanceBetweenLODTrees;
-        newNode->branchAnimationRangeStart = this->branchAnimationRangeStart;
-        newNode->numBranchesToAnimate = this->numBranchesToAnimate;
-        BSShaderProperty_SetFadeNodeRecurse(newNode, (unsigned long long)newNode);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    BSTreeNode* mem = (BSTreeNode*)MemoryManager::Instance().Allocate(0x1b8, 0, false);  // src: GUESS (high)
+    if (mem)
+        newNode = mem->Construct();  // placement-construct a node in the block; src: GUESS (low)
+    else
+        newNode = 0;
+    ((void (*)(char*, char*, unsigned long long))&sub_1414e8810)((char*)this, (char*)newNode, cloneData);
+    BSTArray_BSTreeBone_Assign(&this->trunkBones, &newNode->trunkBones);  // src: GUESS (low)
+    BSTArray_BSTreeBone_Assign(&this->branchBones, &newNode->branchBones);  // src: GUESS (low)
+    // copy the three trailing fields into the new node
+    newNode->distanceBetweenLODTrees = this->distanceBetweenLODTrees;
+    newNode->branchAnimationRangeStart = this->branchAnimationRangeStart;
+    newNode->numBranchesToAnimate = this->numBranchesToAnimate;
+    BSShaderProperty_SetFadeNodeRecurse(newNode, (unsigned long long)newNode);  // src: GUESS (low)
     return newNode;  // src: GUESS (low)
 }
 
 // sub_1414e8cb0  name: BSTreeNode::LoadBinary  // src: FO4_PDB (BSTreeNode::LoadBinary, vttail_end sim 0.84)
-// sub_1414e8cb0: two counted-slot refresh passes on self driven by stream's stream object (+0x298)
 void BSTreeNode::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1414e8cb0);
     BSLeafAnimNode_LoadBinary((char*)this, (char*)stream);
@@ -335,26 +330,21 @@ void BSTreeNode::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
 }
 
 // sub_1414e8e30  name: BSTreeNode::LinkObject  // src: FO4_PDB (BSTreeNode::LinkObject, vttail_end sim 1.00)
-// sub_1414e8e30: BSTreeNode::LinkObject. Base LinkObject (sub_1414e8830), then resolves two pointer arrays
-// (count at +0x198 / array at +0x188, and count +0x1b0 / array +0x1a0) through the stream's link-id->object lookup sub_140ee5390.
-void* BSTreeNode::LinkObject(BSStream* arStream /* name src: FO4_PDB */) {
+void BSTreeNode::LinkObject(BSStream* arStream /* name src: FO4_PDB */) {
     SKD_FN(1414e8e30);
-    void* result /* src: GUESS (medium) */ = BSLeafAnimNode_LinkObject((char*)this, arStream);
+    BSLeafAnimNode_LinkObject((char*)this, arStream);
     for (unsigned i /* src: GUESS (high) */ = 0; i < this->trunkBones.size;) {
         void** arr /* src: GUESS (medium) */ = (void**)(*(void**)&this->trunkBones);
-        result = NiStream_GetObjectFromLinkID(arStream);
-        arr[i++] = result;
+        arr[i++] = NiStream_GetObjectFromLinkID(arStream);
     }
     if (this->branchBones.size) {
         u64 k /* src: GUESS (medium) */ = 0;
         do {
             void** arr /* src: GUESS (medium) */ = (void**)(*(void**)&this->branchBones);
-            result = NiStream_GetObjectFromLinkID(arStream);
-            arr[k] = result;
+            arr[k] = NiStream_GetObjectFromLinkID(arStream);
             k = (unsigned)(k + 1);
         } while ((unsigned)k < this->branchBones.size);
     }
-    return result;
 }
 
 // sub_1414e8ed0  name: BSTreeNode::RegisterStreamables  // src: FO4_PDB (BSTreeNode::RegisterStreamables, exact hash of the masked bytes, unique on both sides)
@@ -383,15 +373,12 @@ void BSTreeNode::SaveBinary(NiStream* arStream /* name src: FO4_PDB */) {
     SKD_FN(1414e8f80);
     NiStream* stream = arStream;
     BSLeafAnimNode_SaveBinary((char*)this, (char*)stream);
-    // stream+0x2A0 holds the buffer object used for the count/child writes
     int count = this->trunkBones.size;  // src: GUESS (medium)
-    int size = 4;  // src: GUESS (medium)
     NiStreamSaveBinary(*stream, count);
     unsigned int idx = 0;  // src: GUESS (medium)
     for (idx = 0; idx < this->trunkBones.size; ++idx)
         arStream->SaveLinkID((NiObject*)(*(void**)((char*)(*(void**)&this->trunkBones) + 8 * (size_t)idx)));
     count = this->branchBones.size;
-    size = 4;
     NiStreamSaveBinary(*stream, count);
     unsigned int childIdx = 0;  // src: GUESS (medium)
     if (this->branchBones.size) {

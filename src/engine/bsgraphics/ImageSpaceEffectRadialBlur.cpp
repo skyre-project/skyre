@@ -53,41 +53,37 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 // count +0x52, live +0x54) down to capacity 2 and reallocate it.
 ImageSpaceEffectRadialBlur* ImageSpaceEffectRadialBlur::ImageSpaceEffect_141565b40() {
     SKD_FN(141565b40);
-    try {
-        this->Construct();  // src: GUESS (low)
-        *(void**)this = vtbl_141b4a938;
-        if (this->effectTextures.capacity != 2) {
-            if (this->effectTextures.freeIdx > 2) {
-                unsigned short i = 2;  // src: GUESS (medium) first slot beyond the new capacity
-                do {
-                    char* slots = (char*)this->effectTextures.data;  // src: GUESS (high)
-                    if (((void**)slots)[i]) {
-                        ((void**)slots)[i] = 0;
-                        --this->effectTextures.size;
-                    }
-                    ++i;
-                } while (i < this->effectTextures.freeIdx);
-                this->effectTextures.freeIdx = 2;
-            }
-            char* oldSlots = (char*)this->effectTextures.data;  // src: GUESS (medium)
-            this->effectTextures.capacity = 2;
-            *(char**)&this->effectTextures.data = crt_NiMalloc(0x10);  // src: GUESS (low)
-            unsigned short j = 0;  // src: GUESS (medium) copy index
-            unsigned short n = this->effectTextures.freeIdx;  // src: GUESS (medium)
-            if (n) {
-                do {
-                    ((void**)this->effectTextures.data)[j] = ((void**)oldSlots)[j];
-                    ++j;
-                    n = this->effectTextures.freeIdx;
-                } while (j < n);
-            }
-            for (; n < this->effectTextures.capacity; ++n) ((void**)this->effectTextures.data)[n] = 0;
-            crt_NiFree(oldSlots);
+    this->Construct();  // src: GUESS (low)
+    *(void**)this = vtbl_141b4a938;
+    if (this->effectTextures.capacity != 2) {
+        if (this->effectTextures.freeIdx > 2) {
+            unsigned short i = 2;  // src: GUESS (medium) first slot beyond the new capacity
+            do {
+                char* slots = (char*)this->effectTextures.data;  // src: GUESS (high)
+                if (((void**)slots)[i]) {
+                    ((void**)slots)[i] = 0;
+                    --this->effectTextures.size;
+                }
+                ++i;
+            } while (i < this->effectTextures.freeIdx);
+            this->effectTextures.freeIdx = 2;
         }
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+        char* oldSlots = (char*)this->effectTextures.data;  // src: GUESS (medium)
+        this->effectTextures.capacity = 2;
+        *(char**)&this->effectTextures.data = crt_NiMalloc(0x10);  // src: GUESS (low)
+        unsigned short j = 0;  // src: GUESS (medium) copy index
+        unsigned short n = this->effectTextures.freeIdx;  // src: GUESS (medium)
+        if (n) {
+            do {
+                ((void**)this->effectTextures.data)[j] = ((void**)oldSlots)[j];
+                ++j;
+                n = this->effectTextures.freeIdx;
+            } while (j < n);
+        }
+        for (; n < this->effectTextures.capacity; ++n) ((void**)this->effectTextures.data)[n] = 0;
+        crt_NiFree(oldSlots);
     }
+    return this;  // src: GUESS (low)
 }
 
 // sub_141565c60  name: ImageSpaceEffectRadialBlur::~ImageSpaceEffectRadialBlur  // src: FO4_PDB (??1ImageSpaceEffectRadialBlur@@UEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 12.5, gap 10.5)
@@ -120,52 +116,48 @@ void ImageSpaceEffectRadialBlur::Destruct() {
 void* ImageSpaceEffectRadialBlur::Setup(char* src__p /* src: GUESS (low) */) {
     ImageSpaceManager* src = (ImageSpaceManager*)src__p;
     SKD_FN(141565cd0);
-    try {
-        ImageSpaceEffect_SetEffectCount(this, 1);
-        ImageSpaceShaderParam* record = (ImageSpaceShaderParam*)MemoryManager::Instance().Allocate(0x80, 0, 0);  // src: GUESS (medium)
-        ImageSpaceShaderParam* pass = 0;  // src: GUESS (medium)
-        if (record)
-            pass = record->Construct();
-        char* entry = ((char**)src->effects.data)[iRadialBlurLevel_Imagespace + 0x34];  // src: GUESS (low)
-        Struct_141565cd0_obj* obj = (Struct_141565cd0_obj*)(entry - 0x90);  // src: GUESS (low)
-        if (!entry)
-            obj = 0;
-        int countA = obj->countA;  // src: GUESS (low)
-        int countB = obj->unk148 - 1;  // src: GUESS (low)
-        {
-            AutoMemContext tag(MC_RENDER_IMAGESPACE);
-            Opaque_14150b630_oldVertexGroup* oldBuf30 = (Opaque_14150b630_oldVertexGroup*)pass->vertexConstantGroup;  // src: GUESS (low)
-            MemoryManager::Instance().Deallocate(oldBuf30, 0);
-            Opaque_14150b630_oldPixelGroup* oldBuf40 = (Opaque_14150b630_oldPixelGroup*)pass->pixelConstantGroup;  // src: GUESS (low)
-            MemoryManager::Instance().Deallocate(oldBuf40, 0);
-            if (countB > 0) {
-                unsigned long long sz = ArrSize(countB);
-                pass->vertexConstantGroup = MemoryManager::Instance().Allocate(sz, 0, 0);
-                pass->vertexConstantGroupSize = countB;
-            }
-            if (countA > 0) {
-                unsigned long long sz = ArrSize(countA);
-                pass->pixelConstantGroup = MemoryManager::Instance().Allocate(sz, 0, 0);
-                pass->pixelConstantGroupSize = countA;
-            }
+    ImageSpaceEffect_SetEffectCount(this, 1);
+    ImageSpaceShaderParam* record = (ImageSpaceShaderParam*)MemoryManager::Instance().Allocate(0x80, 0, 0);  // src: GUESS (medium)
+    ImageSpaceShaderParam* pass = 0;  // src: GUESS (medium)
+    if (record)
+        pass = record->Construct();
+    char* entry = ((char**)src->effects.data)[iRadialBlurLevel_Imagespace + 0x34];  // src: GUESS (low)
+    Struct_141565cd0_obj* obj = (Struct_141565cd0_obj*)(entry - 0x90);  // src: GUESS (low)
+    if (!entry)
+        obj = 0;
+    int countA = obj->countA;  // src: GUESS (low)
+    int countB = obj->unk148 - 1;  // src: GUESS (low)
+    {
+        AutoMemContext tag(MC_RENDER_IMAGESPACE);
+        Opaque_14150b630_oldVertexGroup* oldBuf30 = (Opaque_14150b630_oldVertexGroup*)pass->vertexConstantGroup;  // src: GUESS (low)
+        MemoryManager::Instance().Deallocate(oldBuf30, 0);
+        Opaque_14150b630_oldPixelGroup* oldBuf40 = (Opaque_14150b630_oldPixelGroup*)pass->pixelConstantGroup;  // src: GUESS (low)
+        MemoryManager::Instance().Deallocate(oldBuf40, 0);
+        if (countB > 0) {
+            unsigned long long sz = ArrSize(countB);
+            pass->vertexConstantGroup = MemoryManager::Instance().Allocate(sz, 0, 0);
+            pass->vertexConstantGroupSize = countB;
         }
-        char* subObj = (char*)&obj->unk90;  // src: GUESS (low)
-        if (!obj)
-            subObj = 0;
-        this->SetEffect(0, (__int64)subObj, pass, 0);
-        ImageSpaceEffectParam** slots = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (medium)
-        if (this->effectParams.freeIdx) {
-            if (!slots[0])
-                ++this->effectParams.size;
-        } else {
-            this->effectParams.freeIdx = 1;
-            ++this->effectParams.size;
+        if (countA > 0) {
+            unsigned long long sz = ArrSize(countA);
+            pass->pixelConstantGroup = MemoryManager::Instance().Allocate(sz, 0, 0);
+            pass->pixelConstantGroupSize = countA;
         }
-        slots[0] = pass;
-        return this->SetEffectInputs(0, 1, 0);
-    } catch (...) {
-        throw;
     }
+    char* subObj = (char*)&obj->unk90;  // src: GUESS (low)
+    if (!obj)
+        subObj = 0;
+    this->SetEffect(0, (__int64)subObj, pass, 0);
+    ImageSpaceEffectParam** slots = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (medium)
+    if (this->effectParams.freeIdx) {
+        if (!slots[0])
+            ++this->effectParams.size;
+    } else {
+        this->effectParams.freeIdx = 1;
+        ++this->effectParams.size;
+    }
+    slots[0] = pass;
+    return this->SetEffectInputs(0, 1, 0);
 }
 
 // sub_141565f90  name: ImageSpaceEffectRadialBlur::UpdateParams  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of ImageSpaceEffect; 4 of 4 other sourced functions in this slot have the name)

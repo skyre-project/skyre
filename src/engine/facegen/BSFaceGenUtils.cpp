@@ -70,6 +70,7 @@
 #include "types/Struct_14043c530.h"
 #include "types/MemoryManager.h"
 #include "types/NiObject.h"
+#include "free_global_block.h"
 #include "types/BSFaceGenNiNode.h"
 
 namespace {
@@ -1013,9 +1014,9 @@ char BSFaceGenUtils::GenerateFaceTintTexture(Struct_14043c530* sourceEntries /* 
     {
         AutoMemContext tag(MC_RENDER_IMAGESPACE);
         Opaque_14043c530_oldBufA* oldBufA = (Opaque_14043c530_oldBufA*)tintSlot->bufA;  // src: GUESS (low)
-        MemoryManager::Instance().Deallocate(oldBufA, false);
+        FreeGameBlock(oldBufA);
         Opaque_14043c530_oldBufB* oldBufB = (Opaque_14043c530_oldBufB*)tintSlot->bufB;  // src: GUESS (low)
-        MemoryManager::Instance().Deallocate(oldBufB, false);
+        FreeGameBlock(oldBufB);
         tintSlot->bufB = MemoryManager::Instance().Allocate(0x100, 0, false);
         tintSlot->bufferCapacity = 0x10;
     }

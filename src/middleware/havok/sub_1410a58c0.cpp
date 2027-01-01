@@ -4,6 +4,8 @@
 #include "types/hkpSimulationIsland.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "types/hkpSuspendInactiveAgentsUtil.h"
+#include "second_base.h"
 
 namespace {
 // Struct_1410a58c0_v11: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -33,17 +35,6 @@ struct Struct_1410a58c0_a1_unk10 {
     char* unkC8;  // C8
 };
 static_assert(sizeof(Struct_1410a58c0_a1_unk10) == 0xD0, "Struct_1410a58c0_a1_unk10 layout");
-}
-
-namespace {
-// Struct_1410a58c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410a58c0_a1 {
-    unsigned char _pad_0[0x10];
-    Struct_1410a58c0_a1_unk10* world;   // 10  src: GUESS (medium)
-    int updateMode;                          // 18  src: GUESS (low)
-    int skipContactSearch;                          // 1C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410a58c0_a1) == 0x20, "Struct_1410a58c0_a1 layout");
 }
 
 namespace {
@@ -83,10 +74,11 @@ struct Blob {
 };
 }
 
-extern "C" void sub_1410a58c0(Struct_1410a58c0_a1* self, hkpSimulationIsland* island) {
-    int unk18 = self->updateMode;
+extern "C" void sub_1410a58c0(void* basePart, hkpSimulationIsland* island) {
+    const WholeObject<hkpSuspendInactiveAgentsUtil, 0x10> self(basePart);  // called through the hkpIslandActivationListener part at 10
+    int unk18 = self->mode;
     if (unk18 != 2) {
-        Struct_1410a58c0_r8* r8 = (Struct_1410a58c0_r8*)self->world->unkC8;
+        Struct_1410a58c0_r8* r8 = (Struct_1410a58c0_r8*)((Struct_1410a58c0_a1_unk10*)self->world)->unkC8;
         Blob v;
         v.q0 = r8->unk00;
         v.i8 = r8->unk08;
@@ -126,7 +118,7 @@ extern "C" void sub_1410a58c0(Struct_1410a58c0_a1* self, hkpSimulationIsland* is
                 ++index;
             } while (index < 2);
         }
-        if (!self->skipContactSearch)
+        if (!self->initContactsMode)
             hkpWorld_findInitialContactPoints((char*)self->world, island->entities.unk00,
                                               (void*)(uintptr_t)(unsigned int)island->entities.unk08);
     }

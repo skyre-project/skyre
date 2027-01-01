@@ -22,7 +22,7 @@ struct BaseCtorGuard {
     ~BaseCtorGuard() {}
 };
 }
-extern "C" void TESForm_ClearData();  // 1401e36b0
+extern "C" void TESForm_ClearData() throw(...);  // 1401e36b0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
@@ -110,14 +110,10 @@ TESImageSpace* TESImageSpace::Construct() {
 
 // sub_1402a6270  name: TESImageSpace::~TESImageSpace  // src: GUESS (confidence: high) (sets TESImageSpace vftable, calls nullsub, then tail-calls base dtor sub_1401e3350)
 // sub_1402a6270: set TESImageSpace vftable, call nullsub, tail-call base dtor sub_1401e3350.
-void** TESImageSpace::Destruct() {
+void** TESImageSpace::Destruct() noexcept {
     SKD_FN(1402a6270);
-    try {
-        *((void**)this) = TESImageSpace_vftable;
-        TESForm_ClearData();
-    } catch (...) {
-        throw;
-    }
+    *((void**)this) = TESImageSpace_vftable;
+    TESForm_ClearData();
     return ((void**)this->TESForm::Destruct());
 }
 

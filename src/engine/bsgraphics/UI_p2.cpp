@@ -68,9 +68,8 @@ void UI::CloseAllMenus() {
 // Tells whether the counter at 174 has reached the size of the array at 110.
 bool UI::IsOnlyCustomRendering() {
     SKD_FN(141169810);
-    const Struct_1411693c0* self = (const Struct_1411693c0*)this;
     spinlock::Lock(&g_UI_pFastSpinLock);
-    bool hasReachedAll = self->unk174 == self->menuCount;
+    bool hasReachedAll = this->numCustomRendering == this->menuStack.size;
     spinlock::Unlock(&g_UI_pFastSpinLock);
     return hasReachedAll;
 }

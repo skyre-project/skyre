@@ -13,6 +13,7 @@
 #include <string.h>
 #include "types/BSFadeNode.h"
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 // Opaque_140277bb0_unusedArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140277bb0_unusedArg;
@@ -160,7 +161,7 @@ bool BGSIdleMarker::Load(TESFile* mod) {
                     if (countPtr->count) {
                         Struct_14014b780* idlesPtr = (Struct_14014b780*)*(unsigned long long*)&this->idles;  // src: GUESS (medium) old idles array
                         if (idlesPtr) {
-                            MemoryManager::Instance().Deallocate(idlesPtr, false);
+                            FreeGameBlock(idlesPtr);
                         }
                         unsigned long long count = (unsigned char)countPtr->count;  // src: GUESS (medium) number of idles
                         u64 hi;

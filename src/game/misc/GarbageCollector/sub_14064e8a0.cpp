@@ -1,6 +1,7 @@
 // name: GarbageCollector::Update  // src: LE_MAP (?Update@GarbageCollector@@QAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 6.0)
 // Deletes objects that are no longer used, for a limited time in each frame. The eight kinds of garbage take turns: each gets one go,
 // then those that had something to delete go on until the time is up or none of them finds anything more.
+#include "singletons.h"
 #include "bs_spin_lock.h"
 #include "crt_static_once.h"
 #include "types/GarbageCollector.h"
@@ -74,11 +75,7 @@ static __forceinline void CollectInTurn(GarbageCollector* self, const TimeLimit&
 
 extern "C" void sub_14064e8a0(GarbageCollector* self) {
     BSRecursiveLock_Lock((clib::BSSpinLock*)self->garbageCollection, 0);
-    InitStaticOnce(&PlayerCharacter_PositionPlayerExterior_guard, [] {
-        MemoryLevelManager_ctor(&PlayerCharacter_PositionPlayerExterior_static_data);
-        crt_atexit(EmptyFunction_3e920);
-    });
-    float share = PlayerCharacter_PositionPlayerExterior_static_data.usesLargeShare ? kLargeShareOfFrame : kShareOfFrame;
+    float share = ((Settings*)QInstance<MemoryLevelManager>())->usesLargeShare ? kLargeShareOfFrame : kShareOfFrame;
     TimeLimit limit;
     limit.start = BSPrecisionTimer_GetTimer();
     limit.allowed = BSPrecisionTimer_fFrequencyMS * share;

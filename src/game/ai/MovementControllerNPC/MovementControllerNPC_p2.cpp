@@ -24,14 +24,7 @@
 #include "types/MovementMessagePlayIdle.h"
 #include "global_names.h"  // global names
 #include "types/Character.h"
-
-namespace {
-// Struct_1407968b0_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407968b0_a0 {
-    unsigned char _pad_0[0x98];
-    unsigned int movementType;  // 98  src: GUESS (medium)
-};
-}
+#include "second_base.h"
 
 namespace {
 // Struct_140798500_dispatchResult: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -285,15 +278,6 @@ extern "C" long long Actor_HandleMovementMessage(void* self, MovementMessageMove
 extern "C" int Actor_GetDesiredProcessLevel(void*);  // 140688e40
 extern "C" unsigned char FindArbiterByNameFunctor_16030(void* p, void* a2, void* a3);  // 141216030
 extern "C" bool FindAgentByNameFunctor_160b0(void* obj, void* arg);  // 1412160b0
-namespace {
-// Struct_1407968e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407968e0_a1 {
-    unsigned char _pad_0[0x98];
-    unsigned int movementType;  // 98  src: GUESS (medium)
-    unsigned char _pad_9C[0x4];
-};
-static_assert(sizeof(Struct_1407968e0_a1) == 0xA0, "Struct_1407968e0_a1 layout");
-}
 
 // sub_140794e70  name: MovementControllerNPC::Shutdown  // src: GUESS (confidence: medium) (Resets vtables, releases locked refs and ptr1A8, restores TLS tag; body of the dtor, which is alread)
 // sub_140794e70: MovementControllerNPC::~MovementControllerNPC
@@ -562,8 +546,8 @@ bool MovementControllerNPC::FindMatchingEntry(void* key /* src: GUESS (low) */, 
 // Checks whether the state/type field at +0x98 is one of {1..3, 7, 8, 10..14}.
 unsigned int MovementControllerNPC::GetMotionDriven() {
     SKD_FN(1407968b0);
-    const void* self = (const void*)this;
-    switch (((Struct_1407968b0_a0*)self)->movementType) {
+    const WholeObject<MovementControllerNPC, 0x128> self(this);  // called through the IMovementMotionDrivenControl part at 128
+    switch (self->movementType) {
     case 1:
     case 2:
     case 3:
@@ -585,8 +569,8 @@ unsigned int MovementControllerNPC::GetMotionDriven() {
 // sub_1407968e0: returns true if dword at [rcx+0x98] is 0, 4, 5, or 9
 unsigned int MovementControllerNPC::GetAnimationDriven() {
     SKD_FN(1407968e0);
-    Struct_1407968e0_a1* controller = (Struct_1407968e0_a1*)this;
-    switch (controller->movementType) {
+    const WholeObject<MovementControllerNPC, 0x128> self(this);  // called through the IMovementMotionDrivenControl part at 128
+    switch (self->movementType) {
     case 0:
     case 4:
     case 5:

@@ -1,6 +1,7 @@
 // name: ReplaceOwnedBuffer  // src: GUESS (confidence: low) (frees old pointer at self+0x10 via MemoryManager::Deallocate, then stores new pointer, int, and word)
 // Stores ptr/int/word fields into *self after a one-time-initialised call to sub_140cde6a0.
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_14053e530_newPtr: an object the code only passes on; src: SHAPE (class not known)
@@ -21,7 +22,7 @@ static_assert(sizeof(Struct_14053e530_self) == 0x28, "Struct_14053e530_self layo
 
 extern "C" void sub_14053e530(Struct_14053e530_self* self, Opaque_14053e530_newPtr* newPtr /* src: GUESS (medium) */, int newInt /* src: GUESS (low) */, unsigned short newWord /* src: GUESS (low) */) throw(...) {
     Opaque_14053e530_newPtr* oldPtr = (Opaque_14053e530_newPtr*)self->buffer;  // src: GUESS (medium) (old field value is released below)
-    MemoryManager::Instance().Deallocate(oldPtr, false);  // MemoryManager::Deallocate
+    FreeGameBlock(oldPtr);  // MemoryManager::Deallocate
     self->buffer = newPtr;
     self->unk20 = newInt;
     self->unk24 = newWord;

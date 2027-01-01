@@ -33,13 +33,6 @@ struct Struct_140ebb070_elem {
 };
 static_assert(sizeof(Struct_140ebb070_elem) == 0x10, "Struct_140ebb070_elem layout");
 }
-namespace {
-// Struct_140ebb070_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ebb070_self {
-    Struct_140ebb070_arr* job;  // 00  // src: FO4_PDB (confidence: medium) (BSJobs::JobList::pJob)
-};
-static_assert(sizeof(Struct_140ebb070_self) == 0x8, "Struct_140ebb070_self layout");
-}
 extern "C" char vtbl_1417e16e8[];
 extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, int);  // 140ce0a20
 // 140ce0a20
@@ -68,9 +61,8 @@ extern "C" void BSJobs_JobListLocal_Kick(void*, void*, void*);  // 140ebbe30
 // referenced by *self (BSTArray<pair>::push_back with heap allocator functor).
 void BSJobs__JobList::AddJob(void* first__p, TESObjectCELL* second /* src: GUESS (medium) */) {
     SKD_FN(140ebb070);
-    Struct_140ebb070_self* self = (Struct_140ebb070_self*)this;
     Opaque_140ebb070_first* first /* src: GUESS (medium) */ = (Opaque_140ebb070_first*)first__p;
-    Struct_140ebb070_arr* arr = self->job;  // src: GUESS (medium)
+    Struct_140ebb070_arr* arr = (Struct_140ebb070_arr*)this->job;  // src: GUESS (medium)
     AutoMemContext scope(MC_GAME_SYSTEM);  // src: GUESS (low)
     Functor functor;  // src: GUESS (medium)
     functor.vt = vtbl_1417e16e8;

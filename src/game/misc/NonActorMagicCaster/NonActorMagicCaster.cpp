@@ -1,5 +1,6 @@
 // NonActorMagicCaster: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NonActorMagicCaster.h
+#include "types/FixedStrings.h"
 #include "types/NiRefObject.h"
 #include "types/BSHandleRefObject.h"
 #include "types/NiAVObject.h"
@@ -46,51 +47,12 @@ struct Struct_1405d90c0_unk00 {
 static_assert(sizeof(Struct_1405d90c0_unk00) == 0x60, "Struct_1405d90c0_unk00 layout");
 }
 
-namespace {
-// Struct_1405d8e80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405d8e80_self {
-    unsigned char _pad_0[0x50];
-    unsigned int unk50;  // 50
-};
-static_assert(sizeof(Struct_1405d8e80_self) == 0x54, "Struct_1405d8e80_self layout");
-}
 struct Opaque_1405d9790_manager;
-
-namespace {
-// Struct_1405d9020_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405d9020_self {
-    unsigned char _pad_0[0x48];
-    unsigned long long unk48;           // 48
-    unsigned int unk50;                 // 50
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_1405d9020_self) == 0x58, "Struct_1405d9020_self layout");
-}
-
-namespace {
-// Struct_1405d91e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405d91e0_self {
-    unsigned char _pad_0[0x48];
-    void* casterObject;  // 48  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405d91e0_self) == 0x50, "Struct_1405d91e0_self layout");
-}
 
 #include <stdint.h>
 #include "global_names.h"  // global names
-namespace {
-// Struct_1405d90c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405d90c0_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x20];
-    void* unk28;  // 28
-    unsigned char _pad_30[0x18];
-    void* unk48;                        // 48
-    unsigned int unk50;                 // 50
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_1405d90c0_self) == 0x58, "Struct_1405d90c0_self layout");
-}
+#include "singletons.h"
+#include "second_base.h"
 extern "C" uint32_t* BSPointerHandleManager_GetHandle(uint32_t* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" void MagicCaster_PrepareCastingSounds(long long* self, MagicItem* arg);  // 1405cd900
 extern "C" void MagicCaster_CastSpellImmediate(void* self, MagicItem* spell, bool noHitEffectArt, TESObjectREFR* target, float effectiveness, bool hostileEffectivenessOnly, float overrideMagnitude);  // 1405ca500
@@ -112,15 +74,7 @@ extern "C" char DAT_1420de278[];
 extern "C" char DAT_1420df628[];
 struct Obj;
 extern "C" NiNode* BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void FixedStrings_ctor(void* p);  // 140224be0
-extern "C" void AtExit_FixedStrings(void);  // 14173cf60
-extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14219e520;
-extern "C" char DAT_14219df30[];
-extern "C" char DAT_14219e138[];
 extern "C" void* NonActorMagicCaster_RemoveTargetRef(void* manager /* src: GUESS (low) */, void* target /* src: GUESS (low) */);  // 1405d9370
 extern "C" void MagicCaster_dtor_ca050(void*);  // 1405ca050
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -146,20 +100,11 @@ struct EmbeddedBase {
 }
 struct TESObjectREFR;
 
-namespace {
-// Struct_1405d8fa0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405d8fa0_self {
-    unsigned char _pad_0[0x50];
-    unsigned char casterHandle[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405d8fa0_self) == 0x58, "Struct_1405d8fa0_self layout");
-}
-
 // sub_1405d8e80  name: NonActorMagicCaster::CastSpellImmediate  // src: COMMONLIB (vtable slot 0x1: void CastSpellImmediate(MagicItem* a_spell, bool a_noHitEffectArt, TESObjectREFR* a_target, float a_effectiveness, bool a_hostileEffectivenessOnly, float a_magnitudeOverride, Actor* a_blameActor) override)
 // sub_1405d8e80: caches a8 dword into a1+0x50, runs CA500 setup, then vtable-driven checks and dispatch to sub_1405d92b0.
 long long NonActorMagicCaster::CastSpellImmediate(MagicItem* spell, bool noHitEffectArt, TESObjectREFR* target, float effectiveness, bool hostileEffectivenessOnly, float magnitudeOverride, Actor* blameActor) {
     SKD_FN(1405d8e80);
-    NonActorMagicCaster* self /* src: GUESS (medium) */ = this;
+    const WholeObject<NonActorMagicCaster, 0x10> self(this);  // called through the MagicCaster part at 10
     unsigned int blameHandle;  // src: GUESS (medium)
     long long castResult;  // src: GUESS (low)
     // caster+0x50 caches the blame actor handle (or the default handle when none)
@@ -169,18 +114,18 @@ long long NonActorMagicCaster::CastSpellImmediate(MagicItem* spell, bool noHitEf
     } else {
         blameHandle = BSUntypedPointerHandle_16_10_hNull;
     }
-    *(unsigned int*)&self->nextTargetUpdate = blameHandle;
-    MagicCaster_CastSpellImmediate(self, spell, noHitEffectArt, target, effectiveness, hostileEffectivenessOnly, magnitudeOverride);
-    castResult = ((long long (*)(void*))(*(const MagicCaster_vtbl**)self)->GetCasterStatsObject)(self);  // class: GUESS (confidence: medium) (read, not recorded)
+    self->blameActor = blameHandle;
+    MagicCaster_CastSpellImmediate(this, spell, noHitEffectArt, target, effectiveness, hostileEffectivenessOnly, magnitudeOverride);
+    castResult = ((long long (*)(void*))(*(const MagicCaster_vtbl**)this)->GetCasterStatsObject)(this);  // class: GUESS (confidence: medium) (read, not recorded)
     if (castResult) {
-        MagicCaster_PrepareCastingSounds((long long*)self, spell);
-        MagicCaster_PlayReleaseSound(self, spell);
+        MagicCaster_PrepareCastingSounds((long long*)this, spell);
+        MagicCaster_PlayReleaseSound(this, spell);
         castResult = ((long long (*)(void*))(*(const MagicItem_vtbl**)(spell))->GetDelivery)(spell);
         if ((int)castResult == 2) {
             castResult = ((long long (*)(void*))(*(const MagicItem_vtbl**)(spell))->GetCastingType)(spell);
             if ((int)castResult == 2) {
                 long long dispatchArg0 = NonActorMagicCaster_Manager_pInstance;  // src: GUESS (low)
-                TESObjectREFR* dispatchArg1 = (TESObjectREFR*)(((long long (*)(void*))(*(const MagicCaster_vtbl**)self)->GetCasterStatsObject)(self));  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+                TESObjectREFR* dispatchArg1 = (TESObjectREFR*)(((long long (*)(void*))(*(const MagicCaster_vtbl**)this)->GetCasterStatsObject)(this));  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                 return NonActorMagicCaster_Manager_Add(dispatchArg0, (long long)dispatchArg1);
             }
         }
@@ -192,20 +137,16 @@ long long NonActorMagicCaster::CastSpellImmediate(MagicItem* spell, bool noHitEf
 // sub_1405d8fa0: fetch the object at a1+0x50 via sub_1402676c0, drop one ref on it (rc at +0x28), and free via vtable slot 1 when the low 10 bits hit zero; returns the object.
 void* NonActorMagicCaster::GetCasterAsActor_1405d8fa0() {
     SKD_FN(1405d8fa0);
-    Struct_1405d8fa0_self* self /* src: GUESS (medium) */ = (Struct_1405d8fa0_self*)this;
+    const WholeObject<NonActorMagicCaster, 0x10> self(this);  // called through the MagicCaster part at 10
     Struct_1405d8fa0_obj* obj = 0;  // src: GUESS (medium) (filled by BSPointerHandle::get)
-    try {
-        // BSPointerHandle::get at self+0x50 resolves the caster object into obj.
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&self->casterHandle, (char**)&obj);  // src: GUESS (low)
-        if (obj) {
-            char* inner = (char*)&obj->handleRefObject;  // src: GUESS (low) (object at +0x20 has a vtable)
-            long remaining = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1;  // src: GUESS (high) (refcount at +0x28)
-            // Free through the inner object's vtable slot 1 when the low 10 bits of the count reach zero.
-            if ((remaining & 0x3FF) == 0)
-                ((NiRefObject*)inner)->DeleteThis();
-        }
-    } catch (...) {
-        throw;
+    // BSPointerHandle::get at self+0x50 resolves the caster object into obj.
+    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&self->blameActor, (char**)&obj);  // src: GUESS (low)
+    if (obj) {
+        char* inner = (char*)&obj->handleRefObject;  // src: GUESS (low) (object at +0x20 has a vtable)
+        long remaining = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1;  // src: GUESS (high) (refcount at +0x28)
+        // Free through the inner object's vtable slot 1 when the low 10 bits of the count reach zero.
+        if ((remaining & 0x3FF) == 0)
+            ((NiRefObject*)inner)->DeleteThis();
     }
     return obj;  // src: GUESS (low)
 }
@@ -214,10 +155,10 @@ void* NonActorMagicCaster::GetCasterAsActor_1405d8fa0() {
 // sub_1405d9020: calls cd440 and 639b00, resolves a refcounted object via 18ff80, releases it (vcall on zero) and returns the last call result.
 unsigned long long NonActorMagicCaster::SaveGame_1405d9020(BGSSaveGameBuffer* buf) {
     SKD_FN(1405d9020);
-    NonActorMagicCaster* self = (NonActorMagicCaster*)((char*)this - 0x10);  // `this` is the MagicCaster part
+    const WholeObject<NonActorMagicCaster, 0x10> self(this);  // called through the MagicCaster part at 10
     MagicCaster_SaveGame(((NonActorMagicCaster*)this), buf);
-    ((Fn639b00)BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, (*(unsigned long long*)(float*)&self->casterObject), 0);
-    unsigned handle = *(unsigned int*)(float*)&self->blameActor;  // src: GUESS (high) (passed by pointer to GetSmartPointer as handle)
+    ((Fn639b00)BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, (unsigned long long)self->casterObject, 0);
+    unsigned handle = self->blameActor;  // src: GUESS (high) (passed by pointer to GetSmartPointer as handle)
     TESObjectREFR* resolved = 0;  // src: GUESS (medium) (out param of GetSmartPointer)
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, (char**)&resolved);  // BSPointerHandleManagerInterface::GetSmartPointer
     TESObjectREFR* refObj = resolved;  // src: GUESS (medium) (refcounted object, refcount at +0x28)
@@ -235,7 +176,7 @@ unsigned long long NonActorMagicCaster::SaveGame_1405d9020(BGSSaveGameBuffer* bu
 // sub_1405d90c0: TESObjectREFR/Actor form-cast init; caches casts, stores +0x48/+0x50, optional vcall dispatch chain.
 long long NonActorMagicCaster::LoadGame_1405d90c0(BGSLoadGameBuffer* buf) {
     SKD_FN(1405d90c0);
-    NonActorMagicCaster* self /* src: GUESS (medium) */ = this;
+    const WholeObject<NonActorMagicCaster, 0x10> self(this);  // called through the MagicCaster part at 10
     unsigned formKey;  // src: GUESS (low)
     unsigned loadResult;  // src: GUESS (low)
     long long ret;  // src: GUESS (low)
@@ -245,13 +186,13 @@ long long NonActorMagicCaster::LoadGame_1405d90c0(BGSLoadGameBuffer* buf) {
     Actor* lookup;  // src: GUESS (low)
 
     // Base MagicCaster load runs first, then the non-actor fields are read from the buffer.
-    MagicCaster_LoadGame(self, buf);
+    MagicCaster_LoadGame(this, buf);
     formKey = 0;
     // BGSLoadGameBuffer::LoadFormID reads the form key from the save buffer.
     BGSLoadGameBuffer_LoadFormID_37ab0(buf, (int*)&formKey);
     // TESForm::LookupByID resolves the saved key to a form.
     TESForm* form1 = TESForm_GetFormByNumericID(formKey);  // src: GUESS (low)
-    (*(void**)&self->currentSpellCost) = RTDynamicCast_a97da(form1, 0, TESForm_TypeDescriptor, TESObjectREFR_TypeDescriptor, 0);
+    self->casterObject = (TESObjectREFR*)RTDynamicCast_a97da(form1, 0, TESForm_TypeDescriptor, TESObjectREFR_TypeDescriptor, 0);
     formKey = 0;
     BGSLoadGameBuffer_LoadFormID_37ab0(buf, (int*)&formKey);
     TESForm* form2 = TESForm_GetFormByNumericID(formKey);  // src: GUESS (low)
@@ -263,17 +204,17 @@ long long NonActorMagicCaster::LoadGame_1405d90c0(BGSLoadGameBuffer* buf) {
     } else {
         ret = (BSUntypedPointerHandle_16_10_hNull);
     }
-    owner = (char*)(*(void**)&self->sounds.size);
-    *(unsigned int*)&self->nextTargetUpdate = ret;
+    owner = (char*)self->currentSpell;
+    self->blameActor = ret;
     if (owner) {
         ret = (*(long long (**)(void*))(*(char**)owner + 0x2b8))(owner);
         if ((int)ret == 2) {
             ret = (*(long long (**)(void*))(*(char**)owner + 0x2a8))(owner);
             if ((int)ret == 2) {
-                ret = (*(long long (**)(void*))((Struct_1405d90c0_unk00*)(*(void**)self))->unk58)(self);
+                ret = (*(long long (**)(void*))((Struct_1405d90c0_unk00*)*(void**)this)->unk58)(this);
                 if (ret) {
                     dataA = ((void*)NonActorMagicCaster_Manager_pInstance);
-                    dataB = (TESObjectREFR*)(*(long long (**)(void*))((Struct_1405d90c0_unk00*)(*(void**)self))->unk58)(self);
+                    dataB = (TESObjectREFR*)(*(long long (**)(void*))((Struct_1405d90c0_unk00*)*(void**)this)->unk58)(this);
                     return ((long long (*)(void* a, void* b))NonActorMagicCaster_Manager_Add)(dataA, dataB);
                 }
             }
@@ -286,27 +227,15 @@ long long NonActorMagicCaster::LoadGame_1405d90c0(BGSLoadGameBuffer* buf) {
 // Lazy thread-safe-static getter: vcall +0x380 guard init, then sub_140fddac0 lookup and tail vcall +0x18.
 long long NonActorMagicCaster::GetMagicNode_1405d91e0() {
     SKD_FN(1405d91e0);
-    Struct_1405d91e0_self* self /* src: GUESS (high) */ = (Struct_1405d91e0_self*)this;
+    const WholeObject<NonActorMagicCaster, 0x10> self(this);  // called through the MagicCaster part at 10
     TESObjectREFR* holder = (TESObjectREFR*)self->casterObject;  // src: GUESS (low)
     if (!holder)
         return 0;
     if (!holder->Get3D2())
         return 0;
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    if (StatsMenu_InitSkills_guard > tlsBlock->initThreadEpoch) {
-        crt_Init_thread_header(&StatsMenu_InitSkills_guard);
-        if (StatsMenu_InitSkills_guard == -1) {
-            try {
-                FixedStrings_ctor(g_FixedStrings);
-                crt_atexit(AtExit_FixedStrings);
-                crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
-            } catch (...) {
-                throw;
-            }
-        }
-    }
+    FixedStrings* const strings = QInstance<FixedStrings>();
     NiAVObject* lookupObj = ((TESObjectREFR*)self->casterObject)->Get3D2();  // src: GUESS (low)
-    NiNode* magicNode = BSUtilities_GetObjectByName((Obj*)lookupObj, g_NonActorMagicCaster_GetMagicNode_data, true);  // src: GUESS (medium)
+    NiNode* magicNode = BSUtilities_GetObjectByName((Obj*)lookupObj, (char*)&strings->projectileNode, true);  // src: GUESS (medium)
     if (magicNode)
         return (long long)magicNode->AsNode();
     return 0;
@@ -315,10 +244,10 @@ long long NonActorMagicCaster::GetMagicNode_1405d91e0() {
 // sub_1405d9790  name: NonActorMagicCaster::FinishCastImpl  // src: COMMONLIB (vtable slot 0x7: void FinishCastImpl() override)
 void* NonActorMagicCaster::FinishCastImpl_1405d9790() {
     SKD_FN(1405d9790);
-    MagicCaster* self /* src: GUESS (high) */ = (MagicCaster*)(void*)this;
+    const WholeObject<NonActorMagicCaster, 0x10> self(this);  // called through the MagicCaster part at 10
     Opaque_1405d9790_manager* manager = (Opaque_1405d9790_manager*)((*(void**)&NonActorMagicCaster_Manager_pInstance));  // src: GUESS (low) global passed to sub_1405d9370
     // vtable slot 0x58 (index 11) on self; no header available for this class yet
-    TESObjectREFR* target = self->GetCasterStatsObject();  // src: GUESS (low)
+    TESObjectREFR* target = (&static_cast<MagicCaster&>(*self))->GetCasterStatsObject();  // src: GUESS (low)
     return NonActorMagicCaster_RemoveTargetRef(manager, target);
 }
 
@@ -379,21 +308,16 @@ Struct_1405d8d90* NonActorMagicCaster::Construct_1405d8d90(TESObjectREFR* owner 
 void** NonActorMagicCaster::Destruct_1405d8e10() {
     SKD_FN(1405d8e10);
     Struct_1405d8d20* const self_ = (Struct_1405d8d20*)this;
-    try {
-        *(void**)this = NonActorMagicCaster_vftable;
-        self_->magicCaster = NonActorMagicCaster_vftable_MagicCaster;
-        ((void (*)(void* a, TESObjectREFR* b))NonActorMagicCaster_RemoveTargetRef)((*(void**)&NonActorMagicCaster_Manager_pInstance), (TESObjectREFR*)self_->unk58);
-        ((void (*)(MagicCaster* p))MagicCaster_dtor_ca050)(&static_cast<MagicCaster&>(*this));
-        *(void**)this = BSExtraData_vftable;
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = NonActorMagicCaster_vftable;
+    self_->magicCaster = NonActorMagicCaster_vftable_MagicCaster;
+    ((void (*)(void* a, TESObjectREFR* b))NonActorMagicCaster_RemoveTargetRef)((*(void**)&NonActorMagicCaster_Manager_pInstance), (TESObjectREFR*)self_->unk58);
+    ((void (*)(MagicCaster* p))MagicCaster_dtor_ca050)(&static_cast<MagicCaster&>(*this));
+    *(void**)this = BSExtraData_vftable;
     return (void**)BSExtraData_vftable;
 }
 
 // sub_1405d9010  name: NonActorMagicCaster::GetCasterObjectReference  // src: FO4_PDB (order: between 1405d8fa0 and 1405d9020; same size, bytes nearly identical, no other candidate close, 2 direct neighbours paired; FO4 size 7, here 7)
 void NonActorMagicCaster::GetCasterObjectReference_1405d9010() {
     SKD_FN(1405d9010);
-    void*** a = (void***)this;
-    ((void (*)(void*))((const MagicCaster_vtbl*)(*a))->GetCasterStatsObject)(a);  // class: GUESS (confidence: medium) (read, not recorded)
+    ((void (*)(void*))((const MagicCaster_vtbl*)*(void***)this)->GetCasterStatsObject)(this);  // class: GUESS (confidence: medium) (read, not recorded)
 }

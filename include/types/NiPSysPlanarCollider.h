@@ -95,7 +95,7 @@ struct NiPSysPlanarCollider : public NiPSysCollider {
     virtual bool RegisterStreamables(NiStream* stream /* src: GUESS (medium) */) override; // slot 01A  retail: sub_140fb5bd0
     virtual SKD_METHOD void SaveBinary(NiStream* stream /* src: GUESS (high) */) override; // slot 01B  sub_140fb5be0
     virtual SKD_METHOD bool IsEqual(NiObject* other__p /* src: GUESS (medium) */) override; // slot 01C  sub_140fb5ca0
-    virtual void ProcessClone(long long b) override;    // slot 01D  retail: sub_140fb6f90
+    virtual SKD_METHOD void ProcessClone(long long b) override;    // slot 01D  retail: sub_140fb6f90
     virtual NiPSysCollider* Resolve(float a2, float* a3, NiPSysData* a4, uint16_t a5, void* a6) override; // slot 025  retail: sub_140fb5ff0
     virtual void Update() override;                     // slot 026  retail: sub_140fb67c0
     virtual void SetResolveConstants() override;        // slot 027  retail: sub_140fb68d0
@@ -120,7 +120,6 @@ struct NiPSysPlanarCollider : public NiPSysCollider {
     SKD_METHOD void* Resolve(float startTime /* src: GUESS (medium) */, float* collisionTime /* src: GUESS (medium) */, NiPSysData* particleData /* src: GUESS (medium) */, unsigned short particleIndex /* src: GUESS (medium) */, float* particlePos /* src: GUESS (medium) */);           // sub_140fb5ff0
     SKD_METHOD long long Update(float time /* src: GUESS (medium) */, NiPSysData* particleData /* src: GUESS (medium) */, unsigned short index /* src: GUESS (high) */, int* stateOut /* src: GUESS (low) */, int flags /* src: GUESS (low) */, void* context /* src: GUESS (low) */); // sub_140fb67c0
     SKD_METHOD void UpdatePlane();                      // sub_140fb68d0
-    SKD_METHOD unsigned long long ProcessClone(char* table__p /* src: GUESS (low) */);           // sub_140fb6f90
     SKD_METHOD NiPSysPlanarCollider* DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */);       // sub_140fb7200
     SKD_METHOD unsigned CopyMembers_140fb5a80(unsigned* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140fb5a80
     static SKD_METHOD NiPSysPlanarCollider* CreateObject(); // sub_140fb5d60

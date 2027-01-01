@@ -1,6 +1,7 @@
 // Main: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Main.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with Main.cpp.
+#include "singletons.h"
 #include "mem_context.h"
 #include "types/BSAwardsSystemUtility.h"
 #include "types/TESTopic.h"
@@ -91,9 +92,6 @@ struct Opaque_140652ab0_hwnd;
 // Opaque_140652ab0_loc: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140652ab0_loc;
 extern "C" __declspec(thread) unsigned char tls_destroyAppData;
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" void __cdecl _Init_thread_header(int*);
-extern "C" void __cdecl _Init_thread_footer(int*);
 extern "C" {
 // globals (retail addresses)
 extern void* DAT_1421a05c8;
@@ -124,8 +122,6 @@ extern void* DAT_1431e7768;
 extern char DAT_143231640[];
 extern void* DAT_143211b68;
 extern char DAT_143230d80[];
-extern int DAT_14219f1dc;
-extern char DAT_14219e810[];  // function-local static RNG + its guard
 extern void* DAT_14219e5e0;
 extern char DAT_1432315d0[];
 extern void* DAT_1433d3c20;
@@ -480,7 +476,6 @@ extern "C" void* BSFixedString_ctor_b0f90(void* dst, const char* str);  // 140eb
 extern "C" void NiObjectNET_SetName(void* node, void* name);  // 140eeac80
 extern "C" void NiAVObject_Update(void* world, void* v);  // 140ee0930
 extern "C" BGSGrassManager* BGSGrassManager_ctor(void* p);  // 1402067f0
-extern "C" unsigned int DAT_14369a278;
 extern "C" char* DAT_143230740;
 extern "C" char* DAT_143230748;
 extern "C" char* DAT_143230750;
@@ -705,15 +700,8 @@ bool Main::Init_140652ab0() {
     if (!g_ActorProcessManager_ctor_ptr) g_ActorProcessManager_ctor_ptr = sub_140600c30(g_ActorProcessManager);
     __time64_t now;  // src: GUESS (low) _time64 out-param
     unsigned seed = _time64(&now);  // src: GUESS (medium) RNG seed
-    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {  // function-local static RNG (thread-safe init)
-        _Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            MersenneTwister_ctor(g_MersenneTwister);
-            atexit(AtExit_SharedRandomGenerator);
-            _Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-        }
-    }
-    sub_140ce4440(g_MersenneTwister, seed);
+    BSRandom* random = QInstance<BSRandom>();
+    sub_140ce4440(random, seed);
     NiStaticDataManager_Init(0);
     InitHavokAndErrorHandler();
     sub_140ce91a0();

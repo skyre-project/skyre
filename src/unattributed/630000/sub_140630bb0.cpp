@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -71,7 +72,7 @@ extern "C" void sub_140630bb0(const EntryArray* entries /* src: GUESS (medium) *
                 buf = str->data;
             }
             if (oldBuf != buf && oldBuf) {
-                MemoryManager::Instance().Deallocate(oldBuf, false);
+                FreeGameBlock(oldBuf);
             }
         }
     }

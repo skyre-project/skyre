@@ -279,7 +279,6 @@ void BGSDynamicPersistenceManager::Create() {
 // sub_140205600: locked teardown/drain of a refcounted pointer array at this+0x0 (count +0x10), owner lock at +0x18.
 void BGSDynamicPersistenceManager::RunQueuedTasks() {
     SKD_FN(140205600);
-    Struct_1402050e0* const self_ = (Struct_1402050e0*)this;
     BGSDynamicPersistenceManager* self = this;
     ScrapArray arr;  // src: GUESS (medium) scrap array snapshot built by sub_140205860
     unsigned i;  // src: GUESS (high) loop index over arr.data
@@ -288,9 +287,9 @@ void BGSDynamicPersistenceManager::RunQueuedTasks() {
     BSRecursiveLock_Lock(&self->taskArrayLock, 0);
     BSTArray_ctor(&arr, this);
     _mm_lfence();
-    if (self_->lockOwnerThread == GetCurrentThreadId()) {
-        if (self_->lockCount == 1) {
-            self_->lockOwnerThread = 0;
+    if (this->taskArrayLock.owningThread == GetCurrentThreadId()) {
+        if (this->taskArrayLock.lockCount == 1) {
+            this->taskArrayLock.owningThread = 0;
             _mm_mfence();
             _InterlockedCompareExchange((volatile long*)&self->taskArrayLock.lockCount, 0, 1);
         } else {
@@ -309,7 +308,7 @@ void BGSDynamicPersistenceManager::RunQueuedTasks() {
 
     if (_InterlockedExchangeAdd((volatile long*)&self->pauseCount, -1) == 1) {
         BSRecursiveLock_Lock(&self->taskArrayLock, 0);
-        for (unsigned j = 0; j < self_->taskCount; ++j) {  // src: GUESS (medium) index over this entries
+        for (unsigned j = 0; j < this->taskArray.size; ++j) {  // src: GUESS (medium) index over this entries
             QueuedPromoteLocationReferencesTask* entry = (QueuedPromoteLocationReferencesTask*)((char**)*(char**)self)[j];  // src: GUESS (medium) array entry [retyped entry -> QueuedPromoteLocationReferencesTask: GUESS (confidence: medium), read off the code]
             if (entry)
                 _InterlockedIncrement((volatile long*)&entry->refCount);
@@ -319,9 +318,9 @@ void BGSDynamicPersistenceManager::RunQueuedTasks() {
                 ((void (*)(void*, unsigned))(*(QueuedPromoteLocationReferencesTask_vtbl**)entry)->__vecDelDtor)(entry, 1);
         }
         _mm_lfence();
-        if (self_->lockOwnerThread == GetCurrentThreadId()) {
-            if (self_->lockCount == 1) {
-                self_->lockOwnerThread = 0;
+        if (this->taskArrayLock.owningThread == GetCurrentThreadId()) {
+            if (this->taskArrayLock.lockCount == 1) {
+                this->taskArrayLock.owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&self->taskArrayLock.lockCount, 0, 1);
             } else {

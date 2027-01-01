@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct MessageBoxData;
@@ -24,7 +25,7 @@ __forceinline void* MMAlloc(size_t size /* src: GUESS (medium) */) {
 }
 
 __forceinline void MMFree(void* p /* src: GUESS (medium) */) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 struct UICallback {

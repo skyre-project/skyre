@@ -1,5 +1,6 @@
 // name: BSHavokBinding::BindNamedNode  // src: GUESS (confidence: low) (static key "FrontHorseCarriage01" looked up in target, result refcount-swapped into self+0x28)
 // sub_1403f8690: vcall(0x128) on self, lazy-init static key, lookup, swap refcounted ptr at self+0x28
+#include "shared_names.h"
 #include "types/NiRefObject.h"
 #include "types/NiAVObject.h"
 #include <intrin.h>
@@ -43,16 +44,8 @@ extern "C" char sub_1403f8690(Struct_1403f8690_self* self /* src: GUESS (medium)
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) (TLS slot index)
     unsigned int tlsOffset = 0x2a08;  // src: GUESS (medium) (offset into the TLS block)
     char* tlsBlock = ((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium) (per-thread block)
-    if (bhkCartTether_Init_guard > *(int*)(tlsBlock + tlsOffset)) {
-        crt_Init_thread_header(&bhkCartTether_Init_guard);
-        // first use: build the static key once
-        if (bhkCartTether_Init_guard == -1) {
-            BSFixedString_ctor_b0f90(g_strFrontHorseCarriage01, "FrontHorseCarriage01");
-            crt_atexit((void (*)(void))BSFixedString_Release_On_4da80);
-            crt_Init_thread_footer(&bhkCartTether_Init_guard);
-        }
-    }
-    unsigned long long result = BSUtilities_GetObjectByName((Obj*)target, g_strFrontHorseCarriage01, true);  // src: GUESS (low) (lookup result)
+    StaticFixedName& frontHorseCarriage01 = shared_names::FrontHorseCarriage01();
+    unsigned long long result = BSUtilities_GetObjectByName((Obj*)target, (char*)&frontHorseCarriage01, true);  // src: GUESS (low) (lookup result)
     if (result) {
         NiRefObject* oldPtr = (NiRefObject*)self->carriageNode;  // src: GUESS (medium) (currently held refcounted ptr)
         if (((char*)oldPtr) != (char*)result) {

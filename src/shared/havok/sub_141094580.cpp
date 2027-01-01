@@ -30,7 +30,6 @@ extern "C" unsigned int DAT_14369a278;
 
 namespace {
 // Sets a per-thread tag for the duration of the scope, restoring the old value on exit.
-typedef int (*StreamFn)(void*, void*, int, void*, int);
 }
 
 extern "C" unsigned int sub_141094580(NiStream* self, Struct_141094580_arr* arr /* src: GUESS (medium) */) {
@@ -58,9 +57,8 @@ extern "C" unsigned int sub_141094580(NiStream* self, Struct_141094580_arr* arr 
     unsigned int i = 0;  // src: GUESS (medium)
     if (n) {
         do {
-            NiBinaryStream* stream = self->iStr;  // src: GUESS (medium)
             s64 byteOff = 0x10LL * (long long)(int)i;  // src: GUESS (medium)
-            *(int*)&stream->_absoluteCurrentPos += ((StreamFn)stream->_readFn)(stream, (char*)arr->elements + byteOff, 16, nullptr, 0);
+            NiStreamRead(*self, (char*)arr->elements + byteOff, 16, nullptr, 0);
             if (self->sourceIsLittleEndian != 1) {
                 unsigned int* rec = (unsigned int*)((char*)arr->elements + byteOff);  // src: GUESS (medium)
                 rec[0] = _byteswap_ulong(rec[0]);

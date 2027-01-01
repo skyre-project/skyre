@@ -83,7 +83,7 @@ long long PathingRequestFlyHover::Write(PathingStreamSaveGame* arStream /* name 
     unsigned recordCount;  // src: GUESS (medium)
     s64 recordOffset;  // src: GUESS (medium)
     // base-class visitor runs first
-    this->PathingRequestFly::Write(arStream);
+    this->PathingRequestFly::Write((char*)arStream);
     // three float setters through vtable slot 1 (+8); floats are read from the 0x128-0x130 fields
     ((void (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_1)(arStream, this->hoverLocation.x);
     ((void (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_1)(arStream, this->hoverLocation.y);

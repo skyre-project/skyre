@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "types/hkbCharacter.h"
 #include "types/_A0x3d37f7d5__BSResourceAssetLoader.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -206,7 +207,7 @@ struct TempStr {
     __forceinline ~TempStr() {
         char* p = s.data;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
             s.data = nullptr;
         }
     }

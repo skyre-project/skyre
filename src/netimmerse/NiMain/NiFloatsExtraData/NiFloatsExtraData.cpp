@@ -107,8 +107,7 @@ NiObject* NiFloatsExtraData::CreateClone(void* kCloning /* name src: FO4_PDB */)
 }
 
 // sub_140f11340  name: NiFloatsExtraData::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_140f11340: calls sub_140ef9880, then vtable-driven transfer of a1+0x18 count; allocates 4*count buffer into a1+0x20.
-unsigned long long NiFloatsExtraData::LoadBinary_140f11340(NiStream* kStream /* name src: FO4_PDB */) {
+void NiFloatsExtraData::LoadBinary_140f11340(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f11340);
     u64 ret;  // src: GUESS (medium) (returned byte/size value)
     this->NiExtraData::LoadBinary(kStream);
@@ -122,16 +121,12 @@ unsigned long long NiFloatsExtraData::LoadBinary_140f11340(NiStream* kStream /* 
     } else {
         this->value = nullptr;
     }
-    return ret;  // src: GUESS (low)
 }
 
 // sub_140f11420  name: NiFloatsExtraData::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_140f11420: cloned from sub_140f12670 (same instruction shape; address references re-pointed by shapeclone.py)
-// sub_140f11420: calls sub_140ef9920, then two indirect writes (counts at obj+8 accumulated) on a2->+0x2A0.
 void NiFloatsExtraData::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f11420);
     this->NiExtraData::SaveBinary(kStream);
-    // _writeFn is a data member of the stream object, called indirectly
     NiStreamSaveBinary(*kStream, this->size);  // src: GUESS (medium)
     NiStreamSaveBinary(*kStream, (const unsigned int*)this->value, (int)this->size);
     return;  // src: GUESS (low)

@@ -12,6 +12,8 @@
 #include "types/TESForm.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
+#include "second_base.h"
 
 namespace {
 // Struct_140328410_p: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -27,41 +29,6 @@ static_assert(sizeof(Struct_140328410_p) == 0x28, "Struct_140328410_p layout");
 // Opaque_1403280e0_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403280e0_p;
 
-namespace {
-// Struct_140327c10_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140327c10_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
-    unsigned char _pad_C[0x8];
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
-    unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
-    unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
-    unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
-    unsigned char _pad_44[0x4];
-    int unk48;  // 48
-    unsigned char _pad_4C[0x4];
-};
-static_assert(sizeof(Struct_140327c10_a1) == 0x50, "Struct_140327c10_a1 layout");
-}
-
-namespace {
-// Struct_140327e70_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140327e70_self {
-    unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    unsigned int unk14;                 // 14
-    unsigned char _pad_18[0x18];
-    void* unk30;  // 30
-    unsigned char _pad_38[0x10];
-    int unk48;  // 48
-    unsigned char _pad_4C[0x4];
-};
-static_assert(sizeof(Struct_140327e70_self) == 0x50, "Struct_140327e70_self layout");
-}
 struct IAllocatorFunctor {
     void** vptr;
     void* alloc;
@@ -69,16 +36,9 @@ struct IAllocatorFunctor {
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" void* vtbl_1417e16e8;
 extern "C" void* vtbl_1417e1408;
-extern "C" unsigned DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct Functor : IAllocatorFunctor {
@@ -178,33 +138,32 @@ struct BGSMusicTypeDtor : Base0 {
 // sub_1403279b0  name: BGSMusicType::DoUpdate  // src: COMMONLIB (vtable slot 0x0: void DoUpdate() override)
 int BGSMusicType::DoUpdate() {
     SKD_FN(1403279b0);
-    // `this` is the BSIMusicType sub-object at +0x20 (retail: BGSMusicType's vtable for BSIMusicType, slot 0x0); the object is `outer`
-    BGSMusicType* outer = reinterpret_cast<BGSMusicType*>(reinterpret_cast<char*>(this) - 0x20);
-    if (outer->tracks.size == 0) {
-        outer->typeStatus = 4;  // no tracks: finished at once
+    const WholeObject<BGSMusicType, 0x20> self(this);  // called through the BSIMusicType part at 20
+    if (self->tracks.size == 0) {
+        self->typeStatus = 4;  // no tracks: finished at once
         return 4;
     }
     // current track: its slot 8 = GetMusicStatus, slot 1 = DoUpdate
-    auto currentTrack = [outer]() {
-        return ((char**)outer->tracks.data)[outer->currentTrackIndex];
+    auto currentTrack = [self]() {
+        return ((char**)self->tracks.data)[self->currentTrackIndex];
     };
     auto trackStatus = [](char* track) { return ((int (*)(void*))(*(const BSIMusicTrack_vtbl**)track)->GetMusicStatus)(track); };
-    int status = outer->typeStatus;
+    int status = self->typeStatus;
     if ((unsigned)(status - 3) > 1) {  // not finishing (3) / finished (4)
         if (trackStatus(currentTrack()) == 4) {  // the playing track ended
             // a one-shot type (flags bit 0) is done: mark it (0x10) and finish (4) so BSMusicManager::
             // UpdateCurrentMusicState pops it; a looping type goes back to 0 and plays its next track.
             // (This store was lost -- `typeStatus = typeStatus` -- so music stopped after one track and one-shot
             // types such as the discovery music never left the stack; 2026-12-19.)
-            if (*(unsigned char*)&outer->flags & 1) {
-                *(int*)&outer->flags |= 0x10;
-                outer->typeStatus = 4;
+            if (*(unsigned char*)&self->flags & 1) {
+                *(int*)&self->flags |= 0x10;
+                self->typeStatus = 4;
             } else {
-                outer->typeStatus = 0;
+                self->typeStatus = 0;
             }
         }
     } else if (status == 3) {
-        outer->typeStatus = trackStatus(currentTrack());  // finishing: follow the track's fade-out
+        self->typeStatus = trackStatus(currentTrack());  // finishing: follow the track's fade-out
     }
     char* track = currentTrack();
     return ((int (*)(void*))(*(const BSIMusicTrack_vtbl**)track)->DoUpdate)(track);  // track DoUpdate
@@ -214,21 +173,21 @@ int BGSMusicType::DoUpdate() {
 // sub_140327a40: populate and shuffle music track index array
 unsigned int BGSMusicType::DoPrepare_140327a40() {
     SKD_FN(140327a40);
-    unsigned int* self = (unsigned int*)this;
+    const WholeObject<BGSMusicType, 0x20> self(this);  // called through the BSIMusicType part at 20
     AutoMemContext tag(MC_AUDIO_MUSIC);
     unsigned int trackIdx = 0;  // src: GUESS (medium) loop index filling the order array
-    self[0x12] = 0;
-    unsigned int flagBits = self[2] >> 2;  // src: GUESS (low) bit 0 gates the shuffle
-    if ((flagBits & 1) != 0 && self[0xA] == 0) {
-        unsigned int reqCount = self[0x10];  // src: GUESS (medium) requested capacity
-        unsigned int* indexArr = self + 6;  // src: GUESS (low) index array block
-        if (self[8] > reqCount)
-            reqCount = self[8];
+    self->typeStatus = 0;
+    unsigned int flagBits = self->flags >> 2;  // src: GUESS (low) bit 0 gates the shuffle
+    if ((flagBits & 1) != 0 && self->trackHistory.size == 0) {
+        unsigned int reqCount = self->tracks.size;  // src: GUESS (medium) requested capacity
+        unsigned int* indexArr = (unsigned int*)&self->trackHistory.data;  // src: GUESS (low) index array block
+        if (self->trackHistory.capacity > reqCount)
+            reqCount = self->trackHistory.capacity;
         {
             Functor fn(indexArr);
             BSTArrayBase_SetAllocSize(indexArr + 4, &fn.vptr, indexArr[2], reqCount, 4);
         }
-        if (self[0x10] > 0) {
+        if (self->tracks.size > 0) {
             do {
                 unsigned int idx;
                 {
@@ -238,9 +197,9 @@ unsigned int BGSMusicType::DoPrepare_140327a40() {
                 if (idx != 0xFFFFFFFF)
                     (*(unsigned int**)indexArr)[idx] = trackIdx;
                 ++trackIdx;
-            } while (trackIdx < self[0x10]);
+            } while (trackIdx < self->tracks.size);
         }
-        flagBits = self[2] >> 3;
+        flagBits = self->flags >> 3;
         if ((flagBits & 1) == 0) {
             unsigned int arrCount = indexArr[4];  // src: GUESS (medium) element count
             if (arrCount > 1) {
@@ -248,15 +207,8 @@ unsigned int BGSMusicType::DoPrepare_140327a40() {
                 if (lastIdx != 0) {
                     uintptr_t byteOffset = 4ULL * lastIdx;  // src: GUESS (medium) byte offset of lastIdx
                     do {
-                        if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-                            crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-                            if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                                MersenneTwister_ctor((char*)g_MersenneTwister);
-                                crt_atexit(AtExit_SharedRandomGenerator);
-                                crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-                            }
-                        }
-                        unsigned int randIdx = BSRandom_UnsignedInt(g_MersenneTwister, lastIdx + 1);  // src: GUESS (high) RNG::NextUInt pick
+                        BSRandom* random = QInstance<BSRandom>();
+                        unsigned int randIdx = BSRandom_UnsignedInt(random, lastIdx + 1);  // src: GUESS (high) RNG::NextUInt pick
                         char* arrData = *(char**)indexArr;  // src: GUESS (medium) array data pointer
                         unsigned int swapTmp = *(unsigned int*)(arrData + byteOffset);  // src: GUESS (medium) value being swapped
                         unsigned int* swapSlot = &((unsigned int*)arrData)[randIdx];  // src: GUESS (medium) random slot
@@ -282,7 +234,7 @@ unsigned int BGSMusicType::DoPrepare_140327a40() {
 // (+0x30[+0x14]) gets its vslot 2 called and the state becomes 1; otherwise 4.
 void BGSMusicType::DoPlay_140327c10() {
     SKD_FN(140327c10);
-    BGSMusicType* musicType = this;
+    const WholeObject<BGSMusicType, 0x20> self(this);  // called through the BSIMusicType part at 20
     ScrapArr ids;
     ids.alloc = 0;
     ids.data = 0;
@@ -292,17 +244,17 @@ void BGSMusicType::DoPlay_140327c10() {
     typedef void (*vfn_t)(void*);
     typedef char (*vfnb_t)(void*);
     bool toPlay = true;
-    if ((int)musicType->trackHistory.size != 2) {
-        if (((*(unsigned int*)&musicType->sourceFiles.array) & 4) != 0) {
+    if ((int)self->typeStatus != 2) {
+        if ((self->flags & 4) != 0) {
             char removed = 0;
-            if (!CollectMatchingIndices((char*)&(*(void**)&musicType->fadeTime), (char*)&ids, false, -1)) {
-                musicType->trackHistory.size = 4;
+            if (!CollectMatchingIndices((char*)&self->tracks, (char*)&ids, false, -1)) {
+                self->typeStatus = 4;
                 toPlay = false;
             } else {
-                int* it = musicType->flags ? (int*)(*(void**)&musicType->inGameFormFlags) : 0;
+                int* it = self->trackHistory.size ? (int*)self->trackHistory.data : 0;
                 for (;;) {
-                    unsigned n = musicType->flags;
-                    int* end = n ? (int*)(&((unsigned int*)(*(void**)&musicType->inGameFormFlags))[n]) : 0;
+                    unsigned n = self->trackHistory.size;
+                    int* end = n ? (int*)(&((unsigned int*)self->trackHistory.data)[n]) : 0;
                     if (it == end)
                         break;
                     if (removed)
@@ -324,10 +276,10 @@ void BGSMusicType::DoPlay_140327c10() {
                                     break;
                             }
                             if (found != 0xFFFFFFFFu) {
-                                musicType->formID = *it;
-                                char* data = (char*)(*(void**)&musicType->inGameFormFlags);
+                                self->currentTrackIndex = *it;
+                                char* data = (char*)self->trackHistory.data;
                                 long long idx = ((char*)it - data) >> 2;
-                                unsigned* cnt = &musicType->flags;
+                                unsigned* cnt = &self->trackHistory.size;
                                 unsigned c = *cnt;
                                 if (c == 1) {
                                     if (data) {
@@ -339,10 +291,10 @@ void BGSMusicType::DoPlay_140327c10() {
                                     c = --*cnt;
                                 }
                                 if (c)
-                                    it = (int*)(&((unsigned int*)(*(void**)&musicType->inGameFormFlags))[(unsigned)idx]);
+                                    it = (int*)(&((unsigned int*)self->trackHistory.data)[(unsigned)idx]);
                                 else
                                     it = 0;
-                                BSTArray_PushBack4((char*)&(*(void**)&musicType->inGameFormFlags), &musicType->formID);
+                                BSTArray_PushBack4((char*)&self->trackHistory, &self->currentTrackIndex);
                                 removed = 1;
                                 continue;
                             }
@@ -351,16 +303,16 @@ void BGSMusicType::DoPlay_140327c10() {
                     ++it;
                 }
                 if (!removed) {
-                    musicType->trackHistory.size = 4;
+                    self->typeStatus = 4;
                     toPlay = false;
                 }
             }
         } else {
-            bool f = musicType->trackHistory.capacity > 1u;
-            if (!SelectRandomPassingEntry((char*)&musicType->formID, (char*)&(*(void**)&musicType->fadeTime), f, musicType->formID)) {
-                char* obj = ((char**)(*(void**)&musicType->fadeTime))[musicType->formID];
+            bool f = self->tracks.size > 1u;
+            if (!SelectRandomPassingEntry((char*)&self->currentTrackIndex, (char*)&self->tracks, f, self->currentTrackIndex)) {
+                char* obj = ((char**)self->tracks.data)[self->currentTrackIndex];
                 if (!((char (*)(void*))(*(const BSIMusicTrack_vtbl**)obj)->TestCanPlay)(obj)) {  // class: GUESS (confidence: medium) (read, not recorded)
-                    musicType->trackHistory.size = 4;
+                    self->typeStatus = 4;
                     toPlay = false;
                 }
             }
@@ -368,9 +320,9 @@ void BGSMusicType::DoPlay_140327c10() {
     }
     if (toPlay) {
     play:
-        char* obj = ((char**)(*(void**)&musicType->fadeTime))[musicType->formID];
+        char* obj = ((char**)self->tracks.data)[self->currentTrackIndex];
         ((BSIMusicTrack*)obj)->DoPlay();
-        musicType->trackHistory.size = 1;
+        self->typeStatus = 1;
     }
     if (ids.data) {
         BSScrapArrayAllocator_Deallocate(&ids);
@@ -382,12 +334,10 @@ void BGSMusicType::DoPlay_140327c10() {
 // sub_140327e40: call vtable slot +0x18 on the indexed child object, then set state field +0x48 to 2 and return the call result.
 long long BGSMusicType::DoPause_140327e40() {
     SKD_FN(140327e40);
-    // `this` is the BSIMusicType sub-object at +0x20 (retail: BGSMusicType's vtable for BSIMusicType, slot 0x2); the object is `outer`
-    BGSMusicType* outer = reinterpret_cast<BGSMusicType*>(reinterpret_cast<char*>(this) - 0x20);
-    BGSMusicType* self = this;
-    BSIMusicTrack* obj = (BSIMusicTrack*)((char**)outer->tracks.data)[outer->currentTrackIndex];
+    const WholeObject<BGSMusicType, 0x20> self(this);  // called through the BSIMusicType part at 20
+    BSIMusicTrack* obj = (BSIMusicTrack*)((char**)self->tracks.data)[self->currentTrackIndex];
     long long r = ((long long (*)(void*))(*(const BSIMusicTrack_vtbl**)obj)->DoPause)(obj);
-    outer->typeStatus = 2;
+    self->typeStatus = 2;
     return r;
 }
 
@@ -395,15 +345,15 @@ long long BGSMusicType::DoPause_140327e40() {
 // locals: src: GUESS (confidence: medium) (named from their use)
 int BGSMusicType::DoFinish() {
     SKD_FN(140327e70);
-    BGSMusicType* self = (BGSMusicType*)((char*)this - 0x20);  // `this` is the BSIMusicType part
+    const WholeObject<BGSMusicType, 0x20> self(this);  // called through the BSIMusicType part at 20
     unsigned idx = self->currentTrackIndex;
-    char* arr = (char*)(*(void**)(float*)&self->tracks);
+    char* arr = (char*)self->tracks.data;
     BSIMusicTrack* o = ((BSIMusicTrack**)arr)[(unsigned long long)idx];
-    float m = *(float*)(uint32_t*)&self->fadeTime;
+    float m = self->fadeTime;
     float c = *(float*)kFloat_4;
     m = m > c ? m : c;
     o->DoFinish(0, m);
-    arr = (char*)(*(void**)(float*)&self->tracks);
+    arr = (char*)self->tracks.data;
     idx = self->currentTrackIndex;
     void* currentTrack = ((void**)arr)[(unsigned long long)idx];
     int r = ((int (*)(void*))(*(const BSIMusicTrack_vtbl**)currentTrack)->GetMusicStatus)(currentTrack);
@@ -588,13 +538,13 @@ BGSMusicType* BGSMusicType::DeletingDtor(unsigned int flags) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 unsigned int BGSMusicType::DoApplyDuckingAttenuation_140327ec0(char* b) {
     SKD_FN(140327ec0);
-    BGSMusicType* a = (BGSMusicType*)this;
-    unsigned int trackIndex = a->formID;
-    unsigned int trackCount = a->trackHistory.capacity;
+    const WholeObject<BGSMusicType, 0x20> self(this);  // called through the BSIMusicType part at 20
+    unsigned int trackIndex = self->currentTrackIndex;
+    unsigned int trackCount = self->tracks.size;
     if ((unsigned int)(trackIndex) >= (unsigned int)(trackCount)) {
         return trackIndex;
     }
-    char* trackArray = *(char**)&a->fadeTime;
+    char* trackArray = (char*)self->tracks.data;
     char* track = ((char**)trackArray)[((long long)((unsigned long long)(trackIndex)))];
     char* vtable = *(char**)(track);
     return ((unsigned int (*)(char*, char*, unsigned long long))((const MusicTypeTracks_vtbl*)vtable)->Slot_09)(track, b, (unsigned long long)(trackIndex));  // class: GUESS (confidence: low) (placeholder: class not known)
@@ -604,13 +554,13 @@ unsigned int BGSMusicType::DoApplyDuckingAttenuation_140327ec0(char* b) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 unsigned int BGSMusicType::DoClearDucking_140327ef0() {
     SKD_FN(140327ef0);
-    BGSMusicType* a = (BGSMusicType*)this;
-    unsigned int trackIndex = a->formID;
-    unsigned int trackCount = a->trackHistory.capacity;
+    const WholeObject<BGSMusicType, 0x20> self(this);  // called through the BSIMusicType part at 20
+    unsigned int trackIndex = self->currentTrackIndex;
+    unsigned int trackCount = self->tracks.size;
     if ((unsigned int)(trackIndex) >= (unsigned int)(trackCount)) {
         return trackIndex;
     }
-    char* trackArray = *(char**)&a->fadeTime;
+    char* trackArray = (char*)self->tracks.data;
     char* track = ((char**)trackArray)[((long long)((unsigned long long)(trackIndex)))];
     char* vtable = *(char**)(track);
     return ((unsigned int (*)(char*, unsigned long long))((const MusicTypeTracks_vtbl*)vtable)->Slot_0A)(track, (unsigned long long)(trackIndex));  // class: GUESS (confidence: low) (placeholder: class not known)

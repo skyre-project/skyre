@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1410b7c50_cinfo: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -24,7 +25,7 @@ static_assert(sizeof(Struct_1410b7c50_cinfo) == 0x14, "Struct_1410b7c50_cinfo la
 }
 extern "C" char DAT_141a8ed38[];
 extern "C" int DAT_143338998;
-extern "C" void** bhkConstraint_dtor_91830(bhkConstraint* self) throw(...);  // 141091830
+extern "C" void** bhkConstraint_dtor_91830(bhkConstraint* self);  // 141091830
 extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, void* p);  // 141092320
 extern "C" char DAT_141a8ed08[];
 extern "C" unsigned int DAT_14369a278;
@@ -49,16 +50,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" int DAT_143337a68;
 extern "C" char DAT_141864f78[];
 struct MemoryManager;
-extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
 // 141082510
-namespace {
-struct TagScope_1410b7a80 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1410b7a80(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1410b7a80() { *slot = old; }
-};
-}
 namespace {
 struct TagScope_1410b7e10 {
     int* p;
@@ -69,14 +61,10 @@ struct TagScope_1410b7e10 {
 }
 
 // sub_1410b7a40  name: bhkHingeLimitsConstraint::~bhkHingeLimitsConstraint  // src: GUESS (confidence: high) (resets vtable to this class, calls bhkSerializable::Unk_30, decrements global count, then tail-calls)
-void** bhkHingeLimitsConstraint::Destruct() {
+void** bhkHingeLimitsConstraint::Destruct() noexcept {
     SKD_FN(1410b7a40);
     (*(void**)this) = bhkHingeLimitsConstraint_vftable;  // reset vtable to this class before base teardown
-    try {
-        this->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    this->bhkSerializable::Kill();
     --g_bhkHingeLimitsConstraint_count;
     return bhkConstraint_dtor_91830(this);
 }
@@ -162,26 +150,29 @@ bhkHingeLimitsConstraint* bhkHingeLimitsConstraint::DeletingDtor(unsigned int fl
     return this;
 }
 
-// sub_1410b7a80  name: bhkHingeLimitsConstraint::Create  // src: GUESS (confidence: medium) (allocates 0x20-byte object, runs bhkRefObject ctor, sets vtable, returns it or null)
-// sub_1410b7a80: TLS-tagged allocation of bhkHingeLimitsConstraint (0x20 bytes), returns object or null
-// static
-bhkHingeLimitsConstraint* bhkHingeLimitsConstraint::Create_1410b7a80() {
-    SKD_FN(1410b7a80);
-    unsigned tlsIndex = (*(unsigned*)&g_tls_index);  // src: GUESS (medium) TLS slot index read from global
-    // TLS block slot 0x768 holds a tag that is set while allocating
-    unsigned* tlsSlot = (unsigned*)((char*)((void**)__readgsqword(0x58))[tlsIndex] + 0x768);  // src: GUESS (low)
-    TagScope_1410b7a80 g(tlsSlot, 0x32);  // src: GUESS (low)
-    void** obj = (void**)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) freshly allocated 0x20-byte object
-    if (obj) {
-        bhkRefObject_ctor((bhkRefObject*)obj);  // src: GUESS (low)
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkHingeLimitsConstraint : bhkRefObject {
+    __forceinline bhkHingeLimitsConstraint() {
+        void** obj = (void**)this;  // src: GUESS (medium) freshly allocated 0x20-byte object
         obj[3] = 0;
         *(void* volatile*)obj = bhkConstraint_vftable;
         ++bhkConstraint_iCount;
         obj[0] = bhkHingeLimitsConstraint_vftable;
         ++g_bhkHingeLimitsConstraint_count;
-    } else {
-        obj = nullptr;
     }
+};
+}
+}  // namespace made
+
+// sub_1410b7a80  name: bhkHingeLimitsConstraint::Create  // src: GUESS (confidence: medium) (allocates 0x20-byte object, runs bhkRefObject ctor, sets vtable, returns it or null)
+// sub_1410b7a80: TLS-tagged allocation of bhkHingeLimitsConstraint (0x20 bytes), returns object or null
+// static
+bhkHingeLimitsConstraint* bhkHingeLimitsConstraint::Create_1410b7a80() {
+    SKD_FN(1410b7a80);
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
+    void** obj = (void**)new made::bhkHingeLimitsConstraint;  // src: GUESS (medium) freshly allocated 0x20-byte object
     return (bhkHingeLimitsConstraint*)obj;  // src: GUESS (low)
 }
 

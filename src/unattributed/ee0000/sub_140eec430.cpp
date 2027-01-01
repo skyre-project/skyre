@@ -1,5 +1,6 @@
 // name: QueueNiRefObjectForDeferredRelease  // src: COMMUNITY (CrashLogger; the code agrees: queues near-unreferenced NiRefObject in release array under lock)
 // sub_140eec430: per-thread recursive-lock section that binds a ref-counted slot in a global table (DAT_1420cee08).
+#include "ni_pointer.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include "skd_ints.h"
@@ -16,10 +17,6 @@ static_assert(sizeof(Struct_140eec430_vtbl) == 0x10, "Struct_140eec430_vtbl layo
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" void BSTSmartPointerArray_Resize_ecbb0(char* self, unsigned n);  // 140eecbb0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void StaticInit_ReleaseGlobalRefCounted_b1e40();  // 1417b1e40
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
 
 extern "C" char DAT_1420cee08[];
@@ -32,9 +29,6 @@ extern "C" unsigned short DAT_1420cee1e;
 extern "C" char DAT_14331c628;
 extern "C" unsigned DAT_14331c630;
 extern "C" volatile long DAT_14331c634;
-extern "C" void* DAT_14331c648;
-extern "C" int DAT_14331c650;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 struct RefObj {
@@ -53,25 +47,18 @@ extern "C" unsigned long sub_140eec430(RefObj** slotRef /* src: GUESS (medium) *
             if (freeIdx >= g_RefHandleTable_BindSlotRef_short) {
                 BSTSmartPointerArray_Resize_ecbb0(g_NiTObjectArray_NiPointer_NiRefObject, g_RefHandleTable_BindSlotRef_short_2 + freeIdx);
             }
-            if (RefHandleTable_BindSlotRef_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&RefHandleTable_BindSlotRef_guard);
-                if (RefHandleTable_BindSlotRef_guard == -1) {
-                    RefHandleTable_BindSlotRef_static_pRefObj = 0;
-                    crt_atexit(StaticInit_ReleaseGlobalRefCounted_b1e40);
-                    crt_Init_thread_footer(&RefHandleTable_BindSlotRef_guard);
-                }
-            }
+            static ni::Pointer<NiRefObject> empty;
             RefObj** slots = (RefObj**)g_RefHandleTable_BindSlotRef_pRefObj;  // src: GUESS (medium)
             u64 slotIdx;  // src: GUESS (low)
             if (freeIdx >= g_RefHandleTable_BindSlotRef_int) {
                 g_RefHandleTable_BindSlotRef_int = freeIdx + 1;
-                if (*slotRef != (RefObj*)RefHandleTable_BindSlotRef_static_pRefObj) {
+                if (*slotRef != (RefObj*)empty.object) {
                     ++g_RefHandleTable_BindSlotRef_count;
                 }
                 slotIdx = freeIdx;
             } else {
                 slotIdx = freeIdx;
-                RefObj* emptyVal = (RefObj*)RefHandleTable_BindSlotRef_static_pRefObj;  // src: GUESS (low)
+                RefObj* emptyVal = (RefObj*)empty.object;  // src: GUESS (low)
                 if (*slotRef != emptyVal) {
                     if (slots[freeIdx] == emptyVal) {
                         ++g_RefHandleTable_BindSlotRef_count;

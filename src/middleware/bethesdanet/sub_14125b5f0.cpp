@@ -1,6 +1,7 @@
 // name: BSPlatform::ContentId::ContentId_FromNumber  // src: GUESS (confidence: high) (format a 64-bit value via "%lld", call BSPlatform::ContentId::Set with it, then release the temp under a once-guard)
 // sub_14125b5f0: format a 64-bit value via "%lld", call sub_14125b7a0 with it, then release the temp under a once-guard.
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_141b5b7cc[];
@@ -30,7 +31,7 @@ extern "C" unsigned int* sub_14125b5f0(unsigned int* self, unsigned int kind /* 
         folderText = (const char*)t.p;
     BSPlatform_ContentId_Set(self, kind, hasInnerFolder, folderText);
     if (textBuffer) {
-        MemoryManager::Instance().Deallocate(textBuffer, false);
+        FreeGameBlock(textBuffer);
     }
     return self;
 }

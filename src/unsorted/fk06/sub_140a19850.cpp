@@ -10,6 +10,7 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -251,7 +252,7 @@ extern "C" char sub_140a19850(VObj* scriptObject /* src: GUESS (low) */, unsigne
                     BSString_Set_0d710(elem, td ? td : defStr, 0);
 
                     if (td) {
-                        MemoryManager::Instance().Deallocate(td, false);
+                        FreeGameBlock(td);
                         tempStr.data = nullptr;
                     }
                     noButtons = false;
@@ -353,11 +354,11 @@ extern "C" char sub_140a19850(VObj* scriptObject /* src: GUESS (low) */, unsigne
     }
 
     if (descStr.data) {
-        MemoryManager::Instance().Deallocate(descStr.data, false);
+        FreeGameBlock(descStr.data);
         descStr.data = nullptr;
     }
     if (msgStr.data) {
-        MemoryManager::Instance().Deallocate(msgStr.data, false);
+        FreeGameBlock(msgStr.data);
     }
 
     return 1;

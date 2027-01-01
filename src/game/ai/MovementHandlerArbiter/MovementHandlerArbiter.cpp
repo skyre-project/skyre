@@ -1,6 +1,7 @@
 // MovementHandlerArbiter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementHandlerArbiter.h
 #include "static_fixed_name.h"
+#include "auto_register_creator.h"
 #include "engine_slots.h"
 #include "types/IMovementAgentDataTracker.h"
 #include "types/MovementAgent.h"
@@ -19,6 +20,7 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 #include "array_element.h"
+extern "C" void BSFixedString_Release(void* string);  // 140eb1100
 #include "types/_nested.h"
 #include <xmmintrin.h>
 
@@ -169,15 +171,7 @@ struct ArrFunctor {
 }
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 // Copies config from src into self, runs per-item virtual dispatch loop, then copies dst fields into self and returns dst[2].
-extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_143350fd8;
-extern "C" char DAT_143350fd0[];
 // 1417b7300
-namespace {
-struct ArbGuard {
-    ~ArbGuard() {}
-};
-}
 // Opaque_141223eb0_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141223eb0_arg;
 // Opaque_141223eb0_localPtr: an object the code only passes on; src: SHAPE (class not known)

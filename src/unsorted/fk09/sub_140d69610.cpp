@@ -91,7 +91,7 @@ extern "C" void sub_140d69610(GASFnCall* call /* src: GUESS (medium) */) {
 
     int depth = ++arr->recursionDepth;
     if (depth >= 255) {
-        __int64 logPtr = (long long)arr->unk68;
+        __int64 logPtr = (long long)arr->log;
         GFxLogBase_GFxLog_LogScriptError(logPtr + 0x18, "256 levels of recursion is reached\n");
 
         GASValue* res = call->Result;  // src: GUESS (confidence: low) (read off the code: res -> GASValue)

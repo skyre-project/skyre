@@ -68,7 +68,6 @@ struct MemoryManager;
 // 140cde250
 
 // sub_140f18540  name: NiTriStripsData::LoadBinary  // src: FO4_PDB (NiTriStripsData::LoadBinary, vttail_end sim 0.67)
-// sub_140f18540: vcall-driven buffer setup on a1 (0x70/0x68 counts, 0x78/0x80 buffers) via stream at a2+0x298
 void NiTriStripsData::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f18540);
     NiTriStripsData* self = this;
@@ -110,34 +109,21 @@ void NiTriStripsData::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
 }
 
 // sub_140f18700  name: NiTriStripsData::SaveBinary  // src: FO4_PDB (NiTriStripsData::SaveBinary, Diaphora partial match (Same low complexity and names, ratio 0.696) below 0.7, agrees with candidate rank 1+Haiku, and the LE name triangle closes (SE -> LE -> FO4 by Bethesda name))
-// sub_140f18700: batched 3-part stream write via vtable +0x18 (size 279)
-int NiTriStripsData::SaveBinary_140f18700(NiStream* stream /* src: GUESS (low) */) {
+// the number of strips, their lengths and their points
+void NiTriStripsData::SaveBinary_140f18700(NiStream* stream /* src: GUESS (low) */) {
     SKD_FN(140f18700);
-    NiStream* ctx = stream;  // src: GUESS (medium)
     this->NiTriBasedGeomData::SaveBinary(stream);
-    NiStreamSaveBinary(*ctx, this->strips);
-    int count = this->strips;  // src: GUESS (medium)
-    int result = count;  // src: GUESS (low)
-    if ((unsigned short)result) {
-        NiBinaryStream* lengthWriter = ctx->oStr;  // src: GUESS (low)
-        Opaque_140f18700_lengths* lengths = (Opaque_140f18700_lengths*)this->pusStripLengths;  // src: GUESS (medium)
-        int elemSize = 2;  // src: GUESS (low)
-        int lengthsWritten = (((int (*)(void*, void*, unsigned int, void*, int))lengthWriter->_writeFn))(lengthWriter, lengths, 2u * (unsigned short)result, &elemSize, 1);  // src: GUESS (low)
-        elemSize = 1;
-        *(int*)&lengthWriter->_absoluteCurrentPos += lengthsWritten;
-        bool flag = this->pusStripLists != 0;  // src: GUESS (medium)
-        NiStreamSaveBinary(*ctx, flag);
-        if (flag) {
-            NiBinaryStream* listWriter = ctx->oStr;  // src: GUESS (low)
-            Opaque_140f18700_lists* lists = (Opaque_140f18700_lists*)(this->pusStripLists);  // src: GUESS (medium)
-            unsigned short indexCount = this->strips * 2 + this->triangles;  // src: GUESS (low)
-            unsigned int byteCount = 2u * (unsigned short)indexCount;  // src: GUESS (low)
-            elemSize = 2;
-            result = (((int (*)(void*, void*, unsigned int, void*, int))listWriter->_writeFn))(listWriter, lists, byteCount, &elemSize, 1);
-            *(int*)&listWriter->_absoluteCurrentPos += result;
+    NiStreamSaveBinary(*stream, this->strips);
+    const unsigned short count = this->strips;  // src: GUESS (medium)
+    if (count) {
+        NiStreamSaveBinary(*stream, (const unsigned short*)this->pusStripLengths, count);
+        const bool hasLists = this->pusStripLists != 0;
+        NiStreamSaveBinary(*stream, hasLists);
+        if (hasLists) {
+            const unsigned short indexCount = this->strips * 2 + this->triangles;  // src: GUESS (low)
+            NiStreamSaveBinary(*stream, (const unsigned short*)this->pusStripLists, indexCount);
         }
     }
-    return result;
 }
 
 namespace {

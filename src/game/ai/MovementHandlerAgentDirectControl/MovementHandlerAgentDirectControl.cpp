@@ -12,6 +12,7 @@
 #include <stdint.h>
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_1407a2bc0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -29,25 +30,6 @@ struct Struct_1407a2bc0_unk08 {
     float speed;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a2bc0_unk08) == 0x10, "Struct_1407a2bc0_unk08 layout");
-}
-
-namespace {
-// Struct_1407a2bc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407a2bc0_self {
-    unsigned char _pad_0[0xC];
-    unsigned int rotationY;  // 0C  src: GUESS (low)
-    unsigned char _pad_10[0x4];
-    float scale;                        // 14  src: GUESS (low)
-    unsigned char rotationSpeed[0xC];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char rotationTimeLeft[0x4];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    int speedTimeLeft;                          // 28  src: GUESS (medium)
-    unsigned char rotationSpeedTimeLeft[0xC];           // 2C  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char lock[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char targetRotation[0xC];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int targetSpeed;                 // 4C  src: GUESS (medium)
-    unsigned char targetRotationSpeed[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407a2bc0_self) == 0x58, "Struct_1407a2bc0_self layout");
 }
 
 namespace {
@@ -233,10 +215,10 @@ void MovementHandlerAgentDirectControl::RefreshCachedAgentState() {
 // sub_1407a2bc0: lock a1+0x38, update interpolated vec state, fill a2 outputs, unlock on scope exit.
 void MovementHandlerAgentDirectControl::UpdateSmallDelta(Struct_1407a2bc0* io /* src: GUESS (medium) */) {
     SKD_FN(1407a2bc0);
-    Struct_1407a2bc0_self* self /* src: GUESS (high) */ = (Struct_1407a2bc0_self*)this;
+    const WholeObject<MovementHandlerAgentDirectControl, 0x18> self(this);  // called through the IMovementHandlerAgent part at 18
     // BSReadWriteLock::LockForRead on self+0x38, released by Unlock at scope exit
-    BSReadWriteLock_LockForRead((unsigned*)&self->lock);
-    Unlock g{(char*)&self->lock};
+    BSReadWriteLock_LockForRead((unsigned int*)self->lock);
+    Unlock g{&self->lock};
     float dir[3];  // src: GUESS (medium)
     // splitlocal_fix: retail stack record rsp+0x38..0x64 {outRecord +0x0, v17 +0x28} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v16[0x8 + 0x30];
@@ -250,31 +232,31 @@ void MovementHandlerAgentDirectControl::UpdateSmallDelta(Struct_1407a2bc0* io /*
     int count = 5;  // src: GUESS (low)
     do { *cursor++ = 0; } while (--count);
     v17 = 0;
-    void* owner = *(void**)((char*)self - 8);  // src: GUESS (medium)
+    void* owner = self->movementState;  // src: GUESS (medium)
     if ((*(bool (**)(void*, void*))(*(char**)owner + 0x40))(owner, outRecord)) {
         float dt = ((Struct_1407a2bc0_unk00*)io->unk00)->deltaTime;  // src: GUESS (medium)
-        RampValueAndDecrementTimer_NiPoint3(&this->_refCount, &self->targetRotation, &self->rotationTimeLeft, dt);
-        float timeLeft = this->movementDirectionEulerZ;  // src: GUESS (medium)
+        RampValueAndDecrementTimer_NiPoint3(&self->stateMovementDirectionEulerX, &self->targetMovementDirectionEuler, &self->stateMovementDirectionEulerTimeLeft, dt);
+        float timeLeft = *(float*)&self->unk40;  // src: GUESS (medium)
         if (timeLeft <= dt) {
             if (timeLeft > 0.0f) {
-                *(unsigned int*)&self->scale = self->targetSpeed;
-                self->speedTimeLeft = 0;
+                *(unsigned int*)&self->stateMovementSpeedMult = self->targetMovementSpeedMult;
+                self->unk40 = 0;
             }
         } else {
-            self->scale = (*(float*)&self->targetSpeed - self->scale) * dt / timeLeft + self->scale;
-            this->movementDirectionEulerZ = timeLeft - dt;
+            self->stateMovementSpeedMult = (*(float*)&self->targetMovementSpeedMult - self->stateMovementSpeedMult) * dt / timeLeft + self->stateMovementSpeedMult;
+            *(float*)&self->unk40 = timeLeft - dt;
         }
-        RampValueAndDecrementTimer_NiPoint3(&self->rotationSpeed, &self->targetRotationSpeed, &self->rotationSpeedTimeLeft, dt);
+        RampValueAndDecrementTimer_NiPoint3(&self->stateMovementRotationSpeedMult, &self->targetMovementRotationSpeedMult, &self->stateMovementRotationSpeedMultTimeLeft, dt);
         Struct_1407a2bc0_out* out = (Struct_1407a2bc0_out*)io->output;  // src: GUESS (medium)
-        out->unk00 = this->_refCount;
-        out->rotationY = self->rotationY;
-        out->rotationZ = (*(unsigned*)&this->movementState);
+        out->unk00 = *(uint32_t*)&self->stateMovementDirectionEulerX;
+        out->rotationY = *(unsigned int*)&self->stateMovementDirectionEulerY;
+        out->rotationZ = *(unsigned int*)&self->movementDirectionEulerZ;
         dir[0] = NiPoint3_ZERO;
         dir[1] = g_HighProcessData_ctor_float;
         dir[2] = g_HighProcessData_ctor_float_2;
         // TESObjectREFR::GetForwardVector on self+8
-        MovementUtils_ComputeDirectionFromEulerAngles(&this->_refCount, dir);
-        float scale = self->scale;  // src: GUESS (low)
+        MovementUtils_ComputeDirectionFromEulerAngles(&self->stateMovementDirectionEulerX, dir);
+        float scale = self->stateMovementSpeedMult;  // src: GUESS (low)
         dir[0] = dir[0] * scale;
         dir[1] = dir[1] * scale;
         dir[2] = dir[2] * scale;
@@ -283,7 +265,7 @@ void MovementHandlerAgentDirectControl::UpdateSmallDelta(Struct_1407a2bc0* io /*
         int i = 0;
         do {
             char* outBase = (char*)io->output;  // src: GUESS (low)
-            float val = sub_14120f6f0(((float*)(((char*)self) + 0x18))[i], outRecord);  // src: GUESS (low)
+            float val = sub_14120f6f0((&self->stateMovementRotationSpeedMult.x)[i], outRecord);  // src: GUESS (low)
             *(float*)(outBase + i * 4 + 0x10) = val;
             i++;
         } while (i < 3);

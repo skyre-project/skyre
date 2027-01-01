@@ -118,12 +118,12 @@ struct bhkCylinderShape : public bhkConvexShape {
 
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) void** DeletingDtor_1410af790(long long unusedArg /* src: GUESS (low) */) noexcept; // sub_1410af790
-    SKD_METHOD void* CreateAndRegisterObject(void* payload /* src: GUESS (low) */); // sub_1410af870
+    __declspec(noinline) void* CreateAndRegisterObject(void* payload /* src: GUESS (low) */); // sub_1410af870
     SKD_METHOD __int64 GetScaledShapeData(bhkShape* extra /* src: GUESS (low) */, void* instance /* src: GUESS (low) */); // sub_1410af940
     SKD_METHOD __int64 GetOrCreateShapeInfo(bool* wasCreated /* src: GUESS (medium) */); // sub_1410af9d0
     SKD_METHOD void KillCinfo(bool enable /* src: GUESS (low) */);               // sub_1410afad0
     SKD_METHOD int Init(float* shapeData /* src: GUESS (low) */); // sub_1410afb80
-    SKD_METHOD void* LoadBinary(BSStream* buffer /* src: GUESS (medium) */);    // sub_1410afcc0
+    SKD_METHOD void LoadBinary(BSStream* buffer /* src: GUESS (medium) */);    // sub_1410afcc0
     SKD_METHOD void SaveBinary_1410afda0(NiStream* stream /* src: GUESS (low) */); // sub_1410afda0
     SKD_METHOD bhkCylinderShape* DeletingDtor_1410b05a0(unsigned int flags) noexcept; // sub_1410b05a0
     SKD_METHOD void Init(void* dataA /* src: GUESS (low) */, void* dataB /* src: GUESS (low) */, float scale /* src: GUESS (low) */);           // sub_1410b0020

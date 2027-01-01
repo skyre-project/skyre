@@ -153,7 +153,7 @@ struct BSParticleSystemManager : public NiNode {
     SKD_METHOD long long ClearAllParticles();           // sub_140fefb50
     __declspec(noinline) __int64 UpdateChild(__int64 updateData /* src: GUESS (low) */, unsigned int slot /* src: GUESS (medium) */); // sub_140fefc00
     SKD_METHOD void UpdateAll(void* data__p);           // sub_140fefca0
-    static SKD_METHOD BSMasterParticleSystem* MakeMasterParticleSystem(NiParticleSystem* self /* src: GUESS (high) */); // sub_140ff0020
+    static __declspec(noinline) BSMasterParticleSystem* MakeMasterParticleSystem(NiParticleSystem* self /* src: GUESS (high) */); // sub_140ff0020
     SKD_METHOD char IsValidMasterParticleSystem();      // sub_140ff00d0
     SKD_METHOD void RemoveMasterParticleSystem(unsigned index /* src: GUESS (high) */); // sub_140ff02a0
     SKD_METHOD int FindChildIndex(void* target__p);     // sub_140ff03c0

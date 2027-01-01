@@ -18,6 +18,7 @@
 #include "types/_nested.h"
 #include "skd_ints.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -391,7 +392,7 @@ long long NavMeshInfoMap::Clear() {
                 e->next = 0;
         }
         Opaque_1404c59f0_base* base = (Opaque_1404c59f0_base*)((Struct_1404c59f0_DAT_1420b31d8*)g_NavMeshInfoMap_Load_data)->entries;
-        MemoryManager::Instance().Deallocate(base, false);
+        FreeGameBlock(base);
         ((Struct_1404c59f0_DAT_1420b31d8*)g_NavMeshInfoMap_Load_data)->entries = nullptr;
     }
     ((Struct_1404c59f0_DAT_1420b31d8*)g_NavMeshInfoMap_Load_data)->capacity = 0;

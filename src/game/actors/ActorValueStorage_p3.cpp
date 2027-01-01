@@ -5,6 +5,7 @@
 #include "types/ActorValueStorage.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 // Opaque_1406e3dc0_ref: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406e3dc0_ref;
@@ -24,7 +25,7 @@ void ActorValueStorage::ClearData() {
     if (self->modifiers) {
         BSReadWriteLock_LockForWrite(AVLock);
         Opaque_1406e3dc0_ref* ref = (Opaque_1406e3dc0_ref*)self->modifiers;  // src: GUESS (medium) ref held at +0x18
-        MemoryManager::Instance().Deallocate(ref, false);
+        FreeGameBlock(ref);
         self->modifiers = 0;
         BSReadWriteLock_UnlockForWrite(AVLock);
     }

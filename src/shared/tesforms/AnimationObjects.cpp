@@ -336,15 +336,6 @@ extern "C" int DAT_14219e55c;
 extern "C" char DAT_1420de278[];
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420e3a98[];
-namespace {
-// Struct_1407d7d40_self: a record only this function uses, as far as it is known; src: SHAPE (used as AnimationObjects by the code it comes from or goes to, field names from there)
-struct Struct_1407d7d40_self {
-    unsigned char _pad_0[0x8];
-    unsigned char animObject[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int count;                 // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407d7d40_self) == 0x1C, "Struct_1407d7d40_self layout");
-}
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void* DAT_14219e5c8;
@@ -682,14 +673,13 @@ void AnimationObjects::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
 // sub_1407d7d40: conditionally clears the holder at a1+8 and finalizes it, then clears DAT_14219e5c8.
 void AnimationObjects::Destruct_1407d7d40() {
     SKD_FN(1407d7d40);
-    Struct_1407d7d40_self* self /* src: GUESS (medium) */ = (Struct_1407d7d40_self*)this;
-    char* holder = (char*)&self->animObject;  // src: GUESS (medium) (holder at self+8, per the description comment)
+    char* holder = (char*)&this->animObject;  // src: GUESS (medium) (holder at self+8, per the description comment)
     if (*(void**)holder) {
-        AnimationObjects_DestroyEntries(holder, 0, self->count);
+        AnimationObjects_DestroyEntries(holder, 0, this->animObject.size);
         BSTArrayHeapAllocator_Deallocate(holder);
-        self->count = 0;
+        this->animObject.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->count);
+    BSTArrayBase_dtor_e0ca0(&this->animObject.size);
     BSTArrayHeapAllocator_dtor(holder);
     AnimationObjects_pInstance = 0;
 }

@@ -5,6 +5,7 @@
 #include "types/MovementHandlerAgentAnglePassThrough.h"
 #include "types/IMovementHandlerAgent.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_14122c2a0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -58,12 +59,12 @@ MovementHandlerAgentAnglePassThrough* MovementHandlerAgentAnglePassThrough::Cons
 // sub_14122c2a0: fills a local via vtable +0x20, then stores two sub_14120e1e0 results into a2[1] (+0x18, +0x10).
 void* MovementHandlerAgentAnglePassThrough::UpdateSmallDelta(Struct_14122c2a0* dst /* src: GUESS (medium) */) {
     SKD_FN(14122c2a0);
-    IMovementHandlerAgent* self /* src: GUESS (medium) */ = (IMovementHandlerAgent*)this;
+    const WholeObject<MovementHandlerAgentAnglePassThrough, 0x18> self(this);  // called through the IMovementHandlerAgent part at 18
     struct {
         long long a;
         float b;
     } out;  // src: GUESS (medium) out-parameter filled by the vtable call
-    char* subObj = *(char**)((char*)self - 8);  // src: GUESS (medium) object at self-8 used as the vtable receiver
+    char* subObj = (char*)self->movementState;  // src: GUESS (medium) object at self-8 used as the vtable receiver
     out.a = 0;
     out.b = 0.0f;
     (*(void (**)(void*, void*))(*(char**)subObj + 0x20))(subObj, &out);

@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "types/TESBoundObject.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 struct BGSStoryEventManager;
 struct TESBoundObject;
 struct TESObjectWEAP;
@@ -18,10 +19,6 @@ struct Struct_140533db0_entry {
 };
 static_assert(sizeof(Struct_140533db0_entry) == 0x8, "Struct_140533db0_entry layout");
 }
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" int DAT_1431dfd68;
-extern "C" char DAT_1431dfd00[];
-extern "C" void AtExit_BGSStoryEventManager(void);
 extern "C" unsigned int BGSStoryEventManager_FindEntryIndex(BGSStoryEventManager* table, unsigned int key, int a3);
 extern "C" BGSStoryEventManager* BGSStoryEventManager_ctor_32f90(void* self);
 extern "C" char* BGSStoryEvent_QBaseForm(char* a, unsigned b);
@@ -29,9 +26,6 @@ extern "C" unsigned int BGSStoryEvent_QValue(void* a, void* b);
 extern "C" int TESValueForm_GetFormValue(TESObjectWEAP* f);
 extern "C" void* TESForm_GetDescription(TESBoundObject* p);
 extern "C" int BGSListForm_GetItemIndex(char* a, TESForm* b);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
 
 // sub_140533db0  name: BGSStoryEventScriptFunctions::GetEventData  // src: FO4_PDB (?GetEventData@BGSStoryEventScriptFunctions@@SAIPEBVBGSStoryEvent@@W4FUNCTION@1@IPEAX@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // sub_140533db0: story-event query. Lazily initialises the static table DAT_1431dfd00 (thread-safe static guard), then
@@ -42,15 +36,8 @@ int BGSStoryEventScriptFunctions::GetEventData(void* entry__p, int kind /* src: 
     Struct_140533db0_entry* entry /* src: GUESS (low) */ = (Struct_140533db0_entry*)entry__p;
     if (!entry || kind >= 5) return 0;
     unsigned key = entry->eventKey;  // src: GUESS (medium)
-    if (Papyrus_Actor_SetRelationshipRank_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&Papyrus_Actor_SetRelationshipRank_guard);
-        if (Papyrus_Actor_SetRelationshipRank_guard == -1) {
-            BGSStoryEventManager_ctor_32f90(g_BGSStoryEventManager);
-            crt_atexit(AtExit_BGSStoryEventManager);
-            crt_Init_thread_footer(&Papyrus_Actor_SetRelationshipRank_guard);
-        }
-    }
-    unsigned entryIndex = BGSStoryEventManager_FindEntryIndex((BGSStoryEventManager*)g_BGSStoryEventManager, key, seed);  // src: GUESS (medium)
+    BGSStoryEventManager* storyEvents = QInstance<BGSStoryEventManager>();
+    unsigned entryIndex = BGSStoryEventManager_FindEntryIndex((BGSStoryEventManager*)storyEvents, key, seed);  // src: GUESS (medium)
     switch (kind) {
     case 0:
         return BGSStoryEvent_QBaseForm((char*)entry, entryIndex) == (char*)arg;

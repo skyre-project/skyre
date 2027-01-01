@@ -327,6 +327,7 @@ MADE_BY(BGSProcedureUseMagicExecState, 0x60, 140490420);
 MADE_BY(BGSProcedureUseWeaponExecState, 0x40, 140493770);
 MADE_BY(BGSProcedureWanderExecState, 0x28, 140494db0);
 MADE_BY(BSPathingRequest, 0x100, 1411cb830);
+MADE_BY(CalledPathingRequest, 0x100, 1404e3260);  // PathingRequest, for the classes whose constructor calls its constructor
 MADE_BY(MovementAgentPathFollowerStandard, 0x168, 1411cca00);
 MADE_BY(MovementPathManagerArbiter, 0x80, 1411d31c0);
 MADE_BY(MovementPlannerAgentNavmeshBounds, 0x318, 14122d340);
@@ -2308,24 +2309,20 @@ extern "C" char DAT_141aca360[];
 // sub_140324780: allocate+construct BGSMusicPaletteTrack (0x90 bytes), returns object or null.
 BSIMusicTrack* BSTDerivedCreator::CreateImpl_BGSMusicPaletteTrack() {
     SKD_FN(140324780);
-    try {
-        BGSMusicPaletteTrack* track = (BGSMusicPaletteTrack*)MemoryManager::Instance().Allocate(0x90, 0, false);  // src: GUESS (medium)
-        if (track) {
-            track->Construct();  // src: GUESS (low)
-            *(void**)track = BGSMusicPaletteTrack_vftable;
-            EHVectorConstructorIterator(&track->layers[0], 0x18, 3, BGSMusicPaletteTrack_Init, BGSMusicPaletteTrack_dtor_25320);  // src: GUESS (low)
-            // reset state fields to their defaults
-            *(unsigned long long*)&track->duration = 0;  // duration + fadeOutTime (one 8-byte store)
-            track->playTime = 0;
-            track->pauseTime = 0;
-            *(unsigned long long*)&track->playingIndexes[0] = 0xFFFFFFFFFFFFFFFFull;
-            *(unsigned int*)&track->playingIndexes[2] = 0xFFFFFFFF;
-            return track;  // src: GUESS (low)
-        }
+    BGSMusicPaletteTrack* track = (BGSMusicPaletteTrack*)MemoryManager::Instance().Allocate(0x90, 0, false);  // src: GUESS (medium)
+    if (track) {
+        track->Construct();  // src: GUESS (low)
+        *(void**)track = BGSMusicPaletteTrack_vftable;
+        EHVectorConstructorIterator(&track->layers[0], 0x18, 3, BGSMusicPaletteTrack_Init, BGSMusicPaletteTrack_dtor_25320);  // src: GUESS (low)
+        // reset state fields to their defaults
+        *(unsigned long long*)&track->duration = 0;  // duration + fadeOutTime (one 8-byte store)
+        track->playTime = 0;
+        track->pauseTime = 0;
+        *(unsigned long long*)&track->playingIndexes[0] = 0xFFFFFFFFFFFFFFFFull;
+        *(unsigned int*)&track->playingIndexes[2] = 0xFFFFFFFF;
         return track;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    return track;  // src: GUESS (low)
 }
 
 // sub_140324860  name: BSTDerivedCreator<BGSMusicPaletteTrack,BSIMusicTrack>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSMusicPaletteTrack,BSIMusicTrack>::`scalar deleting destructor', vtable sim 0.73)
@@ -2344,21 +2341,17 @@ BSIMusicTrack* BSTDerivedCreator::Create_BGSMusicSilenceTrack() {
     SKD_FN(140325c10);
     BGSMusicTrack* mem;  // src: GUESS (high) (raw allocation result, null-checked below)
     BGSMusicSilenceTrack* obj;  // src: GUESS (high) (same pointer as mem, written with fields)
-    try {
-        mem = (BGSMusicTrack*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (low)
-        obj = (BGSMusicSilenceTrack*)mem;
-        if (mem) {
-            mem->Construct();  // src: GUESS (low)
-            *(void**)obj = BGSMusicSilenceTrack_vftable;
-            *(int*)&obj->duration = 0;
-            obj->playTime = 0;
-            obj->pauseTime = 0;
-            return obj;  // src: GUESS (low)
-        }
-        return mem;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    mem = (BGSMusicTrack*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (low)
+    obj = (BGSMusicSilenceTrack*)mem;
+    if (mem) {
+        mem->Construct();  // src: GUESS (low)
+        *(void**)obj = BGSMusicSilenceTrack_vftable;
+        *(int*)&obj->duration = 0;
+        obj->playTime = 0;
+        obj->pauseTime = 0;
+        return obj;  // src: GUESS (low)
     }
+    return mem;  // src: GUESS (low)
 }
 
 // sub_140325cb0  name: BSTDerivedCreator<BGSMusicSilenceTrack,BSIMusicTrack>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSMusicSilenceTrack,BSIMusicTrack>::`scalar deleting destructor', vtable sim 0.73)
@@ -2508,26 +2501,22 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataLocation(unsign
 // Allocates and initialises a BGSPackageDataTargetSelector (0x18-byte object with vtable) via the MM allocator.
 IPackageData* BSTDerivedCreator::Create_BGSPackageDataTargetSelector() {
     SKD_FN(14044fa70);
-    try {
-        // One-time MM init guard: runs the init only until the flag reaches 2.
-        Struct_14044fa70_selector* selector = (Struct_14044fa70_selector*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
-        void** result = (void**)selector;  // src: GUESS (medium)
-        Struct_14044e470* initResult = 0;  // src: GUESS (low)
-        if (!selector)
-            return 0;
-        selector->refCount = (void*)1;
-        selector->refCount = 0;
-        selector->vtbl = BGSPackageDataPointerTemplate_IPackageData_PackageTarget_RefkPackageDataTargetSelectorTypeName_vftable;
-        selector->target = 0;
-        Opaque_14044fa70_innerObj* innerObj = (Opaque_14044fa70_innerObj*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (low)
-        if (innerObj)
-            initResult = (Struct_14044e470*)PackageTarget_ctor((char*)innerObj);
-        ((Struct_BGSPackageDataTargetSelector_vftable*)result)->unk10 = initResult;
-        *result = BGSPackageDataTargetSelector_vftable;
-        return (IPackageData*)(result);
-    } catch (...) {
-        throw;
-    }
+    // One-time MM init guard: runs the init only until the flag reaches 2.
+    Struct_14044fa70_selector* selector = (Struct_14044fa70_selector*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
+    void** result = (void**)selector;  // src: GUESS (medium)
+    Struct_14044e470* initResult = 0;  // src: GUESS (low)
+    if (!selector)
+        return 0;
+    selector->refCount = (void*)1;
+    selector->refCount = 0;
+    selector->vtbl = BGSPackageDataPointerTemplate_IPackageData_PackageTarget_RefkPackageDataTargetSelectorTypeName_vftable;
+    selector->target = 0;
+    Opaque_14044fa70_innerObj* innerObj = (Opaque_14044fa70_innerObj*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (low)
+    if (innerObj)
+        initResult = (Struct_14044e470*)PackageTarget_ctor((char*)innerObj);
+    ((Struct_BGSPackageDataTargetSelector_vftable*)result)->unk10 = initResult;
+    *result = BGSPackageDataTargetSelector_vftable;
+    return (IPackageData*)(result);
 }
 
 // sub_14044fb70  name: BSTDerivedCreator<BGSPackageDataTargetSelector,IPackageData>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSPackageDataTargetSelector,IPackageData>::`scalar deleting destructor', vtable sim 0.73)
@@ -2682,31 +2671,27 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataObjectList(unsi
 IPackageData* BSTDerivedCreator::CreateImpl_BGSPackageDataRef() {
     SKD_FN(1404541b0);
     BGSPackageDataRef* pkgRef;  // src: GUESS (medium) (0x20 object returned to caller)
-    try {
-        char* alloc = nullptr;  // src: GUESS (medium) (raw 0x20 allocation)
-        alloc = (char*)MemoryManager::Instance().Allocate(0x20, 0, 0);
-        pkgRef = (BGSPackageDataRef*)alloc;
-        if (alloc) {
-            ((Struct_1404541b0_alloc*)alloc)->refCount = 1;
-            _ReadWriteBarrier();
-            ((Struct_1404541b0_alloc*)alloc)->refCount = 0;
-            *(void**)alloc = BGSPackageDataPointerTemplate_IAITarget_PackageTarget_RefkPackageDataRef2TypeName_vftable;
-            ((Struct_1404541b0_alloc*)alloc)->unk08 = BGSPackageDataPointerTemplate_IAITarget_PackageTarget_RefkPackageDataRef2TypeName_vftable_IPackageData;
-            ((Struct_1404541b0_alloc*)alloc)->packageTarget = 0;
-            Opaque_1404541b0_innerRaw* innerRaw = (Opaque_1404541b0_innerRaw*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) (raw 0x18 allocation)
-            char* innerObj;  // src: GUESS (medium) (inner 0x18 sub-object)
-            if (innerRaw)
-                innerObj = ((char* (*)(char* rawBlock /* src: GUESS (medium) (raw block to wrap) */))PackageTarget_ctor)((char*)innerRaw);
-            else
-                innerObj = 0;
-            (*(char**)&pkgRef->packageTarget) = innerObj;
-            (*(void**)pkgRef) = BGSPackageDataRef_vftable;
-            pkgRef->unk08 = BGSPackageDataRef_vftable_IPackageData;
-        } else {
-            pkgRef = 0;
-        }
-    } catch (...) {
-        throw;
+    char* alloc = nullptr;  // src: GUESS (medium) (raw 0x20 allocation)
+    alloc = (char*)MemoryManager::Instance().Allocate(0x20, 0, 0);
+    pkgRef = (BGSPackageDataRef*)alloc;
+    if (alloc) {
+        ((Struct_1404541b0_alloc*)alloc)->refCount = 1;
+        _ReadWriteBarrier();
+        ((Struct_1404541b0_alloc*)alloc)->refCount = 0;
+        *(void**)alloc = BGSPackageDataPointerTemplate_IAITarget_PackageTarget_RefkPackageDataRef2TypeName_vftable;
+        ((Struct_1404541b0_alloc*)alloc)->unk08 = BGSPackageDataPointerTemplate_IAITarget_PackageTarget_RefkPackageDataRef2TypeName_vftable_IPackageData;
+        ((Struct_1404541b0_alloc*)alloc)->packageTarget = 0;
+        Opaque_1404541b0_innerRaw* innerRaw = (Opaque_1404541b0_innerRaw*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) (raw 0x18 allocation)
+        char* innerObj;  // src: GUESS (medium) (inner 0x18 sub-object)
+        if (innerRaw)
+            innerObj = ((char* (*)(char* rawBlock /* src: GUESS (medium) (raw block to wrap) */))PackageTarget_ctor)((char*)innerRaw);
+        else
+            innerObj = 0;
+        (*(char**)&pkgRef->packageTarget) = innerObj;
+        (*(void**)pkgRef) = BGSPackageDataRef_vftable;
+        pkgRef->unk08 = BGSPackageDataRef_vftable_IPackageData;
+    } else {
+        pkgRef = 0;
     }
     IPackageData* result = (IPackageData*)&pkgRef->unk08;  // src: GUESS (high) (returned pointer is +8 past the object)
     if (!pkgRef)
@@ -3458,23 +3443,19 @@ IProcedureTreeItem* BSTDerivedCreator::Create_BGSProcedureTreeRandom() {
 // sub_14045a090: allocate+init BGSProcedureTreeRandomExecState (0x30 bytes), reserve its array, return it or null.
 IProcedureTreeExecState* BSTDerivedCreator::CreateImpl_BGSProcedureTreeRandomExecState() {
     SKD_FN(14045a090);
-    try {
-        BGSProcedureTreeRandomExecState* state = (BGSProcedureTreeRandomExecState*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) (object allocated from MemoryManager, 0x30 bytes)
-        if (!state)
-            return 0;
-        state->childState = 0;
-        *(void**)state = BGSProcedureTreeRandomExecState_vftable;  // vtable of the exec-state class
-        state->permutationArrayIndex = 0;
-        BSTArrayHeapAllocator_ctor((char*)&state->permutationA);  // src: GUESS (low)
-        BSTArrayBase_ctor((char*)&state->permutationA.size);  // src: GUESS (low)
-        ArrFunctor arrFunctor;  // src: GUESS (medium) (functor passed to array reserve call)
-        arrFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        arrFunctor.data = (char*)&state->permutationA;
-        BSTArrayBase_InitialReserve(&state->permutationA.size, (void***)&arrFunctor, 4, 4);  // src: GUESS (low)
-        return (IProcedureTreeExecState*)(state);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    BGSProcedureTreeRandomExecState* state = (BGSProcedureTreeRandomExecState*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) (object allocated from MemoryManager, 0x30 bytes)
+    if (!state)
+        return 0;
+    state->childState = 0;
+    *(void**)state = BGSProcedureTreeRandomExecState_vftable;  // vtable of the exec-state class
+    state->permutationArrayIndex = 0;
+    BSTArrayHeapAllocator_ctor((char*)&state->permutationA);  // src: GUESS (low)
+    BSTArrayBase_ctor((char*)&state->permutationA.size);  // src: GUESS (low)
+    ArrFunctor arrFunctor;  // src: GUESS (medium) (functor passed to array reserve call)
+    arrFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    arrFunctor.data = (char*)&state->permutationA;
+    BSTArrayBase_InitialReserve(&state->permutationA.size, (void***)&arrFunctor, 4, 4);  // src: GUESS (low)
+    return (IProcedureTreeExecState*)(state);  // src: GUESS (low)
 }
 
 // sub_14045a170  name: BSTDerivedCreator<BGSProcedureTreeSequence,IProcedureTreeItem>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureTreeSequence@@VIProcedureTreeItem@@@@UBEPAVIProcedureTreeItem@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureTreeSequence,IProcedureTreeItem>::CreateImpl)
@@ -3530,17 +3511,13 @@ IProcedureTreeItem* BSTDerivedCreator::Create_BGSProcedureTreeSimultaneous() {
 // Allocates a 0x20-byte BGSProcedureTreeSimultaneousExecState, sets its vtable, runs two member ctors.
 IProcedureTreeExecState* BSTDerivedCreator::CreateImpl_BGSProcedureTreeSimultaneousExecState() {
     SKD_FN(14045a2e0);
-    try {
-        BGSProcedureTreeSimultaneousExecState* state = (BGSProcedureTreeSimultaneousExecState*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-        if (!state)
-            return nullptr;
-        *(void**)state = BGSProcedureTreeSimultaneousExecState_vftable;  // vtable pointer
-        BSTArrayHeapAllocator_ctor((char*)&state->childInfoA);  // first member ctor (src: GUESS (low))
-        BSTArrayBase_ctor((char*)&state->childInfoA.size);  // second member ctor (src: GUESS (low))
-        return (IProcedureTreeExecState*)(state);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    BGSProcedureTreeSimultaneousExecState* state = (BGSProcedureTreeSimultaneousExecState*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
+    if (!state)
+        return nullptr;
+    *(void**)state = BGSProcedureTreeSimultaneousExecState_vftable;  // vtable pointer
+    BSTArrayHeapAllocator_ctor((char*)&state->childInfoA);  // first member ctor (src: GUESS (low))
+    BSTArrayBase_ctor((char*)&state->childInfoA.size);  // second member ctor (src: GUESS (low))
+    return (IProcedureTreeExecState*)(state);  // src: GUESS (low)
 }
 
 // sub_14045a380  name: BSTDerivedCreator<BGSProcedureTreeStacked,IProcedureTreeItem>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureTreeStacked@@VIProcedureTreeItem@@@@UBEPAVIProcedureTreeItem@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureTreeStacked,IProcedureTreeItem>::CreateImpl)
@@ -4224,22 +4201,18 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingCell(unsigned int flag
 // sub_1404e0bf0: allocate and construct a PathingDoor (0x78 bytes), set flags 0x2 at +0x42/+0x72.
 BSPathingDoor* BSTDerivedCreator::CreateImpl_PathingDoor() {
     SKD_FN(1404e0bf0);
-    try {
-        PathingDoor* door = (PathingDoor*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (high) (allocation size 0x78)
-        if (door) {
-            u64 zero = 0;  // src: GUESS (medium) (zero-initialised fields)
-            door->_refCount = zero;
-            *(void**)door = PathingDoor_vftable;  // installs the vtable pointer
-            *(unsigned long long*)&door->doorID = zero;
-            BSPathingLocation_ctor_b65c0(&door->thisSideDoorLoc[0]);  // src: GUESS (low)
-            BSPathingLocation_ctor_b65c0(&door->otherSideDoorLoc[0]);  // src: GUESS (low)
-            door->thisSideDoorLocFlags |= 2;  // flag bit set on both sub-objects
-            door->otherSideDoorLocFlags |= 2;
-        }
-        return door;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    PathingDoor* door = (PathingDoor*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (high) (allocation size 0x78)
+    if (door) {
+        u64 zero = 0;  // src: GUESS (medium) (zero-initialised fields)
+        door->_refCount = zero;
+        *(void**)door = PathingDoor_vftable;  // installs the vtable pointer
+        *(unsigned long long*)&door->doorID = zero;
+        BSPathingLocation_ctor_b65c0(&door->thisSideDoorLoc[0]);  // src: GUESS (low)
+        BSPathingLocation_ctor_b65c0(&door->otherSideDoorLoc[0]);  // src: GUESS (low)
+        door->thisSideDoorLocFlags |= 2;  // flag bit set on both sub-objects
+        door->otherSideDoorLocFlags |= 2;
     }
+    return door;  // src: GUESS (low)
 }
 
 // sub_1404e0cc0  name: BSTDerivedCreator<PathingDoor,BSPathingDoor>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTDerivedCreator@VPathingDoor@@VBSPathingDoor@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTDerivedCreator@VPathingDoor@@VBSPathingDoor@@)
@@ -4256,21 +4229,17 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingDoor(unsigned int flag
 // Lazy-singleton allocate+init of PathingLockData (0x48 bytes); returns object or null.
 BSPathingLockData* BSTDerivedCreator::Create_PathingLockData() {
     SKD_FN(1404e22f0);
-    try {
-        // Run the one-time init guard unless the singleton is already ready (value 2).
-        PathingLockData* lockData = (PathingLockData*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
-        if (!lockData)
-            return 0;
-        lockData->_refCount = 0;
-        // Store the vtable pointer for PathingLockData.
-        *(void**)lockData = PathingLockData_vftable;
-        lockData->actorHandle = 0;
-        ActorLockData_ctor_68110((char*)&lockData->lockData);  // src: GUESS (low)
-        lockData->respectMinUse = 1;
-        return lockData;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // Run the one-time init guard unless the singleton is already ready (value 2).
+    PathingLockData* lockData = (PathingLockData*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
+    if (!lockData)
+        return 0;
+    lockData->_refCount = 0;
+    // Store the vtable pointer for PathingLockData.
+    *(void**)lockData = PathingLockData_vftable;
+    lockData->actorHandle = 0;
+    ActorLockData_ctor_68110((char*)&lockData->lockData);  // src: GUESS (low)
+    lockData->respectMinUse = 1;
+    return lockData;  // src: GUESS (low)
 }
 
 // sub_1404e23a0  name: BSTDerivedCreator<PathingLockData,BSPathingLockData>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingLockData,BSPathingLockData>::`scalar deleting destructor', vtable sim 0.73)
@@ -4303,25 +4272,21 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequest(unsigned int f
 // sub_1404f20a0: allocate and construct a PathingRequestClosePoint (0x140 bytes); returns object or null
 BSPathingRequest* BSTDerivedCreator::CreateImpl_PathingRequestClosePoint() {
     SKD_FN(1404f20a0);
-    try {
-        PathingRequestClosePoint* obj;  // src: GUESS (medium) newly allocated PathingRequestClosePoint
-        obj = (PathingRequestClosePoint*)MemoryManager::Instance().Allocate(0x140, 0, false);  // src: GUESS (low)
-        if (!obj)
-            return 0;
-        obj->Construct_1404e3260();  // PathingRequest base constructor
-        // first qword is the vtable pointer for this class
-        *(void**)obj = PathingRequestClosePoint_vftable;
-        BSPathingLocation_ctor_b65c0(&obj->minDistLoc[0]);  // src: GUESS (low)
-        *(unsigned int*)&obj->minDistance = 0x43000000u;
-        *(unsigned int*)&obj->maxDistance = 0x45000000u;
-        *(unsigned short*)&obj->preferredTrisOnly = 0;
-        obj->succeeded = 0;
-        obj->minDistLocFlags |= 2;
-        obj->goal.location.flags |= 2;
-        return obj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    PathingRequestClosePoint* obj;  // src: GUESS (medium) newly allocated PathingRequestClosePoint
+    obj = (PathingRequestClosePoint*)MemoryManager::Instance().Allocate(0x140, 0, false);  // src: GUESS (low)
+    if (!obj)
+        return 0;
+    obj->Construct_1404e3260();  // PathingRequest base constructor
+    // first qword is the vtable pointer for this class
+    *(void**)obj = PathingRequestClosePoint_vftable;
+    BSPathingLocation_ctor_b65c0(&obj->minDistLoc[0]);  // src: GUESS (low)
+    *(unsigned int*)&obj->minDistance = 0x43000000u;
+    *(unsigned int*)&obj->maxDistance = 0x45000000u;
+    *(unsigned short*)&obj->preferredTrisOnly = 0;
+    obj->succeeded = 0;
+    obj->minDistLocFlags |= 2;
+    obj->goal.location.flags |= 2;
+    return obj;  // src: GUESS (low)
 }
 
 // sub_1404f2180  name: BSTDerivedCreator<PathingRequestClosePoint,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestClosePoint,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
@@ -4353,7 +4318,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestClosestGoal(uns
 
 namespace made {
 namespace {
-struct PathingRequestCover : PathingRequest {
+struct PathingRequestCover : CalledPathingRequest {
     char more[0x40];
 
     __forceinline PathingRequestCover() {
@@ -4404,7 +4369,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestCover(unsigned 
 
 namespace made {
 namespace {
-struct PathingRequestFlee : PathingRequest {
+struct PathingRequestFlee : CalledPathingRequest {
     char more[0x8];
 
     __forceinline PathingRequestFlee() {
@@ -4438,25 +4403,21 @@ BSPathingRequest* BSTDerivedCreator::Create_PathingRequestFly() {
     SKD_FN(1404f50b0);
     BSPathingRequest* alloc;  // src: GUESS (medium) raw allocation result
     BSPathingRequest* obj;  // src: GUESS (medium) newly allocated object
-    try {
-        alloc = (BSPathingRequest*)MemoryManager::Instance().Allocate(0x128, 0, false);  // src: GUESS (low)
-        obj = alloc;
-        if (alloc) {
-            ((PathingRequest*)obj)->Construct_1404e3260();  // src: GUESS (low)
-            *(void**)obj = PathingRequestFly_vftable;
-            ((Struct_1404f50b0_obj*)obj)->unk100 = 0;
-            ((Struct_1404f50b0_obj*)obj)->unk108 = 0;
-            ((Struct_1404f50b0_obj*)obj)->unk110 = 0;
-            ((Struct_1404f50b0_obj*)obj)->unk114 = 0;
-            ((Struct_1404f50b0_obj*)obj)->unk118 = 0;
-            ((Struct_1404f50b0_obj*)obj)->unk120 = 0;
-            obj->searchParameters.flags |= 0x50;
-            return obj;  // src: GUESS (low)
-        }
-        return alloc;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    alloc = (BSPathingRequest*)MemoryManager::Instance().Allocate(0x128, 0, false);  // src: GUESS (low)
+    obj = alloc;
+    if (alloc) {
+        ((PathingRequest*)obj)->Construct_1404e3260();  // src: GUESS (low)
+        *(void**)obj = PathingRequestFly_vftable;
+        ((Struct_1404f50b0_obj*)obj)->unk100 = 0;
+        ((Struct_1404f50b0_obj*)obj)->unk108 = 0;
+        ((Struct_1404f50b0_obj*)obj)->unk110 = 0;
+        ((Struct_1404f50b0_obj*)obj)->unk114 = 0;
+        ((Struct_1404f50b0_obj*)obj)->unk118 = 0;
+        ((Struct_1404f50b0_obj*)obj)->unk120 = 0;
+        obj->searchParameters.flags |= 0x50;
+        return obj;  // src: GUESS (low)
     }
+    return alloc;  // src: GUESS (low)
 }
 
 // sub_1404f5170  name: BSTDerivedCreator<PathingRequestFly,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestFly,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
@@ -4474,28 +4435,24 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestFly(unsigned in
 BSPathingRequest* BSTDerivedCreator::CreateImpl_PathingRequestFlyAction() {
     SKD_FN(1404f5700);
     PathingRequestFlyAction* request;  // src: GUESS (medium)
-    try {
-        request = (PathingRequestFlyAction*)MemoryManager::Instance().Allocate(0x160, 0, false);  // src: GUESS (low)
-        if (request) {
-            request->Construct_1404f5230();  // src: GUESS (low)
-            // write the vtable pointer over offset 0
-            *(void**)request = PathingRequestFlyAction_vftable;
-            // default values for the tail fields (0x128..0x15c), beyond the known layout
-            *(unsigned long long*)&request->actionType = 0x174;
-            request->targetLocation.x = NiPoint3_ZERO;
-            request->targetLocation.y = g_HighProcessData_ctor_float;
-            request->targetLocation.z = g_HighProcessData_ctor_float_2;
-            request->formEntry = 0;
-            request->formAction = 0;
-            request->formActionFailed = 0;
-            request->disableCollisionChecks = 0;
-            request->targetCollisionGroup = 0;
-            return request;  // src: GUESS (low)
-        }
+    request = (PathingRequestFlyAction*)MemoryManager::Instance().Allocate(0x160, 0, false);  // src: GUESS (low)
+    if (request) {
+        request->Construct_1404f5230();  // src: GUESS (low)
+        // write the vtable pointer over offset 0
+        *(void**)request = PathingRequestFlyAction_vftable;
+        // default values for the tail fields (0x128..0x15c), beyond the known layout
+        *(unsigned long long*)&request->actionType = 0x174;
+        request->targetLocation.x = NiPoint3_ZERO;
+        request->targetLocation.y = g_HighProcessData_ctor_float;
+        request->targetLocation.z = g_HighProcessData_ctor_float_2;
+        request->formEntry = 0;
+        request->formAction = 0;
+        request->formActionFailed = 0;
+        request->disableCollisionChecks = 0;
+        request->targetCollisionGroup = 0;
         return request;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    return request;  // src: GUESS (low)
 }
 
 // sub_1404f57f0  name: BSTDerivedCreator<PathingRequestFlyAction,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestFlyAction,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
@@ -4614,19 +4571,15 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestFlyTakeOff(unsi
 // sub_1404f7a10: lazy-init MM singleton, allocate 0x138-byte PathingRequestHide, init and return it (or null).
 BSPathingRequest* BSTDerivedCreator::Create_PathingRequestHide() {
     SKD_FN(1404f7a10);
-    try {
-        PathingRequestHide* request = (PathingRequestHide*)MemoryManager::Instance().Allocate(0x138, 0, false);  // src: GUESS (medium) allocated PathingRequestHide
-        if (!request)
-            return nullptr;
-        request->Construct_1404e3260();  // src: GUESS (low)
-        *(void**)request = PathingRequestHide_vftable;  // vtable pointer
-        BSPathingLocation_ctor_b65c0(&request->threatLocation[0]);  // src: GUESS (low)
-        request->minHideDistance = 128.0f;  // float 128.0f
-        *(char*)&request->goal.location.flags |= 2;  // set flag bit 1
-        return request;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    PathingRequestHide* request = (PathingRequestHide*)MemoryManager::Instance().Allocate(0x138, 0, false);  // src: GUESS (medium) allocated PathingRequestHide
+    if (!request)
+        return nullptr;
+    request->Construct_1404e3260();  // src: GUESS (low)
+    *(void**)request = PathingRequestHide_vftable;  // vtable pointer
+    BSPathingLocation_ctor_b65c0(&request->threatLocation[0]);  // src: GUESS (low)
+    request->minHideDistance = 128.0f;  // float 128.0f
+    *(char*)&request->goal.location.flags |= 2;  // set flag bit 1
+    return request;  // src: GUESS (low)
 }
 
 // sub_1404f7ac0  name: BSTDerivedCreator<PathingRequestHide,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestHide,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
@@ -4644,26 +4597,22 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestHide(unsigned i
 // Constructs PathingRequestLOS (0x138 bytes): MM alloc, base ctor, vtable and field init.
 BSPathingRequest* BSTDerivedCreator::CreateImpl_PathingRequestLOS() {
     SKD_FN(1404f7e60);
-    try {
-        // MemoryManager::GetThreadScrapHeap allocates the 0x138-byte request block
-        PathingRequestLOS* request = (PathingRequestLOS*)MemoryManager::Instance().Allocate(0x138, 0, false);  // src: GUESS (medium)
-        if (!request)
-            return nullptr;
-        // sub_1404e3260 is PathingRequest::PathingRequest (base ctor)
-        request->Construct_1404e3260();  // src: GUESS (low)
-        *(void**)request = PathingRequestLOS_vftable;
-        request->losGridMap = 0;
-        // embedded subobject at +0x108, initialised by two helpers
-        Struct_1404f7e60_subobject* subobject = (Struct_1404f7e60_subobject*)&request->ignoreLocations;  // src: GUESS (medium)
-        BSTArrayHeapAllocator_ctor((char*)subobject);
-        BSTArrayBase_ctor((char*)&subobject->count);
-        *(long long*)&request->ignoreLocationRadius = 0x43fa0000;  // src: GUESS (confidence: medium) (read off the code: member PathingRequestLOS)
-        *(long long*)&request->searchCenter.y = 0;
-        *(int*)&request->searchCenterRadius = 0;
-        return request;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // MemoryManager::GetThreadScrapHeap allocates the 0x138-byte request block
+    PathingRequestLOS* request = (PathingRequestLOS*)MemoryManager::Instance().Allocate(0x138, 0, false);  // src: GUESS (medium)
+    if (!request)
+        return nullptr;
+    // sub_1404e3260 is PathingRequest::PathingRequest (base ctor)
+    request->Construct_1404e3260();  // src: GUESS (low)
+    *(void**)request = PathingRequestLOS_vftable;
+    request->losGridMap = 0;
+    // embedded subobject at +0x108, initialised by two helpers
+    Struct_1404f7e60_subobject* subobject = (Struct_1404f7e60_subobject*)&request->ignoreLocations;  // src: GUESS (medium)
+    BSTArrayHeapAllocator_ctor((char*)subobject);
+    BSTArrayBase_ctor((char*)&subobject->count);
+    *(long long*)&request->ignoreLocationRadius = 0x43fa0000;  // src: GUESS (confidence: medium) (read off the code: member PathingRequestLOS)
+    *(long long*)&request->searchCenter.y = 0;
+    *(int*)&request->searchCenterRadius = 0;
+    return request;  // src: GUESS (low)
 }
 
 // sub_1404f7f60  name: BSTDerivedCreator<PathingRequestLOS,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestLOS,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
@@ -4679,7 +4628,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestLOS(unsigned in
 
 namespace made {
 namespace {
-struct PathingRequestOptimalLocation : PathingRequest {
+struct PathingRequestOptimalLocation : CalledPathingRequest {
     char more[0x10];
 
     __forceinline PathingRequestOptimalLocation() {
@@ -4713,7 +4662,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestOptimalLocation
 
 namespace made {
 namespace {
-struct PathingRequestRotate : PathingRequest {
+struct PathingRequestRotate : CalledPathingRequest {
     __forceinline PathingRequestRotate() {
         ::PathingRequestRotate* request = (::PathingRequestRotate*)this;
         *(void**)request = PathingRequestRotate_vftable;  // vtable pointer
@@ -4775,20 +4724,16 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestSafeStraightLin
 // sub_1404f94a0  name: BSTDerivedCreator<PathingRequestStopMoving,BSPathingRequest>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VPathingRequestStopMoving@@VBSPathingRequest@@@@UBEPAVBSPathingRequest@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<PathingRequestStopMoving,BSPathingRequest>::CreateImpl)
 BSPathingRequest* BSTDerivedCreator::Create_PathingRequestStopMoving() {
     SKD_FN(1404f94a0);
-    try {
-        PathingRequestStopMoving* alloc = (PathingRequestStopMoving*)MemoryManager::Instance().Allocate(0x100, 0, 0);  // src: GUESS (medium)
-        PathingRequestStopMoving* request = alloc;  // src: GUESS (medium)
-        if (!alloc)
-            return nullptr;
-        alloc->Construct_1404e3260();
-        *(void**)alloc = PathingRequestStopMoving_vftable;
-        *(unsigned char*)&(*(unsigned char(*)[9])(&request->goal.location.clientData)) = ((*(unsigned char*)&(*(unsigned char(*)[9])(&request->goal.location.clientData))) & 0xFE) | 2;
-        *(unsigned int*)&request->goal.goalRadius = 0x7f7fffff;
-        request->actorAttributes.data |= 0x200u;
-        return request;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    PathingRequestStopMoving* alloc = (PathingRequestStopMoving*)MemoryManager::Instance().Allocate(0x100, 0, 0);  // src: GUESS (medium)
+    PathingRequestStopMoving* request = alloc;  // src: GUESS (medium)
+    if (!alloc)
+        return nullptr;
+    alloc->Construct_1404e3260();
+    *(void**)alloc = PathingRequestStopMoving_vftable;
+    *(unsigned char*)&(*(unsigned char(*)[9])(&request->goal.location.clientData)) = ((*(unsigned char*)&(*(unsigned char(*)[9])(&request->goal.location.clientData))) & 0xFE) | 2;
+    *(unsigned int*)&request->goal.goalRadius = 0x7f7fffff;
+    request->actorAttributes.data |= 0x200u;
+    return request;  // src: GUESS (low)
 }
 
 // sub_1404f9560  name: BSTDerivedCreator<PathingRequestStopMoving,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestStopMoving,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
@@ -4812,23 +4757,19 @@ struct Struct_14073c7e0_fn {
 // Allocates and initializes a MountInteraction (0x38 bytes); returns it or nullptr on allocation failure.
 RefrInteraction* BSTDerivedCreator::CreateImpl_MountInteraction() {
     SKD_FN(14073c7e0);
-    try {
-        MountInteraction* mountInteraction = (MountInteraction*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
-        if (!mountInteraction)
-            return nullptr;
-        RefrInteraction_ctor_8c540(mountInteraction);  // src: GUESS (low)
-        *(void**)mountInteraction = MountInteraction_vftable;
-        Struct_14073c7e0_inner* inner = (Struct_14073c7e0_inner*)&mountInteraction->copyOnMountChannelA;  // src: GUESS (low)
-        BSTArrayHeapAllocator_ctor((char*)inner);
-        BSTArrayBase_ctor((char*)&inner->count);
-        Struct_14073c7e0_fn initArgs;  // src: GUESS (low)
-        initArgs.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        initArgs.owner = inner;
-        BSTArrayBase_InitialReserve(&inner->count, (void***)&initArgs, 2, 8);
-        return mountInteraction;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    MountInteraction* mountInteraction = (MountInteraction*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
+    if (!mountInteraction)
+        return nullptr;
+    RefrInteraction_ctor_8c540(mountInteraction);  // src: GUESS (low)
+    *(void**)mountInteraction = MountInteraction_vftable;
+    Struct_14073c7e0_inner* inner = (Struct_14073c7e0_inner*)&mountInteraction->copyOnMountChannelA;  // src: GUESS (low)
+    BSTArrayHeapAllocator_ctor((char*)inner);
+    BSTArrayBase_ctor((char*)&inner->count);
+    Struct_14073c7e0_fn initArgs;  // src: GUESS (low)
+    initArgs.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    initArgs.owner = inner;
+    BSTArrayBase_InitialReserve(&inner->count, (void***)&initArgs, 2, 8);
+    return mountInteraction;  // src: GUESS (low)
 }
 
 // sub_14073c8e0  name: BSTDerivedCreator<MountInteraction,RefrInteraction>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTDerivedCreator@VMountInteraction@@VRefrInteraction@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTDerivedCreator@VMountInteraction@@VRefrInteraction@@)
@@ -4943,25 +4884,21 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentDirectCon
 // sub_1407a39d0: allocate 0x50-byte MovementHandlerAgentPlayerControls, init vtables/fields; returns it or 0.
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementHandlerAgentPlayerControls() {
     SKD_FN(1407a39d0);
-    try {
-        MovementHandlerAgentPlayerControls* agent = (MovementHandlerAgentPlayerControls*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
-        if (!agent)
-            return 0;
-        agent->Construct();  // src: GUESS (low)
-        // vtable pointers for the base classes and the derived class
-        *(void**)agent = MovementHandlerAgentPlayerControls_vftable;
-        ((Struct_1407a39d0_agent*)agent)->unk18 = MovementHandlerAgentPlayerControls_vftable_IMovementHandlerAgent;
-        *(void**)&static_cast<IMovementSetPlayerControls&>(*agent) = MovementHandlerAgentPlayerControls_vftable_IMovementSetPlayerControls;
-        agent->registerInterface = 0;
-        BSReadWriteLock_ctor((unsigned int*)&agent->lock[0]);  // src: GUESS (low)
-        agent->inputType = 0;
-        agent->inputHistory = 0;
-        *(unsigned int*)&agent->controllerDampenTime = fControllerDampenTime_Controls;
-        agent->freezeDirectionOnLargeDelta = bFreezeDirectionOnLargeDelta_Controls;
-        return (MovementAgent*)(agent);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    MovementHandlerAgentPlayerControls* agent = (MovementHandlerAgentPlayerControls*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
+    if (!agent)
+        return 0;
+    agent->Construct();  // src: GUESS (low)
+    // vtable pointers for the base classes and the derived class
+    *(void**)agent = MovementHandlerAgentPlayerControls_vftable;
+    ((Struct_1407a39d0_agent*)agent)->unk18 = MovementHandlerAgentPlayerControls_vftable_IMovementHandlerAgent;
+    *(void**)&static_cast<IMovementSetPlayerControls&>(*agent) = MovementHandlerAgentPlayerControls_vftable_IMovementSetPlayerControls;
+    agent->registerInterface = 0;
+    BSReadWriteLock_ctor((unsigned int*)&agent->lock[0]);  // src: GUESS (low)
+    agent->inputType = 0;
+    agent->inputHistory = 0;
+    *(unsigned int*)&agent->controllerDampenTime = fControllerDampenTime_Controls;
+    agent->freezeDirectionOnLargeDelta = bFreezeDirectionOnLargeDelta_Controls;
+    return (MovementAgent*)(agent);  // src: GUESS (low)
 }
 
 // sub_1407a3ab0  name: BSTDerivedCreator<MovementHandlerAgentPlayerControls,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementHandlerAgentPlayerControls,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
@@ -5116,28 +5053,24 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageMovementTypeCh
 // sub_1407a75d0: allocate and init MovementPlannerAgentDirectControl (0x50 bytes), returns object or 0
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementPlannerAgentDirectControl() {
     SKD_FN(1407a75d0);
-    try {
-        // MemoryManager::GetThreadScrapHeap: allocate 0x50 bytes, no alignment
-        MovementPlannerAgentDirectControl* obj = (MovementPlannerAgentDirectControl*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
-        if (!obj)
-            return 0;
-        obj->Construct();  // src: GUESS (low)
-        *(void**)obj = MovementPlannerAgentDirectControl_vftable;
-        ((Struct_1407a75d0_obj*)obj)->movementPlannerAgentDirectControlVtbl = MovementPlannerAgentDirectControl_vftable_IMovementPlannerAgent;
-        *(void**)&obj->registerInterface = 0;
-        BSReadWriteLock_ctor(&((Struct_1407a75d0_obj*)obj)->lock);  // src: GUESS (low)
-        *(unsigned long long*)&obj->targetVectorEulerAnglesX = 0;
-        obj->targetDirectionZ = 0;
-        obj->targetVectorEulerAnglesX = NiPoint3_ZERO;
-        obj->targetVectorEulerAnglesY = g_HighProcessData_ctor_float;
-        *(float*)&obj->targetDirectionZ = g_HighProcessData_ctor_float_2;
-        obj->targetAngle.x = NiPoint3_ZERO;
-        obj->targetAngle.y = g_HighProcessData_ctor_float;
-        obj->targetAngle.z = g_HighProcessData_ctor_float_2;
-        return (MovementAgent*)(obj);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // MemoryManager::GetThreadScrapHeap: allocate 0x50 bytes, no alignment
+    MovementPlannerAgentDirectControl* obj = (MovementPlannerAgentDirectControl*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
+    if (!obj)
+        return 0;
+    obj->Construct();  // src: GUESS (low)
+    *(void**)obj = MovementPlannerAgentDirectControl_vftable;
+    ((Struct_1407a75d0_obj*)obj)->movementPlannerAgentDirectControlVtbl = MovementPlannerAgentDirectControl_vftable_IMovementPlannerAgent;
+    *(void**)&obj->registerInterface = 0;
+    BSReadWriteLock_ctor(&((Struct_1407a75d0_obj*)obj)->lock);  // src: GUESS (low)
+    *(unsigned long long*)&obj->targetVectorEulerAnglesX = 0;
+    obj->targetDirectionZ = 0;
+    obj->targetVectorEulerAnglesX = NiPoint3_ZERO;
+    obj->targetVectorEulerAnglesY = g_HighProcessData_ctor_float;
+    *(float*)&obj->targetDirectionZ = g_HighProcessData_ctor_float_2;
+    obj->targetAngle.x = NiPoint3_ZERO;
+    obj->targetAngle.y = g_HighProcessData_ctor_float;
+    obj->targetAngle.z = g_HighProcessData_ctor_float_2;
+    return (MovementAgent*)(obj);  // src: GUESS (low)
 }
 
 // sub_1407a76f0  name: BSTDerivedCreator<MovementPlannerAgentDirectControl,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementPlannerAgentDirectControl,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
@@ -5270,25 +5203,21 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementTweenerAgentAnimation
 // sub_1407ab280: lazy-init allocate 0x48-byte MovementTweenerAgentNodeFollower and construct it
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementTweenerAgentNodeFollower() {
     SKD_FN(1407ab280);
-    try {
-        // 0x48-byte object; vtable pointers at +0x00, +0x18, +0x20
-        MovementTweenerAgentNodeFollower* node = (MovementTweenerAgentNodeFollower*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
-        if (node) {
-            node->Construct();  // src: GUESS (low)
-            (*(void**)node) = MovementTweenerAgentNodeFollower_vftable;
-            ((Struct_1407a39d0_agent*)node)->unk18 = MovementTweenerAgentNodeFollower_vftable_IMovementTweenerAgent;
-            *(void**)(&static_cast<ITweenerNodeFollowerSetup&>(*node)) = MovementTweenerAgentNodeFollower_vftable_ITweenerNodeFollowerSetup;
-            node->registerInterface = 0;
-            node->myID = 0;
-            node->actor = BSUntypedPointerHandle_16_10_hNull;
-            node->nodeToFollow = 0;
-            BSReadWriteLock_ctor((unsigned int*)&node->lock[0]);  // src: GUESS (low)
-            return (MovementAgent*)(node);  // src: GUESS (low)
-        }
+    // 0x48-byte object; vtable pointers at +0x00, +0x18, +0x20
+    MovementTweenerAgentNodeFollower* node = (MovementTweenerAgentNodeFollower*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
+    if (node) {
+        node->Construct();  // src: GUESS (low)
+        (*(void**)node) = MovementTweenerAgentNodeFollower_vftable;
+        ((Struct_1407a39d0_agent*)node)->unk18 = MovementTweenerAgentNodeFollower_vftable_IMovementTweenerAgent;
+        *(void**)(&static_cast<ITweenerNodeFollowerSetup&>(*node)) = MovementTweenerAgentNodeFollower_vftable_ITweenerNodeFollowerSetup;
+        node->registerInterface = 0;
+        node->myID = 0;
+        node->actor = BSUntypedPointerHandle_16_10_hNull;
+        node->nodeToFollow = 0;
+        BSReadWriteLock_ctor((unsigned int*)&node->lock[0]);  // src: GUESS (low)
         return (MovementAgent*)(node);  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    return (MovementAgent*)(node);  // src: GUESS (low)
 }
 
 // sub_1407ab350  name: BSTDerivedCreator<MovementTweenerAgentNodeFollower,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementTweenerAgentNodeFollower,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
@@ -9429,21 +9358,17 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatSearchLockData(unsigned
 // sub_1408e4690: lazy-init MM singleton, allocate 0x118-byte CombatPathingRequestStandard, run ctor, init fields, return it (or null).
 BSPathingRequest* BSTDerivedCreator::Create_CombatPathingRequestStandard() {
     SKD_FN(1408e4690);
-    try {
-        CombatPathingRequestStandard* request = (CombatPathingRequestStandard*)MemoryManager::Instance().Allocate(0x118, 0, false);  // src: GUESS (medium)
-        if (request) {
-            request->Construct_1404e3260();  // PathingRequest ctor; src: GUESS (low)
-            // Default field values: +0x100 = 0, +0x108 = FLT_MAX bit pattern, +0x110 = 0.
-            *(unsigned long long*)&request->actorHandle = 0;
-            request->searchRadius = 0x7F7FFFFFu;
-            request->updatingPath = 0;
-            *(void**)request = CombatPathingRequestStandard_vftable;  // vtable install
-            return request;  // src: GUESS (low)
-        }
+    CombatPathingRequestStandard* request = (CombatPathingRequestStandard*)MemoryManager::Instance().Allocate(0x118, 0, false);  // src: GUESS (medium)
+    if (request) {
+        request->Construct_1404e3260();  // PathingRequest ctor; src: GUESS (low)
+        // Default field values: +0x100 = 0, +0x108 = FLT_MAX bit pattern, +0x110 = 0.
+        *(unsigned long long*)&request->actorHandle = 0;
+        request->searchRadius = 0x7F7FFFFFu;
+        request->updatingPath = 0;
+        *(void**)request = CombatPathingRequestStandard_vftable;  // vtable install
         return request;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    return request;  // src: GUESS (low)
 }
 
 // sub_1408e4740  name: BSTDerivedCreator<CombatPathingRequestStandard,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<CombatPathingRequestStandard,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
@@ -9560,29 +9485,25 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatApproachTargetSpeedCont
 // HUDData factory: lazy-init MM, allocate 0x48 bytes, set vtable, zero fields, reserve name buffer.
 IUIMessageData* BSTDerivedCreator::CreateImpl_HUDData() {
     SKD_FN(14098cba0);
-    try {
-        // one-time MM init guard (state 2 = ready)
-        IUIMessageData* mem = (IUIMessageData*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
-        if (mem) {
-            HUDObj* hud = (HUDObj*)mem;  // src: GUESS (medium)
-            hud->w8 = 0;
-            hud->vt = HUDData_vftable;
-            hud->d10 = 0;
-            hud->q18 = 0;
-            hud->d20 = 0;
-            hud->d28 = 0;
-            hud->q30 = 0;
-            hud->q38 = 0;
-            hud->b40 = 0;
-            hud->d44 = 0;
-            // reserve the name buffer embedded at +0x18
-            BSString_Set_0d710((BSStr*)&hud->q18, str_Empty_19, 0x100);
-            return mem;  // src: GUESS (low)
-        }
+    // one-time MM init guard (state 2 = ready)
+    IUIMessageData* mem = (IUIMessageData*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
+    if (mem) {
+        HUDObj* hud = (HUDObj*)mem;  // src: GUESS (medium)
+        hud->w8 = 0;
+        hud->vt = HUDData_vftable;
+        hud->d10 = 0;
+        hud->q18 = 0;
+        hud->d20 = 0;
+        hud->d28 = 0;
+        hud->q30 = 0;
+        hud->q38 = 0;
+        hud->b40 = 0;
+        hud->d44 = 0;
+        // reserve the name buffer embedded at +0x18
+        BSString_Set_0d710((BSStr*)&hud->q18, str_Empty_19, 0x100);
         return mem;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    return mem;  // src: GUESS (low)
 }
 
 // sub_14098cc60  name: BSTDerivedCreator<HUDData,IUIMessageData>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
@@ -9871,26 +9792,22 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BSXAudio2Audio(unsigned int f
 // sub_140cd86e0: allocate and construct a BSXAudio2Audio (0x78 bytes); returns object or null.
 BSAudio* BSTDerivedCreator::CreateImpl_BSXAudio2Audio() {
     SKD_FN(140cd86e0);
-    try {
-        Struct_140cd86e0_audio* audio = (Struct_140cd86e0_audio*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium)
-        if (!audio)
-            return 0;
-        ((char* (*)(char* obj /* src: GUESS (low) */))BSAudio_ctor)((char*)audio);  // src: GUESS (low)
-        // first qword is the vtable pointer
-        audio->vtbl = BSXAudio2Audio_vftable;
-        audio->unk40 = 0;
-        ((BSXAudio2Audio*)audio)->XAudio = nullptr;
-        ((BSXAudio2Audio*)audio)->masteringVoice = nullptr;
-        ((BSXAudio2Audio*)audio)->speakerChannels = 6;
-        audio->outputFormat = 0;
-        audio->unk20 = 0;
-        audio->unk28 = 0;
-        audio->unk30 = 0;
-        audio->unk38 = 0;
-        return (BSAudio*)(audio);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    Struct_140cd86e0_audio* audio = (Struct_140cd86e0_audio*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium)
+    if (!audio)
+        return 0;
+    ((char* (*)(char* obj /* src: GUESS (low) */))BSAudio_ctor)((char*)audio);  // src: GUESS (low)
+    // first qword is the vtable pointer
+    audio->vtbl = BSXAudio2Audio_vftable;
+    audio->unk40 = 0;
+    ((BSXAudio2Audio*)audio)->XAudio = nullptr;
+    ((BSXAudio2Audio*)audio)->masteringVoice = nullptr;
+    ((BSXAudio2Audio*)audio)->speakerChannels = 6;
+    audio->outputFormat = 0;
+    audio->unk20 = 0;
+    audio->unk28 = 0;
+    audio->unk30 = 0;
+    audio->unk38 = 0;
+    return (BSAudio*)(audio);  // src: GUESS (low)
 }
 
 // sub_141168e00  name: BSTDerivedCreator<BSUIScaleformData,IUIMessageData>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IUIMessageData>; the name our header has for it from CommonLib; LE: Create)
@@ -10047,21 +9964,17 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPathManagerArbiter(un
 // sub_1411d70c0: lazy-init MM singleton, allocate 0xB0-byte object, init sub-objects, return it or null
 unsigned int* BSTDerivedCreator::CreateImpl_BSPathingSolution() {
     SKD_FN(1411d70c0);
-    try {
-        Struct_1411d70c0_obj* obj = (Struct_1411d70c0_obj*)MemoryManager::Instance().Allocate(0xB0, 0, 0);  // src: GUESS (medium) (0xB0-byte allocation returned by MM)
-        if (!obj)
-            return nullptr;
-        obj->unk00 = 0;
-        obj->unk08 = 0x80000000u;
-        BSTArrayBase_ctor((char*)&obj->unk80);
-        obj->unk88 = -1;
-        BSTArrayHeapAllocator_ctor((char*)&obj->unk90);
-        BSTArrayBase_ctor((char*)&obj->unkA0);
-        obj->unkA8 = 0;
-        return (unsigned int*)obj;
-    } catch (...) {
-        throw;
-    }
+    Struct_1411d70c0_obj* obj = (Struct_1411d70c0_obj*)MemoryManager::Instance().Allocate(0xB0, 0, 0);  // src: GUESS (medium) (0xB0-byte allocation returned by MM)
+    if (!obj)
+        return nullptr;
+    obj->unk00 = 0;
+    obj->unk08 = 0x80000000u;
+    BSTArrayBase_ctor((char*)&obj->unk80);
+    obj->unk88 = -1;
+    BSTArrayHeapAllocator_ctor((char*)&obj->unk90);
+    BSTArrayBase_ctor((char*)&obj->unkA0);
+    obj->unkA8 = 0;
+    return (unsigned int*)obj;
 }
 
 // sub_1411d71b0  name: BSTDerivedCreator<BSPathingSolution,BSPathingSolution>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BSPathingSolution,BSPathingSolution>::`scalar deleting destructor', vtable sim 0.73)
@@ -10129,19 +10042,15 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageWarpToLocation
 // Allocates and initializes a MovementMessageWarpToMultiple object (0x28 bytes), returns it or nullptr.
 MovementMessage* BSTDerivedCreator::CreateImpl_MovementMessageWarpToMultiple() {
     SKD_FN(141217e40);
-    try {
-        MovementMessageWarpToMultiple* msg = (MovementMessageWarpToMultiple*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
-        if (!msg)
-            return nullptr;
-        msg->_refCount = 0;
-        *(void**)msg = MovementMessageWarpToMultiple_vftable;  // vtable pointer stored at object offset 0
-        Struct_141217e40_payload* payload = (Struct_141217e40_payload*)&msg->locationsA;  // src: GUESS (low)
-        BSTArrayHeapAllocator_ctor((char*)payload);
-        BSTArrayBase_ctor((char*)&payload->count);
-        return msg;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    MovementMessageWarpToMultiple* msg = (MovementMessageWarpToMultiple*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
+    if (!msg)
+        return nullptr;
+    msg->_refCount = 0;
+    *(void**)msg = MovementMessageWarpToMultiple_vftable;  // vtable pointer stored at object offset 0
+    Struct_141217e40_payload* payload = (Struct_141217e40_payload*)&msg->locationsA;  // src: GUESS (low)
+    BSTArrayHeapAllocator_ctor((char*)payload);
+    BSTArrayBase_ctor((char*)&payload->count);
+    return msg;  // src: GUESS (low)
 }
 
 // sub_141217f00  name: BSTDerivedCreator<MovementMessageWarpToMultiple,MovementMessage>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementMessageWarpToMultiple,MovementMessage>::`scalar deleting destructor', vtable sim 0.73)
@@ -10380,23 +10289,19 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementAgentActorAvoider(uns
 void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentTranslationController() {
     SKD_FN(141220ff0);
     Struct_141220ff0_creator* creator;  // src: GUESS (medium) (object returned to caller)
-    try {
-        void** rawMem = (void**)MemoryManager::Instance().Allocate(0x40, 0, 0);  // src: GUESS (high) (raw allocation result)
-        creator = (Struct_141220ff0_creator*)rawMem;
-        if (!rawMem)
-            return nullptr;
-        ((MovementHandlerAgent*)rawMem)->Construct();
-        // Vtable-style stores into the freshly constructed object
-        ((void**)creator)[0] = MovementHandlerAgentTranslationController_vftable;
-        creator->movementHandlerAgentTranslationControllerVtbl = MovementHandlerAgentTranslationController_vftable_IMovementHandlerAgent;
-        creator->unk20 = MovementHandlerAgentTranslationController_vftable_IMovementSetTranslationControllerType;
-        *(char*)&creator->unk28 = 0;  // src: GUESS (low) (flag byte at 0x28)
-        *(void**)&creator->unk28[8] = 0;
-        creator->unk38 = 0;  // src: GUESS (low) (counter at 0x38)
-        return (void**)creator;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    void** rawMem = (void**)MemoryManager::Instance().Allocate(0x40, 0, 0);  // src: GUESS (high) (raw allocation result)
+    creator = (Struct_141220ff0_creator*)rawMem;
+    if (!rawMem)
+        return nullptr;
+    ((MovementHandlerAgent*)rawMem)->Construct();
+    // Vtable-style stores into the freshly constructed object
+    ((void**)creator)[0] = MovementHandlerAgentTranslationController_vftable;
+    creator->movementHandlerAgentTranslationControllerVtbl = MovementHandlerAgentTranslationController_vftable_IMovementHandlerAgent;
+    creator->unk20 = MovementHandlerAgentTranslationController_vftable_IMovementSetTranslationControllerType;
+    *(char*)&creator->unk28 = 0;  // src: GUESS (low) (flag byte at 0x28)
+    *(void**)&creator->unk28[8] = 0;
+    creator->unk38 = 0;  // src: GUESS (low) (counter at 0x38)
+    return (void**)creator;  // src: GUESS (low)
 }
 
 // sub_1412210b0  name: BSTDerivedCreator<MovementHandlerAgentTranslationController,MovementAgent>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<MovementAgent>; the LE vtable of the class has the same number of slots and this function there; 51 of 51 other sourced functions in this slot have the name)
@@ -10720,20 +10625,16 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentAngleGain
 void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentSpeedPassThrough() {
     SKD_FN(14122bd20);
     void** handler;  // src: GUESS (medium) (new object returned to caller)
-    try {
-        // One-time MemoryManager init, skipped once the guard reads 2.
-        void** obj = (void**)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) (raw allocation before construction)
-        handler = obj;
-        if (!obj)
-            return nullptr;
-        ((MovementHandlerAgent*)obj)->Construct();
-        // Install the derived vtable at slot 0 and the second vtable pointer at slot 3.
-        *handler = MovementHandlerAgentSpeedPassThrough_vftable;
-        ((Struct_MovementHandlerAgentSpeedPassThrough_vftable*)handler)->movementHandlerAgentSpeedPassThroughVtbl = MovementHandlerAgentSpeedPassThrough_vftable_IMovementHandlerAgent;
-        return handler;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // One-time MemoryManager init, skipped once the guard reads 2.
+    void** obj = (void**)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) (raw allocation before construction)
+    handler = obj;
+    if (!obj)
+        return nullptr;
+    ((MovementHandlerAgent*)obj)->Construct();
+    // Install the derived vtable at slot 0 and the second vtable pointer at slot 3.
+    *handler = MovementHandlerAgentSpeedPassThrough_vftable;
+    ((Struct_MovementHandlerAgentSpeedPassThrough_vftable*)handler)->movementHandlerAgentSpeedPassThroughVtbl = MovementHandlerAgentSpeedPassThrough_vftable_IMovementHandlerAgent;
+    return handler;  // src: GUESS (low)
 }
 
 // sub_14122bdc0  name: BSTDerivedCreator<MovementHandlerAgentSpeedPassThrough,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementHandlerAgentSpeedPassThrough,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
@@ -10915,47 +10816,43 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPathManagerAgentAvoid
 // Factory: allocates and initialises a MovementTweenerArbiter (0x188 bytes); lazily inits the null-tracker global.
 MovementArbiter* BSTDerivedCreator::CreateImpl_MovementTweenerArbiter() {
     SKD_FN(1412306f0);
-    try {
-        MovementTweenerArbiter* arbiter;  // src: GUESS (medium) MovementTweenerArbiter instance from the allocator
-        arbiter = (MovementTweenerArbiter*)MemoryManager::Instance().Allocate(0x188, 0, 0);  // MemoryManager::GetThreadScrapHeap, src: GUESS (low)
-        if (!arbiter)
-            return 0;
-        MovementArbiter_ctor_207f0((MovementArbiter*)arbiter);  // MovementArbiter::MovementArbiter base ctor, src: GUESS (low)
-        (*(void**)arbiter) = MovementTweenerArbiter_vftable;
-        ((MovementTweenerArbiter*)arbiter)->__vftable_IMovementSetTweener_ = MovementTweenerArbiter_vftable_IMovementSetTweener;
-        ((MovementTweenerArbiter*)arbiter)->__vftable_IMovementQueryTweener_ = MovementTweenerArbiter_vftable_IMovementQueryTweener;
-        *(unsigned long long*)&arbiter->unk4C = 0;
-        arbiter->unk54 = 0;
-        arbiter->inputTranslation = 0;
-        *(unsigned int*)&arbiter->inputTranslationZ = 0;
-        *(unsigned long long*)&arbiter->initialTranslationX = 0;
-        arbiter->unkBC = 0;
-        arbiter->stateLastFrameSpeedVector.x = NiPoint3_ZERO;
-        arbiter->stateLastFrameSpeedVector.y = g_HighProcessData_ctor_float;
-        arbiter->stateLastFrameSpeedVector.z = g_HighProcessData_ctor_float_2;
-        *(unsigned int*)&arbiter->stateLastFrameRotationSpeed = 0;
-        NiTransform_MakeIdentity((char*)&arbiter->initialTransform[0]);  // src: GUESS (low)
-        ZeroInit_0x78((char*)&arbiter->movementCorrection[0]);  // src: GUESS (low)
-        arbiter->myID = 0;
-        Struct_1412306f0_subobj* subobj = (Struct_1412306f0_subobj*)&arbiter->agentsA;  // src: GUESS (low) embedded sub-object at +0x160
-        BSTArrayHeapAllocator_ctor((char*)subobj);
-        BSTArrayBase_ctor((char*)&subobj->count);
-        arbiter->registerInterface = 0;
-        unsigned tlsIndex = (g_tls_index);  // src: GUESS (medium) TLS slot index
-        ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (size_t)tlsIndex * 8);  // per-thread block for gs:[0x58][idx] (src: GUESS (low))
-        if (MovementTweenerArbiter_ctor_guard > tlsBlock->initThreadEpoch) {
-            crt_Init_thread_header(&MovementTweenerArbiter_ctor_guard);
-            if (MovementTweenerArbiter_ctor_guard == -1) {
-                g_MovementAgentNullTracker_IMovementTweenerAgent_MovementTweenerAgentOutputData = MovementAgentNullTracker_IMovementTweenerAgent_MovementTweenerAgentOutputData_vftable;
-                crt_atexit(sub_1417b7890);  // atexit
-                crt_Init_thread_footer(&MovementTweenerArbiter_ctor_guard);
-            }
+    MovementTweenerArbiter* arbiter;  // src: GUESS (medium) MovementTweenerArbiter instance from the allocator
+    arbiter = (MovementTweenerArbiter*)MemoryManager::Instance().Allocate(0x188, 0, 0);  // MemoryManager::GetThreadScrapHeap, src: GUESS (low)
+    if (!arbiter)
+        return 0;
+    MovementArbiter_ctor_207f0((MovementArbiter*)arbiter);  // MovementArbiter::MovementArbiter base ctor, src: GUESS (low)
+    (*(void**)arbiter) = MovementTweenerArbiter_vftable;
+    ((MovementTweenerArbiter*)arbiter)->__vftable_IMovementSetTweener_ = MovementTweenerArbiter_vftable_IMovementSetTweener;
+    ((MovementTweenerArbiter*)arbiter)->__vftable_IMovementQueryTweener_ = MovementTweenerArbiter_vftable_IMovementQueryTweener;
+    *(unsigned long long*)&arbiter->unk4C = 0;
+    arbiter->unk54 = 0;
+    arbiter->inputTranslation = 0;
+    *(unsigned int*)&arbiter->inputTranslationZ = 0;
+    *(unsigned long long*)&arbiter->initialTranslationX = 0;
+    arbiter->unkBC = 0;
+    arbiter->stateLastFrameSpeedVector.x = NiPoint3_ZERO;
+    arbiter->stateLastFrameSpeedVector.y = g_HighProcessData_ctor_float;
+    arbiter->stateLastFrameSpeedVector.z = g_HighProcessData_ctor_float_2;
+    *(unsigned int*)&arbiter->stateLastFrameRotationSpeed = 0;
+    NiTransform_MakeIdentity((char*)&arbiter->initialTransform[0]);  // src: GUESS (low)
+    ZeroInit_0x78((char*)&arbiter->movementCorrection[0]);  // src: GUESS (low)
+    arbiter->myID = 0;
+    Struct_1412306f0_subobj* subobj = (Struct_1412306f0_subobj*)&arbiter->agentsA;  // src: GUESS (low) embedded sub-object at +0x160
+    BSTArrayHeapAllocator_ctor((char*)subobj);
+    BSTArrayBase_ctor((char*)&subobj->count);
+    arbiter->registerInterface = 0;
+    unsigned tlsIndex = (g_tls_index);  // src: GUESS (medium) TLS slot index
+    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (size_t)tlsIndex * 8);  // per-thread block for gs:[0x58][idx] (src: GUESS (low))
+    if (MovementTweenerArbiter_ctor_guard > tlsBlock->initThreadEpoch) {
+        crt_Init_thread_header(&MovementTweenerArbiter_ctor_guard);
+        if (MovementTweenerArbiter_ctor_guard == -1) {
+            g_MovementAgentNullTracker_IMovementTweenerAgent_MovementTweenerAgentOutputData = MovementAgentNullTracker_IMovementTweenerAgent_MovementTweenerAgentOutputData_vftable;
+            crt_atexit(sub_1417b7890);  // atexit
+            crt_Init_thread_footer(&MovementTweenerArbiter_ctor_guard);
         }
-        arbiter->dataTracker = &g_MovementAgentNullTracker_IMovementTweenerAgent_MovementTweenerAgentOutputData;
-        return (MovementArbiter*)(arbiter);  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    arbiter->dataTracker = &g_MovementAgentNullTracker_IMovementTweenerAgent_MovementTweenerAgentOutputData;
+    return (MovementArbiter*)(arbiter);  // src: GUESS (low)
 }
 
 // sub_1412308d0  name: BSTDerivedCreator<MovementTweenerArbiter,MovementArbiter>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementTweenerArbiter,MovementArbiter>::`scalar deleting destructor', vtable sim 0.73)

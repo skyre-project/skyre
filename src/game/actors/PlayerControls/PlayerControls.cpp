@@ -33,6 +33,7 @@
 #include "global_names.h"  // global names
 #include "types/ActivateHandler.h"
 #include "types/LookHandler.h"
+#include "second_base.h"
 #include <stddef.h>
 
 namespace {
@@ -60,15 +61,6 @@ static_assert(sizeof(Struct_1407af3e0_unk088_data_el) == 0x10, "Struct_1407af3e0
 }
 
 namespace {
-// Struct_1407ade90_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407ade90_self {
-    unsigned char _pad_0[0x1C];
-    unsigned char controlsData[0x4];  // 1C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407ade90_self) == 0x20, "Struct_1407ade90_self layout");
-}
-
-namespace {
 // Struct_1407ad450_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ad450_this {
     unsigned char _pad_0[0x8];
@@ -80,18 +72,6 @@ static_assert(sizeof(Struct_1407ad450_this) == 0x20, "Struct_1407ad450_this layo
 }
 
 // LookHandler in sub_1407adfc0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-
-namespace {
-// Struct_1407adfc0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of PlayerControls at the same offsets
-struct Struct_1407adfc0_self {
-    unsigned char _pad_0[0x3E];
-    char unk3E;  // 3E
-    unsigned char _pad_3F[0x129];
-    void* actorArrayLock;  // 168
-};
-static_assert(sizeof(Struct_1407adfc0_self) == 0x170, "Struct_1407adfc0_self layout");
-}
 
 extern "C" char vtbl_14190d2a8[];
 extern "C" char vtbl_14185ec08[];
@@ -715,18 +695,18 @@ BSEventNotifyControl PlayerControls::ProcessEvent(void** events /* src: GUESS (h
 // Button-event dispatch: gated state update, then virtual call on a[+0x1b0] with a ButtonEvent, then guard cleanup.
 BSEventNotifyControl PlayerControls::ProcessEvent(MenuOpenCloseEvent* event /* src: GUESS (medium) */) {
     SKD_FN(1407ade90);
-    PlayerControls* self /* src: GUESS (high) */ = this;
+    const WholeObject<PlayerControls, 0x8> self(this);  // called through the BSTEventSink<MenuOpenCloseEvent> part at 08
     // Ignore events whose first word does not match the cached key/source at (char*)DAT_1421a05c8+0x98.
     if (*(char**)event != g_pInterfaceStrings->dialogueMenu.data)
         return BSEventNotifyControl::kContinue;
     if (event->opening) {
         // Press path: refresh gamepad/flag state before dispatching.
         sub_140cefb30(ControlMap_pInstance);
-        (*(char*)&self->togglePOVHandler) = !BSInputManager_QUsingGamepad(((char*)g_Main_ctor_ptr));
+        *(char*)&self->notifyingHandlers = !BSInputManager_QUsingGamepad(((char*)g_Main_ctor_ptr));
         if (Actor_GetWantSprinting((char*)g_pPlayer))
             PlayerControls_DoAction(PlayerControls_pInstance, 0x42, 2);
         ControlMap_SetUserEventEnabled((ControlMap*)ControlMap_pInstance, 0x800, false, false);
-        (*(char*)&self->data.prevLookVec.y) = 0;
+        self->data.autoMove = 0;
         {
             ButtonEv ev;  // src: GUESS (medium) local button event passed to the virtual handler
             ev.devType = 7;
@@ -737,13 +717,13 @@ BSEventNotifyControl PlayerControls::ProcessEvent(MenuOpenCloseEvent* event /* s
             ev.vt = vtbl_141935110;
             ev.val = 0;
             BSFixedString_assign_b11e0(&ev.str.data, (char**)&g_pUserEvents->forceRelease);
-            AttackBlockHandler* obj = (AttackBlockHandler*)self->shoutHandler;  // src: GUESS (medium) handler object stored at +0x1b0 [retyped obj -> AttackBlockHandler: GUESS (confidence: medium), read off the code]
-            obj->ProcessButton((ButtonEvent*)&ev, (void*)&(*(unsigned char(*)[36])((Struct_1407ade90_self*)self)->controlsData));  // class: GUESS (confidence: medium) (read, not recorded)
+            AttackBlockHandler* obj = (AttackBlockHandler*)self->attackBlockHandler;  // src: GUESS (medium) handler object stored at +0x1b0 [retyped obj -> AttackBlockHandler: GUESS (confidence: medium), read off the code]
+            obj->ProcessButton((ButtonEvent*)&ev, &self->data);  // class: GUESS (confidence: medium) (read, not recorded)
         }
         return BSEventNotifyControl::kContinue;
     } else {
         // Release path: clear the state flag and notify the controller.
-        (*(char*)&self->togglePOVHandler) = 0;
+        self->notifyingHandlers = 0;
         ControlMap_LoadStoredControls(ControlMap_pInstance);
         return BSEventNotifyControl::kContinue;
     }
@@ -753,17 +733,17 @@ BSEventNotifyControl PlayerControls::ProcessEvent(MenuOpenCloseEvent* event /* s
 // sub_1407adfc0: dispatches on *(a2+8); conditionally calls sub_1407ae8b0/sub_1407b4d10; returns 0
 BSEventNotifyControl PlayerControls::ProcessEvent(char* ctx /* src: GUESS (low) */) {
     SKD_FN(1407adfc0);
-    Struct_1407adfc0_self* self /* src: GUESS (medium) */ = (Struct_1407adfc0_self*)this;
+    const WholeObject<PlayerControls, 0x10> self(this);  // called through the BSTEventSink<MenuModeChangeEvent> part at 10
     if (((Struct_1407adfc0_a1*)ctx)->isEnteringMenuMode) {
         // self - 0x10 is the base of the enclosing object
-        PlayerControls_SetupHeldStatesForForceRelease((char*)self - 0x10);
-        LookHandler* child = (LookHandler*)self->actorArrayLock;  // src: GUESS (medium)
+        PlayerControls_SetupHeldStatesForForceRelease(self);
+        LookHandler* child = (LookHandler*)self->lookHandler;  // src: GUESS (medium)
         if (child && child->activeSixaxisID != -1) {
             LookHandler_ResetSixaxis(child);
             return BSEventNotifyControl::kContinue;
         }
     } else {
-        self->unk3E = 1;
+        self->data.checkHeldStates = 1;
     }
     return BSEventNotifyControl::kContinue;
 }
@@ -878,9 +858,9 @@ PlayerControls* PlayerControls::DeletingDtor(unsigned int deleteFlags /* src: GU
 // sub_1407ae010: clear byte +0x30 when a2's first qword matches a global and its +0x10 dword is 0; returns 0
 BSEventNotifyControl PlayerControls::ProcessEvent(TESFurnitureEvent* entry /* src: GUESS (low) */) {
     SKD_FN(1407ae010);
-    PlayerControls* self = this;
+    const WholeObject<PlayerControls, 0x18> self(this);  // called through the BSTEventSink<TESFurnitureEvent> part at 18
     if (*(char**)entry != ((char*)g_pPlayer)) return BSEventNotifyControl::kContinue;
-    if (entry->type == 0) *(char*)&self->data.lookInputVec.y = 0;
+    if (entry->type == 0) self->data.autoMove = 0;
     return BSEventNotifyControl::kContinue;
 }
 

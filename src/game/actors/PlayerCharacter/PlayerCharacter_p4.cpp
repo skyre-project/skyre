@@ -2077,14 +2077,14 @@ void PlayerCharacter::SetStolenItemValueCrime(unsigned long long lookupKey /* sr
     *(unsigned*)&storedValue = 0;
     unsigned hash;
     BSCRC32_CRC_8Bytes(&hash, lookupKey);
-    Opaque_1407598e0_tbl* tbl = (Opaque_1407598e0_tbl*)((Struct_1407598e0_a1*)this)->entries;
+    Opaque_1407598e0_tbl* tbl = (Opaque_1407598e0_tbl*)this->stolenItemValueMap.entries;
     if (tbl) {
-        unsigned long long idx = (unsigned long long)(((Struct_1407598e0_a1*)this)->capacity - 1) & (unsigned long long)hash;
+        unsigned long long idx = (unsigned long long)(this->stolenItemValueMap.capacity - 1) & (unsigned long long)hash;
         Struct_1407598e0_v7* entry = (Struct_1407598e0_v7*)((unsigned long long*)tbl + 3 * idx);
         if (entry->next) {
             while (entry->key != lookupKey) {
                 entry = (Struct_1407598e0_v7*)entry->next;
-                if (entry == ((Struct_1407598e0_a1*)this)->sentinel)
+                if (entry == this->stolenItemValueMap.sentinel)
                     goto LABEL_8;
             }
             storedValue = entry->amounts;
@@ -2264,16 +2264,16 @@ void** PlayerCharacter::Destruct_140740690() {
     *(void**)&static_cast<BSTEventSinkT<BSTransformDeltaEvent>&>(*this) = vtbl_14192a280;
     ((Struct_140740690_a1*)this)->unkD8 = vtbl_14192a298;
     *(void**)(&static_cast<IPostAnimationChannelUpdateFunctor&>(*this)) = vtbl_14192a2b0;
-    ((Struct_140740690_a1*)this)->unk2B8 = vtbl_14192a2c8;
-    ((Struct_140740690_a1*)this)->unk2C0 = vtbl_14192a2e0;
-    ((Struct_140740690_a1*)this)->unk2C8 = vtbl_14192a2f8;
-    ((Struct_140740690_a1*)this)->unk2D0 = vtbl_14192a310;
-    ((Struct_140740690_a1*)this)->unk2D8 = vtbl_14192a328;
+    this->__vftable_BSTEventSink__2B8 = vtbl_14192a2c8;
+    this->__vftable_BSTEventSink__2C0 = vtbl_14192a2e0;
+    this->__vftable_BSTEventSink__2C8 = vtbl_14192a2f8;
+    this->__vftable_BSTEventSink__2D0 = vtbl_14192a310;
+    this->__vftable_BSTEventSink__2D8 = vtbl_14192a328;
 
     TESObjectREFR_pPlayerRefr = nullptr;
 
     Struct_140740690_v2* scriptEventSourceHolder = (Struct_140740690_v2*)ScriptEventSourceHolder::GetSingleton();
-    BSTEventSource_UnregisterSink_749c0((char*)&scriptEventSourceHolder->unkF20, (unsigned long long)(&((Struct_140740690_a1*)this)->unk2D0));
+    BSTEventSource_UnregisterSink_749c0((char*)&scriptEventSourceHolder->unkF20, (unsigned long long)&this->__vftable_BSTEventSink__2D0);
 
     long long* process = (long long*)this->currentProcess;  // src: GUESS (confidence: medium)
     if (process) {
@@ -2445,11 +2445,11 @@ void** PlayerCharacter::Destruct_140740690() {
         (*(void***)&PlayerCamera_pInstance) = nullptr;
     }
     if (UI_pInstance) {
-        BSTEventSource_MenuOpenCloseEvent_UnregisterSink(UI_pInstance + 8, &((Struct_140740690_a1*)this)->unk2B8);
-        BSTEventSource_MenuModeChangeEvent_UnregisterSink(UI_pInstance + 0x60, &((Struct_140740690_a1*)this)->unk2C0);
+        BSTEventSource_MenuOpenCloseEvent_UnregisterSink(UI_pInstance + 8, &this->__vftable_BSTEventSink__2B8);
+        BSTEventSource_MenuModeChangeEvent_UnregisterSink(UI_pInstance + 0x60, &this->__vftable_BSTEventSink__2C0);
     }
     if ((*(ControlMap**)&ControlMap_pInstance)) {
-        BSTEventSource_UnregisterSink_74b50((char*)&(*(ControlMap**)&ControlMap_pInstance)->sinks, &((Struct_140740690_a1*)this)->unk2C8);
+        BSTEventSource_UnregisterSink_74b50((char*)&(*(ControlMap**)&ControlMap_pInstance)->sinks, &this->__vftable_BSTEventSink__2C8);
     }
 
     Struct_140740690_v24* dstCursor = (Struct_140740690_v24*)*(char**)&this->crimeGoldMap.entries;
@@ -2636,14 +2636,14 @@ void** PlayerCharacter::Destruct_140740690() {
     BSTArrayBase_Destroy_68590((char*)SCATTER_BODY(&this->stolenItemValueMap));
     sub_140768410((char*)SCATTER_BODY(&this->crimeGoldMap));
 
-    ((Struct_140740690_a1*)this)->unk2D8 = vtbl_1417f3e70;
-    ((Struct_140740690_a1*)this)->unk2D0 = vtbl_141929628;
-    ((Struct_140740690_a1*)this)->unk2C8 = vtbl_141929610;
-    ((Struct_140740690_a1*)this)->unk2C0 = vtbl_1418fd5d8;
-    ((Struct_140740690_a1*)this)->unk2B8 = vtbl_14185ec08;
+    this->__vftable_BSTEventSink__2D8 = vtbl_1417f3e70;
+    this->__vftable_BSTEventSink__2D0 = vtbl_141929628;
+    this->__vftable_BSTEventSink__2C8 = vtbl_141929610;
+    this->__vftable_BSTEventSink__2C0 = vtbl_1418fd5d8;
+    this->__vftable_BSTEventSink__2B8 = vtbl_14185ec08;
 
-    sub_140768180((char*)((Struct_140740690_a1*)this)->unk390);
-    sub_1407680c0((char*)((Struct_140740690_a1*)this)->unk338);
+    sub_140768180((char*)&this->__vftable_BSTEventSource__390);
+    sub_1407680c0((char*)&this->__vftable_BSTEventSource_);
     PlayerCharacter_ThreeArrays_dtor(&this->sinks);
 
     return this->Destruct_140670e20();

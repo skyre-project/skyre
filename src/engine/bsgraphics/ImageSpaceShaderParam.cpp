@@ -12,6 +12,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -79,10 +80,10 @@ void ImageSpaceShaderParam::AllocateConstantGroups(int vertexCount /* src: GUESS
 
     // Release the old vertex group, then the old pixel group.
     Opaque_14150b630_oldVertexGroup* oldVertexGroup = (Opaque_14150b630_oldVertexGroup*)this->vertexConstantGroup;  // src: GUESS (low)
-    MemoryManager::Instance().Deallocate(oldVertexGroup, false);
+    FreeGameBlock(oldVertexGroup);
 
     Opaque_14150b630_oldPixelGroup* oldPixelGroup = (Opaque_14150b630_oldPixelGroup*)this->pixelConstantGroup;  // src: GUESS (low)
-    MemoryManager::Instance().Deallocate(oldPixelGroup, false);
+    FreeGameBlock(oldPixelGroup);
 
     if (vertexCount > 0) {
         u64 vertexBytes = bytesFor(vertexCount);  // src: GUESS (medium)
@@ -137,13 +138,13 @@ void** ImageSpaceShaderParam::Destruct() {
     allocAt30 = (Opaque_14150b630_oldVertexGroup*)this->vertexConstantGroup;
     if (allocAt30) {
         // one-time MM init guard before freeing
-        MemoryManager::Instance().Deallocate(allocAt30, false);
+        FreeGameBlock(allocAt30);
         this->vertexConstantGroup = 0;
         this->vertexConstantGroupSize = 0;
     }
     allocAt40 = (Opaque_14150b630_oldPixelGroup*)this->pixelConstantGroup;
     if (allocAt40) {
-        MemoryManager::Instance().Deallocate(allocAt40, false);
+        FreeGameBlock(allocAt40);
         this->pixelConstantGroup = 0;
         this->pixelConstantGroupSize = 0;
     }
@@ -212,13 +213,13 @@ void ImageSpaceShaderParam::ClearConstantGroup() {
     SKD_FN(14152afd0);
     Opaque_14152afd0_handle30* handle30 = (Opaque_14152afd0_handle30*)(this->vertexConstantGroup);  // src: GUESS (medium)
     if (handle30) {
-        MemoryManager::Instance().Deallocate(handle30, false);
+        FreeGameBlock(handle30);
         this->vertexConstantGroup = nullptr;
         this->vertexConstantGroupSize = 0;
     }
     Opaque_14152afd0_handle40* handle40 = (Opaque_14152afd0_handle40*)(this->pixelConstantGroup);  // src: GUESS (medium)
     if (handle40) {
-        MemoryManager::Instance().Deallocate(handle40, false);
+        FreeGameBlock(handle40);
         this->pixelConstantGroup = nullptr;
         this->pixelConstantGroupSize = 0;
     }

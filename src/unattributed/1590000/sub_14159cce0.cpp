@@ -6,6 +6,7 @@
 // Works on a scrap copy of Source (sub_140cddf40 / sub_140cddfd0).
 #include "types/_nested.h"
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "skd_ints.h"
 
 namespace {
@@ -44,7 +45,7 @@ struct Str16 {
 };
 
 inline void ReleaseBlock(void* block /* src: GUESS (high) */) {
-    MemoryManager::Instance().Deallocate(block, false);
+    FreeGameBlock(block);
 }
 
 // Append an empty string record to the array (inlined BSString::Set("") + push in retail).

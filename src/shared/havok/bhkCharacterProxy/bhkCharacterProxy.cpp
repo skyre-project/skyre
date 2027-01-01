@@ -121,7 +121,7 @@ extern "C" void* NiStream_GetObjectFromLinkID(NiStream* stream /* src: GUESS (me
 extern "C" void bhkSerializable_LinkObject(bhkSerializable* serializable /* src: GUESS (high) */);  // 141082780
 extern "C" unsigned long long hkpCharacterProxy_getShapePhantom(char* a);  // 140b9ddf0
 extern "C" void bhkSerializable_RegisterStreamables();  // 1410827c0
-extern "C" unsigned long long bhkSerializable_SaveBinary(bhkSerializable* a, NiStream* b);  // 1410827d0
+extern "C" void bhkSerializable_SaveBinary(bhkSerializable* a, NiStream* b);  // 1410827d0
 extern "C" char DAT_141a89370[];
 extern "C" char DAT_141a894a8[];
 extern "C" int DAT_143339990;
@@ -182,7 +182,7 @@ bhkCharacterProxy* bhkCharacterProxy::DeletingDtor(unsigned int flag) {
 
 // sub_1410de370  name: bhkCharacterProxy::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
 // Dispatches via vtable slot +0x178 after two helper calls; null result path writes to 0x58.
-long long bhkCharacterProxy::LoadBinary_1410de370(NiStream* stream) {
+void bhkCharacterProxy::LoadBinary_1410de370(NiStream* stream) {
     SKD_FN(1410de370);
     NiStream_ReadLinkID((char*)stream);
     this->bhkSerializable::LoadBinary(stream);
@@ -190,11 +190,10 @@ long long bhkCharacterProxy::LoadBinary_1410de370(NiStream* stream) {
     long long result = this->CreateCinfo((bool*)&out);
     if (result) {
         *(unsigned long long*)(result - 0x38) = 0;
-        return result;
+        return;
     }
     s64* p = (s64*)0x58;
     *p = 0;
-    return 0x58;
 }
 
 // sub_1410de3e0  name: bhkCharacterProxy::LinkObject  // src: COMMONLIB (vtable slot 0x19: void LinkObject(NiStream& a_stream) override)
@@ -229,7 +228,6 @@ unsigned long long bhkCharacterProxy::RegisterStreamables_1410de450(NiStream* st
 }
 
 // sub_1410de4b0  name: bhkCharacterProxy::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_1410de4b0: resolve a2's vtable+0x60 with a value from a1->field10's +0x18, then tail-call sub_1410827d0((bhkSerializable*)a1, (NiStream*)a2)
 void bhkCharacterProxy::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410de4b0);
     hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (high)

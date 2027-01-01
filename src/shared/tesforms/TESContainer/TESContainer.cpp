@@ -21,6 +21,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "types/TESNPC.h"
+#include "free_global_block.h"
 #include "types/TESAmmo.h"
 
 namespace {
@@ -304,7 +305,7 @@ void TESContainer::ClearContainerObjects() {
         }
     }
     ContainerObject** objectArray = this->containerObjects;  // src: GUESS (medium)
-    MemoryManager::Instance().Deallocate(objectArray, false);
+    FreeGameBlock(objectArray);
     this->containerObjects = nullptr;
     this->numContainerObjects = 0;
 }

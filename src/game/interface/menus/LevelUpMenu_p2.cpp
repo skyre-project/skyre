@@ -1,6 +1,7 @@
 // LevelUpMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/LevelUpMenu.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with LevelUpMenu.cpp.
+#include "default_objects.h"
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/ConfirmLevelUpAttributeCallback.h"
@@ -16,6 +17,8 @@
 #include "types/BSScaleformManager.h"
 #include "types/IMenu.h"
 #include "types/GMemoryHeap.h"
+#include "free_global_block.h"
+#include "singletons.h"
 namespace {
 struct BSStr {
     char* data;
@@ -58,7 +61,7 @@ __forceinline void* MMAlloc(size_t size) {
 }
 
 __forceinline void MMFree(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 struct BSStringScoped {
@@ -240,22 +243,14 @@ struct Struct_14094af20_mgrRoot {
 static_assert(sizeof(Struct_14094af20_mgrRoot) == 0x28, "Struct_14094af20_mgrRoot layout");
 }
 struct BSMusicManager;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" BSScaleformManager* DAT_14369b060;
 extern "C" char DAT_1419788b0[];
-extern "C" int DAT_14219deb8;
-extern "C" char DAT_14219d180[];
-extern "C" char DAT_14219dd4c;
-extern "C" char* DAT_14219d200;
 extern "C" BSMusicManager* DAT_1431a57a0;
 extern "C" void* DAT_143204b30;
 extern "C" char DAT_141b58020[];
 extern "C" void DestroyDefaultObjectManagerAtExit(void);  // 14173c080
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" bool BSInputManager_QUsingGamepad(void* self);  // 140cf97b0
 extern "C" void GFxMovieView_Invoke(void* self, const char* name, void* def);  // 140d00200
 // sub_14094b0d0  name: LevelUpMenu::ShowConfirmAttributeMessageBox  // src: GUESS (confidence: medium) (formats actor value name into message, builds Yes/No array, opens MessageBoxMenu with callback to se)
@@ -297,17 +292,10 @@ IMenu* LevelUpMenu::Construct_14094af20() {
         *(char**)menu = LevelUpMenu_vftable;
         ((char*)menu)[0x30] = 0;
         BSScaleformManager_pInstance->LoadMovie(menu, &menu->uiMovie, "LevelUpMenu", 2, 0.0f);
-        if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-            if (Papyrus_ObjectReference_Say_guard == -1) {
-                BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-                crt_atexit(DestroyDefaultObjectManagerAtExit);
-                crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-            }
-        }
+        BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
         Struct_14094af20_mgrRoot* mgrRoot = 0;  // src: GUESS (low) (global-gated base pointer)
-        if (g_LevelUpMenu_ctor_flag)
-            mgrRoot = (Struct_14094af20_mgrRoot*)g_LevelUpMenu_ctor_ptr;
+        if (defaults->objectInit[DefaultObject::kLevelUpMusic])
+            mgrRoot = (Struct_14094af20_mgrRoot*)defaults->objects[DefaultObject::kLevelUpMusic];
         char* focusTarget = (char*)&mgrRoot->musicType;  // src: GUESS (low) (sub-object of mgrRoot)
         if (!mgrRoot)
             focusTarget = 0;

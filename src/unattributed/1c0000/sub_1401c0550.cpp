@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -71,7 +72,7 @@ struct FixedStrBuf {
     BSStr str;
     ~FixedStrBuf() {
         if (str.data) {
-            MemoryManager::Instance().Deallocate(str.data, false);
+            FreeGameBlock(str.data);
         }
     }
 };
@@ -140,7 +141,7 @@ extern "C" bool sub_1401c0550(Struct_1401c0550_pluginList* pluginList /* src: GU
                 char* hashData = hashStr.data;  // src: GUESS (medium)
                 BSString_Set_0d710(&hdr, hashData ? hashData : str_Empty_19, 0);
                 if (hashData) {
-                    MemoryManager::Instance().Deallocate(hashData, false);
+                    FreeGameBlock(hashData);
                 }
                 hdrData = hdr.data;
                 hdrLen = hdr.len;
@@ -206,7 +207,7 @@ extern "C" bool sub_1401c0550(Struct_1401c0550_pluginList* pluginList /* src: GU
             ret = true;
         }
         if (hdrData) {
-            MemoryManager::Instance().Deallocate(hdrData, false);
+            FreeGameBlock(hdrData);
         }
     } else {
         ret = false;

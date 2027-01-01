@@ -369,10 +369,6 @@ struct Struct_140e2fcd0_fm {
 static_assert(sizeof(Struct_140e2fcd0_fm) == 0x60, "Struct_140e2fcd0_fm layout");
 }
 
-extern "C" __declspec(thread) int _Init_thread_epoch;
-
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c: _Init_thread_header
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac: _Init_thread_footer
 extern "C" float crt_floorf(float x);  // 1415a9a50: floorf
 extern "C" float crt_sqrtf(float x);  // 1415a9a7a: sqrtf
 extern "C" double crt_sqrt(double x);  // 1415a9a9e: sqrt
@@ -417,9 +413,6 @@ extern "C" char GFxDrawingContext_Display(char* drawing, char* ctx, float* matri
 extern "C" char DAT_143275ae0[];  // global heap pointer
 extern "C" float DAT_143276820[];  // static text-3D helper: 32-entry scale table
 extern "C" unsigned char DAT_1432768a0;  // ... table initialised
-extern "C" char DAT_1432768a4[];  // ... saved 3D matrix (0x40)
-extern "C" unsigned char DAT_1432768e4;  // ... matrix saved flag
-extern "C" int DAT_1432768e8;  // ... magic-static guard
 extern "C" char DAT_141a3ebf8[];  // empty-char box vertices (5 x int16 pairs)
 
 namespace {
@@ -581,6 +574,18 @@ __forceinline void xform2(const float* m2, const float* vp, const float* in, flo
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
+// What the 3D text needs between calls: the world matrix of the last text drawn in the world.
+namespace {
+struct TextUtil3D {
+    float worldMatrix[16];
+    unsigned char captured;
+    TextUtil3D() {
+        NiMatrix4_SetIdentity(worldMatrix);
+        captured = 0;
+    }
+};
+}
+
 extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx, const float* matrixIn, const char* cxform, char nextFrame, const Struct_140e2fcd0_tfParam* tfParam, Struct_140e2fcd0_hl* hl) {
     u8 text3d = 0;
     float maxRaster = 1.25f;
@@ -612,15 +617,7 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
     for (int k = 0; k < 6; ++k)
         matrix[k] = matrixIn[k];
 
-    // static TextUtil3D text3D;
-    if (GFxTextLineBuffer_Display_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&GFxTextLineBuffer_Display_guard);
-        if (GFxTextLineBuffer_Display_guard == -1) {
-            NiMatrix4_SetIdentity(GFxTextLineBuffer_Display_static_vector);
-            GFxTextLineBuffer_Display_static_flag = 0;
-            crt_Init_thread_footer(&GFxTextLineBuffer_Display_guard);
-        }
-    }
+    static TextUtil3D text3D;
     if (text3d) {
         if (!g_GFxTextLineBuffer_Display_flag) {
             float s = crt_sqrtf(2.0f);
@@ -631,7 +628,7 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
             }
             g_GFxTextLineBuffer_Display_flag = 1;
         }
-        GFxTextLineBuffer_Display_static_flag = 0;
+        text3D.captured = 0;
         sub_140e2f980(g_GFxTextLineBuffer_Display_data, ctx, matrix);
     }
 
@@ -1219,8 +1216,8 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
         }
     }
 
-    if (text3d && GFxTextLineBuffer_Display_static_flag) {
+    if (text3d && text3D.captured) {
         char* dst = (char*)ctx->worldMatrix;
-        memcpy(dst, GFxTextLineBuffer_Display_static_vector, 0x40);
+        memcpy(dst, text3D.worldMatrix, 0x40);
     }
 }

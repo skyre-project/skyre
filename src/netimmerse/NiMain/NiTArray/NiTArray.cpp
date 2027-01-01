@@ -16,7 +16,7 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 extern "C" void ReleaseRefCountedSlot_b5ff0(void*);  // 1402b5ff0
 extern "C" char DAT_1418d7550[];
-extern "C" void crt_NiFree(const char* a);  // 140eaca30
+extern "C" void crt_NiFree(const char* a) throw(...);  // 140eaca30
 extern "C" void ReleaseRefCountedPtr_473f0(void*);  // 1401473f0
 extern "C" char DAT_1418fb570[];
 extern "C" char DAT_141a46520[];
@@ -72,7 +72,7 @@ void** NiTArray::Destruct_1403fb3c0() {
 
 // sub_1404b01b0  name: NiTArray::~NiTArray  // src: GUESS (confidence: medium) (sets vtable on self, then frees member at +8; destructor-body shape)
 // sub_1404b01b0: set NiTArray vtable on *a, then call sub_140eaca30(a->[+8]).
-void NiTArray::Destruct_1404b01b0() {
+void NiTArray::Destruct_1404b01b0() noexcept {
     SKD_FN(1404b01b0);
     clib::NiTArray<void>* self /* src: GUESS (medium) */ = (clib::NiTArray<void>*)this;
     try {
@@ -276,7 +276,7 @@ void** NiTArray::Destruct_140fb4840() {
 
 // sub_140fe1ad0  name: NiTArray::~NiTArray  // src: GUESS (confidence: medium) (resets vtable to the NiTArray specialization, then frees the buffer at self[1])
 // Sets NiTArray<NiPointer<NiAVObject>> vtable on *self and calls sub_140eaca30(self[1]).
-void NiTArray::Destruct_140fe1ad0() {
+void NiTArray::Destruct_140fe1ad0() noexcept {
     SKD_FN(140fe1ad0);
     clib::NiTArray<void>* self /* src: GUESS (medium) */ = (clib::NiTArray<void>*)this;
     try {
@@ -289,7 +289,7 @@ void NiTArray::Destruct_140fe1ad0() {
 
 // sub_140fe1b00  name: NiTArray::~NiTArray  // src: GUESS (confidence: medium) (resets vtable on self, then frees the buffer held at self[1]; destructor body)
 // sub_140fe1b00: set NiTArray<NiPointer<NiAVObject>> vtable on *a1, then call sub_140eaca30(a1[1]).
-void NiTArray::Destruct_140fe1b00() {
+void NiTArray::Destruct_140fe1b00() noexcept {
     SKD_FN(140fe1b00);
     clib::NiTArray<void>* self /* src: GUESS (medium) */ = (clib::NiTArray<void>*)this;
     try {
@@ -331,7 +331,7 @@ void** NiTArray::Destruct_14152b1f0() {
 
 // sub_1415549b0  name: NiTArray::~NiTArray  // src: GUESS (confidence: medium) (stores vtable into self, then releases the array at self[1]; destructor-body shape)
 // sub_1415549b0: NiTArray<ImageSpaceEffectParam*> teardown thunk - set vtable, release member array
-void NiTArray::Destruct_1415549b0() {
+void NiTArray::Destruct_1415549b0() noexcept {
     SKD_FN(1415549b0);
     clib::NiTArray<void>* self /* src: GUESS (medium) */ = (clib::NiTArray<void>*)this;
     try {
@@ -345,7 +345,7 @@ void NiTArray::Destruct_1415549b0() {
 
 // sub_141554a40  name: NiTArray::~NiTArray  // src: GUESS (confidence: medium) (sets NiTArray vtable in slot 0, then frees data pointer in slot 1)
 // sub_141554a40: set NiTArray vtable at *a1, then call sub_140eaca30(a1[1]).
-void NiTArray::Destruct_141554a40() {
+void NiTArray::Destruct_141554a40() noexcept {
     SKD_FN(141554a40);
     clib::NiTArray<void>* array /* src: GUESS (medium) */ = (clib::NiTArray<void>*)this;
     try {
@@ -359,7 +359,7 @@ void NiTArray::Destruct_141554a40() {
 
 // sub_141554a70  name: NiTArray::~NiTArray  // src: GUESS (confidence: medium) (installs vtable at offset 0, then frees the buffer at +8; destructor body)
 // sub_141554a70: NiTArray<ImageSpaceTexture*> dtor-like thunk: set vtable, release buffer at +8.
-void NiTArray::Destruct_141554a70() {
+void NiTArray::Destruct_141554a70() noexcept {
     SKD_FN(141554a70);
     clib::NiTArray<void>* self /* src: GUESS (medium) */ = (clib::NiTArray<void>*)this;
     try {

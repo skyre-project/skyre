@@ -1,5 +1,6 @@
 // name: BGSStoryEventManager::BuildDisplayStringsForEvent  // src: FO4_PDB (order: between 1405332f0 and 140533630; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 503, here 790)
 // sub_140533310: describes the values of a story event, one text for each: "Location: WhiterunLocation".
+#include "singletons.h"
 #include "crt_static_once.h"
 #include "ref_handle.h"
 #include "types/BGSKeyword.h"
@@ -37,29 +38,6 @@ enum MemberType { kMember_Reference = 0,
                   kMember_Keyword = 4 };
 
 using Text = char[260];
-
-template <class T>
-__forceinline void ConstructArray(clib::BSTArray<T>& array) {
-    BSTArrayHeapAllocator_ctor(&array);
-    BSTArrayBase_ctor(&array.size);
-}
-
-__forceinline BGSStoryEventManager* EventManager() {
-    InitStaticOnce(&Papyrus_Actor_SetRelationshipRank_guard, [] {
-        BGSStoryEventManager& manager = g_BGSStoryEventManager;
-        ConstructArray(manager.registeredEvents);
-        manager.registeredEventIDs.capacity = 0;
-        manager.registeredEventIDs.free = 0;
-        manager.registeredEventIDs.good = 0;
-        manager.registeredEventIDs.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
-        manager.registeredEventIDs.entries = nullptr;
-        ConstructArray(manager.events);
-        manager.eventArrayLock = {0, 0};
-        g_pBGSStoryEventManager = &manager;
-        crt_atexit(AtExit_BGSStoryEventManager);
-    });
-    return &g_BGSStoryEventManager;
-}
 
 template <class Form>
 __forceinline const char* EditorID(Form* form) { return form ? form->GetFormEditorID() : "nullptr"; }
@@ -105,7 +83,7 @@ extern "C" void sub_140533310(const BGSStoryEventManager* /*self*/, Text* texts 
     for (int i = 0; i < kValues; ++i)
         texts[i][0] = '\0';
     const unsigned int eventIndex = event->index;  // src: GUESS (high)
-    const auto& members = *EventManager()->registeredEvents.items[eventIndex].members;  // src: GUESS (high)
+    const auto& members = *QInstance<BGSStoryEventManager>()->registeredEvents.items[eventIndex].members;  // src: GUESS (high)
     for (unsigned int i = 0; i < members.size; ++i) {
         const clib::BGSStoryEventMember& member = members.items[i];  // src: GUESS (high)
         strcpy_s(texts[i], sizeof(Text), BGSStoryEventMember_QName(&member));

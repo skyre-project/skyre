@@ -10,29 +10,16 @@ struct SrcArr {
     char* data;
     int count;
 };
-typedef int (*StreamWriteFn)(void*, void*, unsigned int, int*, int);
 }
 
 extern "C" unsigned int sub_1410944a0(NiStream* self, SrcArr* srcArray /* src: GUESS (medium) */) {
     SrcArr* src = srcArray;  // src: GUESS (medium)
     int count = src->count;
-    int headerSize = 4;  // src: GUESS (medium)
     NiStreamSaveBinary(*self, count);
-    int i = 0;  // src: GUESS (high)
-    unsigned int totalBytes = 0x10 * count;  // src: GUESS (high)
-    if (count > 0) {
-        long long offset = 0;  // src: GUESS (medium)
-        do {
-            char* data = src->data;
-            NiBinaryStream* out = self->oStr;  // src: GUESS (medium)
-            headerSize = 0x10;
-            __m128i elem[3];  // src: GUESS (low)
-            elem[0] = _mm_loadu_si128((__m128i*)(offset + data));
-            int chunkWritten = ((StreamWriteFn)out->_writeFn)(out, elem, 0x10, &headerSize, 1);  // src: GUESS (medium)
-            out->_absoluteCurrentPos += chunkWritten;
-            ++i;
-            offset += 0x10;
-        } while (i < count);
+    const unsigned int totalBytes = 0x10 * count;  // src: GUESS (high)
+    for (int i = 0; i < count; ++i) {  // src: GUESS (high)
+        const NiStreamBlock<16> element = *(const NiStreamBlock<16>*)(src->data + 0x10LL * i);  // src: GUESS (low)
+        NiStreamSaveBinary(*self, element);
     }
     return totalBytes;  // src: GUESS (low)
 }

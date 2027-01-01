@@ -1,6 +1,7 @@
 // Clouds: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Clouds.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with Clouds.cpp.
+#include "default_objects.h"
 #include "types/Struct_14040e8b0.h"
 #include <intrin.h>
 #include "types/Clouds.h"
@@ -17,6 +18,8 @@
 #include <new>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
+#include "free_global_block.h"
+#include "singletons.h"
 
 namespace {
 // Struct_14040cce0_x40: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -144,19 +147,11 @@ inline void assignTex(Struct_14040cc30_assignTex_dstBlock* dstBlock, char* tex) 
 }
 }
 typedef unsigned long long u64;
-extern "C" int DAT_14369a278;
-extern "C" char DAT_14219ddf9;
-extern "C" void* DAT_14219d768;
-extern "C" int DAT_14219deb8;
-extern "C" char DAT_14219d180[];
 extern "C" void DestroyDefaultObjectManagerAtExit(void);  // 14173c080
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" void AllocateFromScrapHeap(char* a, char* b);  // 140ce3f70
 extern "C" long long* BSFixedString_ctor_b1090(long long* dst, long long* src);  // 140eb1090
 extern "C" u64* BSFixedString_write(u64* self, const char* str);  // 140eb1120
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 namespace {
 struct StrTmp {
     u64 v;
@@ -280,7 +275,7 @@ void Clouds::SetBaseTexturesFromWeather(TESWeather* weather /* src: GUESS (mediu
             }
             ((Struct_14040cdc0_slot*)(*slot))->shapeFlags &= ~1u;
             if (data) {
-                MemoryManager::Instance().Deallocate(data, false);
+                FreeGameBlock(data);
                 s.data = nullptr;
             }
         }
@@ -298,19 +293,10 @@ void Clouds::CollectTexturePaths(Sky* sky /* src: GUESS (high) */, Struct_14040d
     Struct_14040d030_state* state = (Struct_14040d030_state*)sky->currentWeather;  // src: GUESS (medium) current weather record
     if (state)
         goto LABEL_5;
-    {
-        ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) thread-local storage block
-        if (Papyrus_ObjectReference_Say_guard > tls->initThreadEpoch) {
-            crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-            if (Papyrus_ObjectReference_Say_guard == -1) {
-                BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
-                crt_atexit(DestroyDefaultObjectManagerAtExit);
-                crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-            }
-        }
-    }
-    if (g_Clouds_CollectTexturePaths_flag) {
-        state = (Struct_14040d030_state*)g_Clouds_CollectTexturePaths_ptr;
+    BGSDefaultObjectManager* defaults;
+    defaults = QInstance<BGSDefaultObjectManager>();
+    if (defaults->objectInit[DefaultObject::kWorldMapWeather]) {
+        state = (Struct_14040d030_state*)defaults->objects[DefaultObject::kWorldMapWeather];
         if (state) {
         LABEL_5:
             unsigned layerIdx = 0;  // src: GUESS (medium) loop counter

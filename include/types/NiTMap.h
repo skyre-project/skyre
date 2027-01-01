@@ -32,7 +32,7 @@ struct NiTMap : public NiTMapBase {
     SKD_METHOD NiTMap* DeletingDtor_TESObjectREFR_BSMultiBoundNode(unsigned int freeSelf /* src: GUESS (medium) */); // sub_1402d3640
     SKD_METHOD void* NewItem_TESForm();                 // sub_1402d48a0
     SKD_METHOD void* NewItem_TESObjectREFR_NiNode();    // sub_1402d4900
-    SKD_METHOD void* NewItem_TESObjectREFR_BSMultiBoundNode(); // sub_1402d4960
+    __declspec(noinline) void* NewItem_TESObjectREFR_BSMultiBoundNode(); // sub_1402d4960
     SKD_METHOD NiTMap* DeletingDtor_TESObjectREFR_TESObjectREFR(unsigned int flag /* src: GUESS (medium) */); // sub_1402f8d10
     __declspec(noinline) void* NewItem_TESObjectREFR_TESObjectREFR(); // sub_1402fa450
     SKD_METHOD NiTMap* DeletingDtor_UChar(unsigned int flags /* src: GUESS (medium) */);     // sub_14038c3f0

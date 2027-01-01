@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include "bst_array_raw.h"
 #include "types/NiBinaryStream.h"
+#include "ni_stream_binary.h"
 
 struct SpeedSample {
     float unk00;
@@ -31,15 +32,7 @@ extern "C" void DestroyElementRange_42ee0(BSTArrayRaw* rows, unsigned int first,
 extern "C" void sub_140c42e80(BSTArrayRaw* tables, unsigned int first, unsigned int count);  // constructs SpeedTables
 extern "C" void sub_140c42f50(BSTArrayRaw* tables, unsigned int first, unsigned int count);  // destroys them
 
-typedef unsigned int ReadFunction(NiBinaryStream* stream, void* buffer, unsigned int bytes, int* elementSize, int elementCount);
 typedef void RangeFunction(BSTArrayRaw* array, unsigned int first, unsigned int count);
-
-template <class T>
-static __forceinline void Read(NiBinaryStream* stream, T* value) {
-    int elementSize = sizeof(T);
-    ReadFunction* read = (ReadFunction*)((NiBinaryStream*)stream)->_readFn;  // Archive::_readFn
-    stream->_absoluteCurrentPos += read(stream, value, sizeof(T), &elementSize, 1);
-}
 
 static __forceinline bool Grow(BSTArrayRaw* array, unsigned int capacity, unsigned int usedCount, unsigned int elementSize) {
     if (array->capacity == 0)
@@ -75,23 +68,23 @@ extern "C" void sub_140c42590(SpeedData* self, NiBinaryStream* stream) {
     int unused;
     unsigned int tableCount = 0, rowCount = 0, sampleCount = 0;
 
-    Read(stream, &unused);
-    Read(stream, &tableCount);
+    NiStreamLoadBinary(*stream, unused);
+    NiStreamLoadBinary(*stream, tableCount);
     Resize<SpeedTable>(&self->tables, tableCount, sub_140c42e80, sub_140c42f50, [](SpeedTable* table) { BSTArray_dtor_42d70(&table->rows); });
     for (unsigned int t = 0; t < tableCount; ++t) {
         SpeedTable* table = (SpeedTable*)self->tables.data + t;
-        Read(stream, &table->key);
-        Read(stream, &rowCount);
+        NiStreamLoadBinary(*stream, table->key);
+        NiStreamLoadBinary(*stream, rowCount);
         Resize<SpeedRow>(&table->rows, rowCount, BSTArray_ConstructItems_42e20, DestroyElementRange_42ee0, [](SpeedRow* row) { row->samples.Destroy(); });
         for (unsigned int r = 0; r < rowCount; ++r) {
             SpeedRow* row = (SpeedRow*)table->rows.data + r;
-            Read(stream, &row->key);
-            Read(stream, &sampleCount);
+            NiStreamLoadBinary(*stream, row->key);
+            NiStreamLoadBinary(*stream, sampleCount);
             ResizeSamples(&row->samples, sampleCount);
             for (unsigned int s = 0; s < sampleCount; ++s) {
                 SpeedSample* sample = (SpeedSample*)row->samples.data + s;
-                Read(stream, &sample->unk00);
-                Read(stream, &sample->unk04);
+                NiStreamLoadBinary(*stream, sample->unk00);
+                NiStreamLoadBinary(*stream, sample->unk04);
             }
         }
     }

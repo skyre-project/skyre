@@ -9,6 +9,7 @@
 #include "types/hkNiTriStripsShape.h"
 #include "types/hkNormalTriangleShape.h"
 #include "types/NiTriStripsData.h"
+#include "second_base.h"
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
 
@@ -50,8 +51,9 @@ __forceinline void vertex(char* dst, const float* v, float c, __m128 scale) {
 }
 }
 
-extern "C" hkNormalTriangleShape* sub_1410844a0(hkNiTriStripsShape* self, unsigned key, hkNormalTriangleShape* buf) {
-    NiTriStripsData* chunk = (NiTriStripsData*)((Struct_1410844a0_unk90_el*)(char*)self->unk90)[(key >> 20)].stripsData;
+extern "C" hkNormalTriangleShape* sub_1410844a0(void* basePart, unsigned key, hkNormalTriangleShape* buf) {
+    const WholeObject<hkNiTriStripsShape, 0x20> self(basePart);  // called through the hkpShapeContainer part at 20
+    NiTriStripsData* chunk = (NiTriStripsData*)((Struct_1410844a0_unk90_el*)(char*)self->stripsData)[(key >> 20)].stripsData;
     unsigned short strips = chunk->strips;
     unsigned idx = key & 0xfffff;
     unsigned short* ib = NiTriStripsData_GetStripLists((char*)chunk);
@@ -72,7 +74,7 @@ extern "C" hkNormalTriangleShape* sub_1410844a0(hkNiTriStripsShape* self, unsign
     const float* verts = (const float*)chunk->vertex;
     const float* extra = (const float*)chunk->normal;
     if (buf) {
-        buf->radius = self->unk80;
+        buf->radius = self->radius;
         _mm_storeu_ps((float*)((Struct_1410844a0_buf*)buf)->unk60, _mm_setzero_ps());
         *(unsigned int*)&buf->memSizeAndFlags = 0x1ffff;
         buf->userData = 0;
@@ -81,7 +83,7 @@ extern "C" hkNormalTriangleShape* sub_1410844a0(hkNiTriStripsShape* self, unsign
         *(void**)buf = vtbl_141a83bf0;
     }
     const float c = kFloat_0p0142875;
-    const __m128 scale = _mm_load_ps((const float*)&self->unk70);
+    const __m128 scale = _mm_load_ps((const float*)&self->scale);
     vertex((char*)((Struct_1410844a0_buf*)buf)->vertexA, verts + 3 * i0, c, scale);
     vertex((char*)((Struct_1410844a0_buf*)buf)->vertexB, verts + 3 * i1, c, scale);
     vertex((char*)((Struct_1410844a0_buf*)buf)->vertexC, verts + 3 * i2, c, scale);

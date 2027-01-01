@@ -5,6 +5,7 @@
 #include "types/PlayerSleepWaitMovementControllerAdapter.h"
 #include "types/ProcessLists.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 struct ProcessLists;
 
 // Opaque_140650e90_functor: an object the code only passes on; src: SHAPE (class not known)
@@ -40,9 +41,8 @@ BSEventNotifyControl PlayerSleepWaitMovementControllerAdapter::ProcessEvent_1406
 // sub_140650ee0: calls sub_140664190(this - 8) and returns 0.
 BSEventNotifyControl PlayerSleepWaitMovementControllerAdapter::ProcessEvent_140650ee0() {
     SKD_FN(140650ee0);
-    BSTEventSink* self /* src: GUESS (medium) */ = (BSTEventSink*)this;
-    PlayerSleepWaitMovementControllerAdapter* adapter = reinterpret_cast<PlayerSleepWaitMovementControllerAdapter*>((char*)self - 8);  // src: GUESS (medium) (sink minus the +8 BSTEventSink offset)
-    PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSet(adapter);
+    const WholeObject<PlayerSleepWaitMovementControllerAdapter, 0x8> self(this);  // called through the BSTEventSink<TESSleepStopEvent> part at 08
+    PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSet(self);
     return BSEventNotifyControl::kContinue;
 }
 
@@ -62,7 +62,8 @@ BSEventNotifyControl PlayerSleepWaitMovementControllerAdapter::ProcessEvent_1406
 // sub_140650f50: adjusts this by -0x18 (base-object recovery), calls sub_140664190, returns 0.
 BSEventNotifyControl PlayerSleepWaitMovementControllerAdapter::ProcessEvent_140650f50() {
     SKD_FN(140650f50);
-    PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSet((char*)this - 0x18);
+    const WholeObject<PlayerSleepWaitMovementControllerAdapter, 0x18> self(this);  // called through the BSTEventSink<TESWaitStopEvent> part at 18
+    PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSet(self);
     return BSEventNotifyControl::kContinue;
 }
 
@@ -87,8 +88,8 @@ BSEventNotifyControl PlayerSleepWaitMovementControllerAdapter::ProcessEvent(Posi
         SwitchToUnloadedSetControllerFunctor functor;
         ProcessLists_ForEachMovementController(ProcessLists_pInstance, &functor.vtbl);
     } else if (code == 2) {
-        // Recover the adapter from the sub-object pointer (-0x20) and forward it to ForEachSwitchToLoadedSetController.
-        PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSet((char*)this - 0x20);
+        const WholeObject<PlayerSleepWaitMovementControllerAdapter, 0x20> self(this);  // called through the BSTEventSink<PositionPlayerEvent> part at 20
+        PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSet(self);
     }
     return BSEventNotifyControl::kContinue;
 }

@@ -66,15 +66,11 @@ void* MemoryHeap::Construct(void* ctorArg1 /* src: GUESS (low) */, void* ctorArg
 // sub_140ce84d0 -- MemoryHeap destructor body (tail-calls the base destructor): install the
 // MemoryHeap vtable, release every free block (sub_140cec1c0), mark the heap destroyed
 // (+0x2a8 = 1), then run the base-class destructor sub_140cebf40.
-void* MemoryHeap::Destruct() {
+void MemoryHeap::Destruct() noexcept {
     SKD_FN(140ce84d0);
     (*(void**)this) = vtbl_141a22590;
-    try {
-        this->DeleteHeap();
-        this->deletingHeap = true;  // +0x2a8: heap is being destroyed
-    } catch (...) {
-        throw;
-    }
+    this->DeleteHeap();
+    this->deletingHeap = true;  // +0x2a8: heap is being destroyed
     this->AbstractHeap::Destruct();
 }
 

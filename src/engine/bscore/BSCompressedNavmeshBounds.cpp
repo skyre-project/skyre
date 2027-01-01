@@ -7,6 +7,7 @@
 #include <string.h>
 #include "types/ScrapHeap.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -167,14 +168,10 @@ BSCompressedNavmeshBounds* BSCompressedNavmeshBounds::Construct_1411ecb00() {
 void BSCompressedNavmeshBounds::Destruct_1411ecb70() {
     SKD_FN(1411ecb70);
     BSCompressedNavmeshBounds* self /* src: GUESS (low) */ = (BSCompressedNavmeshBounds*)this;
-    try {
-        Opaque_1411ecb70_heapCtx0* heapCtx0 = (Opaque_1411ecb70_heapCtx0*)*(void**)&self->triangles;  // src: GUESS (medium)
-        MemoryManager::Instance().Deallocate(heapCtx0, false);
-        Opaque_1411ecb70_heapCtx1* heapCtx1 = (Opaque_1411ecb70_heapCtx1*)*(void**)&self->vertices;  // src: GUESS (medium)
-        MemoryManager::Instance().Deallocate(heapCtx1, false);
-    } catch (...) {
-        throw;
-    }
+    Opaque_1411ecb70_heapCtx0* heapCtx0 = (Opaque_1411ecb70_heapCtx0*)*(void**)&self->triangles;  // src: GUESS (medium)
+    FreeGameBlock(heapCtx0);
+    Opaque_1411ecb70_heapCtx1* heapCtx1 = (Opaque_1411ecb70_heapCtx1*)*(void**)&self->vertices;  // src: GUESS (medium)
+    FreeGameBlock(heapCtx1);
 }
 
 // sub_1411ecc00  name: BSCompressedNavmeshBounds::FromBSNavmeshBounds  // src: FO4_PDB (order: between 1411ecb00 and 1411ece40; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 583, here 556)

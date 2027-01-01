@@ -7,6 +7,7 @@
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 extern "C" void MoviePlaybackEntry_Shutdown(MoviePlaybackEntry* self) throw(...);  // 1411b22e0
 namespace {
@@ -119,6 +120,6 @@ void MoviePlaybackEntry::Shutdown() {
             state->holderB = 0;
         }
         // Run the one-time init guard unless it is already complete (value 2).
-        MemoryManager::Instance().Deallocate(state, false);  // MemoryManager::Deallocate
+        FreeGameBlock(state);  // MemoryManager::Deallocate
     }
 }

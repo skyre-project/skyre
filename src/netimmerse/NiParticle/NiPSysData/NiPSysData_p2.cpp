@@ -8,6 +8,7 @@
 #include "types/NiPSysData.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "skd_ints.h"
 
 namespace {
@@ -147,7 +148,7 @@ void NiPSysData::Replace(NiParticleInfo* newInfo /* src: GUESS (medium) */) {
     SKD_FN(140fab300);
     // Old particle info is released through the memory manager after the swap-in is prepared.
     NiParticleInfo* oldInfo = this->particleInfo;  // src: GUESS (high)
-    MemoryManager::Instance().Deallocate(oldInfo, false);
+    FreeGameBlock(oldInfo);
     this->particleInfo = newInfo;
 }
 

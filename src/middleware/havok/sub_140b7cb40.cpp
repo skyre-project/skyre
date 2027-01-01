@@ -4,17 +4,9 @@
 #include "types/hkpCollidable.h"
 #include "types/hkpCollidableAddedEvent.h"
 #include "global_names.h"  // global names
+#include "types/hkpBroadPhaseBorder.h"
+#include "second_base.h"
 
-namespace {
-// Struct_140b7cb40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b7cb40_a1 {
-    unsigned char _pad_0[0x50];
-    unsigned char pendingBodies[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int pendingCount;                          // 58  src: GUESS (medium)
-    int capacityAndFlags;                          // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b7cb40_a1) == 0x60, "Struct_140b7cb40_a1 layout");
-}
 extern "C" char DAT_1420bce08[];
 struct ArrData {
     void** data;
@@ -23,20 +15,20 @@ struct ArrData {
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
-extern "C" void sub_140b7cb40(Struct_140b7cb40_a1* self, hkpCollidableAddedEvent* event /* src: LE_MAP */) {
+extern "C" void sub_140b7cb40(void* basePart, hkpCollidableAddedEvent* event /* src: LE_MAP */) {
+    const WholeObject<hkpBroadPhaseBorder, 0x18> self(basePart);  // called through the hkpPhantomOverlapListener part at 18
     hkpCollidable* collidable = event->collidable;
     if ((char)collidable->broadPhaseHandle.type == 1) {
         char* owner = (char*)collidable + (signed char)(char)collidable->ownerOffset;
         if (owner) {
-            if (((char*)self)[0x4c]) {
-                ArrData* d = (ArrData*)&self->pendingBodies;
-                if (self->pendingCount == (self->capacityAndFlags & 0x3fffffff))
+            if (self->postponeAndSortCallbacks) {
+                ArrData* d = (ArrData*)&self->entitiesExitingBroadPhase;
+                if (self->entitiesExitingBroadPhase.size == (self->entitiesExitingBroadPhase.capacityAndFlags & 0x3fffffff))
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, d, 8);
                 d->data[d->count++] = owner;
                 hkReferencedObject_AddReference(owner);
             } else {
-                char* obj = (char*)self - 0x18;
-                (*(void (**)(void*, char*))(*(char**)obj + 0x18))(obj, owner);
+                (*(void (**)(void*, char*))(*(char**)self + 0x18))(self, owner);
             }
         }
     }

@@ -2,6 +2,7 @@
 // sub_1417c03e0: if global refcount object drops to zero, release it via sub_14149bce0 and sub_140cde6a0 (with once-init of mm).
 #include "types/MemoryManager.h"
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 extern "C" void BSScript_Array_dtor(void* p);  // 14149bce0
@@ -11,6 +12,6 @@ extern "C" void sub_1417c03e0() throw(...) {
     void* p = BSScript_Variable_Assign_static_data;
     if (p && _InterlockedExchangeAdd((volatile long*)p, -1) == 1) {
   BSScript_Array_dtor(p);
-  MemoryManager::Instance().Deallocate(p, false);
+  FreeGameBlock(p);
     }
 }

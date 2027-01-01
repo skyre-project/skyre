@@ -27,6 +27,7 @@
 #include "skd_ints.h"
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "types/Struct_140901360.h"
 
 namespace {
@@ -522,7 +523,7 @@ struct BSString {
     __forceinline ~BSString() {
         char* p = data;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
     __forceinline const char* c_str() const {

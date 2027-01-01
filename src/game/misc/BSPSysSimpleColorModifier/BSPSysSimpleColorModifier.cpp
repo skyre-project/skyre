@@ -75,7 +75,6 @@ struct BSPSysSimpleColorModifier_14157cd10 {
 };
 }
 extern "C" void NiColorA_LoadBinary_f31c0(void* a, NiStream* b);  // 140ef31c0
-typedef int (*XferFn)(void* self, void* data, int size, int* pSize, int flag);
 extern "C" void NiColorA_SaveBinary_f32b0(void* a, NiStream* b);  // 140ef32b0
 extern "C" bool NiColorA_IsEqual(void* a, void* b);  // 14155aec0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
@@ -241,7 +240,6 @@ NiObject* BSPSysSimpleColorModifier::CreateClone(void* kCloning /* name src: FO4
 }
 
 // sub_14157ceb0  name: BSPSysSimpleColorModifier::LoadBinary  // src: FO4_PDB (BSPSysSimpleColorModifier::LoadBinary, vttail_end sim 0.73)
-// sub_14157ceb0: calls sub_140fa0f40, then six stream-transfer callbacks on a2->0x298 accumulating into obj+8, then three sub_140ef31c0 calls.
 void BSPSysSimpleColorModifier::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(14157ceb0);
     // base class LoadBinary first, then this class's float fields
@@ -257,28 +255,20 @@ void BSPSysSimpleColorModifier::LoadBinary(NiStream* kStream /* name src: FO4_PD
     return (void)(NiColorA_LoadBinary_f31c0(&this->color3, kStream));
 }
 
-namespace {
-// one float through the stream's write function; the byte count it returns goes into the stream's counter at +8
-void WriteScalar_14157d040(NiBinaryStream* stream, float* value) {
-    int size = sizeof(*value);
-    stream->_absoluteCurrentPos += ((XferFn)stream->_writeFn)(stream, value, size, &size, 1);
-}
-}
 
 // sub_14157d040  name: BSPSysSimpleColorModifier::SaveBinary  // src: FO4_PDB (BSPSysSimpleColorModifier::SaveBinary, Diaphora partial match (Local affinity, ratio 0.703), agrees with candidate rank 1)
-// sub_14157d040: init sub_140fa1090, six vfunc writes accumulated into *(a2+0x2a0)+8, then three sub_140ef32b0 calls (tail).
 // body: MUDCRAB (unmapped/support/BSPSysSimpleColorModifier_157d040.cpp)
 void BSPSysSimpleColorModifier::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(14157d040);
     this->NiPSysModifier::SaveBinary(kStream);
 
     // each field is written through the stream's write function
-    WriteScalar_14157d040(kStream->oStr, &this->fadeInPct);
-    WriteScalar_14157d040(kStream->oStr, &this->fadeOutPct);
-    WriteScalar_14157d040(kStream->oStr, &this->color1EndPct);
-    WriteScalar_14157d040(kStream->oStr, &this->color2StartPct);
-    WriteScalar_14157d040(kStream->oStr, &this->color2EndPct);
-    WriteScalar_14157d040(kStream->oStr, &this->color3StartPct);
+    NiStreamSaveBinary(*kStream, this->fadeInPct);
+    NiStreamSaveBinary(*kStream, this->fadeOutPct);
+    NiStreamSaveBinary(*kStream, this->color1EndPct);
+    NiStreamSaveBinary(*kStream, this->color2StartPct);
+    NiStreamSaveBinary(*kStream, this->color2EndPct);
+    NiStreamSaveBinary(*kStream, this->color3StartPct);
 
     // three sub-objects serialized in turn (the color1, color2 and color3 blocks)
     NiColorA_SaveBinary_f32b0(&this->color1, kStream);

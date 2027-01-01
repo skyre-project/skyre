@@ -11,6 +11,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 struct NiStream;
 namespace {
@@ -21,7 +22,6 @@ struct Struct_140f90e40_allocBase {
 };
 static_assert(sizeof(Struct_140f90e40_allocBase) == 0x10, "Struct_140f90e40_allocBase layout");
 }
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
 extern "C" void __cdecl sub_140f913a0(void* p);
 extern "C" void __cdecl EmptyFunction_913b0(void* p);
 extern "C" void NiPosKey_LoadBinary(void* elem, NiStream* stream);
@@ -58,51 +58,24 @@ struct Elem16 {
 }
 extern "C" char DAT_141b5be28[];
 
+MADE_BY_ARRAY(NiLinPosKey, 0x10, 140f913a0, 140f913b0);
+
 // sub_140f90e40  name: NiLinPosKey::CreateFromStream  // src: FO4_PDB (?CreateFromStream@NiLinPosKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.4, 4.7 above the next one)
 // Allocates a count-prefixed array of 16-byte elements, constructs each via sub_140f6fcc0, returns element base.
 // static
 void* NiLinPosKey::CreateFromStream(BSStream* self /* src: GUESS (low) */, unsigned int elemCount /* src: GUESS (medium) */) {
     SKD_FN(140f90e40);
-    u64 n = elemCount;  // src: GUESS (medium) element count widened for the header store
-    unsigned long long sz;  // src: GUESS (medium) byte size of the elements
-    {
-        u64 hi;  // src: GUESS (high) high half of the 128-bit product
-        unsigned long long lo = _umul128(n, 16, &hi);
-        sz = hi ? ~0ULL : lo;  // saturate on overflow
-    }
-    {
-        unsigned long long s = sz + 8;  // src: GUESS (medium) room for the 8-byte count prefix
-        if (s < sz) s = ~0ULL;  // saturate on overflow
-        sz = s;
-    }
-    Struct_140f90e40_allocBase* allocBase = (Struct_140f90e40_allocBase*)MemoryManager::Instance().Allocate(sz, 0, 0);  // src: GUESS (medium) raw allocation
-    char* elems;  // src: GUESS (medium) element base, after the count prefix
-    if (allocBase) {
-        allocBase->count = n;
-        elems = (char*)&allocBase->keys;
-        EHVectorConstructorIterator(elems, 0x10, n, sub_140f913a0, EmptyFunction_913b0);  // src: GUESS (low)
-    } else {
-        elems = 0;
-    }
-    if (elemCount) {
-        char* cur = elems;  // src: GUESS (medium) iterator over elements
-        u64 remaining = elemCount;  // src: GUESS (medium) elements left to construct
-        do {
-            // each element is constructed with the owning stream as context
-            NiPosKey_LoadBinary(cur, self);
-            cur += 0x10;
-            --remaining;
-        } while (remaining);
-    }
-    return elems;  // src: GUESS (low)
+    made::NiLinPosKey* elements = new made::NiLinPosKey[elemCount];
+    for (unsigned int i = 0; i < elemCount; i++)
+        NiPosKey_LoadBinary((void*)&elements[i], self);
+    return elements;
 }
 
 // sub_140f90f50  name: NiLinPosKey::SaveToStream  // src: FO4_PDB (?SaveToStream@NiLinPosKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // sub_140f90f50: call sub_140f6fd10(a1, a2) a3 times, stepping a2 by 0x10; returns last call's result.
 // static
-long long NiLinPosKey::SaveToStream(NiStream* target /* src: GUESS (low) */, long long elementPtr /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */) {
+void NiLinPosKey::SaveToStream(NiStream* target /* src: GUESS (low) */, long long elementPtr /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f90f50);
-    s64 returnValue = 0;  // never assigned in this body, so it stays 0  // src: GUESS (high)
     if (count) {
         s64 remaining = count;  // src: GUESS (high)
         do {
@@ -111,7 +84,6 @@ long long NiLinPosKey::SaveToStream(NiStream* target /* src: GUESS (low) */, lon
             --remaining;
         } while (remaining);
     }
-    return returnValue;  // src: GUESS (low)
 }
 
 // sub_140f90fd0  name: NiLinPosKey::CreateArray  // src: FO4_PDB (?CreateArray@NiLinPosKey@@KAPEAVNiAnimationKey@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 5.5 above the next one)

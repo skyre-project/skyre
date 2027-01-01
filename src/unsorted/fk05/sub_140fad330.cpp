@@ -4,6 +4,7 @@
 #include "types/NiPSysEmitterCtlrData.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "ni_stream_binary.h"
 
 // Opaque_140fad330_buf2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fad330_buf2;
@@ -25,32 +26,15 @@ extern "C" void (*DAT_14331ea60[])(void*, unsigned int, unsigned int);
 extern "C" unsigned char DAT_14331eb80[];
 extern "C" unsigned char DAT_14331eb9e[];
 
-namespace {
-
-struct StreamReader {
-    char pad0[0x8];
-    unsigned int totalRead;
-    unsigned int padC;
-    int (*read)(StreamReader*, void*, unsigned int, unsigned int*, unsigned int);
-};
-
-__forceinline void ReadUInt32(void* stream, unsigned int* outVal) {
-    StreamReader* reader = *(StreamReader**)((char*)stream + 0x298);
-    unsigned int elemSize = 4;
-    reader->totalRead += reader->read(reader, outVal, 4, &elemSize, 1);
-}
-
-}  // namespace
-
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140fad330(NiPSysEmitterCtlrData* self, NiStream* stream /* src: GUESS (medium) */) {
     NiObject_LoadBinary();
 
     unsigned int count1;
-    ReadUInt32(stream, &count1);
+    NiStreamLoadBinary(*stream, count1);
     if (count1 > 0) {
         unsigned int type1;
-        ReadUInt32(stream, &type1);
+        NiStreamLoadBinary(*stream, type1);
         int idx1 = type1;
 
         unsigned char flag1 = NiAnimationKey_ms_keysizes[idx1];
@@ -77,12 +61,12 @@ extern "C" void sub_140fad330(NiPSysEmitterCtlrData* self, NiStream* stream /* s
     }
 
     unsigned int count2;
-    ReadUInt32(stream, &count2);
+    NiStreamLoadBinary(*stream, count2);
     if (count2 != 0) {
         int idx2 = 5;
         if (stream->nifMaxVersion >= 0xA010068u) {
             unsigned int type2;
-            ReadUInt32(stream, &type2);
+            NiStreamLoadBinary(*stream, type2);
             idx2 = type2;
         }
 

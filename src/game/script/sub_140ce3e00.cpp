@@ -3,13 +3,14 @@
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include "types/script.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 
 namespace {
 // returns a block to the memory manager; the one-time guard is initialised on first use
 inline void ReleaseBlock_140ce3e00(void* block) noexcept {
-    MemoryManager::Instance().Deallocate(block, false);  // MemoryManager::Deallocate
+    FreeGameBlock(block);  // MemoryManager::Deallocate
 }
 }
 

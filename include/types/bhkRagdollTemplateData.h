@@ -98,7 +98,7 @@ struct bhkRagdollTemplateData : public NiObject {
     uint8_t unk58[8];                         // 58  std::uint8_t [0x8]
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long SaveBinary_14109ca40(NiStream* stream /* src: GUESS (high) */); // sub_14109ca40
+    SKD_METHOD void SaveBinary_14109ca40(NiStream* stream /* src: GUESS (high) */); // sub_14109ca40
     SKD_METHOD void* Construct_14109ccd0(char** src /* src: GUESS (low) */); // sub_14109ccd0
     __declspec(noinline) bhkRagdollTemplateData* Construct_14109e070(); // sub_14109e070
     SKD_METHOD bhkRagdollTemplateData* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_14109e720

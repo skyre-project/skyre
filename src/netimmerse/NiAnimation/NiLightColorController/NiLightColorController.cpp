@@ -1,5 +1,6 @@
 // NiLightColorController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiLightColorController.h
+#include "ni_stream_binary.h"
 #include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/NiBinaryStream.h"
@@ -115,19 +116,10 @@ struct MemoryManager;
 extern "C" int DAT_14369a278;
 
 // sub_140f7e5d0  name: NiLightColorController::LoadBinary  // src: FO4_PDB (NiLightColorController::LoadBinary, vttail_end sim 0.89)
-// sub_140f7e5d0: call sub_140f97bd0, then invoke obj->fn(obj, a1+0x50, 2, &v, 1) and accumulate into obj->+8.
-__int64 NiLightColorController::LoadBinary_140f7e5d0(NiStream* context /* src: GUESS (low) */) {
+void NiLightColorController::LoadBinary_140f7e5d0(NiStream* context /* src: GUESS (low) */) {
     SKD_FN(140f7e5d0);
-    NiBinaryStream* sink;  // src: GUESS (low) object reached through context+0x298
-    __int64 result;  // src: GUESS (medium) return value of the sink call, added into sink+8
-    int flagValue;  // src: GUESS (medium) value passed by address as the 2nd argument
     ((void (*)(__int64, __int64))NiPoint3InterpController_LoadBinary)((__int64)this, (__int64)context);
-    sink = (NiBinaryStream*)*(char**)((__int64)context + 0x298);
-    flagValue = 2;
-    // vtable slot 2 of the sink object; its class is not in the headers
-    result = ((__int64 (*)(char*, char*, int, int*, int))(sink->_readFn))((char*)sink, (char*)&this->targetColorFlags, 2, &flagValue, 1);
-    *(int*)&sink->_absoluteCurrentPos += (int)result;
-    return result;
+    NiStreamLoadBinary(*context, this->targetColorFlags);
 }
 
 // sub_140f7e640  name: NiLightColorController::RegisterStreamables  // src: FO4_PDB (NiLightColorController::RegisterStreamables, Diaphora partial match (Local affinity, ratio 0.835), agrees with candidate rank 1)
@@ -138,15 +130,10 @@ bool NiLightColorController::IsEqual(NiObject* kStream /* name src: FO4_PDB */) 
 }
 
 // sub_140f7e660  name: NiLightColorController::SaveBinary  // src: LE_MAP (?SaveBinary@NiLightColorController@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_140f7e660: calls sub_140f97c00, dispatches vslot+0x18 on a2->[0x2a0] with (a1+0x50, 2, &v, 1), adds result to obj->[+8], returns it.
-int NiLightColorController::SaveBinary_140f7e660(NiStream* kStream /* name src: FO4_PDB */) {
+void NiLightColorController::SaveBinary_140f7e660(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f7e660);
     NiPoint3InterpController_SaveBinary((char*)this, (char*)kStream);
-    // ctx+0x2a0 holds the object whose vslot+0x18 method is dispatched
-    NiBinaryStream* dispatcher /* src: GUESS (low) */ = kStream->oStr;
-    int argValue /* src: GUESS (low) */ = 2;
-    // this+0x50 (targetColorFlags in the header) is passed by address as the dispatch target
-    return (((int (*)(void*, void*, int, int*, int))dispatcher->_writeFn))(dispatcher, &this->targetColorFlags, 2, &argValue, 1) + 0 * (*(int*)&dispatcher->_absoluteCurrentPos += 0);
+    NiStreamSaveBinary(*kStream, this->targetColorFlags);
 }
 
 // sub_140f7e7d0  name: NiLightColorController::NiLightColorController  // src: FO4_PDB (NiLightColorController::NiLightColorController, name bridge: our GUESS name, sim 1.00, call graph consistent)

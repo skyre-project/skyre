@@ -108,8 +108,8 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" void* hkpAngularDashpotAction_ctor(void* self, void* entityA, void* entityB, void* userData);  // 140ba2750
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" unsigned int DAT_14325a844;
-extern "C" long long bhkBinaryAction_LoadBinary(bhkBinaryAction*, NiStream*);  // 1410ed830
-extern "C" __int64 bhkBinaryAction_SaveBinary(bhkBinaryAction* self, NiStream* stream);  // 1410ed970
+extern "C" void bhkBinaryAction_LoadBinary(bhkBinaryAction*, NiStream*);  // 1410ed830
+extern "C" void bhkBinaryAction_SaveBinary(bhkBinaryAction* self, NiStream* stream);  // 1410ed970
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
@@ -266,7 +266,7 @@ void bhkAngularDashpotAction::SwapEndianness(NiStream* info /* src: GUESS (low) 
 }
 
 // sub_1410bce20  name: bhkAngularDashpotAction::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
-__int64 bhkAngularDashpotAction::SwapEndianAndProcess(NiStream* context /* src: GUESS (low) (flag read at +0x20C) */) {
+void bhkAngularDashpotAction::SaveBinary_1410bce20(NiStream* context /* src: GUESS (low) (flag read at +0x20C) */) {
     SKD_FN(1410bce20);
     unsigned char outFlag;  // src: GUESS (low) (out-param passed to vtbl slot 0x2F)
     unsigned int* data = (unsigned int*)this->CreateCinfo((bool*)&outFlag);  // src: GUESS (medium) (6-dword block returned by vtbl call)
@@ -279,17 +279,15 @@ __int64 bhkAngularDashpotAction::SwapEndianAndProcess(NiStream* context /* src: 
         data[0xC] = _byteswap_ulong(data[0xC]);
         data[0xD] = _byteswap_ulong(data[0xD]);
     }
-    __int64 result = bhkBinaryAction_SaveBinary(this, context);  // src: GUESS (low) (return value of the base-class call, passed through)
+    bhkBinaryAction_SaveBinary(this, context);
     if (*(unsigned char*)((char*)context + 0x20C) != 1) {
         dataAlias[8] = _byteswap_ulong(dataAlias[8]);
         dataAlias[9] = _byteswap_ulong(dataAlias[9]);
         dataAlias[0xA] = _byteswap_ulong(dataAlias[0xA]);
         dataAlias[0xB] = _byteswap_ulong(dataAlias[0xB]);
         dataAlias[0xC] = _byteswap_ulong(dataAlias[0xC]);
-        result = _byteswap_ulong(dataAlias[0xD]);
-        dataAlias[0xD] = result;
+        dataAlias[0xD] = _byteswap_ulong(dataAlias[0xD]);
     }
-    return result;
 }
 
 namespace {

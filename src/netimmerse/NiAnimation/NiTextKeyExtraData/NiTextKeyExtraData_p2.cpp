@@ -10,6 +10,7 @@
 extern "C" char DAT_14331ef90[];
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 
 namespace {
@@ -30,10 +31,9 @@ struct Struct_140f88980_keys {
 static_assert(sizeof(Struct_140f88980_keys) == 0x10, "Struct_140f88980_keys layout");
 }
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess*);  // 140ef9840
-extern "C" void BSFixedString_Release_AtOffset_0x8(void* a);  // 140f985c0
-extern "C" void sub_140f88f40(void* a);
 extern "C" void* BSFixedString_assign_AtOffset_0x8(void* dst, void* src);  // 140f985d0
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
+
+MADE_BY_ARRAY(Element_140f88f40, 0x10, 140f88f40, 140f985c0);
 
 // sub_140f88980  name: NiTextKeyExtraData::CopyMembers  // src: FO4_PDB (?CopyMembers@NiTextKeyExtraData@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // Copies a 16-byte-element key array from self into dst (allocating and element-constructing the destination).
@@ -44,22 +44,8 @@ void NiTextKeyExtraData::CopyMembers(NiTextKeyExtraData* dst /* src: GUESS (medi
     if (this->numKeys &&
         (char*)this->GetRTTI() == NiTextKeyExtraData_ms_RTTI) {
         unsigned long long count = this->numKeys;  // src: GUESS (medium)
-        u64 hi;  // src: GUESS (low)
-        unsigned long long lo = _umul128(0x10, count, &hi);  // src: GUESS (low)
-        u64 bytes = hi ? 0xFFFFFFFFFFFFFFFFULL : lo;  // src: GUESS (medium)
-        u64 allocSize = bytes + 8;  // src: GUESS (medium)
-        if (allocSize < bytes)
-            allocSize = 0xFFFFFFFFFFFFFFFFULL;  // saturate on overflow
-        Struct_140f88980_mem* mem = (Struct_140f88980_mem*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
         unsigned i = 0;  // src: GUESS (medium)
-        char* elems;  // src: GUESS (medium)
-        if (mem) {
-            mem->count = count;
-            elems = (char*)&mem->keys;
-            EHVectorConstructorIterator(elems, 0x10, count, sub_140f88f40, (void(__cdecl*)(void*))BSFixedString_Release_AtOffset_0x8);
-        } else {
-            elems = 0;
-        }
+        char* elems = (char*)new made::Element_140f88f40[count];  // src: GUESS (medium)
         dst->keys = elems;
         if (this->numKeys) {
             do {

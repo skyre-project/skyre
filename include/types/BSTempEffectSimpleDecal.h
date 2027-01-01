@@ -183,7 +183,7 @@ struct BSTempEffectSimpleDecal : public BSTempEffect {
     SKD_METHOD unsigned int sub_1404b2960(void* dir__p, void* triA /* src: GUESS (low) */, void* triB /* src: GUESS (low) */, void* triC /* src: GUESS (low) */); // sub_1404b2960
     SKD_METHOD void CleanUpMemory();                    // sub_1404b0dc0
     SKD_METHOD void ReallocPlaneBuffers();              // sub_1404b46b0
-    static SKD_METHOD void PreloadDecalData();          // sub_1404b0f70
+    static __declspec(noinline) void PreloadDecalData();          // sub_1404b0f70
     SKD_METHOD bool FinalizeGeometry();                 // sub_1404b1ec0
     SKD_METHOD BSGeometry* Get3D_1404b2950();           // sub_1404b2950
     SKD_METHOD void* ClipMesh(void* source /* src: GUESS (low) */); // sub_1404b31d0

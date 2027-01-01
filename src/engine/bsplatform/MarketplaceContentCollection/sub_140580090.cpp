@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "types/InterfaceStrings.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -36,7 +37,7 @@ struct MsgBox {
         return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) noexcept {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 };
 }  // namespace
@@ -90,7 +91,7 @@ extern "C" void sub_140580090(int eventId /* src: GUESS (medium) */) {
             newData = box->bodyText.data;
         }
         if (oldData != newData && oldData) {
-            MemoryManager::Instance().Deallocate(oldData, false);
+            FreeGameBlock(oldData);
         }
     }
 

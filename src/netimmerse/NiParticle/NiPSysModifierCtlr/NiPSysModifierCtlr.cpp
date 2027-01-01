@@ -109,7 +109,6 @@ char** NiPSysModifierCtlr::CopyMembers(NiPSysModifierCtlr* source /* src: GUESS 
 }
 
 // sub_140fa0990  name: NiPSysModifierCtlr::LoadBinary  // src: FO4_PDB (NiPSysModifierCtlr::LoadBinary, vttail_end sim 1.00)
-// sub_140fa0990: call sub_140f62e60((NiSingleInterpController*)a1, a2), then tail-dispatch on *(u32*)(a2+0x100) >= 0x14010001 to sub_140ee4990 else sub_140ee4af0 with (a2, a1+0x50).
 void NiPSysModifierCtlr::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fa0990);
     this->NiSingleInterpController::LoadBinary((BSStream*)stream);
@@ -120,11 +119,9 @@ void NiPSysModifierCtlr::LoadBinary(NiStream* stream /* src: GUESS (medium) */) 
 }
 
 // sub_140fa0a00  name: NiPSysModifierCtlr::SaveBinary  // src: FO4_PDB (NiPSysModifierCtlr::SaveBinary, vttail_end sim 1.00)
-// sub_140fa0a00: call sub_140f62f20((NiSingleInterpController*)a1, a2), then tail-call sub_140ee4a50(a2, a1+0x50).
-void NiPSysModifierCtlr::LoadBinary_140fa0a00(NiStream* stream /* src: GUESS (medium) */) {
+void NiPSysModifierCtlr::SaveBinary_140fa0a00(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fa0a00);
     this->NiSingleInterpController::SaveBinary((char**)stream);
-    // tail call passes the unk50 field's address as the second argument
     stream->SaveFixedString((long long*)&this->modifierName);
 }
 
@@ -218,7 +215,6 @@ LABEL_7:
 }
 
 // sub_140fa0c60  name: NiPSysModifierCtlr::PostLinkObject  // src: LE_MAP (?PostLinkObject@NiPSysModifierCtlr@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_140fa0c60: calls sub_140edcb50(); if this->[+0x38] != 0, tail-calls sub_140fa0e70(this).
 void NiPSysModifierCtlr::PostLinkObject() {
     SKD_FN(140fa0c60);
     NiObject_PostLinkObject();

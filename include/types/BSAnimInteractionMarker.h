@@ -98,7 +98,7 @@ struct BSAnimInteractionMarker : public NiExtraData {
     unsigned char _pad_26[0x2];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD int LoadBinary_140ff42b0(NiStream* stream /* src: GUESS (medium) */); // sub_140ff42b0
+    SKD_METHOD void LoadBinary_140ff42b0(NiStream* stream /* src: GUESS (medium) */); // sub_140ff42b0
     __declspec(noinline) BSAnimInteractionMarker* Construct_140ff44e0(); // sub_140ff44e0
     SKD_METHOD BSAnimInteractionMarker* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140ff4660
     static __declspec(noinline) BSAnimInteractionMarker* Create(); // sub_140ff4410

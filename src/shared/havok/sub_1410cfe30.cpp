@@ -3,6 +3,7 @@
 #include "types/Struct_1410cfe30.h"
 #include "types/HavokSerializeContext.h"
 #include <stdint.h>
+#include "ni_stream_binary.h"
 struct HavokSerializeContext;
 
 namespace {
@@ -17,23 +18,13 @@ struct Struct_1410cfe30_self {
 static_assert(sizeof(Struct_1410cfe30_self) == 0x30, "Struct_1410cfe30_self layout");
 }
 
-extern "C" int bhkLimitedForceConstraintMotor_SaveBinary(HavokSerializeContext* target /* src: GUESS (medium) */, void* source /* src: GUESS (medium) */);  // 1411040e0
-
-namespace {
-// reads one 4-byte value through the stream's read slot and adds the byte count to the stream counter
-inline int ReadValue_1410cfe30(Struct_1410cfe30* stream, void* value) {
-    int readSize = 4;
-    int read = ((int (*)(char*, char*, uint32_t, int*, int))stream->transferFunction)((char*)stream, (char*)value, 4, &readSize, 1);
-    stream->processedSize += read;
-    return read;
-}
-}
+extern "C" void bhkLimitedForceConstraintMotor_SaveBinary(NiStream* stream, void* source /* src: GUESS (medium) */);  // 1411040e0
 
 // body: MUDCRAB (unmapped/support/Record10d0240.cpp)
-extern "C" int sub_1410cfe30(Struct_1410cfe30_self* self /* src: GUESS (medium) */, HavokSerializeContext* archive /* src: GUESS (medium) */) {
-    bhkLimitedForceConstraintMotor_SaveBinary(archive, self);
-    ReadValue_1410cfe30(archive->stream, &self->unk20);
-    ReadValue_1410cfe30(archive->stream, &self->unk24);
-    ReadValue_1410cfe30(archive->stream, &self->unk28);
-    return ReadValue_1410cfe30(archive->stream, &self->unk2C);
+extern "C" void sub_1410cfe30(Struct_1410cfe30_self* self /* src: GUESS (medium) */, NiStream* stream) {
+    bhkLimitedForceConstraintMotor_SaveBinary(stream, self);
+    NiStreamSaveBinary(*stream, *(float*)self->unk20);
+    NiStreamSaveBinary(*stream, *(float*)self->unk24);
+    NiStreamSaveBinary(*stream, *(float*)self->unk28);
+    NiStreamSaveBinary(*stream, *(float*)self->unk2C);
 }

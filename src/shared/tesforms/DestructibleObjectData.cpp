@@ -4,6 +4,7 @@
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 namespace {
 // Struct_1401d25e0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -42,7 +43,7 @@ long long DestructibleObjectData::Destruct_1401d25e0() {
         index = index + 1;
     }
     Opaque_1401d25e0_items* items = (Opaque_1401d25e0_items*)list->stagesArray;  // src: GUESS (medium)
-    MemoryManager::Instance().Deallocate(items, false);
+    FreeGameBlock(items);
     Struct_1401d25e0_ref* ref = (Struct_1401d25e0_ref*)list->preloadedReplacementModels;  // src: GUESS (medium)
     long long remaining = 0;  // src: GUESS (low)
     if (ref) {

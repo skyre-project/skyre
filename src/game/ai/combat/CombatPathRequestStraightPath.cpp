@@ -41,13 +41,6 @@ struct Struct_1408daa90_owner_unk00 {
 };
 static_assert(sizeof(Struct_1408daa90_owner_unk00) == 0x60, "Struct_1408daa90_owner_unk00 layout");
 }
-namespace {
-// Struct_1408daa90_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408daa90_owner {
-    Struct_1408daa90_owner_unk00* mem;  // 00  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408daa90_owner) == 0x8, "Struct_1408daa90_owner layout");
-}
 extern "C" char* Actor_QMovementControllerNPC(Actor* a);
 extern "C" void* BSPathingSolution_ctor(void* self);
 extern "C" void BSPathingSolution_dtor(MovementControllerAI* self);
@@ -74,7 +67,6 @@ struct RelRef {
 // sub_1408daa90: builds a 0xB0-byte refcounted object from *a1 offsets, runs setup calls, returns whether a vtable lookup yielded a non-null result.
 bool CombatPathRequestStraightPath::Start(CombatPathT* request /* src: GUESS (low) */) {
     SKD_FN(1408daa90);
-    Struct_1408daa90_owner* owner /* src: GUESS (low) */ = (Struct_1408daa90_owner*)this;
     unsigned handleId = request->actor;  // src: GUESS (medium) (request id at +0x10)
     char* result = 0;  // src: GUESS (medium) (vtable lookup result)
     char* cacheRef = 0;  // src: GUESS (medium) (out-param of BSPointerHandle::get)
@@ -91,16 +83,16 @@ bool CombatPathRequestStraightPath::Start(CombatPathT* request /* src: GUESS (lo
         _InterlockedIncrement((volatile long*)created);
         created = heldObj;
     }
-    PathBuilderFlight_AppendWaypoint((char*)created, &owner->mem->unk10);
-    PathBuilderFlight_AppendWaypoint((char*)heldObj, &owner->mem->unk58);
+    PathBuilderFlight_AppendWaypoint((char*)created, &((Struct_1408daa90_owner_unk00*)this->mem)->unk10);
+    PathBuilderFlight_AppendWaypoint((char*)heldObj, &((Struct_1408daa90_owner_unk00*)this->mem)->unk58);
     BSPathingSolution_SetLoadedVirtualNodeIndices((char*)heldObj, 0, (char*)(long long)1);
-    BSTArray_Add_f9830((char*)heldObj, &owner->mem->unk10, NiPoint3_ZERO);
-    BSTArray_Add_f9830((char*)heldObj, &owner->mem->unk58, NiPoint3_ZERO);
+    BSTArray_Add_f9830((char*)heldObj, &((Struct_1408daa90_owner_unk00*)this->mem)->unk10, NiPoint3_ZERO);
+    BSTArray_Add_f9830((char*)heldObj, &((Struct_1408daa90_owner_unk00*)this->mem)->unk58, NiPoint3_ZERO);
     if (cacheRef) {
         IMovementControllerRegisterInterface* vtblObj = *(IMovementControllerRegisterInterface**)Actor_QMovementControllerNPC((Actor*)cacheRef);  // src: GUESS (low) (object resolved from cacheRef)
         result = (char*)vtblObj->GetInterface_3(IMovementSetGoal_TypeString);
         if (result) {
-            mem = (Struct_1408daa90_mem*)owner->mem;
+            mem = (Struct_1408daa90_mem*)this->mem;
             if (mem)
                 _InterlockedIncrement((volatile long*)&mem->refCount);
             ((IMovementSetGoal*)result)->SetPath(&heldObj, &mem);

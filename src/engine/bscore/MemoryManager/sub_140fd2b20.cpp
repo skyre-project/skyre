@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include <string.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -121,6 +122,6 @@ extern "C" void sub_140fd2b20(ScatterTable* self) {
             } while (oldCap);
         }
 
-        MemoryManager::Instance().Deallocate(oldTable, false);
+        FreeGameBlock(oldTable);
     }
 }

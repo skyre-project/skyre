@@ -11,6 +11,7 @@
 #include <stddef.h>
 #include <new>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_141245760_refCount: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -49,14 +50,7 @@ extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" volatile long** BSTSmartPointer_PathIdleData_assign(volatile long** slot, volatile long* newObj);  // 1411d28e0
 extern "C" char* ZeroInit_0x78(char* a);  // 141218830
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);  // 14173dc40
-extern "C" char DAT_141b58020[];
-extern "C" void* DAT_14219e540;
-extern "C" int DAT_14219e548;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct SubObj04 {
     char pad[0x8C];
@@ -88,15 +82,7 @@ struct StrObj {
 };
 
 static __forceinline void* const* GetDefaultStr() {
-    if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-        if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-            BSFixedString_ctor_b0f90((char**)&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-            crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
-            crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-        }
-    }
-    return &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString;
+    return (void* const*)QEmptyString<BSFixedString>();
 }
 
 struct NodeF8 {

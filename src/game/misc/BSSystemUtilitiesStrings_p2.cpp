@@ -2,6 +2,7 @@
 // Layout: types/BSSystemUtilitiesStrings.h
 #include "types/MemoryManager.h"
 #include "types/BSSystemUtilitiesStrings.h"
+#include "free_global_block.h"
 #include "skd_ints.h"
 namespace {
 // Struct_14159dcc0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -24,7 +25,7 @@ void BSSystemUtilitiesStrings::SetString(int slotIndex /* src: GUESS (medium) */
     Struct_14159dcc0_slot* slot = (Struct_14159dcc0_slot*)(&((unsigned long long*)this)[(long long)slotIndex]);  // src: GUESS (medium)  // 8-byte slot stride; string pointer at slot+8
     void* oldStr = slot->text;  // src: GUESS (medium)
     if (oldStr) {
-        MemoryManager::Instance().Deallocate(oldStr, false);
+        FreeGameBlock(oldStr);
         slot->text = 0;
     }
     if (src) {

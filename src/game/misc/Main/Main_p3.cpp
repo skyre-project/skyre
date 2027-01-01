@@ -1,6 +1,7 @@
 // Main: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Main.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with Main.cpp.
+#include "singletons.h"
 #include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/NiObject.h"
@@ -2039,17 +2040,7 @@ long long Main::OnIdle_GeneralUpdate() {
 // Periodic 7-step maintenance / garbage-collection tick dispatcher (sub_140659620).
 void Main::OnIdle_MemoryCleanup() {
     SKD_FN(140659620);
-    if (PlayerCharacter_PositionPlayerExterior_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&PlayerCharacter_PositionPlayerExterior_guard);
-        if (PlayerCharacter_PositionPlayerExterior_guard == -1) {
-            structStaticInitGuard initGuard{&PlayerCharacter_PositionPlayerExterior_guard};  // src: GUESS (medium) (one-time init guard)
-            MemoryLevelManager_ctor(reinterpret_cast<int*>(PlayerCharacter_PositionPlayerExterior_static_data));
-            crt_atexit(dtor_14173e920);
-            initGuard.guard = nullptr;
-            crt_Init_thread_footer(&PlayerCharacter_PositionPlayerExterior_guard);
-        }
-    }
-    MemoryLevelManager_CheckMemoryLevel(PlayerCharacter_PositionPlayerExterior_static_data);
+    MemoryLevelManager_CheckMemoryLevel((char*)QInstance<MemoryLevelManager>());
 
     // Step selector: DAT_1432307d8 holds the tick phase, advanced mod 7 at the end.
     switch (g_Main_OnIdle_MemoryCleanup_index) {
@@ -2857,9 +2848,7 @@ long long Main::UpdateComplexCount() {
 // What each operation stands for (probably load / save / delete of the settings) is a GUESS (confidence: low).
 int Main::ProcessEvent_14065cdf0(void* a2__p) {
     SKD_FN(14065cdf0);
-    void* eventOwner = this;
     Opaque_14065cdf0_a2* eventPayload = (Opaque_14065cdf0_a2*)a2__p;
-    (void)eventOwner;
     if (sub_140cfac70(eventPayload) == 2) {
         unsigned short operation = sub_140cfac60(eventPayload);
         if (operation == 1) {

@@ -14,6 +14,7 @@
 #include <windows.h>
 #include <math.h>
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "new_object.h"
 
 MADE_BY_WITH(BSFaceGenKeyframeMultiple, 0x20, 140431230, (void*), "PEAX");
@@ -103,7 +104,7 @@ struct MultipleKeyframe : BaseKeyframe {
         if (count18 != 0) {
             void* p = ptr10;
             if (p) {
-                MemoryManager::Instance().Deallocate(p, false);
+                FreeGameBlock(p);
                 ptr10 = nullptr;
             }
             count18 = 0;

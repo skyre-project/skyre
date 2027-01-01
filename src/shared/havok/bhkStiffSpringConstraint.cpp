@@ -13,6 +13,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1410bae80_cinfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -66,23 +67,7 @@ struct TagScope_1410baf70 {
 };
 }
 struct MemoryManager;
-namespace {
-struct TagScope_1410bacb0 {
-    int* slot;
-    int old;
-    TagScope_1410bacb0(int* s) : slot(s), old(*s) { *s = 0x32; }
-    ~TagScope_1410bacb0() { *slot = old; }
-};
-}
 // 140cde250
-namespace {
-struct TagScope_1410bb030 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1410bb030(unsigned* s /* src: GUESS (low) */, unsigned v /* src: GUESS (low) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1410bb030() { *slot = old; }
-};
-}
 
 // sub_141055130  name: bhkStiffSpringConstraint::~bhkStiffSpringConstraint  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkStiffSpringConstraint, by order between named slots)
 bhkStiffSpringConstraint* bhkStiffSpringConstraint::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
@@ -171,48 +156,55 @@ void bhkStiffSpringConstraint::ReleaseSerializable(char doRelease /* src: GUESS 
     }
 }
 
-// sub_1410bacb0  name: bhkStiffSpringConstraint::Create  // src: GUESS (confidence: medium) (allocates 0x20 bytes via MemoryManager, runs bhkRefObject ctor, sets vtable, returns object or null)
-// sub_1410bacb0: TLS-tagged alloc + bhkStiffSpringConstraint construction (returns object or null)
-// static
-bhkRefObject* bhkStiffSpringConstraint::Create_1410bacb0() {
-    SKD_FN(1410bacb0);
-    char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    // per-thread slot, tagged 0x32 while the allocation runs
-    int* tagSlot = (int*)(*(char**)(tlsBase + (unsigned long long)(*(unsigned*)&g_tls_index) * 8) + 0x768);  // src: GUESS (medium)
-    TagScope_1410bacb0 tagGuard(tagSlot);  // src: GUESS (low)
-    bhkStiffSpringConstraint* object = (bhkStiffSpringConstraint*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (high)
-    bhkStiffSpringConstraint* result;  // src: GUESS (high)
-    if (object) {
-        object->Construct();
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkStiffSpringConstraint : bhkRefObject {
+    __forceinline bhkStiffSpringConstraint() {
+        ::bhkStiffSpringConstraint* object = (::bhkStiffSpringConstraint*)this;  // src: GUESS (high)
         ((void**)object)[3] = 0;
         *(char**)object = bhkConstraint_vftable;
         ++bhkConstraint_iCount;
         *(char**)object = bhkStiffSpringConstraint_vftable;
         ++g_bhkStiffSpringConstraint_count;
-        result = object;
-    } else {
-        result = 0;
     }
+};
+}
+}  // namespace made
+
+// sub_1410bacb0  name: bhkStiffSpringConstraint::Create  // src: GUESS (confidence: medium) (allocates 0x20 bytes via MemoryManager, runs bhkRefObject ctor, sets vtable, returns object or null)
+// sub_1410bacb0: TLS-tagged alloc + bhkStiffSpringConstraint construction (returns object or null)
+// static
+bhkRefObject* bhkStiffSpringConstraint::Create_1410bacb0() {
+    SKD_FN(1410bacb0);
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
+    // per-thread slot, tagged 0x32 while the allocation runs
+    bhkStiffSpringConstraint* result;  // src: GUESS (high)
+    result = (bhkStiffSpringConstraint*)new made::bhkStiffSpringConstraint;
     return result;
 }
+
+namespace made {
+namespace {
+struct bhkStiffSpringConstraint_2 : bhkRefObject {
+    __forceinline bhkStiffSpringConstraint_2() {
+        bhkConstraint* obj = (bhkConstraint*)this;  // src: GUESS (medium)
+        ((void**)obj)[3] = 0;
+        *(void**)obj = bhkConstraint_vftable;  // first vtable
+        ++bhkConstraint_iCount;
+        *(void**)obj = bhkStiffSpringConstraint_vftable;  // final vtable
+        ++g_bhkStiffSpringConstraint_count;
+    }
+};
+}
+}  // namespace made
 
 // sub_1410bb030  name: bhkStiffSpringConstraint::Create  // src: GUESS (confidence: medium) (allocates 0x20 bytes via MemoryManager, runs bhkRefObject ctor, sets vtable chain, returns new objec)
 // sub_1410bb030: TLS-tagged alloc of 0x20 object, init as bhkStiffSpringConstraint (vtbl chain), bump counters.
 // static
 bhkStiffSpringConstraint* bhkStiffSpringConstraint::Create_1410bb030() {
     SKD_FN(1410bb030);
-    unsigned tlsIndex = (*(int*)&g_tls_index);  // src: GUESS (medium)
-    // Per-thread slot at TEB+0x768 is tagged for the duration of the allocation.
-    unsigned* tlsTagSlot = (unsigned*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (medium)
-    TagScope_1410bb030 g(tlsTagSlot, 0x32);  // src: GUESS (low)
-    bhkConstraint* obj = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-    if (!obj)
-        return nullptr;
-    obj->Construct();  // src: GUESS (low)
-    ((void**)obj)[3] = 0;
-    *(void**)obj = bhkConstraint_vftable;  // first vtable
-    ++bhkConstraint_iCount;
-    *(void**)obj = bhkStiffSpringConstraint_vftable;  // final vtable
-    ++g_bhkStiffSpringConstraint_count;
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
+    bhkConstraint* obj = (bhkConstraint*)new made::bhkStiffSpringConstraint_2;  // src: GUESS (medium)
     return (bhkStiffSpringConstraint*)obj;  // src: GUESS (low)
 }

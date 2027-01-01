@@ -2,6 +2,7 @@
 // Rebuilds the name/record table in dstTable from srcTable (clears old entries, reallocates, copies records and names).
 #include <intrin.h>
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "skd_ints.h"
 
 namespace {
@@ -58,7 +59,7 @@ extern "C" long long sub_14039d0e0(Struct_14039d0e0_dstTable* dstTable /* src: G
     }
     for (unsigned i = 0; i < dstTable->count; ++i) {  // src: GUESS (medium)
         void* oldName = ((void**)dstTable->names)[i];  // src: GUESS (medium)
-        MemoryManager::Instance().Deallocate(oldName, false);
+        FreeGameBlock(oldName);
     }
     if (dstTable->names) {
         BSTArrayHeapAllocator_Deallocate(&dstTable->names);

@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_143243e40;
 
-extern "C" void sub_141799c70() {
-    try {
-        event_source::DestroyAtExit(SpellsLearned_GetEventSource_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_141799c70() throw(...) {
+    event_source::DestroyAtExit(SpellsLearned_GetEventSource_static_data);
 }

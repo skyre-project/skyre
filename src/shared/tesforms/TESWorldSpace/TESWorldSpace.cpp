@@ -44,6 +44,7 @@
 #include "module_tls.h"
 #include "types/TESWorldSpace.h"
 #include "types/TESDataHandler.h"
+#include "free_global_block.h"
 #include "types/TESRegion.h"
 
 namespace {
@@ -1048,7 +1049,7 @@ struct ValObj {
     char pad[0x18];
     ~ValObj() noexcept {
         void* b = buf;  // src: GUESS (medium)
-        MemoryManager::Instance().Deallocate(b, false);
+        FreeGameBlock(b);
     }
     static void operator delete(void* p /* src: GUESS (low) */, size_t sz /* src: GUESS (low) */) noexcept {
         typedef void (*DelFn)(__int64, size_t);
@@ -2772,7 +2773,7 @@ unsigned int TESWorldSpace::ClearPersistentRefData() {
             } while (slot_count);
             slots = (Struct_140310230_slots*)self->slots;
         }
-        MemoryManager::Instance().Deallocate(slots, false);
+        FreeGameBlock(slots);
         self->slots = 0;
     }
     self->capacity = 0;

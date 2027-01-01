@@ -2,6 +2,7 @@
 // Walks the entry array at self+0x20 (count at +4), calls a2 on live entries, optionally releases the array under a lock, and writes the count back to +8/+0xC.
 #include "types/_nested.h"
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -53,7 +54,7 @@ extern "C" long long sub_1406151c0(clib::BSTScatterTableBody* self, long long (*
         if (releaseArray) {
             // Entry array is freed under a one-time init guard.
             Opaque_1406151c0_arr* arr = (Opaque_1406151c0_arr*)self->entries;  // src: GUESS (medium)
-            MemoryManager::Instance().Deallocate(arr, false);
+            FreeGameBlock(arr);
             self->capacity = 0;
             count = 0;
             self->entries = 0;

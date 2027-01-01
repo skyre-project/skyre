@@ -8,6 +8,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <new>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -65,7 +66,7 @@ struct RefObj {
         return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 
     // initArg is forwarded unchanged to the base initializer
@@ -140,10 +141,10 @@ struct FullObj : SubBase {
             // Swap the allocation tag while the old buffers are freed and replaced
             AutoMemContext scope(MC_RENDER_IMAGESPACE);
             void* p1 = self->unk30300;
-            MemoryManager::Instance().Deallocate(p1, false);
+            FreeGameBlock(p1);
 
             void* p2 = self->unk30310;
-            MemoryManager::Instance().Deallocate(p2, false);
+            FreeGameBlock(p2);
 
             self->unk30310 = MemoryManager::Instance().Allocate(0x10, 0, false);
             self->unk30318 = 1;

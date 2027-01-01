@@ -22,7 +22,7 @@ struct NiTObjectArray {
     uint16_t _growthSize;                     // 16  std::uint16_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void Shrink();                           // sub_14021fa20
+    __declspec(noinline) void Shrink();                           // sub_14021fa20
     SKD_METHOD void Resize(unsigned int newCount);      // sub_1402d6180
     SKD_METHOD NiTObjectArray* DeletingDtor_bhkRigidBody(unsigned int deleteFlag /* src: GUESS (medium) */); // sub_1403fb5a0
     SKD_METHOD long long Resize_1403fb9e0(unsigned int newCount /* src: GUESS (medium) */); // sub_1403fb9e0

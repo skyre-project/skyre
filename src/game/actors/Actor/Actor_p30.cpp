@@ -13,51 +13,22 @@
 #include <windows.h>
 #include "types/ProcessCallbackAdapter.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 struct TESDataHandler;
 
-namespace {
-// Struct_1407da9b0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407da9b0_tlsBlock {
-    unsigned char _pad_0[0x2A08];
-    int initThreadEpoch;  // 2A08  src: GUESS (medium)
-    unsigned char _pad_2A0C[0x4];
-};
-static_assert(sizeof(Struct_1407da9b0_tlsBlock) == 0x2A10, "Struct_1407da9b0_tlsBlock layout");
-}
 extern "C" float Actor_GetVoiceRecoveryTime(void*);  // 1406d92b0
 extern "C" void sub_1406d92d0(void*, float);
-extern "C" TESDataHandler* DAT_14219ded8;
-extern "C" BGSSaveLoadGame* DAT_143223e18;
 extern "C" char TESDataHandler_GetClearingData(void*);  // 1401c2280
 extern "C" void* AIProcess_GetTarget(void*, void*);  // 1406e9700
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, void*);  // 14017ed00
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer(void*, void*);  // 14017ebe0
 extern "C" void TESObjectREFR_SetMarkerReserved(void*, int, long long, int, char);  // 1402ff520
-namespace {
-struct RefG {
-    char* p;
-    ~RefG() {
-        if (p) {
-            char* c = p + 0x20;
-            if ((((unsigned)_InterlockedExchangeAdd((long*)(c + 8), -1) - 1) & 0x3ff) == 0)
-                ((NiRefObject*)c)->DeleteThis();
-        }
-    }
-};
-}
 extern "C" int DAT_14219e55c;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);  // 14173dc40
 extern "C" unsigned char BGSAnimationSystemUtils_DemandAnimationSet(void* ev, BSAnimationGraphManager* a3, unsigned int a4, ProcessCallbackAdapter* a5);  // 1407daac0
-extern "C" int DAT_14219e548;
-extern "C" void* DAT_14219e540;
-extern "C" char DAT_141b58020[];
-extern "C" unsigned int DAT_14369a278;
 namespace {
 struct Handle {
     char d[8];
@@ -210,17 +181,7 @@ __forceinline void ResetHigherProcess(AIProcess* process, Actor* actor) {
 unsigned char Actor::SendAnimationEvent_1407da9b0(int* eventId /* src: GUESS (medium) */, BSAnimationGraphManager* graphManager /* src: GUESS (low) */, unsigned int param4 /* src: GUESS (low) */, ProcessCallbackAdapter* param5 /* src: GUESS (low) */) {
     SKD_FN(1407da9b0);
     unsigned char result = 0;  // src: GUESS (medium)
-    Struct_1407da9b0_tlsBlock** tlsSlots = (Struct_1407da9b0_tlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) the TLS slot array
-    Struct_1407da9b0_tlsBlock* tlsBlock = tlsSlots[g_tls_index];  // src: GUESS (medium)
-    if (PathFollowerStatePlayIdle_LoadGame_guard > tlsBlock->initThreadEpoch) {
-        crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-        if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-            BSFixedString_ctor_b0f90((char**)&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-            crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
-            crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-        }
-    }
-    Handle handle(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);  // src: GUESS (medium)
+    Handle handle((void* const*)QEmptyString<BSFixedString>());  // src: GUESS (medium)
     if (this->PerformDefaultAction(eventId, (Opaque_1407db1c0_outEvent*)handle.d))
         result = BGSAnimationSystemUtils_DemandAnimationSet(handle.d, graphManager, param4, param5);
     return result;

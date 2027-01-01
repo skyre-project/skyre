@@ -16,6 +16,7 @@
 #include <new>
 #include "global_names.h"  // global names
 #include <string.h>
+#include "new_object.h"
 struct MemoryManager;
 namespace {
 // Struct_140f95cd0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -130,26 +131,15 @@ struct alignas(16) Quat {
 extern "C" bool NiRotKey_Equal(void* a, void* b);  // 140f6f600
 extern "C" bool Float4_Equal(void* a, void* b);  // 140f96cf0
 
+MADE_BY_ARRAY(NiTCBRotKey, 0x40, 140f96cb0, 140f96ce0);
+
 // sub_140f95cd0  name: NiTCBRotKey::CreateFromStream  // src: FO4_PDB (?CreateFromStream@NiTCBRotKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 10.5, gap 5.9)
 // sub_140f95cd0: allocate a2 x 0x40-byte record block (count header), run per-record init and three indirect stream calls
 // static
 void* NiTCBRotKey::CreateFromStream(NiStream* self /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f95cd0);
     u64 remaining = count;  // src: GUESS (medium) (loop counter copy of count)
-    unsigned long long hi;  // src: GUESS (low) (high half of 64x64 product)
-    unsigned long long lo = _umul128(0x40ULL, count, &hi);
-    unsigned long long recordBytes = hi ? ~0ULL : lo;  // src: GUESS (medium) (saturated byte size)
-    unsigned long long allocSize = recordBytes + 8;  // src: GUESS (medium) (adds count header)
-    if (allocSize < recordBytes) allocSize = ~0ULL;  // saturate on overflow
-    Struct_140f95cd0_block* block = (Struct_140f95cd0_block*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium) (raw allocation)
-    Struct_140f95cd0_records* records;  // src: GUESS (medium) (first record past the count header)
-    if (block) {
-        block->count = count;
-        records = (Struct_140f95cd0_records*)&block->keys;
-        EHVectorConstructorIterator(records, 0x40, count, NiTCBRotKey_ctor, EmptyFunction_96ce0);  // src: GUESS (low)
-    } else {
-        records = 0;
-    }
+    Struct_140f95cd0_records* records = (Struct_140f95cd0_records*)new made::NiTCBRotKey[count];  // src: GUESS (low)
     if (count) {
         char* rec = (char*)&records->continuity;  // src: GUESS (medium) (cursor into record block)
         do {
@@ -166,7 +156,6 @@ void* NiTCBRotKey::CreateFromStream(NiStream* self /* src: GUESS (medium) */, un
 }
 
 // sub_140f95e50  name: NiTCBRotKey::LoadBinary  // src: FO4_PDB (?LoadBinary@NiTCBRotKey@@IEAAXAEAVNiStream@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.7, gap 10.0)
-// sub_140f95e50: calls sub_140f6f530, then three obj->[+0x10] writes at a1+0x14/0x18/0x1C with byte-count accumulation into obj+8
 void NiTCBRotKey::LoadBinary(NiStream* ctx /* src: GUESS (low) */) {
     SKD_FN(140f95e50);
     char* self /* src: GUESS (medium) */ = (char*)this;
@@ -188,17 +177,9 @@ void NiTCBRotKey::SaveToStream(NiStream* self /* src: GUESS (high) */, void* rec
         unsigned int remaining = count;  // src: GUESS (high) loop counter
         do {
             NiRotKey_SaveBinary(self, cursor - 0x18);
-            Struct_140f6ebf0* stream = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium) transfer object
-            int xferSize = 4;  // src: GUESS (medium) in/out size argument
-            int firstWritten = ((int (*)(void*, void*, int, int*, int))(stream->writeFunction))(stream, cursor - 4, 4, &xferSize, 1);  // src: GUESS (medium) transferred bytes
-            xferSize = 4;
-            stream->position += firstWritten;
-            Struct_140f6ebf0* stream2 = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium) transfer object
-            int secondWritten = ((int (*)(void*, void*, int, int*, int))(stream2->writeFunction))(stream2, cursor, 4, &xferSize, 1);  // src: GUESS (medium) transferred bytes
-            xferSize = 4;
-            stream2->position += secondWritten;
-            Struct_140f6ebf0* stream3 = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium) transfer object
-            stream3->position += ((int (*)(void*, void*, int, int*, int))(stream3->writeFunction))(stream3, cursor + 4, 4, &xferSize, 1);
+            NiStreamSaveBinary(*self, *(float*)(cursor - 4));
+            NiStreamSaveBinary(*self, *(float*)cursor);
+            NiStreamSaveBinary(*self, *(float*)(cursor + 4));
             cursor += 0x40;
             --remaining;
         } while (remaining);
@@ -207,26 +188,13 @@ void NiTCBRotKey::SaveToStream(NiStream* self /* src: GUESS (high) */, void* rec
 
 // sub_140f96010  name: NiTCBRotKey::SaveBinary  // src: LE_MAP (?SaveBinary@NiTCBRotKey@@KAXAAVNiStream@@PAVNiAnimationKey@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // static
-int NiTCBRotKey::SaveBinary(NiStream* selfPtr /* src: GUESS (medium) */, void* input /* src: GUESS (low) */) {
+void NiTCBRotKey::SaveBinary(NiStream* selfPtr /* src: GUESS (medium) */, void* input /* src: GUESS (low) */) {
     SKD_FN(140f96010);
-    NiStream* self = selfPtr;  // src: GUESS (medium)
     char* p = (char*)input;  // src: GUESS (low)
-    int v;  // src: GUESS (low) (size/count argument passed by pointer)
-    int r;  // src: GUESS (medium) (result of the sub-call, returned)
     NiRotKey_SaveBinary(selfPtr, input);
-    Struct_140f6ebf0* obj = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (low) (stream object at +0x2A0)
-    v = 4;
-    r = (((int (*)(void*, void*, unsigned int, int*, int))obj->writeFunction))(obj, p + 0x14, 4, &v, 1);
-    v = 4;
-    obj->position += r;
-    obj = (Struct_140f6ebf0*)self->oStr;
-    r = (((int (*)(void*, void*, unsigned int, int*, int))obj->writeFunction))(obj, p + 0x18, 4, &v, 1);
-    v = 4;
-    obj->position += r;
-    obj = (Struct_140f6ebf0*)self->oStr;
-    r = (((int (*)(void*, void*, unsigned int, int*, int))obj->writeFunction))(obj, p + 0x1c, 4, &v, 1);
-    obj->position += r;
-    return r;
+    NiStreamSaveBinary(*selfPtr, *(float*)(p + 0x14));
+    NiStreamSaveBinary(*selfPtr, *(float*)(p + 0x18));
+    NiStreamSaveBinary(*selfPtr, *(float*)(p + 0x1c));
 }
 
 // sub_140f96110  name: NiTCBRotKey::CreateArray  // src: FO4_PDB (?CreateArray@NiTCBRotKey@@KAPEAVNiAnimationKey@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 3.4 above the next one)

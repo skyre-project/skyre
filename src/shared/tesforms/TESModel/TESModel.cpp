@@ -90,6 +90,7 @@ struct BipedAnim;
 #include "types/BSScript__ObjectBindPolicy.h"
 #include "types/_nested.h"
 #include "types/BSAutoQueuedResourceCollection.h"
+#include "free_global_block.h"
 #include "types/Struct_1401eb7e0.h"
 
 namespace {
@@ -334,7 +335,7 @@ struct TESModelObj : BaseComp {
         arr10 = nullptr;
         cnt20 = 0;
         void* p18 = arr18;
-        MemoryManager::Instance().Deallocate(p18, false);
+        FreeGameBlock(p18);
         arr18 = nullptr;
         cnt22 = 0;
     }
@@ -576,7 +577,7 @@ void TESModel::ClearDataComponent() {
     this->textures = nullptr;
     this->numTextures = 0;
     char* addonBuf = (char*)this->addons;  // src: GUESS (medium)
-    MemoryManager::Instance().Deallocate(addonBuf, false);
+    FreeGameBlock(addonBuf);
     this->addons = nullptr;
     // numAddons (uint16 at 0x22) is cleared with a single byte store; kept as-is to match the code.
     *(char*)&this->numAddons = 0;

@@ -142,7 +142,7 @@ struct BSMultiBoundNode : public BSNiNode {
     float lastAccumTime;                      // 134
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD unsigned long long LoadBinary_140ff2a20(NiStream* stream /* src: GUESS (high) */); // sub_140ff2a20
+    SKD_METHOD void LoadBinary_140ff2a20(NiStream* stream /* src: GUESS (high) */); // sub_140ff2a20
     SKD_METHOD unsigned int IsEqual_140ff2bc0(NiObject* object); // sub_140ff2bc0
     SKD_METHOD void* Construct_140ff2c90();             // sub_140ff2c90
     SKD_METHOD BSMultiBoundNode* Construct_140ff2cd0(void* unkArg /* src: GUESS (low) */); // sub_140ff2cd0

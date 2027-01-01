@@ -109,54 +109,50 @@ unsigned* TESQuestTarget::GetTargetRef(unsigned* out /* src: GUESS (medium) */, 
 // sub_1403e2cf0: resolve a 32-bit value via callee lookups, releasing acquired refs; returns out.
 unsigned* TESQuestTarget::GetTrackingRef(unsigned* out /* src: GUESS (high) */, TESQuest* quest /* src: GUESS (medium) */) {
     SKD_FN(1403e2cf0);
-    try {
-        unsigned defaultValue = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (low)
-        *out = defaultValue;
-        if (this->teleportPath.teleportRefs.size) {
-            // Teleport target present: resolve its first ref and return it directly.
-            TESObjectREFR* teleportRefObj = (TESObjectREFR*)*(char**)this->teleportPath.teleportRefs.data;  // src: GUESS (low)
-            if (teleportRefObj) {
-                unsigned teleportRef;  // src: GUESS (low)
-                unsigned* resolved = teleportRefObj->GetHandle(&teleportRef);  // src: GUESS (low)
-                *out = *resolved;
-                return out;
-            }
-            *out = defaultValue;
+    unsigned defaultValue = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (low)
+    *out = defaultValue;
+    if (this->teleportPath.teleportRefs.size) {
+        // Teleport target present: resolve its first ref and return it directly.
+        TESObjectREFR* teleportRefObj = (TESObjectREFR*)*(char**)this->teleportPath.teleportRefs.data;  // src: GUESS (low)
+        if (teleportRefObj) {
+            unsigned teleportRef;  // src: GUESS (low)
+            unsigned* resolved = teleportRefObj->GetHandle(&teleportRef);  // src: GUESS (low)
+            *out = *resolved;
             return out;
         }
-        unsigned handle = defaultValue;  // src: GUESS (low)
-        if (quest) {
-            unsigned aliasHandle[2];  // src: GUESS (low)
-            handle = *quest->GetAliasedRef(aliasHandle, this->alias);
-        }
-        Struct_1403e2cf0_refObj* refObj = 0;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer(&handle, (TESObjectREFR**)&refObj);
-        Struct_1403e2cf0_refObj* trackingRef = refObj;  // src: GUESS (medium)
-        if (trackingRef && (trackingRef->formFlags & 0x20)) {
-            unsigned lockHandle;  // src: GUESS (low)
-            char* resolvedRef = 0;  // src: GUESS (low)
-            ExtraDataList_GetContainerReferenceHandle((BaseExtraList*)&trackingRef->extraList, &lockHandle);
-            BSPointerHandleManagerInterface_GetSmartPointer(&lockHandle, (TESObjectREFR**)&resolvedRef);
-            char* resolved = resolvedRef;  // src: GUESS (low)
-            if (resolved) {
-                NiRefObject* refEntry = (NiRefObject*)&((Struct_1403e2cf0_resolvedRef*)resolved)->handleRefBase[0];  // src: GUESS (low)
-                if ((_InterlockedDecrement((volatile long*)&((Struct_1403e2cf0_resolvedRef*)resolved)->refCount[0]) & 0x3FF) == 0)
-                    refEntry->DeleteThis();
-                resolved = resolvedRef;
-                trackingRef = refObj;
-            }
-            unsigned chosen = handle;  // src: GUESS (low)
-            if (resolved)
-                chosen = lockHandle;
-            handle = chosen;
-        }
-        if (trackingRef && (_InterlockedDecrement((volatile long*)&trackingRef->refCount) & 0x3FF) == 0)
-            ((NiRefObject*)&trackingRef->handleRefBase)->DeleteThis();
-        *out = handle;
+        *out = defaultValue;
         return out;
-    } catch (...) {
-        throw;
     }
+    unsigned handle = defaultValue;  // src: GUESS (low)
+    if (quest) {
+        unsigned aliasHandle[2];  // src: GUESS (low)
+        handle = *quest->GetAliasedRef(aliasHandle, this->alias);
+    }
+    Struct_1403e2cf0_refObj* refObj = 0;  // src: GUESS (medium)
+    BSPointerHandleManagerInterface_GetSmartPointer(&handle, (TESObjectREFR**)&refObj);
+    Struct_1403e2cf0_refObj* trackingRef = refObj;  // src: GUESS (medium)
+    if (trackingRef && (trackingRef->formFlags & 0x20)) {
+        unsigned lockHandle;  // src: GUESS (low)
+        char* resolvedRef = 0;  // src: GUESS (low)
+        ExtraDataList_GetContainerReferenceHandle((BaseExtraList*)&trackingRef->extraList, &lockHandle);
+        BSPointerHandleManagerInterface_GetSmartPointer(&lockHandle, (TESObjectREFR**)&resolvedRef);
+        char* resolved = resolvedRef;  // src: GUESS (low)
+        if (resolved) {
+            NiRefObject* refEntry = (NiRefObject*)&((Struct_1403e2cf0_resolvedRef*)resolved)->handleRefBase[0];  // src: GUESS (low)
+            if ((_InterlockedDecrement((volatile long*)&((Struct_1403e2cf0_resolvedRef*)resolved)->refCount[0]) & 0x3FF) == 0)
+                refEntry->DeleteThis();
+            resolved = resolvedRef;
+            trackingRef = refObj;
+        }
+        unsigned chosen = handle;  // src: GUESS (low)
+        if (resolved)
+            chosen = lockHandle;
+        handle = chosen;
+    }
+    if (trackingRef && (_InterlockedDecrement((volatile long*)&trackingRef->refCount) & 0x3FF) == 0)
+        ((NiRefObject*)&trackingRef->handleRefBase)->DeleteThis();
+    *out = handle;
+    return out;
 }
 
 // sub_1403e2a80  name: TESQuestTarget::Load  // src: LE_MAP (?Load@TESQuestTarget@@QAEXPAVTESFile@@@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2)

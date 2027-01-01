@@ -96,7 +96,7 @@ struct NiMorphData : public NiObject {
     unsigned char _pad_21[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long SaveBinary_140f81530(NiStream* stream /* src: GUESS (high) */); // sub_140f81530
+    SKD_METHOD void SaveBinary_140f81530(NiStream* stream /* src: GUESS (high) */); // sub_140f81530
     SKD_METHOD NiMorphData* Construct();                // sub_140f81850
     SKD_METHOD void** Destruct();                       // sub_140f81890
     SKD_METHOD void ReplaceMorphTargets(void* keys /* src: GUESS (medium) */, unsigned int numKeys /* src: GUESS (medium) */, unsigned int keyType /* src: GUESS (medium) */); // sub_140f81c90

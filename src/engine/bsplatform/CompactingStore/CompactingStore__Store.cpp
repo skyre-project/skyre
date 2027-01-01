@@ -1428,19 +1428,18 @@ unsigned long long* CompactingStore__Store::MergeBlockList(void* head__p, unsign
 // Validates a heap block header and its links within an allocator arena.
 bool CompactingStore__Store::QBlockIsValid(void* a2__p) {
     SKD_FN(140ce6fd0);
-    Struct_140ce70a0* object /* src: GUESS (low) */ = (Struct_140ce70a0*)this;
     Struct_140ce6fd0_a2* block = (Struct_140ce6fd0_a2*)a2__p;
     uint64_t unk00 = block->sizeAndFlags;
-    uint64_t unk10 = object->unk10;
+    uint64_t unk10 = (uint64_t)this->allocBase;
     if ((unk00 & 1) != 0) {
         if ((uint64_t)block < unk10)
             return false;
-        uint64_t unk20 = (uint64_t)object->storeEnd;
+        uint64_t unk20 = (uint64_t)(void*)this->allocEnd;
         if ((uint64_t)block > unk20)
             return false;
         uint64_t unk08 = block->prevFree;
-        uint64_t unk258 = object->unk258;
-        if ((((uint8_t)unk08 - (uint8_t)unk258) & 0xF) != 0 || unk08 < unk258 || unk08 >= object->unk28)
+        uint64_t unk258 = this->storeBlockMin;
+        if ((((uint8_t)unk08 - (uint8_t)unk258) & 0xF) != 0 || unk08 < unk258 || unk08 >= this->storeEnd)
             return false;
         if (*(uint64_t*)unk08 - 0x10 != (uint64_t)block)
             return false;
@@ -1450,14 +1449,14 @@ bool CompactingStore__Store::QBlockIsValid(void* a2__p) {
     } else {
         if ((uint64_t)block < unk10)
             return false;
-        uint64_t unk20 = (uint64_t)object->storeEnd;
+        uint64_t unk20 = (uint64_t)(void*)this->allocEnd;
         if ((uint64_t)block > unk20)
             return false;
         if ((unk00 & 3) != 0)
             return false;
         if (unk00 < 0x18)
             return false;
-        if (unk00 > object->unk288)
+        if (unk00 > this->free)
             return false;
         Struct_140ce6fd0_v8* nextFree = (Struct_140ce6fd0_v8*)block->nextFree;
         if ((uint64_t)nextFree < unk10 || (uint64_t)nextFree > unk20)

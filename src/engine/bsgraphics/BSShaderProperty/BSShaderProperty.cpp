@@ -107,9 +107,9 @@ extern "C" void* BSShaderMaterialCache_GetOrCreateMaterial(void* self, void* m, 
 extern "C" unsigned long BSShaderProperty_ReleaseMaterial(long long table, void** handle, void* param_3, void* param_4);  // 141563fc0
 extern "C" Cache* DAT_1432309d8;
 extern "C" void NiShadeProperty_LoadBinary(void* self, void* stream);  // 140f0edf0
-extern "C" __int64 NiPoint2_LoadBinary(void*, NiStream*);  // 140eecd50
+extern "C" void NiPoint2_LoadBinary(void*, NiStream*);  // 140eecd50
 extern "C" void NiShadeProperty_SaveBinary();  // 140f0ee20
-extern "C" long long NiPoint2_SaveBinary(void*, NiStream*);  // 140eecde0
+extern "C" void NiPoint2_SaveBinary(void*, NiStream*);  // 140eecde0
 #define EHC(x) try { x; } catch (...) { throw; }
 extern "C" char vtbl_141b2f2d8[];
 extern "C" void* DAT_143698be8;
@@ -249,22 +249,19 @@ unsigned int BSShaderProperty::CopyMembers(char* pDest /* name src: FO4_PDB */, 
 }
 
 // sub_1414e7390  name: BSShaderProperty::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_1414e7390: calls sub_140f0edf0, vtable callback updates counter at +8, copies two doubles into *(a1+0x78).
-__int64 BSShaderProperty::LoadBinary_1414e7390(NiStream* stream /* src: GUESS (high) */) {
+void BSShaderProperty::LoadBinary_1414e7390(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1414e7390);
     Struct_1414e7390_material* material = (Struct_1414e7390_material*)this->material;
     NiShadeProperty_LoadBinary(this, stream);   // hosts2 fix: retail passes this + stream through (rcx/rdx)
     NiStreamLoadBinary(*stream, this->flags);
     NiPoint2_LoadBinary(&material->texCoordOffset, stream);
-    __int64 readResult = NiPoint2_LoadBinary(&material->texCoordScale, stream);  // src: GUESS (low)
+    NiPoint2_LoadBinary(&material->texCoordScale, stream);
     double value = *(double*)material->texCoordScale;  // src: GUESS (low)
     *(double*)material->texCoordOffsetBackup = *(double*)material->texCoordOffset;
     *(double*)material->texCoordScaleBackup = value;
-    return readResult;  // src: GUESS (low)
 }
 
 // sub_1414e7450  name: BSShaderProperty::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_1414e7450: vtable-dispatch update of a2+0x2a0 object, then two tail calls via a1+0x78.
 void BSShaderProperty::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(1414e7450);
     ((void (*)(char*, char*))NiShadeProperty_SaveBinary)((char*)this, (char*)kStream);
@@ -490,16 +487,14 @@ unsigned int BSShaderProperty::sub_1415336e0() {
 }
 
 // sub_1414e74e0  name: BSShaderProperty::LoadBinary  // src: FO4_PDB (order: between 1414e7450 and 1414e7590; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 210, here 146)
-// sub_1414e74e0: forwards to helper, vtable-call accumulate into +8, two sub-calls, then copy two qwords into a3.
-long long BSShaderProperty::LoadBinary_1414e74e0(NiStream* stream /* src: GUESS (high) */, BSShaderMaterial* out /* src: GUESS (low) */) {
+void BSShaderProperty::LoadBinary_1414e74e0(NiStream* stream /* src: GUESS (high) */, BSShaderMaterial* out /* src: GUESS (low) */) {
     SKD_FN(1414e74e0);
     ((void (*)(NiShadeProperty*, NiStream*))NiShadeProperty_LoadBinary)(this, stream);
     NiStreamLoadBinary(*stream, this->flags);
     ((long long (*)(void*, NiStream*))NiPoint2_LoadBinary)(out->texCoordOffset, stream);
-    long long res = ((long long (*)(void*, NiStream*))NiPoint2_LoadBinary)(out->texCoordScale, stream);  // src: GUESS (high) return value of second sub-call
+    ((long long (*)(void*, NiStream*))NiPoint2_LoadBinary)(out->texCoordScale, stream);
     *(long long*)&out->texCoordOffset[1].x = *(long long*)&out->texCoordOffset[0].x;
     *(long long*)&out->texCoordScale[1].x = *(long long*)&out->texCoordScale[0].x;
-    return res;
 }
 
 // sub_1414e7ec0  name: BSShaderProperty::CanMerge  // src: COMMONLIB (vtable slot 0x30: virtual bool CanMerge(const BSShaderProperty* a_other))

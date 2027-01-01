@@ -13,7 +13,7 @@
 extern "C" void NiAnimationKey_LoadBinary(char* self, NiStream* a2);
 extern "C" void ReadNiPoint3(char* dst, NiStream* ctx);
 struct NiStream;
-extern "C" int NiAnimationKey_SaveBinary(void* a, void* b);
+extern "C" void NiAnimationKey_SaveBinary(void* a, void* b);
 extern "C" void NiPoint3_SaveBinary(void* dst, NiStream* ctx);
 extern "C" bool FloatEqualsByPtr(float* left, float* right);
 typedef void (*InterpFn)(float t, char* k0, char* k1, float* out);
@@ -38,7 +38,6 @@ struct KeyContainer {
 }
 
 // sub_140f6fcc0  name: NiPosKey::LoadBinary  // src: FO4_PDB (NiPosKey::LoadBinary, Diaphora partial match (Local affinity, ratio 0.736), agrees with candidate rank 1)
-// sub_140f6fcc0: calls sub_140f601e0(a1,a2), then tail-calls sub_140edbfb0(a1+4,a2)
 void NiPosKey::LoadBinary(BSStream* stream /* name src: FO4_PDB */) {
     SKD_FN(140f6fcc0);
     char* self /* src: GUESS (low) */ = (char*)this;
@@ -48,7 +47,6 @@ void NiPosKey::LoadBinary(BSStream* stream /* name src: FO4_PDB */) {
 }
 
 // sub_140f6fd10  name: NiPosKey::SaveBinary  // src: FO4_PDB (NiPosKey::SaveBinary, Diaphora partial match (Local affinity, ratio 0.736), agrees with candidate rank 1)
-// sub_140f6fd10: calls sub_140f60230(a1,a2), then tail-calls sub_140edc070(a2+4, a1)
 // static
 void NiPosKey::SaveBinary(NiStream* stream /* name src: FO4_PDB */, char* pkKey /* name src: FO4_PDB */) {
     SKD_FN(140f6fd10);

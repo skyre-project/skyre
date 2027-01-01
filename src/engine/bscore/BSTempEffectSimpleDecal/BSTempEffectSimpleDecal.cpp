@@ -505,18 +505,11 @@ __forceinline void WriteBlock(char* buf, const void* src, unsigned n) {
 extern "C" char* DAT_1431ecc18;
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
-extern "C" QueuedFile* QueuedFile_ctor(QueuedFile* self, unsigned char prio, QueuedReference* arg);  // 140fc7900
 // 140fc7900
 namespace {
 __forceinline int* tlsTag() {
     return (int*)&tls_memContext;
 }
-struct TagScope {
-    int* p;
-    int old;
-    TagScope(int* q) : p(q), old(*q) { *q = 0x23; }
-    ~TagScope() { *p = old; }
-};
 }
 struct ProcessLists;
 namespace {
@@ -641,6 +634,7 @@ extern "C" char desc_1420de278[];
 extern "C" char desc_1420e04b8[];
 extern "C" unsigned DAT_14219e55c;
 #include "decal_creation_data.h"
+#include "new_object.h"
 namespace {
 
 struct RefrPtr {
@@ -1231,17 +1225,17 @@ unsigned char BSTempEffectSimpleDecal::SaveDecal(BGSSaveGameBuffer* buf /* src: 
     return result;
 }
 
+MADE_BY_WITH(QueuedFile, 0x38, 140fc7900, (int, int), "HH");
+
 // sub_1404b0f70  name: BSTempEffectSimpleDecal::PreloadDecalData  // src: LE_MAP (?PreloadDecalData@BSTempEffectSimpleDecal@@SAXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.0, 7.7 above the next one)
 // Init-once: sets TLS tag 0x23 via scope guard, creates/swaps refcounted global at DAT_1431ecc18.
 // static
 void BSTempEffectSimpleDecal::PreloadDecalData() {
     SKD_FN(1404b0f70);
     if (!g_pRefObject) {
-        TagScope g(tlsTag());
+        AutoMemContext context(MC_RENDER_DECAL);
         // new object (0x38 bytes), then wrapped by sub_140fc7900 with prio 5
-        QueuedFile* obj = (QueuedFile*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
-        if (obj)
-            obj = QueuedFile_ctor(obj, 5, 0);
+        QueuedFile* obj = (QueuedFile*)new made::QueuedFile(5, 0);  // src: GUESS (medium)
         QueuedFile* prev = (QueuedFile*)g_pRefObject;  // src: GUESS (medium)
         if (prev != obj) {
             if (obj)
@@ -1618,17 +1612,16 @@ bool BSTempEffectSimpleDecal::AddPolygon(unsigned int vertCount /* src: GUESS (m
 int BSTempEffectSimpleDecal::CheckOcclusionQueryResults() {
     SKD_FN(1404b3b70);
     Struct_1404b3b70_base* self /* src: GUESS (high) */ = (Struct_1404b3b70_base*)this;
-    Struct_1404b3b70_base* base = self;  // src: GUESS (medium) byte view for +offset access
-    long long handle = base->occlusionQuery;  // src: GUESS (medium) handle stored at +0x38
+    long long handle = (long long)this->occlusionQuery;  // src: GUESS (medium) handle stored at +0x38
     if (!handle)
         return 2;
     int result = sub_1410106f0(BSGraphics_gRenderer, (void*)handle, 0, 0);  // src: GUESS (medium) status returned by release call
-    base->occlusionQueryResult = result;
+    this->occlusionQueryResult = result;
     if (result == -1)
         return 2;
     bool succeeded = (result == 0);  // src: GUESS (medium) result is zero on success
     // release callee takes the handle; cast since the extern is declared without params
-    ((void (*)(void*, long long))sub_1410106a0)(BSGraphics_gRenderer, base->occlusionQuery);
-    base->occlusionQuery = 0;
+    ((void (*)(void*, long long))sub_1410106a0)(BSGraphics_gRenderer, (long long)this->occlusionQuery);
+    this->occlusionQuery = 0;
     return succeeded;  // src: GUESS (low)
 }

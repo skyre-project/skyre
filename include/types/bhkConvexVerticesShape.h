@@ -117,7 +117,7 @@ struct bhkConvexVerticesShape : public bhkConvexShape {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_1410ae250
-    SKD_METHOD void* Clone(void* cloning /* src: GUESS (low) */); // sub_1410ae330
+    __declspec(noinline) void* Clone(void* cloning /* src: GUESS (low) */); // sub_1410ae330
     SKD_METHOD void CopyMembers_1410ae400(bhkConvexVerticesShape* context /* src: GUESS (low) */, void* target /* src: GUESS (low) */);   // sub_1410ae400
     SKD_METHOD void* GetCachedGeometry(bool* created /* src: GUESS (high) */); // sub_1410ae460
     SKD_METHOD void ReleaseSerializedData(char release /* src: GUESS (medium) */); // sub_1410ae640

@@ -583,14 +583,10 @@ extern "C" bool PlayerCharacter_HasLOSToTarget(PlayerCharacter* self, TESObjectR
 // sub_1402f63c0  name: TESObjectREFR::RemoveWeaponHelper  // src: LE_MAP (?RemoveWeaponHelper@TESObjectREFR@@IAEXW4BIPED_OBJECT@@ABV?$BSTSmartPointer@VBipedAnim@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.5, gap 8.5)
 void Actor::ReleaseEquippedHandle(unsigned int slot /* src: GUESS (low) */, s64* equippedHandle /* src: GUESS (medium) */) {
     SKD_FN(1402f63c0);
-    try {
-        if (*equippedHandle) {
-            SetGlobal_e9770(1);
-            BipedAnim_RemoveBipedWeapon((void*)(*equippedHandle), slot);
-            SetGlobal_e9770(0);
-        }
-    } catch (...) {
-        throw;
+    if (*equippedHandle) {
+        SetGlobal_e9770(1);
+        BipedAnim_RemoveBipedWeapon((void*)(*equippedHandle), slot);
+        SetGlobal_e9770(0);
     }
 }
 

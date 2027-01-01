@@ -1,5 +1,6 @@
 // CombatPathingGoalPolicySearch: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathingGoalPolicySearch.h
+#include "static_name_hash.h"
 #include "types/CombatPathingGoalPolicySearch.h"
 #include "types/BSPathingLOSMap.h"
 #include "types/NiRefObject.h"
@@ -16,7 +17,6 @@
 #include "polymorphic_object.h"
 #include "types/BSPathingLOSGridMap.h"
 #include "types/Struct_1408ce460.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 
 namespace {
@@ -159,13 +159,6 @@ static_assert(sizeof(Struct_1408ce7d0_sharedObj) == 0x74, "Struct_1408ce7d0_shar
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
-extern "C" int DAT_1432556d8;
-extern "C" int DAT_1432556d4;
-extern "C" unsigned DAT_14369a278;
-extern "C" char DAT_1419646d0[];
-extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_1408c98c0  name: CombatPathingGoalPolicySearch::Setup  // src: FO4_PDB (order: between 1408c8990 and 1408c9b10; position, no other candidate close, 1 direct neighbour paired; FO4 size 332, here 387)
 long long CombatPathingGoalPolicySearch::Setup(CombatNavmeshSearchT* ctx /* src: GUESS (low) */) {
@@ -334,19 +327,6 @@ void CombatPathingGoalPolicySearch::Destruct_1408ce7d0() {
 // static
 int CombatPathingGoalPolicySearch::GetClassType() {
     SKD_FN(1408cfa70);
-    int epoch = CombatPathingGoalPolicySearch_GetClassType_guard;  // src: GUESS (low)
-    // per-thread block looked up through the TLS array
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    // fast path: the cached value is still valid for this thread's epoch
-    if (epoch <= tlsBlock->initThreadEpoch)
-        return CombatPathingGoalPolicySearch_GetClassType_static_int;
-    crt_Init_thread_header(&CombatPathingGoalPolicySearch_GetClassType_guard);
-    if (CombatPathingGoalPolicySearch_GetClassType_guard != -1)
-        return CombatPathingGoalPolicySearch_GetClassType_static_int;
-    // value is produced once, then published under the guard
-    unsigned value = 0;  // src: GUESS (low)
-    BSCRC32_GenerateCRC_e2240(&value, str_CombatPathingGoalPolicySearch, 0);
-    CombatPathingGoalPolicySearch_GetClassType_static_int = value;
-    crt_Init_thread_footer(&CombatPathingGoalPolicySearch_GetClassType_guard);
-    return CombatPathingGoalPolicySearch_GetClassType_static_int;
+    static const unsigned type = BSCRC32_HashInline("CombatPathingGoalPolicySearch");
+    return type;
 }

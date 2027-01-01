@@ -1,5 +1,6 @@
 // InputEvent: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/InputEvent.h
+#include "singletons.h"
 #include "types/IDEvent.h"
 #include "types/InputEvent.h"
 #include <windows.h>
@@ -29,9 +30,6 @@ struct BSStringPool__Entry;
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" char DAT_1419350d0[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-// sub_14017eed0 -- function-local-static getter: lazily constructs the global object at
-// DAT_14219e540 (sub_140eb0f90(obj, str)) under the MSVC thread-safe-static guard (DAT_14219e548),
-// registers its atexit destructor, and returns the object.
 // Opaque_14017eed0_singleton: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14017eed0_singleton;
 extern "C" extern __declspec(thread) int _Init_thread_epoch;
@@ -138,26 +136,9 @@ void** InputEvent::Construct_140cfa3e0() {
 }
 
 // sub_14017eed0  name: InputEvent::QUserEvent  // src: LE_MAP (?QUserEvent@InputEvent@@UBEABVBSFixedString@@XZ, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
-// sub_14017eed0 -- function-local-static getter: lazily constructs the global object at
-// DAT_14219e540 (sub_140eb0f90(obj, str)) under the MSVC thread-safe-static guard (DAT_14219e548),
-// registers its atexit destructor, and returns the object.
 void* InputEvent::QUserEvent_14017eed0() {
     SKD_FN(14017eed0);
-    Opaque_14017eed0_singleton* singleton = (Opaque_14017eed0_singleton*)PathFollowerStatePlayIdle_LoadGame_static_BSFixedString;  // src: GUESS (medium) (global object returned by the getter)
-    if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
-        _Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-        if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-            try {
-                BSFixedString_ctor_b0f90(singleton, str_Empty_19);  // src: GUESS (low)
-            } catch (...) {
-                _Init_thread_abort(&PathFollowerStatePlayIdle_LoadGame_guard);
-                throw;
-            }
-            atexit(dtor_14173dc40);
-            _Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-        }
-    }
-    return singleton;  // src: GUESS (low)
+    return QEmptyString<BSFixedString>();
 }
 
 // sub_1407b1690  name: InputEvent::~InputEvent  // src: GUESS (confidence: medium) (writes the vtable of this class and doesn't return this, so a destructor)

@@ -25,6 +25,9 @@
 #include "global_names.h"  // global names
 #include "array_element.h"
 #include "types/_nested.h"
+#include "new_object.h"
+#include "free_global_block.h"
+#include "second_base.h"
 
 namespace {
 // Struct_140cd95f0_BSAudioManager_GetSingleton_ca610: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -379,7 +382,7 @@ struct GameSound : BaseSound {
         }
 
         void* v8 = field_130;
-        MemoryManager::Instance().Deallocate(v8, false);
+        FreeGameBlock(v8);
 
         for (int i = 0; i < 2; ++i) {
             if (arr_210[i]) {
@@ -496,7 +499,7 @@ void BSXAudio2GameSound::Destruct() {
                 ((PolymorphicObject*)o)->DeletingDtor(1);
         }
         Opaque_140cd90c0_q* q = (Opaque_140cd90c0_q*)voice->dspSettings.pMatrixCoefficients;
-        MemoryManager::Instance().Deallocate(q, false);
+        FreeGameBlock(q);
         QW* packetSlot = (QW*)&voice->streamPackets[0];
         int n = 2;
         do {
@@ -549,7 +552,6 @@ unsigned int BSXAudio2GameSound::StartAsyncOpen_140cd9380() {
     SKD_FN(140cd9380);
     TagScope_140cd9380 tag((int*)&tls_memContext);  // src: GUESS (medium) (scoped tag written at TLS+0x768)
     unsigned char linked = 0;  // src: GUESS (medium) (return flag, set when handle is linked)
-
 
     BSXAudio2DataSrc* newSrc = (BSXAudio2DataSrc*)MemoryManager::Instance().Allocate(0xC0, 0, false);  // src: GUESS (medium) (new handle for +0xD0)
     if (newSrc)
@@ -615,11 +617,13 @@ unsigned long long BSXAudio2GameSound::FinishAsyncOpen_140cd9510() {
     return BSGameSound_OpenResult(this, on);
 }
 
+MADE_BY(BSXAudio2DataSrc, 0xC0, 140cdb520);
+
 // sub_140cd95f0  name: BSXAudio2GameSound::HandleExternalOpen  // src: COMMONLIB (vtable slot 0xa: bool HandleExternalOpen() override)
 // sub_140cd95f0: TLS-tagged init/attach routine; swaps a refcounted object at a1+0xd0 and logs on failure.
 unsigned long long BSXAudio2GameSound::HandleExternalOpen_140cd95f0() {
     SKD_FN(140cd95f0);
-    TagScope tag((int*)&tls_memContext, 0x2C);
+    AutoMemContext context(MC_AUDIO_SOUND);
 
     unsigned char loaded = 0;  // src: GUESS (medium)
     BSXAudio2DataSrc* newSrc = 0;  // src: GUESS (medium) [retyped newSrc -> BSXAudio2DataSrc: GUESS (confidence: medium), read off the code]
@@ -632,9 +636,7 @@ unsigned long long BSXAudio2GameSound::HandleExternalOpen_140cd95f0() {
     if (requestHandle) {
         openResult = requestHandle->Request((BSResource__ID*)&this->resourceID, &sourceInfo);
         if (!openResult) {
-            BSXAudio2DataSrc* mmBlock = (BSXAudio2DataSrc*)MemoryManager::Instance().Allocate(0xC0, 0, false);  // src: GUESS (low)
-            if (mmBlock)
-                newSrc = mmBlock->Construct();
+            newSrc = (BSXAudio2DataSrc*)new made::BSXAudio2DataSrc;
             BSXAudio2DataSrc* oldSrc = this->src;  // src: GUESS (medium)
             if (newSrc != oldSrc) {
                 if (newSrc)
@@ -1259,18 +1261,19 @@ long long BSXAudio2GameSound::OutputModelChangedImpl() {
 // sub_140cdb170: updates flag word at this-0x6C based on a2 (0x40) and object state.
 void BSXAudio2GameSound::OnBufferEnd(char mask /* src: GUESS (medium) */) {
     SKD_FN(140cdb170);
-    int flagWord = *(int*)(((char*)this) - 0x6C);  // src: GUESS (high)
+    const WholeObject<BSXAudio2GameSound, 0xC8> self(this);  // called through the IXAudio2VoiceCallback part at C8
+    int flagWord = self->flags;  // src: GUESS (high)
     if ((mask & 0x40) != 0) {
         // Clear the 0x00080020 state bits and reset the counter at +0x5C.
-        *(int*)(((char*)this) - 0x6C) = flagWord & 0xFFF7FFDF;
-        ((BSXAudio2GameSound*)((char*)this - 0xC8))->playbackPosition = 0;
-    } else if ((flagWord & 2) != 0 || *(int*)(((char*)this) - 0x1C)) {
-        int savedField = *(int*)(((char*)this) - 0x7C);  // src: GUESS (low)
+        self->flags = flagWord & 0xFFF7FFDF;
+        self->playbackPosition = 0;
+    } else if ((flagWord & 2) != 0 || self->tickCount) {
+        int savedField = self->soundID;  // src: GUESS (low)
         int* audioMgr = (int*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
         BSAudioManager_FadeTo(audioMgr, savedField, 0xFA0, 0x1F4, 0x1A);
-        *(int*)(((char*)this) - 0x6C) &= ~2u;
-    } else if ((*(int*)(*(char**)(((char*)this) + 8) + 0xC) & 0x2000000) != 0) {
-        *(int*)(((char*)this) - 0x6C) = flagWord | 2;
+        *(int*)&self->flags &= ~2u;
+    } else if ((*(int*)((char*)self->src + 0xC) & 0x2000000) != 0) {
+        self->flags = flagWord | 2;
     }
 }
 

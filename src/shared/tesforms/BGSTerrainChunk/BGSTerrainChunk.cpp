@@ -1,5 +1,6 @@
 // BGSTerrainChunk: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSTerrainChunk.h
+#include "static_fixed_name.h"
 #include "mem_context.h"
 #include "mem_context.h"
 #include "array_element.h"
@@ -36,33 +37,6 @@
 #include "placeholder_slots.h"
 
 namespace {
-// Struct_140510d90_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140510d90_vtbl {
-    unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140510d90_vtbl) == 0x20, "Struct_140510d90_vtbl layout");
-}
-
-namespace {
-// Struct_140510d90_vtbl_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140510d90_vtbl_2 {
-    unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140510d90_vtbl_2) == 0x40, "Struct_140510d90_vtbl_2 layout");
-}
-
-namespace {
-// Struct_140510d90_vtbl_3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140510d90_vtbl_3 {
-    unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140510d90_vtbl_3) == 0x38, "Struct_140510d90_vtbl_3 layout");
-}
-
-namespace {
 // Struct_140511960_material: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140511960_material {
     unsigned char _pad_0[0xB0];
@@ -84,21 +58,7 @@ struct Struct_140510d90_chunkBase {
 };
 static_assert(sizeof(Struct_140510d90_chunkBase) == 0x78, "Struct_140510d90_chunkBase layout");
 }
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void BSFixedString_Release_On_8e2d0();  // 14178e2d0
-extern "C" void BSFixedString_Release_On_8e2e0();  // 14178e2e0
-extern "C" void BSFixedString_Release_On_8e2f0();  // 14178e2f0
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" unsigned int DAT_1431fd090;
-extern "C" char* DAT_1431fd0b8;
-extern "C" int DAT_1431fd0c0;
-extern "C" char* DAT_1431fd0c8;
-extern "C" int DAT_1431fd0d0;
-extern "C" char* DAT_1431fd0d8;
-extern "C" int DAT_1431fd0e0;
 extern "C" void* DAT_14331d7c0;
 namespace {
 
@@ -172,7 +132,6 @@ static __forceinline void rel(void** slot) {
     NP t;
     t.p = *slot;
 }
-extern "C" unsigned DAT_14369a278;
 extern "C" TESWaterSystem* DAT_1421a05e8;
 extern "C" void* DAT_143203528;
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
@@ -222,32 +181,11 @@ BGSTerrainChunk* BGSTerrainChunk::Construct(Opaque_140510d90_ownerPtr* ownerPtr 
 
     RefObj* srcNode = *(RefObj**)niStream->topObjects.data;
 
-    if (BGSTerrainChunk_ctor_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BGSTerrainChunk_ctor_guard);
-        if (BGSTerrainChunk_ctor_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strchunk, "chunk");
-            crt_atexit(BSFixedString_Release_On_8e2d0);
-            crt_Init_thread_footer(&BGSTerrainChunk_ctor_guard);
-        }
-    }
+    static StaticFixedName chunkName("chunk");
 
-    if (BGSTerrainChunk_ctor_guard_2 > _Init_thread_epoch) {
-        crt_Init_thread_header(&BGSTerrainChunk_ctor_guard_2);
-        if (BGSTerrainChunk_ctor_guard_2 == -1) {
-            BSFixedString_ctor_b0f90(&g_strland, "land");
-            crt_atexit(BSFixedString_Release_On_8e2e0);
-            crt_Init_thread_footer(&BGSTerrainChunk_ctor_guard_2);
-        }
-    }
+    static StaticFixedName landName("land");
 
-    if (BGSTerrainChunk_ctor_guard_3 > _Init_thread_epoch) {
-        crt_Init_thread_header(&BGSTerrainChunk_ctor_guard_3);
-        if (BGSTerrainChunk_ctor_guard_3 == -1) {
-            BSFixedString_ctor_b0f90(&g_strwater, "water");
-            crt_atexit(BSFixedString_Release_On_8e2f0);
-            crt_Init_thread_footer(&BGSTerrainChunk_ctor_guard_3);
-        }
-    }
+    static StaticFixedName waterName("water");
 
     if (((void* (*)(void*))(*(const NiObject_vtbl**)srcNode)->AsNode)(srcNode)) {  // class: GUESS (confidence: medium) (read, not recorded)
         RefObj* newChunk = *(RefObj**)niStream->topObjects.data;  // src: GUESS (medium)
@@ -265,7 +203,7 @@ BGSTerrainChunk* BGSTerrainChunk::Construct(Opaque_140510d90_ownerPtr* ownerPtr 
         self->chunk->cullingMode = 1;
 
         RefObj* curChunk = (RefObj*)self->chunk;
-        if (curChunk->name == g_strchunk) {
+        if (curChunk->name == chunkName.data) {
             if (curChunk->unk124 != 0) {
                 unsigned int i = 0;
                 do {
@@ -280,9 +218,9 @@ BGSTerrainChunk* BGSTerrainChunk::Construct(Opaque_140510d90_ownerPtr* ownerPtr 
                     RefObj* chosen = asLand ? asLand : asWater;  // src: GUESS (medium)
                     char* chosenName = chosen->name;
 
-                    if (chosenName == g_strland) {
+                    if (chosenName == landName.data) {
                         (*(SmartPtr*)&self->landMesh).assign(asLand);
-                    } else if (chosenName == g_strwater) {
+                    } else if (chosenName == waterName.data) {
                         (*(SmartPtr*)&self->waterNode).assign(asWater);
                     }
 

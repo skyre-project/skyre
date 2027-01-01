@@ -83,6 +83,7 @@ struct Handle {
 }
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct CII;
 extern "C" bool Actor_IsAttackState6(char* a);  // 1406cba10
 namespace {
@@ -174,16 +175,24 @@ float CombatInventoryItemShield::CalculateScore(void* apCombatController /* name
     return r * scale * 0.01f;
 }
 
+namespace made {
+namespace {
+struct CombatInventoryItemShield_2 : NewObject<0x38> {
+    __forceinline CombatInventoryItemShield_2(CombatInventoryItemShield* self) {
+        ::CombatInventoryItemShield* allocated = (::CombatInventoryItemShield*)this;
+        allocated->Construct_14082cc90(self);  // self: GUESS (low)
+        (*(void**)(allocated)) = CombatInventoryItemShield_vftable;
+        allocated->maxRange = self->maxRange;
+    }
+};
+}
+}  // namespace made
+
 // sub_14082dec0  name: CombatInventoryItemShield::Clone  // src: LE_MAP (?Clone@CombatInventoryItemShield@@UBEPAV1@XZ, matched by vtable slot 0xd of CombatInventoryItemShield)
 // sub_14082dec0: allocate CombatInventoryItemShield (0x38) and copy-construct from a1.
 CombatInventoryItem* CombatInventoryItemShield::Clone() {
     SKD_FN(14082dec0);
-    CombatInventoryItemShield* allocated = (CombatInventoryItemShield*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // this: GUESS (medium)
-    if (!allocated)
-        return nullptr;
-    allocated->Construct_14082cc90(this);  // this: GUESS (low)
-    (*(void**)(allocated)) = CombatInventoryItemShield_vftable;
-    allocated->maxRange = this->maxRange;
+    CombatInventoryItemShield* allocated = (CombatInventoryItemShield*)new made::CombatInventoryItemShield_2(this);
     return allocated;  // this: GUESS (low)
 }
 

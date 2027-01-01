@@ -16,6 +16,7 @@
 #include <emmintrin.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_140500470_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -78,10 +79,6 @@ static_assert(sizeof(Struct_140500470_f8) == 0x8, "Struct_140500470_f8 layout");
 // Opaque_140500470_outPoints: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140500470_outPoints;
 
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" int DAT_14219f1dc;  // guard of the static RNG
-extern "C" char DAT_14219e810[];  // static RNG
-extern "C" void AtExit_SharedRandomGenerator(void);  // 14173f640: RNG atexit destructor
 extern "C" char vtbl_1417efb40[];  // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>
 extern "C" char vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor
 
@@ -98,11 +95,8 @@ extern "C" float MovementUtils_ComputeHeadingFromVector(float* v);  // 14120e4a0
 extern "C" char* BSPathingLocation_GetCell(void* a);  // 1411b7070: -> holder of the space object
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* base, void* functor, unsigned int cap, int elemSize);  // 140ce0a20
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" char* MersenneTwister_ctor(char* rng);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(void* rng, unsigned n);  // 140ce44e0
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" void PathBuilderFlight_SmoothPositions(char** builder, void* points);  // 140501d90
 
 namespace {
@@ -403,15 +397,8 @@ extern "C" void sub_140500470(void** builder, Opaque_140500470_outPoints* outPoi
                 Struct_140500470_b* b = (Struct_140500470_b*)*builder;
                 float hi = b->maxHoverHeight;
                 float lo = b->minHoverHeight;
-                if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-                    crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-                    if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                        MersenneTwister_ctor(g_MersenneTwister);
-                        crt_atexit(AtExit_SharedRandomGenerator);
-                        crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-                    }
-                }
-                unsigned r = BSRandom_UnsignedInt(g_MersenneTwister, 0xffffffffu);
+                BSRandom* random = QInstance<BSRandom>();
+                unsigned r = BSRandom_UnsignedInt(random, 0xffffffffu);
                 cur[2] = cur[2] + ((hi - lo) * (float)(unsigned long long)r * 2.32830644e-10f + lo);
             }
             float dz = cur[2] - pz;

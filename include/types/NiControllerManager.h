@@ -131,7 +131,7 @@ struct NiControllerManager : public NiTimeController {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiControllerSequence* GetSequenceByName(void* key /* src: GUESS (medium) */);  // sub_1401da490
     SKD_METHOD long long SetAllGraphsFloatVar(float x /* src: GUESS (medium) */); // sub_1402f9ea0
-    SKD_METHOD __int64 LoadBinary_140f4f360(NiStream* stream /* src: GUESS (high) */); // sub_140f4f360
+    SKD_METHOD void LoadBinary_140f4f360(NiStream* stream /* src: GUESS (high) */); // sub_140f4f360
     SKD_METHOD char Update(float* data /* src: GUESS (medium) */);           // sub_140f4fe10
     SKD_METHOD char AddSequence(NiControllerSequence* controllerSequence /* src: GUESS (medium) */, char** other /* src: GUESS (medium) */, bool storeTargets /* src: GUESS (medium) */); // sub_140f501f0
     SKD_METHOD long long ProcessClone(NiCloningProcess* cloning /* src: GUESS (medium) */);           // sub_140f523e0

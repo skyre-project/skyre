@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct BSSystemFileStorage;
 struct MemoryManager;
@@ -67,7 +68,7 @@ struct ScopedBuffer {
     }
     __forceinline ~ScopedBuffer() {
         if (ptr) {
-            MemoryManager::Instance().Deallocate(ptr, false);
+            FreeGameBlock(ptr);
         }
     }
 };

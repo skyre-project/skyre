@@ -2,6 +2,7 @@
 // sub_14053c880: clear/release slot array of object at a1 (+0x28 array, +0xC count); if a2, also reset under lock sub_140cde6a0.
 #include "types/MemoryManager.h"
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -86,7 +87,7 @@ extern "C" void sub_14053c880(Struct_14053c880_self* self /* src: GUESS (high) *
     }
     if (resetSlots) {
         Opaque_14053c880_arrayToFree* arrayToFree = (Opaque_14053c880_arrayToFree*)self->entries;  // src: GUESS (medium) (array handed to allocator)
-        MemoryManager::Instance().Deallocate(arrayToFree, false);
+        FreeGameBlock(arrayToFree);
         self->capacity = 0;
         self->entries = 0;
         count = 0;

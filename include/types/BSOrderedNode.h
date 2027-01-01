@@ -133,7 +133,7 @@ struct BSOrderedNode : public BSNiNode {
     uint32_t pad13C;                          // 13C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD unsigned int LoadBinary_1415702b0(NiStream* stream); // sub_1415702b0
+    SKD_METHOD void LoadBinary_1415702b0(NiStream* stream); // sub_1415702b0
     SKD_METHOD BSOrderedNode* Construct_141570530();    // sub_141570530
     SKD_METHOD BSOrderedNode* DeletingDtor(unsigned flags);       // sub_1415709a0
     SKD_METHOD BSOrderedNode* Construct_1415705d0(NiAVObject* baseArg /* src: GUESS (low) */, Struct_1415705d0* vec /* src: GUESS (medium) */); // sub_1415705d0

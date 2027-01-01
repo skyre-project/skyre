@@ -3,6 +3,7 @@
 #include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include <stddef.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -99,7 +100,7 @@ struct NodeV {
 
 // frees a block through the global memory manager, initialising it on first use
 __forceinline void MMFree(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 }

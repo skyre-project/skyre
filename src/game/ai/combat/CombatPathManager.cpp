@@ -261,16 +261,12 @@ struct EntryTuple {
 char* CombatPathManager::Construct_1408dc950() {
     SKD_FN(1408dc950);
     CombatPathManager* self /* src: GUESS (medium) */ = this;
-    try {
-        CombatPathManager_pInstance = self;
-        BSReadWriteLock_ctor(&self->lock);  // src: GUESS (low)
-        *(long long*)((Struct_1408dc950_self_2*)self)->unk1C = 0;
-        self->pathMap.good = 0;
-        self->pathMap.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_15;
-        self->pathMap.entries = 0;
-    } catch (...) {
-        throw;
-    }
+    CombatPathManager_pInstance = self;
+    BSReadWriteLock_ctor(&self->lock);  // src: GUESS (low)
+    *(long long*)((Struct_1408dc950_self_2*)self)->unk1C = 0;
+    self->pathMap.good = 0;
+    self->pathMap.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_15;
+    self->pathMap.entries = 0;
     return (char*)self;  // src: GUESS (low)
 }
 
@@ -489,13 +485,9 @@ unsigned char CombatPathManager::GetPathData(s64 inValue /* src: GUESS (low) */,
     CombatPathManager* self /* src: GUESS (medium) */ = this;
     unsigned char result;  // src: GUESS (medium)
     void* rwLock = &self->lock;  // src: GUESS (medium) BSReadWriteLock embedded at +4
-    try {
-        s64 argCopy = inValue;  // src: GUESS (low) passed by address to callee
-        BSReadWriteLock_LockForRead(rwLock);  // BSReadWriteLock::LockForRead
-        result = BSTHashMapBase_GetAt_dda00(&self->pathMap.pad08, &argCopy, ctx);
-    } catch (...) {
-        throw;
-    }
+    s64 argCopy = inValue;  // src: GUESS (low) passed by address to callee
+    BSReadWriteLock_LockForRead(rwLock);  // BSReadWriteLock::LockForRead
+    result = BSTHashMapBase_GetAt_dda00(&self->pathMap.pad08, &argCopy, ctx);
     if (rwLock)
         BSReadWriteLock_UnlockForRead(rwLock);  // BSReadWriteLock::UnlockForRead
     return result;

@@ -14,9 +14,7 @@ struct Struct_140f8fcb0_dest {
 static_assert(sizeof(Struct_140f8fcb0_dest) == 0x8, "Struct_140f8fcb0_dest layout");
 }
 extern "C" bool sub_140f8fcb0(Struct_140f8fcb0_dest* dest /* src: GUESS (low) */, NiStream* self /* src: GUESS (medium) */) {
-    int size = 4;  // src: GUESS (medium) byte count passed to the read
     NiStreamLoadBinary(*self, (unsigned int*)dest, 1);  // src: GUESS (medium)
-    size = 1;
     char flagByte;  // src: GUESS (medium) flag read from stream
     NiStreamLoadBinary(*self, flagByte);
     bool flag = flagByte != 0;  // src: GUESS (medium)

@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include <new>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_141295360_userField: an object the code only passes on; src: SHAPE (class not known)
@@ -132,7 +133,7 @@ struct HeapStr {
     ~HeapStr() {
         char* p = data;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
             data = nullptr;
         }
     }
@@ -173,7 +174,7 @@ struct LocalStr {
     __forceinline ~LocalStr() {
         char* p = data;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
             data = nullptr;
         }
     }
@@ -509,7 +510,7 @@ uint64_t BSPlatform__BSBNETFile__marketplaceDownload::RequestMarketplaceModDownl
     }
 
     if (strBuf.data) {
-        MemoryManager::Instance().Deallocate(strBuf.data, false);  // src: GUESS (low)
+        FreeGameBlock(strBuf.data);  // src: GUESS (low)
         strBuf.data = nullptr;
     }
 

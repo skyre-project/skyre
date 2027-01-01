@@ -9,7 +9,7 @@
 struct NiTLargeArray {
     __declspec(noinline) void** Destruct_140ee89c0();             // sub_140ee89c0
     __declspec(noinline) void** Destruct_140ee8a80();             // sub_140ee8a80
-    SKD_METHOD void Destruct_140ee8b40();               // sub_140ee8b40
+    __declspec(noinline) void Destruct_140ee8b40() noexcept;               // sub_140ee8b40
     __declspec(noinline) void** Destruct_141084a40();             // sub_141084a40
     SKD_METHOD void** Destruct_141084aa0();             // sub_141084aa0
     __declspec(noinline) void* Destruct_141084b40(char freeSelf /* src: GUESS (medium) */); // sub_141084b40

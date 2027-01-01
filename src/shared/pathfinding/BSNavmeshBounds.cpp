@@ -105,21 +105,20 @@ void* BSNavmeshBounds::Construct_1411ebd20() {
 // sub_1411ebd60  name: BSNavmeshBounds::~BSNavmeshBounds  // src: FO4_PDB (BSNavmeshBounds::~BSNavmeshBounds, grow rv6 G3)
 void BSNavmeshBounds::Destruct_1411ebd60() {
     SKD_FN(1411ebd60);
-    Struct_1411ebd60* self = (Struct_1411ebd60*)this;
-    u64 handle18 = (u64)self->triangles;  // src: GUESS (low)
+    u64 handle18 = (u64)(uint64_t)this->triangles;  // src: GUESS (low)
     if (handle18) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            handle18 = (u64)self->triangles;
+            handle18 = (u64)(uint64_t)this->triangles;
         }
         ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
         heap->Deallocate(handle18);
     }
-    u64 handle20 = (u64)self->vertices;  // src: GUESS (low)
+    u64 handle20 = (u64)(uint64_t)this->vertices;  // src: GUESS (low)
     if (handle20) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            handle20 = (u64)self->vertices;
+            handle20 = (u64)(uint64_t)this->vertices;
         }
         ScrapHeap* heap2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
         heap2->Deallocate(handle20);
@@ -183,32 +182,31 @@ void BSNavmeshBounds::Read(void* stream__p) {
 // Serializes self's float/index tables through the virtual archive interface (vtbl +8 float, +0x20 count, +0x30 index).
 void BSNavmeshBounds::Write(void* archive /* src: GUESS (medium) */) {
     SKD_FN(1411ec0b0);
-    Struct_1411ebd60* self /* src: GUESS (medium) */ = (Struct_1411ebd60*)this;
     unsigned short floatIndex;  // src: GUESS (medium)
     unsigned short i;  // src: GUESS (low)
-    (*(void (**)(void*, float))(*(char**)archive + 0x8))(archive, self->unk00);
-    (*(void (**)(void*, float))(*(char**)archive + 0x8))(archive, self->minY);
-    (*(void (**)(void*, float))(*(char**)archive + 0x8))(archive, self->minZ);
-    (*(void (**)(void*, float))(*(char**)archive + 0x8))(archive, self->maxX);
-    (*(void (**)(void*, float))(*(char**)archive + 0x8))(archive, self->maxY);
-    (*(void (**)(void*, float))(*(char**)archive + 0x8))(archive, self->maxZ);
-    (*(void (**)(void*, unsigned short))(*(char**)archive + 0x20))(archive, self->numTriangles);
+    (*(void (**)(void*, float))(*(char**)archive + 0x8))(archive, this->boundingBoxMin.x);
+    (*(void (**)(void*, float))(*(char**)archive + 0x8))(archive, this->boundingBoxMin.y);
+    (*(void (**)(void*, float))(*(char**)archive + 0x8))(archive, this->boundingBoxMin.z);
+    (*(void (**)(void*, float))(*(char**)archive + 0x8))(archive, this->boundingBoxMax.x);
+    (*(void (**)(void*, float))(*(char**)archive + 0x8))(archive, this->boundingBoxMax.y);
+    (*(void (**)(void*, float))(*(char**)archive + 0x8))(archive, this->boundingBoxMax.z);
+    (*(void (**)(void*, unsigned short))(*(char**)archive + 0x20))(archive, this->numTriangles);
     floatIndex = 0;
-    for (i = 0; i < self->numTriangles; ++i) {
-        unsigned short* table = (unsigned short*)self->triangles;  // src: GUESS (medium)
+    for (i = 0; i < this->numTriangles; ++i) {
+        unsigned short* table = (unsigned short*)this->triangles;  // src: GUESS (medium)
         (*(void (**)(void*, unsigned short))(*(char**)archive + 0x30))(archive, table[3 * i]);
         (*(void (**)(void*, unsigned short))(*(char**)archive + 0x30))(archive, table[3 * i + 1]);
         (*(void (**)(void*, unsigned short))(*(char**)archive + 0x30))(archive, table[3 * i + 2]);
     }
-    (*(void (**)(void*, unsigned short))(*(char**)archive + 0x20))(archive, self->numVertices);
-    if (self->numVertices) {
+    (*(void (**)(void*, unsigned short))(*(char**)archive + 0x20))(archive, this->numVertices);
+    if (this->numVertices) {
         do {
-            float* floats = (float*)self->vertices;  // src: GUESS (medium)
+            float* floats = (float*)this->vertices;  // src: GUESS (medium)
             (*(void (**)(void*, float))(*(char**)archive + 0x8))(archive, floats[3 * floatIndex]);
             (*(void (**)(void*, float))(*(char**)archive + 0x8))(archive, floats[3 * floatIndex + 1]);
             (*(void (**)(void*, float))(*(char**)archive + 0x8))(archive, floats[3 * floatIndex + 2]);
             ++floatIndex;
-        } while (floatIndex < self->numVertices);
+        } while (floatIndex < this->numVertices);
     }
 }
 
@@ -259,8 +257,7 @@ void BSNavmeshBounds::Clear() {
 //                 per-axis distance to the box.
 float* BSNavmeshBounds::DistanceFromPointToBounds(float* out /* src: GUESS (medium) */, float* point /* src: GUESS (medium) */) {
     SKD_FN(1411ec460);
-    Struct_1411ebd60* self /* src: GUESS (medium) */ = (Struct_1411ebd60*)this;
-    if (self->vertices) {
+    if ((uint64_t)this->vertices) {
         unsigned triIdx = 0;  // src: GUESS (medium)
         float bestDist2 = kFloat_Max;  // src: GUESS (medium)
         float closestX = 0.0f;  // src: GUESS (medium)
@@ -269,10 +266,10 @@ float* BSNavmeshBounds::DistanceFromPointToBounds(float* out /* src: GUESS (medi
         float triVerts[9];  // src: GUESS (medium)
         for (int t = 0; t < 9; ++t)
             triVerts[t] = 0.0f;
-        if (self->numTriangles) {
+        if (this->numTriangles) {
             for (;;) {
-                float* vertBase = (float*)self->vertices;  // src: GUESS (low)
-                unsigned short* triIndices = (unsigned short*)self->triangles + 3ull * triIdx;  // src: GUESS (low)
+                float* vertBase = (float*)this->vertices;  // src: GUESS (low)
+                unsigned short* triIndices = (unsigned short*)this->triangles + 3ull * triIdx;  // src: GUESS (low)
                 float* vertexA = vertBase + 3ull * triIndices[0];  // src: GUESS (low)
                 float* vertexB = vertBase + 3ull * triIndices[1];  // src: GUESS (low)
                 float* vertexC = vertBase + 3ull * triIndices[2];  // src: GUESS (low)
@@ -285,7 +282,7 @@ float* BSNavmeshBounds::DistanceFromPointToBounds(float* out /* src: GUESS (medi
                 triVerts[6] = vertexC[0];
                 triVerts[7] = vertexC[1];
                 triVerts[8] = vertexC[2];
-                float zExtent = self->maxZ - self->minZ;  // src: GUESS (medium)
+                float zExtent = this->boundingBoxMax.z - this->boundingBoxMin.z;  // src: GUESS (medium)
                 float dz;  // src: GUESS (medium)
                 if (BSNavmeshMath_IsPointInsideTriangle(&triVerts[0], &triVerts[3], &triVerts[6], point, &dz, zExtent, zExtent)) {
                     *(unsigned long long*)out = 0;
@@ -314,7 +311,7 @@ float* BSNavmeshBounds::DistanceFromPointToBounds(float* out /* src: GUESS (medi
                     edge = nextEdge;
                 } while (edge < 3);
                 ++triIdx;
-                if (!(triIdx < self->numTriangles))
+                if (!(triIdx < this->numTriangles))
                     break;
             }
         }
@@ -325,13 +322,13 @@ float* BSNavmeshBounds::DistanceFromPointToBounds(float* out /* src: GUESS (medi
     }
 
     float pointX = point[0];  // src: GUESS (medium)
-    float boxMinX = self->unk00;  // src: GUESS (medium)
-    if (pointX < boxMinX || pointX > self->maxX || point[1] < self->minY ||
-        point[1] > self->maxY || point[2] < self->minZ ||
-        point[2] > self->maxZ) {
+    float boxMinX = this->boundingBoxMin.x;  // src: GUESS (medium)
+    if (pointX < boxMinX || pointX > this->boundingBoxMax.x || point[1] < this->boundingBoxMin.y ||
+        point[1] > this->boundingBoxMax.y || point[2] < this->boundingBoxMin.z ||
+        point[2] > this->boundingBoxMax.z) {
         float dx;  // src: GUESS (medium)
         float dy;  // src: GUESS (medium)
-        float boxMaxX = self->maxX;  // src: GUESS (medium)
+        float boxMaxX = this->boundingBoxMax.x;  // src: GUESS (medium)
         if (pointX <= boxMaxX) {
             if (pointX >= boxMinX)
                 dx = 0.0f;
@@ -341,9 +338,9 @@ float* BSNavmeshBounds::DistanceFromPointToBounds(float* out /* src: GUESS (medi
             dx = pointX - boxMaxX;
         }
         float pointY = point[1];  // src: GUESS (medium)
-        float boxMaxY = self->maxY;  // src: GUESS (medium)
+        float boxMaxY = this->boundingBoxMax.y;  // src: GUESS (medium)
         if (pointY <= boxMaxY) {
-            float boxMinY = self->minY;  // src: GUESS (medium)
+            float boxMinY = this->boundingBoxMin.y;  // src: GUESS (medium)
             if (pointY >= boxMinY)
                 dy = 0.0f;
             else
@@ -352,9 +349,9 @@ float* BSNavmeshBounds::DistanceFromPointToBounds(float* out /* src: GUESS (medi
             dy = pointY - boxMaxY;
         }
         float pointZ = point[2];  // src: GUESS (medium)
-        float boxMaxZ = self->maxZ;  // src: GUESS (medium)
+        float boxMaxZ = this->boundingBoxMax.z;  // src: GUESS (medium)
         if (pointZ <= boxMaxZ) {
-            float boxMinZ = self->minZ;  // src: GUESS (medium)
+            float boxMinZ = this->boundingBoxMin.z;  // src: GUESS (medium)
             if (pointZ >= boxMinZ) {
                 out[0] = dx;
                 ((Struct_1411ec460_out*)out)->unk08 = 0;

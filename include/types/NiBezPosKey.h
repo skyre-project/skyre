@@ -10,7 +10,7 @@
 struct BSStream;  // classhdr: method type
 struct NiStream;  // classhdr: method type
 struct NiBezPosKey {
-    static SKD_METHOD void* CreateFromStream(BSStream* self /* src: GUESS (medium) */, unsigned int count /* src: GUESS (high) */); // sub_140f8e4e0
+    static __declspec(noinline) void* CreateFromStream(BSStream* self /* src: GUESS (medium) */, unsigned int count /* src: GUESS (high) */); // sub_140f8e4e0
     SKD_METHOD void LoadBinary(BSStream* stream /* name src: FO4_PDB */); // sub_140f8e5f0
     static SKD_METHOD void SaveToStream(NiStream* ctx /* src: GUESS (medium) */, void* records__p, unsigned int count /* src: GUESS (high) */); // sub_140f8e630
     static SKD_METHOD void SaveBinary(NiStream* stream /* name src: FO4_PDB */, char* pkKey /* name src: FO4_PDB */); // sub_140f8e6a0

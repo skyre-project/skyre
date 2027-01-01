@@ -1,6 +1,6 @@
 // TESObjectACTI: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectACTI.h
-#include "mem_context.h"
+#include "types/FixedStrings.h"
 #include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/BSFadeNode.h"
@@ -28,6 +28,7 @@
 #include "types/BGSKeyword.h"
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_140279690_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -225,18 +226,10 @@ extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420de1f8[];
 extern "C" char DAT_1420de438[];
 extern "C" void Actor_TrespassAlarm(char* actor, TESObjectREFR* target, char* victim, int crimeId);  // 140683c70
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void FixedStrings_ctor(void* g);  // 140224be0
 extern "C" void BGSAudio_PlayOneShot_598c0(char* self, int zero, float* pos, char* cell);  // 1405598c0
 extern "C" void BGSOpenCloseForm_HandleActivate(long long* a, TESObjectREFR* b);  // 1401d9590
-extern "C" void dtor_14173cf60(void);
-extern "C" int DAT_14219e520;
 extern "C" ProcessLists* DAT_14219e570;
-extern "C" unsigned DAT_14369a278;
-extern "C" char DAT_14219df98[];
-extern "C" char DAT_14219df30[];
 namespace {
 struct RefrPtr {
     char* p;
@@ -271,13 +264,6 @@ struct FixedStr {
 extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s, unsigned flags);  // 140639b90
 extern "C" char* BGSLoadGameBuffer_LoadStringA_37b30(char* self, char* out);  // 140637b30
 extern "C" __int64 UpdateTaggedString(char* self, char* str);  // 14020d150
-namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    ~TagScope() { *p = old; }
-};
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void TESIdleManager_GetBehaviorGraphNameFromModelAnd3D(const char* a1, NiNode* a2, void* a3);  // 1403b9f30
 extern "C" bool TESNPC_GetRootBehaviorGraphName(char* self, void* x);  // 1403be360
@@ -495,15 +481,8 @@ bool TESObjectACTI::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorR
     BGSSoundDescriptorForm* activateSound = this->soundActivate;
     if (activateSound) {
         if (targetNode) {
-            if (StatsMenu_InitSkills_guard > *(int*)(*(char**)((char*)__readgsqword(0x58) + g_tls_index * 8) + 0x2A08)) {
-                crt_Init_thread_header(&StatsMenu_InitSkills_guard);
-                if (StatsMenu_InitSkills_guard == -1) {
-                    FixedStrings_ctor(g_FixedStrings);
-                    crt_atexit(dtor_14173cf60);
-                    crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
-                }
-            }
-            soundNode = (BSFadeNode*)targetNode->GetObjectByName(g_TESObjectACTI_Activate_data);
+            FixedStrings* const strings = QInstance<FixedStrings>();
+            soundNode = (BSFadeNode*)targetNode->GetObjectByName((char*)&strings->attachSound);
             activateSound = this->soundActivate;
         }
         char* positionSource = (char*)&soundNode->world.translate.x;
@@ -608,10 +587,7 @@ __int64 TESObjectACTI::LoadGame(char* apLoadGameBuffer /* name src: FO4_PDB */) 
     if ((((Struct_14027a5f0_apLoadGameBuffer*)apLoadGameBuffer)->changeFlags & 4) != 0) {
         char tempBuf[272];  // src: GUESS (low)
         BGSLoadGameBuffer_LoadStringA_37b30(apLoadGameBuffer, tempBuf);
-        // per-thread slot tag is set around the nested call and restored by TagScope
-        unsigned* tlsSlot = &tls_memContext;  // src: GUESS (low)
-        TagScope tagScope = {tlsSlot, *tlsSlot};  // src: GUESS (low)
-        *tlsSlot = MC_GAME_FORMS;
+        AutoMemContext tag(MC_GAME_FORMS);
         // fullName (BSFixedString) sits at +0x38; pass its address as the name-setter target
         result = UpdateTaggedString((char*)&this->fullName, tempBuf);
     }

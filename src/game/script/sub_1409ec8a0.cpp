@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 extern "C" void EmptyFunction_b7ad0(void* a1, void* a2);  // 1409b7ad0
@@ -66,7 +67,7 @@ struct Container {
                 } while (n);
                 b = buckets;
             }
-            MemoryManager::Instance().Deallocate(b, false);
+            FreeGameBlock(b);
             capacity = 0;
             buckets = nullptr;
         } else {

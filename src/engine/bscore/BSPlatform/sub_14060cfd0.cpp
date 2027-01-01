@@ -7,6 +7,7 @@
 #include "types/MemoryManager.h"
 #include <string.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct InstalledContent;
 
@@ -34,7 +35,7 @@ struct BS {
     BS() : data(0), info(0) {}
     ~BS() {
         if (data) {
-            MemoryManager::Instance().Deallocate(data, false);
+            FreeGameBlock(data);
         }
     }
 };

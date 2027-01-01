@@ -2,6 +2,7 @@
 // sub_140916890: if arg is non-null, fetch manager, lazily init, allocate 16-byte node, fill from arg, register it.
 #include "types/MemoryManager.h"
 #include "types/UIMessageQueue.h"
+#include "free_global_block.h"
 #include "types/InterfaceStrings.h"
 
 namespace {
@@ -45,7 +46,7 @@ struct StringPart_916890 {
         return MemoryManager::Instance().Allocate(size, 0, 0);
     }
     static void operator delete(void* p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
     StringPart_916890(const char* text) {
         data = 0;

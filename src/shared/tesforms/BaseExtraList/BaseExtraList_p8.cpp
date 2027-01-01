@@ -55,6 +55,7 @@
 #include "types/ExtraRoom.h"
 #include "types/BSMultiBoundRoom.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_1401571c0_tlsCache_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -91,15 +92,6 @@ static_assert(sizeof(Struct_1401571c0_tlsCache) == 0x28, "Struct_1401571c0_tlsCa
 extern "C" unsigned _tls_index;
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock /* src: GUESS (high) */);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* lock /* src: GUESS (high) */);  // 140ce3510
-namespace {
-struct LockGuard {
-    void* lock;  // src: GUESS (medium)
-    LockGuard(void* lockPtr /* src: GUESS (medium) */) : lock(lockPtr) {}
-    ~LockGuard() {
-        if (lock) BSReadWriteLock_UnlockForRead(lock);
-    }
-};
-}
 // ExtraFromAlias in sub_140163a10: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 extern "C" char DAT_1417e9a18[];
 extern "C" void* ExtraDataList_Add(char* self, void* arg);  // 14017e0e0
@@ -107,58 +99,6 @@ extern "C" void ExtraDataList_RemoveExtra(BaseExtraList* self, void* a, bool b);
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" void* ExtraFriendHits_GetHitCount(ExtraFriendHits* p);  // 140185260
-namespace {
-// Struct_140164a40_out: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140164a40_out {
-    unsigned char _pad_0[0x4];
-    char unk04;  // 04
-};
-static_assert(sizeof(Struct_140164a40_out) == 0x5, "Struct_140164a40_out layout");
-}
-namespace {
-// Struct_140164a40_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140164a40_entry {
-    unsigned char _pad_0[0x10];
-    int unk10;                          // 10
-    char unk14;                         // 14
-    unsigned char _pad_15[0x3];
-    int unk18;  // 18
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140164a40_entry) == 0x20, "Struct_140164a40_entry layout");
-}
-namespace {
-// Struct_140164a90_outTuple: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140164a90_outTuple {
-    unsigned char _pad_0[0x4];
-    char unk04;  // 04
-};
-static_assert(sizeof(Struct_140164a90_outTuple) == 0x5, "Struct_140164a90_outTuple layout");
-}
-namespace {
-// Struct_140164a90_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140164a90_entry {
-    unsigned char _pad_0[0x10];
-    int unk10;                          // 10
-    char unk14;                         // 14
-    unsigned char _pad_15[0x3];
-    int unk18;  // 18
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140164a90_entry) == 0x20, "Struct_140164a90_entry layout");
-}
-namespace {
-// Struct_140164b80_extra: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140164b80_extra {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
-    char unk14;                         // 14
-    unsigned char _pad_15[0x3];
-    unsigned int unk18;  // 18
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140164b80_extra) == 0x20, "Struct_140164b80_extra layout");
-}
 namespace {
 // Struct_140164ee0_instance: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140164ee0_instance {
@@ -168,40 +108,8 @@ struct Struct_140164ee0_instance {
 static_assert(sizeof(Struct_140164ee0_instance) == 0x30, "Struct_140164ee0_instance layout");
 }
 extern "C" void* BGSLocalizedString_ctor_0d060(long long* out /* src: GUESS (low) */, const char* name /* src: GUESS (low) */);  // 14020d060
-extern "C" int crt_atexit(void (*func /* src: GUESS (low) */)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard /* src: GUESS (low) */);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard /* src: GUESS (low) */);  // 1415a7d0c
 extern "C" void BSFixedString_Release_On_3dc30(void);  // 14173dc30
-extern "C" char DAT_14219e550[];
-extern "C" int DAT_14219e558;
-extern "C" char DAT_141b58020[];
-namespace {
-// Struct_140165460_cell: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140165460_cell {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-};
-static_assert(sizeof(Struct_140165460_cell) == 0x10, "Struct_140165460_cell layout");
-}
-namespace {
-struct AutoLock {
-    void* p;
-    explicit AutoLock(void* l) : p(l) { ((void (*)(void* lock))BSReadWriteLock_LockForRead)(l); }
-    ~AutoLock() {
-        if (p) BSReadWriteLock_UnlockForRead(p);
-    }
-};
-}
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" unsigned DAT_14219e55c;
-namespace {
-struct UnlockGuard {
-    void* p;
-    ~UnlockGuard() {
-        if (p) BSReadWriteLock_UnlockForRead(p);
-    }
-};
-}
 namespace {
 // Struct_1401658a0_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401658a0_holder {
@@ -210,14 +118,6 @@ struct Struct_1401658a0_holder {
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1401658a0_holder) == 0x18, "Struct_1401658a0_holder layout");
-}
-namespace {
-// Struct_1401660c0_resolved: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401660c0_resolved {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1401660c0_resolved) == 0x28, "Struct_1401660c0_resolved layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 namespace {
@@ -380,25 +280,13 @@ float BaseExtraList::GetSettingFloatOrDefault() {
 // Lazy singleton getter: returns object at +0x28 of sub_14017e840 result, else TLS-guarded one-time init of DAT_14219e550.
 void* BaseExtraList::GetDefaultActivateText() {
     SKD_FN(140164ee0);
-    try {
-        ExtraTeleportName* lookupResult = (ExtraTeleportName*)this->GetExtraByType(0xA8);  // src: GUESS (medium)
-        if (lookupResult) {
-            Struct_140164ee0_instance* instance = (Struct_140164ee0_instance*)lookupResult->message;  // src: GUESS (medium) // holder slot +0x10
-            if (instance)
-                return &instance->name;
-        }
-        if (TESNPC_InitializeData_guard <= *(int*)(((char*)((void**)__readgsqword(0x58))[g_tls_index]) + 0x2a08))
-            return g_BGSLocalizedString;
-        crt_Init_thread_header(&TESNPC_InitializeData_guard);
-        if (TESNPC_InitializeData_guard != -1)
-            return g_BGSLocalizedString;
-        BGSLocalizedString_ctor_0d060((long long*)g_BGSLocalizedString, str_Empty_19);
-        crt_atexit(BSFixedString_Release_On_3dc30);
-        crt_Init_thread_footer(&TESNPC_InitializeData_guard);
-        return g_BGSLocalizedString;
-    } catch (...) {
-        throw;
+    ExtraTeleportName* lookupResult = (ExtraTeleportName*)this->GetExtraByType(0xA8);  // src: GUESS (medium)
+    if (lookupResult) {
+        Struct_140164ee0_instance* instance = (Struct_140164ee0_instance*)lookupResult->message;  // src: GUESS (medium) // holder slot +0x10
+        if (instance)
+            return &instance->name;
     }
+    return QEmptyString<BGSLocalizedString>();
 }
 
 // sub_1401658a0  name: ExtraDataList::SetPopOutWhenDisabledByParent  // src: FO4_PDB (order: between 140165870 and 1401658e0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 45, here 56)

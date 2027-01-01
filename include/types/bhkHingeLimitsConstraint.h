@@ -113,12 +113,12 @@ struct bhkHingeLimitsConstraint : public bhkConstraint {
     // flat union member was: const bhkHingeLimitsConstraint_vtbl* vtbl;    // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** Destruct();                       // sub_1410b7a40
+    __declspec(noinline) void** Destruct() noexcept;                       // sub_1410b7a40
     SKD_METHOD uint64_t GetOrCreateCInfo(bool* outIsNull /* src: GUESS (medium) */); // sub_1410b7c50
     __declspec(noinline) void KillCinfo(bool releaseSerializable /* src: GUESS (medium) */);           // sub_1410b7d40
     __declspec(noinline) bhkHingeLimitsConstraint* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_1410b8040
     SKD_METHOD void* Create(void* attachData /* src: GUESS (low) */); // sub_1410b7b50
-    static SKD_METHOD bhkHingeLimitsConstraint* Create_1410b7a80(); // sub_1410b7a80
+    static __declspec(noinline) bhkHingeLimitsConstraint* Create_1410b7a80(); // sub_1410b7a80
     static __declspec(noinline) bhkHingeLimitsConstraint* Create_1410b7e10(); // sub_1410b7e10
 };
 

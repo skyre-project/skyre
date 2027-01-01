@@ -6,6 +6,7 @@
 #include "types/MemoryManager.h"
 #include "d3d11_slots.h"
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -273,7 +274,7 @@ extern "C" long long sub_14101f570(
     // Retail frees the 24->32-bit conversion buffer only here (after the
     // create attempts); every earlier return leaks it.
     if (tempBuf) {
-        MemoryManager::Instance().Deallocate(tempBuf, false);
+        FreeGameBlock(tempBuf);
     }
 
     return (unsigned int)hr;

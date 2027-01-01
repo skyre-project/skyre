@@ -18,6 +18,7 @@
 #include "types/TESObjectBOOK.h"
 #include <stdint.h>
 #include "types/Inventory3DManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -89,7 +90,7 @@ struct BSStrGuard : BSStr {
     __forceinline ~BSStrGuard() {
         const char* p = data;
         if (p) {
-            MemoryManager::Instance().Deallocate((void*)p, false);
+            FreeGameBlock((void*)p);
         }
     }
 };
@@ -98,51 +99,47 @@ struct BSStrGuard : BSStr {
 // sub_1409457b0  name: InventoryMenu::PerformPartialUpdate  // src: LE_MAP (?PerformPartialUpdate@InventoryMenu@@IAEXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.0, 2.1 above the next one)
 long long InventoryMenu::PerformPartialUpdate() {
     SKD_FN(1409457b0);
-    try {
-        ItemList_ClearItems(this->itemList);
-        InventoryChanges* invChanges = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)g_pPlayer);  // src: GUESS (medium)
-        ItemList* itemList = this->itemList;
-        if (invChanges) {
-            TESObjectREFR* owner = invChanges->owner;  // src: GUESS (medium)
-            unsigned handleBits;  // src: GUESS (low)
-            unsigned ownerHandle;  // src: GUESS (low)
-            if (owner)
-                handleBits = *owner->GetHandle(&ownerHandle);
-            else
-                handleBits = BSUntypedPointerHandle_16_10_hNull;
-            unsigned handle = handleBits;  // src: GUESS (medium)
-            char* matchedRef = 0;  // src: GUESS (low)
-            char* refObj = 0;  // src: GUESS (low)
-            BSPointerHandleManagerInterface_GetSmartPointer(&handle, &refObj);
-            Struct_1409457b0_heldRef* heldRef = (Struct_1409457b0_heldRef*)refObj;  // src: GUESS (low)
-            if (heldRef) {
-                if (heldRef->formType == 0x3e)
-                    matchedRef = (char*)heldRef;
-                if (matchedRef)
-                    InventoryChanges_RefreshEnchantedWeapons(matchedRef, invChanges);
+    ItemList_ClearItems(this->itemList);
+    InventoryChanges* invChanges = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)g_pPlayer);  // src: GUESS (medium)
+    ItemList* itemList = this->itemList;
+    if (invChanges) {
+        TESObjectREFR* owner = invChanges->owner;  // src: GUESS (medium)
+        unsigned handleBits;  // src: GUESS (low)
+        unsigned ownerHandle;  // src: GUESS (low)
+        if (owner)
+            handleBits = *owner->GetHandle(&ownerHandle);
+        else
+            handleBits = BSUntypedPointerHandle_16_10_hNull;
+        unsigned handle = handleBits;  // src: GUESS (medium)
+        char* matchedRef = 0;  // src: GUESS (low)
+        char* refObj = 0;  // src: GUESS (low)
+        BSPointerHandleManagerInterface_GetSmartPointer(&handle, &refObj);
+        Struct_1409457b0_heldRef* heldRef = (Struct_1409457b0_heldRef*)refObj;  // src: GUESS (low)
+        if (heldRef) {
+            if (heldRef->formType == 0x3e)
+                matchedRef = (char*)heldRef;
+            if (matchedRef)
+                InventoryChanges_RefreshEnchantedWeapons(matchedRef, invChanges);
+        }
+        InventoryEntryData* entry = (InventoryEntryData*)invChanges->GetInventoryItemAt(0);  // src: GUESS (medium)
+        for (unsigned index = 1; entry; ++index) {  // src: GUESS (medium)
+            if (InventoryEntryData_IsPlayable(entry)) {
+                Struct_1409457b0_listEntry* listEntry = (Struct_1409457b0_listEntry*)Menu_AddListEntry(itemList, entry, &handle);  // src: GUESS (low)
+                ItemList_WriteSoulLevel(entry, &listEntry->gfxValue);
+            } else if (entry) {
+                InventoryEntryData_dtor((Owner*)entry);
+                operator_delete_sized(entry, 0x18);
             }
-            InventoryEntryData* entry = (InventoryEntryData*)invChanges->GetInventoryItemAt(0);  // src: GUESS (medium)
-            for (unsigned index = 1; entry; ++index) {  // src: GUESS (medium)
-                if (InventoryEntryData_IsPlayable(entry)) {
-                    Struct_1409457b0_listEntry* listEntry = (Struct_1409457b0_listEntry*)Menu_AddListEntry(itemList, entry, &handle);  // src: GUESS (low)
-                    ItemList_WriteSoulLevel(entry, &listEntry->gfxValue);
-                } else if (entry) {
-                    InventoryEntryData_dtor((Owner*)entry);
-                    operator_delete_sized(entry, 0x18);
-                }
-                entry = (InventoryEntryData*)invChanges->GetInventoryItemAt(index);
-            }
-            if (heldRef) {
-                unsigned refCount = (unsigned)_InterlockedExchangeAdd((volatile long*)((Struct_1409457b0_heldRef_2*)heldRef)->refCount, -1) - 1;  // src: GUESS (high)
-                if ((refCount & 0x3FF) == 0)
-                    return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&heldRef->unk20)->DeleteThis)(&heldRef->unk20);
-            }
-            return 0;
+            entry = (InventoryEntryData*)invChanges->GetInventoryItemAt(index);
+        }
+        if (heldRef) {
+            unsigned refCount = (unsigned)_InterlockedExchangeAdd((volatile long*)((Struct_1409457b0_heldRef_2*)heldRef)->refCount, -1) - 1;  // src: GUESS (high)
+            if ((refCount & 0x3FF) == 0)
+                return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&heldRef->unk20)->DeleteThis)(&heldRef->unk20);
         }
         return 0;
-    } catch (...) {
-        throw;
     }
+    return 0;
 }
 
 // sub_140945bf0  name: InventoryMenu::DoItemSelect  // src: LE_MAP (?DoItemSelect@InventoryMenu@@IAEXPBVBGSEquipSlot@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.7, gap 4.8)

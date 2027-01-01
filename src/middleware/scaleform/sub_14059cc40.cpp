@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14059cc40: size a 4-byte-per-texel scratch buffer, fill it from the source by format, and dispatch the update.
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -125,7 +126,7 @@ extern "C" unsigned long long* sub_14059cc40(unsigned long long* imageOut /* src
                 } while (remaining);
             }
         }
-        MemoryManager::Instance().Deallocate(decodedPixels, false);
+        FreeGameBlock(decodedPixels);
         unk34 = imageRequest->imageWidth;
         unk14 = imageRequest->targetWidth;
         needsResize = unk34 != unk14 || imageRequest->imageHeight != imageRequest->targetHeight;

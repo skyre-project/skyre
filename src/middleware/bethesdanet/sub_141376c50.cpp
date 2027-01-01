@@ -39,33 +39,29 @@ extern "C" void bnet_Request_AddMaskedResponseField(void* self, void* p);  // 14
 extern "C" void bnet_AddMaskedField(void* self, void* p);  // 1413d4490
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_141376c50(bnet::JsonRequest* self, Struct_141376c50_a2* object /* src: GUESS (low) */, void** callbackRef /* src: GUESS (medium) */) {
-    try {
-        bool hasLargeHeaders = object->maskedTextCount != 0 || object->maskedFieldCount != 0 ||
-                               object->maskedResponseCount != 0 || object->extraMaskedCount != 0;
-        bnet_Request_ctor_d3800(self, object->host, object->port, object->path,
-                                object->unk00, false, hasLargeHeaders, true);
-        bnet::SetVtbl(self, bnet_HttpRequest_void_t_vftable);
-        JsonWriter_ctor_ffec0(bnet::WriterOf(self));
-        self->callback.object = callbackRef[0];
-        self->callback.deleter = (void (*)(void*))callbackRef[1];
-        callbackRef[0] = 0;
-        callbackRef[1] = 0;
-        self->error = 0;
-        void* acceptType = wstr_ApplicationJson;
-        bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &acceptType);
-        bnet::SetVtbl(self, DAT_141afba30);
-        bnet_Request_AddHeaders(self, &object->headers);
-        for (char* i = (char*)&object->maskedTexts; i < (char*)&object->maskedTexts + 0x30 * object->maskedTextCount; i += 0x30)
-            bnet_Request_AddMaskedField_d4330((long long)self, i + 0x10);
-        for (char* j = (char*)&object->maskedFields; j < (char*)&object->maskedFields + 0x30 * object->maskedFieldCount; j += 0x30)
-            bnet_Request_AddMaskedField(self, j + 0x10);
-        for (char* k = (char*)&object->maskedResponseFields; k < (char*)&object->maskedResponseFields + 0x30 * object->maskedResponseCount; k += 0x30)
-            bnet_Request_AddMaskedResponseField(self, k + 0x10);
-        for (char* m = (char*)&object->extraMaskedFields; m < (char*)&object->extraMaskedFields + 0x30 * object->extraMaskedCount; m += 0x30)
-            bnet_AddMaskedField(self, m + 0x10);
-        return self;
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_141376c50(bnet::JsonRequest* self, Struct_141376c50_a2* object /* src: GUESS (low) */, void** callbackRef /* src: GUESS (medium) */) throw(...) {
+    bool hasLargeHeaders = object->maskedTextCount != 0 || object->maskedFieldCount != 0 ||
+                           object->maskedResponseCount != 0 || object->extraMaskedCount != 0;
+    bnet_Request_ctor_d3800(self, object->host, object->port, object->path,
+                            object->unk00, false, hasLargeHeaders, true);
+    bnet::SetVtbl(self, bnet_HttpRequest_void_t_vftable);
+    JsonWriter_ctor_ffec0(bnet::WriterOf(self));
+    self->callback.object = callbackRef[0];
+    self->callback.deleter = (void (*)(void*))callbackRef[1];
+    callbackRef[0] = 0;
+    callbackRef[1] = 0;
+    self->error = 0;
+    void* acceptType = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &acceptType);
+    bnet::SetVtbl(self, DAT_141afba30);
+    bnet_Request_AddHeaders(self, &object->headers);
+    for (char* i = (char*)&object->maskedTexts; i < (char*)&object->maskedTexts + 0x30 * object->maskedTextCount; i += 0x30)
+        bnet_Request_AddMaskedField_d4330((long long)self, i + 0x10);
+    for (char* j = (char*)&object->maskedFields; j < (char*)&object->maskedFields + 0x30 * object->maskedFieldCount; j += 0x30)
+        bnet_Request_AddMaskedField(self, j + 0x10);
+    for (char* k = (char*)&object->maskedResponseFields; k < (char*)&object->maskedResponseFields + 0x30 * object->maskedResponseCount; k += 0x30)
+        bnet_Request_AddMaskedResponseField(self, k + 0x10);
+    for (char* m = (char*)&object->extraMaskedFields; m < (char*)&object->extraMaskedFields + 0x30 * object->extraMaskedCount; m += 0x30)
+        bnet_AddMaskedField(self, m + 0x10);
+    return self;
 }

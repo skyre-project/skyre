@@ -30,14 +30,6 @@ struct Struct_140f76330_keyData_b {
 }
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141a57288[];
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" void NiBoolInterpolator_ctor_75ae0(NiBoolInterpolator* self, char initFlag /* src: GUESS (low) */);  // 140f75ae0
 extern "C" unsigned long long NiBoolKey_GenInterp(float time, char* keys, int keyType, unsigned int count, int* lastIndex, unsigned char keySize);  // 140f8fe00
 extern "C" unsigned char DAT_141a55908;
@@ -54,21 +46,28 @@ static_assert(sizeof(Struct_140f761f0_base) == 0x76C, "Struct_140f761f0_base lay
 }
 // 140cde250
 
-// sub_140f760b0  name: NiBoolTimelineInterpolator::CreateClone  // src: FO4_PDB (NiBoolTimelineInterpolator::CreateClone, vttail_end sim 0.67)
-// Allocates and initializes an NiBoolTimelineInterpolator under a TLS tag scope, calls sub_140f75760, returns the object.
-NiBoolTimelineInterpolator* NiBoolTimelineInterpolator::Create(void* initData /* src: GUESS (low) */) {
-    SKD_FN(140f760b0);
-    TagScope tg((int*)&tls_memContext, 0x3F);  // src: GUESS (low)
-    NiBoolTimelineInterpolator* memBlock = (NiBoolTimelineInterpolator*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
-    NiBoolTimelineInterpolator* interp = memBlock;  // src: GUESS (medium)
-    if (memBlock) {
+namespace made {
+namespace {
+struct NiBoolTimelineInterpolator_2 : NewObject<0x38> {
+    __forceinline NiBoolTimelineInterpolator_2() {
+        ::NiBoolTimelineInterpolator* memBlock = (::NiBoolTimelineInterpolator*)this;  // src: GUESS (medium)
+        ::NiBoolTimelineInterpolator* interp = memBlock;  // src: GUESS (low)
         memBlock->Construct_140f75a80(0);
         (*(void**)(interp)) = NiBoolTimelineInterpolator_vftable;
         interp->previousIdx = 0;
         interp->previousValue = 0;
-    } else {
-        interp = 0;
     }
+};
+}
+}  // namespace made
+
+// sub_140f760b0  name: NiBoolTimelineInterpolator::CreateClone  // src: FO4_PDB (NiBoolTimelineInterpolator::CreateClone, vttail_end sim 0.67)
+// Allocates and initializes an NiBoolTimelineInterpolator under a TLS tag scope, calls sub_140f75760, returns the object.
+NiBoolTimelineInterpolator* NiBoolTimelineInterpolator::Create(void* initData /* src: GUESS (low) */) {
+    SKD_FN(140f760b0);
+    AutoMemContext context(MC_GB_ANIMATION);
+    NiBoolTimelineInterpolator* memBlock = (NiBoolTimelineInterpolator*)new made::NiBoolTimelineInterpolator_2;  // src: GUESS (medium)
+    NiBoolTimelineInterpolator* interp = memBlock;  // src: GUESS (low)
     this->CopyMembers(interp, (long long)initData);  // src: GUESS (low)
     return interp;  // src: GUESS (low)
 }

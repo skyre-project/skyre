@@ -113,11 +113,11 @@ struct bhkPointToPathConstraint : public bhkConstraint {
 
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) void** Destruct();                       // sub_141103ac0
-    SKD_METHOD void* CreateAndAttachChild(void* arg /* src: GUESS (low) */); // sub_141103bd0
+    __declspec(noinline) void* CreateAndAttachChild(void* arg /* src: GUESS (low) */); // sub_141103bd0
     SKD_METHOD long long GetOrCreateSerializable(bool* wasNull /* src: GUESS (high) */); // sub_141103cd0
     SKD_METHOD void ReleaseSerializable(char release /* src: GUESS (medium) */); // sub_141103dc0
     SKD_METHOD bhkPointToPathConstraint* DeletingDtor(int flags /* src: GUESS (medium) */) noexcept;       // sub_141103fd0
-    static SKD_METHOD bhkPointToPathConstraint* Create_141103b00(); // sub_141103b00
+    static __declspec(noinline) bhkPointToPathConstraint* Create_141103b00(); // sub_141103b00
 };
 
 static_assert(sizeof(bhkPointToPathConstraint) == 0x20, "bhkPointToPathConstraint layout");

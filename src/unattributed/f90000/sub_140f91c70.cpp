@@ -10,42 +10,16 @@
 
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void sub_140f8fcb0(void* elem, NiStream* ctx);
-extern "C" void ReturnArgument_920e0(void* p);  // 140f920e0
-extern "C" void EmptyFunction_920f0(void* p);  // 140f920f0
 
-extern "C" void* sub_140f91c70(BSStream* self /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
-    u64 countCopy = count;  // src: GUESS (medium)
-    u64 remaining = count;  // src: GUESS (medium)
-    u64 overflowHi;  // src: GUESS (low)
-    // Element byte size = count * 8, clamped to all-ones on overflow.
-    unsigned long long byteSize = _umul128(count, 8, &overflowHi);  // src: GUESS (medium)
-    if (overflowHi)
-        byteSize = ~0ULL;
-    // Add an 8-byte count prefix, clamped on overflow.
-    unsigned long long allocSize = byteSize + 8;  // src: GUESS (medium)
-    if (allocSize < byteSize)
-        allocSize = ~0ULL;
-    unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium)
-    char* elems;  // src: GUESS (medium)
-    if (block) {
-        // Layout: block[0] holds the count, elements start right after it.
-        *block = countCopy;
-        elems = (char*)(block + 1);
-        EHVectorConstructorIterator(elems, 8, countCopy, ReturnArgument_920e0, EmptyFunction_920f0);  // src: GUESS (low)
-    } else {
-        elems = 0;
-    }
-    if (count) {
-        char* cursor = elems;  // src: GUESS (medium)
-        do {
-            sub_140f8fcb0(cursor, self);
-            cursor += 8;
-            --remaining;
-        } while (remaining);
-    }
-    return elems;  // src: GUESS (low)
+MADE_BY_ARRAY(Element_140f920e0, 0x8, 140f920e0, 140f920f0);
+
+extern "C" void* sub_140f91c70(BSStream* self /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) throw(...) {
+    made::Element_140f920e0* elements = new made::Element_140f920e0[count];
+    for (unsigned int i = 0; i < count; i++)
+        sub_140f8fcb0((void*)&elements[i], self);
+    return elements;
 }

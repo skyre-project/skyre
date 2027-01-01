@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include "types/BSStaticStringT260.h"
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -66,9 +67,9 @@ extern "C" void sub_140648b40(const char* name /* src: GUESS (medium) */, s64* o
     BSFixedString_MoveAssign(out_path, result_path);
     BSFixedString_Release(&out_ptr);
     if (ext_text) {
-        MemoryManager::Instance().Deallocate(ext_text, false);
+        FreeGameBlock(ext_text);
     }
     if (base_text) {
-        MemoryManager::Instance().Deallocate(base_text, false);
+        FreeGameBlock(base_text);
     }
 }

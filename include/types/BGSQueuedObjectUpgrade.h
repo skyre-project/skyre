@@ -41,10 +41,10 @@ struct BGSQueuedObjectUpgrade : public BGSQueuedTerrainUpdate {
     int8_t cancelled;                         // 14  std::int8_t  // src: FO4_PDB (confidence: medium) BGSQueuedObjectUpgrade::bCancelled (set by Cancel, as in the related queued tasks)
     unsigned char _pad_15[0x3];
     uint8_t newBlocks[32];                    // 18  std::uint8_t [0x20]  // src: FO4_PDB +0x18 (old: unk18)
-    uint8_t unk38;                            // 38  std::uint8_t
-    uint8_t unk39;                            // 39  std::uint8_t
-    uint8_t unk3A;                            // 3A  std::uint8_t
-    uint8_t unk3B;                            // 3B  std::uint8_t
+    uint8_t isFirstEnabled;                   // 38  std::uint8_t  // src: GUESS (confidence: low) (the name its methods used for it)
+    uint8_t isSecondEnabled;                  // 39  std::uint8_t  // src: GUESS (confidence: low) (the name its methods used for it)
+    uint8_t isThirdEnabled;                   // 3A  std::uint8_t  // src: GUESS (confidence: low) (the name its methods used for it)
+    uint8_t isFourthEnabled;                  // 3B  std::uint8_t  // src: GUESS (confidence: low) (the name its methods used for it)
     unsigned char _pad_3C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -61,7 +61,7 @@ static_assert(offsetof(BGSQueuedObjectUpgrade, node) == 0x08, "BGSQueuedObjectUp
 static_assert(offsetof(BGSQueuedObjectUpgrade, unk10) == 0x10, "BGSQueuedObjectUpgrade layout");
 static_assert(offsetof(BGSQueuedObjectUpgrade, cancelled) == 0x14, "BGSQueuedObjectUpgrade layout");
 static_assert(offsetof(BGSQueuedObjectUpgrade, newBlocks) == 0x18, "BGSQueuedObjectUpgrade layout");
-static_assert(offsetof(BGSQueuedObjectUpgrade, unk38) == 0x38, "BGSQueuedObjectUpgrade layout");
-static_assert(offsetof(BGSQueuedObjectUpgrade, unk39) == 0x39, "BGSQueuedObjectUpgrade layout");
-static_assert(offsetof(BGSQueuedObjectUpgrade, unk3A) == 0x3A, "BGSQueuedObjectUpgrade layout");
-static_assert(offsetof(BGSQueuedObjectUpgrade, unk3B) == 0x3B, "BGSQueuedObjectUpgrade layout");
+static_assert(offsetof(BGSQueuedObjectUpgrade, isFirstEnabled) == 0x38, "BGSQueuedObjectUpgrade layout");
+static_assert(offsetof(BGSQueuedObjectUpgrade, isSecondEnabled) == 0x39, "BGSQueuedObjectUpgrade layout");
+static_assert(offsetof(BGSQueuedObjectUpgrade, isThirdEnabled) == 0x3A, "BGSQueuedObjectUpgrade layout");
+static_assert(offsetof(BGSQueuedObjectUpgrade, isFourthEnabled) == 0x3B, "BGSQueuedObjectUpgrade layout");

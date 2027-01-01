@@ -18,7 +18,7 @@ struct CombatBehaviorAcquireResource {
     SKD_METHOD __int64 SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */); // sub_140872390
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
+    void* resource;                          // 00  // src: GUESS (confidence: low) (the name its methods used for it)
     int32_t priority;                        // 08  // src: FO4_PDB (confidence: medium) (CombatBehaviorAcquireResource::uiPriority)
     int32_t flags;                           // 0C  // src: FO4_PDB (confidence: medium) (CombatBehaviorAcquireResource::Flags)
     void* childThread;                       // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorAcquireResource::pChildThread)

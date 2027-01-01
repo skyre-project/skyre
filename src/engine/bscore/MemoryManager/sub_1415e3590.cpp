@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -48,7 +49,7 @@ extern "C" void sub_1415e3590(u64* totalSize /* src: GUESS (medium) */) {
         }
         if (nameHeapPtr) {
             // Lazily initialise the allocator once before freeing the name
-            MemoryManager::Instance().Deallocate(nameHeapPtr, false);
+            FreeGameBlock(nameHeapPtr);
             nameStr = nullptr;
         }
         ++frameSlot;

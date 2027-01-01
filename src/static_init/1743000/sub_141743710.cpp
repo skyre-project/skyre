@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_1431a4280;
 
-extern "C" void sub_141743710() {
-    try {
-        event_source::DestroyAtExit(Inventory_GetEventSource_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_141743710() throw(...) {
+    event_source::DestroyAtExit(Inventory_GetEventSource_static_data);
 }

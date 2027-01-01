@@ -3,6 +3,7 @@
 // Walks a singly linked list at *a1, releasing each node's owned blocks and the node itself (size 0x38), then nulls *a1.
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -29,11 +30,11 @@ extern "C" void sub_140126bc0(void** a1) {
         do {
             unk30 = object->next;
             char* unk18 = object->buffer;
-            MemoryManager::Instance().Deallocate(unk18, false);
+            FreeGameBlock(unk18);
             ReleaseMenuTexture((void**)&object->texture);
             char* unk08 = object->nameBuffer;
             if (unk08) {
-                MemoryManager::Instance().Deallocate(unk08, false);
+                FreeGameBlock(unk08);
                 object->nameBuffer = nullptr;
             }
             operator_delete_sized(object, 0x38);

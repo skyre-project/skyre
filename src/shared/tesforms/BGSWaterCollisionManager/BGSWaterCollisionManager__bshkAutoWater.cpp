@@ -10,19 +10,12 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 #include "havok_b_delete.h"
+#include "second_base.h"
 
 namespace {
 // Struct_140527480_x_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140527480_x_el {
     unsigned char unk00[0x10];  // 00
-};
-}
-
-namespace {
-// Struct_140527480_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140527480_self {
-    char* owner;                        // 00  src: GUESS (low)
-    unsigned char _pad_8[0x118];        // 08
 };
 }
 
@@ -202,7 +195,7 @@ void BGSWaterCollisionManager__bshkAutoWater::removeOverlappingCollidable(void* 
 // The retail type-filter branch (a flag byte in the stack object that is always 0 on this path) is dead and omitted.
 void BGSWaterCollisionManager__bshkAutoWater::RefreshCollisionItems(float f /* src: GUESS (low) */) {
     SKD_FN(140527480);
-    BGSWaterCollisionManager__BGSWaterUpdateI* self = (BGSWaterCollisionManager__BGSWaterUpdateI*)(void*)this;
+    const WholeObject<BGSWaterCollisionManager__bshkAutoWater, 0x130> self(this);  // called through the BGSWaterCollisionManager::BGSWaterUpdateI part at 130
     unsigned n = self->collisionEntries.size;  // src: GUESS (medium)
     ScrapArr arr;  // src: GUESS (medium)
     arr.alloc = 0;
@@ -217,7 +210,7 @@ void BGSWaterCollisionManager__bshkAutoWater::RefreshCollisionItems(float f /* s
     BSTArrayBase_InitialReserve(hdr, &reserveFunctor, n, 8);
     reserveFunctor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     for (unsigned long long off = 0, c = n; c; off += 8, --c) {  // src: GUESS (medium)
-        Struct_140527480_entry* entry = (Struct_140527480_entry*)*(char**)(*(char**)&self->collisionEntries + off);  // src: GUESS (medium)
+        Struct_140527480_entry* entry = (Struct_140527480_entry*)*(char**)((char*)self->collisionEntries.data + off);  // src: GUESS (medium)
         unsigned cnt = entry->count;  // src: GUESS (medium)
         if (!cnt)
             continue;
@@ -237,18 +230,17 @@ void BGSWaterCollisionManager__bshkAutoWater::RefreshCollisionItems(float f /* s
     }
     unsigned cnt = hdr[0];  // src: GUESS (medium)
     if (cnt) {
-        Struct_140527480_owner* owner = (Struct_140527480_owner*)((Struct_140527480_self*)self)[-1].owner;  // src: GUESS (medium)
+        Struct_140527480_owner* owner = (Struct_140527480_owner*)self->world;  // src: GUESS (medium)
         if (owner) {
             char* lk = (char*)owner->world;  // src: GUESS (medium)
             if (lk)
                 bhkWorld_LockForWrite(lk);
         }
-        char* prim = (char*)self - 0x130;  // src: GUESS (high)
         for (unsigned long long off = 0; cnt; off += 8, --cnt) {
             Opaque_140527480_item* item = (Opaque_140527480_item*)*(void**)(arr.data + off);  // src: GUESS (medium)
-            Struct_140527480_r* r = (Struct_140527480_r*)((unsigned char* (*)(char*, void**, void*))(*(const BGSWaterCollisionManager__bshkAutoWater_vtbl**)prim)->isOverlappingCollidableAdded)(prim, (void**)&arrRef, item);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
+            Struct_140527480_r* r = (Struct_140527480_r*)((unsigned char* (*)(char*, void**, void*))(*(const BGSWaterCollisionManager__bshkAutoWater_vtbl**)self)->isOverlappingCollidableAdded)((char*)self, (void**)&arrRef, item);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
             if (r->isAccepted == 0)
-                ((void (*)(char*, void*))(*(const BGSWaterCollisionManager__bshkAutoWater_vtbl**)prim)->removeOverlappingCollidable)(prim, item);  // class: GUESS (confidence: medium) (read, not recorded)
+                ((void (*)(char*, void*))(*(const BGSWaterCollisionManager__bshkAutoWater_vtbl**)self)->removeOverlappingCollidable)((char*)self, item);  // class: GUESS (confidence: medium) (read, not recorded)
         }
         if (owner) {
             char* lk = (char*)owner->world;  // src: GUESS (medium)
@@ -256,7 +248,7 @@ void BGSWaterCollisionManager__bshkAutoWater::RefreshCollisionItems(float f /* s
                 bhkWorld_UnlockForWrite(lk);
         }
     }
-    BGSWaterCollisionManager_ProcessWaterCollisions(self, f);
+    BGSWaterCollisionManager_ProcessWaterCollisions(&static_cast<BGSWaterCollisionManager__BGSWaterUpdateI&>(*self), f);
     if (arr.data) {
         BSScrapArrayAllocator_Deallocate(&arr);
         hdr[0] = 0;
@@ -281,6 +273,6 @@ BGSWaterCollisionManager__bshkAutoWater* BGSWaterCollisionManager__bshkAutoWater
 // sub_140527a68: adjuster thunk (-0x130) forwarding to sub_140527ac0
 BGSWaterCollisionManager__bshkAutoWater* BGSWaterCollisionManager__bshkAutoWater::Destruct_140527a68(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140527a68);
-    BGSWaterCollisionManager__bshkAutoWater* subobject = this;
-    return BGSWaterCollisionManager_bshkAutoWater_delete((char*)subobject - 0x130, deleteFlags);
+    const WholeObject<BGSWaterCollisionManager__bshkAutoWater, 0x130> self(this);  // called through the BGSWaterCollisionManager::BGSWaterUpdateI part at 130
+    return BGSWaterCollisionManager_bshkAutoWater_delete(self, deleteFlags);
 }

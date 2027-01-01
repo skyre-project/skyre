@@ -116,8 +116,8 @@ struct BSDecalPlacementVectorExtraData : public NiIntegerExtraData {
     SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1410016e0
     SKD_METHOD unsigned short* CopyMembers(BSDecalPlacementVectorExtraData* dest /* src: GUESS (medium) */, NiCloningProcess* ctx /* src: GUESS (low) */); // sub_1410009b0
     SKD_METHOD void Destruct();                         // sub_1410010e0
-    static SKD_METHOD BSDecalPlacementVectorExtraData* CreateClone_141000fb0(); // sub_141000fb0
-    static SKD_METHOD BSDecalPlacementVectorExtraData* CreateClone_141001200(); // sub_141001200
+    static __declspec(noinline) BSDecalPlacementVectorExtraData* CreateClone_141000fb0(); // sub_141000fb0
+    static __declspec(noinline) BSDecalPlacementVectorExtraData* CreateClone_141001200(); // sub_141001200
     SKD_METHOD long long CacheDecalPlacementVectorGroup_01190();         // sub_141001190
     SKD_METHOD unsigned int TraverseSceneGraphForDecalTarget(BSDecalPlacementVectorExtraData* target /* src: GUESS (low) */); // sub_1410012c0
 };

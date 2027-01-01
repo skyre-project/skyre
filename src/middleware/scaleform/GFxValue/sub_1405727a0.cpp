@@ -8,6 +8,7 @@
 #include "types/MessageBoxData.h"
 #include "types/ContentMenu__errorCallback.h"
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -106,7 +107,7 @@ __forceinline void* poolAlloc(unsigned size) {
     return MemoryManager::Instance().Allocate(size, 0, false);
 }
 __forceinline void poolFree(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 struct TextHolder {

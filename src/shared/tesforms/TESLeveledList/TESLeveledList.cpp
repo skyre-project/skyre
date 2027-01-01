@@ -13,6 +13,7 @@
 #include <new>
 #include "types/TESForm.h"
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -98,7 +99,7 @@ struct PtrSlot {
         return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete[](void* p) noexcept {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 };
 }
@@ -144,7 +145,7 @@ void TESLeveledList::ClearEntries() {
     *(unsigned long long*)&this->entries = 0;
     this->numEntries = 0;
     Opaque_1401e8970_unk18Data* unk18Data = (Opaque_1401e8970_unk18Data*)this->scriptAddedEntries;  // src: GUESS (low)
-    MemoryManager::Instance().Deallocate(unk18Data, false);
+    FreeGameBlock(unk18Data);
     this->scriptAddedEntries = nullptr;
     this->scriptAddedCount = 0;
 }
@@ -277,7 +278,7 @@ void TESLeveledList::AddScriptAddedLeveledObject(TESForm* form /* src: GUESS (hi
         newArr[this->scriptAddedCount].p = item;
         ++this->scriptAddedCount;
         this->scriptAddedEntries = newArr;
-        MemoryManager::Instance().Deallocate(oldArr, false);
+        FreeGameBlock(oldArr);
         // vfunc slot 0x0A (+0x50) is AddChange; flag 0x80000000 marks the form as changed
         form->AddChange(0x80000000u);
     }
@@ -338,7 +339,7 @@ void TESLeveledList::LoadGame(char* stream__p /* src: GUESS (medium) */) {
                         crt_memcpy_s_0c240(newArr, oldBytes + 8, oldArr, oldBytes);
                         ((char**)newArr)[(this->scriptAddedCount)++] = entry;
                         this->scriptAddedEntries = newArr;
-                        MemoryManager::Instance().Deallocate(oldArr, false);
+                        FreeGameBlock(oldArr);
                         owner->AddChange(0x80000000u);
                     }
                 }

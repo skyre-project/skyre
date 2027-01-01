@@ -25,6 +25,7 @@
 #include <stdlib.h>
 #include <errno.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -683,7 +684,7 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
                 msgData->bodyText.size = 0;
             }
             if (oldStr != curStr && oldStr) {
-                MemoryManager::Instance().Deallocate(oldStr, false);
+                FreeGameBlock(oldStr);
             }
         }
 

@@ -2,6 +2,7 @@
 // sub_141086910: look up 32-bit field from 12-byte entry indexed by top byte of id
 #include <stdint.h>
 #include "types/hkPackedNiTriStripsShape.h"
+#include "second_base.h"
 
 
 namespace {
@@ -18,8 +19,9 @@ struct SubTable {
 };
 }
 
-extern "C" uint32_t sub_141086910(hkPackedNiTriStripsShape* lookupOwner /* src: GUESS (low) */, uint32_t tagValue /* src: GUESS (low) */) {
-    SubTable* tbl = (SubTable*)lookupOwner->meshData;
+extern "C" uint32_t sub_141086910(void* basePart /* src: GUESS (low) */, uint32_t tagValue /* src: GUESS (low) */) {
+    const WholeObject<hkPackedNiTriStripsShape, 0x20> self(basePart);  // called through the hkpShapeContainer part at 20
+    SubTable* tbl = (SubTable*)self->meshData;
     uint32_t idx = tagValue >> 24;
     if (idx >= tbl->count)
         return 0;

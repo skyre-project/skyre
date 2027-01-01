@@ -73,4 +73,11 @@ struct BGSPackageDataBasicTemplate : public BGSNamedPackageData {
 };
 
 static_assert(sizeof(BGSPackageDataBasicTemplate) == 0x10, "BGSPackageDataBasicTemplate layout");
+
+// The instance for a reference (first template argument IAITarget), see BGSNamedPackageData_TwoBases.
+struct BGSPackageDataBasicTemplate_TwoBases : BGSNamedPackageData_TwoBases {
+    uint32_t targetHandle;                    // 18  std::uint32_t  // src: GUESS (confidence: medium) (BSPointerHandle<TESObjectREFR>, from the template argument)
+    uint32_t pad1C;                           // 1C  std::uint32_t
+};
+static_assert(sizeof(BGSPackageDataBasicTemplate_TwoBases) == 0x20, "BGSPackageDataBasicTemplate_TwoBases layout");
 static_assert(offsetof(BGSPackageDataBasicTemplate, nameAndFlags) == 0x08, "BGSPackageDataBasicTemplate layout");

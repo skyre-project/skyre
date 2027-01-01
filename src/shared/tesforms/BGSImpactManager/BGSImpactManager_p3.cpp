@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include "types/Character.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -87,7 +88,7 @@ long long BGSImpactManager::CleanCollisionSoundHistory(int now /* src: GUESS (lo
         node->prev = 0;
         node->next = 0;
         result = 0;
-        MemoryManager::Instance().Deallocate(node, false);
+        FreeGameBlock(node);
         node = (Struct_140642750_node*)next;
     }
     return result;

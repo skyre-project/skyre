@@ -32,21 +32,13 @@ struct Struct_1408daef0_ref {
 };
 static_assert(sizeof(Struct_1408daef0_ref) == 0x104, "Struct_1408daef0_ref layout");
 }
-namespace {
-// Struct_1408daef0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408daef0_self {
-    Struct_1408daef0_unk00* destination;  // 00  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408daef0_self) == 0x8, "Struct_1408daef0_self layout");
-}
 
 // sub_1408daef0  name: CombatPathRequestFlight::SetupRequest  // src: FO4_PDB (order: between 1408da800 and 1408db060; position, same number of functions between, several like it, taken in order, 2 direct neighbours paired; FO4 size 47, here 61)
 // sub_1408daef0: with a temporary reference on the object at (*a)+0x118: obj+0x100 = b->dword10. Leaf, from the retail
 // asm (retail only guards the reference increment with the null test, kept).
 void CombatPathRequestFlight::SetupRequest(CombatPathT* source /* src: GUESS (low) */) {
     SKD_FN(1408daef0);
-    Struct_1408daef0_self* self /* src: GUESS (medium) */ = (Struct_1408daef0_self*)this;
-    Struct_1408daef0_ref* ref = (self->destination)->unk118;  // src: GUESS (medium) held object, temporary reference
+    Struct_1408daef0_ref* ref = ((Struct_1408daef0_unk00*)this->destination)->unk118;  // src: GUESS (medium) held object, temporary reference
     if (ref)
         _InterlockedIncrement((volatile long*)((Struct_1408daef0_ref_2*)ref)->refCount);
     ref->actor = source->actor;

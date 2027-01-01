@@ -140,15 +140,6 @@ struct Struct_14158c1a0_a1 {
 }
 
 namespace {
-// Struct_1415652a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415652a0_self {
-    unsigned char _pad_0[0x111];
-    char isComputeShader;  // 111  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415652a0_self) == 0x112, "Struct_1415652a0_self layout");
-}
-
-namespace {
 // Struct_141540db0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141540db0_this {
     unsigned char _pad_0[0x18];
@@ -244,7 +235,9 @@ extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
 #include "types/ImageSpaceManager.h"
 #include "global_names.h"  // global names
 #include "types/BSGraphics__Renderer.h"
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
+#include "second_base.h"
+#include "singletons.h"
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" float BSGraphics_Renderer_UpdateViewPort(void* unused, int width, unsigned int height, char skipScale);  // 141009960
 extern "C" void BSGraphics_Renderer_ApplyState(long long self, char flag);  // 14100a050
 extern "C" void BSGraphics_Renderer_SetClearColor(void* self, float r, float g, float b, float a);  // 14100a3f0
@@ -268,12 +261,7 @@ extern "C" void sub_14158bec0(char* self, void* record);
 extern "C" void BSImagespaceShader_UpdateConstantBuffer_8bfb0(char* self, void* record);  // 14158bfb0
 extern "C" void sub_14158c0a0(char* self, void* src);
 extern "C" void BSImagespaceShader_UpdateConstantBuffer_8c1a0(char* self, void* record);  // 14158c1a0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" float crt_powf(float x, float y);  // 1415a98ca
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" __m128 DAT_141b44ea0;
 extern "C" unsigned int DAT_1420cfc00;
 extern "C" unsigned int DAT_1420cfc04;
@@ -322,8 +310,6 @@ extern "C" int DAT_1420d89a0;
 extern "C" float DAT_1420d89b8;
 extern "C" float DAT_1420d89d0;
 extern "C" float DAT_1420d89e8;
-extern "C" char DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
 extern "C" uint8_t DAT_143331f72;
 extern "C" uint64_t DAT_143332b00;
 extern "C" uint64_t DAT_143332d10;
@@ -569,7 +555,7 @@ long long BSImagespaceShader::DispatchCopySubRegion() {
             BSGraphics_Renderer_SetCSTextureRenderTarget(BSGraphics_gRenderer, 0, this->vertexShaders.pad08);
         }
     } else {
-        BSGraphics_Renderer_CSSetStructuredBufferUAV(BSGraphics_gRenderer, 0, ((Struct_141540db0_this*)this)->unk18);
+        BSGraphics_Renderer_CSSetStructuredBufferUAV(BSGraphics_gRenderer, 0, (unsigned long long)this->__vftable_BSReloadShaderI_);
         BSGraphics_State_SetShaderResourceSlot(BSGraphics_gRenderer, 0, *(unsigned long long*)&static_cast<NiBoneMatrixSetterI&>(*this));
     }
     BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, &this->vertexShaders.sentinel, 0x20);
@@ -609,16 +595,9 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
         float frustumHeight = camera->viewFrustum.fTop - camera->viewFrustum.fBottom;
         float projScaleY = (1.0f / frustumHeight) + (1.0f / frustumHeight);
 
-        if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-            if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                MersenneTwister_ctor(g_MersenneTwister);
-                crt_atexit(AtExit_SharedRandomGenerator);
-                crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-            }
-        }
+        BSRandom* random = QInstance<BSRandom>();
 
-        unsigned int rng_val = BSRandom_UnsignedInt((unsigned*)g_MersenneTwister, 0xFFFFFFFF);  // src: GUESS (medium)
+        unsigned int rng_val = BSRandom_UnsignedInt(random, 0xFFFFFFFF);  // src: GUESS (medium)
         float randomValue = (float)(int64_t)rng_val * 7.3145906e-10f;
 
         BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, -1, 3, 0, 0);
@@ -1421,10 +1400,10 @@ void* BSImagespaceShader::ReloadShaders() {
 // Sets the active render-state record, updates the shared flag/tag state, runs guarded calls, then tail-calls sub_1415608d0.
 long long BSImagespaceShader::Render(BSTriShape* shape, ImageSpaceShaderParam* param /* src: GUESS (medium) */) {
     SKD_FN(141564e30);
-    ImageSpaceEffect* self /* src: GUESS (medium) */ = (ImageSpaceEffect*)(void*)this;
+    const WholeObject<BSImagespaceShader, 0x90> self(this);  // called through the ImageSpaceEffect part at 90
     char* renderState = param ? (char*)param : g_ImageSpaceShaderParam;  // src: GUESS (medium)
     BSImagespaceShader_GetImagespaceFXMacros_pCurrentParam = renderState;
-    unsigned int resultFlag = sub_1415550b0(*(char**)(*(char**)&self->effectTextures.data));  // src: GUESS (low)
+    unsigned int resultFlag = sub_1415550b0(*(char**)self->effectTextures.data);  // src: GUESS (low)
     ImageSpaceShaderParam* state = (ImageSpaceShaderParam*)BSImagespaceShader_GetImagespaceFXMacros_pCurrentParam;  // src: GUESS (medium)
     unsigned char usesViewport = (unsigned char)(char)state->SLIMode;  // src: GUESS (low)
     if (resultFlag || !g_Main_DrawWorldStandard_flag) {
@@ -1455,12 +1434,11 @@ long long BSImagespaceShader::Render(BSTriShape* shape, ImageSpaceShaderParam* p
         BSGraphics_SetScissorRect(BSGraphics_gRenderer, rangeStart, sharedRange->unk18,
                                   sharedRange->unk14 - rangeStart, sharedRange->unk1C - sharedRange->unk18);
     }
-    BSImagespaceShader* effectBase = (BSImagespaceShader*)((char*)self - 0x90);  // src: GUESS (medium)
-    effectBase->PreRender();
+    self->PreRender();
     BSSpinLockState* passContext = (BSSpinLockState*)BSGraphics_GetThreadRenderContext();  // src: GUESS (low)
     Struct_141564e30_guard* guardHandle = 0;  // src: GUESS (low)
     BSAutoLock_BSSpinLock_ctor((void**)&guardHandle, (volatile unsigned long*)passContext);
-    BSRenderPass* renderPass = (BSRenderPass*)BSShader_MakeRenderPass(effectBase, 0, shape, 0x5C006076u, 0, 0);  // src: GUESS (medium)
+    BSRenderPass* renderPass = (BSRenderPass*)BSShader_MakeRenderPass((BSShader*)self, 0, shape, 0x5C006076u, 0, 0);  // src: GUESS (medium)
     BSBatchRenderer_RenderPassImmediately(renderPass, 0x5C006076u, 0, 0);
     BSRenderPass_ClearRenderPass(renderPass);
     Struct_141564e30_guard* guard = guardHandle;  // src: GUESS (low)
@@ -1476,7 +1454,7 @@ long long BSImagespaceShader::Render(BSTriShape* shape, ImageSpaceShaderParam* p
             }
         }
     }
-    effectBase->PostRender();
+    self->PostRender();
     if ((*(int*)&ImageSpaceManager_pInstance->rect) != -1 &&
         ((Struct_141564e30_DAT_1433d40a0*)ImageSpaceManager_pInstance)->scissorRight != -1 &&
         g_BSGraphics_Renderer_Init_07b70_int_3) {
@@ -1529,16 +1507,15 @@ void BSImagespaceShader::LoadShaders() {
 // sub_1415652a0: conditional release of owned object at +0x108 (flag +0x111), after base-dtor call at this-0x90
 long long BSImagespaceShader::ShutDown_1415652a0() {
     SKD_FN(1415652a0);
-    BSImagespaceShader* self /* src: GUESS (high) */ = this;
-    // self is the ImageSpaceEffect subobject at +0x90 of the owning BSImagespaceShader
-    long long ret = BSShader_DeleteShaders((char*)self - 0x90);  // src: GUESS (medium)
-    // owner+0x1A1 (isComputeShader) gates release of owner+0x198 (computeShader)
-    if ((((Struct_1415652a0_self*)self)->isComputeShader)) {
-        ret = ((long long (*)(void* p))BSComputeShader_FreeComputeShaders)(self->effectOutput.data);  // src: GUESS (low)
-        void** owned = (void**)self->effectOutput.data;  // src: GUESS (medium)
+    const WholeObject<BSImagespaceShader, 0x90> self(this);  // called through the ImageSpaceEffect part at 90
+    long long ret = BSShader_DeleteShaders(self);  // src: GUESS (medium)
+    // isComputeShader gates the release of computeShader
+    if (self->isComputeShader) {
+        ret = ((long long (*)(void* p))BSComputeShader_FreeComputeShaders)((int*)self->computeShader);  // src: GUESS (low)
+        void** owned = (void**)self->computeShader;  // src: GUESS (medium)
         if (owned)
             ret = (long long)((PolymorphicObject*)owned)->DeletingDtor(1);
-        self->effectOutput.data = 0;
+        self->computeShader = 0;
     }
     return ret;  // src: GUESS (low)
 }

@@ -77,7 +77,7 @@ void NiExtraDataController::LoadBinary(NiStream* kStream /* name src: FO4_PDB */
     SKD_FN(140f96df0);
     BSStream* arg = (BSStream*)kStream;
     this->NiSingleInterpController::LoadBinary(arg);
-    return (void)(arg->LoadFixedString((long long*)&this->extraDataName));  // unk50 sits at +0x50 from this
+    return (void)(arg->LoadFixedString((long long*)&this->extraDataName));
 }
 
 // sub_140f96e40  name: NiExtraDataController::RegisterStreamables  // src: FO4_PDB (NiExtraDataController::RegisterStreamables, vttail_end sim 1.00)
@@ -93,8 +93,7 @@ char NiExtraDataController::ProcessVisitor(NiStream* visitor /* src: GUESS (low)
 }
 
 // sub_140f96e90  name: NiExtraDataController::SaveBinary  // src: FO4_PDB (NiExtraDataController::SaveBinary, obj order: same position between paired neighbours, sim 1.00)
-// sub_140f96e90: calls sub_140f62f20((NiSingleInterpController*)a1, a2), then tail-calls sub_140ee4a50(a2, a1+0x50).
-void NiExtraDataController::LoadBinary_140f96e90(NiStream* kStream /* name src: FO4_PDB */) {
+void NiExtraDataController::SaveBinary_140f96e90(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f96e90);
     this->NiSingleInterpController::SaveBinary((char**)kStream);
     kStream->SaveFixedString((long long*)&this->extraDataName);

@@ -32,17 +32,6 @@ static_assert(sizeof(Struct_140f824c0_handle60) == 0x10, "Struct_140f824c0_handl
 }
 
 namespace {
-// Struct_140f82620_outStream: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f82620_outStream {
-    unsigned char _pad_0[0x8];
-    int bytesWritten;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0xC];
-    unsigned char writeProc[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f82620_outStream) == 0x20, "Struct_140f82620_outStream layout");
-}
-
-namespace {
 // Struct_140f82aa0_xformDst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f82aa0_xformDst {
     unsigned char _pad_0[0x48];
@@ -358,44 +347,13 @@ bool NiPathController::RegisterStreamables(NiStream* kStream /* name src: FO4_PD
 // sub_140f82620: serialize base, five counted field writes via a2->+0x2a0 stream, then two a2 vtable 0x60 calls (tail).
 void NiPathController::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f82620);
-    int sizeTag;  // src: GUESS (low)
     this->NiTimeController::SaveBinary(kStream);
 
-    // Each block writes one field through the stream's output object and adds the byte count at +8.
-    sizeTag = 2;
-    {
-        Struct_140f82620_outStream* outStream = (Struct_140f82620_outStream*)*(void**)&kStream->oStr;  // src: GUESS (medium)
-        int written = (*(int (**)(void*, void*, long long, int*, int))outStream->writeProc)(outStream, &this->pathFlags, 2, &sizeTag, 1);  // src: GUESS (medium)
-        sizeTag = 4;
-        outStream = (Struct_140f82620_outStream*)*(void**)&kStream->oStr;
-        outStream->bytesWritten += written;
-    }
-    {
-        Struct_140f82620_outStream* outStream = (Struct_140f82620_outStream*)*(void**)&kStream->oStr;  // src: GUESS (medium)
-        int written = (*(int (**)(void*, void*, long long, int*, int))outStream->writeProc)(outStream, &this->bankDir, 4, &sizeTag, 1);  // src: GUESS (medium)
-        sizeTag = 4;
-        outStream = (Struct_140f82620_outStream*)*(void**)&kStream->oStr;
-        outStream->bytesWritten += written;
-    }
-    {
-        Struct_140f82620_outStream* outStream = (Struct_140f82620_outStream*)*(void**)&kStream->oStr;  // src: GUESS (medium)
-        int written = (*(int (**)(void*, void*, long long, int*, int))outStream->writeProc)(outStream, &this->maxBankAngle, 4, &sizeTag, 1);  // src: GUESS (medium)
-        sizeTag = 4;
-        outStream = (Struct_140f82620_outStream*)*(void**)&kStream->oStr;
-        outStream->bytesWritten += written;
-    }
-    {
-        Struct_140f82620_outStream* outStream = (Struct_140f82620_outStream*)*(void**)&kStream->oStr;  // src: GUESS (medium)
-        int written = (*(int (**)(void*, void*, long long, int*, int))outStream->writeProc)(outStream, &this->smoothing, 4, &sizeTag, 1);  // src: GUESS (medium)
-        sizeTag = 2;
-        outStream = (Struct_140f82620_outStream*)*(void**)&kStream->oStr;
-        outStream->bytesWritten += written;
-    }
-    {
-        Struct_140f82620_outStream* outStream = (Struct_140f82620_outStream*)*(void**)&kStream->oStr;  // src: GUESS (medium)
-        int written = (*(int (**)(void*, void*, long long, int*, int))outStream->writeProc)(outStream, &this->followAxis, 2, &sizeTag, 1);  // src: GUESS (medium)
-        outStream->bytesWritten += written;
-    }
+    NiStreamSaveBinary(*kStream, *(unsigned short*)&this->pathFlags);
+    NiStreamSaveBinary(*kStream, this->bankDir);
+    NiStreamSaveBinary(*kStream, this->maxBankAngle);
+    NiStreamSaveBinary(*kStream, this->smoothing);
+    NiStreamSaveBinary(*kStream, *(unsigned short*)&this->followAxis);
 
     // Tail: link IDs for the two object pointers (vtbl slot 0x0C = SaveLinkID).
     kStream->SaveLinkID((NiObject*)this->pathData);

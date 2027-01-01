@@ -15,6 +15,7 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" char vtbl_141a568a0[];
 extern "C" float DAT_1420cf2c0;
 extern "C" float DAT_1420cf2c4;
@@ -92,18 +93,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct MemoryManager;
 extern "C" unsigned DAT_14369a278;
 // 140cde250
-namespace {
-struct TagScope_140f73c80 {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    explicit TagScope_140f73c80(char* tls) {
-        slot = (unsigned*)(tls + 0x768);
-        old = *slot;
-        *slot = 0x3f;
-    }
-    ~TagScope_140f73c80() { *slot = old; }
-};
-}
 
 // sub_140f73a00  name: NiBlendPoint3Interpolator::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a568a0 (RTTI NiBlendPoint3Interpolator) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // NiBlendPoint3Interpolator::CreateClone (sub_140f73a00)
@@ -287,22 +276,30 @@ NiBlendPoint3Interpolator* NiBlendPoint3Interpolator::DeletingDtor(unsigned int 
     return this;
 }
 
-// sub_140f73c80  name: NiBlendPoint3Interpolator::CreateObject  // src: FO4_PDB (NiBlendPoint3Interpolator::CreateObject, grow rv6 G3)
-// Allocates and initializes a NiBlendPoint3Interpolator (0x58 bytes) under a TLS tag scope; returns null on alloc failure.
-// static
-NiBlendPoint3Interpolator* NiBlendPoint3Interpolator::CreateObject() {
-    SKD_FN(140f73c80);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope_140f73c80 g((char*)tls);  // src: GUESS (medium)
-    NiBlendPoint3Interpolator* interp = (NiBlendPoint3Interpolator*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (high)
-    if (interp) {
-        interp->Construct_140f5ccf0();  // src: GUESS (low)
+MADE_BY(NiBlendInterpolator, 0x48, 140f5ccf0);
+namespace made {
+namespace {
+struct NiBlendPoint3Interpolator : NiBlendInterpolator {
+    char more[0x10];
+
+    __forceinline NiBlendPoint3Interpolator() {
+        ::NiBlendPoint3Interpolator* interp = (::NiBlendPoint3Interpolator*)this;  // src: GUESS (high)
         (*(void**)interp) = NiBlendPoint3Interpolator_vftable;
         interp->point3Value.x = NiInterpolator_INVALID_POINT3;
         interp->point3Value.y = g_NiBlendPoint3Interpolator_Update3_float;
         interp->point3Value.z = g_NiBlendPoint3Interpolator_Update3_float_2;
         interp->validValue = 0;
-        return interp;
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_140f73c80  name: NiBlendPoint3Interpolator::CreateObject  // src: FO4_PDB (NiBlendPoint3Interpolator::CreateObject, grow rv6 G3)
+// Allocates and initializes a NiBlendPoint3Interpolator (0x58 bytes) under a TLS tag scope; returns null on alloc failure.
+// static
+NiBlendPoint3Interpolator* NiBlendPoint3Interpolator::CreateObject() {
+    SKD_FN(140f73c80);
+    AutoMemContext context(MC_GB_ANIMATION);
+    NiBlendPoint3Interpolator* interp = (NiBlendPoint3Interpolator*)new made::NiBlendPoint3Interpolator;  // src: GUESS (high)
+    return interp;
 }

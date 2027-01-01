@@ -31,9 +31,12 @@ struct hkbDefaultRaycastInterface : public hkReferencedObject, public hkaRaycast
 
     // flat union member was: const hkbDefaultRaycastInterface_vtbl* vtbl;  // classhdr: vtable access
 
+    void* world;                              // 18  // src: GUESS (confidence: high) (the hkpWorld the ray is cast in)
+    float minUpDot;                           // 20  // src: GUESS (confidence: medium) (hit normal dot up must reach it when > 0)
+    unsigned char _pad_24[0x4];
 };
 
-static_assert(sizeof(hkbDefaultRaycastInterface) == 0x18, "hkbDefaultRaycastInterface layout");
+static_assert(sizeof(hkbDefaultRaycastInterface) == 0x28, "hkbDefaultRaycastInterface layout");
 static_assert(offsetof(hkbDefaultRaycastInterface, memSizeAndFlags) == 0x08, "hkbDefaultRaycastInterface layout");
 static_assert(offsetof(hkbDefaultRaycastInterface, referenceCount) == 0x0A, "hkbDefaultRaycastInterface layout");
 // inherit.py: base hkaRaycastInterface at 0x10 (was offsetof(hkbDefaultRaycastInterface, __vftable_hkaRaycastInterface_); `inherit.py verify` checks it)

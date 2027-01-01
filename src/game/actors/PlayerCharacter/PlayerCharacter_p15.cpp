@@ -743,7 +743,7 @@ done:
 
 // sub_1407688c0  name: PlayerCharacter::operator delete  // src: FO4_PDB (??3PlayerCharacter@@SAXPEAX@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.6, 2.6 above the next one)
 // sub_1407688c0: cloned from sub_1405c8490 (same instruction shape; address references re-pointed by shapeclone.py)
-void PlayerCharacter::sub_1407688c0() {
+void PlayerCharacter::sub_1407688c0() noexcept {
     SKD_FN(1407688c0);
     s64* smartPtr /* src: GUESS (medium) */ = (s64*)this;
     try {

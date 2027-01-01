@@ -114,7 +114,7 @@ struct bhkBallSocketConstraintChain : public bhkConstraintChain {
 
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) void** Destruct(__int64 freeFlags /* src: GUESS (low) */);           // sub_1410b6760
-    SKD_METHOD void** CreateChainData(void* owner /* src: GUESS (low) */); // sub_1410b6880
+    __declspec(noinline) void** CreateChainData(void* owner /* src: GUESS (low) */); // sub_1410b6880
     SKD_METHOD bhkSerializable* GetOrCreateCinfo(bool* created /* src: GUESS (high) */); // sub_1410b6990
     __declspec(noinline) void ReleaseSerializable(char releaseFlag /* src: GUESS (medium) */); // sub_1410b6b70
     __declspec(noinline) bhkBallSocketConstraintChain* DeletingDtor(unsigned int flags /* src: GUESS (high) */) noexcept;       // sub_1410b6ed0

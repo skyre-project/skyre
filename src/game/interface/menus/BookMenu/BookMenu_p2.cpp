@@ -18,6 +18,7 @@
 #include <math.h>
 #include "types/SimpleAnimationGraphManagerHolder.h"
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -183,7 +184,7 @@ struct BookMenu_140906110 : Base0, Base30, Base48 {
                 *(unsigned int*)&g_BookMenu_int = 0;
             }
             if (oldStr != newStr && oldStr) {
-                MemoryManager::Instance().Deallocate(oldStr, false);  // MemoryManager::Deallocate
+                FreeGameBlock(oldStr);  // MemoryManager::Deallocate
             }
         }
 
@@ -489,7 +490,7 @@ void BookMenu::SetBookText() {
         FxValue_AssignAndInvokeCall(this->book, (int*)"SetBookText", (Provider*)&resp);
     }
 
-    MemoryManager::Instance().Deallocate(buf, false);
+    FreeGameBlock(buf);
 }
 
 // sub_140907b60  name: BookMenu::GetIMGTagFilename  // src: LE_MAP (?GetIMGTagFilename@BookMenu@@IAEXPADII0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

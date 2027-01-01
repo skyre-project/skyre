@@ -16,6 +16,7 @@
 #include <windows.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <stdint.h>
+#include "singletons.h"
 
 namespace {
 // Struct_14092c240_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -89,30 +90,12 @@ struct Struct_14092c020_recordPool {
 };
 static_assert(sizeof(Struct_14092c020_recordPool) == 0x10, "Struct_14092c020_recordPool layout");
 }
-namespace {
-// Struct_14092c020_subobj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14092c020_subobj {
-    unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    char unk38;                         // 38
-    char unk39;                         // 39
-    unsigned char _pad_3A[0x6];
-};
-static_assert(sizeof(Struct_14092c020_subobj) == 0x40, "Struct_14092c020_subobj layout");
-}
 extern "C" char* DAT_1421a05c0;
-extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14219e548;
-extern "C" char DAT_14219e540[];
-extern "C" char DAT_141b58020[];
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);
 extern "C" void operator_delete_sized(void* block, unsigned int size);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(int* guard);
-extern "C" void crt_Init_thread_header(int* guard);
 extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);
 
 // sub_14092c240  name: FaderMenu::InitFade  // src: LE_MAP (?InitFade@FaderMenu@@IAEXABUFaderData@@_N@Z, matched by unique string "mc_FaderMenu.initFade")
@@ -204,16 +187,8 @@ void FaderMenu::FadeDone() {
             Struct_14092c020_slot* slot = (Struct_14092c020_slot*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
             char* slotPtr = (char*)slot;  // src: GUESS (medium)
             if (slot) {
-                ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-                if (PathFollowerStatePlayIdle_LoadGame_guard > threadBlock->initThreadEpoch) {
-                    crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-                    if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-                        BSFixedString_ctor_b0f90((char**)PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-                        crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
-                        crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-                    }
-                }
-                BSFixedString_ctor_b1040((void**)slot, (void* const*)PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
+                BSFixedString* emptyString = QEmptyString<BSFixedString>();
+                BSFixedString_ctor_b1040((void**)slot, (void* const*)emptyString);
                 slot->messageType = 0xe;
                 slot->payload = 0;
                 slot->isPooled = 1;

@@ -31,6 +31,7 @@
 #include <stddef.h>
 #include <new>
 #include "field_vcall_ref_lock_dyn_cast.h"
+#include "free_global_block.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 
 namespace {
@@ -388,7 +389,7 @@ __forceinline bool ReadToken(StreamParser* p, BSStr* out, const char* delims) {
 }
 
 __forceinline void GameFree(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 struct StrGuard {
@@ -905,9 +906,9 @@ void BSScaleformManager::ParseFontConfig() {
     {
         StrGuard tok;  // src: GUESS (medium)
         RefGuard fontLib;  // src: GUESS (medium)
-        fontLib.p = ((void* (*)(void*, unsigned))((Struct_14116f630*)this)->loader->vtbl->vf3)(((Struct_14116f630*)this)->loader, 0x13);
+        fontLib.p = ((void* (*)(void*, unsigned))this->loader->vtbl->vf3)(this->loader, 0x13);
         RefGuard fontMap;  // src: GUESS (medium)
-        fontMap.p = ((void* (*)(void*, unsigned))((Struct_14116f630*)this)->loader->vtbl->vf3)(((Struct_14116f630*)this)->loader, 0x15);
+        fontMap.p = ((void* (*)(void*, unsigned))this->loader->vtbl->vf3)(this->loader, 0x15);
         const float zero = 0.0f;  // src: GUESS (medium)
         const float one = *(float*)kFloat_1_copy10;  // src: GUESS (medium)
 
@@ -920,7 +921,7 @@ void BSScaleformManager::ParseFontConfig() {
                 bool loaded = false;  // src: GUESS (medium)
                 Opaque_141170800_tmp* tmp = nullptr;  // src: GUESS (low)
                 if (path && *path) {
-                    tmp = (Opaque_141170800_tmp*)((void* (*)(GFxLoader* a1, const char* a2, unsigned a3, void* a4))GFxLoader_CreateMovie)(((Struct_14116f630*)this)->loader, path, 0x82, nullptr);
+                    tmp = (Opaque_141170800_tmp*)((void* (*)(GFxLoader* a1, const char* a2, unsigned a3, void* a4))GFxLoader_CreateMovie)(this->loader, path, 0x82, nullptr);
                     if (tmp) {
                         loaded = true;
                         GFxResource_AddRef_077d0(tmp);
@@ -932,15 +933,15 @@ void BSScaleformManager::ParseFontConfig() {
                 if (loaded) {
                     GFxFontLib_AddFontsFrom((char*)fontLib.p, (char*)def.p, 1);
                     AutoMemContext tag(MC_UI_SYSTEM);
-                    if (!((Struct_14116f630*)this)->drawTextManager) {
+                    if (!this->textManager) {
                         void* heap = *(void**)GMemory_pGlobalHeap;  // src: GUESS (medium)
                         GFxDrawTextManager* mem = (GFxDrawTextManager*)((char* (*)(void*, unsigned long long, unsigned long long))(*(const GMemoryHeap_vtbl**)heap)->Alloc_A)(heap, 0x30, 0);  // src: GUESS (low)
                         Struct_141170800_provider* provider = (Struct_141170800_provider*)(mem ? GFxDrawTextManager_ctor_7ff60((char*)mem, (char*)def.p, nullptr) : nullptr);  // src: GUESS (medium)
-                        if (((Struct_14116f630*)this)->drawTextManager)
-                            ((void (*)(void* p))GRefCountNTSImpl_Release)(((Struct_14116f630*)this)->drawTextManager);
-                        ((Struct_14116f630*)this)->drawTextManager = provider;
+                        if (this->textManager)
+                            ((void (*)(void* p))GRefCountNTSImpl_Release)(this->textManager);
+                        this->textManager = provider;
                         GFxStateBag* sub = (GFxStateBag*)&provider->stateBag;  // src: GUESS (low)
-                        ((void (*)(void*, unsigned int, void*))(*(const GFxStateBag_vtbl**)sub)->SetState)(sub, 1, *(void**)((Struct_14116f630*)this)->unk10);
+                        ((void (*)(void*, unsigned int, void*))(*(const GFxStateBag_vtbl**)sub)->SetState)(sub, 1, *(void**)this->renderer);
 
                         FontInfoGuard g;  // src: GUESS (medium)
                         BSFixedString_Set(&g.fi.name, "$ConsoleFont");
@@ -949,7 +950,7 @@ void BSScaleformManager::ParseFontConfig() {
                         g.fi.f04 = 0;
                         g.fi.f21 = 0;
                         g.fi.color |= 0xFFFFFFu;
-                        CopyFontConfigRecord(((Struct_14116f630*)this)->drawTextManager, &g.fi);
+                        CopyFontConfigRecord(this->textManager, &g.fi);
                     }
                 }
             } else if (!_stricmp("map", tok.s.data)) {
@@ -974,7 +975,7 @@ void BSScaleformManager::ParseFontConfig() {
                                             zero, zero);
                 }
             } else if (!_stricmp("validNameChars", tok.s.data)) {
-                BSStreamParser_char_GetToken(parser->buf, (BSStr*)&((Struct_14116f630*)this)->unk28, "\n\r");
+                BSStreamParser_char_GetToken(parser->buf, (BSStr*)&this->validNameChars, "\n\r");
             }
         }
 

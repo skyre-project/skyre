@@ -8,6 +8,8 @@
 //     entry's 64 bytes copied over it),
 //  3. remove the phantom from the pointer array at +0x28 (size +0x30), unordered (index -1 quirk as retail).
 // Written from the retail asm (cover3, 2026-11-22: was a STUB SKIP on the dragon scenario).
+#include "types/hkpCharacterProxy.h"
+#include "second_base.h"
 
 namespace {
 // Struct_140ba0d80_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -38,51 +40,39 @@ struct Struct_140ba0d80_obj {
 static_assert(sizeof(Struct_140ba0d80_obj) == 0x29, "Struct_140ba0d80_obj layout");
 }
 
-namespace {
-// Struct_140ba0d80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ba0d80_self {
-    unsigned char _pad_0[0x8];
-    Struct_140ba0d80_unk08_el* manifold;   // 08  src: GUESS (medium)
-    int manifoldCount;                          // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x14];
-    void* phantoms;                        // 28  src: GUESS (medium)
-    int count;                          // 30  src: GUESS (low)
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_140ba0d80_self) == 0x38, "Struct_140ba0d80_self layout");
-}
 extern "C" void hkpPhantom_removePhantomListener(char* self, void* key);  // 140b6f620
 
-extern "C" void sub_140ba0d80(Struct_140ba0d80_self* self, char* phantom) {
-    hkpPhantom_removePhantomListener(phantom, ((char*)self - 0x18) ? (char*)self : 0);
-    int i = self->manifoldCount - 1;
+extern "C" void sub_140ba0d80(void* basePart, char* phantom) {
+    const WholeObject<hkpCharacterProxy, 0x18> self(basePart);  // called through the hkpPhantomListener part at 18
+    hkpPhantom_removePhantomListener(phantom, self ? (char*)basePart : 0);
+    int i = self->manifold.size - 1;
     for (long long k = i; k >= 0; --k, --i) {
-        char* base = (char*)self->manifold;
+        char* base = (char*)self->manifold.data;
         Struct_140ba0d80_obj* obj = (Struct_140ba0d80_obj*)((Struct_140ba0d80_base_el*)base)[k].collidable;
         char* owner = (obj->ownerType == 2) ? (char*)obj + obj->ownerOffset : 0;
         if (owner == phantom) {
-            self->manifoldCount -= 1;
-            int last = self->manifoldCount;
+            self->manifold.size -= 1;
+            int last = self->manifold.size;
             if (last != i) {
-                long long* dst = (long long*)(self->manifold)[k].unk00;
-                long long* src = (long long*)(self->manifold)[(long long)last].unk00;
+                long long* dst = (long long*)((Struct_140ba0d80_unk08_el*)self->manifold.data)[k].unk00;
+                long long* src = (long long*)((Struct_140ba0d80_unk08_el*)self->manifold.data)[(long long)last].unk00;
                 for (int q = 0; q < 8; ++q) dst[q] = src[q];
             }
         }
     }
-    long long n = self->count;
+    long long n = self->phantoms.size;
     int idx = 0;
     if (n > 0) {
-        void** arr = (void**)self->phantoms;
+        void** arr = (void**)self->phantoms.data;
         for (long long j = 0; j < n; ++j, ++idx)
             if (arr[j] == phantom) goto found;
     }
     idx = -1;
 found:
-    self->count -= 1;
-    int cnt = self->count;
+    self->phantoms.size -= 1;
+    int cnt = self->phantoms.size;
     if (cnt != idx) {
-        void** arr = (void**)self->phantoms;
+        void** arr = (void**)self->phantoms.data;
         arr[idx] = arr[cnt];
     }
 }

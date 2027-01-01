@@ -71,7 +71,7 @@ struct GASArrayObject {
     uint64_t unk50;                           // 50
     uint64_t pWatchpoints;                    // 58  // src: SCALEFORM_SDK +0x58 (old: unk58)
     unsigned char _pad_60[0x8];
-    char* unk68;                              // 68
+    char* log;                                // 68  // src: GUESS (confidence: medium) (set from the log of the environment)
     void* elements;                           // 70  // src: GUESS (confidence: medium) (gfx::ArrayObject in include/gfx_array_object.h: storage of the array, indexed for every element)
     uint64_t elementCount;                    // 78  // src: GUESS (confidence: high) (limit of the loops over the elements, set by resize)
     uint64_t elementCapacity;                 // 80  // src: GUESS (confidence: medium) (compared with the new size before the storage grows)
@@ -89,5 +89,5 @@ static_assert(sizeof(GASArrayObject) == 0x98, "GASArrayObject layout");
 static_assert(offsetof(GASArrayObject, unk50) == 0x50, "GASArrayObject layout");
 static_assert(offsetof(GASArrayObject, pWatchpoints) == 0x58, "GASArrayObject layout");
 static_assert(offsetof(GASArrayObject, unk20) == 0x20, "GASArrayObject layout");
-static_assert(offsetof(GASArrayObject, unk68) == 0x68, "GASArrayObject layout");
+static_assert(offsetof(GASArrayObject, log) == 0x68, "GASArrayObject layout");
 static_assert(offsetof(GASArrayObject, recursionDepth) == 0x90, "GASArrayObject layout");

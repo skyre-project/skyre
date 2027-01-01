@@ -1,6 +1,7 @@
 // name: FaceGenData::FreeBuffer  // src: GUESS (confidence: low) (reads buffer at self+0x18, frees it via MemoryManager::Deallocate if non-null)
 // sub_1404389f0: if (a1->+0x18) { lazy-init MM singleton if once != 2; sub_140cde6a0(MM, p, false); }
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_1404389f0_allocation: an object the code only passes on; src: SHAPE (class not known)
@@ -20,7 +21,7 @@ extern "C" void sub_1404389f0(Struct_1404389f0_self* self /* src: GUESS (medium)
         // Frees the buffer held at +0x18 through the MemoryManager singleton (sub_140cde6a0 = MemoryManager::Deallocate)
         Opaque_1404389f0_allocation* allocation = (Opaque_1404389f0_allocation*)self->allocation;  // src: GUESS (medium)
         if (allocation) {
-            MemoryManager::Instance().Deallocate(allocation, false);
+            FreeGameBlock(allocation);
         }
     } catch (...) {
         throw;

@@ -71,13 +71,6 @@ struct Struct_1408bb920_a1_unk00 {
 static_assert(sizeof(Struct_1408bb920_a1_unk00) == 0xC, "Struct_1408bb920_a1_unk00 layout");
 }
 namespace {
-// Struct_1408bb920_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408bb920_a1 {
-    Struct_1408bb920_a1_unk00* flagNode;  // 00  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408bb920_a1) == 0x8, "Struct_1408bb920_a1 layout");
-}
-namespace {
 // Struct_1408bb920_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bb920_p1 {
     unsigned char _pad_0[0x20];
@@ -131,10 +124,9 @@ void CombatBehaviorEnableBlackboardFlag::Enter() {
 // sub_1408bb920: clears mask bits from TLS graphics state flags
 void CombatBehaviorEnableBlackboardFlag::Exit() {
     SKD_FN(1408bb920);
-    Struct_1408bb920_a1* flagNode = (Struct_1408bb920_a1*)this;
     Struct_1408bb920_t* t = (Struct_1408bb920_t*)tls_currentThread;
     Struct_1408bb920_p1* tlsContext = t->tlsContext;
     Struct_1408bb920_p2* procState = tlsContext->procState;
     Struct_1408bb920_p3* flagBlock = procState->flagBlock;
-    flagBlock->flags &= ~flagNode->flagNode->unk08;
+    flagBlock->flags &= ~((Struct_1408bb920_a1_unk00*)this->flagNode)->unk08;
 }

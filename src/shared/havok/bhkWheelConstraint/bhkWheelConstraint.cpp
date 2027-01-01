@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_1410bb9c0_prism) == 0x28, "Struct_1410bb9c0_prism la
 }
 extern "C" char DAT_141a8fcb8[];
 extern "C" int DAT_143338a10;
-extern "C" void* bhkConstraint_dtor_91830(bhkConstraint* self) throw(...);  // 141091830
+extern "C" void* bhkConstraint_dtor_91830(bhkConstraint* self);  // 141091830
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141864f78[];
 extern "C" int DAT_143337a68;
@@ -52,45 +52,39 @@ struct TagGuard {
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_1410bbb70 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1410bbb70(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1410bbb70() { *slot = old; }
-};
-}
 
 // sub_1410bb7b0  name: bhkWheelConstraint::~bhkWheelConstraint  // src: GUESS (confidence: high) (sets the wheel constraint vtable, calls the base-class destructor chain, decrements a global counter)
 // bhkWheelConstraint dtor: set vptr, base dtor, --DAT_143338a10, tail-call sub_141091830(this).
-void* bhkWheelConstraint::Destruct() {
+void* bhkWheelConstraint::Destruct() noexcept {
     SKD_FN(1410bb7b0);
     (*(void**)this) = bhkWheelConstraint_vftable;
-    try {
-        this->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    this->bhkSerializable::Kill();
     --g_bhkWheelConstraint_count;
     return bhkConstraint_dtor_91830(this);
 }
+
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkWheelConstraint : bhkRefObject {
+    __forceinline bhkWheelConstraint() {
+        ::bhkWheelConstraint* obj = (::bhkWheelConstraint*)this;  // src: GUESS (medium)
+        obj->serializable = nullptr;
+        (*(void**)obj) = bhkConstraint_vftable;
+        ++bhkConstraint_iCount;
+        (*(void**)obj) = bhkWheelConstraint_vftable;
+        ++g_bhkWheelConstraint_count;
+    }
+};
+}
+}  // namespace made
 
 // sub_1410bb8c0  name: bhkWheelConstraint::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
 // sub_1410bb8c0: TLS tag-scoped allocation of bhkWheelConstraint, then sub_141091ca0 registration.
 bhkSerializable* bhkWheelConstraint::CreateRefObject(void* group /* src: GUESS (low) */) {
     SKD_FN(1410bb8c0);
     AutoMemContext tag(MC_HAVOK_CONSTRAINT);
-    bhkWheelConstraint* obj = (bhkWheelConstraint*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct();
-        obj->serializable = nullptr;
-        (*(void**)obj) = bhkConstraint_vftable;
-        ++bhkConstraint_iCount;
-        (*(void**)obj) = bhkWheelConstraint_vftable;
-        ++g_bhkWheelConstraint_count;
-    } else {
-        obj = nullptr;
-    }
+    bhkWheelConstraint* obj = (bhkWheelConstraint*)new made::bhkWheelConstraint;  // src: GUESS (medium)
     SpinLock_Acquire();
     // register the new ref object with the constraint's entity (bhkConstraint::ResolveEntityLinks)
     bhkConstraint_CopyMembers(this, obj, group);
@@ -169,22 +163,6 @@ bhkWheelConstraint* bhkWheelConstraint::DeletingDtor(int deleteFlags /* src: GUE
     return this;
 }
 
-MADE_BY(bhkRefObject, 0x20, 141082510);
-namespace made {
-namespace {
-struct bhkWheelConstraint : bhkRefObject {
-    __forceinline bhkWheelConstraint() {
-        ::bhkWheelConstraint* obj = (::bhkWheelConstraint*)this;
-        obj->serializable = nullptr;
-        (*(void**)obj) = bhkConstraint_vftable;
-        ++bhkConstraint_iCount;
-        (*(void**)obj) = bhkWheelConstraint_vftable;
-        ++g_bhkWheelConstraint_count;
-    }
-};
-}
-}  // namespace made
-
 // sub_1410bb7f0  name: bhkWheelConstraint::Create  // src: GUESS (confidence: medium) (allocates 0x20-byte object via MemoryManager, runs bhkRefObject ctor, sets vtable, returns object or)
 // sub_1410bb7f0: allocate bhkWheelConstraint (0x20 bytes) under TLS tag 0x32 scope; returns object or null.
 // static
@@ -194,24 +172,27 @@ bhkWheelConstraint* bhkWheelConstraint::Create_1410bb7f0() {
     return (bhkWheelConstraint*)new made::bhkWheelConstraint;
 }
 
+namespace made {
+namespace {
+struct bhkWheelConstraint_2 : bhkRefObject {
+    __forceinline bhkWheelConstraint_2() {
+        bhkConstraint* obj = (bhkConstraint*)this;  // src: GUESS (medium)
+        ((void**)obj)[3] = 0;  // +0x18: ::bhkWheelConstraint::serializable, cleared before vtable is set
+        *(void**)obj = bhkConstraint_vftable;
+        ++bhkConstraint_iCount;
+        *(void**)obj = bhkWheelConstraint_vftable;
+        ++g_bhkWheelConstraint_count;
+    }
+};
+}
+}  // namespace made
+
 // sub_1410bbb70  name: bhkWheelConstraint::Create  // src: GUESS (confidence: medium) (static factory in folder class; allocates 0x20 bytes via MemoryManager, runs bhkRefObject ctor, sets)
 // sub_1410bbb70: TLS-tagged allocation and construction of bhkWheelConstraint (0x20 bytes); returns object or null.
 // static
 bhkWheelConstraint* bhkWheelConstraint::Create_1410bbb70() {
     SKD_FN(1410bbb70);
-    // per-thread block; the tag slot at +0x768 is set for the duration of the allocation
-    ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + (unsigned)(*(int*)&g_tls_index));  // src: GUESS (medium)
-    TagScope_1410bbb70 tag((unsigned*)&tlsData->memContext, 0x32);
-    bhkConstraint* obj = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct();  // src: GUESS (low)
-        ((void**)obj)[3] = 0;  // +0x18: bhkWheelConstraint::serializable, cleared before vtable is set
-        *(void**)obj = bhkConstraint_vftable;
-        ++bhkConstraint_iCount;
-        *(void**)obj = bhkWheelConstraint_vftable;
-        ++g_bhkWheelConstraint_count;
-    } else {
-        obj = nullptr;
-    }
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
+    bhkConstraint* obj = (bhkConstraint*)new made::bhkWheelConstraint_2;  // src: GUESS (medium)
     return (bhkWheelConstraint*)obj;  // src: GUESS (low)
 }

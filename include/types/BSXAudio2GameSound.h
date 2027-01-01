@@ -100,7 +100,7 @@ struct BSXAudio2GameSound : public BSGameSound {
     SKD_METHOD unsigned long long SyncOpen_140cd9220(); // sub_140cd9220
     SKD_METHOD unsigned int StartAsyncOpen_140cd9380(); // sub_140cd9380
     SKD_METHOD unsigned long long FinishAsyncOpen_140cd9510(); // sub_140cd9510
-    SKD_METHOD unsigned long long HandleExternalOpen_140cd95f0(); // sub_140cd95f0
+    __declspec(noinline) unsigned long long HandleExternalOpen_140cd95f0(); // sub_140cd95f0
     SKD_METHOD unsigned int Prepare_140cd9790();        // sub_140cd9790
     SKD_METHOD unsigned int Update_140cda120();         // sub_140cda120
     SKD_METHOD long long SetEmitterPositionImpl(float* position /* src: GUESS (high) */);           // sub_140cda2e0

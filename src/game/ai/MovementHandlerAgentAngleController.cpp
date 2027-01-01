@@ -7,13 +7,7 @@
 #include "types/IMovementHandlerAgent.h"
 #include <math.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14122b000_self: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14122b000_self {
-    char* movementState;  // 00  src: GUESS (medium)
-};
-}
+#include "second_base.h"
 
 extern "C" char DAT_141ac8188[];
 extern "C" char DAT_141ac81f8[];
@@ -52,14 +46,14 @@ MovementHandlerAgentAngleController* MovementHandlerAgentAngleController::Constr
 // a1 points at an object whose owner is stored at a1[-8]; a2[0] = state, a2[1] = output record.
 float* MovementHandlerAgentAngleController::UpdateSmallDelta(Struct_14122b000* io /* src: GUESS (medium) */) {
     SKD_FN(14122b000);
-    IMovementHandlerAgent* self /* src: GUESS (medium) */ = (IMovementHandlerAgent*)this;
+    const WholeObject<MovementHandlerAgentAngleController, 0x18> self(this);  // called through the IMovementHandlerAgent part at 18
     float turnCmd = 0.0f;  // src: GUESS (medium)
     float headingBuf[4];  // src: GUESS (medium) (buf[0] = rate, buf[2] = heading)
     ((unsigned long long*)headingBuf)[0] = 0;
     headingBuf[2] = 0.0f;
-    IMovementState* obj = (IMovementState*)((Struct_14122b000_self*)self)[-1].movementState;
+    IMovementState* obj = (IMovementState*)self->movementState;
     ((void (*)(char*, float*))(*(IMovementState_vtbl**)obj)->DoGetEulerAngles)((char*)obj, headingBuf);
-    obj = (IMovementState*)((Struct_14122b000_self*)self)[-1].movementState;
+    obj = (IMovementState*)self->movementState;
     float speed = obj->DoGetRotationSpeed();  // src: GUESS (low)
     float curHeading = wrapPi(headingBuf[2]);  // src: GUESS (medium)
     float* state = (float*)io->unk00;  // src: GUESS (medium)

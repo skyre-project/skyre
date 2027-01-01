@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "types/BSScript__Object.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 // Opaque_140a63520_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a63520_ctx;
@@ -17,16 +18,9 @@ struct Variant;
 extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void BSScript_Variant_AtExit(void);  // 1417ad9c0
 
-extern "C" int DAT_143259170;
-extern "C" unsigned long long DAT_143259160;
-extern "C" unsigned long long DAT_143259168;
 extern "C" SkyrimScript__HandlePolicy* DAT_1433d3750;
-extern "C" unsigned int DAT_14369a278;
 
 namespace {
 struct VarGuard {
@@ -75,20 +69,12 @@ extern "C" __int64 sub_140a63520(int* srcVar /* src: GUESS (medium) */,
         success = 0;
 
     // Lazy one-time init of the global, guarded by a per-thread slot check
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > *(int*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x2A08)) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
     {
         VarGuard tmp;  // src: GUESS (medium)
         tmp.d[0] = 0;
         tmp.d[1] = 0;
-        BSScript_Variable_Assign(tmp.d, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+        BSScript_Variable_Assign(tmp.d, none);
         BSScript_Variable_Assign(outVar, tmp.d);
     }
     return success;  // src: GUESS (low)

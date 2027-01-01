@@ -24,6 +24,7 @@ struct Opaque_1402fd570_unusedArg4;
 
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 namespace {
 // Struct_1402fd570_graphSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -33,14 +34,12 @@ struct Struct_1402fd570_graphSlot {
 static_assert(sizeof(Struct_1402fd570_graphSlot) == 0x8, "Struct_1402fd570_graphSlot layout");
 }
 
+MADE_BY_WITH_ALIGNED(BShkbAnimationGraph, 0x250, 16, 140bc9aa0, (void*, int), "PEAXH");
 
-extern "C" bool sub_1402fd570(IAnimationGraphManagerHolder* self /* src: GUESS (medium) */, Struct_1402fd570_graphSlot* graphSlot /* src: GUESS (medium) */, Opaque_1402fd570_unusedArg3* unusedArg3 /* src: GUESS (low) */, Opaque_1402fd570_unusedArg4* unusedArg4 /* src: GUESS (low) */) {
+extern "C" bool sub_1402fd570(IAnimationGraphManagerHolder* self /* src: GUESS (medium) */, Struct_1402fd570_graphSlot* graphSlot /* src: GUESS (medium) */, Opaque_1402fd570_unusedArg3* unusedArg3 /* src: GUESS (low) */, Opaque_1402fd570_unusedArg4* unusedArg4 /* src: GUESS (low) */) throw(...) {
     BShkbAnimationGraph* graph;  // src: GUESS (low)
     Struct_1402fd570_oldGraph* oldGraph;  // src: GUESS (low)
-    graph = (BShkbAnimationGraph*)MemoryManager::Instance().Allocate(0x250, 0x10, true);
-    if (graph)
-        // holder is the IAnimationGraphManagerHolder subobject at TESObjectREFR+0x38; -0x38 recovers the owning REFR
-        graph = graph->Construct((TESObjectREFR*)((char*)self - 0x38), 0);
+    graph = (BShkbAnimationGraph*)new made::BShkbAnimationGraph((void*)(TESObjectREFR*)((char*)self - 0x38), 0);
     oldGraph = (Struct_1402fd570_oldGraph*)graphSlot->graph;
     if (graph != graphSlot->graph) {
         // refcount lives at +8 of the object (BSTSmartPointer-style intrusive count)

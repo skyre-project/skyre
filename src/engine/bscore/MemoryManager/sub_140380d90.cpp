@@ -6,6 +6,7 @@
 #include "types/SCRIPT_PARAMETER.h"
 #include "types/TESObjectREFR.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_140380d90_identifier: an object the code only passes on; src: SHAPE (class not known)
@@ -67,7 +68,7 @@ extern "C" char sub_140380d90(SCRIPT_PARAMETER* unused1 /* src: GUESS (low) */, 
     }
     Opaque_140380d90_identifier* identifier = (Opaque_140380d90_identifier*)out.p;  // src: GUESS (medium)
     if (identifier) {
-        MemoryManager::Instance().Deallocate(identifier, false);  // MemoryManager::Deallocate
+        FreeGameBlock(identifier);  // MemoryManager::Deallocate
     }
     return 1;
 }

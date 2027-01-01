@@ -18,15 +18,11 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
 PathingCacheEntry* PathingCacheEntry::Construct_1411f7420() {
     SKD_FN(1411f7420);
     PathingCacheEntry* self = (PathingCacheEntry*)this;
-    try {
-        self->unk08 = 0;
-        BSPathingLocation_ctor_b65c0(&self->unk10[0]);
-        BSPathingLocation_ctor_b65c0(&self->unk40[0]);
-        Struct_1411f7420_subobj70* subobj70 = (Struct_1411f7420_subobj70*)&self->unk70[0];  // src: GUESS (low) (embedded subobject at +0x70)
-        BSTArrayHeapAllocator_ctor(subobj70);
-        BSTArrayBase_ctor(&subobj70->unk10);
-    } catch (...) {
-        throw;
-    }
+    self->unk08 = 0;
+    BSPathingLocation_ctor_b65c0(&self->unk10[0]);
+    BSPathingLocation_ctor_b65c0(&self->unk40[0]);
+    Struct_1411f7420_subobj70* subobj70 = (Struct_1411f7420_subobj70*)&self->unk70[0];  // src: GUESS (low) (embedded subobject at +0x70)
+    BSTArrayHeapAllocator_ctor(subobj70);
+    BSTArrayBase_ctor(&subobj70->unk10);
     return self;
 }

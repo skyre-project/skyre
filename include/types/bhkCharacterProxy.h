@@ -118,7 +118,7 @@ struct bhkCharacterProxy : public bhkSerializable {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkCharacterProxy* DeletingDtor(unsigned int flag);       // sub_141099550
-    SKD_METHOD long long LoadBinary_1410de370(NiStream* stream); // sub_1410de370
+    SKD_METHOD void LoadBinary_1410de370(NiStream* stream); // sub_1410de370
     SKD_METHOD unsigned long long RegisterStreamables_1410de450(NiStream* stream /* src: GUESS (high) */); // sub_1410de450
     SKD_METHOD void** Destruct();                       // sub_1410de5d0
 };

@@ -18,10 +18,10 @@
 #include "alloc_tag_vslot_path_helpers.h"
 #include "global_names.h"  // global names
 extern "C" void* DAT_1433016a0;
-extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
-extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
+extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize) throw(...);  // 140ce0980
+extern "C" void BSTArrayBase_dtor_e0ca0() throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor() throw(...);  // 140ce0f30
 struct NiFile;
 extern "C" NiFile* NiFile_ctor_adb20(void* self, const char* path, int flags, unsigned int depth);  // 140eadb20
 extern "C" void NiFile_dtor_adbf0(NiFile* self);  // 140eadbf0
@@ -87,7 +87,7 @@ static_assert(sizeof(Struct_140ec3fb0_listHead) == 0x10, "Struct_140ec3fb0_listH
 
 // sub_140eb2f00  name: FileFinder::~FileFinder  // src: FO4_PDB (??1FileFinder@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 14.0, gap 9.2)
 // sub_140eb2f00: drains a pointer array at a1 (count at +0x10) via sub_140ce0980, then clears global and tears down.
-void FileFinder::Destruct_140eb2f00() {
+void FileFinder::Destruct_140eb2f00() noexcept {
     SKD_FN(140eb2f00);
     clib::BSTArray<void>* arr /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
     try {

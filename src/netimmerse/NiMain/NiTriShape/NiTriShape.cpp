@@ -39,21 +39,24 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" int DAT_14369a278;
 // 140f1f450
 
+namespace made {
+namespace {
+struct NiTriShape_2 : NiTriBasedGeom {
+    __forceinline NiTriShape_2() {
+        NiTriBasedGeom* result = (NiTriBasedGeom*)this;  // src: GUESS (medium)
+        *(void**)result = NiTriShape_vftable;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f17ab0  name: NiTriShape::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone([[maybe_unused]] NiCloningProcess& a_cloning) override)
 // sub_140f17ab0: TLS-tagged allocate + construct of a 0x138-byte NiTriShape-style object, then init helper.
 NiObject* NiTriShape::CreateClone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f17ab0);
-    AutoMemContext tag(MC_GB_SYSTEM);
-    NiTriBasedGeom* raw = (NiTriBasedGeom*)MemoryManager::Instance().Allocate(0x138, 0, false);  // src: GUESS (medium)
+    AutoMemContext context(MC_GB_SYSTEM);
     NiTriBasedGeom* result;  // src: GUESS (medium)
-    if (raw) {
-        result = raw;
-        result->Construct_140f1f450();
-        // first word of the object is the vtable pointer for the new type
-        *(void**)result = NiTriShape_vftable;
-    } else {
-        result = 0;
-    }
+    result = (NiTriBasedGeom*)new made::NiTriShape_2;
     NiGeometry_CopyMembers_Thunk(this, result, kCloning);
     return result;
 }

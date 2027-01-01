@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_1405bdd80_ctx: an object the code only passes on; src: SHAPE (class not known)
@@ -102,7 +103,7 @@ extern "C" void sub_1405bdd80(BSStr* self, Opaque_1405bdd80_ctx* ctx /* src: GUE
                 self->len = 0;
             }
             if (oldData != newData && oldData) {
-                MemoryManager::Instance().Deallocate(oldData, false);
+                FreeGameBlock(oldData);
             }
         }
     }

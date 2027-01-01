@@ -55,7 +55,7 @@ struct NiHalfSpaceBV : public NiBoundingVolume {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void LoadBinary_140f39d50(NiStream* kStream /* name src: FO4_PDB */); // sub_140f39d50
-    SKD_METHOD void LoadBinary(NiStream* kStream /* name src: FO4_PDB */); // sub_140f39d90
+    SKD_METHOD void SaveBinary_140f39d90(NiStream* kStream /* name src: FO4_PDB */); // sub_140f39d90
     SKD_METHOD void UpdateWorldData(float* kModelABV /* name src: FO4_PDB */, float* kWorld /* name src: FO4_PDB */);        // sub_140f39e70
     SKD_METHOD NiHalfSpaceBV* Clone_140f39f50();        // sub_140f39f50
     SKD_METHOD bool operator==(NiHalfSpaceBV* kABV /* name src: FO4_PDB */); // sub_140f3a000

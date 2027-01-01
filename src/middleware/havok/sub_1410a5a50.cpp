@@ -3,6 +3,8 @@
 #include "types/hkpSimulationIsland.h"
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "types/hkpSuspendInactiveAgentsUtil.h"
+#include "second_base.h"
 
 namespace {
 // Struct_1410a5a50_disp: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -44,17 +46,6 @@ struct Struct_1410a5a50_dispatcher_b {
     unsigned char _pad_0[0x1CF0];
     void* updateFilterFunc;  // 1CF0  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_1410a5a50_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410a5a50_a1 {
-    unsigned char _pad_0[0x10];
-    void* world;                        // 10  src: GUESS (low)
-    int filterMode;                          // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_1410a5a50_a1) == 0x20, "Struct_1410a5a50_a1 layout");
 }
 
 namespace {
@@ -149,15 +140,16 @@ struct AgentTrack {
 
 }  // namespace
 
-extern "C" void sub_1410a5a50(Struct_1410a5a50_a1* ctx /* src: GUESS (low) */, hkpSimulationIsland* island /* src: GUESS (low) */) {
+extern "C" void sub_1410a5a50(void* basePart /* src: GUESS (low) */, hkpSimulationIsland* island /* src: GUESS (low) */) {
+    const WholeObject<hkpSuspendInactiveAgentsUtil, 0x10> self(basePart);  // called through the hkpIslandActivationListener part at 10
     NeverCollideFilter neverFilter;
-    Struct_1410a5a50_world* world = (Struct_1410a5a50_world*)ctx->world;
+    Struct_1410a5a50_world* world = (Struct_1410a5a50_world*)self->world;  // src: GUESS (low)
     Clear1nTracksFilter clearFilter(world->unkD0);
 
     CollisionInput* srcInput = (CollisionInput*)world->collisionInput;
     CollisionInput localInput = *srcInput;
 
-    int32_t mode = ctx->filterMode;
+    int32_t mode = self->mode;
     if (mode == 0) {
         localInput.filter = &clearFilter;
     } else if (mode == 1) {

@@ -13,7 +13,7 @@ struct BSNavmeshInfo {
     SKD_METHOD void Write(void* writer /* src: GUESS (medium) */); // sub_1411ea4e0
     SKD_METHOD __int64 FixupNumericIDs(char* visitor /* src: GUESS (medium) */); // sub_1411ea960
     SKD_METHOD bool GetNavMesh(void* dest__p);          // sub_1411eaa10
-    SKD_METHOD long long SetBounds(void* attach__p);    // sub_1411eab00
+    __declspec(noinline) long long SetBounds(void* attach__p);    // sub_1411eab00
     SKD_METHOD void RemoveAdjacentMeshByIndex(unsigned short index /* src: GUESS (high) */); // sub_1411eabd0
     SKD_METHOD void SetNavMesh(unsigned long long b);   // sub_1411eaac0
     SKD_METHOD bool GetBounds(void* context__p);        // sub_1411eaad0

@@ -3,6 +3,7 @@
 // It fails when the index is past the table. Otherwise the sub-index goes up by one when the index's limit is at least
 // the sum of the weights of elements 0..sub.
 #include "types/hkPackedNiTriStripsShape.h"
+#include "second_base.h"
 
 namespace {
 // Struct_141086570_weight: one 0x0C-byte element of the weight list; src: SHAPE (class not known)
@@ -40,8 +41,9 @@ __forceinline unsigned int PrefixWeight(const Struct_141086570_weight* weights, 
 }
 }  // namespace
 
-extern "C" unsigned int sub_141086570(hkPackedNiTriStripsShape* owner /* src: GUESS (confidence: high) */, unsigned int packed /* src: GUESS (confidence: high) (low 24 bits index, high byte sub-index) */) {
-    const Struct_141086570_table* table = (Struct_141086570_table*)owner->meshData;
+extern "C" unsigned int sub_141086570(void* basePart /* src: GUESS (confidence: high) */, unsigned int packed /* src: GUESS (confidence: high) (low 24 bits index, high byte sub-index) */) {
+    const WholeObject<hkPackedNiTriStripsShape, 0x20> self(basePart);  // called through the hkpShapeContainer part at 20
+    const Struct_141086570_table* table = (Struct_141086570_table*)self->meshData;
     const unsigned int index = (packed & 0xFFFFFF) + 1;
     unsigned int sub = packed >> 24;
     if (index >= table->count)

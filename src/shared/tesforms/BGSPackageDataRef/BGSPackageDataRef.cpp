@@ -20,6 +20,7 @@
 #include "types/Struct_1404524f0.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_RefGuard_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -296,11 +297,12 @@ unsigned int BGSPackageDataRef::IsValidTarget(AITargetContext* ctx /* src: GUESS
 // sub_140453cc0: key lookup via sub_1404a5a30, then validate table entry flag/tag/index
 unsigned int BGSPackageDataRef::Validate(void** keyIn /* src: GUESS (medium) */) {
     SKD_FN(140453cc0);
+    const WholeObject<BGSPackageDataRef, 0x8> self(this);  // called through the IPackageData part at 08
     unsigned long long key[2];  // src: GUESS (medium) copy of the 16-byte lookup key
     unsigned href /* name src: FO4_PDB */;  // name was: lookupResult (GUESS medium) output of sub_1404a5a30
     key[0] = (unsigned long long)keyIn[0];
     key[1] = (unsigned long long)((Struct_140453cc0_a1*)keyIn)->unk08;
-    PackageTarget_GetRef(*(char**)&this->unk10, &href, (void**)key);
+    PackageTarget_GetRef((char*)self->packageTarget, &href, (void**)key);
     Struct_140453cc0_entry* entry = &((Struct_140453cc0_entry*)BSPointerHandleManager_5_HandleEntries)[(size_t)(href & 0xFFFFF)];  // src: GUESS (medium) table entry
     return (unsigned int)(bool)((entry->handleFlags & 0x4000000) != 0 && ((href ^ entry->handleFlags) & 0x3F00000) == 0 && (((NiRefObject*)entry->reference)->_refCount >> 11) == (href & 0xFFFFF));
 }
@@ -309,16 +311,15 @@ unsigned int BGSPackageDataRef::Validate(void** keyIn /* src: GUESS (medium) */)
 // Guarded forwarder: validates two getters on a1->+0x10, clears via bd0, then forwards *a4 through c90.
 unsigned int BGSPackageDataRef::RemapInterruptData(unsigned int expected /* src: GUESS (medium) */, Opaque_140453d40_unused* unused /* src: GUESS (low) */, int* valuePtr /* src: GUESS (medium) */) {
     SKD_FN(140453d40);
-    // `this` is the IPackageData sub-object at +0x8 (retail: BGSPackageDataRef's vtable for IPackageData, slot 0x6); the object is `outer`
-    BGSPackageDataRef* outer = reinterpret_cast<BGSPackageDataRef*>(reinterpret_cast<char*>(this) - 0x8);
+    const WholeObject<BGSPackageDataRef, 0x8> self(this);  // called through the IPackageData part at 08
     // +0x10 holds the inner object that every callee below operates on
-    unsigned int result = PackageTarget_GetTargType((char*)outer->packageTarget);  // src: GUESS (medium)
+    unsigned int result = PackageTarget_GetTargType((char*)self->packageTarget);  // src: GUESS (medium)
     if (result == 5) {
-        result = sub_1404a5b80((char*)outer->packageTarget);
+        result = sub_1404a5b80((char*)self->packageTarget);
         if (result == expected) {
-            PackageTarget_SetTargType((char*)outer->packageTarget, 0);
+            PackageTarget_SetTargType((char*)self->packageTarget, 0);
             int value = *valuePtr;  // src: GUESS (medium)
-            PackageTarget_SetTargReferenceHandle((char*)outer->packageTarget, (char*)&value);
+            PackageTarget_SetTargReferenceHandle((char*)self->packageTarget, (char*)&value);
             return expected;  // src: GUESS (low)
         }
     }

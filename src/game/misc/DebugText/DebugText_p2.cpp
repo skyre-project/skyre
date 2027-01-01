@@ -17,6 +17,7 @@
 #include "skd_ints.h"
 #include <string.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1411782c0_next_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -804,6 +805,8 @@ void DebugText::DeleteAllDebugText() {
     }
 }
 
+MADE_BY(DebugText, 0x60, 1411780d0);
+
 // sub_1411784f0  name: DebugText::Instance  // src: FO4_PDB (order: between 1411782c0 and 1411785a0; position, no other candidate close, 2 direct neighbours paired; FO4 size 171, here 165)
 // Lazily allocates and caches a 0x60-byte object in DAT_14333c570 under a TLS tag scope (+0x768 = 6).
 // static
@@ -812,9 +815,7 @@ DebugText* DebugText::Instance(char allocate /* src: GUESS (medium) */) {
     AutoMemContext ts(MC_DEBUG_SYSTEM);
     DebugText* obj = (DebugText*)DebugText_pInstance;  // src: GUESS (medium) cached instance
     if (!obj && allocate) {
-        obj = (DebugText*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (low)
-        if (obj)
-            obj = obj->Construct();  // src: GUESS (low)
+        obj = (DebugText*)new made::DebugText;  // src: GUESS (low)
         DebugText_pInstance = obj;
     }
     return obj;  // src: GUESS (low)
@@ -1043,16 +1044,12 @@ int DebugText::Render() {
 __int64 DebugText::Destruct_141179ff0() {
     SKD_FN(141179ff0);
     DebugText* debugText = (DebugText*)this;
-    try {
-        ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&debugText->floatingTextCount, nullptr, 0);
-        ((void (*)(void* pp))FreeBlockAndNull)(&debugText->floatingTextCount);
-        volatile signed __int32* refObj = (volatile int*)debugText->nodeTextTail;  // src: GUESS (confidence: medium)
-        if (refObj) {
-            if (_InterlockedExchangeAdd((volatile long*)(refObj + 2), -1) == 1)
-                return ((long long (*)(volatile int*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);
-        }
-    } catch (...) {
-        throw;
+    ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&debugText->floatingTextCount, nullptr, 0);
+    ((void (*)(void* pp))FreeBlockAndNull)(&debugText->floatingTextCount);
+    volatile signed __int32* refObj = (volatile int*)debugText->nodeTextTail;  // src: GUESS (confidence: medium)
+    if (refObj) {
+        if (_InterlockedExchangeAdd((volatile long*)(refObj + 2), -1) == 1)
+            return ((long long (*)(volatile int*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);
     }
     return 0;
 }

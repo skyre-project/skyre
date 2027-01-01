@@ -2,6 +2,7 @@
 #include "public_slots.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -34,7 +35,7 @@ extern "C" __int64 sub_14100cf20(Opaque_14100cf20_ctx* ctx /* src: GUESS (low) *
         if (child0)
             ((void (*)(void*))(*(IUnknown_vtbl**)child0)->Release)(child0);
         Opaque_14100cf20_mem* mem = (Opaque_14100cf20_mem*)((Struct_14100cf20_refObj*)refObj)->memoryBlock;  // src: GUESS (medium)
-        MemoryManager::Instance().Deallocate(mem, false);
+        FreeGameBlock(mem);
         return ((__int64 (*)(volatile int*, unsigned int))operator_delete_sized)(refObj, 0x38);
     }
     return prevCount;  // src: GUESS (low)

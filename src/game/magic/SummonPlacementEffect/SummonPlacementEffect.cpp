@@ -1,5 +1,6 @@
 // SummonPlacementEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SummonPlacementEffect.h
+#include "types/FixedStrings.h"
 #include "types/ActiveEffectReferenceEffectController.h"
 #include "polymorphic_object.h"
 #include "types/NiNode.h"
@@ -24,6 +25,9 @@
 #include "types/BGSSaveLoadGame.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
+#include "singletons.h"
+#include "free_global_block.h"
+#include "second_base.h"
 
 namespace {
 // Struct_RefRelease_obj: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -52,14 +56,6 @@ struct Struct_1405e4c60_params {
 static_assert(sizeof(Struct_1405e4c60_params) == 0x10, "Struct_1405e4c60_params layout");
 }
 
-namespace {
-// Struct_1405e4db0_sink: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405e4db0_sink {
-    unsigned char _pad_0[0x20];
-    void* artObjectNode;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e4db0_sink) == 0x28, "Struct_1405e4db0_sink layout");
-}
 struct IOManager;
 
 // Opaque_1405e4c60_loadedData: an object the code only passes on; src: SHAPE (class not known)
@@ -144,15 +140,7 @@ extern "C" void BSSoundHandle_SetObjectToFollow(int* p, void* q);  // 140cc9bb0
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" void BSAudioManager_GetSoundHandleByName(char* self, unsigned* out, void* a, unsigned b);  // 140ccb290
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void FixedStrings_ctor(void* p);  // 140224be0
-extern "C" void AtExit_FixedStrings();  // 14173cf60
-extern "C" char DAT_14219df30[];
-extern "C" int DAT_14219e520;
-extern "C" long long DAT_14219e380;
-extern "C" unsigned DAT_14369a278;
 namespace {
 struct Buf {
     int v;
@@ -370,7 +358,7 @@ void SummonPlacementEffect::FinishLoadGame(BGSLoadGameBuffer* buf) {
         BGSLoadGameBuffer_dtor((void**)head);
     }
     Opaque_1405e4c60_loadedData* loadedData = (Opaque_1405e4c60_loadedData*)*subBufSlot;  // src: GUESS (medium) pointer previously held in the slot
-    MemoryManager::Instance().Deallocate(loadedData, false);
+    FreeGameBlock(loadedData);
     *subBufSlot = 0;
 }
 
@@ -379,23 +367,14 @@ void SummonPlacementEffect::FinishLoadGame(BGSLoadGameBuffer* buf) {
 BSEventNotifyControl SummonPlacementEffect::ProcessEvent(const BSAnimationGraphEvent* event_ /* src: GUESS (medium) */, BSTEventSourceT<BSAnimationGraphEvent>* a_eventSource) {
     SKD_FN(1405e4db0);
     BSAnimationGraphEvent* event = (BSAnimationGraphEvent*)event_;  // EVID1 w10: the typed parameter, read as before
-    Struct_1405e4db0_sink* sink /* src: GUESS (low) */ = (Struct_1405e4db0_sink*)(&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*this));
     // controller at owner+0x30: release it and clear the slot
-    void* controller = *(void**)((char*)sink - 0x30);  // src: GUESS (high)
+    void* controller = this->controller;  // src: GUESS (high)
     if (controller)
         ((void (*)(void*, const BSAnimationGraphEvent*))(*(ReferenceEffectController_vtbl**)controller)->HandleEvent)(controller, event_);
-    ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    if (StatsMenu_InitSkills_guard > threadBlock->initThreadEpoch) {
-        crt_Init_thread_header(&StatsMenu_InitSkills_guard);
-        if (StatsMenu_InitSkills_guard == -1) {
-            FixedStrings_ctor(g_FixedStrings);
-            crt_atexit(AtExit_FixedStrings);
-            crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
-        }
-    }
-    if (*((long long*)event) == g_strEndAnim) {
-        *(void**)((char*)sink - 0x30) = 0;
-        ((char*)sink)[0x38] = 1;  // owner+0x98: animationComplete
+    FixedStrings* const strings = QInstance<FixedStrings>();
+    if (*((long long*)event) == (long long)strings->endAnim.data) {
+        this->controller = 0;
+        this->animationComplete = 1;  // owner+0x98: animationComplete
     }
     if (*(long long*)GetGlobal_f4ff0() == *((long long*)event) && BSFixedString_length((char* const*)((long long*)event + 2))) {
         void* eventData = (void*)((long long*)event)[2];  // src: GUESS (medium)
@@ -408,7 +387,7 @@ BSEventNotifyControl SummonPlacementEffect::ProcessEvent(const BSAnimationGraphE
             // sub_140ccb290 = BSAudioManager::GetSoundHandleByName
             BSAudioManager_GetSoundHandleByName((char*)BSAudioManager_GetSingleton_ca610(), (unsigned*)&buf, eventData, 0x10);
             // sub_140cc9bb0 = BSSoundHandle::SetObjectToFollow; owner+0x80: artObject3D
-            BSSoundHandle_SetObjectToFollow((int*)&buf, sink->artObjectNode);
+            BSSoundHandle_SetObjectToFollow((int*)&buf, this->artObject3D);
         }
     }
     return BSEventNotifyControl::kContinue;
@@ -418,12 +397,12 @@ BSEventNotifyControl SummonPlacementEffect::ProcessEvent(const BSAnimationGraphE
 // sub_1405e5080: if (*a2) { sub_1402fe580(*a2 + 0x68, a1 == 0x48 ? 0 : a1 + 0x18); return 1; } return 0;
 char SummonPlacementEffect::SetupAnimEventSinks(long long* arspAnimGraph /* name src: FO4_PDB */) {
     SKD_FN(1405e5080);
-    SimpleAnimationGraphManagerHolder* self /* src: GUESS (low) (base-subobject offset, 0x48 selects the primary base) */ = (SimpleAnimationGraphManagerHolder*)(void*)this;
+    const WholeObject<SummonPlacementEffect, 0x48> self(this);  // called through the SimpleAnimationGraphManagerHolder part at 48
     long long graphPtr = *arspAnimGraph;  // src: GUESS (medium) (graph object pointer loaded from the smart pointer)
     if (!graphPtr)
         return 0;
-    long long subobjectArg = (long long)self + 0x18;  // src: GUESS (low) (adjusted subobject pointer)
-    if (((long long)self) == 0x48)
+    long long subobjectArg = (long long)&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*self);  // src: GUESS (low) (adjusted subobject pointer)
+    if ((long long)this == 0x48)
         subobjectArg = 0;
     BSTEventSource_BSAnimationGraphEvent_RegisterSink((long long*)(graphPtr + 0x68), subobjectArg);
     return 1;

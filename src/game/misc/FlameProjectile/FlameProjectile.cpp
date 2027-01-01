@@ -1,5 +1,6 @@
 // FlameProjectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/FlameProjectile.h
+#include "types/FixedStrings.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_1407dfe20.h"
@@ -24,6 +25,7 @@
 #include "types/TESBoundObject.h"
 #include "types/TESObjectREFR.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_c_a0_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -155,13 +157,8 @@ extern "C" bool IAnimationGraphManagerHolder_SetGraphVariable(void* self, void* 
 extern "C" void Projectile_GetConeEndpoints(float* outPts, int count, float* origin, float p4, float p5, float p6, float p7, float p8);  // 1407fc470
 extern "C" void* Projectile_ProcessTargetPick(void* pick, Projectile* self, TESBoundObject* owner, void* p4, float maxFraction);  // 1407fda30
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" long long MovementUtils_ComputeDirectionFromEulerAngles(long long a1, float* a2, float a3);  // 14120e310
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_FixedStrings();  // 14173cf60
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
 extern "C" const float DAT_1417ed6a8;
 extern "C" const float DAT_1417f423c;
 extern "C" void* vtbl_1417fde48[];
@@ -170,13 +167,7 @@ extern "C" const float DAT_1417fde5c;
 extern "C" const float DAT_14183f3c4;
 extern "C" const float DAT_14193fa40;
 extern "C" void** DAT_1420bce00;
-extern "C" char DAT_14219df30[];
-extern "C" char DAT_14219e4d0[];
-extern "C" int DAT_14219e520;
-extern "C" unsigned DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
 extern "C" bhkCollisionFilter* DAT_1421a3e00;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct ActorRefGuard {
@@ -476,15 +467,8 @@ char FlameProjectile::RunTargetPick() {
     float targets[12];  // src: GUESS (medium) 3 spread targets + end point
     memset(targets, 0, sizeof(targets));
 
-    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            MersenneTwister_ctor((char*)g_MersenneTwister);
-            crt_atexit(AtExit_SharedRandomGenerator);
-            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-        }
-    }
-    unsigned rnd = BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFFu);  // src: GUESS (medium) random value
+    BSRandom* random = QInstance<BSRandom>();
+    unsigned rnd = BSRandom_UnsignedInt(random, 0xFFFFFFFFu);  // src: GUESS (medium) random value
     Struct_1407ea750_c40* projectileData = (Struct_1407ea750_c40*)this->data.objectReference;
     float f8c = projectileData->coneSpread;  // src: GUESS (low)
     float f1e4 = this->coneAngle;  // src: GUESS (low)
@@ -534,15 +518,8 @@ char FlameProjectile::RunTargetPick() {
     }
 
     if (maxRange > 0.0f) {
-        if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&StatsMenu_InitSkills_guard);
-            if (StatsMenu_InitSkills_guard == -1) {
-                FixedStrings_ctor(g_FixedStrings);
-                crt_atexit(AtExit_FixedStrings);
-                crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
-            }
-        }
-        IAnimationGraphManagerHolder_SetGraphVariable(&static_cast<IAnimationGraphManagerHolder&>(*this), g_strfFlameProjectileLength, minDist / maxRange);
+        FixedStrings* const strings = QInstance<FixedStrings>();
+        IAnimationGraphManagerHolder_SetGraphVariable(&static_cast<IAnimationGraphManagerHolder&>(*this), (char*)&strings->fFlameProjectileLength, minDist / maxRange);
     }
 
     return hitAny;

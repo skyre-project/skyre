@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -76,7 +77,7 @@ extern "C" bool sub_1405fe9c0(BSStr* str /* src: GUESS (high) */, const void** c
             newData = str->data;
         }
         if (oldData != newData && oldData) {
-            MemoryManager::Instance().Deallocate(oldData, false);
+            FreeGameBlock(oldData);
         }
     }
 

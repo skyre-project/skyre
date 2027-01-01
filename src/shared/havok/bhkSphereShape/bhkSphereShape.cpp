@@ -62,17 +62,8 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" char DAT_141828f00[];
 extern "C" int DAT_143337978;
 extern "C" unsigned int DAT_14369a278;
-extern "C" void* bhkSphereShape_ctor_89e70(bhkSphereShape* p);
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    explicit TagScope(unsigned* q) : p(q), old(*q) { *p = 0x35; }
-    ~TagScope() { *p = old; }
-};
-}
 typedef uint64_t u64;
 extern "C" void bhkConvexShape_GetCinfo(bhkRefObject* self, void* rec);  // 141083d00
 extern "C" float DAT_1433378e4;
@@ -128,14 +119,9 @@ void** bhkSphereShape::Destruct(void* flags /* src: GUESS (medium) */) {
 // sub_141089a50: TLS-tagged allocate-and-dispatch helper; returns the allocated object (or null).
 void* bhkSphereShape::Clone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(141089a50);
-    unsigned int* tagSlot = &tls_memContext;  // src: GUESS (medium) (TLS tag field at +0x768)
-    TagScope tag(tagSlot);  // src: GUESS (medium) (RAII tag set and restore)
-    bhkSphereShape* allocated = (bhkSphereShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) (raw allocation before init)
+    AutoMemContext context(MC_HAVOK_SHAPE);
     bhkSphereShape* obj;  // src: GUESS (medium) (result of the init helper, or null) [retyped obj -> bhkSphereShape: GUESS (confidence: medium), read off the code]
-    if (allocated)
-        obj = (bhkSphereShape*)bhkSphereShape_ctor_89e70(allocated);  // src: GUESS (low)
-    else
-        obj = 0;
+    obj = (bhkSphereShape*)new made::bhkSphereShape;  // src: GUESS (low)
     SpinLock_Acquire();
     this->CopyMembers(obj, cloning);
     SpinLock_Release();

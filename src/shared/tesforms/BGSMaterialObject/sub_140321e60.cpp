@@ -2,6 +2,7 @@
 // sub_140321e60: clear a 16-byte-entry array at [a1] via sub_140cde6a0 (optionally free holder), then zero count at +0x10.
 #include "types/MemoryManager.h"
 #include "types/_nested.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_140321e60_payload: an object the code only passes on; src: SHAPE (class not known)
@@ -17,7 +18,7 @@ extern "C" void sub_140321e60(clib::BSTArray<void>* arr /* src: GUESS (medium) *
             do {
                 // free each entry's payload via MemoryManager::Deallocate
                 Opaque_140321e60_payload* payload = (Opaque_140321e60_payload*)*entry;  // src: GUESS (medium)
-                MemoryManager::Instance().Deallocate(payload, false);
+                FreeGameBlock(payload);
                 entry += 2;
                 --remaining;
             } while (remaining);

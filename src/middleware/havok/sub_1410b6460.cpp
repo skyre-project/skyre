@@ -25,20 +25,20 @@ static_assert(sizeof(Struct_1410b6460_unk00) == 0x28, "Struct_1410b6460_unk00 la
 
 extern "C" void ReadVector4ArrayEndianAware(NiStream* a, void* b);  // 141094580
 extern "C" void hkpBallSocketChainData_addConstraintInfoInBodySpace(hkpBallSocketChainData* a, void* b, void* c);  // 140b76920
-extern "C" long long hkConstraintChainCinfo_LoadBinary(void* a, void* b);  // 1410ecb50
+extern "C" void hkConstraintChainCinfo_LoadBinary(void* a, void* b);  // 1410ecb50
 
-extern "C" long long sub_1410b6460(hkBallSocketChainCinfo* self /* src: GUESS (medium) */, NiStream* stream) {
+extern "C" void sub_1410b6460(hkBallSocketChainCinfo* self /* src: GUESS (medium) */, NiStream* stream) {
     hkpBallSocketChainData* unk08;
     int i;
 
     (*(void (**)(void*))((char*)((*(Struct_1410b6460_unk00**)self))->unk20))((void*)self);
     ReadVector4ArrayEndianAware(stream, (void*)&self->pivots);
-    unk08 = (hkpBallSocketChainData*)(long long)self->unk08;
+    unk08 = (hkpBallSocketChainData*)(long long)self->constraintData;
     for (i = 0; i < self->unk40; i += 2)
         hkpBallSocketChainData_addConstraintInfoInBodySpace(unk08, (void*)&((Struct_1410b6460_a2_el*)self->pivots)[i], (void*)&((Struct_1410b6460_a2_el*)self->pivots)[(i + 1)]);
     NiStreamLoadBinary(*stream, unk08->damping);
     NiStreamLoadBinary(*stream, unk08->tau);
     NiStreamLoadBinary(*stream, unk08->cfm);
     NiStreamLoadBinary(*stream, unk08->maxErrorDistance);
-    return hkConstraintChainCinfo_LoadBinary((void*)self, (void*)stream);
+    hkConstraintChainCinfo_LoadBinary((void*)self, (void*)stream);
 }

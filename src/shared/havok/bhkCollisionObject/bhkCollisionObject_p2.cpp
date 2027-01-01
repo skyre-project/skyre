@@ -14,6 +14,7 @@
 #include "types/bhkRefObject.h"
 #include "types/BGSLoadGameBuffer.h"
 #include <xmmintrin.h>
+#include "new_object.h"
 
 namespace {
 // Struct_1402fa190_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -30,24 +31,14 @@ struct Node1402fa190 {
     virtual char* v2();
 };
 extern "C" void* vtbl_141828388[];
-extern "C" bhkNiCollisionObject* bhkNiCollisionObject_ctor_6add0(char* self /* src: GUESS (high) */);  // 14106add0
+MADE_BY(bhkNiCollisionObject, 0x28, 14106add0);
+namespace made {
 namespace {
-
-struct CollisionObj {
-    void* vftable;
-    char pad[0x20];
-
-    static void* operator new(size_t size /* src: GUESS (high) */) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-    static void operator delete(void*, size_t) noexcept {}
-
-    __forceinline CollisionObj() {
-        bhkNiCollisionObject_ctor_6add0((char*)this);
-        vftable = vtbl_141828388;
-    }
+struct bhkCollisionObject : bhkNiCollisionObject {
+    __forceinline bhkCollisionObject() { vtable = vtbl_141828388; }
 };
 }
+}  // namespace made
 namespace {
 // Struct_1402e2520_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402e2520_r {
@@ -187,7 +178,7 @@ NiObject* bhkCollisionObject::CreateClone(void* cloning__p /* src: GUESS (high) 
     SKD_FN(14105cc80);
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
     AutoMemContext scope(MC_GB_COLLISION);  // tag 0x45 applied while the clone is allocated
-    CollisionObj* obj = new CollisionObj();  // src: GUESS (medium)
-    this->CloneBodyReference((bhkNiCollisionObject*)obj, (char*)cloning);
-    return (NiObject*)(obj);
+    bhkNiCollisionObject* obj = (bhkNiCollisionObject*)new made::bhkCollisionObject;  // src: GUESS (medium)
+    this->CloneBodyReference(obj, (char*)cloning);
+    return (NiObject*)obj;
 }

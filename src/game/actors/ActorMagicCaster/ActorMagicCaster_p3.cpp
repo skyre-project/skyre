@@ -1,6 +1,7 @@
 // ActorMagicCaster: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActorMagicCaster.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with ActorMagicCaster.cpp.
+#include "types/ScriptEventSourceHolder.h"
 #include "types/NiRefObject.h"
 #include "types/ActorValueOwner.h"
 #include "types/MemoryManager.h"
@@ -27,6 +28,8 @@
 #include "types/ImageSpaceModifierInstanceForm.h"
 #include "types/BGSArtObject.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
+#include "singletons.h"
 
 namespace {
 // Struct_id_ptr: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -250,14 +253,6 @@ extern "C" void BSTEventSource_Notify_c2d10(void* src, void* evt);  // 1405c2d10
 extern "C" char MagicUtilities_UsesResourceOnRelease(void* a1, int a2);  // 1405d5420
 extern "C" void Actor_RemoveCastScroll(TESObjectREFR* self, long long a2, int a3);  // 1406d5950
 extern "C" void** sub_1406d9270(char* a);
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_EventSourceHolder();  // 14173f650
-extern "C" char DAT_14219f250[];
-extern "C" char DAT_1421a0068[];
-extern "C" int DAT_1421a0590;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct RefGuard {
     char* p;
@@ -326,7 +321,7 @@ void ActorMagicCaster::DeletingDtor_1405bf230(bool deleteThis /* src: GUESS (low
     this->__vftable_BSTEventSink_ = ActorMagicCaster_vftable_BSTEventSink;
     this->DetachCastingArt(true);
     Opaque_1405bf230_bufferData* bufferData = (Opaque_1405bf230_bufferData*)this->loadGameSubBuffer.buffer.buffer;  // src: GUESS (medium)
-    MemoryManager::Instance().Deallocate(bufferData, false);
+    FreeGameBlock(bufferData);
     this->loadGameSubBuffer.buffer.buffer = nullptr;
     Actor* actorRef = this->actor;  // src: GUESS (medium)
     if (actorRef && actorRef == TESObjectREFR_pPlayerRefr)
@@ -587,18 +582,11 @@ void ActorMagicCaster::SpellCast(bool abSuccess /* name src: FO4_PDB */, uint32_
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &handleRef.p);
 
     int spellFormId = spellItem->formID;  // src: GUESS (medium)
-    if (BookMenu_InitBook_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BookMenu_InitBook_guard);
-        if (BookMenu_InitBook_guard == -1) {
-            ScriptEventSourceHolder_ctor((Table*)g_ScriptEventSourceHolder);
-            crt_atexit(AtExit_EventSourceHolder);
-            crt_Init_thread_footer(&BookMenu_InitBook_guard);
-        }
-    }
+    ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
 
     {
         EventData ev(handleRef.p, spellFormId);
-        BSTEventSource_Notify_c2d10(g_ActorMagicCaster_SpellCast_data, &ev);
+        BSTEventSource_Notify_c2d10((char*)&static_cast<BSTEventSourceT<TESSpellCastEvent>&>(*events), &ev);
     }
 }
 

@@ -22,15 +22,6 @@
 #include "new_object.h"
 
 namespace {
-// Struct_140f758d0_kStream: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f758d0_kStream {
-    unsigned char _pad_0[0x2A0];
-    void* oStr;  // 2A0  src: GUESS (low) (field of NiStream)
-};
-static_assert(sizeof(Struct_140f758d0_kStream) == 0x2A8, "Struct_140f758d0_kStream layout");
-}
-
-namespace {
 // Struct_140f75640_newObj: a record only this function uses, as far as it is known; src: SHAPE (used as NiBoolInterpolator by the code it comes from or goes to, field names from there)
 struct Struct_140f75640_newObj {
     void* vtbl;  // 00  src: GUESS (medium)
@@ -64,21 +55,10 @@ struct Struct_140f75fd0_boolData {
 static_assert(sizeof(Struct_140f75fd0_boolData) == 0xC, "Struct_140f75fd0_boolData layout");
 }
 
-namespace {
-// Struct_140f758d0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f758d0_target {
-    unsigned char _pad_0[0x8];
-    int position;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0xC];
-    void* writeFn;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f758d0_target) == 0x20, "Struct_140f758d0_target layout");
-}
 extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned char DAT_141a55908;
 extern "C" char DAT_141a56fe0[];
 extern "C" void NiKeyBasedInterpolator_CopyMembers();  // 140f6e5a0
-extern "C" void** NiKeyBasedInterpolator_ctor(void** self);  // 140f6e9c0
 extern "C" void NiKeyBasedInterpolator_LoadBinary();  // 140f6e5b0
 extern "C" NiObject* NiStream_ResolveLinkID(NiStream*);  // 140ee5310
 extern "C" void NiKeyBasedInterpolator_RegisterStreamables();  // 140f6e5d0
@@ -98,6 +78,21 @@ struct Struct_140f75f00_base {
 static_assert(sizeof(Struct_140f75f00_base) == 0x76C, "Struct_140f75f00_base layout");
 }
 
+MADE_BY(NiKeyBasedInterpolator, 0x30, 140f6e9c0);
+namespace made {
+namespace {
+struct NiBoolInterpolator_2 : NiKeyBasedInterpolator {
+    __forceinline NiBoolInterpolator_2() {
+        Struct_140f75640_newObj* newObj = (Struct_140f75640_newObj*)this;  // src: GUESS (medium)
+        newObj->vtbl = NiBoolInterpolator_vftable;
+        newObj->boolValue = kInt8_2_copy2;
+        newObj->boolData = 0;
+        newObj->lastIdx = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f75640  name: NiBoolInterpolator::CreateClone  // src: FO4_PDB (NiBoolInterpolator::CreateClone, vttail_end sim 0.80)
 // Allocates/copy-constructs a NiBoolInterpolator from a source object under TLS tag 0x3F; returns new object (or null path copy).
 NiObject* NiBoolInterpolator::CreateClone(void* cloning /* src: GUESS (medium) */) {
@@ -105,18 +100,8 @@ NiObject* NiBoolInterpolator::CreateClone(void* cloning /* src: GUESS (medium) *
     // TLS tag is restored when the scope ends
     unsigned* slot = &tls_memContext;
     AutoMemContext tag(MC_GB_ANIMATION);
-    Struct_140f75640_newObj* newObj = (Struct_140f75640_newObj*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
     NiBoolInterpolator* result;  // src: GUESS (medium)
-    if (newObj) {
-        NiKeyBasedInterpolator_ctor((void**)newObj);
-        newObj->vtbl = NiBoolInterpolator_vftable;
-        newObj->boolValue = kInt8_2_copy2;
-        newObj->boolData = 0;
-        newObj->lastIdx = 0;
-        result = (NiBoolInterpolator*)newObj;
-    } else {
-        result = 0;
-    }
+    result = (NiBoolInterpolator*)new made::NiBoolInterpolator_2;
     ((void (*)(char*, char*, void*))NiKeyBasedInterpolator_CopyMembers)((char*)this, (char*)result, cloning);
     result->boolValue = this->boolValue;
     NiBoolData* oldData = result->boolData;  // src: GUESS (medium)
@@ -133,10 +118,9 @@ NiObject* NiBoolInterpolator::CreateClone(void* cloning /* src: GUESS (medium) *
 }
 
 // sub_140f757d0  name: NiBoolInterpolator::LoadBinary  // src: FO4_PDB (NiBoolInterpolator::LoadBinary, vttail_end sim 0.86)
-long long NiBoolInterpolator::LoadBinary_140f757d0(NiStream* kStream /* name src: FO4_PDB */) {
+void NiBoolInterpolator::LoadBinary_140f757d0(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f757d0);
     NiKeyBasedInterpolator_LoadBinary();
-    typedef int (*Fn)(void*, void*, int, int*, int);
     NiStreamLoadBinary(*kStream, this->boolValue);
     NiObject* newData = NiStream_ResolveLinkID(kStream);  // src: GUESS (medium)
     volatile NiBoolData* oldData = this->boolData;  // src: GUESS (medium)
@@ -148,10 +132,9 @@ long long NiBoolInterpolator::LoadBinary_140f757d0(NiStream* kStream /* name src
         if (oldData) {
             long prevRefCount = _InterlockedExchangeAdd((volatile long*)&*(volatile int*)&oldData->_refCount, -1);  // src: GUESS (medium)
             if (prevRefCount == 1)
-                return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&(*(volatile long*)oldData))->DeleteThis)(&(*(volatile long*)oldData));
+                ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&(*(volatile long*)oldData))->DeleteThis)(&(*(volatile long*)oldData));
         }
     }
-    return (long long)newData;
 }
 
 // sub_140f75880  name: NiBoolInterpolator::RegisterStreamables  // src: FO4_PDB (NiBoolInterpolator::RegisterStreamables, vttail_end sim 0.96)
@@ -172,10 +155,7 @@ bool NiBoolInterpolator::RegisterStreamables(NiStream* kStream /* name src: FO4_
 void NiBoolInterpolator::SaveBinary(void** kStream /* name src: FO4_PDB */) {
     SKD_FN(140f758d0);
     NiKeyBasedInterpolator_SaveBinary();
-    Struct_140f758d0_target* target = (Struct_140f758d0_target*)((Struct_140f758d0_kStream*)kStream)->oStr;  // src: GUESS (low)
-    int flag = 1;  // src: GUESS (low)
-    target->position += (((int (*)(void*, void*, int, int*, int))target->writeFn))(
-        target, &this->boolValue, 1, &flag, 1);
+    NiStreamSaveBinary(*(NiStream*)kStream, *(unsigned char*)&this->boolValue);
     ((NiStream*)kStream)->SaveLinkID((NiObject*)this->boolData);
 }
 
@@ -397,7 +377,6 @@ unsigned int NiBoolInterpolator::GetKeyStride_140f75cd0() {
     return (unsigned int)(unsigned char)(0);
 }
 
-MADE_BY(NiKeyBasedInterpolator, 0x30, 140f6e9c0);
 namespace made {
 namespace {
 struct NiBoolInterpolator : NiKeyBasedInterpolator {

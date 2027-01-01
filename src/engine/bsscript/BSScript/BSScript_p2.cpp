@@ -1,22 +1,19 @@
 // BSScript: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSScript.cpp.
+extern "C" size_t strlen(const char*);
+#pragma intrinsic(strlen)
 #include "mem_context.h"
 #include "types/BSScript.h"
 #include <stddef.h>
 #include "skd_ints.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" volatile int DAT_1433d38a8;
-extern "C" long long DAT_1433d38a0;
 extern "C" const char* DAT_1420d64e8;
 extern "C" __declspec(dllimport) int __cdecl strncpy_s(char*, size_t, const char*, size_t);
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
 extern "C" void BSFixedString_Release(void* bsfs);
 extern "C" void BSScript_ErrorLogger_SeverityAsString(int sev, void* out);
-extern "C" void crt_Init_thread_footer(volatile int* guard);
-extern "C" void crt_Init_thread_header(volatile int* guard);
 // 1415a7d0c
 namespace {
 struct Str {
@@ -45,17 +42,7 @@ void BSScript::FormatError_14149b120(char* message /* src: GUESS (medium) */, in
     size_t capacity = cap;  // src: GUESS (medium)
     s64 srcLen = -1;  // src: GUESS (medium) message length, -1 start for pre-increment scan
     char scratch[1024];  // src: GUESS (medium) truncation buffer
-    if (BSScript_FormatError_9b120_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_FormatError_9b120_guard);
-        if (BSScript_FormatError_9b120_guard == -1) {
-            const char* fmt = g_pszSS;
-            s64 fmtLen = -1;  // src: GUESS (medium) length of cached format string
-            do ++fmtLen;
-            while (fmt[fmtLen]);
-            BSScript_FormatError_9b120_static_qword = fmtLen;
-            crt_Init_thread_footer(&BSScript_FormatError_9b120_guard);
-        }
-    }
+    static const size_t formatLength = strlen(g_pszSS);
     if (out) {
         AutoMemContext scope(MC_VM_SYSTEM);  // src: GUESS (medium) scoped alloc tag for the severity string
         Str s;  // src: GUESS (medium) severity text returned by GetSeverityString
@@ -64,7 +51,7 @@ void BSScript::FormatError_14149b120(char* message /* src: GUESS (medium) */, in
         u64 sevLen = ~0ULL;  // src: GUESS (medium) severity text length, wraps to 0 on first ++
         do ++sevLen;
         while (s.p[sevLen]);
-        size_t need = sevLen + BSScript_FormatError_9b120_static_qword;  // src: GUESS (medium) bytes needed for the full line
+        size_t need = sevLen + formatLength;  // src: GUESS (medium) bytes needed for the full line
         if (capacity < need) {
             if ((unsigned int)capacity != 0)
                 *out = 0;

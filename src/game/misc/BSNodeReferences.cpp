@@ -112,16 +112,14 @@ BSNodeReferences* BSNodeReferences::DeletingDtor(unsigned int freeMemory /* src:
 }
 
 // sub_141000380  name: BSNodeReferences::LoadBinary  // src: FO4_PDB (BSNodeReferences::LoadBinary, vttail_end sim 1.00)
-// sub_141000380: calls nullsub sub_140edc790, then tail-calls sub_140ee51a0(a2).
-unsigned BSNodeReferences::LoadBinary_141000380(NiStream* target /* src: GUESS (low) (forwarded to sub_140ee51a0) */) {
+void BSNodeReferences::LoadBinary_141000380(NiStream* target /* src: GUESS (low) (forwarded to sub_140ee51a0) */) {
     SKD_FN(141000380);
     NiObject_LoadBinary();
-    return NiStream_ReadMultipleLinkIDs(target);
+    NiStream_ReadMultipleLinkIDs(target);
 }
 
 // sub_1410003b0  name: BSNodeReferences::LinkObject  // src: FO4_PDB (BSNodeReferences::LinkObject, vttail_end sim 0.97)
-// sub_1410003b0: count pairs from sub_140ee53f0, call sub_1410007d0, then vcall +0x1a8 over stream pairs.
-__int64 BSNodeReferences::LinkObject_1410003b0(NiStream* stream /* src: GUESS (medium) */) {
+void BSNodeReferences::LinkObject_1410003b0(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(1410003b0);
     NiObject_LinkObject();
     unsigned pairCount = NiStream_GetNumberOfLinkIDs(stream);  // src: GUESS (medium)
@@ -141,7 +139,6 @@ __int64 BSNodeReferences::LinkObject_1410003b0(NiStream* stream /* src: GUESS (m
             } while (pairsLeft);
         }
     }
-    return ret;  // src: GUESS (low)
 }
 
 // sub_141000450  name: BSNodeReferences::SaveBinary  // src: FO4_PDB (BSNodeReferences::SaveBinary, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.836), agrees with candidate rank 1)

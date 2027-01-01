@@ -4,6 +4,7 @@
 #include "types/TESForm.h"
 #include <stdint.h>
 #include "types/UserEvents.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct TESDescription;
 
@@ -43,7 +44,7 @@ struct BSStrGuard : BSStr {
     __forceinline ~BSStrGuard() {
         char* p = data;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };

@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_143244e90;
 
-extern "C" void sub_14179b2a0() {
-    try {
-        event_source::DestroyAtExit(GetFineRecordTable_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_14179b2a0() throw(...) {
+    event_source::DestroyAtExit(GetFineRecordTable_static_data);
 }

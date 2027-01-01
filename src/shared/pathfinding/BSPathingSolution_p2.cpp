@@ -70,24 +70,6 @@ struct Struct_1411d7440_unk90_el {
 static_assert(sizeof(Struct_1411d7440_unk90_el) == 0x48, "Struct_1411d7440_unk90_el layout");
 }
 namespace {
-// Struct_1411d7440_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BSPathingSolution at the same offsets
-struct Struct_1411d7440_a1 {
-    unsigned char _pad_0[0x8];
-    int virtualNodeCapacity;  // 08
-    unsigned char _pad_C[0x4];
-    void* virtualNodes;  // 10
-    unsigned char _pad_18[0x70];
-    unsigned char firstLoadedVirtualNodeIndex[0x4];           // 88
-    unsigned char lastLoadedVirtualNodeIndex[0x4];           // 8C
-    Struct_1411d7440_unk90_el* currentPathingNodes;   // 90
-    unsigned char _pad_98[0x10];
-    unsigned char incompletePath[0x1];           // A8
-    unsigned char requestGoalUnused[0x1];           // A9 only its address is used: extent unknown
-};
-static_assert(sizeof(Struct_1411d7440_a1) == 0xB0, "Struct_1411d7440_a1 layout");
-}
-namespace {
 struct ScrapArr;
 typedef ScrapArr ScrapArray;
 }
@@ -461,31 +443,30 @@ float BSPathingSolution::ComputeDetailedPathLength() {
 // sub_1411d7440: deserializes array members and a temporary scrap array from stream stream into solution
 void BSPathingSolution::Read(PathingStreamLoadGame* stream /* src: GUESS (medium) */) {
     SKD_FN(1411d7440);
-    Struct_1411d7440_a1* solution = (Struct_1411d7440_a1*)this;
     AutoMemContext tag(MC_NM_PATH);
     unsigned count;
 
     ((void (*)(void*, unsigned*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_4)(stream, &count);
-    BSTSmallArray_SetSize_dd000((char*)&solution->virtualNodeCapacity, count);
+    BSTSmallArray_SetSize_dd000((char*)&this->virtualNodeCapacity, count);
     for (unsigned i = 0; i < count; ++i) {
-        char* base = (char*)&solution->virtualNodes;
-        if (solution->virtualNodeCapacity >= 0) {
-            base = (char*)solution->virtualNodes;
+        char* base = (char*)&this->virtualNodes;
+        if (this->virtualNodeCapacity >= 0) {
+            base = (char*)this->virtualNodes;
         }
         BSVirtualPathingNode_Read(base + (uint64_t)i * 0x38, stream);
     }
 
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_5)(stream, (char*)&solution->firstLoadedVirtualNodeIndex);
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_5)(stream, (char*)&solution->lastLoadedVirtualNodeIndex);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_5)(stream, (char*)&this->firstLoadedVirtualNodeIndex);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_5)(stream, (char*)&this->lastLoadedVirtualNodeIndex);
 
     ((void (*)(void*, unsigned*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_4)(stream, &count);
-    BSTArray_SetCount_dcf10((char*)&solution->currentPathingNodes, count);
+    BSTArray_SetCount_dcf10((char*)&this->currentPathingNodes, count);
     for (unsigned i = 0; i < count; ++i) {
-        BSPathingNode_Read((char*)(solution->currentPathingNodes)[(uint64_t)i].unk00, stream);
+        BSPathingNode_Read((char*)((Struct_1411d7440_unk90_el*)this->currentPathingNodes.data)[(uint64_t)i].unk00, stream);
     }
 
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_A)(stream, (char*)&solution->incompletePath);
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_A)(stream, (char*)&solution->requestGoalUnused);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_A)(stream, (char*)&this->incompletePath);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_A)(stream, (char*)&this->requestGoalUnused);
 
     ScrapArr arr;
     ((void (*)(void*, unsigned*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_4)(stream, &count);

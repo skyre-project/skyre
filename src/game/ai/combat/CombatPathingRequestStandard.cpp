@@ -1,5 +1,6 @@
 // CombatPathingRequestStandard: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathingRequestStandard.h
+#include "static_name_hash.h"
 #include "types/CombatPathBuilderStandard.h"
 #include "types/CombatPathingRequestStandard.h"
 #include <intrin.h>
@@ -56,23 +57,6 @@ struct CleanupGuard {
     }
 };
 }
-namespace {
-// Struct_1408e7cf0_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408e7cf0_threadData {
-    unsigned char _pad_0[0x2A08];
-    int perThreadStamp;  // 2A08  src: GUESS (low)
-    unsigned char _pad_2A0C[0x4];
-};
-static_assert(sizeof(Struct_1408e7cf0_threadData) == 0x2A10, "Struct_1408e7cf0_threadData layout");
-}
-extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_143255900;
-extern "C" int DAT_1432558fc;
-extern "C" char DAT_141969060[];
-extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-
 // sub_1408e66c0  name: CombatPathingRequestStandard::`scalar deleting destructor'  // src: LE_MAP (??_GCombatPathingRequestStandard@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
 CombatPathingRequestStandard* CombatPathingRequestStandard::DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */) {
     SKD_FN(1408e66c0);
@@ -117,17 +101,6 @@ CombatPathBuilderT* CombatPathingRequestStandard::CreateBuilder(volatile int** a
 // static
 int CombatPathingRequestStandard::GetType_1408e7cf0() {
     SKD_FN(1408e7cf0);
-    char* tlsArray = (char*)__readgsqword(0x58);  // src: GUESS (medium) (gs:[0x58] is the TLS array)
-    Struct_1408e7cf0_threadData* threadData = (Struct_1408e7cf0_threadData*)((char**)tlsArray)[(unsigned long long)g_tls_index];  // src: GUESS (medium) (per-thread slot)
-    int perThreadStamp = threadData->perThreadStamp;  // src: GUESS (low) (per-thread counter)
-    if (CombatPathingRequestStandard_GetType_e7cf0_guard <= perThreadStamp)
-        return CombatPathingRequestStandard_GetType_e7cf0_static_int;
-    crt_Init_thread_header(&CombatPathingRequestStandard_GetType_e7cf0_guard);
-    if (CombatPathingRequestStandard_GetType_e7cf0_guard != -1)
-        return CombatPathingRequestStandard_GetType_e7cf0_static_int;
-    unsigned lookupResult = 0;  // src: GUESS (medium) (out-param of the name lookup)
-    BSCRC32_GenerateCRC_e2240(&lookupResult, str_CombatPathingRequestStandard, 0);
-    CombatPathingRequestStandard_GetType_e7cf0_static_int = lookupResult;
-    crt_Init_thread_footer(&CombatPathingRequestStandard_GetType_e7cf0_guard);
-    return CombatPathingRequestStandard_GetType_e7cf0_static_int;
+    static const unsigned type = BSCRC32_HashInline("CombatPathingRequestStandard");
+    return type;
 }

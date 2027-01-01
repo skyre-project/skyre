@@ -15,6 +15,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 #include "skd_ints.h"
+#include "second_base.h"
 
 namespace {
 // Struct_1406444f0_BSAudioManager_GetSingleton_ca610: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -247,16 +248,15 @@ char BGSMoviePlayer::CheckContinuePlaying(char forceStop /* src: GUESS (medium) 
 // sub_1406449d0  name: BGSMoviePlayer::ProcessEvent  // src: COMMONLIB (vtable slot 0x1: virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0)
 BSEventNotifyControl BGSMoviePlayer::ProcessEvent(void** head /* src: GUESS (medium) list head */) {
     SKD_FN(1406449d0);
-    BGSMoviePlayer* whole = (BGSMoviePlayer*)((char*)this - 0x58);  // `this` is the BSTEventSink part
-    BGSMoviePlayer* self = this;
+    const WholeObject<BGSMoviePlayer, 0x58> self(this);  // called through the BSTEventSink<InputEvent *> part at 58
     Struct_1406449d0_node* node;  // src: GUESS (medium) current list entry
-    *((char*)&whole->isActivatePressed) = 0;  // flag cleared before scanning the list
+    self->isActivatePressed = 0;  // flag cleared before scanning the list
     for (node = (Struct_1406449d0_node*)*head; node; node = (Struct_1406449d0_node*)node->next) {
         if (node->eventType == 0) {
             UserEvents* globalData = g_pUserEvents;  // src: GUESS (low) global whose +0x38 is compared
             if (*(long long*)((char*)((InputEvent*)node)->QUserEvent()) == (long long)globalData->activate.data  // class: RECORDED (receiver seen in the original game)
                 && node->pressValue != 0.0f && node->heldDuration == 0.0f) {
-                *((char*)&whole->isActivatePressed) = 1;
+                self->isActivatePressed = 1;
             }
         }
     }

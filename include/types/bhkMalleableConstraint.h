@@ -115,10 +115,10 @@ struct bhkMalleableConstraint : public bhkConstraint {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long DeletingDtor_141090310(long long unused /* src: GUESS (low) */); // sub_141090310
-    SKD_METHOD void** AttachNewRefObject(void* arg /* src: GUESS (low) */); // sub_141090350
+    __declspec(noinline) void** AttachNewRefObject(void* arg /* src: GUESS (low) */); // sub_141090350
     SKD_METHOD bhkSerializable* GetOrCreateCInfo(bool* out /* src: GUESS (medium) */); // sub_141090450
     __declspec(noinline) void ReleaseSerializable(char release /* src: GUESS (medium) */); // sub_141090540
-    SKD_METHOD void* LinkObject_1410906e0(NiStream* stream /* src: GUESS (medium) */); // sub_1410906e0
+    SKD_METHOD void LinkObject_1410906e0(NiStream* stream /* src: GUESS (medium) */); // sub_1410906e0
     __declspec(noinline) bhkMalleableConstraint* DeletingDtor_141090960(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_141090960
     static SKD_METHOD bhkMalleableConstraint* Create_141090600(); // sub_141090600
     static __declspec(noinline) bhkMalleableConstraint* Create_141090740(); // sub_141090740

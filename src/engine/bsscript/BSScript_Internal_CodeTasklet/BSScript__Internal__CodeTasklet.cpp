@@ -19,6 +19,7 @@
 #include <math.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_p_a0_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -237,11 +238,7 @@ struct OW {
     uint64_t b;
 };
 }
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char vtbl_1417e16e8[];
-extern "C" unsigned long long DAT_143259160;
-extern "C" unsigned long long DAT_143259168;
-extern "C" int DAT_143259170;
 struct BSStringPool__Entry;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
@@ -287,10 +284,6 @@ extern "C" char BSScript_Internal_CodeTasklet_CastAndSetVariable(long long* self
 extern "C" unsigned long long BSScript_Internal_CodeTasklet_ConvertArgument(long long self, unsigned* arg, unsigned long long jsonOut);  // 1414d54c0
 extern "C" bool BSScript_Internal_CodeTasklet_IsTrue(BSScript__Internal__CodeTasklet* self, unsigned* variant);  // 1414d5d40
 extern "C" void BSScript_Internal_CodeTasklet_SetupFromStack(char* self, OW* a2);  // 1414d6330
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_1417ad9c0(void);
 namespace {
 
 struct Op {
@@ -817,17 +810,6 @@ struct Struct_1414d2c90_cursor {
 static_assert(sizeof(Struct_1414d2c90_cursor) == 0x10, "Struct_1414d2c90_cursor layout");
 }
 namespace {
-// Struct_1414d2c90_reader: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BSScript::Internal::CodeTasklet at the same offsets
-struct Struct_1414d2c90_reader {
-    unsigned char _pad_0[0x3C];
-    unsigned char jumpBitCount;  // 3C
-    unsigned char _pad_3D[0xB];
-    unsigned long long instructionDataStart;  // 48
-};
-static_assert(sizeof(Struct_1414d2c90_reader) == 0x50, "Struct_1414d2c90_reader layout");
-}
-namespace {
 // Struct_1414d2fa0_topFrame: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414d2fa0_topFrame {
     unsigned char _pad_0[0x20];
@@ -1169,17 +1151,9 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
             }
         } else {
         end_of_code:
-            if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-                if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-                    BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-                    BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-                    crt_atexit(dtor_1417ad9c0);
-                    crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-                }
-            }
+            unsigned long long* none = (unsigned long long*)QNoneValue();
             shouldContinue = false;
-            BSScript_Variable_Assign(&((Struct_1414ce660_stack*)this->stack)->returnValue, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+            BSScript_Variable_Assign(&((Struct_1414ce660_stack*)this->stack)->returnValue, none);
             BSScript__Stack* stack = (BSScript__Stack*)(this->stack);
             BSScript__Internal__VirtualMachine* scriptInternalVirtualMachine = this->vm;
             if (stack->frames <= 1) {
@@ -1874,10 +1848,9 @@ void BSScript__Internal__CodeTasklet::HandleINegate(long long* cursor /* src: GU
 // sub_1414d2c90  name: BSScript::Internal::CodeTasklet::HandleJump  // src: LE_MAP (?HandleJump@CodeTasklet@Internal@BSScript@@AAEXAAVBSBitReader@@@Z, LE matcher tufill candidate, its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
 unsigned long long BSScript__Internal__CodeTasklet::HandleJump(void* akArgStream__p) {
     SKD_FN(1414d2c90);
-    Struct_1414d2c90_reader* reader /* src: GUESS (low) */ = (Struct_1414d2c90_reader*)this;
     Struct_1414d2c90_cursor* akArgStream /* name src: FO4_PDB */ = (Struct_1414d2c90_cursor*)akArgStream__p;
     // reader+0x3c holds the bit count to read from the stream
-    unsigned long long bitCount = reader->jumpBitCount;  // src: GUESS (medium)
+    unsigned long long bitCount = (unsigned char)this->jumpBitCount;  // src: GUESS (medium)
     unsigned long long bitOffset = akArgStream->bitOffset;  // src: GUESS (medium)
     Struct_1414d2c90_words* words = (Struct_1414d2c90_words*)akArgStream->words;  // src: GUESS (medium)
     u64 endBit = bitOffset + bitCount;  // src: GUESS (medium)
@@ -1888,7 +1861,7 @@ unsigned long long BSScript__Internal__CodeTasklet::HandleJump(void* akArgStream
     // advance the cursor: bit position within the word, and word pointer
     akArgStream->bitOffset = endBit & 0x3f;
     akArgStream->words = (unsigned long long*)words + (endBit >> 6);
-    unsigned long long base = reader->instructionDataStart;  // src: GUESS (medium)
+    unsigned long long base = (unsigned long long)this->instructionDataStart;  // src: GUESS (medium)
     unsigned long long masked = value & ((1ULL << bitCount) - 1);  // src: GUESS (medium)
     unsigned long long tmp[2];  // src: GUESS (low)
     tmp[1] = masked & 0x3f;

@@ -17,6 +17,7 @@
 #include "types/BSScript__Array.h"
 #include <stddef.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -757,7 +758,7 @@ struct ArrayPtr {
         if (p) {
             if (_InterlockedExchangeAdd((volatile long*)p, -1) == 1) {
                 BSScript_Array_dtor((BSScript__Array*)p);
-                MemoryManager::Instance().Deallocate(p, false);
+                FreeGameBlock(p);
             }
         }
     }
@@ -1781,7 +1782,7 @@ struct ObjectReference {  // BSTSmartPointer<BSScript::Object>
     __forceinline ~ObjectReference() {
         if (!object || object->DecRef()) return;
         object->Dtor();
-        MemoryManager::Instance().Deallocate(object, false);
+        FreeGameBlock(object);
     }
 };
 
@@ -2106,7 +2107,7 @@ bool BSScript__Internal__CodeTasklet::VariantToBool(unsigned* variant /* src: GU
             result = (int)refData->elementCount != 0;
             if (_InterlockedExchangeAdd((volatile long*)refData, -1) == 1) {
                 BSScript_Array_dtor(refData);
-                MemoryManager::Instance().Deallocate(refData, false);
+                FreeGameBlock(refData);
             }
         }
     } else {

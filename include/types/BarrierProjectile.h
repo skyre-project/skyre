@@ -277,7 +277,7 @@ struct BarrierProjectile : public Projectile {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD Projectile* Construct_1407deaa0();       // sub_1407deaa0
     SKD_METHOD BarrierProjectile* Construct_1407deb30(void* unused /* src: GUESS (high) */, int radius /* src: GUESS (medium) */); // sub_1407deb30
-    SKD_METHOD long long Destruct();                    // sub_1407debd0
+    __declspec(noinline) long long Destruct() noexcept;                    // sub_1407debd0
     SKD_METHOD BarrierProjectile* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407dfc10
     SKD_METHOD void UpdateImpl_1407df690();             // sub_1407df690
     SKD_METHOD long long OnLeaveCollidable(long long collidable /* src: GUESS (low) */); // sub_1407df980

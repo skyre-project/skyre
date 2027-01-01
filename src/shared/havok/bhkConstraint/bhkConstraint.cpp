@@ -332,15 +332,11 @@ bool bhkConstraint::IsEqual(NiObject* other /* src: GUESS (medium) */) {
 // bhkConstraint::~bhkConstraint thunk: set vtable, base dtor, --DAT_143337a68, tail-call sub_1410828c0.
 void** bhkConstraint::Destruct(__int64 unused /* src: GUESS (low) */) {
     SKD_FN(141091830);
-    try {
-        // Install the bhkConstraint vtable before running the base destructor.
-        (*(void**)this) = bhkConstraint_vftable;
-        this->bhkSerializable::Kill();
-        --bhkConstraint_iCount;
-        return this->bhkSerializable::Destruct();
-    } catch (...) {
-        throw;
-    }
+    // Install the bhkConstraint vtable before running the base destructor.
+    (*(void**)this) = bhkConstraint_vftable;
+    this->bhkSerializable::Kill();
+    --bhkConstraint_iCount;
+    return this->bhkSerializable::Destruct();
 }
 
 // sub_141091870  name: bhkConstraint::GetWorld1  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x27 of bhkSerializable; the name our header has for it from CommonLib; LE: GethkWorld)

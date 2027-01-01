@@ -9,6 +9,7 @@
 #include "types/NiExtraData.h"
 #include <windows.h>
 #include "types/NiObjectNET.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -140,7 +141,7 @@ BSFaceGenBaseMorphExtraData* BSFaceGenBaseMorphExtraData::DeletingDtor(unsigned 
     (*(void**)this) = BSFaceGenBaseMorphExtraData_vftable;  // reset vtable to base before freeing
     Opaque_140438c50_buffer* buffer = (Opaque_140438c50_buffer*)this->baseVerts;  // src: GUESS (low)
     if (buffer) {
-        MemoryManager::Instance().Deallocate(buffer, false);
+        FreeGameBlock(buffer);
     }
     this->Destruct_140ef9b00();  // base dtor (NiExtraData), src: GUESS (low)
     if (flags & 1)

@@ -2,6 +2,7 @@
 // Walks the pointer array at +0x10 (count at +0x18), releases each entry, then frees the array and clears it.
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_14039b000_entry: an object the code only passes on; src: SHAPE (class not known)
@@ -41,7 +42,7 @@ extern "C" void sub_14039b000(Struct_14039b000_self* self /* src: GUESS (medium)
             } while (index < self->entryCount);
         }
         // Lazily initialise the memory manager's one-time slot before freeing.
-        MemoryManager::Instance().Deallocate(entryArray, false);
+        FreeGameBlock(entryArray);
         self->entryArray = 0;
         self->entryCount = 0;
     }

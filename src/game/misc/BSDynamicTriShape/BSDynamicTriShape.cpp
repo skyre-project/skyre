@@ -23,7 +23,7 @@
 struct MemoryManager;
 struct NiCloningProcess;
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
-extern "C" void crt_NiFree(const char* a);  // 140eaca30
+extern "C" void crt_NiFree(const char* a) throw(...);  // 140eaca30
 extern "C" BSTriShape* BSTriShape_ctor_f2250(void* self);  // 140ef2250
 extern "C" void* BSGeometry_CopyMembers(void* self, void* dst, NiCloningProcess* ctx);  // 140efc040
 extern "C" __declspec(dllimport) int* _errno();
@@ -51,7 +51,7 @@ struct DynTriShape {
 struct BSTriShape;
 struct NiStream;
 struct Opaque_140efd2d0_buffer;
-extern "C" unsigned long long BSTriShape_LoadBinary(BSTriShape* a, NiStream* b);  // 140ef1c30
+extern "C" void BSTriShape_LoadBinary(BSTriShape* a, NiStream* b);  // 140ef1c30
 extern "C" void BSTriShape_SaveBinary(BSTriShape* base /* src: GUESS (high) */, NiStream* stream /* src: GUESS (high) */);  // 140ef1e50
 struct Opaque_140efd540_a2;
 extern "C" void dtor_140ef22f0(void* a1);
@@ -86,7 +86,7 @@ struct DynTriShape_140efd540 : BaseTriShape {
 
 }
 extern "C" char DAT_141a4a408[];
-extern "C" void BSTriShape_dtor_f2290(void* a);  // 140ef2290
+extern "C" void BSTriShape_dtor_f2290(void* a) throw(...);  // 140ef2290
 extern "C" void NiBound_ComputeFromData(void*, int, void*);  // 140efe640
 extern "C" void BSGraphics_PackFloatChannelToBytes(void* dst /* src: GUESS (medium) */, unsigned int dstStride /* src: GUESS (medium) */, void* src /* src: GUESS (medium) */, unsigned int srcStride /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */, float rangeMin /* src: GUESS (medium) */, float rangeMax /* src: GUESS (medium) */, const void* indices /* src: GUESS (medium) */);  // 141019090
 extern "C" void CopyStridedFloats(void* dst /* src: GUESS (medium) */, unsigned int dstStride /* src: GUESS (medium) */, const void* src /* src: GUESS (medium) */, unsigned int srcStride /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */, const void* indices /* src: GUESS (medium) */);  // 1410193c0
@@ -174,7 +174,6 @@ BSDynamicTriShape* BSDynamicTriShape::CreateClone(NiCloningProcess* cloningProce
 }
 
 // sub_140efd2d0  name: BSDynamicTriShape::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_140efd2d0: refresh id-keyed resource at a1+0x160 from stream at a2+0x298, accumulate counts
 void BSDynamicTriShape::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140efd2d0);
     BSTriShape_LoadBinary((BSTriShape*)this, kStream);
@@ -228,7 +227,7 @@ BSDynamicTriShape* BSDynamicTriShape::ctor() {
 
 // sub_140efd640  name: BSDynamicTriShape::~BSDynamicTriShape  // src: EXE (RTTI BSDynamicTriShape; destructor stores vtbl_141a4a408)
 // BSDynamicTriShape::~BSDynamicTriShape (sub_140efd640): vptr reset, release +0x160, virtual release of global, tail-call base dtor.
-void* BSDynamicTriShape::Destruct_140efd640() {
+void* BSDynamicTriShape::Destruct_140efd640() noexcept {
     SKD_FN(140efd640);
     try {
         (*(void**)(this)) = BSDynamicTriShape_vftable;

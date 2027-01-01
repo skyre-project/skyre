@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_1431e0230;
 
-extern "C" void sub_14174b380() {
-    try {
-        event_source::DestroyAtExit(ObjectiveState_GetEventSource_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_14174b380() throw(...) {
+    event_source::DestroyAtExit(ObjectiveState_GetEventSource_static_data);
 }

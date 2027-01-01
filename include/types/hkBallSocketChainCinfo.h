@@ -35,7 +35,7 @@ struct hkBallSocketChainCinfo : public hkConstraintChainCinfo {
 
     // flat union member was: const hkBallSocketChainCinfo_vtbl* vtbl;      // classhdr: vtable access
 
-    char* unk08;                              // 08
+    char* constraintData;                     // 08  // src: GUESS (confidence: low) (the name its methods used for it)
     unsigned char _pad_10[0x28];
     int64_t pivots;                           // 38  // src: GUESS (confidence: medium) (array read from the stream, used in pairs per constraint)
     int32_t unk40;                            // 40
@@ -46,6 +46,6 @@ struct hkBallSocketChainCinfo : public hkConstraintChainCinfo {
 };
 
 static_assert(sizeof(hkBallSocketChainCinfo) == 0x48, "hkBallSocketChainCinfo layout");
-static_assert(offsetof(hkBallSocketChainCinfo, unk08) == 0x08, "hkBallSocketChainCinfo layout");
+static_assert(offsetof(hkBallSocketChainCinfo, constraintData) == 0x08, "hkBallSocketChainCinfo layout");
 static_assert(offsetof(hkBallSocketChainCinfo, pivots) == 0x38, "hkBallSocketChainCinfo layout");
 static_assert(offsetof(hkBallSocketChainCinfo, unk40) == 0x40, "hkBallSocketChainCinfo layout");

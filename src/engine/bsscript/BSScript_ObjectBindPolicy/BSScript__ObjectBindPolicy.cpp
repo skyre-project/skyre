@@ -26,6 +26,7 @@
 #include "global_names.h"  // global names
 #include "types/TESForm.h"
 #include "types/TESActorBaseData.h"
+#include "free_global_block.h"
 #include "types/Struct_141489380_next_el.h"
 
 namespace {
@@ -1367,7 +1368,7 @@ unsigned long long BSScript__ObjectBindPolicy::AddBoundInfo(unsigned long long f
                                 } else {
                                     crt_memcpy_s_0c240(newBuf, bytes, entry.ptr, (size_t)curCount * 8);
                                     void* oldBuf = entry.ptr;
-                                    MemoryManager::Instance().Deallocate(oldBuf, false);
+                                    FreeGameBlock(oldBuf);
                                 }
                             }
                             ((int**)curPtr)[curCount] = *sSlot;

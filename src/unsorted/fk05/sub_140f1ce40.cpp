@@ -3,7 +3,7 @@
 #include "types/NiStream.h"
 #include "types/NiAdditionalGeometryData__NiAGDDataBlock.h"
 #include <stdint.h>
-
+#include "ni_stream_binary.h"
 
 namespace {
 
@@ -16,25 +16,11 @@ struct ElemDesc {
     uint32_t offset;
 };
 
-struct Stream {
-    void** vtbl;
-    uint32_t totalWritten;
-};
-
-static __forceinline void WriteStream(void* ctx, const void* data, uint32_t bytes, const uint32_t* elemSizes, uint32_t elemCount) {
-    Stream* s = *(Stream**)((char*)ctx + 0x2A0);
-    typedef int(__fastcall * WriteFn)(Stream*, const void*, uint32_t, const uint32_t*, uint32_t);
-    // retail call [rbx+0x18]: a function-pointer FIELD of the stream object, not a vtable slot (cellfix4; fix16 member-1)
-    int r = ((WriteFn)(((void**)s)[3]))(s, data, bytes, elemSizes, elemCount);
-    s->totalWritten += r;
-}
-
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140f1ce40(const NiAdditionalGeometryData__NiAGDDataBlock* source /* src: GUESS (low) */, NiStream* stream /* src: GUESS (low) */, const ElemDesc* descriptors /* src: GUESS (low) */, uint32_t descriptorCount /* src: GUESS (low) */, uint16_t elementCount /* src: GUESS (low) */) {
-    uint32_t elemSize4 = 4;
-    WriteStream(stream, source, 4, &elemSize4, 1);
+    NiStreamSaveBinary(*stream, *(const uint32_t*)source);
 
     const ElemDesc* ptrs[32];
     uint32_t count = 0;
@@ -73,10 +59,8 @@ extern "C" void sub_140f1ce40(const NiAdditionalGeometryData__NiAGDDataBlock* so
     }
     groupStart[numGroups] = count;
 
-    elemSize4 = 4;
-    WriteStream(stream, &groupCount, 4, &elemSize4, 1);
-    elemSize4 = 4;
-    WriteStream(stream, groupOffset, 4 * groupCount, &elemSize4, 1);
+    NiStreamSaveBinary(*stream, groupCount);
+    NiStreamSaveBinary(*stream, groupOffset, groupCount);
 
     uint32_t compSizes[32];
     for (uint32_t g = 0; g < groupCount; ++g) {
@@ -137,18 +121,16 @@ extern "C" void sub_140f1ce40(const NiAdditionalGeometryData__NiAGDDataBlock* so
             }
         }
 
-        elemSize4 = numComps;
-        uint32_t elementSize = 4;
-        WriteStream(stream, &elemSize4, 4, &elementSize, 1);
-        elementSize = 4;
-        WriteStream(stream, compSizes, 4 * elemSize4, &elementSize, 1);
+        uint32_t componentCount = numComps;
+        NiStreamSaveBinary(*stream, componentCount);
+        NiStreamSaveBinary(*stream, compSizes, componentCount);
 
-        uint32_t n = elemSize4;
+        uint32_t n = componentCount;
         const char* baseData = (const char*)source->pucDataBlock + ptrs[start]->offset;
         uint32_t strideSum = 0;
         for (uint32_t m = 0; m < n; ++m) {
             strideSum += compSizes[m];
         }
-        WriteStream(stream, baseData, strideSum * elementCount, compSizes, n);
+        NiStreamWrite(*stream, baseData, strideSum * elementCount, compSizes, n);
     }
 }

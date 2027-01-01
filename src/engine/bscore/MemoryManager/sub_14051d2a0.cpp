@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include <new>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -38,7 +39,7 @@ static __forceinline void* MMAlloc(size_t size /* src: GUESS (low) */) {
 }
 
 static __forceinline void MMFree(void* p /* src: GUESS (low) */) noexcept {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 struct BitArray {

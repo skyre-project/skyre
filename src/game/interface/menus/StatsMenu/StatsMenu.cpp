@@ -1,5 +1,6 @@
 // StatsMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/StatsMenu.h
+#include "types/FixedStrings.h"
 #include "slot_call.h"
 #include "polymorphic_object.h"
 #include "types/LegendarySkillResetConfirmCallback.h"
@@ -47,6 +48,9 @@
 #include "skd_ints.h"
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
+#include "free_global_block.h"
+#include "second_base.h"
 // UIMessage: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
@@ -157,26 +161,6 @@ namespace {
 struct Struct_140976a50_x10 {
     unsigned char _pad_0[0x18];
     char* userEvent;  // 18  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140978580_this: the fields this code uses; src: SHAPE (12 accesses, class not known)
-struct Struct_140978580_this {
-    unsigned char unk00[0x10];          // 00
-    unsigned long long uiMovie;           // 10  src: GUESS (low) (field of StatsMenu)
-    unsigned char _pad_18[0x18];        // 18
-};
-}
-
-namespace {
-// Struct_140978580_a0: the fields this code uses; src: SHAPE (9 accesses, class not known)
-struct Struct_140978580_a0 {
-    unsigned char _pad_0[0x2E4];
-    float screenHeight;  // 2E4  src: GUESS (medium)
-    unsigned char _pad_2E8[0x4];
-    unsigned char unk2EC;               // 2EC
-    unsigned char isCursorMoving;               // 2ED  src: GUESS (low)
 };
 }
 
@@ -476,18 +460,13 @@ extern "C" void UIUtils_PlayMenuSound_920a0(const void* arg);  // 1409920a0
 extern "C" bool IsSurvivalModeEnabled();  // 1409924d0
 extern "C" char BSTArrayBase_InitialReserve(void*, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" char* MersenneTwister_ctor(char* rng);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(void* rng, unsigned n);  // 140ce44e0
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* iface, void* val, const void* data);  // 140cf6890
 extern "C" void NiAVObject_Update(void* self, void* arg);  // 140ee0930
 extern "C" char NiControllerSequence_Activate(void* self, char a, char b, float c, float d, char* e, char g);  // 140f57d50
 extern "C" void BSTaskManager_CancelTask(char* mgr, void* task, unsigned long long p3);  // 140fc2e10
 extern "C" long long UIMessageQueue_HasMessage(char* queue, clib::BSFixedString* key, int id);  // 14116e0d0
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void AtExit_SharedRandomGenerator(void);  // 14173f640
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1419803c0[];
@@ -509,8 +488,6 @@ extern "C" const char* DAT_1420abcc0;
 extern "C" const char* DAT_1420aeba0;
 extern "C" const char* DAT_1420aebd0;
 extern "C" int DAT_1420d69d4;
-extern "C" char DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" char* DAT_1431a5478;
@@ -580,7 +557,7 @@ inline void requestClose(char* self) {
 
 inline void freeStr(char* data) {
     if (data) {
-        MemoryManager::Instance().Deallocate(data, false);
+        FreeGameBlock(data);
     }
 }
 
@@ -639,15 +616,8 @@ __forceinline void updateScene(char* self) {
         if (g && !g->unk30) {
             IAnimationGraphManagerHolder_SetAnimationGraphTargets_53cb0(n, g);
             IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(n, 0.0f);
-            if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-                if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                    MersenneTwister_ctor(g_MersenneTwister);
-                    crt_atexit(AtExit_SharedRandomGenerator);
-                    crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-                }
-            }
-            unsigned r = BSRandom_UnsignedInt(g_MersenneTwister, 0xffffffffu);
+            BSRandom* random = QInstance<BSRandom>();
+            unsigned r = BSRandom_UnsignedInt(random, 0xffffffffu);
             IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(n, (float)r * kFloat_2p328306em10);
             char* mgr = ((Struct_140975ff0_updateScene_n*)n)->unk58;
             if (mgr)
@@ -692,7 +662,7 @@ __forceinline void updateScene(char* self) {
         CharacterProgression_BeginLevelUp(*(char**)&g_pPlayer->skills);
         UIMessageQueue_AddMessage_wrapper();
         sub_14097e820(self, 1);
-        ((char*)&((StatsMenu*)self)->flags)[3] = 1;
+        ((StatsMenu*)self)->canPurchasePerks = 1;
     } else if ((((Struct__A0xd9af04ff__StatsStarSelector_unk08*)self)->unk31F || ((StatsMenu*)self)->GetAvailablePerkCount()) &&
                !(unsigned char)UIMessageQueue_HasMessage((char*)g_pUIMessageQueue, &g_pInterfaceStrings->levelUpMenu, 1)) {
         StatsMenu_SetPlayerInfo((IMenu*)self);
@@ -1033,7 +1003,7 @@ __forceinline unsigned onScaleformEvent(char* self, char* msg) {
             freeStr(s.data);
         } else if (*(unsigned*)&((Struct__A0xd9af04ff__StatsStarSelector_unk08*)self)->unk1B8 == 0 && !((Struct__A0xd9af04ff__StatsStarSelector_unk08*)self)->unk31C) {
             ((StatsMenu*)self)->HandleMovement(0.0f, str_Fff);
-            ((char*)&((StatsMenu*)self)->flags)[1] = 1;
+            ((StatsMenu*)self)->isStickBack = true;
         }
     }
     return 0;
@@ -1158,13 +1128,9 @@ extern "C" void GFxValue_ObjectInterface_SetDisplayInfo(unsigned long long* self
 extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
 extern "C" bool BSFixedString_NotEqual(const char** self, const char* other);  // 140eb12c0
 extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* val, Provider* prov, void* unused);  // 14117a9d0
-extern "C" void AtExit_FixedStrings();  // 14173cf60
 extern "C" void* vtbl_14196f5d8;
 extern "C" char DAT_141b58020[];
 extern "C" const char* DAT_1420779f0;
-extern "C" char DAT_14219df30[];
-extern "C" const char* DAT_14219e350;
-extern "C" int DAT_14219e520;
 namespace {
 
 struct GFxValue {
@@ -1257,8 +1223,6 @@ struct DisplayInfo {
 }
 extern "C" long long* StatsMenu_SelectNode(char* self, long long* outRef, float a3, float a4, long long* outResult, char a6);  // 14097f250
 extern "C" char vtbl_14196f560[];
-extern "C" float DAT_141b5bdf8;
-extern "C" float DAT_141b5be20;
 extern "C" const char* TESObjectREFR_GetBaseFullName(char* a);  // 1402f0b30
 extern "C" unsigned short Actor_GetLevel(char* a);  // 1406797a0
 extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
@@ -1570,14 +1534,6 @@ struct Struct_1409790a0_found {
 static_assert(sizeof(Struct_1409790a0_found) == 0x48, "Struct_1409790a0_found layout");
 }
 namespace {
-// Struct_1409790a0_menuBase: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409790a0_menuBase {
-    unsigned char _pad_0[0x31F];
-    unsigned char canPurchasePerks;  // 31F  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1409790a0_menuBase) == 0x320, "Struct_1409790a0_menuBase layout");
-}
-namespace {
 // Struct_1409790a0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409790a0_node {
     unsigned char _pad_0[0x78];
@@ -1771,7 +1727,7 @@ StatsMenu* StatsMenu::Construct() {
     this->beastSkillHolder.objectInterface = nullptr;
     this->beastSkillHolder.type = 0;
     this->numSelectableTrees = 0x12;
-    *(uint64_t*)&this->flags = 0x100;
+    *(uint64_t*)&this->isCameraMoving = 0x100;  // isStickBack = true; isCameraMoving and hasReachedTree .. is3dInitialized = false
     *(uint16_t*)&this->shouldCloseTweenMenu = 0;
 
     if (g_StatsMenu_flag == 0) {
@@ -1939,12 +1895,12 @@ void StatsMenu::Accept(FxDelegateHandler__CallbackProcessor* processor /* src: C
 // sub_140978370: acquire-and-compare check on the event's vtable result against a table of globals
 unsigned int StatsMenu::CanProcess(Opaque_140978370_a_event* a_event /* src: COMMONLIB (CanProcess a_event) */) {
     SKD_FN(140978370);
-    char* self /* src: GUESS (medium) */ = (char*)this;
+    const WholeObject<StatsMenu, 0x30> self(this);  // called through the MenuEventHandler part at 30
     Holder guard /* src: GUESS (low) */;
     guard.p = 0;
     UI_GetTopMenu(UI_pInstance, &guard.p, 6);
     bool matched /* src: GUESS (medium) */ = false;
-    if (!sub_14060e990(1) && guard.p == self - 0x30) {
+    if (!sub_14060e990(1) && guard.p == self) {
         matched = chk((char*)a_event, offsetof(UserEvents, rotate)) || chk((char*)a_event, offsetof(UserEvents, jump)) || chk((char*)a_event, offsetof(UserEvents, yButton)) || chk((char*)a_event, offsetof(UserEvents, up)) || chk((char*)a_event, offsetof(UserEvents, down)) || chk((char*)a_event, offsetof(UserEvents, left)) || chk((char*)a_event, offsetof(UserEvents, right)) || chk((char*)a_event, offsetof(UserEvents, cursor)) || chk((char*)a_event, offsetof(UserEvents, click)) || chk((char*)a_event, offsetof(UserEvents, zoomIn)) || chk((char*)a_event, offsetof(UserEvents, zoomOut));
     }
     return (unsigned int)(bool)(matched);
@@ -1954,10 +1910,9 @@ unsigned int StatsMenu::CanProcess(Opaque_140978370_a_event* a_event /* src: COM
 // sub_140978550: if (a2) sub_14097c9d0(a1 - 0x30, a2->f28, a2->f2c); return 1;
 char StatsMenu::ProcessThumbstick(ButtonEvent* event /* src: GUESS (high) */) {
     SKD_FN(140978550);
-    StatsMenu* self /* src: GUESS (medium) */ = this;
-    // self is the handler subobject; StatsMenu sits 0x30 bytes before it
+    const WholeObject<StatsMenu, 0x30> self(this);  // called through the MenuEventHandler part at 30
     if (event)
-        ((void (*)(void*, float, float))StatsMenu_HandleMovement)((char*)self - 0x30, event->value, event->heldDownSecs);
+        ((void (*)(void*, float, float))StatsMenu_HandleMovement)(self, event->value, event->heldDownSecs);
     return 1;
 }
 
@@ -1966,6 +1921,7 @@ char StatsMenu::ProcessThumbstick(ButtonEvent* event /* src: GUESS (high) */) {
 // StatsMenu input event handler (skill/star selection and confirmation dialogs)
 char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
     SKD_FN(140978580);
+    const WholeObject<StatsMenu, 0x30> self(this);  // called through the MenuEventHandler part at 30
     float moveX = 0.0f;
     float moveY = 0.0f;
 
@@ -1973,7 +1929,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
     const void** zoomInId = (const void**)((const void***)((InputEvent*)inputEvent)->QUserEvent());  // class: RECORDED (receiver seen in the original game)
     if (*zoomInId == (const void*)userEvents->zoomIn.data && inputEvent[10] != 0.0f && inputEvent[11] == 0.0f) {
         moveY = str_Fff;
-        StatsMenu_HandleMovement((StatsMenu*)&((Struct_140978580_this*)this)[-1].unk00[0], moveX, moveY);
+        StatsMenu_HandleMovement(self, moveX, moveY);
         return 1;
     }
 
@@ -1981,7 +1937,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
     const void** zoomOutId = (const void**)((const void***)((InputEvent*)inputEvent)->QUserEvent());  // class: RECORDED (receiver seen in the original game)
     if (*zoomOutId == (const void*)events->zoomOut.data && inputEvent[10] != 0.0f && inputEvent[11] == 0.0f) {
         moveY = kFloat_Neg0p9;
-        StatsMenu_HandleMovement((StatsMenu*)&((Struct_140978580_this*)this)[-1].unk00[0], moveX, moveY);
+        StatsMenu_HandleMovement(self, moveX, moveY);
         return 1;
     }
 
@@ -1995,11 +1951,10 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
             match = (*yButtonId == (const void*)v8_ptr->yButton.data);
         }
         if (match) {
-            if (*(unsigned int*)&this->treeLines[15].unk00 == 0 && *(uint64_t*)&((Struct_140978580_this*)this)[-1].uiMovie != 0) {
+            if (self->menuState == 0 && (uint64_t)self->uiMovie != 0) {
                 PlayerCharacter* playerCharacter = (PlayerCharacter*)(*(char**)&g_pPlayer);
-                char* menuBase = (char*)&((Struct_140978580_this*)this)[-1].unk00[0];  // src: GUESS (medium) (object at ((char*)this)-0x30 passed to helpers)
                 uintptr_t avVtable = *(uintptr_t*)&static_cast<ActorValueOwner&>(*playerCharacter);
-                unsigned int tabId = StatsMenu_GetTreeActorValue(menuBase, *(unsigned int*)&this->treeLines[15].state);
+                unsigned int tabId = StatsMenu_GetTreeActorValue((char*)self, self->selectedTree);
                 float skillVal = ((float (*)(char*, unsigned int))((const ActorValueOwner_vtbl*)avVtable)->GetBaseActorValue)((char*)&static_cast<ActorValueOwner&>(*playerCharacter), tabId);
                 if (skillVal >= kFloat_100) {
                     BSStr_140978580 resetText;
@@ -2021,10 +1976,10 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
 
                     Struct_140978580_v12* memory = (Struct_140978580_v12*)MemoryManager_Allocate_0b9f0(0x20);
                     if (memory) {
-                        unsigned int unk1C = StatsMenu_GetTreeActorValue(menuBase, *(unsigned int*)&this->treeLines[15].state);
+                        unsigned int unk1C = StatsMenu_GetTreeActorValue((char*)self, self->selectedTree);
                         memory->refCount = 0;
                         memory->vtbl = vtbl_1419803d8;
-                        memory->menu = menuBase;
+                        memory->menu = self;
                         memory->unk18 = 1;
                         memory->actorValue = unk1C;
                     } else {
@@ -2046,10 +2001,10 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
 
                     Opaque_140978580_v15* data = (Opaque_140978580_v15*)resetText.data;
                     if (data) {
-                        MemoryManager::Instance().Deallocate(data, false);
+                        FreeGameBlock(data);
                     }
                 }
-                StatsMenu_HandleMovement((StatsMenu*)&((Struct_140978580_this*)this)[-1].unk00[0], moveX, moveY);
+                StatsMenu_HandleMovement(self, moveX, moveY);
                 return 1;
             }
         }
@@ -2083,47 +2038,47 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
                 }
             }
         }
-        StatsMenu_HandleMovement((StatsMenu*)&((Struct_140978580_this*)this)[-1].unk00[0], moveX, moveY);
+        StatsMenu_HandleMovement(self, moveX, moveY);
         return 1;
     }
 
-    int selIdx = *(int*)&this->treeLines[15].unk00;  // src: GUESS (medium) (selection state at +0x188)
-    if (selIdx == 0 && ((Struct_140978580_a0*)this)->unk2EC == 0) {
+    int selIdx = self->menuState;  // src: GUESS (medium) (selection state at +0x188)
+    if (selIdx == 0 && self->isCameraMoving == 0) {
         MenuCursorState* rax_ptr = (MenuCursorState*)g_pMenuCursor;
         float xmm4 = rax_ptr->cursorY;
         float xmm3 = rax_ptr->cursorX;
-        ((Struct_140978580_a0*)this)->isCursorMoving = 1;
-        float xmm2 = ((Struct_140978580_a0*)this)->screenHeight;
+        self->isStickBack = 1;
+        float xmm2 = self->screenHeight;
         if ((double)xmm4 < (double)xmm2 * kDouble_0p6 &&
             inputEvent[10] != 0.0f &&
             inputEvent[11] == 0.0f &&
-            xmm3 > *(float*)&this->unk2D8.size * kFloat_0p33 &&
-            xmm3 < *(float*)&this->unk2D8.size * kFloat_0p66) {
-            StatsMenu_HandleMovement((StatsMenu*)&((Struct_140978580_this*)this)[-1].unk00[0], 0.0f, str_Fff);
+            xmm3 > self->screenWidth * kFloat_0p33 &&
+            xmm3 < self->screenWidth * kFloat_0p66) {
+            StatsMenu_HandleMovement(self, 0.0f, str_Fff);
             return 1;
         }
         if (xmm4 > xmm2 * str_Fff) {
-            StatsMenu_HandleMovement((StatsMenu*)&((Struct_140978580_this*)this)[-1].unk00[0], 0.0f, kFloat_Neg1);
+            StatsMenu_HandleMovement(self, 0.0f, kFloat_Neg1);
             return 1;
         }
         if (inputEvent[10] == 0.0f && inputEvent[11] >= 0.0f) {
-            StatsMenu_HandleMovement((StatsMenu*)&((Struct_140978580_this*)this)[-1].unk00[0], 0.0f, 0.0f);
+            StatsMenu_HandleMovement(self, 0.0f, 0.0f);
             return 1;
         }
-        float v_cmp = *(float*)&this->unk2D8.size * kFloat_0p5_copy3;
+        float v_cmp = self->screenWidth * kFloat_0p5_copy3;
         if (v_cmp >= ((Struct_140978580_DAT_143210e38*)g_pMenuCursor)->cursorX) {
-            StatsMenu_HandleMovement((StatsMenu*)&((Struct_140978580_this*)this)[-1].unk00[0], kFloat_Neg0p9, 0.0f);
+            StatsMenu_HandleMovement(self, kFloat_Neg0p9, 0.0f);
             return 1;
         }
         moveX = str_Fff;
-        StatsMenu_HandleMovement((StatsMenu*)&((Struct_140978580_this*)this)[-1].unk00[0], moveX, moveY);
+        StatsMenu_HandleMovement(self, moveX, moveY);
         return 1;
     }
 
-    if (inputEvent[10] != 0.0f && inputEvent[11] == 0.0f && (selIdx != 0 || ((Struct_140978580_a0*)this)->unk2EC == 0)) {
-        unsigned int curIdx = *(unsigned int*)&this->treeLines[15].state;  // src: GUESS (medium) (current selection index)
+    if (inputEvent[10] != 0.0f && inputEvent[11] == 0.0f && (selIdx != 0 || self->isCameraMoving == 0)) {
+        unsigned int curIdx = self->selectedTree;  // src: GUESS (medium) (current selection index)
         int innerIndex = curIdx + 1;
-        int trayCapacity = *(int*)&this->unk2D8.capacity;
+        int trayCapacity = self->numSelectableTrees;
         if (trayCapacity > 0) {
             if (innerIndex < 0) {
                 innerIndex = trayCapacity - (~innerIndex % trayCapacity) - 1;
@@ -2140,18 +2095,17 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
             }
         }
         MenuCursorState* menuCursorState = (MenuCursorState*)g_pMenuCursor;
-        char* menuBase = (char*)&((Struct_140978580_this*)this)[-1].unk00[0];  // src: GUESS (medium) (object at ((char*)this)-0x30 passed to helpers)
-        int tabId = StatsMenu_GetTreeActorValue(menuBase, prevIndex);
-        int nextTab = StatsMenu_GetTreeActorValue(menuBase, innerIndex);
-        int currentTab = StatsMenu_GetTreeActorValue(menuBase, curIdx);
+        int tabId = StatsMenu_GetTreeActorValue((char*)self, prevIndex);
+        int nextTab = StatsMenu_GetTreeActorValue((char*)self, innerIndex);
+        int currentTab = StatsMenu_GetTreeActorValue((char*)self, curIdx);
 
-        float cursorRatioY = (((Struct_140978580_a0*)this)->screenHeight - menuCursorState->cursorY) / ((Struct_140978580_a0*)this)->screenHeight;
-        float cursorRatioX = menuCursorState->cursorX / *(float*)&this->unk2D8.size;
+        float cursorRatioY = (self->screenHeight - menuCursorState->cursorY) / self->screenHeight;
+        float cursorRatioX = menuCursorState->cursorX / self->screenWidth;
 
         StatsStarSelectorPC sel;
         sel.vftable = vtbl_141980540;
         sel.selected = nullptr;
-        sel.unk20 = (char*)&this->uiMovie;
+        sel.unk20 = (char*)&self->camera;
         float bestDist = kFloat_Max;
         sel.bestDist = bestDist;
         sel.b34 = g_StatsMenu_flag;
@@ -2161,9 +2115,9 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
         sel.f28 = cursorRatioX;
         sel.f2c = cursorRatioY;
 
-        unsigned int starCount = *(unsigned int*)&this->idle;  // src: GUESS (medium) (star entry count)
+        unsigned int starCount = self->statsNodes.size;  // src: GUESS (medium) (star entry count)
         if (starCount != 0) {
-            void** starIt = *(void***)&this->cameraIntro;  // src: GUESS (medium) (star entry array)
+            void** starIt = (void**)self->statsNodes.data;  // src: GUESS (medium) (star entry array)
             void** starEnd = starIt + starCount;  // src: GUESS (low)
             if (starIt != starEnd) {
                 do {
@@ -2192,29 +2146,29 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
         vector.y = vec.y;
         vector.z = vec.z;
 
-        if (this->treeLines[16].unk00 != sel.selected) {
-            SmartPtr_Assign_82010((long long*)&this->treeLines[16].unk00, (long long*)&sel.selected);
+        if (self->statsNode != sel.selected) {
+            SmartPtr_Assign_82010((long long*)&self->statsNode, (long long*)&sel.selected);
             Struct_140978580_v85* nodeInfo = 0;
             long long nodeSlots[25];
-            StatsMenu_GetNodeInfo(menuBase, (long long*)&nodeInfo, nodeSlots, (long long**)&this->treeLines[16].unk00);
+            StatsMenu_GetNodeInfo((char*)self, (long long*)&nodeInfo, nodeSlots, (long long**)&self->statsNode);
             if (nodeInfo != 0) {
-                Struct_140978580_v35* selectedStar = (Struct_140978580_v35*)*(char**)&this->treeLines[16].unk00;
+                Struct_140978580_v35* selectedStar = (Struct_140978580_v35*)self->statsNode;
                 if (selectedStar != nullptr) {
                     vec.x = nodeInfo->x;
                     vec.y = nodeInfo->y;
                     vec.z = nodeInfo->z;
                     float* unk50 = (float*)selectedStar->starNode;
-                    float offsetZ = vec.z - (this->unk1D4.z + unk50[0x2a]);
-                    float offsetY = vec.y - (this->unk1D4.y + unk50[0x29]);
-                    vector.x = vec.x - (this->unk1D4.x + unk50[0x28]);
+                    float offsetZ = vec.z - (self->starLookAt.z + unk50[0x2a]);
+                    float offsetY = vec.y - (self->starLookAt.y + unk50[0x29]);
+                    vector.x = vec.x - (self->starLookAt.x + unk50[0x28]);
                     vector.y = offsetY;
                     vector.z = offsetZ;
                 }
             }
-            StatsMenu_UpdateDescriptionCard((StatsMenu*)menuBase);  // UpdateDescriptionCard
+            StatsMenu_UpdateDescriptionCard(self);  // UpdateDescriptionCard
             NiPoint3_Unitize(&vector.x);
             Vec3 crossVec;
-            UnitCross_6f9e0((float*)&this->treeLines[16].unk0C, &crossVec.x, &vector.x);
+            UnitCross_6f9e0(&self->unk1D4.x, &crossVec.x, &vector.x);
             float crossX = (crossVec.y * vector.x) - (crossVec.x * vector.y);
             float crossY = (crossVec.x * vector.z) - (crossVec.z * vector.x);
             float crossZ = (crossVec.z * vector.y) - (crossVec.y * vector.z);
@@ -2239,17 +2193,17 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
             cameraMatrix[2] = crossVec.x;
             cameraMatrix[5] = crossVec.y;
             cameraMatrix[8] = crossVec.z;
-            StatsMenu_StartCameraAnimating((StatsMenu*)menuBase, (Opaque_140980280_a2*)cameraMatrix, (unsigned int*)&vec.x, kFloat_1000);
+            StatsMenu_StartCameraAnimating(self, (Opaque_140980280_a2*)cameraMatrix, (unsigned int*)&vec.x, kFloat_1000);
         } else {
             float cursorTop = menuCursorState->cursorY;
-            float cursorOffsetY = ((Struct_140978580_a0*)this)->screenHeight;
+            float cursorOffsetY = self->screenHeight;
             if ((double)cursorTop > (double)cursorOffsetY * kDouble_0p85) {
-                ((Struct_140978580_a0*)this)->isCursorMoving = 1;
-                StatsMenu_HandleMovement((StatsMenu*)menuBase, moveX, kFloat_Neg0p9);
+                self->isStickBack = 1;
+                StatsMenu_HandleMovement(self, moveX, kFloat_Neg0p9);
             } else if (bestDist > kFloat_0p075) {
                 float cursorOffsetX = menuCursorState->cursorX;
                 cursorOffsetY = (cursorOffsetY * kFloat_0p5_copy3) - cursorTop;
-                cursorOffsetX = cursorOffsetX - (*(float*)&this->unk2D8.size * kFloat_0p5_copy3);
+                cursorOffsetX = cursorOffsetX - (self->screenWidth * kFloat_0p5_copy3);
                 float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((cursorOffsetY * cursorOffsetY) + (cursorOffsetX * cursorOffsetX))));
                 if (len <= kFloat_1em6_copy2) {
                     cursorOffsetY = moveX;
@@ -2258,9 +2212,9 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
                     moveX = inv * cursorOffsetX;
                     cursorOffsetY = cursorOffsetY * inv;
                 }
-                ((Struct_140978580_a0*)this)->isCursorMoving = 1;
-                StatsMenu_HandleMovement((StatsMenu*)menuBase, moveX, cursorOffsetY);
-            } else if (StatsMenu_GetAvailablePerkCount((StatsMenu*)menuBase) && sub_14097f8b0(menuBase)) {
+                self->isStickBack = 1;
+                StatsMenu_HandleMovement(self, moveX, cursorOffsetY);
+            } else if (StatsMenu_GetAvailablePerkCount(self) && sub_14097f8b0((char*)self)) {
                 BSStr_140978580 perkPromptText;
                 perkPromptText.data = nullptr;
                 perkPromptText.len = 0;
@@ -2282,7 +2236,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
                 if (memory) {
                     memory->refCount = 0;
                     memory->vtbl = vtbl_1419803c0;
-                    memory->menu = menuBase;
+                    memory->menu = self;
                 } else {
                     memory = nullptr;
                 }
@@ -2302,7 +2256,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
 
                 Opaque_140978580_v47* data = (Opaque_140978580_v47*)perkPromptText.data;
                 if (data) {
-                    MemoryManager::Instance().Deallocate(data, false);
+                    FreeGameBlock(data);
                 }
             }
         }
@@ -2376,15 +2330,8 @@ void StatsMenu::InitSkills() {
 
         FxResponseArgs1 resp;
         const char* defStr = sLanguage_General;  // src: GUESS (low)
-        if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&StatsMenu_InitSkills_guard);
-            if (StatsMenu_InitSkills_guard == -1) {
-                FixedStrings_ctor(g_FixedStrings);
-                crt_atexit(AtExit_FixedStrings);
-                crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
-            }
-        }
-        bool hasDefault = BSFixedString_NotEqual(&g_StatsMenu_InitSkills_data, defStr);  // src: GUESS (low)
+        FixedStrings* const strings = QInstance<FixedStrings>();
+        bool hasDefault = BSFixedString_NotEqual((const char**)&strings->russian, defStr);  // src: GUESS (low)
         resp.Add(GFxValue(hasDefault));
         FxValue_AssignAndInvokeCall(this->uiMovie, "UpdateSkillList", (Provider*)&resp, 0);
 
@@ -2408,10 +2355,6 @@ enum { kSky = 0,
        kUnk3 = 3 };  // StatsMenu::menuState; src: GUESS (high)
 const float kLeast = 0.2f;  // of the way of the stick, to count
 
-struct Input {  // StatsMenu::flags is two of them
-    bool isLocked;  // the sky can only be turned; src: GUESS (medium)
-    bool isStickBack;  // was in the middle since the last move
-};
 struct Vector {  // NiPoint3
     float x, y, z;
     __forceinline Vector operator+(const Vector& other) const { return {x + other.x, y + other.y, z + other.z}; }
@@ -2568,23 +2511,22 @@ void StatsMenu::HandleMovement(float right, float up) {
     SKD_FN(14097c9d0);
     using namespace handle_movement;
     if (!this->skydomeNode || this->menuState == kUnk2 || this->menuState == kUnk3) return;
-    Input& input = *(Input*)&this->flags;
-    if (right == 0.0f && up == 0.0f) input.isStickBack = true;
-    if (input.isStickBack && this->menuState == kSky && up < 0.8f && !input.isLocked) {
+    if (right == 0.0f && up == 0.0f) this->isStickBack = true;
+    if (this->isStickBack && this->menuState == kSky && up < 0.8f && !this->isCameraMoving) {
         TurnSky(this, right, up);
         return;
     }
     NiNode* const skill = this->GetSkillNode(this->selectedTree);
     const bool isMoved = fabsf(right) > kLeast || fabsf(up) > kLeast;
-    if (!input.isStickBack || !isMoved) return;
-    input.isStickBack = false;  // one star at a time
+    if (!this->isStickBack || !isMoved) return;
+    this->isStickBack = false;  // one star at a time
 
     StarPointer star;
     if (this->menuState == kStars) {
         UIUtils_PlayMenuSound_920a0("UISkillsFocusSD");
         star.Select(this, right, up, false);
     } else {
-        if (!(up > 0.0f) || input.isLocked) return;
+        if (!(up > 0.0f) || this->isCameraMoving) return;
         HighlightSkill(this);
         star.Select(this, right, up, true);
         HideRing(this);
@@ -2978,7 +2920,7 @@ void StatsMenu::SelectPerk() {
 
                 unsigned int remaining = self->GetAvailablePerkCount();  // src: GUESS (medium)
                 if (remaining == 0) {
-                    ((Struct_1409790a0_menuBase*)this)->canPurchasePerks = 0;
+                    this->canPurchasePerks = 0;
                     GFxValue_1409790a0 tmp;
                     tmp.obj = nullptr;
                     tmp.type = 2;
