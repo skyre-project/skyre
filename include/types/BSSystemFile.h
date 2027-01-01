@@ -25,7 +25,7 @@ struct BSSystemFile {
     SKD_METHOD void Close();                            // sub_140ec0960
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint32_t unk00;                          // 00
+    uint32_t openFlags;                      // 00  // src: GUESS (confidence: medium) (the top bits say how the file was opened, the rest is the last error)
     unsigned char _pad_4[0x4];
     void* fileHandle;                        // 08  // src: FO4_PDB (confidence: medium) (BSSystemFile::hFile)
 };

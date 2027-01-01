@@ -762,8 +762,8 @@ void ModelLoader::Destruct_140195680() {
     }
     BSTHashMap_Clear_9acd0((char*)&self->unk70[0]);
     u64 ignoredKey;  // src: GUESS (low)
-    BSTHashMap_VisitAndClear((char*)&self->unk40[0], (void*)EmptyFunction_9cf60, true, ignoredKey);
-    BSTHashMap_VisitAndClear((char*)&self->unk10[0], (void*)EmptyFunction_9cf60, true, ignoredKey);
+    BSTHashMap_VisitAndClear((char*)&self->delayedQueueTable[0], (void*)EmptyFunction_9cf60, true, ignoredKey);
+    BSTHashMap_VisitAndClear((char*)&self->queuedReferencesTable[0], (void*)EmptyFunction_9cf60, true, ignoredKey);
     (*(void**)&ModelLoader_pInstance) = 0;
 }
 
@@ -929,14 +929,14 @@ void ModelLoader::QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, u
             tls_memContext = MC_GAME_REF;
         }
 
-        sub_140199db0((long long)&((ModelLoader*)this)->unk10[0], keyBuf, &modelHandle, &obSlots[0]);
+        sub_140199db0((long long)&((ModelLoader*)this)->queuedReferencesTable[0], keyBuf, &modelHandle, &obSlots[0]);
         ref->modelState = 1;
         if (deferFlag == 0 ||
             GetCurrentThreadId() != ((Struct_140195c90_DAT_143230530*)appMain)->mainThreadID ||
             ((Struct_140195c90_DAT_14219e5c0*)UI_pInstance)->numPausesGame != 0)
             QueuedFile_QueueMe(model);
         else
-            sub_140199db0((long long)&((ModelLoader*)this)->unk40[0], keyBuf, &modelHandle, &obSlots[1]);
+            sub_140199db0((long long)&((ModelLoader*)this)->delayedQueueTable[0], keyBuf, &modelHandle, &obSlots[1]);
 
         if (ref->parentCell != nullptr) {
             sub_1402c9740(ref->parentCell);  // retail 0x140195fce: rcx = ref+0x60
@@ -1089,7 +1089,7 @@ void ModelLoader::CancelReferencesForCell(TESObjectCELL* cell /* src: GUESS (med
                 eraseIt[0] = entry;
                 eraseIt[1] = bucketEnd;
                 u64 eraseOut[2];  // src: GUESS (medium) iterator returned by the erase
-                BSTScatterTable_EraseIterator(&manager->unk10[0], eraseOut, eraseIt);  // src: GUESS (low)
+                BSTScatterTable_EraseIterator(&manager->queuedReferencesTable[0], eraseOut, eraseIt);  // src: GUESS (low)
                 cursor = (u64*)eraseOut[0];
                 bucketEnd = (u64*)eraseOut[1];
             }
@@ -1192,7 +1192,7 @@ unsigned long long ModelLoader::UpdateQueuedReferencePriorities(void* arg__p) {
         // BSReadWriteLock::LockForRead
         BSReadWriteLock_LockForRead(lock);
         Opaque_1401966e0_arg* argCopy = arg;  // src: GUESS (low)
-        result = sub_1401998c0(&self->unk10, &argCopy);
+        result = sub_1401998c0(&self->queuedReferencesTable, &argCopy);
         if (lock) {
             // BSReadWriteLock::UnlockForRead
             BSReadWriteLock_UnlockForRead(lock);
@@ -1289,7 +1289,7 @@ bool ModelLoader::UpdateReferencesToQueue() {
         }
         QueuedFile_QueueMe(nv);
         long long itbuf[2];  // src: GUESS (medium) -- scratch output of the iterator advance
-        BSTScatterTable_EraseIterator(&queue->unk40[0], itbuf, iter);
+        BSTScatterTable_EraseIterator(&queue->delayedQueueTable[0], itbuf, iter);
         iter[0] = (long long*)itbuf[0];
         iter[1] = (long long*)itbuf[1];
         heldObj = nv;

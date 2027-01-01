@@ -60,7 +60,7 @@ extern "C" void sub_140d6ba50(GASArrayObject* self, GASEnvironment* scriptEnv /*
     unsigned long long newCapacity;
 
     if ((int)++self->recursionDepth >= 0xff) {
-        GFxLogBase_GFxLog_LogScriptError((__int64)((Struct_140d6ba50_unk68*)self->unk68)->scriptLog, "256 levels of recursion is reached\n");
+        GFxLogBase_GFxLog_LogScriptError((__int64)((Struct_140d6ba50_unk68*)self->log)->scriptLog, "256 levels of recursion is reached\n");
         --self->recursionDepth;
         return;
     }

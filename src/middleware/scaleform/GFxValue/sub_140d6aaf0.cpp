@@ -16,7 +16,7 @@ extern "C" GASArrayObject* sub_140d6aaf0(GASArrayObject* self, GASEnvironment* e
     GASObject_ctor_10f50((void**)self, (char*)environment);
     *(void**)self = GASArrayObject_vftable;
     self->unk20 = GASArrayObject_vftable_GASObjectInterface;
-    self->unk68 = (char*)((void* (*)(char*))GASEnvironment_GetLog)((char*)environment);
+    self->log = (char*)((void* (*)(char*))GASEnvironment_GetLog)((char*)environment);
     self->elements = 0;
     self->elementCount = 0;
     self->elementCapacity = 0;
