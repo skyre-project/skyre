@@ -25,7 +25,7 @@ extern "C" char DAT_1418e8928[];
 extern "C" long long DAT_1432590b0;
 
 // Builds a three-vtable sink object at sinks[0..2], then registers the sinks.
-extern "C" void** sub_1409c6380(SkyrimScript__QuestCallbackMgr* self /* src: GUESS (medium) */) {
+extern "C" void** sub_1409c6380(SkyrimScript__QuestCallbackMgr* self /* src: GUESS (medium) */) noexcept {
     ((void**)self)[0] = SkyrimScript_QuestCallbackMgr_vftable;
     ((void**)self)[1] = SkyrimScript_QuestCallbackMgr_vftable_BSTEventSink;
     ((void**)self)[2] = SkyrimScript_QuestCallbackMgr_vftable_BSTEventSink_2;

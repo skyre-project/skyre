@@ -12,13 +12,13 @@ struct Struct_1406ba060_self {
 };
 static_assert(sizeof(Struct_1406ba060_self) == 0x228, "Struct_1406ba060_self layout");
 }
-extern "C" void sub_1406ba8f0(void* p);
+extern "C" void sub_1406ba8f0(void* p) throw(...);
 extern "C" void EmptyFunction_ba8c0(void* p);  // 1406ba8c0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" char DAT_14191c5e0[];
 extern "C" char DAT_14191c5b8[];
 
-extern "C" void* sub_1406ba060(BSTStaticFreeList* self) {
+extern "C" void* sub_1406ba060(BSTStaticFreeList* self) noexcept {
     sub_1406ba8f0(((Struct_1406ba060_self*)self)->unk220);
     // base vtable is installed first, then replaced by the final one below
     *(void**)self = BSTStaticFreeList_ActorMovementMessageMap_16_RawMessageHandlerWrapperType_16_vftable;

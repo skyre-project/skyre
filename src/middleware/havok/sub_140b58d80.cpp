@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140b58d80_arr) == 0x10, "Struct_140b58d80_arr layout
 }
 extern "C" void hkArrayUtil_reserveMore(void*, void*, int);  // 140aa3780
 extern "C" char DAT_1420bce08[];
-extern "C" void sub_140b58d80(ahkpWorld* self, bhkWorld__bhkConstraintProjector* v) {
+extern "C" void sub_140b58d80(ahkpWorld* self, bhkWorld__bhkConstraintProjector* v) noexcept {
     Struct_140b58d80_arr* arr = (Struct_140b58d80_arr*)&self->constraintListeners;
     if (arr->count == (int)(arr->capacityAndFlags & 0x3fffffff)) {
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, arr, 8);

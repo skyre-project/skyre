@@ -7,7 +7,7 @@ extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e
 extern "C" char DAT_141832ff8[];
 extern "C" char DAT_1417df350[];
 
-extern "C" void** sub_140324520(void** self) {
+extern "C" void** sub_140324520(void** self) noexcept {
     try {
         self[0] = ConcreteFormFactory_BGSMessage_105_vftable;
         // registers form type 0x69 (BGSMessage) with the factory table (TESForm::ClearFormFactoryEntry)

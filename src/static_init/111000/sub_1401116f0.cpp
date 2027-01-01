@@ -3,7 +3,7 @@
 // count and allocator member destructors.
 extern "C" void ReleaseBuffers_10390(void* e);  // 140110390
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* a);  // 140ce0ed0
-extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
+extern "C" void BSTArrayBase_dtor_e0ca0(void* a) throw(...);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
 
 namespace {
@@ -36,4 +36,4 @@ struct Arr : AllocBase {
 };
 }  // namespace
 
-extern "C" void sub_1401116f0(Arr* a) { a->~Arr(); }
+extern "C" void sub_1401116f0(Arr* a) noexcept { a->~Arr(); }

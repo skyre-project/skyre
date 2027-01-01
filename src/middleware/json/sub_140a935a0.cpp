@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140a935a0_v1) == 0x20, "Struct_140a935a0_v1 layout")
 extern "C" void* std_write_78a60(void* p, unsigned char c);  // 140a78a60
 extern "C" void std_Insert_string(void* a, void* b, unsigned long long c);  // 140a7a870
 
-extern "C" void sub_140a935a0(Struct_140a92fa0* self /* src: GUESS (medium) */) {
+extern "C" void sub_140a935a0(Struct_140a92fa0* self /* src: GUESS (medium) */) noexcept {
     if (self->unk60) {
         Struct_140a935a0_v1* unk28 = (Struct_140a935a0_v1*)&self->indentText;
         void* stream = std_write_78a60(self->outputStream, 0xA);

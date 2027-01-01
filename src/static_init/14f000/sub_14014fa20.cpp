@@ -1,32 +1,11 @@
 // name: BSTHashMap_14014fa20::Clear  // src: GUESS (confidence: medium) (destroys the used entries of a hash table body, frees the entry block, zeroes the counts)
-// Destroys all entries of a hash table and frees its storage. The table is passed from its +8 on.
-#include "types/MemoryManager.h"
-#include "types/_nested.h"
-#include "global_names.h"  // global names
+// Empties the map and frees its array.
+#include "hash_map.h"
 
+extern "C" void EmptyFunction_4fd80(void* key, void* value) throw(...);  // 14014fd80
 
-namespace {
-struct Entry {
-    void* value;  // 00
-    Entry* next;  // 08  null: the entry is free
-};
-}
+typedef hash_map::HeapTable<uint64_t, hash_map::Nothing> Map;
 
-extern "C" void EmptyFunction_4fd80(Entry* entry, Entry* value);  // 14014fd80: destroys the entry's value
-
-extern "C" void sub_14014fa20(clib::BSTScatterTableBody* table) {
-    if (table->entries) {
-        Entry* entry = (Entry*)table->entries;
-        for (uint32_t left = table->capacity; left; --left, ++entry) {
-            if (entry->next) {
-                EmptyFunction_4fd80(entry, entry);
-                entry->next = nullptr;
-            }
-        }
-        MemoryManager::Instance().Deallocate(table->entries, false);
-        table->entries = nullptr;
-    }
-    table->capacity = 0;
-    table->free = 0;
-    table->good = 0;
+extern "C" void sub_14014fa20(Map* map) noexcept {
+    map->Clear<EmptyFunction_4fd80>(true);
 }

@@ -6,7 +6,7 @@ extern "C" char DAT_141855c10[];
 extern "C" char DAT_1417df350[];
 
 // self: object whose first qword is the vptr; both stores write vtable addresses
-extern "C" void** sub_140392110(void** self /* src: GUESS (medium) */) {
+extern "C" void** sub_140392110(void** self /* src: GUESS (medium) */) noexcept {
     try {
         *self = ConcreteFormFactory_BGSKeyword_4_vftable;
         IFormFactory_UnregisterFormFactory(4);

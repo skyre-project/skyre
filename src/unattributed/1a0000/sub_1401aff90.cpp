@@ -25,7 +25,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 
-extern "C" void sub_1401aff90(Struct_1401aff90_base* owner /* src: GUESS (medium) */) {
+extern "C" void sub_1401aff90(Struct_1401aff90_base* owner /* src: GUESS (medium) */) noexcept {
     Struct_1401aff90_base* base = owner;  // src: GUESS (medium)
     typedef void (*fn_arg)(void*);
     fn_arg f_ca0 = (fn_arg)BSTArrayBase_dtor_e0ca0;

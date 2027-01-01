@@ -1,10 +1,10 @@
 // name: BSSimpleList::`scalar deleting destructor'  // src: GUESS (confidence: high) (frees the rest of the list, then by the flag its own node of 0x10 bytes)
 // sub_140735990 -- scalar-deleting dtor of a singly linked chain (+8 = next); recursively destroys then optionally frees (0x10)
-extern "C" void operator_delete_sized(void* p, unsigned long long sz);  // 1415a743c: operator delete(p, size)
+extern "C" void operator_delete_sized(void* p, unsigned long long sz) throw(...);  // 1415a743c: operator delete(p, size)
 
-#define EH(x) try { x; } catch (...) { throw; }
+#define EH(x) { x; }
 
-extern "C" void* sub_140735990(long long* self, unsigned flags /* src: GUESS (medium) */) {
+extern "C" void* sub_140735990(long long* self, unsigned flags /* src: GUESS (medium) */) noexcept {
   long long next = self[1];  // src: GUESS (medium) -- head of chain, then each following node
   if (next != 0) do {
     long long* nextLink = (long long*)(next + 8);  // src: GUESS (medium) -- +8 link field of the node

@@ -8,7 +8,7 @@ extern "C" char DAT_1417f8be8[];
 extern "C" void NiTMapBase_DFALL_TESForm_ptr64_bool_RemoveAll(void* self);  // 1401de690
 extern "C" void crt_NiFree(const char* buffer /* src: GUESS (medium) */);  // 140eaca30
 
-extern "C" void sub_1401de320(NiTMapBase* self) {
+extern "C" void sub_1401de320(NiTMapBase* self) noexcept {
     try {
         // reset vptr to this class's vtable before the base dtor runs
         *((void**)self) = NiTMapBase_DFALL_NiTMapItem_TESForm_Ptr_bool_TESForm_Ptr_bool_vftable;

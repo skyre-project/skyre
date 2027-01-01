@@ -3,7 +3,7 @@
 extern "C" void hkConstraintCinfo_dtor_b6df0(void* p);  // 1410b6df0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1410b7000(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_1410b7000(void* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     hkConstraintCinfo_dtor_b6df0(self);
     if ((flags & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x38);

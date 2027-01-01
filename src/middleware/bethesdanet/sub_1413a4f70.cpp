@@ -34,7 +34,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char* sub_1413a4f70(Struct_1413a4f70_self* self, char flags) {
+extern "C" char* sub_1413a4f70(Struct_1413a4f70_self* self, unsigned flags) noexcept {
     *(void**)self = bnet_Legal_ListUnacceptedLegalDocumentsRequest_vftable;
     self->jobCollectionVtable = bnet_Legal_ListUnacceptedRequest_vftable_for_IJobCollection;
     self->observable = bnet_Legal_ListUnacceptedRequest_vftable_for_Observable;

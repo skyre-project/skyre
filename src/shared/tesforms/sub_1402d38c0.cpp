@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1402d38c0_self) == 0x18, "Struct_1402d38c0_self layo
 }
 extern "C" void BGSTerrainVisibilityData_dtor(void*);  // 14051cf40
 
-extern "C" void* sub_1402d38c0(Struct_1402d38c0_self* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (high) */) {
+extern "C" void* sub_1402d38c0(Struct_1402d38c0_self* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (high) */) noexcept {
     MMFree21(self->unk08);
     Opaque_1402d38c0_inner* inner = (Opaque_1402d38c0_inner*)self->visibilityData;  // src: GUESS (medium) -- 8-byte helper object at +0x10
     if (inner) {

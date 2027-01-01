@@ -8,7 +8,7 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141a28d18[];
 
-extern "C" GASDoInitAction* sub_140d1d3c0(GASDoInitAction* self, char flags) {
+extern "C" GASDoInitAction* sub_140d1d3c0(GASDoInitAction* self, unsigned flags) {
     Opaque_140d1d3c0_v4* unk08 = (Opaque_140d1d3c0_v4*)(self->unk08);
     if (unk08)
         RefCountImpl_Release(unk08);

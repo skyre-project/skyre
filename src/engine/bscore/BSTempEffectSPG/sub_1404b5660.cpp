@@ -5,7 +5,7 @@ extern "C" char DAT_1418d7c30[];
 extern "C" char DAT_1418d6780[];
 extern "C" void* ITempEffectFactory_UnregisterFactory(unsigned char);  // 1404a97c0
 
-extern "C" void** sub_1404b5660(void** self) {
+extern "C" void** sub_1404b5660(void** self) noexcept {
     try {
         // Concrete vptr is installed first so the base-ctor call sees the derived factory.
         *self = ConcreteTempEffectFactory_BSTempEffectSPG_6_vftable;

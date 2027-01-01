@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_14130d840_a1) == 0x18, "Struct_14130d840_a1 layout")
 extern "C" void bnet_Operation_dtor_03f90(void** self);  // 141303f90
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_14130d840(Struct_14130d840_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_14130d840(Struct_14130d840_a1* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     bnet_Operation_dtor_03f90((void**)&self->operation);
     if ((flags & 1) != 0)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x38);

@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 
 extern "C" char DAT_141b487e0[];
-extern "C" void crt_NiFree(const char* a);  // 140eaca30
+extern "C" void crt_NiFree(const char* a) throw(...);  // 140eaca30
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 namespace {
@@ -15,7 +15,7 @@ struct MemberGuard {
 };
 }
 
-extern "C" void** sub_141554b90(clib::NiTArray<void>* self /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+extern "C" void** sub_141554b90(clib::NiTArray<void>* self /* src: GUESS (medium) */, unsigned deleteFlags /* src: GUESS (medium) */) noexcept {
     self->__vftable = NiTArray_ImageSpaceTexture_Ptr_NiTMallocInterface_ImageSpaceTexture_Ptr_vftable;
     {
         MemberGuard guard{(char*)self->data};  // src: GUESS (high) member at +8 destroyed before optional free

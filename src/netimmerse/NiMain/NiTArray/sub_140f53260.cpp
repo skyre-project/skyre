@@ -10,7 +10,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 
-extern "C" void* sub_140f53260(clib::NiTArray<void>* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_140f53260(clib::NiTArray<void>* self /* src: GUESS (high) */, unsigned flags /* src: GUESS (medium) */) noexcept {
     try {
         self->__vftable = NiTArray_NiTNewInterface_NiPointer_NiControllerSequence_vftable;
         char* elements = (char*)self->data;  // src: GUESS (medium)

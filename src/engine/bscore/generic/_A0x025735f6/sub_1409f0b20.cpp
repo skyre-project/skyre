@@ -4,7 +4,7 @@
 extern "C" void sub_1409ed350(_A0x025735f6__PerkFragmentArguments*);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" _A0x025735f6__PerkFragmentArguments* sub_1409f0b20(_A0x025735f6__PerkFragmentArguments* self /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+extern "C" _A0x025735f6__PerkFragmentArguments* sub_1409f0b20(_A0x025735f6__PerkFragmentArguments* self /* src: GUESS (medium) */, unsigned deleteFlags /* src: GUESS (medium) */) {
     sub_1409ed350(self);  // src: GUESS (low)
     if ((deleteFlags & 1) != 0)
         operator_delete_sized(self, 0x20);

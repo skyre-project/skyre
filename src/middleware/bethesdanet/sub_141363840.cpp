@@ -19,7 +19,7 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_141363840(Struct_141363840_self* self, char flags) {
+extern "C" void* sub_141363840(Struct_141363840_self* self, unsigned flags) noexcept {
     self->vtbl = bnet_Mods_MediaUploadInitiateRequest_Base_vftable;
     void (*releaseFn)(void*) = (void (*)(void*))self->callbackDeleter;
     if (releaseFn)

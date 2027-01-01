@@ -7,7 +7,7 @@ extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" char* sub_1413638c0(Struct_141328320* self, char flag) {
+extern "C" char* sub_1413638c0(Struct_141328320* self, unsigned flag) noexcept {
     try {
         self->unk00 = bnet_Mods_MediaUploadInitiateRequest_Base_vftable;
         void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);

@@ -16,7 +16,7 @@ extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void** sub_141379130(void** self, char flags) {
+extern "C" void** sub_141379130(void** self, unsigned flags) noexcept {
     Struct_141379130_p* p = (Struct_141379130_p*)self;
     *self = off_141afb810;
     void (*v)(void*) = *(void (**)(void*))(&p->callbackDeleter);

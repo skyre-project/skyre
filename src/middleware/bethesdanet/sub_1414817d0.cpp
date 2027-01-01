@@ -2,9 +2,9 @@
 // sub_1414817d0: if (self[1]) self[0]-bearing call via self[1]; then self[0] = 0; returns call result.
 #include <windows.h>
 
-extern "C" void* sub_1414817d0(void** self /* src: GUESS (high) */) {
+extern "C" void* sub_1414817d0(void** self /* src: GUESS (high) */) noexcept {
     void* result;
-    try {
+    {
         result = self[1];
         if (result) {
             result = ((void* (*)(void*))result)(self[0]);
@@ -12,8 +12,6 @@ extern "C" void* sub_1414817d0(void** self /* src: GUESS (high) */) {
         } else {
             self[0] = 0;
         }
-    } catch (...) {
-        throw;
     }
     return result;
 }

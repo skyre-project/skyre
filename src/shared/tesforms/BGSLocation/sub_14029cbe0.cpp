@@ -5,7 +5,7 @@ extern "C" char DAT_14181ca70[];
 extern "C" char DAT_1417df350[];
 extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
 
-extern "C" void** sub_14029cbe0(void** self /* src: GUESS (medium) */) {
+extern "C" void** sub_14029cbe0(void** self /* src: GUESS (medium) */) noexcept {
     try {
         // first slot holds the vtable pointer of the object under construction
         *self = ConcreteFormFactory_BGSLocation_104_vftable;

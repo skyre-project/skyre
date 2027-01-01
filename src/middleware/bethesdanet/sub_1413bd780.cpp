@@ -7,7 +7,7 @@ extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1413bd780(void* self, char flag) {
+extern "C" void* sub_1413bd780(void* self, unsigned flag) noexcept {
     try {
         Struct_14134b620* p = (Struct_14134b620*)self;
         p->unk00 = bnet_Account_QueryByEmailRequest_Base_vftable;

@@ -57,6 +57,7 @@ template <class Object, void (*Release)(Object*) = ReleaseObject<Object>> struct
         if (added)
             added->AddRef();
     }
+    __forceinline ~Ref() { Release(object); }
     __forceinline Ref& operator=(const Ref& other) {
         Object* const added = other.object;
         Object* const old = object;
@@ -80,6 +81,7 @@ template <class Object> struct NiRef {
             added->AddRef();
         object = added;
     }
+    __forceinline ~NiRef() { ReleaseObject(object); }
     __forceinline NiRef& operator=(const NiRef& other) {
         Object* const old = object;
         Object* const added = other.object;
@@ -109,6 +111,12 @@ template <class Key, class Value> struct Pair {
 
     __forceinline Pair(const Key& key, const Value& value) : first(key), second(value) {}
     __forceinline void Assign(const Value& value) { second = value; }
+    __forceinline void* ValueAddress() { return &second; }
+};
+
+// A key or a value of which only the size is known.
+template <int SIZE> struct Bytes {
+    char bytes[SIZE];
 };
 
 // The value type of a set, which has only keys.
@@ -118,6 +126,7 @@ template <class Key> struct Pair<Key, Nothing> {
 
     __forceinline Pair(const Key& key, const Nothing&) : first(key) {}
     __forceinline void Assign(const Nothing&) {}
+    __forceinline void* ValueAddress() { return &first; }  // of a set: the key is the value
 };
 
 template <class Key, class Value> struct Entry {
@@ -128,6 +137,10 @@ template <class Key, class Value> struct Entry {
     __forceinline void Set(const Key& key, const Value& newValue, Entry* newNext) {
         new (&value) Pair<Key, Value>(key, newValue);
         next = newNext;
+    }
+    __forceinline void Free() {
+        next = nullptr;
+        value.~Pair<Key, Value>();
     }
 };
 
@@ -268,6 +281,35 @@ template <class Key, class Value, class Self> struct Table {
         }
     }
 
+    // Empties the map. Each entry's key and value go to kLast first; freeArray: the array goes as well.
+    // body: MUDCRAB (bsscript/Key29ca60.cpp)
+    template <void (*kLast)(void* key, void* value)> __forceinline void Clear(bool freeArray) {
+        EntryType* entry = Entries();
+        if (entry) {
+            unsigned count = capacity;
+            while (count--) {
+                if (!entry->IsFree()) {
+                    kLast(&entry->value.first, entry->value.ValueAddress());
+                    entry->Free();
+                }
+                ++entry;
+            }
+            if (freeArray) {
+                Self* self = static_cast<Self*>(this);
+                self->FreeArray(self->entries);
+                capacity = 0;
+                free = 0;
+                self->entries = nullptr;
+                lastFree = 0;
+                return;
+            }
+        } else {
+            capacity = 0;
+        }
+        free = capacity;
+        lastFree = capacity;
+    }
+
     // Adds the key or gives it a new value; Grow makes the array bigger. Always true.
     template <void (*Grow)(void* table)> __forceinline bool SetAt(const Key& key, const Value& value) {
         const unsigned hash = HashOf(key);
@@ -302,6 +344,16 @@ template <class Key, class Value> struct ScrapTable : public Table<Key, Value, S
     __forceinline void FreeArray(EntryType* array) { ScrapHeap_Deallocate(heap, array); }
 };
 static_assert(sizeof(ScrapTable<unsigned, unsigned>) == 0x28, "ScrapTable layout");
+
+// The array comes from somewhere else: FreeIt gives it back.
+template <class Key, class Value, void (*FreeIt)(void* array)> struct OtherTable : public Table<Key, Value, OtherTable<Key, Value, FreeIt>> {
+    typedef Entry<Key, Value> EntryType;
+
+    uint64_t unk18;                     // 18
+    EntryType* entries;                 // 20
+
+    __forceinline void FreeArray(EntryType* array) { FreeIt(array); }
+};
 
 // The array is in the map itself.
 template <class Key, class Value, int SIZE> struct StaticTable : public Table<Key, Value, StaticTable<Key, Value, SIZE>> {

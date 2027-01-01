@@ -6,7 +6,7 @@
 
 extern "C" char DAT_141a9a998[];  // vtable of GFxState
 
-extern "C" GFxImageLoader* sub_141173ae0(GFxImageLoader* self, unsigned flags) {
+extern "C" GFxImageLoader* sub_141173ae0(GFxImageLoader* self, unsigned flags) noexcept {
     self->__vftable = GFxState_vftable;
     GRefCountImplCore_dtor_f3100(self);
     gfx::FinishDelete(self, flags, 0x18);

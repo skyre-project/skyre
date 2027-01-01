@@ -31,7 +31,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141b00440[];
 extern "C" long long DAT_143356648;
 
-extern "C" void* sub_141392d80(Struct_141392d80_self* self, char flags) {
+extern "C" void* sub_141392d80(Struct_141392d80_self* self, unsigned flags) noexcept {
     std_shared_ptr_dtor_84e80((void**)&self->sharedState);
     void (*function)(void*) = *(void (**)(void*))(&self->deleter);
     if (function)

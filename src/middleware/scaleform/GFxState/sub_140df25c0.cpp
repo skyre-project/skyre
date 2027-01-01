@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141a3bce0[];
 extern "C" char DAT_141a2a6e0[];
 
-extern "C" GFxLoader* sub_140df25c0(GFxLoader* self /* src: SCALEFORM_SDK (vtable 141a3bce0 objects: the Include GFxLoader layout, size 0x20) */, char flags) {
+extern "C" GFxLoader* sub_140df25c0(GFxLoader* self /* src: SCALEFORM_SDK (vtable 141a3bce0 objects: the Include GFxLoader layout, size 0x20) */, unsigned flags) {
     ((void**)self)[0] = GFxLoader_vftable;
     GFxLoaderImpl* impl = self->pImpl;
     if (impl)

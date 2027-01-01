@@ -7,7 +7,7 @@ extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" char* sub_141443830(Struct_141328320* self, char flags /* src: GUESS (medium) */) {
+extern "C" char* sub_141443830(Struct_141328320* self, unsigned flags /* src: GUESS (medium) */) noexcept {
     self->unk00 = bnet_Catalog_ItemRequest_Base_vftable;
     void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (fn)

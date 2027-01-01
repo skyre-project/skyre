@@ -17,7 +17,7 @@ extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized(void* p, unsigned int size);  // 1415a743c
 
-extern "C" void** sub_14137d5a0(void** self, char flags /* src: GUESS (medium) */) {
+extern "C" void** sub_14137d5a0(void** self, unsigned flags /* src: GUESS (medium) */) noexcept {
     Struct_14137d5a0_p* p = (Struct_14137d5a0_p*)self;
     *self = bnet_Messages_ListRequest_Base_vftable;
     void (*v)(void*) = *(void (**)(void*))(&p->callbackDeleter);

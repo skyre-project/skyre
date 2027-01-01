@@ -8,8 +8,8 @@ extern "C" char DAT_141af3bc0[];
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 
-extern "C" void sub_141352f40(Struct_141328320* self) {
-    try {
+extern "C" void sub_141352f40(Struct_141328320* self) noexcept {
+    {
         self->unk00 = bnet_Mods_GetContentStatsRequest_Base_vftable;
         void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
         if (fn)
@@ -17,7 +17,5 @@ extern "C" void sub_141352f40(Struct_141328320* self) {
         self->callback = 0;
         bnet_TextBuffers_Clear((void**)&self->jsonWriter);
         return bnet_Request_dtor_283c0((char*)self);
-    } catch (...) {
-        throw;
     }
 }

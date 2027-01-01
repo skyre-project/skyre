@@ -13,8 +13,8 @@ struct Obj_sub_14054c350 {
 };
 }
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" void* sub_14054c350(Obj_sub_14054c350* self, char flags) {
-    try {
+extern "C" void* sub_14054c350(Obj_sub_14054c350* self, char flags) noexcept {
+    {
         self->__vftable = hkaRaycastInterface_vftable;
         if (flags & 1) {
             if (!(flags & 4)) {
@@ -24,8 +24,6 @@ extern "C" void* sub_14054c350(Obj_sub_14054c350* self, char flags) {
             }
             ((void (*)(void*, int))crt_global_delete)(self, 8);
         }
-    } catch (...) {
-        throw;
     }
     return self;
 }

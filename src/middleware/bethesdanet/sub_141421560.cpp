@@ -36,7 +36,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void bnet_JobShard_dtor_f9f20(void* p);  // 1412f9f20
 
-extern "C" void* sub_141421560(Struct_141421560_self* self, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_141421560(Struct_141421560_self* self, unsigned flags /* src: GUESS (medium) */) noexcept {
     self->vtbl = bnet_RetryRequestTask_vftable;
     self->jobCollectionVtable = bnet_RetryRequestTask_vftable_for_IJobCollection;
     self->observable = bnet_RetryRequestTask_vftable_for_Observable;

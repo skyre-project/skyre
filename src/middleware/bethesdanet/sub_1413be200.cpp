@@ -10,7 +10,7 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char* sub_1413be200(Struct_14134b620* self, char flag) {
+extern "C" char* sub_1413be200(Struct_14134b620* self, unsigned flag) noexcept {
     self->unk00 = bnet_HttpRequest_bool_vftable;
     void (*releaseFn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (releaseFn)

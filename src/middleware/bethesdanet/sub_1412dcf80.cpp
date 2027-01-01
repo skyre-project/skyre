@@ -2,8 +2,8 @@
 // sub_1412dcf80: if (a[1]) r = a[1](a[0]); a[0] = 0; return r (or a[1] when null)
 typedef void* (*sub_1412dcf80_fn)(void*);
 
-extern "C" void* sub_1412dcf80(void** self /* src: GUESS (medium) */) {
-    try {
+extern "C" void* sub_1412dcf80(void** self /* src: GUESS (medium) */) noexcept {
+    {
         void* result = self[1];
         if (result) {
             result = ((sub_1412dcf80_fn)result)(self[0]);
@@ -12,7 +12,5 @@ extern "C" void* sub_1412dcf80(void** self /* src: GUESS (medium) */) {
             self[0] = 0;
         }
         return result;
-    } catch (...) {
-        throw;
     }
 }

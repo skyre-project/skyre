@@ -9,16 +9,14 @@ struct CbHolder {
 };
 
 }  // namespace
-extern "C" void sub_1413c4390(void** self /* src: GUESS (medium) */) {
+extern "C" void sub_1413c4390(void** self /* src: GUESS (medium) */) noexcept {
     CbHolder* h = (CbHolder*)self;
-    try {
+    {
         if (h->fn) {
             h->fn(h->obj);
             h->obj = 0;
         } else {
             h->obj = 0;
         }
-    } catch (...) {
-        throw;
     }
 }

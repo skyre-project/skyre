@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_14141da20_self) == 0x20, "Struct_14141da20_self layo
 }
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_14141da20(Struct_14141da20_self* self, char flags) {
+extern "C" void* sub_14141da20(Struct_14141da20_self* self, unsigned flags) noexcept {
     try {
         void (*f)(void*) = *(void (**)(void*))self->deleter;
         if (f)

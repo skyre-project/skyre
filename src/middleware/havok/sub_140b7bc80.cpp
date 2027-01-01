@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140b7bc80_arr) == 0x10, "Struct_140b7bc80_arr layout
 
 extern "C" void hkArrayUtil_reserveMore(void*, void*, int);  // 140aa3780
 extern "C" char DAT_1420bce08[];
-extern "C" void sub_140b7bc80(hkpSimulationIsland* self, hkpRigidBody* obj) {
+extern "C" void sub_140b7bc80(hkpSimulationIsland* self, hkpRigidBody* obj) noexcept {
     *(char**)&obj->simulationIsland = (char*)self;
     Struct_140b7bc80_arr* arr = (Struct_140b7bc80_arr*)&self->entities.unk00;
     obj->storageIndex = *(unsigned short*)&self->entities.unk08;

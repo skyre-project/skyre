@@ -6,7 +6,7 @@ struct Obj_sub_140bd9000 {
     void* __vftable;
 };
 }
-extern "C" void sub_140bd9000(Obj_sub_140bd9000* self /* src: GUESS (high) */) {
+extern "C" void sub_140bd9000(Obj_sub_140bd9000* self /* src: GUESS (high) */) noexcept {
     try {
         void* v = self->__vftable;
         if (v)

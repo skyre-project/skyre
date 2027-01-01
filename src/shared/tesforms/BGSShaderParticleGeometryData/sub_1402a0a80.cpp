@@ -5,7 +5,7 @@ extern "C" char DAT_1417df350[];
 extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
 
 // Form-factory ctor: vptr = ConcreteFormFactory<BGSShaderParticleGeometryData,56>, init base, vptr = IFormFactory; returns IFormFactory vtable.
-extern "C" void* sub_1402a0a80(void** factory /* src: GUESS (medium) */) {
+extern "C" void* sub_1402a0a80(void** factory /* src: GUESS (medium) */) noexcept {
     try {
         factory[0] = ConcreteFormFactory_BGSShaderParticleGeometryData_56_vftable;
         IFormFactory_UnregisterFormFactory(0x38u);  // TESForm::ClearFormFactoryEntry(0x38): sizeof(BGSShaderParticleGeometryData)

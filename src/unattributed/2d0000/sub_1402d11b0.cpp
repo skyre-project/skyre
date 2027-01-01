@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_1402d11b0_self) == 0x8, "Struct_1402d11b0_self layou
 
 extern "C" void EmptyFunction_d49c0(void*, void*);  // 1402d49c0
 
-extern "C" void sub_1402d11b0(clib::BSTScatterTableBody* self) {
-    try {
+extern "C" void sub_1402d11b0(clib::BSTScatterTableBody* self) noexcept {
+    {
         int* entries = (int*)self->entries;  // src: GUESS (medium) entry array at +0x20
         if (entries) {
             int remaining = self->capacity;  // src: GUESS (medium) entry count at +0x4
@@ -43,7 +43,5 @@ extern "C" void sub_1402d11b0(clib::BSTScatterTableBody* self) {
             *(long long*)((Struct_1402d11b0_self*)self)->unk04 = 0;
             self->good = 0;
         }
-    } catch (...) {
-        throw;
     }
 }

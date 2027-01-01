@@ -46,7 +46,7 @@ extern "C" char DAT_141afd3e0[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_141463680(void* self, char flags) {
+extern "C" void* sub_141463680(void* self, unsigned flags) noexcept {
     Struct_141463680_p* p = (Struct_141463680_p*)self;
     std_shared_ptr_dtor_84e80((void**)&p->unk178);
     void (*function)(void*) = *(void (**)(void*))(&p->callbackDeleter);

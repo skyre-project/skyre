@@ -5,7 +5,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 typedef void (*ReleaseFn)(void*);
 
-extern "C" void* sub_1412ad380(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_1412ad380(void* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) noexcept {
     try {
         Struct_1412817b0* p = (Struct_1412817b0*)self;
         ReleaseFn f = *(ReleaseFn*)&p->answerDeleter;

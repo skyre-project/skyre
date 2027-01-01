@@ -18,7 +18,7 @@ extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1413649d0(Struct_1413649d0_a1* self, char flags) {
+extern "C" void* sub_1413649d0(Struct_1413649d0_a1* self, unsigned flags) noexcept {
     *(void**)self = bnet_Mods_MediaUploadRequest_Base_vftable;
     void (*function)(void*) = *(void (**)(void*))self->callbackDeleter;
     if (function)

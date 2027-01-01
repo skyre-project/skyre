@@ -9,7 +9,7 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
-extern "C" void* sub_140769630(hkpFirstCdBodyPairCollector* self, char flags) {
+extern "C" void* sub_140769630(hkpFirstCdBodyPairCollector* self, char flags) noexcept {
     *(void**)self = hkpCdBodyPairCollector_vftable;
     if (flags & 1) {
         if (!(flags & 4)) {

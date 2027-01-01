@@ -30,7 +30,7 @@ extern char DAT_1420b0f08[];
 void* memset(void*, int, unsigned long long);
 }
 
-extern "C" void* sub_140449860(void) {
+extern "C" void* sub_140449860(void) noexcept {
     if (AIProcess_ProcessLand_High_guard > _Init_thread_epoch) {
         _Init_thread_header(&AIProcess_ProcessLand_High_guard);
         if (AIProcess_ProcessLand_High_guard == -1) {

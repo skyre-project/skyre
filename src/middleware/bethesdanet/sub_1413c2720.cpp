@@ -9,7 +9,7 @@ extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1413c2720(Struct_14134b620* self /* src: GUESS (medium) */, char flag) {
+extern "C" void* sub_1413c2720(Struct_14134b620* self /* src: GUESS (medium) */, unsigned flag) noexcept {
     try {
         self->unk00 = bnet_Account_ExtServiceRetrieveAccountRequest_Base_vftable;
         void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);

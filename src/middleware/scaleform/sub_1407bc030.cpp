@@ -9,7 +9,7 @@ extern "C" void PackageTarget_dtor();  // 1404a5a20
 extern "C" void ActorPackageData_dtor(void** a);  // 1406e0fe0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1407bc030(GuardActorPackageData* self, char flags) {
+extern "C" void* sub_1407bc030(GuardActorPackageData* self, unsigned flags) {
     Opaque_1407bc030_v2* unk28 = (Opaque_1407bc030_v2*)(self->suspiciousOf);
     *(void**)self = GuardActorPackageData_vftable;
     if (unk28) {

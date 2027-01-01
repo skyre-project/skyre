@@ -11,8 +11,8 @@ extern "C" char DAT_141a7ebd0[];
 extern "C" unsigned long DAT_14325a844;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_141061b60(hkaRagdollRaycastInterface* self, unsigned char freeFlags /* src: GUESS (medium) */) {
-    try {
+extern "C" void* sub_141061b60(hkaRagdollRaycastInterface* self, unsigned char freeFlags /* src: GUESS (medium) */) noexcept {
+    {
         *(void**)self = hkaRagdollRaycastInterface_vftable;
         if (freeFlags & 1) {
             if (!(freeFlags & 4)) {
@@ -24,7 +24,5 @@ extern "C" void* sub_141061b60(hkaRagdollRaycastInterface* self, unsigned char f
             ((void (*)(void*, int))crt_global_delete)(self, 8);
         }
         return self;
-    } catch (...) {
-        throw;
     }
 }

@@ -6,7 +6,7 @@ extern "C" char DAT_1417df2c8[];
 extern "C" char DAT_1417df350[];
 extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
 
-extern "C" void** sub_1401463b0(ConcreteFormFactory* self) {
+extern "C" void** sub_1401463b0(ConcreteFormFactory* self) noexcept {
     try {
         *((void**)self) = (void*)ConcreteFormFactory_AlchemyItem_46_vftable;
         IFormFactory_UnregisterFormFactory(0x2e);

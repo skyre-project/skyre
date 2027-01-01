@@ -6,7 +6,7 @@
 
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_14129a240(Callback* self, char flags) {
+extern "C" void* sub_14129a240(Callback* self, unsigned flags) noexcept {
     try {
         void (*function)(void*) = *(void (**)(void*))(&self->unk10);
         if (function)

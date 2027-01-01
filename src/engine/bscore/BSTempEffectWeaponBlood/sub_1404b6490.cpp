@@ -3,7 +3,7 @@
 #include "types/BSTempEffectWeaponBlood.h"
 
 // Releases a ref-counted BSTempEffectWeaponBlood held in *slot; deletes it when the count hits zero.
-extern "C" void sub_1404b6490(BSTempEffectWeaponBlood** slot /* src: GUESS (medium) */) {
+extern "C" void sub_1404b6490(BSTempEffectWeaponBlood** slot /* src: GUESS (medium) */) noexcept {
     BSTempEffectWeaponBlood* obj = *slot;  // src: GUESS (medium)
     if (obj) {
         long oldRefCount = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);  // src: GUESS (high)

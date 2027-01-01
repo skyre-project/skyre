@@ -7,7 +7,7 @@ extern "C" void crt_NiFree(const char* a);  // 140eaca30
 extern "C" char DAT_141929680[];
 extern "C" char DAT_141929640[];
 
-extern "C" void sub_1407686e0(NiTMap* self /* src: GUESS (medium) */) {
+extern "C" void sub_1407686e0(NiTMap* self /* src: GUESS (medium) */) noexcept {
     try {
         *((void**)self) = NiTMap_int_char_vftable;
         self->RemoveAll();

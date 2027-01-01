@@ -8,7 +8,7 @@ struct Opaque_140bd96a0_payload;
 
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" void sub_140bd96a0(Opaque_140bd96a0_payload* payload /* src: GUESS (low) */) {
+extern "C" void sub_140bd96a0(Opaque_140bd96a0_payload* payload /* src: GUESS (low) */) noexcept {
     if (payload) {
         try {
             // TLS slot holds the per-thread object; +0x58 is the subobject that receives the call

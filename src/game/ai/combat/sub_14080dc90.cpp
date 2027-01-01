@@ -38,7 +38,7 @@ extern int DAT_1432542a8;  // thread-safe static guard
 extern char DAT_1420b96b0[];
 }
 
-extern "C" void* sub_14080dc90(void) {
+extern "C" void* sub_14080dc90(void) noexcept {
     if (AutoRegisterCombatPathingRequestGeneric_ctor_d6380_guard > _Init_thread_epoch) {
         _Init_thread_header(&AutoRegisterCombatPathingRequestGeneric_ctor_d6380_guard);
         if (AutoRegisterCombatPathingRequestGeneric_ctor_d6380_guard == -1) {

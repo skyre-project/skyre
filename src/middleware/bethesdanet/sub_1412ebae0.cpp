@@ -10,7 +10,7 @@ struct ChunkList {
 };
 static_assert(sizeof(ChunkList) == 0x38, "ChunkList layout");
 
-extern "C" void sub_1412ebae0(ChunkList* self) {
+extern "C" void sub_1412ebae0(ChunkList* self) noexcept {
     for (size_t i = 0; i < (size_t)(self->chunks.last - self->chunks.first); ++i)
         GameFree(self->chunks.first[i]);
     GameFree(self->joined);

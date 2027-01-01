@@ -16,7 +16,7 @@ extern "C" unsigned int tList_CountNonNullItems(const void*);  // 140251570
 extern "C" void BSSimpleList_TESRegionData_dtor(void*);  // 1402514f0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" void sub_140250e80(Struct_140250e80* list /* src: GUESS (medium) list object being drained */) {
+extern "C" void sub_140250e80(Struct_140250e80* list /* src: GUESS (medium) list object being drained */) noexcept {
     TESForm* const self_ = (TESForm*)list;  // src: GUESS (medium) same list object viewed as TESForm for sourceFiles access
     Struct_140250e80* self = list;  // src: GUESS (medium) same list object as raw bytes for head/flag offsets
     while (tList_CountNonNullItems(list)) {

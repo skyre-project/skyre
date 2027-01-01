@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_1412bc350_a1) == 0x18, "Struct_1412bc350_a1 layout")
 }
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1412bc350(Struct_1412bc350_a1* self, char flags) {
+extern "C" void* sub_1412bc350(Struct_1412bc350_a1* self, unsigned flags) noexcept {
     typedef void (*CbT)(void*);
     try {
         CbT cb = *(CbT*)&self->deleter;

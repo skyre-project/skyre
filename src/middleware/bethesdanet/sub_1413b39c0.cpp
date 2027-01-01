@@ -7,14 +7,12 @@ struct CallHolder13b39c0 {
 };
 
 }  // namespace
-extern "C" void sub_1413b39c0(CallHolder13b39c0* self /* src: GUESS (medium) */) {
-    try {
+extern "C" void sub_1413b39c0(CallHolder13b39c0* self /* src: GUESS (medium) */) noexcept {
+    {
         void (*f)(void*) = self->fn;
         if (f) {
             f(self->obj);
         }
         self->obj = 0;
-    } catch (...) {
-        throw;
     }
 }

@@ -9,7 +9,7 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_1417fde30[];
 extern "C" DWORD DAT_14325a844;
 
-extern "C" void* sub_140404410(char* p, unsigned char deleteFlags /* src: GUESS (high) */) {
+extern "C" void* sub_140404410(char* p, unsigned char deleteFlags /* src: GUESS (high) */) noexcept {
     *(void**)p = hkpRayHitCollector_vftable;
     if ((deleteFlags & 1) != 0) {
         if ((deleteFlags & 4) == 0) {

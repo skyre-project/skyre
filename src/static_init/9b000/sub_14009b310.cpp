@@ -20,7 +20,7 @@ struct FactoryObj {
 };
 }
 
-extern "C" int sub_14009b310() {
+extern "C" int sub_14009b310() noexcept {
     try {
         FactoryObj o;
         BSTArrayHeapAllocator_ctor(g_Main_UpdateComplexCount_data);

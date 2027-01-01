@@ -5,7 +5,7 @@
 // runs the base (sub_140ce0ca0) and allocator (sub_140ce0f30) dtors.
 extern "C" void BSTArrayHeapAllocator_Deallocate(void*);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
+extern "C" void BSTArrayHeapAllocator_dtor(void*) throw(...);  // 140ce0f30
 
 namespace {
 struct ArrAlloc {
@@ -33,6 +33,6 @@ struct Rec {
 };
 }
 
-extern "C" void sub_1401b0dd0(Rec* r) {
+extern "C" void sub_1401b0dd0(Rec* r) noexcept {
     r->Rec::~Rec();
 }

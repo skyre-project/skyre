@@ -8,7 +8,7 @@ extern "C" char DAT_143356368[];
 extern "C" char DAT_143356370[];
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void** sub_1413e36a0(void** self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" void** sub_1413e36a0(void** self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) noexcept {
     self[1] = bnet_FreeLessHeap_vftable;
     if (*(void**)g_bnet_ModDetails_dtor_pItem && *(void**)g_bnet_ModDetails_dtor_ptr)
         ((void (*)(void*)) * (void**)g_bnet_ModDetails_dtor_ptr)(self[2]);

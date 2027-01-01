@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_14010c660_self) == 0x20, "Struct_14010c660_self layo
 extern "C" void ScrapArray_Clear_0e050(void* self, bool flag);  // 14010e050
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 
-extern "C" void sub_14010c660(Struct_14010c660_self* self) {
+extern "C" void sub_14010c660(Struct_14010c660_self* self) noexcept {
     try {
         ScrapArray_Clear_0e050(self, true);
         reinterpret_cast<void (*)(void*)>(BSTArrayBase_dtor_e0ca0)((char*)&self->count);

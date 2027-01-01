@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141af4878[];
 
 // Vtable-set teardown: call stored fn-ptr, clear slot, member cleanup, optional sized free.
-extern "C" char* sub_141356ca0(Struct_141328320* self, char flags) {
+extern "C" char* sub_141356ca0(Struct_141328320* self, unsigned flags) noexcept {
     self->unk00 = bnet_Mods_LookupContentRequest_Base_vftable;
     void (*function)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (function)

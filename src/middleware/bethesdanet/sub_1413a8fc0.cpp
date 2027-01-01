@@ -28,7 +28,7 @@ extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
 extern "C" void bnet_TokenUpgradeTask_dtor_a86b0(char* self);  // 1413a86b0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" char* sub_1413a8fc0(Struct_1413a8fc0_a1* self, char flags) {
+extern "C" char* sub_1413a8fc0(Struct_1413a8fc0_a1* self, unsigned flags) noexcept {
     self->vtbl = bnet_Legal_AcceptDocumentRequest_vftable;
     self->jobCollectionVtable = bnet_Legal_AcceptDocumentRequest_vftable_for_IJobCollection;
     self->observable = bnet_Legal_AcceptDocumentRequest_vftable_for_Observable;

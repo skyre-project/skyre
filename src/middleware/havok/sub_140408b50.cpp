@@ -10,8 +10,8 @@ extern "C" char DAT_141867d68[];
 extern "C" unsigned long DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_140408b50(hkpCdBodyPairCollector* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
-    try {
+extern "C" void* sub_140408b50(hkpCdBodyPairCollector* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) noexcept {
+    {
         *(char**)self = hkpCdBodyPairCollector_vftable;
         if (deleteFlags & 1) {
             if (!(deleteFlags & 4)) {
@@ -22,8 +22,6 @@ extern "C" void* sub_140408b50(hkpCdBodyPairCollector* self /* src: GUESS (high)
                 ((void (*)(void*, int))crt_global_delete)(self, 0x10);
             }
         }
-    } catch (...) {
-        throw;
     }
     return self;
 }

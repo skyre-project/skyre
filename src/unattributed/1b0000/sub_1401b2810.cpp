@@ -20,12 +20,12 @@ struct Struct_1401b2810_base {
 static_assert(sizeof(Struct_1401b2810_base) == 0x48, "Struct_1401b2810_base layout");
 }
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
-extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
+extern "C" void BSTArrayBase_dtor_e0ca0(void*) throw(...);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 
 typedef void (*VoidArg1)(void*);
 
-extern "C" void sub_1401b2810(Struct_1401b2810_base* self) {
+extern "C" void sub_1401b2810(Struct_1401b2810_base* self) noexcept {
     Struct_1401b2810_base* base = self;  // src: GUESS (medium) byte view of self for offset-based fields
     try {
         if (base->tertiaryEntries) {

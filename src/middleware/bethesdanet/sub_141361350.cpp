@@ -23,7 +23,7 @@ extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 extern "C" char DAT_141af6960[];
 
-extern "C" char* sub_141361350(Struct_141361350_self* self, char flags) {
+extern "C" char* sub_141361350(Struct_141361350_self* self, unsigned flags) noexcept {
     void* unk23040 = self->begin;
     if (unk23040) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)

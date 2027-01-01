@@ -5,7 +5,7 @@ extern "C" char DAT_14180db98[];
 extern "C" char DAT_1417df350[];
 extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx /* src: GUESS (medium) */);  // 1401e2e40
 
-extern "C" void** sub_140264410(void** self /* src: GUESS (high) */) {
+extern "C" void** sub_140264410(void** self /* src: GUESS (high) */) noexcept {
     try {
         // vptr is first set to the concrete factory table, then reset to the interface table after base init
         *self = ConcreteFormFactory_BGSMovableStatic_36_vftable;

@@ -10,14 +10,12 @@ struct Struct_1414799b0_a1 {
 static_assert(sizeof(Struct_1414799b0_a1) == 0x10, "Struct_1414799b0_a1 layout");
 }
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_1414799b0(Struct_1414799b0_a1* self /* src: GUESS (medium) */) {
+extern "C" void* sub_1414799b0(Struct_1414799b0_a1* self /* src: GUESS (medium) */) noexcept {
     void* payload;
-    try {
+    {
         payload = self->payload;
         if (payload)
             return (*(void* (**)(void*))self)(payload);
-    } catch (...) {
-        throw;
     }
     return self;
 }

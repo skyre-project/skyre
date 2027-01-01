@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_141282b20_self) == 0x18, "Struct_141282b20_self layo
 // Release refcounted ptr at +0x10 (strong +8 / weak +0xC); if (flag&1) free(self,0x18); return self.
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_141282b20(Struct_141282b20_self* self, char flag) {
+extern "C" void* sub_141282b20(Struct_141282b20_self* self, unsigned flag) {
     volatile long* v = (volatile long*)self->controlBlock;
     if (v) {
         if (_InterlockedExchangeAdd(v + 2, -1) == 1) {

@@ -8,7 +8,7 @@ extern "C" char DAT_143435f78[];
 extern "C" char DAT_143435f80[];
 extern "C" char DAT_143435f88[];
 
-extern "C" int sub_140101b60(void) {
+extern "C" int sub_140101b60(void) noexcept {
     try {
         BSFixedString_ctor_b0f90((char**)g_strlow, "low");
         BSFixedString_ctor_b0f90((char**)DAT_143435f80, "medium");

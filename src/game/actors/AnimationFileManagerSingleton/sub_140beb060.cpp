@@ -16,7 +16,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" void* sub_140beb060(Struct_140beb060_slot* self /* src: GUESS (low) */) {
+extern "C" void* sub_140beb060(Struct_140beb060_slot* self /* src: GUESS (low) */) noexcept {
     try {
         Struct_140beb060_slot* slot = self;  // src: GUESS (medium) first word of self is the held pointer
         if (slot->entries) {

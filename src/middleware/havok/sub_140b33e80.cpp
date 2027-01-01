@@ -11,7 +11,7 @@ extern "C" char DAT_1419e6638[];
 extern "C" unsigned long DAT_14325a844;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 
-extern "C" char* sub_140b33e80(hkContainerResourceMap* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+extern "C" char* sub_140b33e80(hkContainerResourceMap* self /* src: GUESS (high) */, unsigned flags /* src: GUESS (high) */) {
     hkCachedHashMap_dtor_b55b0((char*)&self->resources);
     (*(void**)self) = hkResourceMap_vftable;
     if ((flags & 1) != 0) {

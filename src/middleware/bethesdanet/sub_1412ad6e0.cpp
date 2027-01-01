@@ -5,7 +5,7 @@
 #include <windows.h>
 extern "C" void sub_1415a743c_t(void* self, unsigned int size);
 #pragma comment(linker, "/alternatename:sub_1415a743c_t=sub_1415a743c")
-extern "C" void* sub_1412ad6e0(Struct_1412817b0* self, char flags) {
+extern "C" void* sub_1412ad6e0(Struct_1412817b0* self, unsigned flags) noexcept {
     try {
         void (*function)(void*) = *(void (**)(void*))(&self->answerDeleter);
         if (function)

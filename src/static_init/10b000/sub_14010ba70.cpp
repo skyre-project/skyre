@@ -16,7 +16,7 @@ struct Blk {
 };
 }
 
-extern "C" void sub_14010ba70(Blk *p)
+extern "C" void sub_14010ba70(Blk *p) noexcept
 {
     delete p;
 }

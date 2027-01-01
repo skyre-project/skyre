@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1413a8c70_p) == 0x88, "Struct_1413a8c70_p layout");
 }
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1413a8c70(Struct_1413a8c70_p* p, char flags) {
+extern "C" void* sub_1413a8c70(Struct_1413a8c70_p* p, unsigned flags) noexcept {
     typedef void (*Fn1)(void*);
     typedef void (*FreeFn)(void*, unsigned int);
     Fn1 f1 = *(Fn1*)((Struct_1413a8c70_p_2*)p)->otherDeleter;

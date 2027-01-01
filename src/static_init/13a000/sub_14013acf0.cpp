@@ -4,7 +4,7 @@
 extern "C" void std_basic_stringbuf_char_dtor(basic_stringbuf* p);  // 14013ab60
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" char* sub_14013acf0(basic_stringbuf* self, char flags /* src: GUESS (medium) */) {
+extern "C" char* sub_14013acf0(basic_stringbuf* self, unsigned flags /* src: GUESS (medium) */) {
     std_basic_stringbuf_char_dtor(self);
     if ((flags & 1) != 0)
         operator_delete_sized((char*)self, 0x78);

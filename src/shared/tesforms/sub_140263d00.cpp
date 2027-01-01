@@ -5,7 +5,7 @@ extern "C" char DAT_14180d7b8[];
 extern "C" char DAT_1417df350[];
 
 // Form factory ctor for BGSVolumetricLighting (137): set vptr, register idx 0x89, reset vptr to IFormFactory.
-extern "C" void** sub_140263d00(void** self) {
+extern "C" void** sub_140263d00(void** self) noexcept {
     try {
         *self = ConcreteFormFactory_BGSVolumetricLighting_137_vftable;
         IFormFactory_UnregisterFormFactory(0x89);

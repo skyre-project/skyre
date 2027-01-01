@@ -3,7 +3,7 @@
 #include "types/_A0xdd5aeebc__GraphVarTypeQuery.h"
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" _A0xdd5aeebc__GraphVarTypeQuery* sub_14036d7e0(_A0xdd5aeebc__GraphVarTypeQuery* self, char flags) {
+extern "C" _A0xdd5aeebc__GraphVarTypeQuery* sub_14036d7e0(_A0xdd5aeebc__GraphVarTypeQuery* self, unsigned flags) {
     self->Destruct_140bdc810();
     if ((flags & 1) != 0)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x28);

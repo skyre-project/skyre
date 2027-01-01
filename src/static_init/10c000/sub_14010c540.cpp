@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 
 
-extern "C" void sub_14010c540(void** pointerSlot /* src: GUESS (medium) */) {
+extern "C" void sub_14010c540(void** pointerSlot /* src: GUESS (medium) */) noexcept {
   void* v = *pointerSlot;
   if (v) {
     try {

@@ -8,7 +8,7 @@ struct BSNavmesh;
 
 extern "C" char BSNavmesh_RemoveTrianglesFromGrid(BSNavmesh* a, unsigned short b, unsigned short c);  // 1411e1ee0
 extern "C" bool BSTArray_Resize_c0f60(void* a, unsigned int b);  // 1404c0f60
-extern "C" char BSTArray_Resize_c0ee0(void* a, unsigned int b);  // 1404c0ee0
+extern "C" char BSTArray_SetSize_c0ee0(void* a, unsigned int b);  // 1404c0ee0
 
 extern "C" char sub_14124cc60(Struct_14124b080* self, BSNavmesh* items /* src: GUESS (low) */, BSNavmeshObstacleUndoData* range /* src: GUESS (low) */) {
     // Cache both inputs in self so the later calls can reload them.
@@ -25,6 +25,6 @@ extern "C" char sub_14124cc60(Struct_14124b080* self, BSNavmesh* items /* src: G
     }
     // BSTArray-style field updates (sub_1404c0f60 / sub_1404c0ee0 are BSTArray::Resize per the known names).
     BSTArray_Resize_c0f60(&cur->vertices, (range->originalVertexCount));
-    BSTArray_Resize_c0ee0(&((BSNavmesh*)self->navmesh)->triangles, *(unsigned int*)&((BSNavmeshObstacleUndoData*)self->undoData)->originalTriangleCount);
+    BSTArray_SetSize_c0ee0(&((BSNavmesh*)self->navmesh)->triangles, *(unsigned int*)&((BSNavmeshObstacleUndoData*)self->undoData)->originalTriangleCount);
     return 1;
 }

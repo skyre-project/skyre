@@ -14,7 +14,7 @@ extern "C" void GridArray_KillAll(void*** a);  // 140226cd0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void TESObjectCELL_KillStatics();  // 1402cc790
 
-extern "C" void** sub_140227b60(GridCellArray* self, char flags) {
+extern "C" void** sub_140227b60(GridCellArray* self, unsigned flags) noexcept {
     *((void**)self) = GridCellArray_vftable;
     GridArray_KillAll((void***)self);
     if ((unsigned char)TESDataHandler_GetClearingData(g_pTESDataHandler))

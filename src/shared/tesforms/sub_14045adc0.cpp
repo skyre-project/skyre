@@ -38,7 +38,7 @@ extern int DAT_1431eaab8;  // thread-safe static guard
 extern char DAT_1420b10a8[];
 }
 
-extern "C" void* sub_14045adc0(void) {
+extern "C" void* sub_14045adc0(void) noexcept {
     if (tesforms_guard_2 > _Init_thread_epoch) {
         _Init_thread_header(&tesforms_guard_2);
         if (tesforms_guard_2 == -1) {

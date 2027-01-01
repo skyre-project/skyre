@@ -7,7 +7,7 @@
 struct Opaque_1402fe210_block;
 
 // sub_140cde6a0 is MemoryManager::Deallocate (known name, comment only).
-extern "C" void sub_1402fe210(Opaque_1402fe210_block* block /* src: GUESS (medium) */) {
+extern "C" void sub_1402fe210(Opaque_1402fe210_block* block /* src: GUESS (medium) */) noexcept {
     try {
         MemoryManager::Instance().Deallocate(block, true);
     } catch (...) {

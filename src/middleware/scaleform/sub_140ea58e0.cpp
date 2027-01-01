@@ -15,8 +15,8 @@ static_assert(sizeof(Struct_140ea58e0_a1) == 0x20, "Struct_140ea58e0_a1 layout")
 extern "C" __declspec(dllimport) void free(void*);
 extern "C" void* DAT_143280d90;
 
-extern "C" __int64 sub_140ea58e0(Struct_140ea58e0_a1* text /* src: GUESS (medium) */) {
-    try {
+extern "C" __int64 sub_140ea58e0(Struct_140ea58e0_a1* text /* src: GUESS (medium) */) noexcept {
+    {
         if (text->capacity >= 8) {
             void* p = text->buffer;
             if (p) {
@@ -29,8 +29,6 @@ extern "C" __int64 sub_140ea58e0(Struct_140ea58e0_a1* text /* src: GUESS (medium
         text->length = 0;
         text->capacity = 7;
         *(unsigned short*)text = 0;
-    } catch (...) {
-        throw;
     }
     return 0;
 }

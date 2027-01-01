@@ -19,7 +19,7 @@ extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // Release tagged refcounted pointer at a1+0x10; conditional free/dispose by flags in a2.
-extern "C" void* sub_140121040(Struct_140121040_a1* self, char flags) {
+extern "C" void* sub_140121040(Struct_140121040_a1* self, unsigned flags) noexcept {
   volatile long* rc = (volatile long*)((*(uintptr_t*)&self->sharedData & ~(uintptr_t)3) + 8);
   if (_InterlockedExchangeAdd(rc, -1) == 1)
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((char*)rc - 8));

@@ -11,7 +11,7 @@
 struct TESForm;
 
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);  // 140639cd0
-extern "C" bool BSTArray_SetCount_7fe90(void* arr, unsigned int want);  // 14017fe90
+extern "C" bool BSTArray_SetSize_7fe90(void* arr, unsigned int want);  // 14017fe90
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" void QuickSortKeys64(void* keys, void* a2, unsigned int lo, unsigned int hi);  // 140951920
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
@@ -62,7 +62,7 @@ void MagicFavorites::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (low) */) 
     SKD_FN(140951650);
     int key = 0;  // src: GUESS (medium) scratch id read from stream
     unsigned int spellCount = stream->ReadVarCount();  // src: GUESS (medium) element count
-    BSTArray_SetCount_7fe90(&this->spells, spellCount);
+    BSTArray_SetSize_7fe90(&this->spells, spellCount);
     if (spellCount) {
         size_t offset = 0;  // src: GUESS (medium) byte offset into spells data
         size_t rem = spellCount;  // src: GUESS (medium) remaining count

@@ -27,7 +27,7 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void bhkRagdollPenetrationUtil_ConstrainedSystem_dtor(void* arr);  // 1410616b0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1410602d0(Struct_1410602d0_slots* slots /* src: GUESS (medium) */) {
+extern "C" void sub_1410602d0(Struct_1410602d0_slots* slots /* src: GUESS (medium) */) noexcept {
     {
         AutoMemContext g(MC_HAVOK_CONTROLLER);  // src: GUESS (medium)
         Opaque_1410602d0_c1* firstRef = (Opaque_1410602d0_c1*)slots->firstRef;  // src: GUESS (medium)

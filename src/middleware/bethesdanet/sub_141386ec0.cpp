@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_141386ec0_a1) == 0x10, "Struct_141386ec0_a1 layout")
 extern "C" void bnet_WeakOwner_Release(void* p);  // 1413868d0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_141386ec0(Struct_141386ec0_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_141386ec0(Struct_141386ec0_a1* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     bnet_WeakOwner_Release(&self->weakOwner);
     if (flags & 1)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x20);

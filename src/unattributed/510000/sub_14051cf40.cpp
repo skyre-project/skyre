@@ -17,7 +17,7 @@ struct Buf24 {
     static void operator delete(void* p, unsigned long long n) { operator_delete_sized(p, n); }
 };
 }
-extern "C" void sub_14051cf40(Buf24** pp) {
+extern "C" void sub_14051cf40(Buf24** pp) noexcept {
     Buf24* p = *pp;  // src: GUESS (medium) object to destroy
     if (p != 0) delete p;
 }

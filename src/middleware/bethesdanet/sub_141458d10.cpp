@@ -13,10 +13,10 @@ static_assert(sizeof(Struct_141458d10_a1) == 0x18, "Struct_141458d10_a1 layout")
 }
 extern "C" void bnet_FixedVector_clear_59c40(void*);  // 141459c40
 extern "C" void std_vector_dtor_59ba0(void*);  // 141459ba0
-extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void operator_delete_sized() throw(...);  // 1415a743c
 extern "C" char DAT_141b10480[];
 
-extern "C" void* sub_141458d10(Struct_141458d10_a1* self /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */) {
+extern "C" void* sub_141458d10(Struct_141458d10_a1* self /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */) noexcept {
     bnet_FixedVector_clear_59c40(&self->entries);
     std_vector_dtor_59ba0(&self->entries);
     self->vtbl = bnet_CustomData_Value_vftable;

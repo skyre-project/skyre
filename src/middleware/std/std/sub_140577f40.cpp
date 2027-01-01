@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 
 
-extern "C" void sub_140577f40(_Ref_count_resource* resource /* src: GUESS (medium) */) {
+extern "C" void sub_140577f40(_Ref_count_resource* resource /* src: GUESS (medium) */) noexcept {
     void* p;
     try {
         p = resource->resource;

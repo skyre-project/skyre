@@ -7,7 +7,7 @@ extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized(char* self, unsigned int size);  // 1415a743c
 
-extern "C" char* sub_1413bb690(Struct_141328320* self, char flags /* src: GUESS (medium) */) {
+extern "C" char* sub_1413bb690(Struct_141328320* self, unsigned flags /* src: GUESS (medium) */) noexcept {
     self->unk00 = bnet_HttpRequest_void_t_vftable;
     void (*v)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (v)

@@ -7,7 +7,7 @@
 struct Opaque_141069250_ptr;
 
 // sub_140cde6a0 is MemoryManager::Deallocate
-extern "C" void sub_141069250(Opaque_141069250_ptr* ptr /* src: GUESS (medium) */) {
+extern "C" void sub_141069250(Opaque_141069250_ptr* ptr /* src: GUESS (medium) */) noexcept {
     try {
         // once == 2 means the MemoryManager singleton is already initialised
         MemoryManager::Instance().Deallocate(ptr, true);

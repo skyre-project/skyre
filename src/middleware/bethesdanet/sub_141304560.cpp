@@ -3,7 +3,7 @@
 extern "C" void bnet_Operation_dtor_03f90(void** self);  // 141303f90
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void** sub_141304560(void** self, char flags /* src: GUESS (medium) */) {
+extern "C" void** sub_141304560(void** self, unsigned flags /* src: GUESS (medium) */) {
     bnet_Operation_dtor_03f90(self);
     if (flags & 1)
         ((void (*)(void**, unsigned int))operator_delete_sized)(self, 0x28);

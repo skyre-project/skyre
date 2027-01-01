@@ -29,7 +29,7 @@ extern "C" void GRefCountImplCore_dtor_f3100(void* a);  // 140cf3100
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140e73c40(Struct_140e73c40_self* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_140e73c40(Struct_140e73c40_self* self /* src: GUESS (high) */, unsigned flags /* src: GUESS (medium) */) {
     Opaque_140e73c40_sub28* sub28 = (Opaque_140e73c40_sub28*)self->thirdRef;  // src: GUESS (medium) sub-object at +0x28
     if (sub28)
         GRefCountNTSImpl_Release(sub28);

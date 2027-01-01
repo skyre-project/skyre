@@ -19,7 +19,7 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" void* sub_1404c3880(char* data /* src: GUESS (medium) */, char flags /* src: GUESS (high) */) {
+extern "C" void* sub_1404c3880(char* data /* src: GUESS (medium) */, unsigned flags /* src: GUESS (high) */) noexcept {
     if ((flags & 2) != 0) {
         // array header holds the element count just before the data
         CRT_EHVectorDestructorIterator(data, 8, *(unsigned long long*)(data - 8), BSTSmartPointer_Release_c3850);  // src: GUESS (low)

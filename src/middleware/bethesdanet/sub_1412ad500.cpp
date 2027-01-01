@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1412ad500_a1) == 0x90, "Struct_1412ad500_a1 layout")
 extern "C" void operator_delete_sized();  // 1415a743c
 
 // Releases two owned callbacks/handles, then optionally frees the 0x4d0-byte object (flag bit 0); returns this.
-extern "C" void* sub_1412ad500(Struct_1412ad500_a1* self, char flags) {
+extern "C" void* sub_1412ad500(Struct_1412ad500_a1* self, unsigned flags) noexcept {
     void (*function)(void*) = *(void (**)(void*))self->otherDeleter;
     if (function)
         function(self->otherResource);

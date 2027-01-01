@@ -22,7 +22,7 @@ struct Variant;
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 
 // Clears `count` consecutive 16-byte Variant entries starting at startIndex.
-extern "C" void sub_1409d5550(Struct_1409d5550_container* container /* src: GUESS (low) */, unsigned int startIndex /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
+extern "C" void sub_1409d5550(Struct_1409d5550_container* container /* src: GUESS (low) */, unsigned int startIndex /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) noexcept {
     if (count) {
         try {
             Variant* entry = (Variant*)((char*)container->variables + ((unsigned long long)startIndex << 4));  // src: GUESS (medium) 16-byte stride

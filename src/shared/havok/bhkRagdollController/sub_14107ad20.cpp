@@ -7,7 +7,7 @@ struct Opaque_14107ad20_payload;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" void sub_14107ad20(Opaque_14107ad20_payload* payload /* src: GUESS (low) */) {
+extern "C" void sub_14107ad20(Opaque_14107ad20_payload* payload /* src: GUESS (low) */) noexcept {
     if (payload) {
         try {
             // per-thread allocator object lives at TLS slot + 0x58

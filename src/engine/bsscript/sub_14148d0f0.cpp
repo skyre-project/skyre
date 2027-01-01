@@ -11,7 +11,7 @@ static_assert(sizeof(Struct_14148d0f0_pair) == 0x10, "Struct_14148d0f0_pair layo
 }
 extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 
-extern "C" void sub_14148d0f0(Struct_14148d0f0_pair* pair /* src: GUESS (low) */) {
+extern "C" void sub_14148d0f0(Struct_14148d0f0_pair* pair /* src: GUESS (low) */) noexcept {
     try {
         BSScript_BoundScript_DecRef(pair->unk08);
         BSScript_BoundScript_DecRef(pair->unk00);

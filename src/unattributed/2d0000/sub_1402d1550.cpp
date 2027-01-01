@@ -9,7 +9,7 @@ extern "C" char DAT_1418243e0[];
 extern "C" void NiTPointerMap_RemoveAll_d5db0(void* self);  // 1402d5db0
 extern "C" void crt_NiFree(const char* a);  // 140eaca30
 
-extern "C" void sub_1402d1550(NiTMap* self /* src: GUESS (high) */) {
+extern "C" void sub_1402d1550(NiTMap* self /* src: GUESS (high) */) noexcept {
     try {
         // Vtable pointers are reset per class level, base teardown runs after each.
         *((void**)self) = NiTMap_6_NiPointer_BSMultiBoundNode_vftable;

@@ -9,7 +9,7 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141af30b0[];
 
-extern "C" char* sub_14136de50(Struct_14134b620* self, char flag) {
+extern "C" char* sub_14136de50(Struct_14134b620* self, unsigned flag) noexcept {
     try {
         self->unk00 = bnet_Mods_ContentRequest_Base_vftable;
         void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);

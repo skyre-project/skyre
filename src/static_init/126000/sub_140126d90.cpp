@@ -5,12 +5,10 @@
 extern "C" void ReleaseMenuTexture(void** slot);  // 1415d4d00
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140126d90(void** a1) {
-  try {
+extern "C" void sub_140126d90(void** a1) noexcept {
+  {
     void* buffer = *a1;
     MemoryManager::Instance().Deallocate(buffer, false);
     return ReleaseMenuTexture(a1 + 2);
-  } catch (...) {
-    throw;
   }
 }

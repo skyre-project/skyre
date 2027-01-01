@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_14105c840_buffer) == 0x28, "Struct_14105c840_buffer 
 }
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_14105c840(Struct_14105c840_buffer* buffer /* src: GUESS (medium) */) {
+extern "C" void sub_14105c840(Struct_14105c840_buffer* buffer /* src: GUESS (medium) */) noexcept {
     try {
         buffer->count = 0;
         int sizeAndFlags = buffer->sizeAndFlags;  // src: GUESS (medium) high bit is a flag, low 30 bits are the count

@@ -9,7 +9,7 @@ struct Opaque_1403f7810_block;
 
 
 // Forwards to MemoryManager::Deallocate (known name from the call list) with aligned=true.
-extern "C" void sub_1403f7810(Opaque_1403f7810_block* block /* src: GUESS (medium) */) {
+extern "C" void sub_1403f7810(Opaque_1403f7810_block* block /* src: GUESS (medium) */) noexcept {
     try {
         // DAT_14369ac98 == 2 marks the singleton as already initialised.
         MemoryManager::Instance().Deallocate(block, true);

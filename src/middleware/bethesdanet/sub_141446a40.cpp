@@ -15,7 +15,7 @@ extern "C" void bnet_Buffer_Close_434a0(void*);  // 1413434a0
 extern "C" void bnet_Task_dtor_75fb0(void*);  // 141475fb0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_141446a40(Struct_141446a40_self* self, char flag) {
+extern "C" void* sub_141446a40(Struct_141446a40_self* self, unsigned flag) {
     bnet_Buffer_Close_43500(&self->unk1038);
     bnet_Buffer_Close_434a0(&self->unk78);
     bnet_Task_dtor_75fb0(self);

@@ -5,7 +5,7 @@ extern "C" void* ITempEffectFactory_UnregisterFactory(unsigned char);  // 1404a9
 extern "C" char DAT_1418d8468[];
 extern "C" char DAT_1418d6780[];
 
-extern "C" void** sub_1404b8590(void** factory /* src: GUESS (medium) */) {
+extern "C" void** sub_1404b8590(void** factory /* src: GUESS (medium) */) noexcept {
     try {
         *factory = ConcreteTempEffectFactory_BSTerrainEffect_0_vftable;
         ITempEffectFactory_UnregisterFactory(0);

@@ -9,7 +9,7 @@ extern "C" char DAT_14190efa0[];
 extern "C" char DAT_1417f3e58[];
 extern "C" long long DAT_14219e5d0;
 
-extern "C" GarbageCollector* sub_1406505c0(GarbageCollector* garbageCollector, char flags) {
+extern "C" GarbageCollector* sub_1406505c0(GarbageCollector* garbageCollector, unsigned flags) {
     GarbageCollector* self = garbageCollector;
     GarbageCollection* garbageCollection = self->garbageCollection;
     *(void**)self = GarbageCollector_vftable;

@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_14117f200_slot) == 0x8, "Struct_14117f200_slot layou
 struct Opaque_14117f200_ptr;
 
 
-extern "C" void sub_14117f200(Struct_14117f200_slot* slot /* src: GUESS (medium) */) {
+extern "C" void sub_14117f200(Struct_14117f200_slot* slot /* src: GUESS (medium) */) noexcept {
     try {
         Opaque_14117f200_ptr* ptr = (Opaque_14117f200_ptr*)slot->buffer;  // src: GUESS (high)
         if (ptr) {

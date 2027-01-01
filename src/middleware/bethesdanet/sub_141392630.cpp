@@ -4,7 +4,7 @@
 extern "C" void bnet_Response_dtor(void*);  // 141390aa0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_141392630(Struct_141392550* p, char flag) {
+extern "C" void* sub_141392630(Struct_141392550* p, unsigned flag) noexcept {
     bnet_Response_dtor(&p->message);
     void (*fn)(void*) = *(void (**)(void*))(&p->payloadDeleter);
     if (fn)

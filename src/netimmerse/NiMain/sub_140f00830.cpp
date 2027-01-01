@@ -1,59 +1,11 @@
 // name: BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,NiAVObject *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString,NiAVObject *,BSTScatterTableDefaultKVStorage> >,8> >::~BSTScatterTableBase  // src: GUESS (confidence: medium) (releases string keys of live slots and frees the table when the palette and the bone map die)
-// sub_140f00830: tears down the slot array at a1+0x20: releases each live slot, frees the buffer via the MM, clears the header.
-#include "types/MemoryManager.h"
-#include "global_names.h"  // global names
+// Empties the map and frees its array.
+#include "hash_map.h"
 
-namespace {
-// Struct_140f00830_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f00830_slot {
-    unsigned char _pad_0[0x8];
-    unsigned char mappedValue[0x8];  // +08  src: GUESS (medium)
-    void* nextInChain;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f00830_slot) == 0x18, "Struct_140f00830_slot layout");
-}
+extern "C" void EmptyFunction_00b30(void* key, void* value) throw(...);  // 140f00b30
 
-namespace {
-// Struct_140f00830_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f00830_self {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;                 // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x4];
-    int freeCount;                          // 0C  src: GUESS (low)
-    unsigned char _pad_10[0x10];
-    void* entries;                        // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f00830_self) == 0x28, "Struct_140f00830_self layout");
-}
-extern "C" void BSFixedString_Release(void* slot);  // 140eb1100
-extern "C" void EmptyFunction_00b30(void* slot, void* sub);  // 140f00b30
+typedef hash_map::HeapTable<hash_map::StringKey, uint64_t> Map;
 
-#define EHCALL(x) try { x; } catch (...) { throw; }
-
-extern "C" void sub_140f00830(Struct_140f00830_self* self /* src: GUESS (high) */) {
-    char* slot = (char*)self->entries;  // src: GUESS (medium) slot array base
-    if (slot) {
-        unsigned remaining = self->capacity;  // src: GUESS (medium) slot count
-        if (remaining) {
-            do {
-                --remaining;
-                // release only slots that still hold a live handle
-                if (((Struct_140f00830_slot*)slot)->nextInChain) {
-                    EHCALL(EmptyFunction_00b30(slot, (char*)&((Struct_140f00830_slot*)slot)->mappedValue[0]));
-                    ((Struct_140f00830_slot*)slot)->nextInChain = 0;
-                    EHCALL(BSFixedString_Release(slot));
-                }
-                slot += 0x18;
-            } while (remaining);
-            slot = (char*)self->entries;
-        }
-        // once-init guard for the memory manager; 2 means already initialised
-        EHCALL(MemoryManager::Instance().Deallocate(slot, false));
-        *(long long*)&self->capacity = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_140f00830_self)
-        self->entries = 0;
-        self->freeCount = 0;
-    } else {
-        *(long long*)&self->capacity = 0;
-        self->freeCount = 0;
-    }
+extern "C" void sub_140f00830(Map* map) noexcept {
+    map->Clear<EmptyFunction_00b30>(true);
 }

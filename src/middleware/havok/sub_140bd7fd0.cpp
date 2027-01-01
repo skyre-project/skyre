@@ -1,11 +1,11 @@
 // name: BSTEventSource::~BSTEventSource  // src: GUESS (confidence: high) (frees the arrays of sinks, pending registers and pending unregisters)
 // sub_140bd7fd0: three guarded holder releases on a 0x48-byte object, then tail-release of the base.
 #include "types/BSTEventSource.h"
-extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
+extern "C" void BSTArrayBase_dtor_e0ca0() throw(...);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 
-extern "C" long long sub_140bd7fd0(BSTEventSource* self /* src: GUESS (high) */) {
+extern "C" long long sub_140bd7fd0(BSTEventSource* self /* src: GUESS (high) */) noexcept {
     try {
         if (self->pendingUnregisters.data) {
             BSTArrayHeapAllocator_Deallocate((void**)&self->pendingUnregisters);

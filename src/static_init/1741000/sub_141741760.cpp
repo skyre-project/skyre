@@ -8,7 +8,7 @@ extern "C" void EmptyFunction_f8070();  // 1401f8070
 extern "C" void BSTScatterTableBase_KillTable(void* a, void* b, bool c);  // 1401f7340
 extern "C" void BSAttachTechniques_BSAttachTechnique_dtor(void** a);  // 140fe0250
 
-extern "C" void sub_141741760() {
+extern "C" void sub_141741760() noexcept {
   try {
     g_BGSMultiTechniqueAttach = (void*)BGSMultiTechniqueAttach_vftable;
     BSTScatterTableBase_KillTable(DAT_1420791c0, (void*)EmptyFunction_f8070, true);

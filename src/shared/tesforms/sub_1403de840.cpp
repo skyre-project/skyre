@@ -20,7 +20,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0: BSTArrayBase::FreeBuffer
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" void sub_1403de840(Struct_1403de840_self* self /* src: GUESS (high) */) {
+extern "C" void sub_1403de840(Struct_1403de840_self* self /* src: GUESS (high) */) noexcept {
     try {
         char* slot90;  // src: GUESS (low)
         if (self->unk80) {

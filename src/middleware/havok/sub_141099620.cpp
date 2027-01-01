@@ -10,8 +10,8 @@ extern "C" char DAT_141a89318[];
 extern "C" unsigned long DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" hkpCharacterProxyListener* sub_141099620(hkpCharacterProxyListener* self, char flags) {
-    try {
+extern "C" hkpCharacterProxyListener* sub_141099620(hkpCharacterProxyListener* self, char flags) noexcept {
+    {
         *(void**)self = hkpCharacterProxyListener_vftable;
         if (flags & 1) {
             if (!(flags & 4)) {
@@ -22,7 +22,5 @@ extern "C" hkpCharacterProxyListener* sub_141099620(hkpCharacterProxyListener* s
             ((void (*)(void*, int))crt_global_delete)(self, 8);
         }
         return self;
-    } catch (...) {
-        throw;
     }
 }

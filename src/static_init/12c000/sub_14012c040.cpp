@@ -6,11 +6,11 @@
 extern "C" char DAT_141b59790[];
 extern "C" char DAT_141b5aaf0[];
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder) throw(...);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" void* sub_14012c040(UI_bottomBar* self, char flag) {
+extern "C" void* sub_14012c040(UI_bottomBar* self, unsigned flag) noexcept {
     *(void**)self = UI_bottomBar_vftable;
     if (self->sizers.data) {
         BSTArrayHeapAllocator_Deallocate((void**)((char*)&self->sizers));

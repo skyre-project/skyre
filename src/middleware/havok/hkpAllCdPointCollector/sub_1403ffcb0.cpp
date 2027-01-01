@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 
 
-extern "C" void sub_1403ffcb0(void* p) {
+extern "C" void sub_1403ffcb0(void* p) noexcept {
     try {
         MemoryManager::Instance().Deallocate(p, true);
     } catch (...) {

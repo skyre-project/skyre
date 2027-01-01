@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141b09e98[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char* sub_1413ccb10(Struct_14134b620* self, char flags) {
+extern "C" char* sub_1413ccb10(Struct_14134b620* self, unsigned flags) noexcept {
     typedef void (*Fn1)(void*);
     typedef void (*Fn2)(void*, unsigned int);
     self->unk00 = bnet_Entitlements_ListRequest_Base_vftable;

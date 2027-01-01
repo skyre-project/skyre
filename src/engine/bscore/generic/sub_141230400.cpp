@@ -4,7 +4,7 @@
 extern "C" void IMovementQueryPathFollowing_INodeVisitor_dtor(void* a);  // 1411cc680
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" _A0x9d0d3146__IsTeleportDoorOnPath* sub_141230400(_A0x9d0d3146__IsTeleportDoorOnPath* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" _A0x9d0d3146__IsTeleportDoorOnPath* sub_141230400(_A0x9d0d3146__IsTeleportDoorOnPath* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     IMovementQueryPathFollowing_INodeVisitor_dtor(self);  // src: GUESS (low)
     // bit 0 of flags is the "free this object" request from the deleting-dtor caller
     if (flags & 1)

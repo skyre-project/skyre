@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140b58fc0_arr) == 0x10, "Struct_140b58fc0_arr layout
 }
 extern "C" void hkArrayUtil_reserveMore(void*, void*, int);  // 140aa3780
 extern "C" char DAT_1420bce08[];
-extern "C" void sub_140b58fc0(ahkpWorld* self, hkpIslandActivationListener* v) {
+extern "C" void sub_140b58fc0(ahkpWorld* self, hkpIslandActivationListener* v) noexcept {
     Struct_140b58fc0_arr* arr = (Struct_140b58fc0_arr*)&self->islandActivationListeners;
     if (arr->count == (int)(arr->capacityAndFlags & 0x3fffffff)) {
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, arr, 8);

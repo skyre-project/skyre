@@ -16,7 +16,7 @@ extern "C" char DAT_141b006c0[];
 extern "C" char DAT_141afd3e0[];
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_141392690(Struct_141392690_p* p, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_141392690(Struct_141392690_p* p, unsigned flags /* src: GUESS (medium) */) noexcept {
     try {
         *(void**)p = bnet_BaseCallbackJob_Job_vftable;
         void (*fn)(void*) = *(void (**)(void*))(&p->deleter);

@@ -5,7 +5,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" void sub_14053cf70(clib::BSTArray<void>* holder /* src: GUESS (medium) */) {
+extern "C" void sub_14053cf70(clib::BSTArray<void>* holder /* src: GUESS (medium) */) noexcept {
     try {
         char* resetField;  // src: GUESS (low)
         // a non-null holder buffer is freed (BSTArrayBase::FreeBuffer) before the field is cleared

@@ -4,9 +4,9 @@
 #include "global_names.h"
 extern "C" char DAT_141864f48[];
 extern "C" void hkConstraintCinfo_SetData(char* a, char* b);  // 141091250
-extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void operator_delete_sized() throw(...);  // 1415a743c
 
-extern "C" void* sub_1403f94e0(hkPrismaticConstraintCinfo* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_1403f94e0(hkPrismaticConstraintCinfo* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) noexcept {
     *(char**)self = hkConstraintCinfo_vftable;
     hkConstraintCinfo_SetData((char*)self, nullptr);
     if ((flags & 1) != 0)

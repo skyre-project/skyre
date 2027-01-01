@@ -1,7 +1,7 @@
 // name: bnet_std::Functional::operator=_141304030  // src: GUESS (confidence: high) (swaps function and deleter with the source and lets the source release the old one)
 // swap two {value, callback} slots, invoke the moved callback with the old value, clear other->value
-extern "C" long long* sub_141304030(long long* self /* src: GUESS (high) */, long long* other /* src: GUESS (high) */) {
-    try {
+extern "C" long long* sub_141304030(long long* self /* src: GUESS (high) */, long long* other /* src: GUESS (high) */) noexcept {
+    {
         long long t = self[1];
         self[1] = other[1];
         other[1] = t;
@@ -15,8 +15,6 @@ extern "C" long long* sub_141304030(long long* self /* src: GUESS (high) */, lon
         } else {
             other[0] = 0;
         }
-    } catch (...) {
-        throw;
     }
     return self;
 }

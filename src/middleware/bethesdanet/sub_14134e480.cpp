@@ -6,7 +6,7 @@ extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void** sub_14134e480(void** self, char flag) {
+extern "C" void** sub_14134e480(void** self, unsigned flag) noexcept {
     typedef void (*fn_t)(void*);
     *self = bnet_Mods_CollectionRequest_Base_vftable;
     fn_t f = (fn_t)self[0x4606];

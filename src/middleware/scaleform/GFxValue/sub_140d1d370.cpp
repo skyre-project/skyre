@@ -9,7 +9,7 @@ extern "C" char DAT_141a28d18[];
 extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_140d1d370(GASDoAction* self, char flag) {
+extern "C" void* sub_140d1d370(GASDoAction* self, unsigned flag) {
     GASDoAction* p = self;
     Opaque_140d1d370_m* m = (Opaque_140d1d370_m*)(p->actionBuffer);
     if (m)

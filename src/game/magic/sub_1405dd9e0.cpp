@@ -32,7 +32,7 @@ struct Struct_1405dd9e0_self {
 static_assert(sizeof(Struct_1405dd9e0_self) == 0x18, "Struct_1405dd9e0_self layout");
 }
 
-extern "C" void sub_1405dd9e0(Struct_1405dd9e0_self* self /* src: GUESS (high) */) {
+extern "C" void sub_1405dd9e0(Struct_1405dd9e0_self* self /* src: GUESS (high) */) noexcept {
     Struct_1405dd9e0_first* first = (Struct_1405dd9e0_first*)self->secondRef;  // src: GUESS (medium)
     if (first) {
         char* obj = (char*)&first->handleRefObject;  // src: GUESS (medium)

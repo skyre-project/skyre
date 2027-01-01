@@ -6,7 +6,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" Struct_14038ce30* sub_1403ded00(Struct_14038ce30* obj /* src: GUESS (high) */, unsigned int flags /* src: GUESS (medium) */) {
+extern "C" Struct_14038ce30* sub_1403ded00(Struct_14038ce30* obj /* src: GUESS (high) */, unsigned int flags /* src: GUESS (medium) */) noexcept {
     Struct_14038ce30* self = obj;  // src: GUESS (low)
     try {
         char* field;  // src: GUESS (medium)

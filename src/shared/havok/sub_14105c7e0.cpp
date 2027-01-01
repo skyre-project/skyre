@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_14105c7e0_arr) == 0x28, "Struct_14105c7e0_arr layout
 }
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_14105c7e0(Struct_14105c7e0_arr* arr /* src: GUESS (medium) */) {
+extern "C" void sub_14105c7e0(Struct_14105c7e0_arr* arr /* src: GUESS (medium) */) noexcept {
     try {
         arr->count = 0;
         int allocCount = arr->allocCount;  // src: GUESS (low)

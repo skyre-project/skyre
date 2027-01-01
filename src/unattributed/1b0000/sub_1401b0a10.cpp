@@ -5,7 +5,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" void sub_1401b0a10(BSTEventSource* self /* src: GUESS (medium) */) {
+extern "C" void sub_1401b0a10(BSTEventSource* self /* src: GUESS (medium) */) noexcept {
     try {
         // Each slot: if the holder is set, release it and clear its flag dword; otherwise only run the flag helper.
         if (self->pendingUnregisters.data) {

@@ -5,7 +5,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" long long sub_1405226c0(clib::BSTArray<void>* slot /* src: GUESS (low) */) {
+extern "C" long long sub_1405226c0(clib::BSTArray<void>* slot /* src: GUESS (low) */) noexcept {
     try {
         // Only tear down the slot's contents when it is populated.
         if (slot->data) {

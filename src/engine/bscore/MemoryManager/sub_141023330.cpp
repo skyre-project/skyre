@@ -16,7 +16,7 @@ struct Opaque_141023330_ptr;
 
 
 // Conditionally lazy-inits the MM singleton, then frees the pointer held in *slot.
-extern "C" void sub_141023330(Struct_141023330_slot* slot /* src: GUESS (medium) */) {
+extern "C" void sub_141023330(Struct_141023330_slot* slot /* src: GUESS (medium) */) noexcept {
     try {
         Opaque_141023330_ptr* ptr = (Opaque_141023330_ptr*)slot->memory;  // src: GUESS (medium)
         if (ptr) {

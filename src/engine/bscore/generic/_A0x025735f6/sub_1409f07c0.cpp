@@ -4,7 +4,7 @@
 extern "C" void BSScript_IFunctionArguments_dtor(void* a);  // 141496cd0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" _A0x025735f6__HitArguments* sub_1409f07c0(_A0x025735f6__HitArguments* self /* src: GUESS (medium) */, char flags /* src: GUESS (low) */) {
+extern "C" _A0x025735f6__HitArguments* sub_1409f07c0(_A0x025735f6__HitArguments* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */) {
     BSScript_IFunctionArguments_dtor(self);  // src: GUESS (low)
     // bit 0 of flags selects the extra call with argument 0x18
     if ((flags & 1) != 0)

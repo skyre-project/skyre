@@ -4,7 +4,7 @@
 extern "C" void TESObjectCELL_IDecalRefFunctor_dtor(void* a);  // 1402bfca0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" _A0x9f6d6e70__pdateAllDecalsRefFunctor* sub_1402dc9d0(_A0x9f6d6e70__pdateAllDecalsRefFunctor* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+extern "C" _A0x9f6d6e70__pdateAllDecalsRefFunctor* sub_1402dc9d0(_A0x9f6d6e70__pdateAllDecalsRefFunctor* self /* src: GUESS (high) */, unsigned flags /* src: GUESS (high) */) {
     TESObjectCELL_IDecalRefFunctor_dtor(self);  // run the destructor body first
     if ((flags & 1) != 0)  // bit 0 set: the object was heap-allocated, so free it
         operator_delete_sized(self, 8);

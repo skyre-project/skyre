@@ -31,7 +31,7 @@ extern "C" void GASObject_dtor(char* self);  // 140d116d0
 extern "C" void sub_141177a80_(void* self, unsigned int size);
 #pragma comment(linker, "/alternatename:sub_141177a80_=sub_141177a80")
 
-extern "C" GVClass_141a2e9e0* sub_140d876e0(GVClass_141a2e9e0* self, char flags) {
+extern "C" GVClass_141a2e9e0* sub_140d876e0(GVClass_141a2e9e0* self, unsigned flags) {
     *(void**)self = GASPrototype_GASLoadVarsObject_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASLoadVarsObject_GASEnvironment_vftable_20;
     Struct_140d876e0_v* v = (Struct_140d876e0_v*)((Struct_140d876e0_a1*)self)->prototypeBase;

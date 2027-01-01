@@ -4,7 +4,7 @@ extern "C" void CombatInventoryItem_dtor_2cd30(void* self);  // 14082cd30
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_14083cc50: scalar deleting destructor (dtor, then sized free of 0x50 if flag bit0)
-extern "C" CII* sub_14083cc50(CII* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
+extern "C" CII* sub_14083cc50(CII* self /* src: GUESS (high) */, unsigned flags /* src: GUESS (medium) */) {
     CombatInventoryItem_dtor_2cd30(self);
     // bit 0 requests the sized free of the 0x50-byte object
     if ((flags & 1) != 0)

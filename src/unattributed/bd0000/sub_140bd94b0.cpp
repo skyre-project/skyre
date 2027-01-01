@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140bd94b0_self) == 0x28, "Struct_140bd94b0_self layo
 
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" void sub_140bd94b0(Struct_140bd94b0_self* self /* src: GUESS (medium) */) {
+extern "C" void sub_140bd94b0(Struct_140bd94b0_self* self /* src: GUESS (medium) */) noexcept {
     try {
         self->unk18 = 0;
         self->unk20 = 0;

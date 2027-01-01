@@ -23,7 +23,7 @@ extern "C" void std_vector_clear_82fc0(void*);  // 141382fc0
 extern "C" void bnet_FixedVector_bnet_OwnedPointer_FreeBlock(void*);  // 141382f20
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_141382650(void* p, unsigned char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_141382650(void* p, unsigned flags /* src: GUESS (medium) */) noexcept {
     try {
         Struct_141382650_self* self = (Struct_141382650_self*)p;
         self->vtbl = DAT_141afd418;

@@ -16,7 +16,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void std_vector_dtor_0a340(void* p);  // 14130a340
 
-extern "C" void* sub_141482960(void* a1, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_141482960(void* a1, unsigned flags /* src: GUESS (medium) */) noexcept {
     Struct_14147db50* self = (Struct_14147db50*)a1;
     self->unk00 = bnet_SecureSocket_ConnectOp_vftable;
     self->unk18 = bnet_SecureSocket_ConnectOp_vftable_for_IJobCollection;

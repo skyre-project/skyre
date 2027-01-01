@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void ReleaseMenuTexture(void** slot);  // 1415d4d00
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char* sub_140126cc0(MemoryManager* self) {
+extern "C" char* sub_140126cc0(MemoryManager* self) noexcept {
     Opaque_140126cc0_v2* firstHeap = (Opaque_140126cc0_v2*)((*(void**)&self->heapsByContext[0]));
     MemoryManager::Instance().Deallocate(firstHeap, false);
     ReleaseMenuTexture((void**)((char*)&self->heapsByContext[2]));

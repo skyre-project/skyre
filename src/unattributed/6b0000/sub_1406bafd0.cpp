@@ -6,7 +6,7 @@
 // Opaque_1406bafd0_block: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406bafd0_block;
 
-extern "C" void sub_1406bafd0(Opaque_1406bafd0_block* block /* src: GUESS (medium) */) {
+extern "C" void sub_1406bafd0(Opaque_1406bafd0_block* block /* src: GUESS (medium) */) noexcept {
     try {
         // MemoryManager::Deallocate(mm, block, aligned = true)
         MemoryManager::Instance().Deallocate(block, true);

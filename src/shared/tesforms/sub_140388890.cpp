@@ -7,7 +7,7 @@ extern "C" char DAT_1418520f8[];
 extern "C" char DAT_1417df350[];
 extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
 
-extern "C" void** sub_140388890(void** self) {
+extern "C" void** sub_140388890(void** self) noexcept {
     try {
         *self = ConcreteFormFactory_TESSound_15_vftable;
         IFormFactory_UnregisterFormFactory(0xF);

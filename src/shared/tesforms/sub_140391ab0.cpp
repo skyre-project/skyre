@@ -8,7 +8,7 @@ extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e
 extern "C" char DAT_141855700[];
 extern "C" char DAT_1417df350[];
 
-extern "C" void** sub_140391ab0(void** self /* src: GUESS (high) */) {
+extern "C" void** sub_140391ab0(void** self /* src: GUESS (high) */) noexcept {
     try {
         // first vptr is the concrete factory table, set before registering the type
         *self = ConcreteFormFactory_BGSIdleMarker_47_vftable;

@@ -15,7 +15,7 @@ extern "C" char DAT_14182c3d0[];
 extern "C" long long NiTMapBase_RemoveAll_15600(void* a);  // 140315600
 extern "C" void crt_NiFree(const char* a);  // 140eaca30
 
-extern "C" void sub_1403145f0(Struct_1403145f0_self* self /* src: GUESS (high) */) {
+extern "C" void sub_1403145f0(Struct_1403145f0_self* self /* src: GUESS (high) */) noexcept {
     try {
         self->vtbl = NiTMapBase_NiTPointerAllocator_int64_int_BSSimpleList_TESObjectREFR_Ptr_Ptr_vftable;
         NiTMapBase_RemoveAll_15600(self);

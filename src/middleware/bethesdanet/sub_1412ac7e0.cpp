@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_1412ac7e0_a1) == 0x30, "Struct_1412ac7e0_a1 layout")
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1412ac7e0(Struct_1412ac7e0_a1* block /* src: GUESS (medium) */) {
-    try {
+extern "C" void sub_1412ac7e0(Struct_1412ac7e0_a1* block /* src: GUESS (medium) */) noexcept {
+    {
         void* dataPtr = (void*)((__int64*)block)[7];
         if (dataPtr) {
             MemoryManager::Instance().Deallocate(dataPtr, false);
@@ -25,7 +25,5 @@ extern "C" void sub_1412ac7e0(Struct_1412ac7e0_a1* block /* src: GUESS (medium) 
         FreeBlockAndNull((void**)&block->unk28);
         FreeBlockAndNull((void**)&block->unk18);
         FreeBlockAndNull((void**)&block->unk08);
-    } catch (...) {
-        throw;
     }
 }

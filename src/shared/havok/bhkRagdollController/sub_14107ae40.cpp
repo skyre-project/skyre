@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_14107ae40_threadContext) == 0x60, "Struct_14107ae40_
 
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" void sub_14107ae40(Opaque_14107ae40_buffer* buffer /* src: GUESS (low) */) {
+extern "C" void sub_14107ae40(Opaque_14107ae40_buffer* buffer /* src: GUESS (low) */) noexcept {
     if (buffer) {
         try {
             hkMemoryRouter* threadContext = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)

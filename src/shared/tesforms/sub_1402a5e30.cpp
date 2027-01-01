@@ -5,7 +5,7 @@ extern "C" char DAT_14181ee58[];
 extern "C" char DAT_1417df350[];
 extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
 
-extern "C" void** sub_1402a5e30(void** self /* src: GUESS (medium) (object whose first qword receives the vptr) */) {
+extern "C" void** sub_1402a5e30(void** self /* src: GUESS (medium) (object whose first qword receives the vptr) */) noexcept {
     try {
         // first vptr is the concrete factory table; registration happens before the final vptr swap
         *self = ConcreteFormFactory_TESClimate_55_vftable;

@@ -30,7 +30,7 @@ struct ScrapFunctor {
 };
 }
 
-extern "C" unsigned sub_14078bb90(clib::BSScrapArray<void>* self /* src: GUESS (high) */, Struct_14078bb90_newRef* newRef /* src: GUESS (medium) */) {
+extern "C" unsigned sub_14078bb90(clib::BSScrapArray<void>* self /* src: GUESS (high) */, Struct_14078bb90_newRef* newRef /* src: GUESS (medium) */) noexcept {
     try {
         ScrapFunctor allocFunctor;  // src: GUESS (high)
         allocFunctor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;

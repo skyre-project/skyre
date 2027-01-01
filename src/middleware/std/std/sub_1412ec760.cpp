@@ -5,7 +5,7 @@
 
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1412ec760(_Ref_count_resource* resource /* src: GUESS (medium) */) {
+extern "C" void sub_1412ec760(_Ref_count_resource* resource /* src: GUESS (medium) */) noexcept {
     void* heldBlock = resource->resource;
     try {
         MemoryManager::Instance().Deallocate(heldBlock, false);

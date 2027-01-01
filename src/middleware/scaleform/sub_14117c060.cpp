@@ -15,7 +15,7 @@ extern "C" char DAT_141a23900[];
 extern "C" void GLock_dtor();  // 140d6eb90
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_14117c060(Struct_14117c060_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_14117c060(Struct_14117c060_a1* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     self->vtbl = GMemoryHeap_vftable;
     ((void (*)(void*))GLock_dtor)(&self->lock);
     if (flags & 1)

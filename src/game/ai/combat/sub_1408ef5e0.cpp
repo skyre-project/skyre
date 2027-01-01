@@ -5,7 +5,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" void sub_1408ef5e0(clib::BSTArray<void>* self) {
+extern "C" void sub_1408ef5e0(clib::BSTArray<void>* self) noexcept {
     try {
         // Release the held pointer and clear the int at +0x10 only when it is set.
         if (self->data) {

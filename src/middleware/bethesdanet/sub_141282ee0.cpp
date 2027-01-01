@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_141282ee0_a1) == 0x90, "Struct_141282ee0_a1 layout")
 }
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_141282ee0(Struct_141282ee0_a1* self, char flags) {
+extern "C" void* sub_141282ee0(Struct_141282ee0_a1* self, unsigned flags) noexcept {
     try {
         typedef void (*FnP)(void*);
         FnP unk88 = (FnP)(self->otherDeleter);

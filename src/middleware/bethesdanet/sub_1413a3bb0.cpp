@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141b01ef0[];
 
 // Dtor-style teardown: vtable reset, callback release, sub-object dtors, optional sized delete.
-extern "C" char* sub_1413a3bb0(Struct_141328320* self, char flags) {
+extern "C" char* sub_1413a3bb0(Struct_141328320* self, unsigned flags) noexcept {
     self->unk00 = bnet_Wallet_ServerlessRequest_Base_vftable;
     void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (fn)

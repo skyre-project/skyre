@@ -22,7 +22,7 @@ struct Struct_1401b01d0_obj {
 struct Opaque_1401b01d0_obj;
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
+extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
 
 namespace {
 struct FinalRelease {
@@ -42,7 +42,7 @@ __forceinline void slot_teardown(char* offset /* src: GUESS (medium) */) {
 }
 }
 
-extern "C" void sub_1401b01d0(Opaque_1401b01d0_obj* self /* src: GUESS (medium) */) {
+extern "C" void sub_1401b01d0(Opaque_1401b01d0_obj* self /* src: GUESS (medium) */) noexcept {
     Opaque_1401b01d0_obj* obj = self;  // src: GUESS (medium)
     slot_teardown((char*)&((Struct_1401b01d0_obj*)obj)->unk30[0]);
     slot_teardown((char*)&((Struct_1401b01d0_obj*)obj)->unk18[0]);

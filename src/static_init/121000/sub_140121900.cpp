@@ -8,7 +8,7 @@ extern "C" void GRefCountImplCore_dtor_f3100(GRefCountImpl* self);  // 140cf3100
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80: sized operator delete
 extern "C" GMemoryHeap* DAT_143275ae0;                               // GMemory's global heap
 
-extern "C" GRefCountImpl* sub_140121900(GRefCountImpl* self, char flags) {
+extern "C" GRefCountImpl* sub_140121900(GRefCountImpl* self, unsigned flags) noexcept {
     const char kFreeMemory = 1, kSizeKnown = 4;  // src: GUESS (high)
     GRefCountImplCore_dtor_f3100(self);
     if (flags & kFreeMemory) {

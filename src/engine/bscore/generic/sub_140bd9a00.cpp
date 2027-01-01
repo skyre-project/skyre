@@ -4,7 +4,7 @@
 #include "types/_A0xfa78e63f__SynchronizedClipNameVisitor.h"
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" _A0xfa78e63f__SynchronizedClipNameVisitor* sub_140bd9a00(_A0xfa78e63f__SynchronizedClipNameVisitor* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
+extern "C" _A0xfa78e63f__SynchronizedClipNameVisitor* sub_140bd9a00(_A0xfa78e63f__SynchronizedClipNameVisitor* self /* src: GUESS (high) */, unsigned flags /* src: GUESS (medium) */) {
     self->Destruct_140bdc810();
     if ((flags & 1) != 0)
         operator_delete_sized(self, 0x20);

@@ -4,7 +4,7 @@
 
 extern "C" void operator_delete_sized(void* block, size_t size);  // 1415a743c: operator delete
 
-extern "C" bnet::SharedCallable* sub_141392360(bnet::SharedCallable* self, unsigned char flags) {
+extern "C" bnet::SharedCallable* sub_141392360(bnet::SharedCallable* self, unsigned flags) {
     if (msvc::RefCount* count = self->captured.count)
         count->Release();
     if (flags & 1)

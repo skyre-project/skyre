@@ -9,7 +9,7 @@ struct Struct_141026de0_objectSlot {
 static_assert(sizeof(Struct_141026de0_objectSlot) == 0x8, "Struct_141026de0_objectSlot layout");
 }
 
-extern "C" void sub_141026de0(Struct_141026de0_objectSlot* objectSlot /* src: GUESS (medium) */) {
+extern "C" void sub_141026de0(Struct_141026de0_objectSlot* objectSlot /* src: GUESS (medium) */) noexcept {
     try {
         void* obj = objectSlot->unk00;  // src: GUESS (medium)
         if (obj) {

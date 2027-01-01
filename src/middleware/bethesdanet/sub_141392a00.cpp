@@ -25,7 +25,7 @@ extern "C" char DAT_141afd3e0[];
 extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
 extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 
-extern "C" char* sub_141392a00(Struct_141392a00_a1* self, char flags) {
+extern "C" char* sub_141392a00(Struct_141392a00_a1* self, unsigned flags) noexcept {
     void (*function)(void*);
     self->vtbl = bnet_FailedOperation_vftable;
     self->observable = bnet_FailedOperation_vftable_for_Observable;

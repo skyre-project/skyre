@@ -11,8 +11,8 @@ extern "C" char DAT_141a9a998[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // GFxState scalar deleting dtor (vtables, base dtor, optional free / global vcall)
-extern "C" void** sub_141172460(_A0x3b91968a__DejaGFxLogger* self, char deleteFlags /* src: GUESS (high) */) {
-    try {
+extern "C" void** sub_141172460(_A0x3b91968a__DejaGFxLogger* self, unsigned deleteFlags /* src: GUESS (high) */) noexcept {
+    {
         ((void**)self)[3] = GFxLogBase_GFxLog_vftable;
         *((void**)self) = GFxState_vftable;
         GRefCountImplCore_dtor_f3100((void**)self);
@@ -25,7 +25,5 @@ extern "C" void** sub_141172460(_A0x3b91968a__DejaGFxLogger* self, char deleteFl
             ((void (*)(void*, int))crt_global_delete)(self, 0x20);
         }
         return ((void**)self);
-    } catch (...) {
-        throw;
     }
 }

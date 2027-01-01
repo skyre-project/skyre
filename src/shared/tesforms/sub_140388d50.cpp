@@ -7,7 +7,7 @@ extern "C" char DAT_141852530[];
 extern "C" char DAT_1417df350[];
 extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
 
-extern "C" void** sub_140388d50(void** self /* src: GUESS (medium) (object whose slot 0 receives the vptr) */) {
+extern "C" void** sub_140388d50(void** self /* src: GUESS (medium) (object whose slot 0 receives the vptr) */) noexcept {
     try {
         self[0] = ConcreteFormFactory_TESWordOfPower_118_vftable;
         IFormFactory_UnregisterFormFactory(0x76);

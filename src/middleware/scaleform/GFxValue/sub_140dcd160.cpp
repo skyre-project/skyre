@@ -16,7 +16,7 @@ extern "C" char DAT_141a37a48[];
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" GVClass_141a37a48* sub_140dcd160(GVClass_141a37a48* self, char flags) {
+extern "C" GVClass_141a37a48* sub_140dcd160(GVClass_141a37a48* self, unsigned flags) {
     *(void**)self = GASSharedObjectPtr_vftable;
     Struct_140dcd160_v4* unk08 = (Struct_140dcd160_v4*)self->unk08;
     if (unk08) {

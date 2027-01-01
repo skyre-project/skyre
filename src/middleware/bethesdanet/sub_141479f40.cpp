@@ -24,7 +24,7 @@ extern "C" char DAT_141b1f3d8[];
 extern "C" char DAT_141ae8920[];
 extern "C" char DAT_141afd3e0[];
 
-extern "C" char* sub_141479f40(Struct_141479f40_self* self, char flags) {
+extern "C" char* sub_141479f40(Struct_141479f40_self* self, unsigned flags) noexcept {
     *(void**)self = bnet_Socket_ReceiveOperation_vftable;
     self->observable = bnet_Socket_ReceiveOperation_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->observable);

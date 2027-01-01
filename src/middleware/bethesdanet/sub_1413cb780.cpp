@@ -33,7 +33,7 @@ extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 
-extern "C" void** sub_1413cb780(void** object /* src: GUESS (low) */, char flags) {
+extern "C" void** sub_1413cb780(void** object /* src: GUESS (low) */, unsigned flags) noexcept {
     Struct_1413cb780_self* self = (Struct_1413cb780_self*)object;
     self->unk00 = DAT_141b09b40;
     self->jobCollectionVtable = DAT_141b09b90;

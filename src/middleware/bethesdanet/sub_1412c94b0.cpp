@@ -6,7 +6,7 @@
 
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1412c94b0(void* p, char flags) {
+extern "C" void* sub_1412c94b0(void* p, unsigned flags) noexcept {
     Struct_1412817b0* self = (Struct_1412817b0*)p;
     try {
         void (*f1)(void*) = *(void (**)(void*))(&self->answerDeleter);

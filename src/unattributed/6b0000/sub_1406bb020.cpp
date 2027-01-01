@@ -13,7 +13,7 @@ struct Guard {
 }
 
 // Frees a block via the MemoryManager singleton (sub_140cde6a0 is MemoryManager::Deallocate).
-extern "C" void sub_1406bb020(Opaque_1406bb020_block* block /* src: GUESS (medium) */) {
+extern "C" void sub_1406bb020(Opaque_1406bb020_block* block /* src: GUESS (medium) */) noexcept {
     Guard g;  // src: GUESS (low) (scope guard object, no reads)
     // Lazily initialise the manager once; flag value 2 means already initialised.
     MemoryManager::Instance().Deallocate(block, true);

@@ -1,6 +1,6 @@
 // name: bnet::OwnedPointer::~OwnedPointer_141440710  // src: GUESS (confidence: high) (calls the stored deleter with the object and clears it)
-extern "C" void* sub_141440710(void** self /* src: GUESS (high) */) {
-    try {
+extern "C" void* sub_141440710(void** self /* src: GUESS (high) */) noexcept {
+    {
         void* r = self[1];
         if (r) {
             r = ((void* (*)(void*))r)(self[0]);
@@ -9,7 +9,5 @@ extern "C" void* sub_141440710(void** self /* src: GUESS (high) */) {
             self[0] = 0;
         }
         return r;
-    } catch (...) {
-        throw;
     }
 }

@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_141392700_a1) == 0x18, "Struct_141392700_a1 layout")
 
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_141392700(Struct_141392700_a1* self, char flags) {
+extern "C" void* sub_141392700(Struct_141392700_a1* self, unsigned flags) {
     Struct_141392700_p* p = (Struct_141392700_p*)self->controlBlock;
     if (p && _InterlockedExchangeAdd((volatile long*)&p->weakCount, -1) == 1)
         (*(void (**)(char*))(*(char**)p + 8))((char*)p);

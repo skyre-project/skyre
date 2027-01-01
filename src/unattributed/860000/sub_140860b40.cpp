@@ -24,7 +24,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" __int64 sub_140860b40(Struct_140860b40_self* self /* src: GUESS (high) */) {
+extern "C" __int64 sub_140860b40(Struct_140860b40_self* self /* src: GUESS (high) */) noexcept {
     try {
         Struct_140860b40_handleSlot* handleSlot = (Struct_140860b40_handleSlot*)&self->entries;  // src: GUESS (medium)
         char* cleanupTarget;  // src: GUESS (medium)

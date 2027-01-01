@@ -7,6 +7,6 @@ struct Callable {
 };
 }
 
-extern "C" void sub_1405fde20(const Callable* self, const unsigned* error, const long long* operation, void* answer) {
+extern "C" void sub_1405fde20(const Callable* self, const unsigned* error, const long long* operation, void* answer) noexcept {
     self->target(*error, *operation, answer);
 }

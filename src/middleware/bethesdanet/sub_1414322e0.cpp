@@ -24,8 +24,8 @@ extern "C" char DAT_141b15cb8[];
 extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
 extern "C" void bnet_SessionStepsBase_dtor(char* self);  // 1414321a0
 
-extern "C" void sub_1414322e0(Struct_1414322e0_a1* self) {
-    try {
+extern "C" void sub_1414322e0(Struct_1414322e0_a1* self) noexcept {
+    {
         *(void**)self = bnet_SessionSteps_vftable;
         self->sessionStepsVtbl = bnet_SessionSteps_vftable_for_IJobCollection;
         char* unk120 = (char*)&self->observable;
@@ -36,7 +36,5 @@ extern "C" void sub_1414322e0(Struct_1414322e0_a1* self) {
             function(self->userData);
         self->userData = nullptr;
         bnet_SessionStepsBase_dtor((char*)self);
-    } catch (...) {
-        throw;
     }
 }

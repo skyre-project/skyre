@@ -4,7 +4,7 @@
 extern "C" void operator_delete_sized();  // 1415a743c
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_14129e5b0(void* self, char flags) {
+extern "C" void* sub_14129e5b0(void* self, unsigned flags) noexcept {
     Struct_1412817b0* p = (Struct_1412817b0*)self;
     try {
         void (*extraRelease)(void*) = *(void (**)(void*))(&p->answerDeleter);

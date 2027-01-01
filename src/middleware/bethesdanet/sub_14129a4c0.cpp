@@ -20,13 +20,13 @@ static_assert(sizeof(Struct_14129a4c0_a1) == 0xA0, "Struct_14129a4c0_a1 layout")
 }
 
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
-extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
+extern "C" void BSTArrayBase_dtor_e0ca0() throw(...);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_14129a4c0(Struct_14129a4c0_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_14129a4c0(Struct_14129a4c0_a1* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) noexcept {
     FreeBlockAndNull((void**)&self->unk98);
     if (self->items != 0) {
         BSTArrayHeapAllocator_Deallocate(&self->items);

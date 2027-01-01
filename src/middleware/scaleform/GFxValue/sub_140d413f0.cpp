@@ -5,7 +5,7 @@ struct Opaque_140d413f0_a1;
 extern "C" void GFxPlaceObject2_dtor(void* self);  // 140d401a0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
-extern "C" void* sub_140d413f0(Opaque_140d413f0_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_140d413f0(Opaque_140d413f0_a1* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     GFxPlaceObject2_dtor(self);
     if ((flags & 1) != 0)
         operator_delete_sized(self, 0x10);

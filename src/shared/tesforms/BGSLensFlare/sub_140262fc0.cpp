@@ -5,7 +5,7 @@ extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e
 extern "C" char DAT_14180d1c0[];
 extern "C" char DAT_1417df350[];
 
-extern "C" void** sub_140262fc0(void** self) {
+extern "C" void** sub_140262fc0(void** self) noexcept {
     try {
         // vptr points at the concrete factory vtable while the base ctor runs, then reverts to IFormFactory.
         self[0] = ConcreteFormFactory_BGSLensFlare_135_vftable;

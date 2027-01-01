@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 
 extern "C" char DAT_1420bce00[];
-extern "C" void sub_140be34a0(clib::hkArray* self /* src: GUESS (high) */) {
+extern "C" void sub_140be34a0(clib::hkArray* self /* src: GUESS (high) */) noexcept {
     try {
         self->size = 0;
         int v = self->capacityAndFlags;

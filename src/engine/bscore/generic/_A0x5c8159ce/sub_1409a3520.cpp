@@ -4,7 +4,7 @@
 extern "C" void FavoriteWeaponHandler_dtor(long long);  // 1409a4a70
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" _A0x5c8159ce__FavoriteWeaponHandler* sub_1409a3520(_A0x5c8159ce__FavoriteWeaponHandler* self /* src: GUESS (low) */, char flags /* src: GUESS (low) */) {
+extern "C" _A0x5c8159ce__FavoriteWeaponHandler* sub_1409a3520(_A0x5c8159ce__FavoriteWeaponHandler* self /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {
     FavoriteWeaponHandler_dtor((long long)self);  // src: GUESS (low)
     if ((flags & 1) != 0)
         operator_delete_sized(self, 0x20);

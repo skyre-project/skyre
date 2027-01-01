@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140ecd2c0_self) == 0x20, "Struct_140ecd2c0_self layo
 }
 extern "C" void BSResource_EntryQueue_PushList(void*, long long, unsigned long long);  // 140ecde40
 extern "C" void (*DAT_142079500)(void);
-extern "C" void sub_140ecd2c0(Struct_140ecd2c0_self* self) {
+extern "C" void sub_140ecd2c0(Struct_140ecd2c0_self* self) noexcept {
     try {
         if (self->count) {
             // head is advanced by one (mod 8) before the slot is read

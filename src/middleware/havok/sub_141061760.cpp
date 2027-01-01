@@ -10,7 +10,7 @@ extern "C" char DAT_141a7ebb8[];
 extern "C" char DAT_1417fde30[];
 extern "C" char DAT_1420bce08[];
 
-extern "C" void** sub_141061760(hkpAllRayHitCollector* self) {
+extern "C" void** sub_141061760(hkpAllRayHitCollector* self) noexcept {
     try {
         (*(void**)self) = hkpAllRayHitCollector_vftable;
         self->hits.size = 0;

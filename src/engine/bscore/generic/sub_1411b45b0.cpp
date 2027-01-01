@@ -4,7 +4,7 @@
 #include "types/_A0x67c8711b__NoMusic.h"
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" _A0x67c8711b__NoMusic* sub_1411b45b0(_A0x67c8711b__NoMusic* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
+extern "C" _A0x67c8711b__NoMusic* sub_1411b45b0(_A0x67c8711b__NoMusic* self /* src: GUESS (high) */, unsigned flags /* src: GUESS (medium) */) {
     self->Destruct();  // src: GUESS (low)
     // bit 0 requests the deleting destructor path (free storage, size 0x50)
     if ((flags & 1) != 0)

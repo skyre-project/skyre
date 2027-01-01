@@ -7,7 +7,7 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141b063d0[];
 
-extern "C" void* sub_1413b9650(Struct_14134b620* self, char flag) {
+extern "C" void* sub_1413b9650(Struct_14134b620* self, unsigned flag) noexcept {
     self->unk00 = bnet_Account_DeviceAuthRequest_Base_vftable;
     void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (fn)

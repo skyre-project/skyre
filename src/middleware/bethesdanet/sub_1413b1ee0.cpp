@@ -3,7 +3,7 @@
 extern "C" void bnet_SessionSteps_dtor(__int64);  // 1414322e0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" __int64 sub_1413b1ee0(__int64 self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" __int64 sub_1413b1ee0(__int64 self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     bnet_SessionSteps_dtor(self);
     if ((flags & 1) != 0)
         ((void (*)(__int64, unsigned int))operator_delete_sized)(self, 0x1b8u);

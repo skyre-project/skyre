@@ -5,7 +5,7 @@
 extern "C" void sub_1403cb660(InventoryChanges__IItemChangeVisitor* self);
 extern "C" void operator_delete_sized(void* p, unsigned int size);  // 1415a743c
 
-extern "C" _A0xf44e5ea0__InitWornVisitor* sub_1403cbbf0(_A0xf44e5ea0__InitWornVisitor* self, unsigned char flags) {
+extern "C" _A0xf44e5ea0__InitWornVisitor* sub_1403cbbf0(_A0xf44e5ea0__InitWornVisitor* self, unsigned flags) {
     sub_1403cb660(self);
     if (flags & 1)
         operator_delete_sized(self, 0x28);

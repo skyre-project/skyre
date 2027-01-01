@@ -2,10 +2,10 @@
 // name: hkGenericConstraintCinfo::`scalar deleting destructor'  // src: EXE (RTTI: vtable slot 0 of hkGenericConstraintCinfo; destroys the object and frees it when bit 0 of the flags is set)
 extern "C" char DAT_141864f48[];
 extern "C" void hkConstraintCinfo_SetData(char* a, char* b);  // 141091250
-extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void operator_delete_sized() throw(...);  // 1415a743c
 
 // hkConstraintCinfo scalar deleting dtor: set vptr, base dtor, optional free(size 0x28)
-extern "C" char* sub_141055210(char* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" char* sub_141055210(char* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) noexcept {
     *(void**)self = hkConstraintCinfo_vftable;
     hkConstraintCinfo_SetData(self, 0);
     if (flags & 1)

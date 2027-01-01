@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140321be0_slot) == 0x8, "Struct_140321be0_slot layou
 
 
 // slot holds the pointer to free (the value stored at *slot)
-extern "C" void sub_140321be0(Struct_140321be0_slot* slot /* src: GUESS (medium) */) {
+extern "C" void sub_140321be0(Struct_140321be0_slot* slot /* src: GUESS (medium) */) noexcept {
     try {
         Opaque_140321be0_mem* mem = (Opaque_140321be0_mem*)slot->mem;  // src: GUESS (medium) pointer read from the slot
         // lazy-init guard: run the once-initializer unless the flag is already 2

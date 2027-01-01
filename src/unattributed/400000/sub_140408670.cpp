@@ -22,7 +22,7 @@ __forceinline void release_ref(void* ref /* src: GUESS (medium) */) {
 }
 }
 
-extern "C" void sub_140408670(Struct_140408670_refs* refs /* src: GUESS (low) */) {
+extern "C" void sub_140408670(Struct_140408670_refs* refs /* src: GUESS (low) */) noexcept {
     release_ref(refs->unk08);
     release_ref(refs->unk00);
 }

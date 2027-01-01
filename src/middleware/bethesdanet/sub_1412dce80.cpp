@@ -2,9 +2,9 @@
 // sub_1412dce80: if fn slot a1[1] is set, call it with a1[0], then clear a1[0]; returns fn result.
 typedef void* (*FnPtr)(void*);
 
-extern "C" void* sub_1412dce80(void** self /* src: GUESS (medium) */) {
+extern "C" void* sub_1412dce80(void** self /* src: GUESS (medium) */) noexcept {
     void* result;
-    try {
+    {
         result = self[1];
         if (result) {
             result = ((FnPtr)result)(self[0]);
@@ -12,8 +12,6 @@ extern "C" void* sub_1412dce80(void** self /* src: GUESS (medium) */) {
         } else {
             self[0] = 0;
         }
-    } catch (...) {
-        throw;
     }
     return result;
 }

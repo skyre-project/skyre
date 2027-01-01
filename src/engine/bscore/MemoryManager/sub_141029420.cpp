@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_141029420_allocSlot) == 0x8, "Struct_141029420_alloc
 // Opaque_141029420_allocation: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141029420_allocation;
 
-extern "C" void sub_141029420(Struct_141029420_allocSlot* allocSlot /* src: GUESS (medium) */) {
+extern "C" void sub_141029420(Struct_141029420_allocSlot* allocSlot /* src: GUESS (medium) */) noexcept {
     try {
         // DAT_14369a810 is the global MemoryManager instance (types/MemoryManager.h)
         Opaque_141029420_allocation* allocation = (Opaque_141029420_allocation*)allocSlot->allocation;  // src: GUESS (medium) (pointer read from the slot)

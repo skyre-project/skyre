@@ -6,8 +6,8 @@ extern "C" void std_Destroy_range_64e70(void* a, void* b, void* c);  // 141264e7
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" __int64 sub_14126de70(void** self /* src: GUESS (medium) */) {
-    try {
+extern "C" __int64 sub_14126de70(void** self /* src: GUESS (medium) */) noexcept {
+    {
         __int64 result = bnet_FixedVector_0x48_clear(self);
         if (*self) {
             std_Destroy_range_64e70(*self, self[1], self);
@@ -21,7 +21,5 @@ extern "C" __int64 sub_14126de70(void** self /* src: GUESS (medium) */) {
             return 0;
         }
         return result;
-    } catch (...) {
-        throw;
     }
 }

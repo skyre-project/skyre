@@ -3,7 +3,7 @@
 #include "types/UI_element.h"
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_14012c380(UI_element* uiElement, char flags /* src: GUESS (low) */) {
+extern "C" void* sub_14012c380(UI_element* uiElement, unsigned flags /* src: GUESS (low) */) {
     uiElement->Destruct();
     if (flags & 1)
         reinterpret_cast<void (*)(void*, unsigned int)>(operator_delete_sized)((void*)uiElement, 0x58u);

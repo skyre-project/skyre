@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141914918[];
 
 // Scalar deleting dtor for MemoryManagerFileFactory: set vptr, base dtor, optional free(0x28).
-extern "C" _A0x3b6c7024__MemoryManagerFileFactory* sub_140665230(_A0x3b6c7024__MemoryManagerFileFactory* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (medium) */) {
+extern "C" _A0x3b6c7024__MemoryManagerFileFactory* sub_140665230(_A0x3b6c7024__MemoryManagerFileFactory* self /* src: GUESS (high) */, unsigned deleteFlags /* src: GUESS (medium) */) {
     *((void**)self) = MemoryManagerFileFactory_vftable;
     IMemoryManagerFileFactory_dtor(self);  // src: GUESS (low)
     if ((deleteFlags & 1) != 0)

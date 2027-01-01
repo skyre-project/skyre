@@ -16,8 +16,8 @@ extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 extern "C" void bnet_AccountRecord_dtor(char* self) noexcept;  // 14126ee30
 
-extern "C" void sub_14134b680(Struct_14134b680_self* self) {
-    try {
+extern "C" void sub_14134b680(Struct_14134b680_self* self) noexcept {
+    {
         void* v = self->entriesBegin;
         if (v) {
             if (g_bnet_ModDetails_dtor_pItem) {
@@ -29,7 +29,5 @@ extern "C" void sub_14134b680(Struct_14134b680_self* self) {
             self->capacityEnd = 0;
         }
         return bnet_AccountRecord_dtor((char*)self);
-    } catch (...) {
-        throw;
     }
 }

@@ -3,7 +3,7 @@
 #include "types/_A0x025735f6__OnCombatStateChangedArguments.h"
 extern "C" void BSScript_IFunctionArguments_dtor(void* a);  // 141496cd0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" _A0x025735f6__OnCombatStateChangedArguments* sub_1409f0ae0(_A0x025735f6__OnCombatStateChangedArguments* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
+extern "C" _A0x025735f6__OnCombatStateChangedArguments* sub_1409f0ae0(_A0x025735f6__OnCombatStateChangedArguments* self /* src: GUESS (high) */, unsigned flags /* src: GUESS (medium) */) {
     BSScript_IFunctionArguments_dtor(self);  // src: GUESS (low)
     if ((flags & 1) != 0)
         operator_delete_sized(self, 0x20);
