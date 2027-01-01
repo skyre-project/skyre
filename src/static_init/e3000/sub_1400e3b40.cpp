@@ -3,8 +3,8 @@
 #include "global_names.h"  // global names
 
 extern "C" char DAT_143273970[];
-extern "C" void sub_1417b0d90();
+extern "C" void ShutdownRecordTable();  // 1417b0d90
 
 extern "C" void sub_1400e3b40() {
-    static_object::ReservedArray(PendingIOA, 16, 0x40, sub_1417b0d90);
+    static_object::ReservedArray(PendingIOA, 16, 0x40, ShutdownRecordTable);
 }

@@ -3,8 +3,8 @@
 
 extern "C" char DAT_1418d7c30[];  // ConcreteTempEffectFactory_BSTempEffectSPG_6_vftable
 extern "C" temp_effect_factory::Factory<6, ConcreteTempEffectFactory_BSTempEffectSPG_6_vftable> DAT_1420b2f50;
-extern "C" void sub_14178d250();
+extern "C" void AtExit_TempEffectFactory_BSTempEffectSPG();  // 14178d250
 
 extern "C" void sub_140087710() {
-    g_ConcreteTempEffectFactory_BSTempEffectSPG_6.ConstructStatic(sub_14178d250);
+    g_ConcreteTempEffectFactory_BSTempEffectSPG_6.ConstructStatic(AtExit_TempEffectFactory_BSTempEffectSPG);
 }

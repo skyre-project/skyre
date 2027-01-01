@@ -3,8 +3,8 @@
 #include "global_names.h"  // global names
 
 extern "C" char DAT_143486928[];
-extern "C" void sub_1417c6430();
+extern "C" void BSTArray_dtor_c6430();  // 1417c6430
 
 extern "C" void sub_1401089b0() {
-    static_object::ReservedArray(g_Static_Shutdown_data, 32, 0x8, sub_1417c6430);
+    static_object::ReservedArray(g_Static_Shutdown_data, 32, 0x8, BSTArray_dtor_c6430);
 }

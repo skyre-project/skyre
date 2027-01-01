@@ -3,8 +3,8 @@
 #include "global_names.h"  // global names
 
 extern "C" char DAT_143230788[];
-extern "C" void sub_141794a10();
+extern "C" void Shutdown_ReleaseRefcountedTable();  // 141794a10
 
 extern "C" void sub_14009b310() {
-    static_object::ReservedArray(g_Main_UpdateComplexCount_data, 10, 0x8, sub_141794a10);
+    static_object::ReservedArray(g_Main_UpdateComplexCount_data, 10, 0x8, Shutdown_ReleaseRefcountedTable);
 }
