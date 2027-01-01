@@ -3,6 +3,6 @@
 #include "types/MovementTweenerAgentFixedDelta.h"
 #include "skd_derived.h"
 
-extern "C" MovementTweenerAgentFixedDelta* sub_1412232a8(IMovementSetCorrectionData* self, unsigned char deleteFlags /* src: GUESS (high) */) {
+extern "C" MovementTweenerAgentFixedDelta* sub_1412232a8(IMovementSetCorrectionData* self, unsigned int deleteFlags /* src: GUESS (high) */) {
     return (MovementTweenerAgentFixedDelta*)SKD_DERIVED(MovementTweenerAgentFixedDelta, self)->DeletingDtor(deleteFlags);
 }

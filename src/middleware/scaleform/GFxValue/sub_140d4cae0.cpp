@@ -1,12 +1,12 @@
 // name: GFxMovieRoot::ProcessFocusKey  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.471, 1 matched callees agree; declared void GFxMovieRoot::ProcessFocusKey(GFxEvent::EventType,GFxInputEventsQueue::QueueEntry::KeyEntry const &,GFxMovieRoot::ProcessFocusKeyInfo *))
 // A key that can move the focus was pressed. Tab goes to the next character in the order of the tabs, or to the one before it if Shift is
 // held. An arrow key goes to the nearest character in its direction; those straight ahead of the one with the focus are preferred.
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 #include "gfx_bounds.h"
 #include "gfx_focus.h"
 #include "gfx_keyboard.h"
 #include <float.h>
 #include <math.h>
-#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 constexpr unsigned short kKeyTab = 9;

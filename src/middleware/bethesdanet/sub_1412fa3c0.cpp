@@ -47,10 +47,5 @@ extern "C" NetworkOptions* sub_1412fa3c0(NetworkOptions* self, NetworkOptions* o
     self->unk1318 = other->unk1318;
     bnet::MoveText(&self->unk1320, &other->unk1320, FixedString_Append_59dd0);
     self->unk1430 = other->unk1430;
-    self->unk1438 = other->unk1438;
-    self->unk1440 = other->unk1440;
-    self->unk1448 = other->unk1448;
-    self->unk1450 = other->unk1450;
-    self->unk1458 = other->unk1458;
     return self;
 }

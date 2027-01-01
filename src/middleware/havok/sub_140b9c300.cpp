@@ -8,6 +8,7 @@
 extern "C" void hkpPhysicsData_dtor_a1a90(hkpPhysicsData*);  // 140ba1a90
 
 extern "C" hkpPhysicsData* sub_140b9c300(hkpPhysicsData* self /* src: GUESS (high) */, unsigned flags /* src: GUESS (high) */) throw(...) {
+    hkpPhysicsData_dtor_a1a90(self);
     havok::FinishDelete(self, flags, 0x28);
     return self;
 }

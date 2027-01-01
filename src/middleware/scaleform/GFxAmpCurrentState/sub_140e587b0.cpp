@@ -1,9 +1,9 @@
 // name: GFxAmpCurrentState::operator!=  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.702; declared bool GFxAmpCurrentState::operator!=(GFxAmpCurrentState const &)const)
 // sub_140e587b0: inequality comparison for a GFx/Scaleform descriptor struct
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 #include <stdint.h>
 #include <string.h>
 #include <math.h>
-#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 

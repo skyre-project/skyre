@@ -11,6 +11,7 @@ extern "C" void hkBsdSocket_dtor_baad0(void* p);  // 140abaad0
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkBsdSocket* sub_140abb2f0(hkBsdSocket* self, unsigned flags) throw(...) {
+    hkBsdSocket_dtor_baad0(self);
     havok::FinishDelete(self, flags, 0x48);
     return self;
 }

@@ -2,9 +2,9 @@
 // Goes on by one corner of the line: what was known about the next segment now belongs to this one, and the offsets of the new next segment
 // and the point where its sides meet those of this one are calculated. The side with the larger width is calculated, the other one follows
 // from it.
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 #include <math.h>
 #include "gfx_stroker_aa.h"
-#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 using gfx::StrokePoint;
 

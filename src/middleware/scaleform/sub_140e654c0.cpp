@@ -1,6 +1,7 @@
 // name: GFxCachedStroke::Display  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.444, 9 matched callees agree; declared bool GFxCachedStroke::Display(GFxDisplayContext &,GFxLineStyle const &,GMatrix2D const &,float,float,bool,bool,bool))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e654c0: Scaleform GFx stroke/hairline tessellation and vertex/index buffer builder
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 #include "types/GFxDisplayContext.h"
 #include "types/GFxLineStyle.h"
 #include "types/GMatrix2D.h"
@@ -13,7 +14,6 @@
 #include <intrin.h>
 #include "types/GFxFillStyle.h"
 #include "global_names.h"  // global names
-#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e654c0_self: the fields this code uses; src: SHAPE (5 accesses, class not known)

@@ -3,6 +3,6 @@
 #include "types/DialogueMenu.h"
 #include "skd_derived.h"
 
-extern "C" DialogueMenu* sub_14092bb0c(BSTEventSinkT<MenuOpenCloseEvent>* subobject /* src: GUESS (high) */, unsigned char deleteFlags /* src: GUESS (high) */) {
+extern "C" DialogueMenu* sub_14092bb0c(BSTEventSinkT<MenuOpenCloseEvent>* subobject /* src: GUESS (high) */, unsigned int deleteFlags /* src: GUESS (high) */) {
     return (DialogueMenu*)SKD_DERIVED(DialogueMenu, subobject)->DeletingDtor(deleteFlags);
 }

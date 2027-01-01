@@ -1,9 +1,9 @@
 // name: GEdgeAA::ProcessEdges  // src: GUESS (confidence: medium) (what GEdgeAA does after the triangles are known; the library header declares it)
 // Makes the smooth edges of a shape. Around every vertex that lies on an edge it makes new vertices beside the old one, one for each style
 // that meets there, and fills the gaps between the triangles with narrow ones. Their vertices have the styles of both sides.
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 #include <math.h>
 #include "gfx_edge_aa.h"
-#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 // FindNeighbour: the triangle on the other side of an edge, or -1
 extern "C" unsigned GEdgeAA_findAdjacentTriangle(gfx::EdgeAA* self, unsigned edge);  // 140e9bbb0

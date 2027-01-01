@@ -3,6 +3,6 @@
 #include "types/CraftingSubMenus__AlchemyMenu.h"
 #include "skd_derived.h"
 
-extern "C" CraftingSubMenus__AlchemyMenu* sub_14091d0a0(BSTEventSinkT<TESFurnitureEvent>* subobject /* src: GUESS (high) */, char a2) {
+extern "C" CraftingSubMenus__AlchemyMenu* sub_14091d0a0(BSTEventSinkT<TESFurnitureEvent>* subobject /* src: GUESS (high) */, unsigned int a2) {
     return (CraftingSubMenus__AlchemyMenu*)SKD_DERIVED(CraftingSubMenus__AlchemyMenu, subobject)->Open(a2);
 }

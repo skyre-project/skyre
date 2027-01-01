@@ -27,6 +27,16 @@ static_assert(offsetof(ProductInfo, version) == 0x110 && offsetof(ProductInfo, u
 static_assert(offsetof(ProductInfo, unk2d0) == 0x2D0 && offsetof(ProductInfo, unk3f8) == 0x3F8, "ProductInfo layout");
 static_assert(sizeof(ProductInfo) == 0x400, "ProductInfo layout");
 
+// The last settings; the original moves them as one block.  src: SHAPE
+struct NetworkOptionsEnd {
+    bool unk00;    // 00
+    double unk08;  // 08
+    double unk10;  // 10
+    double unk18;  // 18
+    double unk20;  // 20
+    bool unk28;    // 28
+};
+
 // Names of the members src: GUESS (confidence: medium), from what the readers do with them.
 template <class T> struct OptionalValue {
     T value;        // 00
@@ -55,16 +65,11 @@ struct NetworkOptions {
     InlineString<128> certificateName;   // 1288
     bool unk1318;                        // 1318
     InlineString<256> unk1320;           // 1320
-    bool unk1430;                        // 1430
-    double unk1438;                      // 1438
-    double unk1440;                      // 1440
-    double unk1448;                      // 1448
-    double unk1450;                      // 1450
-    bool unk1458;                        // 1458
+    NetworkOptionsEnd unk1430;           // 1430
 };
 static_assert(offsetof(NetworkOptions, waitTime) == 0x20 && offsetof(NetworkOptions, threadMasks) == 0x30, "NetworkOptions layout");
 static_assert(offsetof(NetworkOptions, queueThread) == 0x138 && offsetof(NetworkOptions, unk0268) == 0x268, "NetworkOptions layout");
-static_assert(offsetof(NetworkOptions, certificateName) == 0x1288 && offsetof(NetworkOptions, unk1438) == 0x1438, "NetworkOptions layout");
+static_assert(offsetof(NetworkOptions, certificateName) == 0x1288 && offsetof(NetworkOptions, unk1430) == 0x1430, "NetworkOptions layout");
 static_assert(sizeof(NetworkOptions) == 0x1460, "NetworkOptions layout");
 
 struct LibraryOptions {

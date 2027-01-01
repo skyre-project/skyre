@@ -3,6 +3,6 @@
 #include "types/BGSSoundOutput.h"
 #include "skd_derived.h"
 
-extern "C" BGSSoundOutput* sub_14032b9cc(BSISoundOutputModel* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+extern "C" BGSSoundOutput* sub_14032b9cc(BSISoundOutputModel* subobject /* src: GUESS (high) */, unsigned int deleteFlags /* src: GUESS (high) */) {
     return (BGSSoundOutput*)SKD_DERIVED(BGSSoundOutput, subobject)->DeletingDtor_14032b9e0(deleteFlags);
 }

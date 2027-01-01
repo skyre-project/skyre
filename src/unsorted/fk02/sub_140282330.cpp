@@ -4,6 +4,6 @@
 #include "types/TESObjectCONT.h"
 #include "skd_derived.h"
 
-extern "C" TESObjectCONT* sub_140282330(TESFullName* object /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" TESObjectCONT* sub_140282330(TESFullName* object /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (medium) */) {
     return (TESObjectCONT*)SKD_DERIVED(TESObjectCONT, object)->DeletingDtor_140282370(flags);
 }

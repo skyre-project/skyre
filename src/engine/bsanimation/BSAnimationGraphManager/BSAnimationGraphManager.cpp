@@ -869,11 +869,13 @@ char BSAnimationGraphManager::GetClipInfoFromEvent(int flags /* src: GUESS (low)
             ++elem;
         }
     }
+    BSFixedString_Release((clib::BSFixedString*)&key);
     if (sa.data) {
         if (sa.size) {
             u64 remaining = sa.size;  // src: GUESS (high) loop counter for element dtors
             char* it = (char*)sa.data;  // src: GUESS (high) walks entries for destruction
             do {
+                BSFixedString_Release((clib::BSFixedString*)it);
                 it += 0x20;
                 --remaining;
             } while (remaining);
@@ -1173,6 +1175,7 @@ int BSAnimationGraphManager::sub_140550ec0(long long* outKey /* src: GUESS (low)
                         }
                     }
                 L16:
+                    BSFixedString_Release((clib::BSFixedString*)&tmpList);
                     outObj->isFound = found;
                     keepGoing = 0;
                 } else {
