@@ -21,7 +21,7 @@ extern "C" char DAT_1420b0f10[];
 extern "C" void BSTScatterTable_Insert_502c0(void* map, const void* key, void* creator, void* result) throw(...);  // 1404502c0
 extern "C" void BSTHashMap_Clear_4d210(void* map);  // 14044d210
 extern "C" char DAT_1420b10b8[];
-extern "C" void SKD_BY_ADDRESS(14045c9f0)(void* map, const void* key, void* creator, void* result) throw(...);  // 14045c9f0
+extern "C" void SKD_BY_ADDRESS(14045c9f0)(void* map, const void* key, void* creator, void* result) throw(...);
 extern "C" void sub_14045cbf0(void* map);
 extern "C" char DAT_1420b32ac[];
 extern "C" void BSTHashMap_u32_u64_insert_or_assign_e05d0(void* map, const void* key, void* creator, void* result) throw(...);  // 1404e05d0
@@ -54,7 +54,7 @@ extern "C" char DAT_1420b96b0[];
 extern "C" void BSScatterTable_Insert_0d6f0(void* map, const void* key, void* creator, void* result) throw(...);  // 14080d6f0
 extern "C" void sub_14080d8e0(void* map);
 extern "C" char DAT_1420cc30c[];
-extern "C" void SKD_BY_ADDRESS(140cd6440)(void* map, const void* key, void* creator, void* result) throw(...);  // 140cd6440
+extern "C" void SKD_BY_ADDRESS(140cd6440)(void* map, const void* key, void* creator, void* result) throw(...);
 extern "C" void BSAudio_ClearEntryArray(void* map);  // 140cd2660
 extern "C" char DAT_1420b10ac[];
 extern "C" void sub_140456e90(void* map);
