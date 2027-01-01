@@ -100,7 +100,7 @@ struct bhkMouseSpringAction : public bhkUnaryAction {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~bhkMouseSpringAction();             // slot 000
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_14076ae80
-    virtual SKD_METHOD bhkMouseSpringAction* CreateClone(void* cloning /* src: GUESS (medium) */) override; // slot 017  sub_14109f280
+    virtual __declspec(noinline) bhkMouseSpringAction* CreateClone(void* cloning /* src: GUESS (medium) */) override; // slot 017  sub_14109f280
     virtual void LoadBinary(NiStream* stream) override; // slot 018  retail: sub_14109f6a0
     virtual void SaveBinary(NiStream* stream /* src: GUESS (high) */) override; // slot 01B  retail: sub_14109f750
     virtual __declspec(noinline) void KillCinfo(char releaseBlock /* src: GUESS (medium) */) override; // slot 02B  sub_14109f4a0
@@ -114,7 +114,7 @@ struct bhkMouseSpringAction : public bhkUnaryAction {
     SKD_METHOD bhkMouseSpringAction* DeletingDtor_1407695f0(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1407695f0
     SKD_METHOD long long DeletingDtor_14109f160(long long flags /* src: GUESS (low) */); // sub_14109f160
     SKD_METHOD void LoadBinary_14109f6a0(NiStream* stream); // sub_14109f6a0
-    SKD_METHOD long long SaveBinary_14109f750(NiStream* stream /* src: GUESS (high) */); // sub_14109f750
+    SKD_METHOD void SaveBinary_14109f750(NiStream* stream /* src: GUESS (high) */); // sub_14109f750
     static SKD_METHOD bhkMouseSpringAction* Create_14109f1a0(); // sub_14109f1a0
 };
 

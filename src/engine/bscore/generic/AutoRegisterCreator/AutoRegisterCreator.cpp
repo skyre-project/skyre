@@ -1,12 +1,12 @@
 // AutoRegisterCreator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AutoRegisterCreator.h
+#include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
 #include "types/AutoRegisterCreator.h"
 #include <windows.h>
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141833568[];
@@ -26,17 +26,8 @@ struct Opaque_140468940_creatorSlot;
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* fs);  // 140eb1100
 extern "C" void BSFixedString_MoveAssign(void* dst, void* src);  // 140eb1250
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*fn)());  // 1415a7930
-extern "C" void* ProcedureFactory_GetSingleton();  // 14045d250
-extern "C" void BSTScatterTable_InsertOrAssign_5c9f0(void* mgr, void* key, void* creator);  // 14045c9f0
-extern "C" void dtor_14178b5f0();
 extern "C" char DAT_1431ec780[];
-extern "C" int DAT_1431ec790;
-extern "C" void* DAT_1420b13e8;
 extern "C" char DAT_1418cb158[];
-extern "C" unsigned DAT_14369a278;
 namespace {
 struct FS {
     void* p;
@@ -1343,16 +1334,6 @@ void AutoRegisterCreator::init() {
         BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureFindParamTypes_ProcedureTypeName, keyStr);
     }
     // per-thread data block, indexed by the TLS slot in DAT_14369a278
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
     // guard check: init runs only while the guard is -1 (claimed under sub_1415a7d0c/7cac lock)
-    if (BGSProcedureFind_InitSDM_guard > tlsBase->initThreadEpoch) {
-        crt_Init_thread_header(&BGSProcedureFind_InitSDM_guard);
-        if (BGSProcedureFind_InitSDM_guard == -1) {
-            Opaque_140468940_creatorSlot* creatorSlot = (Opaque_140468940_creatorSlot*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_8;  // src: GUESS (low)
-            BSTScatterTable_InsertOrAssign_5c9f0((char*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators, BGSProcedureTyped_BGSProcedureBase_kProcedureFindParamTypes_ProcedureTypeName, &creatorSlot);
-            g_AutoRegisterFactory_BSFixedString_IProcedure_256_8 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_8;
-            crt_atexit(dtor_14178b5f0);
-            crt_Init_thread_footer(&BGSProcedureFind_InitSDM_guard);
-        }
-    }
+    static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureFindParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_8);
 }

@@ -155,16 +155,12 @@ __forceinline void ClearSlot(SlotTable* t, uint16_t idx) {
 // ImageSpaceEffectGetHit ctor: base init, vtable store, array init at +0x98 (3 x 0x20), reserve 5 at +0x40.
 ImageSpaceEffectGetHit* ImageSpaceEffectGetHit::Construct() {
     SKD_FN(141582a10);
-    try {
-        this->ImageSpaceEffect::Construct();
-        // store the class vtable pointer at offset 0
-        (*(void**)this) = ImageSpaceEffectGetHit_vftable;
-        EHVectorConstructorIterator(this->buffers, 0x20, 3, ImageSpaceTexture_ctor, ReleaseRefCountedSlot_54ed0);
-        // +0x40 is the effectTextures array member
-        NiTArray_SetSize(&this->effectTextures, 5u);
-    } catch (...) {
-        throw;
-    }
+    this->ImageSpaceEffect::Construct();
+    // store the class vtable pointer at offset 0
+    (*(void**)this) = ImageSpaceEffectGetHit_vftable;
+    EHVectorConstructorIterator(this->buffers, 0x20, 3, ImageSpaceTexture_ctor, ReleaseRefCountedSlot_54ed0);
+    // +0x40 is the effectTextures array member
+    NiTArray_SetSize(&this->effectTextures, 5u);
     return this;
 }
 

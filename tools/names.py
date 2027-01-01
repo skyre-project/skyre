@@ -173,7 +173,7 @@ def note_address(t, inv):
     return "\n".join(out)
 
 
-NOTED = re.compile(r"(?m)^[ \t]*extern[ \t]+\"C\"[^\n;(){}]*?\b(\w+)[ \t]*\([^\n;{}]*\)[^\n;{}()]*;[ \t]*//[ \t]*(14[0-9a-f]{7})\b")
+NOTED = re.compile(r"(?m)^[ \t]*extern[ \t]+\"C\"[^\n;(){}]*?\b(?!SKD_BY_ADDRESS\b)(\w+)[ \t]*\([^\n;{}]*\)[^\n;{}()]*;[ \t]*//[ \t]*(14[0-9a-f]{7})\b")
 
 
 def untied(text, known):

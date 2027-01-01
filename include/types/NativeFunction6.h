@@ -11,6 +11,12 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct BSScript__StackFrame;
+namespace script {
+struct Variable;
+struct VirtualMachine;
+}
+// the parameter names arSelf, arVM, auiStackID, arRetVal, arStackFrame: src: FO4_PDB
 struct NativeFunction6;
 
 struct NativeFunction6_vtbl {
@@ -64,7 +70,7 @@ struct NativeFunction6 {
     virtual bool CanBeCalledFromTasklets();             // slot 013
     virtual void SetCallableFromTasklets(bool callable); // slot 014
     virtual bool HasStub();                             // slot 015
-    virtual SKD_METHOD bool MarshallAndDispatch(void* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, char** arStackFrame /* name src: FO4_PDB */); // slot 016  sub_140a40db0
+    virtual __declspec(noinline) bool MarshallAndDispatch(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame); // slot 016  sub_140a40db0
 
     // flat union member was: const NativeFunction6_vtbl* vtbl;             // classhdr: vtable access
 

@@ -11,17 +11,9 @@
 #include <intrin.h>
 #include "types/IMovementControllerRegisterInterface.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
-// Struct_141222ea0_block_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141222ea0_block_2 {
-    unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned char unk14[0x8];           // 14  src: SHAPE (embedded object: address only)
-    unsigned char unk1C[0x8];           // 1C  src: SHAPE (embedded object: address only)
-    unsigned char unk24[0x4];           // 24  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141222ea0_block_2) == 0x28, "Struct_141222ea0_block_2 layout");
 
 struct Struct_141222ea0_correction {
     unsigned char _pad_0[0x34];
@@ -258,15 +250,15 @@ void MovementTweenerAgentFixedDelta::LoadGame(Opaque_141222c40_stream__p* stream
 // sub_141222ea0: init 0x1C-byte float block in a1 from a2 fields, then call sub_141222f30.
 long long MovementTweenerAgentFixedDelta::SetCorrectionData(MovementTweenerAgentFixedDelta* agent /* src: GUESS (medium) */) {
     SKD_FN(141222ea0);
+    const WholeObject<MovementTweenerAgentFixedDelta, 0x20> self(this);  // called through the IMovementSetCorrectionData part at 20
     // the function belongs to the part of the class at 0x20, so "this" is that part; the parameter is a record of its own
-    MovementTweenerAgentFixedDelta* block /* src: GUESS (low) */ = this;
     Struct_141222ea0_correction* correction /* src: GUESS (medium) */ = (Struct_141222ea0_correction*)agent;
-    *(long long*)(*(unsigned char(*)[8])((Struct_141222ea0_block_2*)block)->unk0C) = 0x3F800000LL;
-    *(long long*)(*(unsigned char(*)[8])((Struct_141222ea0_block_2*)block)->unk1C) = 0x3F800000LL;
-    *(int*)((char*)block + 0x2C) = 0x3F800000;
-    *(long long*)(*(unsigned char(*)[8])((Struct_141222ea0_block_2*)block)->unk14) = 0;
-    *(long long*)(*(unsigned char(*)[8])((Struct_141222ea0_block_2*)block)->unk24) = 0;
-    return MovementTweenerAgentFixedDelta_SetCorrection((char*)block - 0x20, correction->positionA, correction->positionB,
+    *(long long*)&self->rotationXX = 0x3F800000LL;
+    *(long long*)&self->rotationYY = 0x3F800000LL;
+    *(int*)&self->rotationZZ = 0x3F800000;
+    *(long long*)&self->rotationXZ = 0;
+    *(long long*)&self->rotationZX = 0;
+    return MovementTweenerAgentFixedDelta_SetCorrection(self, correction->positionA, correction->positionB,
                                                         correction->tangentA, correction->velocityA, correction->tangentB,
                                                         correction->velocityB, correction->startTime, correction->middleTime,
                                                         correction->endTime);

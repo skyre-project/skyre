@@ -107,9 +107,9 @@ struct bhkExtraData : public NiExtraData {
     SKD_METHOD void AddObject(char* item /* src: GUESS (medium) */); // sub_1410c2000
     SKD_METHOD long long FindHKEExtraEntry();           // sub_1410c21f0
     SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1410c2450
-    static SKD_METHOD bhkExtraData* Create();           // sub_1410c1e50
+    static __declspec(noinline) bhkExtraData* Create();           // sub_1410c1e50
     SKD_METHOD __int64 RemoveEntry(__int64 key /* src: GUESS (medium) */); // sub_1410c2080
-    static SKD_METHOD void* Create_1410c2280();         // sub_1410c2280
+    static __declspec(noinline) void* Create_1410c2280();         // sub_1410c2280
 };
 
 static_assert(sizeof(bhkExtraData) == 0x30, "bhkExtraData layout");

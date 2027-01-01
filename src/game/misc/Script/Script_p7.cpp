@@ -60,6 +60,8 @@
 #include "types/BSFaceGenAnimationData.h"
 #include "types/TESDataHandler.h"
 #include "types/BSFaceGenNiNode.h"
+#include "free_global_block.h"
+#include "singletons.h"
 // Opaque_14032fc30_arg1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14032fc30_arg1;
 // Opaque_14032fc30_arg2: an object the code only passes on; src: SHAPE (class not known)
@@ -74,11 +76,8 @@ struct Opaque_1403331e0_a2;
 struct Opaque_1403331e0_a3;
 struct Opaque_140334340_args;
 extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
-extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
+extern "C" unsigned int BSRandom_UnsignedInt(BSRandom* rng, unsigned int n);  // 140ce44e0
 extern "C" __declspec(thread) char tls_systemOutput;
-extern "C" int DAT_14219f1dc;
-extern "C" unsigned DAT_14219e810[];
 struct Actor;
 // Opaque_140334410_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140334410_ctx;
@@ -543,7 +542,7 @@ struct TempBSString {
     __forceinline ~TempBSString() {
         char* p = data;  // src: GUESS (high) (local copy of the string buffer pointer)
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };
@@ -706,11 +705,8 @@ extern "C" Struct_140374dc0_defaultObjects DAT_14219d180;
 // BGSDefaultObjectManager::GetSingleton()'s static variable
 namespace {
 __forceinline TESForm* DefaultObject(int index) {
-    InitStaticOnce(&Papyrus_ObjectReference_Say_guard, [] {
-        BGSDefaultObjectManager_ctor(&g_BGSDefaultObjectManager);
-        crt_atexit(DestroyDefaultObjectManagerAtExit);
-    });
-    return g_BGSDefaultObjectManager.objectInit[index] ? g_BGSDefaultObjectManager.objects[index] : nullptr;
+    Struct_140374dc0_defaultObjects* defaults = (Struct_140374dc0_defaultObjects*)QInstance<BGSDefaultObjectManager>();
+    return defaults->objectInit[index] ? defaults->objects[index] : nullptr;
 }
 
 __forceinline void PlaceUser(TESForm* npc, TESObjectREFR* furniture, double* result) {
@@ -811,7 +807,7 @@ namespace {
 __forceinline BSString::~BSString() {
     char* p = data;
     if (p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 }
 
@@ -874,19 +870,8 @@ char Script::GetRandomPercentConditionFunction(TESObjectREFR* self /* src: GUESS
     (void)refr;
     (void)args;
     // one-time init of the static RNG guard (thread-safe statics)
-    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-        try {
-            ((void (*)(void* guard))crt_Init_thread_header)(&ImageSpaceEffectTemporalAA_Render_guard);
-            if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                MersenneTwister_ctor(g_MersenneTwister);
-                ((int (*)(void (*func)(void)))crt_atexit)(AtExit_SharedRandomGenerator);
-                ((void (*)(void* guard))crt_Init_thread_footer)(&ImageSpaceEffectTemporalAA_Render_guard);
-            }
-        } catch (...) {
-            throw;
-        }
-    }
-    unsigned rollResult = BSRandom_UnsignedInt(g_MersenneTwister, 100);  // src: GUESS (medium)
+    BSRandom* random = QInstance<BSRandom>();
+    unsigned rollResult = BSRandom_UnsignedInt(random, 100);  // src: GUESS (medium)
     double percent = (double)(int64_t)rollResult;  // src: GUESS (medium)
     *outPercent = percent;
     if (tls_systemOutput) {

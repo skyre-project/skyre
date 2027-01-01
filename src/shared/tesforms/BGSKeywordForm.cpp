@@ -8,6 +8,7 @@
 #include "types/BGSKeyword.h"
 #include <windows.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include <stddef.h>
 
 namespace {
@@ -44,7 +45,7 @@ struct Elem {
         return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete[](void* p) noexcept {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 };
 
@@ -62,7 +63,7 @@ void** BGSKeywordForm::Destruct() {
     *((void**)this) = BGSKeywordForm_vftable;
     BGSKeywordForm* component = (BGSKeywordForm*)this->keywords;  // src: GUESS (medium) (owned component at +8)
     if (component) {
-        MemoryManager::Instance().Deallocate(component, false);
+        FreeGameBlock(component);
         *((void**)this) = BaseFormComponent_vftable;
         return (void**)BaseFormComponent_vftable;
     }
@@ -132,7 +133,7 @@ long long BGSKeywordForm::ClearKeywords() {
     AutoMemContext tag(MC_GAME_FORMS);
     BGSKeyword** keywords = this->keywords;
     if (keywords) {
-        MemoryManager::Instance().Deallocate(keywords, false);
+        FreeGameBlock(keywords);
         this->keywords = nullptr;
     }
     this->numKeywords = 0;
@@ -146,7 +147,7 @@ BGSKeywordForm* BGSKeywordForm::DeletingDtor(unsigned int freeFlags /* src: GUES
     (*(void**)this) = BGSKeywordForm_vftable;
     BGSKeyword** keywordBuf = this->keywords;  // src: GUESS (medium) owned buffer at +8
     if (keywordBuf) {
-        MemoryManager::Instance().Deallocate(keywordBuf, false);
+        FreeGameBlock(keywordBuf);
     }
     (*(void**)this) = BaseFormComponent_vftable;
     if (freeFlags & 1)
@@ -227,7 +228,7 @@ void BGSKeywordForm::AddKeyword(void* item /* src: GUESS (medium) */) {
 
     // Free the old array and swap in the new one.
     Opaque_1401d8b70_oldData* oldData = (Opaque_1401d8b70_oldData*)self->data;  // src: GUESS (high)
-    MemoryManager::Instance().Deallocate(oldData, false);
+    FreeGameBlock(oldData);
 
     self->data = dst;
     ++self->count;

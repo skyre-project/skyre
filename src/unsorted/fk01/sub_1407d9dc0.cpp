@@ -1,5 +1,6 @@
 // name: BGSAnimationSystemUtils::RequestAnimationSet  // src: LE_MAP (?RequestAnimationSet@BGSAnimationSystemUtils@@YAIAAVActor@@ABW4DEFAULT_OBJECT@@ABV?$BSScrapArray@U?$BSTTuple@$$CBVBSFixedStringCI@@H@@@@IW4AnimationSetRequestPriority@1@AAVIAnimationSetCallbackFunctor@@AAVBSSpinLock@@_N@Z, matched within its source file (tools: small pool), confidence: medium: score 11.2, gap 5.9)
 // sub_1407d9dc0: resolves event/topic dialogue responses into a scrap array and builds the response item
+#include "singletons.h"
 #include "types/Struct_1407d9dc0.h"
 #include <stdint.h>
 #include "types/IAnimationSetCallbackFunctor.h"
@@ -52,18 +53,6 @@ extern "C" char* DAT_1431e09f8;
 extern "C" char* DAT_1431e0b30;
 
 namespace {
-struct StaticStrInit {
-    __forceinline StaticStrInit() {
-        crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-        if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-            BSFixedString_ctor_b0f90(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-            crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
-            crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-        }
-    }
-    __forceinline ~StaticStrInit() {}
-};
-
 struct FixedStrGuard {
     void* p;
     __forceinline FixedStrGuard(void* const* src) {
@@ -104,10 +93,7 @@ struct ScrapArrayGuard {
 
 extern "C" Obj* sub_1407d9dc0(Struct_1407d9dc0_a1* object /* src: GUESS (low) */, int* eventId /* src: GUESS (low) */, Struct_1407d9dc0* animationSet /* src: GUESS (medium) */, int requestFlags /* src: GUESS (low) */, int requestMode /* src: GUESS (low) */, IAnimationSetCallbackFunctor* animationSetCallbackFunctor, Opaque_1407d9dc0_a7* requestContext /* src: GUESS (low) */, bool forceReload /* src: GUESS (low) */) {
     Obj* result = nullptr;
-    if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
-        StaticStrInit init;
-    }
-    FixedStrGuard eventStr(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
+    FixedStrGuard eventStr((void* const*)QEmptyString<BSFixedString>());
     if (g_AnimationSetDataSingleton_ctor_ptr && g_pAnimationFileManagerSingleton && (Actor_PerformDefaultAction((Actor*)object, eventId, &eventStr.p) || animationSet->unk18 > 0)) {
         ScrapArrayGuard scrap;
         sub_140543c10(g_AnimationSetDataSingleton_ctor_ptr, &object->animGraphHolder, &eventStr.p, animationSet, &scrap.arr);

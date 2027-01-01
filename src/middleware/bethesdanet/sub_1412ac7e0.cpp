@@ -1,6 +1,7 @@
 // name: BSPlatform::LegalDocument::~LegalDocument  // src: GUESS (confidence: medium) (release a1[7] via MM singleton (once-guarded), then release members at +0x28, +0x18, tail-call +0x8)
 // sub_1412ac7e0: release a1[7] via MM singleton (once-guarded), then release members at +0x28, +0x18, tail-call +0x8.
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -20,7 +21,7 @@ extern "C" void sub_1412ac7e0(Struct_1412ac7e0_a1* block /* src: GUESS (medium) 
     {
         void* dataPtr = (void*)((__int64*)block)[7];
         if (dataPtr) {
-            MemoryManager::Instance().Deallocate(dataPtr, false);
+            FreeGameBlock(dataPtr);
         }
         FreeBlockAndNull((void**)&block->unk28);
         FreeBlockAndNull((void**)&block->unk18);

@@ -15,25 +15,9 @@
 #include <intrin.h>
 #include "types/NiPSysModifier.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+#include "ni_clone_map.h"
 
-namespace {
-// Struct_140fac190_foundNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fac190_foundNode {
-    unsigned char _pad_0[0x30];
-    long long linked;  // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140fac190_foundNode) == 0x38, "Struct_140fac190_foundNode layout");
-}
-
-namespace {
-// Struct_140fac190_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fac190_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long clone;           // 08  src: GUESS (medium)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fac190_node) == 0x18, "Struct_140fac190_node layout");
-}
 extern "C" void* vtbl_141a62ab0[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
@@ -127,7 +111,6 @@ struct DragModifier {
 };
 
 }
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" int DAT_14369a278;
 struct MemoryManager;
@@ -143,17 +126,6 @@ struct Struct_140fab9d0_v3 {
 static_assert(sizeof(Struct_140fab9d0_v3) == 0x60, "Struct_140fab9d0_v3 layout");
 }
 // 140cde250
-namespace {
-struct TagScope_140fac590 {
-    char* p;
-    unsigned old;
-    TagScope_140fac590(char* tp, unsigned v) : p(tp) {
-        old = *(unsigned*)tp;
-        *(unsigned*)tp = v;
-    }
-    ~TagScope_140fac590() { *(unsigned*)p = old; }
-};
-}
 
 // sub_140fab6f0  name: NiPSysDragFieldModifier::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a62ab0 (RTTI NiPSysDragFieldModifier) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // NiPSysDragFieldModifier::CreateClone
@@ -182,7 +154,7 @@ void NiPSysDragFieldModifier::LoadBinary(NiStream* stream /* src: GUESS (medium)
 }
 
 // sub_140fab8e0  name: NiPSysDragFieldModifier::SaveBinary  // src: LE_MAP (?SaveBinary@NiPSysDragFieldModifier@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-void NiPSysDragFieldModifier::LoadBinary_140fab8e0(NiStream* stream /* src: GUESS (medium) */) {
+void NiPSysDragFieldModifier::SaveBinary_140fab8e0(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fab8e0);
     this->NiPSysFieldModifier::SaveBinary(stream);
     char flag = this->useDirection;  // src: GUESS (medium) (unk50 byte written to the stream)
@@ -387,53 +359,14 @@ bool NiPSysDragFieldModifier::Update(float fTime, NiPSysData* pData__p2, void* p
 
 // sub_140fac190  name: NiPSysDragFieldModifier::ProcessClone  // src: FO4_PDB (NiPSysDragFieldModifier::ProcessClone, vttail_end sim 0.74)
 // sub_140fac190: hash-map lookup of node a1 and its +0x30 link, then store the result into the found node's +0x30
-long long NiPSysDragFieldModifier::ProcessClone(NiCloningProcess* kCloning /* name src: FO4_PDB */) {
+void NiPSysDragFieldModifier::ProcessClone(long long kCloning /* name src: FO4_PDB */) {
     SKD_FN(140fac190);
-    unsigned hash;  // src: GUESS (medium)
-    Struct_140fac190_foundNode* foundNode = 0;  // src: GUESS (medium)
-    long long linked;  // src: GUESS (medium)
-    unsigned long long buckets;  // src: GUESS (medium)
-    unsigned long long linkKey;  // src: GUESS (medium)
-    unsigned long long linkBuckets;  // src: GUESS (medium)
-    Struct_140fac190_node* node;  // src: GUESS (medium)
-    Struct_140fac190_node* node2;  // src: GUESS (medium)
-    NiCloningProcess* cloneMap = kCloning;  // src: GUESS (medium)
-    NiPSysDragFieldModifier* selfRaw = this;  // src: GUESS (low)
-
-    this->NiPSysModifier::ProcessClone((unsigned long long)kCloning);
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);
-    buckets = (unsigned long long)cloneMap->cloneMap.entries;
-    if (buckets) {
-        linked = 3LL * (hash & (unsigned)(cloneMap->cloneMap.capacity - 1));
-        node = (Struct_140fac190_node*)(buckets + 0x18ULL * (hash & (unsigned)(cloneMap->cloneMap.capacity - 1)));
-        if (node->next) {
-            while (node->key != (unsigned long long)this) {
-                node = (Struct_140fac190_node*)node->next;
-                if ((unsigned long long*)node == (unsigned long long*)cloneMap->cloneMap.sentinel)
-                    goto LABEL_7;
-            }
-            foundNode = (Struct_140fac190_foundNode*)node->clone;
-        }
-    }
-LABEL_7:
-    linkKey = (unsigned long long)this->fieldObj;
-    if (linkKey) {
-        BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this->fieldObj);
-        linkBuckets = (unsigned long long)cloneMap->cloneMap.entries;
-        if (linkBuckets && (node2 = (Struct_140fac190_node*)(linkBuckets + 0x18ULL * (hash & (unsigned)(cloneMap->cloneMap.capacity - 1))), node2->next)) {
-            while (node2->key != linkKey) {
-                node2 = (Struct_140fac190_node*)node2->next;
-                if ((unsigned long long*)node2 == (unsigned long long*)cloneMap->cloneMap.sentinel)
-                    goto LABEL_12;
-            }
-            linked = node2->clone;
-        } else {
-        LABEL_12:
-            linked = (long long)this->fieldObj;
-        }
-        foundNode->linked = linked;
-    }
-    return linked;  // src: GUESS (low)
+    const NiCloningProcess& cloning = *(const NiCloningProcess*)kCloning;
+    this->NiPSysModifier::ProcessClone(kCloning);
+    NiPSysDragFieldModifier* clone = nullptr;
+    NiCloneMapGetAt(cloning, this, clone);
+    if (this->fieldObj)
+        clone->fieldObj = NiCloneMapGet(cloning, this->fieldObj);
 }
 
 // sub_140fac270  name: NiPSysDragFieldModifier::NiPSysDragFieldModifier  // src: GUESS (confidence: high) (constructs the field modifier base, sets the vtable and a zero direction)
@@ -474,46 +407,55 @@ unsigned long long NiPSysDragFieldModifier::CopyMembers_140fab800(NiPSysDragFiel
     return copied;  // this: GUESS (low)
 }
 
+MADE_BY(NiPSysFieldModifier, 0x60, 140fc12a0);
+namespace made {
+namespace {
+struct NiPSysDragFieldModifier : NiPSysFieldModifier {
+    __forceinline NiPSysDragFieldModifier() {
+        Struct_140fab9d0_v3* modifier = (Struct_140fab9d0_v3*)this;
+        modifier->vtbl = NiPSysDragFieldModifier_vftable;
+        ((unsigned char*)modifier)[0x50] = 0;
+        modifier->direction = NiPoint3_ZERO;
+        modifier->unk58 = g_HighProcessData_ctor_float;
+        modifier->unk5C = g_HighProcessData_ctor_float_2;
+    }
+};
+}
+}  // namespace made
+
 // sub_140fab9d0  name: NiPSysDragFieldModifier::CreateObject  // src: FO4_PDB (NiPSysDragFieldModifier::CreateObject, obj order: same position between paired neighbours, sim 0.72)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Allocates and constructs NiPSysDragFieldModifier (0x60 bytes) under a TLS tag scope; returns it or nullptr.
 // static
 NiPSysDragFieldModifier* NiPSysDragFieldModifier::CreateObject() {
     SKD_FN(140fab9d0);
-    AutoMemContext g(MC_GB_PARTICLES);
-    NiPSysDragFieldModifier* p = (NiPSysDragFieldModifier*)MemoryManager::Instance().Allocate(0x60ULL, 0u, false);
+    AutoMemContext context(MC_GB_PARTICLES);
     Struct_140fab9d0_v3* modifier;
-    if (p) {
-        p->Construct_140fc12a0();
-        modifier = (Struct_140fab9d0_v3*)p;
-        modifier->vtbl = NiPSysDragFieldModifier_vftable;
-        ((unsigned char*)modifier)[0x50] = 0;
-        modifier->direction = NiPoint3_ZERO;
-        modifier->unk58 = g_HighProcessData_ctor_float;
-        modifier->unk5C = g_HighProcessData_ctor_float_2;
-    } else {
-        modifier = nullptr;
-    }
+    modifier = (Struct_140fab9d0_v3*)new made::NiPSysDragFieldModifier;
     return (NiPSysDragFieldModifier*)modifier;
 }
+
+namespace made {
+namespace {
+struct NiPSysDragFieldModifier_2 : NiPSysFieldModifier {
+    __forceinline NiPSysDragFieldModifier_2() {
+        ::NiPSysDragFieldModifier* obj = (::NiPSysDragFieldModifier*)this;  // src: GUESS (medium)
+        (*(void**)obj) = NiPSysDragFieldModifier_vftable;
+        obj->useDirection = 0;
+        obj->direction.x = NiPoint3_ZERO;
+        obj->direction.y = g_HighProcessData_ctor_float;
+        obj->direction.z = g_HighProcessData_ctor_float_2;
+    }
+};
+}
+}  // namespace made
 
 // sub_140fac590  name: NiPSysDragFieldModifier::Create  // src: GUESS (confidence: medium) (allocates 0x60-byte object via MemoryManager, calls base ctor, sets vtable and default floats)
 // Allocates and initializes a NiPSysDragFieldModifier (0x60 bytes) under a TLS tag scope; returns null on failure.
 // static
 float* NiPSysDragFieldModifier::Create() {
     SKD_FN(140fac590);
-    char* tls = (char*)((void**)__readgsqword(0x58))[(*(unsigned int*)&g_tls_index)];  // src: GUESS (medium)
-    // RAII: sets the per-thread tag at +0x768 and restores the old value on every return path
-    TagScope_140fac590 tag(tls + 0x768, 0x42);
-    NiPSysDragFieldModifier* obj = (NiPSysDragFieldModifier*)MemoryManager::Instance().Allocate(0x60u, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_140fc12a0();
-        (*(void**)obj) = NiPSysDragFieldModifier_vftable;
-        obj->useDirection = 0;
-        obj->direction.x = NiPoint3_ZERO;
-        obj->direction.y = g_HighProcessData_ctor_float;
-        obj->direction.z = g_HighProcessData_ctor_float_2;
-        return (float*)obj;
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_PARTICLES);
+    NiPSysDragFieldModifier* obj = (NiPSysDragFieldModifier*)new made::NiPSysDragFieldModifier_2;  // src: GUESS (medium)
+    return (float*)obj;
 }

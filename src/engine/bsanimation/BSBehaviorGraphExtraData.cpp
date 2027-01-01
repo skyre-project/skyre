@@ -45,7 +45,6 @@ struct Obj {
 }
 
 // sub_140feb050  name: BSBehaviorGraphExtraData::LoadBinary  // src: FO4_PDB (BSBehaviorGraphExtraData::LoadBinary, vttail_end sim 0.91)
-// sub_140feb050: forwards to two helpers, then calls fn-ptr at (*(a2+0x298))+0x10 and accumulates its int result into +8.
 void BSBehaviorGraphExtraData::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140feb050);
     this->NiExtraData::LoadBinary(stream);
@@ -69,12 +68,10 @@ unsigned int BSBehaviorGraphExtraData::RegisterStreamables_140feb0d0(NiStream* s
 }
 
 // sub_140feb120  name: BSBehaviorGraphExtraData::SaveBinary  // src: LE_MAP (?SaveBinary@BSBehaviorGraphExtraData@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1, Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
-// sub_140feb120: calls sub_140ef9920/sub_140ee4a50, then indirect call via obj+0x18 and accumulates result into obj+8
 void BSBehaviorGraphExtraData::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140feb120);
     this->NiExtraData::SaveBinary(stream);
     stream->SaveFixedString((long long*)&this->graphPath);
-    // function pointer stored at oStream+0x18 (_writeFn) is called directly, not through the vtbl
     NiStreamSaveBinary(*stream, this->ctrlBaseSkel[0]);
     return;
 }

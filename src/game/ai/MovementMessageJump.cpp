@@ -1,12 +1,12 @@
 // MovementMessageJump: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementMessageJump.h
+#include "static_name_hash.h"
 #include "types/IMovementParameters.h"
 #include "types/Struct_14121b450.h"
 #include "types/MovementMessageJump.h"
 #include "types/IPathFollowerAction.h"
 #include <stdint.h>
 #include <intrin.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/PathingStreamLoadGame.h"
 #include "global_names.h"  // global names
 
@@ -34,14 +34,6 @@ static_assert(sizeof(Struct_14121b2e0_self) == 0x1C, "Struct_14121b2e0_self layo
 }
 extern "C" char vtbl_141ac4f70[];
 extern "C" char vtbl_141ac4fa8[];
-extern "C" int DAT_143350ae4;
-extern "C" int DAT_143350ae0;
-extern "C" unsigned int DAT_14369a278;
-extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
-namespace {
-}
 namespace {
 // Struct_14121b430_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14121b430_a1 {
@@ -74,7 +66,6 @@ void MovementMessageJump::Destruct() {
 // sub_14121b450: virtual float query via a2->0x18->0xF8, forwards to sub_1411d6ac0, stores float result to *a3, returns true
 bool MovementMessageJump::Prepare(Struct_14121b450* arUpdateData /* name src: FO4_PDB */, float* arOutPrepareData /* name src: FO4_PDB */) {
     SKD_FN(14121b450);
-    IPathFollowerAction* self /* src: GUESS (low) */ = this;
     void* obj = ((Struct_14121b450_unk18*)arUpdateData->unk18)->defaultParameters;  // src: GUESS (medium) obj: sub-object at +0xF8 of query->0x18
     float v = ((IMovementParameters*)obj)->GetMaxSpeed();  // src: GUESS (medium) v: virtual slot 1 result
     float r = IMovementState_DenormalizeSpeed(arUpdateData->movementState, v);  // src: GUESS (medium) r: value returned by sub_1411d6ac0
@@ -110,15 +101,8 @@ MovementMessageJump* MovementMessageJump::Construct_14121b2e0(float jumpHeight /
 // static
 int MovementMessageJump::GetClassType() {
     SKD_FN(14121b360);
-    ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) (per-thread TLS block)
-    if (MovementMessageJump_GetClassType_guard <= threadBlock->initThreadEpoch)
-        return MovementMessageJump_GetClassType_static_data;
-    crt_Init_thread_header(&MovementMessageJump_GetClassType_guard);
-    if (MovementMessageJump_GetClassType_guard != -1)
-        return MovementMessageJump_GetClassType_static_data;
-    MovementMessageJump_GetClassType_static_data = BSCRC32_GenerateCRC_e2240(&MovementMessageJump_GetClassType_static_data, "MovementMessageJump", 0);
-    crt_Init_thread_footer(&MovementMessageJump_GetClassType_guard);
-    return MovementMessageJump_GetClassType_static_data;
+    static const unsigned type = BSCRC32_HashInline("MovementMessageJump");
+    return type;
 }
 
 // sub_14121b410  name: MovementMessageJump::Read  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of MovementMessage; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
@@ -144,9 +128,7 @@ IPathFollowerAction* MovementMessageJump::GetPathFollowerActionInterface() {
 // sub_14121b4a0: reads float at source + 0x40, adds 1.0f, stores to *a3, returns true
 bool MovementMessageJump::Execute_14121b4a0(void* a2__p, float* out /* src: GUESS (medium) */) {
     SKD_FN(14121b4a0);
-    void* unusedArg /* src: GUESS (low) */ = (void*)this;
     const Struct_14121b4a0_a2* source = (const Struct_14121b4a0_a2*)a2__p;
-    (void)unusedArg;
     *out = source->unk40 + 1.0f;
     return true;
 }

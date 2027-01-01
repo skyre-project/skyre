@@ -195,20 +195,18 @@ BGSProcedureUseMagicExecState* BGSProcedureUseMagicExecState::Construct() {
 BSEventNotifyControl BGSProcedureUseMagicExecState::ProcessEvent(const TESSpellCastEvent* expected_ /* src: GUESS (low) */, BSTEventSourceT<TESSpellCastEvent>* a_eventSource) {
     SKD_FN(140490620);
     TESSpellCastEvent* expected = (TESSpellCastEvent*)expected_;  // EVID1 w10: the typed parameter, read as before
-    // `this` is the BSTEventSink sub-object at +0x8 (retail: BGSProcedureUseMagicExecState's vtable for BSTEventSink, slot 0x1); the object is `outer`
-    BGSProcedureUseMagicExecState* outer = reinterpret_cast<BGSProcedureUseMagicExecState*>(reinterpret_cast<char*>((&static_cast<BSTEventSinkT<TESSpellCastEvent>&>(*this))) - 0x8);
     RefHold guard;  // src: GUESS (medium)
     guard.p = 0;
     char* resolved = 0;  // src: GUESS (medium)
     // Handle at +0x3C is resolved into a counted ref; the ref is released by guard on return.
-    BSPointerHandleManagerInterface_GetSmartPointer(&outer->caster, &resolved);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->caster, &resolved);
     guard.p = resolved;
     if (resolved) {
-        MagicItem* cached = outer->magic;  // src: GUESS (low)
+        MagicItem* cached = this->magic;  // src: GUESS (low)
         if (cached) {
-            if (resolved == (char*)expected->object && (int)expected->spell == (int)cached->formID && outer->castingState == 6) {
-                --(*(unsigned short*)&outer->spellsToCast);
-                outer->castingState = 5;
+            if (resolved == (char*)expected->object && (int)expected->spell == (int)cached->formID && this->castingState == 6) {
+                --*(unsigned short*)&this->spellsToCast;
+                this->castingState = 5;
             }
         }
     }

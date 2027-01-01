@@ -19,6 +19,7 @@
 #include "types/BSShaderResourceManager.h"
 #include "types/BSBloodSplatterShaderProperty.h"
 #include "types/NiRefObject.h"
+#include "free_global_block.h"
 #include "skd_ints.h"
 
 namespace {
@@ -296,7 +297,7 @@ __forceinline void* MMAlloc(size_t sz) {
 }
 
 __forceinline void MMFree(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 struct NodeObj_14024cdd0 {

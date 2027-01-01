@@ -2033,24 +2033,20 @@ bool AIProcess::HasValidAnimatedHandIndex() {
 // sub_1406f3110: insert *a2 into small-array slot at this->[0x10]+0x400 (grow via sub_140ce0a20)
 void AIProcess::QueueAnimationAction(unsigned* srcValue /* src: GUESS (high) */) {
     SKD_FN(1406f3110);
-    try {
-        HighProcessData* subBlock = this->high;  // src: GUESS (medium) (pointer at this+0x10)
-        if (subBlock) {
-            Struct_1406f3110_arr* arr = (Struct_1406f3110_arr*)&subBlock->queuedAnimationActions;  // src: GUESS (medium) (small array at +0x400)
-            Functor allocator(((unsigned*)arr));  // src: GUESS (low)
-            // arr[0] low 31 bits = capacity, high bit = storage is heap
-            unsigned index = BSTArrayBase_AddUninitialized((unsigned*)arr + 4, (IAllocatorFunctor*)&allocator, *(unsigned*)arr & 0x7FFFFFFFu, 4);  // src: GUESS (low)
-            if (index != 0xFFFFFFFFu) {
-                unsigned* data;  // src: GUESS (medium) (inline vs heap storage)
-                if ((*(unsigned*)arr & 0x80000000u) == 0)
-                    data = (unsigned int*)arr->entries;
-                else
-                    data = (unsigned int*)&arr->entries;
-                data[index] = *srcValue;
-            }
+    HighProcessData* subBlock = this->high;  // src: GUESS (medium) (pointer at this+0x10)
+    if (subBlock) {
+        Struct_1406f3110_arr* arr = (Struct_1406f3110_arr*)&subBlock->queuedAnimationActions;  // src: GUESS (medium) (small array at +0x400)
+        Functor allocator(((unsigned*)arr));  // src: GUESS (low)
+        // arr[0] low 31 bits = capacity, high bit = storage is heap
+        unsigned index = BSTArrayBase_AddUninitialized((unsigned*)arr + 4, (IAllocatorFunctor*)&allocator, *(unsigned*)arr & 0x7FFFFFFFu, 4);  // src: GUESS (low)
+        if (index != 0xFFFFFFFFu) {
+            unsigned* data;  // src: GUESS (medium) (inline vs heap storage)
+            if ((*(unsigned*)arr & 0x80000000u) == 0)
+                data = (unsigned int*)arr->entries;
+            else
+                data = (unsigned int*)&arr->entries;
+            data[index] = *srcValue;
         }
-    } catch (...) {
-        throw;
     }
 }
 

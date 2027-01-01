@@ -169,7 +169,7 @@ struct BSLightingShaderProperty : public BSShaderProperty {
     clib::BSShaderPropertyLightData lightingLightData; // 138  BSShaderPropertyLightData
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD unsigned int LinkObject_141518970(NiStream* kStream /* name src: FO4_PDB */); // sub_141518970
+    SKD_METHOD void LinkObject_141518970(NiStream* kStream /* name src: FO4_PDB */); // sub_141518970
     SKD_METHOD BSLightingShaderProperty* Construct();           // sub_141518dd0
     SKD_METHOD void** Destruct();                       // sub_141518fc0
     SKD_METHOD void* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_14151d350

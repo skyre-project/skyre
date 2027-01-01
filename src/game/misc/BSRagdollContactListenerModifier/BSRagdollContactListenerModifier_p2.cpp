@@ -15,6 +15,7 @@
 #include "types/hkbBoneIndexArray.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_140bb2500_list: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -25,15 +26,6 @@ struct Struct_140bb2500_list {
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140bb2500_list) == 0x40, "Struct_140bb2500_list layout");
-}
-
-namespace {
-// Struct_140bb2500_this: the part of an object this function uses; src: SHAPE (a view, used as BSRagdollContactListenerModifier by the code it comes from or goes to, field names from there)
-struct Struct_140bb2500_this {
-    unsigned char _pad_0[0x50];
-    unsigned char __vftable_hkpContactListener_[0x8];  // 50  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140bb2500_this) == 0x58, "Struct_140bb2500_this layout");
 }
 
 namespace {
@@ -163,18 +155,6 @@ struct Struct_140bb2470_ctx {
 };
 static_assert(sizeof(Struct_140bb2470_ctx) == 0x30, "Struct_140bb2470_ctx layout");
 }
-namespace {
-// Struct_140bb2470_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bb2470_self {
-    unsigned char _pad_0[0x20];
-    char hasExternalContact;  // 20  src: GUESS (low)
-    unsigned char _pad_21[0x7];
-    long long bodies;                    // 28  src: GUESS (low)
-    int bodyCount;                          // 30  src: GUESS (low)
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_140bb2470_self) == 0x38, "Struct_140bb2470_self layout");
-}
 
 // sub_140bb2500  name: BSRagdollContactListenerModifier::attachListener  // src: LE_MAP (?attachListener@BSRagdollContactListenerModifier@@QAEXABVhkbContext@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.6, gap 10.1)
 // sub_140bb2500 -- collect child objects referenced by an index list into the array at +0x78 (addref, init, push)
@@ -202,7 +182,7 @@ void BSRagdollContactListenerModifier::attachListener(RagdollContactModifierHold
                         child->collidable.broadPhaseHandle.objectQualityType = 9;
                         if (child->world != nullptr) hkpWorld_updateCollisionFilterOnEntity(child->world, child, 0, 1);
                     }
-                    child->AddContactListener(((Struct_140bb2500_this*)this)->__vftable_hkpContactListener_);  // hkpEntity::AddContactListener
+                    child->AddContactListener(&this->__vftable_hkpContactListener_);  // hkpEntity::AddContactListener
                     child->AddReference();  // hkReferencedObject::AddReference
                     if (this->ragdollRigidBodiesSize == (this->ragdollRigidBodiesCapacityAndFlags & 0x3fffffff)) hkArrayUtil_reserveMore(vtbl_1420bce08, &this->ragdollRigidBodiesData, 8);
                     *(char**)(this->ragdollRigidBodiesData + (long long)*(int*)&this->ragdollRigidBodiesSize * 8) = (char*)child;
@@ -480,28 +460,28 @@ bool BSRagdollContactListenerModifier::isValid(void* a2__p) {
 // sub_140bb2470  name: BSRagdollContactListenerModifier::contactPointCallback  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of hkpContactListener; the LE vtable of the class has the same number of slots and this function there; 3 of 5 other sourced functions in this slot have the name; CommonLib: ContactPointCallback)
 long long BSRagdollContactListenerModifier::contactPointCallback(void* ctx__p) {
     SKD_FN(140bb2470);
-    Struct_140bb2470_self* self = (Struct_140bb2470_self*)this;
+    const WholeObject<BSRagdollContactListenerModifier, 0x50> self(this);  // called through the hkpContactListener part at 50
     Struct_140bb2470_ctx* ctx /* src: GUESS (low) */ = (Struct_140bb2470_ctx*)ctx__p;
     long long entry = ctx->contactPoint;  // src: GUESS (low)
     if (((Struct_140bb2470_entry*)entry)->distance < 0.0f) {
-        int idx = self->bodyCount - 1;  // src: GUESS (low)
+        int idx = (int)self->ragdollRigidBodiesSize - 1;  // src: GUESS (low)
         long long key = ctx->bodyA;  // src: GUESS (low)
         if (idx < 0) goto set;
         {
-            entry = self->bodies;
+            entry = self->ragdollRigidBodiesData;
             long long* slot = (long long*)entry + idx;  // src: GUESS (low)
             long long remaining = idx;  // src: GUESS (low)
             while (*slot != key) {
                 --idx;
                 --slot;
                 if (--remaining < 0) {
-                    self->hasExternalContact = 1;
+                    self->throwEvent = 1;
                     return entry;
                 }
             }
         }
         if (idx == -1) goto set;
-        idx = self->bodyCount - 1;
+        idx = (int)self->ragdollRigidBodiesSize - 1;
         if (idx < 0) goto set;
         {
             long long remaining = idx;  // src: GUESS (low)
@@ -510,14 +490,14 @@ long long BSRagdollContactListenerModifier::contactPointCallback(void* ctx__p) {
                 --idx;
                 --slot;
                 if (--remaining < 0) {
-                    self->hasExternalContact = 1;
+                    self->throwEvent = 1;
                     return entry;
                 }
             }
         }
         if (idx == -1) {
         set:
-            self->hasExternalContact = 1;
+            self->throwEvent = 1;
         }
     }
     return entry;  // src: GUESS (low)

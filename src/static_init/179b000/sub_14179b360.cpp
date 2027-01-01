@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_143244d70;
 
-extern "C" void sub_14179b360() {
-    try {
-        event_source::DestroyAtExit(PlayerCharacter_GetPickupStaticData_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_14179b360() throw(...) {
+    event_source::DestroyAtExit(PlayerCharacter_GetPickupStaticData_static_data);
 }

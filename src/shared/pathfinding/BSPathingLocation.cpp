@@ -1227,23 +1227,22 @@ __int64 BSPathingLocation::Read(PathingStreamLoadGame* aStream /* name src: FO4_
 void BSPathingLocation::Write(PathingStreamSaveGame* aStream /* name src: FO4_PDB */) {
     SKD_FN(1411b8320);
     Struct_1411b8320* self = (Struct_1411b8320*)this;
-    Struct_1411b8320* fields = self;  // src: GUESS (medium)
-    aStream->DoWrite_1(fields->unk00);
-    aStream->DoWrite_1(fields->unk04);
-    aStream->DoWrite_1(fields->unk08);
-    if (fields->pathingCell) {
-        unsigned value = (*(unsigned (**)(void*))(*(char**)fields->pathingCell + 0x8))(fields->pathingCell);  // src: GUESS (low)
+    aStream->DoWrite_1(this->location.x);
+    aStream->DoWrite_1(this->location.y);
+    aStream->DoWrite_1(this->location.z);
+    if (this->pathingCell) {
+        unsigned value = (*(unsigned (**)(void*))(*(char**)this->pathingCell + 0x8))(this->pathingCell);  // src: GUESS (low)
         aStream->DoWrite_4(value);
-        ((BSPathingCell*)fields->pathingCell)->Write(aStream);
+        ((BSPathingCell*)this->pathingCell)->Write(aStream);
     } else {
         aStream->DoWrite_4(0);
     }
     unsigned field = 0;  // src: GUESS (low)
-    unsigned* ptr = (unsigned int*)fields->unk10;  // src: GUESS (low)
+    unsigned* ptr = (unsigned int*)this->navMesh;  // src: GUESS (low)
     if (ptr)
         field = *ptr;
     ((void (*)(void*, unsigned))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWriteNumericID)(aStream, field);
-    ((void (*)(void*, unsigned short))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_6)(aStream, fields->unk28);
-    ((void (*)(void*, unsigned char))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_8)(aStream, fields->unk2A);
-    return ((void (*)(void*, unsigned char))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_8)(aStream, fields->unk2B);
+    ((void (*)(void*, unsigned short))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_6)(aStream, this->triangle);
+    ((void (*)(void*, unsigned char))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_8)(aStream, this->flags);
+    return ((void (*)(void*, unsigned char))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_8)(aStream, this->clientData);
 }

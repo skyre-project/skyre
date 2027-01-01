@@ -42,13 +42,6 @@ struct Struct_140002fc4_settings {
 };
 static_assert(offsetof(Struct_140002fc4_settings, checkFlags) == 0x418, "checkFlags offset");
 
-// Struct_140002fc4_base: the part of CXAPOBase this function uses; src: SHAPE (a view of the base, unk<offset> for the rest)
-struct Struct_140002fc4_base {
-    unsigned char _pad_0[0x8];
-    Struct_140002fc4_settings* settings;  // 08  // src: GUESS (medium) (XAPO settings pointer)
-};
-static_assert(offsetof(Struct_140002fc4_base, settings) == 0x8, "settings offset");
-
 // Compares one 16-bit field; on a mismatch the result becomes the error and, when committing, the target takes the source value.
 __forceinline void CheckWord(unsigned short& field, unsigned short value, int commit, long& result) {
     if (field != value) {
@@ -100,19 +93,18 @@ unsigned int CXAPOBase::Release() {
 // Any mismatch gives AUDCLNT_E_UNSUPPORTED_FORMAT; when commit is set, the target is overwritten with the source value.
 long CXAPOBase::ValidateFormatPair(void* source__p, void* target__p, int commit /* src: GUESS (high) */) {
     SKD_FN(140002fc4);
-    Struct_140002fc4_base* self /* src: GUESS (high) */ = (Struct_140002fc4_base*)this;
     const Struct_140002fc4_format* source /* src: GUESS (high) */ = (const Struct_140002fc4_format*)source__p;
     Struct_140002fc4_format* target /* src: GUESS (high) */ = (Struct_140002fc4_format*)target__p;
     long result = 0;
 
     // The flags are read again for every check: a write to the target may change them.
-    if (self->settings->checkFlags & kCheckChannels)
+    if (((Struct_140002fc4_settings*)this->settings)->checkFlags & kCheckChannels)
         CheckWord(target->channels, source->channels, commit, result);
 
-    if (self->settings->checkFlags & kCheckSampleRate)
+    if (((Struct_140002fc4_settings*)this->settings)->checkFlags & kCheckSampleRate)
         CheckDword(target->samplesPerSec, source->samplesPerSec, commit, result);
 
-    if (self->settings->checkFlags & kCheckBitsAndValid) {
+    if (((Struct_140002fc4_settings*)this->settings)->checkFlags & kCheckBitsAndValid) {
         CheckWord(target->bitsPerSample, source->bitsPerSample, commit, result);
 
         if (source->formatTag == kFormatExtensible) {

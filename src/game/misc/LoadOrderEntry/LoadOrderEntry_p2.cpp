@@ -13,6 +13,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -156,7 +157,7 @@ long long LoadOrderEntry::Construct_141601360(void* parent /* src: GUESS (medium
     BSString_Set_0d710((BSStr*)(data + 0x80), fallback, 0);
     char* heldStr = *(char**)&vecTmp;  // src: GUESS (medium) heap buffer to release
     if (heldStr) {
-        MemoryManager::Instance().Deallocate(heldStr, false);
+        FreeGameBlock(heldStr);
     }
 
     ((Struct_141601360_data*)data)->unkE2 = flag;
@@ -300,7 +301,7 @@ long long LoadOrderEntry::Construct_141601360(void* parent /* src: GUESS (medium
 
     const char* oldLabel = *labelPtr;  // src: GUESS (medium) previous label to release
     if (oldLabel) {
-        MemoryManager::Instance().Deallocate((void*)oldLabel, false);
+        FreeGameBlock((void*)oldLabel);
         *labelPtr = nullptr;
     }
     return (long long)this;

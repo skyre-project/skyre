@@ -111,7 +111,6 @@ struct NiPSysFieldModifier : public NiPSysModifier {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long CopyFields(char* dst /* src: GUESS (medium) */, void* ctx /* src: GUESS (low) */); // sub_140fc0dc0
     SKD_METHOD NiPSysFieldModifier* Construct_140fc1110(const char* name /* src: GUESS (medium) */, __int64 value30 /* src: GUESS (low) */, float value38 /* src: GUESS (low) */, int value3C /* src: GUESS (low) */, char value40 /* src: GUESS (low) */, float value44 /* src: GUESS (low) */); // sub_140fc1110
-    SKD_METHOD long long ProcessClone(NiCloningProcess* table /* src: GUESS (medium) */);     // sub_140fc11c0
     SKD_METHOD NiPSysFieldModifier* Construct_140fc12a0(); // sub_140fc12a0
     SKD_METHOD NiPSysFieldModifier* DeletingDtor(unsigned int flags);       // sub_140fc12e0
 };

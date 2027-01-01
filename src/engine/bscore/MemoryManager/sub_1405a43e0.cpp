@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -85,9 +86,9 @@ extern "C" long long sub_1405a43e0(MemoryManager* self /* src: GUESS (medium) */
     } else {
         bufBase = (long long)ctx[3];
     }
-    MemoryManager::Instance().Deallocate((void*)bufBase, false);
-    MemoryManager::Instance().Deallocate(ctx[2], false);
-    MemoryManager::Instance().Deallocate(ctx[1], false);
+    FreeGameBlock((void*)bufBase);
+    FreeGameBlock(ctx[2]);
+    FreeGameBlock(ctx[1]);
 L22:
     // Optional vertical flip: swap rows pairwise, then each pixel's bytes in place.
     if (g_stbi_load_and_postprocess_8bit_int && retval) {

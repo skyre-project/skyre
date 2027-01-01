@@ -9,16 +9,12 @@ struct Struct_14010d970_self {
 };
 static_assert(sizeof(Struct_14010d970_self) == 0x18, "Struct_14010d970_self layout");
 }
-extern "C" void ClearRecordPool(void** v, bool release);  // 14010db70
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void ClearRecordPool(void** v, bool release) throw(...);  // 14010db70
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
 extern "C" void sub_14010d970(Struct_14010d970_self* self) noexcept {
-  try {
-    ClearRecordPool((void**)self, true);
-    BSTArrayBase_dtor_e0ca0((char*)&self->count);
-  } catch (...) {
-    throw;
-  }
+ClearRecordPool((void**)self, true);
+BSTArrayBase_dtor_e0ca0((char*)&self->count);
   BSTArrayHeapAllocator_dtor(self);
 }

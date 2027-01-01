@@ -2,6 +2,7 @@
 // sub_1414a1290: if inline/heap array at +8 is non-null, release each non-null entry via sub_140cde6a0, then sub_140ce2900(a1) and zero count at +0x38; tail-calls nullsub.
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -33,7 +34,7 @@ extern "C" void sub_1414a1290(int* rec /* src: GUESS (medium) (record with flag 
             do {
                 void* entry = *cursor;  // src: GUESS (medium)
                 if (entry) {
-                    MemoryManager::Instance().Deallocate(entry, false);  // MemoryManager::Deallocate
+                    FreeGameBlock(entry);  // MemoryManager::Deallocate
                 }
                 cursor += 2;  // entries are two pointers wide
                 --remaining;

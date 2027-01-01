@@ -762,8 +762,8 @@ void ModelLoader::Destruct_140195680() {
     }
     BSTHashMap_Clear_9acd0((char*)&self->unk70[0]);
     u64 ignoredKey;  // src: GUESS (low)
-    BSTHashMap_VisitAndClear((char*)&self->unk40[0], (void*)EmptyFunction_9cf60, true, ignoredKey);
-    BSTHashMap_VisitAndClear((char*)&self->unk10[0], (void*)EmptyFunction_9cf60, true, ignoredKey);
+    BSTHashMap_VisitAndClear((char*)&self->delayedQueueTable[0], (void*)EmptyFunction_9cf60, true, ignoredKey);
+    BSTHashMap_VisitAndClear((char*)&self->queuedReferencesTable[0], (void*)EmptyFunction_9cf60, true, ignoredKey);
     (*(void**)&ModelLoader_pInstance) = 0;
 }
 
@@ -929,14 +929,14 @@ void ModelLoader::QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, u
             tls_memContext = MC_GAME_REF;
         }
 
-        sub_140199db0((long long)&((ModelLoader*)this)->unk10[0], keyBuf, &modelHandle, &obSlots[0]);
+        sub_140199db0((long long)&((ModelLoader*)this)->queuedReferencesTable[0], keyBuf, &modelHandle, &obSlots[0]);
         ref->modelState = 1;
         if (deferFlag == 0 ||
             GetCurrentThreadId() != ((Struct_140195c90_DAT_143230530*)appMain)->mainThreadID ||
             ((Struct_140195c90_DAT_14219e5c0*)UI_pInstance)->numPausesGame != 0)
             QueuedFile_QueueMe(model);
         else
-            sub_140199db0((long long)&((ModelLoader*)this)->unk40[0], keyBuf, &modelHandle, &obSlots[1]);
+            sub_140199db0((long long)&((ModelLoader*)this)->delayedQueueTable[0], keyBuf, &modelHandle, &obSlots[1]);
 
         if (ref->parentCell != nullptr) {
             sub_1402c9740(ref->parentCell);  // retail 0x140195fce: rcx = ref+0x60
@@ -1089,7 +1089,7 @@ void ModelLoader::CancelReferencesForCell(TESObjectCELL* cell /* src: GUESS (med
                 eraseIt[0] = entry;
                 eraseIt[1] = bucketEnd;
                 u64 eraseOut[2];  // src: GUESS (medium) iterator returned by the erase
-                BSTScatterTable_EraseIterator(&manager->unk10[0], eraseOut, eraseIt);  // src: GUESS (low)
+                BSTScatterTable_EraseIterator(&manager->queuedReferencesTable[0], eraseOut, eraseIt);  // src: GUESS (low)
                 cursor = (u64*)eraseOut[0];
                 bucketEnd = (u64*)eraseOut[1];
             }
@@ -1188,17 +1188,13 @@ unsigned long long ModelLoader::UpdateQueuedReferencePriorities(void* arg__p) {
     Opaque_1401966e0_arg* arg /* src: GUESS (low) */ = (Opaque_1401966e0_arg*)arg__p;
     unsigned long long result;  // src: GUESS (high)
     unsigned* lock = &self->lockReferences;  // src: GUESS (medium)
-    try {
-        // BSReadWriteLock::LockForRead
-        BSReadWriteLock_LockForRead(lock);
-        Opaque_1401966e0_arg* argCopy = arg;  // src: GUESS (low)
-        result = sub_1401998c0(&self->unk10, &argCopy);
-        if (lock) {
-            // BSReadWriteLock::UnlockForRead
-            BSReadWriteLock_UnlockForRead(lock);
-        }
-    } catch (...) {
-        throw;
+    // BSReadWriteLock::LockForRead
+    BSReadWriteLock_LockForRead(lock);
+    Opaque_1401966e0_arg* argCopy = arg;  // src: GUESS (low)
+    result = sub_1401998c0(&self->queuedReferencesTable, &argCopy);
+    if (lock) {
+        // BSReadWriteLock::UnlockForRead
+        BSReadWriteLock_UnlockForRead(lock);
     }
     return result;
 }
@@ -1289,7 +1285,7 @@ bool ModelLoader::UpdateReferencesToQueue() {
         }
         QueuedFile_QueueMe(nv);
         long long itbuf[2];  // src: GUESS (medium) -- scratch output of the iterator advance
-        BSTScatterTable_EraseIterator(&queue->unk40[0], itbuf, iter);
+        BSTScatterTable_EraseIterator(&queue->delayedQueueTable[0], itbuf, iter);
         iter[0] = (long long*)itbuf[0];
         iter[1] = (long long*)itbuf[1];
         heldObj = nv;
@@ -1310,19 +1306,15 @@ __int64 ModelLoader::RemoveReferenceFromMap(int* key /* src: GUESS (medium) */) 
     SKD_FN(140196cc0);
     ModelLoader* self /* src: GUESS (high) */ = this;
     __int64 lockedResult;  // src: GUESS (medium) value returned by the wrapped call
-    try {
-        Struct_140196cc0_tls* tls = (Struct_140196cc0_tls*)((char**)__readgsqword(0x58))[(*(unsigned int*)&g_tls_index)];  // src: GUESS (medium) per-thread state block
-        lockedResult = (__int64)tls;
-        // per-thread flag at +0x5d0 gates the locked call
-        if (tls->isLockNeeded) {
-            char* lock = (char*)&self->lockReferences;  // src: GUESS (medium) lock embedded in self
-            ((void (*)(void* lock /* src: GUESS (high) */))BSReadWriteLock_LockForWrite)(lock);
-            lockedResult = BSTHashMap_Remove_9dfa0(&self->queuedReferences, key);  // src: GUESS (low)
-            if (lock)
-                ((void (*)(void* lock /* src: GUESS (high) */))BSReadWriteLock_UnlockForWrite)(lock);
-        }
-    } catch (...) {
-        throw;
+    Struct_140196cc0_tls* tls = (Struct_140196cc0_tls*)((char**)__readgsqword(0x58))[(*(unsigned int*)&g_tls_index)];  // src: GUESS (medium) per-thread state block
+    lockedResult = (__int64)tls;
+    // per-thread flag at +0x5d0 gates the locked call
+    if (tls->isLockNeeded) {
+        char* lock = (char*)&self->lockReferences;  // src: GUESS (medium) lock embedded in self
+        ((void (*)(void* lock /* src: GUESS (high) */))BSReadWriteLock_LockForWrite)(lock);
+        lockedResult = BSTHashMap_Remove_9dfa0(&self->queuedReferences, key);  // src: GUESS (low)
+        if (lock)
+            ((void (*)(void* lock /* src: GUESS (high) */))BSReadWriteLock_UnlockForWrite)(lock);
     }
     return lockedResult;  // src: GUESS (low)
 }
@@ -1698,16 +1690,15 @@ void ModelLoader::GetOrCreateCollection(s64* srcRef /* src: GUESS (low) */, Queu
 // Clears thread-state flag, optionally releases the owner semaphore, and zeroes global slots.
 IOManager* ModelLoader::ResetThreadState() {
     SKD_FN(140196be0);
-    Struct_1401952c0* self /* src: GUESS (high) */ = (Struct_1401952c0*)this;
-    ((Struct_140196be0_unkB0*)self->backgroundThread)->exit = 1;
-    BackgroundProcessThread* lockState = (BackgroundProcessThread*)self->backgroundThread;  // src: GUESS (medium)
+    ((Struct_140196be0_unkB0*)this->backgroundProcessThread)->exit = 1;
+    BackgroundProcessThread* lockState = (BackgroundProcessThread*)this->backgroundProcessThread;  // src: GUESS (medium)
     DWORD ownerThreadId = lockState->threadID;  // src: GUESS (medium)
     // Only release the semaphore when called from a different thread than the owner.
     if (ownerThreadId != GetCurrentThreadId()) {
         SignalWorkerThread_At50(lockState);
         ReleaseSemaphore(lockState->semaphoreHandle, 1, nullptr);
     }
-    ((void (*)(void* lockState /* src: GUESS (low) */))BSThread_Close)(self->backgroundThread);
+    ((void (*)(void* lockState /* src: GUESS (low) */))BSThread_Close)((SynchronizedPriorityQueue*)this->backgroundProcessThread);
     IOManager* global = pIOManager;  // src: GUESS (medium)
     if (global) {
         global->taskProcessedCallback = nullptr;
@@ -1727,16 +1718,12 @@ IOManager* ModelLoader::ResetThreadState() {
 unsigned ModelLoader::GetPendingCount() {
     SKD_FN(140196ff0);
     Struct_140196ff0_self* self /* src: GUESS (high) */ = (Struct_140196ff0_self*)this;
-    try {
-        char* lockPtr = (char*)&self->lockReferences;  // src: GUESS (medium) lock at +0x98, passed to lock/unlock
-        BSReadWriteLock_LockForRead(lockPtr);
-        unsigned delta = self->queuedCount - self->processedCount;  // src: GUESS (medium) difference of two counters
-        if (lockPtr)
-            BSReadWriteLock_UnlockForRead(lockPtr);
-        return delta;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    char* lockPtr = (char*)&self->lockReferences;  // src: GUESS (medium) lock at +0x98, passed to lock/unlock
+    BSReadWriteLock_LockForRead(lockPtr);
+    unsigned delta = self->queuedCount - self->processedCount;  // src: GUESS (medium) difference of two counters
+    if (lockPtr)
+        BSReadWriteLock_UnlockForRead(lockPtr);
+    return delta;  // src: GUESS (low)
 }
 
 // sub_140197050  name: ModelLoader::GetAvailableCount  // src: GUESS (confidence: low) (takes read lock at this+0xA0, returns this[0x74]-this[0x78], unlocks; owner class unknown)

@@ -123,8 +123,8 @@ struct HkObj {
     static void operator delete(void*, size_t) noexcept {}
 };
 }
-extern "C" long long bhkBinaryAction_LoadBinary(bhkBinaryAction*, NiStream*);  // 1410ed830
-extern "C" __int64 bhkBinaryAction_SaveBinary(bhkBinaryAction* action /* src: GUESS (medium) */, NiStream* stream);  // 1410ed970
+extern "C" void bhkBinaryAction_LoadBinary(bhkBinaryAction*, NiStream*);  // 1410ed830
+extern "C" void bhkBinaryAction_SaveBinary(bhkBinaryAction* action /* src: GUESS (medium) */, NiStream* stream);  // 1410ed970
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 namespace {
@@ -275,10 +275,10 @@ long long bhkSpringAction::Init_1410c0ea0(char* data /* src: GUESS (low) */) {
 
 // sub_1410c0ff0  name: bhkSpringAction::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
 // body: MUDCRAB (unmapped/support/Obj10c0ff0.cpp)
-unsigned int bhkSpringAction::SwapDataEndian(NiStream* input /* src: GUESS (low) */) {
+void bhkSpringAction::LoadBinary_1410c0ff0(NiStream* input /* src: GUESS (low) */) {
     SKD_FN(1410c0ff0);
     // base-class load (bhkBinaryAction::LoadBinary) runs first
-    long long loadResult = bhkBinaryAction_LoadBinary(this, input);  // src: GUESS (medium)
+    bhkBinaryAction_LoadBinary(this, input);
     if (input->sourceIsLittleEndian != 1) {
         char scratch;  // src: GUESS (low)
         // data block is stored big-endian; swap each dword in place
@@ -293,17 +293,15 @@ unsigned int bhkSpringAction::SwapDataEndian(NiStream* input /* src: GUESS (low)
         data[0xF] = _byteswap_ulong(data[0xF]);
         data[0x10] = _byteswap_ulong(data[0x10]);
         data[0x11] = _byteswap_ulong(data[0x11]);
-        return data[0x12] = _byteswap_ulong(data[0x12]);  // src: GUESS (medium)
+        data[0x12] = _byteswap_ulong(data[0x12]);  // src: GUESS (medium)
     }
-    return loadResult;  // src: GUESS (low)
 }
 
 // sub_1410c1090  name: bhkSpringAction::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
-__int64 bhkSpringAction::ByteSwapStreamData(NiStream* stream /* src: GUESS (medium) */) {
+void bhkSpringAction::SaveBinary_1410c1090(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(1410c1090);
     unsigned int* blockData;  // src: GUESS (low) (block pointer returned by Unk_2F)
     unsigned int* blockDataCopy;  // src: GUESS (low) (same pointer, kept across the base call)
-    __int64 baseResult;  // src: GUESS (medium) (return value of the base-class call)
     char blockSizeOut;  // src: GUESS (low) (out-parameter of Unk_2F)
     blockData = (unsigned int*)this->CreateCinfo((bool*)&blockSizeOut);
     blockDataCopy = blockData;
@@ -321,7 +319,7 @@ __int64 bhkSpringAction::ByteSwapStreamData(NiStream* stream /* src: GUESS (medi
         blockData[0x11] = _byteswap_ulong(blockData[0x11]);
         blockData[0x12] = _byteswap_ulong(blockData[0x12]);
     }
-    baseResult = bhkBinaryAction_SaveBinary(this, stream);  // src: GUESS (low)
+    bhkBinaryAction_SaveBinary(this, stream);
     /* swap back after the base call; the last field is stored back as a 32-bit value */
     if (*(unsigned char*)((__int64)stream + 0x20C) != 1) {
         blockDataCopy[8] = _byteswap_ulong(blockDataCopy[8]);
@@ -334,10 +332,8 @@ __int64 bhkSpringAction::ByteSwapStreamData(NiStream* stream /* src: GUESS (medi
         blockDataCopy[0xF] = _byteswap_ulong(blockDataCopy[0xF]);
         blockDataCopy[0x10] = _byteswap_ulong(blockDataCopy[0x10]);
         blockDataCopy[0x11] = _byteswap_ulong(blockDataCopy[0x11]);
-        baseResult = _byteswap_ulong(blockDataCopy[0x12]);
-        blockDataCopy[0x12] = baseResult;
+        blockDataCopy[0x12] = _byteswap_ulong(blockDataCopy[0x12]);
     }
-    return baseResult;  // src: GUESS (low)
 }
 
 // sub_1410c1380  name: bhkSpringAction::~bhkSpringAction  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkSpringAction, by order between named slots)

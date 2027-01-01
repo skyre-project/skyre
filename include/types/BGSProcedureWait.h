@@ -66,7 +66,7 @@ struct BGSProcedureWait : public BGSProcedureTyped {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char Process(char** arContext /* name src: FO4_PDB */); // sub_140494500
     SKD_METHOD BGSProcedureWait* DeletingDtor(unsigned int flags);       // sub_140494910
-    static SKD_METHOD unsigned int InitSDM();           // sub_140494620
+    static SKD_METHOD void InitSDM();           // sub_140494620
 };
 
 static_assert(sizeof(BGSProcedureWait) == 0x38, "BGSProcedureWait layout");

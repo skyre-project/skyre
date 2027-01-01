@@ -8,6 +8,7 @@
 #include <stddef.h>
 #include "skd_ints.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 namespace {
 // Struct_140f0e540_unk48: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -39,16 +40,6 @@ namespace {
 struct Struct_140f0e540_record;
 }
 namespace {
-// Struct_140f0e540_records: a record only this function uses, as far as it is known; src: SHAPE (used as NiSkinData by the code it comes from or goes to, field names from there)
-struct Struct_140f0e540_records {
-    unsigned char _pad_0[0x50];
-    Struct_140f0e540_record* boneData;     // 50
-    unsigned int bones;                 // 58
-    unsigned char _pad_5C[0x4];
-};
-static_assert(sizeof(Struct_140f0e540_records) == 0x60, "Struct_140f0e540_records layout");
-}
-namespace {
 // Struct_140f0e540_srcEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f0e540_srcEntry {
     unsigned short vertexIndex;  // 00  src: GUESS (medium)
@@ -75,9 +66,8 @@ extern "C" __declspec(dllimport) void qsort(void* base, size_t num, size_t size,
 // Sorts each 0x58-byte record's (key,value) array, merges runs of equal keys by summing floats, and reallocates the array.
 void NiSkinData::SortAndMergeBoneData() {
     SKD_FN(140f0e540);
-    Struct_140f0e540_records* records /* src: GUESS (low) */ = (Struct_140f0e540_records*)this;
-    for (unsigned recordIdx = 0; recordIdx < records->bones; ++recordIdx) {  // src: GUESS (medium)
-        Struct_140f0e540_record* record = &records->boneData[recordIdx];  // src: GUESS (medium)
+    for (unsigned recordIdx = 0; recordIdx < this->bones; ++recordIdx) {  // src: GUESS (medium)
+        Struct_140f0e540_record* record = &((Struct_140f0e540_record*)this->boneData)[recordIdx];  // src: GUESS (medium)
         qsort(record->merged, record->weightCount, 8, CompareIndices_0dfd0);
         unsigned uniqueCount = 1;  // src: GUESS (medium)
         unsigned keyCount = record->weightCount;  // src: GUESS (medium)
@@ -137,7 +127,7 @@ void NiSkinData::SortAndMergeBoneData() {
                 } while (outLeft);
             }
             Opaque_140f0e540_oldArray* oldArray = (Opaque_140f0e540_oldArray*)record->merged;  // src: GUESS (medium)
-            MemoryManager::Instance().Deallocate(oldArray, false);
+            FreeGameBlock(oldArray);
             record->merged = merged;
             record->weightCount = uniqueCount;
         }

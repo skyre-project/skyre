@@ -15,6 +15,7 @@
 #include "skd_ints.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_140f002d0_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -82,14 +83,7 @@ extern "C" NiObject* NiStream_ResolveLinkID(NiStream* p);  // 140ee5310
 struct BSStringPool__Entry;
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);  // 14173dc40
-extern "C" int DAT_14219e548;
-extern "C" char* DAT_14219e540;
-extern "C" char DAT_141b58020[];
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct FixedStr {
     char* p;
@@ -190,15 +184,8 @@ void NiDefaultAVObjectPalette::LoadBinary(NiStream* stream /* src: GUESS (high) 
             stream->LoadCStringAsFixedString(&entryName.p);
             NiObject* object = NiStream_ResolveLinkID(stream);  // src: GUESS (medium)
             // Lazy-init guard for the magic-static empty string.
-            if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-                if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-                    BSFixedString_ctor_b0f90(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-                    crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
-                    crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-                }
-            }
-            if (entryName.p != PathFollowerStatePlayIdle_LoadGame_static_BSFixedString) {
+            BSFixedString* emptyString = QEmptyString<BSFixedString>();
+            if (entryName.p != (*(void**)emptyString)) {
                 if (object)
                     this->SetAVObject(&entryName.p, (NiAVObject*)object);
             }
@@ -208,8 +195,7 @@ void NiDefaultAVObjectPalette::LoadBinary(NiStream* stream /* src: GUESS (high) 
 }
 
 // sub_140effcf0  name: NiDefaultAVObjectPalette::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary([[maybe_unused]] NiStream& a_stream) override)
-// sub_140effcf0: emits entry-array records via a2 vtable (+0x60), dispatching per-entry helpers.
-long long NiDefaultAVObjectPalette::SaveBinary(long long* stream__p /* src: GUESS (medium) */) {
+void NiDefaultAVObjectPalette::SaveBinary(long long* stream__p /* src: GUESS (medium) */) {
     NiStream* stream = (NiStream*)stream__p;
     SKD_FN(140effcf0);
     long long written;  // src: GUESS (medium)
@@ -256,7 +242,6 @@ long long NiDefaultAVObjectPalette::SaveBinary(long long* stream__p /* src: GUES
             while ((unsigned long long)entry < entryEnd && !entry->nextInChain);
         }
     }
-    return written;  // src: GUESS (low)
 }
 
 // sub_140effe40  name: NiDefaultAVObjectPalette::IsEqual  // src: COMMONLIB (vtable slot 0x1c: bool IsEqual(NiObject* a_object) override)

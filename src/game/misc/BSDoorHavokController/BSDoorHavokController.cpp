@@ -51,6 +51,7 @@ static_assert(sizeof(Struct_140737b60_cur) == 0x10, "Struct_140737b60_cur layout
 extern "C" char DAT_141922af0[];
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void* TESObjectREFR_FindReferenceFor3D(void* node);  // 1402eece0
 extern "C" char DAT_14331dd58[];
@@ -81,7 +82,6 @@ struct Struct_140737a70_v6 {
 };
 static_assert(sizeof(Struct_140737a70_v6) == 0x18, "Struct_140737a70_v6 layout");
 }
-extern "C" NiTimeController* NiTimeController_ctor(NiTimeController* self);
 extern "C" char DAT_143244348[];
 namespace {
 struct Struct_140737d40_unlinked;
@@ -96,21 +96,26 @@ static_assert(sizeof(Struct_140737d40_unlinked) == 0x10, "Struct_140737d40_unlin
 }
 extern "C" void LinkedList_ClearNodes(void* self);
 
+MADE_BY(NiTimeController, 0x48, 140ef8230);
+namespace made {
+namespace {
+struct BSDoorHavokController : NiTimeController {
+    char more[0x8];
+
+    __forceinline BSDoorHavokController() {
+        ::BSDoorHavokController* obj = (::BSDoorHavokController*)this;  // src: GUESS (low)
+        (*(void**)(obj)) = BSDoorHavokController_vftable;
+        obj->first = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140737940  name: BSDoorHavokController::CreateClone  // src: FO4_PDB (BSDoorHavokController::CreateClone, vttail_end sim 0.82)
 // sub_140737940: allocate and init a BSDoorHavokController (0x50 bytes), run follow-up init, clear flag bit 3.
 BSDoorHavokController* BSDoorHavokController::CreateClone(Opaque_140737940_initData* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140737940);
-    BSDoorHavokController* obj;  // src: GUESS (medium)
-    // one-time init of the memory manager, guarded by the flag
-    obj = (BSDoorHavokController*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (low)
-    if (obj) {
-        // NiTimeController base ctor, then install the BSDoorHavokController vtable
-        obj->Construct();  // src: GUESS (low)
-        (*(void**)(obj)) = BSDoorHavokController_vftable;
-        obj->first = 0;
-    } else {
-        obj = 0;
-    }
+    BSDoorHavokController* obj = (BSDoorHavokController*)new made::BSDoorHavokController;  // src: GUESS (low)
     this->CopyMembers(obj, (clib::BSTScatterTable*)kCloning);  // src: GUESS (low)
     // clear flag bit 3
     obj->flags &= 0xfff7;
@@ -227,6 +232,20 @@ unsigned int BSDoorHavokController::CopyMembers_1407379f0(BSDoorHavokController*
     return 0xFFF7u;
 }
 
+namespace made {
+namespace {
+struct BSDoorHavokController_2 : NiTimeController {
+    char more[0x8];
+
+    __forceinline BSDoorHavokController_2() {
+        Struct_140737a70_v6* newController = (Struct_140737a70_v6*)this;  // src: GUESS (confidence: medium)
+        newController->vtbl = BSDoorHavokController_vftable;
+        ((char*)newController)[0x48] = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140737a70  name: BSDoorHavokController::AttachController  // src: FO4_PDB (BSDoorHavokController::AttachController, Diaphora partial match (Local affinity, ratio 0.705), agrees with candidate rank 1)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140737a70: get-or-create BSDoorHavokController on a havok-bearing object and flag it.
@@ -247,14 +266,7 @@ void BSDoorHavokController::AttachController(TESObjectREFR* apDoor /* name src: 
         ((char*)controller)[0x48] = 1;
         return;
     }
-    Struct_140737a70_v6* newController = (Struct_140737a70_v6*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (confidence: medium)
-    if (newController) {
-        NiTimeController_ctor((NiTimeController*)newController);
-        newController->vtbl = BSDoorHavokController_vftable;
-        ((char*)newController)[0x48] = 0;
-    } else {
-        newController = 0;
-    }
+    Struct_140737a70_v6* newController = (Struct_140737a70_v6*)new made::BSDoorHavokController_2;  // src: GUESS (confidence: medium)
     ((BSDoorHavokController*)newController)->SetTarget(node);
     newController->flags |= 8;
     ((char*)newController)[0x48] = 1;

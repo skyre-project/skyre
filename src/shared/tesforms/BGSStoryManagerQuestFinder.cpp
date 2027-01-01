@@ -1,5 +1,6 @@
 // BGSStoryManagerQuestFinder: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSStoryManagerQuestFinder.h
+#include "singletons.h"
 #include "types/BGSStoryManagerTreeForm.h"
 #include "types/BGSStoryManagerBranchNode.h"
 #include "types/BGSStoryManagerTreeVisitor.h"
@@ -258,11 +259,7 @@ __forceinline bool CanRunAtRandom(BGSStoryManagerQuestFinder* finder, BGSStoryMa
 }
 
 __forceinline unsigned int Random(unsigned int limit) {
-    InitStaticOnce(&ImageSpaceEffectTemporalAA_Render_guard, [] {
-        MersenneTwister_ctor((char*)g_MersenneTwister);
-        crt_atexit(AtExit_SharedRandomGenerator);
-    });
-    return BSRandom_UnsignedInt(g_MersenneTwister, limit);
+    return BSRandom_UnsignedInt((unsigned*)QInstance<BSRandom>(), limit);
 }
 
 // Tries the children in random order until one starts or none is left.
@@ -473,18 +470,7 @@ unsigned int BGSStoryManagerQuestFinder::VisitBranchNode(BGSStoryManagerEventNod
             do {
                 if (validCount == 0)
                     break;
-                if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-                    InitGuard guard;
-                    crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-                    if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                        guard.g = &ImageSpaceEffectTemporalAA_Render_guard;
-                        MersenneTwister_ctor((char*)g_MersenneTwister);
-                        crt_atexit(AtExit_SharedRandomGenerator);
-                        guard.g = 0;
-                        crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-                    }
-                }
-                unsigned int pick = BSRandom_UnsignedInt(g_MersenneTwister, validCount);
+                unsigned int pick = BSRandom_UnsignedInt((unsigned*)QInstance<BSRandom>(), validCount);
                 unsigned int i = 0;
                 if (count != 0) {
                     char** arr = (char**)aNode->children.data;

@@ -112,7 +112,7 @@ struct NiFloatInterpolator : public NiKeyBasedInterpolator {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~NiFloatInterpolator();              // slot 000
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_140f61ba0
-    virtual SKD_METHOD NiObject* CreateClone(void* cloning) override; // slot 017  sub_140f611a0
+    virtual __declspec(noinline) NiObject* CreateClone(void* cloning) override; // slot 017  sub_140f611a0
     virtual void LoadBinary(NiStream* stream) override; // slot 018  retail: sub_140f61340
     virtual void LinkObject(NiStream* stream) override; // slot 019  retail: sub_140f613e0
     virtual SKD_METHOD bool RegisterStreamables(NiStream* stream) override; // slot 01A  sub_140f613f0
@@ -145,7 +145,7 @@ struct NiFloatInterpolator : public NiKeyBasedInterpolator {
     uint32_t pad2C;                           // 2C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD __int64 LoadBinary_140f61340(NiStream* stream); // sub_140f61340
+    SKD_METHOD void LoadBinary_140f61340(NiStream* stream); // sub_140f61340
     SKD_METHOD NiFloatInterpolator* Construct_140f615f0(NiFloatData* pkFloatData /* name src: FO4_PDB */); // sub_140f615f0
     SKD_METHOD NiFloatInterpolator* Construct_140f61650(float fPoseValue /* name src: FO4_PDB */); // sub_140f61650
     SKD_METHOD NiFloatInterpolator* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140f61b30

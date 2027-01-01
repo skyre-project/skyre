@@ -129,7 +129,7 @@ struct NiPSysGravityStrengthCtlr : public NiPSysModifierFloatCtlr {
     // flat union member was: const NiPSysGravityStrengthCtlr_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiPSysGravityStrengthCtlr* CreateClone(NiCloningProcess* data /* src: FO4_PDB */ /* src: GUESS (low) */);         // sub_140fb1020
+    __declspec(noinline) NiPSysGravityStrengthCtlr* CreateClone(NiCloningProcess* data /* src: FO4_PDB */ /* src: GUESS (low) */);         // sub_140fb1020
     SKD_METHOD NiPSysGravityStrengthCtlr* Construct_140fb1200(const char* name /* src: GUESS (low) */); // sub_140fb1200
     SKD_METHOD NiPSysGravityStrengthCtlr* NiParticle(); // sub_140fb1230
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* targetObj /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140fb1260

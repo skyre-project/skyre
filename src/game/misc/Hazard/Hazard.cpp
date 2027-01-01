@@ -80,15 +80,6 @@ struct Struct_1407ed910_self {
 static_assert(sizeof(Struct_1407ed910_self) == 0xE0, "Struct_1407ed910_self layout");
 }
 
-namespace {
-// Struct_1407ee700_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407ee700_self {
-    unsigned char _pad_0[0xAC];
-    unsigned int age;  // AC  src: GUESS (low) (field of Hazard)
-};
-static_assert(sizeof(Struct_1407ee700_self) == 0xB0, "Struct_1407ee700_self layout");
-}
-
 // Opaque_1407ed910_owner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407ed910_owner;
 
@@ -123,6 +114,7 @@ extern "C" void TESObjectREFR_SetObjectReference(char* self, void* v);  // 1402f
 extern "C" void TESObjectREFR_SetLocationOnReference(Obj* self, const float* pos);  // 1402f0ef0
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "second_base.h"
 extern "C" void TESObjectREFR_SetActorCause(char* self, long long);  // 140300c90
 extern "C" void NiPointer_Release_9adc0(void* p);  // 14019adc0
 extern "C" int BSModelDB_Request(const char* name, void* a, void* b, unsigned c);  // 140fc8e80
@@ -428,11 +420,11 @@ void Hazard::Revert(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_PDB */)
 // sub_1407ee700: if *a2 equals sub_1401544f0()->qword[+0x450], set bit 0x2 in *(a1+0xac); return 0.
 BSEventNotifyControl Hazard::ProcessEvent(BSAnimationGraphEvent* a_event /* src: GUESS (medium) */) {
     SKD_FN(1407ee700);
-    Struct_1407ee700_self* self /* src: GUESS (medium) */ = (Struct_1407ee700_self*)this;
+    const WholeObject<Hazard, 0x30> self(this);  // called through the BSTEventSink<BSAnimationGraphEvent> part at 30
     // Compare the event's first qword against the singleton's cached value at +0x450.
     unsigned long long expected = *(unsigned long long*)(&FixedStrings_GetSingleton()->endAnim);  // src: GUESS (medium)
     if (*((unsigned long long*)a_event) == expected)
-        self->age |= 2u;  // flag bit 0x2 on the object
+        self->flags |= 2u;  // flag bit 0x2 on the object
     return BSEventNotifyControl::kContinue;
 }
 

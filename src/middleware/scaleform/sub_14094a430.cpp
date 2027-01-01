@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -135,7 +136,7 @@ extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (
             newBuffer = (char*)object->buffer;
         }
         if (unk00 != newBuffer && unk00) {
-            MemoryManager::Instance().Deallocate(unk00, false);
+            FreeGameBlock(unk00);
         }
     }
 

@@ -156,7 +156,6 @@ struct TagScope {
 };
 }
 struct MemoryManager;
-typedef int (*StreamReadFn)(char*, void*, unsigned int, void*, int);
 extern "C" char* BSEffectShaderMaterial_ctor(void* p);  // 1415560a0
 extern "C" void BSShaderProperty_LoadBinary_e74e0(BSShaderProperty* a, NiStream* b, char* c);  // 1414e74e0
 extern "C" void NiColorA_LoadBinary_f31c0(char* a, NiStream* b);  // 140ef31c0
@@ -314,24 +313,11 @@ NiObject* BSEffectShaderProperty::CreateClone(NiCloningProcess* cloning) {
 }
 
 // sub_141529450  name: BSEffectShaderProperty::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// Builds the record at self from stream: allocates the material sub-object, reads 4 flag/size fields via the stream vtable slot +0x10, and runs member init calls.
 void BSEffectShaderProperty::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(141529450);
-    union {
-        ScrapHeap* p;
-        unsigned int n;
-    } scratch;  // src: GUESS (low) heap pointer, then read count
-    unsigned int flags;  // src: GUESS (medium) 32-bit flag/size word read from the stream
-    BSEffectShaderMaterial* mem;  // src: GUESS (medium) raw allocation for the material
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);
+    BSEffectShaderMaterial* mem = (BSEffectShaderMaterial*)heap->Allocate(0x88, 8);  // src: GUESS (medium) raw allocation for the material
     BSEffectShaderMaterial* material;  // src: GUESS (medium) BSEffectShaderMaterial built from mem
-    NiBinaryStream* readerA;  // src: GUESS (low) stream->iStr
-    NiBinaryStream* readerB;  // src: GUESS (low) stream->iStr
-    NiBinaryStream* readerC;  // src: GUESS (low) stream->iStr
-    NiBinaryStream* readerD;  // src: GUESS (low) stream->iStr
-    unsigned char flagsHigh;  // src: GUESS (medium) second byte of flags
-
-    scratch.p = MemoryManager::Instance().GetThreadScrapHeap(0);
-    mem = (BSEffectShaderMaterial*)scratch.p->Allocate(0x88, 8);
     if (mem)
         material = (BSEffectShaderMaterial*)BSEffectShaderMaterial_ctor(mem);
     else
@@ -341,26 +327,18 @@ void BSEffectShaderProperty::LoadBinary(NiStream* stream /* src: GUESS (high) */
     BSShaderProperty_LoadBinary_e74e0(this, stream, (char*)material);
     stream->LoadCStringAsFixedString(&material->sourceTexturePath);
 
-    readerA = stream->iStr;
-    scratch.n = 4;
-    *(int*)&readerA->_absoluteCurrentPos += (((StreamReadFn)readerA->_readFn))((char*)readerA, &flags, 4, &scratch, 1);
+    unsigned int flags;  // src: GUESS (medium) the clamp mode in the low byte, the lighting influence in the next
+    NiStreamLoadBinary(*stream, flags);
     material->effectClampMode = flags;
-    flagsHigh = flags >> 8;
+    const unsigned char flagsHigh = flags >> 8;
     if (flagsHigh)
         material->lightingInfluence = flagsHigh;
 
-    readerB = stream->iStr;
-    scratch.n = 0x10;
-    *(int*)&readerB->_absoluteCurrentPos += (((StreamReadFn)readerB->_readFn))((char*)readerB, &material->falloffStartAngle, 0x10, &scratch, 1);
+    // the two falloff angles and the two opacities as one 16-byte value
+    NiStreamLoadBinary(*stream, *(NiStreamBlock<16>*)&material->falloffStartAngle);
     NiColorA_LoadBinary_f31c0((char*)&material->baseColor, stream);
-
-    readerC = stream->iStr;
-    scratch.n = 4;
-    *(int*)&readerC->_absoluteCurrentPos += (((StreamReadFn)readerC->_readFn))((char*)readerC, &material->baseColorScale, 4, &scratch, 1);
-
-    readerD = stream->iStr;
-    scratch.n = 4;
-    *(int*)&readerD->_absoluteCurrentPos += (((StreamReadFn)readerD->_readFn))((char*)readerD, &material->softFalloffDepth, 4, &scratch, 1);
+    NiStreamLoadBinary(*stream, material->baseColorScale);
+    NiStreamLoadBinary(*stream, material->softFalloffDepth);
 
     stream->LoadCStringAsFixedString(&material->greyscaleTexturePath);
 }
@@ -417,30 +395,19 @@ void BSEffectShaderProperty::LinkObject(NiStream* kStream /* name src: FO4_PDB *
 }
 
 // sub_141529790  name: BSEffectShaderProperty::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_141529790: serializes sub-object state (two 16-bit/float fields, buffers) through the a2 stream vtable.
+// as LoadBinary reads it
 void BSEffectShaderProperty::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(141529790);
-    NiStream* streamBase = stream;  // src: GUESS (low)
     this->BSShaderProperty::SaveBinary(stream);
-    stream->SaveCString((const char*)((Struct_141529790_material*)this->material)->texturePath);
-    Struct_141529790_matBytes* matBytes = (Struct_141529790_matBytes*)this->material;  // src: GUESS (medium)
-    int dataSize = 4;  // src: GUESS (medium)
-    int packedFlags = ((unsigned char)((char*)matBytes)[0x81] << 8) | (unsigned char)((char*)matBytes)[0x80];  // src: GUESS (medium)
-    NiStreamSaveBinary(*streamBase, packedFlags);  // src: GUESS (medium)
-    dataSize = 0x10;
-    NiBinaryStream* outStream2 = streamBase->oStr;  // src: GUESS (medium)
-    // odd-looking null-check expression on material+0x38 is kept verbatim (codegen-sensitive)
-    *(int*)&outStream2->_absoluteCurrentPos += (((int (*)(void*, void*, unsigned int, int*, int))outStream2->_writeFn))(
-        outStream2, *(char**)this->material + 0x38 - 0 == 0 ? 0 : ((Struct_141529790_material_2*)this->material)->texCoord, 0x10, &dataSize, 1);
-    NiColorA_SaveBinary_f32b0(((Struct_141529790_material*)this->material)->baseColor, stream);
-    matBytes = (Struct_141529790_matBytes*)this->material;
-    dataSize = 4;
-    float floatValue = matBytes->floatValue;  // src: GUESS (medium)
-    NiStreamSaveBinary(*streamBase, floatValue);  // src: GUESS (medium)
-    dataSize = 4;
-    floatValue = ((Struct_141529790_material*)this->material)->colorScale;
-    NiStreamSaveBinary(*streamBase, floatValue);
-    return (void)(stream->SaveCString((const char*)((Struct_141529790_material*)this->material)->extraTexturePath));
+    BSEffectShaderMaterial* material = (BSEffectShaderMaterial*)this->material;  // src: GUESS (medium)
+    stream->SaveCString(*(const char**)&material->sourceTexturePath);
+    const int flags = (material->lightingInfluence << 8) | material->effectClampMode;
+    NiStreamSaveBinary(*stream, flags);
+    NiStreamSaveBinary(*stream, *(const NiStreamBlock<16>*)&material->falloffStartAngle);
+    NiColorA_SaveBinary_f32b0(&material->baseColor, stream);
+    NiStreamSaveBinary(*stream, material->baseColorScale);
+    NiStreamSaveBinary(*stream, material->softFalloffDepth);
+    stream->SaveCString(*(const char**)&material->greyscaleTexturePath);
 }
 
 // sub_141529a00  name: BSEffectShaderProperty::BSEffectShaderProperty  // src: FO4_PDB (order: between 1415299a0 and 141529b40; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 93, here 121)

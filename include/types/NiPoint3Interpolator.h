@@ -114,7 +114,7 @@ struct NiPoint3Interpolator : public NiKeyBasedInterpolator {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~NiPoint3Interpolator();             // slot 000
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_140f85310
-    virtual SKD_METHOD NiPoint3Interpolator* CreateClone(void* cloneCtx__p /* src: GUESS (low) */) override; // slot 017  sub_140f847e0
+    virtual __declspec(noinline) NiPoint3Interpolator* CreateClone(void* cloneCtx__p /* src: GUESS (low) */) override; // slot 017  sub_140f847e0
     virtual void LoadBinary(NiStream* stream) override; // slot 018  retail: sub_140f849c0
     virtual void LinkObject(NiStream* stream) override; // slot 019  retail: sub_140f84a30
     virtual bool RegisterStreamables(NiStream* stream) override; // slot 01A  retail: sub_140f84a40
@@ -147,7 +147,7 @@ struct NiPoint3Interpolator : public NiKeyBasedInterpolator {
     unsigned char _pad_34[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long LoadBinary(BSStream* ctx /* src: GUESS (low) */); // sub_140f849c0
+    SKD_METHOD void LoadBinary(BSStream* ctx /* src: GUESS (low) */); // sub_140f849c0
     SKD_METHOD char RegisterStreamables_140f84a40(NiStream* stream /* src: GUESS (medium) */); // sub_140f84a40
     SKD_METHOD char IsEqual(NiPoint3Interpolator* other /* src: GUESS (medium) */); // sub_140f84ad0
     SKD_METHOD NiPoint3Interpolator* Construct_140f84c30(NiPosData* posData /* src: GUESS (medium) */); // sub_140f84c30
@@ -161,8 +161,8 @@ struct NiPoint3Interpolator : public NiKeyBasedInterpolator {
     SKD_METHOD void* GetKeyArray_140f84ef0();           // sub_140f84ef0
     SKD_METHOD unsigned int GetKeyStride_140f84f10();   // sub_140f84f10
     SKD_METHOD bool GetChannelPosed_140f84f30();        // sub_140f84f30
-    static SKD_METHOD NiPoint3Interpolator* CreateObject(); // sub_140f84b50
-    static SKD_METHOD NiPoint3Interpolator* CreateObject_140f851c0(); // sub_140f851c0
+    static __declspec(noinline) NiPoint3Interpolator* CreateObject(); // sub_140f84b50
+    static __declspec(noinline) NiPoint3Interpolator* CreateObject_140f851c0(); // sub_140f851c0
 };
 
 static_assert(sizeof(NiPoint3Interpolator) == 0x38, "NiPoint3Interpolator layout");

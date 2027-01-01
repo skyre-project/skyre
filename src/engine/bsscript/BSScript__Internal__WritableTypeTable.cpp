@@ -66,16 +66,12 @@ struct Ev {
 void BSScript__Internal__WritableTypeTable::Destruct_1414ac6d0() {
     SKD_FN(1414ac6d0);
     u64* slot /* src: GUESS (medium) */ = (u64*)this;
-    try {
-        unsigned long long block = *slot;  // src: GUESS (medium) block pointer with 8-byte header before it
-        if (block) {
-            BSScript_ClearEntryArray((void*)(block + 8));
-            // ScrapHeap::Deallocate: the heap pointer is stored in the 8 bytes before the block
-            ScrapHeap_Deallocate((ScrapHeap*)((Struct_1414ac6d0_block*)block)[-1].heap, (void*)(block - 8));
-            *slot = 0;
-        }
-    } catch (...) {
-        throw;
+    unsigned long long block = *slot;  // src: GUESS (medium) block pointer with 8-byte header before it
+    if (block) {
+        BSScript_ClearEntryArray((void*)(block + 8));
+        // ScrapHeap::Deallocate: the heap pointer is stored in the 8 bytes before the block
+        ScrapHeap_Deallocate((ScrapHeap*)((Struct_1414ac6d0_block*)block)[-1].heap, (void*)(block - 8));
+        *slot = 0;
     }
 }
 
@@ -176,16 +172,12 @@ long long BSScript__Internal__WritableTypeTable::AddToTypeTable(s64* nodeSlot /*
 void BSScript__Internal__WritableTypeTable::Clear() {
     SKD_FN(1414aca40);
     s64* slot /* src: GUESS (medium) */ = (s64*)this;
-    try {
-        long long block = *slot;  // src: GUESS (medium)
-        if (block) {
-            BSScript_ClearEntryArray((char*)(block + 8));
-            // ScrapHeap::Deallocate: the header word at block-8 is the heap owner
-            ScrapHeap_Deallocate((ScrapHeap*)*(char**)(block - 8), (void*)(block - 8));
-            *slot = 0;
-        }
-    } catch (...) {
-        throw;
+    long long block = *slot;  // src: GUESS (medium)
+    if (block) {
+        BSScript_ClearEntryArray((char*)(block + 8));
+        // ScrapHeap::Deallocate: the header word at block-8 is the heap owner
+        ScrapHeap_Deallocate((ScrapHeap*)*(char**)(block - 8), (void*)(block - 8));
+        *slot = 0;
     }
 }
 

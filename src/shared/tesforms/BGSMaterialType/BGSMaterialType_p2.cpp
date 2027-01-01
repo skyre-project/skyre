@@ -1,6 +1,7 @@
 // BGSMaterialType: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSMaterialType.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSMaterialType.cpp.
+#include "singletons.h"
 #include "mem_context.h"
 #include "types/TESForm.h"
 #include <windows.h>
@@ -284,15 +285,7 @@ bool BGSMaterialType::GetMaterialName(void* outName /* src: GUESS (medium) */) {
     if (entry) {
         name = &entry->materialName;
     } else {
-        name = PathFollowerStatePlayIdle_LoadGame_static_BSFixedString;  // shared empty string, initialised once
-        if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
-            _Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-            if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-                ((void (*)(void* str, const char* text))BSFixedString_ctor_b0f90)(PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-                atexit(dtor_14173dc40);
-                _Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-            }
-        }
+        name = QEmptyString<BSFixedString>();
     }
     BSFixedString_assign_b11e0(outName, name);
     return entry != 0;

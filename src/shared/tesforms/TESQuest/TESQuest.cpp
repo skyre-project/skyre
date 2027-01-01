@@ -45,6 +45,7 @@
 #include "skd_ints.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "types/TESQuestTarget.h"
 
 namespace {
@@ -2006,7 +2007,7 @@ void TESQuest::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */) {
             } while (cap1);
             entries1 = (Struct_1403d28a0_entries1*)this->refAliasMap.entries;
         }
-        MemoryManager::Instance().Deallocate(entries1, false);
+        FreeGameBlock(entries1);
         this->refAliasMap.entries = nullptr;
     }
     this->refAliasMap.capacity = 0;
@@ -2026,7 +2027,7 @@ void TESQuest::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */) {
             } while (cap2);
             entries2 = (Struct_1403d28a0_entries2*)this->aliasedLocMap.entries;
         }
-        MemoryManager::Instance().Deallocate(entries2, false);
+        FreeGameBlock(entries2);
         this->aliasedLocMap.entries = nullptr;
     }
     this->aliasedLocMap.capacity = 0;
@@ -2186,7 +2187,7 @@ void TESQuest::ClearAliases() {
             } while (cap);
             arrC8 = (Struct_1403d28a0_entries2*)self_->aliasedLocMap.entries;
         }
-        MemoryManager::Instance().Deallocate(arrC8, false);
+        FreeGameBlock(arrC8);
         self_->aliasedLocMap.entries = nullptr;
     }
     self_->aliasedLocMap.capacity = 0;

@@ -60,15 +60,6 @@ struct Struct_14097e710_treeId {
 }
 
 namespace {
-// Struct_1409781d0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409781d0_this {
-    unsigned char _pad_0[0x31E];
-    char unk31E;  // 31E
-};
-static_assert(sizeof(Struct_1409781d0_this) == 0x31F, "Struct_1409781d0_this layout");
-}
-
-namespace {
 // Struct_1409794f0_q: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409794f0_q {
     unsigned char _pad_0[0x50];
@@ -842,7 +833,7 @@ void StatsMenu::InterpolateCamera(float factor /* src: GUESS (medium) */) {
     if (factor > kFloat_1_copy10 ||
         (this->cameraAnimDuration + (*(float*)&this->cameraAnimStartTime)) < (float)appTimer)
         clamped = kFloat_1_copy10;
-    *(char*)&this->flags = !(clamped >= kFloat_1_copy10);
+    this->isCameraMoving = !(clamped >= kFloat_1_copy10);
 
     char blendOut[16];  // src: GUESS (medium)
     NiQuaternion_Slerp(blendOut, clamped, &this->cameraStartRotation, &this->cameraEndRotation);  // src: GUESS (low)
@@ -870,7 +861,7 @@ void StatsMenu::InterpolateCamera(float factor /* src: GUESS (medium) */) {
             treeState = this->menuState;
             this->hasReachedTree = 1;
         }
-        if (!treeState && !((Struct_1409781d0_this*)this)->unk31E) {
+        if (!treeState && !this->unk31E) {
             long long treeOffset = 2LL * (int)this->selectedTree;  // src: GUESS (medium)
             ((Struct_1409781d0_this_a*)this)->glowStates[treeOffset].unk04 = appTimer;
             ((Struct_1409781d0_this_a*)this)->glowStates[treeOffset].unk00 = 1;

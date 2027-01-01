@@ -115,7 +115,7 @@ struct NiSwitchNode : public NiNode {
     virtual ~NiSwitchNode();                     // slot 000
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_140eee370
     virtual NiSwitchNode* AsSwitchNode() override;      // slot 004  retail: sub_140eee380
-    virtual SKD_METHOD NiObject* CreateClone(void* ctx /* src: GUESS (medium) */) override; // slot 017  sub_140eed250
+    virtual __declspec(noinline) NiObject* CreateClone(void* ctx /* src: GUESS (medium) */) override; // slot 017  sub_140eed250
     virtual SKD_METHOD void LoadBinary(NiStream* stream) override; // slot 018  sub_140eed3c0
     virtual void LinkObject(NiStream* s /* src: GUESS (high) */) override; // slot 019  retail: sub_140eed470
     virtual bool RegisterStreamables(NiStream* stream /* src: GUESS (high) */) override; // slot 01A  retail: sub_140eed480

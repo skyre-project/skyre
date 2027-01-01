@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <new>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -102,7 +103,7 @@ struct BSStrGuard {
     __forceinline ~BSStrGuard() {
         char* p = b.p;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };
@@ -241,7 +242,7 @@ extern "C" NamedObjectRecord* sub_1415be800(Struct_1415be800_namePtr* namePtr /*
     }
     char* buf = (char*)namePtr->buffer;
     if (buf) {
-        MemoryManager::Instance().Deallocate(buf, false);
+        FreeGameBlock(buf);
         namePtr->buffer = nullptr;
     }
     return (NamedObjectRecord*)res;

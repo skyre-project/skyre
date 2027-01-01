@@ -4,6 +4,7 @@
 #include <intrin.h>
 // sub_14063d300: conditional teardown of two pointer-array members (+0x48, +0x78) and a refcounted slot (+0x110) on the object at a1.
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -111,7 +112,7 @@ extern "C" void sub_14063d300(Struct_14063d300_self* self /* src: GUESS (high) *
         }
         entries = (Struct_14063d300_entries*)self->entries;
         // Lazily initialise the memory manager before freeing the array.
-        MemoryManager::Instance().Deallocate(entries, false);
+        FreeGameBlock(entries);
         self->entries = 0;
     }
     *(long long*)&self->count = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_14063d300_self)
@@ -131,7 +132,7 @@ extern "C" void sub_14063d300(Struct_14063d300_self* self /* src: GUESS (high) *
             } while (count2);
         }
         items = (Struct_14063d300_items*)self->items;
-        MemoryManager::Instance().Deallocate(items, false);
+        FreeGameBlock(items);
         self->items = 0;
     }
     *(long long*)&self->itemCapacity = 0;

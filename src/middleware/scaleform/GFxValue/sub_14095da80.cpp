@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -48,7 +49,7 @@ __forceinline void* MMAlloc(unsigned long long size) {
 }
 
 __forceinline void MMFree(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 struct MsgBox {

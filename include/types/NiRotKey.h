@@ -9,7 +9,7 @@
 struct BSStream;  // classhdr: method type
 struct NiStream;
 struct NiRotKey {
-    SKD_METHOD long long LoadBinary(BSStream* stream /* src: GUESS (medium) */); // sub_140f6f530
+    SKD_METHOD void LoadBinary(BSStream* stream /* src: GUESS (medium) */); // sub_140f6f530
     static SKD_METHOD void SaveBinary(NiStream* ctx /* src: GUESS (low) */, long long base /* src: GUESS (low) */); // sub_140f6f580
     static SKD_METHOD void* Interpolate(void* arg0__p, void* arg1__p, void* arg2__p, void* out /* src: GUESS (medium) */); // sub_140f6f5c0
     static SKD_METHOD void FillDerivedVals(char* records /* src: GUESS (high) */, unsigned count /* src: GUESS (high) */, unsigned char stride /* src: GUESS (high) */); // sub_140f6f670

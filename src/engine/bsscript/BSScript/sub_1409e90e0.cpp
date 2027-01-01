@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "types/BSScript__ObjectBindPolicy.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct BSScript__Object;
 struct BSScript__ObjectTypeInfo;
@@ -82,7 +83,7 @@ struct HandleHolder {
         char* p = (char*)h;
         if (p && !BSScript_Object_DecRef((BSScript__Object*)p)) {
             BSScript_Object_Dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };

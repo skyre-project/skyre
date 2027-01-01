@@ -25,20 +25,6 @@ struct Struct_141217470_unk00 {
 }
 
 namespace {
-// Struct_1412175d0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1412175d0_self {
-    char* door;  // 00  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1412176b0_self: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1412176b0_self {
-    char* door;  // 00  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1412176b0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412176b0_held {
     char* unk00;                        // 00
@@ -92,6 +78,7 @@ extern "C" char DAT_143350a40[];
 #include <stdint.h>
 #include "win_macro_names.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 struct MemoryManager;
 extern "C" char DAT_141ac4500[];
 extern "C" float IMovementState_DenormalizeSpeed(void* p, float x);  // 1411d6ac0
@@ -149,8 +136,8 @@ struct Point3 {
 // body: MUDCRAB (skyrim/ai/movement/MovementMessageActivateDoor_12175d0.cpp)
 bool MovementMessageActivateDoor::Init(Struct_1412175d0* ctx /* src: GUESS (low) */, float dt /* src: GUESS (low) */, float* outValue /* src: GUESS (medium) */) {
     SKD_FN(1412175d0);
-    IPathFollowerAction* self /* src: GUESS (medium) */ = (IPathFollowerAction*)(void*)this;
-    PathingDoor* obj = (PathingDoor*)((Struct_1412175d0_self*)self)[-1].door;  // src: GUESS (medium) [retyped obj -> PathingDoor: GUESS (confidence: medium), read off the code]
+    const WholeObject<MovementMessageActivateDoor, 0x18> self(this);  // called through the IPathFollowerAction part at 18
+    PathingDoor* obj = (PathingDoor*)self->door;  // src: GUESS (medium) [retyped obj -> PathingDoor: GUESS (confidence: medium), read off the code]
     float speed = 0.0f;  // src: GUESS (low)
     if (obj) {
         speed = obj->GetApproachDistance();
@@ -170,8 +157,8 @@ bool MovementMessageActivateDoor::Init(Struct_1412175d0* ctx /* src: GUESS (low)
 // sub_1412176b0: door approach check; posts MovementMessageApproachingDoor to the owner's queue and writes a float result to a3.
 char MovementMessageActivateDoor::Prepare(Struct_1412176b0* ctx /* src: GUESS (low) */, unsigned* outResult /* src: GUESS (medium) */) {
     SKD_FN(1412176b0);
-    IPathFollowerAction* self /* src: GUESS (medium) */ = (IPathFollowerAction*)(void*)this;
-    PathingDoor* owner = (PathingDoor*)((Struct_1412176b0_self*)self)[-1].door;  // src: GUESS (medium) [retyped owner -> PathingDoor: GUESS (confidence: medium), read off the code]
+    const WholeObject<MovementMessageActivateDoor, 0x18> self(this);  // called through the IPathFollowerAction part at 18
+    PathingDoor* owner = (PathingDoor*)self->door;  // src: GUESS (medium) [retyped owner -> PathingDoor: GUESS (confidence: medium), read off the code]
     if (!owner) {
         *outResult = 0;
         return 1;
@@ -199,8 +186,8 @@ char MovementMessageActivateDoor::Prepare(Struct_1412176b0* ctx /* src: GUESS (l
             if (msg) {
                 msg->_refCount = 0;
                 *(void**)msg = MovementMessageDoor_vftable;
-                *(void**)&msg->door = *(void**)&((Struct_1412176b0_self*)self)[-1].door;
-                Struct_1412176b0_ownerRef* ownerRef = (Struct_1412176b0_ownerRef*)((Struct_1412176b0_self*)self)[-1].door;  // src: GUESS (medium)
+                *(void**)&msg->door = self->door;
+                Struct_1412176b0_ownerRef* ownerRef = (Struct_1412176b0_ownerRef*)self->door;  // src: GUESS (medium)
                 if (ownerRef)
                     _InterlockedIncrement((volatile long*)&ownerRef->refCount);
                 *(void**)msg = MovementMessageApproachingDoor_vftable;

@@ -61,6 +61,7 @@ struct TESObjectREFR;
 #include "types/TailAnimationGraphManagerHolder.h"
 #include "types/WeaponAnimationGraphManagerHolder.h"
 #include "types/Struct_1401944d0_unk00_el.h"
+#include "free_global_block.h"
 #include "types/TESBipedModelForm.h"
 
 namespace {
@@ -857,7 +858,7 @@ struct BSStringLocal {
     __forceinline BSStringLocal() : data(nullptr), sizeAndCap(0) {}
     __forceinline ~BSStringLocal() {
         if (data) {
-            MemoryManager::Instance().Deallocate(data, false);
+            FreeGameBlock(data);
         }
     }
 };
@@ -1781,7 +1782,7 @@ struct FormattedText {
     unsigned length = 0;
     __forceinline ~FormattedText() {
         if (!data) return;
-        MemoryManager::Instance().Deallocate(data, false);
+        FreeGameBlock(data);
     }
 };
 
@@ -2551,7 +2552,7 @@ void BipedAnim::HideShowSkinParts(BSTriShape* ctx /* src: GUESS (low) unused */,
     unsigned long long count = *(unsigned*)&skin->numPartitions;
     DismemberPartitionEntry* base = (DismemberPartitionEntry*)skin->partitions;
     TESObjectREFR* handleOut /* src: GUESS (medium) */ = 0;
-    ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&((Struct_14021dae0_slots*)this)->actorRef, (char**)&handleOut);
+    ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->actorRef, (char**)&handleOut);
     TESObjectREFR* actorRef /* src: GUESS (medium) */ = handleOut;
     TESRace* actorMask /* src: GUESS (low) */ = 0;
     if (actorRef)
@@ -2611,7 +2612,7 @@ void BipedAnim::HideShowSkinParts(BSTriShape* ctx /* src: GUESS (low) unused */,
         do {
             if (i != (int)slotIndex && *(long long*)key == ((Struct_14021dae0_slots_el*)((Struct_14021dae0_slots*)this))[slotIndex].item) {
                 Struct_14021dae0_handle2* handle2 /* src: GUESS (low) */ = 0;
-                ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&((Struct_14021dae0_slots*)this)->actorRef, (char**)&handle2);
+                ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->actorRef, (char**)&handle2);
                 Struct_14021dae0_handle2* lockedHandle /* src: GUESS (low) */ = handle2;
                 if (handle2) {
                     char* targetObj /* src: GUESS (low) */ = (char*)handle2->targetObj;

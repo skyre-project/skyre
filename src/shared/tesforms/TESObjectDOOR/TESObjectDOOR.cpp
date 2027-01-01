@@ -103,6 +103,8 @@ struct Opaque_140283d10_linkedRef;
 
 #include "types/_nested.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
+#include "second_base.h"
 struct ProcessLists;
 extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHolder);  // 140ce0ed0
 extern "C" void TESForm_LoadForm(void* self, void* file);  // 1401e6900
@@ -532,15 +534,8 @@ extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
-extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
+extern "C" unsigned int BSRandom_UnsignedInt(BSRandom* rng, unsigned int n);  // 140ce44e0
 extern "C" void* vtbl_1417efb40;
-extern "C" unsigned int DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct ArrayBase {
@@ -591,15 +586,8 @@ struct VisitedScrapArray {
 };
 
 __forceinline unsigned int NextRandomIndex(unsigned int mod) {
-    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            MersenneTwister_ctor(g_MersenneTwister);
-            crt_atexit(AtExit_SharedRandomGenerator);
-            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-        }
-    }
-    return BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFFu) % mod;
+    BSRandom* random = QInstance<BSRandom>();
+    return BSRandom_UnsignedInt(random, 0xFFFFFFFFu) % mod;
 }
 
 }
@@ -656,15 +644,6 @@ __forceinline uint32_t FindInArray(const PtrArray* a, void* const& val) {
     }
     return idx;
 }
-}
-
-namespace {
-// Struct_140283f00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140283f00_self {
-    unsigned char _pad_0[0x28];
-    unsigned char doorFlags[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140283f00_self) == 0x30, "Struct_140283f00_self layout");
 }
 
 // sub_140282a60  name: TESObjectDOOR::ClearData  // src: COMMONLIB (vtable slot 0x5: void ClearData() override)
@@ -1038,23 +1017,23 @@ char TESObjectDOOR::CalculateDoFavor(Actor* activator, char arg2 /* src: COMMONL
 // sub_140283f00: NormalDoorFadeCallback allocate/dispatch path for door fade.
 void TESObjectDOOR::HandleOpen_140283f00(TESObjectREFR* target /* src: GUESS (medium) */, TESObjectREFR* activator /* src: GUESS (medium) */) {
     SKD_FN(140283f00);
-    Struct_140283f00_self* self /* src: GUESS (low) */ = (Struct_140283f00_self*)this;
+    const WholeObject<TESObjectDOOR, 0x88> self(this);  // called through the BGSOpenCloseForm part at 88
     if (target && TESObjectREFR_GetTeleport((char*)target)) {
         BGSOpenCloseForm_HandleActivate(target, activator);
         if (activator && (long long)activator == ((long long)TESObjectREFR_pPlayerRefr)) {
             unsigned href /* name src: FO4_PDB */;  // name was: outValue (GUESS medium)
             TESObjectREFR_GetHandle_f60c0(target, &href);
             // self+0x28 bit 2 or player's process flag: take the direct path
-            if ((*(char*)&self->doorFlags & 2) != 0 || AIProcess_GetFadeState((AIProcess*)(*(void**)&(g_pPlayer)->currentProcess))) {
+            if (((char)self->flags & 2) != 0 || AIProcess_GetFadeState((AIProcess*)(*(void**)&(g_pPlayer)->currentProcess))) {
                 int intValue = href;  // src: GUESS (medium)
-                TESObjectDOOR_HandlePlayerTeleport((char*)self - 0x88, &intValue);
+                TESObjectDOOR_HandlePlayerTeleport((const char*)self, &intValue);
             } else {
                 _A0x228dd50f__NormalDoorFadeCallback* allocated = (_A0x228dd50f__NormalDoorFadeCallback*)MemoryManager_Allocate_0b9f0(0x20);  // src: GUESS (medium)
                 _A0x228dd50f__NormalDoorFadeCallback* callbackArg;  // src: GUESS (low)
                 if (allocated) {
                     allocated->_refCount = 0;
                     *(void**)allocated = NormalDoorFadeCallback_vftable;
-                    allocated->unk10 = (char*)self - 0x88;
+                    allocated->unk10 = self;
                     allocated->unk18 = href;
                     callbackArg = allocated;
                 } else {

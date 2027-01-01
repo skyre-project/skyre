@@ -750,14 +750,14 @@ void TESObjectLAND::VisitChildrenInBounds(float* bounds /* src: GUESS (medium) *
 
     float queryBox[4] = {bounds[0], bounds[1], bounds[2], w};  // src: GUESS (medium)
     for (unsigned long slotOff = 0; slotOff < 0x20; slotOff += 8) {  // src: GUESS (medium)
-        Struct_1402b2650_entry* entry = (Struct_1402b2650_entry*)*(char**)((char*)((Struct_1402b2650_owner*)this)->loadedData + slotOff);  // src: GUESS (medium)
+        Struct_1402b2650_entry* entry = (Struct_1402b2650_entry*)*(char**)((char*)this->loadedData + slotOff);  // src: GUESS (medium)
         float entryBox[4];  // src: GUESS (medium)
         entryBox[0] = entry->centerX;
         entryBox[1] = entry->centerY;
         entryBox[2] = entry->centerZ;
         *(unsigned int*)&entryBox[3] = entry->radius;
         if (NiBound_TestIntersect(0.0f, queryBox, (const NiPoint3*)NiPoint3_ZERO, (const NiBound*)entryBox, (const NiPoint3*)NiPoint3_ZERO) && (((Struct_1402b2650_owner*)this)->formFlags & 8)) {
-            Struct_1402b2650_child* child = (Struct_1402b2650_child*)*(char**)(*(char**)((char*)((Struct_1402b2650_owner*)this)->loadedData + slotOff) + 0x118);  // src: GUESS (medium)
+            Struct_1402b2650_child* child = (Struct_1402b2650_child*)*(char**)(*(char**)((char*)this->loadedData + slotOff) + 0x118);  // src: GUESS (medium)
             child = (Struct_1402b2650_child*)child->next;
             float childBox[4];  // src: GUESS (medium)
             childBox[0] = child->centerX;
@@ -783,7 +783,7 @@ void TESObjectLAND::RunGeometryEnum(void* A__p, void (*callback)(void*, void*) /
         return;
 
     for (unsigned long off = 0; off < 0x20; off += 8) {
-        Struct_1402b27e0_cell* cell = (Struct_1402b27e0_cell*)*(char**)((char*)((Struct_1402b27e0_self*)this)->loadedData + off);  // src: GUESS (medium)
+        Struct_1402b27e0_cell* cell = (Struct_1402b27e0_cell*)*(char**)((char*)this->loadedData + off);  // src: GUESS (medium)
         float boxB[4];  // src: GUESS (medium)
         boxB[0] = cell->centerX;
         boxB[1] = cell->centerY;
@@ -791,7 +791,7 @@ void TESObjectLAND::RunGeometryEnum(void* A__p, void (*callback)(void*, void*) /
         *(unsigned int*)&boxB[3] = cell->radius;
         if (NiBound_TestIntersect(0.0f, A, (const NiPoint3*)NiPoint3_ZERO, (const NiBound*)boxB, (const NiPoint3*)NiPoint3_ZERO) && (((Struct_1402b27e0_self*)this)->formFlags & 8)) {
             // first child of the entry, reached through +0x118
-            Struct_1402b27e0_child* child = (Struct_1402b27e0_child*)*(char**)(*(char**)((char*)((Struct_1402b27e0_self*)this)->loadedData + off) + 0x118);  // src: GUESS (medium)
+            Struct_1402b27e0_child* child = (Struct_1402b27e0_child*)*(char**)(*(char**)((char*)this->loadedData + off) + 0x118);  // src: GUESS (medium)
             child = (Struct_1402b27e0_child*)child->next;
             float boxChild[4];  // src: GUESS (medium)
             boxChild[0] = child->centerX;

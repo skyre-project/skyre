@@ -25,6 +25,6 @@ struct CombatPathingGoalPolicySearchWander {
     int32_t unk18;                           // 18
     unsigned char _pad_1C[0x4];
     void* losMap;                            // 20  // src: GUESS (confidence: high) (holds the reference-counted BSPathingLOSMap built in Setup and freed by its destructor)
-    void* unk28;                             // 28
+    void* search;                            // 28  // src: GUESS (confidence: low) (the name its methods used for it)
 };
-static_assert(offsetof(CombatPathingGoalPolicySearchWander, unk28) == 0x28, "CombatPathingGoalPolicySearchWander layout");
+static_assert(offsetof(CombatPathingGoalPolicySearchWander, search) == 0x28, "CombatPathingGoalPolicySearchWander layout");

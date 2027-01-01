@@ -11,14 +11,6 @@ extern "C" char DAT_141ac9970[];
 extern "C" void IPipelineStageInterface_dtor(void* a);  // 141215fc0
 extern "C" void MovementAgent_dtor_200c0(MovementAgent* a);  // 1412200c0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-namespace {
-// Struct_141232990_self: the part of an object this function uses; src: SHAPE (a view, used as MovementTweenerAgent by the code it comes from or goes to, field names from there)
-struct Struct_141232990_self {
-    unsigned char _pad_0[0x18];
-    unsigned char __vftable_IMovementTweenerAgent_[0x8];  // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141232990_self) == 0x20, "Struct_141232990_self layout");
-}
 extern "C" uint64_t DAT_143351168;
 
 // sub_141232910  name: MovementTweenerAgent::MovementTweenerAgent  // src: FO4_PDB (MovementTweenerAgent::MovementTweenerAgent, Diaphora partial match (Local affinity, ratio 0.752), agrees with candidate rank 1)
@@ -61,5 +53,5 @@ MovementTweenerAgent* MovementTweenerAgent::DeletingDtor(unsigned int deleteFlag
 // sub_141232990: query interface / subobject at +0x18 if *a2 matches DAT_143351168
 void* MovementTweenerAgent::GetPipelineStageInterface_141232990(const u64* id) {
     SKD_FN(141232990);
-    return ((const uint64_t)(*id) == IMovementTweenerAgent_StageString) ? (this ? ((char*)((Struct_141232990_self*)this)->__vftable_IMovementTweenerAgent_) : nullptr) : nullptr;
+    return ((const uint64_t)(*id) == IMovementTweenerAgent_StageString) ? (this ? (char*)&this->__vftable_IMovementTweenerAgent_ : nullptr) : nullptr;
 }

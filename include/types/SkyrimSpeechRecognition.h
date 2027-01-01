@@ -44,13 +44,17 @@ struct SkyrimSpeechRecognition : public BSTSingletonSDM, public BSTEventSinkT<Sp
 
     // flat union member was: const SkyrimSpeechRecognition_vtbl* vtbl;     // classhdr: vtable access
 
+    uint64_t unk28;                           // 28  std::uint64_t
+    TESForm* lastShout;                       // 30  // src: GUESS (confidence: medium) (the form of the last shout that was recognised)
+    uint64_t previousEquipped;                // 38  std::uint64_t  // src: GUESS (confidence: low) (the shout or power that was equipped before it)
+
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSEventNotifyControl ProcessEvent(unsigned int* kind /* src: GUESS (medium) */);  // sub_140a66ad0
     SKD_METHOD BSEventNotifyControl ProcessEvent(Opaque_140a66b80_events__p* events__p);              // sub_140a66b80
     SKD_METHOD SkyrimSpeechRecognition* DeletingDtor(unsigned int freeFlags /* src: GUESS (low) */); // sub_140a67e80
 };
 
-static_assert(sizeof(SkyrimSpeechRecognition) == 0x28, "SkyrimSpeechRecognition layout");
+static_assert(sizeof(SkyrimSpeechRecognition) == 0x40, "SkyrimSpeechRecognition layout");
 // inherit.py: base BSTEventSink<SpeechRecognitionEvents__DeviceReady> at 0x08 (was offsetof(SkyrimSpeechRecognition, __vftable_BSTEventSink); `inherit.py verify` checks it)
 // inherit.py: base BSTEventSink<SpeechRecognitionEvents__Interference> at 0x10 (was offsetof(SkyrimSpeechRecognition, __vftable_BSTEventSink_10); `inherit.py verify` checks it)
 // inherit.py: base BSTEventSink<SpeechRecognitionEvents__Recognition> at 0x18 (was offsetof(SkyrimSpeechRecognition, __vftable_BSTEventSink_18); `inherit.py verify` checks it)

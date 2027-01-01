@@ -11,12 +11,12 @@
 #include <stddef.h>
 #include <string.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void NiRotKey_LoadBinary(void* element /* src: GUESS (low) */, BSStream* context /* src: GUESS (low) */);  // 140f6f530
 extern "C" void NiLinRotKey_ctor(void* element /* src: GUESS (low) */);  // 140f91a50
 extern "C" void EmptyFunction_91a80(void* element /* src: GUESS (low) */);  // 140f91a80
-extern "C" __int64 NiRotKey_SaveBinary(__int64, __int64);  // 140f6f580
+extern "C" void NiRotKey_SaveBinary(__int64, __int64);  // 140f6f580
 namespace {
 // Struct_140f91840_newArr_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f91840_newArr_el {
@@ -49,56 +49,32 @@ struct Elem20 {
 };
 }
 
+MADE_BY_ARRAY(NiLinRotKey, 0x14, 140f91a50, 140f91a80);
+
 // sub_140f915a0  name: NiLinRotKey::CreateFromStream  // src: FO4_PDB (?CreateFromStream@NiLinRotKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.4, 2.6 above the next one)
 // Allocates a counted array of a2 x 0x14-byte elements (8-byte count header), constructs them, then runs sub_140f6f530 on each element.
 // static
 unsigned long long* NiLinRotKey::CreateFromStream(BSStream* self /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f915a0);
-    u64 count64 = count;  // src: GUESS (medium)
-    u64 remaining = count;  // src: GUESS (medium)
-    u64 mulHi;  // src: GUESS (medium)
-    unsigned long long bytes = _umul128(0x14ULL, count64, &mulHi);  // src: GUESS (medium)
-    u64 byteSize = mulHi ? 0xFFFFFFFFFFFFFFFFULL : bytes;  // src: GUESS (medium)
-    u64 totalSize = byteSize + 8;  // src: GUESS (medium)
-    if (totalSize < byteSize)
-        totalSize = 0xFFFFFFFFFFFFFFFFULL;
-    unsigned long long* rawBlock = (unsigned long long*)MemoryManager::Instance().Allocate(totalSize, 0, false);  // src: GUESS (medium)
-    unsigned long long* elements;  // src: GUESS (medium)
-    if (rawBlock) {
-        *rawBlock = count64;
-        elements = rawBlock + 1;
-        EHVectorConstructorIterator(rawBlock + 1, 0x14, count64, NiLinRotKey_ctor, EmptyFunction_91a80);
-    } else {
-        elements = nullptr;
-    }
-    if ((unsigned int)count64) {
-        char* cursor = (char*)elements;  // src: GUESS (medium)
-        do {
-            NiRotKey_LoadBinary(cursor, self);
-            cursor += 0x14;
-            --remaining;
-        } while (remaining);
-    }
-    return elements;  // src: GUESS (low)
+    made::NiLinRotKey* elements = new made::NiLinRotKey[count];  // src: GUESS (low)
+    for (unsigned int i = 0; i < count; i++)  // src: GUESS (high)
+        NiRotKey_LoadBinary((void*)&elements[i], self);
+    return (unsigned long long*)elements;
 }
 
 // sub_140f916b0  name: NiLinRotKey::SaveToStream  // src: FO4_PDB (?SaveToStream@NiLinRotKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // static
-__int64 NiLinRotKey::SaveToStream(NiStream* context /* src: GUESS (low) */, __int64 records /* src: GUESS (medium) */, unsigned int count /* src: GUESS (high) */) {
+void NiLinRotKey::SaveToStream(NiStream* context /* src: GUESS (low) */, __int64 records /* src: GUESS (medium) */, unsigned int count /* src: GUESS (high) */) {
     SKD_FN(140f916b0);
     ptrdiff_t remaining;  // src: GUESS (high)
-    __int64 callResult;  // src: GUESS (medium)
     if (count) {
         remaining = count;
         do {
-            // each record is 0x14 bytes
-            // sub_140f6f580 is NiAnimation::ProcessTimeAndApply
-            callResult = NiRotKey_SaveBinary((__int64)context, records);  // src: GUESS (low)
+            NiRotKey_SaveBinary((__int64)context, records);  // src: GUESS (low)
             records += 0x14;
             --remaining;
         } while (remaining);
     }
-    return callResult;  // src: GUESS (low)
 }
 
 // sub_140f91730  name: NiLinRotKey::CreateArray  // src: FO4_PDB (?CreateArray@NiLinRotKey@@KAPEAVNiAnimationKey@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 3.1 above the next one)
@@ -107,24 +83,7 @@ __int64 NiLinRotKey::SaveToStream(NiStream* context /* src: GUESS (low) */, __in
 // static
 unsigned long long* NiLinRotKey::CreateArray(unsigned int elementCount /* src: GUESS (high) */) {
     SKD_FN(140f91730);
-    unsigned long long count = elementCount;  // src: GUESS (high)
-    unsigned long long mulHi;  // src: GUESS (medium)
-    unsigned long long payloadBytes = _umul128(0x14ULL, count, &mulHi);  // src: GUESS (high)
-    // Saturate to max size on overflow of 20 * count.
-    if (mulHi)
-        payloadBytes = 0xFFFFFFFFFFFFFFFFULL;
-    u64 allocBytes = payloadBytes + 8;  // src: GUESS (high)
-    if (allocBytes < payloadBytes)
-        allocBytes = 0xFFFFFFFFFFFFFFFFULL;
-    // Lazy one-time init of the memory manager.
-    unsigned long long* header = (unsigned long long*)MemoryManager::Instance().Allocate(allocBytes, 0, false);  // src: GUESS (high)
-    if (!header)
-        return nullptr;
-    // Count header precedes the elements.
-    *header = count;
-    unsigned long long* first = header + 1;  // src: GUESS (high)
-    EHVectorConstructorIterator(header + 1, 0x14, count, NiLinRotKey_ctor, EmptyFunction_91a80);
-    return first;  // src: GUESS (low)
+    return (unsigned long long*)new made::NiLinRotKey[elementCount];
 }
 
 // sub_140f91840  name: NiLinRotKey::Insert  // src: FO4_PDB (?Insert@NiLinRotKey@@KA_NMAEAPEAVNiAnimationKey@@AEAI@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)

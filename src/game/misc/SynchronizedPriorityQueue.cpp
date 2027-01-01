@@ -12,6 +12,7 @@
 #include "skd_ints.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "array_element.h"
 struct SynchronizedPriorityQueue;
 
@@ -101,7 +102,7 @@ void SynchronizedPriorityQueue::Destruct() {
         index = index + 1;
     }
     Struct_14019a6e0* elements = (Struct_14019a6e0*)this->queues;  // src: GUESS (medium) element storage array, freed below
-    MemoryManager::Instance().Deallocate(elements, false);  // MemoryManager::Deallocate
+    FreeGameBlock(elements);  // MemoryManager::Deallocate
 }
 
 // sub_14019bbb0  name: SynchronizedPriorityQueue<NiPointer<IOTask>>::~SynchronizedPriorityQueue  // src: GUESS (confidence: medium) (resets vtable, releases each queued IOTask, frees entry buffer, optional delete via flag bit 0)
@@ -117,7 +118,7 @@ SynchronizedPriorityQueue* SynchronizedPriorityQueue::DeletingDtor(unsigned int 
     }
     Struct_14019a6e0* entries = (Struct_14019a6e0*)this->queues;  // src: GUESS (medium)
     // lazily initialise the allocator once before freeing the entry buffer
-    MemoryManager::Instance().Deallocate(entries, false);
+    FreeGameBlock(entries);
     // bit 0: caller asked for the object itself to be freed
     if (flags & 1)
         operator_delete_sized(this, 0x18);

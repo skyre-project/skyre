@@ -1,6 +1,7 @@
 // name: FreeMMSlotAndClear  // src: GUESS (confidence: low) (frees *slot via MemoryManager::Deallocate after lazy once-init, then nulls it)
 // sub_14117f200: if *a1 is set, ensure MM once-init, release *a1 via MM, then clear *a1.
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -20,7 +21,7 @@ extern "C" void sub_14117f200(Struct_14117f200_slot* slot /* src: GUESS (medium)
     if (ptr) {
         // Lazily run the MemoryManager once-initialiser (state 2 means done).
         // MemoryManager::Deallocate(mm, ptr, false)
-        MemoryManager::Instance().Deallocate(ptr, false);
+        FreeGameBlock(ptr);
         slot->buffer = nullptr;
     }
 }

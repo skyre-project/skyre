@@ -6,6 +6,7 @@
 #include "types/Actor.h"
 #include "types/BaseExtraList.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "types/ActorEquipManager.h"
 
 namespace {
@@ -45,7 +46,7 @@ struct BSString {
     __forceinline ~BSString() {
         char* p = data;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
     __forceinline const char* c_str() const {

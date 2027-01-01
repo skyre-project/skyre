@@ -12,6 +12,7 @@
 #include "types/Actor.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_1407ab530_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -55,16 +56,6 @@ extern "C" void dtor_14179e220(void);
 extern "C" int DAT_14324feb0;
 extern "C" char DAT_14324fea8[];
 extern "C" unsigned int DAT_14369a278;
-namespace {
-// Struct_1407ab700_self: a record only this function uses, as far as it is known; src: SHAPE (used as MovementTweenerAgentNodeFollower by the code it comes from or goes to, field names from there)
-struct Struct_1407ab700_self {
-    unsigned char _pad_0[0x1C];
-    unsigned char referenceHandle[0x4];           // 1C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    void* node;                        // 20  src: GUESS (medium)
-    unsigned char registerInterface[0x8];           // 28  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407ab700_self) == 0x30, "Struct_1407ab700_self layout");
-}
 struct TESObjectREFR;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
@@ -155,11 +146,11 @@ long long MovementTweenerAgentNodeFollower::ReleaseHandler() {
 // sub_1407ab8c0  name: MovementTweenerAgentNodeFollower::SetFollowNode  // src: LE_MAP (?SetFollowNode@MovementTweenerAgentNodeFollower@@UAEXAAV?$NiPointer@VNiAVObject@@@@@Z, matched by vtable slot 0x1 of MovementTweenerAgentNodeFollower (+0x20))
 __int64 MovementTweenerAgentNodeFollower::SetFollowNode(__int64* aspNodeToFollow /* name src: FO4_PDB */) {
     SKD_FN(1407ab8c0);
-    MovementTweenerAgentNodeFollower* self = (MovementTweenerAgentNodeFollower*)((char*)this - 0x20);  // `this` is the ITweenerNodeFollowerSetup part
+    const WholeObject<MovementTweenerAgentNodeFollower, 0x20> self(this);  // called through the ITweenerNodeFollowerSetup part at 20
     __int64 result = 0;  // src: GUESS (low) (holds the new pointer, then the release result)
     {
         // Lock lives at 0x20, guarding the IMovementTweenerAgent pointer at 0x18.
-        LockGuard g((char*)&(*(void**)&static_cast<ITweenerNodeFollowerSetup&>(*this)));  // src: GUESS (medium)
+        LockGuard g((char*)self->lock);  // src: GUESS (medium)
         volatile long* oldNode = (volatile long*)self->nodeToFollow;  // src: GUESS (medium)
         result = *aspNodeToFollow;
         if ((volatile long*)result != oldNode) {
@@ -223,7 +214,8 @@ char** MovementTweenerAgentNodeFollower::GetAgentType_1407ab640() {
 // From the retail asm (2026-11-26; draft fk05 had both records padded); it was a trap stub (entry of the table 0x141932400).
 void MovementTweenerAgentNodeFollower::Update(void* /*unused*/, float* out /* src: GUESS (high) position + 3x3 rotation */) {
     SKD_FN(1407ab700);
-    ReadLockGuard lock((unsigned*)&((Struct_1407ab700_self*)this)->registerInterface);
+    const WholeObject<MovementTweenerAgentNodeFollower, 0x18> self(this);  // called through the IMovementTweenerAgent part at 18
+    ReadLockGuard lock((unsigned int*)self->lock);
     out[0] = NiPoint3_ZERO;
     out[1] = g_HighProcessData_ctor_float;
     out[2] = g_HighProcessData_ctor_float_2;
@@ -238,14 +230,14 @@ void MovementTweenerAgentNodeFollower::Update(void* /*unused*/, float* out /* sr
     out[11] = 1.0f;
 
     RefGuard ref;
-    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&((Struct_1407ab700_self*)this)->referenceHandle, &ref.p);
-    if (ref.p && ((Struct_1407ab700_self*)this)->node) {
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&self->actor, &ref.p);
+    if (ref.p && self->nodeToFollow) {
         RefTransform t;
         t.pos[0] = 0.0f;
         t.pos[1] = 0.0f;
         t.pos[2] = 0.0f;
         ((TESObjectREFR*)ref.p)->GetTransform(&t);
-        const float* node = (const float*)((Struct_1407ab700_self*)this)->node;
+        const float* node = (const float*)self->nodeToFollow;  // src: GUESS (medium)
         float dx = node[0x28] - t.pos[0];
         float dy = node[0x29] - t.pos[1];
         float dz = node[0x2a] - t.pos[2];

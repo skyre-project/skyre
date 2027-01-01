@@ -33,6 +33,7 @@
 #include "skd_ints.h"
 #include "types/_nested.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_pushDword_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -319,15 +320,8 @@ extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6
 extern "C" long long BGSScenePhase_InitItem(long long self, BGSScene* a2);  // 1403adc50
 extern "C" __int64 TESCondition_InitItem(void** self, TESForm* apOwner);  // 1404a6940
 extern "C" void* BGSStoryEventManager_ctor_32f90(char* self);  // 140532f90
-extern "C" unsigned BGSStoryEventManager_GetEventIndex(char* self, unsigned long long key);  // 140533200
+extern "C" unsigned BGSStoryEventManager_GetEventIndex(BGSStoryEventManager* self, unsigned long long key);  // 140533200
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_14174a530();
-extern "C" char DAT_1431dfd00[];
-extern "C" int DAT_1431dfd68;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct ListenerList;
 }
@@ -938,16 +932,9 @@ void BGSScene::InitItemImpl() {
         this->parentQuest = parentForm;
         parentForm->AddScene(this);
 
-        if (Papyrus_Actor_SetRelationshipRank_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&Papyrus_Actor_SetRelationshipRank_guard);
-            if (Papyrus_Actor_SetRelationshipRank_guard == -1) {
-                BGSStoryEventManager_ctor_32f90(g_BGSStoryEventManager);
-                crt_atexit(dtor_14174a530);
-                crt_Init_thread_footer(&Papyrus_Actor_SetRelationshipRank_guard);
-            }
-        }
+        BGSStoryEventManager* storyEvents = QInstance<BGSStoryEventManager>();
 
-        if (parentForm->eventID == BGSStoryEventManager_GetEventIndex(g_BGSStoryEventManager, 0x41494441)) {
+        if (parentForm->eventID == BGSStoryEventManager_GetEventIndex(storyEvents, 0x41494441)) {
             this->flags |= 0x10u;
             this->isRandomScene = 1;
         }

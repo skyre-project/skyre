@@ -1,5 +1,6 @@
 // TESObjectBOOK: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectBOOK.h
+#include "default_objects.h"
 #include "mem_context.h"
 #include "types/Actor.h"
 #include "types/BSTEventSource.h"
@@ -24,6 +25,7 @@
 #include "types/TESModelTextureSwap.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_14027ffd0_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -137,16 +139,8 @@ extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a9
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420df6e0[];
 extern "C" char DAT_1420dba18[];
-extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14219deb8;
-extern "C" char DAT_14219d180[];
-extern "C" unsigned char DAT_14219ddff;
-extern "C" long long DAT_14219d798;
 extern "C" void DestroyDefaultObjectManagerAtExit(void);  // 14173c080
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BookMenu_OpenBookMenu(void* out, void* p, void* obj, void* a1, void* v21, void* v24, float f, bool b);  // 140907290
 extern "C" void TESDescription_GetDescription(void* p, void* out, unsigned int zero, unsigned int tag);  // 1401e1380
 extern "C" long long DAT_1431df300;
@@ -409,25 +403,12 @@ long long TESObjectBOOK::InitItemImpl_14027fcc0() {
 // sub_14027fe20: TLS-indexed thread-safe static init guard, then returns DAT_14219d798 if DAT_14219ddff is set
 long long TESObjectBOOK::GetDefaultKeyword_14027fe20() {
     SKD_FN(14027fe20);
-    try {
-        unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index
-        char* tlsBase = *(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium) per-thread block
-        unsigned int tlsSlotOffset = 0x2a08;  // src: GUESS (low) offset of the guard's thread-local counter
-        if (Papyrus_ObjectReference_Say_guard > *(int*)(tlsBase + tlsSlotOffset)) {
-            crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-            if (Papyrus_ObjectReference_Say_guard == -1) {
-                BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
-                crt_atexit(DestroyDefaultObjectManagerAtExit);
-                crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-            }
-        }
-        s64 cachedKeyword = 0;  // src: GUESS (medium) BGSKeyword* from DAT_14219d798, kept as integer
-        if (g_TESObjectBOOK_GetDefaultKeyword_flag)
-            cachedKeyword = g_TESObjectBOOK_GetDefaultKeyword_qword;
-        return cachedKeyword;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    unsigned int tlsSlotOffset = 0x2a08;  // src: GUESS (low) offset of the guard's thread-local counter
+    BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
+    s64 cachedKeyword = 0;  // src: GUESS (medium) BGSKeyword* from DAT_14219d798, kept as integer
+    if (defaults->objectInit[DefaultObject::kKeywordTypeBook])
+        cachedKeyword = (long long)defaults->objects[DefaultObject::kKeywordTypeBook];
+    return cachedKeyword;  // src: GUESS (low)
 }
 
 // sub_14027ffd0  name: TESObjectBOOK::Activate  // src: COMMONLIB (vtable slot 0x37: bool Activate(TESObjectREFR* a_targetRef, TESObjectREFR* a_activatorRef, std::uint8_t a_arg3, TESBoundObject* a_object, std::int32_t a_targetCount) override)

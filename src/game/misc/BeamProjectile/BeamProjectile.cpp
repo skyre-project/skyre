@@ -1,5 +1,6 @@
 // BeamProjectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BeamProjectile.h
+#include "shared_names.h"
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
 #include "types/Struct_1408002d0.h"
@@ -19,6 +20,7 @@
 #include "types/VATS.h"
 #include "types/NiObject.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_1407dfe20_src: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -402,11 +404,9 @@ void BeamProjectile::Revert(BGSLoadFormBuffer* buf /* src: GUESS (low) */) {
 // sub_1407e0420  name: BeamProjectile::ProcessEvent  // src: LE_MAP (?ProcessEvent@BeamProjectile@@UAE?AW4NotifyControl@BSEvent@@ABVBSProceduralGeomEvent@@PAV?$BSTEventSource@VBSProceduralGeomEvent@@@@@Z, matched by vtable slot 0x1 of BeamProjectile (+0x1e0))
 BSEventNotifyControl BeamProjectile::ProcessEvent() {
     SKD_FN(1407e0420);
-    char* eventSink /* src: GUESS (medium) */ = (char*)this;
-    // eventSink points at the BSTEventSink subobject (+0x1E0); step back to the owning BeamProjectile.
-    BeamProjectile* self = (BeamProjectile*)(eventSink - 0x1e0);  // src: GUESS (high)
-    NiAVObject* node3D = (*(const BeamProjectile_vtbl**)(self))->Get3D2(self);  // src: GUESS (medium)
-    BeamProjectile_FindBeamLength(self, node3D);
+    const WholeObject<BeamProjectile, 0x1E0> self(this);  // called through the BSTEventSink<BSProceduralGeomEvent> part at 1E0
+    NiAVObject* node3D = (*(const BeamProjectile_vtbl**)self)->Get3D2(self);  // src: GUESS (medium)
+    BeamProjectile_FindBeamLength((Projectile*)self, node3D);
     return BSEventNotifyControl::kContinue;
 }
 
@@ -507,16 +507,9 @@ void BeamProjectile::FindBeamLength(NiAVObject* scaleNode /* src: GUESS (low) */
     SKD_FN(1407e0700);
     Projectile* self = this;
     // one-time init of the "BeamEnd" key string (static guard)
-    if (BeamProjectile_GetBeamEndValue_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BeamProjectile_GetBeamEndValue_guard);
-        if (BeamProjectile_GetBeamEndValue_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strBeamEnd, "BeamEnd");
-            crt_atexit(BSFixedString_Release_On_a0690);
-            crt_Init_thread_footer(&BeamProjectile_GetBeamEndValue_guard);
-        }
-    }
+    StaticFixedName& beamEnd = shared_names::BeamEnd();
     NiAVObject* root3D = self->Get3D2();  // src: GUESS (medium)
-    NiNode* beamEndProp = BSUtilities_GetObjectByName(root3D, &g_strBeamEnd, true);  // src: GUESS (medium)
+    NiNode* beamEndProp = BSUtilities_GetObjectByName(root3D, &beamEnd.data, true);  // src: GUESS (medium)
     if (beamEndProp) {
         float beamEnd = beamEndProp->local.translate.y;  // src: GUESS (medium)
         if (beamEnd > 0.0f) {

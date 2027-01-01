@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_14044d5e0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -22,16 +23,6 @@ struct Struct_14044ec90_outer {
     unsigned long long unk10;  // 10
 };
 static_assert(sizeof(Struct_14044ec90_outer) == 0x18, "Struct_14044ec90_outer layout");
-}
-
-namespace {
-// Struct_14044ede0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14044ede0_this {
-    unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned long long name;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14044ede0_this) == 0x18, "Struct_14044ede0_this layout");
 }
 
 namespace {
@@ -132,8 +123,9 @@ BGSNamedPackageData* BGSNamedPackageData::DeletingDtor_IPackageData(unsigned int
 // body: MUDCRAB (unmapped/support/Obj44ec90.cpp)
 bool BGSNamedPackageData::Compare(BGSNamedPackageData* apCompare /* name src: FO4_PDB */) {
     SKD_FN(14044ec90);
+    const WholeObject<BGSNamedPackageData_TwoBases, 0x8> self(this);  // called through the IPackageData part at 08
     Struct_14044ec90_castResult* castResult = (Struct_14044ec90_castResult*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IAITarget, 0);  // src: GUESS (medium) RTDynamicCast result
-    if (castResult != nullptr && ((castResult->nameAndFlags ^ ((Struct_14044d5e0_this*)this)->nameAndFlags) & 0xFFFFFFFFFFFFFFFCull) == 0)
+    if (castResult != nullptr && ((castResult->nameAndFlags ^ self->nameAndFlags) & 0xFFFFFFFFFFFFFFFCull) == 0)
         return false;
     return true;
 }
@@ -148,9 +140,9 @@ void BGSNamedPackageData::LoadPackage_IAITarget(TESFile* file /* src: GUESS (hig
         char subrecordBuf[0x104];  // src: GUESS (medium) (scratch buffer for the subrecord string)
         file->ReadData(subrecordBuf, 0x104);
         file->NextChunk();
-        namePtr = ((Struct_14044d5e0_this*)this)->nameAndFlags & 0xFFFFFFFFFFFFFFFCull;
+        namePtr = WholeObject<BGSNamedPackageData_TwoBases, 0x8>(this)->nameAndFlags & 0xFFFFFFFFFFFFFFFCull;
         BSFixedString_write(&namePtr, subrecordBuf);
-        ((Struct_14044d5e0_this*)this)->nameAndFlags = namePtr | (*(unsigned*)&((Struct_14044d5e0_this*)this)->nameAndFlags & 3);
+        WholeObject<BGSNamedPackageData_TwoBases, 0x8>(this)->nameAndFlags = namePtr | (*(unsigned int*)&WholeObject<BGSNamedPackageData_TwoBases, 0x8>(this)->nameAndFlags & 3);
     }
     if (file->GetCurrentSubRecordType() == 0x4D414E50) {
         ipublic = 0;
@@ -158,12 +150,12 @@ void BGSNamedPackageData::LoadPackage_IAITarget(TESFile* file /* src: GUESS (hig
         if (file->isBigEndian)
             ipublic = _byteswap_ulong(ipublic);
         file->NextChunk();
-        unsigned long long flags = ((Struct_14044d5e0_this*)this)->nameAndFlags;
+        unsigned long long flags = WholeObject<BGSNamedPackageData_TwoBases, 0x8>(this)->nameAndFlags;
         if (ipublic)
             flags |= 1;
         else
             flags &= 0xFFFFFFFFFFFFFFFEull;
-        ((Struct_14044d5e0_this*)this)->nameAndFlags = flags;
+        WholeObject<BGSNamedPackageData_TwoBases, 0x8>(this)->nameAndFlags = flags;
     }
 }
 
@@ -171,16 +163,17 @@ void BGSNamedPackageData::LoadPackage_IAITarget(TESFile* file /* src: GUESS (hig
 // sub_14044ede0: IAIWorldLocationHandle-style scalar dtor (vptr set, base cleanup at +0x10, optional sized free)
 BGSNamedPackageData* BGSNamedPackageData::DeletingDtor_IAITarget(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14044ede0);
+    BGSNamedPackageData_TwoBases* self = (BGSNamedPackageData_TwoBases*)this;  // the object with two base parts
     // clear low bits of the +0x10 field before base cleanup
-    ((Struct_14044ede0_this*)this)->name &= ~3ULL;
-    (*(void**)this) = BGSNamedPackageData_IAITarget_vftable;
-    ((Struct_14044ede0_this*)this)->unk08 = BGSNamedPackageData_IAITarget_vftable_IPackageData;
-    BSFixedString_Release((clib::BSFixedString*)(&((Struct_14044ede0_this*)this)->name));
-    ((Struct_14044ede0_this*)this)->unk08 = IPackageData_vftable;
-    (*(void**)this) = IAIWorldLocationHandle_vftable;
+    self->nameAndFlags &= ~3ULL;
+    self->__vftable_X_ = BGSNamedPackageData_IAITarget_vftable;
+    self->__vftable_IPackageData_ = BGSNamedPackageData_IAITarget_vftable_IPackageData;
+    BSFixedString_Release((clib::BSFixedString*)(&self->nameAndFlags));
+    self->__vftable_IPackageData_ = IPackageData_vftable;
+    self->__vftable_X_ = IAIWorldLocationHandle_vftable;
     // bit 0 of flags requests freeing the 0x18-byte object
     if (flags & 1)
-        operator_delete_sized(this, 0x18);
+        operator_delete_sized(self, 0x18);
     return this;
 }
 
@@ -189,9 +182,10 @@ BGSNamedPackageData* BGSNamedPackageData::DeletingDtor_IAITarget(unsigned int fl
 // body: MUDCRAB (unmapped/support/Obj44f150.cpp)
 bool BGSNamedPackageData::Compare(void* apCompare /* name src: FO4_PDB */) {
     SKD_FN(14044f150);
+    const WholeObject<BGSNamedPackageData_TwoBases, 0x8> self(this);  // called through the IPackageData part at 08
     Struct_14044ec90_castResult* castResult = (Struct_14044ec90_castResult*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IPackageDataAIWorldLocationHandle, 0);  // src: GUESS (medium)
     // equal only when the cast succeeds and the fields agree above the two low bits
-    if (castResult != nullptr && ((castResult->nameAndFlags ^ ((Struct_14044d5e0_this*)this)->nameAndFlags) & 0xFFFFFFFFFFFFFFFCull) == 0)
+    if (castResult != nullptr && ((castResult->nameAndFlags ^ self->nameAndFlags) & 0xFFFFFFFFFFFFFFFCull) == 0)
         return false;
     return true;
 }
@@ -200,9 +194,7 @@ bool BGSNamedPackageData::Compare(void* apCompare /* name src: FO4_PDB */) {
 // sub_14044f1b0: reads BNAM/PNAM chunks from a2 and updates the flag bits at self+8.
 unsigned long long BGSNamedPackageData::LoadPackage_IPackageDataAIWorldLocationHandle(TESFile* reader /* src: GUESS (high) */) {
     SKD_FN(14044f1b0);
-    // `this` is the IPackageData sub-object at +0x8 (retail: BGSNamedPackageData's vtable for IPackageData, slot 0x2); the object is `outer`
-    BGSNamedPackageData* outer = reinterpret_cast<BGSNamedPackageData*>(reinterpret_cast<char*>(this) - 0x8);
-    BGSNamedPackageData* self = this;
+    const WholeObject<BGSNamedPackageData_TwoBases, 0x8> self(this);  // called through the IPackageData part at 08
     unsigned long long resultValue;  // src: GUESS (medium)
     unsigned long long flagBits;  // src: GUESS (medium)
     char chunkName[280];  // src: GUESS (medium)
@@ -212,9 +204,9 @@ unsigned long long BGSNamedPackageData::LoadPackage_IPackageDataAIWorldLocationH
     if (TESFile_GetCurrentSubRecordType(reader) == 0x4D414E42) {
         TESFile_ReadData((char*)reader, chunkName, 0x104);
         TESFile_NextChunk(reader);
-        maskedFlags = ((Struct_14044ec90_outer*)outer)->unk10 & 0xFFFFFFFFFFFFFFFCULL;
+        maskedFlags = self->nameAndFlags & 0xFFFFFFFFFFFFFFFCULL;
         BSFixedString_write(&maskedFlags, chunkName);
-        ((Struct_14044ec90_outer*)outer)->unk10 = maskedFlags | (*(unsigned*)&((Struct_14044ec90_outer*)outer)->unk10 & 3);
+        self->nameAndFlags = maskedFlags | (*(unsigned int*)&self->nameAndFlags & 3);
     }
     resultValue = TESFile_GetCurrentSubRecordType(reader);  // src: GUESS (low)
     // PNAM record: a 4-byte flag, byte-swapped when the file is big-endian.
@@ -224,12 +216,12 @@ unsigned long long BGSNamedPackageData::LoadPackage_IPackageDataAIWorldLocationH
         if (*(unsigned char*)&reader->isBigEndian)
             ipublic = _byteswap_ulong(ipublic);
         TESFile_NextChunk(reader);
-        flagBits = ((Struct_14044ec90_outer*)outer)->unk10;
+        flagBits = self->nameAndFlags;
         if (ipublic)
             resultValue = flagBits | 1;
         else
             resultValue = flagBits & 0xFFFFFFFFFFFFFFFEULL;
-        ((Struct_14044ec90_outer*)outer)->unk10 = resultValue;
+        self->nameAndFlags = resultValue;
     }
     return resultValue;  // src: GUESS (low)
 }

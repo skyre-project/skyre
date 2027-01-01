@@ -1,12 +1,11 @@
 // NativeFunction1: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction1.h
+#include "script_classes.h"
 #include "types/BSScript__StackFrame.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
 #include "types/NativeFunction1.h"
 #include <stdint.h>
 
-// Opaque_140a09810_key: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a09810_key;
 extern "C" void BSScript_NF_util_NativeFunctionBase_dtor(BSScript__NF_util__NativeFunctionBase* self);  // 1414aa340
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
@@ -15,12 +14,7 @@ struct Variant {
     ~Variant();
 };
 
-extern "C" unsigned long long* BSScript_TypeTraits_SpellItem_CreateVarFromValue(unsigned long long* result, Opaque_140a09810_key* a2, void* a3);
-extern "C" long long BSScript_TypeTraits_Actor_ExtractFromVariable(unsigned* self);  // 140a0d920
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
-extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
-extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* rcx, void* rdx);  // 14149e7f0
-extern "C" long long BSScript_Stack_GetStackFrameVariable(char* self, void* a, void* b, unsigned idx);  // 14149e860
 
 Variant::~Variant() {
     BSScript_Variable_Cleanup(this);
@@ -49,33 +43,9 @@ NativeFunction1* NativeFunction1::DeletingDtor_Actor_UInt_ToTESObjectARMO(unsign
 }
 
 // sub_140a0f460  name: BSScript::NativeFunction1<Actor,SpellItem *,unsigned int>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
-// Extracts an integer argument, invokes the callback at +0x50, constructs a Variant via sub_140a09810, and assigns it.
-bool NativeFunction1::InvokeWithIntArg(unsigned* ctx /* src: GUESS (low) */, void* ctxObj /* src: GUESS (low) */, unsigned int slot /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, void* stackFrame__p /* src: GUESS (medium) */) {
-    BSScript__StackFrame* stackFrame = (BSScript__StackFrame*)stackFrame__p;
+bool NativeFunction1::MarshallAndDispatch_Actor_UInt_ToSpellItem(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame) {
     SKD_FN(140a0f460);
-    unsigned int argIndex = BSScript_Stack_GetPageForFrame(stackFrame->parent, stackFrame);  // src: GUESS (medium)
-    int paramValue = 0;  // src: GUESS (medium)
-    if (stackFrame->size > 0) {
-        int* argVar = (int*)BSScript_Stack_GetStackFrameVariable((char*)stackFrame->parent, stackFrame, nullptr, argIndex);  // src: GUESS (medium)
-        unsigned int typeTag = *argVar;  // src: GUESS (medium)
-        if (typeTag >= 0x10) {
-            bool isSpecial = (typeTag - 0xB) <= 4 || (typeTag & 1) != 0;  // src: GUESS (low)
-            typeTag = isSpecial ? 0xB : 1;
-        }
-        int intValue = (typeTag == 3) ? argVar[2] : 0;  // src: GUESS (medium)
-        paramValue = (intValue >= 0) ? intValue : 0;
-    }
-    void* (*callback)(void*, unsigned int, long long, int) =  // src: GUESS (medium)
-        *(void* (**)(void*, unsigned int, long long, int))(&this->stub);
-    long long handle = ((long long (*)(unsigned*, void*))BSScript_TypeTraits_Actor_ExtractFromVariable)(ctx, ctxObj);  // src: GUESS (medium) // valid object handle from ctx
-    if (handle) {
-        Opaque_140a09810_key* result = (Opaque_140a09810_key*)callback(ctxObj, slot, handle, paramValue);  // src: GUESS (medium)
-        Variant wrapped;  // src: GUESS (medium)
-        BSScript_TypeTraits_SpellItem_CreateVarFromValue(wrapped.data, result, ctxObj);
-        BSScript_Variable_Assign(out, wrapped.data);
-        return true;
-    }
-    return false;
+    return script::MarshallAndDispatch<Actor, script::Created<SpellItem, 0x140a09810>, unsigned>(this, arSelf, arVM, auiStackID, arRetVal, arStackFrame);
 }
 
 // sub_140a2a4f0  name: BSScript::NativeFunction1<BSScript::StaticFunctionTag,BSFixedString const &,unsigned int>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSScript::IFunction; 295 of 295 other sourced functions in this slot have the name)

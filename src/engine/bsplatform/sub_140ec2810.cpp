@@ -2,6 +2,7 @@
 // sub_140ec2810: if *a1 is non-null, lazily init the MM singleton once and call sub_140cde6a0(mm, *a1, false).
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -19,6 +20,6 @@ struct Opaque_140ec2810_ptr;
 extern "C" void sub_140ec2810(Struct_140ec2810_slot* slot /* src: GUESS (medium) */) noexcept {
     Opaque_140ec2810_ptr* ptr = (Opaque_140ec2810_ptr*)slot->buffer;  // src: GUESS (medium) (pointer loaded from the slot)
     if (ptr) {
-        MemoryManager::Instance().Deallocate(ptr, false);
+        FreeGameBlock(ptr);
     }
 }

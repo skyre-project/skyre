@@ -3,16 +3,12 @@
 #include "types/_nested.h"
 #include <windows.h>
 
-extern "C" void BSTArray_ReleaseRefEntries(void* self, bool flag);  // 140575d80
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSTArray_ReleaseRefEntries(void* self, bool flag) throw(...);  // 140575d80
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
 extern "C" void sub_140575650(clib::BSTArray<void>* self /* src: GUESS (high) */) noexcept {
-    try {
-        BSTArray_ReleaseRefEntries(self, true);
-        BSTArrayBase_dtor_e0ca0(&self->size);
-    } catch (...) {
-        throw;
-    }
+    BSTArray_ReleaseRefEntries(self, true);
+    BSTArrayBase_dtor_e0ca0(&self->size);
     BSTArrayHeapAllocator_dtor(self);
 }

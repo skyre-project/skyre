@@ -71,7 +71,7 @@ extern "C" volatile long DAT_14331c620;
 extern "C" char DAT_141800260[];
 extern "C" void NiMatrix3_LoadBinary(void* dst, NiStream* stream);  // 140edfae0
 extern "C" char BSMultiBoundOBB_IsRotationAxisAligned(void* self);  // 140fd0af0
-extern "C" unsigned NiMatrix3_SaveBinary(float* m, NiStream* owner);  // 140edfb70
+extern "C" void NiMatrix3_SaveBinary(float* m, NiStream* owner);  // 140edfb70
 extern "C" char vtbl_141800260[];
 namespace {
 __forceinline float Abs(float x) { return _mm_cvtss_f32(_mm_andnot_ps(_mm_set_ss(-0.0f), _mm_set_ss(x))); }
@@ -179,7 +179,6 @@ bool BSMultiBoundOBB::RegisterStreamables(NiStream* stream) {
 }
 
 // sub_140fcf6a0  name: BSMultiBoundOBB::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_140fcf6a0: call sub_140fce8e0((BSMultiBoundAABB*)this, (NiStream*)owner), then tail-call sub_140edfb70(this+0x40, (NiStream*)owner).
 void BSMultiBoundOBB::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fcf6a0);
     this->BSMultiBoundAABB::SaveBinary(stream);

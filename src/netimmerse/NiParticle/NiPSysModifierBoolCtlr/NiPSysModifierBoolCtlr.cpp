@@ -28,7 +28,7 @@ struct Struct_140fc18f0_cur {
 };
 static_assert(sizeof(Struct_140fc18f0_cur) == 0x10, "Struct_140fc18f0_cur layout");
 }
-extern "C" void* NiPSysModifierCtlr_LoadBinary(NiPSysModifierCtlr* self /* src: GUESS (high) */, NiStream* stream /* src: GUESS (high) */);  // 140fa0990
+extern "C" void NiPSysModifierCtlr_LoadBinary(NiPSysModifierCtlr* self /* src: GUESS (high) */, NiStream* stream /* src: GUESS (high) */);  // 140fa0990
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 struct NiStream;
 namespace {
@@ -61,17 +61,15 @@ extern "C" void* NiPSysModifierCtlr_CopyMembers(void*, void*, void*);  // 140fa0
 // Dispatch: call sub_140fa0990, then tail-call sub_140ee50f0 if the version field is below 0xA010068.
 void NiPSysModifierBoolCtlr::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fc1650);
-    Opaque_140fc0930_result* result = (Opaque_140fc0930_result*)NiPSysModifierCtlr_LoadBinary(this, stream);  // src: GUESS (high) base-class result
+    NiPSysModifierCtlr_LoadBinary(this, stream);
     if (stream->nifMaxVersion < 0xA010068u)
-        return (void)(reinterpret_cast<void* (*)(char*)>(NiStream_ReadLinkID)((char*)stream));
-    return;
+        reinterpret_cast<void* (*)(char*)>(NiStream_ReadLinkID)((char*)stream);
 }
 
 // sub_140fc1690  name: NiPSysModifierBoolCtlr::LinkObject  // src: FO4_PDB (NiPSysModifierBoolCtlr::LinkObject, vttail_end sim 0.86)
 // Lazily allocates a 0x38-byte refcounted object, swaps it into a1+0x48 and releases the previous one.
-NiBoolTimelineInterpolator* NiPSysModifierBoolCtlr::LinkObject_140fc1690(NiStream* stream /* src: GUESS (medium) */) {
+void NiPSysModifierBoolCtlr::LinkObject_140fc1690(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fc1690);
-    Guard g;
     NiBoolTimelineInterpolator* obj;  // src: GUESS (medium)
     NiPSysModifierCtlr_LinkObject((char*)this, (char*)stream);
     if (stream->nifMaxVersion < 0xA010068u) {
@@ -88,11 +86,10 @@ NiBoolTimelineInterpolator* NiPSysModifierBoolCtlr::LinkObject_140fc1690(NiStrea
                 // last reference dropped: destroy the old interpolator
                 long refs = _InterlockedExchangeAdd((volatile long*)&oldInterp->_refCount, -1);  // src: GUESS (high)
                 if (refs == 1)
-                    return (NiBoolTimelineInterpolator*)(((void* (*)(void*))(*(const NiInterpolator_vtbl**)(oldInterp))->DeleteThis)(oldInterp));
+                    ((void* (*)(void*))(*(const NiInterpolator_vtbl**)(oldInterp))->DeleteThis)(oldInterp);
             }
         }
     }
-    return obj;  // src: GUESS (low)
 }
 
 // sub_140fc1790  name: NiPSysModifierBoolCtlr::Update  // src: FNV_XBOX_PDB (vtable slot 0x27 of NiPSysModifierBoolCtlr, by order between named slots)

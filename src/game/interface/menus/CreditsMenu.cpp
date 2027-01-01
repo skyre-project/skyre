@@ -19,6 +19,8 @@
 #include <string.h>
 #include <intrin.h>
 #include "types/Struct_140929910.h"
+#include "singletons.h"
+#include "second_base.h"
 
 
 namespace {
@@ -32,19 +34,6 @@ static_assert(sizeof(Struct_140929620_queue_el) == 0x20, "Struct_140929620_queue
 
 
 namespace {
-// Struct_140929240_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140929240_self {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    unsigned char unk10[0x20];          // 10  src: SHAPE (embedded object: address only)
-    void* unk30;                        // 30
-    int unk38;                          // 38
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140929240_self) == 0x40, "Struct_140929240_self layout");
-}
-
-namespace {
 // Struct_140929620_queue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140929620_queue {
     unsigned char _pad_0[0x8];
@@ -54,16 +43,6 @@ struct Struct_140929620_queue {
 static_assert(sizeof(Struct_140929620_queue) == 0x37C, "Struct_140929620_queue layout");
 }
 
-namespace {
-// Struct_140929620_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140929620_target {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    void* unk10;  // 10
-};
-static_assert(sizeof(Struct_140929620_target) == 0x18, "Struct_140929620_target layout");
-}
 extern "C" void CreditsMenu_BindCodeObject(void* self);  // 140929430
 extern "C" char DAT_1418ef390[];
 extern "C" char DAT_141974498[];
@@ -129,19 +108,11 @@ extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" bool BSFixedString_EqualsNoCase(const char** a, const char* b);  // 140eb1280
 extern "C" void operator_delete_sized(void* p, size_t size) noexcept;  // 1415a743c
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_14173dc40(void);
-extern "C" char DAT_141b58020[];
 extern "C" const char* DAT_1420779f0;
 extern "C" float DAT_1420af278;
 extern "C" void* DAT_1420bab30;
 extern "C" void* DAT_1420bab48;
-extern "C" void* DAT_14219e540;
-extern "C" int DAT_14219e548;
 extern "C" char* DAT_1421a05c0;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct MsgItem {
@@ -161,15 +132,8 @@ struct MsgItem {
     }
 
     __forceinline MsgItem() {
-        if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-            if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-                BSFixedString_ctor_b0f90((char**)&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-                crt_atexit(dtor_14173dc40);
-                crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-            }
-        }
-        BSFixedString_ctor_b1040(&str, &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
+        BSFixedString* emptyString = QEmptyString<BSFixedString>();
+        BSFixedString_ctor_b1040(&str, (void* const*)emptyString);
         type = 0xE;
         val = 0;
         flag = 1;
@@ -293,7 +257,7 @@ long long CreditsMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) 
 // sub_140929620: dispatches GFx/UI message handler actions (cases 0, 1, 2)
 void CreditsMenu::Call(Struct_140929620* params /* src: GUESS (medium) */) {
     SKD_FN(140929620);
-    char* self /* src: GUESS (low) */ = (char*)this;
+    const WholeObject<CreditsMenu, 0x30> self(this);  // called through the GFxFunctionHandler part at 30
     uint32_t code = params->unk30;  // src: GUESS (high) message code selects the case
     if (code == 0) {
         const char* def = sLanguage_General;  // src: GUESS (medium)
@@ -301,20 +265,18 @@ void CreditsMenu::Call(Struct_140929620* params /* src: GUESS (medium) */) {
         if (BSFixedString_EqualsNoCase((const char**)&fixedStrings->russian, def) ||
             (def = sLanguage_General, fixedStrings = FixedStrings_GetSingleton(), BSFixedString_EqualsNoCase((const char**)&fixedStrings->polish, def))) {
             char* buffer = (char*)params->unk20;  // src: GUESS (medium)
-            char* menuBase = self - 0x30;  // src: GUESS (medium)
             if (params->unk28 > 1) {
-                CreditsMenu_AppendTextFileToHtml(menuBase, buffer, buffer + 0x18, sCreditsFilePLRU_Interface);
+                CreditsMenu_AppendTextFileToHtml(self, buffer, buffer + 0x18, sCreditsFilePLRU_Interface);
                 return;
             }
-            CreditsMenu_SendCreditsText(menuBase, buffer, sCreditsFilePLRU_Interface);
+            CreditsMenu_SendCreditsText(self, buffer, sCreditsFilePLRU_Interface);
         } else {
             char* buffer = (char*)params->unk20;  // src: GUESS (medium)
-            char* menuBase = self - 0x30;  // src: GUESS (medium)
             if (params->unk28 > 1) {
-                CreditsMenu_AppendTextFileToHtml(menuBase, buffer, buffer + 0x18, sCreditsFile_Interface);
+                CreditsMenu_AppendTextFileToHtml(self, buffer, buffer + 0x18, sCreditsFile_Interface);
                 return;
             }
-            CreditsMenu_SendCreditsText(menuBase, buffer, sCreditsFile_Interface);
+            CreditsMenu_SendCreditsText(self, buffer, sCreditsFile_Interface);
         }
         return;
     }

@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -22,7 +23,7 @@ struct WeightEntry {
     }
 
     static void operator delete[](void* p) noexcept {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 };
 
@@ -60,7 +61,7 @@ extern "C" void sub_140f0e090(Container* self /* src: GUESS (medium) */) {
         }
 
         WeightEntry* oldEntries = self->entries;  // src: GUESS (medium)
-        MemoryManager::Instance().Deallocate(oldEntries, false);
+        FreeGameBlock(oldEntries);
 
         self->entries = newEntries;
         self->count = uniqueCount;

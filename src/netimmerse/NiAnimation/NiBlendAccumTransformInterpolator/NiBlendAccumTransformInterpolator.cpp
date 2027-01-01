@@ -13,6 +13,7 @@
 #include "skd_ints.h"
 #include "types/NiObjectNET.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "new_object.h"
 
 MADE_BY(NiBlendAccumTransformInterpolator, 0x78, 140f6cb30);
@@ -199,8 +200,8 @@ extern "C" char DAT_14331dde8[];
 extern "C" char DAT_1420ced98[];
 extern "C" char DAT_1420ceda8[];
 extern "C" unsigned DAT_1420cedb8;
-extern "C" long long NiQuatTransform_SaveBinary(char* p, NiStream* owner);  // 140f60170
-extern "C" unsigned NiMatrix3_SaveBinary(float* m, NiStream* owner);  // 140edfb70
+extern "C" void NiQuatTransform_SaveBinary(char* p, NiStream* owner);  // 140f60170
+extern "C" void NiMatrix3_SaveBinary(float* m, NiStream* owner);  // 140edfb70
 extern "C" char DAT_141a55590[];
 extern "C" char NiBlendAccumTransformInterpolator_StoreSingleValue(void*, float, void*, void*);  // 140f6b530
 extern "C" void NiBlendInterpolator_ComputeNormalizedWeights(void*, float, void*);  // 140f5c720
@@ -364,8 +365,7 @@ void NiBlendAccumTransformInterpolator::LoadBinary(NiStream* ctx__p /* src: GUES
 }
 
 // sub_140f6ae40  name: NiBlendAccumTransformInterpolator::SaveBinary  // src: FO4_PDB (NiBlendAccumTransformInterpolator::SaveBinary, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.770), agrees with candidate rank 1)
-// sub_140f6ae40: init pass over self's 0x68-byte record array, then tail-call sub_140f60170(self+0x48, a2).
-long long NiBlendAccumTransformInterpolator::Init(NiStream* owner /* src: GUESS (medium) */) {
+void NiBlendAccumTransformInterpolator::SaveBinary_140f6ae40(NiStream* owner /* src: GUESS (medium) */) {
     SKD_FN(140f6ae40);
     unsigned char recIndex;  // src: GUESS (medium)
     Struct_140f6ae40_rec* rec;  // src: GUESS (medium)
@@ -377,7 +377,7 @@ long long NiBlendAccumTransformInterpolator::Init(NiStream* owner /* src: GUESS 
         NiQuatTransform_SaveBinary((char*)&rec->unk24, owner);
         NiMatrix3_SaveBinary(&rec->rotationMatrix, owner);
     }
-    return NiQuatTransform_SaveBinary((char*)&this->accumulatedTransformValueTranslate, owner);
+    NiQuatTransform_SaveBinary((char*)&this->accumulatedTransformValueTranslate, owner);
 }
 
 // sub_140f6aed0  name: NiBlendAccumTransformInterpolator::IsEqual  // src: LE_MAP (?IsEqual@NiBlendAccumTransformInterpolator@@UAE_NPAVNiObject@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
@@ -399,7 +399,7 @@ long long NiBlendAccumTransformInterpolator::Destruct() {
     SKD_FN(140f6b010);
     (*(void**)this) = NiBlendAccumTransformInterpolator_vftable;  // reset vtable to this class before freeing members
     Opaque_140f6b010_block* block = (Opaque_140f6b010_block*)(this->accumArray);  // src: GUESS (medium) heap block freed below
-    MemoryManager::Instance().Deallocate(block, false);
+    FreeGameBlock(block);
     return this->NiBlendInterpolator::Destruct();
 }
 

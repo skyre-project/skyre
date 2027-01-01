@@ -21,6 +21,7 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 #include "creator_managers.h"
+#include "second_base.h"
 
 // Opaque_14032a4a0_created: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14032a4a0_created;
@@ -311,9 +312,8 @@ bool BGSSoundDescriptorForm::SetFormEditorID(const char* apEditorID /* name src:
 // sub_14032a800: returns this->+8 non-null and its vfunc[+0x10]() result
 bool BGSSoundDescriptorForm::DoAudibilityTest_14032a800(float distance) {
     SKD_FN(14032a800);
-    // `this` is the BSISoundDescriptor sub-object at +0x20 (retail: BGSSoundDescriptorForm's vtable for BSISoundDescriptor, slot 0x2); the object is `outer`
-    BGSSoundDescriptorForm* outer = reinterpret_cast<BGSSoundDescriptorForm*>(reinterpret_cast<char*>(this) - 0x20);
-    BGSSoundDescriptor* child = outer->soundDescriptor;  // +8 holds a raw object pointer, class not in headers (src: GUESS (low))
+    const WholeObject<BGSSoundDescriptorForm, 0x20> self(this);  // called through the BSISoundDescriptor part at 20
+    BGSSoundDescriptor* child = self->soundDescriptor;  // +8 holds a raw object pointer, class not in headers (src: GUESS (low))
     return child && ((bool (*)(void*, float))(*(BGSSoundDescriptor_vtbl**)child)->DoAudibilityTest)(child, distance);
 }
 
@@ -321,14 +321,12 @@ bool BGSSoundDescriptorForm::DoAudibilityTest_14032a800(float distance) {
 // sub_14032a830: if (this->+8) { r = vfn1(p); out->+0xC = this->-0xC dword; return r; } return 0;
 char BGSSoundDescriptorForm::DoResolve(Struct_14032a830* resolution /* src: GUESS (medium) */) {
     SKD_FN(14032a830);
-    BSISoundDescriptor* self /* src: GUESS (medium) */ = (BSISoundDescriptor*)(void*)this;
-    // self is the BSISoundDescriptor sub-object at form+0x20 (offsets -0xC and +8 land on formID and soundDescriptor)
-    BGSSoundDescriptorForm* form = (BGSSoundDescriptorForm*)((char*)self - 0x20);  // src: GUESS (medium)
-    BGSSoundDescriptor* child = form->soundDescriptor;  // src: GUESS (medium)
+    const WholeObject<BGSSoundDescriptorForm, 0x20> self(this);  // called through the BSISoundDescriptor part at 20
+    BGSSoundDescriptor* child = self->soundDescriptor;  // src: GUESS (medium)
     if (!child)
         return 0;
     char result = ((char (*)(void*, void*))(*(BGSSoundDescriptor_vtbl**)(child))->DoResolve)(child, resolution);  // src: GUESS (low)
-    resolution->unk0C = form->formID;
+    resolution->unk0C = self->formID;
     return result;
 }
 

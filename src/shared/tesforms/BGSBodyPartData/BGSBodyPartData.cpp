@@ -14,6 +14,7 @@
 #include "types/QueuedFile.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_14038b110_this: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -287,9 +288,8 @@ void* BGSBodyPartData::GetBodyPart(unsigned idx) {
 // sub_14038c210: for 6 slots at a1+8, if non-null call sub_14038aca0(slot, a2, a3, a4); returns last result.
 __int64 BGSBodyPartData::QueueModelsImpl(__int64 ctx /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, QueuedFile* queueFileArg /* src: GUESS (low) */) {
     SKD_FN(14038c210);
-    BGSBodyPartData* whole = (BGSBodyPartData*)((char*)this - 0x48);  // `this` is the BGSPreloadable part
-    BGSBodyPartData* self = this;
-    void** slot = (void**)(clib::TESFileContainer*)&whole->parts;  // src: GUESS (high)
+    const WholeObject<BGSBodyPartData, 0x48> self(this);  // called through the BGSPreloadable part at 48
+    void** slot = (void**)&self->parts[0];  // src: GUESS (high)
     __int64 lastResult;  // src: GUESS (high)
     ptrdiff_t remaining = 6;  // src: GUESS (high)
     do {

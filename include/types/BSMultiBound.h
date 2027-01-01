@@ -87,7 +87,7 @@ struct BSMultiBound : public NiObject {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSMultiBound();                     // slot 000
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_140fcdb00
-    virtual SKD_METHOD NiObject* CreateClone(void* cloning /* src: GUESS (high) */) override; // slot 017  sub_140fcd550
+    virtual __declspec(noinline) NiObject* CreateClone(void* cloning /* src: GUESS (high) */) override; // slot 017  sub_140fcd550
     virtual SKD_METHOD void LoadBinary(NiStream* stream) override; // slot 018  sub_140fcd6b0
     virtual void LinkObject(NiStream* stream) override; // slot 019  retail: sub_140fcd6e0
     virtual SKD_METHOD bool RegisterStreamables(NiStream* stream) override; // slot 01A  sub_140fcd740
@@ -103,7 +103,7 @@ struct BSMultiBound : public NiObject {
     BSMultiBoundShape* data;                  // 18  NiPointer<BSMultiBoundShape>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD __int64 LinkObject_140fcd6e0(NiStream* stream); // sub_140fcd6e0
+    SKD_METHOD void LinkObject_140fcd6e0(NiStream* stream); // sub_140fcd6e0
     SKD_METHOD unsigned int IsEqual_140fcd7d0(NiObject* object); // sub_140fcd7d0
     SKD_METHOD BSMultiBound* Construct();               // sub_140fcd890
     SKD_METHOD BSMultiBound* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140fcda50

@@ -1,6 +1,7 @@
 // name: BSPlatform::BSBNETFile::DownloadContext::~DownloadContext  // src: GUESS (confidence: medium) (deletes the file, the buffer and two texts of the 0x40 object that a marketplace download request owns)
 // sub_141294680: conditional MM-freeing teardown of a 0x40-byte object; returns this.
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void operator_delete_sized();  // 1415a743c
@@ -9,7 +10,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void** sub_141294680(void** self, unsigned flags) noexcept {
     void* bufferBlock = self[3];
     if (bufferBlock) {
-        MemoryManager::Instance().Deallocate(bufferBlock, false);
+        FreeGameBlock(bufferBlock);
     }
     if (*self) {
         void** obj = (void**)*self;

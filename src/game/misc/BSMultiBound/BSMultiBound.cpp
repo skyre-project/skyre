@@ -65,11 +65,7 @@ extern "C" char str_141a697a0[];
 NiObject* BSMultiBound::CreateClone(void* cloning /* src: GUESS (high) */) {
     SKD_FN(140fcd550);
     BSMultiBound* clone;  // src: GUESS (medium)
-    BSMultiBound* alloc = (BSMultiBound*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-    if (alloc)
-        clone = alloc->Construct();  // src: GUESS (low)
-    else
-        clone = 0;
+    clone = (BSMultiBound*)new made::BSMultiBound;  // src: GUESS (low)
     NiCloningProcess_AddCloneMapping((long long)this, (long long)clone, (char*)cloning);  // src: GUESS (low)
     BSMultiBoundShape* shape = this->data;  // src: GUESS (medium)
     NiObject* newRef = shape->CreateClone(cloning);  // src: GUESS (medium)
@@ -94,7 +90,7 @@ void BSMultiBound::LoadBinary(NiStream* stream) {
 }
 
 // sub_140fcd6e0  name: BSMultiBound::LinkObject  // src: COMMONLIB (vtable slot 0x19: void LinkObject(NiStream& a_stream) override)
-__int64 BSMultiBound::LinkObject_140fcd6e0(NiStream* stream) {
+void BSMultiBound::LinkObject_140fcd6e0(NiStream* stream) {
     SKD_FN(140fcd6e0);
     NiObject_LinkObject();
     __int64 newShape = (__int64)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium)
@@ -107,10 +103,9 @@ __int64 BSMultiBound::LinkObject_140fcd6e0(NiStream* stream) {
             // Drop the reference held on the old shape; free it on last release.
             newShape = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldData->_refCount, -1);
             if ((int)newShape == 1)
-                return ((__int64 (*)(volatile long*))(*(BSMultiBoundShape_vtbl**)(oldData))->DeleteThis)((volatile long*)oldData);
+                ((__int64 (*)(volatile long*))(*(BSMultiBoundShape_vtbl**)(oldData))->DeleteThis)((volatile long*)oldData);
         }
     }
-    return newShape;  // src: GUESS (low)
 }
 
 // sub_140fcd740  name: BSMultiBound::RegisterStreamables  // src: COMMONLIB (vtable slot 0x1a: bool RegisterStreamables(NiStream& a_stream) override)

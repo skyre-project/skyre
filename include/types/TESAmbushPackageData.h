@@ -49,7 +49,7 @@ struct TESAmbushPackageData : public TESPackageData {
     SKD_METHOD __int64 Copy(char* src /* src: GUESS (medium) */);     // sub_14049e950
     SKD_METHOD char Compare(void* apCompare /* name src: FO4_PDB */);            // sub_14049ea30
     SKD_METHOD long long SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */);           // sub_14049eab0
-    SKD_METHOD void LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */); // sub_14049eb10
+    __declspec(noinline) void LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */); // sub_14049eb10
     SKD_METHOD TESAmbushPackageData* DeletingDtor(unsigned int flags /* src: GUESS (medium) bit 0 = free storage after dtor */);       // sub_14049ebc0
 };
 

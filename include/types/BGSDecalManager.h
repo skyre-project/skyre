@@ -44,7 +44,7 @@ struct BGSDecalManager {
     unsigned char _pad_0[0xC];
     int32_t validSimpleDecalCount;           // 0C  // src: GUESS (confidence: medium) (incremented for each finished simple decal flagged valid, zeroed on remove all)
     unsigned char _pad_10[0x4];
-    signed char unk14;                       // 14
+    signed char finalize;                    // 14  // src: GUESS (confidence: low) (the name its methods used for it)
     unsigned char _pad_15[0x3];
     clib::BSTArray<void> pendingSimpleDecals;    // 18  BSTArray  // src: GUESS (confidence: medium) (array of BSTempEffectSimpleDecal processed and released by the flush and update) // size: src: GUESS (confidence: medium) (loop bound over the simple decal array, decremented when one is removed)
     clib::BSTArray<void> decalEmitters;       // 30  BSTArray  // src: FO4_PDB (confidence: high) BGSDecalManager::DecalEmitterA (array that receives the emitter in AddDecalEmitter) // size: src: FO4_PDB (confidence: high) BGSDecalManager::DecalEmitterA.iSize (size part of the emitter array in AddDecalEmitter); capacity: src: FO4_PDB (confidence: high) BGSDecalManager::DecalEmitterA.iAllocSize (capacity passed when a slot is added in AddDecalEmitter)

@@ -2,6 +2,7 @@
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -43,7 +44,7 @@ extern "C" __int64 sub_1403f67b0(long long* list /* src: GUESS (medium) */) {
                 // release the payload when this was its last reference
                 if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
                     refCounted->DeleteThis();
-                MemoryManager::Instance().Deallocate(node, false);  // frees the node via MemoryManager
+                FreeGameBlock(node);  // frees the node via MemoryManager
                 node = next;
                 head = (Struct_1403f67b0_remaining*)*list;
             } while (next != (__int64*)*list);
@@ -53,7 +54,7 @@ extern "C" __int64 sub_1403f67b0(long long* list /* src: GUESS (medium) */) {
         *(__int64*)*list = *list;
         Struct_1403f67b0_remaining* remaining = (Struct_1403f67b0_remaining*)*list;  // src: GUESS (medium) head node still to be freed
         if (remaining) {
-            MemoryManager::Instance().Deallocate(remaining, false);
+            FreeGameBlock(remaining);
             *list = 0;
         }
     }

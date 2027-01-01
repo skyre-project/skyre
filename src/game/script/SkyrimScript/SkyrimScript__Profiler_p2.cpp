@@ -21,6 +21,8 @@
 #include "types/Struct_140ff9ac0.h"
 #include <ctype.h>
 #include "global_names.h"  // global names
+#include "free_global_block.h"
+#include "static_fixed_name.h"
 
 namespace {
 // Struct_1409c5340_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -154,15 +156,9 @@ extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char
 extern "C" void FrameTimer_Update(FrameTimer* t, int now);  // 140ce36b0
 extern "C" long long BSTimer_GetHighPrecisionTime(void*, long long c);  // 140ce8430
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BSFixedString_Release_On_ad890();  // 1417ad890
-extern "C" void* DAT_143259080;
-extern "C" int DAT_143259088;
 extern "C" float DAT_1432755e0;
 extern "C" void* DAT_1433d3750;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct RefGuard {
@@ -202,7 +198,7 @@ struct RecGuard {
     __forceinline ~RecGuard() {
         if (p && !((BSScript__Object*)p)->DecRef()) {
             ((BSScript__Object*)p)->Dtor();
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };
@@ -267,23 +263,6 @@ struct Struct_1409c3640_entry {
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c3640_entry) == 0x18, "Struct_1409c3640_entry layout");
-}
-namespace {
-// Struct_1409c3640_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409c3640_self {
-    unsigned char _pad_0[0x1C];
-    int unk1C;                          // 1C
-    unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
-    unsigned char _pad_30[0x8];
-    void* unk38;                        // 38
-    unsigned char _pad_40[0x68];
-    long long unkA8;                    // A8
-    unsigned char _pad_B0[0x10];
-    unsigned int unkC0;                 // C0
-    unsigned char _pad_C4[0x4];
-};
-static_assert(sizeof(Struct_1409c3640_self) == 0xC8, "Struct_1409c3640_self layout");
 }
 extern "C" unsigned char BSTHashMap_Erase_c6040(void* self, void* keyPtr);  // 1409c6040
 namespace {
@@ -605,16 +584,9 @@ void SkyrimScript__Profiler::FormatDiagnosticString(const char* sourceName /* sr
     void* rawRef = GameVM_pInstance->impl;
     RefGuard refGuard(rawRef);
 
-    if (SkyrimScript_Profiler_CreateLogEntry_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&SkyrimScript_Profiler_CreateLogEntry_guard);
-        if (SkyrimScript_Profiler_CreateLogEntry_guard == -1) {
-            BSFixedString_ctor_b0f90((char**)&g_strNone, "None");
-            crt_atexit(BSFixedString_Release_On_ad890);
-            crt_Init_thread_footer(&SkyrimScript_Profiler_CreateLogEntry_guard);
-        }
-    }
+    static StaticFixedName noneName("None");
 
-    FixedStrGuard strGuard(&g_strNone);
+    FixedStrGuard strGuard((void**)&noneName);
 
     char* rec = *(char**)((unsigned* (*)(unsigned* p))BSScript_Variable_AsObjectReference)(refKey); // src: GUESS (low)
     RecGuard recGuard(rec);
@@ -691,33 +663,29 @@ void SkyrimScript__Profiler::ClearEntries() noexcept {
 // sub_1409c5340: clear a 0x18-stride entry array at this+0x20 (per-entry release via 58a0/eb1100), then reset the list header.
 void SkyrimScript__Profiler::Clear_1409c5340() {
     SKD_FN(1409c5340);
-  try {
-    Struct_1409c5340_entry* entry = (Struct_1409c5340_entry*)*(char**)&this->stackLogs.free;  // src: GUESS (medium) first entry of the 0x18-stride array
-    if (entry) {
-      int remaining = ((Struct_1409c5280_this*)this)->capacity;  // src: GUESS (medium) entry count
-      if (remaining) {
-        do {
-          --remaining;
-          if (entry->next) {
-            ((void(*)(char*, char*))&EmptyFunction_c58a0)((char*)entry, (char*)((Struct_1409c5340_entry_2*)entry)->log);
-            entry->next = 0;
-            BSFixedString_Release((clib::BSFixedString*)entry);
-          }
-          ++entry;
-        } while (remaining);
-        entry = (Struct_1409c5340_entry*)*(char**)&this->stackLogs.free;
+Struct_1409c5340_entry* entry = (Struct_1409c5340_entry*)*(char**)&this->stackLogs.free;  // src: GUESS (medium) first entry of the 0x18-stride array
+if (entry) {
+  int remaining = ((Struct_1409c5280_this*)this)->capacity;  // src: GUESS (medium) entry count
+  if (remaining) {
+    do {
+      --remaining;
+      if (entry->next) {
+        ((void(*)(char*, char*))&EmptyFunction_c58a0)((char*)entry, (char*)((Struct_1409c5340_entry_2*)entry)->log);
+        entry->next = 0;
+        BSFixedString_Release((clib::BSFixedString*)entry);
       }
-      MemoryManager::Instance().Deallocate(entry, false);
-      *(long long*)&((Struct_1409c5280_this*)this)->capacity = 0;
-      *(char**)&this->stackLogs.free = 0;
-      this->lock.lockCount = 0;
-    } else {
-      *(long long*)&((Struct_1409c5280_this*)this)->capacity = 0;
-      this->lock.lockCount = 0;
-    }
-  } catch (...) {
-    throw;
+      ++entry;
+    } while (remaining);
+    entry = (Struct_1409c5340_entry*)*(char**)&this->stackLogs.free;
   }
+  FreeGameBlock(entry);
+  *(long long*)&((Struct_1409c5280_this*)this)->capacity = 0;
+  *(char**)&this->stackLogs.free = 0;
+  this->lock.lockCount = 0;
+} else {
+  *(long long*)&((Struct_1409c5280_this*)this)->capacity = 0;
+  this->lock.lockCount = 0;
+}
 }
 
 // sub_1409c5400  name: SkyrimScript::Profiler::ClearEntries  // src: GUESS (confidence: medium) (Frees a counted 0x18-byte element array on self, nulls the header; both callers are Profiler destruc)
@@ -966,13 +934,13 @@ void SkyrimScript__Profiler::RegisterObjectForProfile(long long handle /* src: G
   if (handle == (*(long long (**)(long long))(*(long long*)vmgr + 0x18))(vmgr))
     return;
 
-  LockGuard lock((char*)&((Struct_1409c33f0*)this)->lock[0]);
+  LockGuard lock((char*)&this->lock);
   char* objTable = (char*)&((Struct_1409c33f0*)this)->unk78[0]; // src: GUESS (medium)
   unsigned hash; // src: GUESS (medium)
   ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, handle);
-  char* entries = (char*)((Struct_1409c33f0*)this)->unk98; // src: GUESS (low)
+  char* entries = (char*)this->objectLogs.entries; // src: GUESS (low)
   if (entries) {
-    Struct_1409c3b60_node* node = (Struct_1409c3b60_node*)(entries + 0x18LL * (hash & (((Struct_1409c33f0*)this)->unk7C - 1))); // src: GUESS (low)
+    Struct_1409c3b60_node* node = (Struct_1409c3b60_node*)(entries + 0x18LL * (hash & (this->objectLogs.capacity - 1))); // src: GUESS (low)
     bool atEnd = node->next == 0; // src: GUESS (low)
     while (!atEnd) {
       if (node->handle == handle) {
@@ -981,7 +949,7 @@ void SkyrimScript__Profiler::RegisterObjectForProfile(long long handle /* src: G
         break;
       }
       node = (Struct_1409c3b60_node*)node->next;
-      atEnd = (long long*)node == (long long*)((Struct_1409c33f0*)this)->unk88;
+      atEnd = (long long*)node == (long long*)this->objectLogs.sentinel;
     }
   }
 

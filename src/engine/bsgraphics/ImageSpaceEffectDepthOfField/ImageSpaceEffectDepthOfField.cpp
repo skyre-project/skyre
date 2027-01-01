@@ -304,102 +304,98 @@ static_assert(sizeof(Struct_141551b90_data) == 0x28, "Struct_141551b90_data layo
 // defaults [1,1,1,0,0], then copies seven shared settings into the global DoF block.
 ImageSpaceEffectDepthOfField* ImageSpaceEffectDepthOfField::Construct() {
     SKD_FN(1415504c0);
-    try {
-        this->ImageSpaceEffect::Construct();
-        ArrayHdr* flags = (ArrayHdr*)&this->options;  // src: GUESS (medium) bool array at +0x90 [retyped member ImageSpaceEffectDepthOfField::options (member, the array header at +0x90): GUESS (confidence: medium), read off the code]
-        ArrayHdr* effects = (ArrayHdr*)&this->effectTextures.__vftable;  // src: GUESS (medium) effect pointer array at +0x40
-        *(unsigned*)&this->options.capacity = 0;
-        *(unsigned*)&this->options.size = 0x10000;
-        this->options.data = nullptr;
-        flags->vtbl = vtbl_141b47fb0;
-        *(void**)this = vtbl_141b48018;
-        *(void**)&this->maskBuffer.texture = 0;
-        this->maskBuffer.renderTarget = 0xFFFFFFFFu;
-        *(unsigned long long*)&this->maskBuffer.depthBuffer = 0;
-        this->maskBuffer.clampMode = 0;
-        *(char*)&this->maskBuffer.isAcquired = 0;
-        EHVectorConstructorIterator(this->buffers, 0x20, 4, (void*)ImageSpaceTexture_ctor, (void*)ReleaseRefCountedSlot_54ed0);
-        *(char*)&this->enabled = 1;
+    this->ImageSpaceEffect::Construct();
+    ArrayHdr* flags = (ArrayHdr*)&this->options;  // src: GUESS (medium) bool array at +0x90 [retyped member ImageSpaceEffectDepthOfField::options (member, the array header at +0x90): GUESS (confidence: medium), read off the code]
+    ArrayHdr* effects = (ArrayHdr*)&this->effectTextures.__vftable;  // src: GUESS (medium) effect pointer array at +0x40
+    *(unsigned*)&this->options.capacity = 0;
+    *(unsigned*)&this->options.size = 0x10000;
+    this->options.data = nullptr;
+    flags->vtbl = vtbl_141b47fb0;
+    *(void**)this = vtbl_141b48018;
+    *(void**)&this->maskBuffer.texture = 0;
+    this->maskBuffer.renderTarget = 0xFFFFFFFFu;
+    *(unsigned long long*)&this->maskBuffer.depthBuffer = 0;
+    this->maskBuffer.clampMode = 0;
+    *(char*)&this->maskBuffer.isAcquired = 0;
+    EHVectorConstructorIterator(this->buffers, 0x20, 4, (void*)ImageSpaceTexture_ctor, (void*)ReleaseRefCountedSlot_54ed0);
+    *(char*)&this->enabled = 1;
 
-        // effect pointer array SetSize(7)
-        if (effects->cap != 7) {
-            if (effects->size > 7) {
-                unsigned short i = 7;  // src: GUESS (medium) loop index
-                do {
-                    void** d = (void**)effects->data;  // src: GUESS (medium)
-                    if (d[i]) {
-                        d[i] = 0;
-                        --effects->count;
-                    }
-                    ++i;
-                } while (i < effects->size);
-                effects->size = 7;
-            }
-            void** old = (void**)effects->data;  // src: GUESS (medium) previous storage
-            effects->cap = 7;
-            effects->data = (char*)crt_NiMalloc(0x38);
-            unsigned short j = 0;  // src: GUESS (medium) copy index
-            unsigned short sz = effects->size;  // src: GUESS (medium) live size during copy
-            if (sz) {
-                do {
-                    ((void**)effects->data)[j] = old[j];
-                    ++j;
-                    sz = effects->size;
-                } while (j < sz);
-            }
-            for (; sz < effects->cap; ++sz)
-                ((void**)effects->data)[sz] = 0;
-            crt_NiFree(old);
+    // effect pointer array SetSize(7)
+    if (effects->cap != 7) {
+        if (effects->size > 7) {
+            unsigned short i = 7;  // src: GUESS (medium) loop index
+            do {
+                void** d = (void**)effects->data;  // src: GUESS (medium)
+                if (d[i]) {
+                    d[i] = 0;
+                    --effects->count;
+                }
+                ++i;
+            } while (i < effects->size);
+            effects->size = 7;
         }
-
-        // bool array SetSize(5)
-        if (flags->cap != 5) {
-            if (flags->size > 5) {
-                unsigned short i = 5;  // src: GUESS (medium) loop index
-                do {
-                    char* d = flags->data;  // src: GUESS (medium)
-                    if (d[i]) {
-                        d[i] = 0;
-                        --flags->count;
-                    }
-                    ++i;
-                } while (i < flags->size);
-                flags->size = 5;
-            }
-            char* old = flags->data;  // src: GUESS (medium) previous storage
-            flags->cap = 5;
-            flags->data = (char*)crt_NiMalloc(5);
-            unsigned short j = 0;  // src: GUESS (medium) copy index
-            unsigned short sz = flags->size;  // src: GUESS (medium) live size during copy
-            if (sz) {
-                do {
-                    flags->data[j] = old[j];
-                    ++j;
-                    sz = flags->size;
-                } while (j < sz);
-            }
-            for (; sz < flags->cap; ++sz)
-                flags->data[sz] = 0;
-            crt_NiFree(old);
+        void** old = (void**)effects->data;  // src: GUESS (medium) previous storage
+        effects->cap = 7;
+        effects->data = (char*)crt_NiMalloc(0x38);
+        unsigned short j = 0;  // src: GUESS (medium) copy index
+        unsigned short sz = effects->size;  // src: GUESS (medium) live size during copy
+        if (sz) {
+            do {
+                ((void**)effects->data)[j] = old[j];
+                ++j;
+                sz = effects->size;
+            } while (j < sz);
         }
-
-        SetBool(flags, 0, true);
-        SetBool(flags, 1, true);
-        SetBool(flags, 2, true);
-        SetBool(flags, 3, false);
-        SetBool(flags, 4, false);
-
-        g_ImageSpaceEffectDepthOfField_float_8 = fDynamicDOFNearDist_Display;
-        g_ImageSpaceEffectDepthOfField_float_9 = fDynamicDOFFarDist_Display;
-        g_ImageSpaceEffectDepthOfField_float_10 = fDynamicDOFNearRange_Display;
-        g_ImageSpaceEffectDepthOfField_float_11 = fDynamicDOFFarRange_Display;
-        g_ImageSpaceEffectDepthOfField_float_12 = fDynamicDOFNearBlur_Display;
-        g_ImageSpaceEffectDepthOfField_float_13 = fDynamicDOFFarBlur_Display;
-        g_InitGameUIAndAudioState_float = fDynamicDOFBlurMultiplier_Display;
-        *(char*)&this->active = bDoDepthOfField_Imagespace;
-    } catch (...) {
-        throw;
+        for (; sz < effects->cap; ++sz)
+            ((void**)effects->data)[sz] = 0;
+        crt_NiFree(old);
     }
+
+    // bool array SetSize(5)
+    if (flags->cap != 5) {
+        if (flags->size > 5) {
+            unsigned short i = 5;  // src: GUESS (medium) loop index
+            do {
+                char* d = flags->data;  // src: GUESS (medium)
+                if (d[i]) {
+                    d[i] = 0;
+                    --flags->count;
+                }
+                ++i;
+            } while (i < flags->size);
+            flags->size = 5;
+        }
+        char* old = flags->data;  // src: GUESS (medium) previous storage
+        flags->cap = 5;
+        flags->data = (char*)crt_NiMalloc(5);
+        unsigned short j = 0;  // src: GUESS (medium) copy index
+        unsigned short sz = flags->size;  // src: GUESS (medium) live size during copy
+        if (sz) {
+            do {
+                flags->data[j] = old[j];
+                ++j;
+                sz = flags->size;
+            } while (j < sz);
+        }
+        for (; sz < flags->cap; ++sz)
+            flags->data[sz] = 0;
+        crt_NiFree(old);
+    }
+
+    SetBool(flags, 0, true);
+    SetBool(flags, 1, true);
+    SetBool(flags, 2, true);
+    SetBool(flags, 3, false);
+    SetBool(flags, 4, false);
+
+    g_ImageSpaceEffectDepthOfField_float_8 = fDynamicDOFNearDist_Display;
+    g_ImageSpaceEffectDepthOfField_float_9 = fDynamicDOFFarDist_Display;
+    g_ImageSpaceEffectDepthOfField_float_10 = fDynamicDOFNearRange_Display;
+    g_ImageSpaceEffectDepthOfField_float_11 = fDynamicDOFFarRange_Display;
+    g_ImageSpaceEffectDepthOfField_float_12 = fDynamicDOFNearBlur_Display;
+    g_ImageSpaceEffectDepthOfField_float_13 = fDynamicDOFFarBlur_Display;
+    g_InitGameUIAndAudioState_float = fDynamicDOFBlurMultiplier_Display;
+    *(char*)&this->active = bDoDepthOfField_Imagespace;
     return this;
 }
 

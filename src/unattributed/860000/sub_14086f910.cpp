@@ -1,5 +1,6 @@
 // name: BGSSaveGameBuffer_WriteCachedString  // src: GUESS (confidence: low) (indexes a per-thread cache, lazily inits a shared BSFixedString, then passes it to WriteString)
 // sub_14086f910: TLS-indexed per-thread string table lookup (lazy init), then tail-call sub_140639b90.
+#include "singletons.h"
 #include "types/BGSSaveGameBuffer.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -75,16 +76,7 @@ extern "C" void sub_14086f910(unsigned int* index /* src: GUESS (medium) */, BGS
     if (cachedEntry) {
         strRef = (char**)&cachedEntry->text;
     } else {
-        // Lazy one-time init of the shared string, guarded by DAT_14219e548.
-        strRef = &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString;
-        if (PathFollowerStatePlayIdle_LoadGame_guard > threadSlot->initThreadEpoch) {
-            crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-            if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-                BSFixedString_ctor_b0f90(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-                crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
-                crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-            }
-        }
+        strRef = (char**)QEmptyString<BSFixedString>();
     }
     return buf->SaveString(*strRef);  // passes the cached string to WriteString (src: GUESS (low))
 }

@@ -1063,7 +1063,7 @@ char CombatPathBuilderStandard::ValidateStartAndGoal() {
     CombatPathBuilder* self /* src: GUESS (medium) */ = (CombatPathBuilder*)this;
     char matched;  // src: GUESS (medium)
     if (self->state == 1) {
-        matched = CombatRayCastPath_GetResult(((unsigned char*)&((CombatPathBuilderStandard*)self)->unk90), &self->startLocation[0]);  // src: GUESS (low)
+        matched = CombatRayCastPath_GetResult(((unsigned char*)&((CombatPathBuilderStandard*)self)->rayCastPath), &self->startLocation[0]);  // src: GUESS (low)
         if (!matched || (matched = CombatRayCastPath_GetResult(((unsigned char*)&((CombatPathBuilderStandard*)self)->unk118), ((unsigned char*)&((CombatPathBuilderStandard*)self)->goalLocation))) == 0)  // src: GUESS (low)
             self->state = 4;
     } else {
@@ -1080,7 +1080,7 @@ char CombatPathBuilderStandard::ValidateStartAndGoal() {
         ((char* (*)(void* a))BSTArrayBase_ctor)(&arrCount);
         if (!((unsigned char (*)(void* a))BSPathingLocation_HasNavMeshData)(&self->startLocation[0])) {
             if (((unsigned char (*)(void* self, void* obj, float thr, void* out))CombatPathBuilder_FindCloseEdges)(self, &self->startLocation[0], fCombatPathingStartRayCastPathDistance, &arrView))
-                self->state = 2 - CombatRayCastPath_BuildPath_de410(((unsigned char*)&((CombatPathBuilderStandard*)self)->unk90), &self->startLocation[0], &arrView);
+                self->state = 2 - CombatRayCastPath_BuildPath_de410(((unsigned char*)&((CombatPathBuilderStandard*)self)->rayCastPath), &self->startLocation[0], &arrView);
             else
                 self->state = 4;
         }

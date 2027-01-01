@@ -11,6 +11,8 @@
 #include "types/BSEffectShaderProperty.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
+#include "new_object.h"
 
 namespace {
 // Struct_1415822b0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -103,7 +105,7 @@ void BSShaderResourceManager::sub_141582390(char* obj /* src: GUESS (medium) */,
     unsigned long long count64 = count;  // src: GUESS (medium)
     Opaque_141582390_newBuf* oldBuf = (Opaque_141582390_newBuf*)((Struct_1415822b0_owner*)obj)->buffer;  // src: GUESS (medium)
     if (oldBuf) {
-        MemoryManager::Instance().Deallocate(oldBuf, false);
+        FreeGameBlock(oldBuf);
     }
     u64 hi;  // src: GUESS (low)
     unsigned long long lo = _umul128(2, count64, &hi);  // src: GUESS (low)
@@ -157,16 +159,14 @@ char* BSShaderResourceManager::CreateSkinPartitionBuffer_141582760(unsigned size
     return BSGraphics_Renderer_CreateVertexBuffer(BSGraphics_gRenderer, size, src, (4 * strideIndex) & 0x3c, strideIndex, true);
 }
 
+MADE_BY(BSEffectShaderProperty, 0xA0, 141529a00);
+
 // sub_1415827c0  name: BSShaderResourceManager::CreateEffectShaderProperty  // src: GUESS (confidence: medium) (allocates 0xA0 block via MemoryManager, constructs a BSEffectShaderProperty, sets three flags, retur)
 // sub_1415827c0: lazily allocates a 0xA0 object via the MM singleton, initialises three flag fields, returns it.
 void* BSShaderResourceManager::CreateEffectShaderProperty(unsigned char value /* src: GUESS (low) */) {
     SKD_FN(1415827c0);
     BSEffectShaderProperty* effect;  // src: GUESS (medium)
-    BSEffectShaderProperty* block = (BSEffectShaderProperty*)MemoryManager::Instance().Allocate(0xA0u, 0, 0);  // src: GUESS (medium)
-    if (block)
-        effect = block->Construct_141529a00();  // src: GUESS (low)
-    else
-        effect = 0;
+    effect = (BSEffectShaderProperty*)new made::BSEffectShaderProperty;  // src: GUESS (low)
     BSShaderProperty_SetFlags(effect, 0x1F, 1);  // src: GUESS (low)
     BSShaderProperty_SetFlags(effect, 0x20, 1);  // src: GUESS (low)
     BSShaderProperty_SetFlags(effect, 0x25, value);  // src: GUESS (low)

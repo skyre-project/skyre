@@ -316,7 +316,7 @@ bool MovementAvoidBoxManager::RemoveOperation(int id) {
 void MovementAvoidBoxManager::RemoveAllPendingOperations(int aeResultToSend /* name src: FO4_PDB */) {
     SKD_FN(141210df0);
     MovementAvoidBoxManager* self = (MovementAvoidBoxManager*)this;
-    LockGuard guard((unsigned*)&self->unk04);  // src: GUESS (medium) RAII lock over self+4
+    LockGuard guard((unsigned*)&self->lockOwnerThread);  // src: GUESS (medium) RAII lock over self+4
 
     unsigned int count = self->pendingOperationCount;  // src: GUESS (medium) element count
     if (count > 0) {
@@ -422,7 +422,6 @@ unsigned long MovementAvoidBoxManager::Update() {
 // sub_1410542b0  name: bhkUtilFunctions::GetMaterialIsStairs  // src: GUESS (confidence: high) (Asks the registered callback whether a material ID is stairs; used by stairs helper and avoid box test)
 char MovementAvoidBoxManager::CheckAvoidBox(float* xform /* src: GUESS (low) */, void* hitResult__p) {
     SKD_FN(1412110c0);
-    Struct_141210f20* self /* src: GUESS (low) */ = (Struct_141210f20*)this;
     Struct_1412110c0_hitResult* hitResult /* src: GUESS (medium) */ = (Struct_1412110c0_hitResult*)hitResult__p;
     hitResult->type = 1;
     Struct_1412110c0_oldRef* oldRef = hitResult->ref;  // src: GUESS (medium)
@@ -448,7 +447,7 @@ char MovementAvoidBoxManager::CheckAvoidBox(float* xform /* src: GUESS (low) */,
         ext[2] = scaledR;
         *(int*)&ext[3] = 0;
 
-        Opaque_1412110c0_shapeObj* shapeObj = (Opaque_1412110c0_shapeObj*)((Struct_1412110c0_unk28*)self->unk28)->boxShape;  // src: GUESS (low)
+        Opaque_1412110c0_shapeObj* shapeObj = (Opaque_1412110c0_shapeObj*)((Struct_1412110c0_unk28*)this->boxShape)->boxShape;  // src: GUESS (low)
         if (shapeObj) {
             hkpBoxShape_setHalfExtents(shapeObj, ext);
         }
@@ -479,9 +478,9 @@ char MovementAvoidBoxManager::CheckAvoidBox(float* xform /* src: GUESS (low) */,
         tmp = _mm_move_ss(tmp, _mm_set_ss(pz * scale));
         xf.translation = _mm_shuffle_ps(tmp, tmp, 0xC9);
 
-        bhkRefObject_SetTransform((char*)self->phantom, &xf);
+        bhkRefObject_SetTransform((char*)this->phantom, &xf);
 
-        bhkWorldObject* phantom = (bhkWorldObject*)self->phantom;  // src: GUESS (medium)
+        bhkWorldObject* phantom = (bhkWorldObject*)this->phantom;  // src: GUESS (medium)
         HavokCollidableRecord* prop = phantom->GetCollidable();  // src: GUESS (low)
         if (prop) {
             prop->collisionFilterInfo = 0x30022;
@@ -492,7 +491,7 @@ char MovementAvoidBoxManager::CheckAvoidBox(float* xform /* src: GUESS (low) */,
         hkpWorld* hkWorld = ((bhkSerializable*)worldWrapper)->GetWorld1();  // src: GUESS (medium)
         {
             WorldLock lock(worldWrapper);
-            Struct_1412110c0_inner* inner = ((Struct_1412110c0_unk30*)self->phantom)->phantom;  // src: GUESS (low)
+            Struct_1412110c0_inner* inner = ((Struct_1412110c0_unk30*)this->phantom)->phantom;  // src: GUESS (low)
             char* collidable = inner ? (char*)&inner->collidable : 0;  // src: GUESS (low)
             hkpWorld_getPenetrations(hkWorld, collidable, (hkpCollisionInput*)hkWorld->collisionInput, &collector);
         }

@@ -14,6 +14,7 @@
 #include <string.h>
 #include "skd_ints.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -62,19 +63,6 @@ struct Struct_1407b5e70_node {
 static_assert(sizeof(Struct_1407b5e70_node) == 0x18, "Struct_1407b5e70_node layout");
 }
 
-namespace {
-// Struct_1407b5a30_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407b5a30_table {
-    unsigned char _pad_0[0x1C];
-    unsigned int capacity;                 // 1C  src: GUESS (medium)
-    unsigned int freeCount;                 // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-    void* sentinel;  // 28  src: GUESS (low)
-    unsigned char _pad_30[0x8];
-    void* buckets;  // 38  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407b5a30_table) == 0x40, "Struct_1407b5a30_table layout");
-}
 extern "C" TES* DAT_1432303b8;
 extern "C" NavMeshInfoMap* TES_GetNavMeshInfoMap(char* self);  // 1401a9290
 extern "C" void* NavMeshInfoMap_FindNavMeshInfoForCell(NavMeshInfoMap* self, unsigned long long key);  // 1404c6ac0
@@ -303,7 +291,6 @@ typedef void (*fn2_t)(void*, void*);
 BSEventNotifyControl StaticAvoidNodeManager::ProcessEvent(const CellAttachDetachEvent* keyIn_ /* src: GUESS (medium) */, BSTEventSourceT<CellAttachDetachEvent>* a_eventSource) {
     SKD_FN(1407b5a30);
     Struct_1407b5a30_keyIn* keyIn = (Struct_1407b5a30_keyIn*)keyIn_;  // EVID1 w10: the typed parameter, read as before
-    Struct_1407b5a30_table* table /* src: GUESS (low) */ = (Struct_1407b5a30_table*)(&static_cast<BSTEventSinkT<CellAttachDetachEvent>&>(*this));
     if (keyIn->type != 2)
         return BSEventNotifyControl::kContinue;
     NavMeshInfoMap* mapSingleton = TES_GetNavMeshInfoMap((char*)g_tes);  // src: GUESS (medium) global map owner (TES::GetNavMeshInfoMap)
@@ -316,19 +303,19 @@ BSEventNotifyControl StaticAvoidNodeManager::ProcessEvent(const CellAttachDetach
                 u64* keyPtr = &((unsigned long long*)list->unk00)[(unsigned long long)index];  // src: GUESS (medium)
                 unsigned hash;  // src: GUESS (medium) hash of the key
                 BSCRC32_CRC_8Bytes(&hash, *keyPtr);  // CRC32Calculator::SizeOf64
-                char* buckets = (char*)table->buckets;  // src: GUESS (low)
+                char* buckets = (char*)this->avoidNodeMap.entries;  // src: GUESS (low)
                 if (buckets) {
-                    Struct_1407b5a30_node* node = &((Struct_1407b5a30_node*)buckets)[((unsigned long long)hash & (unsigned)(table->capacity - 1))];  // src: GUESS (medium)
+                    Struct_1407b5a30_node* node = &((Struct_1407b5a30_node*)buckets)[((unsigned long long)hash & (unsigned)(this->avoidNodeMap.capacity - 1))];  // src: GUESS (medium)
                     if (node->next) {
                         Struct_1407b5a30_node* prev = 0;  // src: GUESS (medium)
                         while (node->key != *keyPtr) {
                             prev = node;
                             node = (Struct_1407b5a30_node*)node->next;
-                            if ((unsigned long long*)node == (unsigned long long*)table->sentinel)
+                            if ((unsigned long long*)node == (unsigned long long*)this->avoidNodeMap.sentinel)
                                 goto LABEL_19;
                         }
                         Struct_1407b5a30_node* next = (Struct_1407b5a30_node*)node->next;  // src: GUESS (medium)
-                        unsigned long long sentinel = (unsigned long long)table->sentinel;  // src: GUESS (medium)
+                        unsigned long long sentinel = (unsigned long long)this->avoidNodeMap.sentinel;  // src: GUESS (medium)
                         if ((unsigned long long)next == sentinel) {
                             if (prev)
                                 prev->next = sentinel;
@@ -347,7 +334,7 @@ BSEventNotifyControl StaticAvoidNodeManager::ProcessEvent(const CellAttachDetach
                             }
                             next->next = 0;
                         }
-                        ++table->freeCount;
+                        ++this->avoidNodeMap.free;
                     }
                 }
             LABEL_19:
@@ -657,7 +644,7 @@ int StaticAvoidNodeManager::Clear() {
     base_reload: {
         Struct_1407b60f0_base* bufToFree = (Struct_1407b60f0_base*)self->entries;  // src: GUESS (medium)
         endTag = 0;
-        MemoryManager::Instance().Deallocate(bufToFree, false);
+        FreeGameBlock(bufToFree);
         self->entries = 0;
     }
     }

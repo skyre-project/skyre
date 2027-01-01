@@ -2,6 +2,7 @@
 // sub_1409e0b20: tells the scripts on the player that the search for amiibo figures was stopped: OnAmiiboForcedStopDetection.
 // The event only exists on the Nintendo Switch.
 #include "bsscript_variable.h"
+#include "crt_static_once.h"
 #include "game_memory.h"
 #include "types/BSScript__IFunctionArguments.h"
 #include "types/BSScript__IObjectHandlePolicy.h"

@@ -21,6 +21,7 @@
 #include <string.h>
 #include "skd_ints.h"
 #include "types/BGSSaveLoadManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -413,7 +414,7 @@ BGSSaveGameBuffer* BGSSaveGameBuffer::DeletingDtor(unsigned int flags /* src: GU
     // restore the vtable of the base before releasing the buffer
     (*(void**)this) = BGSSaveGameBuffer_vftable;
     void* buffer = this->buffer;  // src: GUESS (high)
-    MemoryManager::Instance().Deallocate(buffer, false);
+    FreeGameBlock(buffer);
     this->buffer = 0;
     // bit 0 of flags: free the object itself (size 0x18)
     if (flags & 1)

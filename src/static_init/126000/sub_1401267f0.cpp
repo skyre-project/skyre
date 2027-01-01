@@ -2,6 +2,7 @@
 // sub_1401267f0: releases the object's two MM-allocated pointers (+0x18 and +0x8); the +0x8 one is nulled.
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -22,11 +23,11 @@ extern "C" void ReleaseMenuTexture(void** slot);  // 1415d4d00
 
 extern "C" void sub_1401267f0(Struct_1401267f0_self* self) noexcept {
     void* p = self->unk18;
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
     ReleaseMenuTexture((void**)&self->menuTexture);
     void* q = self->unk08;
     if (q) {
-        MemoryManager::Instance().Deallocate(q, false);
+        FreeGameBlock(q);
         self->unk08 = 0;
     }
 }

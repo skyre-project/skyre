@@ -149,7 +149,7 @@ struct Script : public TESForm {
     static SKD_METHOD char ToggleGrassFunction();       // sub_140371260
     static SKD_METHOD bool ShowGlobalVarsFunction();    // sub_140373f80
     SKD_METHOD void* SetCompileData(unsigned int size /* src: GUESS (high) */, const void* src /* src: GUESS (medium) */); // sub_1403430c0
-    SKD_METHOD void* sub_1409cadf0();                   // sub_1409cadf0
+    __declspec(noinline) void* sub_1409cadf0() noexcept;                   // sub_1409cadf0
     static SKD_METHOD char IsInCritStageConditionFunction(TESObjectREFR* self /* src: GUESS (medium) */, int stageId /* src: GUESS (high) */, void* ctx__p, double* outBits /* src: GUESS (high) */); // sub_14032fb10
     static SKD_METHOD char GetThreatRatioConditionFunction(TESObjectREFR* self /* src: GUESS (low) */, Actor* second /* src: GUESS (low) */, void* unused__p, double* result /* src: GUESS (medium) */); // sub_14032fdf0
     static SKD_METHOD char GetSecondsPassedConditionFunction(TESObjectREFR* self /* src: GUESS (low) */, void* ctx__p, void* param3__p, double* outSeconds /* src: GUESS (medium) */); // sub_140330730
@@ -276,7 +276,7 @@ struct Script : public TESForm {
     static SKD_METHOD void MoveToFunctionBase(TESObjectREFR* self, char* targetRef /* src: GUESS (medium) */, float offX /* src: GUESS (medium) */, float offY /* src: GUESS (medium) */, float offZ /* src: GUESS (medium) */); // sub_1403595b0
     static SKD_METHOD char GetWeaponHealthPercConditionFunction(void* arg1__p, void* arg2__p, void* arg3__p, double* healthPerc /* src: GUESS (medium) */); // sub_14032fc30
     static SKD_METHOD char GetAttackedConditionFunction(TESObjectREFR* self /* src: GUESS (medium) */, void* a2__p, void* a3__p, double* outValue /* src: GUESS (medium) */); // sub_1403331e0
-    static SKD_METHOD char GetRandomPercentConditionFunction(TESObjectREFR* self /* src: GUESS (low) */, TESObjectREFR* refr /* src: GUESS (low) */, void* args__p, double* outPercent /* src: GUESS (high) */); // sub_140334340
+    static __declspec(noinline) char GetRandomPercentConditionFunction(TESObjectREFR* self /* src: GUESS (low) */, TESObjectREFR* refr /* src: GUESS (low) */, void* args__p, double* outPercent /* src: GUESS (high) */); // sub_140334340
     static SKD_METHOD char GetLevelConditionFunction(TESObjectREFR* self /* src: GUESS (medium) */, void* ctx__p, void* extra__p, double* outLevel /* src: GUESS (medium) */); // sub_140334410
     static SKD_METHOD char GetPlayerControlsDisabledConditionFunction(TESObjectREFR* self /* src: GUESS (low) */, unsigned int requiredMask /* src: GUESS (medium) */, void* reserved__p, double* outValue /* src: GUESS (high) */); // sub_140334590
     static SKD_METHOD char IsWeaponInListConditionFunction(TESObjectREFR* self /* src: GUESS (medium) */, BGSListForm* weaponList /* src: GUESS (low) */, void* unused3__p, double* outResult /* src: GUESS (medium) */); // sub_1403349c0

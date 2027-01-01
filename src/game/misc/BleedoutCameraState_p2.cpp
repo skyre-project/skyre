@@ -1,6 +1,7 @@
 // BleedoutCameraState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BleedoutCameraState.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BleedoutCameraState.cpp.
+#include "types/FixedStrings.h"
 #include "types/NiRefObject.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
@@ -14,6 +15,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/BSHandleRefObject.h"
+#include "singletons.h"
 
 namespace {
 // Struct_1408f3d40_camObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -72,20 +74,12 @@ extern "C" bool PlayerCamera_GetCameraTarget(char* a, void* b);  // 1408fb240
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
 extern "C" void NiQuaternion_FromEulerAnglesXYZ(float* q, float a, float b, float c);  // 140ef9110
 extern "C" NiNode* BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_FixedStrings();  // 14173cf60
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" int DAT_14219e520;
-extern "C" char DAT_14219df30[];
-extern "C" char DAT_14219df48[];
 extern "C" float DAT_141b5bf00;
 extern "C" float DAT_1420ced98[9];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 // 140ef9110
 namespace {
 struct RefRelease {
@@ -124,16 +118,9 @@ void BleedoutCameraState::Update() {
     if (this->show3rdPersonModel) {
         PlayerCharacter_Show1stPerson((char*)g_pPlayer, 0);
         PlayerCharacter* playerObj = g_pPlayer;  // src: GUESS (low)
-        if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&StatsMenu_InitSkills_guard);
-            if (StatsMenu_InitSkills_guard == -1) {
-                FixedStrings_ctor(g_FixedStrings);
-                crt_atexit(AtExit_FixedStrings);
-                crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
-            }
-        }
+        FixedStrings* const strings = QInstance<FixedStrings>();
         NiAVObject* rootObj = playerObj->Get3D1(0);  // src: GUESS (low)
-        NiNode* newBone = BSUtilities_GetObjectByName((Obj*)rootObj, g_BleedoutCameraState_Update_data, true);  // src: GUESS (medium)
+        NiNode* newBone = BSUtilities_GetObjectByName((Obj*)rootObj, (char*)&strings->npcPelvis_Pelv, true);  // src: GUESS (medium)
         NiAVObject* oldBone = this->animatedBone;  // src: GUESS (medium)
         if (((char*)oldBone) != (char*)newBone) {
             if (newBone) {

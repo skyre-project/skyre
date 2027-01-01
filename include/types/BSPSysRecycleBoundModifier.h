@@ -107,7 +107,7 @@ struct BSPSysRecycleBoundModifier : public NiPSysModifier {
     NiAVObject* bound;                        // 48  (FO4_PDB: NiAVObject)  // src: FO4_PDB +0x48 (old: unk48)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long LinkObject_140fbf040(NiStream* stream /* src: GUESS (medium) */); // sub_140fbf040
+    SKD_METHOD void LinkObject_140fbf040(NiStream* stream /* src: GUESS (medium) */); // sub_140fbf040
     SKD_METHOD unsigned int RegisterStreamables_140fbf0a0(NiStream* stream /* src: GUESS (medium) */); // sub_140fbf0a0
     SKD_METHOD BSPSysRecycleBoundModifier* Construct();           // sub_140fbf270
     SKD_METHOD void Destruct_140fbf300();                         // sub_140fbf300

@@ -1,5 +1,6 @@
 // name: PlayExplosion_Execute  // src: EXE (script command table entry 142090100 "PlayExplosion": its execute function)
 // Walks a per-object linked list, runs TLS-guarded lazy init, and dispatches vtable hooks on matched entries.
+#include "types/FixedStrings.h"
 #include "types/NiAVObject.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/NiControllerSequence.h"
@@ -10,6 +11,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_140374a30_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -31,16 +33,6 @@ static_assert(sizeof(Struct_140374a30_owner) == 0x18, "Struct_140374a30_owner la
 
 namespace {
 struct Struct_140374a30_entry;
-}
-
-namespace {
-// Struct_140374a30_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140374a30_blk {
-    unsigned char _pad_0[0x2A08];
-    int initEpoch;  // 2A08  src: GUESS (medium)
-    unsigned char _pad_2A0C[0x4];
-};
-static_assert(sizeof(Struct_140374a30_blk) == 0x2A10, "Struct_140374a30_blk layout");
 }
 
 namespace {
@@ -99,17 +91,9 @@ static_assert(sizeof(Struct_140374a30_list) == 0xA0, "Struct_140374a30_list layo
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void FixedStrings_ctor(void* p);  // 140224be0
-extern "C" void AtExit_FixedStrings(void);  // 14173cf60
 
 extern "C" char DAT_14331dd58[];
-extern "C" char DAT_14219df90[];
-extern "C" char DAT_14219df30[];
-extern "C" int DAT_14219e520;
-extern "C" unsigned int DAT_14369a278;
 extern "C" const char* DAT_14209a6c0;
 extern "C" float DAT_141b5be28;
 
@@ -150,20 +134,10 @@ extern "C" char sub_140374a30(SCRIPT_PARAMETER* arg1 /* src: GUESS (low) */, SCR
             if (!list) goto done;
         }
     found: {
-        // lazy init guarded by a TLS-indexed block
-        ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
-        Struct_140374a30_blk* blk = (Struct_140374a30_blk*)tls[g_tls_index];
-        if (StatsMenu_InitSkills_guard > blk->initEpoch) {
-            crt_Init_thread_header(&StatsMenu_InitSkills_guard);
-            if (StatsMenu_InitSkills_guard == -1) {
-                FixedStrings_ctor(g_FixedStrings);
-                crt_atexit(AtExit_FixedStrings);
-                crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
-            }
-        }
-    }
+        FixedStrings* const strings = QInstance<FixedStrings>();
         match = 0;
-        BSFixedString_ctor_b1040((void**)key, (void* const*)g_PlayExplosion_Execute_data);
+        BSFixedString_ctor_b1040((void**)key, (void* const*)&strings->specialIdle_AreaEffect);
+    }
         BSCRC32_CRC_8Bytes(&hash, key[0]);
         buckets = (char*)list->buckets;
         if (buckets) {

@@ -2,6 +2,7 @@
 // Clears two 0x170-stride vectors at +0x68/+0x80, reassigns one from the other, then looks up a type-8 entry and reports its name or an error code.
 #include "types/MemoryManager.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MarketplaceContent;
 
@@ -164,7 +165,7 @@ extern "C" void sub_141617920(Struct_141617920_self* self) {
         Opaque_141617920_arg4* dispatchPayload;  // src: GUESS (low)
         SendMarketplaceEvent_c1cc0(0x45u, name, dispatchOwner, dispatchPayload);
         if (ownedStr) {
-            MemoryManager::Instance().Deallocate(ownedStr, false);
+            FreeGameBlock(ownedStr);
         }
     }
 }

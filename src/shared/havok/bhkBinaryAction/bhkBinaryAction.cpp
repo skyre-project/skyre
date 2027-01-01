@@ -172,7 +172,7 @@ extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 struct NiStream;
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
 extern "C" void bhkSerializable_RegisterStreamables();  // 1410827c0
-extern "C" __int64 bhkSerializable_SaveBinary(bhkSerializable* self, NiStream* stream);  // 1410827d0
+extern "C" void bhkSerializable_SaveBinary(bhkSerializable* self, NiStream* stream);  // 1410827d0
 extern "C" void** bhkAction_dtor_93160(bhkAction* self);  // 141093160
 extern "C" char DAT_141a90450[];
 extern "C" int DAT_14333ace0;
@@ -193,7 +193,6 @@ bhkBinaryAction* bhkBinaryAction::DeletingDtor_1410bd120(unsigned int deleteFlag
 }
 
 // sub_1410ed830  name: bhkBinaryAction::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-// sub_1410ed830: call helpers on a2, dispatch vslot 0x178 on self, zero result+8 and result+0x10.
 // body: MUDCRAB (unmapped/support/Obj10ed830.cpp)
 void bhkBinaryAction::LoadBinary(NiStream* ctx /* src: GUESS (low) */) {
     SKD_FN(1410ed830);
@@ -211,7 +210,6 @@ void bhkBinaryAction::LoadBinary(NiStream* ctx /* src: GUESS (low) */) {
 }
 
 // sub_1410ed890  name: bhkBinaryAction::LinkObject  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x19 of NiObject; 112 of 116 other sourced functions in this slot have the name)
-// sub_1410ed890: copies NiStream-derived link fields into a vtable-returned record, then tail-calls sub_141082780.
 void bhkBinaryAction::LinkObject(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(1410ed890);
     NiExtraData* firstExtra = (NiExtraData*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (low)
@@ -242,16 +240,13 @@ __int64 bhkBinaryAction::Deactivate(NiStream* stream /* src: GUESS (low) */) {
 }
 
 // sub_1410ed970  name: bhkBinaryAction::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
-// sub_1410ed970: two vtable(+0x60) dispatches on a2 with chain-derived args, then tail-call sub_1410827d0
 void bhkBinaryAction::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410ed970);
-    // First link ID comes from referencedObject+0x30 -> +0x18.
     hkReferencedObject* firstRef = this->referencedObject;  // src: GUESS (low)
     Struct_1410ed970_firstMid* firstMid = (Struct_1410ed970_firstMid*)(firstRef ? ((Struct_1410ed970_firstRef*)firstRef)->entityA : 0);  // src: GUESS (low)
     NiObject* firstTarget = (NiObject*)(firstMid ? firstMid->linkTarget : 0);  // src: GUESS (low)
     stream->SaveLinkID(firstTarget);
 
-    // Second link ID comes from referencedObject+0x38 -> +0x18.
     hkReferencedObject* secondRef = this->referencedObject;  // src: GUESS (low)
     Struct_1410ed970_secondMid* secondMid = (Struct_1410ed970_secondMid*)(secondRef ? ((Struct_1410ed970_secondRef*)secondRef)->entityB : 0);  // src: GUESS (low)
     NiObject* secondTarget = 0;  // src: GUESS (low)

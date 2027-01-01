@@ -1,6 +1,7 @@
 // TESObjectWEAP: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectWEAP.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESObjectWEAP.cpp.
+#include "types/ScriptEventSourceHolder.h"
 #include "mem_context.h"
 #include "types/BGSProjectile.h"
 #include "types/PlayerCharacter.h"
@@ -30,6 +31,7 @@
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
 #include "types/VATS.h"
+#include "singletons.h"
 
 namespace {
 // Struct_refAddRef_a0_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -407,7 +409,6 @@ char* at_off(char* base, unsigned long off) {
     return base ? base + off : nullptr;
 }
 }
-extern "C" unsigned int DAT_14369a278;
 extern "C" void* TESObjectWEAP_ctor_8d970(void* p);  // 14028d970
 namespace {
 struct TagGuard {
@@ -416,17 +417,6 @@ struct TagGuard {
     TagGuard(int* q) : p(q), old(*q) { *q = 0x65; }
     ~TagGuard() { *p = old; }
 };
-}
-namespace {
-// Struct_14028c450_projBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14028c450_projBase {
-    unsigned char _pad_0[0x80];
-    unsigned int unk80;                 // 80
-    float unk84;                        // 84
-    float unk88;                        // 88
-    unsigned char _pad_8C[0x4];
-};
-static_assert(sizeof(Struct_14028c450_projBase) == 0x90, "Struct_14028c450_projBase layout");
 }
 extern "C" {
 float Actor_GetAimLooking(void*);
@@ -478,9 +468,6 @@ int AIFormulas_GetSoundLevelValue(int);
 void Actor_SetActionSoundValue(void*, int);
 void dtor_14173f650();
 int __cdecl atexit(void(__cdecl*)(void));
-void __cdecl _Init_thread_header(int*);
-void __cdecl _Init_thread_footer(int*);
-extern __declspec(thread) int _Init_thread_epoch;
 extern char* DAT_143230778;  // player character
 extern char* DAT_1431df300;  // player reference
 extern void* DAT_143242650;  // sound/audio queue
@@ -494,9 +481,6 @@ extern unsigned DAT_14219e55c;  // invalid handle
 extern float DAT_1420a74f0;
 extern unsigned DAT_1421a4280[];  // projectile handle table {flags, pad, ptr}
 extern float DAT_1431a571c, DAT_1420a5510, DAT_1420a5528;
-extern int DAT_1421a0590;
-extern char DAT_14219f250[];
-extern char DAT_1421a00c0[];
 extern char DAT_1417f63b0[];  // Projectile::LaunchData::vftable
 extern float DAT_14331c458[3];  // NiPoint3::ZERO
 }
@@ -923,16 +907,9 @@ void TESObjectWEAP::Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* am
             int ammoId = ammo->formID;  // src: GUESS (medium)
             unsigned char b = ((Struct_14028c450_DAT_143230778*)g_pPlayer)->unkBED;  // src: GUESS (low)
             int weapId = this->formID;  // src: GUESS (medium)
-            if (BookMenu_InitBook_guard > _Init_thread_epoch) {
-                _Init_thread_header(&BookMenu_InitBook_guard);
-                if (BookMenu_InitBook_guard == -1) {
-                    ScriptEventSourceHolder_ctor(g_ScriptEventSourceHolder);
-                    atexit(dtor_14173f650);
-                    _Init_thread_footer(&BookMenu_InitBook_guard);
-                }
-            }
+            ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
             FireEvent ev = {weapId, ammoId, maxSpeed, (unsigned char)((b >> 1) & 1)};  // src: GUESS (medium)
-            BSTEventSource_Notify_8e820(g_TESObjectWEAP_Fire_data, &ev);
+            BSTEventSource_Notify_8e820((char*)&static_cast<BSTEventSourceT<TESPlayerBowShotEvent>&>(*events), &ev);
         }
     }
     struct {

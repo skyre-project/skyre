@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 struct ProcessLists;
 
 // Opaque_140a247a0_found: an object the code only passes on; src: SHAPE (class not known)
@@ -30,16 +31,9 @@ extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
-extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
+extern "C" unsigned int BSRandom_UnsignedInt(BSRandom* rng, unsigned int n);  // 140ce44e0
 
 extern "C" ProcessLists* DAT_14219e570;
-extern "C" unsigned int DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 struct RefScrapArrayGuard {
@@ -94,15 +88,8 @@ extern "C" void* sub_140a247a0(
     sub_140787ea0(ProcessLists_pInstance, pos, radius, (char*)&arrGuard.arr, 0);
     unsigned int count = arrGuard.arr.size;  // src: GUESS (high) number of collected refs
     if (count) {
-        if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-            if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                MersenneTwister_ctor(g_MersenneTwister);
-                crt_atexit(AtExit_SharedRandomGenerator);
-                crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-            }
-        }
-        unsigned int idx = BSRandom_UnsignedInt(g_MersenneTwister, count);  // RNG::NextUInt; src: GUESS (high) random index in [0, count)
+        BSRandom* random = QInstance<BSRandom>();
+        unsigned int idx = BSRandom_UnsignedInt(random, count);  // RNG::NextUInt; src: GUESS (high) random index in [0, count)
         found = (Opaque_140a247a0_found*)((void**)arrGuard.arr.data)[idx];
     }
     return found;  // src: GUESS (low)

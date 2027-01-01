@@ -36,21 +36,28 @@ extern "C" float DAT_14332de10;
 extern "C" float DAT_14332de14;
 extern "C" float DAT_14332de18;
 
+MADE_BY(NiPSysModifier, 0x38, 140fa12b0);
+namespace made {
+namespace {
+struct BSWindModifier_2 : NiPSysModifier {
+    __forceinline BSWindModifier_2() {
+        ::BSWindModifier* mem = (::BSWindModifier*)this;  // src: GUESS (medium)
+        ::BSWindModifier* clone = mem;  // src: GUESS (low)
+        (*(void**)clone) = BSWindModifier_vftable;
+        clone->strength = 1.0f;  // default strength 1.0f
+        clone->order = 0xFA0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140fd8af0  name: BSWindModifier::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // sub_140fd8af0: allocate+init BSWindModifier (0x38 bytes), copy a1+0x30 into it, return it
 NiObject* BSWindModifier::CreateClone(void* cloning__p /* src: GUESS (low) */) {
     SKD_FN(140fd8af0);
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
-    BSWindModifier* mem = (BSWindModifier*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
-    BSWindModifier* clone = mem;  // src: GUESS (medium)
-    if (mem) {
-        mem->Construct_140fa12b0();
-        (*(void**)clone) = BSWindModifier_vftable;
-        clone->strength = 1.0f;  // default strength 1.0f
-        clone->order = 0xFA0;
-    } else {
-        clone = 0;
-    }
+    BSWindModifier* mem = (BSWindModifier*)new made::BSWindModifier_2;  // src: GUESS (medium)
+    BSWindModifier* clone = mem;  // src: GUESS (low)
     this->CopyMembers(clone, cloning);
     clone->strength = this->strength;
     return clone;  // src: GUESS (low)
@@ -121,7 +128,6 @@ unsigned int BSWindModifier::CopyMembers_140fd8ba0(void* apDest__p, NiCloningPro
     return value;  // src: GUESS (low)
 }
 
-MADE_BY(NiPSysModifier, 0x38, 140fa12b0);
 namespace made {
 namespace {
 struct BSWindModifier : NiPSysModifier {

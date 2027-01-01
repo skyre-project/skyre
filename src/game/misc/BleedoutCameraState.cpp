@@ -10,29 +10,23 @@
 #include <stddef.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
+#include "singletons.h"
 struct ThirdPersonState;
 
 extern "C" char DAT_1420ced98[];
 extern "C" char DAT_1420ceda8[];
 extern "C" unsigned int DAT_1420cedb8;
-extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14219f1dc;
-extern "C" char DAT_14219e810[];
 extern "C" char DAT_141943b70[];
 extern "C" char* DAT_1431a5720;
 extern "C" char* DAT_1420ba038;
 extern "C" float DAT_14196ba60;
 extern "C" float DAT_141b5be20;
-extern "C" void AtExit_SharedRandomGenerator(void);  // 14173f640
 extern "C" void VATS_SetMagicTimeSlowdown(void* self, float a, float b);  // 140808210
 extern "C" void SendHUDMessage_PushHUDMode(const void* a);  // 140935090
 extern "C" bool BSSoundHandle_Play(void* self);  // 140cc95d0
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
-extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
+extern "C" unsigned int BSRandom_UnsignedInt(BSRandom* rng, unsigned int n);  // 140ce44e0
 extern "C" void SendHUDMessage_PopHUDMode(const void* a);  // 1409350a0
 extern "C" bool BSSoundHandle_Stop(void* self);  // 140cc96a0
 extern "C" char DAT_14196db70[];
@@ -80,18 +74,9 @@ void BleedoutCameraState::Begin() {
     _mm_storeu_ps(&this->rotationMtx.entry[1][1], _mm_loadu_ps((const float*)g_Sun_Update_float));
     *(unsigned int*)&this->rotationMtx.entry[2][2] = g_Sun_Update_float_2;
     this->show3rdPersonModel = 1;
-    unsigned idx = g_tls_index;  // src: GUESS (low) TLS slot index
-    ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];  // src: GUESS (low) per-thread data block
     // one-time guarded init of the shared random seed
-    if (ImageSpaceEffectTemporalAA_Render_guard > base->initThreadEpoch) {
-        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            MersenneTwister_ctor(g_MersenneTwister);
-            crt_atexit(AtExit_SharedRandomGenerator);
-            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-        }
-    }
-    this->randHeading = (float)(long long)BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFFu) * kFloat_2p396918em5;
+    BSRandom* random = QInstance<BSRandom>();
+    this->randHeading = (float)(long long)BSRandom_UnsignedInt(random, 0xFFFFFFFFu) * kFloat_2p396918em5;
     SendHUDMessage_PushHUDMode(str_VATSPlayback);
     VATS_SetMagicTimeSlowdown(VATS_pInstance, kFloat_0p8_copy2, kFloat_0p8_copy2);
     char* soundName = sDeathCameraEffect_Audio;  // src: GUESS (medium) sound name passed to handle lookup

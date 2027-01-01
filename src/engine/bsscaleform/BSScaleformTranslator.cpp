@@ -13,6 +13,7 @@
 #include "global_names.h"  // global names
 #include "types/BSStringPool__Entry.h"
 #include "engine_slots.h"
+#include "free_global_block.h"
 #include "types/GFxStateBag.h"
 
 namespace {
@@ -283,7 +284,7 @@ void BSScaleformTranslator::Shutdown() {
             entries = (char*)this->translator.translationMap.entries;
         }
         // one-time init guard for the memory manager
-        MemoryManager::Instance().Deallocate(entries, false);
+        FreeGameBlock(entries);
         this->translator.translationMap.capacity = 0;
         this->translator.translationMap.entries = nullptr;
     } else {

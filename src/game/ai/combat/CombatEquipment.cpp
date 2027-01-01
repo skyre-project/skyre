@@ -228,26 +228,25 @@ void CombatEquipment::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
 void CombatEquipment::RemoveItems(int flagMask /* src: GUESS (medium) */) {
     SKD_FN(140823470);
     Struct_140823470* owner /* src: GUESS (low) */ = (Struct_140823470*)this;
-    Struct_140823470* self = owner;
-    if ((flagMask & self->unk18) != 0) {
-        unsigned int count = self->entryCount;  // src: GUESS (medium)
+    if ((flagMask & this->slotMask) != 0) {
+        unsigned int count = this->itemArray.size;  // src: GUESS (medium)
         char** cur;  // src: GUESS (medium)
         if (count)
-            cur = (char**)self->entries;
+            cur = (char**)this->itemArray.data;
         else
             cur = 0;
         while (1) {
-            char** end = count ? (char**)self->entries + count : 0;  // src: GUESS (medium)
+            char** end = count ? (char**)this->itemArray.data + count : 0;  // src: GUESS (medium)
             if (cur == end)
                 break;
             unsigned int entryFlags = *(unsigned int*)(*cur + 0x28);  // src: GUESS (medium)
             if ((entryFlags & flagMask) != 0) {
-                self->unk18 &= ~entryFlags;
-                long long index = (cur - (char**)self->entries) >> 3;  // src: GUESS (medium)
+                this->slotMask &= ~entryFlags;
+                long long index = (cur - (char**)this->itemArray.data) >> 3;  // src: GUESS (medium)
                 ((void (*)(void* owner /* src: GUESS (low) */, unsigned int index /* src: GUESS (medium) */, unsigned int flag /* src: GUESS (low) */))NiTObjectArray_RemoveRange_2c510)(owner, index, 1);
-                count = self->entryCount;
+                count = this->itemArray.size;
                 if (count)
-                    cur = (char**)self->entries + (unsigned int)index;
+                    cur = (char**)this->itemArray.data + (unsigned int)index;
                 else
                     cur = 0;
             } else {

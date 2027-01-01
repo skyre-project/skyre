@@ -1,6 +1,7 @@
 // name: TESForm::ReleaseOwnedBuffers  // src: GUESS (confidence: low) (frees self+0x8 via MemoryManager, then destroys and frees optional self+0x10 object; looks like tear)
 // sub_1402b7850: once-guarded init of a[+8] via mm singleton, then release/free of a[+0x10] if non-null.
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_1402b7850_optObj: an object the code only passes on; src: SHAPE (class not known)
@@ -25,7 +26,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" void sub_1402b7850(Struct_1402b7850_self* self /* src: GUESS (medium) */) noexcept {
     Opaque_1402b7850_ownedBlock* ownedBlock = (Opaque_1402b7850_ownedBlock*)self->ownedBlock;  // src: GUESS (medium) // block owned by self, released below
     // MemoryManager::Deallocate(mm, ownedBlock, false)
-    MemoryManager::Instance().Deallocate(ownedBlock, false);
+    FreeGameBlock(ownedBlock);
     Opaque_1402b7850_optObj* optObj = (Opaque_1402b7850_optObj*)self->optObj;  // src: GUESS (low) // optional sub-object at +0x10
     if (optObj) {
         BGSTerrainVisibilityData_dtor(optObj);

@@ -22,6 +22,7 @@
 #include "global_names.h"  // global names
 #include "types/Struct_1414d3850.h"
 #include "types/BSMemStorage.h"
+#include "free_global_block.h"
 #include "types/BSStorageDefs__StreamBuffer.h"
 
 namespace {
@@ -146,7 +147,7 @@ struct ArrayPtr {
         volatile long* v = p;
         if (v && _InterlockedExchangeAdd(v, -1) == 1) {
             BSScript_Array_dtor((void*)v);
-            MemoryManager::Instance().Deallocate((void*)v, false);
+            FreeGameBlock((void*)v);
         }
     }
 };
@@ -158,7 +159,7 @@ struct ObjectPtr {
         BSScript__Object* v = p;
         if (v && !v->DecRef()) {
             BSScript_Object_Dtor(v);
-            MemoryManager::Instance().Deallocate(v, false);
+            FreeGameBlock(v);
         }
     }
 };
@@ -870,7 +871,7 @@ bool BSScript__Variable::WriteVariable(BSMemStorage* stream /* src: GUESS (high)
             bool res = wrote && !BSStorage_Write_unsigned_int64(stream, (unsigned long long)handle);
             if (obj && !obj->DecRef()) {
                 obj->Dtor();
-                MemoryManager::Instance().Deallocate(obj, false);
+                FreeGameBlock(obj);
             }
             return res;
         }

@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_143258590;
 
-extern "C" void sub_1417a96c0() {
-    try {
-        event_source::DestroyAtExit(GetStaticVectorTable_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1417a96c0() throw(...) {
+    event_source::DestroyAtExit(GetStaticVectorTable_static_data);
 }

@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_141103930_rbx) == 0x20, "Struct_141103930_rbx layout
 extern "C" void hkConstraintCinfo_SaveBinary(void* self, void* serializer);  // 141091180
 
 extern "C" int sub_141103930(hkPointToPathConstraintCinfo* self /* src: GUESS (medium) */, Struct_141103930_a2* stream /* src: GUESS (medium) */) {
-    Struct_141103930_rdi* rdi = (Struct_141103930_rdi*)self->unk08;
+    Struct_141103930_rdi* rdi = (Struct_141103930_rdi*)self->constraintData;
     hkConstraintCinfo_SaveBinary(self, stream);
     Struct_141103930_rbx* rbx = (Struct_141103930_rbx*)stream->outputStream;
     int componentSize = 4;

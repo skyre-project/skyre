@@ -280,9 +280,9 @@ struct TESNPC : public TESActorBase, public TESRaceForm, public BGSOverridePackC
     SKD_METHOD void MakeFriendIntoEnemyofPlayer();      // sub_1403bee40
     SKD_METHOD const char* GetShortName();              // sub_1403bf1a0
     SKD_METHOD void ResetFaceData();                    // sub_1403bf1e0
-    SKD_METHOD void* SetFaceMorphValue(int index /* src: GUESS (medium) */, float value /* src: GUESS (medium) */); // sub_1403bf230
+    __declspec(noinline) void* SetFaceMorphValue(int index /* src: GUESS (medium) */, float value /* src: GUESS (medium) */); // sub_1403bf230
     SKD_METHOD void* SetMorphPreset(int index /* src: GUESS (medium) */, int value /* src: GUESS (medium) */);   // sub_1403bf330
-    SKD_METHOD void** SetHeadRelatedData(BGSColorForm* value /* src: GUESS (low) */); // sub_1403bf6d0
+    __declspec(noinline) void** SetHeadRelatedData(BGSColorForm* value /* src: GUESS (low) */); // sub_1403bf6d0
     SKD_METHOD void* SetHeadRelatedData_1403bf760(BGSTextureSet* value /* src: GUESS (medium) */); // sub_1403bf760
     SKD_METHOD BGSHeadPart* GetHeadPart(int formID /* src: GUESS (medium) */);  // sub_1403bfbb0
     SKD_METHOD bool GetTintTextureFileName(char* buf /* src: GUESS (high) */, uint32_t size /* src: GUESS (medium) */); // sub_1403bfc70

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -67,7 +68,7 @@ struct SaveEntryTemp {
     __forceinline ~SaveEntryTemp() {
         void* p = buf20;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
         FreeBlockAndNull(&str19);
         FreeBlockAndNull(&str18);
@@ -88,7 +89,7 @@ struct BuildSaveListRequest {
     }
 
     static void operator delete(void* p) noexcept {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 
     __forceinline BuildSaveListRequest(const uint64_t& p) {

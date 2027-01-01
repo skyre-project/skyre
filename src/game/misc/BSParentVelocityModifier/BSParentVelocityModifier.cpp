@@ -43,12 +43,8 @@ struct MemoryManager;
 BSParentVelocityModifier* BSParentVelocityModifier::CreateClone(NiCloningProcess* cloning /* src: GUESS (low) */) {
     SKD_FN(1410017c0);
     // lazy-init the memory manager singleton before first use
-    BSParentVelocityModifier* mem = (BSParentVelocityModifier*)MemoryManager::Instance().Allocate(0x58u, 0, false);  // src: GUESS (high) raw allocation
     BSParentVelocityModifier* obj;  // src: GUESS (medium) new object constructed in mem
-    if (mem)
-        obj = mem->Construct_141001a30();  // src: GUESS (low) constructor wrapper
-    else
-        obj = 0;
+    obj = (BSParentVelocityModifier*)new made::BSParentVelocityModifier;  // src: GUESS (low) constructor wrapper
     typedef void (*F3)(char*, char*, char*);
     ((F3)NiPSysModifier_CopyMembers)((char*)this, (char*)obj, (char*)cloning);
     obj->damping = this->damping;  // copy the +0x38 flag from source

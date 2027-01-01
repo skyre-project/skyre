@@ -2,6 +2,7 @@
 // Layout: types/BSMap.h
 #include "types/BSMapBase.h"
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "types/BSMap.h"
 
 namespace {
@@ -51,7 +52,7 @@ void BSMap::Destruct() {
     this->unk18 = 0;
     *(void**)this = BSMapBase_BSFadeNode_Ptr_int_vftable;
     if (remaining) {
-        MemoryManager::Instance().Deallocate(remaining, false);
+        FreeGameBlock(remaining);
     }
 }
 

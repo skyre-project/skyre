@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include <string.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -54,7 +55,7 @@ struct ScrapBuf {
     __forceinline ScrapBuf(void* ptr) : p(ptr) {}
     __forceinline ~ScrapBuf() {
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };
@@ -188,7 +189,7 @@ extern "C" int sub_141027690(const ImageDesc* img, unsigned int flags, IUnknownL
             return hr;
         }
 
-        MemoryManager::Instance().Deallocate(temp, false);
+        FreeGameBlock(temp);
         buf.p = nullptr;
 
         converter.Reset();

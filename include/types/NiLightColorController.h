@@ -123,12 +123,12 @@ struct NiLightColorController : public NiPoint3InterpController {
 
     // flat union member was: const NiLightColorController_vtbl* vtbl;      // classhdr: vtable access
 
-    uint8_t targetColorFlags;                 // 50  std::uint8_t  // src: GUESS (confidence: medium) (bit 0 chooses whether the light's ambient or diffuse colour is animated)
-    unsigned char _pad_51[0x7];
+    uint16_t targetColorFlags;                // 50  std::uint16_t // src: GUESS (confidence: medium) (bit 0 chooses whether the light's ambient or diffuse colour is animated)
+    unsigned char _pad_52[0x6];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD __int64 LoadBinary_140f7e5d0(NiStream* context /* src: GUESS (low) */); // sub_140f7e5d0
-    SKD_METHOD int SaveBinary_140f7e660(NiStream* kStream /* name src: FO4_PDB */); // sub_140f7e660
+    SKD_METHOD void LoadBinary_140f7e5d0(NiStream* context /* src: GUESS (low) */); // sub_140f7e5d0
+    SKD_METHOD void SaveBinary_140f7e660(NiStream* kStream /* name src: FO4_PDB */); // sub_140f7e660
     SKD_METHOD NiLightColorController* Construct();           // sub_140f7e7d0
     SKD_METHOD void Destruct();                         // sub_140f7e800
     SKD_METHOD char InterpTargetIsCorrectType(void* pkTarget /* name src: FO4_PDB */);           // sub_140f7eaa0

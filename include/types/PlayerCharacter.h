@@ -965,7 +965,7 @@ struct PlayerCharacter : public Character {
     SKD_METHOD void Reset();                            // sub_14075e030
     SKD_METHOD void ResetFKDefaults();                  // sub_14075e250
     SKD_METHOD char UpdateSunGlare(float deltaTime /* src: GUESS (medium) */); // sub_140761b60
-    SKD_METHOD void sub_1407688c0();                    // sub_1407688c0
+    __declspec(noinline) void sub_1407688c0() noexcept;                    // sub_1407688c0
     SKD_METHOD void* UpdateDOFModifier(int arg2 /* src: GUESS (low) */, __int64 arg3 /* src: GUESS (low) */, int arg4 /* src: GUESS (low) */); // sub_140778930
     SKD_METHOD void* UpdateDOFFocus();                  // sub_140778a10
     SKD_METHOD unsigned int RequestPositionPlayer(char* b); // sub_140743e50

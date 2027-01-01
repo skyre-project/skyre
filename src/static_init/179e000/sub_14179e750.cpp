@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_1432504f0;
 
-extern "C" void sub_14179e750() {
-    try {
-        event_source::DestroyAtExit(SpellAttack_QEventSource_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_14179e750() throw(...) {
+    event_source::DestroyAtExit(SpellAttack_QEventSource_static_data);
 }

@@ -139,7 +139,7 @@ struct NiLookAtInterpolator : public NiInterpolator {
     NiInterpolator* interpolators[3];         // 50  // src: GAMEBRYO_SRC +0x50 (old: unk50)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long LoadBinary_140f7ff50(NiStream* stream /* src: GUESS (low) */); // sub_140f7ff50
+    SKD_METHOD void LoadBinary_140f7ff50(NiStream* stream /* src: GUESS (low) */); // sub_140f7ff50
     SKD_METHOD char Accept(NiStream* kStream /* name src: FO4_PDB */); // sub_140f80030
     SKD_METHOD long long Construct_140f80330(void* lookAt /* src: GUESS (high) */, unsigned int mode /* src: GUESS (low) */, bool enable /* src: GUESS (medium) */);           // sub_140f80330
     SKD_METHOD void** Destruct();                       // sub_140f80490

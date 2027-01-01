@@ -23,6 +23,7 @@
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
 #include "types/TESObjectMISC.h"
+#include "second_base.h"
 
 namespace {
 // Struct_140281c10_lockData: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
@@ -593,8 +594,8 @@ bool TESObjectCONT::CanActivate(TESObjectREFR* refr /* src: GUESS (high) */, Act
 // sub_140282354: adjustor thunk (-0xA0) to sub_140282370
 TESObjectCONT* TESObjectCONT::DeletingDtor_140282354(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140282354);
-    TESObjectCONT* subobject = this;
-    return TESObjectCONT_dtor_82370((TESObjectCONT*)((char*)subobject - 0xA0), deleteFlags);
+    const WholeObject<TESObjectCONT, 0xA0> self(this);  // called through the BGSDestructibleObjectForm part at A0
+    return TESObjectCONT_dtor_82370(self, deleteFlags);
 }
 
 // sub_140282360  name: TESObjectCONT::~TESObjectCONT`adjustor{176}'  // src: COMMONLIB (vtable slot 0x0: virtual ~BGSOpenCloseForm())
@@ -602,6 +603,6 @@ TESObjectCONT* TESObjectCONT::DeletingDtor_140282354(char deleteFlags /* src: GU
 // Adjustor thunk to sub_140282370 (-0xb0)
 TESObjectCONT* TESObjectCONT::DeletingDtor_140282360(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140282360);
-    TESObjectCONT* subobject = this;
-    return TESObjectCONT_dtor_82370((TESObjectCONT*)((char*)subobject - 0xB0), deleteFlags);
+    const WholeObject<TESObjectCONT, 0xB0> self(this);  // called through the BGSOpenCloseForm part at B0
+    return TESObjectCONT_dtor_82370(self, deleteFlags);
 }

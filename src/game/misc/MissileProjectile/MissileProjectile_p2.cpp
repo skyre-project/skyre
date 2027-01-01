@@ -1,6 +1,7 @@
 // MissileProjectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MissileProjectile.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with MissileProjectile.cpp.
+#include "default_objects.h"
 #include "mem_context.h"
 #include "types/NiNode.h"
 #include "types/Struct_1407f3080.h"
@@ -40,6 +41,7 @@
 #include "types/bhkWorldObject.h"
 #include "types/HavokCollidableRecord.h"
 #include "types/TESObjectCELL.h"
+#include "singletons.h"
 
 namespace {
 // Struct_1407f43a0_pSaveLoadGame: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -216,33 +218,22 @@ extern "C" long long Projectile_Sync3DWithReference(char* self, char buildMatrix
 extern "C" void VATS_SetLastProjectile(char* self, void* a);  // 140808140
 extern "C" void MissileProjectile_ProcessBounce(char* self);  // 1407f2c00
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(void* rng, unsigned n);  // 140ce44e0
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" void NiAVObject_Update(char* self, void* arg);  // 140ee0930
 extern "C" char bhkWorld_RemoveObjects(char* obj, unsigned char b, unsigned char force);  // 14104ca70
 extern "C" char bhkWorld_UpdatePosition(char* a1, char a2, char a3);  // 14104cc30
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void DestroyDefaultObjectManagerAtExit(void);  // 14173c080
-extern "C" void AtExit_SharedRandomGenerator(void);  // 14173f640
 extern "C" char DAT_1417ed6c0[];
 extern "C" char DAT_1420a4aa8[];
 extern "C" char DAT_1420a4ac0[];
 extern "C" char DAT_1420a63e0[];
-extern "C" char DAT_14219d180[];
-extern "C" char DAT_14219da80[];
-extern "C" char DAT_14219de5c[];
-extern "C" char DAT_14219deb8[];
-extern "C" char DAT_14219e810[];
-extern "C" char DAT_14219f1dc[];
 extern "C" char DAT_1431a5720[];
 extern "C" char DAT_1431df300[];
 extern "C" char DAT_143223e18[];
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char DAT_143242650[];
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 // NiPointer<NiAVObject>: refcount at +8, DeleteThis at vtable slot 1
@@ -425,24 +416,6 @@ struct Struct_1407f3080_mine {
 static_assert(sizeof(Struct_1407f3080_mine) == 0x18, "Struct_1407f3080_mine layout");
 }
 namespace {
-// Struct_1407f3080_p3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407f3080_p3 {
-    unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x4];           // 7C  src: SHAPE (embedded object: address only)
-    float unk80;                        // 80
-    unsigned char _pad_84[0x8];
-    float unk8C;  // 8C
-    unsigned char _pad_90[0x8];
-    float unk98;  // 98
-    unsigned char _pad_9C[0x4];
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
-    float unkAC;                        // AC
-};
-static_assert(sizeof(Struct_1407f3080_p3) == 0xB0, "Struct_1407f3080_p3 layout");
-}
-namespace {
 // Struct_1407f3080_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f3080_rec {
     unsigned char _pad_0[0x18];
@@ -522,8 +495,6 @@ struct Struct_1407f3080_list {
 };
 static_assert(sizeof(Struct_1407f3080_list) == 0x38, "Struct_1407f3080_list layout");
 }
-extern "C" int DAT_143252974;
-extern "C" float DAT_143252970;
 extern "C" char DAT_1420a4ad0[];
 extern "C" char* DAT_142099290[];
 extern "C" char DAT_142079518[];
@@ -678,16 +649,9 @@ void MissileProjectile::ProcessStick() {
             TESAmmo* ammoRecord = this->ammoSource;  // src: GUESS (low)
             if (ammoRecord && ((~(ammoRecord->data_110.flags >> 1)) & 1) != 0) {
                 BGSKeywordForm* form = &static_cast<BGSKeywordForm&>(*ammoRecord);  // src: GUESS (low)
-                if (*(int*)Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-                    crt_Init_thread_header((int*)Papyrus_ObjectReference_Say_guard);
-                    if (*(int*)Papyrus_ObjectReference_Say_guard == -1) {
-                        BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-                        crt_atexit(DestroyDefaultObjectManagerAtExit);
-                        crt_Init_thread_footer((int*)Papyrus_ObjectReference_Say_guard);
-                    }
-                }
+                BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
                 BGSKeyword* kw = nullptr;  // src: GUESS (low)
-                if (*(char*)g_MissileProjectile_ProcessStick_flag != 0) kw = (BGSKeyword*)*(void**)g_MissileProjectile_ProcessStick_ptr;
+                if (defaults->objectInit[DefaultObject::kKeywordWeaponTypeBoundArrow] != 0) kw = (BGSKeyword*)defaults->objects[DefaultObject::kKeywordWeaponTypeBoundArrow];
                 if (!form->HasKeyword(kw)) {
                     float chance = (float)(unsigned long long)*(unsigned int*)iArrowInventoryChance;  // src: GUESS (medium)
                     unsigned int shooterHandle = this->shooter;  // src: GUESS (medium)
@@ -696,15 +660,8 @@ void MissileProjectile::ProcessStick() {
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&shooterHandle, &shooter);
                     if (shooter && shooter == *(char**)TESObjectREFR_pPlayerRefr)
                         BGSEntryPoint_HandleEntryPoint(0x15, g_pPlayer, &chance);
-                    if (*(int*)ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-                        crt_Init_thread_header((int*)ImageSpaceEffectTemporalAA_Render_guard);
-                        if (*(int*)ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                            MersenneTwister_ctor(g_MersenneTwister);
-                            crt_atexit(AtExit_SharedRandomGenerator);
-                            crt_Init_thread_footer((int*)ImageSpaceEffectTemporalAA_Render_guard);
-                        }
-                    }
-                    unsigned int rnd = BSRandom_UnsignedInt(g_MersenneTwister, 0x64);  // src: GUESS (medium)
+                    BSRandom* random = QInstance<BSRandom>();
+                    unsigned int rnd = BSRandom_UnsignedInt(random, 0x64);  // src: GUESS (medium)
                     if (!((float)(unsigned long long)rnd >= chance))
                         hitRef->AddHitAmmoToInventory(this->ammoSource);
                 }
@@ -916,13 +873,7 @@ unsigned long long MissileProjectile::Initialize3D() {
 // dynamic: position/transform refresh, collision layer of the shooter, impulse from its velocity * 0.5 * mass.
 void MissileProjectile::ProcessImpale() {
     SKD_FN(1407f3080);
-    if (MissileProjectile_ProcessImpale_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&MissileProjectile_ProcessImpale_guard);
-        if (MissileProjectile_ProcessImpale_guard == -1) {
-            MissileProjectile_ProcessImpale_static_float = ((Struct_1407f3080_DAT_1420a4ad0*)Setting_fCombatMissileImpaleDepth)->impaleDepth;
-            crt_Init_thread_footer(&MissileProjectile_ProcessImpale_guard);
-        }
-    }
+    static const float impaleDepth = ((Struct_1407f3080_DAT_1420a4ad0*)Setting_fCombatMissileImpaleDepth)->impaleDepth;
     const bool keep = ((*(unsigned*)(*(char**)pSaveLoadGame + 0x340) >> 1) & 1) != 0;
     if (!this->impacts.next && !this->impacts.item)
         goto stop;
@@ -1061,7 +1012,7 @@ void MissileProjectile::ProcessImpale() {
                 cw[11] = rz;
                 float rs = r[12];
                 cw[12] = rs;
-                ry = ry - MissileProjectile_ProcessImpale_static_float;
+                ry = ry - impaleDepth;
                 cw[10] = ry;
                 NiAVObject* childNode = (NiAVObject*)*(char**)cn->children.data;
                 childNode->local.translate.x = rx;
@@ -1159,7 +1110,7 @@ void MissileProjectile::ProcessImpale() {
                         float R[9];
                         memcpy(R, &(*(unsigned char(*)[4])(&projectileNode->world.rotate.entry[0])), 0x24);
                         float worldScale = projectileNode->world.scale;
-                        float S = MissileProjectile_ProcessImpale_static_float;
+                        float S = impaleDepth;
                         float offsetZ = -NiPoint3_UNIT_Y[2] * S;
                         float offsetY = -NiPoint3_UNIT_Y[1] * S;
                         float offsetX = -(NiPoint3_UNIT_Y[0] * S);

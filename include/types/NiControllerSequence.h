@@ -184,7 +184,7 @@ struct NiControllerSequence : public NiObject {
     SKD_METHOD bool VerifyDependencies(NiControllerSequence* otherSequence /* src: GUESS (high) */); // sub_140f5a030
     SKD_METHOD void SetArraySize(unsigned int newCount /* src: GUESS (high) */); // sub_140f56640
     SKD_METHOD void SortByBlendInterpolator();          // sub_140f594b0
-    SKD_METHOD char ReallocateArrays();                 // sub_140f5a200
+    __declspec(noinline) char ReallocateArrays();                 // sub_140f5a200
     static __declspec(noinline) long long Create();               // sub_140f52d70
     static __declspec(noinline) NiControllerSequence* AllocateAndConstruct(); // sub_140f5add0
     SKD_METHOD char TransitionTo(NiControllerSequence* seq /* src: GUESS (medium) */, float easeOutTime /* src: GUESS (medium) */, float destTime /* src: GUESS (low) */, int priority /* src: GUESS (low) */, float startOffset /* src: GUESS (low) */, float c /* src: GUESS (low) */, NiControllerSequence* e /* src: GUESS (low) */); // sub_140f581b0

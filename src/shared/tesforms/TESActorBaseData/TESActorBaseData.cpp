@@ -344,32 +344,10 @@ struct Struct_1401dddd0_registry {
 };
 static_assert(sizeof(Struct_1401dddd0_registry) == 0x88, "Struct_1401dddd0_registry layout");
 }
-namespace {
-// Struct_1401dddd0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401dddd0_self {
-    unsigned char _pad_0[0x40];
-    void* factions;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0x8];
-    unsigned int count;  // 50  src: GUESS (low)
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_1401dddd0_self) == 0x58, "Struct_1401dddd0_self layout");
-}
 struct PlayerCharacter;
 extern "C" void SetFactionPCMurder(void*);  // 1401de080
 extern "C" void SetFactionPCAttack(void*);  // 1401de060
 extern "C" void TESFaction_SetPCAnEnemy_0x1(void*);  // 1401de0a0
-namespace {
-// Struct_1401ddf90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401ddf90_self {
-    unsigned char _pad_0[0x40];
-    void* factions;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0x8];
-    unsigned int unk50;  // 50
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_1401ddf90_self) == 0x58, "Struct_1401ddf90_self layout");
-}
 // sub_1401dc4c0  name: TESActorBaseData::TESActorBaseData  // src: FO4_PDB (??0TESActorBaseData@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.5, 9.5 above the next one)
 // sub_1401dc4c0 -- TESActorBaseData ctor
 void* TESActorBaseData::Construct() {
@@ -943,7 +921,6 @@ void TESActorBaseData::SetFactionRank(TESFaction* key /* src: GUESS (medium) */,
 // whose flag word (+0x58 bit 2) is clear yields a state byte (default -2); unless the state is -1 the handler is invoked.
 void TESActorBaseData::SetPCFactionFlags(int mode) {
     SKD_FN(1401dddd0);
-    Struct_1401dddd0_self* self = (Struct_1401dddd0_self*)this;
     void (*handler)(void*);  // src: GUESS (medium) -- selected by mode 0/1/2
     if (mode == 0)
         handler = SetFactionPCMurder;
@@ -953,10 +930,10 @@ void TESActorBaseData::SetPCFactionFlags(int mode) {
         handler = TESFaction_SetPCAnEnemy_0x1;
     else
         return;
-    unsigned count = self->count;  // src: GUESS (high) -- array element count
-    long long* entry = (count == 0) ? 0 : (long long*)self->factions;  // src: GUESS (medium) -- current element
+    unsigned count = this->factions.size;  // src: GUESS (high) -- array element count
+    long long* entry = (count == 0) ? 0 : (long long*)this->factions.data;  // src: GUESS (medium) -- current element
     for (;;) {
-        long long* entryEnd = (self->count == 0) ? 0 : (long long*)&((Struct_1401dddd0_unk40_el*)self->factions)[(unsigned long long)self->count];  // src: GUESS (medium) -- one past last element
+        long long* entryEnd = (this->factions.size == 0) ? 0 : (long long*)&((Struct_1401dddd0_unk40_el*)this->factions.data)[(unsigned long long)this->factions.size];  // src: GUESS (medium) -- one past last element
         if (entryEnd == entry) return;
         if (*entry != 0) {
             char state = -2;  // src: GUESS (medium) -- default lookup state
@@ -1004,10 +981,9 @@ bool TESActorBaseData::GetTemplateUseFlag(int bit) {
 // Clears embedded array size under TLS alloc tag 0x65
 void TESActorBaseData::ClearFactions_1401ddf90() {
     SKD_FN(1401ddf90);
-    Struct_1401ddf90_self* self = (Struct_1401ddf90_self*)this;
     AutoMemContext scope(MC_GAME_FORMS);
-    if (self->factions) {
-        self->unk50 = 0;
+    if (this->factions.data) {
+        this->factions.size = 0;
     }
 }
 

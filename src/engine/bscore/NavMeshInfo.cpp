@@ -13,6 +13,7 @@
 #include "types/Struct_1404c4160.h"
 #include <string.h>
 #include "ref_release.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 extern "C" BSNavmeshInfo* NavMeshInfo_ctor_ea020(BSNavmeshInfo* self);  // 1411ea020
 struct MemoryManager;
@@ -55,7 +56,7 @@ __forceinline void* MMAlloc(size_t size) {
 }
 
 __forceinline void MMFree(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 struct FloatElem {

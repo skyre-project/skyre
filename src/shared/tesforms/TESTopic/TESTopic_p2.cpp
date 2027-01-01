@@ -28,6 +28,8 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/Struct_1403ef3c0_DAT_14209ce58_el.h"
+#include "free_global_block.h"
+#include "singletons.h"
 
 namespace {
 // Struct_1403efe80_DAT_14209cdd0_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -92,20 +94,15 @@ struct PtrSlot {
 };
 }
 extern "C" TESTopicInfo* TESTopic_GetBestTopicInfo(TESTopic* self, uint8_t* outHit, Actor* pointX, Actor* pointY, char queryOnly, TESTopic* forTopic, Struct_1403ef3c0* excludeChain__p);
-extern "C" void __cdecl _Init_thread_header(int*);
-extern "C" void __cdecl _Init_thread_footer(int*);
-extern "C" int DAT_14219f1dc;
-extern "C" char DAT_14219e810[];
 extern "C" long long DAT_143230778;
 extern "C" char DAT_14209ce58[];
-extern "C" void dtor_14173f640(void);
 struct ConditionEvalContext;
 struct TESCondition;
 struct TESPackage;
 extern "C" ConditionCheckParams* ConditionCheckParams_ctor_a6660(ConditionCheckParams* self, Actor* first, Actor* second, TESPackage* package);  // 1404a6660
 extern "C" char sub_14075c610(long long, long long);
 extern "C" void MersenneTwister_ctor(void*);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(void*, unsigned);  // 140ce44e0
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom*, unsigned);  // 140ce44e0
 namespace {
 struct IAllocatorFunctor {
     void* vtbl;
@@ -194,7 +191,6 @@ extern "C" char DAT_14209ce70[];
 extern "C" char DAT_14209cdd0[];
 extern "C" char DAT_1417e0360[];
 extern "C" char DAT_141b58020[];
-extern "C" unsigned int DAT_14369a278;
 namespace {
 struct Ent {
     const char* name;
@@ -440,7 +436,6 @@ TESTopicInfo* TESTopic::GetMatchingInfo(Actor* actor /* src: GUESS (medium) (for
     return callResult;  // src: GUESS (low)
 }
 
-extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 
@@ -481,15 +476,8 @@ __forceinline bool WasSaidLately(const TESTopicInfo* info) {
 
 __forceinline unsigned RandomBelow(unsigned count) {
     if (count <= 1) return 0;
-    if (_Init_thread_epoch < ImageSpaceEffectTemporalAA_Render_guard) {  // made at the first use
-        _Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            MersenneTwister_ctor(g_MersenneTwister);
-            atexit(dtor_14173f640);
-            _Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-        }
-    }
-    return BSRandom_UnsignedInt(g_MersenneTwister, count);
+    BSRandom* random = QInstance<BSRandom>();
+    return BSRandom_UnsignedInt(random, count);
 }
 
 struct Infos : bstarray::ScrapArray<TESTopicInfo*> {
@@ -786,7 +774,7 @@ void* TESTopic::InitSDM() {
         }
         entry->node = nodeMem;
         if (formatted) {
-            MemoryManager::Instance().Deallocate(formatted, false);
+            FreeGameBlock(formatted);
             out.s = 0;
         }
         entry = (Ent*)&entry->unk28;
@@ -943,7 +931,7 @@ void TESTopic::InsertTopicInfosAt(unsigned int keepCount /* src: GUESS (low) */,
             *(unsigned long long*)(newData + 8ULL * (unsigned int)(keepCount + idx + src->count)) =
                 ((unsigned long long*)(this->topicInfos))[idx];
         Opaque_1403f0420_newData* oldData = (Opaque_1403f0420_newData*)this->topicInfos;  // src: GUESS (medium)
-        MemoryManager::Instance().Deallocate(oldData, false);
+        FreeGameBlock(oldData);
         this->topicInfos = (TESTopicInfo**)newData;
         this->numTopicInfos += src->count;
     }

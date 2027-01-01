@@ -56,6 +56,7 @@
 #include "types/ExtraPatrolRefInUseData.h"
 #include "types/ExtraInteraction.h"
 #include "types/ExtraRoomRefDataBlock.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -259,7 +260,7 @@ void BaseExtraList::Destruct() {
 
     ExtraPresenceBits* pending = this->presence;  // src: GUESS (low)
     if (pending) {
-        MemoryManager::Instance().Deallocate(pending, false);
+        FreeGameBlock(pending);
         this->presence = 0;
     }
 }

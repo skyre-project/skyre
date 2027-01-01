@@ -14,6 +14,7 @@
 #include <string.h>
 #include "types/Struct_1415cad60.h"
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -767,7 +768,7 @@ void SearchResultsPage::Destruct() {
     // unkB8 holds a pointer owned by this object; free it and clear it.
     Opaque_141615610_ownedPtr* ownedPtr = (Opaque_141615610_ownedPtr*)(*(int64_t*)&this->searchTitle);  // src: GUESS (medium)
     if (ownedPtr) {
-        MemoryManager::Instance().Deallocate(ownedPtr, false);
+        FreeGameBlock(ownedPtr);
         this->searchTitle = nullptr;
     }
     this->UI_element::Destruct();

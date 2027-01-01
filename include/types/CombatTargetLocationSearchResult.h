@@ -34,7 +34,7 @@ struct CombatTargetLocationSearchResult : public CombatObject {
     virtual ~CombatTargetLocationSearchResult(); // slot 000
     virtual uint32_t GetObjectType() override;          // slot 002  retail: sub_14085aa70
     virtual SKD_METHOD void SaveGame(BGSSaveGameBuffer* stream) override; // slot 003  sub_14085a990
-    virtual void LoadGame(BGSLoadGameBuffer* buf) override; // slot 004  retail: sub_14085a9d0
+    virtual SKD_METHOD void LoadGame(BGSLoadGameBuffer* buf) override; // slot 004  retail: sub_14085a9d0
 
     // flat union member was: const CombatTargetLocationSearchResult_vtbl* vtbl; // classhdr: vtable access
 
@@ -43,7 +43,6 @@ struct CombatTargetLocationSearchResult : public CombatObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_14085a7c0
-    SKD_METHOD long long LoadBinary(BGSLoadGameBuffer* stream /* src: FO4_PDB */ /* src: GUESS (medium) */); // sub_14085a9d0
     SKD_METHOD CombatTargetLocationSearchResult* DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */);       // sub_14085d380
     SKD_METHOD char GetResult(void** outRef /* src: GUESS (medium) */);           // sub_14085a890
     SKD_METHOD CombatTargetLocationSearchResult* Construct_14085a770(CombatTargetLocationSearch* search); // sub_14085a770

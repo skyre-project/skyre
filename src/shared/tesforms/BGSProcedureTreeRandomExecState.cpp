@@ -7,6 +7,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
@@ -14,15 +15,8 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void BGSProcedureTreeExecStateFactory_DestroySafe(void* p);  // 14045ab50
 extern "C" char DAT_1418c6bb8[];
 extern "C" char DAT_1418c6910[];
-extern "C" int DAT_14219f1dc;
-extern "C" char DAT_14219e810[];
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
 extern "C" void BGSProcedureTreeOneChildExecState_SaveGame(char* self, BGSSaveGameBuffer* apSaveGameBuffer, CustomActorPackageData* apCustomData);  // 14048b1e0
 extern "C" void BGSProcedureTreeOneChildExecState_LoadGame(void* a, BGSLoadGameBuffer* b, CustomActorPackageData* c);  // 14048b260
 extern "C" void BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize(void* p, unsigned n);  // 14048d360
@@ -67,19 +61,11 @@ void BGSProcedureTreeRandomExecState::CreateNewPermutation() {
 
     uint32_t last = count - 1;  // src: GUESS (medium) last index for swap pass
     if (last != 0) {
-        int* epoch = &_Init_thread_epoch;  // src: GUESS (low) thread-local guard state
         uint64_t off = (uint64_t)last * 4;  // src: GUESS (medium) byte offset of last element
         do {
-            if (ImageSpaceEffectTemporalAA_Render_guard > *epoch) {
-                crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-                if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                    MersenneTwister_ctor(g_MersenneTwister);
-                    crt_atexit(AtExit_SharedRandomGenerator);
-                    crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-                }
-            }
+            BSRandom* random = QInstance<BSRandom>();
             // RNG::NextUInt: random index in [0, last]
-            unsigned r = BSRandom_UnsignedInt((unsigned*)g_MersenneTwister, last);  // src: GUESS (medium) random index in [0, last]
+            unsigned r = BSRandom_UnsignedInt(random, last);  // src: GUESS (medium) random index in [0, last]
             char* base = (char*)(*(void**)&this->permutationA);  // src: GUESS (medium) index array base
             uint32_t tmp = *(uint32_t*)(base + off);  // src: GUESS (medium) value being swapped out
             uint64_t rOff = (uint64_t)r * 4;  // src: GUESS (medium) byte offset of random index

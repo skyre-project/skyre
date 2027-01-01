@@ -31,6 +31,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/_nested.h"
+#include "singletons.h"
 
 namespace {
 // Struct_niAddRef_a0_3: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -113,18 +114,6 @@ struct Struct_1404703c0_tact {
 };
 static_assert(sizeof(Struct_1404703c0_tact) == 0x18, "Struct_1404703c0_tact layout");
 }
-namespace {
-// Struct_1404703c0_mp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404703c0_mp {
-    unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-};
-static_assert(sizeof(Struct_1404703c0_mp) == 0x24, "Struct_1404703c0_mp layout");
-}
 struct BGSStoryTeller;
 struct Pathing;
 struct PlayerCharacter;
@@ -138,13 +127,10 @@ extern "C" char DAT_143350950[];
 extern "C" char DAT_1431e7768[];
 extern "C" BGSStoryTeller* DAT_1421a36e8;
 extern "C" char DAT_14219e55c[];
-extern "C" char DAT_14219f1dc[];
-extern "C" char DAT_14219e810[];
 extern "C" char DAT_14209fe48[];
 extern "C" char DAT_14209fe58[];
 extern "C" char DAT_1420a0de8[];
 extern "C" char vtbl_1418cc528[];
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" bool Actor_IsInSittingSleepingState(Actor* self, char force);  // 140679460
 extern "C" void Actor_GetCurrentPathingRequest(Actor* self, char** out);  // 1406a5bc0
@@ -206,12 +192,8 @@ extern "C" bool PlayerCharacter_QWarnToLeave(char* a);  // 1407559b0
 extern "C" void PlayerCharacter_SetBusyActivatingTeleportDoor(char* a);  // 1407559d0
 extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, char* ref);  // 14017e4b0
 extern "C" unsigned char AIProcess_GetGreetingFlag(char* a);  // 1406f5250
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
-extern "C" int crt_atexit(void (*fn)());  // 1415a7930
-extern "C" unsigned BSRandom_UnsignedInt(char* rng, unsigned n);  // 140ce44e0
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 namespace {
 
 #define PLAYER ((char*)g_pPlayer)
@@ -890,15 +872,8 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                 }
                 actor->dialogueItemTarget = h;
                 if (ev || AIProcess_GetGreetingFlag((char*)proc)) {
-                    if (*(int*)ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-                        crt_Init_thread_header((int*)ImageSpaceEffectTemporalAA_Render_guard);
-                        if (*(int*)ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                            MersenneTwister_ctor(g_MersenneTwister);
-                            crt_atexit(AtExit_SharedRandomGenerator);
-                            crt_Init_thread_footer((int*)ImageSpaceEffectTemporalAA_Render_guard);
-                        }
-                    }
-                    if (BSRandom_UnsignedInt(g_MersenneTwister, 4) == 0) {
+                    BSRandom* random = QInstance<BSRandom>();
+                    if (BSRandom_UnsignedInt(random, 4) == 0) {
                         PlayerCharacter_SetBusyActivatingTeleportDoor(PLAYER);
                         TESTopic* x = (TESTopic*)(ev ? (char*)ev->parentTopic : 0);
                         proc->ProcessGreet(actor, x, ev, 0, 0, 1, 0);

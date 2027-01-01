@@ -10,14 +10,14 @@
 
 #include "types/MemoryManager.h"
 
-template <size_t SIZE> struct NewObject {
+template <size_t SIZE, unsigned ALIGNMENT = 0> struct NewObject {
     union {
         void* vtable;
         char object[SIZE];
     };
 
-    static __forceinline void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static __forceinline void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
+    static __forceinline void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, ALIGNMENT, ALIGNMENT != 0); }
+    static __forceinline void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, ALIGNMENT != 0); }
 };
 
 #define MADE_BY(Class, size, constructor)                                                                                      \
@@ -36,3 +36,38 @@ template <size_t SIZE> struct NewObject {
     };                                                                                                                         \
     }                                                                                                                          \
     __pragma(comment(linker, "/alternatename:??0" #Class "@made@@QEAA@" mangled "@Z=sub_" #constructor)) static_assert(size >= 8, #Class)
+
+// The same for objects the original allocates with an alignment.
+#define MADE_BY_ALIGNED(Class, size, alignment, constructor)                                                                   \
+    namespace made {                                                                                                           \
+    struct Class : NewObject<size, alignment> {                                                                                \
+        Class() throw(...);                                                                                                    \
+    };                                                                                                                         \
+    }                                                                                                                          \
+    __pragma(comment(linker, "/alternatename:??0" #Class "@made@@QEAA@XZ=sub_" #constructor)) static_assert(size >= 8, #Class)
+
+#define MADE_BY_WITH_ALIGNED(Class, size, alignment, constructor, arguments, mangled)                                          \
+    namespace made {                                                                                                           \
+    struct Class : NewObject<size, alignment> {                                                                                \
+        Class arguments throw(...);                                                                                            \
+    };                                                                                                                         \
+    }                                                                                                                          \
+    __pragma(comment(linker, "/alternatename:??0" #Class "@made@@QEAA@" mangled "@Z=sub_" #constructor)) static_assert(size >= 8, #Class)
+
+// An array of objects made with `new made::X[count]`. The count stands in front of the elements.
+template <size_t SIZE> struct NewElement {
+    char object[SIZE];
+
+    static __forceinline void* operator new[](size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static __forceinline void operator delete[](void* block, size_t) { MemoryManager::Instance().Deallocate(block, false); }
+};
+
+#define MADE_BY_ARRAY(Class, size, constructor, destructor)                                                                    \
+    namespace made {                                                                                                           \
+    struct Class : NewElement<size> {                                                                                          \
+        Class() throw(...);                                                                                                    \
+        ~Class();                                                                                                              \
+    };                                                                                                                         \
+    }                                                                                                                          \
+    __pragma(comment(linker, "/alternatename:??0" #Class "@made@@QEAA@XZ=sub_" #constructor))                                  \
+    __pragma(comment(linker, "/alternatename:??1" #Class "@made@@QEAA@XZ=sub_" #destructor)) static_assert(size >= 1, #Class)

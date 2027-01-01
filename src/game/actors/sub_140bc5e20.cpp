@@ -2,6 +2,7 @@
 // sub_140bc5e20: if self->+0x10 > 1, run once-init on the MM singleton, release self->+0 via MM, then zero self->+8.
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_140bc5e20_block: an object the code only passes on; src: SHAPE (class not known)
@@ -25,7 +26,7 @@ extern "C" void sub_140bc5e20(Struct_140bc5e20_dataRec* self) throw(...) {
     if (dataRec->count > 1) {
         Opaque_140bc5e20_block* block = (Opaque_140bc5e20_block*)dataRec->buffer;  // src: GUESS (medium)
         // Lazily initialise the MemoryManager singleton before first use.
-        MemoryManager::Instance().Deallocate(block, false);
+        FreeGameBlock(block);
         dataRec->unk08 = 0;
     }
 }

@@ -3,6 +3,7 @@
 // Tears down a circular intrusive list at *a1: frees each node, re-links the head, frees it, nulls *a1.
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -45,7 +46,7 @@ extern "C" void sub_1406606a0(Struct_1406606a0_list_slot* list_slot /* src: GUES
             // walk the ring, freeing each node; the head slot is re-read every pass
             do {
                 next = (void**)*cur;
-                MemoryManager::Instance().Deallocate(cur, false);
+                FreeGameBlock(cur);
                 cur = next;
                 head = (Struct_1406606a0_head*)list_slot->head;
             } while (next != (void**)list_slot->head);
@@ -54,7 +55,7 @@ extern "C" void sub_1406606a0(Struct_1406606a0_list_slot* list_slot /* src: GUES
         *(void**)list_slot->head = list_slot->head;
         Struct_1406606a0_last* last = list_slot->head;  // src: GUESS (medium)
         if (last) {
-            MemoryManager::Instance().Deallocate(last, false);
+            FreeGameBlock(last);
             list_slot->head = 0;
         }
     }

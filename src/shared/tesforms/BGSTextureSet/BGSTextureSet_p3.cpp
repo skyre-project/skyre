@@ -65,6 +65,7 @@ struct TagScope_14032d680 {
 extern "C" void NiObject_ctor(void*);  // 140edcbc0
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "second_base.h"
 extern "C" void* BSFixedString_ctor_9a7d0(void** p);  // 14019a7d0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void EHVectorConstructorIterator(void*, size_t, size_t, void*, void*);  // 1415a7fc4
@@ -133,21 +134,6 @@ struct TagScope_14032dc60 {
 };
 }
 struct TESTexture;
-namespace {
-// Struct_14032da00_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSTextureSet by the code it comes from or goes to, field names from there)
-struct Struct_14032da00_self {
-    unsigned char _pad_0[0x10];
-    unsigned char formFlags[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSTextureSet)
-    unsigned char boundData[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSTextureSet)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char textures[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x8];           // 80  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14032da00_self) == 0x88, "Struct_14032da00_self layout");
-}
 extern "C" void* TESTexture_SetTextureName(TESTexture* self, const char* a2) throw(...);  // 1401f3420
 // sub_14032d630  name: BGSTextureSet::GetTESTexture  // src: FO4_PDB (BGSTextureSet::GetTESTexture, Diaphora partial match (Local affinity, ratio 0.911), agrees with candidate rank 1)
 // sub_14032d630: address of the 16-byte slot [idx+4] at self+0x10*(idx+4), or null when idx >= 8.
@@ -260,32 +246,32 @@ void BGSTextureSet::UnClone3D(TESObjectREFR* ref) {
 // sub_14032d880: returns non-empty string pointer from slot by index (0..7)
 const char* BGSTextureSet::GetTexturePath_14032d880(int index /* src: GUESS (high) */) {
     SKD_FN(14032d880);
-    const char* const* slots /* src: GUESS (medium) */ = (const char* const*)this;
+    const WholeObject<BGSTextureSet, 0x30> self(this);  // called through the BSTextureSet part at 30
     const char* texturePath = nullptr;  // src: GUESS (medium)
     switch (index) {
     case 0:
-        texturePath = slots[3];
+        texturePath = self->textures[0].textureName.data;
         break;
     case 1:
-        texturePath = slots[5];
+        texturePath = self->textures[1].textureName.data;
         break;
     case 2:
-        texturePath = slots[9];
+        texturePath = self->textures[3].textureName.data;
         break;
     case 3:
-        texturePath = slots[11];
+        texturePath = self->textures[4].textureName.data;
         break;
     case 4:
-        texturePath = slots[13];
+        texturePath = self->textures[5].textureName.data;
         break;
     case 5:
-        texturePath = slots[7];
+        texturePath = self->textures[2].textureName.data;
         break;
     case 6:
-        texturePath = slots[15];
+        texturePath = self->textures[6].textureName.data;
         break;
     case 7:
-        texturePath = slots[17];
+        texturePath = self->textures[7].textureName.data;
         break;
     default:
         return texturePath;  // src: GUESS (low)
@@ -300,32 +286,32 @@ const char* BGSTextureSet::GetTexturePath_14032d880(int index /* src: GUESS (hig
 // sub_14032da00: sets a BSString member by index (0..7) under TLS alloc tag 0x65
 void BGSTextureSet::SetTexturePath_14032da00(int index, const char* str) {
     SKD_FN(14032da00);
-    Struct_14032da00_self* self = (Struct_14032da00_self*)this;
+    const WholeObject<BGSTextureSet, 0x30> self(this);  // called through the BSTextureSet part at 30
     AutoMemContext scope(MC_GAME_FORMS);
     switch (index) {
     case 0:
-        TESTexture_SetTextureName((TESTexture*)&self->formFlags, str);
+        TESTexture_SetTextureName((TESTexture*)self->textures, str);
         break;
     case 1:
-        TESTexture_SetTextureName((TESTexture*)&self->boundData, str);
+        TESTexture_SetTextureName((TESTexture*)&self->textures[1], str);
         break;
     case 2:
-        TESTexture_SetTextureName((TESTexture*)&self->textures, str);
+        TESTexture_SetTextureName((TESTexture*)&self->textures[3], str);
         break;
     case 3:
-        TESTexture_SetTextureName((TESTexture*)&self->unk50, str);
+        TESTexture_SetTextureName((TESTexture*)&self->textures[4], str);
         break;
     case 4:
-        TESTexture_SetTextureName((TESTexture*)&self->unk60, str);
+        TESTexture_SetTextureName((TESTexture*)&self->textures[5], str);
         break;
     case 5:
-        TESTexture_SetTextureName((TESTexture*)&self->unk30, str);
+        TESTexture_SetTextureName((TESTexture*)&self->textures[2], str);
         break;
     case 6:
-        TESTexture_SetTextureName((TESTexture*)&self->unk70, str);
+        TESTexture_SetTextureName((TESTexture*)&self->textures[6], str);
         break;
     case 7:
-        TESTexture_SetTextureName((TESTexture*)&self->unk80, str);
+        TESTexture_SetTextureName((TESTexture*)&self->textures[7], str);
         break;
     default:
         break;

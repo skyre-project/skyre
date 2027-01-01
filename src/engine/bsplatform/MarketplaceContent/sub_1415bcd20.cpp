@@ -1,6 +1,7 @@
 // name: MarketplaceContent::CopyEntryNames  // src: GUESS (confidence: low) (loops 0x28-byte entries, copies each name string into a new 16-byte array slot under a lock)
 // sub_1415bcd20: for each 0x28-byte entry, copy its name into a freshly allocated 16-byte slot under the global lock.
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -105,7 +106,7 @@ extern "C" void sub_1415bcd20(Struct_1415bcd20_self* self /* src: GUESS (high) *
             if (heapName) dstName = (char*)heapName;
             BSString_Set_0d710(slot, dstName, 0);
             if (heapName) {
-                MemoryManager::Instance().Deallocate(heapName, false);
+                FreeGameBlock(heapName);
                 nameData = nullptr;
             }
         }

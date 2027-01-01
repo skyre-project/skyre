@@ -47,15 +47,6 @@ struct Struct_1408db740_src {
 };
 static_assert(sizeof(Struct_1408db740_src) == 0x18, "Struct_1408db740_src layout");
 }
-namespace {
-// Struct_1408db740_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408db740_self {
-    Struct_1408db740_unk00* unk00;      // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408db740_self) == 0x10, "Struct_1408db740_self layout");
-}
 
 // sub_1408db7e0  name: CombatPathRequestFlyingAttack::LoadGame  // src: FO4_PDB (CombatPathRequestFlyingAttack::LoadGame, exact hash of the masked bytes, unique on both sides)
 // sub_1408db7e0: calls sub_1408ddb60() (CombatPathT::AssignGuardedRef), then tail-calls sub_14017a940(a2, a1 + 8) (LoadGame_ReadRefHandle).
@@ -72,14 +63,13 @@ long long CombatPathRequestFlyingAttack::LoadGame(BGSLoadGameBuffer* apLoadGameB
 // +0x12C = a->dword8. Leaf, from the retail asm.
 void CombatPathRequestFlyingAttack::SetupRequest(void* src__p) {
     SKD_FN(1408db740);
-    Struct_1408db740_self* self /* src: GUESS (medium) */ = (Struct_1408db740_self*)this;
     Struct_1408db740_src* src /* src: GUESS (low) */ = (Struct_1408db740_src*)src__p;
-    Struct_1408db740_refObj* refObj = (self->unk00)->unk118;  // src: GUESS (medium)
+    Struct_1408db740_refObj* refObj = ((Struct_1408db740_unk00*)this->unk00)->unk118;  // src: GUESS (medium)
     if (refObj)
         _InterlockedIncrement((volatile long*)((Struct_1408db740_refObj_2*)refObj)->refCount);
     refObj->actor = src->actor;
     refObj->unk128 = 0x46;
-    refObj->unk12C = self->unk08;
+    refObj->unk12C = this->unk08;
     // Drop the temporary reference; the last release calls the object's slot 0 (destructor).
     if (_InterlockedExchangeAdd((volatile long*)((Struct_1408db740_refObj_2*)refObj)->refCount, -1) == 1)
         ((PolymorphicObject*)((char*)refObj))->DeletingDtor(1);

@@ -22,6 +22,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stddef.h>
+#include "free_global_block.h"
 #include <new>
 
 namespace {
@@ -351,7 +352,7 @@ struct WorldSpace : Base0, Base20, Base30 {
         }
 
         void* p350 = self->maxHeightData;  // src: GUESS (low) (object at +0x350, freed via MemoryManager)
-        MemoryManager::Instance().Deallocate(p350, false);
+        FreeGameBlock(p350);
         self->maxHeightData = nullptr;
 
         unsigned innerOld = *tlsSlot;  // src: GUESS (medium) (tag saved before the locked section)
@@ -376,7 +377,7 @@ struct WorldSpace : Base0, Base20, Base30 {
                     } while (cnt);
                     p80 = (char*)self->cellMap.entries;
                 }
-                MemoryManager::Instance().Deallocate(p80, false);
+                FreeGameBlock(p80);
                 self->cellMap.entries = nullptr;
             }
             self->cellMap.capacity = 0;

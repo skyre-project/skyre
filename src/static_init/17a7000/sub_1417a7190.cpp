@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_143257e90;
 
-extern "C" void sub_1417a7190() {
-    try {
-        event_source::DestroyAtExit(GetThreadSafeSingleton_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1417a7190() throw(...) {
+    event_source::DestroyAtExit(GetThreadSafeSingleton_static_data);
 }

@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <new>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct BSStringPool__Entry;
 struct MemoryManager;
@@ -132,7 +133,7 @@ bool FileFinder::BuildFileArray(const char* path /* src: GUESS (medium) */, clib
     if (nodeList) {
         while (!sub_140eb4180((char*)nodeList)) {
             Opaque_140eb3330_item* item = (Opaque_140eb3330_item*)nodeList->item;  // src: GUESS (medium) entry payload to free
-            MemoryManager::Instance().Deallocate(item, false);
+            FreeGameBlock(item);
             ListNode* nextNode = nodeList->next;  // src: GUESS (medium) following node
             if (nextNode) {
                 nodeList->next = nextNode->next;
@@ -180,7 +181,7 @@ void FileFinder::DeleteFileNameList(void* list__p) {
             }
             Opaque_140eb3930_item* item = (Opaque_140eb3930_item*)cur->item;  // src: GUESS (medium)
             // release the item through the memory manager
-            MemoryManager::Instance().Deallocate(item, false);
+            FreeGameBlock(item);
             Node* head = *list;  // src: GUESS (medium)
             Node* next = head->next;  // src: GUESS (medium)
             if (next) {

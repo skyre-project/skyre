@@ -9,6 +9,7 @@
 #include "types/TESFile.h"
 #include "types/BGSMusicSingleTrack.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 struct PlayerCharacter;
 extern "C" PlayerCharacter* DAT_143230778;
@@ -18,7 +19,6 @@ extern "C" void TESCondition_dtor(void* list);  // 1404a6810
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141833d28[];
 extern "C" char DAT_141833cc8[];
-extern "C" char* TESCondition_ctor(void* a);  // 1404a67f0
 extern "C" long long TESCondition_LoadCompact(void* a, TESFile* b);  // 1404a6980
 
 // sub_140326d00  name: BGSMusicTrack::TestCanPlay  // src: COMMONLIB (vtable slot 0x7: [[nodiscard]] bool TestCanPlay() const override)
@@ -59,6 +59,8 @@ void** BGSMusicTrack::Destruct() {
     return (void**)BSIMusicTrack_vftable;
 }
 
+MADE_BY(TESCondition, 0x8, 1404a67f0);
+
 // sub_140326df0  name: BGSMusicTrack::LoadConditions  // src: FO4_PDB (BGSMusicTrack::LoadConditions, grow rv6 G1)
 // Releases old list node at this+0x10, allocates a new node, stores it, and tail-calls sub_1404a6980.
 long long BGSMusicTrack::LoadConditions(TESFile* apFile /* name src: FO4_PDB */) {
@@ -70,9 +72,7 @@ long long BGSMusicTrack::LoadConditions(TESFile* apFile /* name src: FO4_PDB */)
         TESCondition_dtor(oldHead);  // ClearNodeList
         operator_delete_sized(oldHead, 8);
     }
-    char* newNode = (char*)MemoryManager::Instance().Allocate(8, 0, 0);  // src: GUESS (medium)
-    if (newNode)
-        newNode = TESCondition_ctor(newNode);
+    char* newNode = (char*)new made::TESCondition;  // src: GUESS (medium)
     *(char**)&self->conditions.head = newNode;
     return TESCondition_LoadCompact(newNode, apFile);  // LoadConditionList
 }

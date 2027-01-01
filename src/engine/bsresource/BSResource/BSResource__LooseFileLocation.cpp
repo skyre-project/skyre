@@ -68,26 +68,10 @@ struct Res_140ed4ee0 {
 };
 }
 extern "C" int BSResource_DeleteFile(char* path);  // 140ec0250
-namespace {
-// Struct_140ed47f0_self: a record only this function uses, as far as it is known; src: SHAPE (used as BSResource::LooseFileLocation by the code it comes from or goes to, field names from there)
-struct Struct_140ed47f0_self {
-    unsigned char _pad_0[0x10];
-    void* prefix;  // 10
-};
-static_assert(sizeof(Struct_140ed47f0_self) == 0x18, "Struct_140ed47f0_self layout");
-}
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, size_t size, const char* src);
 extern "C" __declspec(dllimport) int strcat_s(char* dst, size_t size, const char* src);
 extern "C" unsigned int BSResource_QPathSeparator();  // 140ed79c0
 extern "C" long long BSSystemFile_RenameFile(const char* a, const char* b, char c);  // 140ec02b0
-namespace {
-// Struct_140ed4940_owner: a record only this function uses, as far as it is known; src: SHAPE (used as BSResource::LooseFileLocation by the code it comes from or goes to, field names from there)
-struct Struct_140ed4940_owner {
-    unsigned char _pad_0[0x10];
-    void* prefix;  // 10
-};
-static_assert(sizeof(Struct_140ed4940_owner) == 0x18, "Struct_140ed4940_owner layout");
-}
 extern "C" __declspec(dllimport) int sub_1000000000001bf(char* dst, unsigned int n, const char* src);
 extern "C" char DAT_1417c91d8[];
 // api-ms-win-crt-string-l1-1-0.dll strcat_s
@@ -331,10 +315,9 @@ int BSResource__LooseFileLocation::GetFileStatus(long long apPath /* name src: F
 // Builds two normalized paths from a1->+0x10 base and a2/a3 suffixes, calls sub_140ec02b0, maps its result.
 int BSResource__LooseFileLocation::RenameFile(const char* suffixA /* src: GUESS (medium) */, const char* suffixB /* src: GUESS (medium) */) {
     SKD_FN(140ed47f0);
-    Struct_140ed47f0_self* self /* src: GUESS (low) */ = (Struct_140ed47f0_self*)this;
     char NewFileName[272];
     char Destination[272];
-    strcpy_s(Destination, 0x103u, (const char*)self->prefix);
+    strcpy_s(Destination, 0x103u, (const char*)this->prefix.data);
     strcat_s(Destination, 0x103u, suffixA);
     int ch = Destination[0];  // src: GUESS (medium)
     char* readCur = Destination;  // src: GUESS (medium)
@@ -350,7 +333,7 @@ int BSResource__LooseFileLocation::RenameFile(const char* suffixA /* src: GUESS 
         } while (ch);
     }
     // Second path gets the same normalization so both sides compare in one form.
-    strcpy_s(NewFileName, 0x103u, (const char*)self->prefix);
+    strcpy_s(NewFileName, 0x103u, (const char*)this->prefix.data);
     strcat_s(NewFileName, 0x103u, suffixB);
     ch = NewFileName[0];
     readCur = NewFileName;
@@ -382,9 +365,8 @@ int BSResource__LooseFileLocation::RenameFile(const char* suffixA /* src: GUESS 
 // Builds base+suffix path, normalises separators, classifies via sub_140ec0250; returns status code.
 __int64 BSResource__LooseFileLocation::DeleteFileA(const char* suffix /* src: GUESS (medium) */) {
     SKD_FN(140ed4940);
-    Struct_140ed4940_owner* owner /* src: GUESS (low) */ = (Struct_140ed4940_owner*)this;
     char Destination[280];  // src: GUESS (medium) path buffer, MAX_PATH+24
-    sub_1000000000001bf(Destination, 0x103u, (const char*)owner->prefix);
+    sub_1000000000001bf(Destination, 0x103u, (const char*)this->prefix.data);
     sub_100000000000001bc(Destination, 0x103u, suffix);
     int ch = Destination[0];  // src: GUESS (medium) current character
     char* cursor = Destination;  // src: GUESS (medium) read position

@@ -17,6 +17,8 @@
 #include "types/TESObjectWEAP.h"
 #include "types/BGSPreloadable.h"
 #include "ref_release.h"
+#include "new_object.h"
+#include "mem_context.h"
 
 namespace {
 // Struct_TES_unk290___vftable: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
@@ -145,18 +147,18 @@ void TES::ResizeGrid(unsigned newSize /* src: GUESS (high) */) {
     }
 }
 
+MADE_BY(GridCellArray, 0x30, 140226fa0);
+
 // sub_1401a7df0  name: TES::InitGridCellArray  // src: FO4_PDB (order: between 1401a7320 and 1401a7e90; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 124, here 140)
 // sub_1401a7df0: replace object at this+0x78 (release old via vtbl[0](1), alloc 0x30 from MM, init, store), then tail-call sub_140227250.
 void TES::InitGridCellArray(bool flag /* src: GUESS (medium) */) {
     SKD_FN(1401a7df0);
-    TES* self /* src: GUESS (medium) */ = (TES*)this;
+    TES* self = this;  // src: GUESS (medium)
     void** slot = (void**)&self->gridCells;  // src: GUESS (high) field at +0x78
     void* oldObj = *slot;  // src: GUESS (medium) previous object at +0x78
     if (oldObj)
         ((PolymorphicObject*)oldObj)->DeletingDtor(1);  // release old object via vtbl[0]
-    GridCellArray* newObj = (GridCellArray*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) allocate 0x30 bytes from MM
-    if (newObj)
-        newObj = newObj->Construct();  // src: GUESS (low) init allocated object
+    GridCellArray* newObj = (GridCellArray*)new made::GridCellArray;  // src: GUESS (medium) allocate 0x30 bytes from MM
     self->gridCells = newObj;
     newObj->Init(flag);
 }

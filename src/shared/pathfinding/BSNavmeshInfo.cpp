@@ -17,6 +17,8 @@
 #include "global_names.h"  // global names
 #include "types/BSNavmeshInfo.h"
 #include "types/Struct_1404c4160.h"
+#include "free_global_block.h"
+#include "new_object.h"
 
 namespace {
 // Struct_Inc_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -621,12 +623,14 @@ bool BSNavmeshInfo::GetNavMesh(void* dest__p) {
     return dest->ptr != nullptr;
 }
 
+MADE_BY(BSCompressedNavmeshBounds, 0x30, 1411ecb00);
+
 // sub_1411eab00  name: BSNavmeshInfo::SetBounds  // src: FO4_PDB (order: between 1411eaad0 and 1411eabd0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 213, here 196)
 // sub_1411eab00: release existing owned object at +0x30, then (if a2) allocate a new 0x30-byte object, attach a2 to it, and set flag 0x20 at +0x42; otherwise clear the pointer and flag 0x20.
 long long BSNavmeshInfo::SetBounds(void* attach__p) {
     SKD_FN(1411eab00);
-    BSNavmeshInfo* self /* src: GUESS (medium) */ = this;
-    Opaque_1411eab00_attach* attach /* src: GUESS (low) */ = (Opaque_1411eab00_attach*)attach__p;
+    BSNavmeshInfo* self = this;  // src: GUESS (medium)
+    Opaque_1411eab00_attach* attach = (Opaque_1411eab00_attach*)attach__p;  // src: GUESS (low)
     // owned object at +0x30 is a BSCompressedNavmeshBounds (0x30 bytes, built by sub_1411ecb00)
     BSCompressedNavmeshBounds* oldObj = (BSCompressedNavmeshBounds*)self->bounds;  // src: GUESS (high)
     if (oldObj) {
@@ -634,9 +638,7 @@ long long BSNavmeshInfo::SetBounds(void* attach__p) {
         operator_delete_sized(oldObj, 0x30);  // retail frees (p, size); this was sub_1415a743c() with no arguments
     }
     if (attach) {
-        Opaque_1411eab00_newObj* newObj = (Opaque_1411eab00_newObj*)(MemoryManager::Instance().Allocate(0x30, 0, false));  // src: GUESS (medium)
-        if (newObj)
-            newObj = (Opaque_1411eab00_newObj*)(((void* (*)(void* p))BSCompressedNavmeshBounds_ctor)(newObj));
+        Opaque_1411eab00_newObj* newObj = (Opaque_1411eab00_newObj*)new made::BSCompressedNavmeshBounds;  // src: GUESS (medium)
         self->bounds = newObj;
         s64 attachResult = ((long long (*)(void* p, void* a))BSCompressedNavmeshBounds_FromBSNavmeshBounds)(newObj, attach);  // src: GUESS (medium)
         self->flags |= 0x20;
@@ -672,7 +674,7 @@ void BSNavmeshInfo::RemoveAdjacentMeshByIndex(unsigned short index /* src: GUESS
             if (index < cap)
                 self->preferredStartIndex = cap - 1;
             Opaque_1404c5d80_ids* oldData = (Opaque_1404c5d80_ids*)self->adjacentMeshes;  // src: GUESS (medium)
-            MemoryManager::Instance().Deallocate(oldData, false);  // MemoryManager::Deallocate
+            FreeGameBlock(oldData);  // MemoryManager::Deallocate
             self->adjacentMeshes = newData;
             self->adjacentMeshCount = newCount;
         }
@@ -701,9 +703,8 @@ bool BSNavmeshInfo::GetBounds(void* context__p) {
 // sub_1411eacf0: format "0x%08x (%s)" of *a1 and the cell name (default "<Unknown Cell>") into a2 with cap a3.
 int BSNavmeshInfo::PrintDebugText(char* dst /* src: GUESS (high) */, unsigned int cap /* src: GUESS (high) */) {
     SKD_FN(1411eacf0);
-    Struct_1404c4160* formId /* src: GUESS (medium) */ = (Struct_1404c4160*)this;
     char cellName[272];  // src: GUESS (medium) cell name buffer, default "<Unknown Cell>"
     // sub_140118990 is sprintf_s; the default string is written first so the cell name always has a value
     crt_sprintf_s_18990(cellName, 0x104, "<Unknown Cell>");
-    return crt_sprintf_s_18990(dst, cap, "0x%08x (%s)", (int)formId->unk00, cellName);
+    return crt_sprintf_s_18990(dst, cap, "0x%08x (%s)", (int)this->unk00, cellName);
 }

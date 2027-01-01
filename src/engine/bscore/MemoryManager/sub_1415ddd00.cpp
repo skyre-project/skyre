@@ -2,6 +2,7 @@
 // sub_1415ddd00: image pixel channel format converter (1..4 -> req_comp channels)
 #include "types/MemoryManager.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -22,7 +23,7 @@ extern "C" uint8_t* sub_1415ddd00(uint8_t* data /* src: GUESS (medium) */, int i
     uint8_t* good = (uint8_t*)MemoryManager::Instance().Allocate(0, 0, false);  // src: GUESS (medium) output buffer
 
     if (good == nullptr) {
-        MemoryManager::Instance().Deallocate(data, false);
+        FreeGameBlock(data);
         return nullptr;
     }
 
@@ -106,6 +107,6 @@ extern "C" uint8_t* sub_1415ddd00(uint8_t* data /* src: GUESS (medium) */, int i
         }
     }
 
-    MemoryManager::Instance().Deallocate(data, false);
+    FreeGameBlock(data);
     return good;
 }

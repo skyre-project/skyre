@@ -5,6 +5,11 @@
 #include <new>
 #include "ni_object_array.h"
 
+extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c: _Init_thread_header
+extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac: _Init_thread_footer
+extern "C" int crt_atexit(void (*function)());  // 1415a7930: atexit
+extern "C" __declspec(thread) int _Init_thread_epoch;
+
 namespace ni {
 
 // The empty pointer that marks a free slot; retail makes it at the first use, one for each type of array.

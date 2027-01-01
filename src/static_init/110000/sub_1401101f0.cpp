@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <string.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 struct BSStr;
@@ -37,11 +38,11 @@ extern "C" bool sub_1401101f0(char** stringA /* src: GUESS (medium) */, const ch
         order = (*stringB != nullptr);
     bool isEqual = (order == 0);
     if (ownedA) {
-        MemoryManager::Instance().Deallocate(ownedA, false);
+        FreeGameBlock(ownedA);
     }
     const char* ownedChars = *stringB;
     if (ownedChars) {
-        MemoryManager::Instance().Deallocate((void*)ownedChars, false);
+        FreeGameBlock((void*)ownedChars);
         *stringB = nullptr;
     }
     return isEqual;

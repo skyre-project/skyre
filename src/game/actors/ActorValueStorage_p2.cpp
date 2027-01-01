@@ -9,6 +9,7 @@
 #include "types/MemoryManager.h"
 #include "skd_ints.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include <intrin.h>
 extern "C" char desc_141b58020[];
 extern "C" void* BSFixedString_ctor_b0f90(void*, const char*);
@@ -188,13 +189,9 @@ bool ActorValueStorage::GetBaseValueAt(char index /* src: GUESS (medium) */, flo
 long long ActorValueStorage::DestroySubobjects() {
     SKD_FN(1406e2bc0);
     ActorValueStorage* self /* src: GUESS (medium) */ = (ActorValueStorage*)this;
-    try {
-        sub_1406e3dc0(self);
-        BSFixedString_Release(&self->unk10[0]);
-        return ((long long (*)(void*))BSFixedString_Release)(self);
-    } catch (...) {
-        throw;
-    }
+    sub_1406e3dc0(self);
+    BSFixedString_Release(&self->unk10[0]);
+    return ((long long (*)(void*))BSFixedString_Release)(self);
 }
 
 // sub_1406e2c00  name: ActorValueStorage::CopyFourByteArray  // src: GUESS (confidence: medium) (reallocates buffer at +8, copies 4-byte items)
@@ -319,7 +316,7 @@ char* ActorValueStorage::FindOrInsertValueRecord(char byteArg /* src: GUESS (med
         grown[i].c = (*recsField)[i].c;
       }
       Rec* oldRecs = *recsField;  // src: GUESS (medium)
-      MemoryManager::Instance().Deallocate(oldRecs, false);
+      FreeGameBlock(oldRecs);
       *recsField = grown;
       recArr = grown;
     }
@@ -404,7 +401,7 @@ void ActorValueStorage::RemoveSortedByteKeyEntry(char keyByte /* src: GUESS (med
         }
       }
       Rec_1406e3860* old = *recField;  // src: GUESS (medium) (old record array, freed below)
-      MemoryManager::Instance().Deallocate(old, false);
+      FreeGameBlock(old);
       *recField = nr;
     } else {
       for (unsigned long long i = pos + 1; i < n; ++i) {  // src: GUESS (low) (shift-down index)

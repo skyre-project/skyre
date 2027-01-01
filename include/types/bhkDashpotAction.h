@@ -115,13 +115,13 @@ struct bhkDashpotAction : public bhkBinaryAction {
     // flat union member was: const bhkDashpotAction_vtbl* vtbl;            // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD __int64 Destruct(__int64 flags /* src: GUESS (low) */);           // sub_1410bd190
+    __declspec(noinline) __int64 Destruct(__int64 flags /* src: GUESS (low) */) noexcept;           // sub_1410bd190
     SKD_METHOD void* Create(void* extra /* src: GUESS (low) */); // sub_1410bd2b0
     SKD_METHOD __int64 CopyMembers(bhkSerializable* unkArg /* src: GUESS (low) */, __int64 scaleSource /* src: GUESS (medium) */);        // sub_1410bd3c0
     SKD_METHOD bhkSerializable* GetOrCreateRecord(bool* outWasNull /* src: GUESS (medium) */); // sub_1410bd440
     SKD_METHOD void KillCinfo(bool flag /* src: GUESS (medium) */);          // sub_1410bd540
     SKD_METHOD void SwapEndian(NiStream* ctx /* src: GUESS (low) */); // sub_1410bd6d0
-    SKD_METHOD long long ConvertEndianness(NiStream* ctx /* src: GUESS (low) */); // sub_1410bd770
+    SKD_METHOD void SaveBinary_1410bd770(NiStream* ctx /* src: GUESS (low) */); // sub_1410bd770
     __declspec(noinline) bhkDashpotAction* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_1410bda50
     SKD_METHOD void Init_1410bd5b0(void* a2__p);        // sub_1410bd5b0
     static __declspec(noinline) bhkDashpotAction* Create_1410bd1d0(); // sub_1410bd1d0

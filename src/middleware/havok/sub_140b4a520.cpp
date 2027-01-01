@@ -6,6 +6,8 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"
+#include "types/hkpTriSampledHeightFieldCollection.h"
+#include "second_base.h"
 
 namespace {
 // Struct_140b4a520_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -23,36 +25,14 @@ struct Struct_140b4a520_a3 {
 static_assert(sizeof(Struct_140b4a520_a3) == 0x68, "Struct_140b4a520_a3 layout");
 }
 
-namespace {
-// Struct_140b4a520_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b4a520_a1 {
-    unsigned char _pad_0[0x1C];
-    float radius;  // 1C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b4a520_a1) == 0x20, "Struct_140b4a520_a1 layout");
-}
-
-namespace {
-// Struct_140b4a520_p: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkpTriSampledHeightFieldCollection, field names from there)
-struct Struct_140b4a520_p {
-    unsigned char _pad_0[0x28];
-    unsigned char hasWelding[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    char* weldingInfo;                        // 40
-    int weldingInfoCount;                          // 48  src: GUESS (medium)
-    unsigned char _pad_4C[0x4];
-    unsigned char triangleExtrusion[0x8];  // 50  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b4a520_p) == 0x58, "Struct_140b4a520_p layout");
-}
-
 extern "C" unsigned long long hkpTriSampledHeightFieldCollection_GetHeightfield(char* a);  // 140b4a980
 extern "C" char DAT_1419ea130[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" hkpTriangleShape* sub_140b4a520(Struct_140b4a520_a1* self, unsigned int key, hkpTriangleShape* buffer) {
+extern "C" hkpTriangleShape* sub_140b4a520(void* basePart, unsigned int key, hkpTriangleShape* buffer) {
+    const WholeObject<hkpTriSampledHeightFieldCollection, 0x20> self(basePart);  // called through the hkpShapeContainer part at 20
     __m128 quadVertices[4];
-    Struct_140b4a520_p* p = (Struct_140b4a520_p*)((char*)self - 0x20);
-    hkpSampledHeightFieldShape* sampledHeightFieldShape = (hkpSampledHeightFieldShape*)hkpTriSampledHeightFieldCollection_GetHeightfield((char*)p);
+    hkpSampledHeightFieldShape* sampledHeightFieldShape = (hkpSampledHeightFieldShape*)hkpTriSampledHeightFieldCollection_GetHeightfield((char*)self);
     int column = (key & 0xffff) >> 1;
     unsigned int row = key >> 16;
 
@@ -84,25 +64,25 @@ extern "C" hkpTriangleShape* sub_140b4a520(Struct_140b4a520_a1* self, unsigned i
     *(__m128*)((Struct_140b4a520_a3*)buffer)->vertexB = quadVertices[triangleSide + 1];
     *(__m128*)((Struct_140b4a520_a3*)buffer)->vertexC = quadVertices[2 - triangleSide];
 
-    int unk48 = p->weldingInfoCount;
+    int unk48 = self->weldingInfo.size;
     unsigned char unk2A = 0;
-    if (!unk48 || !*(char*)&p->hasWelding) {
+    if (!unk48 || !self->disableWelding) {
         unk2A = 6;
     }
     unsigned short unk28 = 0;
-    if (unk48 && *(char*)&p->hasWelding) {
-        int t = 2 * ((int)column + (int)row * (*(int*)&((hkpSampledHeightFieldShape*)(hkpTriSampledHeightFieldCollection_GetHeightfield((char*)p)))->xRes - 1));
+    if (unk48 && self->disableWelding) {
+        int t = 2 * ((int)column + (int)row * (*(int*)&((hkpSampledHeightFieldShape*)(hkpTriSampledHeightFieldCollection_GetHeightfield((char*)self)))->xRes - 1));
         long long idx = (key & 1) | (unsigned long long)(long long)t;
-        unk28 = ((unsigned short*)p->weldingInfo)[idx];
+        unk28 = ((unsigned short*)self->weldingInfo.data)[idx];
     }
 
     ((Struct_140b4a520_a3*)buffer)->weldingType = unk2A;
     ((Struct_140b4a520_a3*)buffer)->weldingInfo = unk28;
 
-    __m128 squaredScale = _mm_mul_ps(*(__m128*)&p->triangleExtrusion, *(__m128*)&p->triangleExtrusion);
+    __m128 squaredScale = _mm_mul_ps(*(__m128*)&self->triangleExtrusion, *(__m128*)&self->triangleExtrusion);
     float s = _mm_cvtss_f32(_mm_shuffle_ps(squaredScale, squaredScale, 0xAA)) + (_mm_cvtss_f32(_mm_shuffle_ps(squaredScale, squaredScale, 0x55)) + _mm_cvtss_f32(squaredScale));
     ((Struct_140b4a520_a3*)buffer)->isExtruded = (s > 0.0f) ? 1 : 0;
 
-    *(__m128*)((Struct_140b4a520_a3*)buffer)->extrusion = *(__m128*)&p->triangleExtrusion;
+    *(__m128*)((Struct_140b4a520_a3*)buffer)->extrusion = *(__m128*)&self->triangleExtrusion;
     return buffer;
 }

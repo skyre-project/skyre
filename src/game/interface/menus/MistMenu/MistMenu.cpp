@@ -45,6 +45,7 @@
 #include <windows.h>
 #include "types/BSResourceEntry.h"
 #include "types/ButtonEvent.h"
+#include "second_base.h"
 
 namespace {
 // Struct_140965490_unkC0: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -110,15 +111,6 @@ struct Struct_140965180_this {
     char* unk48;  // 48
 };
 static_assert(sizeof(Struct_140965180_this) == 0x50, "Struct_140965180_this layout");
-}
-
-namespace {
-// Struct_140965340_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140965340_this {
-    unsigned char _pad_0[0xF2];
-    unsigned char canRotate;  // F2  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140965340_this) == 0xF3, "Struct_140965340_this layout");
 }
 
 struct TES;
@@ -391,16 +383,6 @@ struct NiNode;
 struct NiUpdateData_140965d00;
 struct SimpleAnimationGraphManagerHolder;
 extern "C" NiNode* NiNode_Ctor(NiNode* self, unsigned short n);  // 140ee1940
-namespace {
-// Struct_140965400_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140965400_self {
-    unsigned char _pad_0[0xF2];
-    unsigned char isLeftHeld;                // F2  src: GUESS (medium)
-    unsigned char isRightHeld;                // F3  src: GUESS (medium)
-    unsigned char _pad_F4[0x4];
-};
-static_assert(sizeof(Struct_140965400_self) == 0xF8, "Struct_140965400_self layout");
-}
 // module TLS +0x768
 // sub_1409644d0  name: MistMenu::MistMenu  // src: LE_MAP (??0MistMenu@@QAE@XZ, matched by unique string "Interface/INTMenuFogParticles.nif")
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -412,7 +394,7 @@ MistMenu* MistMenu::Construct() {
 
     (*(void**)this) = vtbl_14197dda0;
     *(void**)&static_cast<SimpleAnimationGraphManagerHolder&>(*this) = vtbl_14197ddf0;
-    ((Struct_1409644d0_this*)this)->__vftable_MenuEventHandler_ = vtbl_14197de98;
+    this->__vftable_MenuEventHandler_ = vtbl_14197de98;
 
     ((Struct_1409644d0_this*)this)->ambientColors = 0;
     ((Struct_1409644d0_this*)this)->unk60 = 0;
@@ -688,17 +670,18 @@ long long MistMenu::PostDisplay(long long unusedArg /* src: GUESS (low) */) {
 // sub_140965340: gated float update of this+0xB8 with range check and callbacks
 char MistMenu::ProcessMouseMove(char* args /* src: GUESS (low) */) {
     SKD_FN(140965340);
+    const WholeObject<MistMenu, 0x48> self(this);  // called through the MenuEventHandler part at 48
     // byte at +0xF2 is a gate flag; it falls inside loadScreenModel (F0) and is not a named member
-    if (!((Struct_140965340_this*)this)->canRotate)
+    if (!self->leftButtonHeldDown)
         return 0;
     MouseMoveEvent* ev = (MouseMoveEvent*)args;  // src: GUESS (confidence: medium) (read off the code: args -> MouseMoveEvent)
     float t = (float)ev->mouseInputX * fTimeDelta * fUILogoModel_MouseToRotateSpeed_Interface;  // src: GUESS (low)
-    MistMenu_RotateModel((char*)this - 0x48, t);
+    MistMenu_RotateModel(self, t);
     // +0xB8 is read as float here; the header types it as mistModelHandle (unsigned char[8])
-    float fovValue = (float)ev->mouseInputY * fTimeDelta * fUILogoModel_MouseToZoomSpeed_Interface + *(float*)&this->mistModelHandle.entry;  // src: GUESS (medium)
+    float fovValue = (float)ev->mouseInputY * fTimeDelta * fUILogoModel_MouseToZoomSpeed_Interface + self->cameraFOV;  // src: GUESS (medium)
     if (fovValue > fUIMistMenu_LogoOnscreenZoomMinFOV_Interface && fovValue < fUIMistMenu_LogoOnscreenZoomMaxFOV_Interface) {
         UI3DSceneManager_SetCameraFOV(UI3DSceneManager_pInstance, fovValue);
-        *(float*)&this->mistModelHandle.entry = fovValue;
+        self->cameraFOV = fovValue;
     }
     return 1;
 }
@@ -946,19 +929,15 @@ void MistMenu::InitCamera(char* pathName /* src: GUESS (medium) */) {
 // sub_140966be0: calls sub_140964980(a1); if (a2&1) { if !(a2&4) vcall[+0x60] on global, else sub_141177a80(a1,0x140) }; returns a1.
 MistMenu* MistMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140966be0);
-    try {
-        this->Destruct();
-        if (flags & 1) {
-            if (!(flags & 4)) {
-                GMemoryHeap* obj = GMemory_pGlobalHeap;  // src: GUESS (low) global object whose vcall +0x60 takes this
-                obj->vtbl->Free(obj, this);
-                return this;
-            }
-            // flag bit 4 set: direct call with size argument 0x140
-            crt_global_delete(this, 0x140);
+    this->Destruct();
+    if (flags & 1) {
+        if (!(flags & 4)) {
+            GMemoryHeap* obj = GMemory_pGlobalHeap;  // src: GUESS (low) global object whose vcall +0x60 takes this
+            obj->vtbl->Free(obj, this);
+            return this;
         }
-    } catch (...) {
-        throw;
+        // flag bit 4 set: direct call with size argument 0x140
+        crt_global_delete(this, 0x140);
     }
     return this;
 }
@@ -1061,22 +1040,22 @@ long long MistMenu::InitMist() {
 // release (value == 0, held >= 0) clears +0xF2 / +0xF3. Returns 1 when the event is a mouse event it handled.
 bool MistMenu::ProcessButton(ButtonEvent* buttonEvent /* src: GUESS (medium) */) {
     SKD_FN(140965400);
-    Struct_140965400_self* self = (Struct_140965400_self*)this;
+    const WholeObject<MistMenu, 0x48> self(this);  // called through the MenuEventHandler part at 48
     if ((int)buttonEvent->device != 1)
         return false;
 
     float value = buttonEvent->value;  // src: GUESS (medium) (ButtonEvent value field, press/release)
     if (value == 0.0f && buttonEvent->heldDownSecs >= 0.0f) {
         switch ((int)buttonEvent->idCode) {
-        case 0: self->isLeftHeld = 0; break;
-        case 1: self->isRightHeld = 0; break;
+        case 0: self->leftButtonHeldDown = 0; break;
+        case 1: self->rightButtonHeldDown = 0; break;
         }
         return true;
     }
     if (value != 0.0f && buttonEvent->heldDownSecs == 0.0f) {
         switch ((int)buttonEvent->idCode) {
-        case 0: self->isLeftHeld = 1; break;
-        case 1: self->isRightHeld = 1; break;
+        case 0: self->leftButtonHeldDown = 1; break;
+        case 1: self->rightButtonHeldDown = 1; break;
         case 2: g_MistMenu_flag = 1; break;
         }
         return true;

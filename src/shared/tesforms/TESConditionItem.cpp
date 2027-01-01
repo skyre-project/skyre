@@ -12,6 +12,7 @@
 #include "types/BGSPackageDataList.h"
 #include "global_names.h"  // global names
 #include "types/Struct_scriptFunctions_el.h"
+#include "singletons.h"
 
 namespace {
 // Struct_AddRef_a0_6: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -57,15 +58,6 @@ static_assert(sizeof(Struct_1404a7b10_v8) == 0x108, "Struct_1404a7b10_v8 layout"
 }
 
 namespace {
-// Struct_1404a7b10_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404a7b10_ref {
-    unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
-};
-static_assert(sizeof(Struct_1404a7b10_ref) == 0x1B, "Struct_1404a7b10_ref layout");
-}
-
-namespace {
 // Struct_1404a7b10_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404a7b10_entry {
     unsigned char _pad_0[0x20];
@@ -93,15 +85,8 @@ extern "C" char TESParameters_GetParamIsTESForm(unsigned short* a1, unsigned a2)
 extern "C" bool TESParameters_GetParamIsReference(unsigned short* a1, unsigned a2);  // 1404a8dc0
 extern "C" char TESCondition_CheckValue(int op, float a, float b);  // 1404a6eb0
 extern "C" void* BGSStoryEventManager_ctor_32f90(char* self);  // 140532f90
-extern "C" unsigned BGSStoryEventManager_FindEntryIndex(char* p, unsigned idx, unsigned key);  // 140533280
+extern "C" unsigned BGSStoryEventManager_FindEntryIndex(BGSStoryEventManager* p, unsigned idx, unsigned key);  // 140533280
 extern "C" char* BGSStoryEvent_QRef(char* a, unsigned* out, unsigned idx);  // 1405329f0
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void AtExit_BGSStoryEventManager();  // 14174a530
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" char DAT_1431dfd00[];
-extern "C" int DAT_1431dfd68;
 extern "C" char DAT_14207ea90[];
 extern "C" long long DAT_1431e91a8;
 extern "C" long long DAT_1431e9198;
@@ -242,15 +227,8 @@ unsigned char TESConditionItem::IsTrue(char* ctx /* src: GUESS (medium) */) {
         Struct_1404a7b10_q* q = (Struct_1404a7b10_q*)((Struct_1404a7b10_ctx*)ctx)->storyEvent;
         if (q) {
             unsigned key = q->eventID;
-            if (Papyrus_Actor_SetRelationshipRank_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&Papyrus_Actor_SetRelationshipRank_guard);
-                if (Papyrus_Actor_SetRelationshipRank_guard == -1) {
-                    BGSStoryEventManager_ctor_32f90(g_BGSStoryEventManager);
-                    crt_atexit(AtExit_BGSStoryEventManager);
-                    crt_Init_thread_footer(&Papyrus_Actor_SetRelationshipRank_guard);
-                }
-            }
-            unsigned idx = BGSStoryEventManager_FindEntryIndex(g_BGSStoryEventManager, key, this->data.dataID);
+            BGSStoryEventManager* storyEvents = QInstance<BGSStoryEventManager>();
+            unsigned idx = BGSStoryEventManager_FindEntryIndex(storyEvents, key, this->data.dataID);
             if (idx != 0xffffffffu) {
                 unsigned tmp;
                 BGSStoryEvent_QRef(((Struct_1404a7b10_ctx*)ctx)->storyEvent, &tmp, idx);

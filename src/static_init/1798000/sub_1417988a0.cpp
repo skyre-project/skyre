@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_143242fd0;
 
-extern "C" void sub_1417988a0() {
-    try {
-        event_source::DestroyAtExit(Actor_GetStaticArrayTable_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1417988a0() throw(...) {
+    event_source::DestroyAtExit(Actor_GetStaticArrayTable_static_data);
 }

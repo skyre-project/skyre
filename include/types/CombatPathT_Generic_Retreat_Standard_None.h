@@ -46,7 +46,7 @@ struct CombatPathT_Generic_Retreat_Standard_None : public CombatPathT {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long* Destruct_140888690(unsigned int freeMemory /* src: GUESS (high) */) noexcept; // sub_140888690
     SKD_METHOD void* CreatePathingRequest();            // sub_140888d30
-    SKD_METHOD unsigned GetRuntimeTypeHash();           // sub_14088ab70
+    __declspec(noinline) unsigned GetRuntimeTypeHash();           // sub_14088ab70
     SKD_METHOD long long Load_14088bda0(BGSLoadGameBuffer* reader /* src: GUESS (low) */); // sub_14088bda0
     SKD_METHOD unsigned int IsDestinationValid();       // sub_14088bf00
     SKD_METHOD long long SaveGame_14088c1e0(BGSSaveGameBuffer* buf /* src: GUESS (medium) save buffer forwarded to all save routines */); // sub_14088c1e0

@@ -8,6 +8,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -68,7 +69,7 @@ extern "C" UIMessageQueueNode* sub_140992a70(Struct_140992a70* messageQueue /* s
         next->prev = prev;
         node->prev = 0;
         node->next = 0;
-        MemoryManager::Instance().Deallocate(node, false);
+        FreeGameBlock(node);
     }
     return payload;  // src: GUESS (low)
 }

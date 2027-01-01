@@ -1,6 +1,7 @@
 // name: TESFormSlotTable::Destroy  // src: GUESS (confidence: low) (frees 0x18-byte slot array at self+0x28, destroys entries, then tail-calls base cleanup on self+8)
 // Tears down self's 0x18-byte slot array at self+0x28 under a once-guarded lock, then tail-calls sub_1401fd670(self+8).
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -61,7 +62,7 @@ extern "C" void sub_1401f9120(Struct_1401f9120_self* self /* src: GUESS (medium)
             slots = (Struct_1401f9120_slots*)self->slots;
         }
         // Lazily initialise the allocator guard before freeing the slot array
-        MemoryManager::Instance().Deallocate(slots, false);
+        FreeGameBlock(slots);
         self->capacity = 0;
         self->slots = 0;
     } else {

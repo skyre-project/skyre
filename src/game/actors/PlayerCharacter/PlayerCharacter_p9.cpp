@@ -1,6 +1,7 @@
 // PlayerCharacter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PlayerCharacter.h
 // Part 9: methods whose helper headers / declarations cannot share a translation unit with PlayerCharacter.cpp.
+#include "singletons.h"
 #include "mem_context.h"
 struct BipedAnim;
 #include "types/BGSEntryPointFunctionData.h"
@@ -3369,20 +3370,13 @@ void PlayerCharacter::PositionPlayerExterior(float* inPos /* src: GUESS (low) */
             }
         }
 
-        if (PlayerCharacter_PositionPlayerExterior_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&PlayerCharacter_PositionPlayerExterior_guard);
-            if (PlayerCharacter_PositionPlayerExterior_guard == -1) {
-                MemoryLevelManager_ctor(PlayerCharacter_PositionPlayerExterior_static_data);
-                crt_atexit(dtor_14173e920);
-                crt_Init_thread_footer(&PlayerCharacter_PositionPlayerExterior_guard);
-            }
-        }
+        char* const memoryLevel = (char*)QInstance<MemoryLevelManager>();
 
         char lockToken[2];  // sub_140664d80 writes +0 and +1
-        MemoryLevelManager_BeginMemoryFree((char*)PlayerCharacter_PositionPlayerExterior_static_data, lockToken, 0, 1);
+        MemoryLevelManager_BeginMemoryFree(memoryLevel, lockToken, 0, 1);
         ((TES*)g_tes)->ClearAllCells(0, 1);
         MemoryLevelManager_FreeReleasedObjects();
-        MemoryLevelManager_EndMemoryFree(PlayerCharacter_PositionPlayerExterior_static_data, lockToken);
+        MemoryLevelManager_EndMemoryFree((int*)memoryLevel, lockToken);
     }
 
     if (!cell) {

@@ -27,10 +27,10 @@ struct Struct_NiTransformData_rotKeys {
 };
 }
 extern "C" void NiAnimationKey_LoadBinary(void* self, NiStream* a2);
-extern "C" long long NiQuaternion_LoadBinary(void* self, NiStream* stream);
+extern "C" void NiQuaternion_LoadBinary(void* self, NiStream* stream);
 struct NiStream;
-extern "C" int NiAnimationKey_SaveBinary(void* evaluator /* src: GUESS (low) */, void* base /* src: GUESS (low) */);
-extern "C" int NiQuaternion_SaveBinary(void* quat /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (low) */);
+extern "C" void NiAnimationKey_SaveBinary(void* evaluator /* src: GUESS (low) */, void* base /* src: GUESS (low) */);
+extern "C" void NiQuaternion_SaveBinary(void* quat /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (low) */);
 // Opaque_140f6f5c0_arg0: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f6f5c0_arg0;
 // Opaque_140f6f5c0_arg1: an object the code only passes on; src: SHAPE (class not known)
@@ -90,15 +90,14 @@ extern "C" bool FloatEqualsByPtr(float* a1 /* src: GUESS (low) */, float* a2 /* 
 
 // sub_140f6f530  name: NiRotKey::LoadBinary  // src: FO4_PDB (?LoadBinary@NiRotKey@@IEAAXAEAVNiStream@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.5, gap 7.4)
 // Calls sub_140f601e0(this,a2), then tail-calls sub_140ef9490(this+4,a2).
-long long NiRotKey::LoadBinary(BSStream* stream /* src: GUESS (medium) */) {
+void NiRotKey::LoadBinary(BSStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f6f530);
     NiRotKey* self /* src: GUESS (medium) */ = this;
     NiAnimationKey_LoadBinary(self, stream);
-    return NiQuaternion_LoadBinary(self->quat, stream);
+    NiQuaternion_LoadBinary(self->quat, stream);
 }
 
 // sub_140f6f580  name: NiRotKey::SaveBinary  // src: LE_MAP (?SaveBinary@NiRotKey@@KAXAAVNiStream@@PAVNiAnimationKey@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140f6f580: calls sub_140f60230(a1,a2), then tail-calls sub_140ef9580(a2+4,a1).
 // static
 void NiRotKey::SaveBinary(NiStream* ctx /* src: GUESS (low) */, long long base /* src: GUESS (low) */) {
     SKD_FN(140f6f580);

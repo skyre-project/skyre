@@ -14,6 +14,7 @@
 #include "types/ScrapHeap.h"
 #include "types/NiStream.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1410c00b0_ctorArgs: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -93,27 +94,11 @@ struct OrientHingedBodyAction {
 };
 }
 typedef unsigned long long u64;
-extern "C" __int64 bhkUnaryAction_LoadBinary(bhkUnaryAction* self, NiStream* stream);  // 141090a30
-extern "C" long long bhkUnaryAction_SaveBinary(bhkUnaryAction* self /* src: GUESS (medium) */, NiStream* ctx /* src: GUESS (low) */);  // 141090af0
+extern "C" void bhkUnaryAction_LoadBinary(bhkUnaryAction* self, NiStream* stream);  // 141090a30
+extern "C" void bhkUnaryAction_SaveBinary(bhkUnaryAction* self /* src: GUESS (medium) */, NiStream* ctx /* src: GUESS (low) */);  // 141090af0
 extern "C" void operator_delete_sized(void*, unsigned long long) throw(...);  // 1415a743c
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_1410c0230 {
-    int* slot;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    TagScope_1410c0230(int* s /* src: GUESS (medium) */) : slot(s), old(*s) { *s = 0x31; }
-    ~TagScope_1410c0230() { *slot = old; }
-};
-}
-namespace {
-struct TagScope_1410c0900 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1410c0900(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1410c0900() { *slot = old; }
-};
-}
 
 // sub_1410c0060  name: bhkOrientHingedBodyAction::bhkOrientHingedBodyAction  // src: GUESS (confidence: high) (calls bhkRefObject base ctor, then writes three successive vtable pointers and bumps two counters)
 bhkOrientHingedBodyAction* bhkOrientHingedBodyAction::Construct_1410c0060() {
@@ -226,14 +211,11 @@ void bhkOrientHingedBodyAction::LoadBinary_1410c0710(NiStream* stream /* src: GU
 }
 
 // sub_1410c07b0  name: bhkOrientHingedBodyAction::SaveBinary  // src: FNV_XBOX_PDB (vtable slot 0x1b of bhkOrientHingedBodyAction, by order between named slots)
-// sub_1410c07b0: vfunc+0x178 fetch, conditional bswap of dwords 4..13 around sub_141090af0.
-long long bhkOrientHingedBodyAction::SaveBinary_1410c07b0(NiStream* ctx /* src: GUESS (low) */) {
+void bhkOrientHingedBodyAction::SaveBinary_1410c07b0(NiStream* ctx /* src: GUESS (low) */) {
     SKD_FN(1410c07b0);
     char outFlag;  // src: GUESS (low)  // out-param of the vfunc at slot 0x2F
     unsigned int* words = (unsigned int*)this->CreateCinfo((bool*)&outFlag);  // src: GUESS (low)
     unsigned int* wordsCopy = words;  // src: GUESS (medium)  // same buffer, kept for the post-call swap
-    long long ret;  // src: GUESS (medium)
-    // byte-swap only when the flag at ctx+0x20C is not 1
     if (*(unsigned char*)((long long)ctx + 0x20C) != 1) {
         words[4] = _byteswap_ulong(words[4]);
         words[5] = _byteswap_ulong(words[5]);
@@ -246,7 +228,7 @@ long long bhkOrientHingedBodyAction::SaveBinary_1410c07b0(NiStream* ctx /* src: 
         words[0xC] = _byteswap_ulong(words[0xC]);
         words[0xD] = _byteswap_ulong(words[0xD]);
     }
-    ret = bhkUnaryAction_SaveBinary(this, ctx);  // src: GUESS (low)
+    bhkUnaryAction_SaveBinary(this, ctx);
     // undo the swap on the same dwords after the base SaveBinary
     if (*(unsigned char*)((long long)ctx + 0x20C) != 1) {
         wordsCopy[4] = _byteswap_ulong(wordsCopy[4]);
@@ -258,10 +240,8 @@ long long bhkOrientHingedBodyAction::SaveBinary_1410c07b0(NiStream* ctx /* src: 
         wordsCopy[0xA] = _byteswap_ulong(wordsCopy[0xA]);
         wordsCopy[0xB] = _byteswap_ulong(wordsCopy[0xB]);
         wordsCopy[0xC] = _byteswap_ulong(wordsCopy[0xC]);
-        ret = _byteswap_ulong(wordsCopy[0xD]);
-        wordsCopy[0xD] = ret;
+        wordsCopy[0xD] = _byteswap_ulong(wordsCopy[0xD]);
     }
-    return ret;  // src: GUESS (low)
 }
 
 namespace {
@@ -292,47 +272,55 @@ bhkOrientHingedBodyAction* bhkOrientHingedBodyAction::DeletingDtor(int flags /* 
     return this;
 }
 
-// sub_1410c0230  name: bhkOrientHingedBodyAction::Create  // src: GUESS (confidence: medium) (allocates 0x20-byte object, runs bhkRefObject ctor, sets vtable chain, returns instance)
-// Allocates and constructs a bhkOrientHingedBodyAction (vtable chain init) under a TLS tag scope.
-// static
-bhkOrientHingedBodyAction* bhkOrientHingedBodyAction::Create_1410c0230() {
-    SKD_FN(1410c0230);
-    // TLS slot holding the per-thread tag word at +0x768
-    int* tlsSlot = (int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned)(*(int*)&g_tls_index) * 8) + 0x768);  // src: GUESS (medium)
-    TagScope_1410c0230 tagScope(tlsSlot);  // src: GUESS (medium)
-    bhkOrientHingedBodyAction* obj = (bhkOrientHingedBodyAction*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct();  // src: GUESS (low)
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkOrientHingedBodyAction : bhkRefObject {
+    __forceinline bhkOrientHingedBodyAction() {
+        ::bhkOrientHingedBodyAction* obj = (::bhkOrientHingedBodyAction*)this;  // src: GUESS (low)
         obj->serializable = 0;
         *(void* volatile*)obj = bhkAction_vftable;
         ++bhkAction_iCount;
         *(void* volatile*)obj = bhkUnaryAction_vftable;
         ++bhkUnaryAction_iCount;
         *(void* volatile*)obj = bhkOrientHingedBodyAction_vftable;
-    } else {
-        obj = nullptr;
     }
+};
+}
+}  // namespace made
+
+// sub_1410c0230  name: bhkOrientHingedBodyAction::Create  // src: GUESS (confidence: medium) (allocates 0x20-byte object, runs bhkRefObject ctor, sets vtable chain, returns instance)
+// Allocates and constructs a bhkOrientHingedBodyAction (vtable chain init) under a TLS tag scope.
+// static
+bhkOrientHingedBodyAction* bhkOrientHingedBodyAction::Create_1410c0230() {
+    SKD_FN(1410c0230);
+    AutoMemContext context(MC_HAVOK_ACTION);
+    bhkOrientHingedBodyAction* obj = (bhkOrientHingedBodyAction*)new made::bhkOrientHingedBodyAction;  // src: GUESS (low)
     return obj;  // src: GUESS (low)
 }
 
-// sub_1410c0900  name: bhkOrientHingedBodyAction::Create  // src: GUESS (confidence: medium) (allocates 0x20-byte object via MemoryManager, runs bhkRefObject ctor, sets vtables, returns it or nu)
-// sub_1410c0900: TLS-tagged alloc + construct bhkOrientHingedBodyAction (0x20 bytes); returns object or null.
-// static
-bhkOrientHingedBodyAction* bhkOrientHingedBodyAction::Create_1410c0900() {
-    SKD_FN(1410c0900);
-    unsigned idx = (*(unsigned int*)&g_tls_index);
-    unsigned* tag = (unsigned*)(*((char**)__readgsqword(0x58) + idx) + 0x768);
-    TagScope_1410c0900 scope(tag, 0x31);
-    bhkOrientHingedBodyAction* obj = (bhkOrientHingedBodyAction*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (high)
-    if (obj) {
-        obj->Construct();
+namespace made {
+namespace {
+struct bhkOrientHingedBodyAction_2 : bhkRefObject {
+    __forceinline bhkOrientHingedBodyAction_2() {
+        ::bhkOrientHingedBodyAction* obj = (::bhkOrientHingedBodyAction*)this;  // src: GUESS (high)
         obj->serializable = 0;
         (*(void**)obj) = bhkAction_vftable;
         ++bhkAction_iCount;
         (*(void**)obj) = bhkUnaryAction_vftable;
         ++bhkUnaryAction_iCount;
         (*(void**)obj) = bhkOrientHingedBodyAction_vftable;
-        return obj;
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_1410c0900  name: bhkOrientHingedBodyAction::Create  // src: GUESS (confidence: medium) (allocates 0x20-byte object via MemoryManager, runs bhkRefObject ctor, sets vtables, returns it or nu)
+// sub_1410c0900: TLS-tagged alloc + construct bhkOrientHingedBodyAction (0x20 bytes); returns object or null.
+// static
+bhkOrientHingedBodyAction* bhkOrientHingedBodyAction::Create_1410c0900() {
+    SKD_FN(1410c0900);
+    AutoMemContext context(MC_HAVOK_ACTION);
+    bhkOrientHingedBodyAction* obj = (bhkOrientHingedBodyAction*)new made::bhkOrientHingedBodyAction_2;  // src: GUESS (high)
+    return obj;
 }

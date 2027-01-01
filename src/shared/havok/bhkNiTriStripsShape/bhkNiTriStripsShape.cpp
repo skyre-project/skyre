@@ -107,7 +107,7 @@ struct Struct_14108a770_strips {
 static_assert(sizeof(Struct_14108a770_strips) == 0x40, "Struct_14108a770_strips layout");
 }
 extern "C" float DAT_141a838f0;
-extern "C" unsigned int* bhkShape_LoadBinary(unsigned int* self, NiStream* stream);  // 141082cf0
+extern "C" void bhkShape_LoadBinary(unsigned int* self, NiStream* stream);  // 141082cf0
 extern "C" unsigned NiStream_ReadMultipleLinkIDs(NiStream* self);  // 140ee51a0
 extern "C" unsigned int NiTLargeObjectArray_SetAt(char* self, unsigned int index, __int64* src);  // 141084eb0
 extern "C" char NiTLargeObjectArray_SetSize(char* self, unsigned int newCount);  // 141084fb0
@@ -226,12 +226,6 @@ struct TagScope_14108aed0 {
 };
 }
 extern "C" int bhkNiTriStripsShape_LoadCInfo(bhkNiTriStripsShape* self, NiStream* stream);  // 14108afc0
-namespace {
-__forceinline void wa(char* stArg, void* buf, int n, int* cnt) {
-    NiBinaryStream* st = (NiBinaryStream*)stArg;
-    st->_absoluteCurrentPos += (*(FunctionPointer<int(void*, void*, int, int*, int)>*)(&st->_readFn))(st, buf, n, cnt, 1);
-}
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 namespace {
 // Struct_14108b2e0_table: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -264,7 +258,6 @@ extern "C" long long bhkShape_GetCinfo(bhkRefObject* self, void* outValue);  // 
 extern "C" long long hkNiTriStripsShape_CopyShapeData(void* self, void* a2);  // 141084920
 
 // sub_14108a470  name: bhkNiTriStripsShape::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-// sub_14108a470: deserializes array items and versioned float field under TLS alloc tag 0x35.
 void bhkNiTriStripsShape::LoadBinary(NiStream* niStream /* src: GUESS (high) */) {
     SKD_FN(14108a470);
     unsigned int* self /* src: GUESS (medium) */ = (unsigned int*)this;
@@ -501,24 +494,9 @@ long long bhkNiTriStripsShape::Init(void* arg /* src: GUESS (low) */) {
 // sub_14108afc0  name: bhkNiTriStripsShape::LoadCInfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2d of bhkSerializable; 2 of 2 other sourced functions in this slot have the name)
 // locals: src: GUESS (confidence: low) (named from their use)
 // Serializes a 0x10-byte record via a stream write-callback (a2+0x298), then byte-swaps 4 dwords if a2+0x20D != 1.
-int bhkNiTriStripsShape::SaveBinary_14108afc0(NiStream* stream /* src: GUESS (medium) */) {
+int bhkNiTriStripsShape::LoadCInfo_14108afc0(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(14108afc0);
     char recordBuf[0x10];  // src: GUESS (medium) scratch record returned by the getter
-    int cntField32;  // src: GUESS (low) write count for field 32
-    int cntField33;  // src: GUESS (low) write count for field 33
-    int cntField34;  // src: GUESS (low) write count for field 34
-    int cntField35;  // src: GUESS (low) write count for field 35
-    int cntField36;  // src: GUESS (low) write count for field 36
-    int cntRecTail;  // src: GUESS (low) write count for the 16-byte record tail
-    int cntRec0;  // src: GUESS (low) write count for record[0]
-    int cntRec1;  // src: GUESS (low) write count for record[1]
-    int cntField31;  // src: GUESS (low) write count for field 31
-    unsigned char flagWordA[4];  // src: GUESS (low) 4-byte field
-    unsigned char flagWordB[4];  // src: GUESS (low) 4-byte field
-    unsigned char flagWordC[4];  // src: GUESS (low) 4-byte field
-    unsigned char flagWordD[4];  // src: GUESS (low) 4-byte field
-    unsigned char flagWordE[4];  // src: GUESS (low) 4-byte field
-    unsigned char flagWordF[4];  // src: GUESS (low) 4-byte field
 
     unsigned int* record /* src: GUESS (medium) */ = (unsigned int*)this->CreateCinfo((bool*)recordBuf);
     this->QCinfoSize();
@@ -526,33 +504,16 @@ int bhkNiTriStripsShape::SaveBinary_14108afc0(NiStream* stream /* src: GUESS (me
     NiBinaryStream* stm0 /* src: GUESS (medium) */ = stream->iStr;
     int posBefore /* src: GUESS (medium) */ = stm0->tell();
 
-    NiBinaryStream* stm = stream->iStr;  // src: GUESS (low)
-    cntRec0 = 4;
-    wa((char*)stm, record, 4, &cntRec0);
-    cntRec1 = 4;
-    stm = stream->iStr;
-    wa((char*)stm, record + 1, 4, &cntRec1);
-    cntField31 = 4;
-    stm = stream->iStr;
-    wa((char*)stm, flagWordA, 4, &cntField31);
-    cntField32 = 4;
-    stm = stream->iStr;
-    wa((char*)stm, flagWordB, 4, &cntField32);
-    cntField33 = 4;
-    stm = stream->iStr;
-    wa((char*)stm, flagWordC, 4, &cntField33);
-    cntField34 = 4;
-    stm = stream->iStr;
-    wa((char*)stm, flagWordD, 4, &cntField34);
-    cntField35 = 4;
-    stm = stream->iStr;
-    wa((char*)stm, flagWordE, 4, &cntField35);
-    cntField36 = 4;
-    stm = stream->iStr;
-    wa((char*)stm, flagWordF, 4, &cntField36);
-    cntRecTail = 0x10;
-    stm = stream->iStr;
-    wa((char*)stm, record + 0xC, 0x10, &cntRecTail);
+    NiStreamLoadBinary(*stream, record, 1);
+    NiStreamLoadBinary(*stream, record + 1, 1);
+    unsigned int unused;  // six values that are read and dropped
+    NiStreamLoadBinary(*stream, unused);
+    NiStreamLoadBinary(*stream, unused);
+    NiStreamLoadBinary(*stream, unused);
+    NiStreamLoadBinary(*stream, unused);
+    NiStreamLoadBinary(*stream, unused);
+    NiStreamLoadBinary(*stream, unused);
+    NiStreamLoadBinary(*stream, *(NiStreamBlock<16>*)(record + 0xC));
 
     NiBinaryStream* stm2 /* src: GUESS (medium) */ = stream->iStr;
     int written /* src: GUESS (medium) */ = (int)stm2->tell() - posBefore;

@@ -345,67 +345,63 @@ void FOIslandActivationListener::entityAddedCallback(hkpWorldObject* self /* src
     (void)((void*)this);
     if (!self)
         return;
-    try {
-        char lookupResult;  // src: GUESS (low) out-param of sub_140b4b240
-        unsigned long long keyStorage;  // src: GUESS (medium) sub_141047d80 writes a qword through rcx
-        Struct_1403fd240_acquired* acquired = 0;  // src: GUESS (medium) ref holding the extra refcount
-        char* acquiredCopy = 0;  // src: GUESS (medium) second copy of acquired
-        char* selected = 0;  // src: GUESS (low) ref whose state byte is 0x3E
-        Opaque_1403fd240_refNode* refNode = 0;  // src: GUESS (low) node->+0x10 from lookup
-        char* ref;  // src: GUESS (medium) result of FindReferenceFor3D
-        char* container;  // src: GUESS (low) userData object with vtable
-        Struct_1403fd240_entry* entry;  // src: GUESS (low) walked list entry
-        if (*hkpEntity_isActive((hkpEntity*)self, (uint8_t*)&lookupResult)) {
-            unsigned char state = ((hkpEntity*)self)->motion.type;  // src: GUESS (low) state byte at +0x160
-            if ((((unsigned char)(state - 4)) & 0xFC) != 0 || state == 6)
-                ((void (*)(char* self, int x))HandleActiveDynamicEntity)((char*)self, 0);
-            return;
-        }
-        if ((*(char*)&((hkpEntity*)self)->collidable.broadPhaseHandle.collisionFilterInfo & 0x7F) != 0x14)
-            return;
-        {
-            Struct_1403fcdc0* slot = (Struct_1403fcdc0*)hkpWorldObject_GetProperty_47d80(&keyStorage, self, 2);
-            Struct_1403fd240_node* node = (Struct_1403fd240_node*)slot->propertyValue;
-            if (node)
-                refNode = (Opaque_1403fd240_refNode*)node->refNode;
-            else
-                refNode = 0;
-            selected = 0;
-            acquiredCopy = 0;
-            acquired = 0;
-            if (refNode) {
-                ref = (char*)TESObjectREFR_FindReferenceFor3D(refNode);
-                if (ref) {
-                    // take an extra reference on the 3D ref before using it
-                    _InterlockedIncrement((volatile long*)&((Struct_1403fd240_ref*)ref)->refCount[0]);
-                    acquired = (Struct_1403fd240_acquired*)ref;
-                    acquiredCopy = ref;
-                    if ((unsigned char)ref[0x1A] == 0x3E)
-                        selected = ref;
-                    if (!selected) {
-                        container = (char*)self->userData;
-                        if (container) {
-                            entry = (Struct_1403fd240_entry*)((NiObject*)container)->GetRTTI();
-                            if (entry) {
-                                while ((char*)entry != bhkRigidBody_ms_RTTI) {
-                                    entry = (Struct_1403fd240_entry*)entry->next;
-                                    if (!entry)
-                                        goto LABEL_21;
-                                }
-                                bhkRigidBody_SetMotionType((bhkRefObject*)container, 4);
+    char lookupResult;  // src: GUESS (low) out-param of sub_140b4b240
+    unsigned long long keyStorage;  // src: GUESS (medium) sub_141047d80 writes a qword through rcx
+    Struct_1403fd240_acquired* acquired = 0;  // src: GUESS (medium) ref holding the extra refcount
+    char* acquiredCopy = 0;  // src: GUESS (medium) second copy of acquired
+    char* selected = 0;  // src: GUESS (low) ref whose state byte is 0x3E
+    Opaque_1403fd240_refNode* refNode = 0;  // src: GUESS (low) node->+0x10 from lookup
+    char* ref;  // src: GUESS (medium) result of FindReferenceFor3D
+    char* container;  // src: GUESS (low) userData object with vtable
+    Struct_1403fd240_entry* entry;  // src: GUESS (low) walked list entry
+    if (*hkpEntity_isActive((hkpEntity*)self, (uint8_t*)&lookupResult)) {
+        unsigned char state = ((hkpEntity*)self)->motion.type;  // src: GUESS (low) state byte at +0x160
+        if ((((unsigned char)(state - 4)) & 0xFC) != 0 || state == 6)
+            ((void (*)(char* self, int x))HandleActiveDynamicEntity)((char*)self, 0);
+        return;
+    }
+    if ((*(char*)&((hkpEntity*)self)->collidable.broadPhaseHandle.collisionFilterInfo & 0x7F) != 0x14)
+        return;
+    {
+        Struct_1403fcdc0* slot = (Struct_1403fcdc0*)hkpWorldObject_GetProperty_47d80(&keyStorage, self, 2);
+        Struct_1403fd240_node* node = (Struct_1403fd240_node*)slot->propertyValue;
+        if (node)
+            refNode = (Opaque_1403fd240_refNode*)node->refNode;
+        else
+            refNode = 0;
+        selected = 0;
+        acquiredCopy = 0;
+        acquired = 0;
+        if (refNode) {
+            ref = (char*)TESObjectREFR_FindReferenceFor3D(refNode);
+            if (ref) {
+                // take an extra reference on the 3D ref before using it
+                _InterlockedIncrement((volatile long*)&((Struct_1403fd240_ref*)ref)->refCount[0]);
+                acquired = (Struct_1403fd240_acquired*)ref;
+                acquiredCopy = ref;
+                if ((unsigned char)ref[0x1A] == 0x3E)
+                    selected = ref;
+                if (!selected) {
+                    container = (char*)self->userData;
+                    if (container) {
+                        entry = (Struct_1403fd240_entry*)((NiObject*)container)->GetRTTI();
+                        if (entry) {
+                            while ((char*)entry != bhkRigidBody_ms_RTTI) {
+                                entry = (Struct_1403fd240_entry*)entry->next;
+                                if (!entry)
+                                    goto LABEL_21;
                             }
+                            bhkRigidBody_SetMotionType((bhkRefObject*)container, 4);
                         }
                     }
                 }
             }
         }
-    LABEL_21:
-        // drop the reference taken above; release the object when the count hits zero
-        if (acquired && (_InterlockedDecrement((volatile long*)((Struct_1403fd240_acquired_2*)acquired)->refCount) & 0x3FF) == 0)
-            ((NiRefObject*)&acquired->handleRefObject)->DeleteThis();
-    } catch (...) {
-        throw;
     }
+LABEL_21:
+    // drop the reference taken above; release the object when the count hits zero
+    if (acquired && (_InterlockedDecrement((volatile long*)((Struct_1403fd240_acquired_2*)acquired)->refCount) & 0x3FF) == 0)
+        ((NiRefObject*)&acquired->handleRefObject)->DeleteThis();
 }
 
 // sub_1403fd370  name: FOIslandActivationListener::entitySetMotionTypeCallback  // src: LE_MAP (?entitySetMotionTypeCallback@FOIslandActivationListener@@UAEXPAVhkpEntity@@@Z, matched by vtable slot 0x4 of FOIslandActivationListener (+0x8))

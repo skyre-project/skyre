@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_1421a3ce0;
 
-extern "C" void sub_1417412c0() {
-    try {
-        event_source::DestroyAtExit(TESHarvestedEvent_GetEventSource_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1417412c0() throw(...) {
+    event_source::DestroyAtExit(TESHarvestedEvent_GetEventSource_static_data);
 }

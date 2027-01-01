@@ -1,5 +1,6 @@
 // Projectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Projectile.h
+#include "singletons.h"
 #include "mem_context.h"
 struct TESObjectREFR;
 #include "types/hkMemoryAllocator.h"
@@ -2268,7 +2269,7 @@ void Projectile::Update3D() {
 // Retail passes five args to the buffer writer (buf, src, n, elemSize, 0); the callee uses only the first three.
 void Projectile::SaveGame(BGSSaveFormBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1407fb000);
-    this->TESObjectREFR::SaveGame(buf);
+    this->TESObjectREFR::SaveGame((char*)buf);
     W4(&this->flags);
     W4(&this->power);
     W4(&this->range);
@@ -2328,7 +2329,7 @@ void Projectile::InitLoadGame(BGSLoadFormBuffer* buf__p /* src: COMMONLIB (vtabl
     LOADED_REF_DATA* refData = this->loadedData;  // src: GUESS (medium) (loaded ref data at +0x68)
     if (refData)
         refData->flags &= 0xfffe;  // clear flag bit
-    this->TESObjectREFR::InitLoadGame(buf);  // src: GUESS (low)
+    this->TESObjectREFR::InitLoadGame((char*)buf);  // src: GUESS (low)
     InventoryEntryData* explosionPtr = this->inventoryEntryData;  // src: GUESS (low) (pointer at +0x150)
     if (explosionPtr)
         retval = ItemChange_InitLoadGame((char*)explosionPtr, (unsigned long long)buf);  // src: GUESS (low)
@@ -3465,12 +3466,9 @@ static_assert(sizeof(ExplosionStart) == 0x78, "what Explosion_SpawnExplosion tak
 __forceinline void Blink(Projectile* mine, float deltaTime) {
     mine->minesBlinkSlow -= deltaTime;  // the time until the next change
     if (mine->minesBlinkSlow > 0.0f) return;
-    InitStaticOnce(&StatsMenu_InitSkills_guard, [] {
-        FixedStrings_ctor(g_FixedStrings);
-        crt_atexit(AtExit_FixedStrings);
-    });
+    const FixedStrings* const strings = QInstance<FixedStrings>();
     NiAVObject* const model = mine->Get3D2();
-    const NiAVObject* const light = (NiAVObject*)BSUtilities_GetObjectByName(model, &((FixedStrings*)g_FixedStrings)->lightOn, true);
+    const NiAVObject* const light = (NiAVObject*)BSUtilities_GetObjectByName(model, (void*)&strings->lightOn, true);
     if (light) {
         const bool isOff = light->flags & 1;
         TESObjectREFR_SetLightNodesOn(mine, mine->Get3D2(), isOff);

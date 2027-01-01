@@ -23,20 +23,7 @@
 #include "types/MovementParameters.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1411ca920_self_b: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_1411ca920_self_b {
-    void* movementState;  // 00  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1411cac80_a1_b: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_1411cac80_a1_b {
-    unsigned char unk00[0x20];  // 00
-};
-}
+#include "second_base.h"
 
 namespace {
 // Struct_1411cac80_unk40: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -45,58 +32,6 @@ struct Struct_1411cac80_unk40 {
     float maxRotationSpeedMult;                        // 1C  src: GUESS (medium)
     float rotationAcceleration;                        // 20  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_1411cad90_this: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1411cad90_this {
-    unsigned char unk00[0x10];          // 00
-    char* movementState;                        // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x10];        // 18
-};
-}
-
-namespace {
-// Struct_1411cac80_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411cac80_a1 {
-    unsigned char _pad_0[0x10];
-    int unk10;                          // 10
-    int unk14;                          // 14
-    int unk18;                          // 18
-    int unk1C;                          // 1C
-    int unk20;                          // 20
-    int unk24;                          // 24
-    unsigned char _pad_28[0x10];
-    int faceState;  // 38  src: GUESS (medium)
-    unsigned char _pad_3C[0x4];
-    char* rotationParameters;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1411cac80_a1) == 0x48, "Struct_1411cac80_a1 layout");
-}
-
-namespace {
-// Struct_1411cad40_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411cad40_self {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x38];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char lock[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411cad40_self) == 0x48, "Struct_1411cad40_self layout");
-}
-
-namespace {
-// Struct_1411ca920_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411ca920_self {
-    unsigned char _pad_0[0x18];
-    unsigned char faceTarget[0x14];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    float angleThreshold;                        // 2C  src: GUESS (medium)
-    unsigned char _pad_30[0x8];
-    void* registerInterface;  // 38  src: GUESS (medium)
-    unsigned char _pad_40[0x8];
-    void* rotationParameters;                        // 48  src: GUESS (low)
-    unsigned char lock[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411ca920_self) == 0x58, "Struct_1411ca920_self layout");
 }
 
 // Opaque_1411cad90_candidate: an object the code only passes on; src: SHAPE (class not known)
@@ -280,35 +215,33 @@ void MovementAgentActorState::Init(BSPathingStreamSimpleBufferRead* obj /* src: 
 // sub_1411ca920: updates movement/rotation state and target smart pointer under a lock
 void MovementAgentActorState::UpdateSmallDelta(void* unused /* src: GUESS (high) */, Struct_1411ca920* out /* src: GUESS (medium) */) {
     SKD_FN(1411ca920);
-    // `this` is the IMovementPlannerAgent sub-object at +0x18 (retail: MovementAgentActorState's vtable for IMovementPlannerAgent, slot 0x2); the object is `outer`
-    MovementAgentActorState* outer = reinterpret_cast<MovementAgentActorState*>(reinterpret_cast<char*>(this) - 0x18);
-    Struct_1411ca920_self* self /* src: GUESS (high) */ = (Struct_1411ca920_self*)this;
+    const WholeObject<MovementAgentActorState, 0x18> self(this);  // called through the IMovementPlannerAgent part at 18
     (void)unused;
-    LockGuard guard((unsigned*)&self->lock);  // src: GUESS (medium)
+    LockGuard guard((unsigned int*)self->lock);  // src: GUESS (medium)
 
-    if (((MovementAgentActorState*)self)->unk40 != 2 && BSPathingFaceTarget_HasFaceTarget((char*)&self->faceTarget)) {
+    if ((int32_t)self->state != 2 && BSPathingFaceTarget_HasFaceTarget((char*)&self->currentFaceTargetType)) {
         Vec3 pos;  // src: GUESS (medium)
-        ComputeAimAngles_442d0((char*)&self->faceTarget, ((Struct_1411ca920_self_b*)self)[-1].movementState, &pos);
+        ComputeAimAngles_442d0((char*)&self->currentFaceTargetType, self->movementState, &pos);
         float px = pos.x;  // src: GUESS (medium)
         float py = pos.y;  // src: GUESS (medium)
         float pz = pos.z;  // src: GUESS (medium)
 
-        IMovementState* owner = (IMovementState*)((Struct_1411ca920_self_b*)self)[-1].movementState;  // src: GUESS (medium)
+        IMovementState* owner = (IMovementState*)self->movementState;  // src: GUESS (medium)
         float speed = owner->DoGetMovementSpeed();  // src: GUESS (medium)
         if (speed <= 5.0f) {
             Vec3 cur;  // src: GUESS (medium)
-            owner = (IMovementState*)((Struct_1411ca920_self_b*)self)[-1].movementState;
+            owner = (IMovementState*)self->movementState;
             ((void (*)(void*, Vec3*))(*(IMovementState_vtbl**)owner)->DoGetEulerAngles)(owner, &cur);
             float curZ = cur.z;  // src: GUESS (medium)
             float diff = WrapAngle(pos.z - curZ);  // src: GUESS (medium)
 
-            int state = ((MovementAgentActorState*)self)->unk40;  // src: GUESS (medium)
+            int state = self->state;  // src: GUESS (medium)
             if (state == 0) {
                 if (fabsf(diff) <= 0.017453292f)
-                    ((MovementAgentActorState*)self)->unk40 = 1;
+                    self->state = 1;
             } else if (state == 1) {
-                if (fabsf(diff) > self->angleThreshold)
-                    ((MovementAgentActorState*)self)->unk40 = 0;
+                if (fabsf(diff) > *(float*)&self->currentFaceTargetAngleToleranceCCW)
+                    self->state = 0;
                 else
                     pz = curZ;
             }
@@ -328,8 +261,8 @@ void MovementAgentActorState::UpdateSmallDelta(void* unused /* src: GUESS (high)
         float angleDiff = WrapAngle(targetAngle - pos.z);  // src: GUESS (medium)
         float thresholdScale = fBackPedalAngle_Pathfinding;  // src: GUESS (low)
         float weight = 1.0f;  // src: GUESS (medium)
-        if (!::IMovementState_CanStrafe(*(long long**)&((Struct_1411ca920_self_b*)self)[-1].movementState) &&
-            (outer->priority) == 0 &&
+        if (!::IMovementState_CanStrafe((long long*)self->movementState) &&
+            self->priority == 0 &&
             fabsf(angleDiff) < thresholdScale * 0.017453292f) {
             weight = 0.1f;
         }
@@ -339,7 +272,7 @@ void MovementAgentActorState::UpdateSmallDelta(void* unused /* src: GUESS (high)
         out->unk1C = py;
         out->unk20 = pz;
 
-        SmartPtr sp((RefObj*)self->rotationParameters);  // src: GUESS (medium)
+        SmartPtr sp((RefObj*)self->parameters);  // src: GUESS (medium)
         out->unk28 = 0.1f;
 
         RefObj* old = (RefObj*)out->unk30;  // src: GUESS (medium)
@@ -358,22 +291,22 @@ void MovementAgentActorState::UpdateSmallDelta(void* unused /* src: GUESS (high)
 // sub_1411cac80: lock this+0x48, copy 6 dwords to this+0x10.., store floats via this+0x40, conditional reset, unlock.
 void MovementAgentActorState::SetFaceTarget(int* arNewFaceTargetC /* name src: FO4_PDB */, float afMaxRotationSpeedMultC /* name src: FO4_PDB */, float afNormalizedRotationAccelerationC /* name src: FO4_PDB */) {
     SKD_FN(1411cac80);
-    MovementAgentActorState* agentState = this;
-    char* lock = (char*)(int32_t*)&((MovementAgentActorState*)&((Struct_1411cac80_a1_b*)agentState)[-1].unk00[0])->lock;
+    const WholeObject<MovementAgentActorState, 0x20> self(this);  // called through the IMovementSetState part at 20
+    char* lock = (char*)self->lock;
     BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
     LockRelease g;
     g.p = lock;
-    *(int*)(uint64_t*)&((MovementAgentActorState*)&((Struct_1411cac80_a1_b*)agentState)[-1].unk00[0])->currentFaceTargetType = arNewFaceTargetC[0];
-    ((Struct_1411cac80_a1*)agentState)->unk20 = arNewFaceTargetC[4];
-    ((Struct_1411cac80_a1*)agentState)->unk14 = arNewFaceTargetC[1];
-    ((Struct_1411cac80_a1*)agentState)->unk18 = arNewFaceTargetC[2];
-    ((Struct_1411cac80_a1*)agentState)->unk1C = arNewFaceTargetC[3];
-    ((Struct_1411cac80_a1*)agentState)->unk24 = arNewFaceTargetC[5];
-    ((Struct_1411cac80_unk40*)(((Struct_1411cac80_a1*)agentState)->rotationParameters))->maxRotationSpeedMult = afMaxRotationSpeedMultC;
-    ((Struct_1411cac80_unk40*)(((Struct_1411cac80_a1*)agentState)->rotationParameters))->rotationAcceleration = afNormalizedRotationAccelerationC;
-    if (((Struct_1411cac80_a1*)agentState)->faceState != 2) {
-        if (!BSPathingFaceTarget_HasFaceTarget((char*)(uint64_t*)&((MovementAgentActorState*)&((Struct_1411cac80_a1_b*)agentState)[-1].unk00[0])->currentFaceTargetType))
-            *(int*)(float*)&((MovementAgentActorState*)&((Struct_1411cac80_a1_b*)agentState)[-1].unk00[0])->state = 0;
+    self->currentFaceTargetType = arNewFaceTargetC[0];
+    self->unk40 = arNewFaceTargetC[4];
+    *(int*)&self->currentFaceTargetPoint.x = arNewFaceTargetC[1];
+    *(int*)&self->currentFaceTargetPoint.y = arNewFaceTargetC[2];
+    *(int*)&self->currentFaceTargetPoint.z = arNewFaceTargetC[3];
+    self->currentFaceTargetAngleToleranceCCW = arNewFaceTargetC[5];
+    ((Struct_1411cac80_unk40*)self->parameters)->maxRotationSpeedMult = afMaxRotationSpeedMultC;
+    ((Struct_1411cac80_unk40*)self->parameters)->rotationAcceleration = afNormalizedRotationAccelerationC;
+    if ((int)self->state != 2) {
+        if (!BSPathingFaceTarget_HasFaceTarget((char*)&self->currentFaceTargetType))
+            self->state = 0;
     }
 }
 
@@ -381,24 +314,24 @@ void MovementAgentActorState::SetFaceTarget(int* arNewFaceTargetC /* name src: F
 // sub_1411cad40: calls sub_140ce3250(this+0x40), then sub_140ce3510 if non-null; returns this+8.
 char* MovementAgentActorState::GetLockedSubobject() {
     SKD_FN(1411cad40);
-    IMovementQueryState* self = (IMovementQueryState*)(void*)this;
+    const WholeObject<MovementAgentActorState, 0x28> self(this);  // called through the IMovementQueryState part at 28
     char* lockObj;  // src: GUESS (confidence: medium)
-    lockObj = (char*)((Struct_1411cad40_self*)self)->lock;
+    lockObj = (char*)self->lock;
     BSReadWriteLock_LockForRead((unsigned*)lockObj);
     if (lockObj)
         BSReadWriteLock_UnlockForRead(lockObj);
-    return (char*)((Struct_1411cad40_self*)self)->unk08;
+    return (char*)&self->currentFaceTargetType;
 }
 
 // sub_1411cad90  name: MovementAgentActorState::CanIgnoreFaceTarget  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2 of IMovementQueryState; the LE vtable of the class has the same number of slots and this function there)
 // sub_1411cad90: virtual-dispatch predicate; returns true unless object passes sub_1412442c0 and sub_1411d69f0 checks and this->[0x48]==0.
 bool MovementAgentActorState::IsMovementBlocked() {
     SKD_FN(1411cad90);
-    MovementAgentActorState* self = (MovementAgentActorState*)&((Struct_1411cad90_this*)this)[-1].unk00[0];  // `this` is the IMovementQueryState part
-    Opaque_1411cad90_candidate* candidate = (Opaque_1411cad90_candidate*)((char* (*)(char*))(*(MovementAgentActorState_vtbl**)this)->GetAgentType)((char*)this);  // src: GUESS (low)
+    const WholeObject<MovementAgentActorState, 0x28> self(this);  // called through the IMovementQueryState part at 28
+    Opaque_1411cad90_candidate* candidate = (Opaque_1411cad90_candidate*)((char* (*)(char*))(*(IMovementQueryState_vtbl**)this)->QFaceTarget)((char*)this);  // src: GUESS (low)
     if (!BSPathingFaceTarget_HasFaceTarget((char*)candidate))
         return true;
-    if (((bool (*)(char* a))::IMovementState_CanStrafe)(((Struct_1411cad90_this*)this)[-1].movementState))  // a field 0x18 BEFORE this (the method runs on a sub-object; owner layout unknown)
+    if (((bool (*)(char* a))::IMovementState_CanStrafe)((char*)self->movementState))
         return false;
     return self->priority == 0;
 }
@@ -491,10 +424,9 @@ void* MovementAgentActorState::Destruct_1411ca630() {
 // locals: src: GUESS (confidence: medium) (named from their use)
 void MovementAgentActorState::SetFaceTarget_1411cac60(char* b) {
     SKD_FN(1411cac60);
-    char* a = (char*)this;
     float t1 = *(float*)(kFloat_1_copy10);
-    char* vtable = *(char**)(a);
-    ((void (*)(char*, char*, float, float))((const IMovementSetState_vtbl*)vtable)->SetFaceTarget)(a, b, t1, t1);  // class: GUESS (confidence: medium) (read, not recorded)
+    char* vtable = *(char**)this;
+    ((void (*)(char*, char*, float, float))((const IMovementSetState_vtbl*)vtable)->SetFaceTarget)((char*)this, b, t1, t1);  // class: GUESS (confidence: medium) (read, not recorded)
     return;
 }
 

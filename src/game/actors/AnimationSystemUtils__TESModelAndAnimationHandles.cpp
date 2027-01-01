@@ -10,6 +10,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_AnimationSystemUtils__TESModelAndAnimationHandles_unk60_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -180,6 +181,6 @@ long long AnimationSystemUtils__TESModelAndAnimationHandles::ProcessQueuedHandle
 // Adjustor thunk for sub_140152890 (-0x38)
 AnimationSystemUtils__TESModelAndAnimationHandles* AnimationSystemUtils__TESModelAndAnimationHandles::Destruct_140152454(char freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140152454);
-    AnimationSystemUtils__TESModelAndAnimationHandles* handlesBase = this;
-    return TESModelDB_TESQueuedHandles_dtor_52890((char*)handlesBase - 0x38, freeFlag);
+    const WholeObject<AnimationSystemUtils__TESModelAndAnimationHandles, 0x38> self(this);  // called through the BSResource::IEntryDB::PostFlushNotify part at 38
+    return TESModelDB_TESQueuedHandles_dtor_52890(self, freeFlag);
 }

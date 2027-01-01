@@ -2,6 +2,7 @@
 // sub_14039d500: reset/refill two tables in a1 from source record a2 (entries + string copies), store a2[0] to a1[0].
 #include "types/MemoryManager.h"
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include <windows.h>
 
 // Opaque_14039d500_p: an object the code only passes on; src: SHAPE (class not known)
@@ -70,7 +71,7 @@ extern "C" unsigned long long sub_14039d500(Struct_14039d500_self* self /* src: 
     }
     for (i = 0; i < self->count; ++i) {
         Opaque_14039d500_p* p = (Opaque_14039d500_p*)((void**)self->strings)[i];  // src: GUESS (medium) pointer from old table
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
     if (self->strings) {
         BSTArrayHeapAllocator_Deallocate(&self->strings);

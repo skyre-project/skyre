@@ -1,5 +1,6 @@
 // CombatPathingSearchPolicyFlank: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathingSearchPolicyFlank.h
+#include "static_name_hash.h"
 #include "types/CombatPathingSearchPolicyFlank.h"
 #include "types/CombatNavmeshSearch.h"
 #include "types/Struct_14085efd0.h"
@@ -403,17 +404,6 @@ struct BGSSaveGameBuffer;
 struct VObj;
 extern "C" void CombatPathingSearchPolicyStandard_SaveGame(void* a, BGSSaveGameBuffer* b);  // 1408e44b0
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
-namespace {
-// Struct_14089b400_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14089b400_self {
-    unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    unsigned char _pad_20[0x30];
-    void* unk50;  // 50
-};
-static_assert(sizeof(Struct_14089b400_self) == 0x58, "Struct_14089b400_self layout");
-}
 extern "C" void CombatPathingSearchPolicyStandard_LoadGame(void* self, BGSLoadGameBuffer* s);  // 1408e45b0
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 namespace {
@@ -445,12 +435,6 @@ static_assert(sizeof(Struct_14089b4b0_src) == 0x58, "Struct_14089b4b0_src layout
 }
 extern "C" void EmptyFunction_9e360(void*, void*);  // 14089e360
 extern "C" long long BSTHashMapBase_ForEach(void* a, void* b);  // 14089c090
-extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" int DAT_1432550c8;
-extern "C" int DAT_1432550c4;
-extern "C" unsigned int DAT_14369a278;
 struct PathingStreamSaveGame;
 namespace {
 // Struct_1408e44b0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1394,18 +1378,8 @@ long long CombatPathingSearchPolicyFlank::sub_14089b4b0(void* srcp__p) {
 // static
 int CombatPathingSearchPolicyFlank::GetClassType() {
     SKD_FN(14089d9c0);
-    if (CombatPathingSearchPolicyFlank_GetClassType_guard <= *(int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x2a08))
-        return CombatPathingSearchPolicyFlank_GetClassType_static_int;
-    {
-        crt_Init_thread_header(&CombatPathingSearchPolicyFlank_GetClassType_guard);
-        if (CombatPathingSearchPolicyFlank_GetClassType_guard != -1)
-            return CombatPathingSearchPolicyFlank_GetClassType_static_int;
-        unsigned policy = 0;  // src: GUESS (medium) (holds the value resolved from the setting name)
-        BSCRC32_GenerateCRC_e2240(&policy, "CombatPathingSearchPolicyFlank", 0);
-        CombatPathingSearchPolicyFlank_GetClassType_static_int = policy;
-        crt_Init_thread_footer(&CombatPathingSearchPolicyFlank_GetClassType_guard);
-        return CombatPathingSearchPolicyFlank_GetClassType_static_int;
-    }
+    static const unsigned type = BSCRC32_HashInline("CombatPathingSearchPolicyFlank");
+    return type;
 }
 
 // sub_1408e44b0  name: CombatPathingSearchPolicyStandard::SaveGame  // src: FO4_PDB (CombatPathingSearchPolicyStandard::SaveGame, confidence: high; stands at the same place in 4 paired functions; 4 neighbours of the same source file paired; size 0.7; callees same 2, other 2)

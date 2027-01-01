@@ -8,6 +8,7 @@
 #include <string.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
+#include "singletons.h"
 struct BSStringPool__Entry;
 struct BSSystemFileStorage;
 
@@ -20,16 +21,8 @@ extern "C" long long* BSFixedString_ctor_b1090(void* dst, BSStringPool__Entry* s
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long, unsigned long long);  // 140cddf40: scrap alloc
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* buf);  // 140cddfd0: scrap free
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* sizeField, void* alloc, unsigned int cap, unsigned int elem);  // 140ce0a20
-extern "C" unsigned long DAT_14369a278;
-extern "C" int DAT_14219e548;
-extern "C" char DAT_14219e540[];
-extern "C" char DAT_141b58020[];
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void dtor_14173dc40(void);
 
 namespace {
 struct ScrapBuf {
@@ -61,7 +54,6 @@ extern "C" void sub_1406478f0(BSSystemFileStorage* stream /* src: GUESS (medium)
         return;
     stream->Seek(0, 0);
     Str masterName;  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
     for (;;) {
         unsigned short entryLen = 0;  // src: GUESS (medium)
         unsigned short rawLen;  // src: GUESS (medium)
@@ -80,15 +72,8 @@ extern "C" void sub_1406478f0(BSSystemFileStorage* stream /* src: GUESS (medium)
             TmpStr nameTmp((const char*)scratch.p);  // src: GUESS (low)
             BSFixedString_MoveAssign(&masterName.p, &nameTmp.p);
         } else {
-            if (PathFollowerStatePlayIdle_LoadGame_guard > tlsBase->initThreadEpoch) {
-                crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-                if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-                    BSFixedString_ctor_b0f90(PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-                    crt_atexit(dtor_14173dc40);
-                    crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-                }
-            }
-            BSFixedString_assign_b11e0(&masterName.p, PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
+            BSFixedString* emptyString = QEmptyString<BSFixedString>();
+            BSFixedString_assign_b11e0(&masterName.p, emptyString);
         }
         if (status)
             break;

@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -58,6 +59,6 @@ extern "C" void sub_140605a40(Struct_140605a40_self* self /* src: GUESS (medium)
     }
     toFree = statusName;
     if (toFree) {
-        MemoryManager::Instance().Deallocate((void*)toFree, false);
+        FreeGameBlock((void*)toFree);
     }
 }

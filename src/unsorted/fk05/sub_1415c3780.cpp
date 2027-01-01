@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include <string.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -102,7 +103,7 @@ struct BSStringGuard {
 
     __forceinline ~BSStringGuard() {
         if (s.data) {
-            MemoryManager::Instance().Deallocate(s.data, false);
+            FreeGameBlock(s.data);
         }
     }
 };

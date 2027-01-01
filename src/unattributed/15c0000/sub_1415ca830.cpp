@@ -7,6 +7,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -163,7 +164,7 @@ extern "C" void sub_1415ca830(Struct_1415c5d40* self /* src: GUESS (high) */) {
                     Struct_1415ca830_child* child = (Struct_1415ca830_child*)FindMarketplaceItem((const char**)&tmp.data);
                     Opaque_1415ca830_p* p = (Opaque_1415ca830_p*)tmp.data;
                     if (p) {
-                        MemoryManager::Instance().Deallocate(p, false);
+                        FreeGameBlock(p);
                         tmp.data = nullptr;
                     }
                     if (child) {
@@ -246,7 +247,7 @@ extern "C" void sub_1415ca830(Struct_1415c5d40* self /* src: GUESS (high) */) {
                 do {
                     void* s = data->data;
                     if (s) {
-                        MemoryManager::Instance().Deallocate(s, false);
+                        FreeGameBlock(s);
                         data->data = nullptr;
                     }
                     ++data;

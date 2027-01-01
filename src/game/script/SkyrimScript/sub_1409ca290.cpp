@@ -1,6 +1,7 @@
 // name: SkyrimScript::QuestCallbackMgr::ClearQuestStageCallbacks  // src: GUESS (confidence: medium) (hash map clear for questStageCallbacks: releases every per-quest stage table and optionally frees the entries)
 #include "types/MemoryManager.h"
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -66,7 +67,7 @@ extern "C" long long sub_1409ca290(Struct_1409ca290_container* container /* src:
         }
         if (freeBuffer) {
             Struct_1409ca290_buffer* buffer = (Struct_1409ca290_buffer*)container->buffer;  // src: GUESS (medium) array to free
-            MemoryManager::Instance().Deallocate(buffer, false);
+            FreeGameBlock(buffer);
             container->capacity = 0;
             count = 0;
             container->buffer = 0;

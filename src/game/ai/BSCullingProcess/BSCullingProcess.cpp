@@ -746,23 +746,19 @@ long long BSCullingProcess::Process2(NiCamera* camera, NiAVObject* scene, void* 
 long long BSCullingProcess::AppendNonAccum(NiAVObject* object /* src: GUESS (low) */) {
     SKD_FN(140fedf50);
     long long result;  // src: GUESS (medium) (index result, then data pointer)
-    try {
-        AllocFunctor f;  // src: GUESS (medium) (allocator functor passed to ReserveSlot)
-        f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.slot = (void**)&this->objectArray;
-        result = BSTArrayBase_AddUninitialized(&this->objectArray.size, (IAllocatorFunctor*)&f,
-                                               this->objectArray.capacity, 8);
-        if ((unsigned)result != 0xFFFFFFFFu) {
-            u64 idx = (unsigned)result;  // src: GUESS (medium) (slot index)
-            void** data = (void**)this->objectArray.data;  // src: GUESS (medium) (array storage)
-            result = (long long)data;
-            data[idx] = object;
-            // AddRef the stored object (refcount at +0x08)
-            if (object)
-                _InterlockedIncrement((volatile long*)(&object->_refCount));
-        }
-    } catch (...) {
-        throw;
+    AllocFunctor f;  // src: GUESS (medium) (allocator functor passed to ReserveSlot)
+    f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    f.slot = (void**)&this->objectArray;
+    result = BSTArrayBase_AddUninitialized(&this->objectArray.size, (IAllocatorFunctor*)&f,
+                                           this->objectArray.capacity, 8);
+    if ((unsigned)result != 0xFFFFFFFFu) {
+        u64 idx = (unsigned)result;  // src: GUESS (medium) (slot index)
+        void** data = (void**)this->objectArray.data;  // src: GUESS (medium) (array storage)
+        result = (long long)data;
+        data[idx] = object;
+        // AddRef the stored object (refcount at +0x08)
+        if (object)
+            _InterlockedIncrement((volatile long*)(&object->_refCount));
     }
     return result;
 }
@@ -1284,9 +1280,5 @@ unsigned char BSCullingProcess::ReserveObjectArray() {
     AllocF allocator;  // src: GUESS (medium) stack BSTArray allocator functor
     allocator.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocator.owner = (char*)&this->objectArray;  // same address as this+0x128
-    try {
-        return BSTArrayBase_SetAllocSize(&this->objectArray.size, &allocator, this->objectArray.capacity, 0x8000u, 8);
-    } catch (...) {
-        throw;
-    }
+    return BSTArrayBase_SetAllocSize(&this->objectArray.size, &allocator, this->objectArray.capacity, 0x8000u, 8);
 }

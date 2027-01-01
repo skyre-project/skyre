@@ -30,6 +30,7 @@
 #include "types/TESObjectWEAP.h"
 #include "types/BGSSaveLoadGame.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_140265dd0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -459,7 +460,7 @@ NiAVObject* BGSProjectile::Clone3D(TESObjectREFR* ref__p /* src: GUESS (high) */
 
     // Flag test on this's 0x80 word gates reuse of an existing 3D object for this ref.
     if ((*(uint32_t*)&this->data_80.flags & 0x7F0000) != 0x40000 ||
-        (result = this->TESBoundObject::Clone3D(ref, 0)) == nullptr) {
+        (result = this->TESBoundObject::Clone3D((char*)ref, 0)) == nullptr) {
         Struct_140265dd0_refSlot150* refSlot150 = (Struct_140265dd0_refSlot150*)*(void***)&((Struct_140265dd0_ref*)ref)->weaponSource;  // src: GUESS (low)
         if (refSlot150 && refSlot150->baseObject) {
             TESObject* obj = (TESObject*)refSlot150->baseObject;  // src: GUESS (low)
@@ -484,7 +485,7 @@ NiAVObject* BGSProjectile::Clone3D(TESObjectREFR* ref__p /* src: GUESS (high) */
             result = (NiAVObject*)sub_140222540(helper, (long long)graphics);
             if (!result) {
             fallback:
-                result = this->TESBoundObject::Clone3D(ref, cloneFlag);
+                result = this->TESBoundObject::Clone3D((char*)ref, cloneFlag);
                 if (graphics)
                     this->TESObject::UnClone3D(ref);
             }
@@ -613,7 +614,7 @@ int BGSProjectile::GetPreCloneCount(TESObjectWEAP* ammo /* src: GUESS (medium) *
 // sub_140266630: builds two 3-int records via sub_1401aa120/sub_1401b3120 and calls sub_1401d1790; then dispatches vfunc+0x20 on this->+0x48 +0x80.
 long long BGSProjectile::QueueModelsImpl(void* queueCollection /* src: GUESS (low) */, unsigned int queuePriority /* src: GUESS (low) */, Opaque_140266630_a4* queueSink /* src: GUESS (low) */) {
     SKD_FN(140266630);
-    char* baseMinus68 = ((char*)this) - 0x68;  // src: GUESS (medium)
+    const WholeObject<BGSProjectile, 0x68> self(this);  // called through the BGSPreloadable part at 68
     // splitlocal_fix: retail stack record rsp+0x20..0x2c {v14 +0x0, v15 +0x4, v16 +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char stack_record[0x0 + 0x10];  // src: GUESS (medium) (three ints at rsp+0x20 shared by both calls)
     using slf_v14_t0 = int;
@@ -625,20 +626,20 @@ long long BGSProjectile::QueueModelsImpl(void* queueCollection /* src: GUESS (lo
     using slf_v14_t2 = int;
     slf_v14_t2& rec2 = *reinterpret_cast<slf_v14_t2*>(stack_record + 0x0 + 0x8);  // src: GUESS (low)
     static_assert(sizeof(slf_v14_t2) <= 0x4, "splitlocal_fix: v16 overruns its retail slot");
-    rec0 = TES_GetLODMult(((char*)this) - 0x68);
+    rec0 = TES_GetLODMult(self);
     rec1 = 3;
     rec2 = 0x1010001;
     Struct_1401a83d0* vecA = (Struct_1401a83d0*)BSAutoQueuedResourceCollection_arrow_b3120(queueCollection);  // src: GUESS (low)
-    TESModel* ptrA = (TESModel*)(((char*)this) - 0x28);  // src: GUESS (low)
-    if (!baseMinus68)
+    TESModel* ptrA = &static_cast<TESModel&>(*self);  // src: GUESS (low)
+    if (!self)
         ptrA = 0;
     TESModelDB_TESQueuedHandles_AddRequest(vecA->queuedHandles, ptrA, &rec0);
     rec0 = 3;
     rec1 = 3;
     rec2 = 0x1010001;
     Struct_1401a83d0* vecB = (Struct_1401a83d0*)BSAutoQueuedResourceCollection_arrow_b3120(queueCollection);  // src: GUESS (low)
-    TESModelDB_TESQueuedHandles_AddRequest(vecB->queuedHandles, &this->data_80.tracerChance, &rec0);
-    Struct_140266630_subObj* subObj = (Struct_140266630_subObj*)this->model.data;  // src: GUESS (low)
+    TESModelDB_TESQueuedHandles_AddRequest(vecB->queuedHandles, &self->muzzleFlashModel, &rec0);
+    Struct_140266630_subObj* subObj = (Struct_140266630_subObj*)self->data_80.explosionType;  // src: GUESS (low)
     if (subObj)
         return (*(long long (**)(void*, void*, unsigned int, void*))(subObj->unk80)->unk20)(
             &subObj->unk80, queueCollection, queuePriority, queueSink);

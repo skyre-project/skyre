@@ -58,16 +58,15 @@ long long NiControllerSequence__IDTag::RegisterStreamables(NiStream* visitor /* 
     return ((long long (*)(void*, void*))(*(NiStream_vtbl**)visitor)->RegisterFixedString)(visitor, &fields->interpolatorID);
 }
 
-// sub_140f570a0  name: NiControllerSequence::IDTag::SaveBinary  // src: FO4_PDB (NiControllerSequence::IDTag::SaveBinary, Diaphora partial match (Local affinity, ratio 0.799), agrees with candidate rank 1)
-// sub_140f570a0: calls sub_140ee4990(a2, a1 + k) for k = 0..4, returning the last result.
-void* NiControllerSequence__IDTag::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
+// sub_140f570a0  name: NiControllerSequence::IDTag::LoadBinary  // src: FO4_PDB (NiControllerSequence::IDTag::SaveBinary, Diaphora partial match (Local affinity, ratio 0.799), agrees with candidate rank 1)
+void NiControllerSequence__IDTag::LoadBinary_140f570a0(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f570a0);
     void** slots /* src: GUESS (low) */ = (void**)this;
     kStream->LoadFixedString((long long*)slots);
     kStream->LoadFixedString((long long*)(slots + 1));
     kStream->LoadFixedString((long long*)(slots + 2));
     kStream->LoadFixedString((long long*)(slots + 3));
-    return kStream->LoadFixedString((long long*)(slots + 4));
+    kStream->LoadFixedString((long long*)(slots + 4));
 }
 
 // sub_140f57100  name: NiControllerSequence::IDTag::HandleDeprecatedExtraData  // src: LE_MAP (?HandleDeprecatedExtraData@IDTag@NiControllerSequence@@QAEXPAVNiStringPalette@@AAVNiStream@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -122,21 +121,17 @@ __int64 NiControllerSequence__IDTag::ClearValues() {
     NiControllerSequence__IDTag* slots /* src: GUESS (medium) */ = (NiControllerSequence__IDTag*)this;
     NiControllerSequence__IDTag* self = slots;
     char* tmp;  // src: GUESS (medium) string temp, filled by sub_140eb0f90 (BSFixedString ctor)
-    try {
-        // each slot gets a fresh string temp, released right after assignment
-        BSFixedString_MoveAssign(self, BSFixedString_ctor_b0f90(&tmp, nullptr));
-        ((cleanup_fn)BSFixedString_Release)(&tmp);
-        BSFixedString_MoveAssign(&self->propertyType, BSFixedString_ctor_b0f90(&tmp, nullptr));
-        ((cleanup_fn)BSFixedString_Release)(&tmp);
-        BSFixedString_MoveAssign(&self->ctlrType, BSFixedString_ctor_b0f90(&tmp, nullptr));
-        ((cleanup_fn)BSFixedString_Release)(&tmp);
-        BSFixedString_MoveAssign(&self->ctlrID, BSFixedString_ctor_b0f90(&tmp, nullptr));
-        ((cleanup_fn)BSFixedString_Release)(&tmp);
-        BSFixedString_MoveAssign(&self->interpolatorID, BSFixedString_ctor_b0f90(&tmp, nullptr));
-        return (__int64)((cleanup_fn)BSFixedString_Release)(&tmp);
-    } catch (...) {
-        throw;
-    }
+    // each slot gets a fresh string temp, released right after assignment
+    BSFixedString_MoveAssign(self, BSFixedString_ctor_b0f90(&tmp, nullptr));
+    ((cleanup_fn)BSFixedString_Release)(&tmp);
+    BSFixedString_MoveAssign(&self->propertyType, BSFixedString_ctor_b0f90(&tmp, nullptr));
+    ((cleanup_fn)BSFixedString_Release)(&tmp);
+    BSFixedString_MoveAssign(&self->ctlrType, BSFixedString_ctor_b0f90(&tmp, nullptr));
+    ((cleanup_fn)BSFixedString_Release)(&tmp);
+    BSFixedString_MoveAssign(&self->ctlrID, BSFixedString_ctor_b0f90(&tmp, nullptr));
+    ((cleanup_fn)BSFixedString_Release)(&tmp);
+    BSFixedString_MoveAssign(&self->interpolatorID, BSFixedString_ctor_b0f90(&tmp, nullptr));
+    return (__int64)((cleanup_fn)BSFixedString_Release)(&tmp);
 }
 
 // sub_140f5b430  name: NiControllerSequence::IDTag::IDTag  // src: GUESS (confidence: medium) (zeroes five BSFixedString slots, runs base init, then assigns five strings; Container::Grow caller s)
@@ -144,20 +139,16 @@ __int64 NiControllerSequence__IDTag::ClearValues() {
 char** NiControllerSequence__IDTag::IDTag() {
     SKD_FN(140f5b430);
     Struct_140f5b430_self* self /* src: GUESS (medium) */ = (Struct_140f5b430_self*)this;
-    try {
-        // Null the five string slots before the base init and the assignments below.
-        self->avObjectName = 0;
-        self->propertyType = 0;
-        self->ctlrType = 0;
-        self->ctlrID = 0;
-        self->interpolatorID = 0;
-        NiControllerSequence_IDTag_ClearValues(self);
-        BSFixedString_assign_b11e0(self, g_EmptyFS);
-        BSFixedString_assign_b11e0(&self->propertyType, g_EmptyFS);
-        BSFixedString_assign_b11e0(&self->ctlrType, g_EmptyFS);
-        BSFixedString_assign_b11e0(&self->ctlrID, g_EmptyFS);
-        return (char**)BSFixedString_assign_b11e0(&self->interpolatorID, g_EmptyFS);
-    } catch (...) {
-        throw;
-    }
+    // Null the five string slots before the base init and the assignments below.
+    self->avObjectName = 0;
+    self->propertyType = 0;
+    self->ctlrType = 0;
+    self->ctlrID = 0;
+    self->interpolatorID = 0;
+    NiControllerSequence_IDTag_ClearValues(self);
+    BSFixedString_assign_b11e0(self, g_EmptyFS);
+    BSFixedString_assign_b11e0(&self->propertyType, g_EmptyFS);
+    BSFixedString_assign_b11e0(&self->ctlrType, g_EmptyFS);
+    BSFixedString_assign_b11e0(&self->ctlrID, g_EmptyFS);
+    return (char**)BSFixedString_assign_b11e0(&self->interpolatorID, g_EmptyFS);
 }

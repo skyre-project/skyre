@@ -155,14 +155,14 @@ struct NiTransformInterpolator : public NiKeyBasedInterpolator {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiTransformInterpolator* CreateClone(char* extra /* src: GUESS (low) */); // sub_140f631d0
-    SKD_METHOD long long LoadBinary(BSStream* source /* src: GUESS (low) */); // sub_140f63410
+    SKD_METHOD void LoadBinary(BSStream* source /* src: GUESS (low) */); // sub_140f63410
     SKD_METHOD NiTransformInterpolator* Construct_140f63730(NiTransformData* data /* src: GUESS (medium) */); // sub_140f63730
     SKD_METHOD NiTransformInterpolator* Construct_140f637d0(void* src /* src: GUESS (medium) */); // sub_140f637d0
     SKD_METHOD unsigned int Update1(float time /* src: GUESS (medium) */, NiNode* ctx /* src: GUESS (low) */, char* outRec /* src: GUESS (medium) */);  // sub_140f63840
     SKD_METHOD char GetActiveTimeRange(float* minOut /* src: GUESS (medium) */, float* maxOut /* src: GUESS (medium) */);           // sub_140f64090
     SKD_METHOD NiTransformInterpolator* DeletingDtor(unsigned int flags);       // sub_140f64470
     SKD_METHOD unsigned int CopyMembers(NiTransformInterpolator* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */); // sub_140f63370
-    static SKD_METHOD NiTransformInterpolator* CreateObject(); // sub_140f63620
+    static __declspec(noinline) NiTransformInterpolator* CreateObject(); // sub_140f63620
     SKD_METHOD uint16_t GetKeyCount_140f63a90(uint16_t channel /* src: GUESS (medium) */); // sub_140f63a90
     SKD_METHOD uint32_t GetKeyType_140f63ae0(uint16_t index); // sub_140f63ae0
     SKD_METHOD unsigned int GetKeyContent_140f63b30(uint16_t keyCode /* src: GUESS (medium) */); // sub_140f63b30

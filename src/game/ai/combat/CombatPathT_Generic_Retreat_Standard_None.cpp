@@ -1,6 +1,7 @@
 // CombatPathT_Generic_Retreat_Standard_None -- class file (docs/code-layout.md): methods REHOMED from src/game/ai/combat/CombatPathT/CombatPathT_p4.cpp by our tools:
 // retail proves their `this` is a CombatPathT_Generic_Retreat_Standard_None (it reaches members CombatPathT_Generic_Retreat_Standard_None has beyond its CombatPathT part, or passes
 // `this` to such a method). Methods of CombatPathT's class files keep their address tags and SKD_FN markers.
+#include "combat_type_hashes.h"
 #include "polymorphic_object.h"
 #include "types/CombatPathingRequestGeneric.h"
 #include "types/MemoryManager.h"
@@ -100,25 +101,6 @@ extern "C" void CombatPath_dtor_d8c20(unsigned long long* self);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_14195b4c0[];
 extern "C" CombatPathingRequest* CombatPathingRequest_ctor_e4d90(void** self);  // 1408e4d90
-extern "C" unsigned BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" unsigned CombatNavmeshSearch_GetSearchPolicy(void);  // 140861130
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" unsigned CombatPathingGoalPolicyRetreat_GetClassType(void);  // 140889a80
-extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_143254fc8;
-extern "C" int DAT_143254fc4;
-extern "C" int DAT_143254fd8;
-extern "C" int DAT_143254fd4;
-extern "C" int DAT_143254ec8;
-extern "C" int DAT_143254ec4;
-namespace {
-struct EhScope {
-    volatile int sink;
-    EhScope() : sink(0) {}
-    ~EhScope() { sink = 1; }
-};
-}
 extern "C" char* PathingStreamLoadGame_ctor(char* a, char* b);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void** a);  // 1407abb00
 extern "C" void CombatPath_Queue(CombatPath* self);  // 1408d8fd0
@@ -240,35 +222,7 @@ void* CombatPathT_Generic_Retreat_Standard_None::CreatePathingRequest() {
 // sub_14088ab70: lazily-initialised combat-path hash cache (thread-safe static guards, TLS generation check)
 unsigned CombatPathT_Generic_Retreat_Standard_None::GetRuntimeTypeHash() {
     SKD_FN(14088ab70);
-    EhScope scope;
-    // per-thread TLS block; the generation slot is compared against each guard
-    int* tlsGen = (int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x2a08);  // src: GUESS (medium)
-    if (CombatPathT_GetTypeHash_guard > *tlsGen) {
-        crt_Init_thread_header(&CombatPathT_GetTypeHash_guard);
-        if (CombatPathT_GetTypeHash_guard == -1) {
-            if (CombatPathT_GetTypeHash_guard_2 > *tlsGen) {
-                crt_Init_thread_header(&CombatPathT_GetTypeHash_guard_2);
-                if (CombatPathT_GetTypeHash_guard_2 == -1) {
-                    unsigned reqHash = BSCRC32_Hash("CombatPathRequestHover");  // src: GUESS (medium)
-                    unsigned mixedHash = CombatPathingGoalPolicyRetreat_GetClassType() ^ reqHash;  // src: GUESS (low)
-                    CombatPathT_GetTypeHash_static_int = CombatNavmeshSearch_GetSearchPolicy() ^ mixedHash;
-                    crt_Init_thread_footer(&CombatPathT_GetTypeHash_guard_2);
-                }
-            }
-            int hoverHash = CombatPathT_GetTypeHash_static_int;  // src: GUESS (medium)
-            if (CombatPathT_GetObjectType_d6ff0_guard > *tlsGen) {
-                crt_Init_thread_header(&CombatPathT_GetObjectType_d6ff0_guard);
-                if (CombatPathT_GetObjectType_d6ff0_guard == -1) {
-                    CombatPathT_GetObjectType_d6ff0_static_int = BSCRC32_Hash("CombatPathDestinationNone");
-                    crt_Init_thread_footer(&CombatPathT_GetObjectType_d6ff0_guard);
-                }
-            }
-            int noneHash = CombatPathT_GetObjectType_d6ff0_static_int;  // src: GUESS (medium)
-            g_CombatPathT_GetObjectType_8ab70_int = hoverHash ^ noneHash ^ (int)BSCRC32_Hash("CombatPathT");
-            crt_Init_thread_footer(&CombatPathT_GetTypeHash_guard);
-        }
-    }
-    return g_CombatPathT_GetObjectType_8ab70_int;
+    return CombatPathRetreatNoneType(true);
 }
 // sub_14088bda0  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@)
 long long CombatPathT_Generic_Retreat_Standard_None::Load_14088bda0(BGSLoadGameBuffer* reader /* src: GUESS (low) */) {

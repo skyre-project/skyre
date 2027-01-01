@@ -1,10 +1,12 @@
 // TESKey: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESKey.h
+#include "default_objects.h"
 #include "types/TESObjectMISC.h"
 #include "types/TESKey.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 struct BGSDefaultObjectManager;
 struct TESForm;
 struct TESObjectMISC;
@@ -20,18 +22,9 @@ extern "C" char DAT_1418127b0[];
 extern "C" char DAT_1418127d8[];
 extern "C" char DAT_141812800[];
 extern "C" char DAT_141812828[];
-extern "C" void TESForm_ClearData();  // 1401e36b0
+extern "C" void TESForm_ClearData() throw(...);  // 1401e36b0
 extern "C" void* TESObjectMISC_dtor_86830(TESObjectMISC* self);  // 140286830
-extern "C" int DAT_14219deb8;
-extern "C" unsigned int DAT_14369a278;
-extern "C" char DAT_14219d180[];
-extern "C" char DAT_14219de01;
-extern "C" long long DAT_14219d7a8;
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void dtor_14173c080(void);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140270cb0  name: TESKey::TESKey  // src: LE_MAP (??0TESKey@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -56,7 +49,7 @@ TESKey* TESKey::Construct() {
 
 // sub_140270d70  name: TESKey::~TESKey  // src: LE_MAP (??1TESKey@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140270d70: multi-base ctor; stores 10 vtable pointers, calls base init, tail-calls sub_140286830(this).
-void* TESKey::Destruct() {
+void* TESKey::Destruct() noexcept {
     SKD_FN(140270d70);
     // Each secondary base's vtable pointer is stored at its subobject offset.
     (*(void**)this) = TESKey_vftable;
@@ -69,11 +62,7 @@ void* TESKey::Destruct() {
     (*(void**)&static_cast<BGSMessageIcon&>(*this)) = TESKey_vftable_BGSMessageIcon;
     (*(void**)&static_cast<BGSPickupPutdownSounds&>(*this)) = TESKey_vftable_BGSPickupPutdownSounds;
     (*(void**)&static_cast<BGSKeywordForm&>(*this)) = TESKey_vftable_BGSKeywordForm;
-    try {
-        TESForm_ClearData();
-    } catch (...) {
-        throw;
-    }
+    TESForm_ClearData();
     return TESObjectMISC_dtor_86830(this);
 }
 
@@ -81,15 +70,8 @@ void* TESKey::Destruct() {
 // sub_140270e20: TLS-gated one-time init of a static object (ctor + atexit dtor), returns cached qword.
 long long TESKey::GetDefaultKeyword_140270e20() {
     SKD_FN(140270e20);
-    if (Papyrus_ObjectReference_Say_guard > *(int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x2A08)) {
-        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-        if (Papyrus_ObjectReference_Say_guard == -1) {
-            BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-            crt_atexit(dtor_14173c080);
-            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-        }
-    }
-    return g_TESKey_GetDefaultKeyword_flag ? g_TESKey_GetDefaultKeyword_qword : 0;
+    BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
+    return defaults->objectInit[DefaultObject::kKeywordTypeKey] ? (long long)defaults->objects[DefaultObject::kKeywordTypeKey] : 0;
 }
 
 // sub_140270f50  name: TESKey::~TESKey  // src: COMMONLIB (vtable slot 0x0: ~TESKey() override)

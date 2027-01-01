@@ -101,7 +101,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 struct NiStream;
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* stream /* src: GUESS (medium) */);  // 140ee5390
-extern "C" __int64 bhkSerializable_SaveBinary(bhkSerializable* self, NiStream* stream);  // 1410827d0
+extern "C" void bhkSerializable_SaveBinary(bhkSerializable* self, NiStream* stream);  // 1410827d0
 extern "C" void* bhkAction_dtor_93160(bhkAction* self);  // 141093160
 extern "C" char DAT_1418654c8[];
 extern "C" int DAT_143337a50;
@@ -159,7 +159,6 @@ bhkUnaryAction* bhkUnaryAction::DeletingDtor_1403f9410(unsigned int deleteFlags 
 }
 
 // sub_141090a30  name: bhkUnaryAction::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_141090a30: calls two helpers, dispatches vtbl+0x178 on self, zeroes result+8, returns result.
 void bhkUnaryAction::LoadBinary(NiStream* stream) {
     SKD_FN(141090a30);
     NiStream_ReadLinkID((char*)stream);
@@ -172,7 +171,6 @@ void bhkUnaryAction::LoadBinary(NiStream* stream) {
 }
 
 // sub_141090a80  name: bhkUnaryAction::LinkObject  // src: COMMONLIB (vtable slot 0x19: void LinkObject(NiStream& a_stream) override)
-// sub_141090a80: vfunc+0x178 out-slot lookup, conditional copy of sub_140ee5390(a2)->+0x10 into v4+8, tail-call sub_141082780.
 void bhkUnaryAction::LinkObject(NiStream* stream) {
     SKD_FN(141090a80);
     Opaque_141090a80_outSlot* outSlot;  // src: GUESS (low)
@@ -185,10 +183,8 @@ void bhkUnaryAction::LinkObject(NiStream* stream) {
 }
 
 // sub_141090af0  name: bhkUnaryAction::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_141090af0: walk a1->+0x10->+0x30->+0x18 (null-safe), call a2 vtbl+0x60 with it, then tail-call sub_1410827d0((bhkSerializable*)a1, (NiStream*)a2).
 void bhkUnaryAction::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(141090af0);
-    // walks referencedObject->+0x30->+0x18, null-checked at each step
     hkReferencedObject* referencedObject = this->referencedObject;
     Struct_141090af0* inner = 0;  // src: GUESS (low)
     NiObject* linkTarget = 0;  // src: GUESS (medium)

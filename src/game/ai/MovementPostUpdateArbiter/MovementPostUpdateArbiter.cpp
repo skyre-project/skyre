@@ -11,6 +11,7 @@
 #include "types/PathingStreamLoadGame.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_14121be20_DAT_1420d4398: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -198,15 +199,15 @@ void MovementPostUpdateArbiter::LoadGame(PathingStreamLoadGame* arStream /* name
 // translated/rotated offset vector into a2: a2 = a1[9..11] + (M_a . M_b-weighted terms) * a1[5] * a1[0xf].
 void MovementPostUpdateArbiter::GetPredictedLocation(float* dst /* src: GUESS (low) */) {
     SKD_FN(14121be20);
-    MovementPostUpdateArbiter* src /* src: GUESS (low) */ = this;
+    const WholeObject<MovementPostUpdateArbiter, 0x18> self(this);  // called through the IMovementQueryDeltas part at 18
     M3 A, B;  // src: GUESS (medium) rotation matrices built from Euler angles
-    dst[0] = src->stateMovementRotationY;
-    dst[1] = src->stateMovementRotationZ;
-    dst[2] = src->stateMovementSpeed;
-    MovementUtils_ComputeRotationFromEulerAngles(src->stateRotationSpeedZ, src->stateRotationSpeedX, src->stateRotationSpeedY, &A);
-    MovementUtils_ComputeRotationFromEulerAngles(*(float*)&src->movementState, *(float*)&src->_refCount, ((float*)src)[3], &B);
-    float scaleA = ((float*)&src->movementState)[1];  // src: GUESS (medium) scale applied to both outputs
-    float scaleB = src->stateLastLocationX;  // src: GUESS (medium) second scale applied to both outputs
+    dst[0] = self->stateLastLocationX;
+    dst[1] = self->stateLastLocationY;
+    dst[2] = self->stateLastLocationZ;
+    MovementUtils_ComputeRotationFromEulerAngles(self->stateLastOrientation.z, self->stateLastOrientation.x, self->stateLastOrientation.y, &A);
+    MovementUtils_ComputeRotationFromEulerAngles(self->stateMovementRotationZ, self->stateMovementRotationX, self->stateMovementRotationY, &B);
+    float scaleA = self->stateMovementSpeed;  // src: GUESS (medium) scale applied to both outputs
+    float scaleB = self->stateLastFrameDelta;  // src: GUESS (medium) second scale applied to both outputs
     float weight = ((Struct_14121be20_DAT_1420d4398*)fTweeningMaxPercentSpeedDelta_Pathfinding)->x, c1 = ((Struct_14121be20_DAT_1420d4398*)fTweeningMaxPercentSpeedDelta_Pathfinding)->y, c2 = ((Struct_14121be20_DAT_1420d4398*)fTweeningMaxPercentSpeedDelta_Pathfinding)->z;  // src: GUESS (medium) constant (0,1,0) components
     const float* matA = A.m;  // src: GUESS (medium) rotation matrix A
     const float* matB = B.m;  // src: GUESS (medium) rotation matrix B

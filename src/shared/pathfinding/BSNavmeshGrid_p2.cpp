@@ -12,6 +12,7 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 #include "types/_nested.h"
+#include "new_object.h"
 namespace {
 // Struct_1411ddaa0_raw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411ddaa0_raw {
@@ -24,9 +25,7 @@ extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int el
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void BSTArray_dtor_de8a0(void* p);  // 1411de8a0
-extern "C" void BSTArray_ctor_de870(void* p);  // 1411de870
 namespace {
 typedef void (*VisFn)(void*, void*);
 __forceinline void vcall(void* obj, int idx, void* p /* src: GUESS (medium) visit payload */) {
@@ -35,6 +34,8 @@ __forceinline void vcall(void* obj, int idx, void* p /* src: GUESS (medium) visi
 }
 struct MemoryManager;
 extern "C" bool BSTArray_unsigned_short_Assign(void* dst, void* src);  // 1404bef40
+
+MADE_BY_ARRAY(BSTArray, 0x18, 1411de870, 1411de8a0);
 
 // sub_1411ddaa0  name: BSNavmeshGrid::Read  // src: FO4_PDB (?Read@BSNavmeshGrid@@QEAAXAEAVBSPathingStreamRead@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.4, gap 9.3)
 // Visitor-driven rebuild of the 0x18-byte element table at this+0x28 (count squared, sized by this[0]).
@@ -63,21 +64,7 @@ void BSNavmeshGrid::Read(PathingStreamMasterFileRead* visitor /* src: GUESS (med
         unsigned count = self->gridSize * self->gridSize;  // src: GUESS (medium) square of self[0]
         u64 remaining = count;  // src: GUESS (medium) loop counter
         u64 visited = remaining;  // src: GUESS (medium) out-param of visitor
-        u64 hi;  // src: GUESS (high) high half of 128-bit product
-        unsigned long long lo = _umul128(remaining, 0x18ULL, &hi);
-        u64 bytes = hi ? ~0ULL : lo;  // src: GUESS (medium) saturated byte size
-        unsigned long long allocSize = bytes + 8;  // src: GUESS (medium) size including count header
-        if (allocSize < bytes) allocSize = ~0ULL;
-
-        Struct_1411ddaa0_raw* raw = (Struct_1411ddaa0_raw*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium) raw allocation
-        char* newElems;  // src: GUESS (medium) new element table base
-        if (raw) {
-            raw->count = remaining;
-            newElems = (char*)&raw->elements;
-            EHVectorConstructorIterator(newElems, 0x18, remaining, BSTArray_ctor_de870, BSTArray_dtor_de8a0);
-        } else {
-            newElems = nullptr;
-        }
+        char* newElems = (char*)new made::BSTArray[remaining];  // src: GUESS (medium) new element table base
         (*(char**)&self->gridData) = newElems;
 
         if (count) {
@@ -153,22 +140,7 @@ void BSNavmeshGrid::CopyTo(void* dstHeader__p) {
 
     unsigned count = dstHeader->gridSize * dstHeader->gridSize;  // src: GUESS (medium) element count is dim squared
     u64 remaining = count;  // src: GUESS (medium) countdown for copy loop
-    u64 hi;
-    unsigned long long lo = _umul128(0x18ULL, remaining, &hi);
-    u64 bytes = hi ? 0xFFFFFFFFFFFFFFFFULL : lo;  // src: GUESS (medium) saturated byte size
-    u64 allocSize = bytes + 8;  // src: GUESS (medium) includes count prefix
-    if (allocSize < bytes)
-        allocSize = 0xFFFFFFFFFFFFFFFFULL;
-
-    unsigned long long* rawBlock = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium) MemoryManager allocation
-    char* newArray;  // src: GUESS (low)
-    if (rawBlock) {
-        *rawBlock = count;
-        newArray = (char*)(rawBlock + 1);
-        EHVectorConstructorIterator(newArray, 0x18, count, BSTArray_ctor_de870, BSTArray_dtor_de8a0);  // src: GUESS (low)
-    } else {
-        newArray = 0;
-    }
+    char* newArray = (char*)new made::BSTArray[count];  // src: GUESS (low)
     (*(void**)&dstHeader->gridData) = newArray;
     if (count) {
         do {

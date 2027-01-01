@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "types/BSScript__ObjectBindPolicy.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct BSScript__Object;
 struct BSScript__ObjectTypeInfo;
@@ -76,7 +77,7 @@ struct RecGuard {
         long long v = p;
         if (v && !BSScript_Object_DecRef((BSScript__Object*)v)) {
             BSScript_Object_Dtor((Rec*)v);
-            MemoryManager::Instance().Deallocate((void*)v, false);
+            FreeGameBlock((void*)v);
         }
     }
 };

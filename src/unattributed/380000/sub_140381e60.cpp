@@ -1,8 +1,10 @@
 // name: OnAmiiboTouch_Execute  // src: EXE (script command table entry 142095ba0 "OnAmiiboTouch": its execute function)
 // Parses 4 script parameters and dispatches an event to DAT_1421a04e0 after lazy init.
+#include "types/ScriptEventSourceHolder.h"
 #include "types/SCRIPT_PARAMETER.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 // Opaque_140381e60_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140381e60_ctx;
@@ -23,15 +25,7 @@ struct EventData {
 extern "C" void* ScriptEventSourceHolder_ctor(void* self);  // 1401acfc0
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, long long a4, long long a5, char* script, char* ctx, ...);  // 140344ca0
 extern "C" void BSTEventSource_Notify_84ef0(Source* src, void* evt);  // 140384ef0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void AtExit_EventSourceHolder();  // 14173f650
 
-extern "C" char DAT_14219f250[];
-extern "C" char DAT_1421a04e0[];
-extern "C" int DAT_1421a0590;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" bool sub_140381e60(SCRIPT_PARAMETER* params /* src: GUESS (medium) */,  // first arg passed to ParseParameters
                               char* data /* src: GUESS (medium) */,  // second arg passed to ParseParameters
@@ -50,14 +44,7 @@ extern "C" bool sub_140381e60(SCRIPT_PARAMETER* params /* src: GUESS (medium) */
         return false;
 
     // Lazy one-time init of the event table guarded by DAT_1421a0590.
-    if (BookMenu_InitBook_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BookMenu_InitBook_guard);
-        if (BookMenu_InitBook_guard == -1) {
-            ScriptEventSourceHolder_ctor(g_ScriptEventSourceHolder);
-            crt_atexit(AtExit_EventSourceHolder);
-            crt_Init_thread_footer(&BookMenu_InitBook_guard);
-        }
-    }
+    ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
 
     EventData evt;
     evt.f0 = param0;
@@ -65,6 +52,6 @@ extern "C" bool sub_140381e60(SCRIPT_PARAMETER* params /* src: GUESS (medium) */
     evt.f6 = param2;
     evt.f8 = 0;
     evt.fC = param3;
-    BSTEventSource_Notify_84ef0((Source*)g_OnAmiiboTouch_Execute_pSource, &evt);
+    BSTEventSource_Notify_84ef0((Source*)&static_cast<BSTEventSourceT<TESAmiiboTouchEvent>&>(*events), &evt);
     return true;
 }

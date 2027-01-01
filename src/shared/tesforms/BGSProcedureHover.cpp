@@ -1,5 +1,6 @@
 // BGSProcedureHover: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureHover.h
+#include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
 #include "types/BGSProcessContext.h"
 #include "mem_context.h"
@@ -13,7 +14,6 @@
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
 #include <intrin.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <windows.h>
 #include <string.h>
 #include <stdint.h>
@@ -30,6 +30,7 @@
 #include "global_names.h"  // global names
 #include "creator_managers.h"
 
+extern "C" void* BSFixedString_ctor_b0f90(void* string, const char* text);  // 140eb0f90
 namespace {
 // Struct_140474830_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140474830_a2 {
@@ -101,17 +102,10 @@ extern "C" char DAT_1418cd320[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // Opaque_140474c00_factoryRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140474c00_factoryRef;
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(ProcedureFactory::CreatorMap* self, clib::BSFixedString* key, long long* value);
 struct BSStringPool__Entry;
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_AutoRegisterFactory_8b7a0(void);  // 14178b7a0
 extern "C" char DAT_1431ec858[];
-extern "C" int DAT_1431ec868;
-extern "C" void* DAT_1420b1778;
 extern "C" char DAT_1418cd520[];
-extern "C" unsigned int DAT_14369a278;
 namespace {
 struct Tmp {
     char* p;
@@ -441,34 +435,16 @@ BGSProcedureHover* BGSProcedureHover::DeletingDtor(unsigned int flags /* src: GU
 // sub_140474c00  name: BGSProcedureHover::InitSDM  // src: LE_MAP (?InitSDM@BGSProcedureHover@@SAXXZ, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_140474c00: TLS-guarded one-time init of BGSProcedureHover factory table and AutoRegister creator.
 // static
-int BGSProcedureHover::InitSDM() {
+void BGSProcedureHover::InitSDM() {
     SKD_FN(140474c00);
-    int threadGen;  // src: GUESS (low) (generation value read from per-thread slot)
-    char* creatorOut;  // src: GUESS (low) (output slot filled by sub_14045c9f0)
     {
         Tmp tmpName;  // src: GUESS (medium) (temporary string destroyed at scope exit)
         char** strRef = (char**)BSFixedString_ctor_b0f90((char**)&tmpName, "Hover");  // src: GUESS (medium) (string literal "Hover")
         BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureHoverParamTypes_ProcedureTypeName, (char*)strRef);
     }
     // Per-thread block from the TEB TLS array (gs:0x58), indexed by DAT_14369a278.
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (high) (gs:0x58 TLS access)
-    int* threadGenPtr = &tlsBase->initThreadEpoch;  // src: GUESS (medium) (per-thread counter at +0x2a08)
-    threadGen = *threadGenPtr;
     // Guard pattern: the -1 sentinel marks the one-time init as complete.
-    if (BGSProcedureHover_InitSDM_guard > threadGen) {
-        crt_Init_thread_header(&BGSProcedureHover_InitSDM_guard);
-        if (BGSProcedureHover_InitSDM_guard == -1) {
-            creator_managers::Procedures* procedures = creator_managers::Procedures::GetSingleton();
-            Opaque_140474c00_factoryRef* factoryRef = (Opaque_140474c00_factoryRef*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_16;  // src: GUESS (low) (address of factory global)
-            ((unsigned long long (*)(long long, long long*, long long*, long long*))BSTScatterTable_InsertOrAssign_5c9f0)(
-                (long long)&procedures->creators, (long long*)BGSProcedureTyped_BGSProcedureBase_kProcedureHoverParamTypes_ProcedureTypeName, (long long*)&factoryRef, (long long*)&creatorOut);
-            g_AutoRegisterFactory_BSFixedString_IProcedure_256_16 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_16;
-            crt_atexit(AtExit_AutoRegisterFactory_8b7a0);
-            crt_Init_thread_footer(&BGSProcedureHover_InitSDM_guard);
-            return threadGen;  // src: GUESS (low)
-        }
-    }
-    return threadGen;  // src: GUESS (low)
+    static ProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureHoverParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_16);
 }
 
 // sub_140474d60  name: BGSProcedureHover::ProcessHigh  // src: LE_MAP (?ProcessHigh@BGSProcedureHover@@IBEXAAVBGSProcessContext@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

@@ -15,36 +15,23 @@
 #include "ref28_spin_guards.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 // Opaque_14121a870_src2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14121a870_src2;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" char* ZeroInit_0x78(char* a);  // 141218830
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);  // 14173dc40
 extern "C" void BSFixedString_dtor(void* self);  // 1401c69f0
 extern "C" char vtbl_141ac4c50[];
-extern "C" char DAT_141b58020[];
-extern "C" void* DAT_14219e540;
-extern "C" int DAT_14219e548;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct FixedStrMember {
     void* data;
     __forceinline FixedStrMember() {
-        if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-            if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-                BSFixedString_ctor_b0f90((char**)&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-                crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
-                crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-            }
-        }
-        BSFixedString_ctor_b1040(&data, &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
+        BSFixedString* emptyString = QEmptyString<BSFixedString>();
+        BSFixedString_ctor_b1040(&data, (void* const*)emptyString);
     }
     ~FixedStrMember() {
         BSFixedString_dtor(this);

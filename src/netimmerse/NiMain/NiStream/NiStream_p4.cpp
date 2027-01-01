@@ -73,28 +73,8 @@ struct Struct_140ee4480_self {
 static_assert(sizeof(Struct_140ee4480_self) == 0x2F8, "Struct_140ee4480_self layout");
 }
 // sub_140ee45a0: if state(+0x2d8)==4, call sub_140eaffc0(+0x2f0) and set state=1; returns callee result.
-namespace {
-// Struct_140ee45a0_self: a record only this function uses, as far as it is known; src: SHAPE (used as NiStream by the code it comes from or goes to, field names from there)
-struct Struct_140ee45a0_self {
-    unsigned char _pad_0[0x2D8];
-    int backgroundLoadStatus;  // 2D8
-    unsigned char _pad_2DC[0x14];
-    void* backgroundThread;  // 2F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ee45a0_self) == 0x2F8, "Struct_140ee45a0_self layout");
-}
 extern "C" unsigned int NiThread_Resume_Thunk(void*);  // 140eaffc0
 // sub_140ee45e0: state at +0x2D8 (4 -> call sub_140eaffc0(+0x2F0), 1 -> nothing); sets state to 2; returns prior/callee eax (src: GUESS (low))
-namespace {
-// Struct_140ee45e0_self: a record only this function uses, as far as it is known; src: SHAPE (used as NiStream by the code it comes from or goes to, field names from there)
-struct Struct_140ee45e0_self {
-    unsigned char _pad_0[0x2D8];
-    unsigned int backgroundLoadStatus;  // 2D8
-    unsigned char _pad_2DC[0x14];
-    void* backgroundThread;  // 2F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ee45e0_self) == 0x2F8, "Struct_140ee45e0_self layout");
-}
 // Opaque_140ee4790_source: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ee4790_source;
 extern "C" char DAT_1417f5da0[];
@@ -115,7 +95,6 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int
 extern "C" __declspec(thread) char* tls_linkIDs;
 // module TLS +0x9c0
 namespace {
-typedef int (*ReadFn)(void*, void*, int, int*, int);
 struct Functor {
     void* vtbl;
     void* owner;
@@ -212,7 +191,7 @@ struct Registry {
 struct PostArray {
     void* vptr;
     void* data;
-    unsigned size;
+    unsigned size;  // src: GUESS (medium)
     unsigned cap;
     static void* operator new(size_t) { return MMAlloc(0x18); }
     static void operator delete(void*) noexcept {}
@@ -254,28 +233,8 @@ static_assert(sizeof(Struct_140ee70c0_parent) == 0x128, "Struct_140ee70c0_parent
 }
 extern "C" long long NiStream_SetSelectiveUpdateFlagsTTTFRecursive(NiStream* context /* src: GUESS (medium) */, void* node /* src: GUESS (medium) */);
 // sub_140ee7140: two indirect stream-style calls on a1->0x298 accumulating byte counts into obj+8, then NUL-terminates a2 at the returned offset.
-namespace {
-// Struct_140ee7140_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ee7140_stream {
-    unsigned char _pad_0[0x8];
-    int currentPosition;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* readFn;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ee7140_stream) == 0x18, "Struct_140ee7140_stream layout");
-}
 extern "C" __declspec(dllimport) int strcat_s(char* dst, unsigned long long n, const char* src);
 extern "C" char DAT_141a47478[];
-namespace {
-// Struct_140ee7ab0_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ee7ab0_stream {
-    unsigned char _pad_0[0x8];
-    unsigned int bytesWritten;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0xC];
-    void* writeProc;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ee7ab0_stream) == 0x20, "Struct_140ee7ab0_stream layout");
-}
 namespace {
 // Struct_140ee7ab0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of NiStream at the same offsets
@@ -337,24 +296,12 @@ struct Struct_140ee8040_base {
 static_assert(sizeof(Struct_140ee8040_base) == 0x2A8, "Struct_140ee8040_base layout");
 }
 // sub_140ee8830: forwards a2 to obj->fn(+0x18) with flag=1, accumulates result into obj+8, returns it.
-// Opaque_140ee8830_arg: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ee8830_arg;
-namespace {
-// Struct_140ee8830_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ee8830_target {
-    unsigned char _pad_0[0x8];
-    int position;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0xC];
-    void* writeFn;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ee8830_target) == 0x20, "Struct_140ee8830_target layout");
-}
 
 // sub_140ee3ed0  name: NiStream::RemoveChild  // src: GUESS (confidence: low) (linear pointer search over a counted array, removes the match via sub_140ee9eb0, then releases its r)
 // sub_140ee3ed0: find element in array, remove it via sub_140ee9eb0, and release ref
 void NiStream::RemoveChild(void* target__p) {
     SKD_FN(140ee3ed0);
-    NiStream* self = (NiStream*)this;
+    NiStream* self = (NiStream*)this;  // src: GUESS (medium)
     Opaque_140ee3ed0_target* target /* src: GUESS (medium) */ = (Opaque_140ee3ed0_target*)target__p;
     unsigned int idx = 0;  // src: GUESS (medium)
     unsigned int count = self->topObjects.freeIdx;  // src: GUESS (medium)
@@ -441,11 +388,10 @@ unsigned int NiStream::UpdateLoadStateAndGetProgress(void* outRatios__p) {
 // sub_140ee45a0: if state(+0x2d8)==4, call sub_140eaffc0(+0x2f0) and set state=1; returns callee result.
 unsigned int NiStream::ProcessPendingStateCompletion() {
     SKD_FN(140ee45a0);
-    Struct_140ee45a0_self* self /* src: GUESS (high) */ = (Struct_140ee45a0_self*)this;
     unsigned int calleeResult;  // src: GUESS (high)
-    if (self->backgroundLoadStatus == 4) {
-        calleeResult = NiThread_Resume_Thunk(self->backgroundThread);
-        self->backgroundLoadStatus = 1;
+    if ((int)this->backgroundLoadStatus == 4) {
+        calleeResult = NiThread_Resume_Thunk(this->loadThread);
+        this->backgroundLoadStatus = 1;
     }
     return calleeResult;  // src: GUESS (low)
 }
@@ -454,13 +400,12 @@ unsigned int NiStream::ProcessPendingStateCompletion() {
 // sub_140ee45e0: state at +0x2D8 (4 -> call sub_140eaffc0(+0x2F0), 1 -> nothing); sets state to 2; returns prior/callee eax (src: GUESS (low))
 unsigned NiStream::Deactivate() {
     SKD_FN(140ee45e0);
-    Struct_140ee45e0_self* self /* src: GUESS (medium) */ = (Struct_140ee45e0_self*)this;
-    unsigned state = self->backgroundLoadStatus;  // src: GUESS (high) prior state, returned to caller
+    unsigned state = this->backgroundLoadStatus;  // src: GUESS (high) prior state, returned to caller
     if (state == 4) {
-        state = NiThread_Resume_Thunk(self->backgroundThread);
-        self->backgroundLoadStatus = 2;
+        state = NiThread_Resume_Thunk(this->loadThread);
+        this->backgroundLoadStatus = 2;
     } else if (state == 1) {
-        self->backgroundLoadStatus = 2;
+        this->backgroundLoadStatus = 2;
     }
     return state;  // src: GUESS (low)
 }
@@ -577,26 +522,22 @@ __int64 NiStream::SetNumberOfLinkIDs(unsigned value /* src: GUESS (medium) */) {
     SKD_FN(140ee5430);
     void* reserved /* src: GUESS (low) */ = this;
     (void)reserved;
-    try {
-        unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
-        char* tlsArray = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-        Struct_140ee5430_threadData* threadData = (Struct_140ee5430_threadData*)*(char**)(tlsArray + 8ull * tlsSlot);  // src: GUESS (medium)
-        Struct_140ee5430_scrap_2* scrap = (Struct_140ee5430_scrap_2*)threadData->scrap;  // src: GUESS (medium)
-        ScrapFunctor functor;  // src: GUESS (medium)
-        functor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        functor.p = (char*)scrap;
-        // BSTArray slot reservation (sub_140ce0a20); 0xFFFFFFFF signals failure
-        unsigned index = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&((Struct_140ee5430_scrap_3*)scrap)->count, &functor, scrap->capacity, 4);  // src: GUESS (medium)
-        __int64 result = index;  // src: GUESS (medium)
-        if (index != 0xFFFFFFFFu) {
-            Opaque_140ee5430_items* items = (Opaque_140ee5430_items*)scrap->items;  // src: GUESS (medium)
-            result = (__int64)items;
-            ((unsigned*)items)[index] = value;
-        }
-        return result;
-    } catch (...) {
-        throw;
+    unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
+    char* tlsArray = (char*)__readgsqword(0x58);  // src: GUESS (medium)
+    Struct_140ee5430_threadData* threadData = (Struct_140ee5430_threadData*)*(char**)(tlsArray + 8ull * tlsSlot);  // src: GUESS (medium)
+    Struct_140ee5430_scrap_2* scrap = (Struct_140ee5430_scrap_2*)threadData->scrap;  // src: GUESS (medium)
+    ScrapFunctor functor;  // src: GUESS (medium)
+    functor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    functor.p = (char*)scrap;
+    // BSTArray slot reservation (sub_140ce0a20); 0xFFFFFFFF signals failure
+    unsigned index = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&((Struct_140ee5430_scrap_3*)scrap)->count, &functor, scrap->capacity, 4);  // src: GUESS (medium)
+    __int64 result = index;  // src: GUESS (medium)
+    if (index != 0xFFFFFFFFu) {
+        Opaque_140ee5430_items* items = (Opaque_140ee5430_items*)scrap->items;  // src: GUESS (medium)
+        result = (__int64)items;
+        ((unsigned*)items)[index] = value;
     }
+    return result;
 }
 
 // sub_140ee54b0  name: NiStream::GetGroupFromID  // src: FO4_PDB (NiStream::GetGroupFromID, confidence: high; stands at the same place in 2 paired functions; 6 neighbours of the same source file paired; size 0.7; callees same 0, other 0)
@@ -677,10 +618,8 @@ bool NiStream::LoadHeader_140ee5ab0() {
         return false;
     }
     VC<void>(s->in, SlotOf(NiBinaryStream, set_endian_swap), 0);  // class: GUESS (confidence: medium) (read, not recorded)
-    Stream* in = s->in;
     unsigned* ver = &s->version;
-    int readTmp = 4;  // src: GUESS (medium) read-size scratch passed to Rd
-    Rd(in, ver, 4, (unsigned*)&readTmp);
+    NiStreamLoadBinary(*s->in, *ver);
     unsigned fileVersion = s->version;  // src: GUESS (medium) file version read from header
     if (fileVersion < NiStream_ms_uiNifMinVersion) {
         s->err = 3;
@@ -694,9 +633,7 @@ bool NiStream::LoadHeader_140ee5ab0() {
     }
     s->flag20d = 1;
     if (fileVersion >= 0x14000003) {
-        Stream* endianStream = s->in;
-        readTmp = 1;
-        Rd(endianStream, &s->flag20d, 1, (unsigned*)&readTmp);
+        NiStreamLoadBinary(*s->in, s->flag20d);
         if (s->flag20d != 1) {
             if (GetGlobal_ae2c0()) {
                 s->err = 6;
@@ -723,33 +660,25 @@ bool NiStream::LoadHeader_140ee5ab0() {
         }
     }
     {
-        Stream* objectCountStream = s->in;
         unsigned objCount;  // src: GUESS (medium) object count read from header
-        readTmp = 4;
-        Rd(objectCountStream, &objCount, 4, (unsigned*)&readTmp);
+        NiStreamLoadBinary(*s->in, objCount);
         NiTLargeArray_NiPointer_NiTNewInterface_SetSize(&s->objs, objCount);  // BSScaleform::PtrArray::SetCapacity
     }
     {
         unsigned hdrVer = *ver;  // src: GUESS (medium) copy of file version for BS checks
         s->bsVersion = 0;
         if (hdrVer > 0xA000100 && (hdrVer <= 0xA000108 || s->userVersion)) {
-            int rdTmp2;  // src: GUESS (medium) read-size scratch for string-length bytes
             if (hdrVer > 0xA000101) {
                 NiStream_ReadUInt32_dcbf0(s, &s->bsVersion);
                 if (*ver == 0xA000102) *ver = 0xA000101;
             }
-            Stream* a = s->in;
-            rdTmp2 = 1;
-            Rd(a, &readTmp, 1, (unsigned*)&rdTmp2);
-            NiStream_ReadBytes(s, s->author, (unsigned char)readTmp);
-            Stream* b = s->in;
-            rdTmp2 = 1;
-            Rd(b, &readTmp, 1, (unsigned*)&rdTmp2);
-            NiStream_ReadBytes(s, s->process, (unsigned char)readTmp);
-            Stream* c = s->in;
-            rdTmp2 = 1;
-            Rd(c, &readTmp, 1, (unsigned*)&rdTmp2);
-            NiStream_ReadBytes(s, s->exporter, (unsigned char)readTmp);
+            unsigned char length;  // of the string that follows
+            NiStreamLoadBinary(*s->in, length);
+            NiStream_ReadBytes(s, s->author, length);
+            NiStreamLoadBinary(*s->in, length);
+            NiStream_ReadBytes(s, s->process, length);
+            NiStreamLoadBinary(*s->in, length);
+            NiStream_ReadBytes(s, s->exporter, length);
             unsigned bsVer = s->bsVersion;  // src: GUESS (medium) BS version being range-checked
             if (bsVer < 0x48) {
                 s->err = 3;
@@ -780,56 +709,34 @@ long long NiStream::SaveHeader_140ee5ed0() {
     NiStreamData* s = (NiStreamData*)this;
     VC<void>(s->out, 0x28, 0);
     NiBinaryStream_PutS(s->out, "Gamebryo File Format, Version 20.2.0.7\n");
-    Stream* o = s->out;
-    int writeSize = 4;
-    Wr(o, &NiStream_ms_uiNifMaxVersion, 4, (unsigned*)&writeSize);
-    writeSize = 1;
-    o = s->out;
-    Wr(o, &s->littleEndian, 1, (unsigned*)&writeSize);
-    writeSize = 4;
-    o = s->out;
-    Wr(o, &NiStream_ms_uiNifMaxUserDefinedVersion, 4, (unsigned*)&writeSize);
-    o = s->out;
-    writeSize = 4;
+    NiStreamSaveBinary(*s->out, NiStream_ms_uiNifMaxVersion);
+    NiStreamSaveBinary(*s->out, s->littleEndian);
+    NiStreamSaveBinary(*s->out, NiStream_ms_uiNifMaxUserDefinedVersion);
     int size = s->objs.size;
-    Wr(o, &size, 4, (unsigned*)&writeSize);
+    NiStreamSaveBinary(*s->out, size);
     if (NiStream_ms_uiNifMaxUserDefinedVersion) {
-        o = s->out;
-        size = 4;
-        Wr(o, &s->bsVersion, 4, (unsigned*)&size);
+        NiStreamSaveBinary(*s->out, s->bsVersion);
         u64 index = 0xFFFFFFFFFFFFFFFFull;
         u64 innerIndex = 0xFFFFFFFFFFFFFFFFull;
         do
             ++innerIndex;
         while (s->author[innerIndex]);
-        o = s->out;
-        size = 1;
-        writeSize = (unsigned char)(innerIndex + 1);
-        Wr(o, &writeSize, 1, (unsigned*)&size);
-        size = 1;
-        o = s->out;
-        Wr(o, s->author, (unsigned char)writeSize, (unsigned*)&size);
+        unsigned char length = (unsigned char)(innerIndex + 1);
+        NiStreamSaveBinary(*s->out, length);
+        NiStreamSaveBinary(*s->out, s->author, length);
         u64 nameLength = 0xFFFFFFFFFFFFFFFFull;
         do
             ++nameLength;
         while (s->process[nameLength]);
-        o = s->out;
-        size = 1;
-        writeSize = (unsigned char)(nameLength + 1);
-        Wr(o, &writeSize, 1, (unsigned*)&size);
-        size = 1;
-        o = s->out;
-        Wr(o, s->process, (unsigned char)writeSize, (unsigned*)&size);
+        length = (unsigned char)(nameLength + 1);
+        NiStreamSaveBinary(*s->out, length);
+        NiStreamSaveBinary(*s->out, s->process, length);
         do
             ++index;
         while (s->exporter[index]);
-        size = 1;
-        writeSize = (unsigned char)(index + 1);
-        o = s->out;
-        Wr(o, &writeSize, 1, (unsigned*)&size);
-        size = 1;
-        o = s->out;
-        Wr(o, s->exporter, (unsigned char)writeSize, (unsigned*)&size);
+        length = (unsigned char)(index + 1);
+        NiStreamSaveBinary(*s->out, length);
+        NiStreamSaveBinary(*s->out, s->exporter, length);
     }
     return VC<long long>(s->out, 0x28, (unsigned int)(unsigned char)(s->littleEndian ^ 1u));
 }
@@ -846,10 +753,8 @@ bool NiStream::SaveStream_140ee6670() {
     CallSlot<void>(&NiStream_vtbl::SaveHeader, self);  // class: GUESS (confidence: medium) (read, not recorded)
     NiStream_SaveRTTI(self);
     unsigned finishArg = CallSlot<unsigned>(&NiStream_vtbl::PreSaveObjectSizeTable, self);  // passed to vtbl +0xb0 at the end (src: GUESS (low)); class: GUESS (confidence: medium) (read, not recorded)
-    Stream* out = self->out;  // src: GUESS (medium)
-    int wrValue = self->strCount;  // src: GUESS (low)
-    unsigned wrSize = 4;  // src: GUESS (medium)
-    Wr(out, &wrValue, 4, &wrSize);
+    int stringCount = self->strCount;  // src: GUESS (low)
+    NiStreamSaveBinary(*self->out, stringCount);
     unsigned objIndex = 0;  // src: GUESS (medium)
     unsigned long long maxStrLen = 0;  // src: GUESS (medium)
     for (unsigned short i = 0; i < self->strCount; maxStrLen = maxStrLen) {  // src: GUESS (medium)
@@ -859,32 +764,22 @@ bool NiStream::SaveStream_140ee6670() {
         maxStrLen = strLen;
     }
     int maxLen = maxStrLen;  // src: GUESS (medium)
-    out = self->out;
-    wrSize = 4;
-    Wr(out, &maxLen, 4, &wrSize);
+    NiStreamSaveBinary(*self->out, maxLen);
     for (unsigned short j = 0; j < self->strCount; ++j) {  // src: GUESS (medium)
         clib::BSFixedString* strEntry = &((clib::BSFixedString*)self->strData)[(unsigned)j];  // src: GUESS (medium)
-        wrSize = BSFixedString_length(strEntry);
+        unsigned length = BSFixedString_length(strEntry);
         char* strChars = strEntry->data;  // src: GUESS (medium)
-        out = self->out;
-        wrValue = 4;
-        Wr(out, &wrSize, 4, (unsigned*)&wrValue);
-        wrValue = 1;
-        out = self->out;
-        Wr(out, strChars, wrSize, (unsigned*)&wrValue);
+        NiStreamSaveBinary(*self->out, length);
+        NiStreamSaveBinary(*self->out, strChars, length);
     }
     NiStream_UpdateObjectGroups(self);
-    out = self->out;
-    wrValue = self->groupCount - 1;
-    wrSize = 4;
-    Wr(out, &wrValue, 4, &wrSize);
+    int groups = self->groupCount - 1;
+    NiStreamSaveBinary(*self->out, groups);
     for (unsigned k = 1; k < self->groupCount; ++k) {  // src: GUESS (medium)
         void** groupPtr = self->groupData;  // src: GUESS (low)
         if (self->groupCap >= 0) groupPtr = (void**)self->groupData[0];
-        out = self->out;
-        wrSize = 4;
-        wrValue = *(int*)groupPtr[k];
-        Wr(out, &wrValue, 4, &wrSize);
+        int value = *(int*)groupPtr[k];
+        NiStreamSaveBinary(*self->out, value);
     }
     if (self->objs.size) {
         do {
@@ -921,13 +816,11 @@ void NiStream::LoadTopLevelObjects_140ee6a20() {
     SKD_FN(140ee6a20);
     NiStreamData* s = (NiStreamData*)this;
     unsigned count;
-    int c = 4;
-    Rd(s->in, &count, 4, (unsigned*)&c);
+    NiStreamLoadBinary(*s->in, count);
     NiTLargeArray_NiPointer_NiTNewInterface_SetSize(&s->roots, count);
     for (unsigned i = 0; i < count; ++i) {
         unsigned id;
-        int readSize = 4;
-        Rd(s->in, &id, 4, (unsigned*)&readSize);
+        NiStreamLoadBinary(*s->in, id);
         Obj* o = 0;
         if (id != 0xFFFFFFFF) o = s->objs.data[id];
         Ptr hold(o);
@@ -941,10 +834,8 @@ void NiStream::LoadTopLevelObjects_140ee6a20() {
 void NiStream::SaveTopLevelObjects_140ee6bc0() {
     SKD_FN(140ee6bc0);
     NiStreamData* s = (NiStreamData*)this;
-    Stream* out = s->out;
     unsigned n = s->roots.size;
-    unsigned comp = 4;
-    Wr(out, &n, 4, &comp);
+    NiStreamSaveBinary(*s->out, n);
     for (unsigned i = 0; i < n; ++i)
         CallSlot<void>(&NiStream_vtbl::SaveLinkID, s, s->roots.data[i]);  // class: GUESS (confidence: medium) (read, not recorded)
 }
@@ -958,9 +849,7 @@ unsigned NiStream::PreSaveObjectSizeTable_140ee6e40() {
     unsigned pos = VC<unsigned>(s->out, SlotOf(NiBinaryStream, tell));  // class: GUESS (confidence: medium) (read, not recorded)
     unsigned zero = 0;
     for (unsigned i = 0; i < s->objs.size; ++i) {
-        Stream* o = s->out;
-        unsigned comp = 4;
-        Wr(o, &zero, 4, &comp);
+        NiStreamSaveBinary(*s->out, zero);
     }
     return pos;
 }
@@ -975,9 +864,7 @@ bool NiStream::SaveObjectSizeTable_140ee6ec0(int targetPosition /* src: GUESS (m
     VC<void>(s->out, SlotOf(NiBinaryStream, seek), (unsigned)(targetPosition - cur));  // class: GUESS (confidence: medium) (read, not recorded)
     for (unsigned i = 0; i < s->sizes.size; ++i) {
         unsigned v = s->sizes.data[i];
-        Stream* o = s->out;
-        unsigned comp = 4;
-        Wr(o, &v, 4, &comp);
+        NiStreamSaveBinary(*s->out, v);
     }
     return true;
 }
@@ -990,10 +877,8 @@ bool NiStream::LoadObjectSizeTable_140ee6f60() {
     NiStreamData* s = (NiStreamData*)this;
     NiTLargeArray_SetSize_ea050(&s->sizes, s->objs.size);
     for (unsigned i = 0; i < s->objs.size; ++i) {
-        Stream* in = s->in;
         unsigned v = 0;
-        unsigned comp = 4;
-        Rd(in, &v, 4, &comp);
+        NiStreamLoadBinary(*s->in, v);
         U32SetAt(&s->sizes, i, v);
     }
     return true;
@@ -1027,19 +912,9 @@ long long NiStream::SetSelectiveUpdateFlagsTTTFRecursive(void* node /* src: GUES
 // sub_140ee7140: two indirect stream-style calls on a1->0x298 accumulating byte counts into obj+8, then NUL-terminates a2 at the returned offset.
 unsigned long long NiStream::LoadRTTIString(char* buffer /* src: GUESS (medium) */) {
     SKD_FN(140ee7140);
-    NiStream* self /* src: GUESS (medium) */ = (NiStream*)this;
-    Struct_140ee7140_stream* stream;  // src: GUESS (medium)
-    Struct_140ee7140_stream* stream2;  // src: GUESS (low)
     unsigned int count;  // src: GUESS (medium)
-    int size;  // src: GUESS (medium)
-    int bytes;  // src: GUESS (medium)
-    stream = (Struct_140ee7140_stream*)self->iStr;
-    size = 4;
-    bytes = (((int (*)(void*, unsigned int*, unsigned int, int*, int))stream->readFn))(stream, &count, 4, &size, 1);
-    size = 1;
-    stream->currentPosition += bytes;
-    stream2 = (Struct_140ee7140_stream*)self->iStr;
-    stream2->currentPosition += (((int (*)(void*, char*, unsigned int, int*, int))stream2->readFn))(stream2, buffer, count, &size, 1);
+    NiStreamLoadBinary(*this, count);
+    NiStreamLoadBinary(*this, buffer, count);
     // NUL-terminate at the offset returned by the first read
     *(buffer + count) = 0;
     return count;  // src: GUESS (low)
@@ -1060,11 +935,8 @@ int NiStream::RTTIError(const char* pcRTTI /* name src: FO4_PDB */) {
 void NiStream::SaveFixedStringTable() {
     SKD_FN(140ee7ab0);
     Struct_140ee7ab0_self* self /* src: GUESS (medium) */ = (Struct_140ee7ab0_self*)this;
-    Struct_140ee7ab0_stream* stream = (Struct_140ee7ab0_stream*)self->oStr;  // src: GUESS (medium) stream object at +0x2A0
     unsigned count = self->count;  // src: GUESS (medium) element count at +0x28C
-    unsigned elemSize = 4;  // src: GUESS (medium) size of the count field
-    stream->bytesWritten += (((int (*)(char*, unsigned int*, unsigned int, unsigned int*, int))stream->writeProc))(
-        (char*)stream, &count, 4, &elemSize, 1);
+    NiStreamSaveBinary(*this, count);
 
     uint16_t writeIndex = 0;  // src: GUESS (medium) index of the write loop
     u64 maxLen = 0;  // src: GUESS (medium) longest string length seen
@@ -1077,25 +949,15 @@ void NiStream::SaveFixedStringTable() {
     }
 
     unsigned maxLen32 = maxLen;  // src: GUESS (medium) max length written as 32-bit
-    stream = (Struct_140ee7ab0_stream*)self->oStr;
-    elemSize = 4;
-    stream->bytesWritten += (((int (*)(char*, unsigned int*, unsigned int, unsigned int*, int))stream->writeProc))(
-        (char*)stream, &maxLen32, 4, &elemSize, 1);
+    NiStreamSaveBinary(*this, maxLen32);
 
     if (self->count > (unsigned)writeIndex) {
         do {
             char* const* item = &(((char* const*)self->fixedStrings))[writeIndex];  // src: GUESS (medium) current string slot
-            elemSize = ((long long (*)(void* self))BSFixedString_length)((void*)item);
+            unsigned length = ((long long (*)(void* self))BSFixedString_length)((void*)item);
             char* strBytes = *item;  // src: GUESS (medium) string bytes
-            stream = (Struct_140ee7ab0_stream*)self->oStr;
-            count = 4;
-            int written = (((int (*)(char*, unsigned int*, unsigned int, unsigned int*, int))stream->writeProc))(
-                (char*)stream, &elemSize, 4, &count, 1);  // src: GUESS (medium) bytes written for length prefix
-            count = 1;
-            stream->bytesWritten += written;
-            stream = (Struct_140ee7ab0_stream*)self->oStr;
-            stream->bytesWritten += (((int (*)(char*, char*, unsigned int, unsigned int*, int))stream->writeProc))(
-                (char*)stream, strBytes, elemSize, &count, 1);
+            NiStreamSaveBinary(*this, length);
+            NiStreamSaveBinary(*this, strBytes, length);
             ++writeIndex;
         } while ((unsigned)writeIndex < self->count);
     }
@@ -1110,12 +972,10 @@ void NiStream::SaveFixedStringTable() {
 bool NiStream::LoadFixedStringTable() {
     SKD_FN(140ee7c20);
     NiStreamData* s /* src: GUESS (medium) stream being loaded */ = (NiStreamData*)this;
-    unsigned count, maxLen, comp;  // src: GUESS (medium) count = string count, maxLen = longest string length, comp = read size
-    comp = 4;
-    Rd(s->in, &count, 4, &comp);
+    unsigned count, maxLen;  // src: GUESS (medium) count = string count, maxLen = longest string length
+    NiStreamLoadBinary(*s->in, count);
     NiTLargeArray_SetSize(&s->strVt, count);
-    comp = 4;
-    Rd(s->in, &maxLen, 4, &comp);
+    NiStreamLoadBinary(*s->in, maxLen);
     Scrap buf(maxLen + 1);  // src: GUESS (medium) scratch buffer for one string
     char* b = (char*)buf.p;  // src: GUESS (medium) scratch bytes
     unsigned short i = 0;  // src: GUESS (medium) loop counter
@@ -1123,10 +983,8 @@ bool NiStream::LoadFixedStringTable() {
         unsigned long long idx = 0;  // src: GUESS (medium) current table slot
         do {
             unsigned len = 0;  // src: GUESS (medium) length prefix of the string
-            comp = 4;
-            Rd(s->in, &len, 4, &comp);
-            comp = 1;
-            Rd(s->in, b, len, &comp);
+            NiStreamLoadBinary(*s->in, len);
+            NiStreamLoadBinary(*s->in, b, len);
             b[len] = 0;
             FS h(b);  // src: GUESS (medium) BSFixedString built from the bytes
             unsigned& nonEmpty = *(unsigned*)s->pad_290;  // +0x290 non-empty count
@@ -1182,11 +1040,9 @@ int NiStream::SaveObjectGroups() {
 // sub_140ee8830: forwards a2 to obj->fn(+0x18) with flag=1, accumulates result into obj+8, returns it.
 int NiStream::WriteByte(void* arg__p) {
     SKD_FN(140ee8830);
-    NiStream* self /* src: GUESS (medium) */ = (NiStream*)this;
-    Opaque_140ee8830_arg* arg /* src: GUESS (low) */ = (Opaque_140ee8830_arg*)arg__p;
-    Struct_140ee8830_target* target = (Struct_140ee8830_target*)self->oStr;  // src: GUESS (low)
-    int flag = 1;  // src: GUESS (medium) passed by pointer to the callee
-    int result = (((int (*)(void*, void*, int, int*, int))target->writeFn))(target, arg, 1, &flag, 1);
-    target->position += result;
+    unsigned componentSize = 1;
+    NiBinaryStream* target = this->oStr;  // src: GUESS (low)
+    int result = ((NiStreamFunction)target->_writeFn)(target, arg__p, 1, &componentSize, 1);
+    target->_absoluteCurrentPos += result;
     return result;
 }

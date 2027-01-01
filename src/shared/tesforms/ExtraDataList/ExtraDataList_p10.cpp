@@ -19,6 +19,7 @@
 #include "types/ExtraInfoGeneralTopic.h"
 #include <intrin.h>
 #include "types/ExtraOriginalReference.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 extern "C" long long* BaseExtraList_GetExtraByType(long long self, unsigned long long typeId);  // 14017e840
 extern "C" char* ExtraGhost_ctor_81580(char* a, char* b);  // 140181580
@@ -44,7 +45,7 @@ struct ExtraNode1F {
         return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
     __forceinline ExtraNode1F(unsigned char val) {
         ExtraGhost_ctor_81580((char*)this, (char*)(uintptr_t)val);

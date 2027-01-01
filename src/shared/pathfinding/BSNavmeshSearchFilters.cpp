@@ -458,45 +458,41 @@ long long BSNavmeshSearchFilters::DeletingDtor(unsigned int freeMemory /* src: G
 // Path object destructor body: release the cached arrays and ref-counted members, then chain to the base destructor (tail call sub_1411fede0).
 void BSNavmeshSearchFilters::Destruct_1404ee600() {
     SKD_FN(1404ee600);
-    try {
-        ((void (*)(BSPathingRequest* unused, void* o))sub_1404ee980)((BSPathingRequest*)&this->avoidNodeFilterAvoidNodes, this->avoidNodeFilterAvoidNodes);
-        char* buf = (char*)&this->triangleCostStorage;  // src: GUESS (medium) (inline or heap buffer selected by sign of 0x158)
-        if (this->triangleCostCapacity >= 0)
-            buf = (char*)this->triangleCostStorage;
-        if (buf) {
-            ((void (*)(void* rec))BSTSmallArrayHeapAllocatorCore_Deallocate)(&this->triangleCostCapacity);
-            this->triangleCosts.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->triangleCosts.size);
-        BSPathingLockData* refCounted = this->doorFilterActorLockData;  // src: GUESS (medium) (ref-counted member released below)
-        if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, 0xFFFFFFFF) == 1)
-            ((PolymorphicObject*)refCounted)->DeletingDtor(1);
-        int capField = (*(int*)&this->highLevelSolutionFilterLockMeshes);  // src: GUESS (low) (signed; sign bit selects storage)
-        char** arrData = &((Struct_1404ee600_self*)this)->lockMeshArray;  // src: GUESS (low) (pointer slot of array)
-        char* arrBase = (char*)&((Struct_1404ee600_self*)this)->lockMeshArray;  // src: GUESS (low) (array base, inline or heap)
-        if (capField >= 0)
-            arrBase = *arrData;
-        unsigned int* arrCount = (unsigned int*)&this->unk118;  // src: GUESS (medium) (element count of array)
-        if (arrBase) {
-            if (capField >= 0)
-                arrData = (char**)*arrData;
-            unsigned int count = *arrCount;  // src: GUESS (medium) (number of elements to release)
-            if (count) {
-                size_t remaining = count;  // src: GUESS (medium) (loop counter)
-                do {
-                    Struct_1404ee600_item* item = (Struct_1404ee600_item*)*arrData;  // src: GUESS (low) (ref-counted element)
-                    if (item && _InterlockedExchangeAdd((volatile long*)&item->refCount, 0xFFFFFFFF) == 1)
-                        ((PolymorphicObject*)item)->DeletingDtor(1);
-                    arrData++;
-                    remaining--;
-                } while (remaining);
-            }
-            ((void (*)(void* rec))BSTSmallArrayHeapAllocatorCore_Deallocate)(&this->highLevelSolutionFilterLockMeshes[0]);
-            *arrCount = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(arrCount);
-    } catch (...) {
-        throw;
+    ((void (*)(BSPathingRequest* unused, void* o))sub_1404ee980)((BSPathingRequest*)&this->avoidNodeFilterAvoidNodes, this->avoidNodeFilterAvoidNodes);
+    char* buf = (char*)&this->triangleCostStorage;  // src: GUESS (medium) (inline or heap buffer selected by sign of 0x158)
+    if (this->triangleCostCapacity >= 0)
+        buf = (char*)this->triangleCostStorage;
+    if (buf) {
+        ((void (*)(void* rec))BSTSmallArrayHeapAllocatorCore_Deallocate)(&this->triangleCostCapacity);
+        this->triangleCosts.size = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&this->triangleCosts.size);
+    BSPathingLockData* refCounted = this->doorFilterActorLockData;  // src: GUESS (medium) (ref-counted member released below)
+    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, 0xFFFFFFFF) == 1)
+        ((PolymorphicObject*)refCounted)->DeletingDtor(1);
+    int capField = (*(int*)&this->highLevelSolutionFilterLockMeshes);  // src: GUESS (low) (signed; sign bit selects storage)
+    char** arrData = &((Struct_1404ee600_self*)this)->lockMeshArray;  // src: GUESS (low) (pointer slot of array)
+    char* arrBase = (char*)&((Struct_1404ee600_self*)this)->lockMeshArray;  // src: GUESS (low) (array base, inline or heap)
+    if (capField >= 0)
+        arrBase = *arrData;
+    unsigned int* arrCount = (unsigned int*)&this->unk118;  // src: GUESS (medium) (element count of array)
+    if (arrBase) {
+        if (capField >= 0)
+            arrData = (char**)*arrData;
+        unsigned int count = *arrCount;  // src: GUESS (medium) (number of elements to release)
+        if (count) {
+            size_t remaining = count;  // src: GUESS (medium) (loop counter)
+            do {
+                Struct_1404ee600_item* item = (Struct_1404ee600_item*)*arrData;  // src: GUESS (low) (ref-counted element)
+                if (item && _InterlockedExchangeAdd((volatile long*)&item->refCount, 0xFFFFFFFF) == 1)
+                    ((PolymorphicObject*)item)->DeletingDtor(1);
+                arrData++;
+                remaining--;
+            } while (remaining);
+        }
+        ((void (*)(void* rec))BSTSmallArrayHeapAllocatorCore_Deallocate)(&this->highLevelSolutionFilterLockMeshes[0]);
+        *arrCount = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(arrCount);
     INavmeshSearchFilterSet_dtor(this);
 }

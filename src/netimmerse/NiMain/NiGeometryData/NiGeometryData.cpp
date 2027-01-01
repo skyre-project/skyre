@@ -8,6 +8,7 @@
 #include "types/NiRefObject.h"
 #include "types/NiStream.h"
 #include "types/NiGeometryData.h"
+#include "ni_stream_binary.h"
 #include <stdint.h>
 #include <string.h>
 #include "types/NiAdditionalGeometryData.h"
@@ -35,16 +36,9 @@ struct Opaque_140ef9cc0_verts;
 extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 extern "C" void NiStream_GetGroupFromID(char* self, unsigned int index);  // 140ee54b0
-extern "C" int NiColorA_LoadBinary_f33a0(NiStream* a1, NiColorA* a2, int a3);
-extern "C" int NiBound_LoadBinary(char* self, NiStream* kStream);  // 140eff4a0
+extern "C" void NiColorA_LoadBinary_f33a0(NiStream* a1, NiColorA* a2, int a3);
+extern "C" void NiBound_LoadBinary(char* self, NiStream* kStream);  // 140eff4a0
 namespace {
-
-struct StreamReader {
-    void** vtbl;
-    unsigned int pos;
-};
-
-typedef unsigned int (*ReadFn)(StreamReader*, void*, unsigned int, unsigned int*, unsigned int);
 
 __forceinline void* MMAlloc(unsigned long long size, unsigned int align) {
     return MemoryManager::Instance().Allocate(size, align, true);
@@ -56,20 +50,8 @@ extern "C" void NiObject_LinkObject();  // 140edc7a0
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
 extern "C" long long NiObject_RegisterStreamables(NiObject* self, NiStream* stream);  // 140edc7b0
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
-extern "C" int NiColorA_SaveBinary_f33e0(NiStream* a1, void* a2, int a3);  // 140ef33e0
-extern "C" int NiBound_SaveBinary(char* self, NiStream* kStream);  // 140eff500
-namespace {
-struct Streamer {
-    char pad0[8];
-    uint32_t totalBytes;
-    char padC[12];
-    int (*write)(Streamer*, const void*, uint32_t, const uint32_t*, uint32_t);
-};
-
-__forceinline void WriteStream(Streamer* s, const void* buf, uint32_t bytes, uint32_t compSize) {
-    s->totalBytes += s->write(s, buf, bytes, &compSize, 1);
-}
-}
+extern "C" void NiColorA_SaveBinary_f33e0(NiStream* a1, void* a2, int a3);  // 140ef33e0
+extern "C" void NiBound_SaveBinary(char* self, NiStream* kStream);  // 140eff500
 extern "C" char DAT_141a49ee0[];
 extern "C" char DAT_1417fffb8[];
 extern "C" volatile long DAT_14331c620;
@@ -85,17 +67,6 @@ extern "C" unsigned short DAT_1420cf038;
 extern "C" unsigned int* BSReadWriteLock_ctor(unsigned int* p);  // 140ce3230
 extern "C" void* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_140efa980_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of NiGeometryData at the same offsets
-struct Struct_140efa980_self {
-    unsigned char _pad_0[0x10];
-    unsigned short vertices;  // 10
-    unsigned char _pad_12[0x16];
-    void* vertex;  // 28
-};
-static_assert(sizeof(Struct_140efa980_self) == 0x30, "Struct_140efa980_self layout");
-}
 struct MemoryManager;
 // Opaque_14041b290_glareColors: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14041b290_glareColors;
@@ -112,83 +83,55 @@ extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 // sub_140ef9cc0: NiGeometryData::LoadBinary - deserializes geometry buffers from a NiStream
 void NiGeometryData::LoadBinary(NiStream* stream) {
     SKD_FN(140ef9cc0);
-    unsigned int streamFlags;  // src: GUESS (low) value read first, passed to sub_140ee54b0
+    unsigned int groupID;  // src: GUESS (low) value read first, passed to sub_140ee54b0
     unsigned char hasVertices;
     unsigned char hasNormals;
     unsigned char hasColors;
-    unsigned int compSize;
 
     NiObject_LoadBinary();
 
-    StreamReader* r = (StreamReader*)stream->iStr;
-    compSize = 4;
-    r->pos += ((ReadFn)(((NiBinaryStream*)r)->_readFn))(r, &streamFlags, 4, &compSize, 1);
+    NiStreamLoadBinary(*stream, groupID);
 
-    NiStream_GetGroupFromID((char*)stream, streamFlags);
+    NiStream_GetGroupFromID((char*)stream, groupID);
 
-    r = (StreamReader*)stream->iStr;
-    compSize = 2;
-    r->pos += ((ReadFn)(((NiBinaryStream*)r)->_readFn))(r, &this->vertices, 2, &compSize, 1);
-
-    r = (StreamReader*)stream->iStr;
-    compSize = 1;
-    r->pos += ((ReadFn)(((NiBinaryStream*)r)->_readFn))(r, &this->keepFlags, 1, &compSize, 1);
-
-    r = (StreamReader*)stream->iStr;
-    compSize = 1;
-    r->pos += ((ReadFn)(((NiBinaryStream*)r)->_readFn))(r, &this->compressFlags, 1, &compSize, 1);
-
-    r = (StreamReader*)stream->iStr;
-    compSize = 1;
-    r->pos += ((ReadFn)(((NiBinaryStream*)r)->_readFn))(r, &hasVertices, 1, &compSize, 1);
+    NiStreamLoadBinary(*stream, this->vertices);
+    NiStreamLoadBinary(*stream, this->keepFlags);
+    NiStreamLoadBinary(*stream, this->compressFlags);
+    NiStreamLoadBinary(*stream, hasVertices);
 
     if (hasVertices) {
         unsigned short count = this->vertices;
         Opaque_140ef9cc0_verts* verts = (Opaque_140ef9cc0_verts*)MMAlloc(12ULL * count, 0x10);
         *(void**)&this->vertex = verts;
         if (this->saveVertexData != 0) {
-            unsigned int n = this->vertices;
-            r = (StreamReader*)stream->iStr;
-            compSize = 4;
-            r->pos += ((ReadFn)(((NiBinaryStream*)r)->_readFn))(r, verts, 12 * n, &compSize, 1);
+            NiStreamLoadBinary(*stream, (float*)verts, 3 * this->vertices);
         } else {
             memset(verts, 0, 12ULL * this->vertices);
         }
     }
 
-    r = (StreamReader*)stream->iStr;
     unsigned int normCount = this->vertices;
-    compSize = 2;
-    r->pos += ((ReadFn)(((NiBinaryStream*)r)->_readFn))(r, &this->dataFlags, 2, &compSize, 1);
+    NiStreamLoadBinary(*stream, this->dataFlags);
 
     if ((this->dataFlags & 0xF000) != 0) {
         normCount *= 3;
     }
 
-    r = (StreamReader*)stream->iStr;
-    compSize = 4;
-    r->pos += ((ReadFn)(((NiBinaryStream*)r)->_readFn))(r, &this->materialCRC, 4, &compSize, 1);
-
-    r = (StreamReader*)stream->iStr;
-    compSize = 1;
-    r->pos += ((ReadFn)(((NiBinaryStream*)r)->_readFn))(r, &hasNormals, 1, &compSize, 1);
+    NiStreamLoadBinary(*stream, this->materialCRC);
+    NiStreamLoadBinary(*stream, hasNormals);
 
     if (hasNormals) {
         unsigned int byteSize = 12 * normCount;
         Opaque_140ef9cc0_norms* norms = (Opaque_140ef9cc0_norms*)MMAlloc(byteSize, 4);
         *(void**)&this->normal = norms;
         if (this->saveVertexData != 0) {
-            r = (StreamReader*)stream->iStr;
-            compSize = 4;
-            r->pos += ((ReadFn)(((NiBinaryStream*)r)->_readFn))(r, norms, byteSize, &compSize, 1);
+            NiStreamLoadBinary(*stream, (float*)norms, 3 * normCount);
         }
     }
 
     NiBound_LoadBinary((char*)&this->bound, stream);
 
-    r = (StreamReader*)stream->iStr;
-    compSize = 1;
-    r->pos += ((ReadFn)(((NiBinaryStream*)r)->_readFn))(r, &hasColors, 1, &compSize, 1);
+    NiStreamLoadBinary(*stream, hasColors);
 
     if (hasColors) {
         unsigned int colorBytes = 16 * (unsigned int)this->vertices;
@@ -207,22 +150,17 @@ void NiGeometryData::LoadBinary(NiStream* stream) {
         NiPoint2* uvs = (NiPoint2*)MMAlloc(8ULL * count, 4);
         *(void**)&this->texture = uvs;
         if (this->saveVertexData != 0) {
-            r = (StreamReader*)stream->iStr;
-            unsigned int uvBytes = 8 * (unsigned int)this->vertices;
-            compSize = 4;
-            r->pos += ((ReadFn)(((NiBinaryStream*)r)->_readFn))(r, uvs, uvBytes, &compSize, 1);
+            NiStreamLoadBinary(*stream, (float*)uvs, 2 * this->vertices);
         }
     }
 
-    r = (StreamReader*)stream->iStr;
-    compSize = 2;
-    r->pos += ((ReadFn)(((NiBinaryStream*)r)->_readFn))(r, &this->dirtyFlags, 2, &compSize, 1);
+    NiStreamLoadBinary(*stream, this->dirtyFlags);
 
     NiStream_ReadLinkID((char*)stream);
 }
 
 // sub_140efa110  name: NiGeometryData::LinkObject  // src: COMMONLIB (vtable slot 0x19: void LinkObject(NiStream& a_stream) override)
-__int64 NiGeometryData::LinkObject_140efa110(NiStream* stream) {
+void NiGeometryData::LinkObject_140efa110(NiStream* stream) {
     SKD_FN(140efa110);
     NiObject_LinkObject();
     __int64 newRef = (__int64)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium)
@@ -234,10 +172,9 @@ __int64 NiGeometryData::LinkObject_140efa110(NiStream* stream) {
         if (oldRef) {
             newRef = (unsigned int)_InterlockedExchangeAdd(&oldRef->_refCount, -1);
             if ((unsigned int)newRef == 1)
-                return ((__int64 (*)(volatile long*))(*(NiAdditionalGeometryData_vtbl**)(oldRef))->DeleteThis)((volatile long*)oldRef);
+                ((__int64 (*)(volatile long*))(*(NiAdditionalGeometryData_vtbl**)(oldRef))->DeleteThis)((volatile long*)oldRef);
         }
     }
-    return newRef;  // src: GUESS (low)
 }
 
 // sub_140efa170  name: NiGeometryData::RegisterStreamables  // src: COMMONLIB (vtable slot 0x1a: bool RegisterStreamables(NiStream& a_stream) override)
@@ -259,16 +196,16 @@ void NiGeometryData::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     NiObject_SaveBinary();
 
     int zero = 0;  // src: GUESS (medium)
-    WriteStream((Streamer*)stream->oStr, &zero, 4, 4);
-    WriteStream((Streamer*)stream->oStr, &this->vertices, 2, 2);
-    WriteStream((Streamer*)stream->oStr, &this->keepFlags, 1, 1);
-    WriteStream((Streamer*)stream->oStr, &this->compressFlags, 1, 1);
+    NiStreamSaveBinary(*stream, zero);
+    NiStreamSaveBinary(*stream, this->vertices);
+    NiStreamSaveBinary(*stream, this->keepFlags);
+    NiStreamSaveBinary(*stream, this->compressFlags);
 
     bool hasVertices = this->vertex != nullptr;  // src: GUESS (medium)
-    WriteStream((Streamer*)stream->oStr, &hasVertices, 1, 1);
+    NiStreamSaveBinary(*stream, hasVertices);
     if (hasVertices && this->saveVertexData) {
         uint32_t count = this->vertices;  // src: GUESS (medium)
-        WriteStream((Streamer*)stream->oStr, this->vertex, count * 12, 4);
+        NiStreamSaveBinary(*stream, (const float*)this->vertex, count * 3);
     }
 
     // Clear the UV flag when no texture coordinates are present.
@@ -276,25 +213,25 @@ void NiGeometryData::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
         this->dataFlags &= 0xFFFEu;
     }
 
-    WriteStream((Streamer*)stream->oStr, &this->dataFlags, 2, 2);
+    NiStreamSaveBinary(*stream, this->dataFlags);
 
     uint32_t normalCount = this->vertices;  // src: GUESS (medium)
     if ((this->dataFlags & 0xF000u) != 0) {
         normalCount *= 3;
     }
 
-    WriteStream((Streamer*)stream->oStr, &this->materialCRC, 4, 4);
+    NiStreamSaveBinary(*stream, this->materialCRC);
 
     bool hasNormals = this->normal != nullptr;  // src: GUESS (medium)
-    WriteStream((Streamer*)stream->oStr, &hasNormals, 1, 1);
+    NiStreamSaveBinary(*stream, hasNormals);
     if (hasNormals && this->saveVertexData) {
-        WriteStream((Streamer*)stream->oStr, this->normal, normalCount * 12, 4);
+        NiStreamSaveBinary(*stream, (const float*)this->normal, normalCount * 3);
     }
 
     NiBound_SaveBinary((char*)&this->bound, stream);
 
     bool hasColors = this->color != nullptr;  // src: GUESS (medium)
-    WriteStream((Streamer*)stream->oStr, &hasColors, 1, 1);
+    NiStreamSaveBinary(*stream, hasColors);
     if (hasColors && this->saveVertexData) {
         NiColorA_SaveBinary_f33e0(stream, this->color, this->vertices);
     }
@@ -303,12 +240,12 @@ void NiGeometryData::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     if (uvCount) {
         NiPoint2* uvs = this->texture;  // src: GUESS (medium)
         if (uvs && this->saveVertexData) {
-            WriteStream((Streamer*)stream->oStr, uvs, uvCount * 8, 4);
+            NiStreamSaveBinary(*stream, (const float*)uvs, uvCount * 2);
         }
     }
 
     uint16_t flags = this->dirtyFlags & 0x7000u;  // src: GUESS (medium)
-    WriteStream((Streamer*)stream->oStr, &flags, 2, 2);
+    NiStreamSaveBinary(*stream, flags);
 
     stream->SaveLinkID(this->additionalGeomData);
 }
@@ -642,13 +579,12 @@ NiGeometryData* NiGeometryData::DeletingDtor(unsigned int flags /* src: GUESS (m
 // sub_140efa980  name: NiGeometryData::CreateVertices  // src: LE_MAP (?CreateVertices@NiGeometryData@@QAEX_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void NiGeometryData::CreateVertices(char zeroFill /* src: GUESS (medium) */) {
     SKD_FN(140efa980);
-    Struct_140efa980_self* self /* src: GUESS (medium) */ = (Struct_140efa980_self*)this;
-    if (self->vertex == 0) {
-        unsigned short count = self->vertices;  // src: GUESS (medium)
-        self->vertex = MemoryManager::Instance().Allocate(0xCLL * count, 0x10u, 1);
+    if (this->vertex == 0) {
+        unsigned short count = this->vertices;  // src: GUESS (medium)
+        this->vertex = (NiPoint3*)MemoryManager::Instance().Allocate(0xCLL * count, 0x10u, 1);
     }
     if (zeroFill)
-        memset(self->vertex, 0, 0xCLL * self->vertices);
+        memset(this->vertex, 0, 0xCLL * this->vertices);
 }
 
 // sub_140efaae0  name: NiGeometryData::StoreNormalBinormalTangent  // src: FO4_PDB (?StoreNormalBinormalTangent@NiGeometryData@@QEAAXW4DataFlags@1@@Z, matched within its source file (tools: small pool), confidence: medium: score 14.6, gap 9.9)

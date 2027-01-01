@@ -7,13 +7,7 @@
 #include "types/IMovementHandlerAgent.h"
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14122b6a0_this: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_14122b6a0_this {
-    void* owner;  // 00  src: GUESS (medium)
-};
-}
+#include "second_base.h"
 
 namespace {
 // Struct_14122b6a0_rec: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -124,7 +118,8 @@ void MovementHandlerAgentAngleGain::UpdateSmallDelta(Struct_14122b6a0* io /* src
         out->angularVelocityZ = ((Struct_14122b6a0_DAT_14331c458*)NiPoint3_ZERO)->z;
         return;
     }
-    Owner* owner = *(Owner**)&((Struct_14122b6a0_this*)this)[-1].owner;  // src: GUESS (high)
+    const WholeObject<MovementHandlerAgentAngleGain, 0x18> self(this);  // called through the IMovementHandlerAgent part at 18
+    Owner* owner = (Owner*)self->movementState;  // src: GUESS (high)
     float cur[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium)
     ((GetVec3Fn)(*(const IMovementState_vtbl**)owner)->DoGetEulerAngles)(owner, cur);
     float currentQuat[4];  // src: GUESS (medium)
@@ -134,12 +129,12 @@ void MovementHandlerAgentAngleGain::UpdateSmallDelta(Struct_14122b6a0* io /* src
     Rec2C rec;  // src: GUESS (high)
     for (int i = 0; i < 5; ++i) rec.q[i] = 0;  // src: GUESS (high)
     rec.tail = 0;
-    owner = *(Owner**)&((Struct_14122b6a0_this*)this)[-1].owner;
+    owner = (Owner*)self->movementState;
     ((GetRecFn)(*(const IMovementState_vtbl**)owner)->DoGetCurrentMaxSpeeds)(owner, &rec);
     float range = ((Struct_14122b6a0_rec*)(&rec))->maxSpeed;  // src: GUESS (high)
     float gain = 9.0f;  // src: GUESS (medium)
     if (range != 0.0f) {
-        owner = *(Owner**)&((Struct_14122b6a0_this*)this)[-1].owner;
+        owner = (Owner*)self->movementState;
         float p = ((GetFloatFn)(*(const IMovementState_vtbl**)owner)->DoGetMovementSpeed)(owner);  // src: GUESS (medium)
         gain = Clamp01(p / range) * 9.0f;
     }

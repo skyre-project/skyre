@@ -13,6 +13,7 @@
 #include "types/PathingCell.h"
 #include "polymorphic_object.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_1404fa350_req: the fields this code uses; src: SHAPE (4 accesses, class not known)
@@ -236,16 +237,11 @@ extern "C" TESWorldSpace* PathingCell_GetWorldSpace(PathingCell* s);  // 1404e02
 extern "C" unsigned int PathBuilderFlight_AppendWaypoint(void* self, void* src);  // 1404f3a10
 extern "C" unsigned int BSTArray_Add_f9830(void* self, void* a2, void* vec3);  // 1404f9830
 extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
-extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
+extern "C" unsigned int BSRandom_UnsignedInt(BSRandom* rng, unsigned int n);  // 140ce44e0
 extern "C" unsigned* BSPathingLocation_ctor_b6810(unsigned* self, unsigned* key, char** ref);  // 1411b6810
 extern "C" char* BSPathingLocation_GetCell(void* a);  // 1411b7070
 extern "C" float BSPathingAvoidNodeArray_ComputeCenter(void* arr, void* pt, void* out);  // 1411feb10
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
-extern "C" void dtor_14173f640();
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" float DAT_1417fde58;
 extern "C" float DAT_141b5be64;
 extern "C" float DAT_1420ced48;
@@ -254,8 +250,6 @@ extern "C" float DAT_1420ced50;
 extern "C" float DAT_1420ced58;
 extern "C" float DAT_1420ced5c;
 extern "C" float DAT_1420ced60;
-extern "C" unsigned DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
 extern "C" Pathing* DAT_1431df208;
 extern "C" float DAT_14331c458[];
 namespace {
@@ -484,15 +478,8 @@ bool PathBuilderFlee::BuildFleePathNoNavMesh(void** req /* src: GUESS (low) */, 
         tmp.x = startPoint->x;
         tmp.y = startPoint->y;
         tmp.z = startPoint->z;
-        if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-            if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                MersenneTwister_ctor(g_MersenneTwister);
-                crt_atexit(dtor_14173f640);
-                crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-            }
-        }
-        uint64_t rnd = BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFFu);  // src: GUESS (medium)
+        BSRandom* random = QInstance<BSRandom>();
+        uint64_t rnd = BSRandom_UnsignedInt(random, 0xFFFFFFFFu);  // src: GUESS (medium)
         float angle = (float)(int64_t)rnd * kFloat_1p462918em9 - kFloat_3p141593;  // src: GUESS (medium)
         __m128 sincos = sincosf_a8050(angle);  // src: GUESS (medium)
         float dist = *(float*)((char*)*req + 0x100);  // src: GUESS (medium)

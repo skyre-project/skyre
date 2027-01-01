@@ -1,5 +1,6 @@
 // NiPSysMeshUpdateModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysMeshUpdateModifier.h
+#include "ni_object_array.h"
 #include "mem_context.h"
 #include "types/Struct_140fa2320.h"
 #include "ni_stream_binary.h"
@@ -68,14 +69,7 @@ struct Opaque_140fa1eb0_entry;
 extern "C" unsigned NiStream_ReadMultipleLinkIDs(NiStream* self);  // 140ee51a0
 struct NiStream;
 extern "C" unsigned NiStream_GetNumberOfLinkIDs(NiStream* self);  // 140ee53f0
-extern "C" void NiTArray_NiPointer_NiTNewInterface_SetSize(char* self, unsigned int newCount);  // 1402d6180
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void ReleaseGlobalRefObject_b1d80(void);  // 1417b1d80
-extern "C" int DAT_14331c4e0;
-extern "C" void* DAT_14331c4d8;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_142079518[];
 extern "C" char DAT_142079514[];
@@ -241,17 +235,16 @@ struct TagScope_140fa21c0 {
 }
 
 // sub_140fa16d0  name: NiPSysMeshUpdateModifier::LoadBinary  // src: FO4_PDB (NiPSysMeshUpdateModifier::LoadBinary, vttail_end sim 1.00)
-// sub_140fa16d0: init-field helper; calls sub_140fa0f40, stores 0x1964 at +0x18, tail-calls sub_140ee51a0(a2).
 void NiPSysMeshUpdateModifier::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fa16d0);
     this->NiPSysModifier::LoadBinary(stream);
-    this->order = 0x1964;  // order field at +0x18, set after base load
+    this->order = 0x1964;
     return (void)(NiStream_ReadMultipleLinkIDs(stream));
 }
 
 // sub_140fa1710  name: NiPSysMeshUpdateModifier::LinkObject  // src: FO4_PDB (order: between 140fa16d0 and 140fa18c0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 312, here 411)
 // sub_140fa1710: per-thread slot array refresh loop with interlocked refcounting and one-time init guard
-long long NiPSysMeshUpdateModifier::LinkObject_140fa1710(NiStream* stream /* src: GUESS (high) */) {
+void NiPSysMeshUpdateModifier::LinkObject_140fa1710(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fa1710);
     long long retval;  // src: GUESS (low)
     this->NiPSysModifier::LinkObject(stream);
@@ -265,26 +258,18 @@ long long NiPSysMeshUpdateModifier::LinkObject_140fa1710(NiStream* stream /* src
             NiRefObject* obj = (NiRefObject*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium)
             if (obj)
                 _InterlockedIncrement(&obj->_refCount);
-            if (NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard > (int)*tlsSlot) {
-                crt_Init_thread_header(&NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard);
-                if (NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard == -1) {
-                    NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp = 0;
-                    crt_atexit(ReleaseGlobalRefObject_b1d80);
-                    crt_Init_thread_footer(&NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard);
-                }
-            }
             long long slotArray;  // src: GUESS (medium)
             if (index < this->meshes.freeIdx) {
                 slotArray = (long long)this->meshes.data;
-                if ((obj) == NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp) {
-                    if (*(void**)(byteOffset + slotArray) != NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp)
+                if ((obj) == ni::EmptySlot()) {
+                    if (*(void**)(byteOffset + slotArray) != ni::EmptySlot())
                         --this->meshes.size;
-                } else if (*(void**)(byteOffset + slotArray) == NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp) {
+                } else if (*(void**)(byteOffset + slotArray) == ni::EmptySlot()) {
                     ++this->meshes.size;
                 }
             } else {
                 this->meshes.freeIdx = index + 1;
-                if ((obj) != NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp)
+                if ((obj) != ni::EmptySlot())
                     ++this->meshes.size;
                 slotArray = (long long)this->meshes.data;
             }
@@ -309,7 +294,6 @@ long long NiPSysMeshUpdateModifier::LinkObject_140fa1710(NiStream* stream /* src
             byteOffset += 8;
         } while (index < count);
     }
-    return retval;  // src: GUESS (low)
 }
 
 // sub_140fa18c0  name: NiPSysMeshUpdateModifier::RegisterStreamables  // src: LE_MAP (?RegisterStreamables@NiPSysMeshUpdateModifier@@UAE_NAAVNiStream@@@Z, LE les pick agreed by les+leq, LE-FO4 name edge closes with the accepted FO4 pair (lever B))
@@ -329,19 +313,16 @@ bool NiPSysMeshUpdateModifier::RegisterStreamables(NiStream* kStream /* name src
 }
 
 // sub_140fa1930  name: NiPSysMeshUpdateModifier::SaveBinary  // src: FO4_PDB (NiPSysMeshUpdateModifier::SaveBinary, obj order: same position between paired neighbours, sim 0.85)
-// sub_140fa1930: call base init, invoke counter fn, then dispatch each entry of a1->list through a2's vtable slot 0x60.
-int NiPSysMeshUpdateModifier::SaveBinary_140fa1930(NiStream* stream /* src: GUESS (high) */) {
+void NiPSysMeshUpdateModifier::SaveBinary_140fa1930(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fa1930);
     this->NiPSysModifier::SaveBinary(stream);
     unsigned int count = this->meshes.freeIdx;  // src: GUESS (medium) element count, passed by pointer to the counter fn
-    int bytesWritten;  // src: GUESS (medium) element size, passed by pointer to the counter fn
     NiStreamSaveBinary(*stream, count);
     // dispatch each entry through SaveLinkID (vtbl slot 0x0C)
     for (unsigned int i = 0; i < count; i++) {  // src: GUESS (high) loop index
         NiObject* elem = *(NiObject**)((char*)(this->meshes.data) + 8 * (size_t)i);  // src: GUESS (medium) list entry
-        bytesWritten = ((int (*)(NiStream*, NiObject*))(*(const NiStream_vtbl**)(stream))->SaveLinkID)(stream, elem);
+        ((int (*)(NiStream*, NiObject*))(*(const NiStream_vtbl**)(stream))->SaveLinkID)(stream, elem);
     }
-    return bytesWritten;  // src: GUESS (low)
 }
 
 // sub_140fa19c0  name: NiPSysMeshUpdateModifier::IsEqual  // src: LE_MAP (?IsEqual@NiPSysMeshUpdateModifier@@UAE_NPAVNiObject@@@Z, LE mX pick , LE-FO4 name edge closes with the accepted FO4 pair (lever B))

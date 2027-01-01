@@ -8,6 +8,7 @@
 #include "types/TESForm.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -143,7 +144,7 @@ extern "C" void sub_140399d40(BSStr* bstr /* src: GUESS (medium) */, Struct_1403
             newData = bstr->data;
         }
         if (oldData != newData && oldData) {
-            MemoryManager::Instance().Deallocate(oldData, false);
+            FreeGameBlock(oldData);
         }
     }
 

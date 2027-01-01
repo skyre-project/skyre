@@ -13,6 +13,7 @@
 #include "types/TESObjectREFR.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct Actor;
 struct TESBoundObject;
@@ -72,7 +73,7 @@ struct TempBSString {
     __forceinline ~TempBSString() {
         char* p = data;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };

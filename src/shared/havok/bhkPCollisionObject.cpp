@@ -82,26 +82,7 @@ struct WorldLockGuard {
 struct bhkNiCollisionObject;
 struct MemoryManager;
 extern "C" void* vtbl_141828518[];
-extern "C" bhkNiCollisionObject* bhkNiCollisionObject_ctor_6add0(bhkNiCollisionObject* self);
 // 14106add0
-namespace {
-
-struct Obj {
-    void* vftable;
-    char pad[0x20];
-
-    static void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
-    static void operator delete(void*, size_t) noexcept {}
-
-    __forceinline Obj() {
-        bhkNiCollisionObject_ctor_6add0((bhkNiCollisionObject*)this);
-        vftable = vtbl_141828518;
-    }
-};
-
-}
 extern "C" char DAT_141828518[];
 // 140cde250
 extern "C" unsigned DAT_14369a278;
@@ -224,8 +205,8 @@ void bhkPCollisionObject::NitohkTransform() {
 void* bhkPCollisionObject::CreateClone_141085180(NiCloningProcess* cloningProcess) {
     SKD_FN(141085180);
     AutoMemContext scope(MC_GB_COLLISION);
-    Obj* p = new Obj();
-    this->CloneBodyReference((bhkNiCollisionObject*)p, (char*)cloningProcess);
+    bhkNiCollisionObject* p = (bhkNiCollisionObject*)new made::bhkPCollisionObject;
+    this->CloneBodyReference(p, (char*)cloningProcess);
     return p;
 }
 

@@ -96,7 +96,7 @@ struct Obj50 {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1410b62d0(hkBallSocketChainCinfo* cinfoIn /* src: GUESS (low) */, Struct_1410b62d0_a2* dataOut /* src: GUESS (low) */, Struct_1410b62d0_a3* cloneOpts /* src: GUESS (low) */) {
     AutoMemContext scope(MC_HAVOK_CONSTRAINT);
-    Struct_1410b62d0_a2* src = (Struct_1410b62d0_a2*)cinfoIn->unk08;
+    Struct_1410b62d0_a2* src = (Struct_1410b62d0_a2*)cinfoIn->constraintData;
     if (!dataOut) {
         dataOut = (Struct_1410b62d0_a2*)(new Obj50());
     }

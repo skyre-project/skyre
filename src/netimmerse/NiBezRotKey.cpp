@@ -11,12 +11,11 @@
 #include <stdint.h>
 #include "types/NiStream.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
-extern "C" void __cdecl NiBezRotKey_ctor(void* p);  // 140f8fa70
 extern "C" void __cdecl EmptyFunction_8faa0(void* p);  // 140f8faa0
 extern "C" void NiRotKey_LoadBinary(char* elem, BSStream* ctx);  // 140f6f530
-extern "C" long long NiRotKey_SaveBinary(NiStream* a1, char* a2);  // 140f6f580
+extern "C" void NiRotKey_SaveBinary(NiStream* a1, char* a2);  // 140f6f580
 namespace {
 // Struct_140f8f6e0_newSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f8f6e0_newSlot {
@@ -85,53 +84,30 @@ struct Elem {
 // sub_140f8fa70: calls sub_140ef8a30(this+4, 0.0f, 0.0f, 0.0f, 0.0f) and returns this.
 extern "C" char* NiQuaternion_ctor_f8a30(void* a, float b, float c, float d, float e);  // 140ef8a30
 
+MADE_BY_ARRAY(NiBezRotKey, 0x24, 140f8fa70, 140f8faa0);
+
 // sub_140f8f440  name: NiBezRotKey::CreateFromStream  // src: FO4_PDB (?CreateFromStream@NiBezRotKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.4, 2.6 above the next one)
 // static
 unsigned long long* NiBezRotKey::CreateFromStream(BSStream* ctx /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f8f440);
-    u64 n = count;  // src: GUESS (medium)
-    unsigned long long hi;  // src: GUESS (low)
-    unsigned long long lo = _umul128(0x24ULL, n, &hi);  // src: GUESS (medium) (low half of count*0x24)
-    unsigned long long byteSize = hi ? ~0ULL : lo;  // src: GUESS (medium) (saturates on overflow)
-    unsigned long long allocSize = byteSize + 8;  // src: GUESS (medium) (8-byte count header)
-    if (allocSize < byteSize)
-        allocSize = ~0ULL;
-    unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
-    unsigned long long* result;  // src: GUESS (medium)
-    if (block) {
-        *block = n;
-        result = block + 1;
-        EHVectorConstructorIterator(result, 0x24, n, NiBezRotKey_ctor, EmptyFunction_8faa0);
-    } else {
-        result = nullptr;
-    }
-    if (count) {
-        char* cursor = (char*)result;  // src: GUESS (medium)
-        u64 remaining = n;  // src: GUESS (medium)
-        do {
-            NiRotKey_LoadBinary(cursor, ctx);
-            cursor += 0x24;
-            remaining--;
-        } while (remaining);
-    }
-    return result;
+    made::NiBezRotKey* elements = new made::NiBezRotKey[count];  // src: GUESS (high)
+    for (unsigned int i = 0; i < count; i++)
+        NiRotKey_LoadBinary((char*)&elements[i], ctx);
+    return (unsigned long long*)elements;
 }
 
 // sub_140f8f550  name: NiBezRotKey::SaveToStream  // src: LE_MAP (?SaveToStream@NiBezRotKey@@KAXAAVNiStream@@PAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140f8f550: if count != 0, call sub_140f6f580(obj, p) for each 0x24-byte record, return last result
 // static
-long long NiBezRotKey::SaveToStream(NiStream* obj /* src: GUESS (medium) */, char* records /* src: GUESS (medium) */, unsigned int count /* src: GUESS (high) */) {
+void NiBezRotKey::SaveToStream(NiStream* obj /* src: GUESS (medium) */, char* records /* src: GUESS (medium) */, unsigned int count /* src: GUESS (high) */) {
     SKD_FN(140f8f550);
-    long long lastResult;  // src: GUESS (high) - value returned by the last call
     if (count) {
         s64 remaining = count;  // src: GUESS (high) - loop counter
         do {
-            lastResult = NiRotKey_SaveBinary(obj, records);  // src: GUESS (low) - likely NiAnimation::ProcessTimeAndApply
+            NiRotKey_SaveBinary(obj, records);  // src: GUESS (low) - likely NiAnimation::ProcessTimeAndApply
             records += 0x24;  // each record is 0x24 bytes
             --remaining;
         } while (remaining);
     }
-    return lastResult;  // src: GUESS (low)
 }
 
 // sub_140f8f5d0  name: NiBezRotKey::CreateArray  // src: FO4_PDB (?CreateArray@NiBezRotKey@@KAPEAVNiAnimationKey@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 3.4 above the next one)
@@ -139,22 +115,7 @@ long long NiBezRotKey::SaveToStream(NiStream* obj /* src: GUESS (medium) */, cha
 // static
 unsigned long long* NiBezRotKey::CreateArray(unsigned int count /* src: GUESS (high) */) {
     SKD_FN(140f8f5d0);
-    u64 count64 = count;  // src: GUESS (medium)
-    u64 product_hi;  // src: GUESS (medium)
-    unsigned long long product_lo = _umul128(0x24ull, count, &product_hi);  // src: GUESS (medium)
-    // Saturate the byte size if the 128-bit product overflowed.
-    u64 byte_size = product_hi ? 0xFFFFFFFFFFFFFFFFull : product_lo;  // src: GUESS (medium)
-    u64 alloc_size = byte_size + 8;  // src: GUESS (medium)
-    if (alloc_size < byte_size)
-        alloc_size = 0xFFFFFFFFFFFFFFFFull;
-    unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(alloc_size, 0, false);  // src: GUESS (medium)
-    if (!block)
-        return nullptr;
-    // Header slot holds the element count.
-    *block = count64;
-    unsigned long long* elements = block + 1;  // src: GUESS (high)
-    EHVectorConstructorIterator(block + 1, 0x24, count64, (void(__cdecl*)(void*))NiBezRotKey_ctor, EmptyFunction_8faa0);
-    return elements;  // src: GUESS (low)
+    return (unsigned long long*)new made::NiBezRotKey[count];
 }
 
 // sub_140f8f6e0  name: NiBezRotKey::Insert  // src: FO4_PDB (?Insert@NiBezRotKey@@KA_NMAEAPEAVNiAnimationKey@@AEAI@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
@@ -171,24 +132,7 @@ bool NiBezRotKey::Insert(float time /* src: GUESS (high) */, void* keys__p, unsi
         return false;
 
     unsigned long long newCount = *keyCount + 1;  // src: GUESS (high) count after insert
-    u64 hi = 0;
-    unsigned long long allocBytes = _umul128(newCount, 0x24ULL, &hi);  // src: GUESS (medium) byte size, saturated on overflow
-    if (hi != 0)
-        allocBytes = ~0ULL;
-    unsigned long long allocSize = allocBytes + 8;  // src: GUESS (medium) includes the count header
-    if (allocSize < allocBytes)
-        allocSize = ~0ULL;
-
-
-    unsigned long long* newHeader = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium) allocation with count header
-    char* newKeys;  // src: GUESS (high) key data after the header
-    if (newHeader) {
-        *newHeader = newCount;
-        newKeys = (char*)(newHeader + 1);
-        EHVectorConstructorIterator(newKeys, 0x24, newCount, (void(__cdecl*)(void*))NiBezRotKey_ctor, EmptyFunction_8faa0);
-    } else {
-        newKeys = nullptr;
-    }
+    char* newKeys = (char*)new made::NiBezRotKey[newCount];  // src: GUESS (high) key data after the header
 
     unsigned int idx = insertIdx;  // src: GUESS (high) insert position
     crt_memcpy(newKeys, oldKeys, 0x24ULL * idx);

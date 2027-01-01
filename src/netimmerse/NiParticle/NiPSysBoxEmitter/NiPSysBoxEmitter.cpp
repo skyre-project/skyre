@@ -1,5 +1,6 @@
 // NiPSysBoxEmitter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysBoxEmitter.h
+#include "ni_stream_binary.h"
 #include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysVolumeEmitter.h"
@@ -63,44 +64,24 @@ NiObject* NiPSysBoxEmitter::CreateClone(void* cloning__p /* src: GUESS (medium) 
     return (NiObject*)(dst);
 }
 
-namespace {
-// reads one value of T from the stream: the element size is a local set to sizeof(T), the byte count goes to the stream position
-template <class T>
-void ReadValue_140fa92c0(NiBinaryStream* binary, T& value) {
-    int componentSize = sizeof(T);
-    *(int*)&binary->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))binary->_readFn)(binary, &value, sizeof(T), &componentSize, 1);
-}
-}
-
 // sub_140fa92c0  name: NiPSysBoxEmitter::LoadBinary  // src: FO4_PDB (NiPSysBoxEmitter::LoadBinary, vttail_end sim 0.69)
 // body: MUDCRAB (gamebryo/niparticle/NiPSysBoxEmitter_fa92c0.cpp)
 void NiPSysBoxEmitter::LoadBinary(NiStream* ctx /* src: GUESS (low) */) {
     SKD_FN(140fa92c0);
     this->NiPSysVolumeEmitter::LoadBinary(ctx);
-    ReadValue_140fa92c0(ctx->iStr, this->emitterWidth);
-    ReadValue_140fa92c0(ctx->iStr, this->emitterHeight);
-    ReadValue_140fa92c0(ctx->iStr, this->emitterDepth);
-}
-
-namespace {
-// WriteValue: writes one value through the stream's write function, then advances the stream position by the bytes written
-template <class T>
-void WriteValue_140fa93a0(NiBinaryStream* binary, const T& value) {
-    int componentSize = (int)sizeof(T);
-    int written = ((int (*)(char*, char*, unsigned int, int*, int))binary->_writeFn)((char*)binary, (char*)&value, (unsigned int)sizeof(T), &componentSize, 1);
-    *(int*)&binary->_absoluteCurrentPos += written;
-}
+    NiStreamLoadBinary(*ctx, this->emitterWidth);
+    NiStreamLoadBinary(*ctx, this->emitterHeight);
+    NiStreamLoadBinary(*ctx, this->emitterDepth);
 }
 
 // sub_140fa93a0  name: NiPSysBoxEmitter::SaveBinary  // src: LE_MAP (?SaveBinary@NiPSysBoxEmitter@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_140fa93a0: calls sub_140fc0390, then three indirect calls via obj+0x18 accumulating results into obj+8
 // body: MUDCRAB (gamebryo/niparticle/NiPSysBoxEmitter_fa93a0.cpp)
 void NiPSysBoxEmitter::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140fa93a0);
     this->NiPSysVolumeEmitter::SaveBinary(kStream);
-    WriteValue_140fa93a0(kStream->oStr, this->emitterWidth);
-    WriteValue_140fa93a0(kStream->oStr, this->emitterHeight);
-    WriteValue_140fa93a0(kStream->oStr, this->emitterDepth);
+    NiStreamSaveBinary(*kStream, this->emitterWidth);
+    NiStreamSaveBinary(*kStream, this->emitterHeight);
+    NiStreamSaveBinary(*kStream, this->emitterDepth);
 }
 
 // sub_140fa9460  name: NiPSysBoxEmitter::IsEqual  // src: FO4_PDB (NiPSysBoxEmitter::IsEqual, vttail_end sim 0.96)

@@ -30,6 +30,7 @@
 #include <stdint.h>
 #include "types/SimpleAnimationGraphManagerHolder.h"
 #include "types/NiObjectNET.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -362,7 +363,7 @@ char ModelReferenceEffect::CheckArtReady() {
     if (!(this->flags & kVisible)) this->UpdatePosition();
     if (this->loadGameSubBuffer.buffer.buffer) RestoreAnimation(this);
     void* const saved = (void*)this->loadGameSubBuffer.buffer.buffer;
-    MemoryManager::Instance().Deallocate(saved, false);
+    FreeGameBlock(saved);
     *(void**)&this->loadGameSubBuffer.buffer.buffer = nullptr;
     SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask((char*)static_cast<SimpleAnimationGraphManagerHolder*>(this));
     this->flags |= kReady;

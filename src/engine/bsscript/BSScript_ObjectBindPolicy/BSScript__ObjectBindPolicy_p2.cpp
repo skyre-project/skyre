@@ -16,6 +16,7 @@
 #include "types/SkyrimScript__DataFileHandleReaderWriter.h"
 #include "types/SkyrimScript__ObjectBindPolicy.h"
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -144,7 +145,7 @@ void BSScript__ObjectBindPolicy::Teardown() {
             } while (count);
             entries = (Struct_141488250*)this->attachedScripts.entries;
         }
-        MemoryManager::Instance().Deallocate(entries, false);
+        FreeGameBlock(entries);
         this->attachedScripts.entries = 0;
     }
     this->attachedScripts.capacity = 0;
@@ -179,7 +180,7 @@ void BSScript__ObjectBindPolicy::Teardown() {
             } while (secondCount);
             secondEntries = (Struct_141488250_secondEntries*)this->attachedScripts.entries;
         }
-        MemoryManager::Instance().Deallocate(secondEntries, false);
+        FreeGameBlock(secondEntries);
         this->attachedScripts.entries = 0;
     }
     this->attachedScripts.capacity = 0;

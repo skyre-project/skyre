@@ -1,6 +1,7 @@
 // BSFaceGenAnimationData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSFaceGenAnimationData.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSFaceGenAnimationData.cpp.
+#include "types/FixedStrings.h"
 #include "types/BSFaceGenKeyframe.h"
 #include "polymorphic_object.h"
 #include "types/BSFaceGenAnimationData.h"
@@ -16,6 +17,7 @@
 #include "global_names.h"  // global names
 #include "types/BSFaceGenKeyframeMultiple.h"
 #include "types/NiQuaternion.h"
+#include "singletons.h"
 
 namespace {
 // Struct_1404251b0_DAT_14219e5e0: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -165,10 +167,6 @@ extern "C" float* NiMatrix3_times(const float* A, float* out, const float* B);  
 extern "C" char* FixedStrings_ctor(char* self);  // 140224be0
 extern "C" void NiMatrix3_FromEulerAnglesXYZ(M3* out, float angleX, float angleY, float angleZ);  // 140ede280
 extern "C" void NiMatrix3_FromEulerAnglesZXY(M3* out, float ax2, float ax3, float ax4);  // 140edf900
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_14173cf60();
 extern "C" M3 DAT_1420ced98;
 extern "C" float DAT_141814590;
 extern "C" float DAT_141b5be64;
@@ -182,10 +180,6 @@ extern "C" float DAT_14182d624;
 extern "C" float DAT_1418bde00;
 extern "C" float DAT_1418bddf4;
 extern "C" float DAT_1418bddfc;
-extern "C" int DAT_14219e520;
-extern "C" char DAT_14219df30[];
-extern "C" const char* DAT_14219e158;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 __forceinline float clamp_max(float a, float b) {
     return _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(a), _mm_set_ss(b)));
@@ -859,15 +853,8 @@ void BSFaceGenAnimationData::UpdateHeadTracking(void* out__p, float deltaTime /*
     Struct_140425fe0_node* node = (Struct_140425fe0_node*)startNode;  // src: GUESS (medium)
     if (startNode) {
         do {
-            if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&StatsMenu_InitSkills_guard);
-                if (StatsMenu_InitSkills_guard == -1) {
-                    FixedStrings_ctor(g_FixedStrings);  // PlayerCharacter_DropObject
-                    crt_atexit(dtor_14173cf60);
-                    crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
-                }
-            }
-            if (!_stricmp((const char*)node->name, g_strakDependent))
+            FixedStrings* const strings = QInstance<FixedStrings>();
+            if (!_stricmp((const char*)node->name, (char*)strings->npcCOM.data))
                 break;
             node = node->parent;
         } while (node);

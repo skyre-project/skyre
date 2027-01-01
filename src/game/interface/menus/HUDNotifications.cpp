@@ -22,6 +22,7 @@
 #include "types/IUIMessageData.h"
 #include "types/TESQuest.h"
 #include <string.h>
+#include "free_global_block.h"
 #include "types/InterfaceStrings.h"
 
 namespace {
@@ -526,7 +527,7 @@ void HUDNotifications::CleanUp() {
     this->levelPoints = hudScale;
 
     if (fmtText) {
-        MemoryManager::Instance().Deallocate(fmtText, false);
+        FreeGameBlock(fmtText);
     }
 }
 
@@ -791,7 +792,7 @@ bool HUDNotifications::ProcessMessage(UIMessage* message__p /* src: GUESS (mediu
                 rec.name.len = esi > 0xFFFFu ? 0xFFFFu : esi;
             }
             if (old != rec.name.data && old) {
-                MemoryManager::Instance().Deallocate(old, false);
+                FreeGameBlock(old);
             }
         }
         StrPair tp;
@@ -912,7 +913,7 @@ HUDData* HUDNotifications::ShowNotification(int hudType /* src: GUESS (medium) *
                         finalText = builtStr;
                     ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&hud->text, finalText, 0);
                     if (builtStr) {
-                        MemoryManager::Instance().Deallocate(builtStr, false);
+                        FreeGameBlock(builtStr);
                     }
                 }
                 g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->hudMenu, 0, hud);

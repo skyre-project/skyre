@@ -3,6 +3,7 @@
 #include "record_of.h"
 #include "types/MemoryManager.h"
 #include "types/_nested.h"
+#include "free_global_block.h"
 #include <windows.h>
 
 namespace {
@@ -142,7 +143,7 @@ extern "C" void* sub_14066cc50(clib::BSTScatterTableBody* table /* src: GUESS (m
                 }
             }
         }
-        MemoryManager::Instance().Deallocate(oldBuckets, false);  // frees old buckets: MemoryManager::Deallocate
+        FreeGameBlock(oldBuckets);  // frees old buckets: MemoryManager::Deallocate
         return 0;
     }
     return newBuckets;  // src: GUESS (low)

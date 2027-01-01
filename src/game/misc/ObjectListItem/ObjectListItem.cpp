@@ -11,17 +11,7 @@
 #include "types/TESForm.h"
 #include "types/TESObjectREFR.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140451520_out_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140451520_out_2 {
-    unsigned char _pad_0[0x8];
-    int targetHandle;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x10];
-    unsigned char unk1C[0x4];  // 1C  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140451520_out_2) == 0x20, "Struct_140451520_out_2 layout");
-}
+#include "second_base.h"
 
 namespace {
 // Struct_140450f40_fallback: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -61,21 +51,6 @@ struct Struct_140451080_refObj {
     long long baseObject;                    // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140451080_refObj) == 0x48, "Struct_140451080_refObj layout");
-}
-
-namespace {
-// Struct_140451420_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140451420_self {
-    unsigned char _pad_0[0x8];
-    unsigned int refHandle;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned long long ref;           // 10  src: GUESS (low) (field of ObjectListItem)
-    unsigned char object[0x4];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ObjectListItem)
-    unsigned char unk1C[0x4];           // 1C  src: SHAPE (embedded object: address only)
-    unsigned char amount[0x4];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ObjectListItem)
-    unsigned char acquireType[0x4];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ObjectListItem)
-};
-static_assert(sizeof(Struct_140451420_self) == 0x28, "Struct_140451420_self layout");
 }
 
 // Opaque_140451110_context: an object the code only passes on; src: SHAPE (class not known)
@@ -158,15 +133,6 @@ struct Struct_140451170_ptr {
     unsigned int unk08;  // 08
 };
 static_assert(sizeof(Struct_140451170_ptr) == 0xC, "Struct_140451170_ptr layout");
-}
-namespace {
-// Struct_140451170_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140451170_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned int targetHandle;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140451170_a1) == 0x10, "Struct_140451170_a1 layout");
 }
 namespace {
 struct HandleEntry {
@@ -275,8 +241,8 @@ ObjectListItem* ObjectListItem::Construct() {
 // sub_140451420: serializes handle ref, string/handle field, and four 32-bit fields to stream.
 void ObjectListItem::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(140451420);
-    Struct_140451420_self* self /* src: GUESS (medium) */ = (Struct_140451420_self*)this;
-    unsigned handle = self->refHandle;  // src: GUESS (medium)
+    const WholeObject<ObjectListItem, 0x8> self(this);  // called through the IPackageData part at 08
+    unsigned handle = self->ref;  // src: GUESS (medium)
     char* refPtr = nullptr;  // src: GUESS (medium)
     {
         // guard releases the resolved ref when the scope ends
@@ -285,19 +251,19 @@ void ObjectListItem::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) 
         guard.p = refPtr;
         BGSSaveGameBuffer_SaveFormID_39b00(buf, (unsigned long long)refPtr, 0);
     }
-    BGSSaveGameBuffer_SaveFormID_39b00(buf, self->ref, 0);
+    BGSSaveGameBuffer_SaveFormID_39b00(buf, (unsigned long long)self->object, 0);
     // four 32-bit fields at +0x18, +0x1C, +0x20, +0x24
-    BGSSaveGameBuffer_SaveDataEndian(buf, &self->object, 4, 4, 0);
-    BGSSaveGameBuffer_SaveDataEndian(buf, &self->unk1C, 4, 4, 0);
     BGSSaveGameBuffer_SaveDataEndian(buf, &self->amount, 4, 4, 0);
     BGSSaveGameBuffer_SaveDataEndian(buf, &self->acquireType, 4, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &self->sortDist, 4, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &self->aiDistanceRadiusMinLocation, 4, 4, 0);
 }
 
 // sub_140451520  name: ObjectListItem::LoadBuffer  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x8 of IPackageData; the name our header has for it from CommonLib; LE: LoadGame)
 // sub_140451520: serialize form-ref pair (two RTTI-checked form lookups plus four 4-byte reads into *a1).
 void ObjectListItem::LoadBuffer(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(140451520);
-    ObjectListItem* out /* src: GUESS (medium) */ = this;
+    const WholeObject<ObjectListItem, 0x8> self(this);  // called through the IPackageData part at 08
     unsigned formId = 0;  // src: GUESS (medium)
     BGSLoadGameBuffer_LoadFormID_37ab0(apLoadGameBuffer, (int*)&formId);
     TESForm* form = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
@@ -310,15 +276,15 @@ void ObjectListItem::LoadBuffer(BGSLoadGameBuffer* apLoadGameBuffer /* name src:
     } else {
         refHandle = (BSUntypedPointerHandle_16_10_hNull);
     }
-    (((Struct_140451520_out_2*)out)->targetHandle) = refHandle;
+    self->ref = refHandle;
     formId = 0;
     BGSLoadGameBuffer_LoadFormID_37ab0(apLoadGameBuffer, (int*)&formId);
     TESForm* secondForm = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
-    (*(void**)&out->ref) = RTDynamicCast_a97da(secondForm, 0, TESForm_TypeDescriptor, TESBoundObject_TypeDescriptor, 0);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &out->object, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, ((Struct_140451520_out_2*)out)->unk1C, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &out->amount, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &out->acquireType, 4);
+    self->object = (TESBoundObject*)RTDynamicCast_a97da(secondForm, 0, TESForm_TypeDescriptor, TESBoundObject_TypeDescriptor, 0);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->amount, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->acquireType, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->sortDist, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->aiDistanceRadiusMinLocation, 4);
 }
 
 // sub_1404532a0  name: ObjectListItem::~ObjectListItem  // src: EXE (stores the vtables ObjectListItem -> IAIWorldLocationHandle into its object in this order (RTTI))
@@ -359,8 +325,8 @@ unsigned int ObjectListItem::GetCount_140451160() {
 // Validates a handle stored at self+8 against the global handle table and object entry.
 unsigned int ObjectListItem::Validate_140451170() {
     SKD_FN(140451170);
-    const Struct_140451170_a1* item = (const Struct_140451170_a1*)this;
-    uint32_t handle = item->targetHandle;
+    const WholeObject<ObjectListItem, 0x8> self(this);  // called through the IPackageData part at 08
+    uint32_t handle = self->ref;
     uint32_t idx = handle & 0xFFFFFu;
     const HandleEntry* entry = &BSPointerHandleManager_5_HandleEntries[idx];
     uint32_t val = entry->flags;

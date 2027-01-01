@@ -150,8 +150,8 @@ struct TESWaterForm : public TESForm, public TESFullName, public TESAttackDamage
     SKD_METHOD long long GetNoiseTexture(int idx /* src: GUESS (high) */); // sub_140307100
     SKD_METHOD TESWaterForm* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1403078e0
     SKD_METHOD long long GetNoiseTextureNameLength(int idx);  // sub_1403070b0
-    SKD_METHOD TESObjectACTI* GetProceduralWater();            // sub_140307300
-    SKD_METHOD TESBoundObject* GetPlaceableLODWater();  // sub_1403073b0
+    __declspec(noinline) TESObjectACTI* GetProceduralWater();            // sub_140307300
+    __declspec(noinline) TESBoundObject* GetPlaceableLODWater();  // sub_1403073b0
     SKD_METHOD unsigned UpdateWaterMaterial(BSWaterShaderMaterial* out /* src: GUESS (medium) */); // sub_140307460
     SKD_METHOD bool TestFlags();                        // sub_140306fc0
     SKD_METHOD bool TestFlags_140307010();              // sub_140307010

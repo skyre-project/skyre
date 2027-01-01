@@ -14,6 +14,7 @@
 #include <intrin.h>
 #include "types/UI_image.h"
 #include "types/DebugText.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -723,7 +724,7 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
     BSString_Set_0d710(&bsDesc, rawDesc ? rawDesc : defStr, 0);
     BSString_Set_0d710((BSStr*)(self->descriptionBox + 0x78), bsDesc.data ? bsDesc.data : defStr, 0);
     if (bsDesc.data) {
-        MemoryManager::Instance().Deallocate(bsDesc.data, false);
+        FreeGameBlock(bsDesc.data);
     }
 
     self->unk92 = ((Struct_1415cad60_unk68*)self->itDesc)->unkDF;

@@ -5,20 +5,12 @@
 #include "types/BSResource__Location.h"
 #include <stddef.h>
 #include "types/BSResource___A0x5f811faa__LooseFileStream.h"
+#include "second_base.h"
 #include "types/BSResource__Stream.h"
 #include "mem_alloc_tag_sized_delete.h"
 #include <string.h>
 #include "types/Struct_140ed66d0.h"
 #include "skd_ints.h"
-
-namespace {
-// Struct_140ed5d20_this: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140ed5d20_this {
-    char* directoryName;                        // 00  src: GUESS (medium)
-    char* fileName;                        // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x10];        // 10
-};
-}
 
 namespace {
 // Struct_140ed5e60_hdr: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -27,19 +19,6 @@ struct Struct_140ed5e60_hdr {
     unsigned char inlineBuffer[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed5e60_hdr) == 0x48, "Struct_140ed5e60_hdr layout");
-}
-
-namespace {
-// Struct_140ed5e60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ed5e60_self {
-    unsigned char _pad_0[0x8];
-    unsigned long long fileSize;           // 08  src: GUESS (low)
-    unsigned char flags;                // 10  src: GUESS (medium)
-    unsigned char _pad_11[0xF];
-    unsigned long long unk20;           // 20
-    void* hdr;                        // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140ed5e60_self) == 0x30, "Struct_140ed5e60_self layout");
 }
 
 namespace {
@@ -166,21 +145,7 @@ extern "C" int BSSystemFile_DoWrite(void* primary /* src: GUESS (medium) */, lon
                                     long long arg3 /* src: GUESS (low) */, unsigned long long* a4 /* src: GUESS (low) */);
 
 namespace {
-// Struct_140ed6180_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ed6180_self {
-    unsigned char _pad_0[0x8];
-    unsigned int fileSize;  // 08  src: GUESS (low)
-    unsigned char _pad_C[0x14];
-    unsigned char position[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    long long buffer;                    // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ed6180_self) == 0x30, "Struct_140ed6180_self layout");
 
-// Struct_140ed6010_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140ed6010_a0 {
-    unsigned char _pad_0[0x28];
-    void* blockCache;  // 28  src: GUESS (medium)
-};
 }
 
 // sub_140ed5840  name: LooseFileStream::~LooseFileStream  // src: GUESS (confidence: high) (deleting destructor; sets LooseFileStream vtables, calls base LooseFileStreamBase::~LooseFileStreamB)
@@ -207,9 +172,8 @@ BSResource___A0x5f811faa__LooseFileStream* BSResource___A0x5f811faa__LooseFileSt
 // zeroes +0x50/+0x58 and hands the stream's secondary interface (obj+0x30, or null) to sub_140eca460(out, ..).
 long long* BSResource___A0x5f811faa__LooseFileStream::Clone(void* out /* src: GUESS (medium) */) {
     SKD_FN(140ed5b40);
-    BSResource__Stream* self /* src: GUESS (medium) */ = (BSResource__Stream*)this;
     AutoMemContext ts(MC_FILE_SYSTEM);  // src: GUESS (medium) alloc tag 8 for the stream
-    Stream* s = new Stream((char*)self);  // src: GUESS (medium)
+    Stream* s = new Stream((char*)this);  // src: GUESS (medium)
     void* sec = s ? (void*)&s->vp30 : (void*)0;  // src: GUESS (medium) secondary interface, null if no stream
     return BSTSmartPointer_BSResource_Stream_assign_ca460(out, sec);
 }
@@ -220,9 +184,9 @@ long long* BSResource___A0x5f811faa__LooseFileStream::Clone(void* out /* src: GU
 // value, destroyed with sub_140ebfdc0) and pass it to sub_140ec01e0(this-0x10, tmp).
 void BSResource___A0x5f811faa__LooseFileStream::Destruct_140ed5cd0() {
     SKD_FN(140ed5cd0);
-    BSResource__Stream* self = (BSResource__Stream*)this;
-    LooseFileStreamBase_dtor_d5900((char*)self - 0x30);
-    BSSystemFile_assign((char*)self - 0x10, ((Tmp(*)())BSSystemFile_ctor_c0190)());
+    const WholeObject<BSResource___A0x5f811faa__LooseFileStream, 0x30> self(this);  // called through the BSResource::Stream part at 30
+    LooseFileStreamBase_dtor_d5900(self);
+    BSSystemFile_assign(&self->fileStatus, ((Tmp(*)())BSSystemFile_ctor_c0190)());
 }
 
 // sub_140ed5d20  name: BSResource::`anonymous namespace'::LooseFileStream::DoCreateAsync  // src: LE_MAP (by vtable slot, confidence: medium: slot 0xb of BSResource::Stream; 1 of 1 other sourced functions in this slot have the name)
@@ -230,21 +194,22 @@ void BSResource___A0x5f811faa__LooseFileStream::Destruct_140ed5cd0() {
 // dirName=this-0x20, fileName=this-0x18, a2, &scratch, flags=this+0x10 & 1) and returns its result.
 int BSResource___A0x5f811faa__LooseFileStream::OpenFileThunk(void* extra /* src: GUESS (low) */) {
     SKD_FN(140ed5d20);
+    const WholeObject<BSResource___A0x5f811faa__LooseFileStream, 0x30> self(this);  // called through the BSResource::Stream part at 30
     long long scratch;  // src: GUESS (medium) -- out-slot passed to callee, value unused here
-    return BSResource_LooseFileLocation_CreateAsyncStreamFromNames(this->unk18.data, ((Struct_140ed5d20_this*)this)[-1].directoryName, ((Struct_140ed5d20_this*)this)[-1].fileName,
-                                                                   extra, &scratch, (*(unsigned*)&this->unk10.data & 1) != 0);
+    return BSResource_LooseFileLocation_CreateAsyncStreamFromNames((char*)self->location, self->pathDirectory.data, self->fileName.data,
+                                                                   extra, &scratch, (self->flags & 1) != 0);
 }
 
 // sub_140ed5d70  name: BSResource::`anonymous namespace'::LooseFileStream::DoGetName  // src: FO4_PDB (order: between 140ed5030 and 140ed62b0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 148, here 122)
 // sub_140ed5d70 -- secondary-vtable method (this = full object + 0x30); builds "<dir><name>" and passes it to sub_140eb1120.
 bool BSResource___A0x5f811faa__LooseFileStream::GetFullPath(void* out /* src: GUESS (medium) */) {
     SKD_FN(140ed5d70);
-    BSResource__Stream* self = (BSResource__Stream*)this;
-    const char* dir = *(const char**)((char*)self - 0x20);  // src: GUESS (medium)
-    if (!dir || !*(void**)((char*)self - 0x18)) return false;
+    const WholeObject<BSResource___A0x5f811faa__LooseFileStream, 0x30> self(this);  // called through the BSResource::Stream part at 30
+    const char* dir = self->pathDirectory.data;  // src: GUESS (medium)
+    if (!dir || !self->fileName.data) return false;
     char buf[280];  // src: GUESS (medium) (path assembly buffer)
     strcpy_s(buf, 0x104, dir);
-    strcat_s(buf, 0x104, *(const char**)((char*)self - 0x18));
+    strcat_s(buf, 0x104, self->fileName.data);
     BSFixedString_write(out, buf);
     return true;
 }
@@ -260,30 +225,30 @@ bool BSResource___A0x5f811faa__LooseFileStream::GetFullPath(void* out /* src: GU
 // this+0x28. Status mapping (retail enum): 0->0, 1->3, 2->1, 4->2, else 3.
 unsigned BSResource___A0x5f811faa__LooseFileStream::Open() {
     SKD_FN(140ed5e60);
-    Struct_140ed5e60_self* self = (Struct_140ed5e60_self*)this;
-    int status = BSResource_LooseFileStreamBase_OpenFile((char*)self - 0x30, (self->flags & 1) != 0, false);  // src: GUESS (medium)
-    self->unk20 = 0;
+    const WholeObject<BSResource___A0x5f811faa__LooseFileStream, 0x30> self(this);  // called through the BSResource::Stream part at 30
+    int status = BSResource_LooseFileStreamBase_OpenFile(self, (self->flags & 1) != 0, false);  // src: GUESS (medium)
+    self->position = 0;
     if (status == 0) {
         u64 fileSize = 0;  // src: GUESS (medium) [retyped fileSize -> u64: GUESS (confidence: low), read off the code]
-        unsigned* baseStatus = (unsigned*)((char*)self - 0x10);  // src: GUESS (medium)
+        unsigned* baseStatus = &self->fileStatus;  // src: GUESS (medium)
         status = BSSystemFile_DoGetSize(baseStatus, &fileSize);
         *baseStatus &= 0xA0000000u;
         *baseStatus |= (unsigned)status;
         if (status == 0) {
-            self->fileSize = (unsigned)fileSize;
+            *(unsigned long long*)&self->totalSize = (unsigned)fileSize;
             if (self->flags & 2) {
                 AutoMemContext outerTag(MC_FILE_BUFFER);  // src: GUESS (medium)
                 unsigned long long bufSize;  // src: GUESS (medium)
                 Hdr* hdr;  // src: GUESS (medium)
                 if (!(self->flags & 4) ||
-                    (bufSize = ((BSResource__StreamBase*)self)->totalSize, (hdr = (Hdr*)BSResource_ReadBuffer_Allocate(bufSize + 0x40)) == 0)) {
+                    (bufSize = self->totalSize, (hdr = (Hdr*)BSResource_ReadBuffer_Allocate(bufSize + 0x40)) == 0)) {
                     AutoMemContext innerTag(MC_FILE_BUFFER);  // src: GUESS (medium)
-                    Struct_140ed5e60_handle* handle = (Struct_140ed5e60_handle*)(*(void**)&this->unk18.data);  // src: GUESS (medium)
+                    Struct_140ed5e60_handle* handle = (Struct_140ed5e60_handle*)self->location;  // src: GUESS (medium)
                     bufSize = ((unsigned int (*)(void*))(*(const BSResource__Location_vtbl**)handle)->DoQBufferHint)(handle);  // class: RECORDED (memory, call not seen)
                     hdr = (Hdr*)MMAlloc(bufSize + 0x40);
                 }
-                self->hdr = hdr;
-                unsigned flagBits = *(unsigned*)&self->flags;  // src: GUESS (medium)
+                self->blockCache = hdr;
+                unsigned flagBits = self->flags;  // src: GUESS (medium)
                 hdr->f0 = 0;
                 hdr->base = baseStatus;
                 hdr->f10 = 0;
@@ -316,10 +281,11 @@ unsigned BSResource___A0x5f811faa__LooseFileStream::Open() {
 // Returns the mapped status.
 unsigned BSResource___A0x5f811faa__LooseFileStream::Read(void* buf /* src: GUESS (medium) */, size_t size /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */) {
     SKD_FN(140ed6010);
+    const WholeObject<BSResource___A0x5f811faa__LooseFileStream, 0x30> self(this);  // called through the BSResource::Stream part at 30
     unsigned status;  // src: GUESS (medium) (mapped return value)
-    unsigned long long* filePos = (unsigned long long*)(((char*)this) + 0x20);  // src: GUESS (medium) (read position at this+0x20)
-    unsigned* base = (unsigned*)(((char*)this) - 0x10);  // src: GUESS (medium) (status word at this-0x10)
-    Struct_140ed66d0* bufObj = (Struct_140ed66d0*)(((Struct_140ed6010_a0*)this)->blockCache);  // src: GUESS (high) (buffered-path object at this+0x28)
+    unsigned long long* filePos = &self->position;  // src: GUESS (medium) (read position at this+0x20)
+    unsigned* base = &self->fileStatus;  // src: GUESS (medium) (status word at this-0x10)
+    Struct_140ed66d0* bufObj = (Struct_140ed66d0*)self->blockCache;  // src: GUESS (high) (buffered-path object at this+0x28)
     if (bufObj) {
         status = BSResource_LooseFile_BlockCache_Read(bufObj, buf, *filePos, size, out);  // src: GUESS (low)
     } else if ((int)*base < 0) {
@@ -360,7 +326,7 @@ unsigned BSResource___A0x5f811faa__LooseFileStream::Read(void* buf /* src: GUESS
     // advance read position by bytes read, then raise the high-water size
     *filePos += *out;
     unsigned long long newPos = *filePos;  // src: GUESS (medium) (updated read position)
-    if (newPos > *(unsigned*)&this->unk08.data) *(unsigned long long*)&this->unk08.data = (unsigned)newPos;
+    if (newPos > self->totalSize) *(unsigned long long*)&self->totalSize = (unsigned)newPos;
     return status;  // src: GUESS (low)
 }
 
@@ -373,14 +339,14 @@ unsigned BSResource___A0x5f811faa__LooseFileStream::Read(void* buf /* src: GUESS
 // clamped to [0, size]. The new position is stored to *out and the high-water size (this+8) is raised if exceeded.
 unsigned BSResource___A0x5f811faa__LooseFileStream::Seek(ptrdiff_t off, int whence, long long* out) {
     SKD_FN(140ed6180);
-    Struct_140ed6180_self* self = (Struct_140ed6180_self*)this;
+    const WholeObject<BSResource___A0x5f811faa__LooseFileStream, 0x30> self(this);  // called through the BSResource::Stream part at 30
     unsigned result = 0;  // src: GUESS (medium) return value of Seek
     long long* posPtr;  // src: GUESS (medium) pointer to the position field at this+0x20
     long long pos;  // src: GUESS (medium) working file position
-    unsigned* baseWord = (unsigned*)((char*)self - 0x10);  // src: GUESS (medium) flags/status word of the base object
-    if (self->buffer != 0 || (unsigned char)(*baseWord >> 31) != 0) {
+    unsigned* baseWord = &self->fileStatus;  // src: GUESS (medium) flags/status word of the base object
+    if (self->blockCache != 0 || (unsigned char)(*baseWord >> 31) != 0) {
         // Buffered or async path: position is tracked in memory only.
-        unsigned long long fileSize = self->fileSize;  // src: GUESS (medium) high-water size
+        unsigned long long fileSize = self->totalSize;  // src: GUESS (medium) high-water size
         posPtr = (long long*)&self->position;
         pos = *posPtr;
         if (whence) {
@@ -438,7 +404,7 @@ unsigned BSResource___A0x5f811faa__LooseFileStream::Seek(ptrdiff_t off, int when
 done:
     *out = pos;
     // Raise the high-water size if the new position passed it.
-    if ((unsigned long long)*posPtr > ((BSResource__StreamBase*)self)->totalSize) *(unsigned long long*)&self->fileSize = (unsigned)*posPtr;
+    if ((unsigned long long)*posPtr > self->totalSize) *(unsigned long long*)&self->totalSize = (unsigned)*posPtr;
     return result;
 }
 
@@ -448,8 +414,9 @@ done:
 // status to the public result code; on success caches the size field from +0x20 into +0x8.
 unsigned BSResource___A0x5f811faa__LooseFileStream::RefreshFileSize() {
     SKD_FN(140ed62b0);
-    unsigned* state = (unsigned*)(((char*)this) - 0x10);  // src: GUESS (medium) state word at primary base
-    int status = BSSystemFile_DoSetEndOfFile(((char*)this) - 0x10);  // src: GUESS (medium) worker return code
+    const WholeObject<BSResource___A0x5f811faa__LooseFileStream, 0x30> self(this);  // called through the BSResource::Stream part at 30
+    unsigned* state = &self->fileStatus;  // src: GUESS (medium) state word at primary base
+    int status = BSSystemFile_DoSetEndOfFile(&self->fileStatus);  // src: GUESS (medium) worker return code
     *state &= 0xA0000000u;  // keep the flag bits, replace the status bits
     *state |= (unsigned)status;
     switch (status) {
@@ -460,7 +427,7 @@ unsigned BSResource___A0x5f811faa__LooseFileStream::RefreshFileSize() {
     default: return 3;
     }
     // on success, cache the size field into the 64-bit slot at +0x8
-    *(unsigned long long*)(((char*)this) + 8) = *(unsigned*)(((char*)this) + 0x20);
+    *(unsigned long long*)&self->totalSize = *(unsigned*)&self->position;
     return 0;
 }
 
@@ -471,12 +438,13 @@ unsigned BSResource___A0x5f811faa__LooseFileStream::RefreshFileSize() {
 // cached size (+0x8) if the position passed it.
 unsigned BSResource___A0x5f811faa__LooseFileStream::Write(long long buffer /* src: GUESS (low) */, long long byteCount /* src: GUESS (low) */, unsigned long long* bytes /* src: GUESS (medium) */) {
     SKD_FN(140ed6490);
+    const WholeObject<BSResource___A0x5f811faa__LooseFileStream, 0x30> self(this);  // called through the BSResource::Stream part at 30
     unsigned result;  // src: GUESS (medium)
-    if (((unsigned long long*)this)[5]) {
-        result = LooseFile_BlockCache_Write((void*)((unsigned long long*)this)[5], buffer, ((unsigned long long*)this)[4], byteCount, bytes);
+    if (self->blockCache) {
+        result = LooseFile_BlockCache_Write(self->blockCache, buffer, self->position, byteCount, bytes);
     } else {
-        unsigned* state = (unsigned*)(((unsigned long long*)this) - 2);  // src: GUESS (medium)
-        int stateWord = BSSystemFile_DoWrite(((unsigned long long*)this) - 2, buffer, byteCount, bytes) | (*state & 0xA0000000u);  // src: GUESS (medium)
+        unsigned* state = &self->fileStatus;  // src: GUESS (medium)
+        int stateWord = BSSystemFile_DoWrite(&self->fileStatus, buffer, byteCount, bytes) | (*state & 0xA0000000u);  // src: GUESS (medium)
         *state = stateWord;
         switch (stateWord & 0x5FFFFFFF) {
         case 0: result = 0; break;

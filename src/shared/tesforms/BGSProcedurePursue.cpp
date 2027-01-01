@@ -1,5 +1,6 @@
 // BGSProcedurePursue: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedurePursue.h
+#include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
 #include "types/BGSProcessContext.h"
 #include "types/BGSPackageDataList.h"
@@ -149,21 +150,13 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // Opaque_14047d0e0_factory: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14047d0e0_factory;
 extern "C" char DAT_1431ec8e0[];
-extern "C" int DAT_1431ec900;
 extern "C" char DAT_1420b1a00[];
 extern "C" char DAT_1418cf160[];
 extern "C" char DAT_1418cf178[];
-extern "C" int DAT_14369a278;
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(ProcedureFactory::CreatorMap* self, clib::BSFixedString* key, long long* value);
-extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 struct BSStringPool__Entry;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void BGSProcedurePursue_dtor(void);  // 14178b940
 extern "C" char vtbl_1418c8e50[];
 
 // sub_14047cc80  name: BGSProcedurePursue::CreateExecState  // src: LE_MAP (by vtable slot, confidence: high: slot 0x8 of IProcedure; the LE vtable of the class has the same number of slots and this function there; 3 of 3 other sourced functions in this slot have the name)
@@ -290,34 +283,13 @@ BGSProcedurePursue* BGSProcedurePursue::DeletingDtor(unsigned int flags) {
 // static
 void BGSProcedurePursue::InitSDM() {
     SKD_FN(14047d0e0);
-    try {
-        char* fixedStr;  // src: GUESS (medium) (out param of BSFixedString ctor)
-        void* factoryVtblRef;  // src: GUESS (medium) (holds address of factory vtable)
-        char* strPtr;  // src: GUESS (low) (ctor return value)
-        char* tlsBase;  // src: GUESS (medium) (TLS block base)
-        u64 tlsOffset = 0x2a08;  // src: GUESS (medium) (TLS slot offset)
-        strPtr = (char*)BSFixedString_ctor_b0f90(&fixedStr, str_Pursue);
-        BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedurePursueParamTypes_ProcedureTypeName, strPtr);
-        // release the temporary fixed string before the once-guard check
-        BSFixedString_Release((clib::BSFixedString*)&fixedStr);
-        tlsBase = *(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned)g_tls_index * 8);
-        if (BGSProcedurePursue_InitSDM_guard > *(int*)(tlsBase + tlsOffset)) {
-            crt_Init_thread_header(&BGSProcedurePursue_InitSDM_guard);
-            if (BGSProcedurePursue_InitSDM_guard == -1) {
-                Opaque_14047d0e0_factory* factory;  // src: GUESS (low) (object returned by sub_14045d250 + 8)
-                factoryVtblRef = &g_AutoRegisterFactory_BSFixedString_IProcedure_256_22;
-                // InsertOrAssign into the factory table
-                factory = (Opaque_14047d0e0_factory*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators;
-                ((unsigned long long (*)(long long, void*, void*, void*))BSTScatterTable_InsertOrAssign_5c9f0)(
-                    (long long)factory, BGSProcedureTyped_BGSProcedureBase_kProcedurePursueParamTypes_ProcedureTypeName, &factoryVtblRef, &fixedStr);
-                *(void**)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_22 = &AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_21;
-                crt_atexit(BGSProcedurePursue_dtor);  // register atexit dtor
-                crt_Init_thread_footer(&BGSProcedurePursue_InitSDM_guard);
-            }
-        }
-    } catch (...) {
-        throw;
-    }
+    char* fixedStr;  // src: GUESS (medium) (out param of BSFixedString ctor)
+    char* strPtr;  // src: GUESS (low) (ctor return value)
+    strPtr = (char*)BSFixedString_ctor_b0f90(&fixedStr, str_Pursue);
+    BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedurePursueParamTypes_ProcedureTypeName, strPtr);
+    // release the temporary fixed string before the once-guard check
+    BSFixedString_Release((clib::BSFixedString*)&fixedStr);
+    static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedurePursueParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_21);
 }
 
 // sub_14178b940  name: BGSProcedurePursue::~BGSProcedurePursue  // src: GUESS (confidence: medium) (atexit cleanup registered from StaticInit; only resets vptr to base vtable)

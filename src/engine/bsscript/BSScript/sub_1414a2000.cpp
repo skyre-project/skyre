@@ -2,6 +2,7 @@
 // sub_1414a2000: pop last entry from a pointer-or-inline array (stride 0x10) and release it via the MM allocator.
 #include "types/MemoryManager.h"
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -38,7 +39,7 @@ extern "C" void sub_1414a2000(Struct_1414a2000_self* self /* src: GUESS (medium)
     Opaque_1414a2000_entry* entry = (Opaque_1414a2000_entry*)((Struct_1414a2000_entries_el*)entries)[lastIndex].entry;  // src: GUESS (high) (16-byte stride)
     if (entry) {
         // lazy one-time init of the MM allocator before freeing
-        MemoryManager::Instance().Deallocate(entry, false);  // MemoryManager::Deallocate
+        FreeGameBlock(entry);  // MemoryManager::Deallocate
     }
     --self->count;
 }

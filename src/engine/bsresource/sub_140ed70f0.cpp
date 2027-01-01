@@ -23,15 +23,11 @@ static_assert(sizeof(Struct_140ed70f0_d) == 0xC, "Struct_140ed70f0_d layout");
 // Opaque_140ed70f0_arg2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ed70f0_arg2;
 
-extern "C" long _tls_index;
 extern "C" void* BSSystemDir_ctor(void* it, const char* path);  // 140ec0af0
 extern "C" unsigned int BSSystemDir_NextEntry(void* it, void* done);  // 140ec0ce0
 extern "C" void BSFindFile_dtor(void* it);  // 140ec0b30
 extern "C" unsigned BSResource_QPathSeparator();  // 140ed79c0
-extern "C" void _Init_thread_header(int*);
-extern "C" void _Init_thread_footer(int*);
 extern "C" char DAT_14331c368[2];
-extern "C" int DAT_14331c36c;
 extern "C" char DAT_1417f5da0[];
 extern "C" char DAT_141905aa4[];
 
@@ -48,14 +44,7 @@ extern "C" void sub_140ed70f0(char* buf /* src: GUESS (high) */, Opaque_140ed70f
                               BSResource__LooseFileLocation* owningLocation /* src: GUESS (low) */) {
     bool done = false;  // src: GUESS (high) iterator end flag
     Iter it(buf);
-    if (BSResource_TraversePath_guard > *(int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned)_tls_index * 8) + 0x2A08)) {
-        _Init_thread_header(&BSResource_TraversePath_guard);
-        if (BSResource_TraversePath_guard == -1) {
-            BSResource_TraversePath_static_flag[0] = BSResource_QPathSeparator();
-            BSResource_TraversePath_static_flag[1] = 0;
-            _Init_thread_footer(&BSResource_TraversePath_guard);
-        }
-    }
+    static const char separator[2] = { (char)BSResource_QPathSeparator(), 0 };
     int status;  // src: GUESS (medium) iterator next() result
     for (status = BSSystemDir_NextEntry(it.d, &done); !done; status = BSSystemDir_NextEntry(it.d, &done)) {
         if (status) break;
@@ -75,7 +64,7 @@ extern "C" void sub_140ed70f0(char* buf /* src: GUESS (high) */, Opaque_140ed70f
             while (name[len]);
             ++len;
             strcpy_s(write_pos, buf - write_pos + 0x104, name);
-            strcat_s(write_pos, len + 1, BSResource_TraversePath_static_flag);
+            strcat_s(write_pos, len + 1, separator);
             sub_140ed70f0(buf, visitContext, write_pos + len, sink, owningLocation);
         }
     }

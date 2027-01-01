@@ -8,9 +8,9 @@
 #include "types/BGSModelMaterialSwap.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 struct TESModelTextureSwap;
-extern "C" TESModelTextureSwap* BGSModelMaterialSwap_ctor(TESModelTextureSwap* self);
 namespace {
 // Struct_1401d2570_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d2570_held {
@@ -21,6 +21,8 @@ static_assert(sizeof(Struct_1401d2570_held) == 0x10, "Struct_1401d2570_held layo
 }
 extern "C" long long BSFixedString_length(void* self);
 
+MADE_BY(BGSModelMaterialSwap, 0x38, 1401ecce0);
+
 // sub_1401d2410  name: DestructibleObjectStage::CreateReplacementModel  // src: FO4_PDB (?CreateReplacementModel@DestructibleObjectStage@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 12.4, gap 5.7)
 // sub_1401d2410: lazy-init self->[0x20] with a 0x38-byte MM allocation passed to sub_1401ecce0
 void DestructibleObjectStage::CreateReplacementModel() {
@@ -28,9 +30,7 @@ void DestructibleObjectStage::CreateReplacementModel() {
     DestructibleObjectStage* self = this;
     // Slot at +0x20 is created on first use only.
     if (!self->replacementModel) {
-        TESModelTextureSwap* obj = (TESModelTextureSwap*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
-        if (obj)
-            obj = BGSModelMaterialSwap_ctor(obj);
+        TESModelTextureSwap* obj = (TESModelTextureSwap*)new made::BGSModelMaterialSwap;  // src: GUESS (medium)
         self->replacementModel = obj;
     }
 }

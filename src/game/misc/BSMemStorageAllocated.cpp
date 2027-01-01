@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include "types/BSMemStorageAllocated.h"
 #include "types/BSMemStorage.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_1409ec120_ownedBlock: an object the code only passes on; src: SHAPE (class not known)
@@ -18,7 +19,7 @@ void BSMemStorageAllocated::Destruct() {
     // Owned block pointer stored at +0x28; freed through the memory manager below.
     Opaque_1409ec120_ownedBlock* ownedBlock = (Opaque_1409ec120_ownedBlock*)this->currentPos;  // src: GUESS (medium)
     // One-time init guard: state 2 means the manager is already initialised.
-    MemoryManager::Instance().Deallocate(ownedBlock, false);
+    FreeGameBlock(ownedBlock);
     ((BSMemStorage*)this)->Destruct();
 }
 
@@ -31,7 +32,7 @@ BSMemStorageAllocated* BSMemStorageAllocated::DeletingDtor(unsigned int flags /*
     Opaque_1409ec120_ownedBlock* payload = (Opaque_1409ec120_ownedBlock*)this->currentPos;  // src: GUESS (medium) (owned buffer at +0x28, freed below)
     // one-time init of the MemoryManager before deallocating
     // MemoryManager::Deallocate(mm, payload, false)
-    MemoryManager::Instance().Deallocate(payload, false);
+    FreeGameBlock(payload);
     // base class destructor (BSStorage::~BSStorage)
     ((BSMemStorage*)this)->Destruct();
     // bit 0 of flags: free the object itself (size 0x30)

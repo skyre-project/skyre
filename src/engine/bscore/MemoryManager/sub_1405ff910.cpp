@@ -9,6 +9,7 @@ struct Opaque_1405ff910_src;
 
 
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void crt_memcpy_s_0c240(void* dst /* src: GUESS (high) */, unsigned long long dstSize /* src: GUESS (high) */, const void* src /* src: GUESS (high) */, unsigned long long count /* src: GUESS (high) */);  // 14010c240
@@ -16,7 +17,7 @@ extern "C" void crt_memcpy_s_0c240(void* dst /* src: GUESS (high) */, unsigned l
 extern "C" void sub_1405ff910(Struct_1405ff910* self /* src: GUESS (medium) */, const Opaque_1405ff910_src* src /* src: GUESS (medium) */, size_t count /* src: GUESS (high) */) {
     char* heapBuf = (char*)self->buffer;  // src: GUESS (medium)
     if (heapBuf) {
-        MemoryManager::Instance().Deallocate(heapBuf, false);
+        FreeGameBlock(heapBuf);
         self->buffer = 0;
     }
     if (count) {

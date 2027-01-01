@@ -4,6 +4,7 @@
 #include "types/BGSLOSData.h"
 #include <intrin.h>
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct Opaque_14053e630_member;
 
@@ -31,10 +32,10 @@ void** BGSLOSData::Destruct() {
     *(void**)this = BGSLOSData_vftable;
     Opaque_14053e250_ptr10* ptr10 = (Opaque_14053e250_ptr10*)this->unk10;  // src: GUESS (low) (field at +0x10)
     // MemoryManager::Deallocate(mm, ptr10, false)
-    MemoryManager::Instance().Deallocate(ptr10, false);
+    FreeGameBlock(ptr10);
     Opaque_14053e250_ptr18* ptr18 = (Opaque_14053e250_ptr18*)this->unk18;  // src: GUESS (low) (field at +0x18)
     // MemoryManager::Deallocate(mm, ptr18, false)
-    MemoryManager::Instance().Deallocate(ptr18, false);
+    FreeGameBlock(ptr18);
     *(void**)this = NiRefObject_vftable;
     return (void**)NiRefObject_vftable;
 }
@@ -52,9 +53,9 @@ struct DtorBody14053e630 : DtorBase14053e630 {
     ~DtorBody14053e630() {
         *(void**)this = BGSLOSData_vftable;
         Opaque_14053e630_member* member = (Opaque_14053e630_member*)((BGSLOSData*)this)->unk10;  // src: GUESS (medium)
-        MemoryManager::Instance().Deallocate(member, false);
+        FreeGameBlock(member);
         member = (Opaque_14053e630_member*)((BGSLOSData*)this)->unk18;
-        MemoryManager::Instance().Deallocate(member, false);
+        FreeGameBlock(member);
     }
 };
 }

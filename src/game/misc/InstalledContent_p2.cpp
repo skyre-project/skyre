@@ -258,15 +258,11 @@ void InstalledContent::UpdateItemEntries() {
 // sub_1406081b0: calls sub_140584b00 into a 48-byte local, tests sub_140609e40 != 0, then calls sub_14125ad10(a2); returns that bool.
 unsigned char InstalledContent::HasEntry(char* rec /* src: GUESS (low) */) {
     SKD_FN(1406081b0);
-    try {
-        char copy[48];  // src: GUESS (medium) 48-byte local copied from rec
-        Opaque_1406081b0_found* found = (Opaque_1406081b0_found*)BSPlatform_ContentId_ContentId_Copy((Rec*)copy, (const Rec*)rec);  // src: GUESS (low)
-        unsigned char hasMatch = this->FindEntry((char*)found) != 0;  // src: GUESS (low)
-        BSPlatform_ContentId_dtor(rec);
-        return hasMatch;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    char copy[48];  // src: GUESS (medium) 48-byte local copied from rec
+    Opaque_1406081b0_found* found = (Opaque_1406081b0_found*)BSPlatform_ContentId_ContentId_Copy((Rec*)copy, (const Rec*)rec);  // src: GUESS (low)
+    unsigned char hasMatch = this->FindEntry((char*)found) != 0;  // src: GUESS (low)
+    BSPlatform_ContentId_dtor(rec);
+    return hasMatch;  // src: GUESS (low)
 }
 
 // sub_140608580  name: BSPlatform_AddNameValueEntry  // src: GUESS (confidence: medium) (allocates 0x38 record, fills name/value fixed strings, appends to owner+0x28 array)

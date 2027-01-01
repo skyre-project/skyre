@@ -101,7 +101,7 @@ struct BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit {
     uint32_t padD34;                          // D34  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    static SKD_METHOD BGSDefaultObjectManager* func();  // sub_1401c8530
+    static __declspec(noinline) BGSDefaultObjectManager* func();  // sub_1401c8530
     SKD_METHOD BGSDefaultObjectManager* Construct();           // sub_14031b830
     SKD_METHOD void InitItemImpl(Opaque_14031bad0_arg2* arg2 /* src: GUESS (low) */, Opaque_14031bad0_arg3* arg3 /* src: GUESS (low) */, Opaque_14031bad0_arg4* arg4 /* src: GUESS (low) */);           // sub_14031bad0
     SKD_METHOD BGSDefaultObjectManager* DeletingDtor(unsigned int flags /* src: GUESS (high) (deleting-dtor flag bit 0) */);       // sub_14031bd50

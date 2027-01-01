@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140858a40_pCombatManager) == 0x40, "Struct_140858a40
 }
 extern "C" char DAT_1419546c8[];
 extern "C" void* DAT_143254a78;
-extern "C" void CombatTargetMap_UnreserveTarget(void* a, CombatTargetLocation* b);  // 14085c300
+extern "C" void CombatTargetMap_UnreserveTarget(void* a, CombatTargetLocation* b) throw(...);  // 14085c300
 extern "C" void** NiRefObject_dtor_54f30(NiRefObject* a);  // 140854f30
 extern "C" void BGSSaveGameBuffer_SaveFormID_39a80(BGSSaveGameBuffer* a, unsigned v, int z);  // 140639a80
 extern "C" void sub_140858930(void* self, BGSSaveGameBuffer* a);
@@ -32,14 +32,10 @@ extern "C" unsigned DAT_14369a278;
 
 // sub_140858a40  name: CombatTargetLocation::~CombatTargetLocation  // src: FO4_PDB (order: between 1408589c0 and 140858cc0; position, no other candidate close, 1 direct neighbour paired; FO4 size 47, here 61)
 // sub_140858a40: CombatTargetLocation ctor-like init; sets vptr, calls helper on global+0x38, tail-calls base routine.
-void** CombatTargetLocation::Destruct() {
+void** CombatTargetLocation::Destruct() noexcept {
     SKD_FN(140858a40);
-    try {
-        (*(void**)this) = CombatTargetLocation_vftable;
-        CombatTargetMap_UnreserveTarget(((Struct_140858a40_pCombatManager*)pCombatManager)->targetMap, this);
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = CombatTargetLocation_vftable;
+    CombatTargetMap_UnreserveTarget(((Struct_140858a40_pCombatManager*)pCombatManager)->targetMap, this);
     return NiRefObject_dtor_54f30(this);
 }
 

@@ -1,6 +1,7 @@
 // name: ReleaseOwnedBuffers  // src: GUESS (confidence: low) (four guarded MemoryManager::Deallocate calls on self+0x10/0x18/0x38 fields, no return value, teardow)
 // sub_140243060: lazy-init MM guard, then four sub_140cde6a0 frees of this->[2]->*, [2], [3], [7].
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -40,14 +41,14 @@ extern "C" void sub_140243060(Struct_140243060_self* self /* src: GUESS (medium)
         first = (Opaque_140243060_first*)slots->unk00;
     else
         first = 0;
-    MemoryManager::Instance().Deallocate(first, false);
+    FreeGameBlock(first);
 
     Struct_140243060_ptrAt10* ptrAt10 = (Struct_140243060_ptrAt10*)self->slots;  // src: GUESS (low)
-    MemoryManager::Instance().Deallocate(ptrAt10, false);
+    FreeGameBlock(ptrAt10);
 
     Opaque_140243060_ptrAt18* ptrAt18 = (Opaque_140243060_ptrAt18*)self->unk18;  // src: GUESS (low)
-    MemoryManager::Instance().Deallocate(ptrAt18, false);
+    FreeGameBlock(ptrAt18);
 
     Opaque_140243060_ptrAt38* ptrAt38 = (Opaque_140243060_ptrAt38*)self->unk38;  // src: GUESS (low)
-    MemoryManager::Instance().Deallocate(ptrAt38, false);
+    FreeGameBlock(ptrAt38);
 }

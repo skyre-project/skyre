@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -547,7 +548,7 @@ bool MarketplaceContent::ReleaseScrapEntries() {
             do {
                 Opaque_1415bc910_ptr* ptr = (Opaque_1415bc910_ptr*)*entry;  // src: GUESS (medium) (entry payload)
                 if (ptr) {
-                    MemoryManager::Instance().Deallocate(ptr, false);
+                    FreeGameBlock(ptr);
                     *entry = 0;
                 }
                 entry += 2;

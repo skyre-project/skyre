@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -44,6 +45,6 @@ void TESTopic::InsertTopicInfoAt(unsigned int index /* src: GUESS (medium) */, T
         } while (nextIdx < this->numTopicInfos - 1);
     }
     Opaque_1403ed880_childArray* oldArray = (Opaque_1403ed880_childArray*)this->topicInfos;  // src: GUESS (medium)
-    MemoryManager::Instance().Deallocate(oldArray, false);
+    FreeGameBlock(oldArray);
     this->topicInfos = (TESTopicInfo**)newArray;
 }

@@ -297,34 +297,30 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::CreateClone(void* cloning /* src: GUESS (m
 }
 
 // sub_140f9a4a0  name: NiPSysEmitterCtlr::LoadBinary  // src: FO4_PDB (NiPSysEmitterCtlr::LoadBinary, vttail_end sim 1.00)
-// sub_140f9a4a0: calls sub_140fa0990((NiPSysModifierCtlr*)a1), then tail-calls sub_140ee50f0(a2).
-void NiPSysEmitterCtlr::LinkObject(BSStream* context /* src: GUESS (low) */) {
+void NiPSysEmitterCtlr::LoadBinary(NiStream* context /* src: GUESS (low) */) {
     SKD_FN(140f9a4a0);
     ((NiPSysModifierCtlr*)this)->NiPSysModifierCtlr::LoadBinary(context);
     NiStream_ReadLinkID((char*)context);
 }
 
 // sub_140f9a880  name: NiPSysEmitterCtlr::RegisterStreamables  // src: FO4_PDB (NiPSysEmitterCtlr::RegisterStreamables, obj order: same position between paired neighbours, sim 0.96)
-// sub_140f9a880: forward a2 to sub_140fa09f0(a1,a2); if true, invoke vfunc +0xD0 on a1->[0x60] and return 1.
-char NiPSysEmitterCtlr::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
+bool NiPSysEmitterCtlr::RegisterStreamables(NiStream* stream) {
     SKD_FN(140f9a880);
-    char forwardOk = ((char (*)(void*, void*))NiPSysModifierCtlr_RegisterStreamables)(this, stream);  // src: GUESS (medium)
-    if (forwardOk) {
-        NiInterpolator* interp = this->emitterActiveInterpolator;  // src: GUESS (low)
-        if (interp)
-            interp->RegisterStreamables(stream);
-        return 1;
-    }
-    return forwardOk;  // src: GUESS (low)
+    if (!((bool (*)(void*, void*))NiPSysModifierCtlr_RegisterStreamables)(this, stream))
+        return false;
+    NiInterpolator* interp = this->emitterActiveInterpolator;  // src: GUESS (low)
+    if (interp)
+        interp->RegisterStreamables(stream);
+    return true;
 }
 
 // sub_140f9a8d0  name: NiPSysEmitterCtlr::SaveBinary  // src: LE_MAP (?SaveBinary@NiPSysEmitterCtlr@@UAEXAAVNiStream@@@Z, LE mX pick , LE-FO4 name edge closes with the accepted FO4 pair (lever C))
 // sub_140f9a8d0: call sub_140fa0a00, then tail-dispatch vfunc+0x60 of a2 with a1->[0x60]
-__int64 NiPSysEmitterCtlr::ForwardToHandler(NiStream* handler /* src: GUESS (low) */) {
+void NiPSysEmitterCtlr::SaveBinary(NiStream* handler /* src: GUESS (low) */) {
     SKD_FN(140f9a8d0);
     // Slot 0x60 of the second argument's vtable is called with this->unk60 as the value argument.
-    ((NiPSysModifierCtlr*)this)->LoadBinary_140fa0a00(handler);
-    return ((__int64 (*)(void*, __int64))(*(const NiStream_vtbl**)(handler))->SaveLinkID)(handler, (__int64)this->emitterActiveInterpolator);
+    ((NiPSysModifierCtlr*)this)->SaveBinary_140fa0a00(handler);
+    ((void (*)(void*, __int64))(*(const NiStream_vtbl**)(handler))->SaveLinkID)(handler, (__int64)this->emitterActiveInterpolator);
 }
 
 // sub_140f9a910  name: NiPSysEmitterCtlr::IsEqual  // src: FO4_PDB (NiPSysEmitterCtlr::IsEqual, vttail_end sim 0.72)

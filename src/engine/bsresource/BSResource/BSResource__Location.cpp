@@ -6,7 +6,7 @@ extern "C" char DAT_1417ff5b8[];
 extern "C" void* DAT_1417ff5c8;
 extern "C" char vtbl_1417ff5b8[];
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" __declspec(dllimport) void sub_14020bd10();
+extern "C" __declspec(dllimport) void sub_14020bd10() throw(...);
 
 // sub_14020b1b0  name: BSResource::Location::Location  // src: GUESS (confidence: low) (sets vftable on self, flag at +8 conditionally calls hook global; sole caller is CacheDrive ctor, so)
 // sub_14020b1b0: BSResource::Location-style ctor shim: set vftable, conditionally call through fn-ptr global
@@ -39,7 +39,7 @@ BSResource__Location* BSResource__Location::Destruct_14020b300(unsigned flags /*
 
 // sub_140ed07b0  name: BSResource::Location::~Location  // src: GUESS (confidence: medium) (writes vtable at offset 0, then conditionally calls a cleanup routine gated by a flag byte at offset)
 // sub_140ed07b0: BSResource::Location dtor-like body: set vftable, conditionally call nullsub_41.
-void BSResource__Location::Destruct_140ed07b0() {
+void BSResource__Location::Destruct_140ed07b0() noexcept {
     SKD_FN(140ed07b0);
     try {
         // vtable pointer is written at offset 0 before the optional call

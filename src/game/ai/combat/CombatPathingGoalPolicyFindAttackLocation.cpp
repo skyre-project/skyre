@@ -1,10 +1,11 @@
 // CombatPathingGoalPolicyFindAttackLocation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathingGoalPolicyFindAttackLocation.h
+#include "static_name_hash.h"
 #include "types/CombatPathingGoalPolicyFindAttackLocation.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <windows.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 namespace {
 // Struct_140891cd0_elems_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -23,18 +24,6 @@ struct Struct_140891cd0_elems {
 static_assert(sizeof(Struct_140891cd0_elems) == 0x30, "Struct_140891cd0_elems layout");
 }
 extern "C" void EmptyFunction_92e80(void*, void*) throw(...);
-namespace {
-struct Guard {
-    char* p;
-    __forceinline ~Guard() { _ReadWriteBarrier(); }
-};
-}
-extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_143254fe0;
-extern "C" int DAT_143254fdc;
-extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);
 extern "C" float DAT_1419379a0;
 extern "C" float DAT_1420a31f0;
@@ -52,7 +41,7 @@ struct FindAttackScatterTable {
 
     __forceinline void ReleaseEntries() {
         void* storage = entries;
-        MemoryManager::Instance().Deallocate(storage, false);
+        FreeGameBlock(storage);
     }
     __forceinline void Kill(bool releaseStorage) {
         Struct_140891cd0_elems* entry = entries;
@@ -93,20 +82,8 @@ void CombatPathingGoalPolicyFindAttackLocation::Destruct_140891cd0() noexcept {
 // static
 int CombatPathingGoalPolicyFindAttackLocation::GetClassType() {
     SKD_FN(1408928e0);
-    // Per-thread data block, indexed by a TLS slot.
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) (per-thread data block)
-    // Fast path: cached result is still valid for this thread's generation.
-    if (CombatPathingGoalPolicyFindAttackLocation_GetClassType_guard <= tls->initThreadEpoch)
-        return CombatPathingGoalPolicyFindAttackLocation_GetClassType_static_int;
-    crt_Init_thread_header(&CombatPathingGoalPolicyFindAttackLocation_GetClassType_guard);
-    // Another thread already filled the cache while we waited on the guard.
-    if (CombatPathingGoalPolicyFindAttackLocation_GetClassType_guard != -1)
-        return CombatPathingGoalPolicyFindAttackLocation_GetClassType_static_int;
-    unsigned attackLocationId = 0;  // src: GUESS (medium) (output of policy string lookup)
-    BSCRC32_GenerateCRC_e2240(&attackLocationId, "CombatPathingGoalPolicyFindAttackLocation", 0);
-    CombatPathingGoalPolicyFindAttackLocation_GetClassType_static_int = attackLocationId;
-    crt_Init_thread_footer(&CombatPathingGoalPolicyFindAttackLocation_GetClassType_guard);
-    return CombatPathingGoalPolicyFindAttackLocation_GetClassType_static_int;
+    static const unsigned type = BSCRC32_HashInline("CombatPathingGoalPolicyFindAttackLocation");
+    return type;
 }
 
 // sub_14088f240  name: CombatPathingGoalPolicyFindAttackLocation::CalculateKey  // src: LE_MAP (?CalculateKey@CombatPathingGoalPolicyFindAttackLocation@@IAEIABVNiPoint3@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.9, 2.7 above the next one)

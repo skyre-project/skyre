@@ -85,6 +85,7 @@ extern "C" int DAT_143338730;
 extern "C" void* bhkShapePhantom_dtor_873b0(void* self) throw(...);  // 1410873b0
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 namespace {
 struct CountGuard {
     bhkCachingShapePhantom* self;  // src: GUESS (low) only held for the scope
@@ -99,14 +100,6 @@ extern "C" int DAT_143337898;
 extern "C" int DAT_143337918;
 extern "C" char DAT_1418272c0[];
 extern "C" char DAT_1418286a8[];
-namespace {
-struct TagScope {
-    int* slot;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    TagScope(int* s /* src: GUESS (medium) */, int v /* src: GUESS (medium) */) : slot(s), old(*s) { *slot = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" void sub_141087720(bhkRefObject* self, unsigned long long* obj);
 namespace {
 struct TagScope_141096630 {
@@ -168,18 +161,13 @@ void* bhkCachingShapePhantom::DeletingDtor_141096400(long long deleteFlags /* sr
     return this->Destruct(deleteFlags);
 }
 
-// sub_141096520  name: bhkCachingShapePhantom::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
-// sub_141096520: cloned from sub_141087940 (same instruction shape; address references re-pointed by shapeclone.py)
-// Allocates and constructs a bhkPhantom-family object (0x30 bytes) under a TLS tag scope, then runs the setup calls.
-NiObject* bhkCachingShapePhantom::CreateClone(void* cloning__p /* src: GUESS (medium) */) {
-    SKD_FN(141096520);
-    NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
-    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
-    TagScope tagScope(tagSlot, 0x34);  // src: GUESS (medium) (RAII restore of TLS tag)
-    bhkCachingShapePhantom* allocated = (bhkCachingShapePhantom*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
-    bhkCachingShapePhantom* clone = allocated;  // src: GUESS (medium)
-    if (allocated) {
-        allocated->Construct();
+MADE_BY(bhkWorldObject, 0x30, 141047aa0);
+namespace made {
+namespace {
+struct bhkCachingShapePhantom : bhkWorldObject {
+    __forceinline bhkCachingShapePhantom() {
+        ::bhkCachingShapePhantom* allocated = (::bhkCachingShapePhantom*)this;  // src: GUESS (medium)
+        ::bhkCachingShapePhantom* clone = allocated;  // src: GUESS (low)
         *(void**)clone = bhkPhantom_vftable;
         ++bhkPhantom_iCount;
         *(void**)clone = bhkShapePhantom_vftable;
@@ -188,11 +176,21 @@ NiObject* bhkCachingShapePhantom::CreateClone(void* cloning__p /* src: GUESS (me
         *(void**)clone = bhkCachingShapePhantom_vftable;
         ++g_bhkCachingShapePhantom_count;
         clone->phantomFlags = 0;
-    } else {
-        clone = 0;
     }
+};
+}
+}  // namespace made
+
+// sub_141096520  name: bhkCachingShapePhantom::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
+// sub_141096520: cloned from sub_141087940 (same instruction shape; address references re-pointed by shapeclone.py)
+// Allocates and constructs a bhkPhantom-family object (0x30 bytes) under a TLS tag scope, then runs the setup calls.
+NiObject* bhkCachingShapePhantom::CreateClone(void* cloning__p /* src: GUESS (medium) */) {
+    SKD_FN(141096520);
+    AutoMemContext context(MC_HAVOK_PHANTOM);
+    bhkCachingShapePhantom* allocated = (bhkCachingShapePhantom*)new made::bhkCachingShapePhantom;  // src: GUESS (medium)
+    bhkCachingShapePhantom* clone = allocated;  // src: GUESS (low)
     SpinLock_Acquire();
-    bhkWorldObject_CopyMembers(this, clone, (__int64)cloning);  // src: GUESS (low)
+    bhkWorldObject_CopyMembers(this, clone, (__int64)((NiCloningProcess*)cloning__p));  // src: GUESS (low)
     SpinLock_Release();
     return clone;  // src: GUESS (low)
 }

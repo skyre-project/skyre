@@ -95,10 +95,10 @@ struct BSAnimNotes : public NiObject {
     unsigned char _pad_1A[0x6];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* LoadBinary_140f8a820(NiStream* arStream /* name src: FO4_PDB */); // sub_140f8a820
+    SKD_METHOD void LoadBinary_140f8a820(NiStream* arStream /* name src: FO4_PDB */); // sub_140f8a820
     SKD_METHOD void LinkObject_140f8a900(NiStream* arStream /* name src: FO4_PDB */); // sub_140f8a900
     SKD_METHOD long long ProcessNotes(NiStream* arStream /* name src: FO4_PDB */); // sub_140f8a980
-    SKD_METHOD unsigned long long SaveBinary(void** arStream /* name src: FO4_PDB */);             // sub_140f8aa00
+    SKD_METHOD void SaveBinary(void** arStream /* name src: FO4_PDB */);             // sub_140f8aa00
     SKD_METHOD BSAnimNotes* Construct();                // sub_140f8ab90
     SKD_METHOD BSAnimNotes* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) freeMemory flag */) noexcept;       // sub_140f8ae70
     SKD_METHOD void** Destruct();                       // sub_140f8abd0

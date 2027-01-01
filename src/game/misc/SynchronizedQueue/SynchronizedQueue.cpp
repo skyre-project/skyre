@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "types/InterfacedClass.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -158,14 +159,10 @@ SynchronizedQueue* SynchronizedQueue::Construct_14019a480(int cap /* src: GUESS 
 void* SynchronizedQueue::DeletingDtor_14019b100(char unused) {
     SKD_FN(14019b100);
     *((void**)this) = SynchronizedQueue_NiPointer_AttachDistant3DTask_vftable;
-    try {
-        SynchronizedQueue_Reset_9e1a0(this, true);
-        Opaque_14019b100_allocBlock* allocBlock = (Opaque_14019b100_allocBlock*)((void**)this)[4];  // src: GUESS (medium) block owned by this, freed below
-        MemoryManager::Instance().Deallocate(allocBlock, false);
-        *((void**)this) = InterfacedClass_vftable;
-    } catch (...) {
-        throw;
-    }
+    SynchronizedQueue_Reset_9e1a0(this, true);
+    Opaque_14019b100_allocBlock* allocBlock = (Opaque_14019b100_allocBlock*)((void**)this)[4];  // src: GUESS (medium) block owned by this, freed below
+    FreeGameBlock(allocBlock);
+    *((void**)this) = InterfacedClass_vftable;
     return InterfacedClass_vftable;
 }
 
@@ -176,7 +173,7 @@ void** SynchronizedQueue::Destruct() {
     *(char**)this = SynchronizedQueue_NiPointer_IOTask_vftable;
     sub_14019e400((char*)this, true);
     Opaque_14019b100_allocBlock* payload = (Opaque_14019b100_allocBlock*)this->interfaceSlots;  // src: GUESS (medium) queued-object pointer at +0x20, freed below
-    MemoryManager::Instance().Deallocate(payload, false);  // MemoryManager::Deallocate
+    FreeGameBlock(payload);  // MemoryManager::Deallocate
     *(char**)this = InterfacedClass_vftable;
     return (void**)InterfacedClass_vftable;
 }
@@ -190,7 +187,7 @@ SynchronizedQueue* SynchronizedQueue::DeletingDtor_AttachDistant3DTask(unsigned 
     SynchronizedQueue_Reset_9e1a0(this, true);
     Opaque_14019b100_allocBlock* buffer = (Opaque_14019b100_allocBlock*)this->interfaceSlots;  // src: GUESS (low) buffer owned at offset 0x20
     // one-time init of the memory manager before freeing
-    MemoryManager::Instance().Deallocate(buffer, false);
+    FreeGameBlock(buffer);
     // final vtable
     (*(void**)this) = InterfacedClass_vftable;
     if (flagBits & 1)
@@ -206,7 +203,7 @@ SynchronizedQueue* SynchronizedQueue::DeletingDtor_IOTask(unsigned int flags /* 
     (*(void**)this) = SynchronizedQueue_NiPointer_IOTask_vftable;
     ((void (*)(void* p, bool b))sub_14019e400)(this, true);
     Opaque_14019b100_allocBlock* item = (Opaque_14019b100_allocBlock*)(*(int64_t*)&this->interfaceSlots);  // src: GUESS (low) (member at 0x20 read before the drain call)
-    MemoryManager::Instance().Deallocate(item, false);
+    FreeGameBlock(item);
     (*(void**)this) = InterfacedClass_vftable;
     if (freeFlags & 1)
         operator_delete_sized(this, 0x40);

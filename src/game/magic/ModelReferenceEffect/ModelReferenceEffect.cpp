@@ -32,6 +32,8 @@
 #include "types/FixedStrings.h"
 #include "global_names.h"  // global names
 #include "types/Actor.h"
+#include "second_base.h"
+#include "free_global_block.h"
 #include <stddef.h>
 
 namespace {
@@ -48,14 +50,6 @@ namespace {
 struct Struct_RefRel_p {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
-};
-}
-
-namespace {
-// Struct_1405d7770_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1405d7770_self_b {
-    void* unk00;                        // 00
-    unsigned char _pad_8[0x28];         // 08
 };
 }
 
@@ -90,14 +84,6 @@ static_assert(sizeof(Struct_1405d8150_channel) == 0x28, "Struct_1405d8150_channe
 
 // BGSArtObjectCloneTask in sub_1405d6a50: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
-namespace {
-// Struct_1405d7770_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405d7770_self {
-    unsigned char _pad_0[0x70];
-    unsigned int flags;  // 70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405d7770_self) == 0x74, "Struct_1405d7770_self layout");
-}
 struct IOManager;
 
 // Opaque_1405d6890_targetRef: an object the code only passes on; src: SHAPE (class not known)
@@ -560,12 +546,11 @@ void ModelReferenceEffect::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (high) 
 BSEventNotifyControl ModelReferenceEffect::ProcessEvent(const BSAnimationGraphEvent* event_ /* src: GUESS (medium) */, BSTEventSourceT<BSAnimationGraphEvent>* a_eventSource) {
     SKD_FN(1405d7770);
     BSAnimationGraphEvent* event = (BSAnimationGraphEvent*)event_;  // EVID1 w10: the typed parameter, read as before
-    Struct_1405d7770_self* self /* src: GUESS (high) */ = (Struct_1405d7770_self*)(&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*this));
-    NiObjectNET* child = *(NiObjectNET**)&((Struct_1405d7770_self_b*)self)[-1].unk00;  // src: GUESS (medium) child sits at this-0x30 of the secondary base
+    NiObjectNET* child = (NiObjectNET*)this->controller;  // src: GUESS (medium) child sits at this-0x30 of the secondary base
     if (child)
         child->DeleteThis();
     if (*((long long*)event) == *(long long*)&((FixedStrings*)FixedStrings_GetSingleton())->endAnim)
-        self->flags |= 8u;
+        this->flags |= 8u;
     return BSEventNotifyControl::kContinue;
 }
 
@@ -609,10 +594,10 @@ void ModelReferenceEffect::DetachImpl() {
 // sub_1405d80a0  name: ModelReferenceEffect::PostChangeAnimationManager  // src: COMMONLIB (vtable slot 0xd: void PostChangeAnimationManager(const BSTSmartPointer<BShkbAnimationGraph>& a_arg1, const BSTSmartPointer<BShkbAnimationGraph>& a_arg2) override)
 void ModelReferenceEffect::PostChangeAnimationManager(char** oldGraph /* src: GUESS (medium) */, char** newGraph /* src: GUESS (medium) */) {
     SKD_FN(1405d80a0);
-    SimpleAnimationGraphManagerHolder* self /* src: GUESS (medium) */ = (SimpleAnimationGraphManagerHolder*)(void*)this;
+    const WholeObject<ModelReferenceEffect, 0x48> self(this);  // called through the SimpleAnimationGraphManagerHolder part at 48
     RefRel ownedRef;  // src: GUESS (medium)
     ownedRef.p = 0;
-    TESObjectREFR* owner = (TESObjectREFR*)ReferenceEffect_GetTargetActor((char*)self - 0x48);  // src: GUESS (low)
+    TESObjectREFR* owner = (TESObjectREFR*)ReferenceEffect_GetTargetActor((char*)self);  // src: GUESS (low)
     if (owner) {
         // slot 2 of the owner's sub-object yields a ref to the graph; only proceed on success
         if ((&static_cast<IAnimationGraphManagerHolder&>(*owner))->GetAnimationGraphManagerImpl(&ownedRef.p)) {
@@ -631,12 +616,12 @@ void ModelReferenceEffect::PostChangeAnimationManager(char** oldGraph /* src: GU
 unsigned int ModelReferenceEffect::CreateAnimationChannels(char* animGraphChannels__p /* src: GUESS (high) */) {
     clib::BSScrapArray<void>* animGraphChannels = (clib::BSScrapArray<void>*)animGraphChannels__p;
     SKD_FN(1405d8150);
-    SimpleAnimationGraphManagerHolder* self /* src: GUESS (medium) */ = (SimpleAnimationGraphManagerHolder*)(void*)this;
+    const WholeObject<ModelReferenceEffect, 0x48> self(this);  // called through the SimpleAnimationGraphManagerHolder part at 48
     AutoMemContext tag(MC_GAME_EFFECTS);  // src: GUESS (medium) RAII alloc-tag holder (0x5f for the call)
     void* functor[2];  // src: GUESS (medium) allocator functor: vtable + scrap array ref
     char* resolved = 0;  // src: GUESS (medium) out-param of handle lookup
     BSAnimationGraphChannel* channel = 0;  // src: GUESS (medium) newly allocated data channel
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)((char*)self - 0x10), &resolved);
+    BSPointerHandleManagerInterface_GetSmartPointer(&self->target, &resolved);
     Struct_1405d8150_obj* obj = (Struct_1405d8150_obj*)resolved;  // src: GUESS (medium) object found by handle
     if (obj) {
         char* target = 0;  // src: GUESS (medium) obj if its type is 0x3e
@@ -749,6 +734,6 @@ void ModelReferenceEffect::Shutdown() {
         IAnimationStreamRead_dtor(visitor);
     }
     Opaque_1405d83b0_v6* block = (Opaque_1405d83b0_v6*)*unkB0;
-    MemoryManager::Instance().Deallocate(block, false);
+    FreeGameBlock(block);
     *unkB0 = 0;
 }

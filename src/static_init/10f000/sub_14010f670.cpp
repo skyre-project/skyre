@@ -1,6 +1,7 @@
 // name: BSScrapArray::Resize  // src: GUESS (confidence: medium) (resizes the array to n entries, calls its Init and Grow helpers, frees each element's MemoryManager )
 // sub_14010f670: resize ScrapArr to n entries (n==0 frees each entry's MM block first); returns success.
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 namespace {
 struct Elem { void* p; char pad[8]; };
@@ -26,7 +27,7 @@ extern "C" bool sub_14010f670(ScrapArr* a, unsigned n) {
                 do {
                     void* p = e->p;
                     if (p) {
-                        MemoryManager::Instance().Deallocate(p, false);
+                        FreeGameBlock(p);
                         e->p = 0;
                     }
                     e++;

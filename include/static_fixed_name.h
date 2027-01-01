@@ -1,12 +1,14 @@
 // A BSFixedString that a function keeps for the whole run: `static StaticFixedName name("Target");`.
 // It is made on the first call and released when the game ends.
 #pragma once
+#include "skd.h"
 
-extern "C" void* BSFixedString_ctor_b0f90(void* string, const char* text) throw(...);  // 140eb0f90: BSFixedString(const char*)
-extern "C" void BSFixedString_Release(void* string);  // 140eb1100: releases a BSFixedString
+extern "C" void* SKD_BY_ADDRESS(140eb0f90)(void* string, const char* text) throw(...);  // BSFixedString(const char*)
+extern "C" void SKD_BY_ADDRESS(140eb1100)(void* string);                                 // ~BSFixedString
 
 struct StaticFixedName {
     char* data;
-    __forceinline StaticFixedName(const char* text) { BSFixedString_ctor_b0f90(&data, text); }
-    __forceinline ~StaticFixedName() { BSFixedString_Release(&data); }
+    __forceinline StaticFixedName() : data(nullptr) {}  // starts empty, filled by the function
+    __forceinline StaticFixedName(const char* text) { SKD_BY_ADDRESS(140eb0f90)(&data, text); }
+    __forceinline ~StaticFixedName() { SKD_BY_ADDRESS(140eb1100)(&data); }
 };

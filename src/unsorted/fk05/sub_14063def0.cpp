@@ -2,6 +2,7 @@
 // sub_14063def0: BSTScatterTable (24-byte entry, 12-byte key) grow and rehash
 #include "types/MemoryManager.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 struct MemoryManager;
@@ -121,5 +122,5 @@ extern "C" void sub_14063def0(ScatterTable* self) {
         }
     }
 
-    MemoryManager::Instance().Deallocate(oldTable, false);
+    FreeGameBlock(oldTable);
 }

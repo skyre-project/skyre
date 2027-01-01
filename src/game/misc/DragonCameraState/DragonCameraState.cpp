@@ -18,6 +18,7 @@
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 }
@@ -186,17 +187,17 @@ void DragonCameraState::End() {
 // sub_14055c7f0: conditional state-set on this+0xB4/0xB8 after vtable-validated check; else tail-call sub_1408fdd20
 void* DragonCameraState::ProcessButton(float* hitInfo /* src: GUESS (low) */, Opaque_14055c7f0_extra* extra /* src: GUESS (low) */) {
     SKD_FN(14055c7f0);
-    DragonCameraState* cameraState /* src: GUESS (medium) */ = this;
+    const WholeObject<DragonCameraState, 0x20> self(this);  // called through the PlayerInputHandler part at 20
     // flag byte at +0xC2 gates the whole check; not a DragonCameraState member
-    if (!((char*)cameraState)[0xc2])
-        return ThirdPersonState_ProcessButton(cameraState, hitInfo, extra);
+    if (!*(char*)&self->unkE2)
+        return ThirdPersonState_ProcessButton(this, hitInfo, extra);
     UserEvents* globals = g_pUserEvents;  // src: GUESS (low)
     void** hitRef = (void**)(*(void* (**)(void*))(*(char**)hitInfo + 0x10))(hitInfo);  // src: GUESS (low)
     if ((unsigned long long)(*hitRef) != (unsigned long long)globals->togglePOV.data ||
         hitInfo[0xA] != 0.0f || hitInfo[0xB] < 0.0f)
-        return ThirdPersonState_ProcessButton(cameraState, hitInfo, extra);
-    cameraState->animationRotation.x = NiPoint2_ZERO;
-    cameraState->animationRotation.y = g_PlayerControls_Ctor_float;
+        return ThirdPersonState_ProcessButton(this, hitInfo, extra);
+    self->freeRotation.x = NiPoint2_ZERO;
+    self->freeRotation.y = g_PlayerControls_Ctor_float;
     return hitRef;  // src: GUESS (low)
 }
 

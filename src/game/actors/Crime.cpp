@@ -24,6 +24,7 @@
 #include <stddef.h>
 #include "types/TESValueForm.h"
 #include "array_element.h"
+#include "singletons.h"
 
 namespace {
 // Struct_1407b73d0_unk28_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -131,18 +132,11 @@ static_assert(sizeof(Struct_1407b7550_actor) == 0x100, "Struct_1407b7550_actor l
 }
 extern "C" float DAT_1420a07a8;
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" char DAT_1431dfd00[];
-extern "C" int DAT_1431dfd68;
 extern "C" unsigned DAT_1420b3acc;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" long long BGSCrimeGoldEvent_ctor(void* out, TESObjectREFR* ref, TESObjectREFR* actor, TESForm* a4, int a5, int a6);  // 140530d70
 extern "C" BGSStoryEventManager* BGSStoryEventManager_ctor_32f90(void* queue);  // 140532f90
-extern "C" void AtExit_BGSStoryEventManager();  // 14174a530
 extern "C" unsigned int BGSStoryEventManager_AddEvent_Impl(BGSStoryEventManager* queue, unsigned int id, void* event);  // 1405339b0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* lock);  // 140ce3510
 namespace {
@@ -264,16 +258,12 @@ extern "C" int DAT_1420a8540;
 Struct_1407b6cb0* Crime::Construct_1407b6cb0() {
     SKD_FN(1407b6cb0);
     Struct_1407b6cb0* self = (Struct_1407b6cb0*)this;
-    try {
-        self->unk08 = 0;
-        Struct_1407b6cb0_subobj28* subobj28 = (Struct_1407b6cb0_subobj28*)&self->unk28[0];  // src: GUESS (low)
-        BSTArrayHeapAllocator_ctor(subobj28);
-        BSTArrayBase_ctor(&subobj28->handleCount);
-        self->crimeTimeStamp = 0xFF7FFFFFu;
-        BSReadWriteLock_ctor(&self->_pad_6C);
-    } catch (...) {
-        throw;
-    }
+    self->unk08 = 0;
+    Struct_1407b6cb0_subobj28* subobj28 = (Struct_1407b6cb0_subobj28*)&self->unk28[0];  // src: GUESS (low)
+    BSTArrayHeapAllocator_ctor(subobj28);
+    BSTArrayBase_ctor(&subobj28->handleCount);
+    self->crimeTimeStamp = 0xFF7FFFFFu;
+    BSReadWriteLock_ctor(&self->_pad_6C);
     *(unsigned*)self = 0;
     self->ecrime = 0xFFFFFFFFu;
     self->unk08 = 0;
@@ -469,15 +459,8 @@ unsigned char Crime::ShouldCrimeBeRemoved() {
         BSPointerHandleManagerInterface_GetSmartPointer(&record->victimHandle, &ref);
         char event[80];  // src: GUESS (medium)
         BGSCrimeGoldEvent_ctor(event, ref, actor, (TESForm*)record->crimeFaction, record->crimeGold, record->crimeType);
-        if (Papyrus_Actor_SetRelationshipRank_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&Papyrus_Actor_SetRelationshipRank_guard);
-            if (Papyrus_Actor_SetRelationshipRank_guard == -1) {
-                BGSStoryEventManager_ctor_32f90(g_BGSStoryEventManager);
-                crt_atexit(AtExit_BGSStoryEventManager);
-                crt_Init_thread_footer(&Papyrus_Actor_SetRelationshipRank_guard);
-            }
-        }
-        BGSStoryEventManager_AddEvent_Impl((BGSStoryEventManager*)g_BGSStoryEventManager, BGSCrimeGoldEvent_uiIndex, event);
+        BGSStoryEventManager* storyEvents = QInstance<BGSStoryEventManager>();
+        BGSStoryEventManager_AddEvent_Impl((BGSStoryEventManager*)storyEvents, BGSCrimeGoldEvent_uiIndex, event);
         ReleaseRef(ref);
         ReleaseRef(actor);
         return result;

@@ -5,6 +5,7 @@
 #include "types/Struct_140451ff0.h"
 #include "types/BGSPackageDataObjectList.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_140451ff0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -37,18 +38,11 @@ struct AllocFunctor {
 };
 }
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char vtbl_1418c5bf8[];
 extern "C" char vtbl_1418c5c68[];
 extern "C" unsigned DAT_14219e55c;
-extern "C" int DAT_14219f1dc;
-extern "C" char DAT_14219e810[];
-extern "C" void AtExit_SharedRandomGenerator(void);  // 14173f640
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(void* rng, unsigned n);  // 140ce44e0
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 namespace {
 struct Item {
     void* vtbl0;                        // +0x00
@@ -195,15 +189,8 @@ void BGSPackageDataObjectList::Randomize() {
     if (i <= first)
         return;
     do {
-        if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-            if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                MersenneTwister_ctor(g_MersenneTwister);
-                crt_atexit(AtExit_SharedRandomGenerator);
-                crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-            }
-        }
-        unsigned j = BSRandom_UnsignedInt(g_MersenneTwister, i - first) + first;  // src: GUESS (medium)
+        BSRandom* random = QInstance<BSRandom>();
+        unsigned j = BSRandom_UnsignedInt(random, i - first) + first;  // src: GUESS (medium)
         if (i != j) {
             Item* items = (Item*)this->array;  // src: GUESS (medium)
             Item* a = items + i;  // src: GUESS (medium)

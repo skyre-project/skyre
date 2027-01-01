@@ -2,6 +2,7 @@
 // GridCellArray scalar deleting dtor (sub_140227b60): vtbl set, base dtor, pool release, optional free(0x30).
 #include "types/MemoryManager.h"
 #include "types/GridCellArray.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 // Opaque_140227b60_v5: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140227b60_v5;
@@ -20,7 +21,7 @@ extern "C" void** sub_140227b60(GridCellArray* self, unsigned flags) noexcept {
     if ((unsigned char)TESDataHandler_GetClearingData(g_pTESDataHandler))
         TESObjectCELL_KillStatics();
     Opaque_140227b60_v5* cells = (Opaque_140227b60_v5*)self->cells;
-    MemoryManager::Instance().Deallocate(cells, false);
+    FreeGameBlock(cells);
     GridArray_dtor_26c20((void**)self);
     if (flags & 1)
         ((void (*)(void**, unsigned int))operator_delete_sized)((void**)self, 0x30);

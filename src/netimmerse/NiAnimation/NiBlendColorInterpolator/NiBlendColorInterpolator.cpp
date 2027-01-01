@@ -45,7 +45,7 @@ struct NiBlendColorInterpolator_140f731b0 {
 };
 
 }
-extern "C" int NiColorA_SaveBinary_f32b0(void* self, NiStream* niStream);  // 140ef32b0
+extern "C" void NiColorA_SaveBinary_f32b0(void* self, NiStream* niStream);  // 140ef32b0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140f731b0  name: NiBlendColorInterpolator::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a56638 (RTTI NiBlendColorInterpolator) = NiObject::CreateClone in include/RE/N/NiObject.h)
@@ -64,7 +64,6 @@ NiObject* NiBlendColorInterpolator::CreateClone(void* cloningProcess__p /* src: 
 }
 
 // sub_140f73380  name: NiBlendColorInterpolator::SaveBinary  // src: FO4_PDB (NiBlendColorInterpolator::SaveBinary, Diaphora partial match (Local affinity, ratio 0.736), agrees with candidate rank 1)
-// sub_140f73380: calls sub_140f5be50((NiBlendInterpolator*)a1, a2), then tail-calls sub_140ef32b0(a1+0x48,a2).
 void NiBlendColorInterpolator::SaveBinary(NiStream* stream /* src: GUESS (medium) (SaveBinary slot 01B takes NiStream*) */) {
     SKD_FN(140f73380);
     // Base SaveBinary first, then the unk48 sub-object (read via NiStream_ReadColorA).

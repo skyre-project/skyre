@@ -7,6 +7,7 @@
 #include "alloc_tag_vslot_path_helpers.h"
 #include <intrin.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 extern "C" char DAT_1418bed20[];
 extern "C" char DAT_1418bec10[];
@@ -24,7 +25,7 @@ void* BSFaceGenKeyframeMultiple::Destruct() {
         if (this->count) {
             void* values = this->values;
             if (values) {
-                MemoryManager::Instance().Deallocate(values, false);
+                FreeGameBlock(values);
                 this->values = 0;
             }
             this->count = 0;

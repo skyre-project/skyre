@@ -3,11 +3,12 @@
 #include "types/MemoryManager.h"
 #include "types/_Ref_count_resource.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 
 
 extern "C" void sub_1405ff7f0(_Ref_count_resource* resource /* src: GUESS (medium) */) noexcept {
     void* p = resource->resource;
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }

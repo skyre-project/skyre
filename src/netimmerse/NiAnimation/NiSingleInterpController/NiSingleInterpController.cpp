@@ -41,8 +41,7 @@ struct RefObject {
 }
 
 // sub_140f62e60  name: NiSingleInterpController::LoadBinary  // src: FO4_PDB (NiSingleInterpController::LoadBinary, vttail_end sim 0.92)
-// sub_140f62e60: swap the refcounted pointer at obj+0x48 with sub_140ee5310(a2), releasing the old one.
-__int64 NiSingleInterpController::LoadBinary(BSStream* kStream /* name src: FO4_PDB */) {
+void NiSingleInterpController::LoadBinary(BSStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f62e60);
     NiInterpController_LoadBinary((__int64)this, (__int64)kStream);
     NiInterpolator* newInterp = (NiInterpolator*)NiStream_ResolveLinkID(kStream);  // src: GUESS (medium) (result of lookup on source)
@@ -54,10 +53,9 @@ __int64 NiSingleInterpController::LoadBinary(BSStream* kStream /* name src: FO4_
         if (oldInterp) {
             unsigned int prevRefCount = _InterlockedExchangeAdd((volatile long*)oldInterp + 2, -1);  // src: GUESS (medium) (refcount before release)
             if (prevRefCount == 1)
-                return ((__int64 (*)(volatile long*))(*(const NiInterpolator_vtbl**)(oldInterp))->DeleteThis)((volatile long*)oldInterp);
+                ((__int64 (*)(volatile long*))(*(const NiInterpolator_vtbl**)(oldInterp))->DeleteThis)((volatile long*)oldInterp);
         }
     }
-    return (__int64)newInterp;  // src: GUESS (low)
 }
 
 // sub_140f62ed0  name: NiSingleInterpController::RegisterStreamables  // src: FO4_PDB (NiSingleInterpController::RegisterStreamables, vttail_end sim 0.96)
@@ -75,10 +73,8 @@ char NiSingleInterpController::RegisterStreamables_140f62ed0(NiStream* kStream /
 }
 
 // sub_140f62f20  name: NiSingleInterpController::SaveBinary  // src: FO4_PDB (NiSingleInterpController::SaveBinary, obj order: same position between paired neighbours, sim 0.92)
-// sub_140f62f20: call sub_140f5f820(a1,a2), then tail-dispatch a2->vtbl[0x60](a2, a1->[0x48])
 void NiSingleInterpController::SaveBinary(char** kStream /* name src: FO4_PDB */) {
     SKD_FN(140f62f20);
-    // Run the base-class step first, then hand the stored interpolator to the handler's vtable slot 0x60.
     ((void (*)(char*, char**))NiInterpController_SaveBinary)((char*)this, kStream);
     ((NiStream*)kStream)->SaveLinkID((NiObject*)this->interpolator);
 }

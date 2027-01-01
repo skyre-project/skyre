@@ -130,20 +130,16 @@ NiObject* BSMultiBoundNode::CreateClone(void* cloning__p /* src: GUESS (medium) 
 }
 
 // sub_140ff2a20  name: BSMultiBoundNode::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_140ff2a20: calls sub_140ee1560 and sub_140ee50f0; if s->+0x8 >= 0x4e, calls s->+0x298 vfunc+0x10 and stores result to self+0x130
-unsigned long long BSMultiBoundNode::LoadBinary_140ff2a20(NiStream* stream /* src: GUESS (high) */) {
+void BSMultiBoundNode::LoadBinary_140ff2a20(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140ff2a20);
-    u64 result;
     this->NiNode::LoadBinary(stream);
     NiStream_ReadLinkID((char*)stream);
     // Format version gate: the binary-stream read path only exists from 0x4e onward.
     if (stream->header.version >= 0x4Eu) {
         unsigned loadedValue;  // src: GUESS (medium)
         NiStreamLoadBinary(*stream, loadedValue);
-        result = loadedValue;
         this->cullingMode = loadedValue;
     }
-    return result;
 }
 
 // sub_140ff2a90  name: BSMultiBoundNode::LinkObject  // src: COMMONLIB (vtable slot 0x19: void LinkObject(NiStream& a_stream) override)
@@ -177,7 +173,6 @@ bool BSMultiBoundNode::RegisterStreamables(NiStream* stream) {
 }
 
 // sub_140ff2b50  name: BSMultiBoundNode::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_140ff2b50: forwards stream setup, then calls a vfunc on a2->[0x2a0] and accumulates its int result at +8.
 void BSMultiBoundNode::SaveBinary(NiStream* arStream /* name src: FO4_PDB */) {
     SKD_FN(140ff2b50);
     this->NiNode::SaveBinary(arStream);

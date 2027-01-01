@@ -12,6 +12,7 @@
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
 #include "types/BSScript__ObjectTypeInfo.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -166,7 +167,7 @@ struct ArrayPtr {
         volatile long* cur = p;
         if (cur && _InterlockedExchangeAdd(cur, -1) == 1) {
             BSScript_Array_dtor((long long)cur);
-            MemoryManager::Instance().Deallocate((void*)cur, false);
+            FreeGameBlock((void*)cur);
         }
     }
 };

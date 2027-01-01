@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "polymorphic_object.h"
 #include "global_names.h"  // global names
+#include "static_fixed_name.h"
 struct BSScript__ErrorLogger;
 struct BSScript__LinkerProcessor;
 namespace {
@@ -40,15 +41,9 @@ extern "C" void BSScript_Internal_VDescTable_RemoveTable(void* self);  // 1414dd
 extern "C" long long BSScript_Internal_VDescTable_Adopt(void* self, void* a2);  // 1414dd140
 extern "C" bool BSScript_LinkerProcessor_FunctionSignaturesMatch(BSScript__LinkerProcessor* self, void* lhs, void* rhs);  // 1414e1900
 extern "C" void* sub_1414e2c80(void* obj);
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void BSFixedString_Release_On_c0ab0();  // 1417c0ab0
 extern "C" void* vtbl_141b26c08[];
 extern "C" void* vtbl_141b2d150[];
-extern "C" char* DAT_1433d3b68;
-extern "C" int DAT_1433d3b70;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct FuncDesc {
@@ -143,21 +138,14 @@ __int64 BSScript__PropertyTypeCheck::sub_1414e3890(const char** propName /* src:
         }
 
         if ((uint32_t)(propFlags - 2) <= 1) {
-            if (BSScript_PropertyTypeCheck_call_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&BSScript_PropertyTypeCheck_call_guard);
-                if (BSScript_PropertyTypeCheck_call_guard == -1) {
-                    BSFixedString_ctor_b0f90(&g_strarg1, "arg1");
-                    crt_atexit(BSFixedString_Release_On_c0ab0);
-                    crt_Init_thread_footer(&BSScript_PropertyTypeCheck_call_guard);
-                }
-            }
+            static StaticFixedName arg1("arg1");
 
             FuncDesc desc;  // src: GUESS (medium) native function description
             sub_1414e2c80(&desc);
 
             long long tmpParams[2];  // src: GUESS (medium) temporary parameter list
             BSScript_Internal_VDescTable_ctor(tmpParams, 1, 0);
-            BSFixedString_assign_b11e0((char**)tmpParams[0], &g_strarg1);
+            BSFixedString_assign_b11e0((char**)tmpParams[0], &arg1.data);
             ((uint64_t*)tmpParams[0])[1] = prop->propType;
             BSScript_Internal_VDescTable_Adopt(desc.params, tmpParams);
 

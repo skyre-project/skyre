@@ -35,11 +35,11 @@ struct hkPointToPathConstraintCinfo : public hkConstraintCinfo {
 
     // flat union member was: const hkPointToPathConstraintCinfo_vtbl* vtbl; // classhdr: vtable access
 
-    char* unk08;                              // 08
+    char* constraintData;                     // 08  // src: GUESS (confidence: low) (the name its methods used for it)
 
     // ---- class methods ----
     SKD_METHOD __int64 CreateData_141103a20();          // sub_141103a20
 };
 
 static_assert(sizeof(hkPointToPathConstraintCinfo) == 0x10, "hkPointToPathConstraintCinfo layout");
-static_assert(offsetof(hkPointToPathConstraintCinfo, unk08) == 0x08, "hkPointToPathConstraintCinfo layout");
+static_assert(offsetof(hkPointToPathConstraintCinfo, constraintData) == 0x08, "hkPointToPathConstraintCinfo layout");

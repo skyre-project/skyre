@@ -26,14 +26,6 @@ extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" void* (*DAT_14331de00[])(char*, unsigned int);
 extern "C" void (*DAT_14331ea60[])(void*, unsigned int, unsigned int);
 extern "C" unsigned char DAT_14331eb80[];
-namespace {
-struct StreamReader {
-    char pad0[0x8];
-    int32_t totalRead;
-    int32_t padC;
-    int(__fastcall* read)(StreamReader*, void*, unsigned int, int*, unsigned int);
-};
-}
 extern "C" void NiObject_SaveBinary(void* self, NiStream* stream);  // 140edc7d0
 extern "C" char DAT_14331e940[];
 extern "C" char DAT_14331e3a0[];
@@ -91,26 +83,19 @@ NiFloatData* NiFloatData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (h
 void NiFloatData::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f60960);
     unsigned int count;  // src: GUESS (medium) key count read from stream
-    int elemSize1;  // src: GUESS (low) reused as format index
-    int elemSize2;  // src: GUESS (low) element size argument
 
     NiObject_LoadBinary();
 
-    // iStr is accessed as a stream reader object
-    StreamReader* reader = (StreamReader*)stream->iStr;  // src: GUESS (medium)
-    elemSize1 = 4;
-    reader->totalRead += reader->read(reader, &count, 4, &elemSize1, 1);
+    NiStreamLoadBinary(*stream, count);
     if (count > 0) {
-        StreamReader* reader2 = (StreamReader*)stream->iStr;  // src: GUESS (medium)
-        elemSize2 = 4;
-        int readBytes = reader2->read(reader2, &elemSize1, 4, &elemSize2, 1);  // src: GUESS (medium)
-        s64 fmtIdx = elemSize1;  // src: GUESS (medium) table index
-        reader2->totalRead += readBytes;
+        int keyType;  // src: GUESS (medium) index into the key tables
+        NiStreamLoadBinary(*stream, keyType);
+        s64 fmtIdx = keyType;  // src: GUESS (medium) table index
         unsigned char stride = NiAnimationKey_ms_keysizes[fmtIdx];  // src: GUESS (medium) per-format key size
         this->keySize = stride;
         Opaque_140f60960_buf* buf = (Opaque_140f60960_buf*)g_NiUVData_LoadBinary_data[fmtIdx]((char*)stream, count);  // src: GUESS (medium) allocated key buffer
         NiAnimationKey_ms_fillderived[fmtIdx](buf, count, this->keySize);
-        this->ReplaceAnim((NiFloatKey*)buf, count, elemSize1);
+        this->ReplaceAnim((NiFloatKey*)buf, count, keyType);
     }
 }
 

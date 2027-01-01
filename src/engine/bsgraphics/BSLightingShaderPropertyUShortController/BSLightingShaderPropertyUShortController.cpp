@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_14157b3f0_node) == 0x10, "Struct_14157b3f0_node layo
 extern "C" void NiFloatInterpController_LoadBinary(NiFloatInterpController*, NiStream*);  // 140f97ee0
 extern "C" void NiFloatInterpController_LinkObject(NiFloatInterpController* self, NiStream* stream) throw(...);  // 140f97ef0
 // module TLS +0x768
-extern "C" long long NiFloatInterpController_SaveBinary(NiFloatInterpController*, NiStream*);  // 140f97f10
+extern "C" void NiFloatInterpController_SaveBinary(NiFloatInterpController*, NiStream*);  // 140f97f10
 extern "C" char DAT_141b4d098[];
 extern "C" char DAT_1433d49d8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -88,7 +88,6 @@ void BSLightingShaderPropertyUShortController::LoadBinary(NiStream* kStream /* n
 }
 
 // sub_14157b200  name: BSLightingShaderPropertyUShortController::LinkObject  // src: FO4_PDB (BSLightingShaderPropertyUShortController::LinkObject, vttail_end sim 0.86)
-// sub_14157b200: cloned from sub_141518d70 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_14157b200 -- BSLightingShaderProperty::PostLinkObject (vtable slot 0x1E, +0xF0).
 // Runs the base PostLinkObject (sub_140f97ef0 -> sub_140eeb800) under the allocation-tag
 // scope 0x1E (module TLS +0x768).
@@ -99,7 +98,7 @@ void BSLightingShaderPropertyUShortController::PostLinkObject(NiStream* stream) 
 }
 
 // sub_14157b270  name: BSLightingShaderPropertyUShortController::SaveBinary  // src: FO4_PDB (order: between 14157b200 and 14157b390; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 62, here 79)
-void BSLightingShaderPropertyUShortController::LoadBinary_14157b270(NiStream* ctx /* src: GUESS (low) */) {
+void BSLightingShaderPropertyUShortController::SaveBinary_14157b270(NiStream* ctx /* src: GUESS (low) */) {
     SKD_FN(14157b270);
     NiFloatInterpController_SaveBinary(this, ctx);
     NiStreamSaveBinary(*ctx, this->type);

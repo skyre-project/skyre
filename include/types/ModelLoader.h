@@ -41,14 +41,14 @@ struct ModelLoader {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
     unsigned char queuedReferences[0x8];     // 08  // src: FO4_PDB (confidence: high) ModelLoader::QueuedReferences (RemoveReferenceFromMap removes the handle from this hash map under the same lock)
-    unsigned char unk10[0x4];                // 10
+    unsigned char queuedReferencesTable[0x4];  // 10  // src: GUESS (confidence: medium) (start of the hash table of queued references)
     uint32_t queuedReferencesSize;           // 14  // src: FO4_PDB (confidence: medium) ModelLoader::QueuedReferences.uiSize (size minus free count of the reference map in DisplayDebugLoadingText)
     int32_t unk18;                           // 18
     uint32_t unk1C;                          // 1C
     unsigned char _pad_20[0x10];
     void* queuedReferencesEntries;           // 30  // src: GUESS (confidence: medium) (entry storage of the queued reference table)
     unsigned char delayedQueue[0x8];         // 38  // src: FO4_PDB (confidence: high) (ModelLoader::DelayedQueue: table of references whose loading starts later)
-    uint8_t unk40[0x4];                      // 40
+    uint8_t delayedQueueTable[0x4];          // 40  // src: GUESS (confidence: medium) (start of the hash table of delayed references)
     uint32_t delayedQueueCapacity;           // 44  // src: GUESS (confidence: medium) (number of buckets walked in the delayed table)
     int32_t unk48;                           // 48
     uint32_t unk4C;                          // 4C

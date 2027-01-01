@@ -1,5 +1,6 @@
 // NiBSplineCompPoint3Interpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBSplineCompPoint3Interpolator.h
+#include "ni_stream_binary.h"
 #include "mem_context.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
@@ -22,7 +23,7 @@ extern "C" void NiBSplinePoint3Interpolator_LoadBinary(NiBSplinePoint3Interpolat
 struct NiBSplinePoint3Interpolator;
 struct NiStream;
 extern "C" bool NiBSplinePoint3Interpolator_RegisterStreamables(NiBSplinePoint3Interpolator*, NiStream*);
-extern "C" int NiBSplinePoint3Interpolator_SaveBinary(NiBSplinePoint3Interpolator* self, NiStream*);
+extern "C" void NiBSplinePoint3Interpolator_SaveBinary(NiBSplinePoint3Interpolator* self, NiStream*);
 struct NiObject;
 extern "C" bool NiBSplinePoint3Interpolator_IsEqual(NiBSplinePoint3Interpolator* a, NiObject* b);
 struct MemoryManager;
@@ -57,16 +58,11 @@ struct Obj {
 }
 
 // sub_140f79370  name: NiBSplineCompPoint3Interpolator::LoadBinary  // src: FO4_PDB (NiBSplineCompPoint3Interpolator::LoadBinary, vttail_end sim 0.89)
-// sub_140f79370: calls sub_140f7ab90, then obj=a2->+0x298; r=obj->fn(obj, a1+0x40, 8, &4, 1); obj->+8 += r; return r
-int NiBSplineCompPoint3Interpolator::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
+// the offsets and half ranges of the compact control points
+void NiBSplineCompPoint3Interpolator::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f79370);
     NiBSplinePoint3Interpolator_LoadBinary((NiBSplinePoint3Interpolator*)this, stream);
-    // raw binary stream object behind iStr; its _readFn slot is the write routine used here
-    NiBinaryStream* ioStr = stream->iStr;  // src: GUESS (medium)
-    int elemSize = 4;  // src: GUESS (low)
-    int written = ((int (*)(void*, void*, int, int*, int))ioStr->_readFn)(ioStr, &this->compScalarPoint3Offset, 8, &elemSize, 1);  // src: GUESS (medium)
-    *(int*)&ioStr->_absoluteCurrentPos += written;  // advance the stream's byte counter by the write result
-    return written;  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, &this->compScalarPoint3Offset, 2);
 }
 
 // sub_140f793e0  name: NiBSplineCompPoint3Interpolator::RegisterStreamables  // src: FO4_PDB (NiBSplineCompPoint3Interpolator::RegisterStreamables, Diaphora partial match (Local affinity, ratio 0.835), agrees with candidate rank 1)
@@ -77,15 +73,10 @@ bool NiBSplineCompPoint3Interpolator::RegisterStreamables(NiStream* context /* s
 }
 
 // sub_140f79400  name: NiBSplineCompPoint3Interpolator::SaveBinary  // src: LE_MAP (?SaveBinary@NiBSplineCompPoint3Interpolator@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_140f79400: calls sub_140f7ac30((NiBSplinePoint3Interpolator*)a1), then obj->fn+0x18(obj, a1+0x40, 8, &4, 1) and adds the result into obj+8.
-int NiBSplineCompPoint3Interpolator::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
+void NiBSplineCompPoint3Interpolator::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f79400);
     NiBSplinePoint3Interpolator_SaveBinary((NiBSplinePoint3Interpolator*)this, kStream);
-    NiBinaryStream* obj = kStream->oStr;  // src: GUESS (medium) stream's output binary stream, used as the vtable receiver
-    int elemSize = 4;  // src: GUESS (low) passed by pointer as the 4 argument
-    int result = ((int (*)(void*, void*, int, int*, int))obj->_writeFn)(obj, &this->compScalarPoint3Offset, 8, &elemSize, 1);  // src: GUESS (medium)
-    *(int*)&obj->_absoluteCurrentPos += result;
-    return result;
+    NiStreamSaveBinary(*kStream, &this->compScalarPoint3Offset, 2);
 }
 
 // sub_140f79460  name: NiBSplineCompPoint3Interpolator::IsEqual  // src: FO4_PDB (NiBSplineCompPoint3Interpolator::IsEqual, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.921), agrees with candidate rank 1)

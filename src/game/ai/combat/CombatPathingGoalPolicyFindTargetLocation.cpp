@@ -1,5 +1,6 @@
 // CombatPathingGoalPolicyFindTargetLocation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathingGoalPolicyFindTargetLocation.h
+#include "static_name_hash.h"
 #include "types/CombatPathingGoalPolicyFindTargetLocation.h"
 #include <float.h>
 #include <intrin.h>
@@ -14,7 +15,6 @@
 #include "types/Struct_14085d210.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatProjectileAimController.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/CombatPathBuilder.h"
 #include "types/Struct_140896bd0.h"
 #include "types/CombatTargetLocationSearch.h"
@@ -254,12 +254,6 @@ struct Struct_14085d210_oldObj {
 static_assert(sizeof(Struct_14085d210_oldObj) == 0xC, "Struct_14085d210_oldObj layout");
 }
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
-extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_143254b2c;
-extern "C" int DAT_143254b28;
 struct CombatTargetLocationSearch;
 extern "C" bool CombatTargetLocationSearch_FindGoal(CombatTargetLocationSearch* self, const void* a2, void* a3);  // 140858f30
 extern "C" void CombatObject_Save();  // 140854fa0
@@ -327,19 +321,8 @@ long long CombatPathingGoalPolicyFindTargetLocation::LoadGame(BGSLoadGameBuffer*
 // static
 int CombatPathingGoalPolicyFindTargetLocation::GetClassType() {
     SKD_FN(1408610a0);
-    unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium)
-    if (CombatPathingGoalPolicyFindTargetLocation_GetClassType_guard <= tlsBlock->initThreadEpoch)
-        return CombatPathingGoalPolicyFindTargetLocation_GetClassType_static_int;
-    crt_Init_thread_header(&CombatPathingGoalPolicyFindTargetLocation_GetClassType_guard);
-    if (CombatPathingGoalPolicyFindTargetLocation_GetClassType_guard != -1)
-        return CombatPathingGoalPolicyFindTargetLocation_GetClassType_static_int;
-    // Guard acquired: resolve the cached value once.
-    unsigned cachedValue = 0;  // src: GUESS (medium)
-    BSCRC32_GenerateCRC_e2240(&cachedValue, "CombatPathingGoalPolicyFindTargetLocation", 0);
-    CombatPathingGoalPolicyFindTargetLocation_GetClassType_static_int = cachedValue;
-    crt_Init_thread_footer(&CombatPathingGoalPolicyFindTargetLocation_GetClassType_guard);
-    return CombatPathingGoalPolicyFindTargetLocation_GetClassType_static_int;
+    static const unsigned type = BSCRC32_HashInline("CombatPathingGoalPolicyFindTargetLocation");
+    return type;
 }
 
 // sub_14085d150  name: CombatPathingGoalPolicyFindTargetLocation::IsGoal  // src: FO4_PDB (order: between 14085a9d0 and 14085d260; same size, bytes alike, no other candidate close; FO4 size 45, here 45)

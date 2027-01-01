@@ -16,6 +16,7 @@
 #include <string.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1410b7370_blk: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -27,25 +28,13 @@ static_assert(sizeof(Struct_1410b7370_blk) == 0x14, "Struct_1410b7370_blk layout
 }
 extern "C" char DAT_141a8e990[];
 extern "C" int DAT_143338980;
-extern "C" void** bhkConstraint_dtor_91830(bhkConstraint* self) throw(...);  // 141091830
+extern "C" void** bhkConstraint_dtor_91830(bhkConstraint* self);  // 141091830
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141864f78[];
 extern "C" int DAT_143337a68;
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkConstraint_CopyMembers(bhkSerializable* self, bhkConstraint* obj, NiCloningProcess* arg);  // 141091ca0
-namespace {
-struct TagScope {
-    int* p;  // src: GUESS (low)
-    int old;  // src: GUESS (low)
-    __forceinline TagScope() {
-        p = (int*)&tls_memContext;
-        old = *p;
-        *p = 0x32;
-    }
-    ~TagScope() { *p = old; }
-};
-}
 typedef unsigned long long u64;
 extern "C" char vtbl_141864f48[];
 extern "C" void bhkConstraint_GetCinfo(bhkRefObject* refObj /* src: GUESS (medium) */, char* cinfo /* src: GUESS (medium) */);  // 141092320
@@ -81,47 +70,44 @@ struct TagScope_1410b7190 {
     ~TagScope_1410b7190() { *p = old; }
 };
 }
-namespace {
-struct TagScope_1410b7520 {
-    unsigned* slot;  // src: GUESS (high) tag field to restore
-    unsigned old;  // src: GUESS (high) saved tag value
-    explicit TagScope_1410b7520(unsigned* s /* src: GUESS (high) tag field address */) : slot(s), old(*s) { *s = 0x32; }
-    ~TagScope_1410b7520() { *slot = old; }
-};
-}
 
 // sub_1410b7150  name: bhkGroupConstraint::~bhkGroupConstraint  // src: GUESS (confidence: high) (stores derived vptr, calls base dtors, decrements a counter, tail-jumps to bhkConstraint dtor)
 // sub_1410b7150: bhkGroupConstraint dtor thunk (vptr store, base dtor, --counter, tail-jump)
-void** bhkGroupConstraint::Destruct() {
+void** bhkGroupConstraint::Destruct() noexcept {
     SKD_FN(1410b7150);
     *((void**)this) = bhkGroupConstraint_vftable;
-    try {
-        this->bhkSerializable::Kill();  // bhkSerializable::Unk_30
-    } catch (...) {
-        throw;  // rethrow only; the try block keeps the call's EH layout
-    }
+    this->bhkSerializable::Kill();  // bhkSerializable::Unk_30
     --g_bhkGroupConstraint_count;
     return bhkConstraint_dtor_91830(this);  // bhkConstraint::~bhkConstraint
 }
 
-// sub_1410b7270  name: bhkGroupConstraint::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
-// Allocates a bhkGroupConstraint (0x28 bytes) under a TLS tag scope, links it via sub_141091ca0, returns it.
-bhkGroupConstraint* bhkGroupConstraint::CreateClone(NiCloningProcess* arg /* src: GUESS (low) */) {
-    SKD_FN(1410b7270);
-    TagScope tag;  // src: GUESS (low)
-    bhkGroupConstraint* allocated = (bhkGroupConstraint*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
-    bhkGroupConstraint* obj = allocated;  // src: GUESS (medium)
-    if (allocated) {
-        allocated->bhkRefObject::Construct();
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkGroupConstraint : bhkRefObject {
+    char more[0x8];
+
+    __forceinline bhkGroupConstraint() {
+        ::bhkGroupConstraint* allocated = (::bhkGroupConstraint*)this;  // src: GUESS (medium)
+        ::bhkGroupConstraint* obj = allocated;  // src: GUESS (medium)
         obj->serializable = 0;
         (*(const bhkGroupConstraint_vtbl**)(obj)) = (const bhkGroupConstraint_vtbl*)bhkConstraint_vftable;
         ++bhkConstraint_iCount;
         (*(const bhkGroupConstraint_vtbl**)(obj)) = (const bhkGroupConstraint_vtbl*)bhkGroupConstraint_vftable;
         obj->unk20 = 0;
         ++g_bhkGroupConstraint_count;
-    } else {
-        obj = 0;
     }
+};
+}
+}  // namespace made
+
+// sub_1410b7270  name: bhkGroupConstraint::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
+// Allocates a bhkGroupConstraint (0x28 bytes) under a TLS tag scope, links it via sub_141091ca0, returns it.
+bhkGroupConstraint* bhkGroupConstraint::CreateClone(NiCloningProcess* arg /* src: GUESS (low) */) {
+    SKD_FN(1410b7270);
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
+    bhkGroupConstraint* allocated = (bhkGroupConstraint*)new made::bhkGroupConstraint;  // src: GUESS (medium)
+    bhkGroupConstraint* obj = allocated;  // src: GUESS (medium)
     SpinLock_Acquire();
     bhkConstraint_CopyMembers(this, obj, arg);
     SpinLock_Release();
@@ -238,24 +224,30 @@ bhkGroupConstraint* bhkGroupConstraint::CreateClone_1410b7190() {
     return (bhkGroupConstraint*)constraint;  // src: GUESS (low)
 }
 
-// sub_1410b7520  name: bhkGroupConstraint::CreateClone  // src: GUESS (confidence: medium) (allocates 0x28-byte object, runs bhkRefObject ctor, sets vtables, returns it or null)
-// sub_1410b7520: sets TLS tag 0x768 to 0x32, lazily inits the bhk pool, allocates and builds a bhkGroupConstraint (NULL on alloc failure), restores the tag.
-// static
-void** bhkGroupConstraint::CreateClone_1410b7520() {
-    SKD_FN(1410b7520);
-    unsigned tlsIndex = (*(unsigned int*)&g_tls_index);  // src: GUESS (medium) TLS slot index for the thread-local block
-    unsigned* tagSlot = (unsigned*)(*((char**)__readgsqword(0x58) + tlsIndex) + 0x768);  // src: GUESS (medium) per-thread tag field
-    TagScope_1410b7520 tagScope(tagSlot);  // src: GUESS (high) RAII restore of the tag on return
-    bhkConstraint* constraint = (bhkConstraint*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) 0x28-byte bhkGroupConstraint allocation
-    if (constraint) {
-        constraint->Construct();  // src: GUESS (low)
+namespace made {
+namespace {
+struct bhkGroupConstraint_3 : bhkRefObject {
+    char more[0x8];
+
+    __forceinline bhkGroupConstraint_3() {
+        bhkConstraint* constraint = (bhkConstraint*)this;  // src: GUESS (medium) 0x28-byte bhkGroupConstraint allocation
         ((void**)constraint)[3] = 0;
         *(void**)constraint = bhkConstraint_vftable;
         ++bhkConstraint_iCount;
         *(void**)constraint = bhkGroupConstraint_vftable;
         *((int*)constraint + 8) = 0;
         ++g_bhkGroupConstraint_count;
-        return (void**)constraint;  // src: GUESS (low)
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_1410b7520  name: bhkGroupConstraint::CreateClone  // src: GUESS (confidence: medium) (allocates 0x28-byte object, runs bhkRefObject ctor, sets vtables, returns it or null)
+// sub_1410b7520: sets TLS tag 0x768 to 0x32, lazily inits the bhk pool, allocates and builds a bhkGroupConstraint (NULL on alloc failure), restores the tag.
+// static
+void** bhkGroupConstraint::CreateClone_1410b7520() {
+    SKD_FN(1410b7520);
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
+    bhkConstraint* constraint = (bhkConstraint*)new made::bhkGroupConstraint_3;  // src: GUESS (medium) 0x28-byte bhkGroupConstraint allocation
+    return (void**)constraint;
 }

@@ -15,6 +15,7 @@
 #include "types/NiObject.h"
 #include "types/NiObjectNET.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "new_object.h"
 
 MADE_BY(NiBSBoneLODController, 0x68, 140fecc60);
@@ -62,13 +63,6 @@ extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 extern "C" long long NiBSBoneLODController_ResizeBoneArray(char* self, unsigned int count);  // 140fed580
 namespace {
 
-struct StreamReader {
-    char pad0[8];
-    unsigned int pos;
-    unsigned int padC;
-    unsigned int(__fastcall* read)(StreamReader* self, void* dst, unsigned int bytes, unsigned int* compSizes, unsigned int numComponents);
-};
-
 struct InnerArray {
     char** data;
     unsigned int capacity;
@@ -114,7 +108,7 @@ struct InnerArray {
 }
 struct NiStream;
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* stream /* src: GUESS (medium) */);  // 140ee5390
-extern "C" void* NiTimeController_LinkObject(NiTimeController* self /* src: GUESS (high) */, NiStream* stream /* src: GUESS (medium) */);  // 140ef7f80
+extern "C" void NiTimeController_LinkObject(NiTimeController* self /* src: GUESS (high) */, NiStream* stream /* src: GUESS (medium) */);  // 140ef7f80
 struct Arr {
     void** data;
     char pad[4];
@@ -220,19 +214,10 @@ void NiBSBoneLODController::LoadBinary(NiStream* stream /* src: GUESS (medium) *
     SKD_FN(140feb450);
     this->NiTimeController::LoadBinary(stream);
 
-    // stream+0x298 holds the stream reader; each read is pos += read(...)
-    StreamReader* reader = (StreamReader*)stream->iStr;  // src: GUESS (medium)
-    unsigned int compSize = 4;  // src: GUESS (medium)
-    reader->pos += reader->read(reader, &this->LOD, 4, &compSize, 1);
-
-    reader = (StreamReader*)stream->iStr;
-    compSize = 4;
-    reader->pos += reader->read(reader, &this->numLODs, 4, &compSize, 1);
-
+    NiStreamLoadBinary(*stream, this->LOD);
+    NiStreamLoadBinary(*stream, this->numLODs);
     unsigned int outerCount = 0;  // src: GUESS (medium)
-    reader = (StreamReader*)stream->iStr;
-    compSize = 4;
-    reader->pos += reader->read(reader, &outerCount, 4, &compSize, 1);
+    NiStreamLoadBinary(*stream, outerCount);
 
     for (unsigned int i = 0; i < outerCount; ++i) {
         InnerArray* arr = new InnerArray();  // src: GUESS (medium)
@@ -263,9 +248,7 @@ void NiBSBoneLODController::LoadBinary(NiStream* stream /* src: GUESS (medium) *
         slots[i] = arr;
 
         unsigned int innerCount = 0;  // src: GUESS (medium)
-        StreamReader* innerReader = (StreamReader*)stream->iStr;  // src: GUESS (medium)
-        unsigned int innerComp = 4;  // src: GUESS (medium)
-        innerReader->pos += innerReader->read(innerReader, &innerCount, 4, &innerComp, 1);
+        NiStreamLoadBinary(*stream, innerCount);
 
         for (unsigned int j = 0; j < innerCount; ++j) {
             arr->PushBack((char*)this);
@@ -275,10 +258,9 @@ void NiBSBoneLODController::LoadBinary(NiStream* stream /* src: GUESS (medium) *
 }
 
 // sub_140feb730  name: NiBSBoneLODController::LinkObject  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x19 of NiObject; 112 of 116 other sourced functions in this slot have the name)
-// sub_140feb730: walks the 0x58 pointer table (count at 0x62), fills each Arr's data slots with sub_140ee5390(a2) results.
-__int64 NiBSBoneLODController::LinkObject_140feb730(NiStream* stream /* src: GUESS (medium) */) {
+void NiBSBoneLODController::LinkObject_140feb730(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140feb730);
-    s64 returnValue = (__int64)NiTimeController_LinkObject(this, stream);  // src: GUESS (medium)
+    NiTimeController_LinkObject(this, stream);
     unsigned int lodIndex = 0;  // src: GUESS (medium)
     if (this->lodBoneArrays.freeIdx) {
         do {
@@ -298,11 +280,9 @@ __int64 NiBSBoneLODController::LinkObject_140feb730(NiStream* stream /* src: GUE
                     } while (slotIndex < count);
                 }
             }
-            returnValue = this->lodBoneArrays.freeIdx;
             ++lodIndex;
-        } while (lodIndex < (unsigned int)returnValue);
+        } while (lodIndex < (unsigned int)this->lodBoneArrays.freeIdx);
     }
-    return returnValue;  // src: GUESS (low)
 }
 
 // sub_140feb7d0  name: NiBSBoneLODController::RegisterStreamables  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1a of NiObject; 107 of 109 other sourced functions in this slot have the name)
@@ -313,7 +293,6 @@ bool NiBSBoneLODController::RegisterStreamables(NiStream* stream /* src: GUESS (
 }
 
 // sub_140feb7f0  name: NiBSBoneLODController::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
-// sub_140feb7f0: serialize header fields and per-entry child lists through stream a2[0x54].
 void NiBSBoneLODController::SaveBinary(NiStream* stream__p /* src: GUESS (medium) */) {
     SKD_FN(140feb7f0);
     NiStream* stream = stream__p;
@@ -451,7 +430,6 @@ after: {
 }
 
 // sub_140fecbd0  name: NiBSBoneLODController::PostLinkObject  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1e of NiObject; 14 of 14 other sourced functions in this slot have the name)
-// sub_140fecbd0: call sub_140edcb50, clear this->+0x48 to -1, tail-call sub_140febae0(this, old+0x48).
 unsigned int NiBSBoneLODController::PostLinkObject() {
     SKD_FN(140fecbd0);
     NiObject_PostLinkObject();
@@ -592,7 +570,7 @@ void NiBSBoneLODController::CollectMarkedBones(Struct_140fec380* node /* src: GU
                     }
                 }
             }
-            MemoryManager::Instance().Deallocate(nameCopy, false);
+            FreeGameBlock(nameCopy);
         }
     }
     if (node->childCount) {

@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -43,7 +44,7 @@ struct DialogBoxData {
     }
 
     static void operator delete(void* p) noexcept {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 
     __forceinline DialogBoxData() {
@@ -61,7 +62,7 @@ struct PurchasedDLCDialogCallback {
     }
 
     static void operator delete(void* p) noexcept {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 
     __forceinline PurchasedDLCDialogCallback() : refCount(0) {
@@ -131,7 +132,7 @@ extern "C" void sub_14095d040() {
             }
 
             if (oldBuf != newBufCheck && oldBuf) {
-                MemoryManager::Instance().Deallocate(oldBuf, false);
+                FreeGameBlock(oldBuf);
             }
         }
 

@@ -4,6 +4,7 @@
 #include "types/MemoryManager.h"
 #include "types/BSPlatform__BSUploadRequest.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_1412b22e0_allocation: an object the code only passes on; src: SHAPE (class not known)
@@ -26,7 +27,7 @@ long long BSPlatform__BSUploadRequest::Destruct_1412b22e0() {
     // second owned allocation (+0x98) is freed through the memory manager
     Opaque_1412b22e0_allocation* allocation = (Opaque_1412b22e0_allocation*)this->upChunkBuffer;  // src: GUESS (medium) (passed to MemoryManager::Deallocate)
     if (allocation) {
-        MemoryManager::Instance().Deallocate(allocation, false);
+        FreeGameBlock(allocation);
     }
     owned = (char*)this->upSource;
     if (owned)

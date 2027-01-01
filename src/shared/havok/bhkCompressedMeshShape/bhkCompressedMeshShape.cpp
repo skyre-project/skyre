@@ -23,6 +23,7 @@
 #include "types/ScrapHeap.h"
 #include "types/bhkSerializable.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1410a91a0_refObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -249,46 +250,23 @@ struct MemoryManager;
 extern "C" char DAT_141826ec8[];
 extern "C" char DAT_141a7faf0[];
 // 140cde250
-namespace {
-struct TagScope_1410a9340 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1410a9340(unsigned* s, unsigned v) : slot(s), old(*s) { *slot = v; }
-    ~TagScope_1410a9340() { *slot = old; }
-};
-}
-namespace {
-struct TagScope_1410aa340 {
-    int* slot;
-    int old;
-    TagScope_1410aa340(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1410aa340() { *slot = old; }
-};
-}
 
 // sub_1410a9040  name: bhkCompressedMeshShape::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_1410a9040: vfunc query, sub_141082cf0 call, two counted callbacks on a2->+0x298, then sub_140ee50f0(a2).
 void bhkCompressedMeshShape::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410a9040);
     char scratch;  // src: GUESS (low) out-param for Unk_2F
-    int count2;  // src: GUESS (low) byte count for second callback
-    // Unk_2F fills a buffer whose +0x10 and +0x20 fields are read by the callbacks below
     Struct_1410a9040_dataBlock* dataBlock = (Struct_1410a9040_dataBlock*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (low)
     this->bhkShape::LoadBinary(stream);
     NiStreamLoadBinary(*stream, (unsigned int*)(&dataBlock->unk10), 1);
-    NiBinaryStream* binStream2 = stream->iStr;  // src: GUESS (medium)
-    count2 = 4;
-    int readCount2 = ((int (*)(void*, char*, unsigned, int*, int))binStream2->_readFn)(binStream2, (char*)&dataBlock->unk20, 0x10, &count2, 1);  // src: GUESS (low)
-    *(int*)&binStream2->_absoluteCurrentPos += readCount2;
+    unsigned componentSize = 4;  // four floats
+    NiStreamRead(*stream, &dataBlock->unk20, 0x10, &componentSize, 1);
     NiStream_ReadLinkID((char*)stream);
 }
 
 // sub_1410a90e0  name: bhkCompressedMeshShape::LinkObject  // src: COMMONLIB (vtable slot 0x19: void LinkObject(NiStream& a_stream) override)
-// sub_1410a90e0: swap refcounted ref at slot+8 (from vfunc +0x178 on a1) with sub_140ee5390(a2), then tail-call sub_141082d50(a1,a2)
 void bhkCompressedMeshShape::LinkObject(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410a90e0);
     char scratch;  // src: GUESS (low)
-    // vfunc at +0x178 (slot 0x2F) returns the holder whose ref slot is swapped below
     Struct_1410a90e0* holder = (Struct_1410a90e0*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (low)
     NiRefObject* newRef = (NiRefObject*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium)
     NiRefObject* oldRef = (NiRefObject*)holder->unk08;  // src: GUESS (medium)
@@ -314,26 +292,17 @@ __int64 bhkCompressedMeshShape::RegisterStreamables_1410a9160(NiStream* stream) 
 }
 
 // sub_1410a91a0  name: bhkCompressedMeshShape::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_1410a91a0: virtual-dispatch stream writer (float + 16-byte block) with trailing vcall
+// a float and a 16-byte value, then the link to the data
 void bhkCompressedMeshShape::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410a91a0);
     unsigned char savedFlags;  // src: GUESS (low)
-    int byteCount;  // src: GUESS (medium)
-    float value;  // src: GUESS (low)
-    Struct_1410a91a0_refObj* refObj;  // src: GUESS (medium)
-    NiBinaryStream* binStreamReload;  // src: GUESS (medium)
-
     this->CreateCinfo((bool*)&savedFlags);
-    refObj = (Struct_1410a91a0_refObj*)this->referencedObject;
+    Struct_1410a91a0_refObj* refObj = (Struct_1410a91a0_refObj*)this->referencedObject;  // src: GUESS (medium)
     this->bhkShape::SaveBinary(stream);
-    value = refObj->unk40;
-    byteCount = 4;
-    NiStreamSaveBinary(*stream, value);
-    byteCount = 0x10;
-    binStreamReload = stream->oStr;
-    *(int*)&binStreamReload->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))binStreamReload->_writeFn))(binStreamReload, ((Struct_1410a91a0_refObj_2*)refObj)->unk120, 0x10, &byteCount, 1);
+    NiStreamSaveBinary(*stream, refObj->unk40);
+    NiStreamSaveBinary(*stream, *(const NiStreamBlock<16>*)((Struct_1410a91a0_refObj_2*)refObj)->unk120);
     stream->SaveLinkID(this->data);
-    return (void)(((__int64 (*)(void*, unsigned char))(*(const bhkCompressedMeshShape_vtbl**)this)->KillCinfo)(this, savedFlags));
+    ((__int64 (*)(void*, unsigned char))(*(const bhkCompressedMeshShape_vtbl**)this)->KillCinfo)(this, savedFlags);
 }
 
 // sub_1410a9270  name: bhkCompressedMeshShape::IsEqual  // src: COMMONLIB (vtable slot 0x1c: bool IsEqual(NiObject* a_object) override)
@@ -554,18 +523,15 @@ bhkCompressedMeshShape* bhkCompressedMeshShape::DeletingDtor(unsigned int flags 
     return this;
 }
 
-// sub_1410a9340  name: bhkCompressedMeshShape::Create  // src: GUESS (confidence: medium) (allocates 0x30 bytes via MemoryManager, runs bhkRefObject ctor, sets vtable and fields, returns obje)
-// sub_1410a9340: TLS-tagged allocation and init of bhkCompressedMeshShape (0x30 bytes); returns object or null.
-// static
-bhkCompressedMeshShape* bhkCompressedMeshShape::Create() {
-    SKD_FN(1410a9340);
-    // Set the per-thread allocation tag for the duration of this call, restored on exit.
-    TagScope_1410a9340 tag((unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned)(*(int*)&g_tls_index) * 8) + 0x768), 0x35);
-    bhkCompressedMeshShape* obj = (bhkCompressedMeshShape*)MemoryManager::Instance().Allocate(0x30ull, 0u, false);  // src: GUESS (high)
-    if (obj) {
-        obj->Construct();  // src: GUESS (low)
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkCompressedMeshShape_2 : bhkRefObject {
+    char more[0x10];
+
+    __forceinline bhkCompressedMeshShape_2() {
+        ::bhkCompressedMeshShape* obj = (::bhkCompressedMeshShape*)this;  // src: GUESS (low)
         obj->serializable = nullptr;
-        // Intermediate vtable stores come from the base ctor chain; kept in order.
         (*(const bhkCompressedMeshShape_vtbl**)(obj)) = (const bhkCompressedMeshShape_vtbl*)bhkShape_vftable;
         obj->materialID = 0;
         ++bhkShape_iCount;
@@ -574,21 +540,28 @@ bhkCompressedMeshShape* bhkCompressedMeshShape::Create() {
         (*(const bhkCompressedMeshShape_vtbl**)(obj)) = (const bhkCompressedMeshShape_vtbl*)bhkCompressedMeshShape_vftable;
         obj->data = nullptr;
         ++g_bhkCompressedMeshShape_count;
-        return obj;  // src: GUESS (low)
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_1410a9340  name: bhkCompressedMeshShape::Create  // src: GUESS (confidence: medium) (allocates 0x30 bytes via MemoryManager, runs bhkRefObject ctor, sets vtable and fields, returns obje)
+// sub_1410a9340: TLS-tagged allocation and init of bhkCompressedMeshShape (0x30 bytes); returns object or null.
+// static
+bhkCompressedMeshShape* bhkCompressedMeshShape::Create() {
+    SKD_FN(1410a9340);
+    AutoMemContext context(MC_HAVOK_SHAPE);
+    bhkCompressedMeshShape* obj = (bhkCompressedMeshShape*)new made::bhkCompressedMeshShape_2;  // src: GUESS (low)
+    return obj;
 }
 
-// sub_1410aa340  name: bhkCompressedMeshShape::Create  // src: GUESS (confidence: medium) (allocates 0x30 bytes, runs bhkRefObject ctor, chains vtable stores, returns the new shape)
-// Allocates and constructs a bhkCompressedMeshShape (0x30 bytes) under a TLS tag scope; returns object or null.
-// static
-bhkCompressedMeshShape* bhkCompressedMeshShape::Create_1410aa340() {
-    SKD_FN(1410aa340);
-    // Sets the per-thread allocation tag for the duration of the allocation.
-    TagScope_1410aa340 tag((int*)&tls_memContext, 0x35);  // src: GUESS (medium)
-    bhkCompressedMeshShape* shape = (bhkCompressedMeshShape*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
-    if (shape) {
-        shape->Construct();  // src: GUESS (low)
+namespace made {
+namespace {
+struct bhkCompressedMeshShape : bhkRefObject {
+    char more[0x10];
+
+    __forceinline bhkCompressedMeshShape() {
+        ::bhkCompressedMeshShape* shape = (::bhkCompressedMeshShape*)this;  // src: GUESS (low)
         shape->serializable = nullptr;
         *(void* volatile*)shape = bhkShape_vftable;  // vtable store, kept volatile
         shape->materialID = 0;  // materialID (0x20)
@@ -598,8 +571,17 @@ bhkCompressedMeshShape* bhkCompressedMeshShape::Create_1410aa340() {
         *(void* volatile*)shape = bhkCompressedMeshShape_vftable;
         shape->data = nullptr;
         ++g_bhkCompressedMeshShape_count;
-    } else {
-        shape = nullptr;
     }
+};
+}
+}  // namespace made
+
+// sub_1410aa340  name: bhkCompressedMeshShape::Create  // src: GUESS (confidence: medium) (allocates 0x30 bytes, runs bhkRefObject ctor, chains vtable stores, returns the new shape)
+// Allocates and constructs a bhkCompressedMeshShape (0x30 bytes) under a TLS tag scope; returns object or null.
+// static
+bhkCompressedMeshShape* bhkCompressedMeshShape::Create_1410aa340() {
+    SKD_FN(1410aa340);
+    AutoMemContext context(MC_HAVOK_SHAPE);
+    bhkCompressedMeshShape* shape = (bhkCompressedMeshShape*)new made::bhkCompressedMeshShape;  // src: GUESS (low)
     return shape;  // src: GUESS (low)
 }

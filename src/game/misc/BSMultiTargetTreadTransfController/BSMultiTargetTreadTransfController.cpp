@@ -15,6 +15,7 @@
 #include "types/NiAVObject.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "new_object.h"
 
 namespace {
@@ -248,7 +249,7 @@ void BSMultiTargetTreadTransfController::Destruct() {
         if (*(void**)hdr) {
             ((void (*)(void*, int))(*(const BSBlendTreadTransfInterpolator_vtbl**)(obj))->__vecDelDtor)(obj, 3);
         } else {
-            MemoryManager::Instance().Deallocate(hdr, false);
+            FreeGameBlock(hdr);
         }
     }
     // +0x58 is an array of 8-byte element pointers, count at +0x60
@@ -395,7 +396,7 @@ BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController::Deleting
         if (allocBase[0]) {
             blendArr->__vecDelDtor(3);
         } else {
-            MemoryManager::Instance().Deallocate(allocBase, false);
+            FreeGameBlock(allocBase);
         }
     }
     unsigned short i = 0;  // src: GUESS (medium)

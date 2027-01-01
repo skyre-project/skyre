@@ -15,6 +15,7 @@
 #include "types/BSXAudio2GameSound.h"
 #include <stdint.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -509,7 +510,7 @@ void BSAudioManager::AddToCache(BSXAudio2GameSound* sound /* src: GUESS (medium)
                 node->prev = nullptr;
                 node->next = nullptr;
 
-                MemoryManager::Instance().Deallocate(node, false);  // MemoryManager::Deallocate
+                FreeGameBlock(node);  // MemoryManager::Deallocate
 
                 if ((oldItem->soundType & 0x200) != 0 || oldItem->tickCount != 0) {
                     BSSimpleList_PushFront((void***)&this->audioCache, (void**)&oldItemLocal);

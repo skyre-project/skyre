@@ -3,6 +3,7 @@
 // All types live in an anonymous namespace so each TU gets private copies.
 #pragma once
 #include <stddef.h>
+#include "ni_stream_binary.h"
 #include "slot_call.h"
 #include "slots.h"
 #include <intrin.h>
@@ -59,22 +60,7 @@ struct U32Arr {
   unsigned grow;
 };
 
-struct Stream;
-typedef unsigned (*IOFn)(Stream*, void*, unsigned, unsigned*, unsigned);
-struct Stream {
-  void** vt;
-  unsigned pos;
-  unsigned pad;
-  IOFn read;
-  IOFn write;
-};
-
-__forceinline void Rd(Stream* s, void* buf, unsigned n, unsigned* comp) {
-  s->pos += s->read(s, buf, n, comp, 1);
-}
-__forceinline void Wr(Stream* s, const void* buf, unsigned n, unsigned* comp) {
-  s->pos += s->write(s, (void*)buf, n, comp, 1);
-}
+using Stream = NiBinaryStream;
 
 struct Node {
   Node* next;

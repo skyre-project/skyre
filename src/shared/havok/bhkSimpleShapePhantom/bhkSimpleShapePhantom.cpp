@@ -21,6 +21,8 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/bhkPhantom.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+#include "ni_stream_binary.h"
 
 namespace {
 // Struct_141087ba0_created_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -152,14 +154,6 @@ extern "C" int DAT_143337918;
 extern "C" char DAT_1418272c0[];
 extern "C" char DAT_1418286a8[];
 extern "C" char DAT_141828848[];
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* s, int v) : slot(s), old(*s) { *slot = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" void sub_141087720(bhkRefObject* self, char* obj);
 extern "C" char DAT_1420bce08[];
 namespace {
@@ -175,33 +169,12 @@ extern "C" void hkRotation_renormalize(void*, unsigned int, unsigned long long, 
 extern "C" long long hkpSimpleShapePhantom_ctor_62260(long long, unsigned long long, void*, unsigned int);  // 140b62260
 extern "C" void hkReferencedObject_RemoveReference(long long);  // 140aa2770
 extern "C" DWORD DAT_14325a844;
-namespace {
-struct Stream {
-    void** vtbl;
-    uint32_t pos;
-    uint32_t pad0C;
-    uint32_t (*readFn)(Stream*, void*, uint32_t, uint32_t*, uint32_t);
-};
-
-__forceinline void StreamRead(Stream* s, void* dst, uint32_t bytes, uint32_t compSize) {
-    uint32_t c = compSize;
-    s->pos += s->readFn(s, dst, bytes, &c, 1);
-}
-}
 struct MemoryManager;
 namespace {
 struct TagRestore {
     unsigned* slot;
     unsigned old;
     ~TagRestore() { *slot = old; }
-};
-}
-namespace {
-struct TagScope_141088200 {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope_141088200(unsigned* s) : slot(s), old(*s) { *s = 0x34; }
-    ~TagScope_141088200() { *slot = old; }
 };
 }
 
@@ -224,17 +197,13 @@ void bhkSimpleShapePhantom::Destruct() {
     bhkShapePhantom_dtor_873b0(this);
 }
 
-// sub_141087940  name: bhkSimpleShapePhantom::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
-// Allocates and constructs a bhkPhantom-family object (0x30 bytes) under a TLS tag scope, then runs the setup calls.
-NiObject* bhkSimpleShapePhantom::CreateClone(void* setupArg__p /* src: GUESS (low) */) {
-    SKD_FN(141087940);
-    NiCloningProcess* setupArg = (NiCloningProcess*)setupArg__p;
-    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium) per-thread tag slot at TLS+0x768
-    TagScope ts(tagSlot, 0x34);  // src: GUESS (medium) RAII restore of tag slot
-    bhkSimpleShapePhantom* phantom = (bhkSimpleShapePhantom*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) newly allocated object
-    bhkSimpleShapePhantom* result = phantom;  // src: GUESS (medium) return value, null on failure
-    if (phantom) {
-        phantom->Construct();
+MADE_BY(bhkWorldObject, 0x30, 141047aa0);
+namespace made {
+namespace {
+struct bhkSimpleShapePhantom_3 : bhkWorldObject {
+    __forceinline bhkSimpleShapePhantom_3() {
+        ::bhkSimpleShapePhantom* phantom = (::bhkSimpleShapePhantom*)this;  // src: GUESS (medium) newly allocated object
+        ::bhkSimpleShapePhantom* result = phantom;  // src: GUESS (medium) return value, null on failure
         *(void**)result = bhkPhantom_vftable;
         ++bhkPhantom_iCount;
         *(void**)result = bhkShapePhantom_vftable;
@@ -243,11 +212,20 @@ NiObject* bhkSimpleShapePhantom::CreateClone(void* setupArg__p /* src: GUESS (lo
         *(void**)result = bhkSimpleShapePhantom_vftable;
         ++bhkSimpleShapePhantom_iCount;
         result->phantomFlags = 0;
-    } else {
-        result = 0;
     }
+};
+}
+}  // namespace made
+
+// sub_141087940  name: bhkSimpleShapePhantom::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
+// Allocates and constructs a bhkPhantom-family object (0x30 bytes) under a TLS tag scope, then runs the setup calls.
+NiObject* bhkSimpleShapePhantom::CreateClone(void* setupArg__p /* src: GUESS (low) */) {
+    SKD_FN(141087940);
+    AutoMemContext context(MC_HAVOK_PHANTOM);
+    bhkSimpleShapePhantom* phantom = (bhkSimpleShapePhantom*)new made::bhkSimpleShapePhantom_3;  // src: GUESS (medium) newly allocated object
+    bhkSimpleShapePhantom* result = phantom;  // src: GUESS (medium) return value, null on failure
     SpinLock_Acquire();
-    bhkWorldObject_CopyMembers(this, result, (__int64)setupArg);
+    bhkWorldObject_CopyMembers(this, result, (__int64)((NiCloningProcess*)setupArg__p));
     SpinLock_Release();
     return result;
 }
@@ -344,7 +322,7 @@ void bhkSimpleShapePhantom::Init(unsigned int* xform /* src: GUESS (medium) */) 
 
 // sub_141087f20  name: bhkSimpleShapePhantom::LoadCInfo  // src: GUESS (confidence: high) (by vtable slot: slot 0x2d of bhkSerializable; 2 of 2 other sourced functions in this slot have the name)
 // sub_141087f20: reads object fields from a stream at (a2 + 0x298) and returns bytes read
-uint32_t bhkSimpleShapePhantom::LoadBinary_141087f20(NiStream* stream /* src: GUESS (high) */) {
+unsigned int bhkSimpleShapePhantom::LoadCInfo(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(141087f20);
     NiBinaryStream* iStream = stream->iStr;  // src: GUESS (medium) iStr is the read stream
     uint32_t startPos = iStream->tell();  // src: GUESS (medium) stream position before reading
@@ -357,23 +335,23 @@ uint32_t bhkSimpleShapePhantom::LoadBinary_141087f20(NiStream* stream /* src: GU
     float tmpArr[3];  // src: GUESS (low) scratch floats
     uint32_t tmpEnd;  // src: GUESS (low) scratch for trailing reads
 
-    StreamRead((Stream*)stream->iStr, obj, 4, 4);
-    StreamRead((Stream*)stream->iStr, &tmp32, 4, 4);
+    NiStreamLoadBinary(*stream, *(unsigned*)obj);
+    NiStreamLoadBinary(*stream, tmp32);
     obj->unk08 = tmp32;
 
-    StreamRead((Stream*)stream->iStr, &obj->unk10, 1, 1);
-    StreamRead((Stream*)stream->iStr, &tmp8, 1, 1);
-    StreamRead((Stream*)stream->iStr, &tmp8, 1, 1);
-    StreamRead((Stream*)stream->iStr, &tmp8, 1, 1);
+    NiStreamLoadBinary(*stream, *(unsigned char*)&obj->unk10);
+    NiStreamLoadBinary(*stream, tmp8);
+    NiStreamLoadBinary(*stream, tmp8);
+    NiStreamLoadBinary(*stream, tmp8);
 
-    StreamRead((Stream*)stream->iStr, &tmp32, 4, 4);
-    StreamRead((Stream*)stream->iStr, &tmpArr[1], 4, 4);
-    StreamRead((Stream*)stream->iStr, &tmpArr[2], 4, 4);
+    NiStreamLoadBinary(*stream, tmp32);
+    NiStreamLoadBinary(*stream, *(unsigned*)&tmpArr[1]);
+    NiStreamLoadBinary(*stream, *(unsigned*)&tmpArr[2]);
 
-    StreamRead((Stream*)stream->iStr, &obj->transform, 0x40, 0x40);
+    NiStreamLoadBinary(*stream, *(NiStreamBlock<0x40>*)&obj->transform);
 
-    StreamRead((Stream*)stream->iStr, &tmpEnd, 4, 4);
-    StreamRead((Stream*)stream->iStr, &tmpEnd, 4, 4);
+    NiStreamLoadBinary(*stream, *(unsigned*)&tmpEnd);
+    NiStreamLoadBinary(*stream, *(unsigned*)&tmpEnd);
 
     NiBinaryStream* sEnd = stream->iStr;  // src: GUESS (medium) same read stream, queried for end position
     uint32_t endPos = sEnd->tell();  // src: GUESS (medium) stream position after reading
@@ -413,7 +391,6 @@ bhkSimpleShapePhantom* bhkSimpleShapePhantom::Create_141087860() {
     tag.old = *slot;
     *slot = 0x34;
 
-
     bhkSimpleShapePhantom* obj = (bhkSimpleShapePhantom*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (high)
     if (obj) {
         obj->Construct();  // src: GUESS (low)
@@ -431,18 +408,11 @@ bhkSimpleShapePhantom* bhkSimpleShapePhantom::Create_141087860() {
     return obj;  // src: GUESS (low)
 }
 
-// sub_141088200  name: bhkSimpleShapePhantom::Create  // src: GUESS (confidence: medium) (0x30-byte alloc, ctor chain, null on failure)
-// Allocates and constructs a bhkSimpleShapePhantom (0x30 bytes) under a TLS tag scope; returns null on alloc failure.
-// static
-bhkWorldObject* bhkSimpleShapePhantom::Create_141088200() {
-    SKD_FN(141088200);
-    unsigned tlsIdx = (*(unsigned*)&g_tls_index);  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIdx];  // src: GUESS (medium)
-    TagScope_141088200 tag((unsigned*)&tlsBase->memContext);  // tag scope for the allocation
-    bhkSimpleShapePhantom* phantom = (bhkSimpleShapePhantom*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (high)
-    bhkSimpleShapePhantom* result = phantom;  // src: GUESS (medium)
-    if (phantom) {
-        phantom->Construct();
+namespace made {
+namespace {
+struct bhkSimpleShapePhantom_2 : bhkWorldObject {
+    __forceinline bhkSimpleShapePhantom_2() {
+        ::bhkSimpleShapePhantom* phantom = (::bhkSimpleShapePhantom*)this;  // src: GUESS (high)
         *(void**)phantom = bhkPhantom_vftable;
         ++bhkPhantom_iCount;
         *(void**)phantom = bhkShapePhantom_vftable;
@@ -451,8 +421,18 @@ bhkWorldObject* bhkSimpleShapePhantom::Create_141088200() {
         *(void**)phantom = bhkSimpleShapePhantom_vftable;
         ++bhkSimpleShapePhantom_iCount;
         phantom->phantomFlags = 0;
-    } else {
-        result = 0;
     }
+};
+}
+}  // namespace made
+
+// sub_141088200  name: bhkSimpleShapePhantom::Create  // src: GUESS (confidence: medium) (0x30-byte alloc, ctor chain, null on failure)
+// Allocates and constructs a bhkSimpleShapePhantom (0x30 bytes) under a TLS tag scope; returns null on alloc failure.
+// static
+bhkWorldObject* bhkSimpleShapePhantom::Create_141088200() {
+    SKD_FN(141088200);
+    AutoMemContext context(MC_HAVOK_PHANTOM);
+    bhkSimpleShapePhantom* phantom = (bhkSimpleShapePhantom*)new made::bhkSimpleShapePhantom_2;  // src: GUESS (high)
+    bhkSimpleShapePhantom* result = phantom;  // src: GUESS (medium)
     return result;
 }

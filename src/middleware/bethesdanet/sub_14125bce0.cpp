@@ -1,6 +1,7 @@
 // name: BSPlatform::CreateContentFolders  // src: GUESS (confidence: low) (puts the content folder's path together and makes the folder; -1 without an argument)
 #include "types/MemoryManager.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
@@ -20,7 +21,7 @@ struct LocalBSString {
     __forceinline LocalBSString() : data(nullptr), sizeCap(0) {}
     __forceinline ~LocalBSString() {
         if (data) {
-            MemoryManager::Instance().Deallocate(data, false);
+            FreeGameBlock(data);
         }
     }
 };
@@ -47,7 +48,7 @@ extern "C" uint32_t sub_14125bce0(char* haystack /* src: GUESS (medium) */) {
             def = buf;
         if (!BSstristr(haystack, def)) {
             if (buf) {
-                MemoryManager::Instance().Deallocate(buf, false);
+                FreeGameBlock(buf);
             }
             s.data = nullptr;
             return 0xFFFFFFFF;
@@ -56,7 +57,7 @@ extern "C" uint32_t sub_14125bce0(char* haystack /* src: GUESS (medium) */) {
     }
 
     if (buf) {
-        MemoryManager::Instance().Deallocate(buf, false);
+        FreeGameBlock(buf);
     }
     s.data = nullptr;
     return res;

@@ -164,7 +164,7 @@ struct BSShaderProperty : public NiShadeProperty {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int CopyMembers(char* pDest /* name src: FO4_PDB */, void* arCloneData /* name src: FO4_PDB */); // sub_1414e72d0
-    SKD_METHOD __int64 LoadBinary_1414e7390(NiStream* stream /* src: GUESS (high) */); // sub_1414e7390
+    SKD_METHOD void LoadBinary_1414e7390(NiStream* stream /* src: GUESS (high) */); // sub_1414e7390
     SKD_METHOD BSShaderProperty* Construct();           // sub_1414e7590
     SKD_METHOD void* DestroyMembers();                  // sub_1414e7640
     SKD_METHOD long long* GetSilhouetteRenderPass(long long payload /* src: GUESS (low) */); // sub_1414e7dd0
@@ -178,7 +178,7 @@ struct BSShaderProperty : public NiShadeProperty {
     SKD_METHOD void SetAlpha(float val /* src: GUESS (medium) */); // sub_1414e7f40
     SKD_METHOD void SetTextureSlot(unsigned int slotIndex /* src: GUESS (medium) */, BSTextureSet* source /* src: GUESS (low) */, float weight /* src: GUESS (medium) */, unsigned char value /* src: GUESS (low) */); // sub_141519810
     SKD_METHOD long long SetEffectShaderData(volatile long* newEffectData /* src: GUESS (high) */); // sub_14026d4e0
-    SKD_METHOD long long LoadBinary_1414e74e0(NiStream* stream /* src: GUESS (high) */, BSShaderMaterial* out /* src: GUESS (low) */); // sub_1414e74e0
+    SKD_METHOD void LoadBinary_1414e74e0(NiStream* stream /* src: GUESS (high) */, BSShaderMaterial* out /* src: GUESS (low) */); // sub_1414e74e0
     static SKD_METHOD void SetFadeNodeRecurse(BSFadeNode* self /* src: GUESS (low) */, BSFadeNode* value /* src: GUESS (low) */); // sub_1414e7f80
     static SKD_METHOD void SetMotionBlurRecurse(NiAVObject* apObject /* src: FO4_PDB */ /* name src: FO4_PDB */, unsigned char abMotionBlur /* name src: FO4_PDB */); // sub_1414e8160
     static SKD_METHOD unsigned char SetFlagRecurse(NiAVObject* self, unsigned idx, unsigned char set, unsigned char strict); // sub_1414e81f0

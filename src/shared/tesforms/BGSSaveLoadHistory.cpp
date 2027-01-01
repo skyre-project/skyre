@@ -9,6 +9,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include <windows.h>
 #include <stddef.h>
+#include "free_global_block.h"
 #include <string.h>
 extern "C" char DAT_1417e16e8[];
 extern "C" bool DAT_1420b5410;
@@ -71,7 +72,7 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 namespace {
 struct Elem {
     static void operator delete(void* p) noexcept {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 };
 

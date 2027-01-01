@@ -9,18 +9,10 @@
 #include "types/NiObject.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "ni_clone_map.h"
 
 struct Opaque_140fc0f20_value;
 
-namespace {
-// Struct_140fc11c0_chainNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fc11c0_chainNode {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long clone;           // 08  src: GUESS (medium)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fc11c0_chainNode) == 0x18, "Struct_140fc11c0_chainNode layout");
-}
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 struct NiStream;
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
@@ -33,7 +25,6 @@ struct CleanupGuard {
     __forceinline ~CleanupGuard() { BSFixedString_Release((clib::BSFixedString*)slot); }
 };
 }
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void operator_delete_sized();  // 1415a743c
 
 // sub_140fc0dc0  name: NiPSysFieldModifier::CopyMembers  // src: FO4_PDB (NiPSysFieldModifier::CopyMembers, exact hash of the masked bytes, unique on both sides)
@@ -137,50 +128,14 @@ NiPSysFieldModifier* NiPSysFieldModifier::Construct_140fc1110(const char* name /
 
 // sub_140fc11c0  name: NiPSysFieldModifier::ProcessClone  // src: FO4_PDB (NiPSysFieldModifier::ProcessClone, vttail_end sim 0.74)
 // sub_140fc11c0: bucket-chain lookup in a2 for key a1 and for a1->+0x30; stores the found value into the first node's +0x30 slot.
-long long NiPSysFieldModifier::ProcessClone(NiCloningProcess* table /* src: GUESS (medium) */) {
+void NiPSysFieldModifier::ProcessClone(long long kCloning /* name src: FO4_PDB */) {
     SKD_FN(140fc11c0);
-    unsigned int hash;  // src: GUESS (medium)
-    NiPSysFieldModifier* firstValue = 0;  // src: GUESS (medium)
-    long long secondValue;  // src: GUESS (medium)
-    Struct_140fc11c0_chainNode* node;  // src: GUESS (medium)
-    unsigned long long secondKey;  // src: GUESS (medium)
-    Struct_140fc11c0_chainNode* chainNode;  // src: GUESS (medium)
-    unsigned long long bucketTable;  // src: GUESS (medium)
-
-    this->NiPSysModifier::ProcessClone((long long)table);
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);
-    bucketTable = (unsigned long long)table->cloneMap.entries;
-    if (bucketTable) {
-        unsigned long long bucketIndex = hash & (table->cloneMap.capacity - 1);  // src: GUESS (medium)
-        node = (Struct_140fc11c0_chainNode*)(bucketTable + 0x18 * bucketIndex);
-        if (node->next) {
-            while (node->key != (unsigned long long)this) {
-                node = (Struct_140fc11c0_chainNode*)node->next;
-                if ((unsigned long long*)node == (unsigned long long*)table->cloneMap.sentinel)
-                    goto LABEL_7;
-            }
-            firstValue = (NiPSysFieldModifier*)node->clone;
-        }
-    }
-LABEL_7:
-    secondKey = (unsigned long long)this->fieldObj;
-    if (secondKey) {
-        BSCRC32_CRC_8Bytes(&hash, secondKey);
-        bucketTable = (unsigned long long)table->cloneMap.entries;
-        if (bucketTable && (chainNode = (Struct_140fc11c0_chainNode*)(bucketTable + 0x18 * (unsigned long long)(hash & (table->cloneMap.capacity - 1))), chainNode->next)) {
-            while (chainNode->key != secondKey) {
-                chainNode = (Struct_140fc11c0_chainNode*)chainNode->next;
-                if ((unsigned long long*)chainNode == (unsigned long long*)table->cloneMap.sentinel)
-                    goto LABEL_12;
-            }
-            secondValue = chainNode->clone;
-        } else {
-        LABEL_12:
-            secondValue = (long long)this->fieldObj;
-        }
-        *(long long*)&firstValue->fieldObj = secondValue;
-    }
-    return secondValue;  // src: GUESS (low)
+    const NiCloningProcess& cloning = *(const NiCloningProcess*)kCloning;
+    this->NiPSysModifier::ProcessClone(kCloning);
+    NiPSysFieldModifier* clone = nullptr;
+    NiCloneMapGetAt(cloning, this, clone);
+    if (this->fieldObj)
+        clone->fieldObj = NiCloneMapGet(cloning, this->fieldObj);
 }
 
 // sub_140fc12a0  name: NiPSysFieldModifier::NiPSysFieldModifier  // src: LE_MAP (??0NiPSysFieldModifier@@IAE@XZ, LE les pick agreed by les+leq, LE-FO4 name edge closes with the accepted FO4 pair (lever D))

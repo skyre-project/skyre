@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <new>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct NiObject;
@@ -22,7 +23,7 @@ __forceinline void* MMAlloc(size_t size) {
 }
 
 __forceinline void MMFree(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 // retail strides: triangles 0x14 (mul 0x14; qword +8, dword +0x10), vertices 0xc (mul 0xc; qword +0, dword +8):

@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Probes a sub-object at this+0x40 via vtable slot +8; writes *a2 = (missing || result byte != 0) ? 1 : 0 and returns a2.
 #include "types/hkpPairCollisionFilter.h"
+#include "second_base.h"
 
 namespace {
 // Struct_140b70d60_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -24,9 +25,10 @@ struct Struct_140b70d60_v {
 };
 static_assert(sizeof(Struct_140b70d60_v) == 0x20, "Struct_140b70d60_v layout");
 }
-extern "C" char* sub_140b70d60(hkpPairCollisionFilter* self, unsigned char* out /* src: GUESS (medium) */, void* input, void* extA /* src: GUESS (medium) */, void* extB /* src: GUESS (medium) */, void* container, unsigned key) {
+extern "C" char* sub_140b70d60(void* basePart, unsigned char* out /* src: GUESS (medium) */, void* input, void* extA /* src: GUESS (medium) */, void* extB /* src: GUESS (medium) */, void* container, unsigned key) {
+    const WholeObject<hkpPairCollisionFilter, 0x18> self(basePart);  // called through the hkpShapeCollectionFilter part at 18
     typedef char* (*VF)(void*, char*, void*, void*, void*, void*, unsigned);
-    Struct_140b70d60_v* v = *(Struct_140b70d60_v**)&self->postpad[1];
+    Struct_140b70d60_v* v = (Struct_140b70d60_v*)self->childFilter;
     if (v) {
         char enabledStorage;
         char* r = (*(VF*)(v->unk18)->unk08)(&v->unk18, &enabledStorage, input, extA, extB, container, key);

@@ -122,7 +122,7 @@ struct NiBlendInterpolator : public NiInterpolator {
     virtual SKD_METHOD char AddInterpInfo(void* object__p /* src: GUESS (medium) */, float weight /* src: GUESS (low) */, char priority /* src: GUESS (medium) */, float value /* src: GUESS (low) */); // slot 039  sub_140f5c410
     virtual SKD_METHOD char* RemoveInterpInfo(unsigned char slotIndex /* src: GUESS (medium) */); // slot 03A  sub_140f5c550
     virtual void InterpolatorIsCorrectType();           // slot 03B  signature unknown
-    virtual SKD_METHOD char ReallocateArrays();         // slot 03C  sub_140f5cd50
+    virtual __declspec(noinline) char ReallocateArrays();         // slot 03C  sub_140f5cd50
 
     // flat union member was: const NiBlendInterpolator_vtbl* vtbl;         // classhdr: vtable access
 
@@ -143,7 +143,7 @@ struct NiBlendInterpolator : public NiInterpolator {
     unsigned char _pad_44[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long CopyMembers(char* dst__p /* src: GUESS (medium) */, char* ctx /* src: GUESS (low) */); // sub_140f5b7e0
+    __declspec(noinline) long long CopyMembers(char* dst__p /* src: GUESS (medium) */, char* ctx /* src: GUESS (low) */); // sub_140f5b7e0
     SKD_METHOD char UpdateInterpolatorItems(NiStream* updateArg /* src: GUESS (low) */); // sub_140f5bdd0
     SKD_METHOD void SaveBinary(char* stream);           // sub_140f5be50
     SKD_METHOD __int64 Collapse_140f5c6b0();            // sub_140f5c6b0
@@ -153,7 +153,7 @@ struct NiBlendInterpolator : public NiInterpolator {
     SKD_METHOD long long Construct_140f5cba0(char flag /* src: GUESS (low) */, float value /* src: GUESS (low) */, unsigned char count /* src: GUESS (medium) */); // sub_140f5cba0
     SKD_METHOD NiBlendInterpolator* Construct_140f5ccf0(); // sub_140f5ccf0
     SKD_METHOD NiBlendInterpolator* ScalarDeletingDtor(unsigned int flags /* src: GUESS (high) */); // sub_140f68630
-    SKD_METHOD void* LoadBinary(BSStream* stream /* src: GUESS (medium) */);           // sub_140f5b9c0
+    SKD_METHOD void LoadBinary(BSStream* stream /* src: GUESS (medium) */);           // sub_140f5b9c0
     SKD_METHOD long long Destruct();                    // sub_140f5c300
     SKD_METHOD NiBlendInterpolator* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140f5d540
     SKD_METHOD uint8_t GetHighestWeightedIndex();       // sub_140f5c9a0

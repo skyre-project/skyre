@@ -1,5 +1,6 @@
 // BGSProcedureDialogueActivate: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureDialogueActivate.h
+#include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
 #include "types/BGSProcessContext.h"
 #include "mem_context.h"
@@ -19,7 +20,6 @@
 #include "types/TESObjectREFR.h"
 #include "types/TESForm.h"
 #include "types/Actor.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 
@@ -81,7 +81,6 @@ struct BGSAIWorldLocationRefRadius;
 extern "C" BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius_Allocate(char** objRef, float limit);  // 140448940
 extern "C" char DAT_1421a4280[];
 extern "C" unsigned DAT_14219e55c;
-extern "C" unsigned DAT_14369a278;
 namespace {
 typedef unsigned char (*VF90)(char*);
 typedef unsigned* (*VF20)(char*, char*, __int64*);
@@ -139,19 +138,11 @@ struct Opaque_140462d20_factoryBase;
 // Opaque_140462d20_factoryRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140462d20_factoryRef;
 extern "C" char DAT_1431ec6f8[];
-extern "C" int DAT_1431ec708;
-extern "C" void* DAT_1420b1248;
 extern "C" char DAT_1418ca340[];
-extern "C" void AtExit_AutoRegisterFactory_8b510(void);  // 14178b510
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(ProcedureFactory::CreatorMap* self, clib::BSFixedString* key, long long* value);
-extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 struct BSStringPool__Entry;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 
 // sub_140462800  name: BGSProcedureDialogueActivate::InitExecState  // src: LE_MAP (?InitExecState@BGSProcedureDialogueActivate@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0x9 of BGSProcedureDialogueActivate)
 // Cache-entry refresh: looks up/validates table entry, resolves handle, refreshes v5[1] under TLS flag, releases ref.
@@ -308,32 +299,11 @@ BGSProcedureDialogueActivate* BGSProcedureDialogueActivate::DeletingDtor(int fla
 // sub_140462d20  name: BGSProcedureDialogueActivate::InitSDM  // src: LE_MAP (?InitSDM@BGSProcedureDialogueActivate@@SAXXZ, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_140462d20: registers the DialogueActivate procedure factory (one-time init, guarded by TLS-indexed counter).
 // static
-long long BGSProcedureDialogueActivate::InitSDM() {
+void BGSProcedureDialogueActivate::InitSDM() {
     SKD_FN(140462d20);
-    try {
-        char* fixedStr = 0;  // src: GUESS (medium) (BSFixedString output buffer)
-        Opaque_140462d20_factoryRef* factoryRef;  // src: GUESS (low) (factory handle slot)
-        char** fixedName = BSFixedString_ctor_b0f90(&fixedStr, "DialogueActivate");  // src: GUESS (medium) (interned name from ctor)
-        BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureDialogueActivateParamTypes_ProcedureTypeName, (char*)fixedName);
-        BSFixedString_Release((clib::BSFixedString*)&fixedStr);
-        unsigned int tlsIndex = (g_tls_index);  // src: GUESS (high) (index into TLS array)
-        ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (thread TLS block)
-        long long threadCounter = *(unsigned int*)&tlsBase[tlsIndex]->initThreadEpoch;  // src: GUESS (medium) (per-thread counter)
-        if (BGSProcedureDialogueActivate_InitSDM_guard > (int)threadCounter) {
-            crt_Init_thread_header(&BGSProcedureDialogueActivate_InitSDM_guard);
-            if (BGSProcedureDialogueActivate_InitSDM_guard == -1) {
-                factoryRef = (Opaque_140462d20_factoryRef*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_5;
-                Opaque_140462d20_factoryBase* factoryBase = (Opaque_140462d20_factoryBase*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators;  // src: GUESS (medium) (factory object past header)
-                ((unsigned long long (*)(void*, void*, void*, void*))BSTScatterTable_InsertOrAssign_5c9f0)(
-                    factoryBase, BGSProcedureTyped_kProcedureDialogueActivateParamTypes_ProcedureTypeName, &factoryRef, &fixedStr);
-                g_AutoRegisterFactory_BSFixedString_IProcedure_256_5 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_5;
-                crt_atexit(AtExit_AutoRegisterFactory_8b510);
-                crt_Init_thread_footer(&BGSProcedureDialogueActivate_InitSDM_guard);
-                return threadCounter;  // src: GUESS (low)
-            }
-        }
-        return threadCounter;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    char* fixedStr = 0;  // src: GUESS (medium) (BSFixedString output buffer)
+    char** fixedName = BSFixedString_ctor_b0f90(&fixedStr, "DialogueActivate");  // src: GUESS (medium) (interned name from ctor)
+    BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureDialogueActivateParamTypes_ProcedureTypeName, (char*)fixedName);
+    BSFixedString_Release((clib::BSFixedString*)&fixedStr);
+    static CalledProcedureCreator creator(BGSProcedureTyped_kProcedureDialogueActivateParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_5);
 }

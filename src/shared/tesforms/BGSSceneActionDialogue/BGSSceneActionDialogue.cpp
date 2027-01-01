@@ -19,6 +19,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_1403ab8b0_resolved_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -86,19 +87,12 @@ extern "C" void TESObjectREFR_Speak(void* a, TESTopic* b);  // 1402e0990
 extern "C" bool Actor_IsTalking(Actor* a);  // 1406754b0
 extern "C" void sub_1406fe6d0(char* a, char* b);
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" float DAT_1417f7cf0;
 extern "C" unsigned DAT_14219e55c;
-extern "C" char DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
 extern "C" unsigned DAT_143230774;
 extern "C" char* DAT_143230778;
 extern "C" float DAT_143275608;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct RefGuard {
     char* p;
@@ -304,15 +298,8 @@ void BGSSceneActionDialogue::StartAction(BGSScene* apParentScene /* name src: FO
                 if (this->Loops()) {
                     float loopMax = this->loopingMax;  // src: GUESS (medium)
                     float loopMin = this->loopingMin;  // src: GUESS (medium)
-                    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-                        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-                        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                            MersenneTwister_ctor(g_MersenneTwister);
-                            crt_atexit(AtExit_SharedRandomGenerator);
-                            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-                        }
-                    }
-                    unsigned rnd = BSRandom_UnsignedInt((unsigned*)g_MersenneTwister, 0xFFFFFFFFu);  // src: GUESS (medium)
+                    BSRandom* random = QInstance<BSRandom>();
+                    unsigned rnd = BSRandom_UnsignedInt(random, 0xFFFFFFFFu);  // src: GUESS (medium)
                     this->currentLoopTimer = ((float)rnd * kFloat_2p328306em10) * (loopMax - loopMin) + loopMin;
                 }
                 return;

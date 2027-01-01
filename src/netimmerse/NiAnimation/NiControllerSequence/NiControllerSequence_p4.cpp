@@ -10,11 +10,10 @@
 #include <new>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);
-extern "C" char* NiControllerSequence_InterpArrayItem_ctor(char* a);
 extern "C" long long NiControllerSequence_IDTag_dtor(char* self);
 extern "C" void NiControllerSequence_ReleaseMembers(void** members);
-extern "C" char** NiControllerSequence_IDTag_ctor(char** self);
 extern "C" void operator_delete_array_sized(void* ptr, size_t size) noexcept;
 // 1415a7f50
 namespace {
@@ -77,7 +76,6 @@ struct Elem28 {
 
 }
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
 // 1415a7fc4
 namespace {
 
@@ -107,6 +105,9 @@ struct RawElem20 {
 
 }
 
+MADE_BY_ARRAY(Element_140f5af80, 0x20, 140f5af80, 140f5b120);
+MADE_BY_ARRAY(Element_140f5b430, 0x28, 140f5b430, 140f5b0e0);
+
 // sub_140f5a200  name: NiControllerSequence::ReallocateArrays  // src: FO4_PDB (order: between 140f5a030 and 140f5a540; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 804, here 812)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructs sub_140f5a200: reallocates and copies two parallel arrays of 0x20-byte and 0x28-byte elements.
@@ -122,35 +123,9 @@ char NiControllerSequence::ReallocateArrays() {
     size_t count64 = newCount;  // src: GUESS (medium)
 
     u64 hi = 0;  // src: GUESS (low)
-    uint64_t prod20 = _umul128(count64, 0x20, &hi);  // src: GUESS (low)
-    if (hi) prod20 = ~0ULL;
-    size_t elemBytesFirst = prod20 + 8;  // src: GUESS (medium)
-    if (elemBytesFirst < prod20) elemBytesFirst = ~0ULL;
+    Elem20* newArr20 = (Elem20*)new made::Element_140f5af80[count64];  // src: GUESS (medium)
 
-    uint64_t* raw20 = (uint64_t*)MemoryManager::Instance().Allocate(elemBytesFirst, 0, false);  // src: GUESS (medium)
-    Elem20* newArr20;  // src: GUESS (medium)
-    if (raw20) {
-        *raw20 = count64;
-        newArr20 = (Elem20*)(raw20 + 1);
-        EHVectorConstructorIterator(newArr20, 0x20, count64, (void(__cdecl*)(void*))NiControllerSequence_InterpArrayItem_ctor, (void(__cdecl*)(void*))NiControllerSequence_ReleaseMembers);
-    } else {
-        newArr20 = nullptr;
-    }
-
-    uint64_t prod28 = _umul128(count64, 0x28, &hi);  // src: GUESS (low)
-    if (hi) prod28 = ~0ULL;
-    size_t elemBytesSecond = prod28 + 8;  // src: GUESS (medium)
-    if (elemBytesSecond < prod28) elemBytesSecond = ~0ULL;
-
-    uint64_t* raw28 = (uint64_t*)MemoryManager::Instance().Allocate(elemBytesSecond, 0, false);  // src: GUESS (medium)
-    Elem28* newArr28;  // src: GUESS (medium)
-    if (raw28) {
-        *raw28 = count64;
-        newArr28 = (Elem28*)(raw28 + 1);
-        EHVectorConstructorIterator(newArr28, 0x28, count64, (void(__cdecl*)(void*))NiControllerSequence_IDTag_ctor, (void(__cdecl*)(void*))NiControllerSequence_IDTag_dtor);
-    } else {
-        newArr28 = nullptr;
-    }
+    Elem28* newArr28 = (Elem28*)new made::Element_140f5b430[count64];  // src: GUESS (medium)
 
     if (newCount) {
         for (uint32_t i = 0; i < newCount; ++i) {  // src: GUESS (high)

@@ -29,14 +29,6 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void NiGeometry_CopyMembers_Thunk();  // 140f1f360
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a4f418[];
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* s) : slot(s), old(*s) { *s = 0x3D; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" char unk_14369a810[];
 extern "C" NiTriStripsData* NiTriStripsData_ctor_18b90(void* self, unsigned short a2, NiPoint3* a3, long long a4, short a5, short stripCount, long long stripLengths, long long stripLists);  // 140f18b90
 extern "C" NiTriStripsData* NiTriStripsData_ctor_18ca0(void* self, unsigned short a2, NiPoint3* a3, long long a4, short a5, short strips, long long pusStripLengths, long long pusStripLists);  // 140f18ca0
@@ -47,21 +39,24 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct MemoryManager;
 // 140cde250
 
+namespace made {
+namespace {
+struct NiTriStrips_2 : NiTriBasedGeom {
+    __forceinline NiTriStrips_2() {
+        void** obj = (void**)this;  // src: GUESS (low)
+        *obj = NiTriStrips_vftable;  // vtable pointer store
+    }
+};
+}
+}  // namespace made
+
 // sub_140f19370  name: NiTriStrips::CreateClone  // src: FO4_PDB (NiTriStrips::CreateClone, vttail_end sim 0.63)
 // sub_140f19370: TLS-tagged allocate+construct NiTriStrips (0x138) and run sub_140f1f360 init; returns object.
 void* NiTriStrips::Clone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f19370);
-    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium) TLS tag slot
-    TagScope tag(tagSlot);  // src: GUESS (low) RAII restore of the TLS tag
-    NiTriStrips* mem = (NiTriStrips*)MemoryManager::Instance().Allocate(0x138ULL, 0u, false);  // src: GUESS (medium) allocation of 0x138 bytes
+    AutoMemContext context(MC_GB_SYSTEM);
     void** obj;  // src: GUESS (medium) constructed NiTriStrips
-    if (mem) {
-        obj = (void**)mem;
-        mem->Construct_140f1f450();  // NiTriBasedGeom base constructor
-        *obj = NiTriStrips_vftable;  // vtable pointer store
-    } else {
-        obj = nullptr;
-    }
+    obj = (void**)new made::NiTriStrips_2;
     ((void (*)(void*, void*, void*))NiGeometry_CopyMembers_Thunk)(this, obj, kCloning);
     return obj;  // src: GUESS (low)
 }
@@ -86,16 +81,12 @@ NiTriStrips* NiTriStrips::Create(unsigned short initFlags /* src: GUESS (low) */
 // sub_140f19770: NiTriStrips factory init; allocs 0x88-byte object, ctor it, base-init a1, set vtable.
 NiTriStrips* NiTriStrips::Construct_140f19770(unsigned short vertexCount /* src: GUESS (medium) */, NiPoint3* point, NiPoint3* normals /* src: GUESS (medium) */, long long colors /* src: GUESS (medium) */, int texcoords /* src: GUESS (medium) */, short triangleCount /* src: GUESS (medium) */, short stripCount /* src: GUESS (medium) */, long long stripLengths /* src: GUESS (medium) */, long long stripLists /* src: GUESS (medium) */) {
     SKD_FN(140f19770);
-    try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiTriStripsData* alloc = (NiTriStripsData*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)unk_14369a810, 0x88, 0, false);  // src: GUESS (medium) raw 0x88-byte block
-        if (alloc)
-            alloc = alloc->Construct_140f18b00(vertexCount, point, normals, colors, texcoords, triangleCount, stripCount, stripLengths, stripLists);  // NiTriStripsData ctor in place
-        this->Construct_140f1f420((NiSkinInstance*)alloc);  // base-init NiTriBasedGeom; src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    NiTriStripsData* alloc = (NiTriStripsData*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)unk_14369a810, 0x88, 0, false);  // src: GUESS (medium) raw 0x88-byte block
+    if (alloc)
+        alloc = alloc->Construct_140f18b00(vertexCount, point, normals, colors, texcoords, triangleCount, stripCount, stripLengths, stripLists);  // NiTriStripsData ctor in place
+    this->Construct_140f1f420((NiSkinInstance*)alloc);  // base-init NiTriBasedGeom; src: GUESS (low)
     (*(void**)this) = NiTriStrips_vftable;  // NiTriStrips vtable
     return this;  // src: GUESS (low)
 }
@@ -118,16 +109,12 @@ NiTriStrips* NiTriStrips::Construct_140f19870(unsigned short vertexCount /* src:
 // sub_140f19960: NiTriStrips factory init; allocs 0x88-byte object, ctor it, base-init a1, set vtable.
 NiTriStrips* NiTriStrips::Construct_140f19960(unsigned short vertexCount /* src: GUESS (medium) */, NiPoint3* point, NiPoint3* normals /* src: GUESS (medium) */, long long colors /* src: GUESS (medium) */, int texcoords /* src: GUESS (medium) */, short triangleCount /* src: GUESS (medium) */, short stripCount /* src: GUESS (medium) */, long long stripLengths /* src: GUESS (medium) */, long long stripLists /* src: GUESS (medium) */) {
     SKD_FN(140f19960);
-    try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiTriStripsData* object = (NiTriStripsData*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)unk_14369a810, 0x88, 0, false);  // src: GUESS (low)
-        if (object)
-            object = object->Construct_140f18c20(vertexCount, point, normals, colors, texcoords, triangleCount, stripCount, stripLengths, stripLists);
-        this->Construct_140f1f420((NiSkinInstance*)object);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    NiTriStripsData* object = (NiTriStripsData*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)unk_14369a810, 0x88, 0, false);  // src: GUESS (low)
+    if (object)
+        object = object->Construct_140f18c20(vertexCount, point, normals, colors, texcoords, triangleCount, stripCount, stripLengths, stripLists);
+    this->Construct_140f1f420((NiSkinInstance*)object);  // src: GUESS (low)
     // install the NiTriStrips vtable at offset 0
     (*(void**)this) = NiTriStrips_vftable;
     return this;  // src: GUESS (low)

@@ -1,6 +1,7 @@
 // name: ScriptEntryArray::ClearEntries  // src: GUESS (confidence: low) (loops 0x18-byte entries, releases refcounted ptr at +0x8, optionally frees backing block, resets cou)
 #include "types/MemoryManager.h"
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -79,7 +80,7 @@ extern "C" __int64 sub_1409eb710(Struct_1409eb710_self* self, __int64 (*releaseE
         if (freeBacking) {
             Struct_1409eb710_backing* backing = (Struct_1409eb710_backing*)self->backing;  // src: GUESS (medium)
             // MemoryManager::Deallocate of the entry block (sub_140cde6a0)
-            MemoryManager::Instance().Deallocate(backing, false);
+            FreeGameBlock(backing);
             self->capacity = 0;
             count = 0;
             self->backing = 0;

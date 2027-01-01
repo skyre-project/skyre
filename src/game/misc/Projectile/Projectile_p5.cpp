@@ -1044,43 +1044,39 @@ unsigned Projectile::Move(float* offset /* src: GUESS (medium) */) {
     SKD_FN(1407ffa80);
     Struct_1407ffa80_lockRec* guard = 0;  // src: GUESS (medium) BSAutoLock out-param
     unsigned result = 0;  // src: GUESS (low) lock status, then thread id
-    try {
-        // BSSpinLock at +0xF0 guards the phantom update
-        result = (unsigned)(uintptr_t)((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&guard, (volatile unsigned long*)&this->phantomLock);
-        bhkRefObject* phantom = this->collisionObject;  // src: GUESS (medium) bhkSimpleShapePhantom from phantom
-        if (phantom) {
-            Out pos;  // src: GUESS (medium) sampled position
-            *(unsigned long long*)&pos.v[0] = 0;
-            *(unsigned*)&pos.v[2] = 0;
-            bhkRefObject_ExportTransformToWorld(phantom, (float*)&pos);
-            float from[3];  // src: GUESS (medium) segment start
-            float to[3];  // src: GUESS (medium) segment end (pos + offset)
-            from[0] = pos.v[0];
-            from[1] = pos.v[1];
-            from[2] = pos.v[2];
-            to[0] = pos.v[0] + offset[0];
-            to[1] = pos.v[1] + offset[1];
-            to[2] = pos.v[2] + offset[2];
-            this->Move(from, to);
-        }
-        Struct_1407ffa80_lockRec* lockRec = guard;  // src: GUESS (medium) recursive lock record: owner at +0, count at +4
-        if (lockRec) {
-            _mm_lfence();
-            result = GetCurrentThreadId();
-            if (lockRec->owningThread == result) {
-                if ((long)lockRec->lockCount == 1) {
-                    lockRec->owningThread = 0;
-                    _mm_mfence();
-                    return _InterlockedCompareExchange((volatile long*)&lockRec->lockCount, 0, 1);
-                } else {
-                    _InterlockedDecrement((volatile long*)&lockRec->lockCount);
-                }
+    // BSSpinLock at +0xF0 guards the phantom update
+    result = (unsigned)(uintptr_t)((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&guard, (volatile unsigned long*)&this->phantomLock);
+    bhkRefObject* phantom = this->collisionObject;  // src: GUESS (medium) bhkSimpleShapePhantom from phantom
+    if (phantom) {
+        Out pos;  // src: GUESS (medium) sampled position
+        *(unsigned long long*)&pos.v[0] = 0;
+        *(unsigned*)&pos.v[2] = 0;
+        bhkRefObject_ExportTransformToWorld(phantom, (float*)&pos);
+        float from[3];  // src: GUESS (medium) segment start
+        float to[3];  // src: GUESS (medium) segment end (pos + offset)
+        from[0] = pos.v[0];
+        from[1] = pos.v[1];
+        from[2] = pos.v[2];
+        to[0] = pos.v[0] + offset[0];
+        to[1] = pos.v[1] + offset[1];
+        to[2] = pos.v[2] + offset[2];
+        this->Move(from, to);
+    }
+    Struct_1407ffa80_lockRec* lockRec = guard;  // src: GUESS (medium) recursive lock record: owner at +0, count at +4
+    if (lockRec) {
+        _mm_lfence();
+        result = GetCurrentThreadId();
+        if (lockRec->owningThread == result) {
+            if ((long)lockRec->lockCount == 1) {
+                lockRec->owningThread = 0;
+                _mm_mfence();
+                return _InterlockedCompareExchange((volatile long*)&lockRec->lockCount, 0, 1);
+            } else {
+                _InterlockedDecrement((volatile long*)&lockRec->lockCount);
             }
         }
-        return result;
-    } catch (...) {
-        throw;
     }
+    return result;
 }
 
 // sub_1407ffb90  name: Projectile::Move  // src: LE_MAP (?Move@Projectile@@IAEXABVNiPoint3@@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

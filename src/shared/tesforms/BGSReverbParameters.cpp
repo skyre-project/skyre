@@ -7,6 +7,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 // Opaque_140328c10_editorIdBuf: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140328c10_editorIdBuf;
@@ -17,70 +18,8 @@ static __forceinline unsigned short rol8(unsigned short v) { return v >> 8 | v <
 }
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // sub_140328ec0: returns 100 * *(signed char*)(this + 0xE)
-namespace {
-// Struct_140328ec0_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140328ec0_a1 {
-    unsigned char _pad_0[0xE];
-    signed char reflectionLevel;  // 0E  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140328ec0_a1) == 0xF, "Struct_140328ec0_a1 layout");
-}
 // sub_140328ed0: converts byte field at +0x11 to float scaled by 0.0012f.
-namespace {
-// Struct_140328ed0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140328ed0_a1 {
-    unsigned char _pad_0[0x11];
-    unsigned char reflectionDelay;  // 11  src: GUESS (medium)
-    unsigned char _pad_12[0x6];
-};
-static_assert(sizeof(Struct_140328ed0_a1) == 0x18, "Struct_140328ed0_a1 layout");
-}
 // Reads signed byte at +0xF and returns it multiplied by 100.
-namespace {
-// Struct_140328ef0_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140328ef0_a1 {
-    unsigned char _pad_0[0xF];
-    signed char reverbLevel;  // 0F  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140328ef0_a1) == 0x10, "Struct_140328ef0_a1 layout");
-}
-namespace {
-// Struct_140328f00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140328f00_a1 {
-    unsigned char _pad_0[0x12];
-    unsigned char reverbDelay;  // 12  src: GUESS (medium)
-    unsigned char _pad_13[0x5];
-};
-static_assert(sizeof(Struct_140328f00_a1) == 0x18, "Struct_140328f00_a1 layout");
-}
-namespace {
-// Struct_140328f20_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140328f20_p {
-    unsigned char _pad_0[0x13];
-    unsigned char diffusion;  // 13  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140328f20_p) == 0x18, "Struct_140328f20_p layout");
-}
-namespace {
-// Struct_140328f60_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140328f60_a1 {
-    unsigned char _pad_0[0xA];
-    unsigned short highFreqReference;  // 0A  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140328f60_a1) == 0x10, "Struct_140328f60_a1 layout");
-}
-
-namespace {
-// Struct_140328e80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140328e80_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned short decayTime;  // 08  src: GUESS (medium)
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_140328e80_a1) == 0x10, "Struct_140328e80_a1 layout");
-}
 
 // sub_140328b80  name: BGSReverbParameters::BGSReverbParameters  // src: FO4_PDB (BGSReverbParameters::BGSReverbParameters, Diaphora partial match (Same constants, ratio 0.726), agrees with candidate rank 1)
 // sub_140328b80: BGSReverbParameters-style ctor; calls base ctor sub_1401e3020, sets vptrs and fields, returns this.
@@ -173,22 +112,24 @@ BGSReverbParameters* BGSReverbParameters::DeletingDtor(unsigned int deleteFlag /
 // sub_140328e80: returns uint16 field at +0x8 scaled by 0.001f
 float BGSReverbParameters::DoGetDecayTime() {
     SKD_FN(140328e80);
-    const Struct_140328e80_a1* reverbParams = (const Struct_140328e80_a1*)this;
-    return (float)(const uint16_t)reverbParams->decayTime * 0.001f;
+    const WholeObject<BGSReverbParameters, 0x20> self(this);  // called through the BSIReverbType part at 20
+    return (float)(const uint16_t)self->data.decayTime * 0.001f;
 }
 
 // sub_140328ea0  name: BGSReverbParameters::DoGetDecayHFRatio  // src: COMMONLIB (vtable slot 0x3: float DoGetDecayHFRatio() const override)
 // sub_140328ea0: convert uint8 field at +0x10 to float and scale by 0.01f
 float BGSReverbParameters::DoGetDecayHFRatio() {
     SKD_FN(140328ea0);
-    return (float)*(unsigned char*)&this->formFlags * 0.01f;
+    const WholeObject<BGSReverbParameters, 0x20> self(this);  // called through the BSIReverbType part at 20
+    return (float)(unsigned char)self->data.decayHFRatio * 0.01f;
 }
 
 // sub_140328f40  name: BGSReverbParameters::DoGetDensity  // src: COMMONLIB (vtable slot 0x9: float DoGetDensity() const override)
 // Returns the unsigned byte at +0x14 as a float.
 float BGSReverbParameters::DoGetDensity() {
     SKD_FN(140328f40);
-    return *(const uint8_t*)&this->formID;
+    const WholeObject<BGSReverbParameters, 0x20> self(this);  // called through the BSIReverbType part at 20
+    return (uint8_t)self->data.densityPct;
 }
 
 // sub_140328e60  name: BGSReverbParameters::DoGetRoomLevel  // src: COMMONLIB (vtable slot 0x0: std::int32_t DoGetRoomLevel() const override)
@@ -196,8 +137,8 @@ float BGSReverbParameters::DoGetDensity() {
 // sub_140328e60: returns 100 * *(signed char*)(this + 0xC)
 int BGSReverbParameters::DoGetRoomLevel() {
     SKD_FN(140328e60);
-    const char* reverbParams = (const char*)this;
-    return 100 * reverbParams[0xC];
+    const WholeObject<BGSReverbParameters, 0x20> self(this);  // called through the BSIReverbType part at 20
+    return 100 * self->data.roomFilter;
 }
 
 // sub_140328e70  name: BGSReverbParameters::DoGetRoomHFLevel  // src: COMMONLIB (vtable slot 0x1: std::int32_t DoGetRoomHFLevel() const override)
@@ -205,8 +146,8 @@ int BGSReverbParameters::DoGetRoomLevel() {
 // sub_140328e70: returns 100 * *(signed char*)(reverbParams + 0xD)
 int BGSReverbParameters::DoGetRoomHFLevel() {
     SKD_FN(140328e70);
-    const char* reverbParams = (const char*)this;
-    return 100 * (signed char)reverbParams[0xD];
+    const WholeObject<BGSReverbParameters, 0x20> self(this);  // called through the BSIReverbType part at 20
+    return 100 * (signed char)self->data.roomHFFilter;
 }
 
 // sub_140328ec0  name: BGSReverbParameters::DoGetReflectionLevel  // src: COMMONLIB (vtable slot 0x4: std::int32_t DoGetReflectionLevel() const override)
@@ -214,8 +155,8 @@ int BGSReverbParameters::DoGetRoomHFLevel() {
 // sub_140328ec0: returns 100 * *(signed char*)(this + 0xE)
 int BGSReverbParameters::DoGetReflectionLevel() {
     SKD_FN(140328ec0);
-    Struct_140328ec0_a1* reverbParams = (Struct_140328ec0_a1*)this;
-    return 100 * static_cast<int>(reverbParams->reflectionLevel);
+    const WholeObject<BGSReverbParameters, 0x20> self(this);  // called through the BSIReverbType part at 20
+    return 100 * static_cast<int>(self->data.reflections);
 }
 
 // sub_140328ed0  name: BGSReverbParameters::DoGetReflectionDelay  // src: COMMONLIB (vtable slot 0x5: float DoGetReflectionDelay() const override)
@@ -223,8 +164,8 @@ int BGSReverbParameters::DoGetReflectionLevel() {
 // sub_140328ed0: converts byte field at +0x11 to float scaled by 0.0012f.
 float BGSReverbParameters::DoGetReflectionDelay() {
     SKD_FN(140328ed0);
-    const Struct_140328ed0_a1* reverbParams = (const Struct_140328ed0_a1*)this;
-    return (float)(const unsigned char)reverbParams->reflectionDelay * 0.0012000001f;
+    const WholeObject<BGSReverbParameters, 0x20> self(this);  // called through the BSIReverbType part at 20
+    return (float)(const unsigned char)self->data.reflectionDelay * 0.0012000001f;
 }
 
 // sub_140328ef0  name: BGSReverbParameters::DoGetReverbLevel  // src: COMMONLIB (vtable slot 0x6: std::int32_t DoGetReverbLevel() const override)
@@ -232,8 +173,8 @@ float BGSReverbParameters::DoGetReflectionDelay() {
 // Reads signed byte at +0xF and returns it multiplied by 100.
 int BGSReverbParameters::DoGetReverbLevel() {
     SKD_FN(140328ef0);
-    Struct_140328ef0_a1* reverbParams = (Struct_140328ef0_a1*)this;
-    return reverbParams->reverbLevel * 100;
+    const WholeObject<BGSReverbParameters, 0x20> self(this);  // called through the BSIReverbType part at 20
+    return self->data.reverb * 100;
 }
 
 // sub_140328f00  name: BGSReverbParameters::DoGetReverbDelay  // src: COMMONLIB (vtable slot 0x7: float DoGetReverbDelay() const override)
@@ -241,16 +182,16 @@ int BGSReverbParameters::DoGetReverbLevel() {
 // sub_140328f00: scales byte at +0x12 by 0.001f
 float BGSReverbParameters::DoGetReverbDelay() {
     SKD_FN(140328f00);
-    const Struct_140328f00_a1* reverbParams = (const Struct_140328f00_a1*)this;
-    return (float)(const uint8_t)reverbParams->reverbDelay * 0.001f;
+    const WholeObject<BGSReverbParameters, 0x20> self(this);  // called through the BSIReverbType part at 20
+    return (float)(const uint8_t)self->data.reverbDelay * 0.001f;
 }
 
 // sub_140328f20  name: BGSReverbParameters::DoGetDiffusion  // src: COMMONLIB (vtable slot 0x8: float DoGetDiffusion() const override)
 // Reads unsigned byte at +0x13 and converts it to float.
 float BGSReverbParameters::DoGetDiffusion() {
     SKD_FN(140328f20);
-    const Struct_140328f20_p* p = (const Struct_140328f20_p*)this;
-    return (float)(const uint8_t)p->diffusion;
+    const WholeObject<BGSReverbParameters, 0x20> self(this);  // called through the BSIReverbType part at 20
+    return (float)(const uint8_t)self->data.diffusionPct;
 }
 
 // sub_140328f60  name: BGSReverbParameters::DoGetHFReference  // src: COMMONLIB (vtable slot 0xa: [[nodiscard]] float DoGetHFReference() const override)
@@ -258,6 +199,6 @@ float BGSReverbParameters::DoGetDiffusion() {
 // sub_140328f60: returns uint16 field at +0xA converted to float
 float BGSReverbParameters::DoGetHFReference() {
     SKD_FN(140328f60);
-    const Struct_140328f60_a1* reverbParams = (const Struct_140328f60_a1*)this;
-    return (float)(const uint16_t)reverbParams->highFreqReference;
+    const WholeObject<BGSReverbParameters, 0x20> self(this);  // called through the BSIReverbType part at 20
+    return (float)(const uint16_t)self->data.hfReference;
 }

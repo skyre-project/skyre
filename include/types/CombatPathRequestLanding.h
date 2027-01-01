@@ -15,7 +15,7 @@ struct CombatPathRequestLanding {
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */); // sub_1408db240
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
+    void* combatPath;                        // 00  // src: GUESS (confidence: low) (the name its methods used for it)
     uint32_t landingRefHandle;               // 08  // src: FO4_PDB (confidence: medium) (CombatPathRequestLanding::hLandingRef)
     float heading;                           // 0C  // src: FO4_PDB (confidence: medium) (CombatPathRequestLanding::fHeading)
     uint32_t landingType;                    // 10  // src: FO4_PDB (confidence: medium) (CombatPathRequestLanding::eLandingType)

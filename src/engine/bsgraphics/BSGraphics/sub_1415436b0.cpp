@@ -3,10 +3,11 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 struct BSGraphics__State;
 
 extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
-extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
+extern "C" unsigned int BSRandom_UnsignedInt(BSRandom* rng, unsigned int n);  // 140ce44e0
 extern "C" void BSGraphics_Renderer_CSSetStructuredBufferUAV(void* self, unsigned int idx, void* a3);  // 14100f660
 extern "C" void BSGraphics_State_SetShaderResourceSlot(BSGraphics__State* self, unsigned int idx, void* a3);  // 14100f720
 extern "C" void BSGraphics_Renderer_SetCSTextureRenderTarget(void* self, unsigned int idx, unsigned int slot);  // 14100f7e0
@@ -15,18 +16,11 @@ extern "C" void BSGraphics_UpdateCachedShaderConstant(void* self, unsigned int i
 extern "C" void BSGraphics_Renderer_SetCSUnorderedAccessTarget(void* self, unsigned int idx, unsigned int slot);  // 14100f930
 extern "C" long long BSGraphics_Renderer_SetComputeConstants(void* self, const void* a2, unsigned int count);  // 141010570
 extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
 
 extern "C" unsigned int DAT_1420cfc08;
 extern "C" unsigned int DAT_1420cfcbc;
 extern "C" unsigned int DAT_1420cfcfc;
-extern "C" char DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
 extern "C" char DAT_143331f40[];
-extern "C" char DAT_143335600[];
 extern "C" unsigned int DAT_14333561c;
 extern "C" unsigned int DAT_143335620;
 extern "C" float DAT_1434363a0;
@@ -34,7 +28,6 @@ extern "C" float DAT_1434363a4;
 extern "C" float DAT_1434363a8;
 extern "C" unsigned char DAT_1434363ac;
 
-extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 
@@ -102,16 +95,9 @@ extern "C" void sub_1415436b0(PassState* state /* src: GUESS (medium) */, const 
     BSGraphics_Renderer_CSSetStructuredBufferUAV(BSGraphics_gRenderer, 1u, nullptr);
     BSGraphics_Renderer_CSSetStructuredBufferUAV(BSGraphics_gRenderer, 2u, nullptr);
 
-    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            MersenneTwister_ctor(g_MersenneTwister);
-            crt_atexit(AtExit_SharedRandomGenerator);
-            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-        }
-    }
+    BSRandom* random = QInstance<BSRandom>();
 
-    unsigned int rngVal = BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFFu);  // src: GUESS (medium)
+    unsigned int rngVal = BSRandom_UnsignedInt(random, 0xFFFFFFFFu);  // src: GUESS (medium)
     float randScaled = (float)rngVal * 7.3145906e-10f;  // src: GUESS (medium) rng mapped to [0,1)
 
     if (g_ImageSpaceEffectComposite_ctor_flag != 0) {

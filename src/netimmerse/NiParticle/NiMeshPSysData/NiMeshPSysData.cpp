@@ -1,5 +1,6 @@
 // NiMeshPSysData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiMeshPSysData.h
+#include "ni_object_array.h"
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/NiNode.h"
@@ -70,17 +71,6 @@ struct Struct_140fa31b0_record {
 static_assert(sizeof(Struct_140fa31b0_record) == 0x18, "Struct_140fa31b0_record layout");
 }
 
-namespace {
-// Struct_140fa31b0_selfBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fa31b0_selfBytes {
-    unsigned char _pad_0[0xC0];
-    long long unkC0;  // C0
-    unsigned char _pad_C8[0x2];
-    unsigned short unkCA;  // CA
-    unsigned char _pad_CC[0x4];
-};
-static_assert(sizeof(Struct_140fa31b0_selfBytes) == 0xD0, "Struct_140fa31b0_selfBytes layout");
-}
 namespace {
 struct E {
     volatile long* p;
@@ -239,12 +229,6 @@ struct Struct_140fa2320_entry {
 };
 static_assert(sizeof(Struct_140fa2320_entry) == 0x18, "Struct_140fa2320_entry layout");
 }
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void ReleaseGlobalRefObject_b1d80(void);  // 1417b1d80
-extern "C" int DAT_14331c4e0;
-extern "C" void* DAT_14331c4d8;
 extern "C" unsigned int DAT_14369a278;
 namespace {
 // Scope guard: drops one reference on the held pointer when it goes out of scope.
@@ -384,29 +368,14 @@ struct ObjArray {
 }
 // 140cde250: MemoryManager::GetThreadScrapHeap
 // 140cde250
-namespace {
-// Struct_140fa3700_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fa3700_a1 {
-    unsigned char _pad_0[0xC0];
-    void* pools;  // C0  src: GUESS (medium)
-    unsigned char _pad_C8[0x2];
-    unsigned short poolCount;  // CA  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-};
-static_assert(sizeof(Struct_140fa3700_a1) == 0xD0, "Struct_140fa3700_a1 layout");
-}
 
 // sub_140fa2b70  name: NiMeshPSysData::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
 // sub_140fa2b70: TLS-tagged allocate+construct of a 0xD0 object, copy shared ptr slot (+0xA8) and flag byte (+0xB0) from a1.
 void* NiMeshPSysData::CreateClone(char* cloneContext /* src: GUESS (low) (second arg passed through to init and vcall) */) {
     SKD_FN(140fa2b70);
     AutoMemContext tag(MC_GB_PARTICLES);  // src: GUESS (medium) (RAII guard that sets the allocation tag for this scope)
-    NiMeshPSysData* mem = (NiMeshPSysData*)MemoryManager::Instance().Allocate(0xd0, 0, false);  // src: GUESS (medium) (raw 0xD0 allocation)
     NiMeshPSysData* newObj;  // src: GUESS (medium) (result of constructor call on mem)
-    if (mem)
-        newObj = mem->Construct();  // src: GUESS (low)
-    else
-        newObj = 0;
+    newObj = (NiMeshPSysData*)new made::NiMeshPSysData;  // src: GUESS (low)
     this->NiPSysData::CopyMembers(newObj, (NiCloningProcess*)cloneContext);  // src: GUESS (low)
     NiNode* obj = this->particleMeshes;
     NiNode* shared = (NiNode*)obj->CreateClone(cloneContext);  // src: GUESS (medium) (ref-counted slot value)
@@ -742,28 +711,20 @@ long long NiMeshPSysData::FillPool(unsigned int slot /* src: GUESS (medium) */, 
                     NiObject* newPtr = cloned;  // src: GUESS (medium)
                     if (cloned)
                         _InterlockedIncrement((volatile long*)(&cloned->_refCount));
-                    if (NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard > *tlsCounter) {
-                        crt_Init_thread_header(&NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard);
-                        if (NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard == -1) {
-                            NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp = 0;
-                            crt_atexit(ReleaseGlobalRefObject_b1d80);
-                            crt_Init_thread_footer(&NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard);
-                        }
-                    }
                     char** arr;  // src: GUESS (medium)
                     unsigned int idx;  // src: GUESS (medium)
                     if (i < entry->freeIndex) {
                         idx = i;
                         arr = (char**)entry->items;
-                        if ((char*)newPtr == (char*)NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp) {
-                            if (arr[idx] != (char*)NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp)
+                        if ((char*)newPtr == (char*)ni::EmptySlot()) {
+                            if (arr[idx] != (char*)ni::EmptySlot())
                                 --entry->elementCount;
-                        } else if (arr[idx] == (char*)NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp) {
+                        } else if (arr[idx] == (char*)ni::EmptySlot()) {
                             ++entry->elementCount;
                         }
                     } else {
                         entry->freeIndex = i + 1;
-                        if ((char*)newPtr != (char*)NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp)
+                        if ((char*)newPtr != (char*)ni::EmptySlot())
                             ++entry->elementCount;
                         arr = (char**)entry->items;
                         idx = i;
@@ -882,8 +843,7 @@ NiMeshPSysData* NiMeshPSysData::Create() {
 // Bounds-checked element lookup in the pointer array at +0xC0 (count at +0xCA).
 void* NiMeshPSysData::GetPool(uint32_t index /* src: GUESS (medium) */) {
     SKD_FN(140fa3700);
-    Struct_140fa3700_a1* meshData = (Struct_140fa3700_a1*)this;
-    if (index < meshData->poolCount)
-        return ((void**)meshData->pools)[index];
+    if (index < this->pools.freeIdx)
+        return ((void**)this->pools.data)[index];
     return nullptr;
 }

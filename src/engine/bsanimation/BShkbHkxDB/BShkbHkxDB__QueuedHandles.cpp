@@ -9,6 +9,7 @@
 #include "types/BSQueuedResourceCollection.h"
 #include "types/BSResourceEntry.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 struct BSQueuedResourceCollection;
 struct BSQueuedResourceCollectionBase;
 struct QueuedFile;
@@ -75,20 +76,16 @@ extern "C" long long BShkbHkxDB_QueuedHandles_dtor(BShkbHkxDB__QueuedHandles* se
 BShkbHkxDB__QueuedHandles* BShkbHkxDB__QueuedHandles::QueuedHandles(void* ctorArg2 /* src: GUESS (low) */, QueuedFile* ctorArg3 /* src: GUESS (low) */) {
     SKD_FN(140bc5560);
     BShkbHkxDB__QueuedHandles* self /* src: GUESS (high) */ = (BShkbHkxDB__QueuedHandles*)this;
-    try {
-        // base ctor runs first, then the derived vtables are installed over it
-        BSQueuedResourceCollectionBase_ctor_c8380(self, (unsigned char)ctorArg2, ctorArg3);
-        (*(void**)self) = BSQueuedResourceCollection_BSResource_EntryDB_BShkbHkxDB_DBTraits_2_vftable;
-        self->__vftable_BSResource__IEntryDB__PostFlushNotify_ = BSQueuedResourceCollection_BSResource_EntryDB_BShkbHkxDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotif;
-        this->entryCapacity = 0x80000000u;
-        BSTArrayBase_ctor(&self->entryCount);
-        (*(void**)self) = BShkbHkxDB_QueuedHandles_vftable;
-        self->__vftable_BSResource__IEntryDB__PostFlushNotify_ = BShkbHkxDB_QueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
-        this->arg = 0;
-        this->callback = 0;
-    } catch (...) {
-        throw;
-    }
+    // base ctor runs first, then the derived vtables are installed over it
+    BSQueuedResourceCollectionBase_ctor_c8380(self, (unsigned char)ctorArg2, ctorArg3);
+    (*(void**)self) = BSQueuedResourceCollection_BSResource_EntryDB_BShkbHkxDB_DBTraits_2_vftable;
+    self->__vftable_BSResource__IEntryDB__PostFlushNotify_ = BSQueuedResourceCollection_BSResource_EntryDB_BShkbHkxDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotif;
+    this->entryCapacity = 0x80000000u;
+    BSTArrayBase_ctor(&self->entryCount);
+    (*(void**)self) = BShkbHkxDB_QueuedHandles_vftable;
+    self->__vftable_BSResource__IEntryDB__PostFlushNotify_ = BShkbHkxDB_QueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
+    this->arg = 0;
+    this->callback = 0;
     return (BShkbHkxDB__QueuedHandles*)self;
 }
 
@@ -210,6 +207,6 @@ void BShkbHkxDB__QueuedHandles::GenerateKey() {
 // Adjustor thunk (-0x38) forwarding to sub_140bc6f40
 BShkbHkxDB__QueuedHandles* BShkbHkxDB__QueuedHandles::Destruct_140bc6adc(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140bc6adc);
-    long long subobject = (long long)this;
-    return (BShkbHkxDB__QueuedHandles*)BShkbHkxDB_QueuedHandles_dtor((BShkbHkxDB__QueuedHandles*)(subobject - 0x38), deleteFlags);
+    const WholeObject<BShkbHkxDB__QueuedHandles, 0x38> self(this);  // called through the BSResource::IEntryDB::PostFlushNotify part at 38
+    return (BShkbHkxDB__QueuedHandles*)BShkbHkxDB_QueuedHandles_dtor(self, deleteFlags);
 }

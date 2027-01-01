@@ -30,8 +30,8 @@ extern "C" double DAT_1420cee50;
 extern "C" unsigned int DAT_1420cee58;
 extern "C" void BSLightingShaderMaterialBase_CopyMembers(BSLightingShaderMaterialBase* self, const BSShaderMaterial* src);  // 1415237e0
 extern "C" unsigned int BSCRC32_GenerateCRC_e2510(void* out, const char* data, unsigned int len);  // 140ce2510
-extern "C" int NiColor_SaveBinary(void* field, NiStream* stream);  // 140ef2fd0
-extern "C" int NiColor_LoadBinary(void* field, NiStream* stream);  // 140ef2f10
+extern "C" void NiColor_SaveBinary(void* field, NiStream* stream);  // 140ef2fd0
+extern "C" void NiColor_LoadBinary(void* field, NiStream* stream);  // 140ef2f10
 extern "C" void operator_delete_sized(void* p, unsigned long long n);  // 1415a743c
 
 // sub_141527050  name: BSLightingShaderMaterialHairTint::BSLightingShaderMaterialHairTint  // src: FO4_PDB (order: between 141527010 and 1415270a0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 69, here 61)

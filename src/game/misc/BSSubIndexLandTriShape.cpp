@@ -8,6 +8,7 @@
 #include "types/NiCloningProcess.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_14158dfd0_block: an object the code only passes on; src: SHAPE (class not known)
@@ -73,7 +74,7 @@ void* BSSubIndexLandTriShape::Destruct() {
     (*(void**)this) = BSSubIndexLandTriShape_vftable;
     Opaque_14158dfd0_block* block = (Opaque_14158dfd0_block*)this->segmentIds;  // src: GUESS (medium)
     // MemoryManager::Deallocate(mm, block, false)
-    MemoryManager::Instance().Deallocate(block, false);
+    FreeGameBlock(block);
     return BSSubIndexTriShape_dtor_f6610(this);
 }
 

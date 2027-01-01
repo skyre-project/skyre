@@ -70,24 +70,30 @@ __forceinline bool test_bit(uint8_t v, int bit) {
 extern "C" char DAT_1433d4dc0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
+namespace made {
+namespace {
+struct BSEffectShaderPropertyFloatController_2 : NiFloatInterpController {
+    __forceinline BSEffectShaderPropertyFloatController_2() {
+        ::BSEffectShaderPropertyFloatController* newObj = (::BSEffectShaderPropertyFloatController*)this;  // src: GUESS (medium)
+        (*(void**)newObj) = BSEffectShaderPropertyFloatController_vftable;  // set derived vtable after base ctor
+    }
+};
+}
+}  // namespace made
+
 // sub_14157bba0  name: BSEffectShaderPropertyFloatController::CreateClone  // src: FO4_PDB (BSEffectShaderPropertyFloatController::CreateClone, vttail_end sim 0.69)
 // sub_14157bba0: Clone for BSEffectShaderPropertyFloatController. Allocates 0x58 bytes under TLS alloc tag 0x3D,
 // constructs the base + vtable, runs the base clone copy (this, newObj, ctx), copies dword +0x50, restores the tag.
 BSEffectShaderPropertyFloatController* BSEffectShaderPropertyFloatController::CreateClone(Opaque_14157bba0_ctx* kCloning /* name src: FO4_PDB */) {
     SKD_FN(14157bba0);
     AutoMemContext guard(MC_GB_SYSTEM);  // src: GUESS (medium)
-    BSEffectShaderPropertyFloatController* newObj = (BSEffectShaderPropertyFloatController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
-    if (newObj) {
-        newObj->NiFloatInterpController::Construct();  // base constructor
-        (*(void**)newObj) = BSEffectShaderPropertyFloatController_vftable;  // set derived vtable after base ctor
-    }
+    BSEffectShaderPropertyFloatController* newObj = (BSEffectShaderPropertyFloatController*)new made::BSEffectShaderPropertyFloatController_2;  // src: GUESS (medium)
     NiFloatInterpController_CopyMembers(this, newObj, kCloning);  // base clone copy
     newObj->type = this->type;  // copy the int32 field at +0x50
     return newObj;
 }
 
 // sub_14157bcb0  name: BSEffectShaderPropertyFloatController::LoadBinary  // src: FO4_PDB (BSEffectShaderPropertyFloatController::LoadBinary, vttail_end sim 0.89)
-// sub_14157bcb0: calls sub_140f97ee0, then dispatches a function pointer at (a2->0x298)+0x10 and accumulates its result into +8.
 void BSEffectShaderPropertyFloatController::LoadBinary_14157bcb0(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(14157bcb0);
     NiFloatInterpController_LoadBinary((char*)this, (char*)kStream);
@@ -100,20 +106,15 @@ void BSEffectShaderPropertyFloatController::LinkObject(BSStream* kStream /* name
     SKD_FN(14157bd10);
     int* slot;  // src: GUESS (medium)
     int old;  // src: GUESS (medium)
-    try {
-        slot = (int*)&tls_memContext;
-        old = *slot;
-        *slot = 0x1E;
-        NiFloatInterpController_LinkObject(this, kStream);
-    } catch (...) {
-        throw;
-    }
+    slot = (int*)&tls_memContext;
+    old = *slot;
+    *slot = 0x1E;
+    NiFloatInterpController_LinkObject(this, kStream);
     *slot = old;
 }
 
 // sub_14157bd80  name: BSEffectShaderPropertyFloatController::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
-// sub_14157bd80: calls sub_140f97f10, dispatches via *(a2+0x2a0)+0x18 with (a1+0x50,4,&v,1), adds result into obj+8, returns it.
-void BSEffectShaderPropertyFloatController::LoadBinary_14157bd80(NiStream* stream /* src: GUESS (medium) */) {
+void BSEffectShaderPropertyFloatController::SaveBinary_14157bd80(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(14157bd80);
     NiFloatInterpController_SaveBinary((char*)this, (char*)stream);
     NiStreamSaveBinary(*stream, this->type);

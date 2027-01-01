@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -146,6 +147,6 @@ extern "C" int sub_140fc41e0(Struct_140fc41e0_nodeTable* nodeTable /* src: GUESS
         } while (index < nodeTable->count);
     }
     Opaque_140fc41e0_p* p = (Opaque_140fc41e0_p*)nodeTable->entries;
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
     return TlsFree(nodeTable->tlsIndex);
 }

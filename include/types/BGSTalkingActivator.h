@@ -144,13 +144,13 @@ struct BGSTalkingActivator : public TESObjectACTI {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSTalkingActivator* Construct();           // sub_1402670d0
-    SKD_METHOD long long Destruct();                    // sub_140267160
+    __declspec(noinline) long long Destruct() noexcept;                    // sub_140267160
     SKD_METHOD long long InitItemImpl_1402672c0();      // sub_1402672c0
     SKD_METHOD unsigned int Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef);           // sub_140267360
     SKD_METHOD unsigned long long SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */);           // sub_140267460
     SKD_METHOD TESObjectREFR* LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */);           // sub_1402674b0
     SKD_METHOD long long Revert(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */);           // sub_140267530
-    SKD_METHOD BGSTalkingActivator* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1402675e0
+    __declspec(noinline) BGSTalkingActivator* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept;       // sub_1402675e0
     SKD_METHOD void SetTempRef(void* a2__p);            // sub_140267410
     SKD_METHOD void SetObjectVoiceType_140267810(unsigned long long b); // sub_140267810
 };

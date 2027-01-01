@@ -6,23 +6,28 @@
 #include "types/NiStream.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 extern "C" char DAT_141a6c3b0[];
 extern "C" void BSNiNode_dtor_05370(void* a);  // 141005370
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
+MADE_BY(BSRangeNode, 0x130, 140fdd7e0);
+namespace made {
+namespace {
+struct BSDebrisNode_2 : BSRangeNode {
+    __forceinline BSDebrisNode_2() {
+        ::BSDebrisNode* node = (::BSDebrisNode*)this;  // src: GUESS (low)
+        (*(const BSDebrisNode_vtbl**)(node)) = (const BSDebrisNode_vtbl*)BSDebrisNode_vftable;
+    }
+};
+}
+}  // namespace made
+
 // sub_140fdfc50  name: BSDebrisNode::CreateClone  // src: FO4_PDB (BSDebrisNode::CreateClone, vttail_end sim 0.78)
 BSDebrisNode* BSDebrisNode::CreateClone(NiCloningProcess* bindCtx /* src: GUESS (low) */) {
     SKD_FN(140fdfc50);
-    BSDebrisNode* node;  // src: GUESS (medium)
-    node = (BSDebrisNode*)MemoryManager::Instance().Allocate(0x130, 0, 0);  // src: GUESS (low)
-    if (node) {
-        node->Construct();  // src: GUESS (low)
-        // Stamp the vtable pointer (offset 0) after construction.
-        (*(const BSDebrisNode_vtbl**)(node)) = (const BSDebrisNode_vtbl*)BSDebrisNode_vftable;
-    } else {
-        node = 0;
-    }
+    BSDebrisNode* node = (BSDebrisNode*)new made::BSDebrisNode_2;  // src: GUESS (low)
     this->CopyMembers(node, bindCtx);  // src: GUESS (low)
     return node;  // src: GUESS (low)
 }

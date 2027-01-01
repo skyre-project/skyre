@@ -14,6 +14,7 @@
 #include <string.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct NiBlendInterpolator;
 struct NiBlendQuaternionInterpolator;
 struct NiObjectNET;
@@ -169,20 +170,27 @@ bool NiBlendQuaternionInterpolator::BlendValues_140f74a20(float time /* src: GUE
     return hasValue;
 }
 
+MADE_BY(NiBlendInterpolator, 0x48, 140f5ccf0);
+namespace made {
+namespace {
+struct NiBlendQuaternionInterpolator : NiBlendInterpolator {
+    char more[0x10];
+
+    __forceinline NiBlendQuaternionInterpolator() {
+        ::NiBlendQuaternionInterpolator* obj = (::NiBlendQuaternionInterpolator*)this;  // src: GUESS (medium)
+        (*(void**)obj) = NiBlendQuaternionInterpolator_vftable;
+        _mm_storeu_ps(&obj->quaternionValueW, _mm_loadu_ps((const float*)g_NiQuaternion_2));
+    }
+};
+}
+}  // namespace made
+
 // sub_140f74ce0  name: NiBlendQuaternionInterpolator::CreateObject  // src: LE_MAP (?CreateObject@NiBlendQuaternionInterpolator@@SAPAVNiObject@@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 3.6)
 // Allocates and constructs a NiBlendQuaternionInterpolator (0x58 bytes) under a TLS tag scope; returns it or null.
 // static
 NiBlendQuaternionInterpolator* NiBlendQuaternionInterpolator::CreateObject_140f74ce0() {
     SKD_FN(140f74ce0);
     AutoMemContext tag(MC_GB_ANIMATION);
-    NiBlendQuaternionInterpolator* obj = (NiBlendQuaternionInterpolator*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_140f5ccf0();
-        (*(void**)obj) = NiBlendQuaternionInterpolator_vftable;
-        // four floats at 0x48..0x57 are filled with one 16-byte load/store
-        _mm_storeu_ps(&obj->quaternionValueW, _mm_loadu_ps((const float*)g_NiQuaternion_2));
-    } else {
-        obj = nullptr;
-    }
+    NiBlendQuaternionInterpolator* obj = (NiBlendQuaternionInterpolator*)new made::NiBlendQuaternionInterpolator;  // src: GUESS (medium)
     return obj;
 }

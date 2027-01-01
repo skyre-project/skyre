@@ -37,6 +37,7 @@
 #include "types/Struct_140a65420.h"
 #include "types/NativeFunction0.h"
 #include "global_names.h"  // global names
+#include "static_fixed_name.h"
 
 namespace {
 // Struct_140a1a0f0_unk30: the fields this code uses; src: SHAPE (9 accesses, class not known)
@@ -90,13 +91,8 @@ struct Opaque_1409cf6e0_ctx;
 // Opaque_1409cf6e0_x: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409cf6e0_x;
 extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" void _Init_thread_header(int*);
-extern "C" void _Init_thread_footer(int*);
-extern "C" int  DAT_1432591a0;
-extern "C" char DAT_143259198[];
 extern "C" char str_1417e3be0[];
 extern "C" void* BSFixedString_ctor_b0f90(void*, const char*);  // 140eb0f90
-extern "C" void dtor_1417ada00();
 extern "C" void* BSFixedString_assign_b11e0(void*, void*);  // 140eb11e0
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" long long SkyrimScript_LogObjectError(const char*, const char*, BSScript__IVirtualMachine*, unsigned int, unsigned int);  // 1409d55a0
@@ -113,11 +109,8 @@ extern "C" int DAT_1432591b0;
 extern "C" void dtor_1417ad9f0();
 // 1409d55a0
 static __forceinline const clib::BSFixedString* NoneName() {
-    InitStaticOnce(&SkyrimScript_LogAliasError_guard, [] {
-        BSFixedString_ctor_b0f90(&g_strNone_3, "None");
-        crt_atexit(dtor_1417ad9f0);
-    });
-    return &g_strNone_3;
+    static StaticFixedName none("None");
+    return (const clib::BSFixedString*)&none;
 }
 extern "C" unsigned int BGSNumericIDIndex_func(void* p);  // 140632cc0
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
@@ -189,62 +182,8 @@ extern "C" char* DAT_1432591b8;
 extern "C" int DAT_1432591c0;
 extern "C" char* DAT_1432591c8;
 extern "C" int DAT_1432591d0;
-extern "C" char* DAT_1432591d8;
-extern "C" int DAT_1432591e0;
-extern "C" char* DAT_1432591e8;
-extern "C" int DAT_1432591f0;
-extern "C" char* DAT_1432591f8;
-extern "C" int DAT_143259200;
-extern "C" char* DAT_143259208;
-extern "C" int DAT_143259210;
 extern "C" char* DAT_143259218;
 extern "C" int DAT_143259220;
-extern "C" char* DAT_143259228;
-extern "C" int DAT_143259230;
-extern "C" char* DAT_143259238;
-extern "C" int DAT_143259240;
-extern "C" char* DAT_143259248;
-extern "C" int DAT_143259250;
-extern "C" char* DAT_143259258;
-extern "C" int DAT_143259260;
-extern "C" char* DAT_143259268;
-extern "C" int DAT_143259270;
-extern "C" char* DAT_143259278;
-extern "C" int DAT_143259280;
-extern "C" char* DAT_143259288;
-extern "C" int DAT_143259290;
-extern "C" char* DAT_143259298;
-extern "C" int DAT_1432592a0;
-extern "C" char* DAT_1432592a8;
-extern "C" int DAT_1432592b0;
-extern "C" char* DAT_1432592b8;
-extern "C" int DAT_1432592c0;
-extern "C" char* DAT_1432592c8;
-extern "C" int DAT_1432592d0;
-extern "C" char* DAT_1432592d8;
-extern "C" int DAT_1432592e0;
-extern "C" char* DAT_1432592e8;
-extern "C" int DAT_1432592f0;
-extern "C" char* DAT_1432592f8;
-extern "C" int DAT_143259300;
-extern "C" char* DAT_143259308;
-extern "C" int DAT_143259310;
-extern "C" char* DAT_143259318;
-extern "C" int DAT_143259320;
-extern "C" char* DAT_143259328;
-extern "C" int DAT_143259330;
-extern "C" char* DAT_143259338;
-extern "C" int DAT_143259340;
-extern "C" char* DAT_143259348;
-extern "C" int DAT_143259350;
-extern "C" char* DAT_143259358;
-extern "C" int DAT_143259360;
-extern "C" char* DAT_143259368;
-extern "C" int DAT_143259370;
-extern "C" char* DAT_143259378;
-extern "C" int DAT_143259380;
-extern "C" char* DAT_143259388;
-extern "C" int DAT_143259390;
 extern "C" char vtbl_14198d730[];
 extern "C" char vtbl_14198d748[];
 extern "C" char vtbl_14198d760[];
@@ -1137,7 +1076,6 @@ struct Struct_140a3ea50_nativeFunc {
 static_assert(sizeof(Struct_140a3ea50_nativeFunc) == 0x58, "Struct_140a3ea50_nativeFunc layout");
 }
 extern "C" char DAT_1419a6fb8[];
-extern "C" char DAT_141999208[];
 extern "C" void sub_140a3ea20(char* a, char* b, char* c);
 // 140cde250
 namespace {
@@ -1356,20 +1294,13 @@ void SkyrimScript::LogFormError(TESForm* self, void* ctx__p, BSScript__Internal_
     VObj* resolver = ((VObj * (*)(BSScript__Internal__VirtualMachine *))(*(const BSScript__Internal__VirtualMachine_vtbl**)obj)->GetObjectHandlePolicy1)(obj);  // src: GUESS (medium)
     Name name;  // src: GUESS (medium)
     name.p = 0;
-    if (SkyrimScript_LogFormError_guard > _Init_thread_epoch) {
-        _Init_thread_header(&SkyrimScript_LogFormError_guard);
-        if (SkyrimScript_LogFormError_guard == -1) {
-            BSFixedString_ctor_b0f90(g_strNone_2, str_None);
-            ((int (*)(void (*)()))crt_atexit)(dtor_1417ada00);
-            _Init_thread_footer(&SkyrimScript_LogFormError_guard);
-        }
-    }
+    static StaticFixedName noneName(str_None);
     if (self != 0) {
         unsigned char kind = self->formType;  // src: GUESS (medium)
         Opaque_1409cf6e0_x* x = (Opaque_1409cf6e0_x*)((void * (*)(void*, unsigned int, void *))(*(const BSScript__IObjectHandlePolicy_vtbl**)resolver)->GetHandleForObject)(resolver, kind, self);  // src: GUESS (low)
         ((void (*)(void*, void *, void *))(*(const BSScript__IObjectHandlePolicy_vtbl**)resolver)->ConvertHandleToString)(resolver, x, &name);
     } else {
-        BSFixedString_assign_b11e0(&name, g_strNone_2);
+        BSFixedString_assign_b11e0(&name, (char*)&noneName);
     }
     SkyrimScript_LogObjectError((const char*)name.p, (const char*)ctx, obj, stackId, severity);
 }
@@ -1462,14 +1393,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.count = 4;
         ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryAssaultActor, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSChangeLocationEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_3 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_3);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_3 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryChangeLocation, "OnStoryChangeLocation");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_adc10);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_3);
-            }
-        }
+        static StaticFixedName onStoryChangeLocation("OnStoryChangeLocation");
         StoryArgsSmall args;
         args.vftable = vtbl_14198d760;
         args.c0 = get_conv((char*)storyEvent, 0x3152);
@@ -1478,16 +1402,9 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 3;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryChangeLocation, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryChangeLocation.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSScriptEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_4 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_4);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_4 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryScript, "OnStoryScript");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_ada60);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_4);
-            }
-        }
+        static StaticFixedName onStoryScript("OnStoryScript");
         StoryArgsLarge args;
         args.vftable = vtbl_14198d778;
         args.c0 = get_conv((char*)storyEvent, 0x314B);
@@ -1499,16 +1416,9 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 6;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryScript, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryScript.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSDialogueEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_5 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_5);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_5 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryDialogue, "OnStoryDialogue");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_ada70);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_5);
-            }
-        }
+        static StaticFixedName onStoryDialogue("OnStoryDialogue");
         StoryArgsSmall args;
         args.vftable = vtbl_14198d790;
         args.c0 = get_conv((char*)storyEvent, 0x314C);
@@ -1517,16 +1427,9 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 3;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryDialogue, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryDialogue.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSHelloEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_6 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_6);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_6 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryHello, "OnStoryHello");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_ada80);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_6);
-            }
-        }
+        static StaticFixedName onStoryHello("OnStoryHello");
         StoryArgsSmall args;
         args.vftable = vtbl_14198d790;
         args.c0 = get_conv((char*)storyEvent, 0x314C);
@@ -1535,7 +1438,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 3;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryHello, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryHello.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSFavorEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_7 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_7);
@@ -1554,14 +1457,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.count = 2;
         ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryActivateActor, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSAddToPlayerInventoryEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_8 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_8);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_8 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryAddToPlayer, "OnStoryAddToPlayer");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_adaa0);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_8);
-            }
-        }
+        static StaticFixedName onStoryAddToPlayer("OnStoryAddToPlayer");
         StoryArgsLarge args;
         args.vftable = vtbl_14198d7c0;
         args.c0 = get_conv((char*)storyEvent, 0x3152);
@@ -1572,16 +1468,9 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 5;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryAddToPlayer, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryAddToPlayer.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSRemoveFromPlayerEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_9 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_9);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_9 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryRemoveFromPlayer, "OnStoryRemoveFromPlayer");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_adab0);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_9);
-            }
-        }
+        static StaticFixedName onStoryRemoveFromPlayer("OnStoryRemoveFromPlayer");
         StoryArgsLarge args;
         args.vftable = vtbl_14198d7c0;
         args.c0 = get_conv((char*)storyEvent, 0x3152);
@@ -1592,16 +1481,9 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 5;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryRemoveFromPlayer, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryRemoveFromPlayer.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSCraftItemEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_10 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_10);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_10 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryCraftItem, "OnStoryCraftItem");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_adac0);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_10);
-            }
-        }
+        static StaticFixedName onStoryCraftItem("OnStoryCraftItem");
         StoryArgsSmall args;
         args.vftable = vtbl_14198d7d8;
         args.c0 = get_conv((char*)storyEvent, 0x3152);
@@ -1610,16 +1492,9 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 3;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryCraftItem, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryCraftItem.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSPickLockEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_11 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_11);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_11 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryPickLock, "OnStoryPickLock");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_adad0);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_11);
-            }
-        }
+        static StaticFixedName onStoryPickLock("OnStoryPickLock");
         StoryArgsSmall args;
         args.vftable = vtbl_14198d7f0;
         args.c0 = get_conv((char*)storyEvent, 0x3152);
@@ -1627,16 +1502,9 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 2;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryPickLock, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryPickLock.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSInfectionEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_12 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_12);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_12 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryInfection, "OnStoryInfection");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_adae0);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_12);
-            }
-        }
+        static StaticFixedName onStoryInfection("OnStoryInfection");
         StoryArgsSmall args;
         args.vftable = vtbl_14198d808;
         args.c0 = get_conv((char*)storyEvent, 0x3152);
@@ -1644,32 +1512,18 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 2;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryInfection, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryInfection.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSCureEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_13 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_13);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_13 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryCure, "OnStoryCure");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_adaf0);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_13);
-            }
-        }
+        static StaticFixedName onStoryCure("OnStoryCure");
         StoryArgsSmall args;
         args.vftable = vtbl_14198d820;
         args.c0 = get_conv((char*)storyEvent, 0x3146);
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 1;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryCure, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryCure.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSNewVoicePowerEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_14 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_14);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_14 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryNewVoicePower, "OnStoryNewVoicePower");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_adb00);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_14);
-            }
-        }
+        static StaticFixedName onStoryNewVoicePower("OnStoryNewVoicePower");
         StoryArgsSmall args;
         args.vftable = vtbl_14198d808;
         args.c0 = get_conv((char*)storyEvent, 0x3152);
@@ -1677,16 +1531,9 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 2;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryNewVoicePower, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryNewVoicePower.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSDiscoverDeadBodyEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_15 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_15);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_15 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryDiscoverDeadBody, "OnStoryDiscoverDeadBody");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_adb10);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_15);
-            }
-        }
+        static StaticFixedName onStoryDiscoverDeadBody("OnStoryDiscoverDeadBody");
         StoryArgsSmall args;
         args.vftable = vtbl_14198d838;
         args.c0 = get_conv((char*)storyEvent, 0x3152);
@@ -1695,48 +1542,27 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 3;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryDiscoverDeadBody, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryDiscoverDeadBody.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSIncreaseSkillEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_16 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_16);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_16 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryIncreaseSkill, "OnStoryIncreaseSkill");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_adb20);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_16);
-            }
-        }
+        static StaticFixedName onStoryIncreaseSkill("OnStoryIncreaseSkill");
         StoryArgsSmall args;
         args.vftable = vtbl_14198d850;
         args.c0 = get_conv((char*)storyEvent, 0x3156);
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 1;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryIncreaseSkill, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryIncreaseSkill.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSIncreaseLevelEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_17 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_17);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_17 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryIncreaseLevel, "OnStoryIncreaseLevel");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_adb30);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_17);
-            }
-        }
+        static StaticFixedName onStoryIncreaseLevel("OnStoryIncreaseLevel");
         StoryArgsSmall args;
         args.vftable = vtbl_14198d868;
         args.c0 = get_conv((char*)storyEvent, 0x3156);
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 1;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryIncreaseLevel, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryIncreaseLevel.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSRelationshipChangeRankEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_18 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_18);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_18 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryRelationshipChange, "OnStoryRelationshipChange");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_adb40);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_18);
-            }
-        }
+        static StaticFixedName onStoryRelationshipChange("OnStoryRelationshipChange");
         StoryArgsLarge args;
         args.vftable = vtbl_14198d880;
         args.c0 = get_conv((char*)storyEvent, 0x3152);
@@ -1746,32 +1572,18 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 4;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryRelationshipChange, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryRelationshipChange.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSIntimidateNPCEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_19 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_19);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_19 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryIntimidateNPC, "OnStoryIntimidateNPC");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_adb50);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_19);
-            }
-        }
+        static StaticFixedName onStoryIntimidateNPC("OnStoryIntimidateNPC");
         StoryArgsSmall args;
         args.vftable = vtbl_14198d898;
         args.c0 = get_conv((char*)storyEvent, 0x3152);
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 1;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryIntimidateNPC, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryIntimidateNPC.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSBribeNPCEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_20 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_20);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_20 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryBribeNPC, "OnStoryBribeNPC");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_adb60);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_20);
-            }
-        }
+        static StaticFixedName onStoryBribeNPC("OnStoryBribeNPC");
         StoryArgsSmall args;
         args.vftable = vtbl_14198d8b0;
         args.c0 = get_conv((char*)storyEvent, 0x3152);
@@ -1779,48 +1591,27 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 2;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryBribeNPC, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryBribeNPC.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSFlatterNPCEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_21 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_21);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_21 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryFlatterNPC, "OnStoryFlatterNPC");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_adb70);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_21);
-            }
-        }
+        static StaticFixedName onStoryFlatterNPC("OnStoryFlatterNPC");
         StoryArgsSmall args;
         args.vftable = vtbl_14198d898;
         args.c0 = get_conv((char*)storyEvent, 0x3152);
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 1;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryFlatterNPC, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryFlatterNPC.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSPlayerGetsFavorEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_22 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_22);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_22 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryPlayerGetsFavor, "OnStoryPlayerGetsFavor");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_adb80);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_22);
-            }
-        }
+        static StaticFixedName onStoryPlayerGetsFavor("OnStoryPlayerGetsFavor");
         StoryArgsSmall args;
         args.vftable = vtbl_14198d898;
         args.c0 = get_conv((char*)storyEvent, 0x3152);
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 1;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryPlayerGetsFavor, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryPlayerGetsFavor.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSPayFine_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_23 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_23);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_23 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryPayFine, "OnStoryPayFine");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_adb90);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_23);
-            }
-        }
+        static StaticFixedName onStoryPayFine("OnStoryPayFine");
         StoryArgsLarge args;
         args.vftable = vtbl_14198d8c8;
         args.c0 = get_conv((char*)storyEvent, 0x3152);
@@ -1830,16 +1621,9 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 4;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryPayFine, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryPayFine.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSJailEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_24 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_24);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_24 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryJail, "OnStoryJail");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_adba0);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_24);
-            }
-        }
+        static StaticFixedName onStoryJail("OnStoryJail");
         StoryArgsLarge args;
         args.vftable = vtbl_14198d8e0;
         args.c0 = get_conv((char*)storyEvent, 0x3152);
@@ -1849,16 +1633,9 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 4;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryJail, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryJail.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSServedTime_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_25 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_25);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_25 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryServedTime, "OnStoryServedTime");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_adbb0);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_25);
-            }
-        }
+        static StaticFixedName onStoryServedTime("OnStoryServedTime");
         StoryArgsLarge args;
         args.vftable = vtbl_14198d8f8;
         args.c0 = get_conv((char*)storyEvent, 0x314C);
@@ -1868,16 +1645,9 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 4;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryServedTime, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryServedTime.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSEscapeJailEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_26 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_26);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_26 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryEscapeJail, "OnStoryEscapeJail");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_adbc0);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_26);
-            }
-        }
+        static StaticFixedName onStoryEscapeJail("OnStoryEscapeJail");
         StoryArgsSmall args;
         args.vftable = vtbl_14198d910;
         args.c0 = get_conv((char*)storyEvent, 0x314C);
@@ -1885,16 +1655,9 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 2;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryEscapeJail, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryEscapeJail.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSTrespassEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_27 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_27);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_27 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryTrespass, "OnStoryTrespass");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_adbd0);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_27);
-            }
-        }
+        static StaticFixedName onStoryTrespass("OnStoryTrespass");
         StoryArgsLarge args;
         args.vftable = vtbl_14198d748;
         args.c0 = get_conv((char*)storyEvent, 0x3152);
@@ -1904,16 +1667,9 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 4;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryTrespass, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryTrespass.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSCrimeGoldEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_28 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_28);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_28 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryCrimeGold, "OnStoryCrimeGold");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_adbe0);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_28);
-            }
-        }
+        static StaticFixedName onStoryCrimeGold("OnStoryCrimeGold");
         StoryArgsLarge args;
         args.vftable = vtbl_14198d928;
         args.c0 = get_conv((char*)storyEvent, 0x3152);
@@ -1924,31 +1680,17 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 5;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryCrimeGold, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryCrimeGold.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSArrestEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_29 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_29);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_29 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryArrest, "OnStoryArrest");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_adbf0);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_29);
-            }
-        }
+        static StaticFixedName onStoryArrest("OnStoryArrest");
         StoryArgsMid args;    // 0x38: sub_1409d2800 writes 4 convs, ev +0x20, vm +0x28, count +0x30
         void* r = ((Fn2800)BGSStoryEventArgs_ctor_d2800)(&args, (char*)storyEvent, vm, str_R1, str_R2, str_L1, str_V1, 0, 0);
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryArrest, r);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryArrest.data, r);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSCastMagicEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_30 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_30);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_30 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryCastMagic, "OnStoryCastMagic");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_adc00);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_30);
-            }
-        }
+        static StaticFixedName onStoryCastMagic("OnStoryCastMagic");
         StoryArgsMid args;    // 0x38: sub_1409d26f0 writes up to +0x34
         void* r = ((Fn26f0)StoryEventArguments_ctor)(&args, storyEvent, vm, str_R1, str_R2, str_L1, str_F1, 0, 0);
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryCastMagic, r);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryCastMagic.data, r);  // class: RECORDED (receiver seen in the original game)
     }
 }
 

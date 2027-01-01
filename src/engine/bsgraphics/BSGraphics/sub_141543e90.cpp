@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "types/ImageSpaceManager.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_141543e90_RaceSexMenu_spFaceTintTexture_h: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -52,32 +53,15 @@ struct Struct_141543e90_RaceSexMenu_spFaceTintTexture_el_c {
 }
 struct BSImagespaceShaderISSILRawInd;
 
-namespace {
-// Struct_141543e90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141543e90_self {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned char unk10;                // 10
-    unsigned char _pad_11[0x3];
-    int unk14;  // 14
-};
-static_assert(sizeof(Struct_141543e90_self) == 0x18, "Struct_141543e90_self layout");
-}
-
 extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
-extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
+extern "C" unsigned int BSRandom_UnsignedInt(BSRandom* rng, unsigned int n);  // 140ce44e0
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
 extern "C" unsigned int ImageSpaceEffectTemporalAA_GetHistoryTarget();  // 14153c900
 extern "C" long long ReleaseRefCountedSlot_54ed0(void* refSlot);  // 141554ed0
 extern "C" void ImageSpaceTexture_SetTextureRenderTarget(void* self, int a2);  // 141554f40
 extern "C" long long BSImagespaceShader_Render_65090(void* self, void* a2);  // 141565090
 extern "C" void sub_14158c2a0(BSImagespaceShaderISSILRawInd* self, void* record);
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
 
-extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" float DAT_14181fe50;
 extern "C" float DAT_14185f4d4;
@@ -101,8 +85,6 @@ extern "C" uint64_t DAT_1420cfd50;
 extern "C" uint64_t DAT_1420cfd58;
 extern "C" uint64_t DAT_1420cfd60;
 
-extern "C" char DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
 
 extern "C" char DAT_143331f40[];
 extern "C" unsigned char DAT_143331f72;
@@ -172,16 +154,9 @@ extern "C" unsigned int sub_141543e90(Struct_141543d00* self /* src: GUESS (medi
     float scaleY = one / frustumHeight;  // src: GUESS (low)
     scaleY += scaleY;
 
-    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            MersenneTwister_ctor(g_MersenneTwister);
-            crt_atexit(AtExit_SharedRandomGenerator);
-            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-        }
-    }
+    BSRandom* random = QInstance<BSRandom>();
 
-    unsigned int r = BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFFu);
+    unsigned int r = BSRandom_UnsignedInt(random, 0xFFFFFFFFu);
     __m128 jitter = _mm_setzero_ps();  // src: GUESS (low)
     jitter = _mm_cvtsi64_ss(jitter, r);
     jitter = _mm_mul_ss(jitter, _mm_set_ss(kFloat_7p314591em10));

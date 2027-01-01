@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <string.h>
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 struct InfState;
@@ -103,7 +104,7 @@ __forceinline void* mm_alloc(unsigned long long size) {
 }
 
 __forceinline void mm_free(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 }  // namespace

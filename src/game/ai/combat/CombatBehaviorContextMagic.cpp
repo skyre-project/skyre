@@ -1164,12 +1164,11 @@ extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* buf, unsig
 // body: MUDCRAB (unmapped/support/Obj8b4f40.cpp)
 void CombatBehaviorContextMagic::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1408b4f40);
-    Struct_1408b4f40* saveFields /* src: GUESS (medium) */ = (Struct_1408b4f40*)this;
-    void* owner = (void*)saveFields->unk00;  // src: GUESS (medium)
+    void* owner = (void*)this->magicCaster;  // src: GUESS (medium)
     // vtable slot 0xA8 returns an int state value, which is then stored into buf
     int queryResult = (*(int (**)(void*))(*(char**)owner + 0xA8))(owner);  // src: GUESS (medium)
     BGSSaveGameBuffer_SaveDataEndian(buf, &queryResult, 4, 4, 0);
-    BGSSaveGameBuffer_SaveFormID_39b00(buf, saveFields->unk08, 0);
-    CombatObject_Save(buf, (VObj*)saveFields->unk10);
-    CombatObject_Save(buf, (VObj*)saveFields->unk18);
+    BGSSaveGameBuffer_SaveFormID_39b00(buf, (uint64_t)this->magic, 0);
+    CombatObject_Save(buf, (VObj*)this->combatMagicCaster);
+    CombatObject_Save(buf, (VObj*)this->aimController);
 }

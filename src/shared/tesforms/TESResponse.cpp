@@ -15,6 +15,7 @@
 #include "types/TESForm.h"
 #include "global_names.h"  // global names
 #include "types/TESTopic.h"
+#include "free_global_block.h"
 #include "types/TESQuest.h"
 struct MemoryManager;
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
@@ -186,7 +187,7 @@ void TESResponse::KillSDM() {
             }
         }
 
-        MemoryManager::Instance().Deallocate(oldTable, false);
+        FreeGameBlock(oldTable);
     }
 }
 
@@ -395,7 +396,6 @@ void TESResponse::GetAudioFilename(char* dst /* src: GUESS (high) */, void* form
 // sub_1403ed0b0: builds a dialogue response voice file path into dst (MAX_PATH = 0x104)
 bool TESResponse::GetAudioFullPath(char* apDest /* name src: FO4_PDB */, TESForm* apVoiceType /* name src: FO4_PDB */, TESTopic* apOwnerTopic /* name src: FO4_PDB */, TESTopicInfo* apOwnerInfo /* name src: FO4_PDB */) {
     SKD_FN(1403ed0b0);
-    Struct_1403ec8a0* responseBlock /* src: GUESS (low) */ = (Struct_1403ec8a0*)this;
     DummyEH eh;
     char topicName[0x104];  // src: GUESS (medium)
     char questName[0x104];  // src: GUESS (medium)
@@ -411,7 +411,7 @@ bool TESResponse::GetAudioFullPath(char* apDest /* name src: FO4_PDB */, TESForm
             info = origInfo;
             topic = origInfo->parentTopic;
         }
-        unsigned char respNum = responseBlock->responseNumber;  // src: GUESS (low)
+        unsigned char respNum = this->responseID;  // src: GUESS (low)
         if (respNum) {
             if (topic) {
                 TESQuest* quest = topic->ownerQuest;

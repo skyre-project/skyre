@@ -614,7 +614,7 @@ struct TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEvent
     SKD_METHOD void AttachSound(bool attach);           // sub_1402f4cc0
     SKD_METHOD bool ShouldLoad3D_1402f51b0();           // sub_1402f51b0
     SKD_METHOD void UpdateAddonNodeSounds(unsigned char flag /* src: GUESS (medium) (nonzero test on forward) */); // sub_1402f5240
-    SKD_METHOD void* GetOrCreateHavokLink(bhkWorldObject* source /* src: GUESS (medium) */, NiNode* target /* src: GUESS (medium) */); // sub_1402f6800
+    __declspec(noinline) void* GetOrCreateHavokLink(bhkWorldObject* source /* src: GUESS (medium) */, NiNode* target /* src: GUESS (medium) */); // sub_1402f6800
     SKD_METHOD float UpdateAnimation();                 // sub_1402fdba0
     SKD_METHOD __int64 UpdateAnimation_Controllers();   // sub_1402fdbf0
     SKD_METHOD void UpdateAnimation_GraphManager(float delta /* src: GUESS (medium) */); // sub_1402fdeb0

@@ -6,6 +6,7 @@
 
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 
 namespace {
@@ -17,24 +18,8 @@ struct Struct_140ee97c0_block {
 static_assert(sizeof(Struct_140ee97c0_block) == 0x10, "Struct_140ee97c0_block layout");
 }
 
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
-extern "C" void __cdecl NiPointer_ctor(void* p);  // 140edcf70
-extern "C" void __cdecl NiPointer_Release_9aef0(void* p);  // 14019aef0
+MADE_BY_ARRAY(NiPointer, 0x8, 140edcf70, 14019aef0);
 
-extern "C" void* sub_140ee97c0(unsigned int count /* src: GUESS (high) */) {
-    u64 elemCount = count;  // src: GUESS (high) element count widened to 64 bits
-    u64 mulHi;  // src: GUESS (high) high half of the 128-bit product
-    unsigned long long byteSize = _umul128(elemCount, 8ULL, &mulHi);  // src: GUESS (high) element bytes, saturating on overflow
-    if (mulHi)
-        byteSize = 0xFFFFFFFFFFFFFFFFULL;
-    u64 totalSize = byteSize + 8;  // src: GUESS (high) bytes plus count header
-    if (totalSize < byteSize)
-        totalSize = 0xFFFFFFFFFFFFFFFFULL;
-    Struct_140ee97c0_block* block = (Struct_140ee97c0_block*)MemoryManager::Instance().Allocate(totalSize, 0, 0);  // src: GUESS (medium) raw allocation from the MM
-    if (!block)
-        return 0;
-    block->elemCount = elemCount;
-    char* elements = (char*)&block->entries;  // src: GUESS (medium) element base after the count header
-    EHVectorConstructorIterator(elements, 8, elemCount, NiPointer_ctor, NiPointer_Release_9aef0);  // src: GUESS (low)
-    return elements;  // src: GUESS (low)
+extern "C" void* sub_140ee97c0(unsigned int count /* src: GUESS (high) */) throw(...) {
+    return new made::NiPointer[count];
 }

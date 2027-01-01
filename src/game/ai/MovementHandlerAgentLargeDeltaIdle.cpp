@@ -8,13 +8,7 @@
 #include <windows.h>
 #include "types/PathingStreamLoadGame.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14122d010_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14122d010_self_b {
-    void* owner;  // 00  src: GUESS (medium)
-};
-}
+#include "second_base.h"
 
 namespace {
 // Struct_14122d010_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -81,11 +75,11 @@ void MovementHandlerAgentLargeDeltaIdle::Exit() {
 // sub_14122d010: query obj via vtbl, build scaled V3 (const or sub_14120e310), call sub_141235090, set flag at a1+0x10.
 void MovementHandlerAgentLargeDeltaIdle::UpdateSmallDelta(void** srcRef /* src: GUESS (low) */) {
     SKD_FN(14122d010);
-    MovementHandlerAgentLargeDeltaIdle* self /* src: GUESS (high) */ = this;
+    const WholeObject<MovementHandlerAgentLargeDeltaIdle, 0x18> self(this);  // called through the IMovementHandlerAgent part at 18
     struct V3 {
         float x, y, z;
     };
-    IMovementControllerRegisterInterface* target = (IMovementControllerRegisterInterface*)(*(void**)&self->_refCount);  // src: GUESS (medium) object at self+0x8
+    IMovementControllerRegisterInterface* target = (IMovementControllerRegisterInterface*)self->movementControllerNPC;  // src: GUESS (medium) object at self+0x8
     if (!target)
         return;
     void* query = target->GetInterface_3(IMovementSelectIdle_TypeString);  // src: GUESS (medium) vtbl query result
@@ -111,10 +105,10 @@ void MovementHandlerAgentLargeDeltaIdle::UpdateSmallDelta(void** srcRef /* src: 
         offset.y = offset.y * scale;
         offset.z = offset.z * scale;
     }
-    Opaque_14122d010_owner* owner = (Opaque_14122d010_owner*)((Struct_14122d010_self_b*)self)[-1].owner;  // src: GUESS (low) owner object at self-8
+    Opaque_14122d010_owner* owner = (Opaque_14122d010_owner*)self->movementState;  // src: GUESS (low) owner object at self-8
     // EvaluateIdleFallback decides whether the follow offset is valid; on success set the result flag
     if (sub_141235090(owner, query, &data->unk50, &offset))
-        *(int*)&self->movementState = 1;  // set result flag
+        self->hasTriggeredIdle = 1;  // set result flag
 }
 
 // sub_14122d160  name: MovementHandlerAgentLargeDeltaIdle::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0xc of MovementAgent; the LE vtable of the class has the same number of slots and this function there; 13 of 13 other sourced functions in this slot have the name)

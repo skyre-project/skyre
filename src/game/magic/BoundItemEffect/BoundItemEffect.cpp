@@ -26,21 +26,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1405c35d0_self: the fields this code uses; src: SHAPE (5 accesses, class not known)
-struct Struct_1405c35d0_self {
-    unsigned char _pad_0[0x4];
-    int boundObjectId;  // 04  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    void* unk10;  // 10
-    unsigned char _pad_18[0x8];
-    void* magicTarget;  // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x30];
-    int equipState;                          // 58  src: GUESS (low)
-    unsigned char _pad_5C[0x4];         // 5C
-};
-}
-
-namespace {
 // Struct_1405c39e0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c39e0_candidate {
     unsigned char _pad_0[0x1A];
@@ -210,10 +195,9 @@ void* BoundItemEffect::Construct(long long arg2 /* src: GUESS (low) */, char* ar
 BSEventNotifyControl BoundItemEffect::ProcessEvent(const ActorInventoryEvent* event_ /* src: GUESS (medium) */, BSTEventSourceT<ActorInventoryEvent>* a_eventSource) {
     SKD_FN(1405c35d0);
     ActorInventoryEvent* event = (ActorInventoryEvent*)event_;  // EVID1 w10: the typed parameter, read as before
-    BSTEventSink* self /* src: GUESS (medium) */ = (BSTEventSink*)(&static_cast<BSTEventSinkT<ActorInventoryEvent>&>(*this));
-    if (!((Struct_1405c35d0_self*)self)[-1].magicTarget)
+    if (!this->target)
         return BSEventNotifyControl::kContinue;
-    int state /* src: GUESS (low) */ = ((Struct_1405c35d0_self*)self)[-1].equipState;
+    int state /* src: GUESS (low) */ = this->castingSource;
     int stateCopy /* src: GUESS (low) */ = state;
     if (*(char*)&event->equipIndex) {
         if (state)
@@ -224,9 +208,9 @@ BSEventNotifyControl BoundItemEffect::ProcessEvent(const ActorInventoryEvent* ev
         return BSEventNotifyControl::kContinue;
 L6:
     if ((event->event & 0xFFFFFFFDu) == 0) {
-        int recordId /* src: GUESS (low) */ = ((Struct_1405c35d0_self*)self)[-1].boundObjectId;
-        SpellItem* target /* src: GUESS (low) */ = (SpellItem*)((Struct_1405c35d0_self*)self)[-1].unk10;
-        MagicTarget__DispelFromBoundObject* owner /* src: GUESS (low) */ = (MagicTarget__DispelFromBoundObject*)((Struct_1405c35d0_self*)self)[-1].magicTarget;
+        int recordId /* src: GUESS (low) */ = this->caster;
+        SpellItem* target /* src: GUESS (low) */ = (SpellItem*)this->spell;
+        MagicTarget__DispelFromBoundObject* owner /* src: GUESS (low) */ = (MagicTarget__DispelFromBoundObject*)this->target;
         int idArg /* src: GUESS (low) */ = recordId;
         MagicTarget_DispelFromBoundObject_ctor(owner, target, &idArg, 0, 0, stateCopy);
     }

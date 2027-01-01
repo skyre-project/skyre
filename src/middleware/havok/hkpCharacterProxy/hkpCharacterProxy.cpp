@@ -10,6 +10,7 @@
 #include "types/hkpRootCdPoint.h"
 #include "types/hkpSurfaceConstraintInfo.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_hkpWorldObject_properties_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -33,17 +34,6 @@ struct Struct_140ba0ff0_i {
     unsigned char _pad_0[0x48];
     char* rigidBody;  // 48  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140ba0bb0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ba0bb0_a1_2 {
-    unsigned char _pad_0[0x10];
-    long long manifold;                    // 10  src: GUESS (low)
-    int manifoldCount;                          // 18  src: GUESS (low)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140ba0bb0_a1_2) == 0x20, "Struct_140ba0bb0_a1_2 layout");
 }
 
 namespace {
@@ -407,7 +397,7 @@ long long hkpCharacterProxy::ExtractSurfaceConstraintInfo(void* hitPointer, void
 // locals: src: GUESS (confidence: medium) (named from their use)
 long long* hkpCharacterProxy::EntityRemovedCallback(hkpWorldObject* entity /* src: GUESS (medium) */, void* listener /* src: GUESS (medium) */) {
     SKD_FN(140ba0bb0);
-    hkpCharacterProxy* proxy = (hkpCharacterProxy*)((char*)this - 0x10);  // `this` is the hkpEntityListener part
+    hkpCharacterProxy* const self = WholeObject<hkpCharacterProxy, 0x10>(this);  // called through the hkpEntityListener part at 10
     int idx = 0;
     char* key = ((char*)((hkpCharacterProxy*)this) != (char*)0x10) ? (char*)((hkpCharacterProxy*)this) : (char*)0;
     hkpEntity_removeEntityListener((char*)entity, key, listener);
@@ -441,25 +431,25 @@ long long* hkpCharacterProxy::EntityRemovedCallback(hkpWorldObject* entity /* sr
                 r += 0x10;
                 if (k >= cnt) break;
             }
-            if (proxy->overlappingTriggerVolumes.size <= 0) {
+            if (self->overlappingTriggerVolumes.size <= 0) {
                 idx = -1;
             } else {
                 long long m = 0;
-                long long* p = (long long*)proxy->overlappingTriggerVolumes.data;
+                long long* p = (long long*)self->overlappingTriggerVolumes.data;
                 while (*p != triggerRef) {
                     ++idx;
                     ++m;
                     ++p;
-                    if (m >= proxy->overlappingTriggerVolumes.size) {
+                    if (m >= self->overlappingTriggerVolumes.size) {
                         idx = -1;
                         break;
                     }
                 }
             }
-            long long nc = --proxy->overlappingTriggerVolumes.size;
+            long long nc = --self->overlappingTriggerVolumes.size;
             result = (long long*)nc;
             if ((int)nc != idx) {
-                long long* arr = (long long*)proxy->overlappingTriggerVolumes.data;
+                long long* arr = (long long*)self->overlappingTriggerVolumes.data;
                 result = (long long*)arr[nc];
                 arr[(long long)idx] = (long long)result;
             }
@@ -467,17 +457,17 @@ long long* hkpCharacterProxy::EntityRemovedCallback(hkpWorldObject* entity /* sr
         }
     }
     {
-        int lastSlot = (((Struct_140ba0bb0_a1_2*)((hkpCharacterProxy*)this))->manifoldCount) - 1;
+        int lastSlot = self->manifold.size - 1;
         long long lastSlotWide = lastSlot;
         if (lastSlot >= 0) {
             long long off = (long long)lastSlot << 6;
             do {
-                Struct_140ba0bb0_ent* ent = (Struct_140ba0bb0_ent*)((Struct_140ba0bb0_off*)((char*)off + (((Struct_140ba0bb0_a1_2*)((hkpCharacterProxy*)this))->manifold)))->collidable;
+                Struct_140ba0bb0_ent* ent = (Struct_140ba0bb0_ent*)((Struct_140ba0bb0_off*)((char*)off + (long long)self->manifold.data))->collidable;
                 char* obj = (ent->ownerType == 1) ? (char*)ent + ent->ownerOffset : (char*)0;
                 if (obj == (char*)entity) {
-                    long long nc = --(((Struct_140ba0bb0_a1_2*)((hkpCharacterProxy*)this))->manifoldCount);
+                    long long nc = --self->manifold.size;
                     if ((int)nc != lastSlot) {
-                        long long base = (((Struct_140ba0bb0_a1_2*)((hkpCharacterProxy*)this))->manifold);
+                        long long base = (long long)self->manifold.data;
                         long long* d = (long long*)(off + base);
                         long long delta = (base + (nc << 6)) - (long long)d;
                         long long c8 = 8;
@@ -495,22 +485,22 @@ long long* hkpCharacterProxy::EntityRemovedCallback(hkpWorldObject* entity /* sr
         }
     }
     {
-        long long n = proxy->bodies.size;
+        long long n = self->bodies.size;
         result = (long long*)n;
         if ((int)n > 0) {
             long long m = 0;
-            result = (long long*)proxy->bodies.data;
+            result = (long long*)self->bodies.data;
             while (*result != (long long)((char*)entity)) {
                 ++idx;
                 ++m;
                 ++result;
-                if (m >= proxy->bodies.size) return result;
+                if (m >= self->bodies.size) return result;
             }
             if (idx != -1) {
-                long long nc = --proxy->bodies.size;
+                long long nc = --self->bodies.size;
                 result = (long long*)nc;
                 if ((int)nc != idx) {
-                    long long* arr = (long long*)proxy->bodies.data;
+                    long long* arr = (long long*)self->bodies.data;
                     result = (long long*)arr[nc];
                     arr[(long long)idx] = (long long)result;
                 }

@@ -28,6 +28,7 @@
 #include "global_names.h"  // global names
 #include "types/BSAudio.h"
 #include "types/hkLoader.h"
+#include "free_global_block.h"
 #include "new_object.h"
 
 MADE_BY(bhkSphereShape, 0x28, 141089e70);
@@ -1036,7 +1037,7 @@ void MemoryManager::Shutdown_1415bb9b0() {
         Slot18* slot = (Slot18*)g_MemoryManager_Shutdown_bb9b0_pSlot18[slotIdx];  // src: GUESS (medium)
         if (slot) {
             Opaque_1415bb9b0_p0* block = (Opaque_1415bb9b0_p0*)slot->p0;
-            MemoryManager::Instance().Deallocate(block, false);
+            FreeGameBlock(block);
             delete slot;
             slotLimit = g_MemoryManager_Shutdown_bb9b0_count;
         }
@@ -1146,7 +1147,7 @@ void MemoryManager::ShutdownGlobalObjects() {
         Struct_1415e34c0_obj* obj = (Struct_1415e34c0_obj*)slot->holder;  // src: GUESS (medium)
         if (obj) {
             Opaque_1415e34c0_memBlock* memBlock = (Opaque_1415e34c0_memBlock*)obj->memBlock;  // src: GUESS (low)
-            MemoryManager::Instance().Deallocate(memBlock, false);  // Deallocate
+            FreeGameBlock(memBlock);  // Deallocate
             ((void (*)(void* slot /* src: GUESS (medium) */))ReleaseMenuTexture)(&obj->texture);
             ((void (*)(void* block, unsigned long long size))operator_delete_sized)(obj, 0x18);  // retail frees (p, size); this was sub_1415a743c() with no arguments
             n = (*(unsigned int*)&g_MemoryManager_Shutdown_bb9b0_count);

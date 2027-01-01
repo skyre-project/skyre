@@ -748,21 +748,17 @@ void Character::TESObject_RegisterIfVirtualTrue() {
 float Character::GetClothingValue() {
     SKD_FN(14073a7f0);
     TESObjectREFR* self /* src: GUESS (medium) */ = this;
-  try {
-    InventoryChanges* invChanges = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)self);  // src: GUESS (medium) inventory changes of actor
-    if (!invChanges)
-      return 0.0f;
-    GCVVisitor visitor;  // src: GUESS (medium) visitor passed to InventoryChanges::VisitWornItems
-    visitor.vt = GetClothingValueVisitor_vftable;
-    visitor.value = 0.0f;
-    visitor.a = fClothingArmorScale;
-    visitor.b = fClothingArmorBase;
-    invChanges->VisitWornItems(&visitor);
-    // clamp accumulated value to the 100 cap
-    return _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(visitor.value), _mm_set_ss(kFloat_100)));
-  } catch (...) {
-    throw;
-  }
+InventoryChanges* invChanges = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)self);  // src: GUESS (medium) inventory changes of actor
+if (!invChanges)
+  return 0.0f;
+GCVVisitor visitor;  // src: GUESS (medium) visitor passed to InventoryChanges::VisitWornItems
+visitor.vt = GetClothingValueVisitor_vftable;
+visitor.value = 0.0f;
+visitor.a = fClothingArmorScale;
+visitor.b = fClothingArmorBase;
+invChanges->VisitWornItems(&visitor);
+// clamp accumulated value to the 100 cap
+return _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(visitor.value), _mm_set_ss(kFloat_100)));
 }
 
 // sub_14073a8f0  name: Character::FindRagDoll  // src: LE_MAP (?FindRagDoll@Character@@QAE_NPAVNiAVObject@@@Z, matched within its source file (tools: small pool), confidence: medium: score 14.8, gap 8.9)

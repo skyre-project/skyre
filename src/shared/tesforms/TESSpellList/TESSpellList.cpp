@@ -15,6 +15,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "types/PlayerCharacter.h"
 
 namespace {
@@ -66,7 +67,7 @@ __forceinline void* MMAlloc(size_t size) {
 }
 
 __forceinline void MMFree(void* p) noexcept {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 struct Elem0 {
@@ -216,7 +217,7 @@ static __forceinline void** alloc_ptr_array(unsigned long long count) {
 }
 
 static __forceinline void free_ptr_array(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -228,7 +229,7 @@ struct PtrElem {
         return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete[](void* ptr) noexcept {
-        MemoryManager::Instance().Deallocate(ptr, false);
+        FreeGameBlock(ptr);
     }
 };
 
@@ -246,7 +247,7 @@ struct PtrList {
         return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* ptr) noexcept {
-        MemoryManager::Instance().Deallocate(ptr, false);
+        FreeGameBlock(ptr);
     }
 };
 
@@ -700,7 +701,7 @@ LABEL_18:
     }
     newData[((PtrArr*)this->actorEffects)->count] = item;
     void* oldData /* src: GUESS (high) */ = ((PtrArr*)this->actorEffects)->data;
-    MemoryManager::Instance().Deallocate(oldData, false);
+    FreeGameBlock(oldData);
     ((PtrArr*)this->actorEffects)->data = newData;
     ++((PtrArr*)this->actorEffects)->count;
     return true;
@@ -829,7 +830,7 @@ bool TESSpellList::AddSpell_1401f1740(void* item__p) {
     }
     newEntries[self->sub->count] = item;
     Opaque_1401f1740_oldEntries* oldEntries = (Opaque_1401f1740_oldEntries*)self->sub->data;  // src: GUESS (medium)
-    MemoryManager::Instance().Deallocate(oldEntries, false);
+    FreeGameBlock(oldEntries);
     self->sub->data = newEntries;
     ++self->sub->count;
     return true;

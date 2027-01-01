@@ -12,6 +12,7 @@
 #include "types/BSISoundCategory.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_140329870_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -84,31 +85,6 @@ static_assert(sizeof(Struct_140329820_child) == 0x38, "Struct_140329820_child la
 }
 
 namespace {
-// Struct_140329870_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140329870_obj {
-    unsigned char _pad_0[0x10];
-    Struct_140329870_owner* formFlags;  // 10  src: GUESS (low) (field of BGSSoundCategory)
-    unsigned char _pad_18[0x4];
-    unsigned short volumeMultiplier;  // 1C  src: GUESS (medium)
-    unsigned char _pad_1E[0x2];
-    float volume;  // 20  src: GUESS (low)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_140329870_obj) == 0x28, "Struct_140329870_obj layout");
-}
-
-namespace {
-// Struct_140329920_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140329920_self {
-    unsigned char _pad_0[0x10];
-    Struct_140329920_child* formFlags;  // 10  src: GUESS (low) (field of BGSSoundCategory)
-    unsigned char _pad_18[0xC];
-    float frequencyMultiplier;  // 24  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140329920_self) == 0x28, "Struct_140329920_self layout");
-}
-
-namespace {
 // Struct_140329980_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140329980_self {
     unsigned char _pad_0[0x10];
@@ -132,16 +108,6 @@ struct Struct_1403299f0_a1 {
 static_assert(sizeof(Struct_1403299f0_a1) == 0x20, "Struct_1403299f0_a1 layout");
 }
 
-namespace {
-// Struct_140329a30_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140329a30_base {
-    unsigned char _pad_0[0x10];
-    Struct_140329820_child* linked;      // 10  src: GUESS (low)
-    char stateFlags;                         // 18  src: GUESS (medium)
-    unsigned char _pad_19[0x7];
-};
-static_assert(sizeof(Struct_140329a30_base) == 0x20, "Struct_140329a30_base layout");
-}
 extern "C" long long* TESForm_ctor(long long* self);  // 1401e3020
 extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 struct BSStringPool__Entry;
@@ -399,11 +365,11 @@ long long BGSSoundCategory::InitItemImpl_140329640() {
 // sub_140329820: compare (this-0x30 ? this : null) against a2; else forward to the embedded object's vfunc+8
 bool BGSSoundCategory::Matches(char* category /* src: GUESS (medium) */) {
     SKD_FN(140329820);
-    char* outer = ((char*)this) - 0x30;  // src: GUESS (low)
-    char* selfOrNull = outer ? ((char*)this) : (char*)0;  // src: GUESS (low)
+    const WholeObject<BGSSoundCategory, 0x30> self(this);  // called through the BSISoundCategory part at 30
+    char* selfOrNull = self ? ((char*)this) : (char*)0;  // src: GUESS (low)
     if (selfOrNull == category)
         return true;
-    Struct_140329820_child* child = (Struct_140329820_child*)*(char**)&this->formFlags;  // src: GUESS (low)
+    Struct_140329820_child* child = (Struct_140329820_child*)self->parentCategory;  // src: GUESS (low)
     if (!child)
         return false;
     bool matched = ((BSISoundCategory*)&child->soundCategory)->Matches(category);  // src: GUESS (high) [retyped vcall BSISoundCategory: GUESS (confidence: medium), read off the code]
@@ -415,18 +381,17 @@ bool BGSSoundCategory::Matches(char* category /* src: GUESS (medium) */) {
 // sub_140329870  name: BGSSoundCategory::GetCategoryVolume  // src: COMMONLIB (vtable slot 0x2: [[nodiscard]] virtual float GetCategoryVolume() const = 0)
 float BGSSoundCategory::GetCategoryVolume_140329870() {
     SKD_FN(140329870);
-    BSISoundCategory* self /* src: GUESS (high) */ = (BSISoundCategory*)(void*)this;
-    Struct_140329870_obj* obj = (Struct_140329870_obj*)self;  // src: GUESS (medium)
+    const WholeObject<BGSSoundCategory, 0x30> self(this);  // called through the BSISoundCategory part at 30
     float categoryVolume;  // src: GUESS (medium)
     // Owner, when present, supplies the volume through its embedded interface at +0x30.
-    Struct_140329870_owner* owner = obj->formFlags;  // src: GUESS (low)
+    Struct_140329870_owner* owner = (Struct_140329870_owner*)self->parentCategory;  // src: GUESS (low)
     if (owner) {
         float ownerVolume = ((BSISoundCategory*)&owner->soundCategory)->GetCategoryVolume();  // src: GUESS (low)
         categoryVolume = ownerVolume;
     } else {
         categoryVolume = kFloat_1_copy10;
     }
-    return ((float)obj->volumeMultiplier * kFloat_1p525902em5) * obj->volume * categoryVolume;
+    return ((float)self->staticMult * kFloat_1p525902em5) * self->volumeMult * categoryVolume;
 }
 
 // sub_140329920  name: BGSSoundCategory::GetCategoryFrequency  // src: COMMONLIB (vtable slot 0x4: [[nodiscard]] virtual float GetCategoryFrequency() const = 0)
@@ -434,21 +399,21 @@ float BGSSoundCategory::GetCategoryVolume_140329870() {
 // The shown BGSSoundCategory header does not match the offsets used here (0x10, 0x24), so raw offsets stay.
 float BGSSoundCategory::GetCategoryFrequency_140329920() {
     SKD_FN(140329920);
-    Struct_140329920_self* self = (Struct_140329920_self*)this;
-    Struct_140329920_child* child = self->formFlags;  // src: GUESS (medium) pointer at +0x10, null-checked before use
+    const WholeObject<BGSSoundCategory, 0x30> self(this);  // called through the BSISoundCategory part at 30
+    Struct_140329920_child* child = (Struct_140329920_child*)self->parentCategory;  // src: GUESS (medium) pointer at +0x10, null-checked before use
     if (!child)
-        return kFloat_1_copy10 * self->frequencyMultiplier;
-    return ((BSISoundCategory*)&child->soundCategory)->GetCategoryFrequency() * self->frequencyMultiplier;
+        return kFloat_1_copy10 * self->frequencyMult;
+    return ((BSISoundCategory*)&child->soundCategory)->GetCategoryFrequency() * self->frequencyMult;
 }
 
 // sub_140329980  name: BGSSoundCategory::GetCategoryAttenuation  // src: COMMONLIB (vtable slot 0x6: [[nodiscard]] virtual std::uint16_t GetCategoryAttenuation() const = 0)
 int BGSSoundCategory::GetCategoryAttenuation_140329980() {
     SKD_FN(140329980);
-    BGSSoundCategory* self = (BGSSoundCategory*)((char*)this - 0x30);  // `this` is the BSISoundCategory part  // raw offsets kept: header layout does not match these accesses
+    const WholeObject<BGSSoundCategory, 0x30> self(this);  // called through the BSISoundCategory part at 30
     // flag bits 0-1 set: return the fixed default of 4000
     if ((*(unsigned char*)&self->stateFlags & 3) != 0)
         return 0xFA0;
-    Struct_140329980_parent* parent = (Struct_140329980_parent*)(*(void**)(uint32_t*)&self->parentCategory);  // src: GUESS (medium)
+    Struct_140329980_parent* parent = (Struct_140329980_parent*)self->parentCategory;  // src: GUESS (medium)
     short parentAttenuation;  // src: GUESS (low)
     if (parent) {
         // slot 6 of the sub-object at parent+0x30 (GetCategoryAttenuation)
@@ -456,7 +421,7 @@ int BGSSoundCategory::GetCategoryAttenuation_140329980() {
     } else {
         parentAttenuation = 0;
     }
-    unsigned short total = (*(unsigned short*)(uint8_t*)&self->attenuation) + parentAttenuation;  // src: GUESS (medium)
+    unsigned short total = self->attenuation + parentAttenuation;  // src: GUESS (medium)
     // clamp to the maximum of 10000 (0x2710)
     if (total <= 0x2710u)
         return total;
@@ -468,9 +433,9 @@ int BGSSoundCategory::GetCategoryAttenuation_140329980() {
 // sub_1403299f0: returns true if flag bit 1 at +0x18 is set, else queries the object at [+0x10]+0x30 via vfunc +0x40.
 bool BGSSoundCategory::CategoryPaused_1403299f0() {
     SKD_FN(1403299f0);
-    BGSSoundCategory* categoryData = (BGSSoundCategory*)((char*)this - 0x30);  // `this` is the BSISoundCategory part
-    if (!((*(unsigned char*)&categoryData->stateFlags >> 1) & 1)) {
-        Opaque_1403299f0_p* p = (Opaque_1403299f0_p*)(*(void**)(uint32_t*)&categoryData->parentCategory);
+    const WholeObject<BGSSoundCategory, 0x30> self(this);  // called through the BSISoundCategory part at 30
+    if (!((*(unsigned char*)&self->stateFlags >> 1) & 1)) {
+        Opaque_1403299f0_p* p = (Opaque_1403299f0_p*)self->parentCategory;
         if (!p)
             return false;
         BSISoundCategory* obj = (BSISoundCategory*)((Struct_1403299f0_p*)p)->soundCategory;  // src: GUESS (confidence: medium) (read off the code: obj -> BSISoundCategory)
@@ -484,10 +449,9 @@ bool BGSSoundCategory::CategoryPaused_1403299f0() {
 // sub_140329a30: returns true if this->flags18 bit0 set, else calls vslot 0x50 on this->ptr10+0x30 (null -> false).
 bool BGSSoundCategory::CategoryMute_140329a30() {
     SKD_FN(140329a30);
-    BSISoundCategory* self = (BSISoundCategory*)(void*)this;
-    Struct_140329a30_base* base = (Struct_140329a30_base*)self;  // src: GUESS (medium) raw byte view of self; offsets don't match BGSSoundCategory members
-    if (!(base->stateFlags & 1)) {
-        Struct_140329820_child* linked = base->linked;  // src: GUESS (low) pointer stored at +0x10
+    const WholeObject<BGSSoundCategory, 0x30> self(this);  // called through the BSISoundCategory part at 30
+    if (!(*(char*)&self->stateFlags & 1)) {
+        Struct_140329820_child* linked = (Struct_140329820_child*)self->parentCategory;  // src: GUESS (low) pointer stored at +0x10
         if (!linked)
             return false;
         if (!(*(unsigned char (**)(void*))(linked->soundCategory)->unk50)(&linked->soundCategory))  // src: GUESS (low) vslot 0x50 = slot 0x0A
@@ -540,11 +504,11 @@ long long BGSSoundCategory::LoadVolumeFromSettings() {
 // Sets the category's volume. A category that appears in the audio menu also passes the value on to its slider setting.
 void BGSSoundCategory::SetCategoryVolume_1403298d0(float volume) {
     SKD_FN(1403298d0);
-    SoundCategoryPart* self = (SoundCategoryPart*)this;
-    self->volume = volume;
+    const WholeObject<BGSSoundCategory, 0x30> self(this);  // called through the BSISoundCategory part at 30
+    self->volumeMult = volume;
     if (!(self->flags & kShowOnMenu))
         return;
-    const BGSSoundCategory* category = (const BGSSoundCategory*)((char*)self - kPartOffset);
+    const BGSSoundCategory* category = (const BGSSoundCategory*)((char*)this - kPartOffset);
     AudioPrefSetting* setting = nullptr;
     if (((unsigned char (*)(int categoryID, void* setting))GetSliderSettingFor)(category->formID, &setting) && setting)
         setting->value = volume;

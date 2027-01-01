@@ -400,7 +400,6 @@ NiObject* BSProceduralLightningController::CreateClone(void* cloning__p /* src: 
 }
 
 // sub_140ffc810  name: BSProceduralLightningController::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_140ffc810: init-call on a1, nine sub_140ee50f0(a2) calls, then field-offset calls and a final tail call.
 void BSProceduralLightningController::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140ffc810);
     // Base class LoadBinary first, then the nine-step stream read loop.
@@ -417,10 +416,9 @@ void BSProceduralLightningController::LoadBinary(NiStream* stream /* src: GUESS 
 }
 
 // sub_140ffc880  name: BSProceduralLightningController::LinkObject  // src: COMMONLIB (vtable slot 0x19: void LinkObject(NiStream& a_stream) override)
-__int64 BSProceduralLightningController::LinkObject_140ffc880(NiStream* stream /* src: GUESS (high) */) {
+void BSProceduralLightningController::LinkObject_140ffc880(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140ffc880);
     this->NiTimeController::LinkObject(stream);
-    // Fill nine interpolator slots; vtable is read before each fetch, as in the original order.
     for (unsigned short slot = 0; slot < 9; ++slot) {  // src: GUESS (high)
         const BSProceduralLightningController_vtbl* vt = (*(const BSProceduralLightningController_vtbl**)this);
         NiInterpolator* interp = (NiInterpolator*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium)
@@ -436,10 +434,9 @@ __int64 BSProceduralLightningController::LinkObject_140ffc880(NiStream* stream /
         if (oldRef) {
             long prevCount = _InterlockedExchangeAdd(oldRef + 2, -1);  // src: GUESS (medium)
             if (prevCount == 1)
-                return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)oldRef)->DeleteThis)(oldRef);
+                { ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)oldRef)->DeleteThis)(oldRef); return; }
         }
     }
-    return (__int64)newInterp;
 }
 
 // sub_140ffc920  name: BSProceduralLightningController::RegisterStreamables  // src: COMMONLIB (vtable slot 0x1a: bool RegisterStreamables(NiStream& a_stream) override)
@@ -465,7 +462,6 @@ unsigned int BSProceduralLightningController::RegisterStreamables_140ffc920(NiSt
 }
 
 // sub_140ffc9c0  name: BSProceduralLightningController::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_140ffc9c0: init base, 9 vcalls over a1+0x108, two helper calls, final vcall on a1+0x100.
 void BSProceduralLightningController::SaveBinary(NiStream* arStream /* name src: FO4_PDB */) {
     SKD_FN(140ffc9c0);
     // base class save first

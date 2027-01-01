@@ -75,7 +75,7 @@ struct Opaque_1410b7670_a3;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void sub_1410b7670(hkHingeLimitsConstraintCinfo* self /* src: GUESS (medium) */, void* oldData /* src: GUESS (medium) */, Opaque_1410b7670_a3* cloneOpts /* src: GUESS (medium) */) {
     char* tls = (char*)((void**)__readgsqword(0x58))[g_tls_index];
     TagScope g(tls);
-    Struct_1410b7670_v6* unk08 = (Struct_1410b7670_v6*)self->unk08;
+    Struct_1410b7670_v6* unk08 = (Struct_1410b7670_v6*)self->constraintData;
     Struct_1410b7670_v2* hingeLimitsData = (Struct_1410b7670_v2*)oldData;
     if (!oldData) {
         hkMemoryRouter* t = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

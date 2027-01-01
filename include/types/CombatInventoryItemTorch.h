@@ -71,7 +71,7 @@ struct CombatInventoryItemTorch : public CombatInventoryItem {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CombatInventoryItemTorch* Construct(TESObjectLIGH* baseArgs /* src: GUESS (low) */, float baseScore /* src: GUESS (low) */, float initValue /* src: GUESS (low) */);           // sub_14082e2a0
     SKD_METHOD float GetFuelPercent(CombatController* self__p); // sub_14082e360
-    SKD_METHOD CombatInventoryItemTorch* CreateFromCII(); // sub_14082e4e0
+    __declspec(noinline) CombatInventoryItemTorch* CreateFromCII(); // sub_14082e4e0
     SKD_METHOD unsigned int CheckBusy(CombatController* obj__p /* src: GUESS (medium) */);        // sub_14082e580
     SKD_METHOD bool CheckShouldEquip(CombatController* a2__p);     // sub_14082e640
     SKD_METHOD void* LoadGame_14082e780(BGSLoadGameBuffer* buf /* src: GUESS (high) */); // sub_14082e780

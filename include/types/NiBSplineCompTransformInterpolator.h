@@ -132,10 +132,10 @@ struct NiBSplineCompTransformInterpolator {
     virtual bhkRigidBody* AsBhkRigidBody();             // slot 015
     virtual bhkLimitedHingeConstraint* AsBhkLimitedHingeConstraint(); // slot 016
     virtual SKD_METHOD void* CreateClone(__int64 cloningProcess /* src: GUESS (medium) */); // slot 017  sub_140f798f0
-    virtual SKD_METHOD int LoadBinary(NiStream* stream /* src: GUESS (high) */); // slot 018  sub_140f79a80
+    virtual SKD_METHOD void LoadBinary(NiStream* stream /* src: GUESS (high) */); // slot 018  sub_140f79a80
     virtual void LinkObject(NiStream* stream);          // slot 019
     virtual bool RegisterStreamables(NiStream* stream); // slot 01A
-    virtual SKD_METHOD int SaveBinary(NiStream* kStream /* name src: FO4_PDB */); // slot 01B  sub_140f79b10
+    virtual SKD_METHOD void SaveBinary(NiStream* kStream /* name src: FO4_PDB */); // slot 01B  sub_140f79b10
     virtual SKD_METHOD char IsEqual(NiBSplineCompTransformInterpolator* pkObject /* name src: FO4_PDB */); // slot 01C  sub_140f79b70
     virtual void ProcessClone(void* cloning);           // slot 01D
     virtual void PostLinkObject(NiStream* stream);      // slot 01E

@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <string.h>
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_141296fb0_mem: an object the code only passes on; src: SHAPE (class not known)
@@ -286,7 +287,7 @@ extern "C" uint64_t sub_141296fb0(Struct_141296fb0_a1* mod /* src: GUESS (low) *
                     }
                 }
                 if (oldBuf != buf && oldBuf) {
-                    MemoryManager::Instance().Deallocate(oldBuf, false);
+                    FreeGameBlock(oldBuf);
                 }
             }
 

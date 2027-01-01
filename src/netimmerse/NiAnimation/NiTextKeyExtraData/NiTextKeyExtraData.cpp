@@ -15,6 +15,7 @@
 #include "types/NiObject.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140f88ad0_a0_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -126,9 +127,10 @@ NiTextKeyExtraData* NiTextKeyExtraData::CreateClone(char* cloneCtx /* src: GUESS
     return clone;  // src: GUESS (low)
 }
 
+MADE_BY_ARRAY(Element_140f88f40, 0x10, 140f88f40, 140f985c0);
+
 // sub_140f88ad0  name: NiTextKeyExtraData::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-// sub_140f88ad0: query a count via a2+0x298 vtable, allocate a 16-byte-record array, construct each via sub_140f98660, store array/count to a1.
-unsigned long long NiTextKeyExtraData::LoadBinary_140f88ad0(NiStream* stream /* src: GUESS (high) */) {
+void NiTextKeyExtraData::LoadBinary_140f88ad0(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f88ad0);
     this->NiExtraData::LoadBinary(stream);
     uint32_t keyCount;  // src: GUESS (medium) count read from the stream
@@ -139,22 +141,8 @@ unsigned long long NiTextKeyExtraData::LoadBinary_140f88ad0(NiStream* stream /* 
     if (keyCount) {
         size_t count = keyCount;  // src: GUESS (medium) element count
         readSize = keyCount;
-        u64 hi;  // src: GUESS (low) high half of 128-bit product
-        uint64_t lo = _umul128(0x10, count, &hi);
-        u64 byteCount = hi ? ~0ULL : lo;  // src: GUESS (medium) saturated byte size
-        u64 allocSize = byteCount + 8;  // src: GUESS (medium) includes count header
-        if (allocSize < byteCount) allocSize = ~0ULL;
-        Struct_140f88ad0_block* block = (Struct_140f88ad0_block*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium) allocation
         unsigned i = 0;  // src: GUESS (medium) element index
-        char* keys;  // src: GUESS (medium) element array base
-        if (block) {
-            block->count = count;
-            keys = (char*)&block->keys;
-            EHVectorConstructorIterator(keys, i + 0x10, count, sub_140f88f40,
-                                        reinterpret_cast<void(__cdecl*)(void*)>(BSFixedString_Release_AtOffset_0x8));
-        } else {
-            keys = nullptr;
-        }
+        char* keys = (char*)new made::Element_140f88f40[count];  // src: GUESS (medium) element array base
         returnValue = keyCount;
         if (keyCount) {
             do {
@@ -166,7 +154,6 @@ unsigned long long NiTextKeyExtraData::LoadBinary_140f88ad0(NiStream* stream /* 
         this->numKeys = returnValue;
         this->keys = keys;
     }
-    return returnValue;  // src: GUESS (low)
 }
 
 // sub_140f88c20  name: NiTextKeyExtraData::RegisterStreamables  // src: FO4_PDB (NiTextKeyExtraData::RegisterStreamables, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.922), agrees with candidate rank 1)
@@ -184,7 +171,6 @@ bool NiTextKeyExtraData::RegisterStreamables_140f88c20(NiStream* stream /* name 
 }
 
 // sub_140f88c90  name: NiTextKeyExtraData::SaveBinary  // src: FO4_PDB (NiTextKeyExtraData::SaveBinary, Diaphora partial match (Local affinity, ratio 0.802), agrees with candidate rank 1)
-// sub_140f88c90: init a1 via sub_140ef9920, call a2->[0x2A0] fn-ptr accumulating count, then visit each 16-byte entry of a1 array.
 void NiTextKeyExtraData::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f88c90);
     this->NiExtraData::SaveBinary(stream);

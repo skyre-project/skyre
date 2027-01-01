@@ -4,13 +4,13 @@
 // Thunk: forwards (this+8, ((char*)&sub_140cd34f0), true) to sub_140cd1a50 and returns its result.
 namespace {
 }
-extern "C" long long BSTHashMap_Clear(char* self, char* desc, bool flag);  // 140cd1a50
-extern "C" void EmptyFunction_d34f0(void*, void*);  // 140cd34f0
+extern "C" long long BSTHashMap_Clear(char* self, char* desc, bool flag) throw(...);  // 140cd1a50
+extern "C" void EmptyFunction_d34f0(void*, void*) throw(...);  // 140cd34f0
 
 // sub_140cd22e0  name: BSAudioEntryTable::~BSAudioEntryTable  // src: GUESS (confidence: medium) (clears the table at +8 with BSAudioEntryTable_Clear and an entry destructor)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Thunk: forwards (this+8, ((char*)&sub_140cd34f0), true) to sub_140cd1a50 and returns its result.
-long long BSAudioEntryTable::Destruct_140cd22e0() {
+long long BSAudioEntryTable::Destruct_140cd22e0() noexcept {
     SKD_FN(140cd22e0);
     BSAudioEntryTable* table = this;
     try {

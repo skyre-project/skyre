@@ -11,6 +11,7 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "second_base.h"
 #include <intrin.h>
 
 namespace {
@@ -96,9 +97,9 @@ TESForm* MovementHandlerAgentStairsHelper::ResolveAgentCharacter() {
 // sub_1407a67b0: updates a float field (min 5.0 clamp) on an object, toggling a flag via vtable calls
 void MovementHandlerAgentStairsHelper::UpdateSmallDelta(void** arUpdateData /* name src: FO4_PDB */) {
     SKD_FN(1407a67b0);
-    MovementHandlerAgentStairsHelper* self /* src: GUESS (medium) */ = this;
+    const WholeObject<MovementHandlerAgentStairsHelper, 0x18> self(this);  // called through the IMovementHandlerAgent part at 18
     bool isActive = false;  // src: GUESS (medium) set when the referenced object passes the check below
-    Opaque_1407a67b0_owner* owner = (Opaque_1407a67b0_owner*)(*(void**)&self->_refCount);  // src: GUESS (medium) object at self+0x8
+    Opaque_1407a67b0_owner* owner = (Opaque_1407a67b0_owner*)self->actor;  // src: GUESS (medium) object at self+0x8
     if (owner) {
         Struct_1407a67b0_resolved* resolved = (Struct_1407a67b0_resolved*)Actor_GetCharController((char*)owner);  // src: GUESS (medium) object resolved from owner
         if (resolved) {
@@ -106,7 +107,7 @@ void MovementHandlerAgentStairsHelper::UpdateSmallDelta(void** arUpdateData /* n
                 isActive = true;
         }
     }
-    IMovementControllerRegisterInterface* comp = (IMovementControllerRegisterInterface*)self->movementState;  // src: GUESS (medium) component at self+0x10
+    IMovementControllerRegisterInterface* comp = (IMovementControllerRegisterInterface*)*(IMovementState**)&self->_pad_28;  // src: GUESS (medium) component at self+0x10
     if (comp) {
         char* child = (char*)comp->GetInterface_3(IMovementSetStaticAvoider_TypeString);  // src: GUESS (low) child looked up by key DAT_143350b10
         if (child)
@@ -117,7 +118,7 @@ void MovementHandlerAgentStairsHelper::UpdateSmallDelta(void** arUpdateData /* n
         float targetValue = ((Struct_1407a67b0_arUpdateData*)(*arUpdateData))->speed;  // src: GUESS (medium) float field at +0x4c
         if (targetValue >= *(float*)kFloat_5_copy2 && targetValue < *(float*)fMinStairSpeed_Pathfinding)  // src: GUESS (low) lower bound at DAT_141b5be6c
             *(float*)((char*)*arUpdateData + 0x4c) = *(float*)fMinStairSpeed_Pathfinding;
-        IMovementControllerRegisterInterface* comp2 = (IMovementControllerRegisterInterface*)self->movementState;  // src: GUESS (medium) same component, re-read
+        IMovementControllerRegisterInterface* comp2 = (IMovementControllerRegisterInterface*)*(IMovementState**)&self->_pad_28;  // src: GUESS (medium) same component, re-read
         if (comp2) {
             char* child2 = (char*)comp2->GetInterface_3(IMovementQueryStaticAvoider_TypeString);  // src: GUESS (low) second child looked up by key DAT_143350b18
             if (child2) {

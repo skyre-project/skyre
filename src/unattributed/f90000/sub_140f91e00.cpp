@@ -6,13 +6,12 @@
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
-
 
 extern "C" void operator_delete_array_sized(void* block);  // 1415a7f50: operator delete[]
 extern "C" char* ReturnArgument_920e0(char* a /* src: GUESS (low) */);  // 140f920e0
 extern "C" void EmptyFunction_920f0(void* a /* src: GUESS (low) */);  // 140f920f0
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr /* src: GUESS (medium) */, unsigned long long size /* src: GUESS (medium) */, unsigned long long count /* src: GUESS (medium) */, void(__cdecl* ctor)(void*) /* src: GUESS (medium) */, void(__cdecl* dtor)(void*) /* src: GUESS (medium) */);  // 1415a7fc4
 
 namespace {
 struct Elem {
@@ -26,21 +25,9 @@ struct Elem {
 };
 }
 
+MADE_BY_ARRAY(Element_140f920e0, 0x8, 140f920e0, 140f920f0);
+
 // Allocates a count header followed by count 8-byte keys; returns the key array (after the header).
-extern "C" void* sub_140f91e00(unsigned int elemCount /* src: GUESS (medium) */) {
-    unsigned long long count64 = elemCount;  // src: GUESS (medium) widened copy of the count
-    u64 hi = 0;  // src: GUESS (low) unused upper half, kept for the codegen
-    u64 byteCount = 8ULL * count64;  // src: GUESS (medium) 8 bytes per key
-    if ((count64 >> 61) != 0)  // overflow guard: saturate on multiply overflow
-        byteCount = ~0ULL;
-    unsigned __int64 allocSize = byteCount + 8ULL;  // src: GUESS (medium) plus the header
-    if (allocSize < byteCount)
-        allocSize = ~0ULL;
-    unsigned long long* header = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
-    if (!header)
-        return nullptr;
-    *header = count64;
-    void* elements = header + 1;  // src: GUESS (medium) keys start right after the header
-    EHVectorConstructorIterator(elements, 8, count64, (void(__cdecl*)(void*)) & ReturnArgument_920e0, &EmptyFunction_920f0);  // src: GUESS (low)
-    return elements;  // src: GUESS (low)
+extern "C" void* sub_140f91e00(unsigned int elemCount /* src: GUESS (medium) */) throw(...) {
+    return new made::Element_140f920e0[elemCount];
 }

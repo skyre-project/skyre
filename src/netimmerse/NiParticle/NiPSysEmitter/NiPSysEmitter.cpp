@@ -37,12 +37,6 @@ static_assert(sizeof(Struct_140fa03b0_vertices_el) == 0xC, "Struct_140fa03b0_ver
 }
 
 extern "C" void NiColorA_LoadBinary_f31c0(void* color /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */);  // 140ef31c0
-namespace {
-typedef int (*StreamFn)(void*, void*, int, int*, int);
-__forceinline int Call4(char* o, char* d, int* p) {
-    return ((StreamFn)((NiBinaryStream*)o)->_readFn)(o, d, 4, p, 1);
-}
-}
 extern "C" void NiColorA_SaveBinary_f32b0(float* value /* src: GUESS (low) */, NiStream* niStream);  // 140ef32b0
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 extern "C" __int64 NiParticleSystem_InitializeNewParticle(NiParticleSystem* self, unsigned short w, void* p);  // 140f999c0
@@ -87,67 +81,29 @@ unsigned int NiPSysEmitter::CopyMembers(char* dst /* src: GUESS (medium) */, voi
 }
 
 // sub_140f9fe30  name: NiPSysEmitter::LoadBinary  // src: FO4_PDB (NiPSysEmitter::LoadBinary, vttail_end sim 0.69)
-// sub_140f9fe30: serializes a block of 4-byte fields from a1 through the stream at a2+0x298, with a version-gated field.
+// the speed, direction, colour, size and life span of new particles
 void NiPSysEmitter::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f9fe30);
-    int size;  // src: GUESS (medium)  // 4-byte field size passed to the stream
     this->NiPSysModifier::LoadBinary(stream);
-    NiBinaryStream* ioStr1 = stream->iStr;  // src: GUESS (low)
-    size = 4;
-    int written1 = Call4((char*)ioStr1, (char*)&this->speed, &size);  // src: GUESS (low)
-    size = 4;
-    *(int*)&ioStr1->_absoluteCurrentPos += written1;
-
-    NiBinaryStream* ioStr2 = stream->iStr;  // src: GUESS (low)
-    int written2 = Call4((char*)ioStr2, (char*)&this->speedVar, &size);  // src: GUESS (low)
-    size = 4;
-    *(int*)&ioStr2->_absoluteCurrentPos += written2;
-
-    NiBinaryStream* ioStr3 = stream->iStr;  // src: GUESS (low)
-    int written3 = Call4((char*)ioStr3, (char*)&this->declination, &size);  // src: GUESS (low)
-    size = 4;
-    *(int*)&ioStr3->_absoluteCurrentPos += written3;
-
-    NiBinaryStream* ioStr4 = stream->iStr;  // src: GUESS (low)
-    int written4 = Call4((char*)ioStr4, (char*)&this->declinationVar, &size);  // src: GUESS (low)
-    size = 4;
-    *(int*)&ioStr4->_absoluteCurrentPos += written4;
-
-    NiBinaryStream* ioStr5 = stream->iStr;  // src: GUESS (low)
-    int written5 = Call4((char*)ioStr5, (char*)&this->planarAngle, &size);  // src: GUESS (low)
-    size = 4;
-    *(int*)&ioStr5->_absoluteCurrentPos += written5;
-
-    NiBinaryStream* ioStr6 = stream->iStr;  // src: GUESS (low)
-    *(int*)&ioStr6->_absoluteCurrentPos += Call4((char*)ioStr6, (char*)&this->planarAngleVar, &size);
-
+    NiStreamLoadBinary(*stream, this->speed);
+    NiStreamLoadBinary(*stream, this->speedVar);
+    NiStreamLoadBinary(*stream, this->declination);
+    NiStreamLoadBinary(*stream, this->declinationVar);
+    NiStreamLoadBinary(*stream, this->planarAngle);
+    NiStreamLoadBinary(*stream, this->planarAngleVar);
     NiColorA_LoadBinary_f31c0(&this->initialColorR, stream);
-
-    NiBinaryStream* ioStr7 = stream->iStr;  // src: GUESS (low)
-    size = 4;
-    *(int*)&ioStr7->_absoluteCurrentPos += Call4((char*)ioStr7, (char*)&this->initialRadius, &size);
+    NiStreamLoadBinary(*stream, this->initialRadius);
 
     // version-gated field, present from NIF 20.0.0.2 onward
     if (stream->nifMaxVersion >= 0xA030002u) {
-        NiBinaryStream* ioStr8 = stream->iStr;  // src: GUESS (low)
-        size = 4;
-        *(int*)&ioStr8->_absoluteCurrentPos += Call4((char*)ioStr8, (char*)&this->radiusVar, &size);
+        NiStreamLoadBinary(*stream, this->radiusVar);
     }
 
-    NiBinaryStream* ioStr9 = stream->iStr;  // src: GUESS (low)
-    size = 4;
-    int written9 = Call4((char*)ioStr9, (char*)&this->lifeSpan, &size);  // src: GUESS (low)
-    size = 4;
-    *(int*)&ioStr9->_absoluteCurrentPos += written9;
-
-    NiBinaryStream* ioStr10 = stream->iStr;  // src: GUESS (low)
-    int result = Call4((char*)ioStr10, (char*)&this->lifeSpanVar, &size);  // src: GUESS (medium)
-    *(int*)&ioStr10->_absoluteCurrentPos += result;
-    return;
+    NiStreamLoadBinary(*stream, this->lifeSpan);
+    NiStreamLoadBinary(*stream, this->lifeSpanVar);
 }
 
 // sub_140fa0070  name: NiPSysEmitter::SaveBinary  // src: LE_MAP (?SaveBinary@NiPSysEmitter@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_140fa0070: six-field stream-read helper at a1+0x34..0x48, sub call at 0x4c, four more reads 0x5c..0x68.
 void NiPSysEmitter::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fa0070);
     this->NiPSysModifier::SaveBinary(stream);

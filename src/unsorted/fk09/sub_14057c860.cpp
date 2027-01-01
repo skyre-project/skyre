@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 struct MemoryManager;
@@ -48,7 +49,7 @@ extern "C" void* DAT_143204dd0;
 namespace {
 
 __forceinline void FreeOldStr(char* oldData) noexcept {
-    MemoryManager::Instance().Deallocate(oldData, false);
+    FreeGameBlock(oldData);
 }
 
 __forceinline void ClearBSString(char*& data, uint16_t& len, uint16_t& cap) {

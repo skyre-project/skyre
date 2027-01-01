@@ -4,6 +4,7 @@
 #include "types/NiRefObject.h"
 #include <windows.h>
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -73,6 +74,6 @@ extern "C" void sub_1411b3170(Struct_1411b3170_self* self /* src: GUESS (medium)
             self->objB = 0;
         }
         // one-time init guard for the manager; re-register self afterwards
-        MemoryManager::Instance().Deallocate(self, false);
+        FreeGameBlock(self);
     }
 }

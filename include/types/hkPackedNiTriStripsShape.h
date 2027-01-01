@@ -43,14 +43,14 @@ struct hkPackedNiTriStripsShape : public hkpShapeCollection {
 
     // flat union member was: const hkPackedNiTriStripsShape_vtbl* vtbl;    // classhdr: vtable access
 
-    unsigned char _pad_30[0x48];
-    void* meshData;                           // 78  // src: GUESS (confidence: medium) (holds triangle count and the table of sub parts)
-    unsigned char unk80[0x10];                // 80
-    float unk90;                              // 90
-    unsigned char _pad_94[0x4];
+    unsigned char _pad_30[0x68];
+    void* meshData;                           // 98  // src: GUESS (confidence: medium) (holds triangle count and the table of sub parts)
+    unsigned char scale[0x10];                // A0  // src: GUESS (confidence: high) (four floats the triangle's vertices are multiplied with)
+    float radius;                             // B0  // src: GUESS (confidence: high) (copied into the triangle shape's radius)
+    unsigned char _pad_B4[0x4];
 };
 
-static_assert(sizeof(hkPackedNiTriStripsShape) == 0x98, "hkPackedNiTriStripsShape layout");
+static_assert(sizeof(hkPackedNiTriStripsShape) == 0xB8, "hkPackedNiTriStripsShape layout");
 static_assert(offsetof(hkPackedNiTriStripsShape, memSizeAndFlags) == 0x08, "hkPackedNiTriStripsShape layout");
 static_assert(offsetof(hkPackedNiTriStripsShape, referenceCount) == 0x0A, "hkPackedNiTriStripsShape layout");
 static_assert(offsetof(hkPackedNiTriStripsShape, userData) == 0x10, "hkPackedNiTriStripsShape layout");
@@ -58,6 +58,6 @@ static_assert(offsetof(hkPackedNiTriStripsShape, type) == 0x18, "hkPackedNiTriSt
 // inherit.py: base hkpShapeContainer at 0x20 (was offsetof(hkPackedNiTriStripsShape, __vftable_hkpShapeContainer_); `inherit.py verify` checks it)
 static_assert(offsetof(hkPackedNiTriStripsShape, disableWelding) == 0x28, "hkPackedNiTriStripsShape layout");
 static_assert(offsetof(hkPackedNiTriStripsShape, collectionType) == 0x29, "hkPackedNiTriStripsShape layout");
-static_assert(offsetof(hkPackedNiTriStripsShape, meshData) == 0x78, "hkPackedNiTriStripsShape layout");
-static_assert(offsetof(hkPackedNiTriStripsShape, unk80) == 0x80, "hkPackedNiTriStripsShape layout");
-static_assert(offsetof(hkPackedNiTriStripsShape, unk90) == 0x90, "hkPackedNiTriStripsShape layout");
+static_assert(offsetof(hkPackedNiTriStripsShape, meshData) == 0x98, "hkPackedNiTriStripsShape layout");
+static_assert(offsetof(hkPackedNiTriStripsShape, scale) == 0xA0, "hkPackedNiTriStripsShape layout");
+static_assert(offsetof(hkPackedNiTriStripsShape, radius) == 0xB0, "hkPackedNiTriStripsShape layout");

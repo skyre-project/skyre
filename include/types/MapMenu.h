@@ -69,7 +69,11 @@ struct MapMenu : public IMenu, public BSTEventSinkT<MenuOpenCloseEvent>, public 
     clib::NiPoint3 cameraPickOrigin;          // 3055C  NiPoint3
     clib::NiPoint3 cameraPickDirection;       // 30568  NiPoint3
     clib::BSSoundHandle loopSoundHandle;      // 30574  BSSoundHandle  // src: GUESS (confidence: medium) (sound handle of the map loop, faded in when the menu opens)
-    uint64_t markerPickCountdown;             // 30580  std::uint64_t  // src: GUESS (confidence: medium) (set to 5 on a marker click, counted down by ExecutePick before placing)
+    uint32_t markerPickCountdown;             // 30580  std::uint32_t  // src: GUESS (confidence: medium) (set to 5 on a marker click, counted down by ExecutePick before placing)
+    uint8_t wasPlayerUnderwater;              // 30584  std::uint8_t  // src: GUESS (confidence: low) (the name its methods used for it)
+    uint8_t unk30585;                         // 30585  std::uint8_t  (set when the map of the world is shown)
+    uint8_t unk30586;                         // 30586  std::uint8_t  (set together with unk30585)
+    uint8_t unk30587;                         // 30587  std::uint8_t  (cleared when the map of the world is shown)
     uint32_t unk30588;                        // 30588  std::uint32_t
     bool controlsReady;                       // 3058C
     uint8_t hasPlayerMapPosition;             // 3058D  std::uint8_t  // src: GUESS (confidence: high) (result of MapCamera_GetPlayerMapPosition; gates centring on the player marker)

@@ -18,6 +18,7 @@
 #include "scatter_table_find.h"
 #include "skd_ints.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
+#include "second_base.h"
 
 namespace {
 // Struct_1414b5a10_base: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -427,6 +428,7 @@ __forceinline void Unwind(BSScript__Stack* stack) {
 // sub_1414b5a10: decrements refcount on an entry in a1+0x94a0 and detaches/cleans up when it reaches zero
 void BSScript__Internal__VirtualMachine::ReleaseObjectReference(char** objRef /* src: GUESS (medium) */) {
     SKD_FN(1414b5a10);
+    const WholeObject<BSScript__Internal__VirtualMachine, 0x10> self(this);  // called through the BSScript::IVMObjectBindInterface part at 10
     if (!*objRef)
         return;
 
@@ -434,13 +436,13 @@ void BSScript__Internal__VirtualMachine::ReleaseObjectReference(char** objRef /*
     bool shouldCleanup = true;
 
     {
-        SpinLockGuard lock1((unsigned*)&this->arrayTable.allocPad);
+        SpinLockGuard lock1((unsigned int*)&self->queuedUnbindLock);
         bool found = false;
-        unsigned count = *(unsigned*)&this->queuedUnbinds.data;
+        unsigned count = self->queuedUnbinds.size;
         for (unsigned i = 0; i < count; ++i) {
             if (found)
                 break;
-            char* base = *(char**)&this->arrayTable.entries;
+            char* base = (char*)self->queuedUnbinds.data;
             size_t off = (size_t)i << 4;
             char* entryPtr = *(char**)(base + off);
             found = (entryPtr == *objRef);
@@ -449,26 +451,26 @@ void BSScript__Internal__VirtualMachine::ReleaseObjectReference(char** objRef /*
                 ((Struct_1414b5a10_base*)((char*)base + off))->refCount = newRefs;
                 shouldCleanup = (newRefs == 0);
                 if (newRefs == 0) {
-                    char* arrBase = *(char**)&this->arrayTable.entries;
-                    if (*(unsigned*)&this->queuedUnbinds.data == 1) {
+                    char* arrBase = (char*)self->queuedUnbinds.data;
+                    if (self->queuedUnbinds.size == 1) {
                         if (arrBase) {
                             BSScript_Object_ReleaseHeld((void**)arrBase);
-                            *(unsigned*)&this->queuedUnbinds.data = 0;
+                            self->queuedUnbinds.size = 0;
                         }
                     } else {
                         BSScript_Object_ReleaseHeld((void**)(arrBase + off));
                         BSTArrayBase_MoveItems(
-                            (char*)&this->queuedUnbinds.data,
-                            *(char**)&this->arrayTable.entries,
+                            &self->queuedUnbinds.size,
+                            (char*)self->queuedUnbinds.data,
                             i,
                             i + 1,
-                            *(unsigned*)&this->queuedUnbinds.data - i - 1,
+                            self->queuedUnbinds.size - i - 1,
                             0x10);
-                        --*(unsigned*)&this->queuedUnbinds.data;
+                        --self->queuedUnbinds.size;
                     }
                 }
             }
-            count = *(unsigned*)&this->queuedUnbinds.data;
+            count = self->queuedUnbinds.size;
         }
     }
 
@@ -483,8 +485,8 @@ void BSScript__Internal__VirtualMachine::ReleaseObjectReference(char** objRef /*
                 refGuard.ptr = subObj;
             }
 
-            SpinLockGuard lock2((unsigned*)&this->profilePolicy);
-            Struct_1414b5a10_arr* arr = (Struct_1414b5a10_arr*)&this->objectTypeToTypeID.allocPad;
+            SpinLockGuard lock2((unsigned int*)&self->typeInfoLock);
+            Struct_1414b5a10_arr* arr = (Struct_1414b5a10_arr*)&self->typesToUnload;
             unsigned idx = 0xFFFFFFFF;
             unsigned arrSize = arr->arrSize;
             unsigned i = 0;
@@ -514,12 +516,12 @@ void BSScript__Internal__VirtualMachine::ReleaseObjectReference(char** objRef /*
 
         // sub_14148e250 = BSScript::Object::GetHandle
         unsigned long long key = (unsigned long long)BSScript_Object_GetHandle(*objRef);
-        BSScript__IObjectHandlePolicy* vobj = *(BSScript__IObjectHandlePolicy**)&this->errorLogger;
+        BSScript__IObjectHandlePolicy* vobj = self->handlePolicy;
         void* defVal = (void*)vobj->EmptyHandle();
         if ((void*)key != defVal) {
-            SpinLockGuard lock3((unsigned*)&this->frozenStacks);
+            SpinLockGuard lock3((unsigned int*)&self->attachedScriptsLock);
             SmallPtrArray smallArr;
-            if ((uint8_t)BSTHashMap_GetAt_ca280((char*)&this->frozenStacksCount, &key, (int*)&smallArr.size)) {
+            if ((uint8_t)BSTHashMap_GetAt_ca280((char*)&self->attachedScripts, &key, (int*)&smallArr.size)) {
                 bool removed = false;
                 unsigned i = 0;
                 unsigned n = smallArr.size;
@@ -539,15 +541,15 @@ void BSScript__Internal__VirtualMachine::ReleaseObjectReference(char** objRef /*
                         }
                     } while (i < n);
                     if (n)
-                        BSScatterTable_Insert_c5c50((char*)&this->attachedScriptsLock.owningThread, &key, &smallArr.size);
+                        BSScatterTable_Insert_c5c50(&self->attachedScripts.pad08, &key, &smallArr.size);
                     else
-                        BSTHashMap_Erase_ccd70((char*)&this->frozenStacksCount, &key);
+                        BSTHashMap_Erase_ccd70(&self->attachedScripts, &key);
                 } else {
-                    BSTHashMap_Erase_ccd70((char*)&this->frozenStacksCount, &key);
+                    BSTHashMap_Erase_ccd70(&self->attachedScripts, &key);
                 }
             }
             BSScript_Object_SetHandle(*objRef, defVal);
-            BSScript_PushBackObjectRef((char*)&this->attachedScripts.entries, (long long*)objRef);
+            BSScript_PushBackObjectRef((char*)&self->objectsAwaitingCleanup, (long long*)objRef);
         }
     }
 }
@@ -559,6 +561,7 @@ void BSScript__Internal__VirtualMachine::ReleaseObjectReference(char** objRef /*
 // when everything was written.
 unsigned int BSScript__Internal__VirtualMachine::Save(BSMemStorage* stream /* src: GUESS (high) */, char* ctx /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
     SKD_FN(1414b6850);
+    const WholeObject<BSScript__Internal__VirtualMachine, 0x18> self(this);  // called through the BSScript::IVMSaveLoadInterface part at 18
     unsigned short version = 6;
     if (*(char*)&stream->swapBytes)
         version = _rotr16(version, 8);
@@ -566,33 +569,32 @@ unsigned int BSScript__Internal__VirtualMachine::Save(BSMemStorage* stream /* sr
     if (r)
         return (unsigned int)(bool)(false);
 
-    BSScript__Internal__VirtualMachine* scriptInternalVirtualMachine = (BSScript__Internal__VirtualMachine*)(((char*)this) - 0x18);
-    long long* typeTable = (long long*)(((char*)this) + 0x94F0);
+    long long* typeTable = (long long*)&self->writeableTypeTable;
     Struct_1414b6850_v11* queueHead;
-    if (!flag && *(int*)(((char*)this) + 0x94B4) && *(int*)(((char*)this) + 0x94B8) && (queueHead = (Struct_1414b6850_v11*)*(long long*)(((char*)this) + 0x94C0)) != 0 &&
-        queueHead->unk38 && *(long long*)(((char*)this) + 0x94F0) != 0 &&
-        *(int*)(*(long long*)(((char*)this) + 0x94F0) + 0xC) != *(int*)(*(long long*)(((char*)this) + 0x94F0) + 0x10)) {
+    if (!flag && self->saveObjectCount && self->saveArrayCount && (queueHead = (Struct_1414b6850_v11*)*(long long*)&self->writableStringTable) != 0 &&
+        queueHead->unk38 && (long long)self->writeableTypeTable != 0 &&
+        *(int*)((long long)self->writeableTypeTable + 0xC) != *(int*)((long long)self->writeableTypeTable + 0x10)) {
     } else {
-        BSScript_Internal_VirtualMachine_PreSave((char*)scriptInternalVirtualMachine);
+        BSScript_Internal_VirtualMachine_PreSave((char*)self);
     }
-    bool written = WriteStringDeque((unsigned*)(((char*)this) + 0x94C0), stream);
+    bool written = WriteStringDeque((unsigned int*)self->writableStringTable, stream);
     if (!written) {
-        BSScript_ErrorLogger_PostError_99d90(*(char**)(((char*)this) + 0x68), "Failed to write string table for internal VM save data", 2);
+        BSScript_ErrorLogger_PostError_99d90((char*)self->errorLogger, "Failed to write string table for internal VM save data", 2);
     } else if (!(unsigned char)BSScript_Internal_WritableTypeTable_Write(typeTable, (long long)stream, ((char*)this))) {
         written = false;
-        BSScript_ErrorLogger_PostError_99d90(*(char**)(((char*)this) + 0x68), "Failed to write type table for internal VM save data", 2);
+        BSScript_ErrorLogger_PostError_99d90((char*)self->errorLogger, "Failed to write type table for internal VM save data", 2);
     }
 
-    char* l9388 = ((char*)this) + 0x9388;
+    char* l9388 = (char*)&self->attachedScriptsLock;
     BSRecursiveLock_Lock((unsigned*)l9388, 0);
-    char* l9300 = ((char*)this) + 0x9300;
+    char* l9300 = (char*)&self->runningStacksLock;
     BSRecursiveLock_Lock((unsigned*)l9300, 0);
-    char* l93e0 = ((char*)this) + 0x93E0;
+    char* l93e0 = (char*)&self->arraysLock;
     BSRecursiveLock_Lock((unsigned*)l93e0, 0);
 
     char stopped = 0;
-    if (written && BSScript_Internal_VirtualMachine_SaveObjectTable((char*)scriptInternalVirtualMachine, (char*)stream, ctx)) {
-        unsigned unk94D0 = scriptInternalVirtualMachine->saveArrayCount;
+    if (written && BSScript_Internal_VirtualMachine_SaveObjectTable((char*)self, (char*)stream, ctx)) {
+        unsigned unk94D0 = self->saveArrayCount;
         if (*(char*)&stream->swapBytes)
             unk94D0 = _byteswap_ulong(unk94D0);
         int e = wr((char*)stream, &unk94D0);
@@ -601,12 +603,12 @@ unsigned int BSScript__Internal__VirtualMachine::Save(BSMemStorage* stream /* sr
             Ctx3 arrayTableWriter;
             arrayTableWriter.a = stream;
             arrayTableWriter.b = this;
-            arrayTableWriter.c = scriptInternalVirtualMachine;
+            arrayTableWriter.c = self;
             arrayTableWriter.ok = 1;
             isEmpty = 1;
-            unsigned n = scriptInternalVirtualMachine->arrays.size;
+            unsigned n = self->arrays.size;
             if (n) {
-                long long* data = (long long*)scriptInternalVirtualMachine->arrays.data;
+                long long* data = (long long*)self->arrays.data;
                 long long* arraysEnd = data + n;
                 if (data != arraysEnd) {
                     do {
@@ -619,50 +621,50 @@ unsigned int BSScript__Internal__VirtualMachine::Save(BSMemStorage* stream /* sr
             }
         }
         if (isEmpty) {
-            unsigned nextStackID = scriptInternalVirtualMachine->nextStackID;
+            unsigned nextStackID = self->nextStackID;
             if (*(char*)&stream->swapBytes)
                 nextStackID = _byteswap_ulong(nextStackID);
             if (wr((char*)stream, &nextStackID) == 0 &&
-                !BSStream_WriteUInt32((char*)stream, scriptInternalVirtualMachine->allRunningStacks.capacity - scriptInternalVirtualMachine->allRunningStacks.free)) {
+                !BSStream_WriteUInt32((char*)stream, self->allRunningStacks.capacity - self->allRunningStacks.free)) {
                 Ctx2 stackTableWriter;
                 stackTableWriter.a = stream;
-                stackTableWriter.b = scriptInternalVirtualMachine;
+                stackTableWriter.b = self;
                 stackTableWriter.ok = 1;
-                BSScript_Internal_WriteStackTableFunctor_call((char*)SCATTER_BODY(&scriptInternalVirtualMachine->allRunningStacks), &stackTableWriter);
+                BSScript_Internal_WriteStackTableFunctor_call((char*)SCATTER_BODY(&self->allRunningStacks), &stackTableWriter);
                 if (stackTableWriter.ok) {
-                    if (BSScript_Internal_VirtualMachine_SaveObjects((char*)scriptInternalVirtualMachine, stream)) {
+                    if (BSScript_Internal_VirtualMachine_SaveObjects((char*)self, stream)) {
                         Ctx3 arraysWriter;
                         arraysWriter.a = stream;
                         arraysWriter.b = this;
-                        arraysWriter.c = scriptInternalVirtualMachine;
+                        arraysWriter.c = self;
                         arraysWriter.ok = 1;
-                        BSScript_Internal_WriteArraysFunctor_call((char*)&scriptInternalVirtualMachine->arrays, &arraysWriter);
+                        BSScript_Internal_WriteArraysFunctor_call((char*)&self->arrays, &arraysWriter);
                         if (arraysWriter.ok) {
                             Ctx5 stacksWriter;
                             stacksWriter.a = stream;
-                            stacksWriter.b = scriptInternalVirtualMachine->handlePolicy;
+                            stacksWriter.b = self->handlePolicy;
                             stacksWriter.c = this;
-                            stacksWriter.d = scriptInternalVirtualMachine;
-                            stacksWriter.e = scriptInternalVirtualMachine->stackCallbackSaveInterface;
+                            stacksWriter.d = self;
+                            stacksWriter.e = self->stackCallbackSaveInterface;
                             stacksWriter.ok = 1;
-                            BSScript_Internal_WriteStacksFunctor_call((char*)SCATTER_BODY(&scriptInternalVirtualMachine->allRunningStacks), &stacksWriter);
+                            BSScript_Internal_WriteStacksFunctor_call(SCATTER_BODY(&self->allRunningStacks), &stacksWriter);
                             if (stacksWriter.ok) {
                                 stopped = 1;
                             } else {
-                                vmerr((char*)scriptInternalVirtualMachine, "Unable to write stacks to save game");
+                                vmerr((char*)self, "Unable to write stacks to save game");
                             }
                         } else {
-                            vmerr((char*)scriptInternalVirtualMachine, "Unable to write arrays to save game");
+                            vmerr((char*)self, "Unable to write arrays to save game");
                         }
                     }
                 } else {
-                    vmerr((char*)scriptInternalVirtualMachine, "Unable to write stack table to save game");
+                    vmerr((char*)self, "Unable to write stack table to save game");
                 }
             } else {
-                vmerr((char*)scriptInternalVirtualMachine, "Unable to write stack table to save game");
+                vmerr((char*)self, "Unable to write stack table to save game");
             }
         } else {
-            vmerr((char*)scriptInternalVirtualMachine, "Unable to write array table to save game");
+            vmerr((char*)self, "Unable to write array table to save game");
         }
     }
     if (l93e0)
@@ -672,11 +674,11 @@ unsigned int BSScript__Internal__VirtualMachine::Save(BSMemStorage* stream /* sr
     if (l9388)
         unlock(l9388);
 
-    char* l1e8 = ((char*)this) + 0x1E8;
+    char* l1e8 = (char*)&self->funcQueueLock;
     BSRecursiveLock_Lock((unsigned*)l1e8, 0);
     char isMessagesWritten = 0;
     if (stopped) {
-        unsigned waitingFunctionMessages = scriptInternalVirtualMachine->uiWaitingFunctionMessages;
+        unsigned waitingFunctionMessages = self->uiWaitingFunctionMessages;
         if (*(char*)&stream->swapBytes)
             waitingFunctionMessages = _byteswap_ulong(waitingFunctionMessages);
         if (wr((char*)stream, &waitingFunctionMessages) == 0) {
@@ -684,18 +686,18 @@ unsigned int BSScript__Internal__VirtualMachine::Save(BSMemStorage* stream /* sr
             messageWriter.a = stream;
             messageWriter.b = this;
             messageWriter.ok = 1;
-            sub_1414c39f0(&scriptInternalVirtualMachine->funcMsgQueue, &messageWriter);
-            sub_1414c37e0((char*)&scriptInternalVirtualMachine->overflowFuncMsgs, &messageWriter);
+            sub_1414c39f0(&self->funcMsgQueue, &messageWriter);
+            sub_1414c37e0((char*)&self->overflowFuncMsgs, &messageWriter);
             if (messageWriter.ok)
                 isMessagesWritten = 1;
             else
-                vmerr((char*)scriptInternalVirtualMachine, "Failed to write function call/return message to save game");
+                vmerr((char*)self, "Failed to write function call/return message to save game");
         }
     }
     if (l1e8)
         unlock(l1e8);
 
-    char* l92d8 = ((char*)this) + 0x92D8;
+    char* l92d8 = (char*)&self->suspendQueueLock;
     BSRecursiveLock_Lock((unsigned*)l92d8, 0);
     char isSuspendWritten = 0;
     if (isMessagesWritten) {
@@ -703,61 +705,61 @@ unsigned int BSScript__Internal__VirtualMachine::Save(BSMemStorage* stream /* sr
         suspendWriter.a = stream;
         suspendWriter.b = this;
         suspendWriter.ok = 1;
-        unsigned suspendCount = ((Struct_1414b6850_stacksToSuspend*)scriptInternalVirtualMachine->stacksToSuspend)->count + ((Struct_1414b6850_stacksToSuspendOverflow*)scriptInternalVirtualMachine->stacksToSuspendOverflow)->count;
+        unsigned suspendCount = ((Struct_1414b6850_stacksToSuspend*)self->stacksToSuspend)->count + ((Struct_1414b6850_stacksToSuspendOverflow*)self->stacksToSuspendOverflow)->count;
         if (*(char*)&stream->swapBytes)
             suspendCount = _byteswap_ulong(suspendCount);
         int e = wr((char*)stream, &suspendCount);
         bool isCountWritten = (e == 0);
         if (e == 0) {
-            BSScript_Internal_WriteSuspendedStackQueue(scriptInternalVirtualMachine->stacksToSuspend, &suspendWriter);
-            BSTArray_ForEach(scriptInternalVirtualMachine->stacksToSuspendOverflow, &suspendWriter);
+            BSScript_Internal_WriteSuspendedStackQueue(self->stacksToSuspend, &suspendWriter);
+            BSTArray_ForEach(self->stacksToSuspendOverflow, &suspendWriter);
             isCountWritten = suspendWriter.ok != 0;
         }
         bool done = false;
-        if (isCountWritten && !BSStream_WriteUInt32((char*)stream, ((Struct_1414b6850_stacksToSuspendOverflow*)scriptInternalVirtualMachine->stacksToResumeOverflow)->count +
-                                                            ((Struct_1414b6850_stacksToSuspend*)scriptInternalVirtualMachine->stacksToResume)->count)) {
-            BSScript_Internal_WriteSuspendedStackQueue(scriptInternalVirtualMachine->stacksToResume, &suspendWriter);
-            BSTArray_ForEach(scriptInternalVirtualMachine->stacksToResumeOverflow, &suspendWriter);
+        if (isCountWritten && !BSStream_WriteUInt32((char*)stream, ((Struct_1414b6850_stacksToSuspendOverflow*)self->stacksToResumeOverflow)->count +
+                                                            ((Struct_1414b6850_stacksToSuspend*)self->stacksToResume)->count)) {
+            BSScript_Internal_WriteSuspendedStackQueue(self->stacksToResume, &suspendWriter);
+            BSTArray_ForEach(self->stacksToResumeOverflow, &suspendWriter);
             if (suspendWriter.ok) {
                 isSuspendWritten = 1;
                 done = true;
             }
         }
         if (!done)
-            vmerr((char*)scriptInternalVirtualMachine, "Failed to write suspended stack to save game");
+            vmerr((char*)self, "Failed to write suspended stack to save game");
     }
     if (l92d8)
         unlock(l92d8);
 
-    char* l936c = ((char*)this) + 0x936C;
+    char* l936c = (char*)&self->frozenStacksLock;
     BSRecursiveLock_Lock((unsigned*)l936c, 0);
     bool isResumeWritten;
-    if (!isSuspendWritten || BSStream_WriteUInt32((char*)stream, *(unsigned*)(((char*)this) + 0x9380))) {
+    if (!isSuspendWritten || BSStream_WriteUInt32((char*)stream, self->frozenStacksCount)) {
         isResumeWritten = false;
     } else {
         isResumeWritten = true;
-        if (*(unsigned*)(((char*)this) + 0x9380))
-            isResumeWritten = BSStream_WriteUInt32((char*)stream, *(unsigned*)(*(char**)(((char*)this) + 0x9378) + 0x80)) == 0;
+        if (self->frozenStacksCount)
+            isResumeWritten = BSStream_WriteUInt32((char*)stream, *(unsigned*)((char*)self->frozenStacks + 0x80)) == 0;
     }
     if (l936c)
         unlock(l936c);
 
-    char* l9408 = ((char*)this) + 0x9408;
+    char* l9408 = (char*)&self->objectResetLock;
     BSRecursiveLock_Lock((unsigned*)l9408, 0);
-    bool isHandlesWritten = isResumeWritten && !BSStream_WriteUInt32((char*)stream, *(unsigned*)(((char*)this) + 0x9420));
-    for (unsigned i = 0; i < *(unsigned*)(((char*)this) + 0x9420); ++i) {
+    bool isHandlesWritten = isResumeWritten && !BSStream_WriteUInt32((char*)stream, self->objectsAwaitingReset.size);
+    for (unsigned i = 0; i < self->objectsAwaitingReset.size; ++i) {
         if (!isHandlesWritten)
             break;
         unsigned long long savedKey = (*(unsigned long long (**)(char*, long long))(*(char**)this + 0x40))(
-            ((char*)this), *(long long*)(*(char**)(((char*)this) + 0x9410) + 8ull * i));
+            ((char*)this), *(long long*)((char*)self->objectsAwaitingReset.data + 8ull * i));
         isHandlesWritten = BSStorage_Write_unsigned_int64(stream, savedKey) == 0;
     }
     if (l9408)
         unlock(l9408);
 
-    char* l9490 = ((char*)this) + 0x9490;
+    char* l9490 = (char*)&self->queuedUnbindLock;
     BSRecursiveLock_Lock((unsigned*)l9490, 0);
-    bool result = isHandlesWritten && (BSScript_Internal_VirtualMachine_SaveQueuedUnbindArray((char*)scriptInternalVirtualMachine, (char*)stream) != 0);
+    bool result = isHandlesWritten && (BSScript_Internal_VirtualMachine_SaveQueuedUnbindArray((char*)self, (char*)stream) != 0);
     if (l9490)
         unlock(l9490);
     return (unsigned int)(bool)(result);
@@ -769,7 +771,7 @@ unsigned int BSScript__Internal__VirtualMachine::Save(BSMemStorage* stream /* sr
 // save/load interface, so `this` points to that base of the machine.
 unsigned BSScript__Internal__VirtualMachine::ClearRuntimeState() {
     SKD_FN(1414b7e90);
-    auto& machine = static_cast<BSScript__Internal__VirtualMachine&>(reinterpret_cast<BSScript__IVMSaveLoadInterface&>(*this));
+    auto& machine = *WholeObject<BSScript__Internal__VirtualMachine, 0x18>(this);  // called through the BSScript::IVMSaveLoadInterface part at 18
     AutoMemContext tag(MC_VM_SYSTEM);
     if (machine.vmTasks.items)
         machine.vmTasks.size = 0;

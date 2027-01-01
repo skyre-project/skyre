@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct UI_element;
@@ -87,7 +88,7 @@ void DownloadProgressBar::Destruct() {
     ReleaseEntryArray_0bf00(&this->callbacks);
     Opaque_1415c3cc0_held* held = (Opaque_1415c3cc0_held*)*(void**)&this->unk78;  // src: GUESS (medium) held object at +0x78
     if (held) {
-        MemoryManager::Instance().Deallocate(held, false);  // MemoryManager::Deallocate
+        FreeGameBlock(held);  // MemoryManager::Deallocate
         *(void**)&this->unk78 = 0;
     }
     return this->UI_element::Destruct();

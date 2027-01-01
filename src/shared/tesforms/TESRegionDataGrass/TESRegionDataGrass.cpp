@@ -10,6 +10,7 @@
 #include "types/TESFile.h"
 #include <intrin.h>
 #include "types/TESRegionGrassObjectList.h"
+#include "free_global_block.h"
 #include "skd_ints.h"
 
 namespace {
@@ -137,7 +138,7 @@ char TESRegionDataGrass::LoadRegionDataGrass(TESFile* apFile /* name src: FO4_PD
             }
             index = index + 1;
         } while (index < chunkCount);
-        MemoryManager::Instance().Deallocate(table, false);
+        FreeGameBlock(table);
     }
     return 1;
 }

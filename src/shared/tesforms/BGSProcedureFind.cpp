@@ -16,6 +16,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_1404682f0_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -84,20 +85,13 @@ extern "C" unsigned int PackageTarget_GetTargObjectType(char* a);  // 1404a5b40
 extern "C" unsigned int PackageTarget_GetTargRefAlias(char* a);  // 1404a5b60
 extern "C" unsigned* PackageTarget_GetTargReference(char* self, unsigned* out);  // 1404a6610
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" float DAT_1417f7cf0;
 extern "C" float DAT_141b5be60;
 extern "C" unsigned int DAT_14219e55c;
-extern "C" unsigned int DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
 extern "C" char* DAT_1431e7768;
 extern "C" int DAT_14323042c;
 extern "C" float DAT_143275608;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_1418caff8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
@@ -331,15 +325,8 @@ __forceinline void AddSelf(Actor* actor, char* found) {
 
 // 3 to 5 seconds
 __forceinline float NewRepeatDelay() {
-    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {  // the generator is static
-        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            MersenneTwister_ctor((char*)g_MersenneTwister);
-            crt_atexit(&AtExit_SharedRandomGenerator);
-            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-        }
-    }
-    const float random = (float)(int64_t)BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFF) * kFloat_2p328306em10;  // 0 to 1
+    BSRandom* random_ = QInstance<BSRandom>();
+    const float random = (float)(int64_t)BSRandom_UnsignedInt(random_, 0xFFFFFFFF) * kFloat_2p328306em10;  // 0 to 1
     return random + random + kFloat_3_copy2;
 }
 

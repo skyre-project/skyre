@@ -1,5 +1,6 @@
 // BGSImpactManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSImpactManager.h
+#include "singletons.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/TESObjectCELL.h"
@@ -39,6 +40,7 @@
 #include "ref_release.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_release_a0_7: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -175,15 +177,6 @@ struct Struct_140642420_it {
     int secondFormId;                          // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140642420_it) == 0x18, "Struct_140642420_it layout");
-}
-
-namespace {
-// Struct_140642420_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140642420_mgr {
-    unsigned char _pad_0[0x10];
-    void* head;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140642420_mgr) == 0x18, "Struct_140642420_mgr layout");
 }
 
 namespace {
@@ -403,11 +396,7 @@ __forceinline void CollectFootstepSets(const BipedAnim* biped, FootstepSets* set
     }
     if (sets->size)
         return;
-    InitStaticOnce(&Papyrus_ObjectReference_Say_guard, [] {
-        BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-        crt_atexit(dtor_14173c080);
-    });
-    BGSDefaultObjectManager* defaults = reinterpret_cast<BGSDefaultObjectManager*>(g_BGSDefaultObjectManager);
+    BGSDefaultObjectManager* defaults = QInstance<BGSDefaultObjectManager>();
     if (!defaults->objectInit[kDefaultFootstepSet])
         return;
     if (void* set = defaults->objects[kDefaultFootstepSet]) {
@@ -603,18 +592,18 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(void** event /* src: GUESS (
 // sub_140642420: keyed pair lookup in circular list; on miss, allocate and link a 0x20-byte node into a1+0x10 list.
 BSEventNotifyControl BGSImpactManager::ProcessEvent(unsigned int* keyPair /* src: GUESS (medium) */) {
     SKD_FN(140642420);
-    Struct_140642420_mgr* mgr /* src: GUESS (medium) */ = (Struct_140642420_mgr*)this;
+    const WholeObject<BGSImpactManager, 0x10> self(this);  // called through the BSTEventSink<BGSCollisionSoundEvent> part at 10
     BGSMaterialType* matA = BGSMaterialType_GetMaterialType(keyPair[0]);  // lookup of first form ID (src: GUESS (low))
     BGSMaterialType* matB = BGSMaterialType_GetMaterialType(keyPair[1]);  // lookup of second form ID (src: GUESS (low))
     if (!matA || !matB)
         return BSEventNotifyControl::kContinue;
-    char* listHead = (char*)mgr->head;  // sentinel of circular list (src: GUESS (low))
+    char* listHead = (char*)*(void**)&self->collisionSoundHistory;  // sentinel of circular list (src: GUESS (low))
     unsigned int idA = keyPair[0];  // src: GUESS (high)
     unsigned int idB = keyPair[1];  // src: GUESS (high)
     int nowTick = appTimer;  // src: GUESS (medium)
     u64 pairKey = ((unsigned long long)idB << 32) | idA;  // packed pair key (src: GUESS (medium))
     Struct_140642420_it* it = (Struct_140642420_it*)(listHead ? *(char**)listHead : 0);  // src: GUESS (low)
-    Struct_140642420_found* found = (Struct_140642420_found*)mgr->head;  // src: GUESS (low)
+    Struct_140642420_found* found = (Struct_140642420_found*)*(void**)&self->collisionSoundHistory;  // src: GUESS (low)
     if ((char*)it != listHead) {
         while ((char*)found == listHead) {
             int nodeA = it->firstFormId;  // src: GUESS (low)
@@ -640,14 +629,14 @@ l18:
 l20: {
     char ok = PlayCollisionSound(matA, matB, keyPair);  // src: GUESS (low)
     if (PlayCollisionSound((BGSMaterialType*)(matB /* src: GUESS (low) */), (BGSMaterialType*)(matA /* src: GUESS (low) */), keyPair) || ok /* src: GUESS (low) */) {
-        if (mgr->head)
+        if (*(void**)&self->collisionSoundHistory)
             goto l27;
         char* newHead = (char*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (low)
-        mgr->head = newHead;
+        *(void**)&self->collisionSoundHistory = newHead;
         if (newHead) {
             *(char**)newHead = newHead;
-            ((Struct_140642420_unk10*)mgr->head)->tail = (char*)mgr->head;
-            if (mgr->head)
+            ((Struct_140642420_unk10*)*(void**)&self->collisionSoundHistory)->tail = (char*)*(void**)&self->collisionSoundHistory;
+            if (*(void**)&self->collisionSoundHistory)
                 goto l27;
         }
     }
@@ -659,10 +648,10 @@ l27:
         if (node) {
             node->pairKey = pairKey;
             node->timestamp = nowTick;
-            node->next = mgr->head;
-            node->prev = ((Struct_140642420_unk10*)mgr->head)->tail;
-            *(char**)((Struct_140642420_unk10*)mgr->head)->tail = (char*)node;
-            ((Struct_140642420_unk10*)mgr->head)->tail = (char*)node;
+            node->next = *(void**)&self->collisionSoundHistory;
+            node->prev = ((Struct_140642420_unk10*)*(void**)&self->collisionSoundHistory)->tail;
+            *(char**)((Struct_140642420_unk10*)*(void**)&self->collisionSoundHistory)->tail = (char*)node;
+            ((Struct_140642420_unk10*)*(void**)&self->collisionSoundHistory)->tail = (char*)node;
         }
     }
     return BSEventNotifyControl::kContinue;

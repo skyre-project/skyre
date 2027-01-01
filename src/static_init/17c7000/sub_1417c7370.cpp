@@ -1,6 +1,7 @@
 // name: ReleaseStaticEntryTable  // src: GUESS (confidence: medium) (walks 16-byte slots freeing each non-null pointer via MemoryManager::Deallocate, zeros the count, th)
 // sub_1417c7370: release per-slot entries of DAT_143699be8 (16-byte stride), reset count, then finalize.
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 extern "C" void* DAT_143699be8;
 extern "C" unsigned int DAT_143699bf8;
@@ -18,7 +19,7 @@ extern "C" void sub_1417c7370() throw(...) {
     do {
       void* p = entryBase[0];
       if (p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
         entryBase[0] = 0;
       }
       entryBase += 2;

@@ -8,13 +8,11 @@
 #include "skd_ints.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 struct NiObject;
 struct NiStream;
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void NiPosKey_LoadBinary(void* elem, NiStream* arg);  // 140f6fcc0
-extern "C" void sub_140f93560(void* p);
-extern "C" void EmptyFunction_93570(void* p);  // 140f93570
 extern "C" char vtbl_141a6a110[];
 extern "C" char vtbl_1418d7560[];
 extern "C" NiObject* NiObject_ctor(NiObject*);  // 140edcbc0
@@ -61,37 +59,16 @@ struct NodeRefs : Mid {
 };
 }
 
+MADE_BY_ARRAY(NiStepPosKey, 0x10, 140f93560, 140f93570);
+
 // sub_140f93010  name: NiStepPosKey::CreateFromStream  // src: FO4_PDB (?CreateFromStream@NiStepPosKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.4, 4.7 above the next one)
 // Allocates a count-prefixed array of 16-byte elements, constructs them, and calls sub_140f6fcc0 on each.
 unsigned long long* BSStream::CreateFromStream(unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f93010);
-    u64 elementCount = count;  // src: GUESS (medium)
-    u64 remaining = count;  // src: GUESS (medium)
-    u64 mulHigh;  // src: GUESS (high)
-    unsigned long long byteSize = _umul128(0x10ULL, elementCount, &mulHigh);  // src: GUESS (medium)
-    if (mulHigh)
-        byteSize = 0xFFFFFFFFFFFFFFFFULL;  // saturate on overflow
-    unsigned long long allocSize = byteSize + 8;  // src: GUESS (medium) (8-byte count prefix)
-    if (allocSize < byteSize)
-        allocSize = 0xFFFFFFFFFFFFFFFFULL;  // saturate on overflow
-    unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium)
-    unsigned long long* elements;  // src: GUESS (medium)
-    if (block) {
-        *block = elementCount;  // store count prefix
-        elements = block + 1;
-        EHVectorConstructorIterator(block + 1, 0x10, elementCount, sub_140f93560, EmptyFunction_93570);
-    } else {
-        elements = 0;
-    }
-    if ((unsigned int)elementCount) {
-        char* cursor = (char*)elements;  // src: GUESS (medium)
-        do {
-            NiPosKey_LoadBinary(cursor, this);
-            cursor += 0x10;
-            --remaining;
-        } while (remaining);
-    }
-    return elements;  // src: GUESS (low)
+    made::NiStepPosKey* elements = new made::NiStepPosKey[count];  // src: GUESS (low)
+    for (unsigned int i = 0; i < count; i++)
+        NiPosKey_LoadBinary((void*)&elements[i], this);
+    return (unsigned long long*)elements;
 }
 
 // sub_140fd2300  name: BSStream::SaveStream  // src: COMMONLIB (vtable slot 0x10: void SaveStream() override)

@@ -126,7 +126,7 @@ struct BSTriShape : public BSGeometry {
     uint32_t pad15C;                          // 15C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD unsigned long long LoadBinary_140ef1c30(NiStream* stream /* src: GUESS (medium) */); // sub_140ef1c30
+    SKD_METHOD void LoadBinary_140ef1c30(NiStream* stream /* src: GUESS (medium) */); // sub_140ef1c30
     SKD_METHOD BSTriShape* Construct_140ef2200(__int64 ctorArg2 /* src: GUESS (low) */, __int64 ctorArg3 /* src: GUESS (low) */, short vertexCount /* src: GUESS (medium) */, short triangleCount /* src: GUESS (medium) */); // sub_140ef2200
     SKD_METHOD BSTriShape* Construct_140ef2250();       // sub_140ef2250
     SKD_METHOD void Destruct_140ef2290();               // sub_140ef2290

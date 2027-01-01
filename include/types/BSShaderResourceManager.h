@@ -114,7 +114,7 @@ struct BSShaderResourceManager : public IRendererResourceManager {
     SKD_METHOD __int64 CreateVertexBuffer(unsigned int shaderType /* src: GUESS (low) */, int index /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, unsigned __int64 key /* src: GUESS (low) */, __int64 buffer /* src: GUESS (low) */, __int64 data /* src: GUESS (low) */, __int64 context /* src: GUESS (low) */); // sub_141582570
     SKD_METHOD void LoadSourceTextureFromStream_141582680(NiSourceTexture* texture /* src: GUESS (medium) */, char unusedArg /* src: GUESS (low) */); // sub_141582680
     SKD_METHOD char* CreateSkinPartitionBuffer_141582760(unsigned size /* src: GUESS (medium) */, void* src /* src: GUESS (medium) */, unsigned long long strideIndex /* src: GUESS (low) */); // sub_141582760
-    SKD_METHOD void* CreateEffectShaderProperty(unsigned char value /* src: GUESS (low) */); // sub_1415827c0
+    __declspec(noinline) void* CreateEffectShaderProperty(unsigned char value /* src: GUESS (low) */); // sub_1415827c0
     SKD_METHOD BSShaderResourceManager* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1415829d0
     SKD_METHOD long long CreateDynamicTriShape(unsigned int flags /* src: GUESS (low) */, int index /* src: GUESS (low) */, unsigned int slot /* src: GUESS (low) */, unsigned long long inputFirst /* src: GUESS (low) */, unsigned long long inputSecond /* src: GUESS (low) */, unsigned long long inputThird /* src: GUESS (low) */, const void* data /* src: GUESS (medium) */); // sub_1415821c0
     SKD_METHOD long long GetTextureWidthHeight_141582730(void* shaderInfo__p, int* out /* src: GUESS (medium) */, int* outHeight /* src: GUESS (medium) */); // sub_141582730

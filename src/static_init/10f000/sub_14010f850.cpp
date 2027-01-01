@@ -1,6 +1,7 @@
 // name: ReleaseTableEntryRange  // src: GUESS (confidence: medium) (loops count 16-byte slots from index, frees non-null pointers via MemoryManager::Deallocate, nulls e)
 // sub_14010f850: release-and-null `count` 16-byte table slots from index, via MM singleton (lazy-init guarded).
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -20,7 +21,7 @@ extern "C" void sub_14010f850(Struct_14010f850_self* self, unsigned int index, u
             void** p = (void**)slot;
             void* v = *p;
             if (v) {
-                MemoryManager::Instance().Deallocate(v, false);
+                FreeGameBlock(v);
                 *p = 0;
             }
             slot += 0x10;

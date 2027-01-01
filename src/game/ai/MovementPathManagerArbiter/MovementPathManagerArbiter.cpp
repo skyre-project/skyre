@@ -35,6 +35,7 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 #include "array_element.h"
+#include "second_base.h"
 
 namespace {
 // Struct_Ptr50_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -42,71 +43,6 @@ struct Struct_Ptr50_c {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
 };
-}
-
-namespace {
-// Struct_1411d3f30_this: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1411d3f30_this {
-    unsigned char ownerBytes[0x20];  // 00  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_1411d3fd0_this: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1411d3fd0_this {
-    unsigned char unk00[0x20];  // 00
-};
-}
-
-namespace {
-// Struct_1411d4080_this: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1411d4080_this {
-    unsigned char unk00[0x20];  // 00
-};
-}
-
-namespace {
-// Struct_1411d4110_this: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1411d4110_this {
-    unsigned char unk00[0x20];  // 00
-};
-}
-
-namespace {
-// Struct_1411d4470_this: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1411d4470_this {
-    unsigned char unk00[0x20];  // 00
-};
-}
-
-namespace {
-// Struct_1411d44d0_this: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1411d44d0_this {
-    unsigned char unk00[0x20];  // 00
-};
-}
-
-namespace {
-// Struct_1411d4530_this: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1411d4530_this {
-    unsigned char unk00[0x20];  // 00
-};
-}
-
-namespace {
-// Struct_1411d45f0_this: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1411d45f0_this {
-    unsigned char unk00[0x20];  // 00
-};
-}
-
-namespace {
-// Struct_1411d3920_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411d3920_self_2 {
-    unsigned char _pad_0[0x20];
-    unsigned int agentCount;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411d3920_self_2) == 0x24, "Struct_1411d3920_self_2 layout");
 }
 
 namespace {
@@ -171,30 +107,6 @@ struct Struct_1411d3f30_oldPath {
     unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d3f30_oldPath) == 0x10, "Struct_1411d3f30_oldPath layout");
-}
-
-namespace {
-// Struct_1411d4590_base: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411d4590_base {
-    unsigned char _pad_0[0x28];
-    int state;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-    long long request;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411d4590_base) == 0x38, "Struct_1411d4590_base layout");
-}
-
-namespace {
-// Struct_1411d3c00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411d3c00_self {
-    unsigned char _pad_0[0x20];
-    int agentCount;  // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x14];
-    char* request;  // 38  src: GUESS (medium)
-    unsigned char _pad_40[0x8];
-    unsigned char state[0x8];  // 48  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (MovementPathManagerArbiter::eState)
-};
-static_assert(sizeof(Struct_1411d3c00_self) == 0x50, "Struct_1411d3c00_self layout");
 }
 
 namespace {
@@ -742,66 +654,51 @@ struct Struct_1411d5690_a1 {
 static_assert(sizeof(Struct_1411d5690_a1) == 0x10, "Struct_1411d5690_a1 layout");
 }
 
-namespace {
-// Struct_1411d42a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411d42a0_a1 {
-    unsigned char _pad_0[0x28];
-    unsigned int requestState;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-    unsigned long long requestHandle;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411d42a0_a1) == 0x38, "Struct_1411d42a0_a1 layout");
-}
-
 // sub_1411d31c0  name: MovementPathManagerArbiter::MovementPathManagerArbiter  // src: FO4_PDB (MovementPathManagerArbiter::MovementPathManagerArbiter, tufill sim 0.69)
 // sub_1411d31c0: MovementPathManagerArbiter ctor (base init, vtables, member pairs, lazy null-tracker singleton)
 MovementPathManagerArbiter* MovementPathManagerArbiter::Construct() {
     SKD_FN(1411d31c0);
-    try {
-        Struct_1411d31c0* refObj;  // src: GUESS (low)
-        this->MovementArbiter::Construct();
-        (*(void**)this) = MovementPathManagerArbiter_vftable;
-        (*(void**)&static_cast<IMovementSetGoal&>(*this)) = MovementPathManagerArbiter_vftable_IMovementSetGoal;
-        (*(void**)&static_cast<IMovementQueryPathingState&>(*this)) = MovementPathManagerArbiter_vftable_IMovementQueryPathingState;
-        Struct_1411d31c0_subObj* subObj = (Struct_1411d31c0_subObj*)&this->agentsA;  // src: GUESS (medium) // embedded sub-object at 0x28, initialised in place
-        BSTArrayHeapAllocator_ctor((char*)subObj);
-        BSTArrayBase_ctor((char*)&subObj->arraySize);
-        this->registerInterface = nullptr;
-        this->state = 0;
-        this->request = 0;
-        this->path = nullptr;
-        {
-            // Allocate a 0x30-byte ref-counted block; null on failure
-            unsigned int* allocated = (unsigned int*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
-            if (allocated) {
-                refObj = (Struct_1411d31c0*)allocated;
-                refObj->unk00 = 0;
-                refObj->messages = 0x80000000u;
-                BSTArrayBase_ctor((char*)((Struct_1411d31c0_refObj*)refObj)->messageCount);
-                refObj->unk28 = 0;
-            } else {
-                refObj = 0;
-            }
+    Struct_1411d31c0* refObj;  // src: GUESS (low)
+    this->MovementArbiter::Construct();
+    (*(void**)this) = MovementPathManagerArbiter_vftable;
+    (*(void**)&static_cast<IMovementSetGoal&>(*this)) = MovementPathManagerArbiter_vftable_IMovementSetGoal;
+    (*(void**)&static_cast<IMovementQueryPathingState&>(*this)) = MovementPathManagerArbiter_vftable_IMovementQueryPathingState;
+    Struct_1411d31c0_subObj* subObj = (Struct_1411d31c0_subObj*)&this->agentsA;  // src: GUESS (medium) // embedded sub-object at 0x28, initialised in place
+    BSTArrayHeapAllocator_ctor((char*)subObj);
+    BSTArrayBase_ctor((char*)&subObj->arraySize);
+    this->registerInterface = nullptr;
+    this->state = 0;
+    this->request = 0;
+    this->path = nullptr;
+    {
+        // Allocate a 0x30-byte ref-counted block; null on failure
+        unsigned int* allocated = (unsigned int*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
+        if (allocated) {
+            refObj = (Struct_1411d31c0*)allocated;
+            refObj->unk00 = 0;
+            refObj->messages = 0x80000000u;
+            BSTArrayBase_ctor((char*)((Struct_1411d31c0_refObj*)refObj)->messageCount);
+            refObj->unk28 = 0;
+        } else {
+            refObj = 0;
         }
-        this->messageQueue = refObj;
-        if (refObj)
-            _InterlockedIncrement((volatile long*)refObj);
-        BSReadWriteLock_ctor((unsigned int*)&this->lock);
-        this->myID = 0;
-        // Lazy one-time init of the null-tracker singleton
-        if (MovementPathManagerArbiter_ctor_d31c0_guard > *(int*)(*(char**)(__readgsqword(0x58) + g_tls_index * 8) + 0x2A08)) {
-            crt_Init_thread_header(&MovementPathManagerArbiter_ctor_d31c0_guard);
-            if (MovementPathManagerArbiter_ctor_d31c0_guard == -1) {
-                g_MovementPathManagerNullTracker = MovementPathManagerNullTracker_vftable;
-                crt_atexit(dtor_1417b6100);
-                crt_Init_thread_footer(&MovementPathManagerArbiter_ctor_d31c0_guard);
-            }
-        }
-        this->dataTracker = (MovementPathManagerNullTracker*)&g_MovementPathManagerNullTracker;
-        return this;
-    } catch (...) {
-        throw;
     }
+    this->messageQueue = refObj;
+    if (refObj)
+        _InterlockedIncrement((volatile long*)refObj);
+    BSReadWriteLock_ctor((unsigned int*)&this->lock);
+    this->myID = 0;
+    // Lazy one-time init of the null-tracker singleton
+    if (MovementPathManagerArbiter_ctor_d31c0_guard > *(int*)(*(char**)(__readgsqword(0x58) + g_tls_index * 8) + 0x2A08)) {
+        crt_Init_thread_header(&MovementPathManagerArbiter_ctor_d31c0_guard);
+        if (MovementPathManagerArbiter_ctor_d31c0_guard == -1) {
+            g_MovementPathManagerNullTracker = MovementPathManagerNullTracker_vftable;
+            crt_atexit(dtor_1417b6100);
+            crt_Init_thread_footer(&MovementPathManagerArbiter_ctor_d31c0_guard);
+        }
+    }
+    this->dataTracker = (MovementPathManagerNullTracker*)&g_MovementPathManagerNullTracker;
+    return this;
 }
 
 // sub_1411d35a0  name: MovementPathManagerArbiter::Activate  // src: FO4_PDB (MovementPathManagerArbiter::Activate, vtable sim 1.00)
@@ -922,71 +819,71 @@ void MovementPathManagerArbiter::ClearPendingRequestId() {
 // sub_1411d3920: lock-guarded state update of a 0x60-byte object; swaps a refcounted source ptr and runs a sub-object update.
 unsigned int MovementPathManagerArbiter::SetGoal(void** srcRef /* src: GUESS (medium) */) {
     SKD_FN(1411d3920);
-    MovementPathManagerArbiter* self /* src: GUESS (medium) */ = this;
-    BSReadWriteLock_LockForWrite((volatile unsigned long*)&(*(unsigned char(*)[16])(&self->request)));
+    const WholeObject<MovementPathManagerArbiter, 0x18> self(this);  // called through the IMovementSetGoal part at 18
+    BSReadWriteLock_LockForWrite((volatile unsigned long*)&self->lock);
     LockGuard_1411d3920 g;  // src: GUESS (low) RAII unlock of self+0x50
-    g.p = (char*)&(*(unsigned char(*)[16])(&self->request));
+    g.p = (char*)&self->lock;
     unsigned char result = 0;  // src: GUESS (medium)
     unsigned int i = 0;  // src: GUESS (medium)
     if (!BSPathingRequest_IsValid(*srcRef))
         return (unsigned int)(unsigned char)(result);
     {
-        MovementPathManagerNullTracker* sink = (MovementPathManagerNullTracker*)self->messageQueue;  // src: GUESS (low) [retyped sink -> MovementPathManagerNullTracker: GUESS (confidence: medium), read off the code]
+        MovementPathManagerNullTracker* sink = (MovementPathManagerNullTracker*)self->dataTracker;  // src: GUESS (low) [retyped sink -> MovementPathManagerNullTracker: GUESS (confidence: medium), read off the code]
         sink->TrackPathingRequest(srcRef);
     }
-    volatile long* oldRef = (volatile long*)self->registerInterface;  // src: GUESS (medium)
+    volatile long* oldRef = (volatile long*)self->path;  // src: GUESS (medium)
     if (oldRef) {
-        self->registerInterface = 0;
+        self->path = 0;
         if (_InterlockedExchangeAdd(oldRef, -1) == 1) {
             BSPathingSolution_dtor((char*)oldRef);
             operator_delete_sized((void*)oldRef, 0xb0);  // retail frees (p, size); this was sub_1415a743c() with no arguments
         }
     }
-    int mode = self->agentsA.capacity;  // src: GUESS (medium)
+    int mode = self->state;  // src: GUESS (medium)
     if (mode) {
         if (mode == 1) {
             Struct_140528cd0* newObj = (Struct_140528cd0*)MemoryManager_Allocate_0b9f0(0x30);  // src: GUESS (medium)
             void* newNode = newObj ? MovementPathManagerArbiter_ctor_d5690((char*)newObj) : 0;  // src: GUESS (medium)
-            sub_1411d5920((volatile long**)&(*(unsigned char(*)[8])(&self->state)), (volatile long*)newNode);
+            sub_1411d5920((volatile long**)&self->messageQueue, (volatile long*)newNode);
         } else if (mode == 3) {
             goto LABEL_17;
         } else if (mode != 2) {
             goto LABEL_29;
         }
         {
-            Struct_1411d3920_cur* cur = (Struct_1411d3920_cur*)(*(void**)&self->agentsA.size);  // src: GUESS (medium)
+            Struct_1411d3920_cur* cur = (Struct_1411d3920_cur*)self->request;  // src: GUESS (medium)
             if (cur && (cur->flags & 0x100) != 0)
-                MovementPathManagerArbiter_SetStaticPathState((MovementPathManagerArbiter*)((char*)self - 0x18), 0);
+                MovementPathManagerArbiter_SetStaticPathState(self, 0);
         }
     }
 LABEL_17: {
     Struct_1411d3920_newRef* newRef = (Struct_1411d3920_newRef*)*srcRef;  // src: GUESS (medium)
-    Struct_1411d3920_oldRef2* oldRef2 = (Struct_1411d3920_oldRef2*)(*(void**)&self->agentsA.size);  // src: GUESS (medium)
+    Struct_1411d3920_oldRef2* oldRef2 = (Struct_1411d3920_oldRef2*)self->request;  // src: GUESS (medium)
     if ((char*)newRef != (char*)oldRef2) {
         if (newRef)
             _InterlockedIncrement((volatile long*)&newRef->refCount);
-        (*(void**)&self->agentsA.size) = newRef;
+        self->request = (PathingRequest*)newRef;
         if (oldRef2 && _InterlockedExchangeAdd((volatile long*)&oldRef2->refCount, -1) == 1)
             ((PolymorphicObject*)oldRef2)->DeletingDtor(1);  // retail mov edx,ebp (= xadd result 1); was -1
     }
 }
     {
-        Struct_1411d3920_cur* curRef = (Struct_1411d3920_cur*)(*(void**)&self->agentsA.size);  // src: GUESS (medium)
+        Struct_1411d3920_cur* curRef = (Struct_1411d3920_cur*)self->request;  // src: GUESS (medium)
         unsigned int flags = curRef->flags;  // src: GUESS (medium)
         unsigned int flagShift = flags >> 9;  // src: GUESS (low)
-        if ((flags & 0x200) == 0 && (((Struct_1411d3920_self_2*)self)->agentCount)) {
+        if ((flags & 0x200) == 0 && self->agentsA.size) {
             do {
-                char* entry = ((char**)self->movementState)[i];  // src: GUESS (medium)
-                ((IMovementPathManagerAgent*)entry)->AddRestrictionsForRepath(&(*(void**)&self->agentsA.size));
+                char* entry = ((char**)self->agentsA.data)[i];  // src: GUESS (medium)
+                ((IMovementPathManagerAgent*)entry)->AddRestrictionsForRepath(&self->request);
                 ++i;
-            } while (i < (((Struct_1411d3920_self_2*)self)->agentCount));
+            } while (i < self->agentsA.size);
         }
-        self->agentsA.capacity = 1;
+        self->state = 1;
         BSPathManager* mgr = (BSPathManager*)BSPathManager_GetSingleton();  // src: GUESS (low)
-        if (BSPathManager_BuildPath((void**)mgr, (char**)&(*(void**)&self->agentsA.size), (char**)&(*(unsigned char(*)[8])(&self->state)), true)) {
+        if (BSPathManager_BuildPath((void**)mgr, (char**)&self->request, (char**)&self->messageQueue, true)) {
             result = 1;
         } else {
-            MovementPathManagerArbiter_ClearPath((MovementPathManagerArbiter*)((char*)self - 0x18), true);
+            MovementPathManagerArbiter_ClearPath(self, true);
         }
         (void)flagShift;
     }
@@ -998,11 +895,11 @@ LABEL_29:
 // Locked refcount-swap routine: updates a1+0x48 / a1+0x38 under lock at a1+0x50, then virtual-dispatches a1+0x60.
 __int64 MovementPathManagerArbiter::UpdatePathState() {
     SKD_FN(1411d3ad0);
-    MovementPathManagerArbiter* self /* src: GUESS (medium) */ = this;
+    const WholeObject<MovementPathManagerArbiter, 0x18> self(this);  // called through the IMovementSetGoal part at 18
     LockGuard_1411d3ad0 g;
-    g.p = (char*)&(*(unsigned char(*)[16])(&self->request));
-    BSReadWriteLock_LockForWrite((volatile unsigned long*)&(*(unsigned char(*)[16])(&self->request)));
-    if ((int)self->agentsA.capacity == 1) {
+    g.p = (char*)&self->lock;
+    BSReadWriteLock_LockForWrite((volatile unsigned long*)&self->lock);
+    if ((int)self->state == 1) {
         Struct_1411d3ad0_newObj* newObj = (Struct_1411d3ad0_newObj*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
         Struct_1411d3ad0_newRef* newRef = (Struct_1411d3ad0_newRef*)newObj;  // src: GUESS (medium)
         if (newObj) {
@@ -1013,26 +910,26 @@ __int64 MovementPathManagerArbiter::UpdatePathState() {
         } else {
             newRef = 0;
         }
-        Struct_1411d3ad0_newRef* oldObj = (Struct_1411d3ad0_newRef*)(*(void**)&self->state);  // src: GUESS (medium)
+        Struct_1411d3ad0_newRef* oldObj = (Struct_1411d3ad0_newRef*)self->messageQueue;  // src: GUESS (medium)
         if (newRef != oldObj) {
             if (newRef)
                 _InterlockedIncrement((volatile long*)newRef);
-            (*(void**)&self->state) = newRef;
+            self->messageQueue = (Struct_1411d31c0*)newRef;
             if (oldObj && _InterlockedExchangeAdd((volatile long*)oldObj, -1) == 1) {
                 ReleaseRefCountedArrayElements(&oldObj->capacityFlags);
                 operator_delete_sized(oldObj, 0x30);
             }
         }
     }
-    MovementPathManagerArbiter_ClearPath((MovementPathManagerArbiter*)((char*)self - 0x18), 0);
-    CombatPathingRequestGeneric* pathRef = (CombatPathingRequestGeneric*)(*(void**)&self->agentsA.size);  // src: GUESS (low) [retyped pathRef -> CombatPathingRequestGeneric: GUESS (confidence: medium), read off the code]
+    MovementPathManagerArbiter_ClearPath(self, 0);
+    CombatPathingRequestGeneric* pathRef = (CombatPathingRequestGeneric*)self->request;  // src: GUESS (low) [retyped pathRef -> CombatPathingRequestGeneric: GUESS (confidence: medium), read off the code]
     if (pathRef) {
-        (*(void**)&self->agentsA.size) = 0;
+        self->request = 0;
         if (_InterlockedExchangeAdd((volatile long*)&pathRef->_refCount, -1) == 1)
             ((PolymorphicObject*)pathRef)->DeletingDtor(1);
     }
-    char* handler = (char*)self->messageQueue;  // src: GUESS (low)
-    __int64 result = ((long long (*)(void*, void*))(*(const IMovementPathManagerDataTracker_vtbl**)handler)->TrackPathingRequest)(handler, &(*(void**)&self->agentsA.size));
+    char* handler = (char*)self->dataTracker;  // src: GUESS (low)
+    __int64 result = ((long long (*)(void*, void*))(*(const IMovementPathManagerDataTracker_vtbl**)handler)->TrackPathingRequest)(handler, &self->request);
     return result;
 }
 
@@ -1040,26 +937,26 @@ __int64 MovementPathManagerArbiter::UpdatePathState() {
 // sub_1411d3c00: lock-guarded update of a 0x30-byte record and its callback list at self+0x38/+0x20
 int MovementPathManagerArbiter::UpdatePathRecord() {
     SKD_FN(1411d3c00);
-    Struct_1411d3c00_self* self = (Struct_1411d3c00_self*)this;
+    const WholeObject<MovementPathManagerArbiter, 0x18> self(this);  // called through the IMovementSetGoal part at 18
     LockRelease_1411d3c00 g;  // src: GUESS (medium) scope guard for the write lock
-    char* lock = (char*)&((MovementPathManagerArbiter*)((char*)this - 0x18))->lock;  // src: GUESS (high) passed to LockForWrite and the release guard
+    char* lock = (char*)&self->lock;  // src: GUESS (high) passed to LockForWrite and the release guard
     g.l = lock;
     int result = 0;  // src: GUESS (medium) return value, nonzero after registration path
     unsigned index = 0;  // src: GUESS (medium) loop index over callback list
     char record[0x38];  // src: GUESS (medium) local record filled by sub_1411b65c0
     BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
     if (self->request) {
-        ((MovementPathManagerArbiter*)((char*)this - 0x18))->dataTracker->TrackPathingRequest((void*)&((MovementPathManagerArbiter*)((char*)this - 0x18))->request);
-        volatile long* ref = (*(volatile long**)&((MovementPathManagerArbiter*)((char*)this - 0x18))->path);  // src: GUESS (medium) refcounted object at +0x40
+        self->dataTracker->TrackPathingRequest(&self->request);
+        volatile long* ref = (volatile long*)self->path;  // src: GUESS (medium) refcounted object at +0x40
         if (ref) {
-            ((MovementPathManagerArbiter*)((char*)this - 0x18))->path = nullptr;
+            self->path = nullptr;
             result = _InterlockedExchangeAdd(ref, -1);
             if (result == 1) {
                 BSPathingSolution_dtor((char*)ref);
                 operator_delete_sized((void*)ref, 0xb0);
             }
         }
-        int count = (((MovementPathManagerArbiter*)((char*)this - 0x18))->state);  // src: GUESS (medium) mode selector
+        int count = self->state;  // src: GUESS (medium) mode selector
         if (count) {
             int phase = count - 1;  // src: GUESS (low) mode minus one
             if (phase) {
@@ -1067,32 +964,32 @@ int MovementPathManagerArbiter::UpdatePathRecord() {
             } else {
                 Struct_140528cd0* alloc = (Struct_140528cd0*)MemoryManager_Allocate_0b9f0(0x30);  // src: GUESS (medium) new 0x30-byte record
                 void* wrapped = alloc ? MovementPathManagerArbiter_ctor_d5690((char*)alloc) : 0;  // src: GUESS (medium) wrapped new record
-                sub_1411d5920((volatile long**)&self->state, (volatile long*)wrapped);
+                sub_1411d5920((volatile long**)&self->messageQueue, (volatile long*)wrapped);
             }
             BSPathingLocation_ctor_b65c0(record);
             {
-                char* owner = *(char**)((char*)self - 8);  // src: GUESS (medium) outer object
+                char* owner = (char*)self->movementState;  // src: GUESS (medium) outer object
                 (*(void (**)(void*, void*))(*(char**)owner + 0x10))(owner, record);
             }
-            BSPathingLocation_assign((Rec*)(self->request + 0x10), (const Rec*)record);
+            BSPathingLocation_assign((Rec*)((char*)self->request + 0x10), (const Rec*)record);
             Struct_1411d3c00_entry* entry = (Struct_1411d3c00_entry*)self->request;  // src: GUESS (medium) current record
-            float scale = MovementPathManagerArbiter_GetHeadingDelta(*(void**)((char*)self - 8));  // src: GUESS (low) scale from outer object
+            float scale = MovementPathManagerArbiter_GetHeadingDelta(self->movementState);  // src: GUESS (low) scale from outer object
             entry->scale = scale;
             entry->isForced = 1;
-            if (self->agentCount) {
+            if (self->agentsA.size) {
                 do {
-                    Opaque_1411d3c00_list* list = (Opaque_1411d3c00_list*)(*(char**)&((MovementPathManagerArbiter*)((char*)this - 0x18))->agentsA);  // src: GUESS (medium) callback array
+                    Opaque_1411d3c00_list* list = (Opaque_1411d3c00_list*)self->agentsA.data;  // src: GUESS (medium) callback array
                     char* callback = ((char**)list)[index];  // src: GUESS (medium) current callback
-                    (*(void (**)(void*, void*))(*(char**)callback + 0x20))(callback, &((MovementPathManagerArbiter*)((char*)this - 0x18))->request);
+                    (*(void (**)(void*, void*))(*(char**)callback + 0x20))(callback, &self->request);
                     ++index;
-                } while (index < (unsigned int)self->agentCount);
+                } while (index < (unsigned int)(int)self->agentsA.size);
             }
             BSPathManager* mgr = (BSPathManager*)BSPathManager_GetSingleton();  // src: GUESS (low) manager singleton
-            bool registered = BSPathManager_BuildPath((void**)mgr, (char**)&((MovementPathManagerArbiter*)((char*)this - 0x18))->request, (char**)&self->state, true);  // src: GUESS (medium) registration result
+            bool registered = BSPathManager_BuildPath((void**)mgr, (char**)&self->request, (char**)&self->messageQueue, true);  // src: GUESS (medium) registration result
             if (registered) {
-                ((MovementPathManagerArbiter*)((char*)this - 0x18))->state = 1;
+                self->state = 1;
             } else {
-                MovementPathManagerArbiter_ClearPath((MovementPathManagerArbiter*)((char*)self - 0x18), true);
+                MovementPathManagerArbiter_ClearPath(self, true);
             }
             result = BSPathingLocation_dtor_b6ab0(record);
         }
@@ -1105,10 +1002,10 @@ label20:
 // sub_1411d3da0: update two refcounted slots at this+0x48/+0x38 from args, dispatch vfuncs on this+0x60, then unlock this+0x50.
 long long MovementPathManagerArbiter::SetPath(long long pathRef /* src: GUESS (low) */, long long* outRef /* src: GUESS (medium) */) {
     SKD_FN(1411d3da0);
-    MovementPathManagerArbiter* self /* src: GUESS (high) */ = this;
-    clib::BSReadWriteLock* lockPtr = (clib::BSReadWriteLock*)&(*(unsigned char(*)[16])(&self->request));  // src: GUESS (medium) lock at +0x50, unlocked on exit
+    const WholeObject<MovementPathManagerArbiter, 0x18> self(this);  // called through the IMovementSetGoal part at 18
+    clib::BSReadWriteLock* lockPtr = &self->lock;  // src: GUESS (medium) lock at +0x50, unlocked on exit
     BSReadWriteLock_LockForWrite((volatile unsigned long*)lockPtr);
-    if ((int)self->agentsA.capacity == 1) {
+    if ((int)self->state == 1) {
         Struct_1411d3da0_newSlot* newSlot = (Struct_1411d3da0_newSlot*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) new refcounted block
         Struct_1411d3da0_block* block = (Struct_1411d3da0_block*)newSlot;  // src: GUESS (medium) block being initialised
         if (block) {
@@ -1119,11 +1016,11 @@ long long MovementPathManagerArbiter::SetPath(long long pathRef /* src: GUESS (l
         } else {
             newSlot = nullptr;
         }
-        Struct_1411d3da0_newSlot* oldSlot = (Struct_1411d3da0_newSlot*)(*(void**)&self->state);  // src: GUESS (medium) previous value of slot +0x48
+        Struct_1411d3da0_newSlot* oldSlot = (Struct_1411d3da0_newSlot*)self->messageQueue;  // src: GUESS (medium) previous value of slot +0x48
         if (newSlot != oldSlot) {
             if (newSlot)
                 _InterlockedIncrement((volatile long*)newSlot);
-            (*(void**)&self->state) = newSlot;
+            self->messageQueue = (Struct_1411d31c0*)newSlot;
             // last reference dropped: tear down old block
             if (oldSlot && _InterlockedExchangeAdd((volatile long*)oldSlot, -1) == 1) {
                 ReleaseRefCountedArrayElements((int*)&oldSlot->capacityFlags);
@@ -1132,27 +1029,27 @@ long long MovementPathManagerArbiter::SetPath(long long pathRef /* src: GUESS (l
         }
     }
     Struct_1411d3da0_newVal* newVal = (Struct_1411d3da0_newVal*)*outRef;  // src: GUESS (medium) value read from out-param
-    Struct_1411d3da0_oldVal* oldVal = (Struct_1411d3da0_oldVal*)(*(void**)&self->agentsA.size);  // src: GUESS (medium) previous value of slot +0x38
+    Struct_1411d3da0_oldVal* oldVal = (Struct_1411d3da0_oldVal*)self->request;  // src: GUESS (medium) previous value of slot +0x38
     if ((char*)newVal != (char*)oldVal) {
         if (newVal)
             _InterlockedIncrement((volatile long*)&newVal->refCount);
-        (*(void**)&self->agentsA.size) = newVal;
+        self->request = (PathingRequest*)newVal;
         // last reference dropped: release via vfunc 0
         if (oldVal && _InterlockedExchangeAdd((volatile long*)&oldVal->refCount, -1) == 1)
             ((PolymorphicObject*)oldVal)->DeletingDtor(1);  // retail mov edx,ebp (= xadd result 1); was -1
     }
-    MovementPathManagerArbiter_SetCurrentPath((char*)self - 0x18, pathRef);
-    char* dispatchObj = (char*)self->messageQueue;  // src: GUESS (medium) object whose vfuncs are dispatched
+    MovementPathManagerArbiter_SetCurrentPath((char*)self, pathRef);
+    char* dispatchObj = (char*)self->dataTracker;  // src: GUESS (medium) object whose vfuncs are dispatched
     ((IMovementPathManagerDataTracker*)dispatchObj)->TrackPathingRequest(outRef);
-    dispatchObj = (char*)self->messageQueue;
+    dispatchObj = (char*)self->dataTracker;
     ((IMovementPathManagerDataTracker*)dispatchObj)->TrackPathingRequestResult(outRef, (void*)pathRef);
-    long long retval = (long long)(*(void**)&self->agentsA.size);  // src: GUESS (medium) return value taken from slot +0x38
+    long long retval = (long long)self->request;  // src: GUESS (medium) return value taken from slot +0x38
     Struct_1411d3da0_cur* cur = (Struct_1411d3da0_cur*)retval;  // src: GUESS (medium) current object from slot +0x38
     if (cur) {
         unsigned flags = cur->flags >> 8;  // src: GUESS (low) flag bits at +0xD0
         retval = flags;
         if ((flags & 1) != 0) {
-            MovementPathManagerArbiter_SetStaticPathState((MovementPathManagerArbiter*)((char*)self - 0x18), true);
+            MovementPathManagerArbiter_SetStaticPathState(self, true);
         }
     }
     if (lockPtr)
@@ -1164,9 +1061,10 @@ long long MovementPathManagerArbiter::SetPath(long long pathRef /* src: GUESS (l
 // Locks a1+0x48, swaps refcounted ptr at a1+0x30 into *a2 (releasing the old one), returns (a1+0x30 != 0).
 unsigned int MovementPathManagerArbiter::GetCurrentRequest(void** outPath /* src: GUESS (medium) */) {
     SKD_FN(1411d3f30);
+    const WholeObject<MovementPathManagerArbiter, 0x20> self(this);  // called through the IMovementQueryPathingState part at 20
     // The lock guards the path slot at +0x30; the header types that slot differently, so offsets stay raw.
-    LockGuard_1411d3f30 g((char*)(uint32_t*)&((MovementPathManagerArbiter*)&((Struct_1411d3f30_this*)this)[-1].ownerBytes[0])->lock);
-    Struct_1411d3f30_currentPath* currentPath = (Struct_1411d3f30_currentPath*)*(void**)&((MovementPathManagerArbiter*)&((Struct_1411d3f30_this*)this)[-1].ownerBytes[0])->request;  // src: GUESS (medium)
+    LockGuard_1411d3f30 g((char*)&self->lock);
+    Struct_1411d3f30_currentPath* currentPath = (Struct_1411d3f30_currentPath*)self->request;  // src: GUESS (medium)
     void* oldPath = *outPath;  // src: GUESS (medium)
     if (currentPath != oldPath) {
         if (currentPath)
@@ -1176,7 +1074,7 @@ unsigned int MovementPathManagerArbiter::GetCurrentRequest(void** outPath /* src
         if (oldPath && _InterlockedExchangeAdd((volatile long*)((Struct_1411d3f30_oldPath*)oldPath)->refCount, -1) == 1)
             ((PolymorphicObject*)oldPath)->DeletingDtor(1);
     }
-    return (unsigned int)(bool)(*(void**)&((MovementPathManagerArbiter*)&((Struct_1411d3f30_this*)this)[-1].ownerBytes[0])->request != 0);
+    return (unsigned int)(bool)(self->request != 0);
 }
 
 // sub_1411d3fd0  name: MovementPathManagerArbiter::GetCurrentPath  // src: FO4_PDB (MovementPathManagerArbiter::GetCurrentPath, grow rv6 G2+G3 (name deferred to rv8: file was claimed by another lane))
@@ -1184,8 +1082,9 @@ unsigned int MovementPathManagerArbiter::GetCurrentRequest(void** outPath /* src
 // (AddRef new, release old; last release runs the 0xb0-byte object's dtor + sized delete); returns whether a1+0x38 is non-null.
 unsigned int MovementPathManagerArbiter::GetCurrentPath(volatile long** outRef /* src: GUESS (medium) */) {
     SKD_FN(1411d3fd0);
-    LockGuard_1411d3fd0 g((unsigned*)(uint32_t*)&((MovementPathManagerArbiter*)&((Struct_1411d3fd0_this*)this)[-1].unk00[0])->lock);  // src: GUESS (high)
-    volatile long* cur = *(volatile long**)&((MovementPathManagerArbiter*)&((Struct_1411d3fd0_this*)this)[-1].unk00[0])->path;  // src: GUESS (medium)
+    const WholeObject<MovementPathManagerArbiter, 0x20> self(this);  // called through the IMovementQueryPathingState part at 20
+    LockGuard_1411d3fd0 g((unsigned int*)&self->lock);  // src: GUESS (high)
+    volatile long* cur = (volatile long*)self->path;  // src: GUESS (medium)
     volatile long* old = *outRef;  // src: GUESS (medium)
     if (cur != old) {
         if (cur)
@@ -1197,19 +1096,20 @@ unsigned int MovementPathManagerArbiter::GetCurrentPath(volatile long** outRef /
             operator_delete_sized((void*)old, 0xb0);
         }
     }
-    return (unsigned int)(bool)(*(void* volatile*)&((MovementPathManagerArbiter*)&((Struct_1411d3fd0_this*)this)[-1].unk00[0])->path != 0);
+    return (unsigned int)(bool)(self->path != 0);
 }
 
 // sub_1411d4080  name: MovementPathManagerArbiter::DidRequestComplete  // src: FO4_PDB (MovementPathManagerArbiter::DidRequestComplete, vtable sim 0.74)
 // sub_1411d4080: lock-guarded compare of a1+0x30 vs *a2 and a1+0x28 state code; returns 0/1/2.
 unsigned MovementPathManagerArbiter::DidRequestComplete(long long* expected /* src: GUESS (medium) */) {
     SKD_FN(1411d4080);
-    uint32_t* lock = (uint32_t*)&((MovementPathManagerArbiter*)&((Struct_1411d4080_this*)this)[-1].unk00[0])->lock;  // src: GUESS (high) -- lock guarding the arbiter state, at +0x48
+    const WholeObject<MovementPathManagerArbiter, 0x20> self(this);  // called through the IMovementQueryPathingState part at 20
+    uint32_t* lock = (uint32_t*)&self->lock;  // src: GUESS (high) -- lock guarding the arbiter state, at +0x48
     BSReadWriteLock_LockForRead(lock);  // BSReadWriteLock::LockForRead
     Rel r(lock);  // src: GUESS (low) -- scope guard that unlocks on return
     unsigned result = 2;  // src: GUESS (medium) -- default: mismatch
-    if (*(long long*)&((MovementPathManagerArbiter*)&((Struct_1411d4080_this*)this)[-1].unk00[0])->request == *expected) {
-        int stateCode = *(int*)&((MovementPathManagerArbiter*)&((Struct_1411d4080_this*)this)[-1].unk00[0])->state;  // src: GUESS (medium)
+    if ((long long)self->request == *expected) {
+        int stateCode = self->state;  // src: GUESS (medium)
         int remaining, remainingAfter;  // src: GUESS (low)
         if (stateCode && (remaining = stateCode - 1) != 0 && (remainingAfter = remaining - 1) != 0) {
             if (remainingAfter == 1)
@@ -1225,11 +1125,12 @@ unsigned MovementPathManagerArbiter::DidRequestComplete(long long* expected /* s
 // sub_1411d4110: lock this+0x48, compare this+0x30 with *a2, derive 0/1/2 from this+0x28, unlock.
 unsigned int MovementPathManagerArbiter::DidRequestFail(long long* expected /* src: GUESS (medium) */) {
     SKD_FN(1411d4110);
-    LockGuard_1411d4110 guard((uint32_t*)&((MovementPathManagerArbiter*)&((Struct_1411d4110_this*)this)[-1].unk00[0])->lock);  // src: GUESS (medium)
+    const WholeObject<MovementPathManagerArbiter, 0x20> self(this);  // called through the IMovementQueryPathingState part at 20
+    LockGuard_1411d4110 guard((uint32_t*)&self->lock);  // src: GUESS (medium)
     unsigned int status = 2;  // default when the key does not match (src: GUESS (low))
     // 64-bit read of the 0x30 slot; the header types it as uint32_t, so keep the cast
-    if (*(long long*)&((MovementPathManagerArbiter*)&((Struct_1411d4110_this*)this)[-1].unk00[0])->request == *expected) {
-        int state = *(int*)&((MovementPathManagerArbiter*)&((Struct_1411d4110_this*)this)[-1].unk00[0])->state;  // src: GUESS (medium)
+    if ((long long)self->request == *expected) {
+        int state = self->state;  // src: GUESS (medium)
         if (state) {
             if ((unsigned)(state - 1) <= 2)
                 status = 0;
@@ -1244,13 +1145,14 @@ unsigned int MovementPathManagerArbiter::DidRequestFail(long long* expected /* s
 // Lock at this+0x48; returns (this+0x30 == *a2) && (this+0x28 in {1,2}); unlocks on exit.
 unsigned int MovementPathManagerArbiter::IsRequestProcessing(unsigned long long* key /* src: GUESS (low) */) {
     SKD_FN(1411d4190);
-    uint32_t* lock = (uint32_t*)&((MovementPathManagerArbiter*)((char*)this - 0x20))->lock;  // src: GUESS (medium)
+    const WholeObject<MovementPathManagerArbiter, 0x20> self(this);  // called through the IMovementQueryPathingState part at 20
+    uint32_t* lock = (uint32_t*)&self->lock;  // src: GUESS (medium)
     BSReadWriteLock_LockForRead(lock);
     LockGuard_1411d4190 guard = {lock};  // src: GUESS (medium)
     bool matched = false;  // src: GUESS (medium)
     // 0x30 is read as 64-bit here, so the raw offset is kept rather than the uint32_t member
-    if (*(unsigned long long*)&((MovementPathManagerArbiter*)((char*)this - 0x20))->request == *key) {
-        int state = *(int*)&((MovementPathManagerArbiter*)((char*)this - 0x20))->state;  // src: GUESS (low)
+    if ((unsigned long long)self->request == *key) {
+        int state = self->state;  // src: GUESS (low)
         if (state)
             matched = (unsigned)(state - 1) <= 1;
     }
@@ -1261,13 +1163,13 @@ unsigned int MovementPathManagerArbiter::IsRequestProcessing(unsigned long long*
 // sub_1411d4210: lock at this+0x48; returns (this+0x30 == *a2) && (this+0x28 == 1), releasing the lock on exit
 unsigned int MovementPathManagerArbiter::IsRequestBuilding(unsigned long long* key /* src: GUESS (medium) */) {
     SKD_FN(1411d4210);
-    MovementPathManagerArbiter* self = this;
-    LockGuard_1411d4210 lockGuard((uint32_t*)&((MovementPathManagerArbiter*)((char*)self - 0x20))->lock);  // src: GUESS (medium)
-    BSReadWriteLock_LockForRead((uint32_t*)&((MovementPathManagerArbiter*)((char*)self - 0x20))->lock);
+    const WholeObject<MovementPathManagerArbiter, 0x20> self(this);  // called through the IMovementQueryPathingState part at 20
+    LockGuard_1411d4210 lockGuard(&self->lock);  // src: GUESS (medium)
+    BSReadWriteLock_LockForRead((uint32_t*)&self->lock);
     unsigned int result = 0;  // src: GUESS (medium)
     // 0x30 is read as 64-bit and 0x28 as int; header types differ, so keep the casts
-    if (*(unsigned long long*)&((MovementPathManagerArbiter*)((char*)self - 0x20))->request == *key)
-        result = *(int*)&((MovementPathManagerArbiter*)((char*)self - 0x20))->state == 1;
+    if ((unsigned long long)self->request == *key)
+        result = (int)self->state == 1;
     return result;
 }
 
@@ -1330,8 +1232,9 @@ long long MovementPathManagerArbiter::LoadGame(PathingStreamLoadGame* visitor /*
 // sub_1411d4470: lock this+0x48, return (this+0x30 != 0 && this+0x28 == 0), unlock on scope exit
 unsigned int MovementPathManagerArbiter::HasActivePath() {
     SKD_FN(1411d4470);
-    LockGuard_1411d4470 g((uint32_t*)&((MovementPathManagerArbiter*)&((Struct_1411d4470_this*)this)[-1].unk00[0])->lock);  // src: GUESS (medium)  lock guards the flags at 0x30/0x28
-    bool r = *(uint64_t*)&((MovementPathManagerArbiter*)&((Struct_1411d4470_this*)this)[-1].unk00[0])->request != 0 && *(int*)&((MovementPathManagerArbiter*)&((Struct_1411d4470_this*)this)[-1].unk00[0])->state == 0;  // src: GUESS (low)
+    const WholeObject<MovementPathManagerArbiter, 0x20> self(this);  // called through the IMovementQueryPathingState part at 20
+    LockGuard_1411d4470 g(&self->lock);  // src: GUESS (medium)  lock guards the flags at 0x30/0x28
+    bool r = (uint64_t)self->request != 0 && (int)self->state == 0;  // src: GUESS (low)
     return (unsigned int)(bool)(r);
 }
 
@@ -1339,9 +1242,10 @@ unsigned int MovementPathManagerArbiter::HasActivePath() {
 // sub_1411d44d0: lock this+0x48, return (this->+0x30 != 0 && this->+0x28 == 3), unlock.
 unsigned int MovementPathManagerArbiter::IsPathActive() {
     SKD_FN(1411d44d0);
-    LockGuard_1411d44d0 readLock((uint32_t*)&((MovementPathManagerArbiter*)&((Struct_1411d44d0_this*)this)[-1].unk00[0])->lock);  // src: GUESS (high) read lock guards the state fields
+    const WholeObject<MovementPathManagerArbiter, 0x20> self(this);  // called through the IMovementQueryPathingState part at 20
+    LockGuard_1411d44d0 readLock((uint32_t*)&self->lock);  // src: GUESS (high) read lock guards the state fields
     // +0x30 and +0x28 are read at their raw widths (64-bit and 32-bit), not the header's member types
-    bool inState = *(long long*)&((MovementPathManagerArbiter*)&((Struct_1411d44d0_this*)this)[-1].unk00[0])->request != 0 && *(int*)&((MovementPathManagerArbiter*)&((Struct_1411d44d0_this*)this)[-1].unk00[0])->state == 3;  // src: GUESS (medium)
+    bool inState = (long long)self->request != 0 && (int)self->state == 3;  // src: GUESS (medium)
     return (unsigned int)(bool)(inState);
 }
 
@@ -1349,11 +1253,12 @@ unsigned int MovementPathManagerArbiter::IsPathActive() {
 // sub_1411d4530: lock at this+0x48, return (this+0x30 != 0 && (uint)(this+0x28 - 1) <= 1), then unlock.
 unsigned int MovementPathManagerArbiter::IsPathing_1411d4530() {
     SKD_FN(1411d4530);
-    uint32_t* lock = (uint32_t*)&((MovementPathManagerArbiter*)&((Struct_1411d4530_this*)this)[-1].unk00[0])->lock;  // src: GUESS (high) lock at +0x48 per header comment
+    const WholeObject<MovementPathManagerArbiter, 0x20> self(this);  // called through the IMovementQueryPathingState part at 20
+    uint32_t* lock = (uint32_t*)&self->lock;  // src: GUESS (high) lock at +0x48 per header comment
     BSReadWriteLock_LockForRead(lock);
     LockGuard_1411d4530 readLock(lock);  // src: GUESS (medium) RAII unlock of the read lock on scope exit
-    bool hasPath = *(void**)&((MovementPathManagerArbiter*)&((Struct_1411d4530_this*)this)[-1].unk00[0])->request != 0 &&  // src: GUESS (medium) non-null path pointer at +0x30
-                   (unsigned)(*(int*)&((MovementPathManagerArbiter*)&((Struct_1411d4530_this*)this)[-1].unk00[0])->state - 1) <= 1u;  // src: GUESS (medium) state in {1,2}
+    bool hasPath = self->request != 0 &&  // src: GUESS (medium) non-null path pointer at +0x30
+                   (unsigned)((int)self->state - 1) <= 1u;  // src: GUESS (medium) state in {1,2}
     return (unsigned int)(bool)(hasPath);
 }
 
@@ -1361,13 +1266,12 @@ unsigned int MovementPathManagerArbiter::IsPathing_1411d4530() {
 // sub_1411d4590: lock at +0x48 held while testing (+0x30 != 0 && +0x28 == 2); release on exit.
 unsigned int MovementPathManagerArbiter::IsPathValid_1411d4590() {
     SKD_FN(1411d4590);
-    MovementPathManagerArbiter* self = (MovementPathManagerArbiter*)((char*)this - 0x20);  // `this` is the IMovementQueryPathingState part
-    MovementPathManagerArbiter* base = this;  // src: GUESS (low)
+    const WholeObject<MovementPathManagerArbiter, 0x20> self(this);  // called through the IMovementQueryPathingState part at 20
     unsigned* rwLock = (uint32_t*)&self->lock;  // src: GUESS (medium)
     BSReadWriteLock_LockForRead(rwLock);
     LockRelease_1411d4590 g(rwLock);
     // 64-bit read of +0x30 is kept as-is; the header types that field as 32-bit.
-    bool stateMatch = ((Struct_1411d4590_base*)base)->request && ((Struct_1411d4590_base*)base)->state == 2;  // src: GUESS (low)
+    bool stateMatch = (long long)self->request && (int)self->state == 2;  // src: GUESS (low)
     return (unsigned int)(bool)(stateMatch);
 }
 
@@ -1375,11 +1279,12 @@ unsigned int MovementPathManagerArbiter::IsPathValid_1411d4590() {
 // sub_1411d45f0: lock at +0x48 held while testing (+0x30 != 0 && +0x28 == 1); released by guard dtor.
 unsigned int MovementPathManagerArbiter::IsActive() {
     SKD_FN(1411d45f0);
-    unsigned* lk = (uint32_t*)&((MovementPathManagerArbiter*)&((Struct_1411d45f0_this*)this)[-1].unk00[0])->lock;  // src: GUESS (medium)
+    const WholeObject<MovementPathManagerArbiter, 0x20> self(this);  // called through the IMovementQueryPathingState part at 20
+    unsigned* lk = (uint32_t*)&self->lock;  // src: GUESS (medium)
     BSReadWriteLock_LockForRead(lk);
     LockGuard_1411d45f0 g;  // src: GUESS (high)
     g.p = lk;
-    bool r = *(long long*)&((MovementPathManagerArbiter*)&((Struct_1411d45f0_this*)this)[-1].unk00[0])->request != 0 && *(int*)&((MovementPathManagerArbiter*)&((Struct_1411d45f0_this*)this)[-1].unk00[0])->state == 1;  // src: GUESS (medium)
+    bool r = (long long)self->request != 0 && (int)self->state == 1;  // src: GUESS (medium)
     return (unsigned int)(bool)(r);
 }
 
@@ -1388,47 +1293,43 @@ unsigned int MovementPathManagerArbiter::IsActive() {
 void MovementPathManagerArbiter::CompletePath() {
     SKD_FN(1411d4f60);
     MovementPathManagerArbiter* const self = this;  // src: GUESS (high)
-    try {
-        self->state = 3;  // state set to 3 before walking children
-        MovementMessagePathComplete* pathRef = 0;  // src: GUESS (low)
-        for (unsigned int i = 0; i < self->agentsA.size; ++i) {
-            IMovementPathManagerAgent* child = (IMovementPathManagerAgent*)*ARRAY_ELEMENT(void*, (*(void**)&self->agentsA), i);  // src: GUESS (medium) [retyped child -> IMovementPathManagerAgent: GUESS (confidence: medium), read off the code]
-            child->OnPathComplete((char*)&this->request);
-        }
-        MovementControllerNPC* controller = self->registerInterface;  // src: GUESS (medium)
-        if (controller) {
-            IMovementMessageInterface* callback = (IMovementMessageInterface*)((void* (*)(void*, void*))(*(MovementControllerNPC_vtbl**)(controller))->GetInterface_3)(controller, IMovementMessageInterface_TypeString);  // src: GUESS (low)
-            if (callback) {
-                MovementMessagePathComplete* newPath = (MovementMessagePathComplete*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (low)
-                // splitlocal_fix: retail stack record rsp+0x50..0x60 {sendRef +0x0, newMessage +0x8} as ONE object (were separate locals)
-                alignas(16) unsigned char slf_v9[0x0 + 0x10];
-                using slf_v9_t0 = void*;
-                slf_v9_t0& sendRef = *reinterpret_cast<slf_v9_t0*>(slf_v9 + 0x0 + 0x0);
-                static_assert(sizeof(slf_v9_t0) <= 0x8, "splitlocal_fix: sendRef overruns its retail slot");
-                using slf_v9_t1 = void*;
-                slf_v9_t1& newMessage = *reinterpret_cast<slf_v9_t1*>(slf_v9 + 0x0 + 0x8);
-                static_assert(sizeof(slf_v9_t1) <= 0x8, "splitlocal_fix: newMessage overruns its retail slot");
-                newMessage = newPath;
-                if (newPath)
-                    pathRef = (MovementMessagePathComplete*)MovementMessagePathComplete_ctor(newPath, (char*)&this->request, (char*)&this->path);
-                newMessage = pathRef;
-                if (pathRef)
-                    _InterlockedIncrement((volatile long*)&pathRef->_refCount);
-                sendRef = pathRef;
-                if (pathRef)
-                    _InterlockedIncrement((volatile long*)&pathRef->_refCount);
-                callback->PostMessage(&sendRef);
-                if (sendRef && _InterlockedExchangeAdd((volatile long*)&((MovementMessage*)sendRef)->_refCount, -1) == 1)
-                    ((PolymorphicObject*)sendRef)->DeletingDtor(1);
-                if (pathRef && _InterlockedExchangeAdd((volatile long*)&pathRef->_refCount, -1) == 1)
-                    ((PolymorphicObject*)pathRef)->DeletingDtor(1);
-            }
-        }
-        if ((((PathingRequest*)self->request)->actorAttributes.data & 0x100) != 0)
-            MovementPathManagerArbiter_SetStaticPathState(self, 0);
-    } catch (...) {
-        throw;
+    self->state = 3;  // state set to 3 before walking children
+    MovementMessagePathComplete* pathRef = 0;  // src: GUESS (low)
+    for (unsigned int i = 0; i < self->agentsA.size; ++i) {
+        IMovementPathManagerAgent* child = (IMovementPathManagerAgent*)*ARRAY_ELEMENT(void*, (*(void**)&self->agentsA), i);  // src: GUESS (medium) [retyped child -> IMovementPathManagerAgent: GUESS (confidence: medium), read off the code]
+        child->OnPathComplete((char*)&this->request);
     }
+    MovementControllerNPC* controller = self->registerInterface;  // src: GUESS (medium)
+    if (controller) {
+        IMovementMessageInterface* callback = (IMovementMessageInterface*)((void* (*)(void*, void*))(*(MovementControllerNPC_vtbl**)(controller))->GetInterface_3)(controller, IMovementMessageInterface_TypeString);  // src: GUESS (low)
+        if (callback) {
+            MovementMessagePathComplete* newPath = (MovementMessagePathComplete*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (low)
+            // splitlocal_fix: retail stack record rsp+0x50..0x60 {sendRef +0x0, newMessage +0x8} as ONE object (were separate locals)
+            alignas(16) unsigned char slf_v9[0x0 + 0x10];
+            using slf_v9_t0 = void*;
+            slf_v9_t0& sendRef = *reinterpret_cast<slf_v9_t0*>(slf_v9 + 0x0 + 0x0);
+            static_assert(sizeof(slf_v9_t0) <= 0x8, "splitlocal_fix: sendRef overruns its retail slot");
+            using slf_v9_t1 = void*;
+            slf_v9_t1& newMessage = *reinterpret_cast<slf_v9_t1*>(slf_v9 + 0x0 + 0x8);
+            static_assert(sizeof(slf_v9_t1) <= 0x8, "splitlocal_fix: newMessage overruns its retail slot");
+            newMessage = newPath;
+            if (newPath)
+                pathRef = (MovementMessagePathComplete*)MovementMessagePathComplete_ctor(newPath, (char*)&this->request, (char*)&this->path);
+            newMessage = pathRef;
+            if (pathRef)
+                _InterlockedIncrement((volatile long*)&pathRef->_refCount);
+            sendRef = pathRef;
+            if (pathRef)
+                _InterlockedIncrement((volatile long*)&pathRef->_refCount);
+            callback->PostMessage(&sendRef);
+            if (sendRef && _InterlockedExchangeAdd((volatile long*)&((MovementMessage*)sendRef)->_refCount, -1) == 1)
+                ((PolymorphicObject*)sendRef)->DeletingDtor(1);
+            if (pathRef && _InterlockedExchangeAdd((volatile long*)&pathRef->_refCount, -1) == 1)
+                ((PolymorphicObject*)pathRef)->DeletingDtor(1);
+        }
+    }
+    if ((((PathingRequest*)self->request)->actorAttributes.data & 0x100) != 0)
+        MovementPathManagerArbiter_SetStaticPathState(self, 0);
 }
 
 // sub_1411d5b20  name: MovementPathManagerArbiter::~MovementPathManagerArbiter  // src: GUESS (confidence: high) (scalar deleting dtor; runs the arbiter body dtor, then frees when flags bit 0 is set)
@@ -1447,9 +1348,9 @@ MovementPathManagerArbiter* MovementPathManagerArbiter::DeletingDtor(unsigned in
 // sub_1411d42a0: returns *(unsigned*)(this + 0x28) if *(uint64_t*)(this + 0x30) == *a2, else 0xFFFFFFFF
 uint32_t MovementPathManagerArbiter::GetRequestState_1411d42a0(const u64* requestHandle /* src: GUESS (medium) */) {
     SKD_FN(1411d42a0);
-    Struct_1411d42a0_a1* object /* src: GUESS (low) */ = (Struct_1411d42a0_a1*)this;
-    if (object->requestHandle == (const uint64_t)(*requestHandle))
-        return object->requestState;
+    const WholeObject<MovementPathManagerArbiter, 0x20> self(this);  // called through the IMovementQueryPathingState part at 20
+    if ((unsigned long long)self->request == (const uint64_t)(*requestHandle))
+        return self->state;
     return 0xFFFFFFFF;
 }
 

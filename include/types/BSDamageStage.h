@@ -129,7 +129,7 @@ struct BSDamageStage : public BSRangeNode {
     // flat union member was: const BSDamageStage_vtbl* vtbl;               // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSDamageStage* CreateClone(NiCloningProcess* arCloneData /* name src: FO4_PDB */);   // sub_140fdfeb0
+    __declspec(noinline) BSDamageStage* CreateClone(NiCloningProcess* arCloneData /* name src: FO4_PDB */);   // sub_140fdfeb0
     SKD_METHOD BSDamageStage* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fe0120
     static __declspec(noinline) BSDamageStage* Create();          // sub_140fdffc0
     static __declspec(noinline) BSDamageStage* Create_140fe00a0(); // sub_140fe00a0

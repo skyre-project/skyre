@@ -1,5 +1,6 @@
 // BGSProcedureEat: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureEat.h
+#include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
 #include "types/BGSProcedureEatExecState.h"
 #include "types/NiRefObject.h"
@@ -9,7 +10,6 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <windows.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 
 namespace {
@@ -88,28 +88,10 @@ struct RefGuard {
 }
 extern "C" char DAT_1418ca588[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-namespace {
-// Struct_1404648d0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404648d0_tlsBlock {
-    unsigned char _pad_0[0x2A08];
-    unsigned int threadCounter;  // 2A08  src: GUESS (low)
-    unsigned char _pad_2A0C[0x4];
-};
-static_assert(sizeof(Struct_1404648d0_tlsBlock) == 0x2A10, "Struct_1404648d0_tlsBlock layout");
-}
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long self, long long* key, long long* value);  // 14045c9f0
-extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void BGSProcedureEat_StaticDtor(void);  // 14178b560
 extern "C" char DAT_1431ec720[];
-extern "C" int DAT_1431ec730;
-extern "C" unsigned int DAT_14369a278;
-extern "C" char DAT_1420b1280[];
 extern "C" char DAT_1418ca6e8[];
 extern "C" char DAT_1418c885c[];
 namespace {
@@ -209,7 +191,7 @@ BGSProcedureEat* BGSProcedureEat::DeletingDtor(unsigned int flags /* src: GUESS 
 // sub_1404648d0  name: BGSProcedureEat::InitSDM  // src: FO4_PDB (?InitSDM@BGSProcedureEat@@SAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 10.0)
 // Thread-safe one-time init: builds "Eat" string temp, registers BGSProcedureEat factory, atexit cleanup.
 // static
-unsigned long long BGSProcedureEat::InitSDM() {
+void BGSProcedureEat::InitSDM() {
     SKD_FN(1404648d0);
     char* eatStr;  // src: GUESS (medium)
     {
@@ -217,20 +199,5 @@ unsigned long long BGSProcedureEat::InitSDM() {
         eatStr = (char*)BSFixedString_ctor_b0f90((char**)&t, str_Eat);
         BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureEatParamTypes_ProcedureTypeName, eatStr);
     }
-    ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (high) (TLS array via gs:0x58)
-    Struct_1404648d0_tlsBlock* tlsBlock = (Struct_1404648d0_tlsBlock*)threadLocals[g_tls_index];  // src: GUESS (medium)
-    unsigned long long threadCounter = tlsBlock->threadCounter;  // src: GUESS (medium) (per-thread counter at TLS block +0x2a08)
-    if (BGSProcedureEat_InitSDM_guard > (int)threadCounter) {
-        crt_Init_thread_header(&BGSProcedureEat_InitSDM_guard);
-        if (BGSProcedureEat_InitSDM_guard == -1) {
-            char* factoryVtbl = g_AutoRegisterFactory_BSFixedString_IProcedure_256_6;  // src: GUESS (low)
-            ProcedureFactory::CreatorMap* factoryObj = &((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators;  // src: GUESS (medium) (object returned plus 8-byte base offset)
-            BSTScatterTable_InsertOrAssign_5c9f0((long long)factoryObj, (long long*)BGSProcedureTyped_BGSProcedureBase_kProcedureEatParamTypes_ProcedureTypeName, (long long*)&factoryVtbl);
-            *(char**)g_AutoRegisterFactory_BSFixedString_IProcedure_256_6 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_6;
-            crt_atexit(BGSProcedureEat_StaticDtor);
-            crt_Init_thread_footer(&BGSProcedureEat_InitSDM_guard);
-            return threadCounter;  // src: GUESS (low)
-        }
-    }
-    return threadCounter;  // src: GUESS (low)
+    static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureEatParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_6);
 }

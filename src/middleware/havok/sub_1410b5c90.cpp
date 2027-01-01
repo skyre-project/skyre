@@ -36,7 +36,7 @@ extern "C" void hkConstraintCinfo_SaveBinary(void* self, void* serializer);  // 
 
 extern "C" int sub_1410b5c90(hkBallAndSocketConstraintCinfo* self /* src: GUESS (medium) */, Struct_1410b5c90_a2* stream /* src: GUESS (medium) */) {
     hkConstraintCinfo_SaveBinary(self, stream);
-    Struct_1410b5c90_v4* unk08 = (Struct_1410b5c90_v4*)self->unk08;
+    Struct_1410b5c90_v4* unk08 = (Struct_1410b5c90_v4*)self->constraintData;
     Struct_1410b5c90_v5* unk2A0 = (Struct_1410b5c90_v5*)stream->secondStream;
     int componentSize = 0x10;
     int bytesWritten = (((int (*)(void*, void*, int, int*, int))unk2A0->writeFunction))(unk2A0, (char*)&unk08->pivotA, 0x10, &componentSize, 1);

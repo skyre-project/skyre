@@ -1,5 +1,6 @@
 // ScriptEventSourceHolder: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ScriptEventSourceHolder.h
+#include "singletons.h"
 #include "types/ScriptEventSourceHolder.h"
 #include "bst_array_owner.h"
 #include "global_names.h"  // global names
@@ -7,9 +8,6 @@
 
 // Opaque_1401da8f0_inst: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401da8f0_inst;
-// sub_1401da8f0 -- function-local-static getter: lazily constructs the global object at
-// DAT_14219f250 via sub_1401acfc0(obj) under the thread-safe-static guard (DAT_1421a0590), registers
-// its atexit destructor (dtor_14173f650), and returns the object.
 extern "C" {
 extern __declspec(thread) int _Init_thread_epoch;
 void __cdecl _Init_thread_header(int* guard);
@@ -90,28 +88,10 @@ struct EquipEvent {
 }
 
 // sub_1401da8f0  name: ScriptEventSourceHolder::GetSingleton  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1401da8f0 -- function-local-static getter: lazily constructs the global object at
-// DAT_14219f250 via sub_1401acfc0(obj) under the thread-safe-static guard (DAT_1421a0590), registers
-// its atexit destructor (dtor_14173f650), and returns the object.
 // static
 void* ScriptEventSourceHolder::GetSingleton() {
     SKD_FN(1401da8f0);
-    Opaque_1401da8f0_inst* inst = (Opaque_1401da8f0_inst*)g_ScriptEventSourceHolder;  // src: GUESS (medium) singleton instance, no class header shown for it
-    if (BookMenu_InitBook_guard > _Init_thread_epoch) {
-        _Init_thread_header(&BookMenu_InitBook_guard);
-        if (BookMenu_InitBook_guard == -1) {
-            try {
-                ScriptEventSourceHolder_ctor(inst);
-                atexit(dtor_14173f650);
-            } catch (...) {
-                _Init_thread_abort(&BookMenu_InitBook_guard);
-                throw;
-            }
-            _Init_thread_footer(&BookMenu_InitBook_guard);
-            return inst;
-        }
-    }
-    return inst;
+    return QInstance<ScriptEventSourceHolder>();
 }
 
 // sub_1401da980  name: ScriptEventSourceHolder::SendOpenCloseEvent  // src: COMMONLIB (CommonLibSSE-po3)

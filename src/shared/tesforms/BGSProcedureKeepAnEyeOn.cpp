@@ -1,5 +1,6 @@
 // BGSProcedureKeepAnEyeOn: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureKeepAnEyeOn.h
+#include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
 #include "types/BGSProcessContext.h"
 #include "types/ObjectListIterInterface.h"
@@ -37,19 +38,10 @@ extern "C" void* BGSProcedureBase_ParameterArray_GetParam(void* self, unsigned i
 extern "C" void Actor_InitiateKeepAnEyeOnPackage(void* self, Actor* a, void* b, void* c);  // 140681560
 extern "C" char DAT_1418cd758[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long self, long long* key, long long* value);  // 14045c9f0
-extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void sub_14178b7d0(void);
 extern "C" char DAT_1431ec870[];
-extern "C" int DAT_1431ec880;
-extern "C" int DAT_14369a278;
-extern "C" void* DAT_1420b17c8;
 extern "C" char DAT_1418cd8b8[];
 namespace {
 struct KeepTemp {
@@ -178,32 +170,16 @@ BGSProcedureKeepAnEyeOn* BGSProcedureKeepAnEyeOn::DeletingDtor(unsigned int flag
 // sub_140475e30  name: BGSProcedureKeepAnEyeOn::InitSDM  // src: LE_MAP (?InitSDM@BGSProcedureKeepAnEyeOn@@SAXXZ, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_140475e30: one-time KeepAnEyeOn procedure factory registration with TLS-gated check.
 // static
-long long BGSProcedureKeepAnEyeOn::InitSDM() {
+void BGSProcedureKeepAnEyeOn::InitSDM() {
     SKD_FN(140475e30);
-    long long threadState;  // src: GUESS (low) TLS-slot value compared against guard
     long long keepAnEyeOnName;  // src: GUESS (medium) string built from "KeepAnEyeOn"
-    ProcedureFactory::CreatorMap* procFactory;  // src: GUESS (low) factory object + 8
-    void** registrySlot;  // src: GUESS (low) address of registration global
     {
         KeepTemp keepTemp;  // src: GUESS (medium) temporary string holder, destroyed at scope end
         keepAnEyeOnName = (long long)BSFixedString_ctor_b0f90((char**)&keepTemp, "KeepAnEyeOn");
         BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureKeepAnEyeOnParamTypes_ProcedureTypeName, (char*)keepAnEyeOnName);
     }
     // Per-thread value read via the TEB thread-local array (gs:[0x58]); compared against the guard below.
-    threadState = *(unsigned int*)(*(char**)(__readgsqword(0x58) + (unsigned int)g_tls_index * 8) + 0x2A08);
-    if (BGSProcedureKeepAnEyeOn_InitSDM_guard > (int)threadState) {
-        crt_Init_thread_header(&BGSProcedureKeepAnEyeOn_InitSDM_guard);
-        if (BGSProcedureKeepAnEyeOn_InitSDM_guard == -1) {
-            registrySlot = &g_AutoRegisterFactory_BSFixedString_IProcedure_256_17;
-            procFactory = &((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators;
-            BSTScatterTable_InsertOrAssign_5c9f0((long long)procFactory, (long long*)BGSProcedureTyped_kProcedureKeepAnEyeOnParamTypes_ProcedureTypeName, (long long*)&registrySlot);
-            g_AutoRegisterFactory_BSFixedString_IProcedure_256_17 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_17;
-            crt_atexit(sub_14178b7d0);
-            crt_Init_thread_footer(&BGSProcedureKeepAnEyeOn_InitSDM_guard);
-            return threadState;  // src: GUESS (low)
-        }
-    }
-    return threadState;  // src: GUESS (low)
+    static CalledProcedureCreator creator(BGSProcedureTyped_kProcedureKeepAnEyeOnParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_17);
 }
 
 // sub_140475f10  name: BGSProcedureKeepAnEyeOn::ProcessHigh  // src: FO4_PDB (order: between 140475e30 and 140476100; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 460, here 468)

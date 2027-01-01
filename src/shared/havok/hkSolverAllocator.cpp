@@ -2,24 +2,6 @@
 // Layout: types/hkSolverAllocator.h
 #include "types/hkSolverAllocator.h"
 #include <windows.h>
-namespace {
-// Struct_1410e0820_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of hkSolverAllocator at the same offsets
-struct Struct_1410e0820_self {
-    unsigned char _pad_0[0x8];
-    void* bufferStart;                        // 08
-    void* bufferEnd;                        // 10
-    void* currentEnd;                        // 18
-    unsigned int numAllocatedBlocks;                 // 20
-    unsigned char _pad_24[0xC];
-    void* freeElems;                        // 30
-    unsigned int freeElemCount;                 // 38  src: GUESS (medium)
-    unsigned int freeElemCapacity;                 // 3C  src: GUESS (medium)
-    unsigned char elemsBuf[0x400];         // 40  src: GUESS (low) (field of hkSolverAllocator)
-    unsigned char criticalSection[0x1];          // 440 only its address is used: extent unknown  src: GUESS (low) (field of hkSolverAllocator)
-};
-static_assert(sizeof(Struct_1410e0820_self) == 0x448, "Struct_1410e0820_self layout");
-}
 // sub_1410e0930: allocator bufFree forwarder -- frees (a2, a3) through vfunc +0x20 with the size rounded up to 128.
 // Opaque_1410e0930_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410e0930_buffer;
@@ -40,18 +22,17 @@ static_assert(sizeof(Struct_1410e0b90_region) == 0x18, "Struct_1410e0b90_region 
 // Sets up buffer cursor fields at this+0x8..0x40 under the CS at this+0x440 (tail-calls LeaveCriticalSection).
 void hkSolverAllocator::setBuffer(char* buffer /* src: GUESS (medium) */, int size /* src: GUESS (medium) */) {
     SKD_FN(1410e0820);
-    Struct_1410e0820_self* self = (Struct_1410e0820_self*)this;
-    EnterCriticalSection((LPCRITICAL_SECTION)(&self->criticalSection));
-    self->freeElemCapacity = 0x80000040u;
-    self->freeElemCount = 0;
-    self->freeElems = &self->elemsBuf;
-    self->numAllocatedBlocks = 0;
+    EnterCriticalSection((LPCRITICAL_SECTION)&this->criticalSection);
+    this->freeElems.capacityAndFlags = 0x80000040u;
+    this->freeElems.size = 0;
+    this->freeElems.data = &this->elemsBuf;
+    this->numAllocatedBlocks = 0;
     if (!buffer)
         size = 0;
-    self->bufferStart = buffer;
-    self->currentEnd = buffer;
-    self->bufferEnd = buffer + (long long)size;
-    LeaveCriticalSection((LPCRITICAL_SECTION)(&self->criticalSection));
+    this->bufferStart = (char*)buffer;
+    this->currentEnd = (char*)buffer;
+    this->bufferEnd = (char*)buffer + (long long)size;
+    LeaveCriticalSection((LPCRITICAL_SECTION)&this->criticalSection);
 }
 
 // sub_1410e0930  name: hkSolverAllocator::blockFree  // src: LE_MAP (?blockFree@hkSolverAllocator@@UAEXPAXH@Z, matched by vtable slot 0x2 of hkSolverAllocator)

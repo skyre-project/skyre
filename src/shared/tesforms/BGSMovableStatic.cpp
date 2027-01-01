@@ -9,22 +9,8 @@
 #include "types/TESFile.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-namespace {
-// Struct_BGSMovableStatic_statPart: a BGSMovableStatic as its TESObjectSTAT part sees it (that part begins at 0x20); src: SHAPE (the member is BGSMovableStatic::soundLoop)
-struct Struct_BGSMovableStatic_statPart {
-    unsigned char _pad_0[0x80];
-    unsigned long long soundLoop;  // 80
-};
-static_assert(offsetof(BGSMovableStatic, soundLoop) - 0x20 == offsetof(Struct_BGSMovableStatic_statPart, soundLoop), "Struct_BGSMovableStatic_statPart layout");
-}
+#include "second_base.h"
 
-namespace {
-// Struct_140264370_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140264370_a0 {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectSTAT)
-};
-}
 extern "C" char DAT_1417e1430[];
 extern "C" char DAT_14180dd68[];
 extern "C" char DAT_14180dda0[];
@@ -97,6 +83,7 @@ void** BGSMovableStatic::Destruct() {
 // sub_1402640c0: dispatch a fourcc record tag against object form using reader mod, looping over sibling records.
 char BGSMovableStatic::Load_1402640c0(TESFile* mod /* src: GUESS (medium) */) {
     SKD_FN(1402640c0);
+    const WholeObject<BGSMovableStatic, 0x20> self(this);  // called through the TESObjectSTAT part at 20
     unsigned long long chunkBuf = 0;  // src: GUESS (medium)
     unsigned long long editorIdBuf = 0;  // src: GUESS (medium)
     unsigned value32 = 0;  // src: GUESS (low)
@@ -112,7 +99,7 @@ char BGSMovableStatic::Load_1402640c0(TESFile* mod /* src: GUESS (medium) */) {
                     MemoryManager_AutoScrapBuffer_ctor(&chunkBuf, chunkSize, 8);
                     unsigned long long* chunkData = (unsigned long long*)chunkBuf;  // src: GUESS (medium)
                     TESFile_ReadData((char*)mod, chunkData, chunkSize);
-                    TESModelTextureSwap* subobject = (TESModelTextureSwap*)&this->formFlags;  // src: GUESS (low) [retyped subobject -> TESModelTextureSwap: GUESS (confidence: medium), read off the code]
+                    TESModelTextureSwap* subobject = &static_cast<TESModelTextureSwap&>(*self);  // src: GUESS (low) [retyped subobject -> TESModelTextureSwap: GUESS (confidence: medium), read off the code]
                     if (((char*)this) == (char*)0x20) subobject = 0;
                     TESModelTextureSwap_UnpackTextureSwapChunkData(subobject, (unsigned*)chunkData, chunkSize, mod->currentform.formVersion);
                     MemoryManager_AutoScrapBuffer_dtor(&chunkBuf);
@@ -120,18 +107,18 @@ char BGSMovableStatic::Load_1402640c0(TESFile* mod /* src: GUESS (medium) */) {
                 }
                 if (recordTag != 0x4C444F4D) {
                     if (recordTag == 0x4C4C5546) {
-                        TESFullName_LoadFullNameChunk((char*)this - 0x20, mod);
+                        TESFullName_LoadFullNameChunk((char*)self, mod);
                     } else if (recordTag == 0x4D414E53) {
                         value32 = 0;
                         TESFile_ReadData((char*)mod, &value32, 4);
                         if (*(unsigned char*)&mod->isBigEndian)
                             value32 = _byteswap_ulong(value32);
-                        ((Struct_BGSMovableStatic_statPart*)this)->soundLoop = value32;
+                        *(unsigned long long*)&self->soundLoop = value32;
                     }
                     goto L13;
                 }
             L10: {
-                TESModelTextureSwap* subobject = (TESModelTextureSwap*)&this->formFlags;  // src: GUESS (low)
+                TESModelTextureSwap* subobject = &static_cast<TESModelTextureSwap&>(*self);  // src: GUESS (low)
                 if (((char*)this) == (char*)0x20) subobject = 0;
                 TESModel_LoadModelChunk((long long*)subobject, mod);
             }
@@ -141,7 +128,7 @@ char BGSMovableStatic::Load_1402640c0(TESFile* mod /* src: GUESS (medium) */) {
                 goto L10;
             if (recordTag == 0x54534544) {
             L37: {
-                BGSDestructibleObjectForm* prevBlock = (BGSDestructibleObjectForm*)((char*)this - 0x10);  // src: GUESS (low)
+                BGSDestructibleObjectForm* prevBlock = &static_cast<BGSDestructibleObjectForm&>(*self);  // src: GUESS (low)
                 if (((char*)this) == (char*)0x20) prevBlock = 0;
                 BGSDestructibleObjectForm_LoadChunk((char*)prevBlock, mod);
             }
@@ -169,7 +156,7 @@ char BGSMovableStatic::Load_1402640c0(TESFile* mod /* src: GUESS (medium) */) {
                     break;
                 }
                 case 0x41544144:
-                    TESForm_LoadData((char*)this, mod, (char*)&this->TESObjectSTAT::data, 1);
+                    TESForm_LoadData((char*)this, mod, (char*)&self->data_A8, 1);
                     break;
                 case 0x44414D56:
                     TESForm_LoadVMData(((TESForm*)(void*)this), mod);
@@ -195,22 +182,21 @@ char BGSMovableStatic::Load_1402640c0(TESFile* mod /* src: GUESS (medium) */) {
 // sub_1401e6d00 / sub_140559a10, then sub_1401e60b0(p1, 1).
 void BGSMovableStatic::InitItemImpl_140264370() {
     SKD_FN(140264370);
-    // `this` is the TESObjectSTAT sub-object at +0x20 (retail: BGSMovableStatic's vtable for TESObjectSTAT, slot 0x13); the object is `outer`
-    BGSMovableStatic* outer = reinterpret_cast<BGSMovableStatic*>(reinterpret_cast<char*>(this) - 0x20);
-    if (((((Struct_140264370_a0*)this)->formFlags) >> 3 & 1) == 0) {
+    const WholeObject<BGSMovableStatic, 0x20> self(this);  // called through the TESObjectSTAT part at 20
+    if ((self->formFlags >> 3 & 1) == 0) {
         BGSMovableStatic* ctx = this;  // src: GUESS (medium) resolved context for the callees
         if ((long long)this == 0x20) {
             ctx = nullptr;  // raw value 0x20 means no context
         }
-        BGSDestructibleObjectForm_ResolveDestructionStages(((char*)this) - 0x10, ctx);
-        TESModelTextureSwap_InitItem(&static_cast<TESModelTextureSwap&>(*outer), ctx);
+        BGSDestructibleObjectForm_ResolveDestructionStages(&static_cast<BGSDestructibleObjectForm&>(*self), ctx);
+        TESModelTextureSwap_InitItem(&static_cast<TESModelTextureSwap&>(*self), ctx);
         unsigned int formIDBuf[2];  // src: GUESS (medium) form ID read from +0x80
-        formIDBuf[0] = (*(uint32_t*)&outer->soundLoop);
+        formIDBuf[0] = *(uint32_t*)&self->soundLoop;
         if (formIDBuf[0] != 0 && ctx != nullptr) {
             void* resolvedForm = TESForm_GetFile(ctx, 0xffffffffu);  // src: GUESS (low)
             TESForm_AddCompileIndex(formIDBuf, resolvedForm);
             resolvedForm = BGSAudio_GetSoundDescriptor_59a10(formIDBuf[0]);
-            *(void**)&this->numAlternateTextures = resolvedForm;
+            self->soundLoop = (BGSSoundDescriptorForm*)resolvedForm;
         }
         TESForm_SetInitialized(this, 1);
     }

@@ -342,8 +342,8 @@ void CombatBehaviorFindCover::Update() {
 void CombatBehaviorFindCover::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408d3bf0);
     CombatBehaviorFindCover* self /* src: GUESS (medium) */ = (CombatBehaviorFindCover*)this;
-    CombatObject_Save(stream, self->unk00);
-    CombatObject_Save(stream, self->unk08);
-    CombatObject_Save(stream, self->unk10);
+    CombatObject_Save(stream, self->path);
+    CombatObject_Save(stream, self->coverSearch);
+    CombatObject_Save(stream, self->coverSearchResult);
     AITimer_SaveGame(&self->unk18, stream);
 }

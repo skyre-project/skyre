@@ -26,6 +26,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct BSScript__ObjectTypeInfo;
 
@@ -146,7 +147,7 @@ extern "C" long long sub_140382040(_A0xf5a7a308__PrintPapyrusObjectsToConsole* v
             BSScript__Object* held = objPtr;  // src: GUESS (medium)
             if (held && !held->DecRef()) {
                 held->Dtor();
-                MemoryManager::Instance().Deallocate(held, false);
+                FreeGameBlock(held);
             }
             BSScript_Variable_Cleanup(&var);
         }

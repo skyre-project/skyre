@@ -4,6 +4,7 @@
 #include "types/TESForm.h"
 #include "types/BGSCollisionLayer.h"
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 extern "C" char DAT_14182d918[];
 extern "C" char DAT_14182daf8[];
@@ -83,7 +84,7 @@ struct ScatterTable31ad00 {
     void ReleaseEntries() {
         ScatterEntry31ad00* storage = entries;
         // one-time init of the allocator before freeing the array
-        MemoryManager::Instance().Deallocate(storage, false);
+        FreeGameBlock(storage);
     }
     // destroy the occupied entries and optionally free the entry array
     void ClearEach(bool releaseStorage) {

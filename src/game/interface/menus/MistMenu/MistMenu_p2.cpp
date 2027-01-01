@@ -12,6 +12,7 @@
 #include "types/UI3DSceneManager.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_140964980_MistMenu_140964980_b8_p: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -228,15 +229,16 @@ void MistMenu::Destruct() {
 // Range-gated float update on a1+0xB8 with two helper calls (sub_140965280).
 char MistMenu::ProcessThumbstick(ButtonEvent* event /* src: GUESS (high) */) {
     SKD_FN(140965280);
+    const WholeObject<MistMenu, 0x48> self(this);  // called through the MenuEventHandler part at 48
     if (event->idCode - 0xB > 1)
         return 0;
     float zoomStep = *(float*)fUILogoModel_ThumbstickToZoomSpeed_Interface * *(float*)fTimeDelta;  // src: GUESS (low)
-    MistMenu_RotateModel((char*)this - 0x48, -(*(float*)fUILogoModel_ThumbstickToRotateSpeed_Interface * *(float*)fTimeDelta * event->value));
+    MistMenu_RotateModel(self, -(*(float*)fUILogoModel_ThumbstickToRotateSpeed_Interface * *(float*)fTimeDelta * event->value));
     // a1+0xB8 has no header member; accessed as a raw float
-    float newFOV = *(float*)&this->mistModelHandle.entry - (zoomStep * event->heldDownSecs);  // src: GUESS (medium)
+    float newFOV = self->cameraFOV - (zoomStep * event->heldDownSecs);  // src: GUESS (medium)
     if (newFOV > *(float*)fUIMistMenu_LogoOnscreenZoomMinFOV_Interface && newFOV < *(float*)fUIMistMenu_LogoOnscreenZoomMaxFOV_Interface) {
         UI3DSceneManager_SetCameraFOV(UI3DSceneManager_pInstance, newFOV);
-        *(float*)&this->mistModelHandle.entry = newFOV;
+        self->cameraFOV = newFOV;
     }
     return 1;
 }

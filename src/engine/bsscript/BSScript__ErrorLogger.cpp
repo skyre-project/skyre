@@ -1,5 +1,6 @@
 // BSScript__ErrorLogger: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__ErrorLogger.h
+#include "static_fixed_name.h"
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BSScript__ErrorLogger.h"
@@ -8,6 +9,7 @@
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include <windows.h>
 #include <intrin.h>
+#include "free_global_block.h"
 #include "types/MemoryManager.h"
 
 namespace {
@@ -177,20 +179,6 @@ extern "C" void sub_1417c0610(void);
 extern "C" void ReleaseStaticFixedString_AtExit(void);  // 1417c05e0
 extern "C" void ReleaseStaticBSFixedString_c0600(void);  // 1417c0600
 namespace {
-// Struct_14149a3c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14149a3c0_self {
-    unsigned char _pad_0[0x60];
-    unsigned long lock;  // 60  src: GUESS (medium)
-    unsigned char _pad_64[0x10];
-    unsigned int capacity;  // 74  src: GUESS (medium)
-    unsigned char _pad_78[0x8];
-    void* sentinel;  // 80  src: GUESS (medium)
-    unsigned char _pad_88[0x8];
-    unsigned long long slots;  // 90  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14149a3c0_self) == 0x98, "Struct_14149a3c0_self layout");
-}
-namespace {
 // Struct_14149a3c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14149a3c0_node {
     unsigned int threadID;  // 00  src: GUESS (medium)
@@ -345,7 +333,7 @@ unsigned int BSScript__ErrorLogger::Reset() {
             } while (count);
             entry = self->entries;
         }
-        MemoryManager::Instance().Deallocate(entry, false);
+        FreeGameBlock(entry);
         self->entries = 0;
     }
     self->count = 0;
@@ -378,18 +366,11 @@ unsigned int BSScript__ErrorLogger::Reset() {
 void BSScript__ErrorLogger::SeverityAsString(int aeSeverity /* name src: FO4_PDB */, void* arsString__p) {
     SKD_FN(14149a8a0);
     Opaque_14149a8a0_out* arsString /* name src: FO4_PDB */ = (Opaque_14149a8a0_out*)arsString__p;
-    // Each static guard is checked before use; the slow paths run the one-time init and return here.
-    int* epoch_ptr = &_Init_thread_epoch;  // src: GUESS (medium)
-    if (BSScript_ErrorLogger_SeverityAsString_guard > *epoch_ptr) goto slow1;
-b1:
-    if (BSScript_ErrorLogger_SeverityAsString_guard_2 > *epoch_ptr) goto slow2;
-b2:
-    if (BSScript_ErrorLogger_SeverityAsString_guard_3 > *epoch_ptr) goto slow3;
-b3:
-    if (BSScript_ErrorLogger_SeverityAsString_guard_4 > *epoch_ptr) goto slow4;
-b4:
-    if (BSScript_ErrorLogger_SeverityAsString_guard_5 > *epoch_ptr) goto slow5;
-b5:
+    static StaticFixedName info("info");
+    static StaticFixedName error("error");
+    static StaticFixedName warning("warning");
+    static StaticFixedName fatal("fatal");
+    static StaticFixedName invalidSeverity("invalid severity");
     char* name;  // src: GUESS (medium)
     if (aeSeverity) {
         int sev_minus_1 = aeSeverity - 1;  // src: GUESS (low)
@@ -399,77 +380,35 @@ b5:
                 int sev_minus_3 = sev_minus_2 - 1;  // src: GUESS (low)
                 if (sev_minus_3) {
                     if (sev_minus_3 != 1) return;  // out-of-range severity leaves *out untouched
-                    name = g_strInvalidSeverity;
+                    name = (char*)&invalidSeverity;
                 } else {
-                    name = g_strfatal;  // fatal
+                    name = (char*)&fatal;  // fatal
                 }
             } else {
-                name = g_strerror;  // error
+                name = (char*)&error;  // error
             }
         } else {
-            name = g_strwarning;  // warning
+            name = (char*)&warning;  // warning
         }
     } else {
-        name = g_strinfo;  // info
+        name = (char*)&info;  // info
     }
     BSFixedString_assign_b11e0(arsString, name);
-    return;
-slow5:
-    crt_Init_thread_header(&BSScript_ErrorLogger_SeverityAsString_guard_5);
-    if (BSScript_ErrorLogger_SeverityAsString_guard_5 == -1) {
-        BSFixedString_ctor_b0f90(g_strInvalidSeverity, "invalid severity");
-        crt_atexit((void*)ReleaseStaticBSFixedString_c0600);
-        crt_Init_thread_footer(&BSScript_ErrorLogger_SeverityAsString_guard_5);
-    }
-    goto b5;
-slow1:
-    crt_Init_thread_header(&BSScript_ErrorLogger_SeverityAsString_guard);
-    if (BSScript_ErrorLogger_SeverityAsString_guard == -1) {
-        BSFixedString_ctor_b0f90(g_strinfo, "info");
-        crt_atexit((void*)ReleaseStaticBSFixedString_c05f0);
-        crt_Init_thread_footer(&BSScript_ErrorLogger_SeverityAsString_guard);
-    }
-    goto b1;
-slow2:
-    crt_Init_thread_header(&BSScript_ErrorLogger_SeverityAsString_guard_2);
-    if (BSScript_ErrorLogger_SeverityAsString_guard_2 == -1) {
-        BSFixedString_ctor_b0f90(g_strerror, "error");
-        crt_atexit((void*)AtexitReleaseStaticBSFixedString);
-        crt_Init_thread_footer(&BSScript_ErrorLogger_SeverityAsString_guard_2);
-    }
-    goto b2;
-slow3:
-    crt_Init_thread_header(&BSScript_ErrorLogger_SeverityAsString_guard_3);
-    if (BSScript_ErrorLogger_SeverityAsString_guard_3 == -1) {
-        BSFixedString_ctor_b0f90(g_strwarning, "warning");
-        crt_atexit((void*)sub_1417c0610);
-        crt_Init_thread_footer(&BSScript_ErrorLogger_SeverityAsString_guard_3);
-    }
-    goto b3;
-slow4:
-    crt_Init_thread_header(&BSScript_ErrorLogger_SeverityAsString_guard_4);
-    if (BSScript_ErrorLogger_SeverityAsString_guard_4 == -1) {
-        BSFixedString_ctor_b0f90(g_strfatal, "fatal");
-        crt_atexit((void*)ReleaseStaticFixedString_AtExit);
-        crt_Init_thread_footer(&BSScript_ErrorLogger_SeverityAsString_guard_4);
-    }
-    goto b4;
 }
 
 // sub_14149a3c0  name: BSScript::ErrorLogger::GetCurrentThreadSlotValue  // src: GUESS (confidence: low) (takes recursive spin lock, hashes current thread id, walks bucket chain at self+0x90 for matching ti)
 // Recursive-lock guarded per-thread slot lookup: returns the slot value for the current thread id (0 if absent), then releases the guard.
 unsigned int BSScript__ErrorLogger::GetCurrentThreadSlotValue() {
     SKD_FN(14149a3c0);
-    Struct_14149a3c0_self* self /* src: GUESS (medium) */ = (Struct_14149a3c0_self*)this;
     Release g;  // src: GUESS (low) RAII guard that releases the recursive lock on return
     unsigned int result = 0;  // src: GUESS (high) returned slot value, 0 if not found
-    BSAutoLock_BSSpinLock_ctor(&g.p, &self->lock);
+    BSAutoLock_BSSpinLock_ctor(&g.p, &this->threadErrorsLock);
     unsigned int tid = GetCurrentThreadId();  // src: GUESS (medium) current thread id, the key being searched
     unsigned hashed;  // src: GUESS (medium) hash of thread id used as bucket index
     ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hashed, tid);
-    Struct_14149a3c0_node* slots = (Struct_14149a3c0_node*)self->slots;  // src: GUESS (medium) bucket array base
+    Struct_14149a3c0_node* slots = (Struct_14149a3c0_node*)this->threadErrors.entries;  // src: GUESS (medium) bucket array base
     if (slots) {
-        unsigned long long idx = (unsigned long long)(self->capacity - 1) & (unsigned long long)hashed;  // src: GUESS (medium) bucket index mask
+        unsigned long long idx = (unsigned long long)(this->threadErrors.capacity - 1) & (unsigned long long)hashed;  // src: GUESS (medium) bucket index mask
         Struct_14149a3c0_node* node = &slots[idx];  // src: GUESS (medium) current chain node
         if (node->next != 0) {
             for (;;) {
@@ -478,7 +417,7 @@ unsigned int BSScript__ErrorLogger::GetCurrentThreadSlotValue() {
                     break;
                 }
                 node = (Struct_14149a3c0_node*)node->next;
-                if ((char*)node == (char*)self->sentinel) break;
+                if ((char*)node == (char*)this->threadErrors.sentinel) break;
             }
         }
     }

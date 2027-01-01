@@ -7,6 +7,7 @@
 #include "types/MemoryManager.h"
 #include "types/BSScript__ObjectTypeInfo.h"
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct BSScript__Object;
 struct BSScript__ObjectBindPolicy;
@@ -117,7 +118,7 @@ extern "C" long long* sub_1409d2180(long long* ret /* src: GUESS (medium) */,
     }
     if (objOut && !BSScript_Object_DecRef((BSScript__Object*)objOut)) {
         BSScript_Object_Dtor(objOut);
-        MemoryManager::Instance().Deallocate(objOut, false);
+        FreeGameBlock(objOut);
     }
     return ret;  // src: GUESS (low)
 }

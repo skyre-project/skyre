@@ -112,25 +112,21 @@ unsigned int CombatPathT_WeightedMultiGoal_Refs::IsPathValid() {
 // Scalar deleting dtor for CombatPathT<CombatPathRequestWeightedMultiGoal,CombatPathDestinationRefs>; frees 0xA0 bytes when flag bit0 set.
 void* CombatPathT_WeightedMultiGoal_Refs::Destruct_1408eb4d0(char flags /* src: GUESS (medium) */) {
     SKD_FN(1408eb4d0);
-    try {
-        *(void**)this = CombatPathT_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_vftable;
-        ((CombatPath*)this)->Stop();
-        void** slot98;  // src: GUESS (low)
-        if (this->destinationRefs) {
-            BSTArrayHeapAllocator_Deallocate((void**)(&this->destinationRefs));
-            slot98 = (void**)(&this->destinationRefCount);
-            this->destinationRefCount = 0;
-        } else {
-            slot98 = (void**)(&this->destinationRefCount);
-        }
-        BSTArrayBase_dtor_e0ca0(slot98);
-        BSTArrayHeapAllocator_dtor(&this->destinationRefs);
-        CombatPathT_Reset(&this->request);
-        ((void (*)(void*))CombatPath_dtor_d8c20)(this);
-        if (flags & 1)
-            operator_delete_sized(this, 0xa0);
-    } catch (...) {
-        throw;
+    *(void**)this = CombatPathT_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_vftable;
+    ((CombatPath*)this)->Stop();
+    void** slot98;  // src: GUESS (low)
+    if (this->destinationRefs) {
+        BSTArrayHeapAllocator_Deallocate((void**)(&this->destinationRefs));
+        slot98 = (void**)(&this->destinationRefCount);
+        this->destinationRefCount = 0;
+    } else {
+        slot98 = (void**)(&this->destinationRefCount);
     }
+    BSTArrayBase_dtor_e0ca0(slot98);
+    BSTArrayHeapAllocator_dtor(&this->destinationRefs);
+    CombatPathT_Reset(&this->request);
+    ((void (*)(void*))CombatPath_dtor_d8c20)(this);
+    if (flags & 1)
+        operator_delete_sized(this, 0xa0);
     return this;
 }

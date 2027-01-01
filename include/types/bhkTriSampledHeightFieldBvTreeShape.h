@@ -123,7 +123,7 @@ struct bhkTriSampledHeightFieldBvTreeShape : public bhkBvTreeShape {
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* isNew /* src: GUESS (medium) */); // sub_1410935d0
     SKD_METHOD void KillCinfo(bool freeBlock /* src: GUESS (low) */);        // sub_141093740
     SKD_METHOD void** Init(void* src /* src: GUESS (medium) */);           // sub_1410937f0
-    SKD_METHOD unsigned int LoadBinary(BSStream* inRecord /* src: GUESS (low) */);     // sub_1410939e0
+    SKD_METHOD void LoadBinary(BSStream* inRecord /* src: GUESS (low) */);     // sub_1410939e0
     SKD_METHOD void LoadWithEndianSwap(NiStream* streamInfo /* src: GUESS (low) */); // sub_141093a70
     SKD_METHOD void* CreateClone_141093470(void* cloningProcess__p); // sub_141093470
 };

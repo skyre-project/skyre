@@ -14,6 +14,7 @@
 #include <new>
 #include "types/IOManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -269,9 +270,9 @@ void** SynchronizedMap::DeletingDtor(bool) {
     this->Clear(true);
     Opaque_140fc4130_blockAt18* blockAt18 = (Opaque_140fc4130_blockAt18*)this->buckets;  // src: GUESS (low)
     // one-time init guard for the MM singleton (2 = ready)
-    MemoryManager::Instance().Deallocate(blockAt18, false);
+    FreeGameBlock(blockAt18);
     Opaque_140fc4130_blockAt8* blockAt8 = (Opaque_140fc4130_blockAt8*)this->hazardPointers;  // src: GUESS (low)
-    MemoryManager::Instance().Deallocate(blockAt8, false);
+    FreeGameBlock(blockAt8);
     *((void**)this) = InterfacedClass_vftable;
     return (void**)InterfacedClass_vftable;
 }

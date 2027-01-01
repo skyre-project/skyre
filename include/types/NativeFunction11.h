@@ -11,6 +11,12 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct BSScript__StackFrame;
+namespace script {
+struct Variable;
+struct VirtualMachine;
+}
+// the parameter names arSelf, arVM, auiStackID, arRetVal, arStackFrame: src: FO4_PDB
 struct NativeFunction11;
 
 struct NativeFunction11_vtbl {
@@ -85,7 +91,7 @@ struct NativeFunction11 {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NativeFunction11* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_140a55150
-    SKD_METHOD unsigned int MarshallAndDispatch(unsigned* targetRef /* src: GUESS (medium) object resolved to the bound self argument */, void* nativeCtx /* src: GUESS (low) first argument forwarded to the native fn */, unsigned callFlags /* src: GUESS (low) second argument forwarded to the native fn */, unsigned long long* outVar /* src: GUESS (medium) receives a copy of the default variant */, char** frame /* src: GUESS (high) stack frame passed to the script stack helpers */); // sub_140a57e90
+    __declspec(noinline) bool MarshallAndDispatch_TESObjectREFR_TESObjectREFRFloatFloatFloatFloatFloatFloatFloatFloatIntFloat(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame); // sub_140a57e90
 };
 
 static_assert(sizeof(NativeFunction11) == 0x58, "NativeFunction11 layout");

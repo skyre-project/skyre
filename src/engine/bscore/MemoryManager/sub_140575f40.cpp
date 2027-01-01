@@ -3,6 +3,7 @@
 #include "types/Struct_140575240.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -28,7 +29,7 @@ extern "C" void sub_140575f40(Struct_140575240* recordTable /* src: GUESS (mediu
             Opaque_140575f40_slot* slot = (Opaque_140575f40_slot*)record->unk10;  // src: GUESS (medium)
             if (slot) {
                 // the allocator's one-time init guard must be set before freeing
-                MemoryManager::Instance().Deallocate(slot, false);
+                FreeGameBlock(slot);
             }
             FreeBlockAndNull(record);
             FreeBlockAndNull((char*)record - 0x10);

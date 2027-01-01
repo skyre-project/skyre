@@ -2,6 +2,7 @@
 // sub_1415c23c0: copies a global name-string table into a BSStr temp per entry, resolves each to a handle, and appends non-null handles to vector a2; returns whether a2 is non-empty.
 #include "types/MemoryManager.h"
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_1415c23c0_tmpData: an object the code only passes on; src: SHAPE (class not known)
@@ -56,7 +57,7 @@ extern "C" bool sub_1415c23c0(long long* dst /* src: GUESS (medium) */, Struct_1
             unsigned long long handle = FindMarketplaceItem(&nameData);  // src: GUESS (medium)
             Opaque_1415c23c0_tmpData* tmpData = (Opaque_1415c23c0_tmpData*)nameData;  // src: GUESS (medium)
             if (tmpData) {
-                MemoryManager::Instance().Deallocate(tmpData, false);
+                FreeGameBlock(tmpData);
                 nameData = nullptr;
             }
             unsigned long long handleCopy = handle;  // src: GUESS (medium)

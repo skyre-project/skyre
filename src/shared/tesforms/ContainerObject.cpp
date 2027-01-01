@@ -86,23 +86,22 @@ TESBoundObject* ContainerObject::InitItem(TESForm* targetForm /* src: GUESS (med
 // sub_1401dfe60  name: ContainerObject::Compare  // src: FO4_PDB (?Compare@ContainerObject@@QEAA_NPEAV1@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 8.7 above the next one)
 bool ContainerObject::Compare(void* rhs__p) {
     SKD_FN(1401dfe60);
-    Struct_1401dfe60_lhs* lhs /* src: GUESS (medium) */ = (Struct_1401dfe60_lhs*)this;
     Struct_1401dfe60_lhs* rhs /* src: GUESS (medium) */ = (Struct_1401dfe60_lhs*)rhs__p;
     if (!rhs)
         return true;
-    if (lhs->count != rhs->count)
+    if ((unsigned int)this->count != rhs->count)
         return true;
-    if (lhs->object != rhs->object)
+    if ((unsigned long long)this->object != rhs->object)
         return true;
-    Struct_140155ef0* lhsSub = (Struct_140155ef0*)lhs->itemExtra;  // src: GUESS (low)
+    Struct_140155ef0* lhsSub = (Struct_140155ef0*)this->itemExtra;  // src: GUESS (low)
     if (lhsSub && !ContainerItemExtra_IsDefault(lhsSub) && !rhs->itemExtra)
         return true;
-    if (!lhs->itemExtra) {
+    if (!this->itemExtra) {
         Struct_140155ef0* rhsSub = (Struct_140155ef0*)rhs->itemExtra;  // src: GUESS (low)
         if (rhsSub && !ContainerItemExtra_IsDefault(rhsSub))
             return true;
     }
-    ContainerEntryRecord* lhsPred = (ContainerEntryRecord*)lhs->itemExtra;  // src: GUESS (low)
+    ContainerEntryRecord* lhsPred = (ContainerEntryRecord*)this->itemExtra;  // src: GUESS (low)
     if (!lhsPred)
         return false;
     ContainerEntryRecord* rhsPred = (ContainerEntryRecord*)rhs->itemExtra;  // src: GUESS (low)

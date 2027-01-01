@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_1431e0900;
 
-extern "C" void sub_14174c560() {
-    try {
-        event_source::DestroyAtExit(QuestStatus_GetEventSource_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_14174c560() throw(...) {
+    event_source::DestroyAtExit(QuestStatus_GetEventSource_static_data);
 }

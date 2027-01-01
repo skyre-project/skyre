@@ -63,31 +63,12 @@ static_assert(sizeof(Struct_1405baa30_source) == 0x28, "Struct_1405baa30_source 
 }
 
 namespace {
-// Struct_1405bb9d0_vftable: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405bb9d0_vftable {
-    unsigned char _pad_0[0x108];
-    unsigned char unk108[0x8];  // 108  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1405bb9d0_vftable) == 0x110, "Struct_1405bb9d0_vftable layout");
-}
-
-namespace {
 // Struct_1405bd510_playResult: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405bd510_playResult {
     unsigned char _pad_0[0x4];
     unsigned char soundAssumeSuccess;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405bd510_playResult) == 0x5, "Struct_1405bd510_playResult layout");
-}
-
-namespace {
-// Struct_1405bd6b0_vftable: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405bd6b0_vftable {
-    unsigned char _pad_0[0x60];
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1405bd6b0_vftable) == 0x70, "Struct_1405bd6b0_vftable layout");
 }
 
 namespace {
@@ -190,7 +171,6 @@ extern "C" void ActiveEffectReferenceEffectController_SetTarget(char* self, TESO
 extern "C" void TaskQueueInterface_PostPointerMessage(void* q, void* a);  // 140667f10
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" bool PlayerCharacter_AllowHitEffects(ActiveEffect* t);  // 14074a6f0
-extern "C" unsigned DAT_14369a278;
 extern "C" void* DAT_143242650;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle /* src: GUESS (medium) */, char** out /* src: GUESS (medium) */);  // 1402676c0
 extern "C" char DAT_142076028[];
@@ -219,24 +199,10 @@ struct Struct_1405bb470_DAT_143211400_DAT_1432113f8 {
 };
 static_assert(sizeof(Struct_1405bb470_DAT_143211400_DAT_1432113f8) == 0xC, "Struct_1405bb470_DAT_143211400_DAT_1432113f8 layout");
 }
-namespace {
-// Struct_1405bb470_DAT_143211404_DAT_1432113f8: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1405bb470_DAT_143211404_DAT_1432113f8 {
-    unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
-};
-static_assert(sizeof(Struct_1405bb470_DAT_143211404_DAT_1432113f8) == 0x10, "Struct_1405bb470_DAT_143211404_DAT_1432113f8 layout");
-}
 extern "C" bool TESCondition_IsTrue_a6e20(void* self, TESObjectREFR* p2, void* p3);  // 1404a6e20
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" char DAT_1432113f8[];
 extern "C" char DAT_1420ab898[];
-#define ActiveEffect_EvaluateConditions_bb470_guard (((Struct_1405bb470_DAT_143211404_DAT_1432113f8*)g_FixedString_Frame_Duration_Init_92260_BSFixedString)->unk0C)
-#define g_ActiveEffect_EvaluateConditions_bb470_float (((Struct_1405bb470_DAT_143211400_DAT_1432113f8*)g_FixedString_Frame_Duration_Init_92260_BSFixedString)->unk08)
 #define fActiveEffectConditionUpdateInterval (((Struct_1405bb470_DAT_143211400_DAT_1432113f8*)Setting_fActiveEffectConditionUpdateInterval)->unk08)
 extern "C" char DAT_1418f5c80[];
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct RefRelease {
     char* p;
@@ -991,22 +957,14 @@ void ActiveEffect::EvaluateConditions_1405bb470(float delta /* src: GUESS (mediu
     }
 
     // refresh the lazily computed scale factor once per tick
-    if (ActiveEffect_EvaluateConditions_bb470_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&ActiveEffect_EvaluateConditions_bb470_guard);
-        if (ActiveEffect_EvaluateConditions_bb470_guard == -1) {
-            float v = 1.0f;  // src: GUESS (low)
-            if (fabsf(fActiveEffectConditionUpdateInterval) > 0.000099999997f)
-                v = 1.0f / fActiveEffectConditionUpdateInterval;
-            g_ActiveEffect_EvaluateConditions_bb470_float = v;
-            crt_Init_thread_footer(&ActiveEffect_EvaluateConditions_bb470_guard);
-        }
-    }
+    static const float conditionUpdateRate =
+        fabsf(fActiveEffectConditionUpdateInterval) > 0.000099999997f ? 1.0f / fActiveEffectConditionUpdateInterval : 1.0f;
 
     // unforced calls only proceed when the step crosses a whole scale boundary
     if (!force) {
         float cur = this->elapsedSeconds;  // src: GUESS (medium)
-        float startStep = floorf(cur * g_ActiveEffect_EvaluateConditions_bb470_float);
-        float endStep = floorf((cur + delta) * g_ActiveEffect_EvaluateConditions_bb470_float);
+        float startStep = floorf(cur * conditionUpdateRate);
+        float endStep = floorf((cur + delta) * conditionUpdateRate);
         if (startStep == endStep)
             return;
     }

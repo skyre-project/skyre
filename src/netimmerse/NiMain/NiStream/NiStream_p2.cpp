@@ -28,10 +28,8 @@ extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140
 extern "C" long long* BSFixedString_Release(long long* s);  // 140eb1100
 extern "C" long long* BSFixedString_assign_b11e0(long long* self, long long* other);  // 140eb11e0
 extern "C" long long* BSFixedString_MoveAssign(long long* a, long long* b);  // 140eb1250
-typedef int (*ReadFn)(char*, unsigned*, unsigned, long long*, int);
 extern "C" bool BSFixedString_IsEmpty(char* a);  // 140eb1270
 extern "C" char DAT_141a46738[];
-typedef int (*StreamReadFn)(void*, void*, int, void*, int);
 extern "C" void* crt_NiMalloc(long long size);  // 140eac790
 namespace {
 union Info {
@@ -60,12 +58,6 @@ typedef unsigned (*GetSize)(Obj*);
 }
 // Opaque_140edcbf0_dst: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140edcbf0_dst;
-struct Stream_140edcbf0 {
-    void** vt;
-    unsigned pos;
-    unsigned pad;
-    unsigned (*read)(Stream_140edcbf0*, void*, unsigned, unsigned*, unsigned);
-};
 struct hkReferencedObject;
 extern "C" void* bhkConstraintManager_GetInfo(int cinfoType);  // 1410cf960
 // 1410cf960
@@ -106,28 +98,15 @@ __forceinline void** Data_140ee7e50(Struct_140ee7e50_Data_arr* arr /* src: GUESS
 }
 }
 
-namespace {
-// writes through the stream's write callback (stream+0x18) and advances the byte position by the result
-__forceinline void Write_140ee48e0(NiBinaryStream* s, const void* buf, unsigned bytes, unsigned* sizes, unsigned count) {
-    s->_absoluteCurrentPos += ((unsigned (*)(void*, const void*, unsigned, unsigned*, unsigned))s->_writeFn)(s, buf, bytes, sizes, count);
-}
-// writes one 32-bit value as a single element of its own size
-__forceinline void SaveValue_140ee48e0(NiBinaryStream* s, const unsigned& value) {
-    unsigned size = sizeof(unsigned);
-    Write_140ee48e0(s, &value, sizeof(unsigned), &size, 1);
-}
-}
-
 // sub_140ee48e0  name: NiStream::SaveCString  // src: FO4_PDB (NiStream::SaveCString, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.806), agrees with candidate rank 1)
 // body: MUDCRAB (bssystem/NiStreamStrings_ee48e0.cpp)
 void NiStream::SaveCString(const char* str /* src: GUESS (medium) */) {
     SKD_FN(140ee48e0);
     // writes the length of the string, then its characters; a null string is written as length zero
     unsigned length = str ? (unsigned)strlen(str) : 0;  // src: GUESS (medium)
-    SaveValue_140ee48e0(this->oStr, length);
+    NiStreamSaveBinary(*this, length);
     if (length) {
-        unsigned size = 1;  // src: GUESS (low)
-        Write_140ee48e0(this->oStr, str, length, &size, 1);
+        NiStreamSaveBinary(*this, str, length);
     }
 }
 
@@ -136,17 +115,16 @@ void NiStream::SaveCString(const char* str /* src: GUESS (medium) */) {
 // id == -1 -> assign null string, else assign string table entry [id] (table at this+0x280, 8-byte entries) into *out
 long long* NiStream::LoadFixedString(long long* out /* src: GUESS (medium) */) {
     SKD_FN(140ee4990);
-    long long readSize;  // src: GUESS (medium)
+    long long tempSlot;  // src: GUESS (medium)
     unsigned linkId;  // src: GUESS (high)
-    *(unsigned*)&readSize = 4;
     NiStreamLoadBinary(*this, linkId);
     if (linkId != 0xFFFFFFFFu) {
         return BSFixedString_assign_b11e0(out, (long long*)(&((unsigned long long*)this->fixedStrings.data)[linkId]));
     }
     // -1 means no string: build a null BSFixedString in the temp slot
-    long long* tempStr = (long long*)BSFixedString_ctor_b0f90((char**)&readSize, 0);  // src: GUESS (medium)
+    long long* tempStr = (long long*)BSFixedString_ctor_b0f90((char**)&tempSlot, 0);  // src: GUESS (medium)
     BSFixedString_MoveAssign(out, tempStr);
-    return BSFixedString_Release(&readSize);
+    return BSFixedString_Release(&tempSlot);
 }
 
 // sub_140ee4a50  name: NiStream::SaveFixedString  // src: FO4_PDB (NiStream::SaveFixedString, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.795), agrees with candidate rank 1)
@@ -187,26 +165,21 @@ void NiStream::SaveFixedString(long long* keyPtr /* src: GUESS (low) */) {
 // built into a NiFixedString temp and assigned to *a2. Lengths >= 0x400 use a heap buffer, len <= 0 gives "".
 void NiStream::LoadCStringAsFixedString(void* fixedStrOut /* src: GUESS (medium) */) {
     SKD_FN(140ee4af0);
-    // stream vtable slot +0x10 is Read(); the byte counter at +8 is updated by its result
-    const auto read = [this](void* to, int size, int itemSize) {
-        NiBinaryStream* const stream = this->iStr;
-        *(int*)&stream->_absoluteCurrentPos += (((StreamReadFn)stream->_readFn))(stream, to, size, &itemSize, 1);
-    };
     const auto assign = [fixedStrOut](const char* text) {
         FixedStr string;
         ((void* (*)(void* dst, void* src))BSFixedString_MoveAssign)(fixedStrOut, BSFixedString_ctor_b0f90((char**)&string.v, text));
     };
     int len;
-    read(&len, 4, 4);
+    NiStreamLoadBinary(*this, len);
     if (len >= 0x400) {
         char* const heapBuf = (char*)crt_NiMalloc(len + 1);
-        read(heapBuf, len, 1);
+        NiStreamLoadBinary(*this, heapBuf, len);
         heapBuf[len] = 0;
         assign(heapBuf);
         crt_NiFree(heapBuf);
     } else if (len > 0) {
         char smallBuf[0x420];
-        read(smallBuf, len, 1);
+        NiStreamLoadBinary(*this, smallBuf, len);
         smallBuf[len] = 0;
         assign(smallBuf);
     } else {
@@ -287,9 +260,9 @@ void NiStream::UpdateObjectGroups() {
 unsigned int NiStream::ReadBytes(void* dst /* src: GUESS (medium) */, unsigned int n /* src: GUESS (medium) */) {
     SKD_FN(140ee86b0);
     const unsigned int total = n;
-    unsigned int completed = 1;  // src: GUESS (low) flag passed by pointer to the reader
+    unsigned int componentSize = 1;
     NiBinaryStream* s = this->iStr;  // src: GUESS (medium) input stream at NiStream::iStr
-    const unsigned int read = ((unsigned int (*)(NiBinaryStream*, void*, unsigned int, unsigned int*, unsigned int))s->_readFn)(s, dst, total, &completed, 1);
+    const unsigned int read = ((NiStreamFunction)s->_readFn)(s, dst, total, &componentSize, 1);
     s->_absoluteCurrentPos += read;
     return read;
 }
@@ -300,10 +273,10 @@ unsigned int NiStream::ReadBytes(void* dst /* src: GUESS (medium) */, unsigned i
 unsigned NiStream::ReadUInt32(void* dst__p) {
     SKD_FN(140edcbf0);
     Opaque_140edcbf0_dst* dst /* src: GUESS (high) */ = (Opaque_140edcbf0_dst*)dst__p;
-    Stream_140edcbf0* stream = (Stream_140edcbf0*)this->iStr;  // src: GUESS (medium) input stream at +0x298
-    unsigned completed = 4;  // src: GUESS (medium) in/out byte count passed to read
-    unsigned bytesRead = stream->read(stream, dst, 4, &completed, 1);  // src: GUESS (medium) read result
-    stream->pos += bytesRead;
+    NiBinaryStream* stream = this->iStr;  // src: GUESS (medium) input stream at +0x298
+    unsigned componentSize = 4;
+    unsigned bytesRead = ((NiStreamFunction)stream->_readFn)(stream, dst, 4, &componentSize, 1);  // src: GUESS (medium) read result
+    stream->_absoluteCurrentPos += bytesRead;
     return bytesRead;  // src: GUESS (low)
 }
 

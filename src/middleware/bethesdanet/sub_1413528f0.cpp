@@ -25,21 +25,17 @@ extern "C" long long bnet_Mods_MapError(int status, int code, void* ctx);  // 14
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 
-extern "C" void* sub_1413528f0(Struct_1413528f0_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, HttpResponse* object /* src: GUESS (low) */) {
-    try {
-        bnet_Request_KeepResponse_4ae70(self, object);
-        long long errorCode = bnet_Mods_MapError(object->status, object->code, object->context);
-        if (bnet_HttpResponse_HasError((char*)object)) {
-            (*(void (**)(void*, void*, long long))(*(char**)self + 0x20))(self, out, errorCode);
-        } else {
-            self->callback->unk88 = 0;
-            void* unk23028 = self->callback;
-            self->callback = 0;
-            *(void**)out = unk23028;
-            ((void**)out)[1] = (void*)bnet_DeleteObject_09e30;
-        }
-        return out;
-    } catch (...) {
-        throw;
+extern "C" void* sub_1413528f0(Struct_1413528f0_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, HttpResponse* object /* src: GUESS (low) */) throw(...) {
+    bnet_Request_KeepResponse_4ae70(self, object);
+    long long errorCode = bnet_Mods_MapError(object->status, object->code, object->context);
+    if (bnet_HttpResponse_HasError((char*)object)) {
+        (*(void (**)(void*, void*, long long))(*(char**)self + 0x20))(self, out, errorCode);
+    } else {
+        self->callback->unk88 = 0;
+        void* unk23028 = self->callback;
+        self->callback = 0;
+        *(void**)out = unk23028;
+        ((void**)out)[1] = (void*)bnet_DeleteObject_09e30;
     }
+    return out;
 }

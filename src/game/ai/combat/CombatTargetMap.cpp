@@ -298,10 +298,10 @@ struct ScrapArray {
 CombatTargetMap* CombatTargetMap::Construct_14085bd20() {
     SKD_FN(14085bd20);
     CombatTargetMap* self /* src: GUESS (medium) */ = (CombatTargetMap*)this;
-    *(unsigned long long*)&self->unk0C = 0;
+    *(unsigned long long*)&self->tableCapacity = 0;
     self->unk14 = 0;
-    self->unk18 = g_CombatTargetMap_ctor_data;
-    self->unk28 = 0;
+    self->chainEnd = g_CombatTargetMap_ctor_data;
+    self->entries = 0;
     MemberInit memberInit((unsigned int*)&self->lock);  // src: GUESS (low) member constructed at +0x30
     return self;  // src: GUESS (low)
 }
@@ -531,10 +531,10 @@ bool CombatTargetMap::CanReserveTarget(unsigned int reserveKey /* src: GUESS (me
     unsigned int hash;
     BSCRC32_CRC_4Bytes(&hash, reserveKey);
 
-    char* table = (char*)lockedMap->unk28;
+    char* table = (char*)lockedMap->entries;
     if (table) {
-        Struct_14085bfa0_bucket* bucket = &((Struct_14085bfa0_bucket*)table)[(hash & ((unsigned int)lockedMap->unk0C - 1))];
-        for (bool empty = (bucket->next == nullptr); !empty; empty = ((char*)bucket == (char*)lockedMap->unk18)) {
+        Struct_14085bfa0_bucket* bucket = &((Struct_14085bfa0_bucket*)table)[(hash & ((unsigned int)lockedMap->tableCapacity - 1))];
+        for (bool empty = (bucket->next == nullptr); !empty; empty = ((char*)bucket == (char*)lockedMap->chainEnd)) {
             if (bucket->key == reserveKey) {
                 Struct_14085bfa0_node* node = (Struct_14085bfa0_node*)bucket->reservations;
                 int target = *refKey;

@@ -63,9 +63,7 @@ extern "C" __int64 sub_141094b10(NiStream* self, MoppCode** outCode /* src: GUES
     int codeSize = 0;  // src: GUESS (high) size read from stream
     NiStreamLoadBinary(*self, codeSize);
 
-    NiBinaryStream* infoStream = self->iStr;  // src: GUESS (low) stream handle for info read
-    *(int*)&infoStream->_absoluteCurrentPos += (*(int(__fastcall**)(char*, __m128*, __int64, void*, int))(&infoStream->_readFn))(
-        (char*)infoStream, &(*outCode)->info, 0x10, nullptr, 0);
+    NiStreamRead(*self, &(*outCode)->info, 0x10, nullptr, 0);
 
     if (self->header.version >= 0x51u) {
         int8_t bt = 0;  // src: GUESS (medium) build type read from stream
@@ -85,9 +83,7 @@ extern "C" __int64 sub_141094b10(NiStream* self, MoppCode** outCode /* src: GUES
             hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &m->data, reqCap, 1);
         }
         m->data.size = count;
-        NiBinaryStream* bodyStream = self->iStr;  // src: GUESS (low) stream handle for data read
-        *(int*)&bodyStream->_absoluteCurrentPos += (*(int(__fastcall**)(char*, char*, unsigned int, void*, int))(&bodyStream->_readFn))(
-            (char*)bodyStream, (*outCode)->data.data, codeSize, nullptr, 0);
+        NiStreamRead(*self, (*outCode)->data.data, codeSize, nullptr, 0);
     }
 
     if (self->sourceIsLittleEndian != 1) {

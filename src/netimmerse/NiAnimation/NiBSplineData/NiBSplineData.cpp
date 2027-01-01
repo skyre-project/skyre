@@ -40,12 +40,10 @@ struct NiObject;
 // 140edcbc0
 // 140edcbc0
 // sub_140f76b40  name: NiBSplineData::LoadBinary  // src: FO4_PDB (NiBSplineData::LoadBinary, vttail_end sim 0.85)
-// sub_140f76b40: init two sized arrays on a1 (counts at +0x20/+0x24), read via a2->0x298 stream vtable.
-int NiBSplineData::LoadBinary(char* owner__p /* src: GUESS (low) */) {
+void NiBSplineData::LoadBinary(char* owner__p /* src: GUESS (low) */) {
     NiStream* owner = (NiStream*)owner__p;
     SKD_FN(140f76b40);
     NiObject_LoadBinary();
-    // stream object lives at owner+0x298; its vtable slot 2 performs the read
     NiStreamLoadBinary(*owner, this->controlPointCount);
     unsigned int controlPointCount = this->controlPointCount;  // src: GUESS (high)
     if (controlPointCount) {
@@ -60,7 +58,6 @@ int NiBSplineData::LoadBinary(char* owner__p /* src: GUESS (low) */) {
         *(long long*)&this->pasCompactControlPoints = compactBuf;
         NiStreamLoadBinary(*owner, (unsigned short*)compactBuf, this->compactControlPointCount);
     }
-    return readResult;  // src: GUESS (low)
 }
 
 // sub_140f76c90  name: NiBSplineData::SaveBinary  // src: FO4_PDB (NiBSplineData::SaveBinary, Diaphora partial match (Local affinity, ratio 0.713), agrees with candidate rank 1)

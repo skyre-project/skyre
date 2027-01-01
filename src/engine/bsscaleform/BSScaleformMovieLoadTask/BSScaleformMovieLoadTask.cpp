@@ -59,7 +59,7 @@ struct BSScaleformMovieLoadTask_14117f4b0 : BSTaskBase {
 };
 }
 extern "C" char DAT_141a9c860[];
-extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
+extern "C" void RefCountImpl_Release(void* p) throw(...);  // 140cf3250
 extern "C" void** BSTask_dtor_c26b0(BSTask* p);  // 140fc26b0
 extern "C" BSScaleformManager* DAT_14369b060;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -74,16 +74,12 @@ void* BSScaleformMovieLoadTask::Construct(char* movieName /* src: GUESS (low) */
 
 // sub_14117f570  name: BSScaleformMovieLoadTask::~BSScaleformMovieLoadTask  // src: GUESS (confidence: high) (resets vtable to the class's, releases the +0x18 handle, then tail-calls the base destructor)
 // BSScaleformMovieLoadTask-style dtor: set vtable, release +0x18 member if set, tail-call base dtor.
-void** BSScaleformMovieLoadTask::Destruct() {
+void** BSScaleformMovieLoadTask::Destruct() noexcept {
     SKD_FN(14117f570);
-    try {
-        (*(void**)this) = BSScaleformMovieLoadTask_vftable;
-        Opaque_14117f570_handle* handle = (Opaque_14117f570_handle*)(this->menu);  // src: GUESS (low)
-        if (handle)
-            RefCountImpl_Release(handle);
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = BSScaleformMovieLoadTask_vftable;
+    Opaque_14117f570_handle* handle = (Opaque_14117f570_handle*)(this->menu);  // src: GUESS (low)
+    if (handle)
+        RefCountImpl_Release(handle);
     return BSTask_dtor_c26b0(this);
 }
 

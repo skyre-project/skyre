@@ -1,5 +1,6 @@
 // BGSProcedureHoldPosition: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureHoldPosition.h
+#include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
 #include "types/BGSProcessContext.h"
 #include "types/IAIWorldLocation.h"
@@ -45,28 +46,10 @@ struct Opaque_140474160_keyHandle;
 struct Opaque_140474160_creatorInst;
 // Opaque_140474160_creatorSlot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140474160_creatorSlot;
-namespace {
-// Struct_140474160_threadBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140474160_threadBase {
-    unsigned char _pad_0[0x2A08];
-    unsigned int threadCounter;  // 2A08  src: GUESS (low)
-    unsigned char _pad_2A0C[0x4];
-};
-static_assert(sizeof(Struct_140474160_threadBase) == 0x2A10, "Struct_140474160_threadBase layout");
-}
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(ProcedureFactory::CreatorMap* self, clib::BSFixedString* key, long long* value);
-extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_AutoRegisterFactory_8b770(void);  // 14178b770
-extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_1431ec840[];
-extern "C" int DAT_1431ec850;
-extern "C" void* DAT_1420b1740;
 extern "C" char DAT_1418cd098[];
 
 // sub_1404740b0  name: BGSProcedureHoldPosition::Process  // src: LE_MAP (?Process@BGSProcedureHoldPosition@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xc of BGSProcedureHoldPosition)
@@ -109,27 +92,10 @@ BGSProcedureHoldPosition* BGSProcedureHoldPosition::DeletingDtor(unsigned int fl
 // static
 void BGSProcedureHoldPosition::InitSDM() {
     SKD_FN(140474160);
-    try {
-        char keyStorage[8];  // src: GUESS (high) BSFixedString buffer filled by the ctor call
-        Opaque_140474160_keyHandle* keyHandle = (Opaque_140474160_keyHandle*)(BSFixedString_ctor_b0f90((char**)keyStorage, "HoldPosition"));  // src: GUESS (medium) ctor return value
-        BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureHoldPositionParamTypes_ProcedureTypeName, (char*)keyHandle);
-        BSFixedString_Release((clib::BSFixedString*)keyStorage);
-        Struct_140474160_threadBase* threadBase = (Struct_140474160_threadBase*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) TLS block base
-        int threadCounter = threadBase->threadCounter;  // src: GUESS (low) per-thread counter
-        // Run registration only once: guard is -1 until the first init completes.
-        if (BGSProcedureHoldPosition_InitSDM_guard > threadCounter) {
-            crt_Init_thread_header(&BGSProcedureHoldPosition_InitSDM_guard);
-            if (BGSProcedureHoldPosition_InitSDM_guard == -1) {
-                Opaque_140474160_creatorSlot* creatorSlot = (Opaque_140474160_creatorSlot*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_15;  // src: GUESS (medium) address passed as out-ref
-                Opaque_140474160_creatorInst* creatorInst = (Opaque_140474160_creatorInst*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators;  // src: GUESS (medium) factory instance
-                typedef unsigned long long (*Fn4)(long long, long long*, long long*, char*);
-                ((Fn4)BSTScatterTable_InsertOrAssign_5c9f0)((long long)creatorInst, (long long*)BGSProcedureTyped_kProcedureHoldPositionParamTypes_ProcedureTypeName, (long long*)&creatorSlot, keyStorage);
-                g_AutoRegisterFactory_BSFixedString_IProcedure_256_15 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_15;
-                crt_atexit(AtExit_AutoRegisterFactory_8b770);
-                crt_Init_thread_footer(&BGSProcedureHoldPosition_InitSDM_guard);
-            }
-        }
-    } catch (...) {
-        throw;
-    }
+    char keyStorage[8];  // src: GUESS (high) BSFixedString buffer filled by the ctor call
+    Opaque_140474160_keyHandle* keyHandle = (Opaque_140474160_keyHandle*)(BSFixedString_ctor_b0f90((char**)keyStorage, "HoldPosition"));  // src: GUESS (medium) ctor return value
+    BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureHoldPositionParamTypes_ProcedureTypeName, (char*)keyHandle);
+    BSFixedString_Release((clib::BSFixedString*)keyStorage);
+    // Run registration only once: guard is -1 until the first init completes.
+    static CalledProcedureCreator creator(BGSProcedureTyped_kProcedureHoldPositionParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_15);
 }

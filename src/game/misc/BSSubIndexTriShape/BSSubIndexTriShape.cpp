@@ -20,6 +20,7 @@
 #include "types/Struct_BSSubIndexTriShape_segmentData_el.h"
 #include "types/NiExtraData.h"
 #include "types/NiObjectNET.h"
+#include "free_global_block.h"
 #include "types/BSDistantObjectLargeRefExtraData.h"
 
 namespace {
@@ -105,7 +106,7 @@ struct Seg20 {
     }
     static void operator delete(void* p) noexcept {
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };
@@ -125,7 +126,7 @@ struct BSSubIndexTriShape_140ff5d10 {
         return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) noexcept {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 
     __forceinline BSSubIndexTriShape_140ff5d10() {
@@ -199,22 +200,12 @@ NiObject* BSSubIndexTriShape::CreateClone(void* cloningProcess /* src: GUESS (me
 }
 
 // sub_140ff60a0  name: BSSubIndexTriShape::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_140ff60a0: BSSubIndexTriShape::LoadBinary(NiStream* a2)  [this = a1]
-//   1. BSTriShape::LoadBinary (sub_140ef1c30)
-//   2. free the previous segment array (a1+0x160) through the MemoryManager
-//   3. u32 numSegments -> a1+0x168; allocate numSegments*0x14 (saturating) into a1+0x160
-//   4. per segment s (0x14 bytes): u8 (read and discarded), u32 s+0 (startIndex), u32 s+4 (numTriangles),
-//      s+8 = 0 (byte); s+0xC = s+4 if s+4 != 0 else (s+0xC = 0 and s+0 = 0)
-//   5. segment 0: byte +0x10 = 1, dword +0xC = BSTriShape triangle count (u16 at a1+0x158);
-//      segments 1..n-1: byte +0x10 = 0, and byte +8 = 1 where numTriangles != 0
-//   6. a1+0x170 = 0, a1+0x16c = numSegments
-// The stream object is *(a2+0x298); its +0x10 is the read function (strm, dst, bytes, &info, 1) and +8 the byte counter.
 void BSSubIndexTriShape::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140ff60a0);
     this->LoadBinary_140ef1c30(stream);
     void* oldSegments = this->segmentData;  // src: GUESS (medium)
     if (oldSegments) {
-        MemoryManager::Instance().Deallocate(oldSegments, false);
+        FreeGameBlock(oldSegments);
     }
     unsigned int* numSegments = &this->numSegments;  // src: GUESS (medium)
     unsigned int segIdx = 1;  // src: GUESS (medium)
@@ -265,28 +256,15 @@ void BSSubIndexTriShape::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
 // sub_140ff6330  name: BSSubIndexTriShape::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
 void BSSubIndexTriShape::SaveBinary(NiStream* stream) {
     SKD_FN(140ff6330);
-    unsigned int i;  // src: GUESS (high)
-    unsigned int dataSize;  // src: GUESS (medium)
-    NiBinaryStream* entryStream;  // src: GUESS (low)
-    int entryWritten;  // src: GUESS (low)
-
-    // Base class save first, then the header count and per-entry records.
     this->BSTriShape::SaveBinary(stream);
-    // Header count: 4 bytes read from self+0x168.
-    dataSize = 4;
     NiStreamSaveBinary(*stream, this->numSegments);
-    // One record per entry at self+0x160, stride 0x14.
-    for (i = 0; i < this->numSegments; i = i + 1) {
-        // Per-entry flag byte (written as 0), then the entry's first dword and second dword.
-        *(unsigned char*)&dataSize = 0;
-        NiStreamSaveBinary(*stream, (const unsigned char*)(&dataSize), 1);
-        entryStream = stream->oStr;
-        entryWritten = (((int (*)(void*, char*, unsigned int, unsigned int*, int))entryStream->_writeFn))(entryStream, (char*)((Struct_140ff6330_segmentData_el*)this->segmentData)[(size_t)i].startIndex, 4, &dataSize, 1);
-        dataSize = 4;
-        *(int*)&entryStream->_absoluteCurrentPos += entryWritten;
-        NiStreamSaveBinary(*stream, (const unsigned int*)(((char*)((Struct_140ff6330_segmentData_el*)this->segmentData)[(size_t)i].triangleCount)), 1);
+    // each segment: a byte that is always 0, its first index and its triangle count
+    for (unsigned int i = 0; i < this->numSegments; ++i) {
+        const unsigned char flags = 0;
+        NiStreamSaveBinary(*stream, flags);
+        NiStreamSaveBinary(*stream, (const unsigned int*)((Struct_140ff6330_segmentData_el*)this->segmentData)[(size_t)i].startIndex, 1);
+        NiStreamSaveBinary(*stream, (const unsigned int*)((Struct_140ff6330_segmentData_el*)this->segmentData)[(size_t)i].triangleCount, 1);
     }
-    return;  // src: GUESS (low)
 }
 
 // sub_140ff6550  name: BSSubIndexTriShape::BSSubIndexTriShape  // src: GUESS (confidence: high) (constructor calls base BSTriShape ctor, sets vptr, stores count, allocates 0x14*count via MemoryMana)
@@ -315,7 +293,7 @@ void BSSubIndexTriShape::Destruct() {
     *(void**)self = BSSubIndexTriShape_vftable;
     // field at +0x160 is freed below via MemoryManager::Deallocate
     SegmentData* subIndexData = self->segmentData;  // src: GUESS (low)
-    MemoryManager::Instance().Deallocate(subIndexData, false);
+    FreeGameBlock(subIndexData);
     self->Destruct_140ef2290();
 }
 
@@ -349,7 +327,7 @@ BSSubIndexTriShape* BSSubIndexTriShape::DeletingDtor(unsigned int deleteFlag /* 
     BSSubIndexTriShape* self /* src: GUESS (high) */ = this;  // src: GUESS (confidence: low) (read off the code: self -> BSSubIndexTriShape)
     *(void**)self = BSSubIndexTriShape_vftable;
     void* buffer = self->segmentData;  // src: GUESS (medium) owned 0x160 buffer
-    MemoryManager::Instance().Deallocate(buffer, false);
+    FreeGameBlock(buffer);
     self->Destruct_140ef2290();
     if ((deleteFlag & 1) != 0)
         operator_delete_sized(self, 0x178);

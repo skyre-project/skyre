@@ -497,7 +497,7 @@ unsigned int GrenadeProjectile::FinishLoadGame(BGSLoadGameBuffer* a_buf /* src: 
 void GrenadeProjectile::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */) {
     SKD_FN(1407ec820);
     BGSLoadFormBuffer* buf = buf__p;
-    this->Projectile::Revert(buf);
+    this->Projectile::Revert((char*)buf);
     // Clear the flag at +0x1E8 after the base Projectile revert.
     *((&this->collisionGroupReset)) = 0;
 }

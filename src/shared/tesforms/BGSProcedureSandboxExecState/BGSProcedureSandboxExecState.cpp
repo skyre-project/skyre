@@ -45,6 +45,7 @@
 #include "types/ExtraDataList.h"
 #include "global_names.h"  // global names
 #include "types/Struct_BGSProcedureSandboxExecState_potentialTargets_el.h"
+#include "singletons.h"
 
 namespace {
 // Struct_14047f370_srcPair: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
@@ -583,21 +584,14 @@ extern "C" void FindOrAppendKeyedElement(void* a1, void* key);  // 1404828e0
 extern "C" void* Pathing_MakePathingLocation_d7300(void* a1, void* out, void* a3, char* obj);  // 1404d7300
 extern "C" void* Pathing_MakePathingLocation_d74c0(void* self, void* out, void* a3, char* form);  // 1404d74c0
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" void TESObjectREFR_SetTargeted(char* obj, bool flag);  // 1402e4920
 extern "C" Rec* BSPathingLocation_ctor_b65c0(Rec* self);  // 1411b65c0
 extern "C" Rec* BSPathingLocation_assign(Rec* self, const Rec* src);  // 1411b6ae0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
 extern "C" float DAT_1417f7cf0;
 extern "C" float DAT_1420a0928;
 extern "C" float DAT_1420a0940;
-extern "C" unsigned DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
 extern "C" char* DAT_1431a5730;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct Vec3 {
@@ -2123,16 +2117,9 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor* userData /* src: GUESS (low)
         float rangeMax = fMaxSandboxRescanSeconds;  // src: GUESS (low)
         float rangeMin = fMinSandboxRescanSeconds;  // src: GUESS (low)
 
-        if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-            if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                MersenneTwister_ctor((char*)g_MersenneTwister);
-                crt_atexit(AtExit_SharedRandomGenerator);
-                crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-            }
-        }
+        BSRandom* random = QInstance<BSRandom>();
 
-        unsigned rnd = BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFF);
+        unsigned rnd = BSRandom_UnsignedInt(random, 0xFFFFFFFF);
         this->nextTimeToScanWorld = (((rangeMax - rangeMin) * (float)(uint64_t)rnd) * kFloat_2p328306em10 + rangeMin) + lodBase;
 
         uint32_t flags = this->bitFlag;

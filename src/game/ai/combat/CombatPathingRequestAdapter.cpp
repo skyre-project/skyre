@@ -1,5 +1,6 @@
 // CombatPathingRequestAdapter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathingRequestAdapter.h
+#include "combat_type_hashes.h"
 #include "polymorphic_object.h"
 #include "types/BSPathingRequest.h"
 #include "types/CombatPathingRequestAdapter.h"
@@ -49,13 +50,6 @@ struct Scope {
 extern "C" void PathingRequest_dtor(void** a);  // 1404e3290
 extern "C" char DAT_141954488[];
 extern "C" char DAT_141968878[];
-extern "C" int DAT_143255908;
-extern "C" int DAT_143255904;
-extern "C" unsigned int DAT_14369a278;
-extern "C" char DAT_141969080[];
-extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 
 // sub_1408e5330  name: CombatPathingRequestAdapter::CopyTo  // src: LE_MAP (?CopyTo@CombatPathingRequestAdapter@@UBEXPAVBSPathingRequest@@@Z, matched by vtable slot 0x2 of CombatPathingRequestAdapter)
 void CombatPathingRequestAdapter::CopyTo(BSPathingRequest* dst__p /* src: GUESS (medium) */) {
@@ -165,20 +159,5 @@ CombatPathingRequestAdapter* CombatPathingRequestAdapter::Construct(PathingReque
 // static
 int CombatPathingRequestAdapter::GetType_1408e7bd0() {
     SKD_FN(1408e7bd0);
-    char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium) TEB thread-local storage array
-    unsigned int tlsSlot = g_tls_index;  // src: GUESS (medium) index of this module's TLS slot
-    char* threadBlock = ((char**)tlsBase)[(unsigned long long)tlsSlot];  // src: GUESS (medium) per-thread data block
-    unsigned int fieldOff = 0x2a08;  // src: GUESS (low) offset of the cached counter inside the block
-    // Fast path: the cached id is valid for this thread's generation.
-    if (CombatPathUtilities_GetPathingRequest_guard <= *(int*)(threadBlock + fieldOff))
-        return CombatPathUtilities_GetPathingRequest_static_int;
-    crt_Init_thread_header(&CombatPathUtilities_GetPathingRequest_guard);
-    if (CombatPathUtilities_GetPathingRequest_guard != -1)
-        return CombatPathUtilities_GetPathingRequest_static_int;
-    unsigned resultId = 0;  // src: GUESS (medium) out-param holding the freshly requested id
-    // DAT_141969080 is the adapter name string; the lookup (BSCRC32-style hash) turns it into an id.
-    BSCRC32_GenerateCRC_e2240(&resultId, str_CombatPathingRequestAdapter, 0);
-    CombatPathUtilities_GetPathingRequest_static_int = resultId;
-    crt_Init_thread_footer(&CombatPathUtilities_GetPathingRequest_guard);
-    return CombatPathUtilities_GetPathingRequest_static_int;
+    return CombatPathingRequestAdapterType();
 }

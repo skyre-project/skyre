@@ -1,5 +1,6 @@
 // name: MagicCaster::HandleCastEvent  // src: GUESS (confidence: low) (phase-2 gate, form-type-4 check, calls ProcessQuickRelease, queues entries or appends to a BSTArray)
 // sub_14038db70: processes type-4 form/item with ref-counted queue entry or array append
+#include "types/ScriptEventSourceHolder.h"
 #include "types/BGSEntryPointFunctionData.h"
 #include "types/MagicCaster.h"
 #include "types/NiRefObject.h"
@@ -7,6 +8,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_14038db70_RefPtr_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -69,18 +71,10 @@ extern "C" Table* ScriptEventSourceHolder_ctor(Table* self);  // 1401acfc0
 extern "C" void BSTEventSource_Notify_8ef00(void* self, void* item);  // 14038ef00
 extern "C" long long MagicCaster_ProcessQuickRelease(long long* self, long long* spell, long long* sourceRef, void* param_4, unsigned char param_5);  // 1405cab50
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_EventSourceHolder();  // 14173f650
 
 extern "C" char vtbl_1417e16e8[];
 extern "C" unsigned int DAT_14209a1f8;
-extern "C" char DAT_14219f250[];
-extern "C" char DAT_14219fbf0[];
-extern "C" int DAT_1421a0590;
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 
@@ -167,18 +161,11 @@ extern "C" void sub_14038db70(RefObj* ownerRef /* src: GUESS (low) */, int phase
             RefPtr refB(objB);  // src: GUESS (medium)
             int val = info->formID;  // src: GUESS (medium)
 
-            if (BookMenu_InitBook_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&BookMenu_InitBook_guard);
-                if (BookMenu_InitBook_guard == -1) {
-                    ScriptEventSourceHolder_ctor((Table*)g_ScriptEventSourceHolder);
-                    crt_atexit(AtExit_EventSourceHolder);
-                    crt_Init_thread_footer(&BookMenu_InitBook_guard);
-                }
-            }
+            ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
 
             {
                 QueueEntry entry(refB, refA, val, id);  // src: GUESS (medium)
-                BSTEventSource_Notify_8ef00(g_MagicCaster_HandleCastEvent_data, &entry);
+                BSTEventSource_Notify_8ef00((char*)&static_cast<BSTEventSourceT<TESPerkEntryRunEvent>&>(*events), &entry);
             }
         }
 

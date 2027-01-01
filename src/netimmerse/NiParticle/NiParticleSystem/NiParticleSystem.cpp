@@ -340,8 +340,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 struct NiParticleSystem;
 
 // sub_140f98f50  name: NiParticleSystem::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_140f98f50: calls sub_140f04ef0, invokes fn-ptr at obj->+0x298 (accumulating its int result into +8), stores flag at +0x192, conditionally calls sub_140ef5b60, returns sub_140ee51a0((NiStream*)a2).
-unsigned NiParticleSystem::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
+void NiParticleSystem::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f98f50);
     char readFlag;  // src: GUESS (medium) out-byte written by the stream read callback
     NiParticles_LoadBinary(this, stream);
@@ -349,17 +348,13 @@ unsigned NiParticleSystem::LoadBinary(NiStream* stream /* src: GUESS (medium) */
     this->isWorldspace = readFlag != 0;
     if (readFlag)
         NiTransform_MakeIdentity(&this->world);
-    return NiStream_ReadMultipleLinkIDs(stream);
+    NiStream_ReadMultipleLinkIDs(stream);
 }
 
 // sub_140f98fe0  name: NiParticleSystem::LinkObject  // src: COMMONLIB (vtable slot 0x19: void LinkObject(NiStream& a_stream) override)
-// sub_140f98fe0: loads and inserts sorted ref-counted items from a stream into the list at +0x168
-// (NiTPointerList<NiPointer<T>> {head, tail, count} sorted by the dword at item+0x18), then calls
-// item->vfunc[0x148](item, self) for each loaded item.
-// Written out without the old SmartPtr helper: passing it by value to the inline insert helpers produced extra
 // refcount operations (13 interlocked ops vs retail's 10), so items lost references and were deleted while still
 // linked. Each path below reproduces retail's increments/decrements exactly (temp ref, node ref, temp release).
-unsigned long long NiParticleSystem::LinkObject(NiStream* stream /* src: GUESS (high) */) {
+void NiParticleSystem::LinkObject(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f98fe0);
     NiParticles_LinkObject(this, stream);
     unsigned long long lastResult = NiStream_GetNumberOfLinkIDs(stream);  // src: GUESS (medium) loaded item count, later reused as vfunc return
@@ -429,7 +424,6 @@ unsigned long long NiParticleSystem::LinkObject(NiStream* stream /* src: GUESS (
             --remaining;
         } while (remaining);
     }
-    return lastResult;  // src: GUESS (low)
 }
 
 // sub_140f99260  name: NiParticleSystem::RegisterStreamables  // src: COMMONLIB (vtable slot 0x1a: bool RegisterStreamables(NiStream& a_stream) override)
@@ -450,18 +444,13 @@ char NiParticleSystem::RegisterStreamables(NiStream* kStream /* name src: FO4_PD
 }
 
 // sub_140f992c0  name: NiParticleSystem::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_140f992c0: serialize header bytes/dword via a2->+0x2a0 writer, then walk a1+0x168 list calling a2 vslot 0x60
+// the world space flag, the number of modifiers and a link to each
 void NiParticleSystem::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f992c0);
     NiParticles_SaveBinary((NiParticles*)this, stream);
-    char worldspaceByte = *(char*)&this->isWorldspace;  // src: GUESS (high)
-    int elemSize = 1;  // src: GUESS (medium)
-    NiStreamSaveBinary(*stream, worldspaceByte);  // src: GUESS (low)
-    elemSize = 4;
-    NiBinaryStream* oStreamDword = stream->oStr;  // src: GUESS (medium)
-    int dwordValue = this->modifierList.numItems;  // src: GUESS (medium)
-    s64 written = ((long long (*)(void*, int*, int, int*, int))oStreamDword->_writeFn)(oStreamDword, &dwordValue, 4, &elemSize, 1);  // src: GUESS (confidence: low) (read off the code: written -> s64)
-    *(int*)&oStreamDword->_absoluteCurrentPos += (int)written;
+    NiStreamSaveBinary(*stream, this->isWorldspace);
+    const int modifiers = this->modifierList.numItems;
+    NiStreamSaveBinary(*stream, modifiers);
     PSysModifierListNode* node = (PSysModifierListNode*)this->modifierList.head;  // src: GUESS (medium)
     while (node) {
         NiSkinPartition* linkObject = (NiSkinPartition*)node->modifier;  // src: GUESS (medium)

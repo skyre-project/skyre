@@ -426,8 +426,7 @@ void ScriptLocals::Destruct() noexcept {
 // Tears down the node list at owner->+0x10: frees head chain, then clears the head slot.
 void ScriptLocals::ClearActionList() {
     SKD_FN(140341ed0);
-    Struct_140341ed0* owner /* src: GUESS (medium) */ = (Struct_140341ed0*)this;
-    Struct_1403420d0* head = owner->actionList;  // src: GUESS (medium)
+    Struct_1403420d0* head = (Struct_1403420d0*)this->actionList;  // src: GUESS (medium)
     if (head) {
         for (long long firstLink = (long long)head->item; (long long)head->item; firstLink = (long long)head->item) {  // src: GUESS (low)
             TESContainerEntryNode* chainNode = (TESContainerEntryNode*)head->next;  // src: GUESS (medium)
@@ -441,7 +440,7 @@ void ScriptLocals::ClearActionList() {
                 head->item = 0;
             }
             ((void (*)(void* block, unsigned int size))operator_delete_sized)((void*)firstLink, 0x10);
-            head = owner->actionList;
+            head = (Struct_1403420d0*)this->actionList;
         }
         if (head) {
             // Unlink each remaining chained entry, releasing its payload before freeing the head.
@@ -456,7 +455,7 @@ void ScriptLocals::ClearActionList() {
             head->item = 0;
             ((void (*)(void* block, unsigned int size))operator_delete_sized)(head, 0x10);
         }
-        owner->actionList = 0;
+        this->actionList = 0;
     }
 }
 
@@ -464,8 +463,7 @@ void ScriptLocals::ClearActionList() {
 // Tears down the node list at a1+0x18: unlinks and frees nodes, releases the head chain, clears the head pointer.
 void ScriptLocals::ClearVariableList() {
     SKD_FN(140341fd0);
-    Struct_140341ed0* self /* src: GUESS (medium) */ = (Struct_140341ed0*)this;
-    Struct_140342990* list = self->localList;  // src: GUESS (medium) list header at +0x18
+    Struct_140342990* list = (Struct_140342990*)this->localList;  // src: GUESS (medium) list header at +0x18
     if (list) {
         Opaque_140341fd0_node* node = (Opaque_140341fd0_node*)list->variable;  // src: GUESS (medium) first chain
         while (node) {
@@ -480,7 +478,7 @@ void ScriptLocals::ClearVariableList() {
                 list->variable = 0;
             }
             operator_delete_sized(node, 0x18);
-            list = self->localList;
+            list = (Struct_140342990*)this->localList;
             node = (Opaque_140341fd0_node*)list->variable;
         }
         if (list) {
@@ -497,7 +495,7 @@ void ScriptLocals::ClearVariableList() {
             list->variable = 0;
             operator_delete_sized(list, 0x10);
         }
-        self->localList = 0;
+        this->localList = 0;
     }
 }
 

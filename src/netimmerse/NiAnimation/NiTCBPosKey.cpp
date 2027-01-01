@@ -15,6 +15,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 struct NiStream;
 namespace {
@@ -46,16 +47,6 @@ struct Struct_140f94c60_records {
 static_assert(sizeof(Struct_140f94c60_records) == 0x18, "Struct_140f94c60_records layout");
 }
 extern "C" void NiPosKey_SaveBinary(void* a, void* b);
-namespace {
-// Struct_140f94d60_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f94d60_stream {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    unsigned char _pad_C[0xC];
-    void* unk18;  // 18
-};
-static_assert(sizeof(Struct_140f94d60_stream) == 0x20, "Struct_140f94d60_stream layout");
-}
 namespace {
 // Struct_140f94ea0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f94ea0_block {
@@ -142,7 +133,6 @@ void* NiTCBPosKey::CreateFromStream(NiStream* self /* src: GUESS (low) */, unsig
 }
 
 // sub_140f94ba0  name: NiTCBPosKey::LoadBinary  // src: LE_MAP (?LoadBinary@NiTCBPosKey@@IAEXAAVNiStream@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140f94ba0: serialize three 4-byte fields (a1+0x10/+0x14/+0x18) via a2->stream vfunc+0x10, accumulating byte counts at stream+8.
 void NiTCBPosKey::LoadBinary(BSStream* ctx /* src: GUESS (medium) */) {
     SKD_FN(140f94ba0);
     void* record /* src: GUESS (medium) */ = (void*)this;
@@ -150,7 +140,6 @@ void NiTCBPosKey::LoadBinary(BSStream* ctx /* src: GUESS (medium) */) {
     char* self = (char*)record;  // src: GUESS (medium)
     BSStream* obj = ctx;  // src: GUESS (medium)
 
-    // each write goes through the stream's vfunc at +0x10 and adds its byte count to stream+8
     NiStreamLoadBinary(*obj, (unsigned int*)(self + 0x10), 1);
 
     NiStreamLoadBinary(*obj, (unsigned int*)(self + 0x14), 1);
@@ -168,18 +157,9 @@ void NiTCBPosKey::SaveToStream(NiStream* self /* src: GUESS (medium) */, void* r
         unsigned int remaining = count;  // src: GUESS (high)
         do {
             NiPosKey_SaveBinary(self, cursor - 0x14);
-            // stream is at self+0x2A0; its +0x18 slot is a read call and +0x8 is a running byte count
-            Struct_140f6ebf0* stream = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (low)
-            int size = 4;  // src: GUESS (medium)
-            int bytesRead = (((int (*)(void*, void*, int, int*, int))stream->writeFunction))(stream, cursor - 4, 4, &size, 1);  // src: GUESS (low)
-            size = 4;
-            stream->position += bytesRead;
-            stream = (Struct_140f6ebf0*)self->oStr;
-            bytesRead = (((int (*)(void*, void*, int, int*, int))stream->writeFunction))(stream, cursor, 4, &size, 1);
-            size = 4;
-            stream->position += bytesRead;
-            stream = (Struct_140f6ebf0*)self->oStr;
-            stream->position += (((int (*)(void*, void*, int, int*, int))stream->writeFunction))(stream, cursor + 4, 4, &size, 1);
+            NiStreamSaveBinary(*self, *(float*)(cursor - 4));
+            NiStreamSaveBinary(*self, *(float*)cursor);
+            NiStreamSaveBinary(*self, *(float*)(cursor + 4));
             cursor += 0x4C;  // stride of one record
             --remaining;
         } while (remaining);
@@ -189,23 +169,12 @@ void NiTCBPosKey::SaveToStream(NiStream* self /* src: GUESS (medium) */, void* r
 // sub_140f94d60  name: NiTCBPosKey::SaveBinary  // src: FO4_PDB (?SaveBinary@NiTCBPosKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 5.8)
 // Stream-read three 32-bit values via a1+0x2a0 vtable (+0x18), accumulating counts into obj+8.
 // static
-int NiTCBPosKey::SaveBinary(NiStream* self /* src: GUESS (medium) */, char* data /* src: GUESS (low) */) {
+void NiTCBPosKey::SaveBinary(NiStream* self /* src: GUESS (medium) */, char* data /* src: GUESS (low) */) {
     SKD_FN(140f94d60);
     ((void (*)(char* a1, char* a2))NiPosKey_SaveBinary)((char*)self, data);
-    Struct_140f6ebf0* stream = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium)
-    int readSize = 4;  // src: GUESS (medium)
-    // Vtable +0x18 is the stream read call; readSize is passed in and reset to 4 before each reuse.
-    int count0 = (*(int (**)(void*, void*, int, int*, int))(stream->unk00 == nullptr ? 0 : (char*)&stream->writeFunction))(stream, data + 0x10, 4, &readSize, 1);  // src: GUESS (medium)
-    readSize = 4;
-    stream->position += count0;
-    Struct_140f6ebf0* stream2 = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium)
-    int count1 = (((int (*)(void*, void*, int, int*, int))stream2->writeFunction))(stream2, data + 0x14, 4, &readSize, 1);  // src: GUESS (medium)
-    readSize = 4;
-    stream2->position += count1;
-    Struct_140f6ebf0* stream3 = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium)
-    int count2 = (((int (*)(void*, void*, int, int*, int))stream3->writeFunction))(stream3, data + 0x18, 4, &readSize, 1);  // src: GUESS (medium)
-    stream3->position += count2;
-    return count2;  // src: GUESS (low)
+    NiStreamSaveBinary(*self, *(float*)(data + 0x10));
+    NiStreamSaveBinary(*self, *(float*)(data + 0x14));
+    NiStreamSaveBinary(*self, *(float*)(data + 0x18));
 }
 
 // sub_140f94e20  name: NiTCBPosKey::Copy  // src: FO4_PDB (NiTCBPosKey::Copy, exact hash of the masked bytes, unique on both sides)
@@ -216,25 +185,13 @@ void NiTCBPosKey::Copy(unsigned int* dst, const unsigned int* src) {
     for (int i = 0; i < 0x13; ++i) dst[i] = src[i];
 }
 
+MADE_BY_ARRAY(NiTCBPosKey, 0x4C, 140f95ad0, 140f95b00);
+
 // sub_140f94ea0  name: NiTCBPosKey::CreateArray  // src: FO4_PDB (?CreateArray@NiTCBPosKey@@KAPEAVNiAnimationKey@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 3.4 above the next one)
 // static
 void* NiTCBPosKey::CreateArray(unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f94ea0);
-    u64 elementCount = count;  // src: GUESS (medium)
-    u64 hi;  // src: GUESS (medium)
-    unsigned long long byteSize = _umul128(elementCount, 0x4C, &hi);  // src: GUESS (medium)
-    if (hi)
-        byteSize = ~0ULL;  // saturate on overflow
-    unsigned long long allocSize = byteSize + 8;  // src: GUESS (medium)
-    if (allocSize < byteSize)
-        allocSize = ~0ULL;  // saturate on overflow
-    Struct_140f94ea0_block* block = (Struct_140f94ea0_block*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium)
-    if (!block)
-        return 0;
-    block->elementCount = elementCount;
-    char* payload = (char*)&block->keys;  // src: GUESS (medium)
-    EHVectorConstructorIterator(payload, 0x4C, elementCount, sub_140f95ad0, EmptyFunction_95b00);  // src: GUESS (low)
-    return payload;  // src: GUESS (low)
+    return new made::NiTCBPosKey[count];
 }
 
 // sub_140f94fb0  name: NiTCBPosKey::Insert  // src: LE_MAP (?Insert@NiTCBPosKey@@KA_NMAAPAVNiAnimationKey@@AAI@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

@@ -1,5 +1,6 @@
 // TESObjectARMO: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectARMO.h
+#include "default_objects.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BGSEquipType.h"
 #include "types/BGSLoadGameBuffer.h"
@@ -19,6 +20,7 @@
 #include <stddef.h>
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_14027e780_data_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -218,15 +220,7 @@ inline char* e29b_blk(TESObjectARMO* p1) {
     return r;
 }
 }
-extern "C" int DAT_14219deb8;
-extern "C" char DAT_14219d180[];
-extern "C" char DAT_14219ddfe;
-extern "C" void* DAT_14219d790;
-extern "C" unsigned int DAT_14369a278;
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void DestroyDefaultObjectManagerAtExit(void);  // 14173c080
 extern "C" long long TESValueForm_SaveGame(long long self, long long a2);  // 1401f3660
 extern "C" unsigned int TESValueForm_LoadGame(char* a, char* b);  // 1401f36a0
@@ -600,18 +594,11 @@ void TESObjectARMO::InitItemImpl() {
 // sub_14027ed60: thread-safe magic-static guard; returns qword_14219D790 when byte_14219DDFE is set, else 0
 void* TESObjectARMO::GetDefaultKeyword_14027ed60() {
     SKD_FN(14027ed60);
-    if (Papyrus_ObjectReference_Say_guard > *(int*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x2A08)) {
-        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-        if (Papyrus_ObjectReference_Say_guard == -1) {
-            BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
-            crt_atexit(DestroyDefaultObjectManagerAtExit);
-            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-        }
-    }
+    BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
     // Stays null unless the guarded initialiser has set the flag.
     Opaque_14027ed60_keyword* keyword = 0;  // src: GUESS (medium)
-    if (g_TESObjectARMO_GetDefaultKeyword_flag)
-        return g_TESObjectARMO_GetDefaultKeyword_ptr;
+    if (defaults->objectInit[DefaultObject::kKeywordTypeArmor])
+        return (void*)defaults->objects[DefaultObject::kKeywordTypeArmor];
     return keyword;  // src: GUESS (low)
 }
 

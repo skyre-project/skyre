@@ -1,5 +1,6 @@
 // NiControllerSequence: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiControllerSequence.h
+#include "ni_stream_binary.h"
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiTimeController.h"
@@ -32,6 +33,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
+#include "static_fixed_name.h"
 
 namespace {
 // Struct_140f58fb0_a0_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -66,31 +68,6 @@ struct Struct_140f544d0_unk00_el_2 {
     unsigned char _pad_8[0x20];
 };
 static_assert(sizeof(Struct_140f544d0_unk00_el_2) == 0x28, "Struct_140f544d0_unk00_el_2 layout");
-}
-
-namespace {
-// Struct_140f54030_pkDest: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f54030_pkDest {
-    unsigned char _pad_0[0x18];
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    unsigned int unk30;                 // 30
-    unsigned char _pad_34[0x4];
-    void* unk38;                        // 38
-    unsigned int unk40;                 // 40
-    unsigned int unk44;                 // 44
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
-    unsigned char _pad_50[0x50];
-    unsigned short unkA0;  // A0
-    unsigned char _pad_A2[0x6];
-    void* unkA8;                        // A8
-    unsigned short unkB0;               // B0
-    unsigned char _pad_B2[0x6];
-};
-static_assert(sizeof(Struct_140f54030_pkDest) == 0xB8, "Struct_140f54030_pkDest layout");
 }
 
 namespace {
@@ -192,7 +169,6 @@ struct Struct_140f57d50_ent {
 };
 static_assert(sizeof(Struct_140f57d50_ent) == 0x20, "Struct_140f57d50_ent layout");
 }
-extern "C" int DAT_14369a278;
 extern "C" clib::BSFixedString* BSFixedString_assign_b11e0(clib::BSFixedString* self, const clib::BSFixedString* other);  // 140eb11e0
 extern "C" void NiCloningProcess_AddCloneMapping(NiObject* original, NiObject* clone, NiCloningProcess* cloning);  // 140edc750
 extern "C" NiObject* NiObject_CreateSharedClone(NiObject* original, NiCloningProcess* cloning);  // 140edc970
@@ -313,18 +289,6 @@ struct RefObj_140f544d0 {
     volatile long refCount;
 };
 
-struct StreamBuf {
-    void** vtbl;
-    int pos;
-};
-
-__forceinline void StreamRead(char* stream, void* dst, unsigned int count, int sizeVal) {
-    StreamBuf* sb = (StreamBuf*)((NiStream*)stream)->iStr;
-    int sz = sizeVal;
-    typedef int(__fastcall * ReadFn)(StreamBuf*, void*, unsigned int, int*, int);
-    sb->pos += ((ReadFn)(((NiBinaryStream*)sb)->_readFn))(sb, dst, count, &sz, 1);
-}
-
 __forceinline void AssignSmartPtr(RefObj_140f544d0** slot, RefObj_140f544d0* next) {
     RefObj_140f544d0* old = *slot;
     if (old != next) {
@@ -379,19 +343,6 @@ struct RefObj_140f549f0 {
 extern "C" long long NiObject_RegisterStreamables(NiObject* self, NiStream* stream);  // 140edc7b0
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
 namespace {
-struct StreamReader {
-    void* pad0;
-    uint32_t totalRead;
-    uint32_t padC;
-    void* pad10;
-    int (*read)(StreamReader*, void*, uint32_t, uint32_t*, uint32_t);
-};
-
-__forceinline void ReadBytes(char* stream, void* dst, uint32_t size) {
-    StreamReader* r = *(StreamReader**)(stream + 0x2A0);  // src: GUESS (medium) (stream+0x2A0 is the stream's reader)
-    uint32_t compSize = size;  // src: GUESS (medium) (byte count passed to read)
-    r->totalRead += r->read(r, dst, size, &compSize, 1);
-}
 
 // Dispatches through the stream's virtual slot at +0x60 (vtbl index 0x0C).
 __forceinline void ReadLink(char* stream, void* ptr) {
@@ -413,20 +364,14 @@ extern "C" void NiObject_ctor(NiObject*);  // 140edcbc0
 extern "C" char vtbl_141a525c8[];
 extern "C" char DAT_14331ddb8[];
 extern "C" char DAT_14331ddc8[];
-extern "C" int DAT_14331dd90;
-extern "C" void* DAT_14331dd88;
 extern "C" char DAT_14331d800[];
 extern "C" char DAT_141a52718[];
 extern "C" char DAT_14331ec58[];
 extern "C" unsigned short DAT_141a5318c;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void BSFixedString_Release_On_b20d0(void);  // 1417b20d0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" unsigned int sub_140f00370(char* a);
 extern "C" unsigned long long BSMultiTargetTreadTransfController_GetBlendInterpolator(char* a, unsigned short b);  // 140f5eb80
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" char* BSMultiTargetTreadTransfController_ctor_5ea30(char* p, unsigned short a, unsigned short b);  // 140f5ea30
 extern "C" void NiMultiTargetTransformController_AllocateStorage(char* p, unsigned short n);  // 140f5e550
 extern "C" unsigned short BSMultiTargetTreadTransfController_GetInterpolatorTargetIndex(char* self, char* p);  // 140f5ec40
@@ -584,8 +529,8 @@ void NiControllerSequence::LoadBinary(NiStream* stream /* src: GUESS (medium) */
     NiObject_LoadBinary();
     stream->LoadFixedString((long long*)&this->name);
 
-    StreamRead((char*)stream, &this->arraySize, 4, 4);
-    StreamRead((char*)stream, &this->arrayGrowBy, 4, 4);
+    NiStreamLoadBinary(*stream, this->arraySize);
+    NiStreamLoadBinary(*stream, this->arrayGrowBy);
 
     // interpArray: element count is arraySize, element size 0x20
     this->interpArray.unk00 = MMAllocArray(
@@ -611,7 +556,7 @@ void NiControllerSequence::LoadBinary(NiStream* stream /* src: GUESS (medium) */
             NiObject* blendLink = NiStream_ResolveLinkID(stream);  // src: GUESS (low)
             AssignSmartPtr((RefObj_140f544d0**)&elem20->unk08, (RefObj_140f544d0*)blendLink);
 
-            StreamRead((char*)stream, &elem20->priority, 1, 1);
+            NiStreamLoadBinary(*stream, elem20->priority[0]);
 
             long long* elem28 = (long long*)((Struct_140f544d0_unk00_el_2*)this->idTagArray.unk00)[(unsigned long long)i].unk00;  // src: GUESS (medium) (idTag array element)
             stream->LoadFixedString(elem28);
@@ -623,16 +568,16 @@ void NiControllerSequence::LoadBinary(NiStream* stream /* src: GUESS (medium) */
         } while (i < this->arraySize);
     }
 
-    StreamRead((char*)stream, &this->seqWeight, 4, 4);
+    NiStreamLoadBinary(*stream, this->seqWeight);
     NiStream_ReadLinkID((char*)stream);
 
-    int temp40;  // src: GUESS (medium) (staging for cycleType, read as raw 32-bit)
-    StreamRead((char*)stream, &temp40, 4, 4);
-    this->cycleType = temp40;
+    int cycle;
+    NiStreamLoadBinary(*stream, cycle);
+    this->cycleType = cycle;
 
-    StreamRead((char*)stream, &this->frequency, 4, 4);
-    StreamRead((char*)stream, &this->beginKeyTime, 4, 4);
-    StreamRead((char*)stream, &this->endKeyTime, 4, 4);
+    NiStreamLoadBinary(*stream, this->frequency);
+    NiStreamLoadBinary(*stream, this->beginKeyTime);
+    NiStreamLoadBinary(*stream, this->endKeyTime);
 
     NiStream_ReadLinkID((char*)stream);
     stream->LoadFixedString((long long*)&this->accumRootName);
@@ -653,7 +598,7 @@ void NiControllerSequence::LoadBinary(NiStream* stream /* src: GUESS (medium) */
         ver = stream->header.version;
     }
     if (ver > 0x1C) {
-        StreamRead((char*)stream, &this->numNotes, 2, 2);
+        NiStreamLoadBinary(*stream, this->numNotes);
         uint16_t countB0 = this->numNotes;  // src: GUESS (medium) (anim note count)
         if (countB0) {
             // animNotes: element size 8
@@ -764,14 +709,14 @@ void NiControllerSequence::SaveBinary(NiStream* kStream /* name src: FO4_PDB */)
     NiObject_SaveBinary();
     kStream->SaveFixedString((long long*)&this->name);
 
-    ReadBytes((char*)kStream, &this->arraySize, 4);
-    ReadBytes((char*)kStream, &this->arrayGrowBy, 4);
+    NiStreamSaveBinary(*kStream, *(const unsigned*)&this->arraySize);
+    NiStreamSaveBinary(*kStream, *(const unsigned*)&this->arrayGrowBy);
 
     for (uint32_t i = 0; i < this->arraySize; ++i) {  // src: GUESS (medium) (loop over interp/idTag arrays)
         Struct_140f54c50_entryA* entryA = &((Struct_140f54c50_entryA*)this->interpArray.unk00)[i];  // src: GUESS (medium) (interpArray entry)
         ReadLink((char*)kStream, entryA->unk00);
         ReadLink((char*)kStream, entryA->interpChild);
-        ReadBytes((char*)kStream, &entryA->unk19, 1);
+        NiStreamSaveBinary(*kStream, *(const unsigned char*)&entryA->unk19);
 
         long long* entryB = (long long*)((Struct_140f544d0_unk00_el_2*)this->idTagArray.unk00)[i].unk00;  // src: GUESS (medium) (idTagArray entry)
         kStream->SaveFixedString(entryB);
@@ -781,18 +726,18 @@ void NiControllerSequence::SaveBinary(NiStream* kStream /* name src: FO4_PDB */)
         kStream->SaveFixedString(entryB + 4);
     }
 
-    ReadBytes((char*)kStream, &this->seqWeight, 4);
+    NiStreamSaveBinary(*kStream, *(const unsigned*)&this->seqWeight);
     ReadLink((char*)kStream, this->textKeys);
 
-    ReadBytes((char*)kStream, &this->cycleType, 4);
-    ReadBytes((char*)kStream, &this->frequency, 4);
-    ReadBytes((char*)kStream, &this->beginKeyTime, 4);
-    ReadBytes((char*)kStream, &this->endKeyTime, 4);
+    NiStreamSaveBinary(*kStream, *(const unsigned*)&this->cycleType);
+    NiStreamSaveBinary(*kStream, *(const unsigned*)&this->frequency);
+    NiStreamSaveBinary(*kStream, *(const unsigned*)&this->beginKeyTime);
+    NiStreamSaveBinary(*kStream, *(const unsigned*)&this->endKeyTime);
 
     ReadLink((char*)kStream, this->owner);
     kStream->SaveFixedString((long long*)&this->accumRootName);
 
-    ReadBytes((char*)kStream, &this->numNotes, 2);
+    NiStreamSaveBinary(*kStream, *(const unsigned short*)&this->numNotes);
 
     for (uint16_t j = 0; j < this->numNotes; ++j) {  // src: GUESS (low) (loop over anim notes)
         void** arr = (void**)this->animNotes.unk00;  // src: GUESS (medium) (animNotes array)
@@ -1036,15 +981,8 @@ __forceinline bool IsTransform(const Tag& tag) { return tag.controllerType[2] ==
 __forceinline bool IsTread(const Tag& tag) {
     if (!tag.controllerType)
         return false;
-    if (NiControllerSequence_IDTag_IsTreadController_guard > _Init_thread_epoch) {  // the name is static
-        crt_Init_thread_header(&NiControllerSequence_IDTag_IsTreadController_guard);
-        if (NiControllerSequence_IDTag_IsTreadController_guard == -1) {
-            BSFixedString_ctor_b0f90((char**)&NiControllerSequence_IDTag_IsTreadController_pc, "BSTreadTransfController");
-            crt_atexit(BSFixedString_Release_On_b20d0);
-            crt_Init_thread_footer(&NiControllerSequence_IDTag_IsTreadController_guard);
-        }
-    }
-    return NiControllerSequence_IDTag_IsTreadController_pc == tag.controllerType;
+    static StaticFixedName bSTreadTransfController("BSTreadTransfController");
+    return bSTreadTransfController.data == tag.controllerType;
 }
 
 __forceinline void AddUse(NiTimeController* controller) { _InterlockedIncrement((volatile long*)&controller->_refCount); }

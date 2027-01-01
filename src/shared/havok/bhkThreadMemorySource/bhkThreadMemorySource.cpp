@@ -14,24 +14,7 @@
 #include "global_names.h"  // global names
 #include "types/Struct_bhkThreadMemorySource_rows_el.h"
 #include "types/HeapStats.h"
-
-namespace {
-// Struct_1410e2560_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410e2560_self {
-    unsigned char _pad_0[0x8];
-    unsigned char lock[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410e2560_self) == 0x10, "Struct_1410e2560_self layout");
-}
-
-namespace {
-// Struct_1410e25d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410e25d0_self {
-    unsigned char _pad_0[0x8];
-    unsigned char lock[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410e25d0_self) == 0x10, "Struct_1410e25d0_self layout");
-}
+#include "second_base.h"
 
 // Opaque_1410e1a10_memoryRoot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410e1a10_memoryRoot;
@@ -354,25 +337,24 @@ size_t bhkThreadMemorySource::getAllocatedSize_1410e22a0(void* obj /* src: GUESS
 // sub_1410e2560: guard(a1+8) { EnterCriticalSection; r = sub_1410e31d0(a1-8,a2,&tmp); LeaveCriticalSection if nonnull; return r }
 __int64 bhkThreadMemorySource::Allocate(ptrdiff_t size /* src: GUESS (low) */) {
     SKD_FN(1410e2560);
-    Struct_1410e2560_self* self /* src: GUESS (high) */ = (Struct_1410e2560_self*)this;
+    const WholeObject<bhkThreadMemorySource, 0x8> self(this);  // called through the IMemoryHeap part at 08
     CsGuard_1410e2560 g;  // src: GUESS (medium)
     g.cs = (char*)&self->lock;
     EnterCriticalSection((LPCRITICAL_SECTION)g.cs);
     __int64 tmp;  // src: GUESS (low)
-    __int64 result = (__int64)bhkThreadMemorySource_AllocLargeBlock((bhkThreadMemorySource*)((char*)self - 8), size, (unsigned*)&tmp);  // src: GUESS (medium)
+    __int64 result = (__int64)bhkThreadMemorySource_AllocLargeBlock(self, size, (unsigned*)&tmp);  // src: GUESS (medium)
     return result;
 }
 
 // sub_1410e25d0  name: bhkThreadMemorySource::Deallocate  // src: COMMONLIB (vtable slot 0x9: void Deallocate(void* a_pointer, std::uint32_t) override)
 // sub_1410e25d0: enter CS at this+8, call sub_1410e3850(this-8, a2), leave CS.
-// self is the IMemoryHeap sub-object (+0x8), so the real bhkThreadMemorySource is self-8.
 void bhkThreadMemorySource::Deallocate(void* ptr /* src: GUESS (medium) */) {
     SKD_FN(1410e25d0);
-    Struct_1410e25d0_self* self = (Struct_1410e25d0_self*)this;
+    const WholeObject<bhkThreadMemorySource, 0x8> self(this);  // called through the IMemoryHeap part at 08
     CRITICAL_SECTION* cs = (CRITICAL_SECTION*)&self->lock;
     EnterCriticalSection(cs);
     CsGuard_1410e25d0 g{cs};
-    bhkThreadMemorySource_BaseNonRowBlockFree((bhkThreadMemorySource*)((char*)self - 8), (char*)ptr);
+    bhkThreadMemorySource_BaseNonRowBlockFree(self, (char*)ptr);
 }
 
 // sub_1410e2680  name: bhkThreadMemorySource::GetHeapStats  // src: COMMONLIB (vtable slot 0xc: void GetHeapStats(HeapStats* a_stats, bool a_fullBlockInfo) override)
@@ -381,24 +363,23 @@ void bhkThreadMemorySource::Deallocate(void* ptr /* src: GUESS (medium) */) {
 // to the top chunk (a1+0x60) summing used/free bytes and the smallest/largest used chunk.
 void bhkThreadMemorySource::GetHeapStats(char* stats /* src: GUESS (medium) */, bool fullBlockInfo /* src: GUESS (high) */) {
     SKD_FN(1410e2680);
-    // `this` is the IMemoryHeap sub-object at +0x8 (retail: bhkThreadMemorySource's vtable for IMemoryHeap, slot 0xc); the object is `outer`
-    bhkThreadMemorySource* outer = reinterpret_cast<bhkThreadMemorySource*>(reinterpret_cast<char*>(this) - 0x8);
+    bhkThreadMemorySource* const self = WholeObject<bhkThreadMemorySource, 0x8>(this);  // called through the IMemoryHeap part at 08
     // The critical section sits at +8, inside the allocator's vtable/IMemoryHeap area.
-    LPCRITICAL_SECTION cs = (LPCRITICAL_SECTION)(&outer->lock);  // src: GUESS (medium)
+    LPCRITICAL_SECTION cs = (LPCRITICAL_SECTION)&self->lock;  // src: GUESS (medium)
     EnterCriticalSection(cs);
     *(const char**)stats = bhkThreadMemorySource_GetHeapStats_pname;
-    ((HeapStats*)stats)->memHeapSize = outer->addressSpaceSize;
-    ((HeapStats*)stats)->memHeapCommitted = (u64)outer->addressSpaceEnd - (u64)outer->blockPageCommit - (u64)outer->allocBase + (u64)outer->commitEnd;
-    ((HeapStats*)stats)->memAllocatedToBlocks = outer->totalAllocated;
-    ((HeapStats*)stats)->numBlocks = outer->totalBlocks;
-    int usedRowCount = outer->totalFreeBlocks;  // src: GUESS (low)
+    ((HeapStats*)stats)->memHeapSize = self->addressSpaceSize;
+    ((HeapStats*)stats)->memHeapCommitted = (u64)self->addressSpaceEnd - (u64)self->blockPageCommit - (u64)self->allocBase + (u64)self->commitEnd;
+    ((HeapStats*)stats)->memAllocatedToBlocks = self->totalAllocated;
+    ((HeapStats*)stats)->numBlocks = self->totalBlocks;
+    int usedRowCount = self->totalFreeBlocks;  // src: GUESS (low)
     ((HeapStats*)stats)->numFreeBlocks = usedRowCount;
     ((HeapStats*)stats)->heapOverhead = 0xd8;
-    ((HeapStats*)stats)->freeListOverhead = (u64)outer->blockStart - (u64)outer->allocBase;
-    ((HeapStats*)stats)->blockOverhead = (int)(outer->totalBlocks << 5);
-    u64* chunk = ((u64*)outer->firstBlock);  // src: GUESS (medium)
-    ((HeapStats*)stats)->memFreeInBlocks = (int)((((int)(*(uint32_t*)&outer->totalFreeBlocks) - outer->totalBlocks) << 5) - *(int*)&outer->blockStart - outer->totalAllocated + *(int*)&outer->commitEnd);
-    long long pendingBytes = ((long long)(outer->totalBlocks - (int)(*(uint32_t*)&outer->totalFreeBlocks)) << 5) + outer->totalAllocated;  // src: GUESS (low)
+    ((HeapStats*)stats)->freeListOverhead = (u64)self->blockStart - (u64)self->allocBase;
+    ((HeapStats*)stats)->blockOverhead = (int)(self->totalBlocks << 5);
+    u64* chunk = ((u64*)self->firstBlock);  // src: GUESS (medium)
+    ((HeapStats*)stats)->memFreeInBlocks = (int)((((int)(uint32_t)self->totalFreeBlocks - self->totalBlocks) << 5) - *(int*)&self->blockStart - self->totalAllocated + *(int*)&self->commitEnd);
+    long long pendingBytes = ((long long)(self->totalBlocks - (int)(uint32_t)self->totalFreeBlocks) << 5) + self->totalAllocated;  // src: GUESS (low)
     ((HeapStats*)stats)->smallestFreeBlock = 0xfffffff;
     ((HeapStats*)stats)->memUsedInBlocks = pendingBytes;
     ((HeapStats*)stats)->largestFreeBlock = 0;
@@ -420,7 +401,7 @@ void bhkThreadMemorySource::GetHeapStats(char* stats /* src: GUESS (medium) */, 
                 } else {
                     ((HeapStats*)stats)->memUsedInBlocks += chunkSpan;
                 }
-                if (chunk == ((u64*)outer->lastBlock))
+                if (chunk == ((u64*)self->lastBlock))
                     break;
                 chunk = (u64*)((char*)chunk + (*chunk & 0x1fffffffffffffffULL) + 0x20);
             } while (chunk);

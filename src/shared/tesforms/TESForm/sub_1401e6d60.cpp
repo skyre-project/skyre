@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -83,7 +84,7 @@ extern "C" void sub_1401e6d60() {
                 } while (remaining);
                 entry = (Struct_1401e6d60_entry*)sysB->entries;
             }
-            MemoryManager::Instance().Deallocate(entry, false);
+            FreeGameBlock(entry);
             sysB->entries = nullptr;
         }
         sysB->unk0C = 0;

@@ -198,13 +198,6 @@ struct Struct_1408c77b0_obj_unk00 {
 };
 static_assert(sizeof(Struct_1408c77b0_obj_unk00) == 0x18, "Struct_1408c77b0_obj_unk00 layout");
 }
-namespace {
-// Struct_1408c77b0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c77b0_obj {
-    Struct_1408c77b0_obj_unk00* path;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c77b0_obj) == 0x8, "Struct_1408c77b0_obj layout");
-}
 extern "C" void CombatBehaviorThread_Ascend(void* thread /* src: GUESS (medium) */);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(void* thread /* src: GUESS (medium) */, void* flag /* src: GUESS (low) */);  // 1408732d0
 extern "C" void CombatPath_Update(void* nodeObj /* src: GUESS (medium) */);  // 1408d8da0
@@ -299,9 +292,8 @@ void* CombatBehaviorSearchWander::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
 // sub_1408c77b0: dispatch on object type (+0x14); TLS slot +0x6A0 handler call
 __int64 CombatBehaviorSearchWander::Update() {
     SKD_FN(1408c77b0);
-    Struct_1408c77b0_obj* obj /* src: GUESS (medium) */ = (Struct_1408c77b0_obj*)this;
-    CombatPath_Update(obj->path);
-    int objType = obj->path->unk14;  // src: GUESS (medium) (type field at +0x14)
+    CombatPath_Update((Struct_1408c77b0_obj_unk00*)this->path);
+    int objType = ((Struct_1408c77b0_obj_unk00*)this->path)->unk14;  // src: GUESS (medium) (type field at +0x14)
     if (objType == 5) {
         char* thread = *(char**)(((char**)__readgsqword(0x58))[g_tls_index] + 0x6A0);  // src: GUESS (medium) (TLS slot +0x6A0)
         CombatBehaviorThread_SetStatus(thread, (char*)(unsigned char)1);

@@ -144,7 +144,7 @@ struct TESSoulGem : public TESObjectMISC {
 
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) TESSoulGem* Construct();                 // sub_14028ecd0
-    SKD_METHOD void** Destruct();                       // sub_14028eda0
+    __declspec(noinline) void** Destruct() noexcept;                       // sub_14028eda0
     __declspec(noinline) long long GetDefaultKeyword_14028ee70(); // sub_14028ee70
     __declspec(noinline) TESSoulGem* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14028f1e0
     static SKD_METHOD void* GetSoulLevelName(int index); // sub_14028ef00

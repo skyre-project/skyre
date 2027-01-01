@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "types/NiCloningProcess.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 struct NiCloningProcess;
 struct NiExtraData;
@@ -40,19 +41,27 @@ struct TagScope {
 };
 }
 
+MADE_BY(NiExtraData, 0x18, 140ef9a70);
+namespace made {
+namespace {
+struct NiStringExtraData : NiExtraData {
+    char more[0x8];
+
+    __forceinline NiStringExtraData() {
+        ::NiStringExtraData* clone = (::NiStringExtraData*)this;
+        *(void**)clone = vtbl_141a49908;
+        clone->value = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140ef6fb0  name: NiStringExtraData::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // sub_140ef6fb0: NiStringExtraData clone factory: under alloc tag 0x3e allocate 0x20 bytes, construct, copy base state from src via its clone helper, copy the member.
 NiStringExtraData* NiStringExtraData::CreateClone(void* cloningProcess /* src: GUESS (high) */) {
     SKD_FN(140ef6fb0);
-    AutoMemContext tag(MC_GB_EXTRADATA);
-    NiStringExtraData* clone = (NiStringExtraData*)MemoryManager::Instance().Allocate(0x20, 0, false);  // this: GUESS (medium) (newly allocated clone)
-    if (clone) {
-        clone->Construct_140ef9a70();  // this: GUESS (low)
-        *(void**)clone = vtbl_141a49908;
-        clone->value = 0;
-    } else {
-        clone = 0;
-    }
+    AutoMemContext context(MC_GB_EXTRADATA);
+    NiStringExtraData* clone = (NiStringExtraData*)new made::NiStringExtraData;
     NiExtraData_CopyMembers(this, clone, (NiCloningProcess*)cloningProcess);  // this: GUESS (low)
     BSFixedString_assign_b11e0(&clone->value, &this->value);  // this: GUESS (low)
     return clone;  // this: GUESS (low)

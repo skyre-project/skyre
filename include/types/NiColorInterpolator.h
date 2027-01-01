@@ -112,7 +112,7 @@ struct NiColorInterpolator : public NiKeyBasedInterpolator {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~NiColorInterpolator();              // slot 000
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_140f62d80
-    virtual SKD_METHOD NiColorInterpolator* CreateClone(void* cloning__p /* src: COMMONLIB (CreateClone arg a_cloning) */) override; // slot 017  sub_140f622e0
+    virtual __declspec(noinline) NiColorInterpolator* CreateClone(void* cloning__p /* src: COMMONLIB (CreateClone arg a_cloning) */) override; // slot 017  sub_140f622e0
     virtual void LoadBinary(NiStream* stream) override; // slot 018  retail: sub_140f62470
     virtual void LinkObject(NiStream* stream) override; // slot 019  retail: sub_140f624e0
     virtual SKD_METHOD bool RegisterStreamables(NiStream* stream) override; // slot 01A  sub_140f624f0
@@ -144,7 +144,7 @@ struct NiColorInterpolator : public NiKeyBasedInterpolator {
     uint32_t pad34;                           // 34  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD __int64 LoadBinary_140f62470(NiStream* stream); // sub_140f62470
+    SKD_METHOD void LoadBinary_140f62470(NiStream* stream); // sub_140f62470
     SKD_METHOD NiColorInterpolator* Construct_140f626e0(NiColorData* colorData /* src: GUESS (medium) */); // sub_140f626e0
     SKD_METHOD NiColorInterpolator* Construct_140f62740(void* colorValue__p); // sub_140f62740
     SKD_METHOD NiColorInterpolator* DeletingDtor(unsigned int flags);       // sub_140f62d10

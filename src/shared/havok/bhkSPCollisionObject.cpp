@@ -68,11 +68,7 @@ bhkSPCollisionObject* bhkSPCollisionObject::CreateClone(void* cloning__p /* src:
     SKD_FN(14109ec50);
     unsigned long long cloning = (unsigned long long)cloning__p;
     AutoMemContext tag(MC_GB_COLLISION);
-    bhkSPCollisionObject* clone = (bhkSPCollisionObject*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-    if (clone) {
-        clone->Construct_14106add0();  // src: GUESS (low)
-        (*(void**)(clone)) = bhkSPCollisionObject_vftable;
-    }
+    bhkSPCollisionObject* clone = (bhkSPCollisionObject*)new made::bhkSPCollisionObject;  // src: GUESS (medium)
     bhkNiCollisionObject_CloneBodyReference_Thunk_85250(this, clone, (void*)cloning);  // src: GUESS (low)
     return clone;  // src: GUESS (low)
 }

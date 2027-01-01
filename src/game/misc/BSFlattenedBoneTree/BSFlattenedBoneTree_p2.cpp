@@ -16,6 +16,7 @@
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "global_names.h"  // global names
 #include "types/Struct_BSFlattenedBoneTree_boneEntries_el.h"
+#include "free_global_block.h"
 #include "types/_nested.h"
 
 namespace {
@@ -649,7 +650,7 @@ void BSFlattenedBoneTree::ReleaseEntries() {
             } while (remaining);
             entries = (Struct_140ef54c0_entries*)this->extra;
         }
-        MemoryManager::Instance().Deallocate((char*)entries, false);
+        FreeGameBlock(entries);
         *(unsigned long long*)&((Struct_140ef54c0_this*)this)->count = 0;
         this->extra = 0;
         *(uint32_t*)&this->unk0C = 0;

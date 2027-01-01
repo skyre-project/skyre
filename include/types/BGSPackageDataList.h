@@ -23,7 +23,7 @@ struct BGSPackageDataList {
     SKD_METHOD uint8_t GetNextUID();                    // sub_14044c930
     SKD_METHOD void Copy(void* src__p);                 // sub_14044ba30
     SKD_METHOD void DeleteData();                       // sub_14044c300
-    SKD_METHOD void Destruct_14044b580();               // sub_14044b580
+    __declspec(noinline) void Destruct_14044b580() noexcept;               // sub_14044b580
     SKD_METHOD long long GetByUID(char key /* src: GUESS (medium) */); // sub_14044bcd0
     SKD_METHOD char GetUIDForData(__int64 needle /* src: GUESS (low) */); // sub_14044c140
     SKD_METHOD bool QUsesCurrLoc();                     // sub_14044c460

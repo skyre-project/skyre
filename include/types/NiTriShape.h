@@ -116,7 +116,7 @@ struct NiTriShape : public NiTriBasedGeom {
     virtual ~NiTriShape();                       // slot 000
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_140f18510
     virtual void* AsNiTriShape() override;              // slot 00F  retail: sub_140f18530
-    virtual SKD_METHOD NiObject* CreateClone(void* kCloning /* name src: FO4_PDB */) override; // slot 017  sub_140f17ab0
+    virtual __declspec(noinline) NiObject* CreateClone(void* kCloning /* name src: FO4_PDB */) override; // slot 017  sub_140f17ab0
     virtual void LoadBinary(NiStream* a2) override;     // slot 018  retail: sub_140f17b90
     virtual void LinkObject(NiStream* stream /* src: GUESS (high) */) override; // slot 019  retail: sub_140f17ba0
     virtual bool RegisterStreamables(NiStream* stream /* src: GUESS (high) */) override; // slot 01A  retail: sub_140f17bb0

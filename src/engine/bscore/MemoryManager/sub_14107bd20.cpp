@@ -2,6 +2,7 @@
 // sub_14107bd20: grows and rehashes a 24-byte-entry string-keyed scatter table
 #include "types/MemoryManager.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -116,6 +117,6 @@ extern "C" void sub_14107bd20(ScatterTable* self) {
         }
 
         // Same once-guard before releasing the old array
-        MemoryManager::Instance().Deallocate(oldEntries, false);
+        FreeGameBlock(oldEntries);
     }
 }

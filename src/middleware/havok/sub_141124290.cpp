@@ -3,19 +3,9 @@
 // sub_141124290: if a2==0x40, init guard, look up node via callees, invoke vtbl[+8] on each array entry, release.
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "types/hkRemoteObjectProcess.h"
+#include "second_base.h"
 
-namespace {
-// Struct_141124290_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141124290_a1 {
-    unsigned char _pad_0[0x10];
-    void* stream;  // 10  src: GUESS (low)
-    unsigned char _pad_18[0x18];
-    void* listeners;                        // 30  src: GUESS (medium)
-    int listenerCount;                          // 38  src: GUESS (medium)
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_141124290_a1) == 0x40, "Struct_141124290_a1 layout");
-}
 struct RefObj;
 extern "C" char* hkStringPtr_ctor_a76c0(char* a);  // 140aa76c0
 extern "C" void hkStringPtr_dtor(void* p);  // 140aa77d0
@@ -24,7 +14,8 @@ extern "C" char* hkObjectSerialize_readObject(char* a, int* b);  // 141159e80
 extern "C" void* DAT_143260f70;
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void sub_141124290(Struct_141124290_a1* self, char command) {
+extern "C" void sub_141124290(void* basePart, char command) {
+    const WholeObject<hkRemoteObjectProcess, 0x10> self(basePart);  // called through the hkProcess part at 10
     if (command != 0x40)
         return;
     int index = 0;
@@ -38,18 +29,18 @@ extern "C" void sub_141124290(Struct_141124290_a1* self, char command) {
     static_assert(sizeof(slf_v11_t1) <= 0x10, "splitlocal_fix: typeNameStr overruns its retail slot");
     errorDetails = 0;
     hkStringPtr_ctor_a76c0((char*)typeNameStr);
-    char* receivedObject = hkObjectSerialize_readObject((char*)self->stream, &errorDetails);
+    char* receivedObject = hkObjectSerialize_readObject((char*)self->inStream, &errorDetails);
     char* classRegistry = (*(char* (**)(void*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x28))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
     char* objectClass = (*(char* (**)(char*, char*))(*(char**)classRegistry + 0x20))(classRegistry, receivedObject);
     if (receivedObject) {
-        if (self->listenerCount > 0) {
+        if (self->listeners.size > 0) {
             size_t offset = 0;
             do {
-                char* p = *(char**)((char*)self->listeners + offset);
+                char* p = *(char**)((char*)self->listeners.data + offset);
                 (*(void (**)(char*, char*, char*))(*(char**)p + 8))(p, receivedObject, objectClass);
                 ++index;
                 offset += 8;
-            } while (index < self->listenerCount);
+            } while (index < self->listeners.size);
         }
         hkReferencedObject_RemoveReference((RefObj*)receivedObject);
     }

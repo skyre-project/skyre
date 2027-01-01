@@ -73,17 +73,6 @@ struct Struct_140200bb0_req_unk08 {
 static_assert(sizeof(Struct_140200bb0_req_unk08) == 0x68, "Struct_140200bb0_req_unk08 layout");
 }
 namespace {
-// Struct_140200bb0_req: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140200bb0_req {
-    int decalsToEmit;                   // 00  // src: FO4_PDB (confidence: medium) (BGSDecalEmitter::iDecalsToEmit)
-    char finished;                      // 04  // src: FO4_PDB (confidence: medium) (BGSDecalEmitter::bFinished)
-    unsigned char _pad_5[0x3];
-    Struct_140200bb0_req_unk08* decalImpactData;  // 08  // src: FO4_PDB (confidence: medium) (BGSDecalEmitter::pDecalImpactData)
-    Struct_140200bb0_req_unk10* sourceEffect;            // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140200bb0_req) == 0x18, "Struct_140200bb0_req layout");
-}
-namespace {
 // Struct_140200bb0_d: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140200bb0_d {
     unsigned char _pad_0[0x50];
@@ -206,14 +195,6 @@ struct Struct_140200b00_self {
 };
 static_assert(sizeof(Struct_140200b00_self) == 0x18, "Struct_140200b00_self layout");
 }
-namespace {
-// Struct_140200b40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140200b40_self {
-    unsigned char _pad_0[0x10];
-    void* unk10;  // 10
-};
-static_assert(sizeof(Struct_140200b40_self) == 0x18, "Struct_140200b40_self layout");
-}
 
 // sub_140200bb0  name: BGSDecalEmitter::Update  // src: FO4_PDB (?Update@BGSDecalEmitter@@QEAAXXZ, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // locals: src: GUESS (confidence: high) (named from their use)
@@ -229,12 +210,12 @@ void BGSDecalEmitter::Update() {
     SKD_FN(140200bb0);
     if (*(unsigned*)(*(char**)UI_pInstance + 0x160) != 0)
         return;
-    Struct_140200bb0_src* src = (Struct_140200bb0_src*)((Struct_140200bb0_req*)this)->sourceEffect;  // src: GUESS (medium) (spray source ref)
+    Struct_140200bb0_src* src = (Struct_140200bb0_src*)this->sourceEffect;  // src: GUESS (medium) (spray source ref)
     Struct_140200bb0_ref* ref;  // src: GUESS (medium) (source's reference data)
     Struct_140200bb0_d* data;  // src: GUESS (high) (decal data at ((Struct_140200bb0_req*)this)+8)
-    if (!src->cell || !(ref = (Struct_140200bb0_ref*)src->sourceRef) || ((Struct_140200bb0_req*)this)->decalsToEmit <= 0 || !(data = (Struct_140200bb0_d*)((Struct_140200bb0_req*)this)->decalImpactData) ||
+    if (!src->cell || !(ref = (Struct_140200bb0_ref*)src->sourceRef) || this->decalsToEmit <= 0 || !(data = (Struct_140200bb0_d*)this->decalImpactData) ||
         src->age > src->lifetime) {
-        ((Struct_140200bb0_req*)this)->finished = 1;  // mark request done
+        this->finished = 1;  // mark request done
         return;
     }
     float dx = ref->directionX;  // src: GUESS (medium) (source direction x)
@@ -259,7 +240,7 @@ void BGSDecalEmitter::Update() {
     bhkCollisionFilter_pInstance->SetLayerCollision(0x2b, 8, 0);
     bhkCollisionFilter_pInstance->SetLayerCollision(0x2b, 0x20, 0);
     bhkCollisionFilter_pInstance->SetLayerCollision(0x2b, 0x21, 0);
-    TESObjectCELL* cell = (TESObjectCELL*)((Struct_140200bb0_req*)this)->sourceEffect->unk18;
+    TESObjectCELL* cell = (TESObjectCELL*)((Struct_140200bb0_req_unk10*)this->sourceEffect)->unk18;
     if (!cell || !cell->GetbhkWorld())
         return;
     float dist = ((Struct_140200bb0_DAT_142079340*)Setting_fSprayDecalsDistance)->floatSetting;  // src: GUESS (medium) (spray distance)
@@ -269,7 +250,7 @@ void BGSDecalEmitter::Update() {
     float ty = BSRandom_Float(-20.0f, 20.0f) + by;  // src: GUESS (low) (target y, jittered)
     float tz = BSRandom_Float(-20.0f, 20.0f) + bz;  // src: GUESS (low) (target z, jittered)
     {
-        BSTempEffect* s = (BSTempEffect*)((Struct_140200bb0_req*)this)->sourceEffect;  // src: GUESS (medium) (source for fall)
+        BSTempEffect* s = (BSTempEffect*)this->sourceEffect;  // src: GUESS (medium) (source for fall)
         tz = tz + -1.0f / s->lifetime * s->age * ((Struct_140200bb0_DAT_142079340*)Setting_fSprayDecalsGravity)->floatSetting;
     }
     Collector coll;  // src: GUESS (high) (hkpAllRayHitTempCollector)
@@ -286,7 +267,7 @@ void BGSDecalEmitter::Update() {
         Struct_140200bb0_shape* shape = (Struct_140200bb0_shape*)col->shape;  // src: GUESS (low) (collision shape)
         if (!shape || !shape->unk10)
             continue;
-        char* tex = ((Struct_140200bb0_req*)this)->decalImpactData ? ((Struct_140200bb0_req*)this)->decalImpactData->unk60 : 0;  // src: GUESS (medium) (decal texture)
+        char* tex = this->decalImpactData ? ((Struct_140200bb0_req_unk08*)this->decalImpactData)->unk60 : 0;  // src: GUESS (medium) (decal texture)
         if (!tex)
             continue;
         float fr = hit->hitFraction;  // src: GUESS (low) (hit fraction)
@@ -353,7 +334,7 @@ void BGSDecalEmitter::Update() {
         decal.depth = 48.0f;
         for (int k = 0; k < 9; ++k)
             ((float*)&decal.projection)[k] = rm[k];
-        Struct_140200bb0_d* d = (Struct_140200bb0_d*)((Struct_140200bb0_req*)this)->decalImpactData;  // src: GUESS (high) (decal data)
+        Struct_140200bb0_d* d = (Struct_140200bb0_d*)this->decalImpactData;  // src: GUESS (high) (decal data)
         decal.subTexture = (d->flags & 8) ? 0xff : (unsigned char)var;
         char* old = (char*)decal.avObject;  // src: GUESS (medium) (previous target ref)
         if (old != (char*)obj) {
@@ -363,7 +344,7 @@ void BGSDecalEmitter::Update() {
             if (old)
                 NiRelease(old);
         }
-        d = (Struct_140200bb0_d*)((Struct_140200bb0_req*)this)->decalImpactData;
+        d = (Struct_140200bb0_d*)this->decalImpactData;
         decal.textureSet = (BGSTextureSet*)tex;
         decal.textureSet2 = (BGSTextureSet*)d->unk68;
         decal.parallaxOcclusion = d->flags & 1;
@@ -391,7 +372,7 @@ void BGSDecalEmitter::Update() {
         break;
     }
     if (placed)
-        --((Struct_140200bb0_req*)this)->decalsToEmit;
+        --this->decalsToEmit;
     hkpAllRayHitTempCollector_Reset(&coll);
 }
 
@@ -418,16 +399,15 @@ void* BGSDecalEmitter::Construct_140200b00(void* refObj__p, void* owner__p, int 
 // release refcounted pointer at this+0x10 (clear-then-release, then re-check release)
 long long BGSDecalEmitter::Destruct_140200b40() {
     SKD_FN(140200b40);
-    Struct_140200b40_self* self /* src: GUESS (medium) */ = (Struct_140200b40_self*)this;
-    volatile long* refObj = (volatile long*)self->unk10;  // src: GUESS (medium) refcounted object at +0x10
+    volatile long* refObj = (volatile long*)this->sourceEffect;  // src: GUESS (medium) refcounted object at +0x10
     long long ret = 0;  // src: GUESS (medium) return value of the first release path
     if (refObj) {
-        self->unk10 = 0;  // clear the slot before releasing, so it is not reused
+        this->sourceEffect = 0;  // clear the slot before releasing, so it is not reused
         ret = (unsigned int)_InterlockedExchangeAdd(refObj + 2, -1);
         if ((int)ret == 1)
             ret = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);
     }
-    volatile long* refObj2 = (volatile long*)self->unk10;  // src: GUESS (low) re-read of the slot
+    volatile long* refObj2 = (volatile long*)this->sourceEffect;  // src: GUESS (low) re-read of the slot
     if (refObj2) {
         if (_InterlockedExchangeAdd(refObj2 + 2, -1) == 1)
             return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)refObj2)->DeleteThis)(refObj2);

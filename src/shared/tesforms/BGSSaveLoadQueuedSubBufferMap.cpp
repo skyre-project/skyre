@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -139,7 +140,7 @@ void BGSSaveLoadQueuedSubBufferMap::Destruct_140638900() {
                     --entryCount;
                     if (*entryCursor) {
                         Opaque_140638900_livePtr* livePtr = (Opaque_140638900_livePtr*)RECORD_OF(HashTableSlot, next, entryCursor)->value;  // src: GUESS (medium) pointer to release
-                        MemoryManager::Instance().Deallocate(livePtr, false);
+                        FreeGameBlock(livePtr);
                         *entryCursor = 0;
                     }
                     entryCursor += 3;
@@ -238,7 +239,7 @@ void BGSSaveLoadQueuedSubBufferMap::ClearQueuedSubBuffer(unsigned long long key 
                     next->next = 0;
                 }
                 ++*(int*)bucket;  // bucket entry count
-                MemoryManager::Instance().Deallocate((void*)val, false);
+                FreeGameBlock((void*)val);
             }
         }
     LABEL_19:

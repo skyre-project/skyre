@@ -1,5 +1,6 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
+#include "static_fixed_name.h"
 #include "mem_context.h"
 #include "types/Crime.h"
 struct BipedAnim;
@@ -208,6 +209,9 @@ struct TESObjectREFR;
 #include "types/BSAnimationUpdateData.h"
 #include "types/CombatPathT_Generic_FindTargetLocation_Standard_Ref.h"
 #include "types/CombatState.h"
+#include "singletons.h"
+#include "free_global_block.h"
+#include "second_base.h"
 
 namespace {
 // Struct_1406c4e20_g_ActorValueList_ctor_pTable_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -304,15 +308,6 @@ struct Struct_140691590_handles_el {
 }
 
 namespace {
-// Struct_1406a0410_self: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1406a0410_self {
-    unsigned char unk00[0x40];          // 00
-    char* objectReference;                        // 40  src: GUESS (medium)
-    unsigned char _pad_48[0x58];        // 48
-};
-}
-
-namespace {
 // Struct_1406a1170_this: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_1406a1170_this {
     unsigned char _pad_0[0xE8];
@@ -345,20 +340,6 @@ struct Struct_Actor_magicCasters {
 }
 
 namespace {
-// Struct_1406b0180_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1406b0180_this {
-    unsigned char unk00[0x38];          // 00
-};
-}
-
-namespace {
-// Struct_1406b2000_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1406b2000_this {
-    unsigned char unk00[0x30];          // 00
-};
-}
-
-namespace {
 // Struct_1406b5880_dst: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406b5880_dst {
     unsigned char _pad_0[0x4];
@@ -382,25 +363,9 @@ struct Struct_1406c4e20_actorValue {
 }
 
 namespace {
-// Struct_1406c4ef0_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1406c4ef0_self_b {
-    char* unk00;                        // 00
-    unsigned char _pad_8[0x70];         // 08
-};
-}
-
-namespace {
 // Struct_1406d4b90_this_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406d4b90_this_el {
     unsigned char unk00[0x8];           // 00
-};
-}
-
-namespace {
-// Struct_1406d7b90_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1406d7b90_self {
-    unsigned long long vftableOrBase;           // 00  src: GUESS (low)
-    unsigned char _pad_8[0x58];         // 08
 };
 }
 
@@ -419,15 +384,6 @@ struct Struct_140285a30_Rel0_p {
     unsigned char unk08[0x8];           // 08
 };
 static_assert(sizeof(Struct_140285a30_Rel0_p) == 0x10, "Struct_140285a30_Rel0_p layout");
-}
-
-namespace {
-// Struct_140674b90_tls: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140674b90_tls {
-    unsigned char _pad_0[0x5D8];
-    signed char saveLoad;                 // 5D8  // src: FO4_PDB (TESDataHandler::bSaveLoad)
-};
-static_assert(sizeof(Struct_140674b90_tls) == 0x5D9, "Struct_140674b90_tls layout");
 }
 
 namespace {
@@ -551,7 +507,6 @@ struct Struct_1406afd40_p {
 static_assert(sizeof(Struct_1406afd40_p) == 0x18, "Struct_1406afd40_p layout");
 }
 
-
 namespace {
 // Struct_1406b00b0_oldGraph: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406b00b0_oldGraph {
@@ -636,30 +591,12 @@ static_assert(sizeof(Struct_1406b3360_cur) == 0x10, "Struct_1406b3360_cur layout
 }
 
 namespace {
-// Struct_1406b3650_v19: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406b3650_v19 {
-    unsigned char _pad_0[0x1A];
-    unsigned char unk1A;                // 1A
-};
-static_assert(sizeof(Struct_1406b3650_v19) == 0x1B, "Struct_1406b3650_v19 layout");
-}
-
-namespace {
 // Struct_1406b5880_outBuf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406b5880_outBuf {
     unsigned char _pad_0[0x28];
     float rotateSpeed;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b5880_outBuf) == 0x2C, "Struct_1406b5880_outBuf layout");
-}
-
-namespace {
-// Struct_1406b60d0_animHolder: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406b60d0_animHolder {
-    unsigned char _pad_0[0xC0];
-    char* currentProcess;                        // C0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406b60d0_animHolder) == 0xC8, "Struct_1406b60d0_animHolder layout");
 }
 
 namespace {
@@ -877,15 +814,6 @@ static_assert(sizeof(Struct_1406b0180_oldRef) == 0x10, "Struct_1406b0180_oldRef 
 }
 
 namespace {
-// Struct_1406b1290_selfBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406b1290_selfBase {
-    unsigned char _pad_0[0xD0];
-    unsigned char eventSink[0x8];           // D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406b1290_selfBase) == 0xD8, "Struct_1406b1290_selfBase layout");
-}
-
-namespace {
 // Struct_1406c9b20_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406c9b20_mgr {
     unsigned char _pad_0[0x2C0];
@@ -918,25 +846,6 @@ struct Struct_14075d540_self {
     unsigned char _pad_BEE[0x2];
 };
 static_assert(sizeof(Struct_14075d540_self) == 0xBF0, "Struct_14075d540_self layout");
-}
-
-namespace {
-// Struct_14078ca60_actorForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14078ca60_actorForm {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-};
-static_assert(sizeof(Struct_14078ca60_actorForm) == 0x18, "Struct_14078ca60_actorForm layout");
-}
-
-namespace {
-// Struct_14078ca60_form: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14078ca60_form {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
-};
-static_assert(sizeof(Struct_14078ca60_form) == 0x14, "Struct_14078ca60_form layout");
 }
 
 namespace {
@@ -1106,7 +1015,6 @@ struct Struct_1406713e0_fixedStrings {
 static_assert(sizeof(Struct_1406713e0_fixedStrings) == 0x3C8, "Struct_1406713e0_fixedStrings layout");
 }
 
-
 namespace {
 // Struct_140672b90_refBase: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140672b90_refBase {
@@ -1142,25 +1050,6 @@ struct Struct_1406747f0_ref {
     long long currentProcess;                    // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1406747f0_ref) == 0x100, "Struct_1406747f0_ref layout");
-}
-
-namespace {
-// Struct_140678cc0_v10: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140678cc0_v10 {
-    unsigned char _pad_0[0x138];
-    int unk138;                         // 138
-};
-static_assert(sizeof(Struct_140678cc0_v10) == 0x13C, "Struct_140678cc0_v10 layout");
-}
-
-
-namespace {
-// Struct_140678cc0_v14: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140678cc0_v14 {
-    unsigned char _pad_0[0xF4];
-    unsigned int unkF4;                 // F4
-};
-static_assert(sizeof(Struct_140678cc0_v14) == 0xF8, "Struct_140678cc0_v14 layout");
 }
 
 namespace {
@@ -1220,8 +1109,6 @@ struct Struct_1406874c0_outDir {
 };
 static_assert(sizeof(Struct_1406874c0_outDir) == 0xC, "Struct_1406874c0_outDir layout");
 }
-
-
 
 namespace {
 // Struct_14068ba50_object: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1536,35 +1423,6 @@ static_assert(sizeof(Struct_1406b0180_table) == 0x50, "Struct_1406b0180_table la
 }
 
 namespace {
-// Struct_1406b1180_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406b1180_self {
-    unsigned char _pad_0[0x28];
-    char* parentCell;                        // 28  src: GUESS (low)
-    unsigned char _pad_30[0x90];
-    char* controller;                        // C0  src: GUESS (low)
-    unsigned char _pad_C8[0x20];
-    unsigned char unkE8[0x10];          // E8  src: SHAPE (embedded object: address only)
-    unsigned char unkF8[0x18];          // F8  src: SHAPE (embedded object: address only)
-    unsigned char unk110[0xBC];         // 110  src: SHAPE (embedded object: address only)
-    unsigned int flags;                // 1CC  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406b1180_self) == 0x1D0, "Struct_1406b1180_self layout");
-}
-
-namespace {
-// Struct_1406b1290_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406b1290_self {
-    unsigned char _pad_0[0xC0];
-    void* actorStateObj;                        // C0  src: GUESS (low)
-    unsigned char _pad_C8[0x20];
-    unsigned char unkE8[0x10];          // E8  src: SHAPE (embedded object: address only)
-    unsigned char unkF8[0x18];          // F8  src: SHAPE (embedded object: address only)
-    unsigned char unk110[0x8];          // 110  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1406b1290_self) == 0x118, "Struct_1406b1290_self layout");
-}
-
-namespace {
 // Struct_1406b2000_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b2000_outRef {
     unsigned char _pad_0[0x8];
@@ -1581,19 +1439,6 @@ struct Struct_1406b5880_record {
     unsigned int rotateSpeed;                 // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b5880_record) == 0x54, "Struct_1406b5880_record layout");
-}
-
-namespace {
-// Struct_1406b5880_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406b5880_self {
-    unsigned char _pad_0[0x38];
-    char* subObject;                        // 38  src: GUESS (low)
-    unsigned char _pad_40[0xA8];
-    unsigned char unkE8[0x10];          // E8  src: SHAPE (embedded object: address only)
-    unsigned char unkF8[0x18];          // F8  src: SHAPE (embedded object: address only)
-    unsigned char unk110[0x8];          // 110  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1406b5880_self) == 0x118, "Struct_1406b5880_self layout");
 }
 
 namespace {
@@ -1625,19 +1470,6 @@ struct Struct_1406d7560_result {
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1406d7560_result) == 0x20, "Struct_1406d7560_result layout");
-}
-
-namespace {
-// Struct_1406d9a20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406d9a20_self {
-    unsigned char _pad_0[0x38];
-    char* currentProcess;                        // 38  src: GUESS (medium)
-    unsigned char _pad_40[0xA8];
-    unsigned char unkE8[0x10];          // E8  src: SHAPE (embedded object: address only)
-    unsigned char unkF8[0x18];          // F8  src: SHAPE (embedded object: address only)
-    unsigned char unk110[0x8];          // 110  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1406d9a20_self) == 0x118, "Struct_1406d9a20_self layout");
 }
 
 namespace {
@@ -1755,7 +1587,6 @@ struct Opaque_140697870_skinSelf;
 // Opaque_140698880_mgr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140698880_mgr;
 
-
 // Opaque_14069bba0_resolved: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14069bba0_resolved;
 
@@ -1844,7 +1675,6 @@ struct Struct_1402e7ea0_list {
 static_assert(sizeof(Struct_1402e7ea0_list) == 0x10, "Struct_1402e7ea0_list layout");
 }
 
-
 namespace {
 // Struct_14066ff80_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14066ff80_item {
@@ -1854,8 +1684,6 @@ struct Struct_14066ff80_item {
 };
 static_assert(sizeof(Struct_14066ff80_item) == 0x20, "Struct_14066ff80_item layout");
 }
-
-
 
 namespace {
 // Struct_140687ac0_iface: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1923,7 +1751,6 @@ struct Struct_14068f2e0_mount {
 static_assert(sizeof(Struct_14068f2e0_mount) == 0x100, "Struct_14068f2e0_mount layout");
 }
 
-
 namespace {
 // Struct_140691590_refr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140691590_refr {
@@ -1963,17 +1790,6 @@ struct Struct_1406a6050_effTarget {
 static_assert(sizeof(Struct_1406a6050_effTarget) == 0xD0, "Struct_1406a6050_effTarget layout");
 }
 
-
-namespace {
-// Struct_1406b3650_v36: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406b3650_v36 {
-    unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1406b3650_v36) == 0x18, "Struct_1406b3650_v36 layout");
-}
-
 namespace {
 // Struct_1406b6600_scrapSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b6600_scrapSlot {
@@ -2003,7 +1819,6 @@ struct Struct_1406c4ef0_avInfo {
 };
 static_assert(sizeof(Struct_1406c4ef0_avInfo) == 0x68, "Struct_1406c4ef0_avInfo layout");
 }
-
 
 namespace {
 // Struct_1406c8e80_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -2062,7 +1877,6 @@ struct Struct_1406d7560_spellArrBase {
 static_assert(sizeof(Struct_1406d7560_spellArrBase) == 0x8, "Struct_1406d7560_spellArrBase layout");
 }
 
-
 namespace {
 // Struct_1406d7b90_baseEff: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406d7b90_baseEff {
@@ -2100,7 +1914,6 @@ struct Struct_14075ddc0_proc {
 static_assert(sizeof(Struct_14075ddc0_proc) == 0x220, "Struct_14075ddc0_proc layout");
 }
 
-
 // Opaque_14086afe0_params: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14086afe0_params;
 
@@ -2118,7 +1931,6 @@ struct Struct_14066ff80_v10 {
 };
 static_assert(sizeof(Struct_14066ff80_v10) == 0x38, "Struct_14066ff80_v10 layout");
 }
-
 
 namespace {
 // Struct_1406768e0_outRot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -2139,17 +1951,6 @@ struct Struct_140678b10_defaults {
     char isKeywordSet;                        // CA7  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140678b10_defaults) == 0xCA8, "Struct_140678b10_defaults layout");
-}
-
-namespace {
-// Struct_140678cc0_defaultMgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140678cc0_defaultMgr {
-    unsigned char _pad_0[0x1D8];
-    long long unk1D8;                   // 1D8
-    unsigned char _pad_1E0[0xA17];
-    char unkBF7;                        // BF7
-};
-static_assert(sizeof(Struct_140678cc0_defaultMgr) == 0xBF8, "Struct_140678cc0_defaultMgr layout");
 }
 
 namespace {
@@ -2316,7 +2117,6 @@ struct Struct_1406b3360_list {
 static_assert(sizeof(Struct_1406b3360_list) == 0x18, "Struct_1406b3360_list layout");
 }
 
-
 namespace {
 // Struct_1406b6300_defaults: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406b6300_defaults {
@@ -2354,18 +2154,6 @@ static_assert(sizeof(Struct_1406c8a80_owner) == 0x1A0, "Struct_1406c8a80_owner l
 
 
 namespace {
-// Struct_1406d5210_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406d5210_self {
-    unsigned char _pad_0[0x18];
-    void* actorValueOwner;                        // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x38];
-    void* currentProcess;                        // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406d5210_self) == 0x60, "Struct_1406d5210_self layout");
-}
-
-
-namespace {
 // Struct_1406d7b90_mi: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406d7b90_mi {
     unsigned long long unk00;           // 00
@@ -2388,19 +2176,6 @@ static_assert(sizeof(Struct_140741df0_pos) == 0x78, "Struct_140741df0_pos layout
 }
 
 namespace {
-// Struct_1405e8840_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405e8840_entry {
-    int unk00;                          // 00
-    unsigned int unk04;                 // 04
-    unsigned char unk08;                // 08
-    unsigned char _pad_9[0x3];
-    int unk0C;                          // 0C
-    unsigned long long unk10;           // 10
-};
-static_assert(sizeof(Struct_1405e8840_entry) == 0x18, "Struct_1405e8840_entry layout");
-}
-
-namespace {
 // Struct_140692c20_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140692c20_out {
     float outX;                        // 00  src: GUESS (medium)
@@ -2420,7 +2195,6 @@ struct Struct_1406b0180_node {
 };
 static_assert(sizeof(Struct_1406b0180_node) == 0x18, "Struct_1406b0180_node layout");
 }
-
 
 namespace {
 // Struct_140671930_procData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -2485,6 +2259,7 @@ struct Struct_1407550d0_result {
 };
 static_assert(sizeof(Struct_1407550d0_result) == 0xB0, "Struct_1407550d0_result layout");
 }
+extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock) throw(...);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(long long* p) throw(...);  // 140ce3510
 extern "C" bool BaseExtraList_HasExtra(BaseExtraList* self, unsigned idx);  // 1401573e0
@@ -2674,24 +2449,6 @@ typedef char** (*WarmthGetFn)(char* a);
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(TESObjectREFR* self, unsigned* out);  // 1402f60c0
 extern "C" void ScriptEventSourceHolder_ctor(void* p);  // 1401acfc0
 extern "C" void BSTEventSource_Notify_d61c0(void* table, void* refSlot);  // 1405d61c0
-extern "C" void _Init_thread_header(int*);
-extern "C" void _Init_thread_footer(int*);
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" int atexit(void (*)());
-extern "C" void dtor_14173f650();
-extern "C" int DAT_1421a0590;
-extern "C" char DAT_14219f250[];
-extern "C" char DAT_1421a0430[];
-namespace {
-struct Ref {
-    char* p;
-    Ref() : p(0) {}
-    Ref(char* q) : p(q) { if (p) _InterlockedIncrement((volatile long*)(p + 0x28)); }
-    ~Ref() {
-        if (p) refs::Release((BSHandleRefObject*)(p + 0x20));
-    }
-};
-}
 extern "C" char vtbl_1418f9190[];
 namespace {
 struct Visitor {
@@ -2706,13 +2463,6 @@ extern "C" void* BSAudioManager_GetListenerPosition();  // 140cccf30
 extern "C" void* BSSoundHandle_GetDuration(int* handle);  // 140cc9990
 extern "C" bool SpeakerUpdator_call(void* self, char* p);  // 1405eade0
 extern "C" char vtbl_1417e16e8[];
-extern "C" char DAT_143211a08[];
-extern "C" char DAT_143211a18[];
-extern "C" volatile long DAT_143211a00;
-extern "C" volatile long DAT_143211a04;
-extern "C" unsigned DAT_143211a10;
-extern "C" float DAT_1420b4b68;
-extern "C" int DAT_1420b4b50;
 namespace {
 struct Notify {  // object passed to sub_1405eade0 (rcx)
     void* target;
@@ -2736,7 +2486,6 @@ extern "C" void SendHUDMessage_PopHUDMode(char* a);  // 1409350a0
 extern "C" char* DAT_1431a5478;
 extern "C" PlayerCharacter* DAT_143230778;  // class: PlayerCharacter (te: singleton (methods retail calls on it + heap scan))
 extern "C" int DAT_14219e55c;
-extern "C" char DAT_14191c180[];
 namespace {
 struct Tmp { int a; char b; };
 }
@@ -2760,7 +2509,6 @@ extern "C" unsigned char sub_1407022c0(char* a);
 extern "C" void* sub_140702650(AIProcess* a);
 extern "C" bhkCharacterController* AIProcess_GetCharController(AIProcess* self);  // 140722110
 extern "C" NiNode* AIProcess_GetDamageNode(AIProcess* self, int index);  // 140727420
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" long long bhkWorldObject_GetAVObject(void* t, int key);  // 141048140
 extern "C" bool bhkWorld_SetDisabled(NiNode* target, unsigned char value, unsigned char flag, char force);  // 14104d300
 extern "C" bool bhkRagdollPenetrationUtil_Initialize(long long self, BSFadeNode* apRoot, unsigned aiGroup);  // 14105e8f0
@@ -3201,17 +2949,6 @@ extern "C" void AIProcess_SetProcedureEvalTimer(char* a, float b);  // 1406f5ea0
 extern "C" void sub_1406fe770(char* a);
 extern "C" long long *AIProcess_ClearCurrentDataforProcess(long long self, Actor* actor, long long param_3, long long param_4);  // 140726820
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagScope_140674b90 {
-    char* tls;
-    unsigned old;
-    explicit TagScope_140674b90(char* t) : tls(t) {
-        old = *(unsigned*)&((ModuleTls*)t)->memContext;
-        *(unsigned*)&((ModuleTls*)t)->memContext = 0x73;
-    }
-    ~TagScope_140674b90() { ((ModuleTls*)tls)->memContext = old; }
-};
-}
 extern "C" unsigned DAT_14324417c;
 extern "C" signed char DAT_143244178;
 extern "C" unsigned DAT_1420b6ec8;
@@ -4738,19 +4475,6 @@ extern "C" float Actor_CalculateCachedForwardLength(Actor* self) throw(...);  //
 extern "C" float Actor_CalculateCachedDPS(char* self) throw(...);  // 1406cc570
 extern "C" char* sub_140704c30(char* a) throw(...);
 extern "C" char* AIProcess_QKnowledgeArray(char* a) throw(...);  // 140704c50
-namespace {
-struct ReadLockGuard_1406b3360 {
-    unsigned* lock;
-    __forceinline ReadLockGuard_1406b3360(unsigned* p) : lock(p) {
-        BSReadWriteLock_LockForRead(p);
-    }
-    __forceinline ~ReadLockGuard_1406b3360() {
-        if (lock) {
-            BSReadWriteLock_UnlockForRead((long long*)lock);
-        }
-    }
-};
-}
 struct Owner_1406b3650;
 extern "C" char desc_1420dfb70[];
 extern "C" char* BaseExtraList_GetExtraByType_0x47(char* a);  // 140164140
@@ -4859,14 +4583,10 @@ extern "C" char* Main_WorldRootCamera();  // 14065c480
 extern "C" char sub_1406b13d0(Actor* self);
 extern "C" void sub_1406b2320();
 extern "C" BSShaderProperty* AIProcess_GetLightingShaderProperty(void* p);  // 140726150
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" float DAT_1420b6bf8;
 extern "C" unsigned char DAT_1420b6c10;
 extern "C" uint16_t DAT_1420b6c28;
 extern "C" char* DAT_1431df410;
-extern "C" float DAT_1432432cc;
-extern "C" int DAT_1432432d0;
 extern "C" uint32_t DAT_1433363f4;
 namespace {
 __forceinline bool test_bit(uint32_t v, unsigned shift) {
@@ -5067,7 +4787,7 @@ extern "C" void sub_140727e70(char* a, float b);
 extern "C" void sub_140727e90(char* a, char* b);
 extern "C" unsigned* AIProcess_GetBleedoutAttacker(char* a, unsigned* out);  // 140727eb0
 extern "C" unsigned char AIProcess_IsDeferredKill(char* a);  // 140728690
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" float DAT_1417f7cf0;
 extern "C" float DAT_1420a13d8;
 extern "C" float DAT_1420a13f0;
@@ -5273,10 +4993,6 @@ extern "C" void sub_14023e450(char* a);
 extern "C" unsigned char IAnimationGraphManagerHolder_SetGraphVariableInt(void* self, void* p2, unsigned int value);  // 140553580
 extern "C" void TaskQueueInterface_QueueAttachDetachCastingAudioVisuals(void* disp, Actor* obj, unsigned arg, unsigned char fa, unsigned char fb);  // 140669050
 extern "C" unsigned long long ActorState_SetWeaponMagicDrawn(char* self, bool flag);  // 1406e13c0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void BSFixedString_Release_On_99d30();  // 141799d30
-extern "C" char* DAT_143243ea0;
-extern "C" int DAT_143243ea8;
 extern "C" void ScriptEventSourceHolder_SendEquipEvent(void*, void*, int, unsigned, int, bool);  // 1406c2af0
 extern "C" void MagicCaster_SelectSpell(void*);  // 1405cd2d0
 extern "C" void MagicCaster_PrepareCastingSounds(ActorMagicCaster*, MagicItem*);  // 1405cd900
@@ -5418,51 +5134,17 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void* DAT_1431df558;
 extern "C" MenuControls* DAT_1431dfd78;  // class: MenuControls (te: heap scan)
-extern "C" int DAT_14324ea58;
-extern "C" char DAT_14324ea30[];
-extern "C" char DAT_14324e5a0[];
-extern "C" int DAT_143245504;
-extern "C" unsigned DAT_143245508[];
-extern "C" void sub_14179d890(void);
 extern "C" void* crt_memmove(void* d, const void* s, size_t n);  // 1415a97f2
 extern "C" int* _errno(void);
 extern "C" void _invalid_parameter_noinfo(void);
-namespace {
-struct CSGuard {
-  CRITICAL_SECTION* cs;
-  CSGuard(CRITICAL_SECTION* c) : cs(c) { EnterCriticalSection(c); }
-  ~CSGuard() { LeaveCriticalSection(cs); }
-};
-}
 struct ActionInput_14078ca60 {
     void* vftable;
     char pad[0x20];
 };
 extern "C" void RefrInteraction_AssignHelper(char* self, unsigned char a2);  // 14078d720  
-namespace {
-struct RefRelease {
-    volatile long* p;
-    RefRelease() : p(0) {}
-    ~RefRelease() {
-        volatile long* q = p;  // src: GUESS (high) (local copy of the held refcounted pointer)
-        if (q) {
-            if (_InterlockedExchangeAdd(q + 2, -1) == 1)
-                ((PolymorphicObject*)q)->DeletingDtor(1);
-        }
-    }
-};
-}
 struct Traversal;
-namespace {
-struct OutBuf {
-    char d[0x40];
-    ~OutBuf() { BSPathingLocation_dtor_b6ab0(this); }
-};
-}
 extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);  // 14173dc40
 extern "C" bool sub_140543db0(char* self, char* a2, char* a3, char* a4, char* a5);
-extern "C" int DAT_14219e548;
-extern "C" char DAT_14219e540[];
 extern "C" char* DAT_1431e09f8;
 extern "C" char* DAT_1431e0b30;
 namespace {
@@ -5529,27 +5211,13 @@ extern "C" void sub_1407dd8c0(char* self, SyncInfo** a2);
 extern "C" bool NiMatrix3_ToEulerAnglesZXY(float* m, float* a, float* b, float* c);  // 140edf800
 extern "C" void NiMatrix3_FromEulerAnglesZXY(M3* out, float ax2, float ax3, float ax4);  // 140edf900
 extern "C" void NiQuaternion_FromRotation(float* q, const float* m);  // 140ef9250
-extern "C" unsigned char DAT_1420b93f8;
-extern "C" float DAT_1417f4240;
-extern "C" __m128 DAT_1419ba810;
-extern "C" float DAT_141b5bdb0;
-extern "C" float DAT_141b5be88;
 extern "C" unsigned char CombatUtilities_IsActorUsingUnarmed(Actor* self);  // 140868da0
 extern "C" float CombatUtilities_CalculateItemMaxRange(Actor* a1, TESBoundObject* a2, Opaque_14086afe0_params* a3);
 extern "C" float CombatUtilities_GetAttackerTargetExtents(Actor* p1, Actor* p2);  // 1408669a0
 extern "C" unsigned int Actor_CalculateLOS_a2830(char* a, char* b, float c);  // 1406a2830
-extern "C" float DAT_1417ed6a8;
-extern "C" float DAT_1420b9e68;
-
 
 extern "C" char* FixedStrings_ctor(char* self);  // 140224be0
 extern "C" float NiPoint3_GetUnclampedZAngleFromVector(float* p);  // 140edbe70
-extern "C" void AtExit_FixedStrings();  // 14173cf60
-extern "C" int DAT_14219e520;
-extern "C" char DAT_14219df30[];
-extern "C" char DAT_14219e138[];
-extern "C" float DAT_1420a5cf0;
-extern "C" float DAT_1420a5d08;
 extern "C" void AIProcess_ForEachEquippedItem(AIProcess* self, unsigned int* flags);  // 14086d570
 extern "C" bool CombatUtilities_IsOffensiveItem(char* p);  // 14086b1b0
 extern "C" void CombatUtilities_CalculateItemRanges(Actor* self, char* obj, int* pi, float* pf, void* extra);  // 14086aca0
@@ -5685,10 +5353,6 @@ extern "C" float DAT_1420a1a08;
 extern "C" float DAT_1420a1a20;
 extern "C" float DAT_1420a1a38;
 extern "C" float CombatAIFormulas_CalcBashChanceMult(Actor* a1, Actor* a2);  // 1408f2be0
-extern "C" float DAT_1420a1768;
-extern "C" float DAT_1420a1780;
-extern "C" float DAT_1420a17b0;
-extern "C" float DAT_1420a17c8;
 struct VObj;
 extern "C" char DAT_141994f40[];
 extern "C" char DAT_141994f18[];
@@ -7089,7 +6753,6 @@ const uint8_t kPackageType15 = 0x15;
 const unsigned short kHelloSubtype = 0x4F;
 const unsigned short kTopicInfoBit6 = 0x40;         // TOPIC_INFO_DATA::flags
 const int kDialogueVoiceCategory = 136;             // index of the default object
-
 
 struct MovementControllerPointer {
     MovementControllerNPC* object;
@@ -11536,7 +11199,7 @@ void Actor::LoadGame(BGSLoadFormBuffer* a2__p) {
 void Actor::InitLoadGame(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */) {
     SKD_FN(14069a240);
     BGSLoadFormBuffer* buf = buf__p;
-    this->TESObjectREFR::InitLoadGame(buf);
+    this->TESObjectREFR::InitLoadGame((char*)buf);
     if (this->Get3D2()) {
         NiAVObject* obj3D = this->Get3D2();  // src: GUESS (medium)
         if (TESHavokUtilities_Should3DRagDoll(this, obj3D))
@@ -12109,13 +11772,13 @@ bool Actor::HasPerkEntries(unsigned char entryType /* src: COMMONLIB (a_entryTyp
 // sub_1406756b0 = Actor::IsGhost (comment only; the call keeps the sub_ name)
 char Actor::IsInvulnerable_1406a0410() {
     SKD_FN(1406a0410);
-    MagicTarget* self /* src: GUESS (low) */ = (MagicTarget*)(void*)this;
-    TESActorBaseData* inner = (TESActorBaseData*)(((Struct_1406a0410_self*)self)[-1].objectReference + 0x30); // src: GUESS (low) [retyped vcall TESActorBaseData: GUESS (confidence: medium), read off the code]
+    const WholeObject<Actor, 0xA0> self(this);  // called through the MagicTarget part at A0
+    TESActorBaseData* inner = (TESActorBaseData*)((char*)self->data.objectReference + 0x30); // src: GUESS (low) [retyped vcall TESActorBaseData: GUESS (confidence: medium), read off the code]
     if (inner->GetInvulnerable())
         return 1;
-    if (Actor_IsGhost((char*)self - 0xa0))
+    if (Actor_IsGhost((char*)self))
         return 1;
-    char virtResult = ((TESObjectREFR*)&((Struct_1406a0410_self*)self)[-1].unk00[0])->IsChild(); // src: GUESS (low)
+    char virtResult = ((TESObjectREFR*)self)->IsChild(); // src: GUESS (low)
     if (virtResult)
         return 1;
     return virtResult;  // src: GUESS (low)
@@ -12492,7 +12155,6 @@ void Actor::CreateMovementController() {
     SKD_FN(1406a51c0);
     if (this->movementController == nullptr) {
         // Per-thread slot holding the active tag word; scoped to this block.
-        unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
         AutoMemContext tagScope(MC_NM_MOVEMENT);  // src: GUESS (high)
         MovementControllerNPC* newCtrl = (MovementControllerNPC*)MemoryManager::Instance().Allocate(0x1d0, 0, 0);  // src: GUESS (medium)
         if (newCtrl)
@@ -12941,13 +12603,13 @@ unsigned int Actor::InitKFAnimation_1406b0010(BSFadeNode* refArg /* src: GUESS (
 // sub_1406b00b0  name: Actor::ConstructAnimationGraph  // src: COMMONLIB (vtable slot 0x5: bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph>& a_out) override)
 bool Actor::ConstructAnimationGraph(void** animGraphSlot /* src: GUESS (medium) */) {
     SKD_FN(1406b00b0);
-    Actor* holder /* src: GUESS (medium) */ = this;
+    const WholeObject<Actor, 0x38> self(this);  // called through the IAnimationGraphManagerHolder part at 38
     BShkbAnimationGraph* graph = (BShkbAnimationGraph*)MemoryManager::Instance().Allocate(0x250, 0x10, true);  // src: GUESS (medium)
     if (graph) {
         // holder+0x1c0 leads to a sub-object whose flags byte 0x108 gates the rebind flag
-        unsigned flags = ((Struct_Actor_magicCasters*)holder->magicCasters[3])->unk108;  // src: GUESS (medium)
+        unsigned flags = ((Struct_Actor_magicCasters*)self->race)->unk108;  // src: GUESS (medium)
         bool noFlag80 = ((flags & 0x80) == 0);  // src: GUESS (low)
-        graph = (BShkbAnimationGraph*)BShkbAnimationGraph_ctor(graph, (char*)holder - 0x38, noFlag80);
+        graph = (BShkbAnimationGraph*)BShkbAnimationGraph_ctor(graph, (char*)self, noFlag80);
     }
     void* oldGraph = *animGraphSlot;  // src: GUESS (medium)
     if (graph != oldGraph) {
@@ -12965,7 +12627,8 @@ bool Actor::ConstructAnimationGraph(void** animGraphSlot /* src: GUESS (medium) 
 // sub_1406b0180: locked lookup of a refcounted entry keyed by object; updates a held ref and releases the lock.
 void Actor::PostCreateAnimationGraphManager(void** animGraphMgr /* src: GUESS (high) */) {
     SKD_FN(1406b0180);
-  if (*animGraphMgr && (*(void**)&static_cast<ActorState&>(*this))) {
+    const WholeObject<Actor, 0x38> self(this);  // called through the IAnimationGraphManagerHolder part at 38
+  if (*animGraphMgr && self->currentProcess) {
     Struct_1406b0180_heldRef* heldRef = 0;  // src: GUESS (medium) out-ref accumulated under the lock
     int hash32;  // src: GUESS (medium) 32-bit hash of the key
     char unusedFlag;  // src: GUESS (low) out param passed to sub_1406b8910, never read
@@ -12973,7 +12636,7 @@ void Actor::PostCreateAnimationGraphManager(void** animGraphMgr /* src: GUESS (h
     {
       LockGuard_1406b0180 guard;  // src: GUESS (low) RAII unlock of the spin lock
       Struct_1406b0180_table* table = (Struct_1406b0180_table*)g_pBSTObjectDictionary;  // src: GUESS (medium) lookup table owner
-      u64* key = (u64*)((Actor*)&((Struct_1406b0180_this*)this)[-1].unk00[0])->GetResponseString();  // src: GUESS (medium) key object id
+      u64* key = (u64*)self->GetResponseString();  // src: GUESS (medium) key object id
       BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&table->lock);
       BSCRC32_CRC_8Bytes((unsigned*)&hash32, *key);
       char* buckets = table->buckets;  // src: GUESS (medium) bucket array
@@ -13008,7 +12671,7 @@ void Actor::PostCreateAnimationGraphManager(void** animGraphMgr /* src: GUESS (h
       }
     }
     if (ok)
-      AIProcess_SetAnimationEventResponse((*(void**)&static_cast<ActorState&>(*this)), &heldRef);
+      AIProcess_SetAnimationEventResponse(self->currentProcess, &heldRef);
     if (heldRef && _InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1) == 1)
       ((PolymorphicObject*)heldRef)->DeletingDtor(1);
   }
@@ -13018,11 +12681,11 @@ void Actor::PostCreateAnimationGraphManager(void** animGraphMgr /* src: GUESS (h
 // sub_1406b05f0: if *a2 is set, call sub_1406c1c70(*a2+0x10, a1==0x38?0:a1+0x98) and sub_1402fe580(*a2+0x68, DAT_143230a38); returns 1, else 0.
 char Actor::SetupAnimEventSinks(long long* animGraphRef /* src: GUESS (medium) */) {
     SKD_FN(1406b05f0);
-    IAnimationGraphManagerHolder* self /* src: GUESS (low) */ = (IAnimationGraphManagerHolder*)(void*)this;
+    const WholeObject<Actor, 0x38> self(this);  // called through the IAnimationGraphManagerHolder part at 38
   if (!*animGraphRef)
     return 0;
-  long long sinkArg = (long long)self + 0x98;  // src: GUESS (medium) -- 0x38 is the null-this case for the embedded holder
-  if (((long long)self) == 0x38)
+  long long sinkArg = (long long)&static_cast<BSTEventSinkT<BSTransformDeltaEvent>&>(*self);  // src: GUESS (medium) -- 0x38 is the null-this case for the embedded holder
+  if ((long long)this == 0x38)
     sinkArg = 0;
   BSTEventSource_RegisterSink_c1c70((Src*)(*animGraphRef + 0x10), sinkArg);
   BSTEventSource_BSAnimationGraphEvent_RegisterSink((long long*)(*animGraphRef + 0x68), ActorMediator_pInstance);
@@ -13040,8 +12703,7 @@ char Actor::SetupAnimEventSinks(long long* animGraphRef /* src: GUESS (medium) *
 char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /* src: GUESS (high) */) {
     clib::BSScrapArray<void>* channels = (clib::BSScrapArray<void>*)channels__p;
     SKD_FN(1406b0650);
-    IAnimationGraphManagerHolder* self /* src: GUESS (high) */ = (IAnimationGraphManagerHolder*)(void*)this;
-  char* actor = (char*)self - 0x38;  // src: GUESS (high)
+    Actor* const self = WholeObject<Actor, 0x38>(this);  // called through the IAnimationGraphManagerHolder part at 38
   {
     ScrapFunctor f;  // src: GUESS (low)
     f.vt = vtbl_1417efb40;
@@ -13059,7 +12721,7 @@ char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /*
     c->currentValue = 0;
     sub_1407c69f0((char*)&c->ownerActor);
     c->vtbl = vtbl_14191c240;
-    c->channelActor = actor;
+    c->channelActor = self;
     c->currentValue = 0;
   }
   append((char*)channels, (char*)c);
@@ -13076,7 +12738,7 @@ char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /*
       c->vtbl = vtbl_141802f70;
       BSFixedString_ctor_b1040((void**)&c->channelName, (void* const*)&key);
       c->vtbl = vtbl_14191c260;
-      c->ownerActor = actor;
+      c->ownerActor = self;
       c->currentValue = 0;
     }
     append((char*)channels, (char*)c);
@@ -13095,7 +12757,7 @@ char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /*
       c->vtbl = vtbl_141802f70;
       BSFixedString_ctor_b1040((void**)&c->channelName, (void* const*)&key);
       c->vtbl = vtbl_14191c280;
-      c->ownerActor = actor;
+      c->ownerActor = self;
       c->currentValue = 0;
     }
     append((char*)channels, (char*)c);
@@ -13114,7 +12776,7 @@ char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /*
       c->vtbl = vtbl_141802f70;
       BSFixedString_ctor_b1040((void**)&c->channelName, (void* const*)&key);
       c->vtbl = vtbl_14191c2a0;
-      c->ownerActor = actor;
+      c->ownerActor = self;
       c->currentValue = 0;
     }
     append((char*)channels, (char*)c);
@@ -13131,7 +12793,7 @@ char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /*
     c->currentValue = 0;
     sub_1407c6d50((char*)&c->ownerActor);
     c->vtbl = vtbl_14191c2c0;
-    c->channelActor = actor;
+    c->channelActor = self;
     c->currentValue = 0;
   }
   append((char*)channels, (char*)c);
@@ -13146,7 +12808,7 @@ char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /*
     c->currentValue = 0;
     ActorTurnDeltaChannel_Actor_float_ctor((char*)&c->ownerActor);
     c->vtbl = vtbl_14191c2e0;
-    c->channelActor = actor;
+    c->channelActor = self;
     c->currentValue = 0;
   }
   append((char*)channels, (char*)c);
@@ -13163,7 +12825,7 @@ char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /*
       c->vtbl = vtbl_141802f70;
       BSFixedString_ctor_b1040((void**)&c->channelName, (void* const*)&key);
       c->vtbl = vtbl_14191c300;
-      c->ownerActor = actor;
+      c->ownerActor = self;
       c->currentValue = 0;
     }
     append((char*)channels, (char*)c);
@@ -13178,7 +12840,7 @@ char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /*
     c->vtbl = vtbl_141802f70;
     BSFixedString_ctor_b1040((void**)&c->channelName, (void**)&((FixedStrings*)tbl)->weaponSpeedMult.data);
     c->vtbl = vtbl_14191c320;
-    c->ownerActor = actor;
+    c->ownerActor = self;
     c->currentValue = 0x3f800000;
   }
   append((char*)channels, (char*)c);
@@ -13191,7 +12853,7 @@ char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /*
     c->vtbl = vtbl_141802f70;
     BSFixedString_ctor_b1040((void**)&c->channelName, (void**)&((FixedStrings*)tbl)->leftWeaponSpeedMult.data);
     c->vtbl = vtbl_14191c340;
-    c->ownerActor = actor;
+    c->ownerActor = self;
     c->currentValue = 0x3f800000;
   }
   append((char*)channels, (char*)c);
@@ -13208,7 +12870,7 @@ char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /*
       c->vtbl = vtbl_141802f70;
       BSFixedString_ctor_b1040((void**)&c->channelName, (void* const*)&key);
       c->vtbl = vtbl_14191c360;
-      c->ownerActor = actor;
+      c->ownerActor = self;
       c->currentValue = 0;
     }
     append((char*)channels, (char*)c);
@@ -13229,7 +12891,7 @@ char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /*
       BSFixedString_ctor_b1040((void**)&c->channelName, (void* const*)&key);
       c->currentValue = 0;
       c->vtbl = vtbl_14191c380;
-      c->ownerActor = actor;
+      c->ownerActor = self;
       sub_140bec830((char*)c, &zero);
     }
     append((char*)channels, (char*)c);
@@ -13248,7 +12910,7 @@ char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /*
       c->vtbl = vtbl_141802f70;
       BSFixedString_ctor_b1040((void**)&c->channelName, (void* const*)&key);
       c->vtbl = vtbl_14191c3a0;
-      c->ownerActor = actor;
+      c->ownerActor = self;
       c->currentValue = 0;
     }
     append((char*)channels, (char*)c);
@@ -13260,50 +12922,50 @@ char Actor::CreateAnimationChannels(Opaque_1406b0650_channels__p* channels__p /*
 // sub_1406b1180  name: Actor::ModifyInitialAnimationState  // src: LE_MAP (LE table ??_7Actor@@6BIAnimationGraphManagerHolder@@@, slot 0xC; CommonLib: Unk_0C)
 char Actor::ModifyInitialAnimationState_1406b1180() {
     SKD_FN(1406b1180);
-    Struct_1406b1180_self* self /* src: GUESS (medium) */ = (Struct_1406b1180_self*)this;
-  AIProcess* controller = (AIProcess*)self->controller;  // src: GUESS (low)
+    const WholeObject<Actor, 0x38> self(this);  // called through the IAnimationGraphManagerHolder part at 38
+  AIProcess* controller = (AIProcess*)self->currentProcess;  // src: GUESS (low)
   Actor* target;  // src: GUESS (medium)
   char ret;  // src: GUESS (medium)
   // Only drive the controller when no blocking global flag is set.
   if (controller && (!pSaveLoadGame || (pSaveLoadGame->globalFlags & 2) == 0)) {
-    unsigned flags = self->flags;  // src: GUESS (medium)
+    unsigned flags = self->boolFlags;  // src: GUESS (medium)
     // 0x10000000: skip the extra checks and use the base target directly.
     if (flags & 0x10000000) {
-      target = (Actor*)((char*)self - 0x38);
+      target = self;
     } else {
       // 0x2000000 already handled, go straight to the final pass.
       if (flags & 0x2000000)
         goto L14;
-      target = (Actor*)((char*)self - 0x38);
+      target = self;
       // Bail out if the target reports the state via its virtual query.
       if (((TESObjectREFR*)target)->IsDead(0))
         goto L14;
-      char* parentCell = self->parentCell;  // src: GUESS (medium)
+      char* parentCell = (char*)self->parentCell;  // src: GUESS (medium)
       if (parentCell) {
         if (parentCell == (char*)(g_pPlayer)->parentCell && !TES_bLoadingMenuOpen)
           goto L14;
       }
       if ((*(char*)&ProcessLists_pInstance->updateActorsInPlayerCell))
         goto L14;
-      controller = (AIProcess*)self->controller;
+      controller = (AIProcess*)self->currentProcess;
     }
     AIProcess_InitActorAnimPose((char*)controller, (char*)target);
   }
 L14:
   // Final pass: query state, then process action data if it is set.
-  ret = TESObjectREFR_GetEditorDead((TESForm*)((char*)self - 0x38));  // src: GUESS (low)
+  ret = TESObjectREFR_GetEditorDead((TESForm*)self);  // src: GUESS (low)
   if (ret) {
-    ret = Actor_ShouldBeRagdolled((Actor*)((char*)self - 0x38));  // src: GUESS (low)
+    ret = Actor_ShouldBeRagdolled(self);  // src: GUESS (low)
     if (ret) {
       unsigned char input[0x10];  // src: GUESS (low)
       ((Struct_1406b1180_input*)input)->unk00 = 0;
       input[8] = 1;
       *(unsigned short*)((Struct_1406b1180_input*)input)->unk09 = 0x100;
-      ret = ((char (*)(void* self, void* out))Actor_RagdollInstant)((char*)self - 0x38, input);  // src: GUESS (low)
+      ret = ((char (*)(void* self, void* out))Actor_RagdollInstant)(self, input);  // src: GUESS (low)
     }
   }
   // Clear the one-shot flag consumed above.
-  self->flags &= ~0x2000000u;
+  self->boolFlags &= ~0x2000000u;
   return ret;  // src: GUESS (low)
 }
 
@@ -13311,8 +12973,8 @@ L14:
 // Tag-scoped recursive-lock dispatch over a registry slot table (sub_1406b1290).
 long long Actor::PostChangeAnimationManager(long long* targetKey /* src: GUESS (low) */, long long* ownerRef /* src: GUESS (low) */) {
     SKD_FN(1406b1290);
-    Struct_1406b1290_self* self /* src: GUESS (high) */ = (Struct_1406b1290_self*)this;
-    long long result = TESObjectREFR_PostChangeAnimationManager(self, targetKey, ownerRef);  // src: GUESS (medium) call result
+    const WholeObject<Actor, 0x38> self(this);  // called through the IAnimationGraphManagerHolder part at 38
+    long long result = TESObjectREFR_PostChangeAnimationManager(this, targetKey, ownerRef);  // src: GUESS (medium) call result
     if (*targetKey == 0) {
         Struct_1406b1290_owner* owner = (Struct_1406b1290_owner*)*ownerRef;  // src: GUESS (medium) owner object
         if (owner) {
@@ -13326,8 +12988,7 @@ long long Actor::PostChangeAnimationManager(long long* targetKey /* src: GUESS (
                 char* entries = owner->capacity >= 0 ? (char*)owner->entries : (char*)&owner->entries;  // src: GUESS (low) slot table base
                 Struct_140687ac0_iface* entry = &((Struct_140687ac0_iface*)entries)[index];  // src: GUESS (low) slot entry
                 if (entry->unk00) {
-                    Struct_1406b1290_selfBase* selfBase = (Struct_1406b1290_selfBase*)((char*)self - 0x38);  // src: GUESS (low) adjusted base
-                    unsigned long long itemArg = selfBase ? (unsigned long long)&selfBase->eventSink : 0;  // src: GUESS (low) item key
+                    unsigned long long itemArg = self ? (unsigned long long)&static_cast<BSTEventSinkT<BSTransformDeltaEvent>&>(*self) : 0;  // src: GUESS (low) item key
                     BSTEventSource_UnregisterSink_c3a50((char*)(entry->unk00)->unk10, itemArg);
                     BSTEventSource_BSAnimationGraphEvent_UnregisterSink((Registry*)(entry->unk00)->unk68, ((void*)ActorMediator_pInstance));
                 }
@@ -13337,7 +12998,7 @@ long long Actor::PostChangeAnimationManager(long long* targetKey /* src: GUESS (
             }
             result = savedState;
             *threadSlot = savedState;
-            Opaque_1406b1290_actorStateObj* actorStateObj = (Opaque_1406b1290_actorStateObj*)self->actorStateObj;  // src: GUESS (low) state object at +0xC0
+            Opaque_1406b1290_actorStateObj* actorStateObj = (Opaque_1406b1290_actorStateObj*)self->currentProcess;  // src: GUESS (low) state object at +0xC0
             if (actorStateObj)
                 return sub_140721a90(actorStateObj);
         }
@@ -13538,20 +13199,20 @@ long long Actor::UpdateActor3DPosition() {
 // locals: src: GUESS (confidence: low) (named from their use)
 unsigned Actor::ProcessEvent(BSAnimationGraphEvent* event /* src: GUESS (low) */) {
     SKD_FN(1406b2000);
+    const WholeObject<Actor, 0x30> self(this);  // called through the BSTEventSink<BSAnimationGraphEvent> part at 30
     unsigned ret = TESObjectREFR_ProcessEvent(((char*)this), (char*)event);  // src: GUESS (low)
     if (ret != 0)
         return ret;  // src: GUESS (low)
     Struct_1406b2000_outRef* outRef = 0;  // src: GUESS (low)
-    Opaque_1406b2000_handler* handler = (Opaque_1406b2000_handler*)*(void**)&this->actorState1.lifeState;  // src: GUESS (low)
+    Opaque_1406b2000_handler* handler = (Opaque_1406b2000_handler*)self->currentProcess;  // src: GUESS (low)
     unsigned char handled;  // src: GUESS (low)
     if (!handler || !AIProcess_GetAnimationEventResponse(handler, (void**)&outRef) ||
-        (handled = ret /* src: GUESS (low) */, !BSResponse_handleEventHelper(outRef, event, ((char*)this) - 0x30, &event->payload, &handled))) {
+        (handled = ret /* src: GUESS (low) */, !BSResponse_handleEventHelper(outRef, event, self, &event->payload, &handled))) {
         if (ContainsKey_37040(g_Main_ctor_pBSTEventSource, event)) {
-            TESObjectREFR* refr = (TESObjectREFR*)(((char*)this) - 0x30);  // src: GUESS (medium)
             int handle;  // src: GUESS (low)
             int refHandleOut;  // src: GUESS (low)
-            if (!refr || (refr->_refCount & 0x3ff) != 0) {
-                BSPointerHandleManager_GetHandle((unsigned*)&refHandleOut, refr);
+            if (!self || (self->_refCount & 0x3ff) != 0) {
+                BSPointerHandleManager_GetHandle((unsigned*)&refHandleOut, (TESObjectREFR*)self);
                 handle = refHandleOut;
             } else {
                 handle = BSUntypedPointerHandle_16_10_hNull;
@@ -13565,7 +13226,7 @@ unsigned Actor::ProcessEvent(BSAnimationGraphEvent* event /* src: GUESS (low) */
             BSTEventSource_Notify_beb50(g_Main_ctor_pBSTEventSource, (int*)&tagRecord);
             reinterpret_cast<void (*)(void*)>(&BSFixedString_Release)(&tagRecord.tag);
         } else {
-            TESForm* form = (TESForm*)*(char**)&this->formFlags;  // src: GUESS (medium)
+            TESForm* form = (TESForm*)self->data.objectReference;  // src: GUESS (medium)
             if (form) {
                 if (form->formType == FormType::kNPC) {
                     char* npcData = (char*)sub_1403c62f0(form, event);  // src: GUESS (low)
@@ -13585,7 +13246,7 @@ unsigned Actor::ProcessEvent(BSAnimationGraphEvent* event /* src: GUESS (low) */
                         char* npcPart = npcData + 0x20;  // src: GUESS (low)
                         BSAudioManager* audioMgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
                         BSAudioManager_GetSoundHandle(audioMgr, &soundHandle, (Obj140ccb320*)npcPart, 0x10);
-                        NiNode* followTarget = (NiNode*)((TESObjectREFR*)&((Struct_1406b2000_this*)this)[-1].unk00[0])->Get3D2();  // src: GUESS (low)
+                        NiNode* followTarget = (NiNode*)((TESObjectREFR*)self)->Get3D2();  // src: GUESS (low)
                         BSSoundHandle_SetObjectToFollow(&soundHandle, followTarget);
                         BSSoundHandle_Play(&soundHandle);
                     }
@@ -13951,10 +13612,10 @@ char Actor::ShouldRespondToActorCollision(MovementMessageActorCollision* msg /* 
 // sub_1406b5780  name: Actor::DoGetPathingLocation  // src: LE_MAP (slot 0x2 of the LE table ??_7Actor@@6BActorState@@@; SE's Actor table for the base at +C0; CommonLib: Unk_02)
 void* Actor::DoGetPathingLocation(Opaque_1406b5780_outRecord* outRecord /* src: GUESS (medium) */) {
     SKD_FN(1406b5780);
-    ActorState* self /* src: GUESS (medium) */ = (ActorState*)(void*)this;
+    const WholeObject<Actor, 0xC0> self(this);  // called through the ActorState part at C0
     try {
         char tempRecord[64];  // src: GUESS (medium)
-        Opaque_1406b5780_record* record = (Opaque_1406b5780_record*)Pathing_MakePathingLocation_d71a0(Pathing_pInstance, tempRecord, (Actor*)((char*)self - 0xC0));  // src: GUESS (medium)
+        Opaque_1406b5780_record* record = (Opaque_1406b5780_record*)Pathing_MakePathingLocation_d71a0(Pathing_pInstance, tempRecord, self);  // src: GUESS (medium)
         BSPathingLocation_assign(outRecord, record);
         return BSPathingLocation_dtor_b6ab0(tempRecord);
     } catch (...) {
@@ -13966,17 +13627,16 @@ void* Actor::DoGetPathingLocation(Opaque_1406b5780_outRecord* outRecord /* src: 
 // sub_1406b5880: queries sub_140701290 on *(a1 + 0x38) or falls back to populating a2 from (a1 - 0xC0).
 bool Actor::DoGetCurrentMaxSpeeds(uint32_t* outBuf /* src: GUESS (medium) */) {
     SKD_FN(1406b5880);
-    Struct_1406b5880_self* self /* src: GUESS (medium) */ = (Struct_1406b5880_self*)this;
-    Opaque_1406b5880_subObj* subObj = (Opaque_1406b5880_subObj*)self->subObject;  // src: GUESS (high)
+    const WholeObject<Actor, 0xC0> self(this);  // called through the ActorState part at C0
+    Opaque_1406b5880_subObj* subObj = (Opaque_1406b5880_subObj*)self->currentProcess;  // src: GUESS (high)
     if (subObj && sub_140701290((char*)subObj, outBuf)) {
         return true;
     }
 
-    // Fallback path reads from the subobject at self - 0xC0.
-    Actor* baseObj = (Actor*)((char*)self - 0xC0);  // src: GUESS (medium)
+    // Fallback path: the actor itself is asked.
     LocalData loc;
     size_t remaining = 5;  // src: GUESS (medium)
-    bool found = Actor_ComputeCurrentMovementType((char*)baseObj, (unsigned*)&loc.str);  // src: GUESS (medium)
+    bool found = Actor_ComputeCurrentMovementType((char*)self, (unsigned*)&loc.str);  // src: GUESS (medium)
     if (found) {
         uint32_t* dst = outBuf + 1;  // src: GUESS (medium)
         ptrdiff_t srcOff0 = (char*)&loc.vals[0] - (char*)dst;  // src: GUESS (medium)
@@ -13989,8 +13649,8 @@ bool Actor::DoGetCurrentMaxSpeeds(uint32_t* outBuf /* src: GUESS (medium) */) {
         } while (remaining);
         ((Struct_1406b5880_outBuf*)outBuf)->rotateSpeed = _mm_cvtss_f32(loc.vec);
     } else {
-        int formId = Actor_GetCurrentMovementType(baseObj);  // src: GUESS (medium)
-        TESRace* formMgr = baseObj->race;  // src: GUESS (medium)
+        int formId = Actor_GetCurrentMovementType(self);  // src: GUESS (medium)
+        TESRace* formMgr = self->race;  // src: GUESS (medium)
         Struct_1406b5880_record* record = nullptr;  // src: GUESS (medium)
         if (!formMgr || (record = (Struct_1406b5880_record*)TESRace_GetBaseMovementType((char*)formMgr, (char*)(uintptr_t)(uint32_t)formId)) == nullptr) {
             record = (Struct_1406b5880_record*)BGSMovementType_GetDefaultMovementForm(formId);
@@ -14014,15 +13674,14 @@ bool Actor::DoGetCurrentMaxSpeeds(uint32_t* outBuf /* src: GUESS (medium) */) {
 // sub_1406b5a10  name: Actor::DoGetLookingHeight  // src: LE_MAP (LE table ??_7Actor@@6BActorState@@@; SE slot 0xD of the base at +C0; CommonLib: Unk_0D)
 float Actor::DoGetLookingHeight_1406b5a10() {
     SKD_FN(1406b5a10);
-    ActorState* self /* src: GUESS (medium) */ = (ActorState*)(void*)this;
-    return Actor_GetHeight((Actor*)((char*)self - 0xC0)) * kFloat_0p75;
+    const WholeObject<Actor, 0xC0> self(this);  // called through the ActorState part at C0
+    return Actor_GetHeight(self) * kFloat_0p75;
 }
 
 // sub_1406b5a40  name: Actor::DoMakeDefaultMovementParameters  // src: FO4_PDB (Actor::DoMakeDefaultMovementParameters, Diaphora partial match (Same rare MD Index, ratio 0.777), agrees with candidate rank 1)
 // sub_1406b5a40: lazy-init guard, allocate+init MovementParameters (0x28), swap into *a2 with refcount release.
 char Actor::DoMakeDefaultMovementParameters(void** slot /* src: GUESS (medium) */) {
     SKD_FN(1406b5a40);
-    ActorState* self /* src: GUESS (high) */ = this;
     MovementParameters* params = (MovementParameters*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) new MovementParameters
     if (params) {
         __m128i initVec = _mm_loadu_si128((const __m128i*)g_Actor_DoMakeDefaultMovementParameters_vector);  // src: GUESS (medium) default vector
@@ -14047,7 +13706,8 @@ char Actor::DoMakeDefaultMovementParameters(void** slot /* src: GUESS (medium) *
 // sub_1406b5bc0: returns true iff *(this+0x38) is non-null and sub_1407012f0(ptr) is true.
 bool Actor::DoGetIdleThresholds(Struct_1407012f0* context /* src: GUESS (low) */) {
     SKD_FN(1406b5bc0);
-  Opaque_1406b5bc0_animGraphHolder* animGraphHolder = (Opaque_1406b5bc0_animGraphHolder*)(*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this));  // 0x38: IAnimationGraphManagerHolder pointer  // src: GUESS (medium)
+    const WholeObject<Actor, 0xC0> self(this);  // called through the ActorState part at C0
+  Opaque_1406b5bc0_animGraphHolder* animGraphHolder = (Opaque_1406b5bc0_animGraphHolder*)self->currentProcess;  // 0x38: IAnimationGraphManagerHolder pointer  // src: GUESS (medium)
   if (!animGraphHolder)
     return false;
   if (!sub_1407012f0(animGraphHolder, context))
@@ -14059,7 +13719,8 @@ bool Actor::DoGetIdleThresholds(Struct_1407012f0* context /* src: GUESS (low) */
 // sub_1406b5bf0: if (a->+0x38) { p = f(a->+0x38); if (p) return g(p+0x1E0); } return 0;
 long long Actor::DoGetCharacterState_1406b5bf0() {
     SKD_FN(1406b5bf0);
-    AIProcess* graphManager = (AIProcess*)((*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this)));  // src: GUESS (medium)
+    const WholeObject<Actor, 0xC0> self(this);  // called through the ActorState part at C0
+    AIProcess* graphManager = (AIProcess*)self->currentProcess;  // src: GUESS (medium)
     if (graphManager) {
         bhkCharacterController* graphData = AIProcess_GetCharController(graphManager);  // src: GUESS (medium)
         if (graphData)
@@ -14071,13 +13732,12 @@ long long Actor::DoGetCharacterState_1406b5bf0() {
 // sub_1406b5c30  name: Actor::DoGetUseVelocityObstacles  // src: LE_MAP (LE table ??_7Actor@@6BActorState@@@; SE slot 0x12 of the base at +C0; CommonLib: Unk_12)
 unsigned int Actor::DoGetUseVelocityObstacles_1406b5c30() {
     SKD_FN(1406b5c30);
-    ActorState* self /* src: GUESS (medium) */ = (ActorState*)(void*)this;
+    const WholeObject<Actor, 0xC0> self(this);  // called through the ActorState part at C0
     bool ok;  // src: GUESS (low)
     try {
         PlayerCharacter* expected = (PlayerCharacter*)(*(void**)&g_pPlayer);  // src: GUESS (low)
         Actor* obj = 0;                  // src: GUESS (medium)
-        // Object lookup is done on the Actor base, which sits 0xC0 bytes before this subobject.
-        ok = Actor_GetMountedBy((Actor*)((char*)self - 0xC0), &obj) && obj == (void*)expected;  // src: GUESS (low)
+        ok = Actor_GetMountedBy(self, &obj) && obj == (void*)expected;  // src: GUESS (low)
         if (obj) {
             BSHandleRefObject* handleRef = &static_cast<BSHandleRefObject&>(*obj);  // src: GUESS (medium)
             // Drop the reference; the handle's destructor runs when the count reaches zero.
@@ -14107,21 +13767,20 @@ void Actor::CalcEquippedWeight() {
 // sub_1406b60d0: conditional ProcessCallbackAdapter dispatch on a1, then forward to a1->+0xC0 handler.
 char Actor::SetAnimationGraphManagerImpl(char** animGraphMgrPtr /* src: GUESS (high) */) {
     SKD_FN(1406b60d0);
-    char* animHolder /* src: GUESS (medium) */ = (char*)this;
+    const WholeObject<Actor, 0x38> self(this);  // called through the IAnimationGraphManagerHolder part at 38
     try {
         // Holder sits at +0x38 inside Actor (IAnimationGraphManagerHolder vtable slot).
         BSAnimationGraphManager* animGraphManager = (BSAnimationGraphManager*)(*animGraphMgrPtr);  // src: GUESS (medium)
         if (animGraphManager && (!pSaveLoadGame || !((pSaveLoadGame->globalFlags >> 1) & 1))) {
             void* dispatchArgs[4];  // src: GUESS (low)
             dispatchArgs[0] = ProcessCallbackAdapter_vftable;
-            Actor* actor = (Actor*)(animHolder - 0x38);  // src: GUESS (medium)
-            dispatchArgs[1] = actor;
+            dispatchArgs[1] = self;
             Opaque_1406b60d0_callbackAdapter* callbackAdapter = (Opaque_1406b60d0_callbackAdapter*)GetEmptyUserEvent();  // src: GUESS (low)
             BGSAnimationSystemUtils_DemandAnimationSet(callbackAdapter, animGraphManager, 0, dispatchArgs);  // src: GUESS (low)
             int callbackEvent = 0x43;  // src: GUESS (low)
-            Actor_SendAnimationEvent_da9b0(actor, &callbackEvent, *animGraphMgrPtr, 1, dispatchArgs);  // src: GUESS (low)
+            Actor_SendAnimationEvent_da9b0(self, &callbackEvent, *animGraphMgrPtr, 1, dispatchArgs);  // src: GUESS (low)
         }
-        AIProcess* handler = (AIProcess*)((Struct_1406b60d0_animHolder*)animHolder)->currentProcess;  // src: GUESS (medium)
+        AIProcess* handler = (AIProcess*)self->currentProcess;  // src: GUESS (medium)
         if (handler)
             return AIProcess_SetAnimationGraphManager(handler, animGraphMgrPtr);
         return 0;
@@ -14134,11 +13793,10 @@ char Actor::SetAnimationGraphManagerImpl(char** animGraphMgrPtr /* src: GUESS (h
 // sub_1406b61c0: if this->+0xC0 is non-null, resolve it via sub_1407219f0 and return sub_140bec140(result, a2, a3).
 bool Actor::GetGraphVariableImpl3_1406b61c0(void* variableName /* src: GUESS (medium) */, void* outValue /* src: GUESS (low) */) {
     SKD_FN(1406b61c0);
-    // `this` is the IAnimationGraphManagerHolder sub-object at +0x38 (retail: Actor's vtable for IAnimationGraphManagerHolder, slot 0x12); the object is `outer`
-    Actor* outer = reinterpret_cast<Actor*>(reinterpret_cast<char*>(this) - 0x38);
+    const WholeObject<Actor, 0x38> self(this);  // called through the IAnimationGraphManagerHolder part at 38
     bool hasValue = false;  // src: GUESS (low)
     // Slot 0xC0 is named __vftable_ActorState_ in the header, but this code reads it as a plain holder pointer.
-    AIProcess* graphHolder = outer->currentProcess;  // src: GUESS (low)
+    AIProcess* graphHolder = self->currentProcess;  // src: GUESS (low)
     if (graphHolder) {
         void* resolved = AIProcess_GetVariableCache(graphHolder);  // src: GUESS (low)
         if (resolved) {
@@ -14152,11 +13810,9 @@ bool Actor::GetGraphVariableImpl3_1406b61c0(void* variableName /* src: GUESS (me
 // sub_1406b6220  name: Actor::GetGraphVariableImpl2  // src: COMMONLIB (vtable slot 0x11: virtual bool GetGraphVariableImpl2(const BSFixedString& a_variableName, std::int32_t& a_out) const)
 bool Actor::GetGraphVariableImpl2(void* variableName /* src: GUESS (medium) */, Opaque_1406b6220_outValue* outValue /* src: GUESS (medium) */) {
     SKD_FN(1406b6220);
-    // `this` is the IAnimationGraphManagerHolder sub-object at +0x38 (retail: Actor's vtable for IAnimationGraphManagerHolder, slot 0x11); the object is `outer`
-    Actor* outer = reinterpret_cast<Actor*>(reinterpret_cast<char*>(this) - 0x38);
+    const WholeObject<Actor, 0x38> self(this);  // called through the IAnimationGraphManagerHolder part at 38
   bool found = false;  // src: GUESS (medium)
-  // +0xC0 holds the actor-state subobject pointer
-  AIProcess* state = outer->currentProcess;  // src: GUESS (low)
+  AIProcess* state = self->currentProcess;  // src: GUESS (low)
   if (state) {
     state = (AIProcess*)AIProcess_GetVariableCache(state);
     if (state) {
@@ -14171,7 +13827,8 @@ bool Actor::GetGraphVariableImpl2(void* variableName /* src: GUESS (medium) */, 
 // sub_1406b6280: if self->+0xC0 yields a non-null object via sub_1407219f0 and sub_140bec1a0 succeeds, return true.
 bool Actor::GetGraphVariableImpl1(void* variableName /* src: GUESS (high) */, void* outValue /* src: GUESS (high) */) {
     SKD_FN(1406b6280);
-  AIProcess* graphObj = (AIProcess*)*(void**)&static_cast<ActorState&>(*this);  // src: GUESS (low)
+    const WholeObject<Actor, 0x38> self(this);  // called through the IAnimationGraphManagerHolder part at 38
+  AIProcess* graphObj = (AIProcess*)self->currentProcess;  // src: GUESS (low)
   if (graphObj) {
     graphObj = (AIProcess*)AIProcess_GetVariableCache(graphObj);
     if (graphObj) {
@@ -14187,13 +13844,7 @@ bool Actor::GetGraphVariableImpl1(void* variableName /* src: GUESS (high) */, vo
 void Actor::ModifyAnimationUpdateData(BSAnimationUpdateData* desc__p /* src: GUESS (low) */) {
     SKD_FN(1406b6300);
     BSAnimationUpdateData* desc = desc__p;
-    if (Actor_ModifyAnimationUpdateData_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&Actor_ModifyAnimationUpdateData_guard);
-        if (Actor_ModifyAnimationUpdateData_guard == -1) {
-            Actor_ModifyAnimationUpdateData_static_float = fMaxFrameCounterDifferenceToConsiderVisible_Animation;
-            crt_Init_thread_footer(&Actor_ModifyAnimationUpdateData_guard);
-        }
-    }
+    static const float maxFrameCounterDifference = fMaxFrameCounterDifferenceToConsiderVisible_Animation;
 
     NiAVObject* node3D = this->Get3D2();  // src: GUESS (medium) (result of Get3D2 slot)
     bool hidden;  // src: GUESS (low)
@@ -14211,7 +13862,7 @@ void Actor::ModifyAnimationUpdateData(BSAnimationUpdateData* desc__p /* src: GUE
             BSShaderProperty* shaderProp = AIProcess_GetLightingShaderProperty(p);  // src: GUESS (medium) (returned shader property)
             if (shaderProp) {
                 uint32_t diff = g_BSGraphics_Renderer_End_count - shaderProp->lastAccumulatedFrameCount;  // src: GUESS (medium) (frame age delta)
-                recentlyUpdated = Actor_ModifyAnimationUpdateData_static_float > (float)(int64_t)diff;
+                recentlyUpdated = maxFrameCounterDifference > (float)(int64_t)diff;
             }
         }
         desc->unk2C = recentlyUpdated;
@@ -14527,11 +14178,12 @@ void Actor::HandleAIProcessEvent(float a) {
 // sub_1406c4e20: flag-gated lookup with fallback to sub_1406c62e0 and optional sub_140738d90 notify.
 float Actor::GetPermanentActorValue_1406c4e20(int actorValue /* src: GUESS (high) */) {
     SKD_FN(1406c4e20);
+    const WholeObject<Actor, 0xB8> self(this);  // called through the ActorValueOwner part at B8
     float outValue = 0.0f;  // src: GUESS (medium) value read from the flag-gated lookup
     char notifyFlag;        // src: GUESS (medium) set when the notify path is armed
     Struct_1406c4e20_refObj* refObj;           // src: GUESS (low) object at Actor+0x40
     if (((((Struct_1406c4e20_actorValue*)(((char**)((Struct_1406c4e20_g_ActorValueList_ctor_pTable_h*)g_ActorValueList_ctor_pTable)->actorValues)[(long long)actorValue]))->flags >> 19) & 1)
-        && (refObj = (Struct_1406c4e20_refObj*)(*(char**)&this->data.objectReference)) != 0
+        && (refObj = (Struct_1406c4e20_refObj*)self->currentProcess) != 0
         && refObj->classData) {
         notifyFlag = 1;
         outValue = 0.0f;
@@ -14542,9 +14194,9 @@ float Actor::GetPermanentActorValue_1406c4e20(int actorValue /* src: GUESS (high
         outValue = 0.0f;
     }
     // Fallback: base value from the ActorValueOwner subobject at +0xB8 (cf. sub_1406c62e0 = Actor::GetUncachedPermanentActorValue).
-    float baseValue = Actor_GetUncachedPermanentActorValue((char*)this - 0xB8, actorValue);  // src: GUESS (low)
+    float baseValue = Actor_GetUncachedPermanentActorValue((char*)self, actorValue);  // src: GUESS (low)
     if (notifyFlag)
-        sub_140738d90(((Struct_TESNPC_faceNPC*)this->data.objectReference)->unk50, (char*)(unsigned long long)(unsigned int)actorValue, baseValue);  // src: GUESS (low)
+        sub_140738d90(((Struct_TESNPC_faceNPC*)self->currentProcess)->unk50, (char*)(unsigned long long)(unsigned int)actorValue, baseValue);  // src: GUESS (low)
     return baseValue;  // src: GUESS (low)
 }
 
@@ -14552,25 +14204,23 @@ float Actor::GetPermanentActorValue_1406c4e20(int actorValue /* src: GUESS (high
 // sub_1406c4ef0: compute and cache actor value float
 float Actor::GetBaseActorValue_1406c4ef0(int actorValue /* src: GUESS (high) */) {
     SKD_FN(1406c4ef0);
-    Actor* self /* src: GUESS (high) */ = this;
+    const WholeObject<Actor, 0xB8> self(this);  // called through the ActorValueOwner part at B8
     intptr_t idx = actorValue;  // src: GUESS (medium) actor value index
-    unsigned char** cache = (unsigned char**)&self->movementController;  // src: GUESS (low) cache slot at +0x150
+    unsigned char** cache = (unsigned char**)&self->avStorage;  // src: GUESS (low) cache slot at +0x150
     float val = 0.0f;  // src: GUESS (medium) cached result
 
     // Cached value first, then the fallback lookup
     if (ActorValueStorage_GetBaseValueAt(cache, idx, &val) || sub_1404434d0(idx, &val))
         return val;
 
-    ActorValueOwner* subObj = (ActorValueOwner*)(((Struct_1406c4ef0_self_b*)self)[-1].unk00 + 0xE8);  // src: GUESS (low) sub-object holding the base getter
+    ActorValueOwner* subObj = (ActorValueOwner*)((char*)self->data.objectReference + 0xE8);  // src: GUESS (low) sub-object holding the base getter
     float baseVal = subObj->GetActorValue((unsigned int)idx);  // src: GUESS (medium) base value
 
     Struct_1406c4ef0_avInfo* avInfo = (Struct_1406c4ef0_avInfo*)((char**)((Struct_1406c4ef0_g_ActorValueList_ctor_pTable_h*)g_ActorValueList_ctor_pTable)->actorValues)[idx];  // src: GUESS (medium) actor value info record
     unsigned int flags = avInfo->flags;  // src: GUESS (medium) info flags
 
-    if (test_bit_1406c4ef0(flags, 11) || ((char*)self - 0xB8) == TESObjectREFR_pPlayerRefr || test_bit_1406c4ef0(flags, 7)) {
-        if ((char*)self - 0xB8 == 0)
-            self = 0;
-        if (ActorValueOwner_GetValueByIndex((long long)self, idx, &val)) {
+    if (test_bit_1406c4ef0(flags, 11) || (char*)self == TESObjectREFR_pPlayerRefr || test_bit_1406c4ef0(flags, 7)) {
+        if (ActorValueOwner_GetValueByIndex((long long)static_cast<ActorValueOwner*>(self), idx, &val)) {
             Struct_1406c4ef0_avInfo* avInfo2 = (Struct_1406c4ef0_avInfo*)((char**)((Struct_1406c4ef0_g_ActorValueList_ctor_pTable_h*)g_ActorValueList_ctor_pTable)->actorValues)[idx];  // src: GUESS (medium) actor value info record
             unsigned int flags2 = avInfo2->flags;  // src: GUESS (medium) info flags
             if (test_bit_1406c4ef0(flags2, 6)) {
@@ -14596,11 +14246,10 @@ float Actor::GetBaseActorValue_1406c4ef0(int actorValue /* src: GUESS (high) */)
 // sub_1406c5030: if idx != -1, adjust self-relative state via helpers; conditionally dispatch on delta.
 long long Actor::SetBaseActorValue(unsigned int actorValue /* src: GUESS (medium) */, float newValue /* src: GUESS (medium) */) {
     SKD_FN(1406c5030);
-    char* actor = (char*)this;
+    const WholeObject<Actor, 0xB8> self(this);  // called through the ActorValueOwner part at B8
     if (actorValue == 0xFFFFFFFFu)
         return 0;
-    Actor* self = (Actor*)(actor - 0xB8);
-    float r = ((float (*)(void*))(*(Actor_vtbl**)actor)->InitializeDataComponent)(actor);
+    float r = ((float (*)(void*))(*(ActorValueOwner_vtbl**)this)->GetActorValue)(this);
     float baseValue = 0.0f;
     ((void (*)(char* self, int idx, float* out))ActorValueStorage_GetBaseValueAt)((char*)&self->avStorage, actorValue, &baseValue);
     ((void (*)(char* self, int idx, float v))ActorValueMap_SetValue)((char*)&self->avStorage, actorValue, newValue);
@@ -14613,14 +14262,11 @@ long long Actor::SetBaseActorValue(unsigned int actorValue /* src: GUESS (medium
 }
 
 // sub_1406c5100  name: Actor::ModBaseActorValue  // src: COMMONLIB (vtable slot 0x5: virtual void ModBaseActorValue(ActorValue a_akValue, float a_value))
-// adjusts a value on a sub-object and, if it changed, forwards the old value and delta
+// adjusts a base value and, if it changed, forwards the old value and delta
 void Actor::ModBaseActorValue_1406c5100(int idx /* src: GUESS (medium) */, float delta /* src: GUESS (medium) */) {
     SKD_FN(1406c5100);
-    char* thisAdj /* src: GUESS (medium) */ = (char*)this;
-    // thisAdj is the ActorValueOwner subobject at Actor+0xB8 (see __vftable_ActorValueOwner_)
-    Character* self /* src: GUESS (high) */ = (Character*)(thisAdj - 0xB8);
-    // slot 1 of the subobject vtable returns the current value
-    float curValue /* src: GUESS (medium) */ = ((ActorValueOwner*)thisAdj)->GetActorValue(idx);
+    Actor* const self = WholeObject<Actor, 0xB8>(this);  // called through the ActorValueOwner part at B8
+    float curValue /* src: GUESS (medium) */ = (&static_cast<ActorValueOwner&>(*self))->GetActorValue(idx);
     float oldValue /* src: GUESS (medium) */ = 0.0f;
     ((void (*)(char* obj, int idx, float* out))ActorValueStorage_GetBaseValueAt)((char*)&self->avStorage, idx, &oldValue);
     float newValue /* src: GUESS (medium) */ = oldValue + delta;
@@ -14633,11 +14279,10 @@ void Actor::ModBaseActorValue_1406c5100(int idx /* src: GUESS (medium) */, float
 
 // sub_1406c51f0  name: Actor::ModActorValue  // src: COMMONLIB (vtable slot 0x6: virtual void ModActorValue(ACTOR_VALUE_MODIFIER a_modifier, ActorValue a_akValue, float a_value))
 // sub_1406c51f0: thunk, adjusts self by -0xB8 and forwards to sub_1406c5220 with p5=0
-// self points at the ActorValueOwner subobject (Actor+0xB8); -0xB8 recovers the Actor.
 void Actor::ModActorValue_1406c51f0(int actorValueIdx /* src: GUESS (low) */, int modifierType /* src: GUESS (low) */, float amount /* src: GUESS (medium) */) {
     SKD_FN(1406c51f0);
-    ActorValueOwner* self /* src: GUESS (high) */ = (ActorValueOwner*)(void*)this;
-    Actor_ModActorValue_c5220((Actor*)((char*)self - 0xB8), actorValueIdx, modifierType, amount, 0);
+    const WholeObject<Actor, 0xB8> self(this);  // called through the ActorValueOwner part at B8
+    Actor_ModActorValue_c5220(self, actorValueIdx, modifierType, amount, 0);
 }
 
 // sub_1406c63f0  name: Actor::CheckClampDamageModifier  // src: COMMONLIB (vtable slot 0x127: virtual float CheckClampDamageModifier(ActorValue a_av, float a_delta))
@@ -14779,7 +14424,7 @@ void* Actor::DetachArrow(void* arrowName /* src: GUESS (medium) */) {
                     attachedObj = (Struct_1406c84c0_attachedObj*)((void* (*)(void*, void*))(*(NiAVObject_vtbl**)attachNode)->GetObjectByName)(attachNode, resolvedName);
                     BSFixedString_Release((clib::BSFixedString*)fixedStr);
                     if (ownedName) {
-                        MemoryManager::Instance().Deallocate((void*)ownedName, false);
+                        FreeGameBlock((void*)ownedName);
                     }
                     goto LABEL_14;
                 }
@@ -15476,7 +15121,7 @@ bool Actor::CheckBleedout(Actor* refArg /* src: GUESS (low) */, float budget /* 
         bool budgetNonPositive = !(budget > 0.0f);  // src: GUESS (low)
         if (!budgetNonPositive && (this->actorState1.lifeState & 0x1E00000) != 0x1000000) {
             budget = AiFormulas_CalcBleedoutTimer(budget, threshold);
-            unsigned* rng = (unsigned*)GetSharedRandomGenerator();
+            BSRandom* rng = (BSRandom*)GetSharedRandomGenerator();
             unsigned rngValue = BSRandom_UnsignedInt(rng, 0xFFFFFFFF);  // src: GUESS (low)
             float rollScaled = (float)rngValue * kFloat_2p328306em10;  // src: GUESS (low)
             bool rollPassed = (fBleedoutCheck >= rollScaled);  // src: GUESS (low)
@@ -15947,6 +15592,7 @@ void Actor::AddCastPower(MagicItem* caster /* src: GUESS (low) */) {
 // body: MUDCRAB (skyrim_shared/magic/MagicTarget_6d4e30.cpp)
 float Actor::CheckResistance_1406d4e30(MagicItem* magicItem, Effect* effect, TESBoundObject* object) {
     SKD_FN(1406d4e30);
+    const WholeObject<Actor, 0xA0> self(this);  // called through the MagicTarget part at A0
     // Only a hostile item that is not from armor can be resisted.
     if (magicItem->hostileCount > 0) {
         if (!object || object->formType != FormType::kArmor) {
@@ -15955,14 +15601,14 @@ float Actor::CheckResistance_1406d4e30(MagicItem* magicItem, Effect* effect, TES
             if (!special || isPoison || EffectItem_IsHostile((char*)effect)) {
                 if (magicItem->GetSpellType() != 8 || !magicItem->IsFood()) {
                     const unsigned int actorValueIndex = (isPoison || magicItem->GetSpellType() == 5) ? 0x28 : 0x2C;
-                    ActorValueOwner* const values = (ActorValueOwner*)&this->inGameFormFlags;  // the actor value owner sub-object
+                    ActorValueOwner* const values = &static_cast<ActorValueOwner&>(*self);  // the actor value owner sub-object
                     float primary = values->GetActorValue(actorValueIndex);
                     float secondary = 0.0f;
                     const int resist = ((EffectSetting*)effect->baseEffect)->data.resistVariable;
                     if (resist != -1 && resist != (int)actorValueIndex)
                         secondary = values->GetActorValue(resist);
                     // Clamp both values to a cap when self is the player singleton.
-                    if ((char*)this - 0xA0 == TESObjectREFR_pPlayerRefr) {
+                    if (self == TESObjectREFR_pPlayerRefr) {
                         primary = fPlayerMaxResistance < primary ? fPlayerMaxResistance : primary;
                         secondary = fPlayerMaxResistance < secondary ? fPlayerMaxResistance : secondary;
                     }
@@ -15978,22 +15624,22 @@ float Actor::CheckResistance_1406d4e30(MagicItem* magicItem, Effect* effect, TES
 // sub_1406d50c0: guarded per-object update; resolves two handles via sub_1405bb090/sub_1401539x0, dispatches vfuncs, and conditionally calls sub_14069bc90.
 void Actor::EffectAdded_1406d50c0(ActiveEffect* effect) {
     SKD_FN(1406d50c0);
-    Actor* self /* src: GUESS (low) */ = this;
-    if (effect && *(char**)&self->data.location.y) {
+    const WholeObject<Actor, 0xA0> self(this);  // called through the MagicTarget part at A0
+    if (effect && self->currentProcess) {
         // first resolve: flags for the effect's data block
         Opaque_1406d50c0_effectData* effectData = (Opaque_1406d50c0_effectData*)ActiveEffect_QEffectSetting((char*)effect);  // src: GUESS (medium)
         unsigned int typeA = ReturnZero_539e0((char*)effectData);  // src: GUESS (low)
         if (typeA) {
-            Opaque_1406d50c0_owner* owner = (Opaque_1406d50c0_owner*)((char* (*)(void*))(*(const MagicTarget_vtbl**)self)->GetActiveEffectList)(self);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-            if (!AIProcess_ShouldCheckFlare(*(char**)&self->data.location.y, (char*)owner, typeA))
-                sub_1407271e0(*(char**)&self->data.location.y);
+            Opaque_1406d50c0_owner* owner = (Opaque_1406d50c0_owner*)((char* (*)(void*))(*(const MagicTarget_vtbl**)this)->GetActiveEffectList)(this);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+            if (!AIProcess_ShouldCheckFlare((char*)self->currentProcess, (char*)owner, typeA))
+                sub_1407271e0((char*)self->currentProcess);
         }
         // second resolve: same lookup with the other flag set
         Opaque_1406d50c0_effectData2* effectData2 = (Opaque_1406d50c0_effectData2*)ActiveEffect_QEffectSetting((char*)effect);  // src: GUESS (medium)
         unsigned int typeB = ReturnZero_539f0((char*)effectData2);  // src: GUESS (low)
         if (typeB) {
-            Opaque_1406d50c0_owner2* owner2 = (Opaque_1406d50c0_owner2*)((char* (*)(void*))(*(const MagicTarget_vtbl**)self)->GetActiveEffectList)(self);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-            AIProcess_ShouldCheckFlare(*(char**)&self->data.location.y, (char*)owner2, typeB);
+            Opaque_1406d50c0_owner2* owner2 = (Opaque_1406d50c0_owner2*)((char* (*)(void*))(*(const MagicTarget_vtbl**)this)->GetActiveEffectList)(this);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+            AIProcess_ShouldCheckFlare((char*)self->currentProcess, (char*)owner2, typeB);
         }
         // Only proceed when the effect's base form qualifies, its spell is not kind 4,
         // and the data block does not carry flag 0x4000000 and the spell check passes.
@@ -16001,7 +15647,7 @@ void Actor::EffectAdded_1406d50c0(ActiveEffect* effect) {
             && effect->spell->GetSpellType() != 4
             && (((EffectSetting*)(ActiveEffect_QEffectSetting((char*)effect)))->data.flags & 0x4000000) == 0
             && !effect->spell->IsFood()) {
-            Actor_TriggerPain((char*)self - 0xa0, true, true);
+            Actor_TriggerPain((char*)self, true, true);
         }
     }
 }
@@ -16010,13 +15656,12 @@ void Actor::EffectAdded_1406d50c0(ActiveEffect* effect) {
 // sub_1406d51c0: if a2 and a1->[0x58] and a2->[0x48] are set, and sub_1401539e0(sub_1405bb090(a2)) is nonzero, call sub_1407271e0(a1->[0x58]).
 void Actor::EffectRemoved_1406d51c0(ActiveEffect* effect /* src: GUESS (medium) */) {
     SKD_FN(1406d51c0);
-    // `this` is the MagicTarget sub-object at +0xA0 (retail: Actor's vtable for MagicTarget, slot 0x9); the object is `outer`
-    Actor* outer = reinterpret_cast<Actor*>(reinterpret_cast<char*>(this) - 0xA0);
+    const WholeObject<Actor, 0xA0> self(this);  // called through the MagicTarget part at A0
     // Only act when the effect is live, has a target set on the actor, and its source is set.
-    if (effect && outer->currentProcess && effect->effect) {
+    if (effect && self->currentProcess && effect->effect) {
         Opaque_1406d51c0_effectOwner* effectOwner = (Opaque_1406d51c0_effectOwner*)ActiveEffect_QEffectSetting((char*)effect);  // src: GUESS (low)
         if (ReturnZero_539e0((char*)effectOwner))
-            sub_1407271e0((char*)outer->currentProcess);
+            sub_1407271e0((char*)self->currentProcess);
     }
 }
 
@@ -16024,15 +15669,15 @@ void Actor::EffectRemoved_1406d51c0(ActiveEffect* effect /* src: GUESS (medium) 
 // sub_1406d5210: %100 roll gate, vtable dispatch, then timer post via sub_14036d190.
 char Actor::CheckAbsorb_1406d5210(Actor* actor /* src: GUESS (medium) */, MagicItem* magicItem /* src: GUESS (medium) */, Effect* effect /* src: GUESS (medium) */) {
     SKD_FN(1406d5210);
-    Struct_1406d5210_self* self /* src: GUESS (low) */ = (Struct_1406d5210_self*)this;
+    const WholeObject<Actor, 0xA0> self(this);  // called through the MagicTarget part at A0
   BSRandom* rng = (BSRandom*)GetSharedRandomGenerator();  // src: GUESS (medium) (RNG state from global source)
-  int roll = BSRandom_UnsignedInt((unsigned*)rng, 0xFFFFFFFFu) % 100u;  // src: GUESS (medium) (percent roll)
-  if (roll >= (int)((ActorValueOwner*)&self->actorValueOwner)->GetActorValue(0x53))  // src: GUESS (confidence: medium) (read off the code: vcall ActorValueOwner)
+  int roll = BSRandom_UnsignedInt(rng, 0xFFFFFFFFu) % 100u;  // src: GUESS (medium) (percent roll)
+  if (roll >= (int)(&static_cast<ActorValueOwner&>(*self))->GetActorValue(0x53))  // src: GUESS (confidence: medium) (read off the code: vcall ActorValueOwner)
     return 0;
-  char* vt = (char*)self->actorValueOwner;  // src: GUESS (low) (vtable of sub-object at +0x18)
+  char* vt = (char*)*(void**)&static_cast<ActorValueOwner&>(*self);  // src: GUESS (low) (vtable of sub-object at +0x18)
   float effectValue = EffectItem_GetCost((char*)effect, nullptr);  // src: GUESS (low)
-  ((void (*)(void *, int, int, float))((const ActorValueOwner_vtbl*)vt)->ModActorValue)(&self->actorValueOwner, 2, 0x19, effectValue);
-  if (((int (*)(char* p))Actor_GetProcessLevel_af250)((char*)self - 0xA0))
+  ((void (*)(void *, int, int, float))((const ActorValueOwner_vtbl*)vt)->ModActorValue)(&static_cast<ActorValueOwner&>(*self), 2, 0x19, effectValue);
+  if (((int (*)(char* p))Actor_GetProcessLevel_af250)((char*)self))
     return 1;
   if (sub_140701420((char*)self->currentProcess) > 0.0f)
     return 1;
@@ -16040,7 +15685,7 @@ char Actor::CheckAbsorb_1406d5210(Actor* actor /* src: GUESS (medium) */, MagicI
   if (!artObject || artObject->formType != FormType::kArtObject)
     return 1;
   float delay = fMagicAbsorbVisualTimer;  // src: GUESS (low)
-  ReferenceEffect_InstantiateTransientHitEffect_6d190((char*)self - 0xA0, artObject, delay, (char*)actor, false, true, nullptr, false);
+  ReferenceEffect_InstantiateTransientHitEffect_6d190(self, artObject, delay, (char*)actor, false, true, nullptr, false);
   AIProcess_SetDialogueTarget((char*)self->currentProcess, delay);
   return 1;
 }
@@ -16355,22 +16000,21 @@ unsigned char Actor::HasSpell(TESForm* spell /* src: GUESS (medium) */, Actor* v
 // sub_1406d7b90: Actor magic/hit effect application handler with TESHitEvent dispatch
 unsigned int Actor::AddTarget(void* hitData__p) {
     SKD_FN(1406d7b90);
-    MagicTarget* self /* src: GUESS (medium) */ = (MagicTarget*)(void*)this;
+    const WholeObject<Actor, 0xA0> self(this);  // called through the MagicTarget part at A0
     HitData* hitData /* src: GUESS (medium) */ = (HitData*)hitData__p;
-    char* actor = (char*)self - 0xA0; // src: GUESS (medium) (magic target subobject at +0xA0 of Actor)
-    int extraArg = Actor_GetActorAggression(actor); // src: GUESS (low) (only passed through to sub_140669770)
+    int extraArg = Actor_GetActorAggression((char*)self); // src: GUESS (low) (only passed through to sub_140669770)
     MagicItem* magicItem = (MagicItem*)hitData->magicItem;
-    if (Actor_IsGhost(actor) &&
+    if (Actor_IsGhost((char*)self) &&
         (((unsigned int (*)(void*))(*(const MagicItem_vtbl**)(magicItem))->GetSpellType)(magicItem) != 6 ||
          ((unsigned int (*)(void*))(*(const MagicItem_vtbl**)(magicItem))->GetCastingType)(magicItem) != 0) &&
-        (actor == ((char*)TESObjectREFR_pPlayerRefr)
+        ((char*)self == ((char*)TESObjectREFR_pPlayerRefr)
              ? !sub_140150310(magicItem)
              : ((unsigned int (*)(void*))(*(const MagicItem_vtbl**)(magicItem))->GetSpellType)(magicItem) != 4)) {
         return (unsigned int)(bool)(false);
     }
 
-    if (hitData->aggressor && actor != hitData->aggressor && EffectItem_IsHostile(hitData->effect) &&
-        !((Actor*)hitData->aggressor)->CheckValidTarget((TESObjectREFR*)actor)) {
+    if (hitData->aggressor && (char*)self != hitData->aggressor && EffectItem_IsHostile(hitData->effect) &&
+        !((Actor*)hitData->aggressor)->CheckValidTarget((TESObjectREFR*)self)) {
         return (unsigned int)(bool)(false);
     }
 
@@ -16378,21 +16022,21 @@ unsigned int Actor::AddTarget(void* hitData__p) {
         char* eff = hitData->effect;
         if (eff && EffectItem_IsHostile(eff) &&
             (NiPoint3_ZERO != hitData->pos[0] || g_HighProcessData_ctor_float != hitData->pos[1] || g_HighProcessData_ctor_float_2 != hitData->pos[2]) &&
-            Actor_IsPointInViewCone(actor, hitData->pos, fWardAngleForExplosions)) {
+            Actor_IsPointInViewCone((char*)self, hitData->pos, fWardAngleForExplosions)) {
             float scaleOut = (*(float*)&kFloat_1_copy10); // src: GUESS (low) (scale value written back to hitData)
-            if (Actor_CheckWardPower(actor, hitData->aggressor, hitData->magicItem, &scaleOut, hitData->effect)) {
+            if (Actor_CheckWardPower((char*)self, hitData->aggressor, hitData->magicItem, &scaleOut, hitData->effect)) {
                 return (unsigned int)(bool)(false);
             }
             hitData->scale = scaleOut;
         }
     }
 
-    bool addedTarget = MagicTarget_AddTarget(self, hitData); // src: GUESS (medium) (result of MagicTarget::AddTarget)
+    bool addedTarget = MagicTarget_AddTarget(&static_cast<MagicTarget&>(*self), hitData); // src: GUESS (medium) (result of MagicTarget::AddTarget)
     if (addedTarget) {
         unsigned int targetType = ((SpellItem*)hitData->magicItem)->GetSpellType(); // src: GUESS (low) (magic item type id) [retyped vcall SpellItem: GUESS (confidence: medium), read off the code]
         int typeMask = 0x412; // src: GUESS (low) (bitmask of excluded types)
         if (targetType > 0xA || !_bittest((const long*)&typeMask, targetType)) {
-            if (hitData->aggressor && *(uintptr_t*)((Struct_1406d7b90_aggressor*)hitData->aggressor)->data != *(uintptr_t*)&((Struct_1406d7b90_self*)self)[-1].vftableOrBase) {
+            if (hitData->aggressor && *(uintptr_t*)((Struct_1406d7b90_aggressor*)hitData->aggressor)->data != (uintptr_t)self->data.objectReference) {
                 char* eff = hitData->effect;
                 if (eff) {
                     Struct_1406d7b90_baseEff* baseEff = (Struct_1406d7b90_baseEff*)*(char**)&((Effect*)eff)->baseEffect;
@@ -16403,7 +16047,7 @@ unsigned int Actor::AddTarget(void* hitData__p) {
                         }
 
                         unsigned int targetHandle;  // src: GUESS (low)
-                        unsigned int* targetHandlePtr = TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)actor, &targetHandle);  // src: GUESS (low)
+                        unsigned int* targetHandlePtr = TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)self, &targetHandle);  // src: GUESS (low)
                         RefPtr_1406d7b90 pTarget;
                         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(targetHandlePtr, &pTarget.p);  // src: GUESS (low)
 
@@ -16431,7 +16075,7 @@ unsigned int Actor::AddTarget(void* hitData__p) {
                                 ((MagicItem*)spellItem)->GetDelivery() != 1 ||
                                 ((srcObj = (Struct_1406d7b90_srcObj*)hitData->sourceObj) != nullptr && srcObj->formType == 0x2A && hitData->flag48 != 0)) {
                                 if (((MagicItem*)hitData->magicItem)->GetSpellType() != 7) {
-                                    sub_140669770(TaskQueueInterface_pInstance, actor, hitData->aggressor, hitData->effect, extraArg);
+                                    sub_140669770(TaskQueueInterface_pInstance, self, hitData->aggressor, hitData->effect, extraArg);
                                 }
                             }
                         }
@@ -16454,12 +16098,10 @@ void* Actor::GetMagicTarget() {
 // sub_1406d8570: calls sub_1406af250((Actor*)(void*)(this-0xA0)); true if it returns 0, or returns 1 on a second call.
 bool Actor::CanAddActiveEffect_1406d8570() {
     SKD_FN(1406d8570);
-    MagicTarget* self /* src: GUESS (medium) */ = (MagicTarget*)(void*)this;
-    // magicTarget is the MagicTarget subobject at Actor+0xA0; step back to the owning Actor
-    Actor* actor = (Actor*)((char*)self - 0xa0);  // src: GUESS (medium)
-    if (Actor_GetProcessLevel_af250(actor) == 0)
+    const WholeObject<Actor, 0xA0> self(this);  // called through the MagicTarget part at A0
+    if (Actor_GetProcessLevel_af250(self) == 0)
         return true;
-    if (Actor_GetProcessLevel_af250(actor) == 1)
+    if (Actor_GetProcessLevel_af250(self) == 1)
         return true;
     return false;
 }
@@ -16505,13 +16147,12 @@ void Actor::DispelAlteredStates(int skipStateId /* src: GUESS (low) */) {
 // sub_1406d9a20  name: Actor::SetWeaponMagicDrawn  // src: LE_MAP (?SetWeaponMagicDrawn@Actor@@UAE_N_N@Z, matched by unique string "iMagicEquipped")
 unsigned long long Actor::SetWeaponMagicDrawn(bool flag /* src: GUESS (medium) */) {
     SKD_FN(1406d9a20);
-    Struct_1406d9a20_self* self /* src: GUESS (medium) */ = (Struct_1406d9a20_self*)this;
-    Actor* actor = (Actor*)((char*)self - 0xC0);  // src: GUESS (high) (self offset back to Actor base)
+    const WholeObject<Actor, 0xC0> self(this);  // called through the ActorState part at C0
     bool slot0Active = false;  // src: GUESS (low)
-    if (actor->selectedSpells[0]) {
-        TaskQueueInterface_QueueAttachDetachCastingAudioVisuals(TaskQueueInterface_pInstance, actor, 0, flag, 1);
+    if (self->selectedSpells[0]) {
+        TaskQueueInterface_QueueAttachDetachCastingAudioVisuals(TaskQueueInterface_pInstance, self, 0, flag, 1);
         if (!flag) {
-            MagicCaster* caster0 = (MagicCaster*)(*(char**)&actor->magicCasters[0]);  // src: GUESS (medium)
+            MagicCaster* caster0 = (MagicCaster*)self->magicCasters[0];  // src: GUESS (medium)
             if (caster0) {
                 MagicCaster_InterruptCast(caster0, true);
             }
@@ -16521,10 +16162,10 @@ unsigned long long Actor::SetWeaponMagicDrawn(bool flag /* src: GUESS (medium) *
 
     bool slot1Active = false;  // src: GUESS (low)
     unsigned int anyActive = 1;  // src: GUESS (low)
-    if (actor->selectedSpells[1]) {
-        TaskQueueInterface_QueueAttachDetachCastingAudioVisuals(TaskQueueInterface_pInstance, actor, 1, flag, 1);
+    if (self->selectedSpells[1]) {
+        TaskQueueInterface_QueueAttachDetachCastingAudioVisuals(TaskQueueInterface_pInstance, self, 1, flag, 1);
         if (!flag) {
-            MagicCaster* caster1 = (MagicCaster*)(*(char**)&actor->magicCasters[1]);  // src: GUESS (medium)
+            MagicCaster* caster1 = (MagicCaster*)self->magicCasters[1];  // src: GUESS (medium)
             if (caster1) {
                 MagicCaster_InterruptCast(caster1, true);
             }
@@ -16533,56 +16174,45 @@ unsigned long long Actor::SetWeaponMagicDrawn(bool flag /* src: GUESS (medium) *
     }
 
     // one-time lazy init of the "iMagicEquipped" setting string (static guard)
-    if (Actor_SetWeaponMagicDrawn_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&Actor_SetWeaponMagicDrawn_guard);
-        if (Actor_SetWeaponMagicDrawn_guard == -1) {
-            try {
-                BSFixedString_ctor_b0f90(&g_striMagicEquipped, "iMagicEquipped");
-                crt_atexit(BSFixedString_Release_On_99d30);
-            } catch (...) {
-                throw;
-            }
-            crt_Init_thread_footer(&Actor_SetWeaponMagicDrawn_guard);
-        }
-    }
+    static StaticFixedName magicEquippedName("iMagicEquipped");
 
     unsigned int slot1Value = 0;  // src: GUESS (low)
     if (!slot0Active && !slot1Active) {
         anyActive = 0;
     }
-    IAnimationGraphManagerHolder_SetGraphVariableInt((char*)self - 0x88, &g_striMagicEquipped, anyActive);
+    IAnimationGraphManagerHolder_SetGraphVariableInt(&static_cast<IAnimationGraphManagerHolder&>(*self), &magicEquippedName.data, anyActive);
 
     unsigned int slot0Value;  // src: GUESS (low)
     if (flag) {
-        TESBoundObject* spellData0 = (TESBoundObject*)AIProcess_GetEquippedLeftHand(self->currentProcess);  // src: GUESS (low)
+        TESBoundObject* spellData0 = (TESBoundObject*)AIProcess_GetEquippedLeftHand((char*)self->currentProcess);  // src: GUESS (low)
         slot0Value = (int)(short)BGSEquipType_GetEquipTypeID((char*)spellData0);
     } else {
         slot0Value = 0;
     }
     // GMST singleton lookup (FixedStrings::GetSingleton); offsets select the two setting slots
     NiObjectNET* gmstA = (NiObjectNET*)FixedStrings_GetSingleton();  // src: GUESS (low)
-    IAnimationGraphManagerHolder_SetGraphVariableInt((char*)self - 0x88, &((FixedStrings*)gmstA)->iLeftHandEquipped, slot0Value);
+    IAnimationGraphManagerHolder_SetGraphVariableInt(&static_cast<IAnimationGraphManagerHolder&>(*self), &((FixedStrings*)gmstA)->iLeftHandEquipped, slot0Value);
 
     if (flag) {
-        TESBoundObject* spellData1 = (TESBoundObject*)AIProcess_GetEquippedRightHand(self->currentProcess);  // src: GUESS (low)
+        TESBoundObject* spellData1 = (TESBoundObject*)AIProcess_GetEquippedRightHand((char*)self->currentProcess);  // src: GUESS (low)
         slot1Value = (int)(short)BGSEquipType_GetEquipTypeID((char*)spellData1);
     }
     NiObjectNET* gmstB = (NiObjectNET*)FixedStrings_GetSingleton();  // src: GUESS (low)
-    IAnimationGraphManagerHolder_SetGraphVariableInt((char*)self - 0x88, &((FixedStrings*)gmstB)->iRightHandEquipped, slot1Value);
+    IAnimationGraphManagerHolder_SetGraphVariableInt(&static_cast<IAnimationGraphManagerHolder&>(*self), &((FixedStrings*)gmstB)->iRightHandEquipped, slot1Value);
 
-    if ((actor) != TESObjectREFR_pPlayerRefr && flag && Actor_GetCurrentWeapon(actor, 0)) {
-        char* vtblPtr = *(char**)actor;  // src: GUESS (medium)
-        TESObjectWEAP* reqArg = Actor_GetCurrentWeapon(actor, 0);  // src: GUESS (low)
+    if (self != TESObjectREFR_pPlayerRefr && flag && Actor_GetCurrentWeapon(self, 0)) {
+        char* vtblPtr = *(char**)self;  // src: GUESS (medium)
+        TESObjectWEAP* reqArg = Actor_GetCurrentWeapon(self, 0);  // src: GUESS (low)
         // virtual call at vtbl+0x688 (slot 0xD1), not named in the shown header
-        ((void (*)(char *, void *))((const Actor_vtbl*)vtblPtr)->ReloadWeapon)((char*)actor, (void*)reqArg);
+        ((void (*)(char *, void *))((const Actor_vtbl*)vtblPtr)->ReloadWeapon)((char*)self, (void*)reqArg);
     }
 
-    Actor_ResetAIProcessFlags(actor);
-    InventoryChanges* handle = TESObjectREFR_MakeInventoryChanges(actor);  // src: GUESS (low)
+    Actor_ResetAIProcessFlags(self);
+    InventoryChanges* handle = TESObjectREFR_MakeInventoryChanges((TESObjectREFR*)self);  // src: GUESS (low)
     if (handle) {
         sub_14023e450((char*)handle);
     }
-    return ActorState_SetWeaponMagicDrawn((char*)self, flag);
+    return ActorState_SetWeaponMagicDrawn((char*)this, flag);
 }
 
 // sub_1406d9fa0  name: Actor::DoSetSelectedSpell  // src: LE_MAP (?DoSetSelectedSpell@Actor@@IAEXW4CastingSource@MagicSystem@@PAVMagicItem@@@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
@@ -17356,17 +16986,10 @@ bool Actor::SendAnimationEvent(char* dispatchArg /* src: GUESS (low) */, int* ev
     SKD_FN(1407da610);
     bool res = false;
 
-    if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-        if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-            BSFixedString_ctor_b0f90((char**)PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, "");
-            crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
-            crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-        }
-    }
+    BSFixedString* emptyString = QEmptyString<BSFixedString>();
 
     void* eventName[2];  // src: GUESS (medium) event name string
-    BSFixedString_ctor_b1040(eventName, (void* const*)PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
+    BSFixedString_ctor_b1040(eventName, (void* const*)emptyString);
 
     if (g_AnimationSetDataSingleton_ctor_ptr && (*eventId == 0x174 || (g_pAnimationFileManagerSingleton && this->PerformDefaultAction(eventId, (Opaque_1407db1c0_outEvent*)eventName)))) {
         Frame_1407da610 argList;  // src: GUESS (medium) event argument array

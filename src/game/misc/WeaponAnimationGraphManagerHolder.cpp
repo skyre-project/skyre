@@ -48,6 +48,7 @@ struct Obj {
 };
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" void BSAnimationGraphManager_AddDependentManager_c0e60(char* a, char* b, char* c);  // 140bc0e60
 namespace {
 struct Ref {
@@ -120,15 +121,15 @@ bool WeaponAnimationGraphManagerHolder::SetAnimationGraphManagerImpl(void* arspA
     return 1;
 }
 
+MADE_BY_WITH_ALIGNED(BShkbAnimationGraph_2, 0x250, 16, 140bc9aa0, (int, int), "HH");
+
 // sub_140556c70  name: WeaponAnimationGraphManagerHolder::ConstructAnimationGraph  // src: COMMONLIB (vtable slot 0x5: bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph>& a_out) override)
 bool WeaponAnimationGraphManagerHolder::ConstructAnimationGraph(void* out__p /* src: GUESS (high) */) {
     SKD_FN(140556c70);
     Struct_140556c70_out* out = (Struct_140556c70_out*)out__p;
     BShkbAnimationGraph* newObj;  // src: GUESS (medium)
     Struct_140556c70_prevObj* prevObj;  // src: GUESS (medium)
-    newObj = (BShkbAnimationGraph*)MemoryManager::Instance().Allocate(0x250, 0x10, true);
-    if (newObj)
-        newObj = newObj->Construct(0, 0);
+    newObj = (BShkbAnimationGraph*)new made::BShkbAnimationGraph_2(0, 0);
     prevObj = (Struct_140556c70_prevObj*)out->graph;
     if (newObj != out->graph) {
         if (newObj)

@@ -130,7 +130,7 @@ struct BSRotAccumTransfInterpolator : public NiTransformInterpolator {
     uint8_t prevKeyRot[16];                   // 48  std::uint8_t [0x10]  // src: FO4_PDB +0x48 (old: unk48)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long LinkObject();                  // sub_140f8c040
+    SKD_METHOD void LinkObject();                  // sub_140f8c040
     SKD_METHOD BSRotAccumTransfInterpolator* Construct_140f8c280(); // sub_140f8c280
     SKD_METHOD BSRotAccumTransfInterpolator* Construct_140f8c2c0(BSRotAccumTransfInterpolator* other /* src: GUESS (medium) */); // sub_140f8c2c0
     SKD_METHOD void Destruct();                         // sub_140f8c310

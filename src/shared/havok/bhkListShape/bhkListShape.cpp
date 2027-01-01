@@ -402,8 +402,7 @@ bhkListShape* bhkListShape::DeletingDtor(unsigned int deleteFlags /* src: GUESS 
 }
 
 // sub_1410b44e0  name: bhkListShape::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_1410b44e0: calls setup helpers, dispatches via vtable +0x178, conditionally updates two slots, then tail-returns sub_1410947f0.
-long long bhkListShape::LoadBinary_1410b44e0(NiStream* stream /* src: GUESS (high) */) {
+void bhkListShape::LoadBinary_1410b44e0(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410b44e0);
     char outByte;  // src: GUESS (low) (scratch byte passed to slot 0x2F)
     NiStream_ReadMultipleLinkIDs(stream);
@@ -415,15 +414,13 @@ long long bhkListShape::LoadBinary_1410b44e0(NiStream* stream /* src: GUESS (hig
         ByteSwapDWordArray((long long)table, count, (__m128i*)&table->serializable);
         ByteSwapDWordArray((long long)table, count, (__m128i*)&table->_refCount);
     }
-    return (long long)ReadHkArrayInt32(stream, &table->serializable);
+    ReadHkArrayInt32(stream, &table->serializable);
 }
 
 // sub_1410b4580  name: bhkListShape::LinkObject  // src: COMMONLIB (vtable slot 0x19: void LinkObject(NiStream& a_stream) override)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1410b4580: rebuild self's pointer array from the stream's source list under a TLS tag, then finalize via sub_141082d50.
 void bhkListShape::LinkObject(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410b4580);
-    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
     AutoMemContext tagScope(MC_HAVOK_SHAPE);  // src: GUESS (low)
     char scratch;  // src: GUESS (low)
     Struct_1410b4580_arr* arr = (Struct_1410b4580_arr*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (low)
@@ -501,7 +498,7 @@ long long bhkListShape::RegisterStreamables_1410b4730(NiStream* stream /* src: G
 // sub_1410b47c0  name: bhkListShape::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Swaps a record's buffers with temporaries, runs the dispatch chain, then frees the buffers via the allocator vtable.
-long long bhkListShape::SaveBinary_1410b47c0(NiStream* stream) {
+void bhkListShape::SaveBinary_1410b47c0(NiStream* stream) {
     SKD_FN(1410b47c0);
     int cinfoFlags[2];
     Struct_1410b47c0_rec* rec = (Struct_1410b47c0_rec*)this->CreateCinfo((bool*)cinfoFlags);  // src: GUESS (medium)
@@ -569,7 +566,7 @@ long long bhkListShape::SaveBinary_1410b47c0(NiStream* stream) {
         stream->SaveLinkID(linkObj);
     }
     this->bhkShape::SaveBinary(stream);
-    long long result = SaveHkArrayUInt32(stream, &savedPtrA);
+    SaveHkArrayUInt32(stream, &savedPtrA);
     if (stream->saveLittleEndian != 1) {
         int swapCountB = ((int (*)(char*))(*(const bhkListShape_vtbl**)this)->QCinfoSize)((char*)this);
         ByteSwapDWordArray((long long)rec, swapCountB, (__m128i*)&rec->filterInfos);
@@ -577,12 +574,11 @@ long long bhkListShape::SaveBinary_1410b47c0(NiStream* stream) {
     }
     savedCountA = 0;
     if (savedCapA >= 0)
-        result = ((long long (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, (void*)savedPtrA, 4 * savedCapA);
+        ((long long (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, (void*)savedPtrA, 4 * savedCapA);
     savedPtrA = 0;
     savedCapA = 0x80000000;
     if (savedCapB >= 0)
-        return ((long long (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, buf, 8 * savedCapB);
-    return result;
+        ((long long (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, buf, 8 * savedCapB);
 }
 
 // sub_1410b4ac0  name: bhkListShape::ScalarDeletingDtor  // src: GUESS (confidence: medium) (resets vtable, calls base teardown Unk_30, decrements counter, tail-calls free; the dtor is already )

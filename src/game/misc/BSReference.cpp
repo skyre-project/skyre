@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "new_object.h"
 extern "C" char DAT_141a69fe0[];
 extern "C" char DAT_1417fffb8[];
@@ -114,7 +115,7 @@ void BSReference::SetName(const char* apName /* name src: FO4_PDB */) {
     SKD_FN(1410002a0);
     // this+0x10 holds the owned string buffer; it is released before being replaced
     void* oldBuf = this->name;  // src: GUESS (medium)
-    MemoryManager::Instance().Deallocate(oldBuf, false);
+    FreeGameBlock(oldBuf);
     this->name = 0;
     if (apName) {
         u64 len = ~0ull;  // src: GUESS (high) strlen(s) computed by wrap-around count

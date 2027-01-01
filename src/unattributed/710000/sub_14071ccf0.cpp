@@ -14,6 +14,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_14071ccf0_selfCallback: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -36,14 +37,10 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* 
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" long long* BGSDialogueEvent_ctor(long long* s, BGSLocation* a, TESObjectREFR* o1, char* o2);  // 140530450
 extern "C" BGSStoryEventManager* BGSStoryEventManager_ctor_32f90(char* self);  // 140532f90
-extern "C" unsigned BGSStoryEventManager_AddEvent_Impl(char* self, unsigned a, void* b);  // 1405339b0
+extern "C" unsigned BGSStoryEventManager_AddEvent_Impl(BGSStoryEventManager* self, unsigned a, void* b);  // 1405339b0
 extern "C" void sub_1406f3970(char* t, unsigned* p);
 extern "C" void sub_1406f3ad0(AIProcess* self);
 extern "C" void BSTEventSource_RegisterSink_1f010(HighProcessData* self, void* a2);  // 14071f010
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_BGSStoryEventManager();  // 14174a530
 extern "C" void DebugLog_Printf(const char* fmt, ...);  // 1401b5300
 
 extern "C" char* DAT_143230778;
@@ -53,10 +50,7 @@ extern "C" float DAT_143275608;
 extern "C" float DAT_14209fef0;
 extern "C" unsigned char DAT_1420b70b8;
 extern "C" char DAT_1420b70b0[];
-extern "C" int DAT_1431dfd68;
-extern "C" char DAT_1431dfd00[];
 extern "C" unsigned DAT_1420b3a70;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 
@@ -197,16 +191,9 @@ extern "C" unsigned sub_14071ccf0(Struct_14071ccf0_actorRef* actorRef /* src: GU
         g_RandomDialogueFunctor_call_flag = 1;
     }
 
-    if (Papyrus_Actor_SetRelationshipRank_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&Papyrus_Actor_SetRelationshipRank_guard);
-        if (Papyrus_Actor_SetRelationshipRank_guard == -1) {
-            BGSStoryEventManager_ctor_32f90(g_BGSStoryEventManager);
-            crt_atexit(AtExit_BGSStoryEventManager);
-            crt_Init_thread_footer(&Papyrus_Actor_SetRelationshipRank_guard);
-        }
-    }
+    BGSStoryEventManager* storyEvents = QInstance<BGSStoryEventManager>();
 
-    unsigned sceneId = BGSStoryEventManager_AddEvent_Impl(g_BGSStoryEventManager, BGSDialogueEvent_uiIndex, sceneData);  // src: GUESS (medium)
+    unsigned sceneId = BGSStoryEventManager_AddEvent_Impl(storyEvents, BGSDialogueEvent_uiIndex, sceneData);  // src: GUESS (medium)
     HighProcessData* targetAIData = targetAI->high;  // src: GUESS (low)
     if (targetAIData)
         targetAIData->randomEventID = sceneId;

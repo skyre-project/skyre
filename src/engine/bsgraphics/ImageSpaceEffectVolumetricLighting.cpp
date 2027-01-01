@@ -18,6 +18,7 @@ struct ImageSpaceEffectParam;
 #include <string.h>
 #include <math.h>
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -107,7 +108,7 @@ struct PassBuffer {
         return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void* p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 };
 
@@ -117,12 +118,12 @@ struct FloatElem {
         return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete[](void* p) noexcept {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 };
 
 __forceinline void mm_free(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 }
@@ -156,43 +157,39 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // ImageSpaceEffectVolumetricLighting ctor tail: base init, vtable set, resize pointer array to 3 entries.
 ImageSpaceEffectVolumetricLighting* ImageSpaceEffectVolumetricLighting::ResizeTail() {
     SKD_FN(14154fa30);
-    try {
-        this->Construct();
-        *(char**)this = ImageSpaceEffectVolumetricLighting_vftable;
-        if (this->effectTextures.capacity != 3) {
-            // Shrink the array: clear slots past 3 and fix the count.
-            if (this->effectTextures.freeIdx > 3) {
-                unsigned short idx = 3;  // src: GUESS (medium)
-                do {
-                    void** arr = (void**)this->effectTextures.data;  // src: GUESS (medium)
-                    if (arr[idx]) {
-                        arr[idx] = 0;
-                        --this->effectTextures.size;
-                    }
-                    ++idx;
-                } while (idx < this->effectTextures.freeIdx);
-                this->effectTextures.freeIdx = 3;
-            }
-            void** oldArr = (void**)this->effectTextures.data;  // src: GUESS (medium)
-            this->effectTextures.capacity = 3;
-            *(void**)&this->effectTextures.data = crt_NiMalloc(0x18);
-            // Copy surviving entries into the new array.
-            unsigned short i = 0;  // src: GUESS (medium)
-            while (i < this->effectTextures.freeIdx) {
-                void** newArr = (void**)this->effectTextures.data;  // src: GUESS (medium)
-                newArr[i] = oldArr[i];
-                ++i;
-            }
-            // Zero the newly added tail slots.
-            unsigned short j = this->effectTextures.freeIdx;  // src: GUESS (medium)
-            for (; j < this->effectTextures.capacity; ++j) {
-                void** newArr = (void**)this->effectTextures.data;  // src: GUESS (medium)
-                newArr[j] = 0;
-            }
-            crt_NiFree((char*)oldArr);
+    this->Construct();
+    *(char**)this = ImageSpaceEffectVolumetricLighting_vftable;
+    if (this->effectTextures.capacity != 3) {
+        // Shrink the array: clear slots past 3 and fix the count.
+        if (this->effectTextures.freeIdx > 3) {
+            unsigned short idx = 3;  // src: GUESS (medium)
+            do {
+                void** arr = (void**)this->effectTextures.data;  // src: GUESS (medium)
+                if (arr[idx]) {
+                    arr[idx] = 0;
+                    --this->effectTextures.size;
+                }
+                ++idx;
+            } while (idx < this->effectTextures.freeIdx);
+            this->effectTextures.freeIdx = 3;
         }
-    } catch (...) {
-        throw;
+        void** oldArr = (void**)this->effectTextures.data;  // src: GUESS (medium)
+        this->effectTextures.capacity = 3;
+        *(void**)&this->effectTextures.data = crt_NiMalloc(0x18);
+        // Copy surviving entries into the new array.
+        unsigned short i = 0;  // src: GUESS (medium)
+        while (i < this->effectTextures.freeIdx) {
+            void** newArr = (void**)this->effectTextures.data;  // src: GUESS (medium)
+            newArr[i] = oldArr[i];
+            ++i;
+        }
+        // Zero the newly added tail slots.
+        unsigned short j = this->effectTextures.freeIdx;  // src: GUESS (medium)
+        for (; j < this->effectTextures.capacity; ++j) {
+            void** newArr = (void**)this->effectTextures.data;  // src: GUESS (medium)
+            newArr[j] = 0;
+        }
+        crt_NiFree((char*)oldArr);
     }
     return this;
 }

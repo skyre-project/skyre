@@ -9,7 +9,7 @@
 struct PrecomputedNavmeshInfoPathMap {
     SKD_METHOD PrecomputedNavmeshInfoPathMap* Construct_1404c8360(); // sub_1404c8360
     SKD_METHOD void PrecomputePathsFromRoadMarkers();   // sub_1404c83b0
-    SKD_METHOD void Destruct_1404c8380();               // sub_1404c8380
+    __declspec(noinline) void Destruct_1404c8380() noexcept;               // sub_1404c8380
     __declspec(noinline) long long SingletonManager();            // sub_1411f0590
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known

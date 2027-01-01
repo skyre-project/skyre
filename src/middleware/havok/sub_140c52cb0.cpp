@@ -4,24 +4,12 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-
 extern "C" __m128 DAT_1417f3db0;
 extern "C" float DAT_141a162e0;
-extern "C" float DAT_143272f64;
-extern "C" int DAT_143272f68;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140c52cb0(const __m128* q, uint8_t* out) {
-    if (hkaSignedQuaternion_Pack24_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&hkaSignedQuaternion_Pack24_guard);
-        if (hkaSignedQuaternion_Pack24_guard == -1) {
-            DAT_143272f64 = DAT_141a162e0;
-            crt_Init_thread_footer(&hkaSignedQuaternion_Pack24_guard);
-        }
-    }
+    static const float scale = DAT_141a162e0;
 
     __m128 absQ = _mm_and_ps(*q, kMask_AllA_copy2);
     alignas(16) float absF[4];
@@ -36,7 +24,6 @@ extern "C" void sub_140c52cb0(const __m128* q, uint8_t* out) {
         maxIdx = 3;
 
     const float* qf = (const float*)q;
-    float scale = DAT_143272f64;
 
     int c = (maxIdx == 0) ? 1 : 0;
     uint8_t packedA = (int64_t)(scale * qf[c]) + 0x3F;

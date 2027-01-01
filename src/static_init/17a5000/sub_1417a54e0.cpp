@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_1432561d0;
 
-extern "C" void sub_1417a54e0() {
-    try {
-        event_source::DestroyAtExit(ChestsLooted_GetEventSource_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1417a54e0() throw(...) {
+    event_source::DestroyAtExit(ChestsLooted_GetEventSource_static_data);
 }

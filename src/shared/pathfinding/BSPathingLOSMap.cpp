@@ -398,23 +398,22 @@ char BSPathingLOSMap::GetUnseenNavMeshAndTriangle(void* outRef__p, unsigned shor
 // sub_141203070: hash-map lookup of key a2 in table a1; returns a1[+0x30] + entry value, or 0 if absent.
 long long BSPathingLOSMap::GetArrayForNavMesh_03070(unsigned int key /* src: GUESS (medium) */) {
     SKD_FN(141203070);
-    Struct_141203070* table /* src: GUESS (medium) */ = (Struct_141203070*)this;
   unsigned int hash;  // src: GUESS (medium)
   BSCRC32_CRC_4Bytes(&hash, key);
-  char* buckets = (char*)table->unk28;  // src: GUESS (medium)
+  char* buckets = (char*)this->navMeshToOffsetMap.entries;  // src: GUESS (medium)
   if (!buckets)
     return 0;
   // bucket index = hash masked by (bucket count - 1); bucket count is at +0xC
-  Struct_141203070_entry* entry = &((Struct_141203070_entry*)buckets)[(hash & (unsigned int)(table->unk0C - 1))];  // src: GUESS (medium)
+  Struct_141203070_entry* entry = &((Struct_141203070_entry*)buckets)[(hash & (unsigned int)(this->navMeshToOffsetMap.capacity - 1))];  // src: GUESS (medium)
   if (!entry->next)
     return 0;
   while (entry->key != key) {
     entry = (Struct_141203070_entry*)entry->next;
     // reached the sentinel end node: key not present
-    if ((char*)entry == (char*)table->unk18)
+    if ((char*)entry == (char*)this->navMeshToOffsetMap.sentinel)
       return 0;
   }
-  return (long long)table->unk30 + (long long)entry->offset;
+  return (long long)(int64_t)this->triangleScores + (long long)entry->offset;
 }
 
 // sub_141203110  name: BSPathingLOSMap::ClearUnseenTriangles  // src: FO4_PDB (?ClearUnseenTriangles@BSPathingLOSMap@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.4, 7.4 above the next one)

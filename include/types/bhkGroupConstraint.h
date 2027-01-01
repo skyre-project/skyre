@@ -118,14 +118,14 @@ struct bhkGroupConstraint : public bhkConstraint {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkGroupConstraint* Construct(char* src /* src: GUESS (low) */);                 // sub_1410b70e0
-    SKD_METHOD void** Destruct();                       // sub_1410b7150
-    SKD_METHOD bhkGroupConstraint* CreateClone(NiCloningProcess* arg /* src: GUESS (low) */); // sub_1410b7270
+    __declspec(noinline) void** Destruct() noexcept;                       // sub_1410b7150
+    __declspec(noinline) bhkGroupConstraint* CreateClone(NiCloningProcess* arg /* src: GUESS (low) */); // sub_1410b7270
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* isNull /* src: GUESS (medium) */); // sub_1410b7370
     SKD_METHOD void KillCinfo(bool guard /* src: GUESS (medium) */);                 // sub_1410b7460
     SKD_METHOD bhkGroupConstraint* DeletingDtor(int flags /* src: GUESS (medium) */) noexcept;       // sub_1410b75f0
     SKD_METHOD bhkRefObject* Construct_1410b7090();     // sub_1410b7090
     static SKD_METHOD bhkGroupConstraint* CreateClone_1410b7190(); // sub_1410b7190
-    static SKD_METHOD void** CreateClone_1410b7520();   // sub_1410b7520
+    static __declspec(noinline) void** CreateClone_1410b7520();   // sub_1410b7520
 };
 
 static_assert(sizeof(bhkGroupConstraint) == 0x28, "bhkGroupConstraint layout");

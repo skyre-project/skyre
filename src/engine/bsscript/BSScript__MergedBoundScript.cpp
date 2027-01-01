@@ -42,14 +42,6 @@ struct Struct_141498f90_entries_unk08 {
 static_assert(sizeof(Struct_141498f90_entries_unk08) == 0x14, "Struct_141498f90_entries_unk08 layout");
 }
 namespace {
-// Struct_141498f90_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141498f90_entries {
-    Struct_141498f90_entries_unk00* unk00;  // 00
-    Struct_141498f90_entries_unk08* unk08;  // 08
-};
-static_assert(sizeof(Struct_141498f90_entries) == 0x10, "Struct_141498f90_entries layout");
-}
-namespace {
 // Struct_141498c90_el: the fields this code uses; src: SHAPE (class not known)
 struct Struct_141498c90_el {
     unsigned char _pad_0[0x18];
@@ -171,9 +163,8 @@ int BSScript__MergedBoundScript::GetDiffType() {
 // body: MUDCRAB (leaves/ValueChecks.cpp)
 unsigned BSScript__MergedBoundScript::GetMaxPropertyCount() {
     SKD_FN(141498f90);
-    Struct_141498f90_entries* entries /* src: GUESS (medium) */ = (Struct_141498f90_entries*)this;
-    unsigned first = entries->unk00 ? entries->unk00->unk10 >> 3 : 0;  // src: GUESS (medium)
-    unsigned second = entries->unk08 ? entries->unk08->unk10 >> 3 : 0;  // src: GUESS (medium)
+    unsigned first = this->primaryScript ? ((Struct_141498f90_entries_unk00*)this->primaryScript)->unk10 >> 3 : 0;  // src: GUESS (medium)
+    unsigned second = this->fallbackScript ? ((Struct_141498f90_entries_unk08*)this->fallbackScript)->unk10 >> 3 : 0;  // src: GUESS (medium)
     return first + second;
 }
 
@@ -181,12 +172,11 @@ unsigned BSScript__MergedBoundScript::GetMaxPropertyCount() {
 // sub_141498c90: inserts entries from two arrays into a local RB-tree and returns total count
 uint32_t BSScript__MergedBoundScript::GetPropertyCount() {
     SKD_FN(141498c90);
-    Struct_1409bd620* arrays /* src: GUESS (medium) (two entry arrays, index 0 and 1) */ = (Struct_1409bd620*)this;
     LocalTree tree;
     void* treePtr = &tree;
     int splitFlag;
 
-    Struct_141498c90_arr0* arr0 = (Struct_141498c90_arr0*)arrays->primaryScript;
+    Struct_141498c90_arr0* arr0 = (Struct_141498c90_arr0*)this->primaryScript;
     if (arr0) {
         uint32_t i = 0;
         if ((arr0->countAndFlags & 0xFFFFFFF8u) != 0) {
@@ -229,12 +219,12 @@ uint32_t BSScript__MergedBoundScript::GetPropertyCount() {
                     tree.count += ctx.added;
                 }
                 ++i;
-                arr0 = (Struct_141498c90_arr0*)arrays->primaryScript;
+                arr0 = (Struct_141498c90_arr0*)this->primaryScript;
             } while (i < (arr0->countAndFlags >> 3));
         }
     }
 
-    Struct_141498c90_arr0* arr1 = (Struct_141498c90_arr0*)arrays->fallbackScript;
+    Struct_141498c90_arr0* arr1 = (Struct_141498c90_arr0*)this->fallbackScript;
     if (arr1) {
         uint32_t i = 0;
         if ((arr1->countAndFlags & 0xFFFFFFF8u) != 0) {
@@ -277,7 +267,7 @@ uint32_t BSScript__MergedBoundScript::GetPropertyCount() {
                     tree.count += ctx.added;
                 }
                 ++i;
-                arr1 = (Struct_141498c90_arr0*)arrays->fallbackScript;
+                arr1 = (Struct_141498c90_arr0*)this->fallbackScript;
             } while (i < (arr1->countAndFlags >> 3));
         }
     }

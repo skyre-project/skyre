@@ -136,23 +136,19 @@ long long ActorCause::SaveGame(BGSSaveGameBuffer* dest /* src: GUESS (medium) */
     SKD_FN(140442290);
     ActorCause* source /* src: GUESS (medium) */ = (ActorCause*)this;
     TESObjectREFR* ptrOut = 0;  // src: GUESS (medium) out-param of GetSmartPointer
-    try {
-        dest->SaveDataEndian(&source->origin, 12);
-        dest->SaveDataEndian(&source->actorCauseID, 4);
-        int handle = (*(int*)&source->actor);  // src: GUESS (medium) handle key read from *source
-        ptrOut = 0;
-        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &ptrOut);
-        TESObjectREFR* refObj = ptrOut;  // src: GUESS (medium) object returned by the lookup
-        dest->WriteTag3((unsigned long long)ptrOut);
-        if (refObj) {
-            long refCount = _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) - 1;  // src: GUESS (medium) refcount after release
-            if ((refCount & 0x3FF) == 0) {
-                // Last release every 1024 refs: run the object's release slot.
-                (*(const BSHandleRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*refObj))->DeleteThis(&static_cast<BSHandleRefObject&>(*refObj));
-            }
+    dest->SaveDataEndian(&source->origin, 12);
+    dest->SaveDataEndian(&source->actorCauseID, 4);
+    int handle = (*(int*)&source->actor);  // src: GUESS (medium) handle key read from *source
+    ptrOut = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &ptrOut);
+    TESObjectREFR* refObj = ptrOut;  // src: GUESS (medium) object returned by the lookup
+    dest->WriteTag3((unsigned long long)ptrOut);
+    if (refObj) {
+        long refCount = _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) - 1;  // src: GUESS (medium) refcount after release
+        if ((refCount & 0x3FF) == 0) {
+            // Last release every 1024 refs: run the object's release slot.
+            (*(const BSHandleRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*refObj))->DeleteThis(&static_cast<BSHandleRefObject&>(*refObj));
         }
-    } catch (...) {
-        throw;
     }
     return 0;
 }

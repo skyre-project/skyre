@@ -405,19 +405,6 @@ struct Guard {
     ~Guard() { relLk(p); }
 };
 }
-namespace {
-// Struct_140bc1a80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bc1a80_self {
-    unsigned char _pad_0[0x10];
-    unsigned char boundChannels[0x30];          // 10  src: GUESS (low) (field of BSAnimationGraphManager)
-    int storageMode;                          // 40  src: GUESS (low)
-    unsigned char _pad_44[0x4];
-    void* graphs;                        // 48  src: GUESS (medium)
-    unsigned int graphCount;                 // 50  src: GUESS (medium)
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_140bc1a80_self) == 0x58, "Struct_140bc1a80_self layout");
-}
 extern "C" __int64 BShkbAnimationGraph_SetVariables(void* elem, void* ctx);  // 140bcf570
 struct IAllocatorFunctor_140bc3410;
 extern "C" int FindIndexByKey(void* a1, void* a2, void* a3);  // 140bc30d0
@@ -744,19 +731,18 @@ bool BSAnimationGraphManager::RegisterSubGraph(volatile int** handleSlot /* src:
 // sub_140bc1a80  name: BSAnimationGraphManager::ForEachElement  // src: GUESS (confidence: low) (loops over count at +0x50 calling a per-element visitor with self+0x10 context; class unknown)
 __int64 BSAnimationGraphManager::ForEachElement() {
     SKD_FN(140bc1a80);
-    Struct_140bc1a80_self* self /* src: GUESS (medium) */ = (Struct_140bc1a80_self*)this;
-    __int64 result = self->graphCount;  // src: GUESS (medium) element count, returned as the result when no call is made
+    __int64 result = this->graphs.size;  // src: GUESS (medium) element count, returned as the result when no call is made
     if ((unsigned int)result) {
-        int storageMode = self->storageMode;  // src: GUESS (low) sign selects heap vs inline storage
-        void** it = &self->graphs;  // src: GUESS (medium) iteration start
+        int storageMode = this->graphs.capacity;  // src: GUESS (low) sign selects heap vs inline storage
+        void** it = &this->graphs.data;  // src: GUESS (medium) iteration start
         if (storageMode >= 0)
-            it = (void**)self->graphs;
-        void** base = &self->graphs;  // src: GUESS (medium) array base
+            it = (void**)this->graphs.data;
+        void** base = &this->graphs.data;  // src: GUESS (medium) array base
         if (storageMode >= 0)
-            base = (void**)self->graphs;
+            base = (void**)this->graphs.data;
         void** end = &base[result];  // src: GUESS (medium) one past last element
         if (it != end) {
-            char* ctx = (char*)&self->boundChannels;  // src: GUESS (low) context passed to each element call
+            char* ctx = (char*)&this->boundChannels;  // src: GUESS (low) context passed to each element call
             do {
                 result = BShkbAnimationGraph_SetVariables(*it++, ctx);
             } while (it != end);

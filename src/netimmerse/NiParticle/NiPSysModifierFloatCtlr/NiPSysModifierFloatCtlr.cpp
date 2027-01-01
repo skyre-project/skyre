@@ -39,7 +39,7 @@ struct Struct_140fc0bd0_rtti {
 static_assert(sizeof(Struct_140fc0bd0_rtti) == 0x10, "Struct_140fc0bd0_rtti layout");
 }
 struct BSStringPool__Entry;
-extern "C" void* NiPSysModifierCtlr_LoadBinary(NiPSysModifierCtlr* self /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */);  // 140fa0990
+extern "C" void NiPSysModifierCtlr_LoadBinary(NiPSysModifierCtlr* self /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */);  // 140fa0990
 extern "C" void NiStream_ReadLinkID(NiStream* self);  // 140ee50f0
 struct NiStream;
 extern "C" void NiPSysModifierCtlr_LinkObject(char*, char*);  // 140fa09e0
@@ -72,18 +72,15 @@ extern "C" char vtbl_141a67d68[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_140fc0930  name: NiPSysModifierFloatCtlr::LoadBinary  // src: FO4_PDB (NiPSysModifierFloatCtlr::LoadBinary, vttail_end sim 1.00)
-// sub_140fc0930: calls sub_140fa0990; if *(a2+0x100) < 0xA010068 tail-calls sub_140ee50f0(a2), else returns the first result.
-void* NiPSysModifierFloatCtlr::LoadBinary_140fc0930(NiStream* stream /* src: GUESS (high) */) {
+void NiPSysModifierFloatCtlr::LoadBinary_140fc0930(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fc0930);
-    Opaque_140fc0930_result* result = (Opaque_140fc0930_result*)NiPSysModifierCtlr_LoadBinary(this, stream);  // src: GUESS (low)
-    if (stream->nifMaxVersion < 0xA010068u)  // version gate: tail-call the legacy path
-        return ((void* (*)(char*)) & NiStream_ReadLinkID)((char*)stream);
-    return result;
+    NiPSysModifierCtlr_LoadBinary(this, stream);
+    if (stream->nifMaxVersion < 0xA010068u)
+        ((void* (*)(char*)) & NiStream_ReadLinkID)((char*)stream);
 }
 
 // sub_140fc0970  name: NiPSysModifierFloatCtlr::LinkObject  // src: FO4_PDB (NiPSysModifierFloatCtlr::LinkObject, vttail_end sim 0.86)
-// sub_140fc0970: lazily resolve a ref-counted object into a->+0x48 when b->+0x100 is below 0xA010068, releasing the old one.
-NiFloatInterpolator* NiPSysModifierFloatCtlr::LinkObject_140fc0970(NiStream* stream /* src: GUESS (medium) */) {
+void NiPSysModifierFloatCtlr::LinkObject_140fc0970(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fc0970);
     __int64 newObj;  // src: GUESS (medium)
     NiPSysModifierCtlr_LinkObject((char*)this, (char*)stream);
@@ -102,11 +99,10 @@ NiFloatInterpolator* NiPSysModifierFloatCtlr::LinkObject_140fc0970(NiStream* str
                 // Drop our reference on the old object; destroy it when the count reaches 1.
                 newObj = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, 0xFFFFFFFF);
                 if ((int)newObj == 1)
-                    return (NiFloatInterpolator*)(((long long (*)(void*))(*(const NiRefObject_vtbl**)oldRef)->DeleteThis)((void*)oldRef));
+                    ((long long (*)(void*))(*(const NiRefObject_vtbl**)oldRef)->DeleteThis)((void*)oldRef);
             }
         }
     }
-    return (NiFloatInterpolator*)(newObj);  // src: GUESS (low)
 }
 
 // sub_140fc0a70  name: NiPSysModifierFloatCtlr::Update  // src: FNV_XBOX_PDB (vtable slot 0x27 of NiPSysModifierFloatCtlr, by order between named slots)

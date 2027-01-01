@@ -12,6 +12,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "creator_managers.h"
+#include "second_base.h"
 
 namespace {
 // Struct_140327210_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -228,113 +229,71 @@ BGSMusicTrackManager* BGSMusicTrackFormWrapper::GetSingleton() {
 }
 
 // Struct_140327650_a: the fields this function uses; src: SHAPE (class not known)
-namespace {
-struct Struct_140327650_a {
-    unsigned char _pad_0[0x10];
-    void*** track;  // 10  src: GUESS (medium)
-};
-}
 
 // sub_140327650  name: BGSMusicTrackFormWrapper::DoClearDucking  // src: COMMONLIB (by vtable slot, confidence: high: slot 0xa of BSIMusicTrack; the name our header has for it from CommonLib)
 void BGSMusicTrackFormWrapper::DoClearDucking_140327650() {
     SKD_FN(140327650);
-    char* a = (char*)this;
-    void*** o = ((Struct_140327650_a*)a)->track;
+    const WholeObject<BGSMusicTrackFormWrapper, 0x20> self(this);  // called through the BSIMusicTrack part at 20
+    void*** o = (void***)self->track;
     ((void (*)(void*))((const BSIMusicTrack_vtbl*)(*o))->DoClearDucking)(o);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
 // Struct_140327660_a: the fields this function uses; src: SHAPE (class not known)
-namespace {
-struct Struct_140327660_a {
-    unsigned char _pad_0[0x10];
-    void*** track;  // 10  src: GUESS (medium)
-};
-}
 
 // sub_140327660  name: BGSMusicTrackFormWrapper::DoFinish  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x4 of BSIMusicTrack; the name our header has for it from CommonLib)
 void BGSMusicTrackFormWrapper::DoFinish_140327660() {
     SKD_FN(140327660);
-    char* a = (char*)this;
-    void*** o = ((Struct_140327660_a*)a)->track;
+    const WholeObject<BGSMusicTrackFormWrapper, 0x20> self(this);  // called through the BSIMusicTrack part at 20
+    void*** o = (void***)self->track;
     ((void (*)(void*))((const BSIMusicTrack_vtbl*)(*o))->DoFinish)(o);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
 // Struct_140327680_a: the fields this function uses; src: SHAPE (class not known)
-namespace {
-struct Struct_140327680_a {
-    unsigned char _pad_0[0x10];
-    void*** track;  // 10  src: GUESS (medium)
-};
-}
 
 // sub_140327680  name: BGSMusicTrackFormWrapper::DoPlay  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x2 of BSIMusicTrack; the name our header has for it from CommonLib)
 void BGSMusicTrackFormWrapper::DoPlay_140327680() {
     SKD_FN(140327680);
-    char* a = (char*)this;
-    void*** o = ((Struct_140327680_a*)a)->track;
+    const WholeObject<BGSMusicTrackFormWrapper, 0x20> self(this);  // called through the BSIMusicTrack part at 20
+    void*** o = (void***)self->track;
     ((void (*)(void*))((const BSIMusicTrack_vtbl*)(*o))->DoPlay)(o);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
 // Struct_140327690_a: the fields this function uses; src: SHAPE (class not known)
-namespace {
-struct Struct_140327690_a {
-    unsigned char _pad_0[0x10];
-    void*** track;  // 10  src: GUESS (medium)
-};
-}
 
 // sub_140327690  name: BGSMusicTrackFormWrapper::DoSetDuckingAttenuation  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x9 of BSIMusicTrack; the name our header has for it from CommonLib)
 void BGSMusicTrackFormWrapper::DoSetDuckingAttenuation_140327690() {
     SKD_FN(140327690);
-    char* a = (char*)this;
-    void*** o = ((Struct_140327690_a*)a)->track;
+    const WholeObject<BGSMusicTrackFormWrapper, 0x20> self(this);  // called through the BSIMusicTrack part at 20
+    void*** o = (void***)self->track;
     ((void (*)(void*))((const BSIMusicTrack_vtbl*)(*o))->DoSetDuckingAttenuation)(o);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
 // Struct_1403276a0_a: the fields this function uses; src: SHAPE (class not known)
-namespace {
-struct Struct_1403276a0_a {
-    unsigned char _pad_0[0x10];
-    void*** track;  // 10  src: GUESS (medium)
-};
-}
 
 // sub_1403276a0  name: BGSMusicTrackFormWrapper::DoUpdate  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of BSIMusicTrack; the name our header has for it from CommonLib)
 void BGSMusicTrackFormWrapper::DoUpdate_1403276a0() {
     SKD_FN(1403276a0);
-    char* a = (char*)this;
-    void*** o = ((Struct_1403276a0_a*)a)->track;
+    const WholeObject<BGSMusicTrackFormWrapper, 0x20> self(this);  // called through the BSIMusicTrack part at 20
+    void*** o = (void***)self->track;
     ((void (*)(void*))((const BSIMusicTrack_vtbl*)(*o))->DoUpdate)(o);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
 // Struct_1403276c0_a: the fields this function uses; src: SHAPE (class not known)
-namespace {
-struct Struct_1403276c0_a {
-    unsigned char _pad_0[0x10];
-    void*** track;  // 10  src: GUESS (medium)
-};
-}
 
 // sub_1403276c0  name: BGSMusicTrackFormWrapper::GetMusicStatus  // src: FO4_PDB (order: between 140327470 and 1403279b0; same size, bytes nearly identical, no other candidate close, 2 direct neighbours paired; FO4 size 11, here 11)
 void BGSMusicTrackFormWrapper::GetMusicStatus_1403276c0() {
     SKD_FN(1403276c0);
-    char* a = (char*)this;
-    void*** o = ((Struct_1403276c0_a*)a)->track;
+    const WholeObject<BGSMusicTrackFormWrapper, 0x20> self(this);  // called through the BSIMusicTrack part at 20
+    void*** o = (void***)self->track;
     ((void (*)(void*))((const BSIMusicTrack_vtbl*)(*o))->GetMusicStatus)(o);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
 // Struct_140327790_a: the fields this function uses; src: SHAPE (class not known)
-namespace {
-struct Struct_140327790_a {
-    unsigned char _pad_0[0x10];
-    void*** track;  // 10  src: GUESS (medium)
-};
-}
 
 // sub_140327790  name: BGSMusicTrackFormWrapper::TestCanPlay  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of BSIMusicTrack; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 void BGSMusicTrackFormWrapper::TestCanPlay_140327790() {
     SKD_FN(140327790);
-    char* a = (char*)this;
-    void*** o = ((Struct_140327790_a*)a)->track;
+    const WholeObject<BGSMusicTrackFormWrapper, 0x20> self(this);  // called through the BSIMusicTrack part at 20
+    void*** o = (void***)self->track;
     ((void (*)(void*))((const BSIMusicTrack_vtbl*)(*o))->TestCanPlay)(o);  // class: GUESS (confidence: medium) (read, not recorded)
 }

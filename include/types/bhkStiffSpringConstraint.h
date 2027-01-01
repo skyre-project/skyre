@@ -118,8 +118,8 @@ struct bhkStiffSpringConstraint : public bhkConstraint {
     SKD_METHOD bhkStiffSpringConstraint* Create(void* arg /* src: GUESS (low) */); // sub_1410bad80
     SKD_METHOD bhkSerializable* GetOrCreateCinfo(bool* wasNull /* src: GUESS (medium) */); // sub_1410bae80
     SKD_METHOD void ReleaseSerializable(char doRelease /* src: GUESS (medium) */); // sub_1410baf70
-    static SKD_METHOD bhkRefObject* Create_1410bacb0(); // sub_1410bacb0
-    static SKD_METHOD bhkStiffSpringConstraint* Create_1410bb030(); // sub_1410bb030
+    static __declspec(noinline) bhkRefObject* Create_1410bacb0(); // sub_1410bacb0
+    static __declspec(noinline) bhkStiffSpringConstraint* Create_1410bb030(); // sub_1410bb030
 };
 
 static_assert(sizeof(bhkStiffSpringConstraint) == 0x20, "bhkStiffSpringConstraint layout");

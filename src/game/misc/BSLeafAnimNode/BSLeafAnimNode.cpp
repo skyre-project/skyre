@@ -36,11 +36,7 @@ void* BSLeafAnimNode::CreateClone(NiCloningProcess* arCloneData /* name src: FO4
     BSLeafAnimNode* rawMem;  // src: GUESS (high) 0x170-byte allocation from MM
     BSLeafAnimNode* newNode;  // src: GUESS (medium) constructed object, sized like BSLeafAnimNode
     {
-        rawMem = (BSLeafAnimNode*)MemoryManager::Instance().Allocate(0x170, 0, false);
-        if (rawMem)
-            newNode = rawMem->Construct_1414e88f0();  // placement ctor, BSLeafAnimNode::BSLeafAnimNode (known name)
-        else
-            newNode = 0;
+        newNode = (BSLeafAnimNode*)new made::BSLeafAnimNode;
         BSFadeNode_CopyMembers(this, newNode, arCloneData);  // copies fade state from this to the new node (BSFadeNode::CopyFadeState)
         BSShaderProperty_SetFadeNodeRecurse(newNode, newNode);  // src: GUESS (low)
         return newNode;  // src: GUESS (low)

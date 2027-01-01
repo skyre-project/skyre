@@ -143,8 +143,8 @@ struct NiBlendPoint3Interpolator : public NiBlendInterpolator {
     SKD_METHOD NiBlendPoint3Interpolator* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140f744b0
     SKD_METHOD unsigned char CopyMembers(NiBlendPoint3Interpolator* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */); // sub_140f73b10
     SKD_METHOD char StoreSingleValue(float time /* src: GUESS (medium) */, NiObjectNET* target /* src: GUESS (low) */, unsigned* out /* src: GUESS (low) */);         // sub_140f74110
-    static SKD_METHOD NiBlendPoint3Interpolator* CreateObject(); // sub_140f73c80
-    static SKD_METHOD NiBlendPoint3Interpolator* Create(); // sub_140f743e0
+    static __declspec(noinline) NiBlendPoint3Interpolator* CreateObject(); // sub_140f73c80
+    static __declspec(noinline) NiBlendPoint3Interpolator* Create(); // sub_140f743e0
 };
 
 static_assert(sizeof(NiBlendPoint3Interpolator) == 0x58, "NiBlendPoint3Interpolator layout");

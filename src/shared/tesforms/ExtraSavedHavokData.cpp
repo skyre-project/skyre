@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include "types/ExtraSavedHavokData.h"
 #include "types/BSExtraData.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct Opaque_140185080_savedBuffer;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -25,7 +26,7 @@ void** ExtraSavedHavokData::Destruct() {
     ExtraSavedHavokData* self /* src: GUESS (high) */ = this;
     ((void**)self)[0] = ExtraSavedHavokData_vftable;
     Opaque_140185080_savedBuffer* savedBuffer = (Opaque_140185080_savedBuffer*)(self->havokBuffer.buffer.buffer);  // src: GUESS (high) (freed below, see comment)
-    MemoryManager::Instance().Deallocate(savedBuffer, false);  // MemoryManager::Deallocate
+    FreeGameBlock(savedBuffer);  // MemoryManager::Deallocate
     self->havokBuffer.buffer.buffer = 0;
     ((void**)self)[0] = BSExtraData_vftable;
     return (void**)BSExtraData_vftable;

@@ -301,14 +301,10 @@ char bhkConstraintChain::IsEqual(bhkConstraintChain* other /* src: GUESS (medium
 
 // sub_1410ece70  name: bhkConstraintChain::~bhkConstraintChain  // src: GUESS (confidence: high) (sets vptr, base dtor, tail-call to bhkConstraint dtor)
 // bhkConstraintChain dtor thunk: set vptr, base dtor, --counter, tail-call sub_141091830
-void** bhkConstraintChain::Destruct() {
+void** bhkConstraintChain::Destruct() noexcept {
     SKD_FN(1410ece70);
     (*(void**)this) = bhkConstraintChain_vftable;
-    try {
-        this->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    this->bhkSerializable::Kill();
     --g_bhkConstraint_Create_count;
     return (void**)bhkConstraint_dtor_91830(this);
 }

@@ -130,8 +130,8 @@ struct BSLODTriShape : public NiTriShape {
     unsigned char _pad_144[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD int SaveBinary_140f1b330(NiStream* kStream /* name src: FO4_PDB */); // sub_140f1b330
-    SKD_METHOD int RenderGeometry(NiStream* kStream /* name src: FO4_PDB */); // sub_140f1b3b0
+    SKD_METHOD void LoadBinary_140f1b330(NiStream* kStream /* name src: FO4_PDB */); // sub_140f1b330
+    SKD_METHOD void SaveBinary_140f1b3b0(NiStream* kStream /* name src: FO4_PDB */); // sub_140f1b3b0
     SKD_METHOD BSLODTriShape* Construct_140f1b4e0(NiSkinInstance* baseArg /* src: GUESS (low) */, const uint32_t* initData /* src: GUESS (medium) */); // sub_140f1b4e0
     SKD_METHOD BSLODTriShape* Construct_140f1b540();    // sub_140f1b540
     SKD_METHOD BSLODTriShape* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140f1b8c0

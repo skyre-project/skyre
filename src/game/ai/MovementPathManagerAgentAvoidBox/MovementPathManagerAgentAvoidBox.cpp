@@ -17,6 +17,7 @@
 #include "types/PathingStreamLoadGame.h"
 #include "global_names.h"  // global names
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "second_base.h"
 
 namespace {
 // Struct_14122f740_agentPtr: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -26,20 +27,6 @@ struct Struct_14122f740_agentPtr {
     unsigned int flags;                 // D0  src: GUESS (low)
     unsigned char _pad_D4[0x24];
     char* parameters;  // F8  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14122f840_this: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14122f840_this {
-    unsigned char ownerBytes[0x18];  // 00  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_14122f8f0_this_b: the fields this code uses; src: SHAPE (5 accesses, class not known)
-struct Struct_14122f8f0_this_b {
-    unsigned char ownerBytes[0x18];  // 00  src: GUESS (low)
 };
 }
 
@@ -83,15 +70,6 @@ static_assert(sizeof(Struct_14122f8f0_slot) == 0x10, "Struct_14122f8f0_slot layo
 }
 
 namespace {
-// Struct_14122f740_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14122f740_unk00 {
-    unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14122f740_unk00) == 0x38, "Struct_14122f740_unk00 layout");
-}
-
-namespace {
 // Struct_14122f840_outResult: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14122f840_outResult {
     unsigned char _pad_0[0x8];
@@ -99,15 +77,6 @@ struct Struct_14122f840_outResult {
     float radius;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14122f840_outResult) == 0x3C, "Struct_14122f840_outResult layout");
-}
-
-namespace {
-// Struct_14122f8f0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14122f8f0_this {
-    unsigned char _pad_0[0x18];
-    int state;  // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14122f8f0_this) == 0x1C, "Struct_14122f8f0_this layout");
 }
 
 namespace {
@@ -141,20 +110,6 @@ struct Struct_14122f370_sub38Ptr {
 static_assert(sizeof(Struct_14122f370_sub38Ptr) == 0x40, "Struct_14122f370_sub38Ptr layout");
 }
 
-namespace {
-// Struct_14122f740_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14122f740_a1 {
-    Struct_14122f740_unk00* unk00;  // 00
-    unsigned char _pad_8[0x14];
-    float deceleration;  // 1C  src: GUESS (low)
-    unsigned char _pad_20[0x58];
-    unsigned char lock[0x10];          // 78  src: GUESS (medium)
-    void* path;                        // 88  src: GUESS (low)
-    bool isPending;                         // 90  src: GUESS (low)
-    unsigned char _pad_91[0x7];
-};
-static_assert(sizeof(Struct_14122f740_a1) == 0x98, "Struct_14122f740_a1 layout");
-}
 extern "C" MovementPathManagerAgent* MovementPathManagerAgent_ctor(MovementPathManagerAgent* self);  // 1411d30f0
 extern "C" void BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" unsigned int* BSReadWriteLock_ctor(unsigned int* p);  // 140ce3230
@@ -401,26 +356,26 @@ __int64 MovementPathManagerAgentAvoidBox::ReleaseLock() {
 // locals: src: GUESS (confidence: medium) (named from their use)
 long long MovementPathManagerAgentAvoidBox::SetNewPath(void** agentPtr /* src: GUESS (medium) */) {
     SKD_FN(14122f740);
-    Struct_14122f740_a1* pathManager = (Struct_14122f740_a1*)this;
+    const WholeObject<MovementPathManagerAgentAvoidBox, 0x18> self(this);  // called through the IMovementPathManagerAgent part at 18
     long long result;
     if (bUseActorAvoidBox_Pathfinding) {
-        LockGuard g((char*)&pathManager->lock);
-        ((IMovementPathManagerAgent*)pathManager)->ClearPath();
+        LockGuard g((char*)&self->lock);
+        ((IMovementPathManagerAgent*)this)->ClearPath();
         char* parameters = ((Struct_14122f740_agentPtr*)(*agentPtr))->parameters;
         float deceleration;  // src: GUESS (confidence: high)
         if (parameters)
             deceleration = ((IMovementParameters*)parameters)->GetDeceleration();
         else
             deceleration = 2.0f;
-        pathManager->deceleration = deceleration;
-        pathManager->isPending = (((Struct_14122f740_agentPtr*)(*agentPtr))->flags & 0xc) != 8;
+        self->normalizedDeceleration = deceleration;
+        *(bool*)&self->canOpenDoors = (((Struct_14122f740_agentPtr*)(*agentPtr))->flags & 0xc) != 8;
         result = (long long)(*agentPtr);
         Struct_14122f740_v8* newPath = (Struct_14122f740_v8*)((Struct_14122f740_agentPtr*)(*agentPtr))->path;
-        Struct_14122f740_v9* unk88 = (Struct_14122f740_v9*)pathManager->path;
+        Struct_14122f740_v9* unk88 = (Struct_14122f740_v9*)self->lockData;
         if ((char*)newPath != (char*)unk88) {
             if (newPath)
                 _InterlockedIncrement((volatile long*)&newPath->refCount);
-            pathManager->path = newPath;
+            self->lockData = (PathingLockData*)newPath;
             if (unk88) {
                 unsigned r = _InterlockedExchangeAdd((volatile long*)&unk88->refCount, -1);
                 result = r;
@@ -436,18 +391,18 @@ long long MovementPathManagerAgentAvoidBox::SetNewPath(void** agentPtr /* src: G
 // sub_14122f840: flag-gated lock around sub_14122fb60; stores result, copies record and float on code 4.
 void MovementPathManagerAgentAvoidBox::PathManagerUpdate(long long request /* src: GUESS (low) */, int* outResult /* src: GUESS (medium) */) {
     SKD_FN(14122f840);
+    const WholeObject<MovementPathManagerAgentAvoidBox, 0x18> self(this);  // called through the IMovementPathManagerAgent part at 18
     *outResult = 0;
     if (bUseActorAvoidBox_Pathfinding) {
         // lock guards the record at unk78 while the callee runs
-        char* lockAddr = (char*)(uint32_t*)&((MovementPathManagerAgentAvoidBox*)&((Struct_14122f840_this*)this)[-1].ownerBytes[0])->lock;  // src: GUESS (medium)
+        char* lockAddr = (char*)&self->lock;  // src: GUESS (medium)
         BSReadWriteLock_LockForWrite((volatile unsigned long*)lockAddr);
         LockRel lockGuard = {lockAddr};  // src: GUESS (low)
-        // this-0x18 steps back from the IMovementPathManagerAgent subobject to the owner
-        int result = MovementPathManagerAgentAvoidBox_Update((char*)this - 0x18, request);  // src: GUESS (medium)
+        int result = MovementPathManagerAgentAvoidBox_Update((char*)self, request);  // src: GUESS (medium)
         *outResult = result;
         if (result == 4) {
             // code 4 carries a record copy and a float payload
-            BSPathingLocation_assign((Rec*)((Struct_14122f840_outResult*)outResult)->location, (const Rec*)(uint32_t*)&((MovementPathManagerAgentAvoidBox*)&((Struct_14122f840_this*)this)[-1].ownerBytes[0])->avoidBoxQueryLocationX);
+            BSPathingLocation_assign((Rec*)((Struct_14122f840_outResult*)outResult)->location, (const Rec*)&self->avoidBoxQueryLocationX);
             ((Struct_14122f840_outResult*)outResult)->radius = fDefaultAvoidBoxAvoidNodeRadius_Pathfinding;
         }
     }
@@ -457,16 +412,17 @@ void MovementPathManagerAgentAvoidBox::PathManagerUpdate(long long request /* sr
 // Releases the refcounted slots at self+0x80 and self+0x60 and unlocks self+0x78 when DAT_1420d49c8 is set.
 void MovementPathManagerAgentAvoidBox::ClearPath() {
     SKD_FN(14122f8f0);
+    const WholeObject<MovementPathManagerAgentAvoidBox, 0x18> self(this);  // called through the IMovementPathManagerAgent part at 18
     if (bUseActorAvoidBox_Pathfinding) {
-        Guard guard((char*)(uint32_t*)&((MovementPathManagerAgentAvoidBox*)&((Struct_14122f8f0_this_b*)this)[-1].ownerBytes[0])->lock);  // lock at +0x78 (unk78) (src: GUESS (low))
+        Guard guard((char*)&self->lock);  // lock at +0x78 (unk78) (src: GUESS (low))
         BSReadWriteLock_LockForWrite((volatile unsigned long*)guard.p);  // src: GUESS (low)
-        if (((Struct_14122f8f0_this*)this)->state == 1) {
+        if (self->state == 1) {
             if (MovementAvoidBoxManager_pInstance) {
-                if (!MovementAvoidBoxManager_RemoveOperation((char*)MovementAvoidBoxManager_pInstance, ((MovementPathManagerAgentAvoidBox*)&((Struct_14122f8f0_this_b*)this)[-1].ownerBytes[0])->operationId)) {
+                if (!MovementAvoidBoxManager_RemoveOperation((char*)MovementAvoidBoxManager_pInstance, self->operationId)) {
                     Out out;  // src: GUESS (low)
                     out.v3 = 0xFFFFFFFF;
                     out.v4 = 0;
-                    MovementAvoidBoxResultSignal_TryGet((char*)&((MovementPathManagerAgentAvoidBox*)&((Struct_14122f8f0_this_b*)this)[-1].ownerBytes[0])->avoidBoxResultSignal, (char*)&out);  // src: GUESS (low)
+                    MovementAvoidBoxResultSignal_TryGet((char*)&self->avoidBoxResultSignal, (char*)&out);  // src: GUESS (low)
                     if (out.v4) {
                         if (_InterlockedExchangeAdd((volatile long*)(out.v4)->unk08, -1) == 1)
                             ((PolymorphicObject*)out.v4)->DeletingDtor(1);
@@ -474,10 +430,10 @@ void MovementPathManagerAgentAvoidBox::ClearPath() {
                 }
             }
         }
-        ((Struct_14122f8f0_this*)this)->state = 0;
-        Struct_14122f8f0_slot* slot = (Struct_14122f8f0_slot*)((MovementPathManagerAgentAvoidBox*)&((Struct_14122f8f0_this_b*)this)[-1].ownerBytes[0])->lastDoor;  // src: GUESS (medium)
+        self->state = 0;
+        Struct_14122f8f0_slot* slot = (Struct_14122f8f0_slot*)self->lastDoor;  // src: GUESS (medium)
         if (slot) {
-            ((MovementPathManagerAgentAvoidBox*)&((Struct_14122f8f0_this_b*)this)[-1].ownerBytes[0])->lastDoor = 0;
+            self->lastDoor = 0;
             if (_InterlockedExchangeAdd((volatile long*)&slot->refCount, -1) == 1)
                 ((PolymorphicObject*)slot)->DeletingDtor(1);
         }

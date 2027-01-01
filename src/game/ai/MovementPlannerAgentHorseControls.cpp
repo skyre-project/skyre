@@ -7,6 +7,7 @@
 #include "types/PlayerControls.h"
 #include "types/PlayerCamera.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 extern "C" char DAT_141931508[];
 extern "C" char DAT_141931578[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -81,11 +82,11 @@ void* MovementPlannerAgentHorseControls::GetAgentType_1407a7fa0() {
 // input (PlayerControls 0x1431a5698 +0x24 / +0x28). Draft fk05 checked line by line against the retail asm (2026-11-26); it was a trap stub.
 void MovementPlannerAgentHorseControls::UpdateSmallDelta(void* a2, float* output /* src: GUESS (medium) */) {
     SKD_FN(1407a8060);
-    char* agent = (char*)this;
+    const WholeObject<MovementPlannerAgentHorseControls, 0x18> self(this);  // called through the IMovementPlannerAgent part at 18
     (void)a2;
     PlayerControls* g = PlayerControls_pInstance;
     if (!g->data.fovSlideMode) {
-        void* obj = *(void**)(agent - 8);
+        void* obj = self->movementState;
         Vec3 rot = {0.0f, 0.0f, 0.0f};
         (*(void (**)(void*, Vec3*))(*(char**)obj + 0x20))(obj, &rot);
 

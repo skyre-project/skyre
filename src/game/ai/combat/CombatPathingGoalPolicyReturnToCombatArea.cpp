@@ -1,12 +1,12 @@
 // CombatPathingGoalPolicyReturnToCombatArea: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathingGoalPolicyReturnToCombatArea.h
+#include "static_name_hash.h"
 #include "types/CombatPathingGoalPolicyReturnToCombatArea.h"
 #include <windows.h>
 #include <intrin.h>
 #include "types/NiRefObject.h"
 #include <string.h>
 #include <stdint.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 namespace {
 // Struct_1408c1950_srcBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -26,12 +26,6 @@ struct Struct_1408c1950_srcBytes {
 };
 static_assert(sizeof(Struct_1408c1950_srcBytes) == 0x38, "Struct_1408c1950_srcBytes layout");
 }
-extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
-extern "C" int DAT_143255550;
-extern "C" int DAT_14325554c;
-extern "C" unsigned int DAT_14369a278;
 extern "C" char str_1419626b0[];
 
 // sub_1408c1950  name: CombatPathingGoalPolicyReturnToCombatArea::operator=  // src: FO4_PDB (CombatPathingGoalPolicyReturnToCombatArea::operator=, grow rv6 G1)
@@ -68,20 +62,6 @@ void* CombatPathingGoalPolicyReturnToCombatArea::sub_1408c1950(void* src__p) {
 // static
 int CombatPathingGoalPolicyReturnToCombatArea::GetClassType() {
     SKD_FN(1408c22c0);
-    // Per-thread block indexed by a TLS slot; its epoch gates whether the cached id is current.
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    // DAT_143255550 is the guard/epoch word; DAT_14325554c holds the cached id.
-    if (CombatPathingGoalPolicyReturnToCombatArea_GetClassType_guard <= tlsBlock->initThreadEpoch)
-        return CombatPathingGoalPolicyReturnToCombatArea_GetClassType_static_int;
-    {
-        crt_Init_thread_header(&CombatPathingGoalPolicyReturnToCombatArea_GetClassType_guard);
-        if (CombatPathingGoalPolicyReturnToCombatArea_GetClassType_guard != -1)
-            return CombatPathingGoalPolicyReturnToCombatArea_GetClassType_static_int;
-        // Resolve the policy id from its name string, then publish it under the guard.
-        unsigned int policyId = 0;  // src: GUESS (medium)
-        BSCRC32_GenerateCRC_e2240(&policyId, str_CombatPathingGoalPolicyReturnToCombatArea, 0);
-        CombatPathingGoalPolicyReturnToCombatArea_GetClassType_static_int = policyId;
-        crt_Init_thread_footer(&CombatPathingGoalPolicyReturnToCombatArea_GetClassType_guard);
-        return CombatPathingGoalPolicyReturnToCombatArea_GetClassType_static_int;
-    }
+    static const unsigned type = BSCRC32_HashInline("CombatPathingGoalPolicyReturnToCombatArea");
+    return type;
 }

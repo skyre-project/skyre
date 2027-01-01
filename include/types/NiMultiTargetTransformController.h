@@ -148,9 +148,9 @@ struct NiMultiTargetTransformController : public NiInterpController {
     SKD_METHOD int Update(float* time /* src: GUESS (medium) */);           // sub_140f5db00
     SKD_METHOD char ResetTimeExtrema_140f5df30();       // sub_140f5df30
     SKD_METHOD long long ProcessClone(NiCloningProcess* kCloning /* name src: FO4_PDB */);           // sub_140f5e350
-    SKD_METHOD void AllocateStorage(unsigned short numInterps /* src: GUESS (high) */);            // sub_140f5e550
+    __declspec(noinline) void AllocateStorage(unsigned short numInterps /* src: GUESS (high) */);            // sub_140f5e550
     SKD_METHOD long long CopyMembers(NiMultiTargetTransformController* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */); // sub_140f5d710
-    SKD_METHOD void ClearInterpolators(long long unusedArg /* src: GUESS (high) */);   // sub_140f5e010
+    __declspec(noinline) void ClearInterpolators(long long unusedArg /* src: GUESS (high) */);   // sub_140f5e010
     SKD_METHOD __int64 ReAllocateStorage(unsigned short usCount /* name src: FO4_PDB */);        // sub_140f5e490
     static SKD_METHOD NiMultiTargetTransformController* CreateObject(); // sub_140f5d9a0
     SKD_METHOD unsigned short GetInterpolatorIndexFx_140f5dec0(const clib::BSFixedString* id); // sub_140f5dec0

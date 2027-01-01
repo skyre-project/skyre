@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -45,7 +46,7 @@ extern "C" long long sub_1403b2030(TESAnimGroup* self /* src: GUESS (medium) */,
             if (!fitsOld)
                 copyCount = self->soundCount;
             crt_memcpy(newData, oldData, 0x18LL * copyCount);
-            MemoryManager::Instance().Deallocate(oldData, false);
+            FreeGameBlock(oldData);
             for (unsigned int i = oldCount; i < self->soundCount; i++) {  // src: GUESS (medium)
                 long long k = 3LL * i;  // src: GUESS (medium)
                 *(unsigned long long*)((char*)self->sounds + k * 8 + 0x10) = 0;
@@ -69,7 +70,7 @@ extern "C" long long sub_1403b2030(TESAnimGroup* self /* src: GUESS (medium) */,
         }
     } else {
         Opaque_1403b0930_v69* data = (Opaque_1403b0930_v69*)self->sounds;  // src: GUESS (medium)
-        MemoryManager::Instance().Deallocate(data, false);
+        FreeGameBlock(data);
         self->sounds = 0;
     }
     return ret;  // src: GUESS (low)

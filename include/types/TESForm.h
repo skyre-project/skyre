@@ -315,7 +315,7 @@ struct TESForm : public BaseFormComponent {
     static SKD_METHOD void RegisterFormTable();         // sub_140213cd0
     SKD_METHOD int ComputeFilteredMatchWeight(InventoryChanges* args /* src: GUESS (medium) */, InventoryUtils__ItemFilter* visitor /* src: GUESS (medium) */); // sub_140240fe0
     SKD_METHOD int ModPlayerItemCount(int signedCount /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_14025e640
-    static SKD_METHOD unsigned GetNextAvailableID();    // sub_140273390
+    static __declspec(noinline) unsigned GetNextAvailableID();    // sub_140273390
     __declspec(noinline) void ResetSourceFiles();                 // sub_14028e2a0
     static SKD_METHOD void InitGlobalFormTable();       // sub_1402a17c0
     SKD_METHOD void BuildMapTexturePath(void* outPath__p); // sub_1402c40c0

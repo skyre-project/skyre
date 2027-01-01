@@ -4,6 +4,7 @@
 #include "types/TESAnimGroup.h"
 #include <intrin.h>
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_1403b0860_heapPtr20: an object the code only passes on; src: SHAPE (class not known)
@@ -42,10 +43,10 @@ TESAnimGroup* TESAnimGroup::DeletingDtor(unsigned int deleteFlags /* src: GUESS 
     SKD_FN(1403b2430);
     (*(void**)(this)) = TESAnimGroup_vftable;
     Opaque_1403b0860_heapPtr20* handleA = (Opaque_1403b0860_heapPtr20*)this->times;  // src: GUESS (medium) (field at +0x20 released first)
-    MemoryManager::Instance().Deallocate(handleA, false);
+    FreeGameBlock(handleA);
     this->times = 0;
     Opaque_1403b0860_heapPtr50* handleB = (Opaque_1403b0860_heapPtr50*)this->sounds;  // src: GUESS (medium) (field at +0x50 released second)
-    MemoryManager::Instance().Deallocate(handleB, false);
+    FreeGameBlock(handleB);
     this->sounds = 0;
     this->soundCount = 0;
     (*(void**)(this)) = NiRefObject_vftable;

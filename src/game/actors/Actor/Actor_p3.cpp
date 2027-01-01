@@ -1,6 +1,7 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
+#include "sneak_variable_name.h"
 #include "module_tls.h"
 #include "types/NiAVObject.h"
 #include "types/TESRace.h"
@@ -86,9 +87,6 @@ extern "C" void AIProcess_ReleaseHighProcessRefObject(AIProcess* a);  // 1407022
 extern "C" void SitSleepIdleHandlerHelper_SetActorSitSleepState(AIProcess* a, Actor* b, int c, int* d, int e);  // 1407246a0
 extern "C" void TESForm_SetHavokDeath(TESForm* self, unsigned char flag);  // 1401e5f50
 extern "C" void Actor_Repath(Actor* self);  // 1406b6a90
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void BSFixedString_Release_On_99700(void);  // 141799700
 static __forceinline char* TlsBlk() {
     return (char*)((void**)__readgsqword(0x58))[g_tls_index];
 }
@@ -221,8 +219,6 @@ TESPackage* Actor::GetPackage() {
 
 struct TESDataHandler;
 extern "C" clib::BSSpinLock DAT_143242780;  // held while an actor changes its process level
-extern "C" int DAT_1432432b8;  // guard of the static string
-extern "C" clib::BSFixedString DAT_1432432b0;  // "iIsInSneak"
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" void* DAT_1421a05d0;
 
@@ -290,11 +286,7 @@ __forceinline void LeaveHighProcess(Actor* actor) {
 }
 
 __forceinline void StopSneaking(Actor* actor) {
-    InitStaticOnce(&Actor_SetSneaking_guard, [] {
-        BSFixedString_ctor_b0f90((char**)&g_striIsInSneak, "iIsInSneak");
-        crt_atexit(BSFixedString_Release_On_99700);
-    });
-    IAnimationGraphManagerHolder_SetGraphVariableInt(actor, &g_striIsInSneak, 0);
+    IAnimationGraphManagerHolder_SetGraphVariableInt(actor, (const clib::BSFixedString*)SneakVariableName(), 0);
     ActorState_DoClearMoveModeBits(actor, kSneaking);
 }
 

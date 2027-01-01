@@ -9,16 +9,12 @@ struct Struct_1406313b0_self {
 };
 static_assert(sizeof(Struct_1406313b0_self) == 0x10, "Struct_1406313b0_self layout");
 }
-extern "C" void BGSCellNumericIDArrayMap_Clear(void* p);  // 1406313e0
+extern "C" void BGSCellNumericIDArrayMap_Clear(void* p) throw(...);  // 1406313e0
 extern "C" long long ElementArray_Clear(void* p);  // 140632490
 
-extern "C" long long sub_1406313b0(Struct_1406313b0_self* self /* src: GUESS (medium) */) {
-    try {
-        // sub_1406313e0 is ClearEntryTable, run on the object before the array is cleared.
-        BGSCellNumericIDArrayMap_Clear(self);
-    } catch (...) {
-        throw;
-    }
+extern "C" long long sub_1406313b0(Struct_1406313b0_self* self /* src: GUESS (medium) */) noexcept {
+    // sub_1406313e0 is ClearEntryTable, run on the object before the array is cleared.
+    BGSCellNumericIDArrayMap_Clear(self);
     // sub_140632490 is ElementArray::Clear, applied to the array at offset 8.
     return ElementArray_Clear(&self->elements);
 }

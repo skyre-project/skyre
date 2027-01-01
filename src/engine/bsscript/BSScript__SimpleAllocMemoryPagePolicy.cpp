@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <windows.h>
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_1414a3d60_lockHolder: an object the code only passes on; src: SHAPE (class not known)
@@ -191,7 +192,7 @@ void BSScript__SimpleAllocMemoryPagePolicy::Deallocate(unsigned** blockPtr /* sr
             blk = *blockPtr;
             if (blk) {
                 *blockPtr = nullptr;
-                MemoryManager::Instance().Deallocate(blk, false);
+                FreeGameBlock(blk);
             }
         }
     }

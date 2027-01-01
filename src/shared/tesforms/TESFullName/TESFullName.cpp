@@ -11,6 +11,7 @@
 #include "types/TESFile.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_140281350_fullName: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -106,14 +107,7 @@ extern "C" void BSFixedString_Release(void* p);  // 140eb1100
 extern "C" char vtbl_1417df548[];
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void* BGSLocalizedString_ctor_0d060(long long* out, const char* name);  // 14020d060
-extern "C" void crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BSFixedString_Release_On_3dc30(void);  // 14173dc30
-extern "C" int DAT_14219e558;
-extern "C" char DAT_14219e550[];
-extern "C" char DAT_141b58020[];
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" int DAT_14369a278;
 extern "C" char DAT_1420db9a8[];
@@ -167,18 +161,6 @@ struct TagScope_14036dd20 {
 };
 }
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
-namespace {
-// Struct_1401e8370_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401e8370_self {
-    unsigned char _pad_0[0x8];
-    unsigned char fullName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESFullName)
-    unsigned char unk10;                // 10
-    unsigned char _pad_11[0x1];
-    unsigned short unk12;  // 12
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1401e8370_self) == 0x18, "Struct_1401e8370_self layout");
-}
 extern "C" bool BGSLocalizedString_GetEquals(void* self, void* target);  // 14020d3d0
 
 // sub_1401e81f0  name: TESFullName::InitializeDataComponent  // src: COMMONLIB (vtable slot 0x1: void InitializeDataComponent() override)
@@ -188,17 +170,8 @@ void TESFullName::InitializeDataComponent() {
     SKD_FN(1401e81f0);
     // allocation tag is overridden for the call and restored before returning
     AutoMemContext tag(MC_GAME_FORMS);
-    if (TESNPC_InitializeData_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&TESNPC_InitializeData_guard);
-        if (TESNPC_InitializeData_guard == -1) {
-            // one-time init of the default name string, guarded by DAT_14219e558
-            BGSLocalizedString_ctor_0d060((long long*)g_BGSLocalizedString, str_Empty_19);
-            // register the teardown for the default string with atexit
-            crt_atexit(BSFixedString_Release_On_3dc30);
-            crt_Init_thread_footer(&TESNPC_InitializeData_guard);
-        }
-    }
-    Opaque_1401e81f0_result* result = (Opaque_1401e81f0_result*)BSFixedString_assign_b11e0((char**)&this->fullName, (char**)g_BGSLocalizedString);  // src: GUESS (medium)
+    BGSLocalizedString* emptyText = QEmptyString<BGSLocalizedString>();
+    Opaque_1401e81f0_result* result = (Opaque_1401e81f0_result*)BSFixedString_assign_b11e0((char**)&this->fullName, (char**)emptyText);  // src: GUESS (medium)
     return;
 }
 
@@ -322,10 +295,9 @@ __int64 TESFullName::LoadWithAllocTag(__int64 arg /* src: GUESS (low) */) {
 // body: MUDCRAB (unmapped/support/FreeFunction_1e8370.cpp)
 bool TESFullName::CompareComponent(BaseFormComponent* form /* src: GUESS (medium) */) {
     SKD_FN(1401e8370);
-    Struct_1401e8370_self* self /* src: GUESS (medium) */ = (Struct_1401e8370_self*)this;
     bool different = true;
     if (TESFullName* component = (TESFullName*)RTDynamicCast_a97da(form, 0, BaseFormComponent_TypeDescriptor, TESFullName_TypeDescriptor, 0)) {  // src: GUESS (high)
-        different = !BGSLocalizedString_GetEquals(&self->fullName, (char*)component->GetFullName());
+        different = !BGSLocalizedString_GetEquals(&this->fullName, (char*)component->GetFullName());
     }
     return different;
 }

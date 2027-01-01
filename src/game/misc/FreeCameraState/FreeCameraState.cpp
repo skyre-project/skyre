@@ -15,24 +15,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "ni_math.h"
-
-namespace {
-// Struct_1408f5e30_this: the part of an object this function uses; src: SHAPE (a view, used as FreeCameraState by the code it comes from or goes to, field names from there)
-struct Struct_1408f5e30_this {
-    unsigned char _pad_0[0x20];
-    unsigned char __vftable_PlayerInputHandler_[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408f5e30_this) == 0x28, "Struct_1408f5e30_this layout");
-}
-
-namespace {
-// Struct_1408f6170_outer: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408f6170_outer {
-    unsigned char _pad_0[0x48];
-    float zUpDown;  // 48  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408f6170_outer) == 0x4C, "Struct_1408f6170_outer layout");
-}
+#include "second_base.h"
 
 namespace {
 // Struct_1408f6170_sourceObj: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -187,7 +170,7 @@ void FreeCameraState::Begin() {
 void FreeCameraState::End() {
     SKD_FN(1408f5ed0);
     if (PlayerControls_pInstance) {
-        char* playerInputHandler = (char*)((Struct_1408f5e30_this*)this)->__vftable_PlayerInputHandler_;  // src: GUESS (medium) (subobject at +0x20, __vftable_PlayerInputHandler_)
+        char* playerInputHandler = (char*)&this->__vftable_PlayerInputHandler_;  // src: GUESS (medium) (subobject at +0x20, __vftable_PlayerInputHandler_)
         if (!this) playerInputHandler = 0;
         PlayerControls_pInstance->UpdateHandlerList(playerInputHandler);
     }
@@ -249,46 +232,45 @@ unsigned int FreeCameraState::CanProcess(void* event /* src: COMMONLIB (CanProce
 // Type-keyed dispatch on a vtable-provided key: writes fields of a1 from a2 and returns a char.
 char FreeCameraState::ProcessButton(char* sourceObj /* src: GUESS (low) */) {
     SKD_FN(1408f6170);
-    // `this` is the PlayerInputHandler sub-object at +0x20 (retail: FreeCameraState's vtable for PlayerInputHandler, slot 0x6); the object is `outer`
-    FreeCameraState* outer = reinterpret_cast<FreeCameraState*>(reinterpret_cast<char*>(this) - 0x20);
+    const WholeObject<FreeCameraState, 0x20> self(this);  // called through the PlayerInputHandler part at 20
     s64* eventData = (s64*)(*(void* (**)(void*))(*(char**)sourceObj + 0x10))(sourceObj);  // src: GUESS (low)
     long long key = *eventData;  // src: GUESS (low)
     unsigned long long result = (unsigned long long)eventData;  // src: GUESS (low)
     if (key == ((long long)g_strCameraZDown)) {
-        ((Struct_1408f6170_outer*)outer)->zUpDown = -((Struct_1408f6170_sourceObj*)sourceObj)->pressure;
+        self->zUpDown[1] = -((Struct_1408f6170_sourceObj*)sourceObj)->pressure;
     } else if (key == ((long long)g_strCameraZUp)) {
         unsigned int t = *(unsigned int*)&((Struct_1408f6170_sourceObj*)sourceObj)->pressure;  // src: GUESS (low)
-        *(unsigned int*)&outer->zUpDown = t;
+        *(unsigned int*)&self->zUpDown[0] = t;
         result = t;
     } else {
         UserEvents* mgr = g_pUserEvents;  // src: GUESS (low)
         if (key == (long long)mgr->run.data) {
             if (((Struct_1408f6170_sourceObj*)sourceObj)->pressure == 0.0f && ((Struct_1408f6170_sourceObj*)sourceObj)->heldSeconds >= 0.0f) {
-                *(unsigned char*)&outer->useRunSpeed = 0;
+                self->useRunSpeed = 0;
                 result = 0;
             } else {
-                *(unsigned char*)&outer->useRunSpeed = 1;
+                self->useRunSpeed = 1;
                 result = 1;
             }
         } else if (key == ((long long)g_strWorldZUp)) {
             if (((Struct_1408f6170_sourceObj*)sourceObj)->pressure == 0.0f && ((Struct_1408f6170_sourceObj*)sourceObj)->heldSeconds >= 0.0f) {
-                outer->verticalDirection = 0;
+                self->verticalDirection = 0;
                 result = 0;
             } else {
-                outer->verticalDirection = 1;
+                self->verticalDirection = 1;
                 result = 1;
             }
         } else if (key == ((long long)g_strWorldZDown)) {
             if (((Struct_1408f6170_sourceObj*)sourceObj)->pressure == 0.0f && ((Struct_1408f6170_sourceObj*)sourceObj)->heldSeconds >= 0.0f) {
-                *(unsigned short*)&outer->verticalDirection = 0;
+                self->verticalDirection = 0;
                 result = 0;
             } else {
-                *(unsigned short*)&outer->verticalDirection = 0xFFFF;
+                self->verticalDirection = 0xFFFF;
                 result = 0xFF;
             }
         } else if (key == ((long long)g_strLockToZPlane) && ((Struct_1408f6170_sourceObj*)sourceObj)->pressure != 0.0f && ((Struct_1408f6170_sourceObj*)sourceObj)->heldSeconds == 0.0f) {
-            unsigned char b = (*(unsigned char*)&outer->lockToZPlane == 0);  // src: GUESS (low)
-            *(unsigned char*)&outer->lockToZPlane = b;
+            unsigned char b = (self->lockToZPlane == 0);  // src: GUESS (low)
+            *(unsigned char*)&self->lockToZPlane = b;
             result = b;
         }
     }

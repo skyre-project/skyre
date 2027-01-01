@@ -129,18 +129,6 @@ struct Struct_140745200_this_el_b {
 }
 
 namespace {
-// Struct_14075eb40_obj_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_14075eb40_obj_b {
-    void* unk00;  // 00
-    unsigned char _pad_8[0xC4];
-    unsigned int actorStateFlags;  // CC  src: GUESS (low)
-    unsigned char _pad_D0[0x28];
-    char* currentProcess;                        // F8  src: GUESS (low) (field of PlayerCharacter)
-    unsigned char _pad_100[0x1B8];      // 100
-};
-}
-
-namespace {
 // Struct_140777c00_GetCurrentWeapon: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140777c00_GetCurrentWeapon {
     unsigned char _pad_0[0x19D];
@@ -408,14 +396,6 @@ struct Struct_1407553e0_heldRef {
 static_assert(sizeof(Struct_1407553e0_heldRef) == 0x30, "Struct_1407553e0_heldRef layout");
 }
 
-namespace {
-// Struct_140761050_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140761050_self {
-    unsigned char _pad_0[0x8C8];
-    void* extraRef;  // 8C8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140761050_self) == 0x8D0, "Struct_140761050_self layout");
-}
 struct ProcessLists;
 struct TESWaterSystem;
 
@@ -676,6 +656,7 @@ extern "C" PlayerControls* DAT_1431a5698;
 extern "C" unsigned int DAT_1431a56a0;
 extern "C" char* DAT_1431a5720;
 #include "types/BGSLoadedReferenceCollection.h"
+#include "second_base.h"
 extern "C" char* DAT_1431a5730;
 extern "C" char* DAT_1431df410;
 extern "C" int DAT_143230774;
@@ -2918,55 +2899,51 @@ unsigned PlayerCharacter::AddPerk(BGSPerk* perk /* src: GUESS (high) */, unsigne
 // Keyed-list insert: refcount existing entry for a2 in a1+0x4F0 array, else append; then scan a1+0x4D8 and notify via sub_140761800 if absent.
 void PlayerCharacter::ApplyTemporaryPerk(BGSPerk* perk /* src: GUESS (high) (name from vtable prototype) */) {
     SKD_FN(14075bc40);
-    try {
-        if (!perk)
-            return;
-        Struct_14075bc40_newEntry* refEntries = (Struct_14075bc40_newEntry*)&this->standingStonePerks;  // src: GUESS (medium) (array slot at +0x4F0)
-        unsigned entryCount = (*(clib::BSTArray<uint32_t>*)(&this->standingStonePerks.capacity)).capacity;  // src: GUESS (medium) (capacity of +0x4F0 array)
-        if (entryCount) {
-            Struct_140750450_cur* entry = (Struct_140750450_cur*)refEntries->perk;  // src: GUESS (medium) (scan cursor over refcounted entries)
-            char* entryEnd = (char*)entry + 0x10 * (unsigned long long)entryCount;  // src: GUESS (high) (end of scan)
-            while ((char*)entry != entryEnd) {
-                if (*(void**)entry == (void*)perk) {
-                    ++entry->instanceState;  // bump refcount of existing entry
-                    return;
-                }
-                ++entry;
+    if (!perk)
+        return;
+    Struct_14075bc40_newEntry* refEntries = (Struct_14075bc40_newEntry*)&this->standingStonePerks;  // src: GUESS (medium) (array slot at +0x4F0)
+    unsigned entryCount = (*(clib::BSTArray<uint32_t>*)(&this->standingStonePerks.capacity)).capacity;  // src: GUESS (medium) (capacity of +0x4F0 array)
+    if (entryCount) {
+        Struct_140750450_cur* entry = (Struct_140750450_cur*)refEntries->perk;  // src: GUESS (medium) (scan cursor over refcounted entries)
+        char* entryEnd = (char*)entry + 0x10 * (unsigned long long)entryCount;  // src: GUESS (high) (end of scan)
+        while ((char*)entry != entryEnd) {
+            if (*(void**)entry == (void*)perk) {
+                ++entry->instanceState;  // bump refcount of existing entry
+                return;
             }
+            ++entry;
         }
-        AllocFunctor allocator;  // src: GUESS (medium) (allocator functor passed to sub_140ce0a20)
-        allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocator.p = refEntries;
-        unsigned newIndex = BSTArrayBase_AddUninitialized((unsigned*)((void**)refEntries + 2), (IAllocatorFunctor*)&allocator, refEntries->refCount, 0x10);  // src: GUESS (medium) (index of appended slot)
-        if (newIndex != 0xFFFFFFFFu) {
-            Struct_14075bc40_newEntry* newEntry = &((Struct_14075bc40_newEntry*)refEntries->perk)[(unsigned long long)newIndex];  // src: GUESS (medium) (freshly appended entry)
-            newEntry->perk = perk;
-            newEntry->refCount = 1;  // initial refcount
-        }
-        unsigned matchIndex = 0xFFFFFFFFu;  // src: GUESS (low) (index of perk in standing-stone list)
-        unsigned standingCount = (*(clib::BSTArray<BGSPerk*>*)(&this->perks.capacity)).capacity;  // src: GUESS (low) (element count of +0x4D8 list)
-        unsigned scanIndex = 0;  // src: GUESS (low) (loop counter over +0x4D8 list)
-        if (standingCount) {
-            while (1) {
-                unsigned prevIndex = scanIndex;  // src: GUESS (low)
+    }
+    AllocFunctor allocator;  // src: GUESS (medium) (allocator functor passed to sub_140ce0a20)
+    allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocator.p = refEntries;
+    unsigned newIndex = BSTArrayBase_AddUninitialized((unsigned*)((void**)refEntries + 2), (IAllocatorFunctor*)&allocator, refEntries->refCount, 0x10);  // src: GUESS (medium) (index of appended slot)
+    if (newIndex != 0xFFFFFFFFu) {
+        Struct_14075bc40_newEntry* newEntry = &((Struct_14075bc40_newEntry*)refEntries->perk)[(unsigned long long)newIndex];  // src: GUESS (medium) (freshly appended entry)
+        newEntry->perk = perk;
+        newEntry->refCount = 1;  // initial refcount
+    }
+    unsigned matchIndex = 0xFFFFFFFFu;  // src: GUESS (low) (index of perk in standing-stone list)
+    unsigned standingCount = (*(clib::BSTArray<BGSPerk*>*)(&this->perks.capacity)).capacity;  // src: GUESS (low) (element count of +0x4D8 list)
+    unsigned scanIndex = 0;  // src: GUESS (low) (loop counter over +0x4D8 list)
+    if (standingCount) {
+        while (1) {
+            unsigned prevIndex = scanIndex;  // src: GUESS (low)
+            if (matchIndex != 0xFFFFFFFFu)
+                break;
+            unsigned curIndex = scanIndex++;  // src: GUESS (low)
+            matchIndex = prevIndex;
+            if (((void**)this->perks.data)[curIndex] != (void*)perk)
+                matchIndex = 0xFFFFFFFFu;
+            if (scanIndex >= standingCount) {
                 if (matchIndex != 0xFFFFFFFFu)
-                    break;
-                unsigned curIndex = scanIndex++;  // src: GUESS (low)
-                matchIndex = prevIndex;
-                if (((void**)this->perks.data)[curIndex] != (void*)perk)
-                    matchIndex = 0xFFFFFFFFu;
-                if (scanIndex >= standingCount) {
-                    if (matchIndex != 0xFFFFFFFFu)
-                        return;
-                    goto LABEL_16;
-                }
+                    return;
+                goto LABEL_16;
             }
-        } else {
-        LABEL_16:
-            this->AddPerkImpl(perk, true);
         }
-    } catch (...) {
-        throw;
+    } else {
+    LABEL_16:
+        this->AddPerkImpl(perk, true);
     }
 }
 
@@ -2995,7 +2972,7 @@ float PlayerCharacter::CheckClampDamageModifier(int actorValue /* src: GUESS (me
 // sub_14075eb40: ref-release + state-flag dispatcher over a1 (object) and a2 (state record {ptr,bool}).
 long long PlayerCharacter::ProcessEvent(MenuOpenCloseEvent* state /* src: GUESS (medium) */) {
     SKD_FN(14075eb40);
-    PlayerCharacter* obj /* src: GUESS (low) */ = this;
+    const WholeObject<PlayerCharacter, 0x2B8> self(this);  // called through the BSTEventSink<MenuOpenCloseEvent> part at 2B8
     char* smartRef = 0;  // src: GUESS (medium) out-param of GetSmartPointer
     Actor* ref;  // src: GUESS (low) [retyped ref -> Actor: GUESS (confidence: medium), read off the code]
     InterfaceStrings* formTable;  // src: GUESS (medium) global table, compared against form vtbl slots
@@ -3023,19 +3000,19 @@ L10:
         return 0;
     }
     if (stateForm == (char*)formTable->loadingMenu.data) {
-        sub_140700d80(((Struct_14075eb40_obj_b*)obj)[-1].currentProcess, /* retail: mov rcx,[rdi-0x1c0] */ (char*)(long long)(state->opening == 0));
+        sub_140700d80((char*)self->currentProcess, /* retail: mov rcx,[rdi-0x1c0] */ (char*)(long long)(state->opening == 0));
         return 0;
     }
-    if (((*(unsigned char*)&obj->sitHeadingDelta) & 0x20) == 0 || state->opening ||
+    if (((unsigned char)self->playerFlags.escaping & 0x20) == 0 || state->opening ||
         ((Struct_140745200_DAT_14219e5c0*)UI_pInstance)->numPausesGame != 0) {
         if (stateForm == (char*)formTable->tweenMenu.data || stateForm == (char*)formTable->containerMenu.data) {
             if (!state->opening)
-                *(unsigned char*)&obj->playerMapMarker |= 2;
+                *(unsigned char*)&self->playerFlags.goToJailQueued |= 2;
         }
         return 0;
     }
-    ((void (*)(void*, char*))(*(const PlayerCharacter_vtbl**)&((Struct_14075eb40_obj_b*)obj)[-1].unk00)->OnItemEquipped)((char*)obj - 0x2b8, (char*)(long long)((*(unsigned*)&((Struct_14075eb40_obj_b*)obj)[-1].actorStateFlags & 0xe0u) >= 0x60));
-    (*(unsigned char*)&obj->sitHeadingDelta) &= 0xdf;
+    ((void (*)(void*, char*))(*(const PlayerCharacter_vtbl**)self)->OnItemEquipped)(self, (char*)(long long)((self->actorState2.weaponState & 0xe0u) >= 0x60));
+    *(unsigned char*)&self->playerFlags.escaping &= 0xdf;
     return 0;
 }
 
@@ -3043,20 +3020,20 @@ L10:
 // Dispatches on the object at *a2 (type 2): optional init, then two lookups feeding callbacks and a final flag-based call.
 void PlayerCharacter::PostCreateAnimationGraphManager(long long* animGraphMgr /* src: GUESS (high) */) {
     SKD_FN(140760f50);
-    PlayerCharacter* self = (PlayerCharacter*)this;
-    Actor_PostCreateAnimationGraphManager((char*)self, animGraphMgr);
+    const WholeObject<PlayerCharacter, 0x38> self(this);  // called through the IAnimationGraphManagerHolder part at 38
+    Actor_PostCreateAnimationGraphManager((char*)this, animGraphMgr);
     Struct_140765930* actor = (Struct_140765930*)*animGraphMgr;  // src: GUESS (medium)
     if (actor && actor->unk50 == 2) {
         Struct_140765930* actorAgain = (Struct_140765930*)*animGraphMgr;  // src: GUESS (medium)
         // Initialise the actor's sub-state once when its field at +0xb0 is zero and the self flag is clear.
-        if (actor->unkB0 == 0 && !(((char*)&self->bowDrawTimers.capacity)[3] & 1)) {
+        if (actor->unkB0 == 0 && !((char)self->playerFlags.attemptedYieldInCurrentCombat & 1)) {
             BSAnimationGraphManager_SetActiveGraph((char*)actor, 1);
             actorAgain = (Struct_140765930*)*animGraphMgr;
         }
         unsigned idx = ((unsigned)actorAgain->unkB0 - 1) & 1;  // src: GUESS (low)
         Opaque_140760f50_slot* slot = nullptr;  // src: GUESS (low)
         if (AnimationSystemUtils_GetEventSourcePointerFromGraph(animGraphMgr, idx, (long long*)&slot)) {
-            unsigned long long itemArg = ((char*)self - 0x38 == 0) ? 0ULL : (unsigned long long)(&this->refScale);  // src: GUESS (low)
+            unsigned long long itemArg = ((char*)self == 0) ? 0ULL : (unsigned long long)&static_cast<BSTEventSinkT<BSTransformDeltaEvent>&>(*self);  // src: GUESS (low)
             BSTEventSource_UnregisterSink_c3a50((char*)slot, itemArg);
         }
         slot = nullptr;
@@ -3075,13 +3052,13 @@ void PlayerCharacter::PostCreateAnimationGraphManager(long long* animGraphMgr /*
 char PlayerCharacter::PopulateGraphNodesToTarget(Opaque_1402fd4f0_nodes__p* arNodeToAnimateA /* name src: FO4_PDB */) {
     clib::BSScrapArray<void>* nodes = (clib::BSScrapArray<void>*)arNodeToAnimateA;
     SKD_FN(140761050);
-    Struct_140761050_self* self /* src: GUESS (medium) */ = (Struct_140761050_self*)this;
+    const WholeObject<PlayerCharacter, 0x38> self(this);  // called through the IAnimationGraphManagerHolder part at 38
     void* allocDesc[2];  // src: GUESS (low) allocator functor for the reserve call
     allocDesc[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     allocDesc[1] = nodes;
     BSTArrayBase_SetAllocSize(&nodes->size, (void***)allocDesc, nodes->capacity, 2, 8);
-    char baseResult = TESObjectREFR_PopulateGraphNodesToTarget((char*)self, (char*)nodes);  // src: GUESS (high) return value of base PopulateGraphNodesToTarget
-    volatile long* extraRef = (volatile long*)self->extraRef;  // src: GUESS (medium) refcounted object held at +0x8C8
+    char baseResult = TESObjectREFR_PopulateGraphNodesToTarget((char*)this, (char*)nodes);  // src: GUESS (high) return value of base PopulateGraphNodesToTarget
+    volatile long* extraRef = (volatile long*)self->firstPerson3D;  // src: GUESS (medium) refcounted object held at +0x8C8
     if (!extraRef)
         return baseResult;  // src: GUESS (low)
     NiRefObject* savedRef = (NiRefObject*)extraRef;  // src: GUESS (medium) kept alive across the array append

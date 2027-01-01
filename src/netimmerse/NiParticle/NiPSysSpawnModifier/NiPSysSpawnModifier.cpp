@@ -89,7 +89,7 @@ NiObject* NiPSysSpawnModifier::CreateClone(void* aw3__p /* src: GUESS (low) */) 
 }
 
 // sub_140fb9260  name: NiPSysSpawnModifier::LoadBinary  // src: FO4_PDB (NiPSysSpawnModifier::LoadBinary, vttail_end sim 0.66)
-void NiPSysSpawnModifier::SaveBinary_140fb9260(NiStream* stream /* src: GUESS (medium) */) {
+void NiPSysSpawnModifier::LoadBinary_140fb9260(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fb9260);
 
     this->NiPSysModifier::LoadBinary(stream);
@@ -112,7 +112,6 @@ void NiPSysSpawnModifier::SaveBinary_140fb9260(NiStream* stream /* src: GUESS (m
 }
 
 // sub_140fb9430  name: NiPSysSpawnModifier::SaveBinary  // src: LE_MAP (?SaveBinary@NiPSysSpawnModifier@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_140fb9430: init pass over a1 fields via a2->0x2a0 vtable write/accumulate sequence
 void NiPSysSpawnModifier::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140fb9430);
     int elemSize;  // src: GUESS (low)

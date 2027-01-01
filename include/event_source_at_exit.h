@@ -5,9 +5,9 @@
 // Not together with bst_array.h: there the same calls can throw, and here they can't.
 #pragma once
 #include <intrin.h>
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* array);  // 140ce0ed0
-extern "C" void BSTArrayBase_dtor_e0ca0(void* base);            // 140ce0ca0: BSTArrayBase::~BSTArrayBase
-extern "C" void BSTArrayHeapAllocator_dtor(void* allocator);    // 140ce0f30: BSTArrayHeapAllocator::~BSTArrayHeapAllocator
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* array) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayBase_dtor_e0ca0(void* base) throw(...);            // 140ce0ca0: BSTArrayBase::~BSTArrayBase
+extern "C" void BSTArrayHeapAllocator_dtor(void* allocator) throw(...);    // 140ce0f30: BSTArrayHeapAllocator::~BSTArrayHeapAllocator
 
 namespace event_source {
 struct SinkArrayAtExit {
@@ -16,14 +16,13 @@ struct SinkArrayAtExit {
     unsigned int pad0C;     // 0C
     unsigned int size;      // 10
     unsigned int pad14;     // 14
-    __forceinline void Destroy() {
+    __forceinline void Destroy() noexcept {
         if (data) {
             BSTArrayHeapAllocator_Deallocate(this);
             size = 0;
         }
         BSTArrayBase_dtor_e0ca0(&size);
         BSTArrayHeapAllocator_dtor(this);
-        __nop();  // the original has one after each list; what it was in the source isn't known
     }
 };
 // the front of a BSTEventSource
@@ -32,8 +31,7 @@ struct SourceAtExit {
     SinkArrayAtExit pendingRegisters;    // 18
     SinkArrayAtExit pendingUnregisters;  // 30
 };
-// The caller puts this inside try { } catch (...) { throw; }: the original has exception data around the whole.
-__forceinline void DestroyAtExit(SourceAtExit& source) {
+__forceinline void DestroyAtExit(SourceAtExit& source) noexcept {
     source.pendingUnregisters.Destroy();
     source.pendingRegisters.Destroy();
     source.sinks.Destroy();

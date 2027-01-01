@@ -3,48 +3,11 @@
 #include <intrin.h>
 #include "types/NiRefObject.h"
 #include "types/_nested.h"
+#include "ni_pointer.h"
 
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c: _Init_thread_header
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac: _Init_thread_footer
-extern "C" int crt_atexit(void (*function)());  // 1415a7930: atexit
-extern "C" void ReleaseGlobalRefObject_b1d80();  // 1417b1d80: the destructor of the empty pointer below
 extern "C" void NiTArray_NiPointer_NiTNewInterface_SetSize(void* array, unsigned capacity);  // 1402d6180: NiTObjectArray::SetSize
-extern "C" NiRefObject* DAT_14331c4d8;                // the empty pointer that marks a free slot, a function-local static
-extern "C" int DAT_14331c4e0;                         // its guard
-extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace ni {
-
-// src: FO4_PDB (NiPointer)
-template <class T> struct Pointer {
-    T* object;
-
-    __forceinline Pointer(T* object_ = nullptr) : object(object_) { AddReference(); }
-    __forceinline Pointer(const Pointer& other) : object(other.object) { AddReference(); }
-    __forceinline ~Pointer() { Release(object); }
-    __forceinline Pointer& operator=(const Pointer& other)
-    {
-        T* const previous = object;
-        if (previous != other.object) {
-            object = other.object;
-            AddReference();
-            Release(previous);
-        }
-        return *this;
-    }
-
-private:
-    __forceinline void AddReference()
-    {
-        if (object)
-            _InterlockedIncrement((volatile long*)&object->_refCount);
-    }
-    static __forceinline void Release(T* object)
-    {
-        if (object && _InterlockedDecrement((volatile long*)&object->_refCount) == 0)
-            object->DeleteThis();
-    }
-};
 
 // src: FO4_PDB (NiTObjectArray); the same layout as clib::NiTArray
 template <class T> struct ObjectArray {
@@ -57,17 +20,11 @@ template <class T> struct ObjectArray {
 };
 static_assert(sizeof(ObjectArray<NiRefObject>) == 0x18, "ObjectArray layout");
 
-static __forceinline NiRefObject* EmptySlot()
+// the empty pointer that marks a free slot; a static of the one function, shared by every place it was inlined into
+__forceinline NiRefObject* EmptySlot()
 {
-    if (DAT_14331c4e0 > _Init_thread_epoch) {
-        crt_Init_thread_header(&DAT_14331c4e0);
-        if (DAT_14331c4e0 == -1) {
-            DAT_14331c4d8 = nullptr;
-            crt_atexit(ReleaseGlobalRefObject_b1d80);
-            crt_Init_thread_footer(&DAT_14331c4e0);
-        }
-    }
-    return DAT_14331c4d8;
+    static Pointer<NiRefObject> empty;
+    return empty.object;
 }
 
 template <class T> static __forceinline void SetAt(ObjectArray<T>& array, unsigned index, const Pointer<T>& value)

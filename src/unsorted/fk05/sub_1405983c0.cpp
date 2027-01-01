@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 struct BSStr {
@@ -48,7 +49,7 @@ struct FreeGuard {
     char* p;
     __forceinline ~FreeGuard() {
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };

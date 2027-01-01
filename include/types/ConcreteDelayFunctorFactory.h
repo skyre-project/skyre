@@ -45,7 +45,7 @@ struct ConcreteDelayFunctorFactory {
     SKD_METHOD __int64 Create_AddItemFunctor(__int64* refSlot /* src: GUESS (medium) (holds refcounted pointer) */); // sub_140a4fa90
     __declspec(noinline) ConcreteDelayFunctorFactory* DeletingDtor_AddItemFunctor(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140a4fb80
     __declspec(noinline) ConcreteDelayFunctorFactory* DeletingDtor_RemoveItemFunctor(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140a4fd50
-    SKD_METHOD void Create_MoveToFunctor(void** slot /* src: GUESS (medium) */); // sub_140a4fe30
+    __declspec(noinline) void Create_MoveToFunctor(void** slot /* src: GUESS (medium) */); // sub_140a4fe30
     SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_MoveToFunctor(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140a4ff20
     SKD_METHOD __int64 Create_MoveToOwnEditorLocFunctor(char** slot /* src: GUESS (high) */); // sub_140a50000
     SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_MoveToOwnEditorLocFunctor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept; // sub_140a500e0
@@ -57,7 +57,7 @@ struct ConcreteDelayFunctorFactory {
     SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_DisableFunctor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept; // sub_140a50660
     SKD_METHOD long long Create_DeleteFunctor(void** slot /* src: GUESS (medium) */); // sub_140a50740
     SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_DeleteFunctor(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140a50820
-    SKD_METHOD void Create_NonLatentDeleteFunctor(void** slot /* src: GUESS (medium) */); // sub_140a50900
+    __declspec(noinline) void Create_NonLatentDeleteFunctor(void** slot /* src: GUESS (medium) */); // sub_140a50900
     SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_NonLatentDeleteFunctor(unsigned int flags /* src: GUESS (medium) (bit 0 selects the deleting path) */) noexcept; // sub_140a509e0
     SKD_METHOD long long Create_SetPositionFunctor(void** slot /* src: GUESS (medium) */); // sub_140a50ac0
     SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_SetPositionFunctor(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140a50bb0

@@ -17,27 +17,23 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a /* src: GUESS (low) */);  //
 extern "C" long long DownloadAll_SetCallbacks(void* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */, void* c /* src: GUESS (low) */);  // 140605bc0
 extern "C" long long DAT_143220818;
 
-extern "C" DownloadAll* sub_140605670(DownloadAll* self /* src: GUESS (high) */) {
+extern "C" DownloadAll* sub_140605670(DownloadAll* self /* src: GUESS (high) */) throw(...) {
     struct Frame {
         char scratchA[56];  // src: GUESS (medium) stack buffer passed to sub_140605bc0
         s64 fieldA;  // src: GUESS (low) zeroed before the call
         char scratchB[56];  // src: GUESS (medium) stack buffer passed to sub_140605bc0
         s64 fieldB;  // src: GUESS (low) zeroed before the call
     };
-    try {
-        Frame f;  // src: GUESS (low) local frame for the scratch buffers
-        g_pDownloadAll = (long long)self;
-        self->finishedCallback = nullptr;
-        self->itemCallback = nullptr;
-        self->unkA0 = 0;
-        Struct_140605670_member* member = (Struct_140605670_member*)&self->unkA8[0];  // src: GUESS (medium) sub-object at +0xa8
-        BSTArrayHeapAllocator_ctor(member);
-        BSTArrayBase_ctor(&member->count);
-        f.fieldA = 0;
-        f.fieldB = 0;
-        DownloadAll_SetCallbacks(self, f.scratchB, f.scratchA);  // src: GUESS (low)
-        return self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    Frame f;  // src: GUESS (low) local frame for the scratch buffers
+    g_pDownloadAll = (long long)self;
+    self->finishedCallback = nullptr;
+    self->itemCallback = nullptr;
+    self->unkA0 = 0;
+    Struct_140605670_member* member = (Struct_140605670_member*)&self->unkA8[0];  // src: GUESS (medium) sub-object at +0xa8
+    BSTArrayHeapAllocator_ctor(member);
+    BSTArrayBase_ctor(&member->count);
+    f.fieldA = 0;
+    f.fieldB = 0;
+    DownloadAll_SetCallbacks(self, f.scratchB, f.scratchA);  // src: GUESS (low)
+    return self;  // src: GUESS (low)
 }

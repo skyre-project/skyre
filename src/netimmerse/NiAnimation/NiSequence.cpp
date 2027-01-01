@@ -1,5 +1,6 @@
 // NiSequence: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiSequence.h
+#include "ni_pointer.h"
 #include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
@@ -29,12 +30,6 @@ extern "C" void NiObject_LinkObject();  // 140edc7a0
 #include "global_names.h"  // global names
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
 extern "C" long long NiTArray_SetSize_87fc0(clib::NiTArray<void>* self, unsigned int newCount);  // 140f87fc0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" __int64 ReleaseGlobalRefCountedObject_b20e0();  // 1417b20e0
-extern "C" void* DAT_14331ef60;
-extern "C" int DAT_14331ef68;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct RefObj {
@@ -99,14 +94,6 @@ struct Scope {
     __forceinline Scope() { NiStream_ctor(d); }
     ~Scope() { NiStream_dtor_e3be0(d); }
 };
-}
-namespace {
-// Struct_140f874e0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f874e0_vtbl {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140f874e0_vtbl) == 0x10, "Struct_140f874e0_vtbl layout");
 }
 namespace {
 // Struct_140f874e0_vtbl_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -262,19 +249,12 @@ void NiSequence::LinkObject(NiStream* s) {
         do {
             NiPtr ctrl((RefObj*)NiStream_GetObjectFromLinkID(s));  // src: GUESS (medium) (controller reference for this entry)
 
-            // One-time init of the empty-controller sentinel (DAT_14331ef60).
-            if (NiSequence_guard > *tlsEpoch) {
-                crt_Init_thread_header(&NiSequence_guard);
-                if (NiSequence_guard == -1) {
-                    NiSequence_static_pRefObj = nullptr;
-                    crt_atexit((void (*)(void))ReleaseGlobalRefCountedObject_b20e0);
-                    crt_Init_thread_footer(&NiSequence_guard);
-                }
-            }
+            // One-time init of the empty-controller sentinel (emptyController.object).
+            static ni::Pointer<NiRefObject> emptyController;
 
             char* base;  // src: GUESS (medium) (start of the controller pointer array)
             if (i < this->ctrl.freeIdx) {
-                RefObj* empty = (RefObj*)NiSequence_static_pRefObj;  // src: GUESS (medium) (empty/sentinel controller)
+                RefObj* empty = (RefObj*)emptyController.object;  // src: GUESS (medium) (empty/sentinel controller)
                 base = (char*)(this->ctrl.data);
                 // Keep the non-empty controller count (unk44) in sync with slot changes.
                 if (ctrl.p == empty) {
@@ -286,7 +266,7 @@ void NiSequence::LinkObject(NiStream* s) {
                 }
             } else {
                 this->ctrl.freeIdx = i + 1;
-                if (ctrl.p != (RefObj*)NiSequence_static_pRefObj)
+                if (ctrl.p != (RefObj*)emptyController.object)
                     ++this->ctrl.size;
                 base = (char*)(this->ctrl.data);
             }

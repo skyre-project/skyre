@@ -5,6 +5,7 @@
 #include "types/ImageSpaceEffect.h"
 #include <windows.h>
 #include <stddef.h>
+#include "free_global_block.h"
 #include "skd_ints.h"
 
 // Opaque_141553a30_effect: an object the code only passes on; src: SHAPE (class not known)
@@ -50,7 +51,7 @@ void ImageSpaceEffect::Destruct() {
         u64 slotOffset = 8ULL * slotIndex;  // src: GUESS (medium)
         Opaque_141553a30_effect* effect = (Opaque_141553a30_effect*)*(void**)((char*)this->effectInputs.data + slotOffset);  // src: GUESS (medium)
         if (effect) {
-            MemoryManager::Instance().Deallocate(effect, false);
+            FreeGameBlock(effect);
             // slot count bookkeeping: shrink count if slot is still occupied, else grow it
             if (slotIndex < this->effectInputs.freeIdx) {
                 if (*(void**)((char*)this->effectInputs.data + slotOffset))

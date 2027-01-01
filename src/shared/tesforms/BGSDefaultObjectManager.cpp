@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_14031b8b0_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -46,14 +47,7 @@ struct Opaque_14031bad0_arg3;
 
 // Opaque_14031bad0_arg4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14031bad0_arg4;
-extern "C" char DAT_14219d180[];
-extern "C" int DAT_14219deb8;
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*func)());  // 1415a7930
 extern "C" void BGSDefaultObjectManager_ctor(void*);  // 14031b830
-extern "C" void dtor_14173c080();
 extern "C" char vtbl_141830808[];
 extern "C" void* memset(void*, int, unsigned long long);
 #define CALL_EH(stmt) try { stmt; } catch (...) { throw; }
@@ -70,15 +64,6 @@ extern "C" char* DefaultObjectsReadyEvent_QEventSource();  // 14031c080
 extern "C" void BSTEventSource_DefaultObjectsReadyEvent_Event_Notify(char* a, char* b);  // 14031be40
 extern "C" char DAT_141830808[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" int DAT_1431df5f8;
-extern "C" char DAT_1431df5a0[];
-extern "C" char DAT_1431df5b0[];
-extern "C" char DAT_1431df5b8[];
-extern "C" char DAT_1431df5c8[];
-extern "C" char DAT_1431df5d0[];
-extern "C" char DAT_1431df5e0[];
-extern "C" long long DAT_1431df5e8;
-extern "C" unsigned char DAT_1431df5f0;
 
 // sub_1401c8530  name: BGSDefaultObjectManager::func  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_1401c8530 -- thread-safe function-local-static getter for the retail global DAT_14219d180 (guard DAT_14219deb8):
@@ -89,15 +74,8 @@ extern "C" unsigned char DAT_1431df5f0;
 // static
 BGSDefaultObjectManager* BGSDefaultObjectManager::func() {
     SKD_FN(1401c8530);
-    if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-        if (Papyrus_ObjectReference_Say_guard == -1) {
-            BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-            crt_atexit(dtor_14173c080);
-            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-        }
-    }
-    return (BGSDefaultObjectManager*)g_BGSDefaultObjectManager;
+    BGSDefaultObjectManager* defaultObjects = QInstance<BGSDefaultObjectManager>();
+    return (BGSDefaultObjectManager*)defaultObjects;
 }
 
 // sub_14031b830  name: BGSDefaultObjectManager::BGSDefaultObjectManager  // src: LE_MAP (??0BGSDefaultObjectManager@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

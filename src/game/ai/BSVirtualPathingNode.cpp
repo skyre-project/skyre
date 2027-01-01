@@ -119,18 +119,14 @@ BSVirtualPathingNode* BSVirtualPathingNode::Construct_1412036d0(BSVirtualPathing
 BSVirtualPathingNode* BSVirtualPathingNode::Construct_141203710(BSPathingLocation* initArg /* src: GUESS (low) */) {
     SKD_FN(141203710);
     BSVirtualPathingNode* self /* src: GUESS (high) */ = this;
-    try {
-        BSPathingLocation_ctor_b6600(self, initArg);  // src: GUESS (low)
-        self->actionAtNode = 0;
-        char hasFlag = ((char (*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)self);  // src: GUESS (low)
-        char stateByte = 2;  // src: GUESS (medium)
-        if (hasFlag)
-            stateByte = 3;
-        self->clientData = stateByte;
-        return self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    BSPathingLocation_ctor_b6600(self, initArg);  // src: GUESS (low)
+    self->actionAtNode = 0;
+    char hasFlag = ((char (*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)self);  // src: GUESS (low)
+    char stateByte = 2;  // src: GUESS (medium)
+    if (hasFlag)
+        stateByte = 3;
+    self->clientData = stateByte;
+    return self;  // src: GUESS (low)
 }
 
 // sub_141203770  name: BSVirtualPathingNode::BSVirtualPathingNode  // src: FO4_PDB (BSVirtualPathingNode::BSVirtualPathingNode, Diaphora partial match (Local affinity, ratio 0.702), agrees with candidate rank 1)
@@ -138,18 +134,14 @@ BSVirtualPathingNode* BSVirtualPathingNode::Construct_141203710(BSPathingLocatio
 HandleRefRecord* BSVirtualPathingNode::Construct_141203770(unsigned int* apNavMeshInfo /* name src: FO4_PDB */) {
     SKD_FN(141203770);
     HandleRefRecord* record /* src: GUESS (medium) */ = (HandleRefRecord*)this;
-    try {
-        BSPathingLocation_ctor_b65c0(record);  // src: GUESS (low)
-        record->refCountedObject = 0;
-        if (apNavMeshInfo) {
-            record->locationFlags = 1;  // flag: record was initialised from a source
-            BSPathingLocation_SetNavMeshInfo(record, apNavMeshInfo);  // HandleRef::InitFromOwner
-            record->positionX = apNavMeshInfo[1];
-            record->positionY = apNavMeshInfo[2];
-            record->positionZ = apNavMeshInfo[3];
-        }
-    } catch (...) {
-        throw;
+    BSPathingLocation_ctor_b65c0(record);  // src: GUESS (low)
+    record->refCountedObject = 0;
+    if (apNavMeshInfo) {
+        record->locationFlags = 1;  // flag: record was initialised from a source
+        BSPathingLocation_SetNavMeshInfo(record, apNavMeshInfo);  // HandleRef::InitFromOwner
+        record->positionX = apNavMeshInfo[1];
+        record->positionY = apNavMeshInfo[2];
+        record->positionZ = apNavMeshInfo[3];
     }
     return record;  // src: GUESS (low)
 }
@@ -161,26 +153,22 @@ BSVirtualPathingNode* BSVirtualPathingNode::Construct_1412037e0(BSPathingLocatio
     MovementMessageActivateDoor* child;  // src: GUESS (medium)
     unsigned char hasFlag;  // src: GUESS (medium)
     unsigned char flagValue;  // src: GUESS (medium)
-    try {
-        BSPathingLocation_ctor_b6600(self, baseArg);  // src: GUESS (low)
-        // one-time lazy init of the memory manager
-        // MemoryManager::GetThreadScrapHeap allocates the 0x20-byte object
-        child = (MovementMessageActivateDoor*)MemoryManager::Instance().Allocate(0x20, 0, false);
-        if (child)
-            child = child->Construct((Struct_1412040c0*)initArg);
-        self->actionAtNode = (MovementMessage*)child;
-        // the stored object is refcounted at +8
-        if (child)
-            _InterlockedIncrement((volatile long*)&child->_refCount);
-        hasFlag = reinterpret_cast<unsigned char (*)(char*)>(&BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)self);
-        flagValue = 6;
-        if (hasFlag)
-            flagValue = 7;
-        self->clientData = flagValue;
-        return self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    BSPathingLocation_ctor_b6600(self, baseArg);  // src: GUESS (low)
+    // one-time lazy init of the memory manager
+    // MemoryManager::GetThreadScrapHeap allocates the 0x20-byte object
+    child = (MovementMessageActivateDoor*)MemoryManager::Instance().Allocate(0x20, 0, false);
+    if (child)
+        child = child->Construct((Struct_1412040c0*)initArg);
+    self->actionAtNode = (MovementMessage*)child;
+    // the stored object is refcounted at +8
+    if (child)
+        _InterlockedIncrement((volatile long*)&child->_refCount);
+    hasFlag = reinterpret_cast<unsigned char (*)(char*)>(&BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)self);
+    flagValue = 6;
+    if (hasFlag)
+        flagValue = 7;
+    self->clientData = flagValue;
+    return self;  // src: GUESS (low)
 }
 
 // sub_141203890  name: BSVirtualPathingNode::BSVirtualPathingNode  // src: FO4_PDB (order: between 141203770 and 1412039f0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 182, here 187)
@@ -214,21 +202,17 @@ HandleRefRecord* BSVirtualPathingNode::Construct_141203890(Struct_1411b6b80* own
 HandleRefRecord* BSVirtualPathingNode::Construct_141203960(unsigned* record /* src: GUESS (medium) */, Struct_1411b6b80* subInit /* src: GUESS (low) */) {
     SKD_FN(141203960);
     HandleRefRecord* self /* src: GUESS (medium) */ = (HandleRefRecord*)this;
-    try {
-        ((void (*)(void* self /* src: GUESS (medium) */))BSPathingLocation_ctor_b65c0)(self);  // src: GUESS (low)
-        self->refCountedObject = 0;
-        unsigned char state = 2;  // src: GUESS (medium) state byte written to +0x2B
-        if (subInit) {
-            state = 3;
-            ((void (*)(HandleRefRecord* self, Struct_1411b6b80* p))BSPathingLocation_SetNavMeshInfo)(self, subInit);  // src: GUESS (low)
-        }
-        self->positionX = record[0];
-        self->positionY = record[1];
-        self->positionZ = record[2];
-        self->locationFlags = state;
-    } catch (...) {
-        throw;
+    ((void (*)(void* self /* src: GUESS (medium) */))BSPathingLocation_ctor_b65c0)(self);  // src: GUESS (low)
+    self->refCountedObject = 0;
+    unsigned char state = 2;  // src: GUESS (medium) state byte written to +0x2B
+    if (subInit) {
+        state = 3;
+        ((void (*)(HandleRefRecord* self, Struct_1411b6b80* p))BSPathingLocation_SetNavMeshInfo)(self, subInit);  // src: GUESS (low)
     }
+    self->positionX = record[0];
+    self->positionY = record[1];
+    self->positionZ = record[2];
+    self->locationFlags = state;
     return self;  // src: GUESS (low)
 }
 
@@ -308,19 +292,15 @@ char BSVirtualPathingNode::GetActionAtNode(void* dst__p) {
 BSVirtualPathingNode* BSVirtualPathingNode::Copy() {
     SKD_FN(141203aa0);
     BSVirtualPathingNode* src /* src: GUESS (medium) */ = this;
-    try {
-        BSVirtualPathingNode* obj = (BSVirtualPathingNode*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
-        if (!obj)
-            return nullptr;
-        BSPathingLocation_ctor_b6600(obj, src);  // src: GUESS (low)
-        obj->actionAtNode = src->actionAtNode;
-        MovementMessage* shared = src->actionAtNode;  // src: GUESS (medium)
-        if (shared)
-            _InterlockedIncrement((volatile long*)&shared->_refCount);  // bump refcount of shared object
-        return obj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    BSVirtualPathingNode* obj = (BSVirtualPathingNode*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
+    if (!obj)
+        return nullptr;
+    BSPathingLocation_ctor_b6600(obj, src);  // src: GUESS (low)
+    obj->actionAtNode = src->actionAtNode;
+    MovementMessage* shared = src->actionAtNode;  // src: GUESS (medium)
+    if (shared)
+        _InterlockedIncrement((volatile long*)&shared->_refCount);  // bump refcount of shared object
+    return obj;  // src: GUESS (low)
 }
 
 // sub_141203bc0  name: BSVirtualPathingNode::IsVirtualTeleportDoorNode  // src: FO4_PDB (BSVirtualPathingNode::IsVirtualTeleportDoorNode, Diaphora partial match (Local affinity, ratio 0.884), agrees with candidate rank 1)

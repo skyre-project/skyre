@@ -1,6 +1,7 @@
 // name: ReleaseOwnedBufferAndBaseDtor  // src: GUESS (confidence: low) (frees a1[0] via MemoryManager, unregisters a1+0x10 slot, then calls base dtor thunk; likely a destru)
 // Guarded free of a[0] via MM singleton, release a[+0x10] slot, then thunk call; returns a1.
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -18,7 +19,7 @@ extern "C" void ReleaseMenuTexture(void** slot);  // 1415d4d00
 extern "C" __int64* sub_140127030(Struct_140127030_a1* cell /* src: GUESS (medium) */) noexcept {
   __int64 innerBuffer;
     innerBuffer = *(__int64*)cell;
-    MemoryManager::Instance().Deallocate((void*)innerBuffer, false);
+    FreeGameBlock((void*)innerBuffer);
     ReleaseMenuTexture((void**)&cell->texture);
     operator_delete_sized((__int64*)cell, 0x18);
   return (__int64*)cell;

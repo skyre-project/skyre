@@ -1,6 +1,7 @@
 // name: ReleaseSlotMemory  // src: GUESS (confidence: low) (frees *slot via MemoryManager::Deallocate when non-null, then nulls the slot)
 // sub_1401e2c50: if *slot != 0, lazy-init MM singleton, release *slot via sub_140cde6a0, then null the slot.
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_1401e2c50_ptr: an object the code only passes on; src: SHAPE (class not known)
@@ -18,7 +19,7 @@ extern "C" void sub_1401e2c50(Struct_1401e2c50_slot* slot /* src: GUESS (medium)
     Opaque_1401e2c50_ptr* ptr = (Opaque_1401e2c50_ptr*)slot->unk00;  // src: GUESS (medium) held pointer being released
     if (ptr) {
         // lazy-init the memory manager singleton before releasing
-        MemoryManager::Instance().Deallocate(ptr, false);
+        FreeGameBlock(ptr);
         slot->unk00 = 0;
     }
 }

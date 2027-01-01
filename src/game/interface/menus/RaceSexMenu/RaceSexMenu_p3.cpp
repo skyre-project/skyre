@@ -1079,11 +1079,6 @@ struct Struct_14096c340_this_a_e140 {
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_14096c340_this_a_e140) == 0x18, "Struct_14096c340_this_a_e140 layout");
-// Struct_14096c340_this_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
-struct Struct_14096c340_this_a {
-    unsigned char _pad_0[0x140];
-    Struct_14096c340_this_a_e140 racesBySex[1];  // 140  src: GUESS (low) (field of RaceSexMenu)
-};
 }
 
 // sub_14096c340  name: RaceSexMenu_SelectTintPresetEntry  // src: GUESS (confidence: low) (fetches tint mask via GetTintMask, clamps indices into preset lists, writes results to tintMask and )
@@ -1091,7 +1086,7 @@ struct Struct_14096c340_this_a {
 long long RaceSexMenu::sub_14096c340(unsigned index /* src: GUESS (low) */, unsigned entryIndex /* src: GUESS (low) */) {
     SKD_FN(14096c340);
     unsigned long long entryOffset = (unsigned long long)entryIndex * 0x138ULL;  // record stride 0x138
-    char* group = *(char**)&((Struct_14096c340_this_a*)this)->racesBySex[this->sex].unk00;  // src: GUESS (low)
+    char* group = *(char**)&((Struct_14096c340_this_a_e140*)&this->racesBySex[0])[this->sex].unk00;  // src: GUESS (low)
     char* entry = ((Struct_14096c340_group_el*)group)[*(unsigned int*)&this->raceIndex].sliders;  // src: GUESS (low)
     unsigned fieldA = ((Struct_14096c340_entry*)((char*)entry + entryOffset))->tintType;  // src: GUESS (low)
     RaceSexTintMaskEntry* tintMask = (RaceSexTintMaskEntry*)g_pPlayer->GetTintMask(fieldA, 0);  // GetTintMask (src: GUESS (low))
@@ -1112,7 +1107,7 @@ long long RaceSexMenu::sub_14096c340(unsigned index /* src: GUESS (low) */, unsi
             }
         }
     }
-    char* record = *(char**)&((Struct_14096c340_this_a*)this)->racesBySex[this->sex].unk00;  // src: GUESS (low)
+    char* record = *(char**)&((Struct_14096c340_this_a_e140*)&this->racesBySex[0])[this->sex].unk00;  // src: GUESS (low)
     ((Struct_14096c340_unk188*)((char*)(((Struct_14096c340_record_el*)record)[*(unsigned int*)&this->raceIndex].sliders) + entryOffset))->unk130 = (float)(long long)index;
     return (long long)record;
 }
@@ -1222,11 +1217,6 @@ struct Struct_14096ca90_this_a_e140 {
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_14096ca90_this_a_e140) == 0x18, "Struct_14096ca90_this_a_e140 layout");
-// Struct_14096ca90_this_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
-struct Struct_14096ca90_this_a {
-    unsigned char _pad_0[0x140];
-    Struct_14096ca90_this_a_e140 racesBySex[1];  // 140  src: GUESS (low) (field of RaceSexMenu)
-};
 }
 
 // sub_14096ca90  name: RaceSexMenu::InitOptionSliderEntry  // src: GUESS (confidence: low) (applies race-slot RGB tint to player, stores slot index into per-index record field, returns record;)
@@ -1257,7 +1247,7 @@ void* RaceSexMenu::InitOptionSliderEntry(unsigned int slot /* src: GUESS (medium
             }
         }
     }
-    char* entryData = ((Struct_14096ca90_unk00_el*)(*(char**)&((Struct_14096ca90_this_a*)this)->racesBySex[(long long)this->sex].unk00))[(long long)*(unsigned int*)&this->raceIndex].sliders;  // src: GUESS (low)
+    char* entryData = ((Struct_14096ca90_unk00_el*)(*(char**)&((Struct_14096ca90_this_a_e140*)&this->racesBySex[0])[(long long)this->sex].unk00))[(long long)*(unsigned int*)&this->raceIndex].sliders;  // src: GUESS (low)
     ((Struct_14096ca90_entryData_el*)entryData)[index64].sliderValue = slot64;
     return entryData;  // src: GUESS (low)
 }
@@ -1313,11 +1303,6 @@ struct Struct_14096cdc0_this_a_e140 {
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_14096cdc0_this_a_e140) == 0x18, "Struct_14096cdc0_this_a_e140 layout");
-// Struct_14096cdc0_this_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
-struct Struct_14096cdc0_this_a {
-    unsigned char _pad_0[0x140];
-    Struct_14096cdc0_this_a_e140 racesBySex[1];  // 140  src: GUESS (low) (field of RaceSexMenu)
-};
 }
 
 // sub_14096cdc0  name: RaceSexMenu::SetEntryValue  // src: GUESS (confidence: medium) (refreshes cached pair from race lookup, then stores index as float into entry slot +0x130)
@@ -1325,7 +1310,7 @@ struct Struct_14096cdc0_this_a {
 char* RaceSexMenu::SetEntryValue(unsigned int index /* src: GUESS (medium) */, unsigned int entryIndex /* src: GUESS (medium) */) {
     SKD_FN(14096cdc0);
     // cached pair table lives behind two indirections from this
-    char* cachedPair = ((Struct_14096cdc0_unk00_el*)(*(char**)&((Struct_14096cdc0_this_a*)this)->racesBySex[this->sex].unk00))[*(unsigned int*)&this->raceIndex].sliders;
+    char* cachedPair = ((Struct_14096cdc0_unk00_el*)(*(char**)&((Struct_14096cdc0_this_a_e140*)&this->racesBySex[0])[this->sex].unk00))[*(unsigned int*)&this->raceIndex].sliders;
     unsigned long long entryOffset = 0x138ULL * entryIndex;  // src: GUESS (low)
     int slot = ((Struct_14096cdc0_cachedPair_el*)cachedPair)[((Struct_14096cdc0_cachedPair_b*)((char*)cachedPair + entryOffset))->parentIndex].unk130;  // src: GUESS (low)
     if (slot > -1) {
@@ -1348,7 +1333,7 @@ char* RaceSexMenu::SetEntryValue(unsigned int index /* src: GUESS (medium) */, u
             }
         }
     }
-    char* entryList = *(char**)&((Struct_14096cdc0_this_a*)this)->racesBySex[this->sex].unk00;  // src: GUESS (medium)
+    char* entryList = *(char**)&((Struct_14096cdc0_this_a_e140*)&this->racesBySex[0])[this->sex].unk00;  // src: GUESS (medium)
     // store the requested index as float into the active entry's slot
     ((Struct_14096cdc0_unk188*)((char*)(((Struct_14096cdc0_entryList_el*)entryList)[*(unsigned int*)&this->raceIndex].sliders) + entryOffset))->unk130 = (float)(long long)index;
     return entryList;  // src: GUESS (low)
@@ -1361,11 +1346,6 @@ struct Struct_14096cf10_this_a_e140 {
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_14096cf10_this_a_e140) == 0x18, "Struct_14096cf10_this_a_e140 layout");
-// Struct_14096cf10_this_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
-struct Struct_14096cf10_this_a {
-    unsigned char _pad_0[0x140];
-    Struct_14096cf10_this_a_e140 racesBySex[1];  // 140  src: GUESS (low) (field of RaceSexMenu)
-};
 }
 
 // sub_14096cf10  name: RaceSexMenu::SetSliderValue  // src: GUESS (confidence: medium) (writes float into per-slot slider entry, refreshes race data from player, tail-calls a follow-up upd)
@@ -1381,7 +1361,7 @@ void RaceSexMenu::SetSliderValue_14096cf10(float value /* src: GUESS (medium) */
     TESNPC* helperResult = (TESNPC*)Actor_GetActorBase((char*)g_pPlayer);  // src: GUESS (low)
     helperResult->SetHeadRelatedData_1403bf760(raceResult);
     unsigned int subCount = this->sex;  // src: GUESS (low)
-    char* subTable = *(char**)&((Struct_14096cf10_this_a*)this)->racesBySex[subCount].unk00;  // src: GUESS (low)
+    char* subTable = *(char**)&((Struct_14096cf10_this_a_e140*)&this->racesBySex[0])[subCount].unk00;  // src: GUESS (low)
     unsigned int entryIndex = *(unsigned int*)&this->raceIndex;  // src: GUESS (low)
     char* entry = ((Struct_14096cf10_subTable_el*)subTable)[entryIndex].sliders;  // src: GUESS (low)
     ((Struct_14096ca90_entryData_el*)entry)[slot].sliderValue = value;

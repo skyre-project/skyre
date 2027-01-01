@@ -1,5 +1,6 @@
 // name: BeamProjectile::GetBeamEndValue  // src: GUESS (confidence: low) (finds the "BeamEnd" node via fixed string, returns float at +0x70, else 0.0f)
 // sub_1407e07f0: retrieves the float property at +0x70 of the "BeamEnd" node, or 0.0f if not found.
+#include "shared_names.h"
 #include "types/NiNode.h"
 #include "types/NiAVObject.h"
 #include <stdint.h>
@@ -22,17 +23,10 @@ extern "C" char* DAT_143252918;
 
 extern "C" float sub_1407e07f0(BeamProjectile* self /* src: GUESS (medium) (BeamProjectile::GetBeamEndValue name, vtable access) */) throw(...) {
     // one-time init of the "BeamEnd" fixed string, guarded by the static init lock
-    if (BeamProjectile_GetBeamEndValue_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BeamProjectile_GetBeamEndValue_guard);
-        if (BeamProjectile_GetBeamEndValue_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strBeamEnd, "BeamEnd");
-            crt_atexit(BSFixedString_Release_On_a0690);
-            crt_Init_thread_footer(&BeamProjectile_GetBeamEndValue_guard);
-        }
-    }
+    StaticFixedName& beamEnd = shared_names::BeamEnd();
     // vtable slot 0x380 (/* 070 */ Get3D2) yields the root node
     NiAVObject* obj = self->Get3D2();  // src: GUESS (medium) (node returned by vtable slot 0x70)
-    NiNode* res = BSUtilities_GetObjectByName(obj, &g_strBeamEnd, true);  // src: GUESS (medium) (node lookup result)
+    NiNode* res = BSUtilities_GetObjectByName(obj, &beamEnd.data, true);  // src: GUESS (medium) (node lookup result)
     if (res)
         return res->local.translate.y;
     return 0.0f;

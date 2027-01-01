@@ -7,6 +7,7 @@
 #include "types/IPackageData.h"
 #include "types/TESObjectREFR.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 struct IAIWorldLocation;
 
 namespace {
@@ -50,15 +51,15 @@ void** BGSPackageDataLocationWrapper::Destruct() {
 // sub_14044e290: vtable-compare two objects; on match, call sub_140450980(a1[1]) and reload a1[1] via a2[1]->vf[1].
 void** BGSPackageDataLocationWrapper::Copy(void** apSource /* name src: FO4_PDB */) {
     SKD_FN(14044e290);
-    IPackageData* self /* src: GUESS (low) */ = (IPackageData*)(void*)this;
-    void** lhsKey = (void**)self->GetTypeName();  // src: GUESS (low)
+    const WholeObject<BGSPackageDataLocationWrapper, 0x8> self(this);  // called through the IPackageData part at 08
+    void** lhsKey = (void**)(&static_cast<IPackageData&>(*self))->GetTypeName();  // src: GUESS (low)
     void** current = (void**)((IPackageData*)apSource)->GetTypeName();  // src: GUESS (low)
     // Only proceed when both objects report the same vtable pointer.
     if (*current == *lhsKey) {
-        IAIWorldLocation_Destroy(((void**)self)[1]);
+        IAIWorldLocation_Destroy(self->location);
         void* rhsChild = apSource[1];  // src: GUESS (medium)
         current = (void**)((IAIWorldLocation*)rhsChild)->Clone();
-        ((void**)self)[1] = current;
+        self->location = (IAIWorldLocation*)current;
     }
     return current;  // src: GUESS (low)
 }
@@ -67,8 +68,9 @@ void** BGSPackageDataLocationWrapper::Copy(void** apSource /* name src: FO4_PDB 
 // sub_14044e330: call sub_140447bb0(a2), store result at a1+8, return it.
 void* BGSPackageDataLocationWrapper::LoadGame(Opaque_14044e330_input* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(14044e330);
+    const WholeObject<BGSPackageDataLocationWrapper, 0x8> self(this);  // called through the IPackageData part at 08
     IAIWorldLocation* result = (BGSAIWorldLocation_LoadLocation(apLoadGameBuffer));  // src: GUESS (high)
-    *(void**)(((char*)this) + 8) = result;
+    self->location = (IAIWorldLocation*)result;
     return result;
 }
 
@@ -76,7 +78,8 @@ void* BGSPackageDataLocationWrapper::LoadGame(Opaque_14044e330_input* apLoadGame
 // sub_14044e370: formats "Wrapped location: %s" with the string returned by the wrapped object's vfunc 0x98, then tail-calls sub_140127190.
 __int64 BGSPackageDataLocationWrapper::GetDescription(Opaque_14044e370_out* out /* src: GUESS (low) */) {
     SKD_FN(14044e370);
-    void* wrappedObj = *(void**)((char*)this + 8);  // src: GUESS (medium) object held at self+8
+    const WholeObject<BGSPackageDataLocationWrapper, 0x8> self(this);  // called through the IPackageData part at 08
+    void* wrappedObj = self->location;  // src: GUESS (medium) object held at self+8
     Struct_14044e370_nameRef* nameRef = (Struct_14044e370_nameRef*)(*(void* (**)(void*))(*(char**)wrappedObj + 0x98))(wrappedObj);  // src: GUESS (medium) returns a pointer to a name string slot
     return ((__int64 (*)(void*, void*, void*))FormatString_27190)(out, "Wrapped location: %s", nameRef->name);
 }

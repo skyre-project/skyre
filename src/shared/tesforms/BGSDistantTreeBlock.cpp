@@ -33,6 +33,7 @@
 #include "types/ScrapHeap.h"
 #include "array_element.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
+#include "ni_stream_binary.h"
 
 namespace {
 // Struct_14050b050_b_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -348,13 +349,6 @@ struct PtrGuard {
             ((NiRefObject*)c)->DeleteThis();
         }
     }
-};
-
-struct Stream {
-    char pad0[8];
-    unsigned totalRead;
-    unsigned padC;
-    unsigned (*read)(Stream*, void*, unsigned, int*, int);
 };
 
 }
@@ -786,7 +780,7 @@ void BGSDistantTreeBlock::AllocateStaticData(TESForm* form /* src: GUESS (high) 
     const char* treeEditorId = form->GetFormEditorID();
     BuildTerrainTreeLSTPath(buf1, 0x104, treeEditorId);
 
-    StreamGuard stream;
+    StreamGuard stream;  // src: GUESS (high)
     if (BSResource_OpenFileAtLocation(buf1 + 5, &stream.p, false, nullptr) == 0) {
         char buf2[0x110];  // src: GUESS (medium) scratch buffer for the editor ID
         memset(buf2, 0, 0x104);
@@ -862,7 +856,6 @@ void BGSDistantTreeBlock::Destruct_14050ac70() {
 // static
 void BGSDistantTreeBlock::ReadTypes(void* stream__p) {
     SKD_FN(14050b8b0);
-    Stream* stream /* src: GUESS (high) (read/totalRead used as input source) */ = (Stream*)stream__p;
     AutoMemContext outerTag(MC_LOD_TREE);  // src: GUESS (medium) (saves and restores TLS alloc tag)
 
     if ((*(Elem**)&BSTArray_BGSDistantTreeBlock_TreeTypes)) {
@@ -883,31 +876,23 @@ void BGSDistantTreeBlock::ReadTypes(void* stream__p) {
     }
 
     unsigned count = 0;  // src: GUESS (high) (element count read from stream)
-    int step0 = 1;  // src: GUESS (low) (read size/count argument)
-    stream->totalRead += stream->read(stream, &count, 4, &step0, 1);
+    NiStreamLoadBinary(*(NiBinaryStream*)stream__p, (unsigned char*)&count, 4);  // as bytes: never swapped
 
     unsigned i = 0;  // src: GUESS (high) (loop index)
     if (count > 0) {
         do {
             PtrGuard item;  // src: GUESS (medium) (staging element read from stream)
 
-            int readSizeA = 4;  // src: GUESS (low) (read size argument)
-            stream->totalRead += stream->read(stream, &item.f0, 4, &readSizeA, 1);
-            int readSizeB = 4;  // src: GUESS (low) (read size argument)
-            stream->totalRead += stream->read(stream, &item.f1, 4, &readSizeB, 1);
-            int readSizeC = 4;  // src: GUESS (low) (read size argument)
-            stream->totalRead += stream->read(stream, &item.f2, 4, &readSizeC, 1);
-            int readSizeD = 4;  // src: GUESS (low) (read size argument)
-            stream->totalRead += stream->read(stream, &item.f3, 4, &readSizeD, 1);
-            int readSizeE = 4;  // src: GUESS (low) (read size argument)
-            stream->totalRead += stream->read(stream, &item.f4, 4, &readSizeE, 1);
-            int readSizeF = 4;  // src: GUESS (low) (read size argument)
-            stream->totalRead += stream->read(stream, &item.f5, 4, &readSizeF, 1);
-            int readSizeG = 4;  // src: GUESS (low) (read size argument)
-            stream->totalRead += stream->read(stream, &item.f6, 4, &readSizeG, 1);
-            int readSizeH = 4;  // src: GUESS (low) (read size argument)
-            int dummy;  // src: GUESS (low) (field read and discarded)
-            stream->totalRead += stream->read(stream, &dummy, 4, &readSizeH, 1);
+            NiBinaryStream& stream = *(NiBinaryStream*)stream__p;
+            NiStreamLoadBinary(stream, item.f0);
+            NiStreamLoadBinary(stream, item.f1);
+            NiStreamLoadBinary(stream, item.f2);
+            NiStreamLoadBinary(stream, item.f3);
+            NiStreamLoadBinary(stream, item.f4);
+            NiStreamLoadBinary(stream, item.f5);
+            NiStreamLoadBinary(stream, item.f6);
+            int unused;  // read and not used
+            NiStreamLoadBinary(stream, unused);
 
             item.p = nullptr;
 

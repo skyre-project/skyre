@@ -108,8 +108,8 @@ struct NiPSysCylinderEmitter : public NiPSysVolumeEmitter {
     float emitterHeight;                      // 7C  // src: GAMEBRYO_SRC +0x7C (old: unk7C)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void SaveBinary_140f9f3e0(NiStream* stream /* src: GUESS (medium) */); // sub_140f9f3e0
-    SKD_METHOD int LoadBinary_140f9f490(NiStream* kStream /* name src: FO4_PDB */); // sub_140f9f490
+    SKD_METHOD void LoadBinary_140f9f3e0(NiStream* stream /* src: GUESS (medium) */); // sub_140f9f3e0
+    SKD_METHOD void SaveBinary_140f9f490(NiStream* kStream /* name src: FO4_PDB */); // sub_140f9f490
     SKD_METHOD NiPSysCylinderEmitter* Construct_140f9f630(const char* name /* src: GUESS (medium) */, NiNode* node /* src: GUESS (low) */, float emitterRadius /* src: GUESS (low) */, float emitterHeight /* src: GUESS (low) */, float speed /* src: GUESS (low) */, float speedVariation /* src: GUESS (low) */, float speedFlipRatio /* src: GUESS (low) */, float declination /* src: GUESS (low) */, float declinationVariation /* src: GUESS (low) */, float planarAngle /* src: GUESS (low) */, void* position /* src: GUESS (medium) */, float initialSize /* src: GUESS (low) */, float sizeVariation /* src: GUESS (low) */, float lifeSpan /* src: GUESS (low) */, float lifeSpanVariation /* src: GUESS (low) */); // sub_140f9f630
     SKD_METHOD NiPSysCylinderEmitter* Construct_140f9f740(); // sub_140f9f740
     SKD_METHOD int ComputeVolumeInitialPositionAndVelocity(float* kEmitterToPSys /* name src: FO4_PDB */, float* kPosition /* name src: FO4_PDB */, float* kVelocity /* name src: FO4_PDB */); // sub_140f9f770

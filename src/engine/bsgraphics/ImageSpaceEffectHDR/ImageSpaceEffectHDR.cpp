@@ -136,14 +136,10 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // ImageSpaceEffectHDR ctor: base init, set vtable, init member array at +0x40 with cap 3, return this.
 ImageSpaceEffectHDR* ImageSpaceEffectHDR::Construct() {
     SKD_FN(14153c9b0);
-    try {
-        this->ImageSpaceEffect::Construct();
-        (*(void**)this) = ImageSpaceEffectHDR_vftable;
-        // effectTextures sits at +0x40; the base init call above does not touch it
-        NiTArray_SetSize(&this->effectTextures, 3u);
-    } catch (...) {
-        throw;
-    }
+    this->ImageSpaceEffect::Construct();
+    (*(void**)this) = ImageSpaceEffectHDR_vftable;
+    // effectTextures sits at +0x40; the base init call above does not touch it
+    NiTArray_SetSize(&this->effectTextures, 3u);
     return this;
 }
 

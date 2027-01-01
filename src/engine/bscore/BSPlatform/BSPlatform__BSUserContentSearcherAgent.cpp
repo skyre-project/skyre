@@ -12,6 +12,7 @@
 #include <new>
 #include <windows.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -952,7 +953,7 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent(char* query 
         BSTArrayHeapAllocator_dtor(&arr);
 
         if (strData) {
-            MemoryManager::Instance().Deallocate(strData, false);
+            FreeGameBlock(strData);
         }
         bnet_SearchParams_dtor(searchReq);
     }

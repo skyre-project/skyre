@@ -11,6 +11,12 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct BSScript__StackFrame;
+namespace script {
+struct Variable;
+struct VirtualMachine;
+}
+// the parameter names arSelf, arVM, auiStackID, arRetVal, arStackFrame: src: FO4_PDB
 struct NativeFunction4;
 
 struct NativeFunction4_vtbl {
@@ -64,7 +70,7 @@ struct NativeFunction4 {
     virtual bool CanBeCalledFromTasklets();             // slot 013
     virtual void SetCallableFromTasklets(bool callable); // slot 014
     virtual bool HasStub();                             // slot 015
-    virtual SKD_METHOD bool MarshallAndDispatch(void* base /* src: GUESS (medium) */, void* vm /* src: GUESS (high) */, unsigned stackID /* src: COMMONLIB (VMStackID) */, unsigned long long* retVal /* src: GUESS (high) */, char** frame /* src: GUESS (high) */); // slot 016  sub_140a126f0
+    virtual __declspec(noinline) bool MarshallAndDispatch(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame); // slot 016  sub_140a126f0
 
     // flat union member was: const NativeFunction4_vtbl* vtbl;             // classhdr: vtable access
 
@@ -87,19 +93,19 @@ struct NativeFunction4 {
     SKD_METHOD NativeFunction4* Construct(const char* name /* src: GUESS (high) */, const char* cls /* src: GUESS (high) */, void* target /* src: GUESS (medium) */, void** argsSlot /* src: GUESS (low) */);           // sub_140a29ca0
     SKD_METHOD NativeFunction4* DeletingDtor_Actor(unsigned int flags /* src: GUESS (high) */); // sub_140a0d270
     SKD_METHOD NativeFunction4* Destruct_140a1a540(unsigned int flags); // sub_140a1a540
-    SKD_METHOD unsigned int Invoke(int* selfHandle /* src: GUESS (medium) handle passed to sub_140a1a660 */, void* boundObj /* src: GUESS (medium) first argument of the callback */, unsigned int callId /* src: GUESS (low) forwarded to the callback */, unsigned long long* outResult /* src: GUESS (medium) destination of the copied result */, char** frame /* src: GUESS (medium) stack frame; *frame is the self object */);           // sub_140a1a8a0
+    __declspec(noinline) bool MarshallAndDispatch_BGSMessage_StringFloatFloatInt(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame); // sub_140a1a8a0
     SKD_METHOD NativeFunction4* DeletingDtor_Global_FloatFloatFloatFloat_ToActor(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140a2aa30
     SKD_METHOD NativeFunction4* DeletingDtor_Global_BoolBoolFloatFloat(unsigned int freeFlag /* src: GUESS (medium) */); // sub_140a2aa70
     SKD_METHOD NativeFunction4* DeletingDtor_Global_TESObjectREFRStringTESObjectREFRString_ToBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a2aab0
-    SKD_METHOD bool InvokeFloat4(void* unusedArg /* src: GUESS (low) */, void* vm /* src: GUESS (medium) */, unsigned int stackID /* src: GUESS (medium) */, unsigned long long* result /* src: GUESS (medium) */, char** frame /* src: GUESS (medium) */);           // sub_140a2d540
+    __declspec(noinline) bool MarshallAndDispatch_Global_FloatFloatFloatFloat_ToActor(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame);           // sub_140a2d540
     SKD_METHOD NativeFunction4* DeletingDtor_TESObjectREFR_TESFormUIntBoolBool_ToTESObjectREFR(unsigned int flags /* src: GUESS (medium) */); // sub_140a55b90
     SKD_METHOD NativeFunction4* DeletingDtor_TESObjectREFR_FloatFloatFloatFloat_ToBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a55bd0
     SKD_METHOD NativeFunction4* DeletingDtor_TESObjectREFR_TESFormUIntBoolTESObjectREFR_ToBool(unsigned int flags); // sub_140a55c10
-    SKD_METHOD char MarshallAndDispatch_TESObjectREFR(void* baseVar /* src: GUESS (medium) */, void* vm /* src: GUESS (medium) */, unsigned stackId /* src: GUESS (medium) */, unsigned long long* result /* src: GUESS (medium) */, char* args__p /* src: GUESS (high) */); // sub_140a5b840
-    SKD_METHOD bool MarshallAndDispatch_140a5ba40(unsigned* arSelf /* name src: FO4_PDB */, long long arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, char** arStackFrame /* name src: FO4_PDB */);           // sub_140a5ba40
-    SKD_METHOD char DispatchNativeCall(int* primary /* src: GUESS (low) */, long long vmCtx /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, long long outResult /* src: GUESS (medium) */, unsigned long long* args__p /* src: GUESS (medium) */);           // sub_140a5bcd0
-    SKD_METHOD char MarshallAndDispatch_StaticFunctionTag(void* unusedArg2 /* src: GUESS (low) */, void* context /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, char* frame__p /* src: GUESS (high) */); // sub_140a2d790
-    SKD_METHOD char CallBoolFunctionWithArgs(void* ctx /* src: GUESS (low) */, void* target /* src: GUESS (medium) */, unsigned slot /* src: GUESS (medium) */, unsigned long long* outResult /* src: GUESS (medium) */, unsigned long long* container__p /* src: GUESS (medium) */);                // sub_140a2da50
+    __declspec(noinline) bool MarshallAndDispatch_TESObjectREFR_TESFormUIntBoolBool_ToTESObjectREFR(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame); // sub_140a5b840
+    __declspec(noinline) bool MarshallAndDispatch_TESObjectREFR_FloatFloatFloatFloat_ToBool(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame);           // sub_140a5ba40
+    __declspec(noinline) bool MarshallAndDispatch_TESObjectREFR_TESFormUIntBoolTESObjectREFR_ToBool(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame);           // sub_140a5bcd0
+    __declspec(noinline) bool MarshallAndDispatch_Global_BoolBoolFloatFloat(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame); // sub_140a2d790
+    __declspec(noinline) bool MarshallAndDispatch_Global_TESObjectREFRStringTESObjectREFRString_ToBool(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame);                // sub_140a2da50
 };
 
 static_assert(sizeof(NativeFunction4) == 0x58, "NativeFunction4 layout");

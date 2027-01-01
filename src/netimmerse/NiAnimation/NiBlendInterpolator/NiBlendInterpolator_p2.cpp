@@ -1,6 +1,7 @@
 // NiBlendInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBlendInterpolator.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiBlendInterpolator.cpp.
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "stored_function.h"
 #include "types/MemoryManager.h"
@@ -9,6 +10,7 @@
 #include "types/BSStream.h"
 #include "types/NiObject.h"
 #include "types/NiBlendInterpolator.h"
+#include "types/NiBlendInterpolator__InterpArrayItem.h"
 #include <intrin.h>
 #include "types/NiInterpolator.h"
 #include "types/NiRefObject.h"
@@ -45,12 +47,6 @@ struct EhGuard {
     ~EhGuard() {}
 };
 
-// Reads through the stream's callback at +0x298 and accumulates the byte count at stream+8.
-__forceinline void rd(char* stream /* src: GUESS (medium) */, void* dst, int n) {
-    NiBinaryStream* reader = (NiBinaryStream*)((BSStream*)stream)->iStr;  // src: GUESS (medium)
-    int size = n;  // src: GUESS (low)
-    reader->_absoluteCurrentPos += (*(FunctionPointer<int(char*, void*, long long, int*, int)>*)(&reader->_readFn))((char*)reader, dst, n, &size, 1);
-}
 }
 extern "C" char DAT_141a52ad8[];
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
@@ -59,20 +55,13 @@ extern "C" long long NiInterpolator_dtor_6cc00(NiInterpolator*);  // 140f6cc00
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_140f5b9c0  name: NiBlendInterpolator::LoadBinary  // src: FO4_PDB (NiBlendInterpolator::LoadBinary, grow rv6 G1)
-// NetImmerse-style binary load of a small keyed record set: reads flags (a1+0x18), a count byte (a1+0x19),
-// allocates `count` 0x20-byte entries from the global pool (count stored in front, vector-constructed with
-// sub_140f5d440/sub_140f5d460) and reads their header; unless flag bit 0 is set it then reads four more
-// bytes (+0x1a..0x1d), four dwords (+0x34..0x40) and, per entry, links a stream object (sub_140ee5310,
-// refcount at +8), reads a dword, a dword, a byte and a dword. Finally links the record's stream object (+0x28).
-// Every read goes through the stream's read callback at (+0x10)(stream, dst, size, &size, 1) and the byte
-// count it returns is accumulated at stream+8.
-void* NiBlendInterpolator::LoadBinary(BSStream* stream /* src: GUESS (medium) */) {
+// The flags and the interpolator entries. Unless flag bit 0 is set, the weights, the entries' contents and the single interpolator follow.
+void NiBlendInterpolator::LoadBinary(BSStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f5b9c0);
-    EhGuard g;  // src: GUESS (low)
     NiInterpolator_LoadBinary();
-    rd((char*)stream, &this->flags, 1);
+    NiStreamLoadBinary(*stream, this->flags);
     this->flags &= ~4u;
-    rd((char*)stream, &this->arraySize, 1);
+    NiStreamLoadBinary(*stream, this->arraySize);
     u64 count = this->arraySize;  // src: GUESS (high)
     u64 bytes;  // src: GUESS (medium)
     u64 hi;  // src: GUESS (low)
@@ -88,17 +77,17 @@ void* NiBlendInterpolator::LoadBinary(BSStream* stream /* src: GUESS (medium) */
         EHVectorConstructorIterator(entries, 0x20, count, NiBlendInterpolator_InterpArrayItem_ctor, NiPointer_DecRefAndRelease);
     }
     this->interpArray = entries;
-    rd((char*)stream, &this->weightThreshold, 4);
+    NiStreamLoadBinary(*stream, this->weightThreshold);
     NiObject* result = 0;  // src: GUESS (medium)
     if (!(this->flags & 1)) {
-        rd((char*)stream, &this->interpCount, 1);
-        rd((char*)stream, &this->singleIdx, 1);
-        rd((char*)stream, &this->highPriority, 1);
-        rd((char*)stream, &this->nextHighPriority, 1);
-        rd((char*)stream, &this->singleTime, 4);
-        rd((char*)stream, &this->highSumOfWeights, 4);
-        rd((char*)stream, &this->nextHighSumOfWeights, 4);
-        rd((char*)stream, &this->highEaseSpinner, 4);
+        NiStreamLoadBinary(*stream, this->interpCount);
+        NiStreamLoadBinary(*stream, this->singleIdx);
+        NiStreamLoadBinary(*stream, this->highPriority);
+        NiStreamLoadBinary(*stream, this->nextHighPriority);
+        NiStreamLoadBinary(*stream, this->singleTime);
+        NiStreamLoadBinary(*stream, this->highSumOfWeights);
+        NiStreamLoadBinary(*stream, this->nextHighSumOfWeights);
+        NiStreamLoadBinary(*stream, this->highEaseSpinner);
         for (unsigned char i = 0; i < this->arraySize; ++i) {  // src: GUESS (medium)
             volatile long** entry = (volatile long**)((Struct_140f5b9c0_interpArray_el*)this->interpArray)[i].interpolator;  // src: GUESS (medium)
             volatile NiObject* newObj = NiStream_ResolveLinkID(stream);  // src: GUESS (medium)
@@ -109,15 +98,15 @@ void* NiBlendInterpolator::LoadBinary(BSStream* stream /* src: GUESS (medium) */
                 if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
                     oldObj->DeleteThis();
             }
-            rd((char*)stream, entry + 1, 4);
-            rd((char*)stream, ((Struct_140f5b9c0_entry*)entry)->unk0C, 4);
-            rd((char*)stream, entry + 2, 1);
-            rd((char*)stream, ((Struct_140f5b9c0_entry*)entry)->unk14, 4);
+            NiBlendInterpolator__InterpArrayItem* item = (NiBlendInterpolator__InterpArrayItem*)entry;
+            NiStreamLoadBinary(*stream, item->weight);
+            NiStreamLoadBinary(*stream, item->normalizedWeight);
+            NiStreamLoadBinary(*stream, item->priority);
+            NiStreamLoadBinary(*stream, item->easeSpinner);
         }
         result = NiStream_ResolveLinkID(stream);
         this->singleInterpolator = (NiKeyBasedInterpolator*)result;
     }
-    return result;
 }
 
 // sub_140f5c300  name: NiBlendInterpolator::~NiBlendInterpolator  // src: EXE (RTTI NiBlendInterpolator; destructor stores vtbl_141a52ad8)

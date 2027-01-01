@@ -98,7 +98,7 @@ struct BSBodyMorphOffsetsExtraData : public NiExtraData {
     void* morphOffsets;                       // 20  // src: GUESS (confidence: high) (buffer of 6 bytes per entry, read from and written to the stream)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long LoadBinary_140fea960(NiStream* stream /* src: GUESS (medium) */); // sub_140fea960
+    SKD_METHOD void LoadBinary_140fea960(NiStream* stream /* src: GUESS (medium) */); // sub_140fea960
     SKD_METHOD BSBodyMorphOffsetsExtraData* Construct(unsigned int flag /* src: GUESS (high) */, Opaque_140feac00_data* data /* src: GUESS (medium) */);           // sub_140feac00
     SKD_METHOD void Destruct();                         // sub_140feac50
     __declspec(noinline) BSBodyMorphOffsetsExtraData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140feaeb0

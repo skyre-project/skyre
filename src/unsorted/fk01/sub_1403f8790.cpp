@@ -1,5 +1,6 @@
 // name: bhkCartTether::Init  // src: LE_MAP (?Init@bhkCartTether@@IAEXPAVNiAVObject@@0@Z, matched by call graph: the one unmatched caller of a matched callee)
 // sub_1403f8790: initializes horse-cart hitch physics (tilt prevent action, harness bones, hitch sphere rigid body)
+#include "shared_names.h"
 #include "mem_context.h"
 #include "types/bhkRigidBodyCinfo.h"
 #include "types/bhkRigidBody.h"
@@ -20,6 +21,7 @@
 #include <stddef.h>
 #include <new>
 #include "global_names.h"  // global names
+#include "static_fixed_name.h"
 
 namespace {
 // Struct_1403f8790_ext: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -37,15 +39,6 @@ struct Struct_1403f8790_hk3 {
     unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f8790_hk3) == 0x28, "Struct_1403f8790_hk3 layout");
-}
-
-namespace {
-// Struct_1403f8790_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403f8790_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403f8790_DAT_1420bce08) == 0x28, "Struct_1403f8790_DAT_1420bce08 layout");
 }
 
 namespace {
@@ -146,8 +139,6 @@ extern "C" void* DAT_1420bce08;
 
 extern "C" char* DAT_1431e0ae8;
 extern "C" int DAT_1431e0af0;
-extern "C" char* DAT_1431e0af8;
-extern "C" int DAT_1431e0b00;
 extern "C" char* DAT_1431e0b08;
 extern "C" int DAT_1431e0b10;
 
@@ -252,16 +243,9 @@ extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */,
     if (sphere)
         _InterlockedIncrement((volatile long*)&sphere->_refCount);
 
-    if (bhkCartTether_Init_guard_2 > _Init_thread_epoch) {
-        crt_Init_thread_header(&bhkCartTether_Init_guard_2);
-        if (bhkCartTether_Init_guard_2 == -1) {
-            BSFixedString_ctor_b0f90(&g_strFrontBar, "FrontBar");
-            crt_atexit(BSFixedString_Release_On_4da90);
-            crt_Init_thread_footer(&bhkCartTether_Init_guard_2);
-        }
-    }
+    static StaticFixedName frontBarText("FrontBar");
 
-    Obj* frontBar = (Obj*)BSUtilities_GetObjectByName(mountNode, &g_strFrontBar, true);
+    Obj* frontBar = (Obj*)BSUtilities_GetObjectByName(mountNode, &frontBarText.data, true);
     bhkCollisionObject* frontBarCo = (bhkCollisionObject*)(frontBar ? (char*)NiNode_FindCollisionObject((char*)frontBar) : nullptr);
     bhkCollisionObject* a3Co = (bhkCollisionObject*)NiNode_FindCollisionObject((char*)cartNode);
 
@@ -307,16 +291,9 @@ extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */,
             DebugPrint_Stripped_1fe70("Cart pole %s is either not a node or not found.", sHarnessBoneCart_Cart);
         }
 
-        if (bhkCartTether_Init_guard_3 > _Init_thread_epoch) {
-            crt_Init_thread_header(&bhkCartTether_Init_guard_3);
-            if (bhkCartTether_Init_guard_3 == -1) {
-                BSFixedString_ctor_b0f90(&bhkCartTether_Init_static_BSFixedString, sHorseConnect_Cart);
-                crt_atexit(BSFixedString_Release_On_4daa0);
-                crt_Init_thread_footer(&bhkCartTether_Init_guard_3);
-            }
-        }
+        static StaticFixedName horseConnect(sHorseConnect_Cart);
 
-        NiNode* targetBone = BSUtilities_GetObjectByName(cartNode, &bhkCartTether_Init_static_BSFixedString, true);
+        NiNode* targetBone = BSUtilities_GetObjectByName(cartNode, &horseConnect.data, true);
         if (targetBone) {
             float quat[4];
             NiQuaternion_FromRotation(quat, (const float*)&targetBone->world);
@@ -396,16 +373,9 @@ extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */,
             ConstrainCartToHorse_f9650((char*)frontBarCo, (char*)cartLink);
             cartLink->SetSceneGraphObject(targetBone);
 
-            if (bhkCartTether_Init_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&bhkCartTether_Init_guard);
-                if (bhkCartTether_Init_guard == -1) {
-                    BSFixedString_ctor_b0f90(&g_strFrontHorseCarriage01, "FrontHorseCarriage01");
-                    crt_atexit(BSFixedString_Release_On_4da80);
-                    crt_Init_thread_footer(&bhkCartTether_Init_guard);
-                }
-            }
+            StaticFixedName& frontHorseCarriage01 = shared_names::FrontHorseCarriage01();
 
-            NiNode* carriageNode = BSUtilities_GetObjectByName(frontBar, &g_strFrontHorseCarriage01, true);
+            NiNode* carriageNode = BSUtilities_GetObjectByName(frontBar, &frontHorseCarriage01.data, true);
             if (carriageNode) {
                 char* oldNode = (char*)cartLink->node;
                 if (oldNode != (char*)carriageNode) {

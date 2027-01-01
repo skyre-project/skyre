@@ -25,6 +25,7 @@
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
 #include "types/SCRIPT_PARAMETER.h"
 #include "types/TESObjectREFR.h"
+#include "free_global_block.h"
 #include "skd_ints.h"
 
 namespace {
@@ -235,7 +236,7 @@ void Script::SetText(const char* str /* src: GUESS (high) (new text argument) */
     SKD_FN(1403435e0);
     void* oldText = this->text;  // src: GUESS (high) (read from this->text before overwrite)
     if (oldText) {
-        MemoryManager::Instance().Deallocate(oldText, false);
+        FreeGameBlock(oldText);
     }
     if (str) {
         unsigned long long len = ~0ULL;  // src: GUESS (medium) (strlen loop, ends at string length)

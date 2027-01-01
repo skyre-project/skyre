@@ -92,7 +92,7 @@ struct BSPSysScaleModifier : public NiPSysModifier {
     virtual ~BSPSysScaleModifier();              // slot 000
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_141003e10
     virtual NiObject* CreateClone(void* cloning) override; // slot 017  retail: sub_141003760
-    virtual SKD_METHOD void LoadBinary(NiStream* stream /* src: GUESS (low) */) override; // slot 018  sub_1410038c0
+    virtual __declspec(noinline) void LoadBinary(NiStream* stream /* src: GUESS (low) */) override; // slot 018  sub_1410038c0
     virtual void LinkObject(NiStream* kStream /* name src: FO4_PDB */) override; // slot 019  retail: sub_141003970
     virtual bool RegisterStreamables(NiStream* stream) override; // slot 01A  retail: sub_141003980
     virtual SKD_METHOD void SaveBinary(NiStream* kStream /* name src: FO4_PDB */) override; // slot 01B  sub_141003990
@@ -104,7 +104,7 @@ struct BSPSysScaleModifier : public NiPSysModifier {
     BSTableCurve* tableCurve;                 // 30  (run time: BSTableCurve)  // src: FO4_PDB +0x30 (old: ableCurve)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSPSysScaleModifier* Clone(NiCloningProcess* cloneCtx /* src: GUESS (low) */); // sub_141003760
+    __declspec(noinline) BSPSysScaleModifier* Clone(NiCloningProcess* cloneCtx /* src: GUESS (low) */); // sub_141003760
     SKD_METHOD void** Construct_141003ae0(const char* name /* src: GUESS (high) */, BSTableCurve* curve /* src: GUESS (medium) */); // sub_141003ae0
     SKD_METHOD void Destruct_141003b50();                         // sub_141003b50
     SKD_METHOD char FillSizesFromCurve(Opaque_141003bd0_unusedArg* unusedArg /* src: GUESS (low) */, NiPSysData* particleData /* src: GUESS (medium) */);             // sub_141003bd0

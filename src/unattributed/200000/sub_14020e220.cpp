@@ -5,6 +5,7 @@
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -116,7 +117,7 @@ extern "C" void sub_14020e220(Struct_14020e220_self* self /* src: GUESS (high) *
                             ((BSResource__StreamBase*)refHolder)->DoClose();  // class: GUESS (confidence: medium) (read, not recorded)
                         }
                         Opaque_14020e220_payload* payload = (Opaque_14020e220_payload*)inner->buffer;  // src: GUESS (medium)
-                        MemoryManager::Instance().Deallocate(payload, false);
+                        FreeGameBlock(payload);
                         BSFixedString_Release((clib::BSFixedString*)&inner->name);
                         Struct_14020e220_refHolder* sharedRef = inner->stream;  // src: GUESS (medium)
                         if (sharedRef) {
@@ -143,7 +144,7 @@ extern "C" void sub_14020e220(Struct_14020e220_self* self /* src: GUESS (high) *
         }
         if (releaseAll) {
             Struct_14020e220_arrayBase* arrayBase = (Struct_14020e220_arrayBase*)self->arrayBase;  // src: GUESS (medium)
-            MemoryManager::Instance().Deallocate(arrayBase, false);
+            FreeGameBlock(arrayBase);
             self->capacity = 0;
             self->arrayBase = 0;
             remaining = 0;

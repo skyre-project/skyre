@@ -7,6 +7,7 @@
 #include "types/NiCloningProcess.h"
 #include "skd_ints.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -16,7 +17,7 @@ void BSSubIndexLandTriShape::CopyTo(BSSubIndexLandTriShape* other /* src: GUESS 
     this->CopyMembers(other, cloneArgs);
     SegmentData* oldSegments = other->segmentData;  // src: GUESS (medium)
     if (oldSegments) {
-        MemoryManager::Instance().Deallocate(oldSegments, false);
+        FreeGameBlock(oldSegments);
     }
     if (this->segmentData) {
         other->numSegments = this->numSegments;

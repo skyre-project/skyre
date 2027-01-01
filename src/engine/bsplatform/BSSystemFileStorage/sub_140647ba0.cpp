@@ -1,5 +1,6 @@
 // name: ReadNameList  // src: GUESS (confidence: medium) (its caller sub_14060c550 opens a file per name that this puts into the list)
 // sub_140647ba0: reads a file that is a row of texts, each with its length in two bytes before it, and adds them to a list.
+#include "singletons.h"
 #include "bst_array_push.h"
 #include "crt_static_once.h"
 #include "types/BSSystemFileStorage.h"
@@ -48,11 +49,7 @@ struct Name {
 };
 
 __forceinline const clib::BSFixedString& EmptyName() {
-    InitStaticOnce(&PathFollowerStatePlayIdle_LoadGame_guard, [] {
-        BSFixedString_ctor_b0f90(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-        crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
-    });
-    return PathFollowerStatePlayIdle_LoadGame_static_BSFixedString;
+    return *(const clib::BSFixedString*)QEmptyString<BSFixedString>();
 }
 
 // Both return the error code of the storage, 0 if all went well.

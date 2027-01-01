@@ -22,6 +22,7 @@
 #include "types/BSGeometry.h"
 #include <string.h>
 #include "types/NiCamera.h"
+#include "free_global_block.h"
 #include <math.h>
 
 namespace {
@@ -121,6 +122,7 @@ extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int el
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 #include "types/BSParticleShaderCubeEmitter.h"
+#include "singletons.h"
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
 extern "C" char DAT_14181dcf0[];
@@ -152,26 +154,19 @@ struct Str {  // BSString: {char* data; u16 len; u16 cap}
     __forceinline ~Str() {
         char* p = data;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
             data = 0;
         }
     }
 };
 }
-extern "C" char DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
 extern "C" char DAT_1420cee1e[];
 extern "C" float DAT_14331c460;
 extern "C" NiSourceTexture* DAT_143336448;
 extern "C" char vtbl_14181def8[];
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
-extern "C" int crt_atexit(void (*fn)(void));  // 1415a7930
-extern "C" void AtExit_SharedRandomGenerator(void);  // 14173f640
-extern "C" unsigned BSRandom_UnsignedInt(void* rng, unsigned n);  // 140ce44e0
+extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" __m128 sincosf_a8050(float x, float u1, float u2);  // 1415a8050
 extern "C" float crt_fmodf(float x, float y);  // 1415a988e
 extern "C" void* BSTriShape_Create(int a1, const void* a2, unsigned a3, long long a4, long long a5, long long a6,
@@ -193,15 +188,8 @@ inline float F(unsigned bits) {
 inline float U2F(unsigned v) { return (float)(long long)v; }
 
 inline unsigned Rand(unsigned n) {
-    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            MersenneTwister_ctor(g_MersenneTwister);
-            crt_atexit(AtExit_SharedRandomGenerator);
-            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-        }
-    }
-    return BSRandom_UnsignedInt(g_MersenneTwister, n);
+    BSRandom* random = QInstance<BSRandom>();
+    return BSRandom_UnsignedInt(random, n);
 }
 inline void Release(char* p) {
     if (p && _InterlockedExchangeAdd((volatile long*)(p + 8), -1) == 1)
@@ -257,7 +245,7 @@ long long BGSShaderParticleGeometryData::Construct() {
             FormatString_27190(&fmtResult, str_BGSShaderParticleGeometryDataUndefinedData, (void*)(unsigned long long)typeIndex, 0);
             long long ptrResult = fmtResult.a;  // src: GUESS (low)
             if (ptrResult) {
-                MemoryManager::Instance().Deallocate((void*)ptrResult, false);
+                FreeGameBlock((void*)ptrResult);
                 fmtResult.a = 0;
             }
         }
@@ -542,7 +530,7 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float scale /* src: GUE
                                                        0, 0, 0, 0, 0, 0, 0, 0, 0);  // src: GUESS (medium)
     shape->flags |= 0x800;
     shape->worldBound.radius = 1.0f;
-    MemoryManager::Instance().Deallocate(indexBuf, false);
+    FreeGameBlock(indexBuf);
     MemoryManager::Instance().GetThreadScrapHeap(0)->Deallocate((unsigned long long)posBuf);
     MemoryManager::Instance().GetThreadScrapHeap(0)->Deallocate((unsigned long long)uvBuf);
     MemoryManager::Instance().GetThreadScrapHeap(0)->Deallocate((unsigned long long)vecBuf);

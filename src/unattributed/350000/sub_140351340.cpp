@@ -8,6 +8,7 @@
 #include "types/ConsoleLog.h"
 #include "types/Actor.h"
 #include "types/TESObjectREFR.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct TESObjectREFR;
 
@@ -74,7 +75,7 @@ extern "C" char sub_140351340(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
                         msgText = msgBuf;
                     SendHUDMessage_ShowHUDMessage(msgText, nullptr, true);
                     if (msgBuf) {
-                        MemoryManager::Instance().Deallocate((void*)msgBuf, false);
+                        FreeGameBlock((void*)msgBuf);
                     }
                 }
             } else {

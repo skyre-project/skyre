@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_143243c30;
 
-extern "C" void sub_1417997c0() {
-    try {
-        event_source::DestroyAtExit(DragonSoulsGained_GetEventSource_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1417997c0() throw(...) {
+    event_source::DestroyAtExit(DragonSoulsGained_GetEventSource_static_data);
 }

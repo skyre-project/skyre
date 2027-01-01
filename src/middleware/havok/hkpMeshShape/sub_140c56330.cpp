@@ -4,6 +4,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <xmmintrin.h>
+#include "types/hkpMeshShape.h"
+#include "second_base.h"
 
 namespace {
 // one hkpMeshShape subpart (stride 0x50); src: SHAPE (fields as this function reads them)
@@ -22,25 +24,6 @@ struct Struct_140c56330_subpart {
 };
 static_assert(sizeof(Struct_140c56330_subpart) == 0x50, "Struct_140c56330_subpart layout");
 static_assert(offsetof(Struct_140c56330_subpart, triangleOffset) == 0x48, "triangleOffset");
-
-// the hkpMeshShape fields used here; src: SHAPE
-struct Struct_140c56330_mesh {
-    unsigned char _pad_0[0x10];
-    float scaling[3];  // 10  // src: GUESS (confidence: high) (multiplies every vertex)
-    unsigned char _pad_1C[0x4];
-    int numBitsForSubpartIndex;  // 20  // src: GUESS (confidence: high) (splits the shape key)
-    unsigned char _pad_24[0x4];
-    const Struct_140c56330_subpart* subparts;  // 28  // src: GUESS (confidence: high)
-    unsigned char _pad_30[0x8];
-    const uint16_t* weldingInfo;        // 38  // src: GUESS (confidence: high) (per-triangle welding words)
-    int weldingInfoSize;                // 40  // src: GUESS (confidence: high)
-    unsigned char _pad_44[0x4];
-    unsigned char weldingType;  // 48  // src: GUESS (confidence: high)
-    unsigned char _pad_49[0x3];
-    float radius;  // 4C  // src: GUESS (confidence: high) (copied to the triangle's radius)
-};
-static_assert(sizeof(Struct_140c56330_mesh) == 0x50, "Struct_140c56330_mesh layout");
-static_assert(offsetof(Struct_140c56330_mesh, radius) == 0x4C, "radius");
 
 // the hkpTriangleShape built in the caller's buffer; src: SHAPE
 struct alignas(16) Struct_140c56330_triangle {
@@ -63,20 +46,21 @@ static_assert(sizeof(Struct_140c56330_triangle) == 0x70, "Struct_140c56330_trian
 static_assert(offsetof(Struct_140c56330_triangle, vertices) == 0x30, "vertices");
 static_assert(offsetof(Struct_140c56330_triangle, extrusion) == 0x60, "extrusion");
 
-static __forceinline __m128 ScaledVertex(const Struct_140c56330_mesh* mesh, const float* v) {
-    return _mm_setr_ps(mesh->scaling[0] * v[0], mesh->scaling[1] * v[1], mesh->scaling[2] * v[2], 0.0f);
+static __forceinline __m128 ScaledVertex(const hkpMeshShape* mesh, const float* v) {
+    return _mm_setr_ps(mesh->scaling.x * v[0], mesh->scaling.y * v[1], mesh->scaling.z * v[2], 0.0f);
 }
 }  // namespace
 
 extern "C" void* const vtbl_1419ea130[];  // hkpTriangleShape
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" Struct_140c56330_triangle* sub_140c56330(const Struct_140c56330_mesh* self /* src: GUESS (high) */,
+extern "C" Struct_140c56330_triangle* sub_140c56330(void* basePart /* src: GUESS (high) */,
                                                     unsigned int key /* src: GUESS (high) */,
                                                     Struct_140c56330_triangle* buffer /* src: GUESS (high) */) {
+    const WholeObject<hkpMeshShape, 0x20> self(basePart);  // called through the hkpShapeContainer part at 20
     const int bits = self->numBitsForSubpartIndex;
     const unsigned int triangleIndex = key & (0xFFFFFFFFu >> bits);
-    const Struct_140c56330_subpart* subpart = &self->subparts[(int)(key >> (32 - bits))];
+    const Struct_140c56330_subpart* subpart = &((const Struct_140c56330_subpart*const)self->subparts.data)[(int)(key >> (32 - bits))];
 
     const int striding = subpart->vertexStriding;
     const int flip = subpart->flipAlternateTriangles & triangleIndex;
@@ -103,8 +87,8 @@ extern "C" Struct_140c56330_triangle* sub_140c56330(const Struct_140c56330_mesh*
     const __m128 c = ScaledVertex(self, vertC);
 
     uint16_t welding = 0;
-    if (self->weldingInfoSize != 0)
-        welding = self->weldingInfo[(int)(triangleIndex + subpart->triangleOffset)];
+    if (self->weldingInfo.size != 0)
+        welding = ((const uint16_t*const)self->weldingInfo.data)[(int)(triangleIndex + subpart->triangleOffset)];
 
     if (buffer) {
         const unsigned char weldingType = self->weldingType;

@@ -13,6 +13,7 @@
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
 #include "types/Struct_BSTArray_BGSDistantTreeBlock_TreeTypes_el.h"
+#include "ni_stream_binary.h"
 
 namespace {
 // Struct_14050bc00_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -67,13 +68,6 @@ extern "C" void BGSDistantTreeBlock_AddTree(BGSDistantTreeBlock* self, uint32_t 
 extern "C" float DAT_1418215d4;
 extern "C" float DAT_141b5be28;
 namespace {
-
-struct Stream {
-    uint64_t pad0;
-    uint32_t pos;
-    uint32_t padC;
-    uint32_t (*read)(Stream*, void*, uint32_t, void*, uint32_t);
-};
 
 struct RawRecord {
     float x;
@@ -156,27 +150,24 @@ long long BGSDistantTreeBlock::OnLoadFinished() {
 // sub_14050b670: reads grass/object instance records from stream and adds them via sub_14050acd0
 void BGSDistantTreeBlock::Read(Opaque_14050b670_stream__p* stream__p) {
     SKD_FN(14050b670);
-    Stream* stream /* src: GUESS (medium) */ = (Stream*)stream__p;
+    NiBinaryStream& stream = *(NiBinaryStream*)stream__p;  // src: GUESS (medium)
     AutoMemContext tagScope(MC_LOD_TREE);  // src: GUESS (high)
     this->ClearTrees();
 
     uint32_t outerCount = 0;  // src: GUESS (medium)
-    uint32_t innerCount = 1;  // src: GUESS (medium)
-    stream->pos += stream->read(stream, &outerCount, 4, &innerCount, 1);
+    uint32_t innerCount;  // src: GUESS (medium)
+    NiStreamLoadBinary(stream, (unsigned char*)&outerCount, 4);  // as bytes: never swapped
 
     for (uint32_t i = 0; i < outerCount; ++i) {  // src: GUESS (high)
         uint32_t key;  // src: GUESS (medium)
-        uint32_t one = 1;  // src: GUESS (low)
-        stream->pos += stream->read(stream, &key, 4, &one, 1);
-        one = 1;
-        stream->pos += stream->read(stream, &innerCount, 4, &one, 1);
+        NiStreamLoadBinary(stream, (unsigned char*)&key, 4);
+        NiStreamLoadBinary(stream, (unsigned char*)&innerCount, 4);
 
         for (uint32_t j = 0; j < innerCount; ++j) {  // src: GUESS (high)
             RawRecord raw;  // src: GUESS (medium)
             *(uint64_t*)&raw.x = 0;
             *(uint32_t*)&raw.z = 0;
-            one = 1;
-            stream->pos += stream->read(stream, &raw, 0x20, &one, 1);
+            NiStreamLoadBinary(stream, (unsigned char*)&raw, 0x20);
 
             // node's cell-origin offsets (+0x48/+0x4A) are used to localise the record
             BGSTerrainNode* cell = this->node;  // src: GUESS (medium)

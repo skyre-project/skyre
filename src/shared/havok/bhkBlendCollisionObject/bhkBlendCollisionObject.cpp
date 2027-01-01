@@ -31,6 +31,8 @@
 #include "types/bhkWorldObject.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
+#include "free_global_block.h"
+#include "new_object.h"
 
 namespace {
 // Struct_14108cad0_DAT_1420d2260_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -189,7 +191,7 @@ struct BlendCollisionObj {
     }
 
     static void operator delete(void* p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 
     __forceinline BlendCollisionObj() {
@@ -349,8 +351,7 @@ void* bhkBlendCollisionObject::CreateClone(NiCloningProcess* cloning /* src: GUE
 }
 
 // sub_14108ca40  name: bhkBlendCollisionObject::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-// sub_14108ca40: call sub_14105cd60, then two indirect writes via *(a2+0x298) accumulating into +8; returns second result
-void bhkBlendCollisionObject::SaveBinary_14108ca40(NiStream* stream /* src: GUESS (high) */) {
+void bhkBlendCollisionObject::LoadBinary_14108ca40(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(14108ca40);
     bhkCollisionObject_LoadBinary((char*)this, (char*)stream);
     NiStreamLoadBinary(*stream, this->heirGain);  // src: GUESS (medium)
@@ -358,7 +359,7 @@ void bhkBlendCollisionObject::SaveBinary_14108ca40(NiStream* stream /* src: GUES
 }
 
 // sub_14108cad0  name: bhkBlendCollisionObject::LinkObject  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x19 of NiObject; 103 of 107 other functions with a known name in this slot have it)
-unsigned int bhkBlendCollisionObject::LinkObject(BSStream* initArg /* src: GUESS (low) */) {
+void bhkBlendCollisionObject::LinkObject(BSStream* initArg /* src: GUESS (low) */) {
     SKD_FN(14108cad0);
     bhkCollisionObject_LinkObject((char*)this, initArg);
     bhkWorldObject* bodyRef = this->body;  // src: GUESS (medium)
@@ -371,7 +372,6 @@ unsigned int bhkBlendCollisionObject::LinkObject(BSStream* initArg /* src: GUESS
     *(unsigned int*)&this->heirGain = ((Struct_14108cad0_DAT_1420d2260_el*)g_bhkBlendCollisionObject_LinkObject_data)[(unsigned long long)index].heirGain;
     unsigned int tableHi = ((Struct_14108cad0_DAT_1420d2260_el*)g_bhkBlendCollisionObject_LinkObject_data)[(unsigned long long)index].velGain;  // src: GUESS (low)
     *(unsigned int*)&this->velGain = tableHi;
-    return tableHi;  // src: GUESS (low)
 }
 
 // sub_14108cb40  name: bhkBlendCollisionObject::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
@@ -738,15 +738,14 @@ void bhkBlendCollisionObject::ForceUpdateWorldData() {
         sceneObj->UpdateWorldLoc();
 }
 
-// sub_14108cc30  name: bhkBlendCollisionObject::Create  // src: GUESS (confidence: medium) (allocates 0x48 bytes, runs base ctor sub_14106add0, sets vtable, returns object or null)
-// sub_14108cc30: allocate and construct a bhkBlendCollisionObject (0x48 bytes) under a TLS tag scope; returns it or null.
-// static
-bhkBlendCollisionObject* bhkBlendCollisionObject::Create() {
-    SKD_FN(14108cc30);
-    AutoMemContext tag(MC_GB_COLLISION);
-    bhkBlendCollisionObject* blendObj = (bhkBlendCollisionObject*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (high)
-    if (blendObj) {
-        blendObj->Construct_14106add0();  // src: GUESS (low)
+MADE_BY(bhkNiCollisionObject, 0x28, 14106add0);
+namespace made {
+namespace {
+struct bhkBlendCollisionObject_2 : bhkNiCollisionObject {
+    char more[0x20];
+
+    __forceinline bhkBlendCollisionObject_2() {
+        ::bhkBlendCollisionObject* blendObj = (::bhkBlendCollisionObject*)this;  // src: GUESS (low)
         (*(void**)blendObj) = bhkBlendCollisionObject_vftable;
         ++g_bhkBlendCollisionObject_count;
         *(int*)&blendObj->heirGain = 0;
@@ -755,9 +754,18 @@ bhkBlendCollisionObject* bhkBlendCollisionObject::Create() {
         blendObj->storedWorld = nullptr;
         blendObj->forceAddCount = 0;
         *(unsigned short*)&blendObj->flags &= 0xfeff;  // clears flag bit 0x100
-    } else {
-        blendObj = nullptr;
     }
+};
+}
+}  // namespace made
+
+// sub_14108cc30  name: bhkBlendCollisionObject::Create  // src: GUESS (confidence: medium) (allocates 0x48 bytes, runs base ctor sub_14106add0, sets vtable, returns object or null)
+// sub_14108cc30: allocate and construct a bhkBlendCollisionObject (0x48 bytes) under a TLS tag scope; returns it or null.
+// static
+bhkBlendCollisionObject* bhkBlendCollisionObject::Create() {
+    SKD_FN(14108cc30);
+    AutoMemContext tag(MC_GB_COLLISION);
+    bhkBlendCollisionObject* blendObj = (bhkBlendCollisionObject*)new made::bhkBlendCollisionObject_2;  // src: GUESS (low)
     return blendObj;  // src: GUESS (low)
 }
 

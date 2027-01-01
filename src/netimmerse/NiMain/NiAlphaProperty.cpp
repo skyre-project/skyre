@@ -50,6 +50,21 @@ NiAlphaProperty* NiAlphaProperty::DeletingDtor(unsigned int flags) {
     return this;
 }
 
+MADE_BY(NiObjectNET, 0x38, 140eeb940);
+namespace made {
+namespace {
+struct NiAlphaProperty_3 : NiObjectNET {
+    __forceinline NiAlphaProperty_3() {
+        NiObjectNET* clone = (NiObjectNET*)this;  // src: GUESS (medium)
+        ::NiAlphaProperty* cloneAddr = (::NiAlphaProperty*)clone;  // src: GUESS (medium) [retyped cloneAddr -> NiAlphaProperty: GUESS (confidence: low), read off the code]
+        *(void**)cloneAddr = NiAlphaProperty_vftable;
+        cloneAddr->alphaFlags = 0xEC;
+        cloneAddr->alphaThreshold = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140ef2700  name: NiAlphaProperty::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // sub_140ef2700: NiAlphaProperty-or-clone factory: returns a1 if no flags set, else allocates a 0x38 NiAlphaProperty copy.
 NiObject* NiAlphaProperty::CreateClone(NiCloningProcess* cloningCtx__p /* src: GUESS (low) */) {
@@ -57,16 +72,8 @@ NiObject* NiAlphaProperty::CreateClone(NiCloningProcess* cloningCtx__p /* src: G
     long long cloningCtx = (long long)cloningCtx__p;
     // Clone only when the object has a controller, a global flag is set, or alpha flag bits 0xC000 are set.
     if (this->controllers || g_NiAlphaProperty_CreateClone_flag || (this->alphaFlags & 0xC000) != 0) {
-        NiObjectNET* clone = (NiObjectNET*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
+        NiObjectNET* clone = (NiObjectNET*)new made::NiAlphaProperty_3;  // src: GUESS (medium)
         NiAlphaProperty* cloneAddr = (NiAlphaProperty*)clone;  // src: GUESS (medium) [retyped cloneAddr -> NiAlphaProperty: GUESS (confidence: low), read off the code]
-        if (clone) {
-            clone->Construct();
-            *(void**)cloneAddr = NiAlphaProperty_vftable;
-            cloneAddr->alphaFlags = 0xEC;
-            cloneAddr->alphaThreshold = 0;
-        } else {
-            cloneAddr = 0;
-        }
         ((void (*)(long long, long long, long long))NiProperty_CopyMembers)((long long)this, (long long)cloneAddr, cloningCtx);
         cloneAddr->alphaFlags = this->alphaFlags;
         cloneAddr->alphaThreshold = (char)this->alphaThreshold;
@@ -139,7 +146,6 @@ void* NiAlphaProperty::InitRTTI() {
     return NiRTTI_ctor(NiAlphaProperty_ms_RTTI, "NiAlphaProperty", NiProperty_ms_RTTI);
 }
 
-MADE_BY(NiObjectNET, 0x38, 140eeb940);
 namespace made {
 namespace {
 struct NiAlphaProperty : NiObjectNET {

@@ -9,6 +9,7 @@
 #include "types/DismemberPartitionEntry.h"
 #include "skd_ints.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -71,7 +72,7 @@ void BSDismemberSkinInstance::SetPartitionBuffer(unsigned char* buffer /* src: G
     SKD_FN(140ef6760);
     if ((unsigned int)this->numPartitions > 0) {
         DismemberPartitionEntry* oldBuffer = this->partitions;  // src: GUESS (high)
-        MemoryManager::Instance().Deallocate(oldBuffer, false);
+        FreeGameBlock(oldBuffer);
     }
     *(void**)&this->partitions = buffer;
     this->numPartitions = count;

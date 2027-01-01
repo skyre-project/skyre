@@ -755,66 +755,62 @@ CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase
 long long CombatBehaviorTreeCreateContextNodeBase::Exit_CombatBehaviorContextAcquireWeapon(CombatBehaviorThread* stack__p /* src: GUESS (medium) (cursor at +0xc, base at [0]) */) {
     CombatBehaviorThread* stack = stack__p;
     SKD_FN(140879330);
-    try {
-        unsigned top = stack->stack.size - 0x10;  // src: GUESS (medium) (cursor minus 16-byte record)
-        char* base = stack->stack.buffer;  // src: GUESS (medium) (buffer base)
-        __m128i saved = _mm_loadu_si128((__m128i*)(base + top));  // src: GUESS (medium) (record copied before reuse)
-        stack->stack.size = top;
-        Struct_140879330_tlsState* tlsState = (Struct_140879330_tlsState*)*(char**)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x6a0);  // src: GUESS (medium) (per-thread state from TLS slot)
-        if (tlsState->previousNode != tlsState->currentNode) {
-            float alpha = (tlsState->status == 1) ? fCombatAcquireWeaponSearchFailedDelay : fCombatAcquireWeaponSearchSuccessDelay;  // src: GUESS (low) (selected by mode flag)
-            Struct_140879330_slotMap* slotMap = (Struct_140879330_slotMap*)((Struct_140879330_unk20*)tlsState->behaviorController->unk20)->blackboard;  // src: GUESS (medium) (hash map of slots)
-            float baseWeight = AITimer_fTimer;  // src: GUESS (low) (default value written to slot)
-            unsigned hash;  // src: GUESS (medium) (hash of key)
-            BSCRC32_CRC_8Bytes(&hash, (unsigned long long)g_CombatBlackboardKey_AITimer);
-            unsigned offset;  // src: GUESS (medium) (storage offset of slot)
-            Struct_140879330_node* node = nullptr;  // src: GUESS (medium) (bucket chain cursor)
-            bool found = false;  // src: GUESS (high) (lookup hit flag)
-            long long buckets = slotMap->buckets;  // src: GUESS (medium) (bucket array)
-            if (buckets) {
-                node = &((Struct_140879330_node*)buckets)[(unsigned long long)(hash & (slotMap->mapCapacity - 1))];
-                while (node->next != nullptr) {
-                    if ((char*)node->key == g_CombatBlackboardKey_AITimer) {
-                        offset = node->offset;
-                        found = true;
-                        break;
-                    }
-                    node = (Struct_140879330_node*)node->next;
-                    if ((long long)node == slotMap->sentinel) break;
+    unsigned top = stack->stack.size - 0x10;  // src: GUESS (medium) (cursor minus 16-byte record)
+    char* base = stack->stack.buffer;  // src: GUESS (medium) (buffer base)
+    __m128i saved = _mm_loadu_si128((__m128i*)(base + top));  // src: GUESS (medium) (record copied before reuse)
+    stack->stack.size = top;
+    Struct_140879330_tlsState* tlsState = (Struct_140879330_tlsState*)*(char**)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x6a0);  // src: GUESS (medium) (per-thread state from TLS slot)
+    if (tlsState->previousNode != tlsState->currentNode) {
+        float alpha = (tlsState->status == 1) ? fCombatAcquireWeaponSearchFailedDelay : fCombatAcquireWeaponSearchSuccessDelay;  // src: GUESS (low) (selected by mode flag)
+        Struct_140879330_slotMap* slotMap = (Struct_140879330_slotMap*)((Struct_140879330_unk20*)tlsState->behaviorController->unk20)->blackboard;  // src: GUESS (medium) (hash map of slots)
+        float baseWeight = AITimer_fTimer;  // src: GUESS (low) (default value written to slot)
+        unsigned hash;  // src: GUESS (medium) (hash of key)
+        BSCRC32_CRC_8Bytes(&hash, (unsigned long long)g_CombatBlackboardKey_AITimer);
+        unsigned offset;  // src: GUESS (medium) (storage offset of slot)
+        Struct_140879330_node* node = nullptr;  // src: GUESS (medium) (bucket chain cursor)
+        bool found = false;  // src: GUESS (high) (lookup hit flag)
+        long long buckets = slotMap->buckets;  // src: GUESS (medium) (bucket array)
+        if (buckets) {
+            node = &((Struct_140879330_node*)buckets)[(unsigned long long)(hash & (slotMap->mapCapacity - 1))];
+            while (node->next != nullptr) {
+                if ((char*)node->key == g_CombatBlackboardKey_AITimer) {
+                    offset = node->offset;
+                    found = true;
+                    break;
                 }
+                node = (Struct_140879330_node*)node->next;
+                if ((long long)node == slotMap->sentinel) break;
             }
-            if (!found) {
-                unsigned newOffset;  // src: GUESS (medium) (offset returned by allocator)
-                clib::CombatBehaviorStack__ObjectPtr outRecord;  // src: GUESS (medium) (out buffer for sub_14055f110) [retyped outRecord -> clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
-                ByteBuffer_ReserveAdvance(&slotMap->storage, (void**)&outRecord, 8);  // sub_14055f110 writes {ptr; u32 @+8} (0xc)
-                newOffset = outRecord.pos;  // retail reads the offset the callee stores at +8
-                offset = newOffset;
-                *(long long*)((char*)slotMap->storage + newOffset) = 0;
-                unsigned insertIdx = offset;  // src: GUESS (low) (index passed to insert)
-                void* insertKey[2];  // src: GUESS (medium) (key pair for BSTHashMap::Insert)
-                insertKey[0] = g_CombatBlackboardKey_AITimer;
-                BSTHashMap_Insert_644c0(&slotMap->keyMap, insertKey, &insertIdx);
-            }
-            char* storage = (char*)slotMap->storage;  // src: GUESS (medium) (slot value storage)
-            *(float*)(storage + offset) = baseWeight;
-            ((Struct_140879330_storage*)((char*)storage + offset))->timerDuration = alpha;
-            top = stack->stack.size;
-            base = stack->stack.buffer;
         }
-        long long ret = (unsigned)(top - 0x38);  // src: GUESS (medium) (return value / refcount result)
-        volatile long* obj = *(volatile long**)&((Struct_140879330_base*)((char*)base + (unsigned)(top - 0x38)))->sharedRef;  // src: GUESS (medium) (refcounted object in record)
-        if (obj) {
-            long newRc = _InterlockedExchangeAdd(obj + 2, -1);  // src: GUESS (medium) (refcount after decrement)
-            ret = newRc;
-            if (newRc == 1)
-                ret = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)obj)->DeleteThis)(obj);  // class: GUESS (confidence: high) (read, not recorded)
+        if (!found) {
+            unsigned newOffset;  // src: GUESS (medium) (offset returned by allocator)
+            clib::CombatBehaviorStack__ObjectPtr outRecord;  // src: GUESS (medium) (out buffer for sub_14055f110) [retyped outRecord -> clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
+            ByteBuffer_ReserveAdvance(&slotMap->storage, (void**)&outRecord, 8);  // sub_14055f110 writes {ptr; u32 @+8} (0xc)
+            newOffset = outRecord.pos;  // retail reads the offset the callee stores at +8
+            offset = newOffset;
+            *(long long*)((char*)slotMap->storage + newOffset) = 0;
+            unsigned insertIdx = offset;  // src: GUESS (low) (index passed to insert)
+            void* insertKey[2];  // src: GUESS (medium) (key pair for BSTHashMap::Insert)
+            insertKey[0] = g_CombatBlackboardKey_AITimer;
+            BSTHashMap_Insert_644c0(&slotMap->keyMap, insertKey, &insertIdx);
         }
-        stack->stack.size -= 0x38;
-        _mm_storeu_si128((__m128i*)&stack->currentContextPtr, saved);
-        return ret;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+        char* storage = (char*)slotMap->storage;  // src: GUESS (medium) (slot value storage)
+        *(float*)(storage + offset) = baseWeight;
+        ((Struct_140879330_storage*)((char*)storage + offset))->timerDuration = alpha;
+        top = stack->stack.size;
+        base = stack->stack.buffer;
     }
+    long long ret = (unsigned)(top - 0x38);  // src: GUESS (medium) (return value / refcount result)
+    volatile long* obj = *(volatile long**)&((Struct_140879330_base*)((char*)base + (unsigned)(top - 0x38)))->sharedRef;  // src: GUESS (medium) (refcounted object in record)
+    if (obj) {
+        long newRc = _InterlockedExchangeAdd(obj + 2, -1);  // src: GUESS (medium) (refcount after decrement)
+        ret = newRc;
+        if (newRc == 1)
+            ret = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)obj)->DeleteThis)(obj);  // class: GUESS (confidence: high) (read, not recorded)
+    }
+    stack->stack.size -= 0x38;
+    _mm_storeu_si128((__m128i*)&stack->currentContextPtr, saved);
+    return ret;  // src: GUESS (low)
 }
 
 // sub_140879ad0  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextAcquireWeapon>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatBehaviorTreeCreateContextNodeBase@VCombatBehaviorContextAcquireWeapon@@@@UBEXPAVCombatBehaviorThread@@PAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x7 of ?$CombatBehaviorTreeCreateContextNodeBase@VCombatBehaviorContextAcquireWeapon@@ +1 more)
@@ -1249,30 +1245,26 @@ void CombatBehaviorTreeCreateContextNodeBase::Exit_CombatBehaviorContextFlee(Com
     CombatBehaviorThread* buffer = buffer__p;
     SKD_FN(1408a75f0);
     (void)((void*)this);
-    try {
-        uint32_t offset = buffer->stack.size - 0x10;  // src: GUESS (medium)
-        __m128i state = _mm_loadu_si128((const __m128i*)(buffer->stack.buffer + offset));  // src: GUESS (medium)
-        buffer->stack.size = offset;
+    uint32_t offset = buffer->stack.size - 0x10;  // src: GUESS (medium)
+    __m128i state = _mm_loadu_si128((const __m128i*)(buffer->stack.buffer + offset));  // src: GUESS (medium)
+    buffer->stack.size = offset;
 
-        Struct_1408a75f0_tls* tls = (Struct_1408a75f0_tls*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-        Struct_1408a75f0_ctx* ctx = tls->currentThread;  // src: GUESS (low)
-        Struct_1408a75f0_p1* contextRecord = ctx->contextRecord;  // src: GUESS (low)
-        Struct_1408a75f0_p2* recordOwner = contextRecord->recordOwner;  // src: GUESS (low)
-        Struct_1408a75f0_p3* ownerSlot = recordOwner->ownerSlot;  // src: GUESS (low)
-        ownerSlot->unk04 = 0;
+    Struct_1408a75f0_tls* tls = (Struct_1408a75f0_tls*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
+    Struct_1408a75f0_ctx* ctx = tls->currentThread;  // src: GUESS (low)
+    Struct_1408a75f0_p1* contextRecord = ctx->contextRecord;  // src: GUESS (low)
+    Struct_1408a75f0_p2* recordOwner = contextRecord->recordOwner;  // src: GUESS (low)
+    Struct_1408a75f0_p3* ownerSlot = recordOwner->ownerSlot;  // src: GUESS (low)
+    ownerSlot->unk04 = 0;
 
-        uint32_t refOffset = buffer->stack.size - 8;  // src: GUESS (medium)
-        NiRefObject* rc = (NiRefObject*)*(char**)(buffer->stack.buffer + refOffset);  // src: GUESS (medium) refcounted object
-        if (rc) {
-            if (_InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) == 1) {
-                rc->DeleteThis();  // release on last reference
-            }
+    uint32_t refOffset = buffer->stack.size - 8;  // src: GUESS (medium)
+    NiRefObject* rc = (NiRefObject*)*(char**)(buffer->stack.buffer + refOffset);  // src: GUESS (medium) refcounted object
+    if (rc) {
+        if (_InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) == 1) {
+            rc->DeleteThis();  // release on last reference
         }
-        buffer->stack.size -= 8;
-        _mm_storeu_si128((__m128i*)&buffer->currentContextPtr, state);
-    } catch (...) {
-        throw;
     }
+    buffer->stack.size -= 8;
+    _mm_storeu_si128((__m128i*)&buffer->currentContextPtr, state);
 }
 
 // sub_1408a7690  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextHide>::Exit  // src: LE_MAP (?Exit@?$CombatBehaviorTreeCreateContextNodeBase@VCombatBehaviorContextHide@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x3 of ?$CombatBehaviorTreeCreateContextNodeBase@VCombatBehaviorContextHide@@ +1 more)

@@ -6,13 +6,8 @@
 #include "types/IMovementHandlerAgent.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "second_base.h"
 
-namespace {
-// Struct_14122c610_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14122c610_self {
-    void* movementState;  // 00  src: GUESS (medium)
-};
-}
 extern "C" char DAT_141ac8820[];
 extern "C" char DAT_141ac8890[];
 namespace {
@@ -43,12 +38,12 @@ MovementHandlerAgentDirectionPassThrough* MovementHandlerAgentDirectionPassThrou
 // sub_14122c610: transforms rotation Euler angles by an inverse/transposed 3x3 matrix
 bool MovementHandlerAgentDirectionPassThrough::UpdateSmallDelta(Struct_14122c610* pair /* src: GUESS (medium) */) {
     SKD_FN(14122c610);
-    IMovementHandlerAgent* self /* src: GUESS (low) */ = (IMovementHandlerAgent*)this;
+    const WholeObject<MovementHandlerAgentDirectionPassThrough, 0x18> self(this);  // called through the IMovementHandlerAgent part at 18
     M3 currentRotation;  // src: GUESS (high) (matrix filled by sub_1411d66a0)
     M3 desiredRotation;  // src: GUESS (high) (matrix filled by sub_14120e350)
     M3 resultRotation;  // src: GUESS (high) (product desiredRotation * currentRotation)
 
-    IMovementState_GetRotation(((Struct_14122c610_self*)self)[-1].movementState, &currentRotation);
+    IMovementState_GetRotation(self->movementState, &currentRotation);
 
     float m1_0 = currentRotation.m[0];  // src: GUESS (medium)
     float m1_1 = currentRotation.m[1];  // src: GUESS (medium)

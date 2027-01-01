@@ -9,6 +9,7 @@
 #include <new>
 #include "skd_ints.h"
 #include "types/InterfaceStrings.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_140607700_v10: an object the code only passes on; src: SHAPE (class not known)
@@ -97,7 +98,7 @@ __forceinline void* mm_alloc(unsigned long long sz) {
 }
 
 __forceinline void mm_free(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 struct MsgBoxData {

@@ -46,19 +46,25 @@ struct Obj {
 }
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a4ce38[];
+MADE_BY(NiExtraData, 0x20, 140ef9a70);
+namespace made {
+namespace {
+struct Object_140f0fd60 : NiExtraData {
+    __forceinline Object_140f0fd60() {
+        char* clone = (char*)this;
+        *(void**)clone = vtbl_141a4ce38;
+        ((NiBooleanExtraData*)clone)->data = false;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f0fd60  name: NiBooleanExtraData::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // sub_140f0fd60: NiBooleanExtraData clone factory: under alloc tag 0x3e allocate 0x20 bytes, construct, copy base state from src via its clone helper, copy the member.
 NiObject* NiBooleanExtraData::CreateClone(void* cloning /* src: GUESS (medium) */) {
     SKD_FN(140f0fd60);
-    AutoMemContext tag(MC_GB_EXTRADATA);
-    char* clone = (char*)MemoryManager::Instance().Allocate(0x20, 0, false);  // this: GUESS (high) new object being built
-    if (clone) {
-        NiExtraData_ctor_f9a70((NiExtraData*)clone);  // this: GUESS (low)
-        *(void**)clone = vtbl_141a4ce38;
-        ((NiBooleanExtraData*)clone)->data = false;
-    } else {
-        clone = 0;
-    }
+    AutoMemContext context(MC_GB_EXTRADATA);
+    char* clone = (char*)new made::Object_140f0fd60;
     NiExtraData_CopyMembers(this, (NiExtraData*)clone, (NiCloningProcess*)cloning);  // this: GUESS (low)
     *(char*)&((NiBooleanExtraData*)clone)->data = this->data;
     return (NiObject*)(clone);  // this: GUESS (low)
@@ -130,7 +136,6 @@ void* NiBooleanExtraData::Create() {
     return new Obj;
 }
 
-MADE_BY(NiExtraData, 0x20, 140ef9a70);
 namespace made {
 namespace {
 struct NiBooleanExtraData : NiExtraData {

@@ -8,6 +8,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -258,7 +259,7 @@ void CombatBlackboard::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (medium
                 outBuf->stackBuffer = newBuf;
                 if (oldBuf) {
                     crt_memcpy_s_0c240(newBuf, outBuf->stackBufferSize, oldBuf, outBuf->stackSize);
-                    MemoryManager::Instance().Deallocate(oldBuf, false);
+                    FreeGameBlock(oldBuf);
                 }
             }
 

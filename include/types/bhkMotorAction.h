@@ -116,8 +116,8 @@ struct bhkMotorAction : public bhkUnaryAction {
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* createdOut /* src: GUESS (medium) */); // sub_1410bf990
     SKD_METHOD void KillCinfo(bool doFree);             // sub_1410bfb00
     SKD_METHOD uint64_t InitFromBlock(char* src /* src: GUESS (low) */); // sub_1410bfbb0
-    SKD_METHOD unsigned int LoadBinary_1410bfcb0(NiStream* stream /* src: GUESS (medium) */); // sub_1410bfcb0
-    SKD_METHOD long long SaveBinary_1410bfd30(NiStream* stream /* src: GUESS (medium) */); // sub_1410bfd30
+    SKD_METHOD void LoadBinary_1410bfcb0(NiStream* stream /* src: GUESS (medium) */); // sub_1410bfcb0
+    SKD_METHOD void SaveBinary_1410bfd30(NiStream* stream /* src: GUESS (medium) */); // sub_1410bfd30
     SKD_METHOD bhkMotorAction* DeletingDtor_1410bffe0(int deleteFlags /* src: GUESS (medium) */) noexcept; // sub_1410bffe0
     static SKD_METHOD bhkMotorAction* Create_1410bf7a0(); // sub_1410bf7a0
     static __declspec(noinline) bhkMotorAction* Create_1410bfea0(); // sub_1410bfea0

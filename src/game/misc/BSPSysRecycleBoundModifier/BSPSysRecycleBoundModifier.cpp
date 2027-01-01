@@ -114,7 +114,6 @@ NiObject* BSPSysRecycleBoundModifier::CreateClone(void* cloning__p /* src: GUESS
 }
 
 // sub_140fbeff0  name: BSPSysRecycleBoundModifier::LoadBinary  // src: FO4_PDB (BSPSysRecycleBoundModifier::LoadBinary, vttail_end sim 1.00)
-// sub_140fbeff0: calls sub_140fa0f40((NiPSysModifier*)self, (NiStream*)ctx), sub_140edbfb0 on self+0x30 and self+0x3C, then tail-calls sub_140ee50f0(ctx).
 void BSPSysRecycleBoundModifier::LoadBinary(NiStream* ctx) {
     SKD_FN(140fbeff0);
     this->NiPSysModifier::LoadBinary(ctx);
@@ -124,7 +123,7 @@ void BSPSysRecycleBoundModifier::LoadBinary(NiStream* ctx) {
 }
 
 // sub_140fbf040  name: BSPSysRecycleBoundModifier::LinkObject  // src: FO4_PDB (BSPSysRecycleBoundModifier::LinkObject, vttail_end sim 0.92)
-long long BSPSysRecycleBoundModifier::LinkObject_140fbf040(NiStream* stream /* src: GUESS (medium) */) {
+void BSPSysRecycleBoundModifier::LinkObject_140fbf040(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fbf040);
     long long retval;  // src: GUESS (medium)
     volatile NiAVObject* oldObj;  // src: GUESS (medium)
@@ -138,10 +137,9 @@ long long BSPSysRecycleBoundModifier::LinkObject_140fbf040(NiStream* stream /* s
         if (oldObj) {
             retval = (unsigned int)_InterlockedExchangeAdd((volatile long*)&*(volatile int*)&oldObj->_refCount, -1);
             if ((int)retval == 1)
-                return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&(*(volatile long*)oldObj))->DeleteThis)(&(*(volatile long*)oldObj));
+                ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&(*(volatile long*)oldObj))->DeleteThis)(&(*(volatile long*)oldObj));
         }
     }
-    return retval;  // src: GUESS (low)
 }
 
 // sub_140fbf0a0  name: BSPSysRecycleBoundModifier::RegisterStreamables  // src: LE_MAP (?RegisterStreamables@BSPSysRecycleBoundModifier@@UAE_NAAVNiStream@@@Z, LE mX pick , LE-FO4 name edge closes with the accepted FO4 pair (lever B))

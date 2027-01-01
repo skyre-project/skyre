@@ -1,5 +1,6 @@
 // name: BGSDefaultObjectManager::IsDefaultObject  // src: GUESS (confidence: medium) (lazily constructs BGSDefaultObjectManager, then compares an indexed table entry against the expected)
 // sub_14041e5a0: checks if the pointer at index a3 in the lazily-initialized table DAT_14219d180 equals a2
+#include "singletons.h"
 #include "types/BGSKeyword.h"
 #include "types/TESForm.h"
 #include <stdint.h>
@@ -38,18 +39,7 @@ struct InitGuard {
 extern "C" bool sub_14041e5a0(void* unused /* src: GUESS (high) */, BGSKeyword* expected /* src: GUESS (medium) */, int index /* src: GUESS (high) */) {
     (void)unused;
     intptr_t entryIndex = index;  // src: GUESS (medium)
-    TESForm* defaultObjects = (TESForm*)g_BGSDefaultObjectManager;  // src: GUESS (medium)
-    if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-        if (Papyrus_ObjectReference_Say_guard == -1) {
-            InitGuard guard;  // src: GUESS (medium)
-            guard.g = &Papyrus_ObjectReference_Say_guard;
-            BGSDefaultObjectManager_ctor(defaultObjects);
-            crt_atexit(dtor_14173c080);
-            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-            guard.g = nullptr;
-        }
-    }
+    TESForm* defaultObjects = (TESForm*)QInstance<BGSDefaultObjectManager>();  // src: GUESS (medium)
     // Entry is only read when the flag byte at entryIndex + 0xbc0 is set
     void* val = ((char*)defaultObjects)[entryIndex + 0xbc0] ? ((void**)((Struct_14041e5a0_defaultObjects_h*)defaultObjects)->objects)[entryIndex] : nullptr;  // src: GUESS (medium)
     return expected == val;  // src: GUESS (low)

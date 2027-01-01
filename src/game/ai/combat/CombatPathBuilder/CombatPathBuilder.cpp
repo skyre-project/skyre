@@ -548,26 +548,22 @@ struct ObstacleArray {
 // CombatPathBuilder ctor: refcounted ref copies, vfunc float query, path init.
 CombatPathBuilder* CombatPathBuilder::Construct(void** srcRef /* src: GUESS (medium) */, volatile long** counter /* src: GUESS (medium) */) {
     SKD_FN(1408dec00);
-    try {
-        (*(void**)this) = CombatPathBuilder_vftable;
-        *(void**)&this->request = *srcRef;
-        if (*srcRef)
-            _InterlockedIncrement((volatile long*)&((Struct_1408dec00_srcRef*)(*srcRef))->refCount[0]);
-        *(void**)&this->solution = (void*)*counter;
-        if (*counter)
-            _InterlockedIncrement(*counter);
-        BSPathingLocation_ctor_b65c0(&this->startLocation[0]);
-        *(void**)&this->state = 0;
-        // target is a sub-object of a global singleton
-        BSPathingCellManager* target = (BSPathingCellManager*)((Struct_1408dec00_DAT_1431df208*)Pathing_pInstance)->unk18;  // src: GUESS (low) [retyped target -> BSPathingCellManager: GUESS (confidence: medium), read off the code]
-        float score = target->GetWaterHeight(&this->request->start);
-        char buf[32];  // src: GUESS (low)
-        FindTriangleForLocationWaterFilter_ctor(buf, score);  // src: GUESS (low)
-        BSPathingLocation_ResolveNavMeshInfo_b70d0(&this->request->start, buf);
-        BSPathingLocation_assign((Rec*)&this->startLocation[0], (const Rec*)&this->request->start);
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = CombatPathBuilder_vftable;
+    *(void**)&this->request = *srcRef;
+    if (*srcRef)
+        _InterlockedIncrement((volatile long*)&((Struct_1408dec00_srcRef*)(*srcRef))->refCount[0]);
+    *(void**)&this->solution = (void*)*counter;
+    if (*counter)
+        _InterlockedIncrement(*counter);
+    BSPathingLocation_ctor_b65c0(&this->startLocation[0]);
+    *(void**)&this->state = 0;
+    // target is a sub-object of a global singleton
+    BSPathingCellManager* target = (BSPathingCellManager*)((Struct_1408dec00_DAT_1431df208*)Pathing_pInstance)->unk18;  // src: GUESS (low) [retyped target -> BSPathingCellManager: GUESS (confidence: medium), read off the code]
+    float score = target->GetWaterHeight(&this->request->start);
+    char buf[32];  // src: GUESS (low)
+    FindTriangleForLocationWaterFilter_ctor(buf, score);  // src: GUESS (low)
+    BSPathingLocation_ResolveNavMeshInfo_b70d0(&this->request->start, buf);
+    BSPathingLocation_assign((Rec*)&this->startLocation[0], (const Rec*)&this->request->start);
     return this;
 }
 

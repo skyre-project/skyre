@@ -5,10 +5,6 @@
 
 extern "C" event_source::SourceAtExit DAT_143244f50;
 
-extern "C" void sub_14179b420() {
-    try {
-        event_source::DestroyAtExit(GetEscapeStateSingleton_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_14179b420() throw(...) {
+    event_source::DestroyAtExit(GetEscapeStateSingleton_static_data);
 }

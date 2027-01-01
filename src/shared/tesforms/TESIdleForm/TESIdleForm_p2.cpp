@@ -22,11 +22,11 @@ struct Opaque_1403b7e00_removed;
 
 // Opaque_1403b7ea0_oldEntry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403b7ea0_oldEntry;
-extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1421a05f0;
 extern "C" NiFormArray* TESIdleManager_GetLooseIdleArray(void* rcx, TESIdleForm* rdx);  // 1403b8f60
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 extern "C" void TESIdleManager_AddIdleAnimRoot(void* rcx, TESIdleForm* rdx);  // 1403b8d40
 extern "C" uint32_t NiFormArray_GetIndexForForm(char* array, BGSCameraPath* item);  // 14024aea0
 extern "C" void TESIdleForm_FixNextIdles(TESIdleForm* rcx, NiFormArray* rdx);  // 1403b74c0
@@ -40,13 +40,6 @@ struct TagScope {
 }
 extern "C" void MersenneTwister_ctor(void* g);  // 140ce4400
 extern "C" char BSRandom_UnsignedInt(void* g, unsigned n);  // 140ce44e0
-extern "C" void dtor_14173f640();
-extern "C" char DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*func)());  // 1415a7930
 extern "C" int BSFixedString_length(void* p);  // 140eb1380
 extern "C" char DAT_14182ce30[];
 extern "C" void NiTLargeArray_Compact(NiFormArray* p);  // 14024af00
@@ -108,15 +101,8 @@ unsigned char TESIdleForm::GetRandomByteInRange() {
         if (hi != 0) {
             if (lo == 0xff) return lo;
             if (hi <= lo) return hi;
-            if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-                if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                    MersenneTwister_ctor(g_MersenneTwister);
-                    crt_atexit(dtor_14173f640);
-                    crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-                }
-            }
-            return BSRandom_UnsignedInt(g_MersenneTwister, (unsigned)hi - (unsigned)lo) + lo;
+            BSRandom* random = QInstance<BSRandom>();
+            return BSRandom_UnsignedInt(random, (unsigned)hi - (unsigned)lo) + lo;
         }
     }
     return 0;

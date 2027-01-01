@@ -8,6 +8,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 namespace {
 // Struct_140251310_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140251310_unk00 {
@@ -21,23 +22,29 @@ struct Opaque_140251310_outList;
 struct MemoryManager;
 extern "C" char TESRegionDataList_Add(void* a, void* b);
 
+namespace made {
+namespace {
+struct Struct_140250f40 : NewObject<0x18> {
+    __forceinline Struct_140250f40(TESRegionDataList* srcList) {
+        ::Struct_140250f40* dest = (::Struct_140250f40*)this;  // src: GUESS (low)
+        dest->unk10 = srcList->bOwnsDataMemory;
+        dest->regionData = 0;
+        dest->next = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140251310  name: TESRegionDataList::Copy  // src: FO4_PDB (TESRegionDataList::Copy, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.860), agrees with candidate rank 1)
 // sub_140251310: allocate-or-reuse list head and merge each node of a1's list into it (virtual slot 0x20 when flagged).
 Struct_140250f40* TESRegionDataList::Copy(void* apCopyIntoList__p) {
     SKD_FN(140251310);
-    TESRegionDataList* srcList /* src: GUESS (medium) */ = this;
-    Opaque_140251310_outList* apCopyIntoList /* name src: FO4_PDB */ = (Opaque_140251310_outList*)apCopyIntoList__p;
+    TESRegionDataList* srcList = this;  // src: GUESS (medium)
+    Opaque_140251310_outList* apCopyIntoList = (Opaque_140251310_outList*)apCopyIntoList__p;
     Struct_140250f40* dest = (Struct_140250f40*)apCopyIntoList;  // src: GUESS (medium)
     if (!apCopyIntoList) {
         // Lazily initialise the allocator once, then allocate a fresh 0x18-byte head.
-        dest = (Struct_140250f40*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (low)
-        if (dest) {
-            dest->unk10 = srcList->bOwnsDataMemory;
-            dest->regionData = 0;
-            dest->next = 0;
-        } else {
-            dest = 0;
-        }
+        dest = (Struct_140250f40*)new made::Struct_140250f40(srcList);
     }
     for (; srcList; srcList = (TESRegionDataList*)srcList->next) {
         Struct_140250f40* item = (Struct_140250f40*)srcList->item;  // src: GUESS (medium)

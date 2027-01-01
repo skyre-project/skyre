@@ -24,6 +24,7 @@
 #include "types/ExtraTextDisplayData.h"
 #include "types/TESNPC.h"
 #include "types/TESForm.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -58,21 +59,6 @@ struct Struct_140984080_refObj {
     long long unk20;  // 20
 };
 static_assert(sizeof(Struct_140984080_refObj) == 0x28, "Struct_140984080_refObj layout");
-}
-namespace {
-// Struct_140984080_handleArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of SubtitleManager at the same offsets
-struct Struct_140984080_handleArray {
-    unsigned char _pad_0[0x8];
-    void* subtitlePriorityArray;  // 08
-    unsigned char _pad_10[0x8];
-    unsigned int count;  // 18  src: GUESS (low)
-    unsigned char _pad_1C[0x4];
-    unsigned char lock[0x8];  // +20  src: GUESS (low) (field of SubtitleManager)
-    int currentSpeakerHandle;  // 28  // src: FO4_PDB (confidence: medium) (SubtitleManager::hCurrentSpeaker)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_140984080_handleArray) == 0x30, "Struct_140984080_handleArray layout");
 }
 extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned int DAT_14219e55c;
@@ -177,7 +163,7 @@ namespace {
 BSStr::~BSStr() {
     char* p = data;  // src: GUESS (medium)
     if (p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 }
 
@@ -292,7 +278,6 @@ __forceinline bool test_bit(unsigned int val, int shift) {
 // Reconstructed from sub_140984080: TLS-tagged call that drains a lock-guarded array of handles and updates the owner's stamp.
 __int64 SubtitleManager::HideSubtitle(Actor* actor /* src: GUESS (medium) */) {
     SKD_FN(140984080);
-    Struct_140984080_handleArray* handleArray /* src: GUESS (medium) */ = (Struct_140984080_handleArray*)this;
     unsigned int* tlsSlot;  // src: GUESS (low)
     Actor* charActor;  // src: GUESS (medium)
     int* cursor;  // src: GUESS (low)
@@ -320,14 +305,14 @@ __int64 SubtitleManager::HideSubtitle(Actor* actor /* src: GUESS (medium) */) {
         CreateRefHandle(&ownerHandle, actor);
     else
         ownerHandle = BSUntypedPointerHandle_16_10_hNull;
-    BSAutoLock_BSSpinLock_ctor(lockGuard, &handleArray->lock[0]);
+    BSAutoLock_BSSpinLock_ctor(lockGuard, &this->lock);
     charActor = 0;
     cursor = nullptr;
-    if (handleArray->count)
-        cursor = (int*)handleArray->subtitlePriorityArray;
+    if (this->subtitlePriorityArray.size)
+        cursor = (int*)this->subtitlePriorityArray.data;
     while (1) {
-        count = handleArray->count;
-        endCursor = (unsigned int)count ? (long long)handleArray->subtitlePriorityArray + 0x20 * count : 0;
+        count = this->subtitlePriorityArray.size;
+        endCursor = (unsigned int)count ? (long long)this->subtitlePriorityArray.data + 0x20 * count : 0;
         if (cursor == (int*)endCursor)
             break;
         resolvedRef = 0;
@@ -335,7 +320,7 @@ __int64 SubtitleManager::HideSubtitle(Actor* actor /* src: GUESS (medium) */) {
         refObj = resolvedRef;
         if (!refObj || *cursor == ownerHandle) {
             cursorArg = cursor;
-            cursor = *(int**)BSTArray_EraseIter(&handleArray->subtitlePriorityArray, scratchBuf, &cursorArg);
+            cursor = *(int**)BSTArray_EraseIter(&this->subtitlePriorityArray, scratchBuf, &cursorArg);
         } else {
             cursor += 8;
         }
@@ -357,7 +342,7 @@ __int64 SubtitleManager::HideSubtitle(Actor* actor /* src: GUESS (medium) */) {
             }
         }
     }
-    stamp = handleArray->currentSpeakerHandle;
+    stamp = this->currentSpeakerHandle;
     if (stamp == ownerHandle) {
         if (*(char*)&MenuTopicManager_pInstance->menuOpen && MenuTopicManager_pInstance->speaker == stamp)
             sub_14098e3a0();
@@ -374,7 +359,7 @@ __int64 SubtitleManager::HideSubtitle(Actor* actor /* src: GUESS (medium) */) {
             if (process)
                 sub_1406f4050((char*)process, 0);  // src: GUESS (low)
         }
-        handleArray->currentSpeakerHandle = BSUntypedPointerHandle_16_10_hNull;
+        this->currentSpeakerHandle = BSUntypedPointerHandle_16_10_hNull;
     }
     result = savedSlot;
     *tlsSlot = savedSlot;
@@ -435,46 +420,42 @@ unsigned int SubtitleManager::UpdateSubtitles() {
     unsigned int ret;  // src: GUESS (medium) (return value carried through the function)
     unsigned int prevValue;  // src: GUESS (medium) (snapshot of field +0x28 before the update)
     Struct_1409843b0_guard* guard = 0;  // src: GUESS (medium) (lock guard object filled by BSAutoLock)
-    try {
-        ret = (unsigned int)(size_t)((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&guard, (volatile unsigned long*)&self->lock);  // src: GUESS (low)
-        if (self->subtitlePriorityArray.size) {
-            prevValue = self->currentSpeakerHandle;
-            SubtitleManager_ApplyDistanceCheck(self);
-            unsigned int count = self->subtitlePriorityArray.size;  // src: GUESS (medium) (element count at +0x18)
-            if (count > 1)
-                QuickSortEntries_84aa0((char*)&self->subtitlePriorityArray.data, (char*)self, 0, count - 1);
-            ret = SubtitleManager_DisplayNextSubtitle(self);  // src: GUESS (low)
-            if (!(unsigned char)ret) {
-                UIMessageQueue* target = g_pUIMessageQueue;  // src: GUESS (low) (global message target)
-                if (target) {
-                    ret = BSUntypedPointerHandle_16_10_hNull;
-                    if (prevValue != ret || self->currentSpeakerHandle != ret) {
-                        InterfaceStrings* base = g_pInterfaceStrings;  // src: GUESS (low) (global whose +0xa0 is passed as data)
-                        IUIMessageData* entry = ((HUDData * (*)(unsigned id, const char* name)) HUDData_CreateHUDData_8dab0)(6, 0);  // src: GUESS (low) (message data built from id 6)
-                        target->AddMessage(&*(uint64_t*)&base->hudMenu.data, 0, entry);
-                    }
+    ret = (unsigned int)(size_t)((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&guard, (volatile unsigned long*)&self->lock);  // src: GUESS (low)
+    if (self->subtitlePriorityArray.size) {
+        prevValue = self->currentSpeakerHandle;
+        SubtitleManager_ApplyDistanceCheck(self);
+        unsigned int count = self->subtitlePriorityArray.size;  // src: GUESS (medium) (element count at +0x18)
+        if (count > 1)
+            QuickSortEntries_84aa0((char*)&self->subtitlePriorityArray.data, (char*)self, 0, count - 1);
+        ret = SubtitleManager_DisplayNextSubtitle(self);  // src: GUESS (low)
+        if (!(unsigned char)ret) {
+            UIMessageQueue* target = g_pUIMessageQueue;  // src: GUESS (low) (global message target)
+            if (target) {
+                ret = BSUntypedPointerHandle_16_10_hNull;
+                if (prevValue != ret || self->currentSpeakerHandle != ret) {
+                    InterfaceStrings* base = g_pInterfaceStrings;  // src: GUESS (low) (global whose +0xa0 is passed as data)
+                    IUIMessageData* entry = ((HUDData * (*)(unsigned id, const char* name)) HUDData_CreateHUDData_8dab0)(6, 0);  // src: GUESS (low) (message data built from id 6)
+                    target->AddMessage(&*(uint64_t*)&base->hudMenu.data, 0, entry);
                 }
             }
         }
-        Struct_1409843b0_guard* owner = guard;  // src: GUESS (medium) (spin-lock owner record)
-        if (owner) {
-            // inline release of the BSAutoLock spin-lock (owner tid + recursion count)
-            _mm_lfence();
-            ret = GetCurrentThreadId();
-            if (owner->ownerThread == ret) {
-                if (owner->lockCount == 1) {
-                    owner->ownerThread = 0;
-                    _mm_mfence();
-                    return _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
-                } else {
-                    _InterlockedDecrement((volatile long*)&owner->lockCount);
-                }
-            }
-        }
-        return ret;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    Struct_1409843b0_guard* owner = guard;  // src: GUESS (medium) (spin-lock owner record)
+    if (owner) {
+        // inline release of the BSAutoLock spin-lock (owner tid + recursion count)
+        _mm_lfence();
+        ret = GetCurrentThreadId();
+        if (owner->ownerThread == ret) {
+            if (owner->lockCount == 1) {
+                owner->ownerThread = 0;
+                _mm_mfence();
+                return _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
+            } else {
+                _InterlockedDecrement((volatile long*)&owner->lockCount);
+            }
+        }
+    }
+    return ret;  // src: GUESS (low)
 }
 
 // sub_140984530  name: SubtitleManager::DisplayNextSubtitle  // src: LE_MAP (?DisplayNextSubtitle@SubtitleManager@@IAE_NXZ, matched by unique string "<font color='#%.6X'>%s</font>: %s")

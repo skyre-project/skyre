@@ -15,9 +15,8 @@ struct NiAVObject;
 #include "global_names.h"  // global names
 #include "types/NiObject.h"
 #include "types/NiNode.h"
+#include "new_object.h"
 
-// Opaque_141000e60_elemTable: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141000e60_elemTable;
 
 namespace {
 // Struct_141000e60_elem_unk28: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_141000e60_elem::unk28; class not known)
@@ -49,7 +48,7 @@ struct Struct_1410016e0_cur {
 static_assert(sizeof(Struct_1410016e0_cur) == 0x18, "Struct_1410016e0_cur layout");
 }
 extern "C" char DAT_141a72758[];
-extern "C" unsigned NiIntegerExtraData_LoadBinary(NiExtraData* self, NiStream* stream);  // 140f12100
+extern "C" void NiIntegerExtraData_LoadBinary(NiExtraData* self, NiStream* stream);  // 140f12100
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
@@ -60,12 +59,6 @@ struct NiPoint3 {
     __forceinline NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
 };
 
-struct StreamReader {
-    char pad0[0x8];
-    uint32_t totalRead;
-    uint32_t padC;
-    uint32_t (*read)(StreamReader*, void*, uint32_t, uint32_t*, uint32_t);
-};
 
 struct Entry {
     uint16_t count;
@@ -117,66 +110,52 @@ extern "C" int FindDPVGRecurseFunctor_call(BSDecalPlacementVectorExtraData* a, v
 void* BSDecalPlacementVectorExtraData::CreateClone(NiCloningProcess* ctx /* src: GUESS (low) */) {
     SKD_FN(1410008d0);
     BSDecalPlacementVectorExtraData* created;  // src: GUESS (medium)
-    try {
-        BSDecalPlacementVectorExtraData* mem = (BSDecalPlacementVectorExtraData*)MemoryManager::Instance().Allocate(0x80, 0, 0);  // src: GUESS (medium)
-        created = mem;
-        if (mem) {
-            // Base NiExtraData constructor runs first, then the subclass fields are zeroed.
-            mem->Construct_140ef9a70();
-            BSDecalPlacementVectorExtraData* obj = created;  // src: GUESS (medium)
-            obj->value = 0;
-            (*(const BSDecalPlacementVectorExtraData_vtbl**)(obj)) = (const BSDecalPlacementVectorExtraData_vtbl*)BSDecalPlacementVectorExtraData_vftable;
-            obj->groupCount = 0;
-            obj->unk78 = 0;
-            obj->nodesHead = nullptr;
-            obj->unk70 = nullptr;
-            obj->groups = nullptr;
-            obj->unk30 = nullptr;
-            obj->unk38 = nullptr;
-            obj->unk40 = nullptr;
-            obj->unk48 = nullptr;
-            obj->unk50 = nullptr;
-            obj->unk58 = nullptr;
-            obj->unk60 = nullptr;
-        } else {
-            created = nullptr;
-        }
-        this->CopyMembers(created, ctx);  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    BSDecalPlacementVectorExtraData* mem = (BSDecalPlacementVectorExtraData*)MemoryManager::Instance().Allocate(0x80, 0, 0);  // src: GUESS (medium)
+    created = mem;
+    if (mem) {
+        // Base NiExtraData constructor runs first, then the subclass fields are zeroed.
+        mem->Construct_140ef9a70();
+        BSDecalPlacementVectorExtraData* obj = created;  // src: GUESS (medium)
+        obj->value = 0;
+        (*(const BSDecalPlacementVectorExtraData_vtbl**)(obj)) = (const BSDecalPlacementVectorExtraData_vtbl*)BSDecalPlacementVectorExtraData_vftable;
+        obj->groupCount = 0;
+        obj->unk78 = 0;
+        obj->nodesHead = nullptr;
+        obj->unk70 = nullptr;
+        obj->groups = nullptr;
+        obj->unk30 = nullptr;
+        obj->unk38 = nullptr;
+        obj->unk40 = nullptr;
+        obj->unk48 = nullptr;
+        obj->unk50 = nullptr;
+        obj->unk58 = nullptr;
+        obj->unk60 = nullptr;
+    } else {
+        created = nullptr;
     }
+    this->CopyMembers(created, ctx);  // src: GUESS (low)
     return created;  // src: GUESS (low)
 }
 
 // sub_141000bc0  name: BSDecalPlacementVectorExtraData::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-// sub_141000bc0: deserializes an array of dual-8xNiPoint3 entries from a stream
+// the groups: for each a count, then that many points and that many directions
 void BSDecalPlacementVectorExtraData::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(141000bc0);
     // parent LoadBinary runs first (NiIntegerExtraData-level base read)
     NiIntegerExtraData_LoadBinary(this, stream);
 
-    NiBinaryStream* rdr = stream->iStr;  // src: GUESS (medium)
-    uint32_t elemSize = 2;  // src: GUESS (medium)
     NiStreamLoadBinary(*stream, this->groupCount);
 
     for (uint16_t i = 0; i < this->groupCount; ++i) {  // src: GUESS (high)
         Entry* e = new Entry();  // src: GUESS (medium)
-        elemSize = 2;
         ((Entry**)(&this->groups))[(size_t)i] = e;
-        rdr = stream->iStr;
-        NiStreamLoadBinary(*stream, (unsigned short*)e, 1);
+        NiStreamLoadBinary(*stream, e->count);
 
         Entry* cur = ((Entry**)(&this->groups))[(size_t)i];  // src: GUESS (low)
         if (cur->count) {
-            rdr = stream->iStr;
-            elemSize = 4;
-            uint32_t n = ((uint32_t (*)(StreamReader*, void*, uint32_t, uint32_t*, uint32_t))rdr->_readFn)((StreamReader*)rdr, cur->a, (uint32_t)cur->count * 12, &elemSize, 1);  // src: GUESS (low)
-            elemSize = 4;
-            rdr->_absoluteCurrentPos += n;
-
+            NiStreamLoadBinary(*stream, (float*)cur->a, 3 * cur->count);
             cur = ((Entry**)(&this->groups))[(size_t)i];
-            rdr = stream->iStr;
-            rdr->_absoluteCurrentPos += ((uint32_t (*)(StreamReader*, void*, uint32_t, uint32_t*, uint32_t))rdr->_readFn)((StreamReader*)rdr, cur->b, (uint32_t)cur->count * 12, &elemSize, 1);
+            NiStreamLoadBinary(*stream, (float*)cur->b, 3 * cur->count);
         }
     }
 }
@@ -189,31 +168,17 @@ bool BSDecalPlacementVectorExtraData::IsNotEqual(NiStream* other /* src: GUESS (
 }
 
 // sub_141000e60  name: BSDecalPlacementVectorExtraData::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
-// Calls sub_140f12180, then a vtable-dispatched batch-update loop over a1's element table, accumulating counts into obj+8.
+// as LoadBinary reads it
 void BSDecalPlacementVectorExtraData::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(141000e60);
     this->NiIntegerExtraData::SaveBinary(stream);
-    NiBinaryStream* oStr = stream->oStr;  // src: GUESS (high) output stream of the NiStream
-    int kind = 2;  // src: GUESS (low) passed by pointer to the batch call
-    int written;  // src: GUESS (low) passed by pointer to the batch call
     NiStreamSaveBinary(*stream, this->groupCount);
     for (unsigned short i = 0; i < this->groupCount; ++i) {  // src: GUESS (high) loop index over element table
-        Opaque_141000e60_elemTable* elemTable = (Opaque_141000e60_elemTable*)*(char**)((char*)this + 8 * i + 0x28);  // src: GUESS (low)
-        Struct_141000e60_elem* elem = (Struct_141000e60_elem*)(&((unsigned long long*)this)[i]);  // src: GUESS (medium)
-        kind = 2;
-        NiStreamSaveBinary(*stream, (const unsigned short*)elemTable, 1);  // src: GUESS (medium)
-        kind = 4;
-        NiBinaryStream* streamB = stream->oStr;  // src: GUESS (low)
-        unsigned byteCount1 = 0xC * (unsigned)*(unsigned short*)elem->vectors;  // src: GUESS (low)
-        int written2 = (((int (*)(void*, void*, unsigned int, int*, int))streamB->_writeFn))(streamB, &elem->vectors->unk04, byteCount1, &kind, 1);  // src: GUESS (medium)
-        kind = 4;
-        *(int*)&streamB->_absoluteCurrentPos += written2;
-        NiBinaryStream* streamC = stream->oStr;  // src: GUESS (low)
-        unsigned byteCount2 = 0xC * (unsigned)*(unsigned short*)elem->vectors;  // src: GUESS (low)
-        written = (((int (*)(void*, void*, unsigned int, int*, int))streamC->_writeFn))(streamC, &elem->vectors->unk64, byteCount2, &kind, 1);
-        *(int*)&streamC->_absoluteCurrentPos += written;
+        const Entry* e = ((Entry**)(&this->groups))[i];
+        NiStreamSaveBinary(*stream, e->count);
+        NiStreamSaveBinary(*stream, (const float*)e->a, 3 * e->count);
+        NiStreamSaveBinary(*stream, (const float*)e->b, 3 * e->count);
     }
-    return;  // src: GUESS (low)
 }
 
 // sub_141001070  name: BSDecalPlacementVectorExtraData::BSDecalPlacementVectorExtraData  // src: GUESS (confidence: high) (calls base ctor, stores int at +0x18, sets vtable, zeroes member fields)
@@ -284,49 +249,50 @@ void* BSDecalPlacementVectorExtraData::DeletingDtor(unsigned int flags /* src: G
     return bytes;  // src: GUESS (low)
 }
 
+MADE_BY(NiExtraData, 0x18, 140ef9a70);
+namespace made {
+namespace {
+struct BSDecalPlacementVectorExtraData : NiExtraData {
+    char more[0x68];
+
+    __forceinline BSDecalPlacementVectorExtraData() {
+        ::BSDecalPlacementVectorExtraData* obj = (::BSDecalPlacementVectorExtraData*)this;  // src: GUESS (low)
+        obj->value = 0;
+        (*(void**)obj) = BSDecalPlacementVectorExtraData_vftable;
+        obj->groupCount = 0;
+        obj->unk78 = 0;
+        obj->nodesHead = nullptr;
+        obj->unk70 = nullptr;
+        obj->groups = nullptr;
+        obj->unk30 = nullptr;
+        obj->unk38 = nullptr;
+        obj->unk40 = nullptr;
+        obj->unk48 = nullptr;
+        obj->unk50 = nullptr;
+        obj->unk58 = nullptr;
+        obj->unk60 = nullptr;
+    }
+};
+}
+}  // namespace made
+
 // sub_141000fb0  name: BSDecalPlacementVectorExtraData::CreateClone  // src: GUESS (confidence: medium) (allocates 0x80-byte object via MemoryManager, zeroes fields, sets vtable, returns it)
 // Allocate 0x80-byte BSDecalPlacementVectorExtraData, construct and zero-init it, then finalize.
 // static
 BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::CreateClone_141000fb0() {
     SKD_FN(141000fb0);
-    try {
-        BSDecalPlacementVectorExtraData* obj = (BSDecalPlacementVectorExtraData*)MemoryManager::Instance().Allocate(0x80, 0, false);  // src: GUESS (medium)
-        if (obj) {
-            obj->Construct_140ef9a70();  // src: GUESS (low)
-            obj->value = 0;
-            (*(void**)obj) = BSDecalPlacementVectorExtraData_vftable;
-            // Clear the scalar fields and the pointer/list slots after the base ctor.
-            obj->groupCount = 0;
-            obj->unk78 = 0;
-            obj->nodesHead = nullptr;
-            obj->unk70 = nullptr;
-            obj->groups = nullptr;
-            obj->unk30 = nullptr;
-            obj->unk38 = nullptr;
-            obj->unk40 = nullptr;
-            obj->unk48 = nullptr;
-            obj->unk50 = nullptr;
-            obj->unk58 = nullptr;
-            obj->unk60 = nullptr;
-        } else {
-            obj = 0;
-        }
-        NiExtraData_SetName(obj, g_EmptyFS);  // src: GUESS (low)
-        return obj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    BSDecalPlacementVectorExtraData* obj = (BSDecalPlacementVectorExtraData*)new made::BSDecalPlacementVectorExtraData;  // src: GUESS (low)
+    NiExtraData_SetName(obj, g_EmptyFS);  // src: GUESS (low)
+    return obj;  // src: GUESS (low)
 }
 
-// sub_141001200  name: BSDecalPlacementVectorExtraData::CreateClone  // src: GUESS (confidence: medium) (allocates 0x80-byte object from MM and zero-inits fields)
-// Allocates and constructs a BSDecalPlacementVectorExtraData (0x80 bytes) from the MM singleton.
-// static
-BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::CreateClone_141001200() {
-    SKD_FN(141001200);
-    BSDecalPlacementVectorExtraData* obj = (BSDecalPlacementVectorExtraData*)MemoryManager::Instance().Allocate(0x80, 0, false);  // src: GUESS (medium)
-    BSDecalPlacementVectorExtraData* result = obj;  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_140ef9a70();
+namespace made {
+namespace {
+struct BSDecalPlacementVectorExtraData_2 : NiExtraData {
+    char more[0x68];
+
+    __forceinline BSDecalPlacementVectorExtraData_2() {
+        ::BSDecalPlacementVectorExtraData* obj = (::BSDecalPlacementVectorExtraData*)this;  // src: GUESS (medium)
         obj->value = 0;
         (*(void**)obj) = BSDecalPlacementVectorExtraData_vftable;
         obj->groupCount = 0;
@@ -341,9 +307,18 @@ BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::CreateClone_14
         obj->unk50 = 0;
         obj->unk58 = 0;
         obj->unk60 = 0;
-    } else {
-        result = 0;
     }
+};
+}
+}  // namespace made
+
+// sub_141001200  name: BSDecalPlacementVectorExtraData::CreateClone  // src: GUESS (confidence: medium) (allocates 0x80-byte object from MM and zero-inits fields)
+// Allocates and constructs a BSDecalPlacementVectorExtraData (0x80 bytes) from the MM singleton.
+// static
+BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::CreateClone_141001200() {
+    SKD_FN(141001200);
+    BSDecalPlacementVectorExtraData* obj = (BSDecalPlacementVectorExtraData*)new made::BSDecalPlacementVectorExtraData_2;  // src: GUESS (medium)
+    BSDecalPlacementVectorExtraData* result = obj;  // src: GUESS (medium)
     NiExtraData_SetName(result, g_EmptyFS);
     return result;
 }
@@ -361,14 +336,10 @@ long long BSDecalPlacementVectorExtraData::CacheDecalPlacementVectorGroup_01190(
     using slf_v3_t1 = long long[2];
     slf_v3_t1& dvpgKey = *reinterpret_cast<slf_v3_t1*>(slf_v3 + 0x8 + 0x10);  // src: GUESS (medium) (BSFixedString filled from "DVPG")
     static_assert(sizeof(slf_v3_t1) <= 0x10, "splitlocal_fix: v4 overruns its retail slot");
-    try {
-        lookupPair[0] = (long long)extraData;
-        BSFixedString_ctor_b0f90(dvpgKey, "DVPG");  // BSFixedString ctor8 with the "DVPG" key
-        lookupPair[1] = (long long)NiObjectNET_GetExtraData((NiObjectNET*)lookupPair[0], dvpgKey);  // FindExtraDataById on the input
-        sub_1410012c0(extraData, (BSDecalPlacementVectorExtraData*)lookupPair);  // TraverseSceneGraphForDecalTarget
-    } catch (...) {
-        throw;  // keep the original unwind path
-    }
+    lookupPair[0] = (long long)extraData;
+    BSFixedString_ctor_b0f90(dvpgKey, "DVPG");  // BSFixedString ctor8 with the "DVPG" key
+    lookupPair[1] = (long long)NiObjectNET_GetExtraData((NiObjectNET*)lookupPair[0], dvpgKey);  // FindExtraDataById on the input
+    sub_1410012c0(extraData, (BSDecalPlacementVectorExtraData*)lookupPair);  // TraverseSceneGraphForDecalTarget
     return ((long long (*)(void*))BSFixedString_Release)(dvpgKey);  // BSFixedString::Release on the key
 }
 

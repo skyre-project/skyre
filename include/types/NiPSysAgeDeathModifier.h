@@ -107,7 +107,6 @@ struct NiPSysAgeDeathModifier : public NiPSysModifier {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiPSysAgeDeathModifier* Construct_140fa6770(const char* str /* src: GUESS (medium) */, char spawnOnDeath /* src: GUESS (high) */, NiPSysSpawnModifier* spawnModifier /* src: GUESS (medium) */); // sub_140fa6770
-    SKD_METHOD long long ProcessClone(NiCloningProcess* kCloning /* name src: FO4_PDB */);           // sub_140fa6950
     SKD_METHOD NiPSysAgeDeathModifier* Construct_140fa6a30(); // sub_140fa6a30
     SKD_METHOD NiPSysAgeDeathModifier* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fa6b30
     SKD_METHOD long long CopyMembers_140fa64c0(NiPSysAgeDeathModifier* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140fa64c0

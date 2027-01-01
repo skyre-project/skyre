@@ -1,6 +1,7 @@
 // name: InitContentCatalogEntry  // src: GUESS (confidence: medium) (fills a catalog entry with ContentId, version, title, lowercase file list, files size, time stamp and the achievement flag)
 // sub_140a6dbd0: init record at a1 from name/array args; lowercases and inserts each array string into a table at +0x50; returns a1.
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_140a6dbd0_elem: an object the code only passes on; src: SHAPE (class not known)
@@ -115,7 +116,7 @@ extern "C" char* sub_140a6dbd0(Struct_140a6dbd0_self* self /* src: GUESS (medium
                                          &modTime);
             BSFixedString_Release(&modTime);
             if (lowered) {
-                MemoryManager::Instance().Deallocate(lowered, false);
+                FreeGameBlock(lowered);
                 str.data = nullptr;
             }
             ++i;

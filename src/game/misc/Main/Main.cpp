@@ -69,6 +69,7 @@
 #include "types/NiAlphaAccumulator.h"
 #include "types/ScreenSplatter.h"
 #include "types/Struct_140658870_ret.h"
+#include "singletons.h"
 
 namespace {
 // Struct_1406514e0_BSAudioManager_GetSingleton_ca610: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -344,16 +345,6 @@ static_assert(sizeof(Struct_140656d10_tls) == 0x770, "Struct_140656d10_tls layou
 }
 
 namespace {
-// Struct_14065b1f0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14065b1f0_tls {
-    unsigned char _pad_0[0x2A08];
-    int initThreadEpoch;  // 2A08  src: GUESS (medium)
-    unsigned char _pad_2A0C[0x4];
-};
-static_assert(sizeof(Struct_14065b1f0_tls) == 0x2A10, "Struct_14065b1f0_tls layout");
-}
-
-namespace {
 // Struct_14065c910_roomData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14065c910_roomData {
     unsigned char _pad_0[0x118];
@@ -612,7 +603,6 @@ extern "C" BGSStoryTeller* DAT_1421a36e8;
 extern "C" void* DAT_1421a3700;
 extern "C" char* DAT_1421a3df8;
 extern "C" void* DAT_143210eb0;
-extern "C" void* DAT_143223e00;
 extern "C" char* DAT_1432303b8;
 extern "C" char* DAT_143230498;
 extern "C" void* DAT_143230508;
@@ -951,8 +941,6 @@ struct RefPtrGuard {
 };
 
 }
-extern "C" int DAT_1431dfd68;
-extern "C" char DAT_1431dfd00[];
 extern "C" void* DAT_143211948;
 extern "C" void* DAT_1431df410;
 extern "C" void* DAT_1421a05f8;
@@ -970,11 +958,7 @@ extern "C" void BGSGrassManager_ProcessAttachQueue(void* a);  // 140208b00
 extern "C" void VerletCloth_Simulate(void* a, float b);  // 140600d60
 extern "C" void sub_140667070(void* a);
 extern "C" void sub_140776a80(void* a);
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void* BGSStoryEventManager_ctor_32f90(char* self);  // 140532f90
-extern "C" void AtExit_BGSStoryEventManager(void);  // 14174a530
 extern "C" void Rumble_DisableRumble();  // 140ceea80
 extern "C" void BSTimer_Enable(void*);  // 140ce3a50
 extern "C" long long BSTimer_GetHighPrecisionTime(void*, long long c);  // 140ce8430
@@ -2183,16 +2167,8 @@ void Main::UpdateNonRenderSafeAITasks() {
     WaitAndReleaseEventRef(TaskQueueInterface_pInstance);
     TaskQueueInterface_RunQueuedTasks(TaskQueueInterface_pInstance);
     // TLS block lookup used by the sync-init guard
-    Struct_14065b1f0_tls* tls = (Struct_14065b1f0_tls*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-    if (Papyrus_Actor_SetRelationshipRank_guard > tls->initThreadEpoch) {
-        crt_Init_thread_header(&Papyrus_Actor_SetRelationshipRank_guard);
-        if (Papyrus_Actor_SetRelationshipRank_guard == -1) {
-            BGSStoryEventManager_ctor_32f90(g_BGSStoryEventManager);
-            crt_atexit(AtExit_BGSStoryEventManager);
-            crt_Init_thread_footer(&Papyrus_Actor_SetRelationshipRank_guard);
-        }
-    }
-    BGSStoryEventManager_ProcessEvents(g_BGSStoryEventManager);
+    BGSStoryEventManager* storyEvents = QInstance<BGSStoryEventManager>();
+    BGSStoryEventManager_ProcessEvents(storyEvents);
     sub_1407e3880((char*)Explosion_Manager_pInstance);
     BGSSynchronizedAnimationManager_RemoveExpiredInstances(BGSSynchronizedAnimationManager_pInstance);
     ActorKnowledge_UpdateQueuedDetectionListeners();

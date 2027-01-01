@@ -5,6 +5,7 @@
 #include "types/MemoryManager.h"
 #include "types/_nested.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 // Opaque_14061f7c0_element: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14061f7c0_element;
@@ -23,7 +24,7 @@ long long BGSSaveLoadHistory::dtor() {
     while (first != last) {
         Opaque_14061f7c0_element* element = (Opaque_14061f7c0_element*)*first;  // src: GUESS (medium)
         // one-time init guard for the memory manager
-        MemoryManager::Instance().Deallocate(element, false);
+        FreeGameBlock(element);
         ++first;
     }
     // first release pass

@@ -33,6 +33,7 @@ extern "C" char DAT_1419a8fb0[];
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140a33690_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -828,13 +829,11 @@ ConcreteDelayFunctorFactory* ConcreteDelayFunctorFactory::DeletingDtor_RemoveIte
     return (ConcreteDelayFunctorFactory*)((delay_functor_factory::Factory<24, SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_RemoveItemFunctor_24_vftable>*)this)->DeletingDestructor(flags);
 }
 
-// sub_140a4fe30  name: SkyrimScript::ConcreteDelayFunctorFactory<SkyrimScript::`anonymous namespace'::MoveToFunctor,0>::Create  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of SkyrimScript::DelayFunctorFactory; the LE vtable of the class has the same number of slots and this function there)
-// sub_140a4fe30: allocate MoveToFunctor (0x40 bytes), swap it into *a2 with refcount handling
-void ConcreteDelayFunctorFactory::Create_MoveToFunctor(void** slot /* src: GUESS (medium) */) {
-    SKD_FN(140a4fe30);
-    Struct_140a4fe30_functor* functor = (Struct_140a4fe30_functor*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
-    if (functor) {
-        // +0x08 is the refcount, +0x00 the vtable
+namespace made {
+namespace {
+struct SkyrimScript_MoveToFunctor : NewObject<0x40> {
+    __forceinline SkyrimScript_MoveToFunctor() {
+        Struct_140a4fe30_functor* functor = (Struct_140a4fe30_functor*)this;  // src: GUESS (medium)
         functor->refCount = 0;
         functor->vtbl = SkyrimScript_MoveToFunctor_vftable;
         functor->unk10 = 0;
@@ -844,9 +843,16 @@ void ConcreteDelayFunctorFactory::Create_MoveToFunctor(void** slot /* src: GUESS
         functor->unk30 = 0;
         functor->unk38 = 0;
         _InterlockedIncrement((volatile long*)&functor->refCount);
-    } else {
-        functor = 0;
     }
+};
+}
+}  // namespace made
+
+// sub_140a4fe30  name: SkyrimScript::ConcreteDelayFunctorFactory<SkyrimScript::`anonymous namespace'::MoveToFunctor,0>::Create  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of SkyrimScript::DelayFunctorFactory; the LE vtable of the class has the same number of slots and this function there)
+// sub_140a4fe30: allocate MoveToFunctor (0x40 bytes), swap it into *a2 with refcount handling
+void ConcreteDelayFunctorFactory::Create_MoveToFunctor(void** slot /* src: GUESS (medium) */) {
+    SKD_FN(140a4fe30);
+    Struct_140a4fe30_functor* functor = (Struct_140a4fe30_functor*)new made::SkyrimScript_MoveToFunctor;  // src: GUESS (medium)
     Struct_140a4fe30_functor* oldFunctor = (Struct_140a4fe30_functor*)slot[0];  // src: GUESS (medium)
     if (functor != oldFunctor) {
         if (functor)
@@ -1183,20 +1189,26 @@ ConcreteDelayFunctorFactory* ConcreteDelayFunctorFactory::DeletingDtor_DeleteFun
     return (ConcreteDelayFunctorFactory*)((delay_functor_factory::Factory<5, SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_DeleteFunctor_5_vftable>*)this)->DeletingDestructor(flags);
 }
 
-// sub_140a50900  name: SkyrimScript::ConcreteDelayFunctorFactory<SkyrimScript::`anonymous namespace'::NonLatentDeleteFunctor,9>::Create  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of SkyrimScript::DelayFunctorFactory; the LE vtable of the class has the same number of slots and this function there)
-void ConcreteDelayFunctorFactory::Create_NonLatentDeleteFunctor(void** slot /* src: GUESS (medium) */) {
-    SKD_FN(140a50900);
-    (void)((void*)this);
-    Struct_140a09260_functor* functor = (Struct_140a09260_functor*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-    if (functor) {
+namespace made {
+namespace {
+struct SkyrimScript_NonLatentDeleteFunctor : NewObject<0x20> {
+    __forceinline SkyrimScript_NonLatentDeleteFunctor() {
+        Struct_140a09260_functor* functor = (Struct_140a09260_functor*)this;  // src: GUESS (medium)
         functor->refCount = 0;
         functor->unk10 = 0;
         functor->unk18 = 0;
         functor->vtbl = SkyrimScript_NonLatentDeleteFunctor_vftable;
         _InterlockedIncrement((volatile long*)&functor->refCount);
-    } else {
-        functor = 0;
     }
+};
+}
+}  // namespace made
+
+// sub_140a50900  name: SkyrimScript::ConcreteDelayFunctorFactory<SkyrimScript::`anonymous namespace'::NonLatentDeleteFunctor,9>::Create  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of SkyrimScript::DelayFunctorFactory; the LE vtable of the class has the same number of slots and this function there)
+void ConcreteDelayFunctorFactory::Create_NonLatentDeleteFunctor(void** slot /* src: GUESS (medium) */) {
+    SKD_FN(140a50900);
+    (void)((void*)this);
+    Struct_140a09260_functor* functor = (Struct_140a09260_functor*)new made::SkyrimScript_NonLatentDeleteFunctor;  // src: GUESS (medium)
     Struct_140a09260_functor* prev = (Struct_140a09260_functor*)*slot;  // src: GUESS (medium)
     if (functor != prev) {
         if (functor)

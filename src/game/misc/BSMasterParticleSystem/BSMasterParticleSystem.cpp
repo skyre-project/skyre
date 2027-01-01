@@ -201,7 +201,6 @@ unsigned int BSMasterParticleSystem::GetChildParticleCount() {
 }
 
 // sub_140ffb1f0  name: BSMasterParticleSystem::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_140ffb1f0: call sub_140ee1560, indirect vtbl+0x10 call on a2->0x298 with (a1+0x162,2,&v,1), accumulate into obj+8, tail-call sub_140ee51a0((NiStream*)a2).
 void BSMasterParticleSystem::LoadBinary(NiStream* stream) {
     SKD_FN(140ffb1f0);
     this->NiNode::LoadBinary(stream);
@@ -210,8 +209,7 @@ void BSMasterParticleSystem::LoadBinary(NiStream* stream) {
 }
 
 // sub_140ffb260  name: BSMasterParticleSystem::LinkObject  // src: COMMONLIB (vtable slot 0x19: void LinkObject(NiStream& a_stream) override)
-// sub_140ffb260: sync array count at a1+0x140 to sub_140ee53f0((NiStream*)a2), growing storage and filling new slots via sub_140ee5390.
-char BSMasterParticleSystem::LinkObject_140ffb260(NiStream* kStream /* name src: FO4_PDB */) {
+void BSMasterParticleSystem::LinkObject_140ffb260(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140ffb260);
     unsigned long long tmp = 0;  // src: GUESS (low) scratch for return values
     this->NiNode::LinkObject(kStream);
@@ -238,7 +236,6 @@ char BSMasterParticleSystem::LinkObject_140ffb260(NiStream* kStream /* name src:
             } while (count);
         }
     }
-    return tmp;
 }
 
 // sub_140ffb320  name: BSMasterParticleSystem::RegisterStreamables  // src: COMMONLIB (vtable slot 0x1a: bool RegisterStreamables(NiStream& a_stream) override)

@@ -122,8 +122,8 @@ struct bhkBlendCollisionObject : public bhkCollisionObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int InitWithBody(unsigned int flags /* src: GUESS (low) */, void* ctxA /* src: GUESS (low) */, NiNode* ctxB /* src: GUESS (low) */, char* source /* src: GUESS (medium) */, bool updateFlag /* src: GUESS (low) */); // sub_1410809a0
     SKD_METHOD void* CreateClone(NiCloningProcess* cloning /* src: GUESS (low) */); // sub_14108c8e0
-    SKD_METHOD void SaveBinary_14108ca40(NiStream* stream /* src: GUESS (high) */); // sub_14108ca40
-    SKD_METHOD unsigned int LinkObject(BSStream* initArg /* src: GUESS (low) */); // sub_14108cad0
+    SKD_METHOD void LoadBinary_14108ca40(NiStream* stream /* src: GUESS (high) */); // sub_14108ca40
+    SKD_METHOD void LinkObject(BSStream* initArg /* src: GUESS (low) */); // sub_14108cad0
     SKD_METHOD void Save(NiStream* ctx /* src: GUESS (low) */); // sub_14108cb40
     SKD_METHOD char IsEqual(bhkBlendCollisionObject* other /* src: GUESS (medium) */);           // sub_14108cbd0
     SKD_METHOD bhkBlendCollisionObject* Construct_14108cd60(NiNode* ctorArg /* src: GUESS (low) */); // sub_14108cd60
@@ -137,7 +137,7 @@ struct bhkBlendCollisionObject : public bhkCollisionObject {
     SKD_METHOD void IncrementActiveRigidBodyCount(void* dst /* src: GUESS (low) */); // sub_14104dac0
     SKD_METHOD void ForceUpdateWorldData();             // sub_14108d570
     static __declspec(noinline) bhkBlendCollisionObject* Create(); // sub_14108cc30
-    static SKD_METHOD bhkBlendCollisionObject* Create_14108d860(); // sub_14108d860
+    static __declspec(noinline) bhkBlendCollisionObject* Create_14108d860(); // sub_14108d860
     SKD_METHOD void UpdateAddedToWorld();               // sub_14108d610
     SKD_METHOD void SynchronizeMotionType();            // sub_14108d780
 };

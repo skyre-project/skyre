@@ -75,25 +75,15 @@ void NiPosData::LoadBinary_140f714c0(NiStream* stream /* src: GUESS (high) */) {
     }
 }
 
-namespace {
-// writes one value through the stream's write hook and advances the stream position by the bytes written
-template <class T>
-inline void WriteValue_140f715e0(NiBinaryStream* stream, const T& value) {
-    int size = sizeof(T);
-    stream->_absoluteCurrentPos += ((int (*)(void*, const void*, int, int*, int))stream->_writeFn)(stream, &value, size, &size, 1);
-}
-}
-
 // sub_140f715e0  name: NiPosData::SaveBinary  // src: FO4_PDB (NiPosData::SaveBinary, Diaphora partial match (Local affinity, ratio 0.743), agrees with candidate rank 1)
-// sub_140f715e0: stream-write two 4-byte fields, then indirect-dispatch through DAT_14331e970 table.
 // body: MUDCRAB (unmapped/support/Function_f715e0.cpp)
 void NiPosData::SaveBinary(NiStream* ctx__p /* src: GUESS (low) */) {
     SKD_FN(140f715e0);
     NiObject_SaveBinary(this, ctx__p);
-    WriteValue_140f715e0(ctx__p->oStr, this->numKeys);
+    NiStreamSaveBinary(*ctx__p, this->numKeys);
     // the write above may change the stream, so the type is written through a fresh read of it
     if (this->numKeys > 0) {
-        WriteValue_140f715e0(ctx__p->oStr, this->type);
+        NiStreamSaveBinary(*ctx__p, this->type);
         ((void (*)(NiStream*, void*, unsigned))g_NiPosData_SaveBinary_data[this->type])(ctx__p, this->pkKeys, this->numKeys);
     }
 }

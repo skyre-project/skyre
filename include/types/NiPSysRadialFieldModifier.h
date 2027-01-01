@@ -104,7 +104,7 @@ struct NiPSysRadialFieldModifier : public NiPSysFieldModifier {
     unsigned char _pad_54[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void LoadBinary_140fb7820(NiStream* stream /* src: GUESS (medium) */); // sub_140fb7820
+    SKD_METHOD void SaveBinary_140fb7820(NiStream* stream /* src: GUESS (medium) */); // sub_140fb7820
     SKD_METHOD NiPSysRadialFieldModifier* Construct_140fb7960(const char* name /* src: GUESS (medium) */, void* parent /* src: GUESS (low) */, float strength /* src: GUESS (low) */, float falloff /* src: GUESS (low) */, char flag /* src: GUESS (low) */, float param7 /* src: GUESS (low) */, float clampValue /* src: GUESS (medium) */); // sub_140fb7960
     SKD_METHOD NiPSysRadialFieldModifier* Construct_140fb7ef0(); // sub_140fb7ef0
     SKD_METHOD NiPSysRadialFieldModifier* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fb8180

@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_1415552e0_s) == 0x20, "Struct_1415552e0_s layout");
 extern "C" ImageSpaceTexture* sub_1415552e0(ImageSpaceTexture* self /* src: GUESS (medium) */, Struct_1415552e0_s* src /* src: GUESS (medium) */) {
     Struct_1415552e0_s* s = src;  // src: GUESS (medium)
     self->unk18 = s->unk18;
-    self->unk08 = s->unk08;
-    self->unk0C = s->unk0C;
+    self->renderTarget = s->unk08;
+    self->depthBuffer = s->unk0C;
     NiRefObject* oldPtr = (NiRefObject*)*(char**)self;  // src: GUESS (medium)
     Struct_1415552e0_newPtr* newPtr = (Struct_1415552e0_newPtr*)s->target;  // src: GUESS (medium)
     if (((char*)oldPtr) != (char*)newPtr) {

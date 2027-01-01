@@ -147,23 +147,15 @@ void NiMorphData::LoadBinary(NiStream* stream /* src: GUESS (low) */) {
     SKD_FN(140f81210);
     NiObject_LoadBinary();
 
-    unsigned int elemSz = 4;  // src: GUESS (medium)
     NiStreamLoadBinary(*stream, this->numTargets);
+    NiStreamLoadBinary(*stream, this->numVertsPerTarget);
 
-    elemSz = 4;
-    unsigned int* pSubCount = &this->numVertsPerTarget;  // src: GUESS (medium)
-    NiStreamLoadBinary(*stream, (unsigned int*)pSubCount, 1);
-
-    elemSz = 1;
-    char flagByte;  // src: GUESS (medium)
-    NiStreamLoadBinary(*stream, flagByte);
-    this->relativeTargets = (flagByte == 1);
+    unsigned char relative;
+    NiStreamLoadBinary(*stream, relative);
+    this->relativeTargets = (relative == 1);
 
     unsigned int count = this->numTargets;  // src: GUESS (medium)
     size_t count64 = count;  // src: GUESS (medium)
-    // retail spills count64 into the 8-byte home slot that also holds elemSz (dead store); our elemSz is a
-    // 4-byte local, so the qword store would overrun it -- omitted.
-
     Struct_140f81210_raw* raw = (Struct_140f81210_raw*)Elem::operator new[](count64 * 0x20 < count64 ? ~(size_t)0 : (count64 * 0x20 + 8 < count64 * 0x20 ? ~(size_t)0 : count64 * 0x20 + 8));  // src: GUESS (medium)
     Elem* arr;  // src: GUESS (medium)
     if (raw) {
@@ -176,16 +168,14 @@ void NiMorphData::LoadBinary(NiStream* stream /* src: GUESS (low) */) {
     this->morphTargets = arr;
 
     for (unsigned int i = 0; i < this->numTargets; ++i) {  // src: GUESS (medium)
-        unsigned int subCount = *pSubCount;  // src: GUESS (medium)
+        unsigned int subCount = this->numVertsPerTarget;  // src: GUESS (medium)
         Elem* elem = (Elem*)this->morphTargets + i;  // src: GUESS (medium)
         stream->LoadFixedString(&elem->data[0]);  // src: GUESS (low)
 
         SubElem* subs = new SubElem[subCount];  // src: GUESS (medium)
         elem->subs = subs;
 
-        NiBinaryStream* subElemStream = stream->iStr;  // src: GUESS (medium)
-        elemSz = 4;
-        subElemStream->_absoluteCurrentPos += ((int (*)(Stream*, void*, unsigned int, unsigned int*, unsigned int))subElemStream->_readFn)((Stream*)subElemStream, subs, subCount * 0xC, &elemSz, 1);
+        NiStreamLoadBinary(*stream, (float*)subs, 3 * subCount);
     }
 }
 
@@ -215,47 +205,23 @@ bool NiMorphData::RegisterStreamables(NiStream* stream /* src: GUESS (high) */) 
 }
 
 // sub_140f81530  name: NiMorphData::SaveBinary  // src: FO4_PDB (NiMorphData::SaveBinary, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.753), agrees with candidate rank 1)
-// Serializes header fields and per-entry data blocks to the stream's output object (stream->oStr, write fn at +0x18, byte counter at +0x8).
-long long NiMorphData::SaveBinary_140f81530(NiStream* stream /* src: GUESS (high) */) {
+// the counts, then the name and the vertices of each target
+void NiMorphData::SaveBinary_140f81530(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f81530);
     NiObject_SaveBinary();
-    long long written;  // src: GUESS (medium) (write return value)
-    int writeSize;  // src: GUESS (low) (size passed to Wr by pointer)
-    char flag;  // src: GUESS (medium) (relativeTargets byte)
 
-    NiBinaryStream* sink = stream->oStr;  // src: GUESS (medium) (output stream object)
-    writeSize = 4;
-    written = Wr((char*)sink, &this->numTargets, 4, &writeSize);
-    writeSize = 4;
-    *(int*)&sink->_absoluteCurrentPos += (int)written;
+    NiStreamSaveBinary(*stream, this->numTargets);
+    NiStreamSaveBinary(*stream, this->numVertsPerTarget);
+    NiStreamSaveBinary(*stream, this->relativeTargets);
 
-    sink = stream->oStr;
-    written = Wr((char*)sink, &this->numVertsPerTarget, 4, &writeSize);
-    writeSize = 1;
-    *(int*)&sink->_absoluteCurrentPos += (int)written;
-
-    sink = stream->oStr;
-    flag = *(char*)&this->relativeTargets;
-    written = Wr((char*)sink, &flag, 1, &writeSize);
-    *(int*)&sink->_absoluteCurrentPos += (int)written;
-
-    unsigned targetIdx = 0;  // src: GUESS (medium) (loop index over numTargets)
-    if (this->numTargets != 0) {
-        do {
-            int vertsPerTarget = this->numVertsPerTarget;  // src: GUESS (medium) (cached count)
-            Struct_140f81530_target* target = (Struct_140f81530_target*)((char*)this->morphTargets + 0x20 * targetIdx);  // src: GUESS (medium) (32-byte entry)
-            stream->SaveFixedString((long long*)&target->name);  // src: GUESS (low) (NiStream::SaveFixedString per entry)
-            if (vertsPerTarget) {
-                NiBinaryStream* out = stream->oStr;  // src: GUESS (low) (output stream object)
-                Opaque_140f81530_targetData* targetData = (Opaque_140f81530_targetData*)target->targetData;  // src: GUESS (low) (per-target data pointer)
-                writeSize = 4;
-                written = (((WriteFn)out->_writeFn))(out, targetData, 0xC * vertsPerTarget, &writeSize, 1);
-                *(int*)&out->_absoluteCurrentPos += (int)written;
-            }
-            ++targetIdx;
-        } while (targetIdx < this->numTargets);
+    for (unsigned targetIdx = 0; targetIdx < this->numTargets; ++targetIdx) {  // src: GUESS (medium) (loop index over numTargets)
+        const int vertsPerTarget = this->numVertsPerTarget;  // src: GUESS (medium) (cached count)
+        Struct_140f81530_target* target = (Struct_140f81530_target*)((char*)this->morphTargets + 0x20 * targetIdx);  // src: GUESS (medium) (32-byte entry)
+        stream->SaveFixedString((long long*)&target->name);  // src: GUESS (low) (NiStream::SaveFixedString per entry)
+        if (vertsPerTarget) {
+            NiStreamSaveBinary(*stream, (const float*)target->targetData, 3 * vertsPerTarget);
+        }
     }
-    return written;  // src: GUESS (low)
 }
 
 // sub_140f81680  name: NiMorphData::IsEqual  // src: LE_MAP (?IsEqual@NiMorphData@@UAE_NPAVNiObject@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)

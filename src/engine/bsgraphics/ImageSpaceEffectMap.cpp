@@ -94,72 +94,68 @@ void ImageSpaceEffectMap::Destruct() {
 long long ImageSpaceEffectMap::Setup(char* target__p /* src: GUESS (medium) */) {
     ImageSpaceManager* target = (ImageSpaceManager*)target__p;
     SKD_FN(141584d90);
-    try {
-        ImageSpaceEffect_SetEffectCount(this, 1);
-        if (this->effectTextures.capacity != 2) {
-            if (this->effectTextures.freeIdx > 2) {
-                unsigned short i = 2;  // src: GUESS (low) -- compaction index
-                do {
-                    char* arr = (char*)this->effectTextures.data;  // src: GUESS (medium) -- texture slot array
-                    if (((void**)arr)[i]) {
-                        ((void**)arr)[i] = 0;
-                        --this->effectTextures.size;
-                    }
-                    ++i;
-                } while (i < this->effectTextures.freeIdx);
-                this->effectTextures.freeIdx = 2;
-            }
-            char* old = (char*)this->effectTextures.data;  // src: GUESS (medium) -- previous slot array
-            this->effectTextures.capacity = 2;
-            *(char**)&this->effectTextures.data = crt_NiMalloc(0x10);
-            unsigned short j = 0;  // src: GUESS (low) -- copy index
-            unsigned short n = this->effectTextures.freeIdx;  // src: GUESS (low) -- live slot count
-            if (n) {
-                do {
-                    ((void**)this->effectTextures.data)[j] = ((void**)old)[j];
-                    ++j;
-                    n = this->effectTextures.freeIdx;
-                } while (j < n);
-            }
-            for (; n < this->effectTextures.capacity; ++n) ((void**)this->effectTextures.data)[n] = 0;
-            crt_NiFree(old);
+    ImageSpaceEffect_SetEffectCount(this, 1);
+    if (this->effectTextures.capacity != 2) {
+        if (this->effectTextures.freeIdx > 2) {
+            unsigned short i = 2;  // src: GUESS (low) -- compaction index
+            do {
+                char* arr = (char*)this->effectTextures.data;  // src: GUESS (medium) -- texture slot array
+                if (((void**)arr)[i]) {
+                    ((void**)arr)[i] = 0;
+                    --this->effectTextures.size;
+                }
+                ++i;
+            } while (i < this->effectTextures.freeIdx);
+            this->effectTextures.freeIdx = 2;
         }
-        ImageSpaceShaderParam* mem = (ImageSpaceShaderParam*)MMAlloc(0x80);  // src: GUESS (low) -- raw allocation for the pass object
-        ImageSpaceShaderParam* pass = 0;  // src: GUESS (medium) -- object returned by sub_14152ae10
-        if (mem) pass = mem->Construct();
-        char* targetChain = ((Struct_141584d90_data*)target->effects.data)->sourceEffect;  // src: GUESS (low)
-        Struct_141584d90_base* base = (Struct_141584d90_base*)(targetChain - 0x90);  // src: GUESS (medium) -- record behind the chain pointer
-        if (!targetChain) base = 0;
-        int heightCount = base->heightCount;  // src: GUESS (low) -- second buffer count
-        int widthCount = base->vertexRegisterCount - 1;  // src: GUESS (low) -- first buffer count
-        {
-            AutoMemContext tag(MC_RENDER_IMAGESPACE);
-            MMFree(pass->vertexConstantGroup);
-            MMFree(pass->pixelConstantGroup);
-            if (widthCount > 0) {
-                pass->vertexConstantGroup = MMAlloc(16ull * (unsigned long long)(long long)widthCount);
-                pass->vertexConstantGroupSize = widthCount;
-            }
-            if (heightCount > 0) {
-                pass->pixelConstantGroup = MMAlloc(16ull * (unsigned long long)(long long)heightCount);
-                pass->pixelConstantGroupSize = heightCount;
-            }
+        char* old = (char*)this->effectTextures.data;  // src: GUESS (medium) -- previous slot array
+        this->effectTextures.capacity = 2;
+        *(char**)&this->effectTextures.data = crt_NiMalloc(0x10);
+        unsigned short j = 0;  // src: GUESS (low) -- copy index
+        unsigned short n = this->effectTextures.freeIdx;  // src: GUESS (low) -- live slot count
+        if (n) {
+            do {
+                ((void**)this->effectTextures.data)[j] = ((void**)old)[j];
+                ++j;
+                n = this->effectTextures.freeIdx;
+            } while (j < n);
         }
-        ImageSpaceEffectParam** slots = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (medium) -- effect param slot array
-        if (this->effectParams.freeIdx) {
-            if (!slots[0]) ++this->effectParams.size;
-        } else {
-            this->effectParams.freeIdx = 1;
-            ++this->effectParams.size;
-        }
-        slots[0] = pass;
-        this->SetEffectInputs(0, 1, 0);
-        char* bindData = (char*)&base->unk90;  // src: GUESS (low) -- sub-record passed to bind
-        if (!base) bindData = 0;
-        return this->SetEffect(0, (__int64)bindData, pass, 0);
-    } catch (...) {
-        throw;
+        for (; n < this->effectTextures.capacity; ++n) ((void**)this->effectTextures.data)[n] = 0;
+        crt_NiFree(old);
     }
+    ImageSpaceShaderParam* mem = (ImageSpaceShaderParam*)MMAlloc(0x80);  // src: GUESS (low) -- raw allocation for the pass object
+    ImageSpaceShaderParam* pass = 0;  // src: GUESS (medium) -- object returned by sub_14152ae10
+    if (mem) pass = mem->Construct();
+    char* targetChain = ((Struct_141584d90_data*)target->effects.data)->sourceEffect;  // src: GUESS (low)
+    Struct_141584d90_base* base = (Struct_141584d90_base*)(targetChain - 0x90);  // src: GUESS (medium) -- record behind the chain pointer
+    if (!targetChain) base = 0;
+    int heightCount = base->heightCount;  // src: GUESS (low) -- second buffer count
+    int widthCount = base->vertexRegisterCount - 1;  // src: GUESS (low) -- first buffer count
+    {
+        AutoMemContext tag(MC_RENDER_IMAGESPACE);
+        MMFree(pass->vertexConstantGroup);
+        MMFree(pass->pixelConstantGroup);
+        if (widthCount > 0) {
+            pass->vertexConstantGroup = MMAlloc(16ull * (unsigned long long)(long long)widthCount);
+            pass->vertexConstantGroupSize = widthCount;
+        }
+        if (heightCount > 0) {
+            pass->pixelConstantGroup = MMAlloc(16ull * (unsigned long long)(long long)heightCount);
+            pass->pixelConstantGroupSize = heightCount;
+        }
+    }
+    ImageSpaceEffectParam** slots = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (medium) -- effect param slot array
+    if (this->effectParams.freeIdx) {
+        if (!slots[0]) ++this->effectParams.size;
+    } else {
+        this->effectParams.freeIdx = 1;
+        ++this->effectParams.size;
+    }
+    slots[0] = pass;
+    this->SetEffectInputs(0, 1, 0);
+    char* bindData = (char*)&base->unk90;  // src: GUESS (low) -- sub-record passed to bind
+    if (!base) bindData = 0;
+    return this->SetEffect(0, (__int64)bindData, pass, 0);
 }
 
 // sub_1415850e0  name: ImageSpaceEffectMap::UpdateParams  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of ImageSpaceEffect; 4 of 4 other sourced functions in this slot have the name)

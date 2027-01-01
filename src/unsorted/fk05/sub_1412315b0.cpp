@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1412315b0_self) == 0x88, "Struct_1412315b0_self layo
 
 extern "C" bool NiPoint3_IsOk(NiPoint3* self);  // 140edbd10
 extern "C" long long MovementCorrection_Read(void* self, PathingStreamLoadGame* reader);  // 141218db0
-extern "C" char NiTransform_LoadBinary_32a30(void* self, void* transform);  // 141232a30
+extern "C" void NiTransform_LoadBinary_32a30(void* self, void* transform);  // 141232a30
 
 namespace {
 

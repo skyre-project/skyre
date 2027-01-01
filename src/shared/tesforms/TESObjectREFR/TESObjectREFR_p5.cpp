@@ -1,6 +1,7 @@
 // TESObjectREFR: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectREFR.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with TESObjectREFR.cpp.
+#include "singletons.h"
 #include "mem_context.h"
 struct NiAVObject;
 struct BipedAnim;
@@ -2001,17 +2002,7 @@ void* TESObjectREFR::GetMapNameForLocation() {
         }
     }
 default_label:
-    // static fallback string storage; guard is initialised once under the TLS lock
-    Opaque_140191910_defaultObj* fallback = (Opaque_140191910_defaultObj*)&g_BGSLocalizedString;  // src: GUESS (medium)
-    if (TESNPC_InitializeData_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&TESNPC_InitializeData_guard);
-        if (TESNPC_InitializeData_guard == -1) {
-            BGSLocalizedString_ctor_0d060(&g_BGSLocalizedString, str_Empty_19);
-            crt_atexit(BSFixedString_Release_On_3dc30);
-            crt_Init_thread_footer(&TESNPC_InitializeData_guard);
-        }
-    }
-    return fallback;  // src: GUESS (low)
+    return QEmptyString<BGSLocalizedString>();
 }
 
 // sub_1402e7310  name: TESObjectREFR::EnsureStartingPosition  // src: FO4_PDB (order: between 1402e7200 and 1402e73a0; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 151, here 138)

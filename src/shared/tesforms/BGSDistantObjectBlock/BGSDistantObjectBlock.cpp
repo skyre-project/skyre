@@ -22,6 +22,7 @@
 #include "types/NiRefObject.h"
 #include "global_names.h"  // global names
 #include "types/BGSTerrainManager.h"
+#include "static_fixed_name.h"
 
 namespace {
 // Struct_140505220_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -50,14 +51,6 @@ extern "C" void* DAT_1431eea88;
 extern "C" void* DAT_1431eea90;
 extern "C" void* DAT_1431eea98;
 extern "C" void* DAT_1431eeaa0;
-extern "C" int DAT_1431eeac8;
-extern "C" int DAT_1431eead8;
-extern "C" int DAT_1431eeae8;
-extern "C" int DAT_1431eeaf8;
-extern "C" char DAT_1431eeac0[];
-extern "C" char DAT_1431eead0[];
-extern "C" char DAT_1431eeae0[];
-extern "C" char DAT_1431eeaf0[];
 struct NiAVObject;
 struct NiUpdateData;
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* data);  // 140ee0930
@@ -72,8 +65,6 @@ extern "C" void BSFixedString_Release_On_8e100();  // 14178e100
 extern "C" void BSFixedString_Release_On_8e110();  // 14178e110
 extern "C" void BSFixedString_Release_On_8e120();  // 14178e120
 extern "C" void* vtbl_1417ff478[];
-extern "C" float DAT_1418121c8;
-extern "C" float DAT_141b5be28;
 extern "C" float DAT_1420b3300;
 extern "C" float DAT_1420b3318;
 extern "C" char* DAT_1431eeb00;
@@ -162,14 +153,7 @@ BGSDistantObjectBlock* BGSDistantObjectBlock::Ctor(Opaque_140505220_terrainNode*
         }
     }
     if (!g_BGSDistantObjectBlock_ptr) {
-        if (BGSDistantObjectBlock_Ctor_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&BGSDistantObjectBlock_Ctor_guard);
-            if (BGSDistantObjectBlock_Ctor_guard == -1) {
-                BSFixedString_ctor_b0f90((char**)g_strSnowLODMaterial, "SnowLODMaterial");
-                crt_atexit(BSFixedString_Release_On_8e0c0);
-                crt_Init_thread_footer(&BGSDistantObjectBlock_Ctor_guard);
-            }
-        }
+        static StaticFixedName snowLODMaterial("SnowLODMaterial");
         TESForm* lodMat = BGSDefaultObjectManager_GetDefaultObject(0x140);  // src: GUESS (medium) (SnowLODMaterial lookup result) [retyped lodMat -> TESForm: GUESS (confidence: medium), read off the code]
         void* cur = g_BGSDistantObjectBlock_ptr;  // src: GUESS (medium) (current cached material)
         if (lodMat)
@@ -177,14 +161,7 @@ BGSDistantObjectBlock* BGSDistantObjectBlock::Ctor(Opaque_140505220_terrainNode*
         g_BGSDistantObjectBlock_ptr = cur;
     }
     if (!g_BGSDistantObjectBlock_ptr_2) {
-        if (BGSDistantObjectBlock_Ctor_guard_2 > _Init_thread_epoch) {
-            crt_Init_thread_header(&BGSDistantObjectBlock_Ctor_guard_2);
-            if (BGSDistantObjectBlock_Ctor_guard_2 == -1) {
-                BSFixedString_ctor_b0f90((char**)g_strSnowLODMaterialHD, "SnowLODMaterialHD");
-                crt_atexit(BSFixedString_Release_On_8e0d0);
-                crt_Init_thread_footer(&BGSDistantObjectBlock_Ctor_guard_2);
-            }
-        }
+        static StaticFixedName snowLODMaterialHD("SnowLODMaterialHD");
         TESForm* lodMat = BGSDefaultObjectManager_GetDefaultObject(0x141);  // src: GUESS (medium) (SnowLODMaterialHD lookup result)
         void* cur = g_BGSDistantObjectBlock_ptr_2;  // src: GUESS (medium) (current cached material)
         if (lodMat)
@@ -193,14 +170,7 @@ BGSDistantObjectBlock* BGSDistantObjectBlock::Ctor(Opaque_140505220_terrainNode*
     }
     void* ashMat = g_BGSDistantObjectBlock_ptr_3;  // src: GUESS (medium) (AshLODMaterial)
     if (!g_BGSDistantObjectBlock_ptr_3) {
-        if (BGSDistantObjectBlock_Ctor_guard_3 > _Init_thread_epoch) {
-            crt_Init_thread_header(&BGSDistantObjectBlock_Ctor_guard_3);
-            if (BGSDistantObjectBlock_Ctor_guard_3 == -1) {
-                BSFixedString_ctor_b0f90((char**)g_strAshLODMaterial, "AshLODMaterial");
-                crt_atexit(BSFixedString_Release_On_8e0b0);
-                crt_Init_thread_footer(&BGSDistantObjectBlock_Ctor_guard_3);
-            }
-        }
+        static StaticFixedName ashLODMaterial("AshLODMaterial");
         TESForm* lodMat = BGSDefaultObjectManager_GetDefaultObject(0x142);  // src: GUESS (medium) (AshLODMaterial lookup result)
         ashMat = g_BGSDistantObjectBlock_ptr_3;
         if (lodMat)
@@ -209,14 +179,7 @@ BGSDistantObjectBlock* BGSDistantObjectBlock::Ctor(Opaque_140505220_terrainNode*
     }
     void* ashMatHD = g_BGSDistantObjectBlock_ptr_4;  // src: GUESS (medium) (AshLODMaterialHD)
     if (!g_BGSDistantObjectBlock_ptr_4) {
-        if (BGSDistantObjectBlock_Ctor_guard_4 > _Init_thread_epoch) {
-            crt_Init_thread_header(&BGSDistantObjectBlock_Ctor_guard_4);
-            if (BGSDistantObjectBlock_Ctor_guard_4 == -1) {
-                BSFixedString_ctor_b0f90((char**)g_strAshLODMaterialHD, "AshLODMaterialHD");
-                crt_atexit(BSFixedString_Release_On_8e0e0);
-                crt_Init_thread_footer(&BGSDistantObjectBlock_Ctor_guard_4);
-            }
-        }
+        static StaticFixedName ashLODMaterialHD("AshLODMaterialHD");
         TESForm* lodMat = BGSDefaultObjectManager_GetDefaultObject(0x143);  // src: GUESS (medium) (AshLODMaterialHD lookup result)
         ashMatHD = g_BGSDistantObjectBlock_ptr_4;
         if (lodMat)

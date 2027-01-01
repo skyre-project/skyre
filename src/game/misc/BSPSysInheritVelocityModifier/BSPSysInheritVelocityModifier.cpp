@@ -112,7 +112,6 @@ NiObject* BSPSysInheritVelocityModifier::CreateClone(void* aw3__p /* src: GUESS 
 }
 
 // sub_140fbfb60  name: BSPSysInheritVelocityModifier::LoadBinary  // src: FO4_PDB (BSPSysInheritVelocityModifier::LoadBinary, vttail_end sim 0.71)
-// sub_140fbfb60: calls two helpers, then three vtable+0x10 writes accumulating results into obj+8.
 void BSPSysInheritVelocityModifier::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fbfb60);
     this->NiPSysModifier::LoadBinary(stream);
@@ -124,7 +123,6 @@ void BSPSysInheritVelocityModifier::LoadBinary(NiStream* stream /* src: GUESS (h
 }
 
 // sub_140fbfc30  name: BSPSysInheritVelocityModifier::LinkObject  // src: FO4_PDB (BSPSysInheritVelocityModifier::LinkObject, vttail_end sim 1.00)
-// sub_140fbfc30: calls sub_140fa1010((NiPSysModifier*)a1, a2), then stores sub_140ee5390(a2) at a1+0x30 and returns it.
 void BSPSysInheritVelocityModifier::LinkObject(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fbfc30);
     this->NiPSysModifier::LinkObject(stream);
@@ -134,21 +132,14 @@ void BSPSysInheritVelocityModifier::LinkObject(NiStream* stream /* src: GUESS (m
 }
 
 // sub_140fbfc80  name: BSPSysInheritVelocityModifier::SaveBinary  // src: LE_MAP (?SaveBinary@BSPSysInheritVelocityModifier@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_140fbfc80: calls sub_140fa1090, a vtable hook on a2, then three buffered-IO style calls via a2+0x2a0 accumulating into +8.
+// the emitter link and three factors
 void BSPSysInheritVelocityModifier::SaveBinary(NiStream* arStream /* name src: FO4_PDB */) {
     SKD_FN(140fbfc80);
     this->NiPSysModifier::SaveBinary(arStream);
     arStream->SaveLinkID(this->emitter);
-    // Each float is written through the stream's write function pointer at +0x18 (_writeFn).
-    int size1 = 4;  // src: GUESS (medium)
-    NiStreamSaveBinary(*arStream, this->chanceToInherit);  // src: GUESS (medium)
-    size1 = 4;
-    NiStreamSaveBinary(*arStream, this->velocityMultiplier);  // src: GUESS (medium)
-    size1 = 4;
-    NiBinaryStream* oStream3 = arStream->oStr;  // src: GUESS (medium)
-    s64 written3 = ((long long (*)(void*, void*, int, int*, int))oStream3->_writeFn)(oStream3, &this->velocityVariation, 4, &size1, 1);  // src: GUESS (medium) [retyped written3 -> s64: GUESS (confidence: low), read off the code]
-    *(int*)&oStream3->_absoluteCurrentPos += (int)written3;
-    return;  // src: GUESS (low)
+    NiStreamSaveBinary(*arStream, this->chanceToInherit);
+    NiStreamSaveBinary(*arStream, this->velocityMultiplier);
+    NiStreamSaveBinary(*arStream, this->velocityVariation);
 }
 
 // sub_140fbfd50  name: BSPSysInheritVelocityModifier::IsEqual  // src: FO4_PDB (BSPSysInheritVelocityModifier::IsEqual, Diaphora partial match (Local affinity, ratio 0.733), agrees with candidate rank 1)

@@ -1,6 +1,7 @@
 // DialogueMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DialogueMenu.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with DialogueMenu.cpp.
+#include "default_objects.h"
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/PlayerCharacter.h"
@@ -21,6 +22,7 @@
 #include <new>
 #include "global_names.h"  // global names
 #include "types/BSUIMessageData.h"
+#include "singletons.h"
 
 struct InterfaceStrings;
 extern "C" char DAT_141974998[];
@@ -329,24 +331,13 @@ struct Opaque_14092b7f0_posBuf;
 namespace {
 struct Provider_14092b7f0;
 }
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" float DAT_1420bab98;
 extern "C" float DAT_1420babb0;
-extern "C" void* DAT_14219d180;
-extern "C" char* DAT_14219d5e8;
-extern "C" char* DAT_14219d5f0;
-extern "C" char DAT_14219ddc9;
-extern "C" char DAT_14219ddca;
-extern "C" int DAT_14219deb8;
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
 extern "C" unsigned int BSAudioUtil_ClampFadeTimeSeconds(float x);  // 140cd4860
 extern "C" unsigned BSAudioUtil_ClampAttenDecibels(float x);  // 140cd48c0
 extern "C" char* InitPointerHolder(void* a, void* b);  // 140cd48e0
 extern "C" void BSSoundCategoryHandle_FadeTo(void* holder, void* a2, unsigned short a3);  // 140cd4a70
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void dtor_14173c080(void);
 namespace {
 
 struct GFxValue_14092b7f0 {
@@ -390,17 +381,6 @@ struct Provider_14092b7f0 {
     __forceinline Provider_14092b7f0() : vftable(((void**)vtbl_14196f5d8)), index(1) {}
 };
 
-__forceinline void EnsureSingletonInit() {
-    if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-        if (Papyrus_ObjectReference_Say_guard == -1) {
-            BGSDefaultObjectManager_ctor(&g_BGSDefaultObjectManager);
-            crt_atexit(dtor_14173c080);
-            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-        }
-    }
-}
-
 }
 
 // sub_14092a530  name: DialogueMenu::~DialogueMenu  // src: GUESS (confidence: medium) (writes the vtable of this class and doesn't return this, so a destructor, goes on to the base's)
@@ -423,7 +403,6 @@ void DialogueMenu::CloseMenu() {
     if (*(void**)&this->depthPriority) {
         DialogueMenu_bMenuFadingOut = 1;
         *(char*)&((PlayerCharacter*)g_pPlayer)->playerFlags.goToJailQueued |= 2;
-        unsigned int* tag = &tls_memContext;  // src: GUESS (medium) (TLS slot holding the scope tag)
         AutoMemContext g(MC_UI_SYSTEM);  // src: GUESS (low) (RAII guard that restores the tag on exit)
         UIMessageQueue* msgQueue = g_pUIMessageQueue;  // src: GUESS (medium) (passed as this to UIMessageQueue::AddMessage)
         InterfaceStrings* src = g_pInterfaceStrings;  // src: GUESS (low) (base for +0xa0 message source)
@@ -660,19 +639,19 @@ void DialogueMenu::ShowMenu(BSUIMessageData* eventData /* src: GUESS (low) */) {
     unsigned short xPosA = BSAudioUtil_ClampFadeTimeSeconds(fNonDialogVoiceDuckingFadeOut_Audio);  // src: GUESS (low)
     unsigned short yPosA = BSAudioUtil_ClampAttenDecibels(fNonDialogVoiceDucking_Audio);  // src: GUESS (low)
 
-    EnsureSingletonInit();
+    BGSDefaultObjectManager* defaults = QInstance<BGSDefaultObjectManager>();
     Opaque_14092b7f0_posBuf* posBuf;  // src: GUESS (low) scratch slot for subtitle position object
-    if (g_DialogueMenu_ShowMenu_flag && g_DialogueMenu_ShowMenu_ptr) {
-        InitPointerHolder(&posBuf, g_DialogueMenu_ShowMenu_ptr + 0x30);
+    if (defaults->objectInit[DefaultObject::kNonDialogueVoiceCategory] && defaults->objects[DefaultObject::kNonDialogueVoiceCategory]) {
+        InitPointerHolder(&posBuf, (char*)defaults->objects[DefaultObject::kNonDialogueVoiceCategory] + 0x30);
         BSSoundCategoryHandle_FadeTo(&posBuf, (void*)(uintptr_t)yPosA, xPosA);
     }
 
     unsigned short xPosB = BSAudioUtil_ClampFadeTimeSeconds(fNonDialogVoiceDuckingFadeOut_Audio);  // src: GUESS (low)
     unsigned short yPosB = BSAudioUtil_ClampAttenDecibels(fNonDialogVoiceDucking_Audio);  // src: GUESS (low)
 
-    EnsureSingletonInit();
-    if (g_DialogueMenu_ShowMenu_flag_2 && g_DialogueMenu_ShowMenu_ptr_2) {
-        InitPointerHolder(&posBuf, g_DialogueMenu_ShowMenu_ptr_2 + 0x30);
+    defaults = QInstance<BGSDefaultObjectManager>();
+    if (defaults->objectInit[DefaultObject::kSFXToFadeInDialogueCategory] && defaults->objects[DefaultObject::kSFXToFadeInDialogueCategory]) {
+        InitPointerHolder(&posBuf, (char*)defaults->objects[DefaultObject::kSFXToFadeInDialogueCategory] + 0x30);
         BSSoundCategoryHandle_FadeTo(&posBuf, (void*)(uintptr_t)yPosB, xPosB);
     }
 }

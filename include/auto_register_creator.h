@@ -6,8 +6,6 @@
 
 extern "C" int crt_atexit(void (*function)());                                         // 1415a7930: atexit
 extern "C" void BSCRC32_GenerateCRC_e2240(int* hash, const char* text, int previous);  // 140ce2240
-extern "C" void* BSFixedString_ctor_b0f90(void* string, const char* text);             // 140eb0f90
-extern "C" void BSFixedString_Release(void* string);                                   // 140eb1100
 
 namespace auto_register {
 

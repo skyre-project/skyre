@@ -4,6 +4,7 @@
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 extern "C" char DAT_141a83ef0[];  // vtables: retail stores their ADDRESS (lea)
@@ -28,16 +29,16 @@ extern "C" void** sub_141085d70(Obj* self) {
         AutoMemContext g(MC_HAVOK_SHAPE);
         self->vt = (void**)hkPackedNiTriStripsData_vftable;
         if (self->f20) {
-            MemoryManager::Instance().Deallocate(self->f20, false);
+            FreeGameBlock(self->f20);
         }
         if (self->f28) {
-            MemoryManager::Instance().Deallocate(self->f28, false);
+            FreeGameBlock(self->f28);
         }
         if (self->f38) {
-            MemoryManager::Instance().Deallocate(self->f38, false);
+            FreeGameBlock(self->f38);
         }
         if (self->f30) {
-            MemoryManager::Instance().Deallocate(self->f30, false);
+            FreeGameBlock(self->f30);
         }
     }
     self->vt = (void**)NiRefObject_vftable;

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "types/NiRefObject.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -110,7 +111,7 @@ long long bhkEntityListener::entityRemovedCallback_141081a20(hkpEntity* a_entity
                     ((void (*)(void*, long long))(*(const NiRefObject_vtbl**)payload)->DeleteThis)(payload, 0);  // class: GUESS (confidence: medium) (read, not recorded)
                 victim = candidate;
             }
-            MemoryManager::Instance().Deallocate(victim, false);
+            FreeGameBlock(victim);
         }
         return tagGuard.old;
     }

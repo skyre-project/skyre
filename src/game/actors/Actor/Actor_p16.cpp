@@ -62,6 +62,7 @@
 #include "types/Struct_1406ca640.h"
 #include "types/FixedStrings.h"
 #include "types/ActorPackageData.h"
+#include "singletons.h"
 
 namespace {
 // Struct_14075e1b0_r_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -76,26 +77,8 @@ static_assert(sizeof(Struct_14075e1b0_r_p) == 0xCC, "Struct_14075e1b0_r_p layout
 struct Opaque_140720440_subPackage;
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer(void*, void*);  // 14017ebe0
 extern "C" unsigned DAT_14219e55c;
-namespace {
-// Struct_140726250_array: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140726250_array {
-    unsigned char _pad_0[0x178];
-    void* unk178;  // 178
-    unsigned char _pad_180[0x1A8];
-    unsigned char unk328;  // 328
-    unsigned char _pad_329[0x7];
-};
-static_assert(sizeof(Struct_140726250_array) == 0x330, "Struct_140726250_array layout");
-}
 // Opaque_140726250_cellData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140726250_cellData;
-namespace {
-// Struct_140726250_ptrSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140726250_ptrSlot {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_140726250_ptrSlot) == 0x8, "Struct_140726250_ptrSlot layout");
-}
 // Opaque_140726250_ptrCopy: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140726250_ptrCopy;
 extern "C" unsigned long long TES_GetWorldSpace(char* a);  // 1401a2610
@@ -109,33 +92,10 @@ extern "C" void AIProcess_SetHigh_LightLevel(char* a, float b);  // 1406ff490
 extern "C" bool DetectionManager_CheckLightVisibility(void* mgr, BSLight* light, TESObjectREFR* actor, void* pos);  // 1407c5b90
 extern "C" float ShadowSceneNode_GetLuminanceAtPoint(ShadowSceneNode* self, __int64 a2, int* hitCount, float* outAvg, float* outTotal, __int64 a6, int shadowMask);  // 14150f930
 extern "C" float sub_141569070(char* self, void* a2, void* a3, unsigned int startIndex);
-extern "C" float DAT_141895364;
-extern "C" float DAT_141b5bf14;
-extern "C" float DAT_14209ed08;
-extern "C" float DAT_14209ed20;
-extern "C" ShadowSceneNode* DAT_1420d68b0;
-extern "C" char* DAT_1431df300;
 extern "C" TES* DAT_1432303b8;
 extern "C" char* DAT_143230778;
 extern "C" float DAT_14324430c;
-extern "C" void* DAT_143250828;
-extern "C" ImageSpaceManager* DAT_1433d40a0;
 // class: ImageSpaceManager (te: EVID1: alloc 0x220 + ctor 0x1414ed370 stored here; COMMONLIB ImageSpaceManager::GetSingleton, sizeof 0x220)
-namespace {
-struct DummyGuard {
-    void* p;
-    __forceinline DummyGuard() : p(nullptr) {}
-    __forceinline ~DummyGuard() { _ReadWriteBarrier(); }
-};
-}
-namespace {
-// Struct_140727b20_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140727b20_p {
-    unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
-};
-static_assert(sizeof(Struct_140727b20_p) == 0x30, "Struct_140727b20_p layout");
-}
 extern "C" unsigned char ExtraDataList_GetGhost(void* self);  // 140164790
 struct Obj;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
@@ -186,7 +146,6 @@ extern "C" unsigned char Actor_IsEscortingPlayer(Actor* a);  // 1406a00c0
 extern "C" char* PackageTarget_GetTargObject(char* a);  // 1404a5b20
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" unsigned DAT_143230774;
-extern "C" unsigned DAT_14369a278;
 
 namespace {
 // Struct_14074a1a0_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -290,14 +249,6 @@ static_assert(sizeof(Struct_140762f00_result) == 0x2C, "Struct_140762f00_result 
 extern "C" bool Actor_InitiateDismountPackage(char* actor);  // 1406ac260
 extern "C" void Actor_InitiateClearMountPosition(Actor* self);  // 1406ac730
 namespace {
-// Struct_140762fb0_refcountBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140762fb0_refcountBase {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140762fb0_refcountBase) == 0x10, "Struct_140762fb0_refcountBase layout");
-}
-namespace {
 // Struct_140762fb0_resultBits: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140762fb0_resultBits {
     unsigned char _pad_0[0x20];
@@ -397,7 +348,6 @@ extern "C" unsigned Actor_GetCurrentProcessType(Actor* a);  // 140675520
 extern "C" bool AIProcess_CheckCombatDelayTimer(char* a);  // 1406e98c0
 extern "C" unsigned ProcessLists_AddActorToTempChangeList(long long listOwner, Actor* actor);  // 1407812e0
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
-extern "C" char* DAT_1421a05d0;
 extern "C" unsigned int DAT_1421a4280[];
 namespace {
 
@@ -485,28 +435,11 @@ struct Struct_14078c980_out {
 };
 static_assert(sizeof(Struct_14078c980_out) == 0x8, "Struct_14078c980_out layout");
 }
-namespace {
-// Struct_14078d010_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14078d010_refPtr {
-    unsigned char _pad_0[0x8];
-    int unk08;  // 08
-};
-static_assert(sizeof(Struct_14078d010_refPtr) == 0xC, "Struct_14078d010_refPtr layout");
-}
 extern "C" bool BaseExtraList_HasExtra(char* self, unsigned idx /* src: GUESS (low) */);  // 1401573e0
 extern "C" bool TESObjectREFR_GetInteraction(Actor* self, long long* p /* src: GUESS (low) */);  // 1402e6710
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock /* src: GUESS (low) */);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p /* src: GUESS (low) */);  // 140ce3510
 // BSReadWriteLock::UnlockForRead
-namespace {
-struct LockGuard {
-    unsigned* p;  // src: GUESS (medium) lock pointer kept for release
-    __forceinline LockGuard(unsigned* l /* src: GUESS (high) */) : p(l) { BSReadWriteLock_LockForRead(l); }  // BSReadWriteLock::LockForRead
-    __forceinline ~LockGuard() {
-        if (p) BSReadWriteLock_UnlockForRead(p);
-    }  // BSReadWriteLock::UnlockForRead
-};
-}
 extern "C" char Actor_IsBlocking(char* self);  // 1406aef60
 extern "C" long long PlayerControls_DoAction(long long self, int action, unsigned priority);  // 1407ae440
 extern "C" long long DAT_1431a5698;
@@ -522,16 +455,8 @@ extern "C" unsigned* AIProcess_GetOccupiedFurniture(AIProcess* self, unsigned* o
 extern "C" void SitSleepIdleHandlerHelper_SetActorSitSleepState(AIProcess* a, Actor* b, unsigned c, unsigned* d, unsigned e);  // 1407246a0
 // Opaque_1407d9cd0_actionTarget: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407d9cd0_actionTarget;
-extern "C" char DAT_141b58020[];
-extern "C" char DAT_14219e540[];
-extern "C" int DAT_14219e548;
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*func)());  // 1415a7930
 extern "C" void BSFixedString_ctor_b1040(void*, void*);  // 140eb1040
 extern "C" char AnimationSystemUtils_GetClipInfoFromEvent_477a0(Actor*, void*, void*);  // 1405477a0
-extern "C" void dtor_14173dc40();
 namespace {
 struct Tmp_1407d9cd0 {
     char d[8];
@@ -544,32 +469,6 @@ extern "C" float CombatFormulas_CalcBashStagger(void*, void*);  // 14041f230
 extern "C" float CombatFormulas_CalcAttackStagger(void*, void*, TESObjectWEAP*, float);  // 14041f5e0
 extern "C" float sub_14028c140(void*);
 extern "C" float sub_14041f560(float, float, float);
-extern "C" float DAT_1420a7cd0;
-namespace {
-// Struct_14081ce60_array_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14081ce60_array_el {
-    unsigned int unk00;  // 00
-    unsigned char _pad_4[0xA4];
-};
-static_assert(sizeof(Struct_14081ce60_array_el) == 0xA8, "Struct_14081ce60_array_el layout");
-}
-namespace {
-// Struct_14081ce60_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14081ce60_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14081ce60_unk20) == 0x10, "Struct_14081ce60_unk20 layout");
-}
-namespace {
-// Struct_14081ce60_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14081ce60_smartPtr {
-    unsigned char _pad_0[0x20];
-    Struct_14081ce60_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14081ce60_smartPtr) == 0x30, "Struct_14081ce60_smartPtr layout");
-}
 extern "C" char Actor_GetIgnoreCrime(long long* param_1, int param_2, long long param_3, long long* param_4);  // 140676930
 namespace {
 // Struct_140852300_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -610,21 +509,10 @@ struct Rec {
     unsigned a, b;
 };
 }
-namespace {
-// Struct_140856a80_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140856a80_self {
-    unsigned char _pad_0[0x6D];
-    unsigned char unk6D;  // 6D
-};
-static_assert(sizeof(Struct_140856a80_self) == 0x6E, "Struct_140856a80_self layout");
-}
 extern "C" float TESAIForm_GetConfidenceLevel_dea10(unsigned char v);  // 1401dea10
 extern "C" float TESObjectREFR_GetHeight(Actor* p);  // 1408668e0
 extern "C" void NiPoint3_Unitize(float* p);  // 1402b6540
 extern "C" float NiPoint3_GetUnclampedZAngleFromVector(float* p);  // 140edbe70
-extern "C" float DAT_1417ed6a0;
-extern "C" float DAT_1417ed6b0;
-extern "C" float DAT_141b5be64;
 extern "C" float sub_14041fba0(float x);
 extern "C" float DAT_1417ed6a8;
 struct Actor;
@@ -636,7 +524,6 @@ extern "C" NiNode* CombatUtilities_CalculateProjectileLOS_68130(TESObjectREFR* a
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 extern "C" float asinf_a9900(float a0);  // 1415a9900
 extern "C" float crt_tanf(float angle);  // 1415a9942
-extern "C" float DAT_1417e2820;
 extern "C" float DAT_1417fde5c;
 extern "C" float DAT_14181ab90;
 extern "C" __m128 DAT_1419ba670;
@@ -757,7 +644,6 @@ extern "C" float CombatUtilities_CalculateAttackRange(Actor* actor /* src: GUESS
 extern "C" bool CombatUtilities_IsActorUsingUnarmed(Actor* self);  // 140868da0
 extern "C" char DAT_1420b9d48[];
 extern "C" char DAT_1420b9ff0[];
-extern "C" float DAT_1417f4248;
 extern "C" float DAT_1420a3fd0;
 extern "C" float DAT_1420a3fa0;
 extern "C" float DAT_1420a3fb8;
@@ -1077,32 +963,28 @@ char Actor::FlushDeferredUpdate() {
 // static
 long long Actor::UpdateMountState() {
     SKD_FN(140762f00);
-    try {
-        Actor* mount = 0;  // src: GUESS (high) (filled by GetMount, sub_1406d32c0)
-        g_PlayerCharacter_LoadGame_data = 0;
-        Actor_GetMount(g_pPlayer, (char**)&mount);
-        Struct_140762f00_result* result = (Struct_140762f00_result*)mount;
-        // Mount flag bits 0x1c0000 gate the dispatch; 0x140000 is excluded.
-        if (mount && (mount->actorState1.lifeState & 0x1c0000) != 0 &&
-            (mount->actorState1.lifeState & 0x1c0000) != 0x140000) {
-            if ((mount->boolFlags >> 2) & 1)
-                Actor_InitiateDismountPackage(g_pPlayer);  // TryDismountFromMount
-            else
-                Actor_InitiateClearMountPosition(mount);  // QueueCreatedProcedurePackage
-            result = (Struct_140762f00_result*)mount;
-        }
-        if (result) {
-            NiRefObject* refBase = (NiRefObject*)&result->handleRefObject;  // src: GUESS (medium) (BSHandleRefObject subobject at 0x20)
-            unsigned int newRefCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&result->refCount, -1) - 1;  // src: GUESS (high) (value after decrement)
-            result = (Struct_140762f00_result*)newRefCount;
-            // Release the object when the low 10 bits of the count reach zero.
-            if ((newRefCount & 0x3ff) == 0)
-                return ((long long (*)(void*))(*(const NiRefObject_vtbl**)refBase)->DeleteThis)(refBase);
-        }
-        return (long long)result;
-    } catch (...) {
-        throw;
+    Actor* mount = 0;  // src: GUESS (high) (filled by GetMount, sub_1406d32c0)
+    g_PlayerCharacter_LoadGame_data = 0;
+    Actor_GetMount(g_pPlayer, (char**)&mount);
+    Struct_140762f00_result* result = (Struct_140762f00_result*)mount;
+    // Mount flag bits 0x1c0000 gate the dispatch; 0x140000 is excluded.
+    if (mount && (mount->actorState1.lifeState & 0x1c0000) != 0 &&
+        (mount->actorState1.lifeState & 0x1c0000) != 0x140000) {
+        if ((mount->boolFlags >> 2) & 1)
+            Actor_InitiateDismountPackage(g_pPlayer);  // TryDismountFromMount
+        else
+            Actor_InitiateClearMountPosition(mount);  // QueueCreatedProcedurePackage
+        result = (Struct_140762f00_result*)mount;
     }
+    if (result) {
+        NiRefObject* refBase = (NiRefObject*)&result->handleRefObject;  // src: GUESS (medium) (BSHandleRefObject subobject at 0x20)
+        unsigned int newRefCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&result->refCount, -1) - 1;  // src: GUESS (high) (value after decrement)
+        result = (Struct_140762f00_result*)newRefCount;
+        // Release the object when the low 10 bits of the count reach zero.
+        if ((newRefCount & 0x3ff) == 0)
+            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)refBase)->DeleteThis)(refBase);
+    }
+    return (long long)result;
 }
 
 // sub_140762fb0  name: Actor::CheckMountRestrictions  // src: GUESS (confidence: low) (gets the player's mount, tests a flag mask on it, then dismounts/stops combat or shows a HUD message)
@@ -1163,21 +1045,17 @@ __int64 Actor::Dismount_140763100() {
     SKD_FN(140763100);
     __int64 refs;  // src: GUESS (medium) (refcount value left after the release)
     Actor* mount;  // src: GUESS (medium) (object returned by Actor::GetMount)
-    try {
-        g_PlayerCharacter_LoadGame_data = 0;
-        mount = 0;
-        if (Actor_GetMount(g_pPlayer, (char**)&mount))
-            mount->SetInjured(true);
-        refs = (__int64)mount;
-        if (mount) {
-            // BSHandleRefObject subobject at +0x20; refcount lives at +0x28 of the owner
-            BSHandleRefObject* handleRef = &static_cast<BSHandleRefObject&>(*mount);  // src: GUESS (medium) (subobject pointer at +0x20)
-            refs = (unsigned)_InterlockedExchangeAdd((volatile long*)&mount->_refCount, -1) - 1;
-            if ((refs & 0x3FF) == 0)
-                return ((long long (*)(void*))(*(const BSHandleRefObject_vtbl**)handleRef)->DeleteThis)(handleRef);
-        }
-    } catch (...) {
-        throw;
+    g_PlayerCharacter_LoadGame_data = 0;
+    mount = 0;
+    if (Actor_GetMount(g_pPlayer, (char**)&mount))
+        mount->SetInjured(true);
+    refs = (__int64)mount;
+    if (mount) {
+        // BSHandleRefObject subobject at +0x20; refcount lives at +0x28 of the owner
+        BSHandleRefObject* handleRef = &static_cast<BSHandleRefObject&>(*mount);  // src: GUESS (medium) (subobject pointer at +0x20)
+        refs = (unsigned)_InterlockedExchangeAdd((volatile long*)&mount->_refCount, -1) - 1;
+        if ((refs & 0x3FF) == 0)
+            return ((long long (*)(void*))(*(const BSHandleRefObject_vtbl**)handleRef)->DeleteThis)(handleRef);
     }
     return refs;  // src: GUESS (low)
 }
@@ -1445,15 +1323,8 @@ char Actor::SetProcessValue(unsigned* valueRef /* src: GUESS (low) */, char with
 bool Actor::CanSendInteractionStopEvent(void* actionTarget__p, clib::BSScrapArray<void>* dispatchArg /* src: GUESS (low) */) {
     SKD_FN(1407d9cd0);
     Opaque_1407d9cd0_actionTarget* actionTarget /* src: GUESS (low) */ = (Opaque_1407d9cd0_actionTarget*)actionTarget__p;
-    if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-        if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-            ((void (*)(void*, void*))BSFixedString_ctor_b0f90)(PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-            crt_atexit(dtor_14173dc40);
-            crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-        }
-    }
-    Tmp_1407d9cd0 t(PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);  // src: GUESS (medium) stack copy of the shared static handle
+    BSFixedString* emptyString = QEmptyString<BSFixedString>();
+    Tmp_1407d9cd0 t(emptyString);  // src: GUESS (medium) stack copy of the shared static handle
     if (this->PerformDefaultAction((int*)actionTarget, (Opaque_1407db1c0_outEvent*)t.d) != 0) {
         if (AnimationSystemUtils_GetClipInfoFromEvent_477a0(this, t.d, dispatchArg) != 0)
             return true;

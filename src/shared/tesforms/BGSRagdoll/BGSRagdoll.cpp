@@ -10,6 +10,7 @@
 #include <new>
 #include "types/MemoryManager.h"
 #include "types/TESFile.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 struct BSStr;
@@ -59,7 +60,7 @@ template <class T> __forceinline void FreeArray(clib::BSTArray<T>& array) {
 struct IKObject {  // what the first list of each IK part points to; the class is not known
     char unk00;
     static __forceinline void operator delete(void* object) noexcept {
-        MemoryManager::Instance().Deallocate(object, false);
+        FreeGameBlock(object);
     }
 };
 

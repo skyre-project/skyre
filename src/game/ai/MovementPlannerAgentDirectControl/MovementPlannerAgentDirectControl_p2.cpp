@@ -31,7 +31,7 @@ struct LockGuard {
 // Initializes the float fields at +0x30/+0x40 under the lock at +0x28, then releases the lock.
 void MovementPlannerAgentDirectControl::ClearTargetMovement() {
     SKD_FN(1407a7c50);
-    LockGuard g = {(char*)((Struct_1407a7c50_this*)this)->lock};
+    LockGuard g = {(char*)&this->lock};
     BSReadWriteLock_LockForWrite(g.p);
     this->targetAngle.x = NiPoint3_ZERO;
     this->targetAngle.y = g_HighProcessData_ctor_float;

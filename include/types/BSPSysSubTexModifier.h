@@ -109,7 +109,7 @@ struct BSPSysSubTexModifier : public NiPSysModifier {
     unsigned char _pad_4C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void SaveBinary_141002f20(NiStream* ctx /* src: GUESS (medium) */); // sub_141002f20
+    SKD_METHOD void LoadBinary_141002f20(NiStream* ctx /* src: GUESS (medium) */); // sub_141002f20
     SKD_METHOD BSPSysSubTexModifier* Construct_141003380(const char* name /* src: GUESS (medium) */, float value30 /* src: GUESS (low) */, float value34 /* src: GUESS (low) */, int value38 /* src: GUESS (low) */, int value3C /* src: GUESS (low) */, int value40 /* src: GUESS (low) */, int value44 /* src: GUESS (low) */, int value48 /* src: GUESS (low) */); // sub_141003380
     SKD_METHOD unsigned int Update(float time /* src: GUESS (medium) */, NiPSysData* particleData /* src: GUESS (medium) */);           // sub_141003440
     SKD_METHOD BSPSysSubTexModifier* Construct_141003630(); // sub_141003630

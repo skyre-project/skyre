@@ -4,6 +4,7 @@
 #include "types/BGSRelationship.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct TESNPC;
 
@@ -72,7 +73,7 @@ void BGSRelationship::ClearNpcEntries() {
             entry = (Struct_1403a5580_entry*)this->npc1;
         }
         // one-time init guard for the memory manager before freeing the array
-        MemoryManager::Instance().Deallocate(entry, false);
+        FreeGameBlock(entry);
         *(unsigned long long*)&((Struct_1403a5580_this*)this)->capacity = 0;
         this->npc1 = 0;
         ((Struct_1403a5580_this*)this)->unk0C = 0;

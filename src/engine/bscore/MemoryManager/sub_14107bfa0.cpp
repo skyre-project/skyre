@@ -2,6 +2,7 @@
 // sub_14107bfa0: BSTScatterTable grow/rehash (24-byte entries, string key hash sub_140ce2240)
 #include "types/MemoryManager.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -114,6 +115,6 @@ extern "C" void sub_14107bfa0(Table* self) {
             ++cur;
         }
         // Release the old array.
-        MemoryManager::Instance().Deallocate(oldEntries, false);
+        FreeGameBlock(oldEntries);
     }
 }

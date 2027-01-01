@@ -125,7 +125,7 @@ NiObject* BSTriShape::CreateClone(void* cloningProcess /* src: GUESS (medium) */
 
 // sub_140ef1c30  name: BSTriShape::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
 // Serializes a sized record from a2's stream into a1 (length-prefixed buffer alloc at a1+0x140).
-unsigned long long BSTriShape::LoadBinary_140ef1c30(NiStream* stream /* src: GUESS (medium) */) {
+void BSTriShape::LoadBinary_140ef1c30(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140ef1c30);
     this->BSGeometry::LoadBinary(stream);
     NiStreamLoadBinary(*stream, this->triangleCount);  // src: GUESS (low)
@@ -149,7 +149,6 @@ unsigned long long BSTriShape::LoadBinary_140ef1c30(NiStream* stream /* src: GUE
     *(unsigned long long*)&this->rendererData = rendererResult;
     unsigned dataSize;  // src: GUESS (medium)
     NiStreamLoadBinary(*stream, dataSize);
-    unsigned long long result = dataSize;
     if (dataSize) {
         unsigned allocCount = dataSize + 2;  // src: GUESS (low)
         u64 mulHi;  // src: GUESS (low)
@@ -160,11 +159,9 @@ unsigned long long BSTriShape::LoadBinary_140ef1c30(NiStream* stream /* src: GUE
         NiStreamLoadBinary(*stream, (unsigned short*)&buf->particleData, dataSize);
         void* dataPtr = this->particleDataBlock;  // src: GUESS (low)
         *(int*)dataPtr = 1;
-        result = (unsigned long long)dataPtr;
     } else {
         this->particleDataBlock = nullptr;
     }
-    return result;
 }
 
 // sub_140ef1e50  name: BSTriShape::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override; shared by BSMultiStreamInstanceTriShape vtbl_141a6d408)

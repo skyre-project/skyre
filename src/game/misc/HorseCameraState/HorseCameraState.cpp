@@ -17,15 +17,7 @@
 #include <math.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1408f6d20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408f6d20_self {
-    unsigned char _pad_0[0xC2];
-    unsigned char unkC2[0x6];  // C2  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408f6d20_self) == 0xC8, "Struct_1408f6d20_self layout");
-}
+#include "second_base.h"
 
 namespace {
 // Struct_1408f7010_refObjCopy: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -221,17 +213,15 @@ void HorseCameraState::End() {
 // sub_1408f6d20: if this->flag_c2 set and a2 vcall result matches global vtbl check and a2 floats are (0,>=0), store two float constants at +0xB4/+0xB8 and return result; else tail-call sub_1408fdd20.
 void* HorseCameraState::ProcessButton(float* input /* src: GUESS (low) */, Opaque_1408f6d20_extra* extra /* src: GUESS (low) */) {
     SKD_FN(1408f6d20);
-    // `this` is the PlayerInputHandler sub-object at +0x20 (retail: HorseCameraState's vtable for PlayerInputHandler, slot 0x6); the object is `outer`
-    HorseCameraState* outer = reinterpret_cast<HorseCameraState*>(reinterpret_cast<char*>(this) - 0x20);
-    Struct_1408f6d20_self* self /* src: GUESS (medium) */ = (Struct_1408f6d20_self*)this;
-    if (!*(char*)&self->unkC2)
-        return ThirdPersonState_ProcessButton(self, input, extra);
+    const WholeObject<HorseCameraState, 0x20> self(this);  // called through the PlayerInputHandler part at 20
+    if (!*(char*)&self->unkE2)
+        return ThirdPersonState_ProcessButton(this, input, extra);
     UserEvents* globals = g_pUserEvents;  // src: GUESS (low)
     void** resultPtr = (void**)(*(void* (**)(void*))(*(char**)input + 0x10))(input);  // src: GUESS (low)
     if (*resultPtr != (void*)globals->togglePOV.data || input[0xA] != 0.0f || input[0xB] < 0.0f)
-        return ThirdPersonState_ProcessButton(self, input, extra);
-    outer->freeRotation.x = NiPoint2_ZERO;
-    outer->freeRotation.y = g_PlayerControls_Ctor_float;
+        return ThirdPersonState_ProcessButton(this, input, extra);
+    self->freeRotation.x = NiPoint2_ZERO;
+    self->freeRotation.y = g_PlayerControls_Ctor_float;
     return resultPtr;  // src: GUESS (low)
 }
 

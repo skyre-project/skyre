@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -255,7 +256,7 @@ extern "C" long long sub_14132e580(s64 a1, Struct_14132e580_query* query /* src:
                 }
 
                 if (d) {
-                    MemoryManager::Instance().Deallocate(d, false);
+                    FreeGameBlock(d);
                     tmp_str.data = nullptr;
                 }
                 ++it;

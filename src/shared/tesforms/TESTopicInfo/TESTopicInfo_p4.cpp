@@ -4,6 +4,7 @@
 #include "types/MemoryManager.h"
 #include "types/TESTopicInfo.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 extern "C" void EmptyFunction_f47c0(void*, void*) throw(...);  // 1403f47c0
@@ -26,7 +27,7 @@ struct ScatterTable1403f41f0 {
     void ReleaseEntries() {
         ScatterEntry1403f41f0* storage = entries;
         // one-time init of the allocator before freeing the array
-        MemoryManager::Instance().Deallocate(storage, false);
+        FreeGameBlock(storage);
     }
     // destroy the occupied entries and optionally free the entry array
     void ClearEach(bool releaseStorage) {

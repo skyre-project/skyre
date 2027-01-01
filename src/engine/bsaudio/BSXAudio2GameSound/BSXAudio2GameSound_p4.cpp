@@ -7,6 +7,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_140cd5410_audioMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -25,17 +26,10 @@ extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5c04c;
 extern "C" float DAT_141b5be80;
 extern "C" float DAT_1419216c8;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
-extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
+extern "C" unsigned int BSRandom_UnsignedInt(BSRandom* rng, unsigned int n);  // 140ce44e0
 extern "C" float DAT_1417ff7c4;
 extern "C" float DAT_141b5bdd0;
-extern "C" unsigned DAT_14219e810[];
-extern "C" int DAT_14219f1dc;
 
 // sub_140cd5410  name: BSXAudio2GameSound::ComputeEffectiveVolume  // src: GUESS (confidence: medium) (computes clamped log-scaled attenuation from volume, category, and attenuation fields, then returns )
 float BSXAudio2GameSound::ComputeEffectiveVolume() {
@@ -107,15 +101,8 @@ float BSXAudio2GameSound::ComputeFrequency() {
 
     if (spread > 0.0f) {
         // one-time guarded init of the shared RNG state
-        if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-            if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                MersenneTwister_ctor(g_MersenneTwister);
-                crt_atexit(AtExit_SharedRandomGenerator);
-                crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-            }
-        }
-        uint64_t rnd = BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFFu);  // src: GUESS (medium)
+        BSRandom* random = QInstance<BSRandom>();
+        uint64_t rnd = BSRandom_UnsignedInt(random, 0xFFFFFFFFu);  // src: GUESS (medium)
         freq += ((float)(int64_t)rnd * spread * kFloat_4p656613em10) - spread;
     }
 

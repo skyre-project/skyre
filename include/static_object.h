@@ -1,6 +1,7 @@
 // static_object.h -- global objects. The original constructs each of them before the game starts, in a small function of its own,
 // and registers the function that destroys it when the game ends.
 #pragma once
+#include "global_names.h"  // global names: without them the vtable below would be an unknown symbol
 
 extern "C" int crt_atexit(void (*function)());                                          // 1415a7930: atexit
 extern "C" void BSFixedString_ctor_b0f90(void* string, const void* text) throw(...);    // 140eb0f90

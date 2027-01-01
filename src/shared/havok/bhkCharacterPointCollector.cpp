@@ -81,15 +81,6 @@ static_assert(sizeof(Struct_1410dd460_unk00_el) == 0x50, "Struct_1410dd460_unk00
 }
 
 namespace {
-// Struct_1410dd3d0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410dd3d0_this {
-    unsigned char _pad_0[0x20];
-    unsigned char inlineHits[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410dd3d0_this) == 0x28, "Struct_1410dd3d0_this layout");
-}
-
-namespace {
 // Struct_1410dd460_cur: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1410dd460_cur {
     unsigned char _pad_0[0x40];
@@ -236,7 +227,7 @@ struct BaseDtor {
 bhkCharacterPointCollector* bhkCharacterPointCollector::Construct(bhkCharacterPointCollector* target /* src: GUESS (low) */) {
     SKD_FN(1410dd3d0);
     // inline buffer lives at +0x20; header fields are set before the subobjects are built
-    this->hits.data = ((Struct_1410dd3d0_this*)this)->inlineHits;
+    this->hits.data = &this->hits.storage;
     this->hits.capacityAndFlags = 0x80000008;
     this->hits.size = 0;
     this->earlyOutDistance = 3.40282e38f;

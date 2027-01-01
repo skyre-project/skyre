@@ -6,6 +6,7 @@
 #include "types/BSScript__StackFrame.h"
 #include "types/ScriptStackFrameData.h"
 #include "types/BSScript__Stack.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct BSScript__Stack;
 struct BSScript__StackFrame;
@@ -66,7 +67,7 @@ static_assert(offsetof(Stack, frameCount) == 0x58 && offsetof(Stack, topFrame) =
 const unsigned kFrameSize = 0x40, kVariableSize = 0x10;  // BSScript::StackFrame, BSScript::Variable
 
 __forceinline void Free(MemoryPage* page) {
-    MemoryManager::Instance().Deallocate(page, false);
+    FreeGameBlock(page);
 }
 
 struct OwnedPage {  // BSTAutoPointer

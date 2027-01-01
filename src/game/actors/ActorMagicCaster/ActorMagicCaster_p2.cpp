@@ -12,6 +12,7 @@
 #include <stddef.h>
 #include <new>
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 // Opaque_1405c1e50_animGraphChannels__p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405c1e50_animGraphChannels__p;
@@ -141,15 +142,14 @@ void ActorMagicCaster::SetCurrentSpellImpl(MagicItem* spell) {
 // sub_1405c1e50: allocates and registers BSTAnimationGraphDataChannel<Actor, float, ActorWardHealthChannel>
 bool ActorMagicCaster::CreateAnimationChannels(Opaque_1405c1e50_animGraphChannels__p* animGraphChannels__p) {
     SKD_FN(1405c1e50);
-    // `this` is the SimpleAnimationGraphManagerHolder sub-object at +0x48 (retail: ActorMagicCaster's vtable for SimpleAnimationGraphManagerHolder, slot 0xa); the object is `outer`
-    ActorMagicCaster* outer = reinterpret_cast<ActorMagicCaster*>(reinterpret_cast<char*>(this) - 0x48);
+    const WholeObject<ActorMagicCaster, 0x48> self(this);  // called through the SimpleAnimationGraphManagerHolder part at 48
     ScrapArray* animGraphChannels /* src: GUESS (high) */ = (ScrapArray*)animGraphChannels__p;
     AutoMemContext tag(MC_GAME_EFFECTS);  // src: GUESS (medium) allocation tag scope for the channel allocation
     // target pointer sits at +0x70, inside the castingArtData blob (no named member)
-    if (outer->actor) {
+    if (self->actor) {
         WardHealthChannel* ch = new WardHealthChannel(  // src: GUESS (medium) new ward health channel
             (void* const*)(&FixedStrings_GetSingleton()->fCastStrength),
-            (void*)outer->actor);
+            (void*)self->actor);
         unsigned idx;  // src: GUESS (medium) slot index returned by ReserveSlot
         {
             IAllocatorFunctor_1405c1e50 fn(animGraphChannels);  // src: GUESS (medium) allocator functor for ReserveSlot

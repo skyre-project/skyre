@@ -6,6 +6,7 @@
 #include "types/_nested.h"
 #include "skd_ints.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 extern "C" long long BSTScatterTableBase_ClearEachImpl(void* container, void* a2, bool clearOuter);  // 1401fc700
 extern "C" void TESFormArray_Free(void* self);  // 1401fd4f0
@@ -61,7 +62,7 @@ struct Container {
                 } while (count);
                 buckets = *(uint64_t**)(self + 0x28);
             }
-            MemoryManager::Instance().Deallocate(buckets, false);
+            FreeGameBlock(buckets);
             *(uint32_t*)(self + 0x0C) = 0;
             *(uint64_t**)(self + 0x28) = nullptr;
         } else {
@@ -185,7 +186,7 @@ long long BSTHashMap::Destruct_140293b10() {
             entry = (Struct_140293b10_entry*)self->entries;
         }
         // one-time init of the memory manager; state 2 means already initialised
-        MemoryManager::Instance().Deallocate(entry, false);  // MemoryManager::Deallocate
+        FreeGameBlock(entry);  // MemoryManager::Deallocate
         *(long long*)((Struct_140293b10_self*)self)->capacity = 0;
         self->entries = 0;
         self->good = 0;
@@ -217,7 +218,7 @@ void BSTHashMap::Destruct_14029c8f0() {
             } while (remaining);
             table = (Struct_14029c8f0_table*)self->entries;
         }
-        MemoryManager::Instance().Deallocate(table, false);
+        FreeGameBlock(table);
         *(long long*)&self->capacity = zero;
         *(long long*)&self->entries = zero;
         self->good = 0;
@@ -251,7 +252,7 @@ void BSTHashMap::Destruct_14062bf20() {
             entries = (char*)self->entries;
         }
         // Lazily initialise the allocator once before handing the block back.
-        MemoryManager::Instance().Deallocate(entries, false);
+        FreeGameBlock(entries);
         *(unsigned long long*)((Struct_14062bf20_self*)self)->unk04 = 0;
         self->entries = 0;
         self->good = 0;
@@ -282,7 +283,7 @@ void BSTHashMap::Destruct_140cfbf10() {
             entries = (Struct_140cfbf10_entries*)self->entries;
         }
         // MemoryManager::Deallocate(mm, array, false)
-        MemoryManager::Instance().Deallocate(entries, false);
+        FreeGameBlock(entries);
         *(long long*)&self->capacity = 0;
         self->entries = 0;
         self->good = 0;

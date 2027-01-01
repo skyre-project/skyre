@@ -160,7 +160,7 @@ long long NiKeyframeManager::LoadNameTable(NiStream* stream /* src: GUESS (high)
 }
 
 // sub_140f7d890  name: NiKeyframeManager::LinkObject  // src: FO4_PDB (NiKeyframeManager::LinkObject, vttail_end sim 1.00)
-long long NiKeyframeManager::LinkObject_140f7d890(NiStream* stream /* src: GUESS (medium) */) {
+void NiKeyframeManager::LinkObject_140f7d890(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f7d890);
     long long ret;  // src: GUESS (low) return value
     this->NiTimeController::LinkObject(stream);
@@ -175,7 +175,6 @@ long long NiKeyframeManager::LinkObject_140f7d890(NiStream* stream /* src: GUESS
             --remaining;
         } while (remaining);
     }
-    return ret;  // src: GUESS (low)
 }
 
 // sub_140f7dac0  name: NiKeyframeManager::TargetIsRequiredType  // src: FNV_XBOX_PDB (vtable slot 0x2e of NiKeyframeManager, by order between named slots)

@@ -1,5 +1,6 @@
 // TESObjectLIGH: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectLIGH.h
+#include "default_objects.h"
 #include "types/NiLight.h"
 #include "types/BGSSaveFormBuffer.h"
 #include "types/NiTimeController.h"
@@ -30,6 +31,7 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 #include "types/LightAttachParentNode.h"
+#include "singletons.h"
 
 namespace {
 // Struct_140274390_puVar9: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
@@ -299,15 +301,7 @@ struct Node;
 extern "C" Node* NiNode_Ctor(Node* self, unsigned short n);  // 140ee1940
 extern "C" __int64 TESValueForm_SaveGame(__int64 self, __int64 a2);  // 1401f3660
 extern "C" unsigned int TESValueForm_LoadGame(char* a, char* b);  // 1401f36a0
-extern "C" int DAT_14219deb8;
-extern "C" char DAT_14219d180[];
-extern "C" char DAT_14219dd53;
-extern "C" long long DAT_14219d238;
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_14173c080(void);
 namespace {
 // Struct_140273a80_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140273a80_self_2 {
@@ -883,17 +877,10 @@ void TESObjectLIGH::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO
 long long TESObjectLIGH::GetEquipSlot_140275290() {
     SKD_FN(140275290);
     s64 result;
-    if (Papyrus_ObjectReference_Say_guard > *(int*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x2a08)) {
-        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-        if (Papyrus_ObjectReference_Say_guard == -1) {
-            BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
-            crt_atexit(dtor_14173c080);
-            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-        }
-    }
+    BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
     result = 0;
-    if (g_TESObjectLIGH_GetEquipSlot_flag)
-        return g_TESObjectLIGH_GetEquipSlot_qword;
+    if (defaults->objectInit[DefaultObject::kLeftHandEquip])
+        return (long long)defaults->objects[DefaultObject::kLeftHandEquip];
     return result;
 }
 

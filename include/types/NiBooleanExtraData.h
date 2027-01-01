@@ -85,7 +85,7 @@ struct NiBooleanExtraData : public NiExtraData {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~NiBooleanExtraData();               // slot 000
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_140f10130
-    virtual SKD_METHOD NiObject* CreateClone(void* cloning /* src: GUESS (medium) */) override; // slot 017  sub_140f0fd60
+    virtual __declspec(noinline) NiObject* CreateClone(void* cloning /* src: GUESS (medium) */) override; // slot 017  sub_140f0fd60
     virtual SKD_METHOD void LoadBinary(NiStream* stream) override; // slot 018  sub_140f0fe70
     virtual void LinkObject(NiStream* stream) override; // slot 019  retail: sub_140f0fee0
     virtual bool RegisterStreamables(NiStream* stream) override; // slot 01A  retail: sub_140f0fef0

@@ -14,6 +14,7 @@
 #include <stdint.h>
 #include "types/NiStream.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_14109f390_record: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -92,8 +93,8 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" char* hkpMouseSpringAction_ctor_99a40(char* a, void* b, void* c, float d, int e, int f, void* g, void* h);  // 140b99a40
 extern "C" void hkpMouseSpringAction_SetMaxRelativeForce(char* a, float b);  // 140b99e10
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" long long bhkUnaryAction_LoadBinary(bhkUnaryAction* self, NiStream* stream);  // 141090a30
-extern "C" long long bhkUnaryAction_SaveBinary(bhkUnaryAction* self /* src: GUESS (high) */, NiStream* stream /* src: GUESS (high) */);  // 141090af0
+extern "C" void bhkUnaryAction_LoadBinary(bhkUnaryAction* self, NiStream* stream);  // 141090a30
+extern "C" void bhkUnaryAction_SaveBinary(bhkUnaryAction* self /* src: GUESS (high) */, NiStream* stream /* src: GUESS (high) */);  // 141090af0
 struct MemoryManager;
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
 // sub_1407695f0  name: bhkMouseSpringAction::~bhkMouseSpringAction  // src: COMMONLIB (vtable slot 0x0: ~bhkMouseSpringAction() override)
@@ -116,14 +117,12 @@ long long bhkMouseSpringAction::DeletingDtor_14109f160(long long flags /* src: G
     return (long long)bhkUnaryAction_dtor_90bb0(this);
 }
 
-// sub_14109f280  name: bhkMouseSpringAction::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
-// sub_14109f280: bhk action ctor-factory; sets TLS tag 0x31, allocates/initialises 0x20-byte bhk action, attaches it.
-bhkMouseSpringAction* bhkMouseSpringAction::CreateClone(void* cloning /* src: GUESS (medium) */) {
-    SKD_FN(14109f280);
-    AutoMemContext tagScope(MC_HAVOK_ACTION);  // src: GUESS (medium)  // restores TLS tag on exit
-    bhkAction* obj = (bhkAction*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct();
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkMouseSpringAction_2 : bhkRefObject {
+    __forceinline bhkMouseSpringAction_2() {
+        bhkAction* obj = (bhkAction*)this;  // src: GUESS (medium)
         ((void**)obj)[3] = 0;
         *(void**)obj = bhkAction_vftable;
         ++bhkAction_iCount;
@@ -131,9 +130,17 @@ bhkMouseSpringAction* bhkMouseSpringAction::CreateClone(void* cloning /* src: GU
         ++bhkUnaryAction_iCount;
         *(void**)obj = bhkMouseSpringAction_vftable;
         ++bhkMouseSpringAction_iCount;
-    } else {
-        obj = nullptr;
     }
+};
+}
+}  // namespace made
+
+// sub_14109f280  name: bhkMouseSpringAction::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
+// sub_14109f280: bhk action ctor-factory; sets TLS tag 0x31, allocates/initialises 0x20-byte bhk action, attaches it.
+bhkMouseSpringAction* bhkMouseSpringAction::CreateClone(void* cloning /* src: GUESS (medium) */) {
+    SKD_FN(14109f280);
+    AutoMemContext tagScope(MC_HAVOK_ACTION);  // src: GUESS (medium)  // restores TLS tag on exit
+    bhkAction* obj = (bhkAction*)new made::bhkMouseSpringAction_2;  // src: GUESS (medium)
     SpinLock_Acquire();
     bhkUnaryAction_CopyMembers(this, (void**)obj, cloning);
     SpinLock_Release();
@@ -255,17 +262,16 @@ void bhkMouseSpringAction::LoadBinary_14109f6a0(NiStream* stream) {
 }
 
 // sub_14109f750  name: bhkMouseSpringAction::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-long long bhkMouseSpringAction::SaveBinary_14109f750(NiStream* stream /* src: GUESS (high) */) {
+void bhkMouseSpringAction::SaveBinary_14109f750(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(14109f750);
     bool scratch;  // src: GUESS (low) (out-parameter of Unk_2F, value unused)
     MouseSpringSettings* settings = (MouseSpringSettings*)this->CreateCinfo(&scratch);  // src: GUESS (medium)
     // For a big-endian file the settings are swapped while they are written, and then swapped back.
     if (stream->saveLittleEndian != 1)
         SwapBytes(settings);
-    const long long result = bhkUnaryAction_SaveBinary(this, stream);
+    bhkUnaryAction_SaveBinary(this, stream);
     if (stream->saveLittleEndian != 1)
         SwapBytes(settings);
-    return result;
 }
 
 // sub_14109f1a0  name: bhkMouseSpringAction::Create  // src: GUESS (confidence: medium) (allocates 0x20 bytes, runs bhkRefObject ctor, sets vtables, returns object or null)

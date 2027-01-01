@@ -41,6 +41,8 @@
 #include "types/_nested.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "global_names.h"  // global names
+#include "free_global_block.h"
+#include "second_base.h"
 
 namespace {
 // Struct_1414b0890_begin_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -63,20 +65,6 @@ struct Struct_1414b4460_inRef {
     unsigned char _pad_0[0x8];
     void* typeName;                        // 08  src: GUESS (medium)
     unsigned int unk10;                 // 10
-};
-}
-
-namespace {
-// Struct_1414b4e00_self: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1414b4e00_self {
-    unsigned char virtualMachine[0x10];  // 00  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_1414b5e10_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1414b5e10_this {
-    unsigned char unk00[0x10];  // 00
 };
 }
 
@@ -182,34 +170,6 @@ static_assert(sizeof(Struct_1414b4840_waitFrame) == 0x2C, "Struct_1414b4840_wait
 }
 
 namespace {
-// Struct_1414b7160_vm_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414b7160_vm_2 {
-    unsigned char _pad_0[0x92D8];
-    unsigned int suspendQueueLock;  // 92D8  src: GUESS (medium)
-    unsigned char _pad_92DC[0x24];
-    unsigned int stacksLock;  // 9300  src: GUESS (low)
-    unsigned char _pad_9304[0x68];
-    unsigned int stackIdLock;  // 936C  src: GUESS (low)
-    unsigned char _pad_9370[0x8];
-    unsigned char unk9378[0x10];        // 9378  src: SHAPE (embedded object: address only)
-    unsigned int unk9388;               // 9388
-    unsigned char _pad_938C[0x54];
-    unsigned int arraysLock;  // 93E0  src: GUESS (low)
-    unsigned char _pad_93E4[0x24];
-    unsigned int resetLock;  // 9408  src: GUESS (medium)
-    unsigned char _pad_940C[0x14];
-    unsigned int unk9420;  // 9420
-    unsigned char _pad_9424[0x6C];
-    unsigned int unbindQueueLock;  // 9490  src: GUESS (medium)
-    unsigned char _pad_9494[0x44];
-    char* stringTable;  // 94D8  src: GUESS (medium)
-    unsigned char _pad_94E0[0x18];
-    void* typeTable;  // 94F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414b7160_vm_2) == 0x9500, "Struct_1414b7160_vm_2 layout");
-}
-
-namespace {
 // Struct_1414b7160_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414b7160_arr {
     unsigned char _pad_0[0x8];
@@ -243,18 +203,6 @@ struct Struct_1414b8dd0_lock {
     unsigned char lockCount[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414b8dd0_lock) == 0x8, "Struct_1414b8dd0_lock layout");
-}
-
-namespace {
-// Struct_1414b8fa0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414b8fa0_self_2 {
-    unsigned char _pad_0[0x8208];
-    unsigned char queueSpinLock[0x10C8];      // 8208  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int suspendQueueLock;               // 92D0  src: GUESS (low)
-    unsigned char _pad_92D4[0x24];
-    unsigned int stacksLock;  // 92F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414b8fa0_self_2) == 0x92FC, "Struct_1414b8fa0_self_2 layout");
 }
 
 namespace {
@@ -593,30 +541,6 @@ struct Struct_1414b7160_vm {
 static_assert(sizeof(Struct_1414b7160_vm) == 0x94B8, "Struct_1414b7160_vm layout");
 }
 
-namespace {
-// Struct_1414b8fa0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414b8fa0_self {
-    unsigned char _pad_0[0x60];
-    void* context;  // 60  src: GUESS (low)
-    unsigned char _pad_68[0x178];
-    unsigned char funcQueueLock[0x8038];       // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    void* queueHead;                      // 8218  src: GUESS (medium)
-    unsigned char _pad_8220[0x8];
-    void* overflowQueue;  // 8228  src: GUESS (medium)
-    unsigned char _pad_8230[0x8];
-    unsigned int count;  // 8238  src: GUESS (low)
-    unsigned char _pad_823C[0x109C];
-    void* stacksToResume;                      // 92D8  src: GUESS (low)
-    void* resumeOverflow;                      // 92E0  src: GUESS (low)
-    void* stacksToSuspend;                      // 92E8  src: GUESS (low)
-    void* suspendOverflow;                      // 92F0  src: GUESS (low)
-    unsigned char _pad_92F8[0x14];
-    unsigned int stackCapacity;  // 930C  src: GUESS (medium)
-    unsigned char _pad_9310[0x18];
-    void* table;  // 9328  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1414b8fa0_self) == 0x9330, "Struct_1414b8fa0_self layout");
-}
 extern "C" float DAT_141b5be10;
 extern "C" float DAT_1417ed69c;
 struct BSStringPool__Entry;
@@ -1095,7 +1019,7 @@ struct AutoLock {
 };
 
 __forceinline void FreeBuf(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 // release elements (size > 1: buffer entries, then the buffer itself)
@@ -1391,7 +1315,7 @@ struct RecPtr {
         char* v = p;
         if (v && !((BSScript__Object*)v)->DecRef()) {
             ((BSScript__Object*)v)->Dtor();
-            MemoryManager::Instance().Deallocate(v, false);
+            FreeGameBlock(v);
         }
     }
     __forceinline void assign(char* np) {
@@ -1537,7 +1461,7 @@ struct ObjPtr_1414b4840 {
     __forceinline ~ObjPtr_1414b4840() {
         if (p && !((BSScript__Object*)p)->DecRef()) {
             ((BSScript__Object*)p)->Dtor();
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };
@@ -1883,15 +1807,6 @@ struct LockGuard_1414bb1c0 {
 };
 }
 extern "C" void BSScript_Internal_VirtualMachine_dtor(BSScript__Internal__VirtualMachine*);  // 1414afeb0
-
-namespace {
-// Struct_1414b5820_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414b5820_self {
-    unsigned char _pad_0[0x9390];
-    unsigned int frozenStacks;  // 9390  src: GUESS (low) (field of BSScript__Internal__VirtualMachine)
-};
-static_assert(sizeof(Struct_1414b5820_self) == 0x9394, "Struct_1414b5820_self layout");
-}
 
 // sub_1414b0220  name: BSScript::Internal::VirtualMachine::Update  // src: FO4_PDB (order: between 1414afeb0 and 1414b1a80; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1780, here 1630)
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -3303,7 +3218,7 @@ unsigned int BSScript__Internal__VirtualMachine::LookupAndReleaseObject(void* lo
     // release only when the object is not still referenced (DecRef returns zero)
     if (obj && !obj->DecRef()) {
         obj->Dtor();
-        MemoryManager::Instance().Deallocate(obj, false);
+        FreeGameBlock(obj);
     }
     return (unsigned int)(unsigned char)(result);
 }
@@ -3467,20 +3382,19 @@ int64_t BSScript__Internal__VirtualMachine::sub_1414b4d70(void* arg /* src: GUES
 // payload as a node and AddRef/Released inside it.
 unsigned int BSScript__Internal__VirtualMachine::DispatchEventToHandlers(char* key /* src: GUESS (low) */, char* target /* src: GUESS (medium) */) {
     SKD_FN(1414b4e00);
-    BSScript__Internal__VirtualMachine* whole = (BSScript__Internal__VirtualMachine*)((char*)this - 0x10);  // `this` is the BSScript::IVMObjectBindInterface part
-    char* self /* src: GUESS (high) */ = (char*)this;
+    const WholeObject<BSScript__Internal__VirtualMachine, 0x10> self(this);  // called through the BSScript::IVMObjectBindInterface part at 10
     Struct_1414b4e00_base* base = (Struct_1414b4e00_base*)((char**)__readgsqword(0x58))[g_tls_index];
     int* tlsDepth = &base->memContext;  // src: GUESS (medium)
     int saved = *tlsDepth;
     TlsRestore g = {tlsDepth, saved};
     *tlsDepth = 0x18;
     bool result = false;  // src: GUESS (medium)
-    char* obj = ((char*)whole->handlePolicy);  // src: GUESS (medium)
+    char* obj = ((char*)self->handlePolicy);  // src: GUESS (medium)
     if (target == (char*)((BSScript__IObjectHandlePolicy*)obj)->EmptyHandle()) {
         result = true;
     } else {
         volatile Struct_1414b4e00_head* head = nullptr;  // src: GUESS (medium)
-        char found = ((BSScript__IVirtualMachine*)&((Struct_1414b4e00_self*)self)[-1].virtualMachine[0])->GetScriptObjectType1(key, &head);  // src: GUESS (low)
+        char found = ((BSScript__IVirtualMachine*)self)->GetScriptObjectType1(key, &head);  // src: GUESS (low)
         volatile Struct_1414b4e00_cur* cur = (Struct_1414b4e00_cur*)&head->refCount;  // src: GUESS (medium)
         if (found && head) {
             char handled = 0;  // src: GUESS (low)
@@ -3488,9 +3402,9 @@ unsigned int BSScript__Internal__VirtualMachine::DispatchEventToHandlers(char* k
                 if (handled)
                     break;
                 unsigned id = 0;  // src: GUESS (low)
-                if (((BSScript__IVirtualMachine*)&((Struct_1414b4e00_self*)self)[-1].virtualMachine[0])->GetTypeIDForScriptObject((void*)(&cur->typeName), &id)) {
+                if (((BSScript__IVirtualMachine*)self)->GetTypeIDForScriptObject((void*)(&cur->typeName), &id)) {
                     handled = 1;
-                    obj = ((char*)whole->handlePolicy);
+                    obj = ((char*)self->handlePolicy);
                     result = ((unsigned char (*)(char*, unsigned int, char*))(*(const BSScript__IObjectHandlePolicy_vtbl**)obj)->HandleIsType)(obj, id, target);
                 }
                 cur = (Struct_1414b4e00_cur*)&head->refCount;
@@ -3523,6 +3437,7 @@ unsigned int BSScript__Internal__VirtualMachine::DispatchEventToHandlers(char* k
 // Iterates a refcounted list on *owner under alloc tag 0x18, invoking callbacks or falling back to sub_14148fb60.
 void BSScript__Internal__VirtualMachine::BindHandleObjects(char** owner /* src: GUESS (medium) (*owner is the target and *owner+8 is the node list) */, void* arg /* src: GUESS (low) (forwarded to the vslot call and the callback) */, unsigned char conditional /* src: GUESS (medium) (per the comment above) */) {
     SKD_FN(1414b4fb0);
+    const WholeObject<BSScript__Internal__VirtualMachine, 0x10> self(this);  // called through the BSScript::IVMObjectBindInterface part at 10
     if (!*owner)
         return;
 
@@ -3535,9 +3450,8 @@ void BSScript__Internal__VirtualMachine::BindHandleObjects(char** owner /* src: 
     if (n) {
         while (!done) {
             unsigned entryFlags = 0;  // src: GUESS (low) (out parameter of the 0x68 lookup)
-            BSScript__IVirtualMachine* subObj = (BSScript__IVirtualMachine*)(((char*)this) - 0x10);  // src: GUESS (medium) (object at the base of ((char*)this), used for the 0x68 slot)
-            if (subObj->GetTypeIDForScriptObject(n->payload, &entryFlags)) {
-                BSScript__IObjectHandlePolicy* cbObj = *(BSScript__IObjectHandlePolicy**)&this->errorLogger;  // src: GUESS (medium) (callback object stored at +0x80)
+            if (((BSScript__IVirtualMachine*)self)->GetTypeIDForScriptObject(n->payload, &entryFlags)) {
+                BSScript__IObjectHandlePolicy* cbObj = self->handlePolicy;  // src: GUESS (medium) (callback object stored at +0x80)
                 done = cbObj->HandleIsType(entryFlags, (uint64_t)arg);
             }
             cur.assign_1414b4fb0(n->next);
@@ -3551,7 +3465,7 @@ void BSScript__Internal__VirtualMachine::BindHandleObjects(char** owner /* src: 
     } else {
     fallback:
         char* target = *owner;
-        BSScript__IObjectHandlePolicy* cbObj = *(BSScript__IObjectHandlePolicy**)&this->errorLogger;
+        BSScript__IObjectHandlePolicy* cbObj = self->handlePolicy;
         void* cbArg = (void*)cbObj->EmptyHandle();  // src: GUESS (low) (result of the 0x18 slot)
         BSScript_Object_SetHandle(target, cbArg);
     }
@@ -3561,14 +3475,12 @@ void BSScript__Internal__VirtualMachine::BindHandleObjects(char** owner /* src: 
 // Releases tagged entries from a lock-guarded array under a recursive lock, restoring the TLS word.
 void BSScript__Internal__VirtualMachine::RemoveAndReleaseKeyedEntries(void* key /* src: GUESS (low) */) {
     SKD_FN(1414b54d0);
-    // `this` is the BSScript__IVMObjectBindInterface sub-object at +0x10 (retail: BSScript__Internal__VirtualMachine's vtable for BSScript__IVMObjectBindInterface, slot 0x5); the object is `outer`
-    BSScript__Internal__VirtualMachine* outer = reinterpret_cast<BSScript__Internal__VirtualMachine*>(reinterpret_cast<char*>(this) - 0x10);
-    BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */ = this;
+    const WholeObject<BSScript__Internal__VirtualMachine, 0x10> self(this);  // called through the BSScript::IVMObjectBindInterface part at 10
     Opaque_1414b54d0_keyCopy* keyCopy = (Opaque_1414b54d0_keyCopy*)key;  // src: GUESS (medium) (copy whose address is passed to sub_1414ccf20)
     int savedTls = tls_memContext;  // src: GUESS (medium) (TLS word before the lock)
     int tlsSnapshot = tls_memContext;  // src: GUESS (medium) (second read of the same TLS word)
     tls_memContext = MC_VM_BINDING;
-    Struct_1414b54d0_lockWord* lockWord = (Struct_1414b54d0_lockWord*)&outer->attachedScriptsLock.owningThread;  // src: GUESS (medium) (recursive lock: owner at +0, count at +4)
+    Struct_1414b54d0_lockWord* lockWord = (Struct_1414b54d0_lockWord*)&self->attachedScriptsLock;  // src: GUESS (medium) (recursive lock: owner at +0, count at +4)
     BSRecursiveLock_Lock((unsigned*)lockWord, 0);
     // Small array of 0x18 bytes: {u64 count; 2 inline slots, or a heap pointer in slot 0}.
     // sub_1414ccf20 fills it through the out pointer.
@@ -3579,7 +3491,7 @@ void BSScript__Internal__VirtualMachine::RemoveAndReleaseKeyedEntries(void* key 
     unsigned long long& count = smallArray.n;  // src: GUESS (high) (count field of smallArray)
     int leftover;  // src: GUESS (low) (non-zero means one tagged entry to release after the lock block)
     unsigned long long(&slots)[2] = smallArray.e;  // src: GUESS (high) (inline slots or heap pointer)
-    if (HashTable_FindAndErase((char*)&outer->attachedScripts, (u64*)&keyCopy, (int*)&smallArray)) {
+    if (HashTable_FindAndErase((char*)&self->attachedScripts, (u64*)&keyCopy, (int*)&smallArray)) {
         unsigned idx = 0;  // src: GUESS (medium) (loop index over entries)
         unsigned n = count;  // src: GUESS (medium) (entry count)
         for (; idx < n; ++idx) {
@@ -3607,7 +3519,7 @@ void BSScript__Internal__VirtualMachine::RemoveAndReleaseKeyedEntries(void* key 
                     ++j;
                 } while (j < (unsigned)count);
                 Opaque_1414b54d0_heapPtr* heapPtr = (Opaque_1414b54d0_heapPtr*)slots[0];  // src: GUESS (medium) (heap block to free)
-                MemoryManager::Instance().Deallocate(heapPtr, false);  // MemoryManager::Deallocate
+                FreeGameBlock(heapPtr);  // MemoryManager::Deallocate
             }
             leftover = 0;
             count = 0;
@@ -3638,9 +3550,7 @@ void BSScript__Internal__VirtualMachine::RemoveAndReleaseKeyedEntries(void* key 
 // sub_1414b5820: TLS-tag-scoped worker over a1+0x9390 lock; releases array entries and lock.
 void BSScript__Internal__VirtualMachine::RemoveObjectBindings(long long key /* src: GUESS (medium) */) {
     SKD_FN(1414b5820);
-    // `this` is the BSScript__IVMObjectBindInterface sub-object at +0x10 (retail: BSScript__Internal__VirtualMachine's vtable for BSScript__IVMObjectBindInterface, slot 0x7); the object is `outer`
-    BSScript__Internal__VirtualMachine* outer = reinterpret_cast<BSScript__Internal__VirtualMachine*>(reinterpret_cast<char*>(this) - 0x10);
-    Struct_1414b5820_self* self /* src: GUESS (medium) */ = (Struct_1414b5820_self*)this;
+    const WholeObject<BSScript__Internal__VirtualMachine, 0x10> self(this);  // called through the BSScript::IVMObjectBindInterface part at 10
     long long keyCopy = key;  // src: GUESS (medium)
     // ONE 0x18 small array {u64 count; 2 inline slots / heap ptr @+8} (retail count rsp0-0x50, slots +8): sub_1414ccf20
     // fills both through r8
@@ -3652,7 +3562,7 @@ void BSScript__Internal__VirtualMachine::RemoveObjectBindings(long long key /* s
     long long(&slots)[2] = sa.e;  // src: GUESS (medium)
     unsigned* tag = &tls_memContext;  // src: GUESS (low)
     TagScope_1414b5820 scope(tag);
-    unsigned* lock = &self->frozenStacks;  // src: GUESS (medium)
+    unsigned* lock = (unsigned int*)&self->attachedScriptsLock;  // src: GUESS (medium)
 
     // BSRecursiveLock::Lock
     BSRecursiveLock_Lock(lock, 0);
@@ -3660,8 +3570,8 @@ void BSScript__Internal__VirtualMachine::RemoveObjectBindings(long long key /* s
     count = 0;
     int releaseFlag;  // src: GUESS (low)
     // HashTable::FindAndErase
-    if (HashTable_FindAndErase((char*)&outer->attachedScripts, (u64*)&keyCopy, (int*)&sa)) {
-        BSScript__IObjectHandlePolicy* owner = outer->handlePolicy;  // src: GUESS (low)
+    if (HashTable_FindAndErase((char*)&self->attachedScripts, (u64*)&keyCopy, (int*)&sa)) {
+        BSScript__IObjectHandlePolicy* owner = self->handlePolicy;  // src: GUESS (low)
         void* ctx = (void*)owner->EmptyHandle();  // src: GUESS (low)
         unsigned idx = 0;  // src: GUESS (low)
         unsigned n = count;  // src: GUESS (medium)
@@ -3674,7 +3584,7 @@ void BSScript__Internal__VirtualMachine::RemoveObjectBindings(long long key /* s
                 if (entry) {
                     if (BSScript_Object_GetInUse(entry)) {
                         BSScript_Object_SetHandle((char*)entry, ctx);
-                        sub_1414c2610((clib::BSTArray<void>*)&outer->objectsAwaitingCleanup.data, entry);
+                        sub_1414c2610((clib::BSTArray<void>*)&self->objectsAwaitingCleanup, entry);
                     }
                     n = count;
                 }
@@ -3696,7 +3606,7 @@ void BSScript__Internal__VirtualMachine::RemoveObjectBindings(long long key /* s
                     heapIdx = (unsigned)(heapIdx + 1);
                 } while ((unsigned)heapIdx < (unsigned)count);
                 Opaque_1414b5820_heapPtr* heapPtr = (Opaque_1414b5820_heapPtr*)slots[0];  // src: GUESS (medium)
-                MemoryManager::Instance().Deallocate(heapPtr, false);  // MemoryManager::Deallocate
+                FreeGameBlock(heapPtr);  // MemoryManager::Deallocate
             }
             releaseFlag = 0;
             count = 0;
@@ -3725,7 +3635,7 @@ void BSScript__Internal__VirtualMachine::RemoveObjectBindings(long long key /* s
 // Reconstructed sub_1414b5e10: vtable-driven object build into *a4 with TLS tag save/restore and refcount release.
 unsigned int BSScript__Internal__VirtualMachine::CreateObject(void* request /* src: GUESS (low) */, int flags /* src: GUESS (low) */, void** outObj /* src: GUESS (medium) */) {
     SKD_FN(1414b5e10);
-    BSScript__Internal__VirtualMachine* self = (BSScript__Internal__VirtualMachine*)((char*)this - 0x10);  // `this` is the BSScript::IVMObjectBindInterface part
+    const WholeObject<BSScript__Internal__VirtualMachine, 0x10> self(this);  // called through the BSScript::IVMObjectBindInterface part at 10
     // RAII guard: saves the per-thread tag and restores it on every return path
     TagScope_1414b5e10 threadTagGuard((int*)&tls_memContext, 0x16);  // src: GUESS (low)
     void* handles[3];  // src: GUESS (medium)
@@ -3738,7 +3648,7 @@ unsigned int BSScript__Internal__VirtualMachine::CreateObject(void* request /* s
         BSScript_Object_ReleaseAndFree((BSScript__Object*)prev);
     }
     handles[0] = nullptr;
-    ok = ((BSScript__IVirtualMachine*)&((Struct_1414b5e10_this*)this)[-1].unk00[0])->GetScriptObjectType1(request, handles);
+    ok = ((BSScript__IVirtualMachine*)self)->GetScriptObjectType1(request, handles);
     if (ok) {
         unsigned count = BSScript_ObjectTypeInfo_GetVariableCount(handles[0]);  // src: GUESS (low)
         ScriptObjectHandleEntry* mem = (ScriptObjectHandleEntry*)MemoryManager::Instance().Allocate(((unsigned long long)count + 3) << 4, 0, false);  // src: GUESS (low)
@@ -3753,7 +3663,7 @@ unsigned int BSScript__Internal__VirtualMachine::CreateObject(void* request /* s
             BSScript_Object_ReleaseAndFree((BSScript__Object*)prevOut);
         }
         if (*outObj) {
-            BSScript__IObjectHandlePolicy* owner = (BSScript__IObjectHandlePolicy*)(*(char**)&self->handlePolicy);  // src: GUESS (medium)
+            BSScript__IObjectHandlePolicy* owner = (BSScript__IObjectHandlePolicy*)self->handlePolicy;  // src: GUESS (medium)
             void* vfResult = (void*)owner->EmptyHandle();  // src: GUESS (low)
             BSScript_ObjectBindPolicy_BindObject(((char*)self->objectBindPolicy), outObj, vfResult);
             BSScript_Object_Construct(*outObj);
@@ -3774,58 +3684,58 @@ unsigned int BSScript__Internal__VirtualMachine::CreateObject(void* request /* s
 // sub_1414b7160: BSScript::Internal::VirtualMachine save data loader
 unsigned int BSScript__Internal__VirtualMachine::Load(BSMemStorage* reader /* src: GUESS (medium) */, void* ctx /* src: GUESS (low) */, bool* dataOk /* src: GUESS (medium) */, bool* abortLoad /* src: GUESS (medium) */) {
     SKD_FN(1414b7160);
-    BSScript__Internal__VirtualMachine* vm /* src: GUESS (medium) */ = this;
-    (*(unsigned short*)&vm->queuedUnbinds.data) = 0;
+    const WholeObject<BSScript__Internal__VirtualMachine, 0x18> self(this);  // called through the BSScript::IVMSaveLoadInterface part at 18
+    *(unsigned short*)&self->saveGameVersion = 0;
     uint16_t saveVersion = 0;  // src: GUESS (high) (version word read from save header)
     int readResult = reader->Read(2, (void*)&saveVersion);  // src: GUESS (high) (read result)
     if (readResult == 0) {
-        (*(unsigned short*)&vm->queuedUnbinds.data) = saveVersion;
+        *(unsigned short*)&self->saveGameVersion = saveVersion;
         if (reader->swapBytes) {
-            (*(unsigned short*)&vm->queuedUnbinds.data) = _rotr16((*(unsigned short*)&vm->queuedUnbinds.data), 8);
+            *(unsigned short*)&self->saveGameVersion = _rotr16(*(unsigned short*)&self->saveGameVersion, 8);
         }
     }
     bool loadOk = (readResult == 0);  // src: GUESS (medium) (overall success flag)
-    if (readResult != 0 || (*(unsigned short*)&vm->queuedUnbinds.data) == 0xFFFF) {
+    if (readResult != 0 || *(unsigned short*)&self->saveGameVersion == 0xFFFF) {
         *abortLoad = true;
-        BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)(*(void**)&vm->pendingUnregisters.size), "VM tried to load save flagged as invalid. Ignoring load request.", 2u);
+        BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)self->errorLogger, "VM tried to load save flagged as invalid. Ignoring load request.", 2u);
         loadOk = false;
     } else {
         *abortLoad = false;
-        uint16_t version = (*(unsigned short*)&vm->queuedUnbinds.data);  // src: GUESS (medium) (save format version)
+        uint16_t version = *(unsigned short*)&self->saveGameVersion;  // src: GUESS (medium) (save format version)
         if (version > 6u) {
             char buf[0x400];  // src: GUESS (medium) (format message buffer)
             crt_sprintf_s_18990(buf, 0x400u, "VM Save file version number is too new. Expected %u or lower, found %u", 6, (unsigned)version);
-            BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)(*(void**)&vm->pendingUnregisters.size), buf, 2u);
+            BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)self->errorLogger, buf, 2u);
             loadOk = false;
         } else if (loadOk) {
-            bool strTableOk = CompiledScriptLoader_ReadStringTable(&((Struct_1414b7160_vm_2*)vm)->stringTable, (Store*)reader, (*(unsigned short*)&vm->queuedUnbinds.data) >= 6u);  // src: GUESS (medium) (string table load result)
+            bool strTableOk = CompiledScriptLoader_ReadStringTable((char**)self->readableStringTable, (Store*)reader, *(unsigned short*)&self->saveGameVersion >= 6u);  // src: GUESS (medium) (string table load result)
             char* vmbase;
             if (!strTableOk) {
-                BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)(*(void**)&vm->pendingUnregisters.size), "Failed to load string table for internal VM save data", 2u);
-                vmbase = (char*)vm - 0x18;
+                BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)self->errorLogger, "Failed to load string table for internal VM save data", 2u);
+                vmbase = (char*)self;
             } else {
-                vmbase = (char*)vm - 0x18;
-                if (!BSScript_Internal_ReadableTypeTable_Init(&((Struct_1414b7160_vm_2*)vm)->typeTable, reader, (char*)vm, vmbase)) {
+                vmbase = (char*)self;
+                if (!BSScript_Internal_ReadableTypeTable_Init(&self->readableTypeTable, reader, (char*)this, vmbase)) {
                     strTableOk = false;
-                    BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)(*(void**)&vm->pendingUnregisters.size), "Failed to load type table for internal VM save data", 2u);
+                    BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)self->errorLogger, "Failed to load type table for internal VM save data", 2u);
                 }
             }
 
             Table68 tbl;
             {
-                SpinLockGuard_1414b7160 g1((unsigned*)&vm->frozenStacksLock.lockCount);
-                SpinLockGuard_1414b7160 g2((unsigned*)&((Struct_1414b7160_vm_2*)vm)->stacksLock);
-                SpinLockGuard_1414b7160 g3((unsigned*)&((Struct_1414b7160_vm_2*)vm)->arraysLock);
+                SpinLockGuard_1414b7160 g1((unsigned int*)&self->attachedScriptsLock);
+                SpinLockGuard_1414b7160 g2((unsigned int*)&self->runningStacksLock);
+                SpinLockGuard_1414b7160 g3((unsigned int*)&self->arraysLock);
 
                 int sizeA = 0;  // src: GUESS (low) (first saved count)
                 unsigned int sizeB = 0;  // src: GUESS (low) (second saved count)
                 unsigned int sizeC = 0;  // src: GUESS (low) (third saved count)
                 bool step1 = strTableOk && BSScript_Internal_VirtualMachine_LoadObjectTable(vmbase, reader, ctx, &sizeA, dataOk);
-                if ((*(unsigned short*)&vm->queuedUnbinds.data) >= 3u) {
+                if (*(unsigned short*)&self->saveGameVersion >= 3u) {
                     step1 = step1 && BSScript_Internal_VirtualMachine_LoadArrayTable(vmbase, reader, &sizeB, dataOk);
                 }
                 bool step2 = step1 && BSScript_Internal_VirtualMachine_LoadStackTable(vmbase, reader, &sizeC, dataOk) && BSScript_Internal_VirtualMachine_LoadObjects(vmbase, reader, sizeA, (char*)dataOk, (char*)&tbl);
-                if ((*(unsigned short*)&vm->queuedUnbinds.data) >= 3u) {
+                if (*(unsigned short*)&self->saveGameVersion >= 3u) {
                     step2 = step2 && BSScript_Internal_VirtualMachine_LoadArrays(vmbase, reader, sizeB, dataOk);
                 }
                 strTableOk = step2 && BSScript_Internal_VirtualMachine_LoadStacks(vmbase, reader, sizeC, dataOk);
@@ -3833,22 +3743,22 @@ unsigned int BSScript__Internal__VirtualMachine::Load(BSMemStorage* reader /* sr
 
             bool step3;
             {
-                SpinLockGuard_1414b7160 g4((unsigned*)&(*(unsigned char(*)[37112])(&vm->typesToUnload.data)));
+                SpinLockGuard_1414b7160 g4((unsigned int*)&self->funcQueueLock);
                 step3 = strTableOk && BSScript_Internal_VirtualMachine_LoadFuncMsgQueue(vmbase, reader, (uint8_t*)dataOk);
             }
 
             bool step4;
             {
-                SpinLockGuard_1414b7160 g5((unsigned*)&((Struct_1414b7160_vm_2*)vm)->suspendQueueLock);
-                step4 = step3 && BSScript_Internal_VirtualMachine_LoadSuspendQueue(vmbase, reader, (*(void**)&vm->suspendQueueLock.owningThread), (char*)vm->stacksToResume, dataOk) && BSScript_Internal_VirtualMachine_LoadSuspendQueue(vmbase, reader, (*(void**)&vm->overflowSuspendArray2.capacity), (char*)(*(void**)&vm->overflowSuspendArray2.size), dataOk);
+                SpinLockGuard_1414b7160 g5((unsigned int*)&self->suspendQueueLock);
+                step4 = step3 && BSScript_Internal_VirtualMachine_LoadSuspendQueue(vmbase, reader, self->stacksToSuspend, (char*)self->stacksToSuspendOverflow, dataOk) && BSScript_Internal_VirtualMachine_LoadSuspendQueue(vmbase, reader, self->stacksToResume, (char*)self->stacksToResumeOverflow, dataOk);
             }
 
             bool step5;
             {
-                SpinLockGuard_1414b7160 g6((unsigned*)&((Struct_1414b7160_vm_2*)vm)->stackIdLock);
-                if (step4 && ReadUInt32Endian_c50d0(reader, &vm->nextStackID) == 0) {
+                SpinLockGuard_1414b7160 g6((unsigned int*)&self->frozenStacksLock);
+                if (step4 && ReadUInt32Endian_c50d0(reader, &self->frozenStacksCount) == 0) {
                     step5 = true;
-                    if (vm->nextStackID > 0) {
+                    if (self->frozenStacksCount > 0) {
                         uint32_t val = 0;
                         uint32_t tmp = 0;
                         if (reader->Read(4, (void*)&tmp) != 0) {
@@ -3859,7 +3769,7 @@ unsigned int BSScript__Internal__VirtualMachine::Load(BSMemStorage* reader /* sr
                                 val = _byteswap_ulong(val);
                             }
                             step5 = true;
-                            bool r = ((bool (*)(char*, unsigned int, char*))(*(const BSScript__Internal__VirtualMachine_vtbl**)vm)->GetParentNativeType)((char*)vm, val, (char*)((Struct_1414b7160_vm_2*)vm)->unk9378);  // class: GUESS (confidence: medium) (read, not recorded)
+                            bool r = ((bool (*)(char*, unsigned int, char*))(*(const BSScript__IVMSaveLoadInterface_vtbl**)this)->GetStackByID)((char*)this, val, (char*)&self->frozenStacks);  // class: GUESS (confidence: medium) (read, not recorded)
                             *dataOk = (r && *dataOk);
                         }
                     }
@@ -3870,7 +3780,7 @@ unsigned int BSScript__Internal__VirtualMachine::Load(BSMemStorage* reader /* sr
 
             bool step6;
             {
-                SpinLockGuard_1414b7160 g7((unsigned*)&((Struct_1414b7160_vm_2*)vm)->resetLock);
+                SpinLockGuard_1414b7160 g7((unsigned int*)&self->objectResetLock);
                 uint32_t count = 0;
                 uint32_t tmp = 0;
                 if (step5 && reader->Read(4, (void*)&tmp) == 0) {
@@ -3888,46 +3798,46 @@ unsigned int BSScript__Internal__VirtualMachine::Load(BSMemStorage* reader /* sr
                         break;
                     }
                     uint64_t handle = 0;
-                    if (!(*(bool(__fastcall**)(char*, unsigned char*, uint64_t*))((*(unsigned long long*)vm) + 0x70))((char*)vm, (unsigned char*)reader, &handle)) {
+                    if (!(*(bool(__fastcall**)(char*, unsigned char*, uint64_t*))(*(unsigned long long*)this + 0x70))((char*)this, (unsigned char*)reader, &handle)) {
                         step6 = false;
                     } else {
                         step6 = true;
                         BSScript__Object* obj = nullptr;
-                        bool r = ((bool (*)(char*, unsigned long long, BSScript__Object**))(*(const BSScript__Internal__VirtualMachine_vtbl**)vm)->GetScriptObjectType2)((char*)vm, handle, &obj);  // class: GUESS (confidence: medium) (read, not recorded)
+                        bool r = ((bool (*)(char*, unsigned long long, BSScript__Object**))(*(const BSScript__IVMSaveLoadInterface_vtbl**)this)->Unk_0A)((char*)this, handle, &obj);  // class: GUESS (confidence: medium) (read, not recorded)
                         *dataOk = (r && *dataOk);
                         if (obj) {
                             void* func[2];
                             func[0] = vtbl_1417e16e8;
-                            func[1] = &(*(void**)&vm->arrays.capacity);
-                            unsigned idx = BSTArrayBase_AddUninitialized(&vm->objectResetLock.owningThread, (IAllocatorFunctor*)func, vm->arrays.size, 8u);
+                            func[1] = &self->objectsAwaitingReset;
+                            unsigned idx = BSTArrayBase_AddUninitialized(&self->objectsAwaitingReset.size, (IAllocatorFunctor*)func, self->objectsAwaitingReset.capacity, 8u);
                             func[0] = vtbl_1417e1408;
                             if (idx != 0xFFFFFFFFu) {
-                                ((BSScript__Object**)(*(void**)&vm->arrays.capacity))[idx] = obj;
+                                ((BSScript__Object**)self->objectsAwaitingReset.data)[idx] = obj;
                                 if (obj) {
                                     BSScript_Object_IncRef(obj);
                                 }
                             }
                             if (obj && BSScript_Object_DecRef(obj) == 0) {
                                 BSScript_Object_Dtor(obj);
-                                MemoryManager::Instance().Deallocate(obj, false);
+                                FreeGameBlock(obj);
                             }
                         }
                     }
                 }
             }
 
-            if ((*(unsigned short*)&vm->queuedUnbinds.data) >= 4u) {
-                SpinLockGuard_1414b7160 g8((unsigned*)&((Struct_1414b7160_vm_2*)vm)->unbindQueueLock);
+            if (*(unsigned short*)&self->saveGameVersion >= 4u) {
+                SpinLockGuard_1414b7160 g8((unsigned int*)&self->queuedUnbindLock);
                 loadOk = step6 && BSScript_Internal_VirtualMachine_LoadQueuedUnbindArray(vmbase, reader, dataOk);
             } else {
                 loadOk = step6;
             }
 
             if (tbl.count > 0) {
-                SpinLockGuard_1414b7160 g9((unsigned*)&((Struct_1414b7160_vm_2*)vm)->suspendQueueLock);
+                SpinLockGuard_1414b7160 g9((unsigned int*)&self->suspendQueueLock);
                 Visitor48 vis(&tbl, vmbase);
-                sub_1414c2a20(vm->stacksToResume, &vis, true);
-                sub_1414c2a20((*(void**)&vm->overflowSuspendArray2.size), &vis, true);
+                sub_1414c2a20((BSTMessageQueue*)self->stacksToSuspendOverflow, &vis, true);
+                sub_1414c2a20(self->stacksToResumeOverflow, &vis, true);
 
                 uint32_t limit = (vis.arr.size >> 1) + 1;
                 bool done0 = false;
@@ -3939,9 +3849,9 @@ unsigned int BSScript__Internal__VirtualMachine::Load(BSMemStorage* reader /* sr
                         }
                         StackPair pair = {nullptr, nullptr};
                         if (!done1) {
-                            void* q = (*(void**)&vm->overflowSuspendArray2.capacity);
+                            void* q = self->stacksToResume;
                             if ((*(bool(__fastcall**)(void*, StackPair*))(*(uint64_t*)q + 0x18))(q, &pair)) {
-                                Struct_1414b7160_arr* arr = (Struct_1414b7160_arr*)(*(void**)&vm->overflowSuspendArray2.size);
+                                Struct_1414b7160_arr* arr = (Struct_1414b7160_arr*)self->stacksToResumeOverflow;
                                 void* func[2];
                                 func[0] = vtbl_1417e16e8;
                                 func[1] = arr;
@@ -3966,9 +3876,9 @@ unsigned int BSScript__Internal__VirtualMachine::Load(BSMemStorage* reader /* sr
                         }
 
                         if (!done0) {
-                            void* q = (*(void**)&vm->suspendQueueLock.owningThread);
+                            void* q = self->stacksToSuspend;
                             if ((*(bool(__fastcall**)(void*, StackPair*))(*(uint64_t*)q + 0x18))(q, &pair)) {
-                                Struct_1414b7160_arr* arr = (Struct_1414b7160_arr*)vm->stacksToResume;
+                                Struct_1414b7160_arr* arr = (Struct_1414b7160_arr*)self->stacksToSuspendOverflow;
                                 void* func[2];
                                 func[0] = vtbl_1417e16e8;
                                 func[1] = arr;
@@ -4009,19 +3919,19 @@ unsigned int BSScript__Internal__VirtualMachine::Load(BSMemStorage* reader /* sr
                 for (uint32_t i = 0; i < vis.arr.size; ++i) {
                     Struct_1414b7160_elem* elem = (Struct_1414b7160_elem*)(vis.arr.data + 0x10ULL * i);
                     BSScript_Internal_VirtualMachine_SuspendStack(vmbase, (volatile long*)elem->stack, (void**)&elem->queryHolder);
-                    Opaque_1414b7160_t0* suspendQueue = (Opaque_1414b7160_t0*)(*(void**)&vm->suspendQueueLock.owningThread);
-                    (*(void**)&vm->suspendQueueLock.owningThread) = (*(void**)&vm->overflowSuspendArray2.capacity);
-                    (*(void**)&vm->overflowSuspendArray2.capacity) = suspendQueue;
-                    BSTMessageQueue* resumeQueue = (BSTMessageQueue*)vm->stacksToResume;
-                    *(void**)&vm->stacksToResume = (*(void**)&vm->overflowSuspendArray2.size);
-                    (*(void**)&vm->overflowSuspendArray2.size) = resumeQueue;
+                    Opaque_1414b7160_t0* suspendQueue = (Opaque_1414b7160_t0*)self->stacksToSuspend;
+                    self->stacksToSuspend = (BSTMessageQueue*)self->stacksToResume;
+                    self->stacksToResume = (BSTMessageQueue*)suspendQueue;
+                    BSTMessageQueue* resumeQueue = (BSTMessageQueue*)self->stacksToSuspendOverflow;
+                    self->stacksToSuspendOverflow = (clib::BSTArray<void>*)self->stacksToResumeOverflow;
+                    self->stacksToResumeOverflow = (clib::BSTArray<void>*)resumeQueue;
                 }
             }
         }
     }
 
-    BSScript_CompiledScriptLoader_FreeStringTable(&((Struct_1414b7160_vm_2*)vm)->stringTable);
-    sub_1414ac200(&((Struct_1414b7160_vm_2*)vm)->typeTable);
+    BSScript_CompiledScriptLoader_FreeStringTable((char**)self->readableStringTable);
+    sub_1414ac200(&self->readableTypeTable);
     return (unsigned int)(bool)(loadOk);
 }
 
@@ -4050,38 +3960,38 @@ long long BSScript__Internal__VirtualMachine::MarkSaveInvalid_b7c80(char* stream
 // Initialises fields at +0x94b4, +0x94c0, and +0x94f0 under TLS alloc tag 0x14.
 void BSScript__Internal__VirtualMachine::InitializeFields() {
     SKD_FN(1414b7d10);
+    const WholeObject<BSScript__Internal__VirtualMachine, 0x18> self(this);  // called through the BSScript::IVMSaveLoadInterface part at 18
     AutoMemContext tag(MC_VM_SYSTEM);
-    *(u64*)(((char*)this) + 0x94b4) = 0;
-    BSScript_Internal_WritableStringTable_Clear((u64*)(((char*)this) + 0x94c0));
-    BSScript_Internal_WritableTypeTable_Clear((long long*)(((char*)this) + 0x94f0));
+    *(u64*)&self->saveObjectCount = 0;
+    BSScript_Internal_WritableStringTable_Clear((u64*)self->writableStringTable);
+    BSScript_Internal_WritableTypeTable_Clear((long long*)&self->writeableTypeTable);
 }
 
 // sub_1414b7d90  name: BSScript::Internal::VirtualMachine::GetVariableValue  // src: LE_MAP (?GetVariableValue@VirtualMachine@Internal@BSScript@@UBE_N_KABVBSFixedStringCI@@IAAVVariable@3@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.8, 2.4 above the next one)
 // Clears tables at +0x9438 and +0x9468 and resets base at -0x18 under spinlock +0x9428 and alloc tag 0x14.
 void BSScript__Internal__VirtualMachine::ResetState() {
     SKD_FN(1414b7d90);
+    const WholeObject<BSScript__Internal__VirtualMachine, 0x18> self(this);  // called through the BSScript::IVMSaveLoadInterface part at 18
     AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium) alloc tag held for the reset
-    SpinLockGuard_1414b7d90 lockGuard((unsigned*)(((char*)this) + 0x9428));  // src: GUESS (medium) guards the reset
-    BSTScatterTableBase_KillTable_c4ff0((char*)&this->objectsAwaitingReset.size, EmptyFunction_ca960, true);
-    BSTScatterTableBase_KillTable_c4f10((char*)&this->objectTable.allocPad, EmptyFunction_ca950, true);
-    BSScript_Internal_VirtualMachine_ProcessArrayCleanup(((char*)this) - 0x18, 0.0f);
+    SpinLockGuard_1414b7d90 lockGuard((unsigned int*)&self->objectLock);  // src: GUESS (medium) guards the reset
+    BSTScatterTableBase_KillTable_c4ff0((char*)&self->objectTable.pad08, EmptyFunction_ca960, true);
+    BSTScatterTableBase_KillTable_c4f10((char*)&self->arrayTable.pad08, EmptyFunction_ca950, true);
+    BSScript_Internal_VirtualMachine_ProcessArrayCleanup((char*)self, 0.0f);
 }
 
 // sub_1414b8b80  name: VirtualMachine::FindObjectByHandle  // src: GUESS (confidence: low) (Takes a key, releases a previous *out object, looks up via self+0x9430 under a spin-lock at self+0x9)
 __int64 BSScript__Internal__VirtualMachine::FindObjectByHandle(__int64 key /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
     SKD_FN(1414b8b80);
-    BSScript__Internal__VirtualMachine* whole = (BSScript__Internal__VirtualMachine*)((char*)this - 0x18);  // `this` is the BSScript::IVMSaveLoadInterface part
-    // `this` is the BSScript__IVMSaveLoadInterface sub-object at +0x18 (retail: BSScript__Internal__VirtualMachine's vtable for BSScript__IVMSaveLoadInterface, slot 0xa); the object is `outer`
-    BSScript__Internal__VirtualMachine* outer = reinterpret_cast<BSScript__Internal__VirtualMachine*>(reinterpret_cast<char*>(this) - 0x18);
+    const WholeObject<BSScript__Internal__VirtualMachine, 0x18> self(this);  // called through the BSScript::IVMSaveLoadInterface part at 18
     s64 keyCopy = key;  // passed by address to sub_1414ca460 (src: GUESS (low))
-    Struct_1414b8b80_recursiveLock* recursiveLock = (Struct_1414b8b80_recursiveLock*)&whole->objectLock;  // owner thread id at +0, recursion count at +4 (src: GUESS (medium))
+    Struct_1414b8b80_recursiveLock* recursiveLock = (Struct_1414b8b80_recursiveLock*)&self->objectLock;  // owner thread id at +0, recursion count at +4 (src: GUESS (medium))
     BSRecursiveLock_Lock((unsigned*)recursiveLock, 0);
     BSScript__Object* prev = (BSScript__Object*)*out;  // src: GUESS (medium)
     if (prev) {
         *out = 0;
         BSScript_Object_ReleaseAndFree((BSScript__Object*)prev);
     }
-    unsigned char result = sub_1414ca460(&outer->objectTable, &keyCopy, out);  // src: GUESS (medium)
+    unsigned char result = sub_1414ca460(&self->objectTable, &keyCopy, out);  // src: GUESS (medium)
     if (recursiveLock) {
         _mm_lfence();
         if (*(volatile long*)recursiveLock == (long)GetCurrentThreadId()) {
@@ -4101,46 +4011,42 @@ __int64 BSScript__Internal__VirtualMachine::FindObjectByHandle(__int64 key /* sr
 // sub_1414b8c60: acquire recursive lock at a1+0x9428, release *a3 and call sub_1414ca3b0, then unlock.
 unsigned int BSScript__Internal__VirtualMachine::FindObjectByHandle_1414b8c60(__int64 handle /* src: GUESS (low) */, __int64* out /* src: GUESS (medium) */) {
     SKD_FN(1414b8c60);
-    // `this` is the BSScript__IVMSaveLoadInterface sub-object at +0x18 (retail: BSScript__Internal__VirtualMachine's vtable for BSScript__IVMSaveLoadInterface, slot 0xd); the object is `outer`
-    BSScript__Internal__VirtualMachine* outer = reinterpret_cast<BSScript__Internal__VirtualMachine*>(reinterpret_cast<char*>(this) - 0x18);
+    const WholeObject<BSScript__Internal__VirtualMachine, 0x18> self(this);  // called through the BSScript::IVMSaveLoadInterface part at 18
     s64 key = handle;  // src: GUESS (medium)  // local copy: its address is passed to the lookup
-    unsigned* lock = (unsigned*)(((char*)this) + 0x9428);  // src: GUESS (medium)
-    try {
-        BSRecursiveLock_Lock(lock, 0);
-        BSScript__Array* obj = (BSScript__Array*)*out;  // src: GUESS (medium)
-        if (obj) {
-            *out = 0;
-            ReleaseRefCountedObject_cc9e0((__int64)obj);
-        }
-        unsigned char result = BSTHashMap_Find_ca3b0(&outer->arrayTable, &key, out);  // src: GUESS (medium)
-        if (lock) {
-            // recursive unlock: drop one level, release the owner only when the count reaches zero
-            _mm_lfence();
-            if (lock[0] == (unsigned)GetCurrentThreadId()) {
-                if (lock[1] == 1) {
-                    lock[0] = 0;
-                    _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)(lock + 1), 0, 1);
-                    return (unsigned int)(unsigned char)(result);
-                }
-                _InterlockedDecrement((volatile long*)(lock + 1));
-            }
-        }
-        return (unsigned int)(unsigned char)(result);
-    } catch (...) {
-        throw;
+    unsigned* lock = (unsigned int*)&self->objectLock;  // src: GUESS (medium)
+    BSRecursiveLock_Lock(lock, 0);
+    BSScript__Array* obj = (BSScript__Array*)*out;  // src: GUESS (medium)
+    if (obj) {
+        *out = 0;
+        ReleaseRefCountedObject_cc9e0((__int64)obj);
     }
+    unsigned char result = BSTHashMap_Find_ca3b0(&self->arrayTable, &key, out);  // src: GUESS (medium)
+    if (lock) {
+        // recursive unlock: drop one level, release the owner only when the count reaches zero
+        _mm_lfence();
+        if (lock[0] == (unsigned)GetCurrentThreadId()) {
+            if (lock[1] == 1) {
+                lock[0] = 0;
+                _mm_mfence();
+                _InterlockedCompareExchange((volatile long*)(lock + 1), 0, 1);
+                return (unsigned int)(unsigned char)(result);
+            }
+            _InterlockedDecrement((volatile long*)(lock + 1));
+        }
+    }
+    return (unsigned int)(unsigned char)(result);
 }
 
 // sub_1414b8d20  name: BSScript_Internal_VirtualMachine::ReadVersionedInt  // src: GUESS (confidence: low) (reads 8 or 4 bytes from stream based on version at owner+0x94b0, then byte-swaps if flagged)
 // Reads a 32-bit or 64-bit integer from stream a2 (depending on version at a1+0x94b0) with optional byte-swapping.
 bool BSScript__Internal__VirtualMachine::ReadVersionedInt(BSMemStorage* stream /* src: GUESS (high) */, unsigned long long* outValue /* src: GUESS (high) */) {
     SKD_FN(1414b8d20);
+    const WholeObject<BSScript__Internal__VirtualMachine, 0x18> self(this);  // called through the BSScript::IVMSaveLoadInterface part at 18
     unsigned int val32 = 0;  // src: GUESS (medium) (widened result, stored to outValue)
     *outValue = 0;
     int (*readFn)(char*, unsigned int, void*) = *(int (**)(char*, unsigned int, void*))(*(uintptr_t*)stream + 0x20);  // src: GUESS (medium) (stream vtable read slot)
     int err;  // src: GUESS (low) (status returned by the stream read)
-    if (*(unsigned short*)(((char*)this) + 0x94b0) >= 5u) {
+    if (*(unsigned short*)&self->saveGameVersion >= 5u) {
         unsigned long long tmp64;  // src: GUESS (medium) (8-byte read buffer)
         err = readFn((char*)stream, 8, &tmp64);
         if (!err) {
@@ -4170,12 +4076,10 @@ bool BSScript__Internal__VirtualMachine::ReadVersionedInt(BSMemStorage* stream /
 // sub_1414b8dd0: drop a refcounted handle at a3 (freeing on last ref), call sub_1414c9f60, then release the a1+0x9300 spin lock.
 unsigned int BSScript__Internal__VirtualMachine::ReleaseHandleAndRelookup(int lookupKey /* src: GUESS (low) */, volatile long** handle /* src: GUESS (medium) */) {
     SKD_FN(1414b8dd0);
-    // `this` is the BSScript__IVMSaveLoadInterface sub-object at +0x18 (retail: BSScript__Internal__VirtualMachine's vtable for BSScript__IVMSaveLoadInterface, slot 0xf); the object is `outer`
-    BSScript__Internal__VirtualMachine* outer = reinterpret_cast<BSScript__Internal__VirtualMachine*>(reinterpret_cast<char*>(this) - 0x18);
-    BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */ = this;
+    const WholeObject<BSScript__Internal__VirtualMachine, 0x18> self(this);  // called through the BSScript::IVMSaveLoadInterface part at 18
     int keyCopy = lookupKey;  // src: GUESS (low) -- passed by address to sub_1414c9f60
-    volatile long* lock = (volatile long*)&self->stacksToResumeOverflow;  // src: GUESS (medium) -- spin lock at +0x9300
-    BSRecursiveLock_Lock((unsigned*)&self->stacksToResumeOverflow, 0);
+    volatile long* lock = (volatile long*)&self->runningStacksLock;  // src: GUESS (medium) -- spin lock at +0x9300
+    BSRecursiveLock_Lock((unsigned int*)&self->runningStacksLock, 0);
     volatile long* refObj = *handle;  // src: GUESS (medium)
     if (refObj) {
         *handle = 0;
@@ -4184,9 +4088,9 @@ unsigned int BSScript__Internal__VirtualMachine::ReleaseHandleAndRelookup(int lo
             BSScript_Stack_Dtor((char*)refObj);
             ((void (*)(volatile long*, unsigned))operator_delete_sized)(refObj, 0xa0);
         }
-        lock = (volatile long*)&self->stacksToResumeOverflow;
+        lock = (volatile long*)&self->runningStacksLock;
     }
-    unsigned char ok = ((unsigned char (*)(char* self, int* pv, volatile long** out))BSTHashMap_GetAt_c9f60)((char*)&outer->allRunningStacks, &keyCopy, handle);  // src: GUESS (low)
+    unsigned char ok = ((unsigned char (*)(char* self, int* pv, volatile long** out))BSTHashMap_GetAt_c9f60)((char*)&self->allRunningStacks, &keyCopy, handle);  // src: GUESS (low)
     if (lock) {
         _mm_lfence();
         // recursive spin lock release: owner thread id at +0, recursion count at +4
@@ -4255,19 +4159,19 @@ bool BSScript__Internal__VirtualMachine::CreateCodeTasklet(char* src /* src: GUE
 // sub_1414b8fa0: collects active IDs from queues/tables into a temporary set and purges unreferenced entries
 void BSScript__Internal__VirtualMachine::PurgeUnreferencedHandles() {
     SKD_FN(1414b8fa0);
-    Struct_1414b8fa0_self* self /* src: GUESS (medium) */ = (Struct_1414b8fa0_self*)this;
+    const WholeObject<BSScript__Internal__VirtualMachine, 0x20> self(this);  // called through the BSScript::IVMDebugInterface part at 20
     SetObj setObj;  // src: GUESS (medium) temp set of active IDs
-    BSScript__ErrorLogger* ctx = (BSScript__ErrorLogger*)self->context;  // src: GUESS (medium) context passed to callbacks
+    BSScript__ErrorLogger* ctx = (BSScript__ErrorLogger*)self->errorLogger;  // src: GUESS (medium) context passed to callbacks
     __int64 pair[2];  // src: GUESS (low) {set, ctx} pair for queue helper
     pair[0] = (__int64)&setObj;
     pair[1] = (__int64)ctx;
 
     {
         SpinLockGuard_1414b8fa0 lock1((unsigned int*)&self->funcQueueLock);  // src: GUESS (medium) lock for list A
-        while (_InterlockedCompareExchange((volatile long*)((Struct_1414b8fa0_self_2*)self)->queueSpinLock, 1, 0) != 0) {
+        while (_InterlockedCompareExchange((volatile long*)&self->funcMsgQueue.lock, 1, 0) != 0) {
         }
         _mm_mfence();
-        for (Node1* i = (Node1*)self->queueHead; i; i = i->next) {  // src: GUESS (medium) list A node
+        for (Node1* i = (Node1*)self->funcMsgQueue.head; i; i = i->next) {  // src: GUESS (medium) list A node
             if (i->state == 1) {
                 Struct_1414b8fa0_p* p = i->ptr;  // src: GUESS (medium) referenced object
                 if (p->stackState == 0) {
@@ -4278,11 +4182,11 @@ void BSScript__Internal__VirtualMachine::PurgeUnreferencedHandles() {
             }
         }
         _mm_mfence();
-        _InterlockedCompareExchange((volatile long*)((Struct_1414b8fa0_self_2*)self)->queueSpinLock, 0, 1);
+        _InterlockedCompareExchange((volatile long*)&self->funcMsgQueue.lock, 0, 1);
 
-        unsigned int count = self->count;  // src: GUESS (medium) element count of table B
+        unsigned int count = self->overflowFuncMsgs.size;  // src: GUESS (medium) element count of table B
         if (count) {
-            Elem24* cur = (Elem24*)self->overflowQueue;  // src: GUESS (medium) table B cursor
+            Elem24* cur = (Elem24*)self->overflowFuncMsgs.data;  // src: GUESS (medium) table B cursor
             Elem24* end = cur + count;  // src: GUESS (medium) table B end
             for (; cur != end; ++cur) {
                 if (cur->state == 1 && cur->ptr->unk58 == 0) {
@@ -4295,9 +4199,9 @@ void BSScript__Internal__VirtualMachine::PurgeUnreferencedHandles() {
     }
 
     {
-        SpinLockGuard_1414b8fa0 lock2((unsigned int*)&((Struct_1414b8fa0_self_2*)self)->suspendQueueLock);  // src: GUESS (medium) lock for queue pair
+        SpinLockGuard_1414b8fa0 lock2((unsigned int*)&self->suspendQueueLock);  // src: GUESS (medium) lock for queue pair
         sub_1414c3070(self->stacksToResume, pair);
-        Array16* arr1 = (Array16*)self->resumeOverflow;  // src: GUESS (medium) first queue array
+        Array16* arr1 = (Array16*)self->stacksToResumeOverflow;  // src: GUESS (medium) first queue array
         unsigned int firstCount = arr1->size;  // src: GUESS (medium) first queue size
         if (firstCount) {
             Elem16* cur = arr1->data;  // src: GUESS (medium) first queue cursor
@@ -4312,7 +4216,7 @@ void BSScript__Internal__VirtualMachine::PurgeUnreferencedHandles() {
         }
 
         sub_1414c3070(self->stacksToSuspend, pair);
-        Array16* arr2 = (Array16*)self->suspendOverflow;  // src: GUESS (medium) second queue array
+        Array16* arr2 = (Array16*)self->stacksToSuspendOverflow;  // src: GUESS (medium) second queue array
         unsigned int secondCount = arr2->size;  // src: GUESS (medium) second queue size
         if (secondCount) {
             Elem16* cur = arr2->data;  // src: GUESS (medium) second queue cursor
@@ -4328,14 +4232,14 @@ void BSScript__Internal__VirtualMachine::PurgeUnreferencedHandles() {
     }
 
     {
-        SpinLockGuard_1414b8fa0 lock3((unsigned int*)&((Struct_1414b8fa0_self_2*)self)->stacksLock);  // src: GUESS (medium) lock for scatter table
-        BSScript__ErrorLogger* ctx2 = (BSScript__ErrorLogger*)self->context;  // src: GUESS (medium) context for release callback
+        SpinLockGuard_1414b8fa0 lock3((unsigned int*)&self->runningStacksLock);  // src: GUESS (medium) lock for scatter table
+        BSScript__ErrorLogger* ctx2 = (BSScript__ErrorLogger*)self->errorLogger;  // src: GUESS (medium) context for release callback
         ScatterEntry_1414b8fa0* cur = nullptr;  // src: GUESS (medium) scatter table cursor
         ScatterEntry_1414b8fa0* end1 = nullptr;  // src: GUESS (medium) scatter table end
-        ScatterEntry_1414b8fa0* table = (ScatterEntry_1414b8fa0*)self->table;  // src: GUESS (medium) scatter table base
+        ScatterEntry_1414b8fa0* table = (ScatterEntry_1414b8fa0*)self->allRunningStacks.entries;  // src: GUESS (medium) scatter table base
         ScatterEntry_1414b8fa0* end2;  // src: GUESS (medium) scatter table bound
         if (table) {
-            end1 = table + self->stackCapacity;
+            end1 = table + self->allRunningStacks.capacity;
             bool found = false;  // src: GUESS (medium) first occupied slot found
             cur = table;
             do {
@@ -4346,7 +4250,7 @@ void BSScript__Internal__VirtualMachine::PurgeUnreferencedHandles() {
                 else
                     ++cur;
             } while (!found);
-            end2 = table ? (table + self->stackCapacity) : nullptr;
+            end2 = table ? (table + self->allRunningStacks.capacity) : nullptr;
         } else {
             end2 = nullptr;
         }
@@ -4407,26 +4311,22 @@ BSScript__Internal__VirtualMachine* BSScript__Internal__VirtualMachine::Destruct
 unsigned BSScript__Internal__VirtualMachine::SetLoader_cd4a0(BSScript__CompiledScriptLoader* arg /* src: GUESS (low) */) {
     SKD_FN(1414cd4a0);
     unsigned result;  // src: GUESS (medium)
-    try {
-        Struct_1414cd4a0_lock* lock = (Struct_1414cd4a0_lock*)&this->typeInfoLock;  // src: GUESS (medium) lock word at +0xC0, owner tid at +0, count at +4
-        BSRecursiveLock_Lock((unsigned*)lock, 0);
-        result = ((unsigned int (*)(void*, long long))(*(const BSScript__IObjectProcessor_vtbl**)&this->linker)->SetLoader)(&this->linker, (long long)arg);
-        if (lock) {
-            _mm_lfence();
-            result = GetCurrentThreadId();
-            if (*(unsigned*)lock == result) {
-                // last recursion level: clear owner, then release the count with cmpxchg
-                if (lock->lockCount == 1) {
-                    *(unsigned*)lock = 0;
-                    _mm_mfence();
-                    return _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
-                } else {
-                    _InterlockedDecrement((volatile long*)&lock->lockCount);
-                }
+    Struct_1414cd4a0_lock* lock = (Struct_1414cd4a0_lock*)&this->typeInfoLock;  // src: GUESS (medium) lock word at +0xC0, owner tid at +0, count at +4
+    BSRecursiveLock_Lock((unsigned*)lock, 0);
+    result = ((unsigned int (*)(void*, long long))(*(const BSScript__IObjectProcessor_vtbl**)&this->linker)->SetLoader)(&this->linker, (long long)arg);
+    if (lock) {
+        _mm_lfence();
+        result = GetCurrentThreadId();
+        if (*(unsigned*)lock == result) {
+            // last recursion level: clear owner, then release the count with cmpxchg
+            if (lock->lockCount == 1) {
+                *(unsigned*)lock = 0;
+                _mm_mfence();
+                return _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
+            } else {
+                _InterlockedDecrement((volatile long*)&lock->lockCount);
             }
         }
-    } catch (...) {
-        throw;
     }
     return result;
 }

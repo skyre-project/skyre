@@ -9,9 +9,9 @@
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct CombatBehaviorFindCover {
     // known in part: the members the code of this repository uses
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* path;                        // 00  // src: GUESS (confidence: low) (the name its methods used for it)
+    void* coverSearch;                  // 08  // src: GUESS (confidence: low) (the name its methods used for it)
+    void* coverSearchResult;            // 10  // src: GUESS (confidence: low) (the name its methods used for it)
     unsigned char unk18[0x8];           // 18  src: SHAPE (its address only)
     SKD_METHOD void Enter();                            // sub_1408d3420
     SKD_METHOD void Update();                           // sub_1408d3930

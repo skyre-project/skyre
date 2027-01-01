@@ -2,6 +2,7 @@
 // Registry teardown: release live 0x18-byte slots, free the table, reset globals.
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -56,7 +57,7 @@ extern "C" long long sub_14027a6b0(Opaque_14027a6b0_arg1* arg1 /* src: GUESS (lo
             } while (remaining);
             slot = (Struct_14027a6b0_slot*)g_FormRegistry_Shutdown_ptr;
         }
-        MemoryManager::Instance().Deallocate(slot, false);
+        FreeGameBlock(slot);
         g_FormRegistry_Shutdown_ptr = 0;
     }
     g_FormRegistry_Shutdown_int = 0;

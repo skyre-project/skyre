@@ -129,14 +129,14 @@ struct NiFloatsExtraDataPoint3Controller : public NiExtraDataController {
     clib::BSFixedString ctlrID;               // 68  BSFixedString  // src: GAMEBRYO_SRC +0x68 (old: unk68)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiFloatsExtraDataPoint3Controller* Clone(void* kCloning /* name src: FO4_PDB */); // sub_140f7cd60
-    SKD_METHOD void LoadBinary_140f7cef0(NiStream* ctx /* src: GUESS (low) */); // sub_140f7cef0
+    __declspec(noinline) NiFloatsExtraDataPoint3Controller* Clone(void* kCloning /* name src: FO4_PDB */); // sub_140f7cd60
+    SKD_METHOD void SaveBinary_140f7cef0(NiStream* ctx /* src: GUESS (low) */); // sub_140f7cef0
     SKD_METHOD NiFloatsExtraDataPoint3Controller* Construct_140f7d060(void* kFloatsExtraDataName /* name src: FO4_PDB */, int iFloatsExtraDataIndex /* name src: FO4_PDB */); // sub_140f7d060
     SKD_METHOD long long Destruct();                    // sub_140f7d0a0
     SKD_METHOD NiFloatsExtraDataPoint3Controller* Construct_140f7d510(); // sub_140f7d510
     SKD_METHOD NiFloatsExtraDataPoint3Controller* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_140f7d630
     SKD_METHOD unsigned int CopyMembers(NiFloatsExtraDataPoint3Controller* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */); // sub_140f7ce40
-    static SKD_METHOD NiFloatsExtraDataPoint3Controller* CreateObject(); // sub_140f7cfa0
+    static __declspec(noinline) NiFloatsExtraDataPoint3Controller* CreateObject(); // sub_140f7cfa0
     static __declspec(noinline) NiFloatsExtraDataPoint3Controller* Create(); // sub_140f7d570
 };
 

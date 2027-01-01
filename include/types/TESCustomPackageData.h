@@ -68,7 +68,7 @@ struct TESCustomPackageData : public TESPackageData {
     SKD_METHOD void* Destruct();                        // sub_14049ee70
     __declspec(noinline) void InitWarnToLeavePackageData(TESObjectREFR* src /* src: GUESS (medium) */, BGSPackageDataLocation* other /* src: GUESS (medium) */) throw(...); // sub_14049f640
     SKD_METHOD __int64 BuildWaitForDialogueProcedureTree(); // sub_14049f730
-    SKD_METHOD long long InitWaitForDialoguePackageData(); // sub_14049f880
+    __declspec(noinline) long long InitWaitForDialoguePackageData(); // sub_14049f880
 };
 
 static_assert(sizeof(TESCustomPackageData) == 0x40, "TESCustomPackageData layout");

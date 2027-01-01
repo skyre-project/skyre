@@ -57,14 +57,6 @@ struct Struct_14149e420_blockBase_el {
 static_assert(sizeof(Struct_14149e420_blockBase_el) == 0x10, "Struct_14149e420_blockBase_el layout");
 }
 
-namespace {
-// Struct_14149e860_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14149e860_this {
-    unsigned char _pad_0[0x20];
-    void* pages;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14149e860_this) == 0x28, "Struct_14149e860_this layout");
-}
 extern "C" char BSScript_Stack_PopFrame(void*);  // 14149e420
 extern "C" void BSScript_Stack_DecRefAndFree(void*);  // 1414a1f00
 extern "C" void BSScript_Variable_Cleanup(void*);  // 141491a00
@@ -564,7 +556,7 @@ long long BSScript__Stack::GetStackFrameVariable(void* argA /* src: GUESS (low) 
     unsigned adj = 0;  // src: GUESS (medium)  -- adjustment that sub_1414a04e0 may modify
     BSScript_Stack_CalculateVariablePosition(this, argA, (int)argB, &idx, &adj);
     // inline small-buffer check: length >= 0 means the storage is heap-allocated
-    char* base = (char*)&((Struct_14149e860_this*)this)->pages;  // src: GUESS (medium)
+    char* base = (char*)&this->pageData;  // src: GUESS (medium)
     if (this->pageCapacity >= 0)
         base = *(char**)base;
     return ((Struct_14149e860_base_el*)base)[(unsigned long long)idx].page + 4 + adj;

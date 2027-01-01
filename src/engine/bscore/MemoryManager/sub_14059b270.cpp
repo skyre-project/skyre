@@ -4,6 +4,7 @@
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MarketplaceContent;
 struct MemoryManager;
@@ -92,7 +93,7 @@ extern "C" void sub_14059b270(Struct_14059b270_str* str /* src: GUESS (low) */, 
         }
         // Free the previous buffer if it was replaced
         if (oldBuf != newBuf && oldBuf) {
-            MemoryManager::Instance().Deallocate(oldBuf, false);
+            FreeGameBlock(oldBuf);
         }
     }
 

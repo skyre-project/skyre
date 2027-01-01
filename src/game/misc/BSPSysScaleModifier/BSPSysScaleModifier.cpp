@@ -43,13 +43,11 @@ extern "C" unsigned int DAT_14369a278;
 #include "new_object.h"
 extern "C" char DAT_141a73438[];
 extern "C" void NiPSysModifier_CopyMembers(char* src, char* dst);  // 140fa0f00
-extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self);  // 140fa12b0
 namespace {
 typedef volatile __int32 vint32;
 }
-extern "C" void* BSTableCurve_ctor_07630(void* p);  // 141007630
-extern "C" int BSTableCurve_LoadBinary(BSTableCurve* self, NiStream* niStream);  // 141007790
-extern "C" long long BSTableCurve_SaveBinary(BSTableCurve* obj, NiStream* a2);  // 141007880
+extern "C" void BSTableCurve_LoadBinary(BSTableCurve* self, NiStream* niStream);  // 141007790
+extern "C" void BSTableCurve_SaveBinary(BSTableCurve* obj, NiStream* a2);  // 141007880
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void NiPSysModifier_ctor_a12f0(void* self, void* p, unsigned int n);  // 140fa12f0
@@ -106,20 +104,26 @@ static_assert(sizeof(Struct_141003860_dst) == 0x38, "Struct_141003860_dst layout
 }
 struct MemoryManager;
 
+MADE_BY(NiPSysModifier, 0x38, 140fa12b0);
+namespace made {
+namespace {
+struct BSPSysScaleModifier_2 : NiPSysModifier {
+    __forceinline BSPSysScaleModifier_2() {
+        void** newObj = (void**)this;  // src: GUESS (medium)
+        *newObj = BSPSysScaleModifier_vftable;
+        ((Struct_BSPSysScaleModifier_vftable*)newObj)->unk30 = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_141003760  name: BSPSysScaleModifier::CreateClone  // src: FO4_PDB (BSPSysScaleModifier::CreateClone, vttail_end sim 0.79)
 // Allocates a 0x38-byte BSPSysScaleModifier, initializes it, and swaps its shared-ref slot at +0x30 with self's.
 BSPSysScaleModifier* BSPSysScaleModifier::Clone(NiCloningProcess* cloneCtx /* src: GUESS (low) */) {
     SKD_FN(141003760);
     // Per-thread tag slot; set for the duration of the clone and restored on return.
     AutoMemContext tag(MC_GB_SYSTEM);
-    void** newObj = (void**)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
-    if (newObj) {
-        NiPSysModifier_ctor_a12b0(newObj);  // src: GUESS (low)
-        *newObj = BSPSysScaleModifier_vftable;
-        ((Struct_BSPSysScaleModifier_vftable*)newObj)->unk30 = 0;
-    } else {
-        newObj = 0;
-    }
+    void** newObj = (void**)new made::BSPSysScaleModifier_2;  // src: GUESS (medium)
     typedef void (*Fn3)(char*, char*, char*);
     ((Fn3)&NiPSysModifier_CopyMembers)((char*)this, (char*)newObj, (char*)cloneCtx);
     NiRefObject* oldRef = (NiRefObject*)((Struct_BSPSysScaleModifier_vftable*)newObj)->unk30;  // src: GUESS (medium) [retyped oldRef -> NiRefObject: GUESS (confidence: medium), read off the code]
@@ -134,14 +138,13 @@ BSPSysScaleModifier* BSPSysScaleModifier::Clone(NiCloningProcess* cloneCtx /* sr
     return (BSPSysScaleModifier*)(newObj);  // src: GUESS (low)
 }
 
+MADE_BY(BSTableCurve, 0x20, 141007630);
+
 // sub_1410038c0  name: BSPSysScaleModifier::LoadBinary  // src: FO4_PDB (BSPSysScaleModifier::LoadBinary, vttail_end sim 0.84)
-// sub_1410038c0: lazy-init a singleton, swap the refcounted pointer at a1+0x30, then tail-call sub_141007790.
 void BSPSysScaleModifier::LoadBinary(NiStream* stream /* src: GUESS (low) */) {
     SKD_FN(1410038c0);
     this->NiPSysModifier::LoadBinary(stream);
-    BSTableCurve* curve = (BSTableCurve*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) new singleton instance
-    if (curve)
-        curve = (BSTableCurve*)BSTableCurve_ctor_07630(curve);
+    BSTableCurve* curve = (BSTableCurve*)new made::BSTableCurve;  // src: GUESS (medium) new singleton instance
     BSTableCurve* oldCurve = this->tableCurve;  // src: GUESS (medium) current pointer held at +0x30
     if ((void*)oldCurve != curve) {
         if (curve)
@@ -154,7 +157,6 @@ void BSPSysScaleModifier::LoadBinary(NiStream* stream /* src: GUESS (low) */) {
 }
 
 // sub_141003990  name: BSPSysScaleModifier::SaveBinary  // src: FO4_PDB (BSPSysScaleModifier::SaveBinary, exact hash of the masked bytes, unique on both sides)
-// sub_141003990: forward a2 to sub_140fa1090, then tail-call sub_141007880 on a1->[+0x30].
 void BSPSysScaleModifier::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(141003990);
     this->NiPSysModifier::SaveBinary(kStream);
@@ -177,20 +179,16 @@ bool BSPSysScaleModifier::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
 void** BSPSysScaleModifier::Construct_141003ae0(const char* name /* src: GUESS (high) */, BSTableCurve* curve /* src: GUESS (medium) */) {
     SKD_FN(141003ae0);
     void** storage /* src: GUESS (medium) */ = (void**)this;
-    try {
-        BSPSysScaleModifier* handle = (BSPSysScaleModifier*)storage;  // src: GUESS (low) temp copy passed by address to the helpers
-        char** nameStr = BSFixedString_ctor_b0f90((char**)&handle, name);  // src: GUESS (low) name string built by the BSFixedString helper
-        NiPSysModifier_ctor_a12f0(storage, nameStr, 0xBB8u);  // src: GUESS (low) NiPSysModifier base init
-        BSFixedString_Release((clib::BSFixedString*)&handle);  // release the temp name handle
-        BSPSysScaleModifier* self = (BSPSysScaleModifier*)storage;  // src: GUESS (high) same object as storage
-        (*(void**)(self)) = BSPSysScaleModifier_vftable;
-        self->tableCurve = curve;
-        if (curve)
-            _InterlockedIncrement((volatile long*)&curve->_refCount);  // addref the stored curve
-        return storage;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    BSPSysScaleModifier* handle = (BSPSysScaleModifier*)storage;  // src: GUESS (low) temp copy passed by address to the helpers
+    char** nameStr = BSFixedString_ctor_b0f90((char**)&handle, name);  // src: GUESS (low) name string built by the BSFixedString helper
+    NiPSysModifier_ctor_a12f0(storage, nameStr, 0xBB8u);  // src: GUESS (low) NiPSysModifier base init
+    BSFixedString_Release((clib::BSFixedString*)&handle);  // release the temp name handle
+    BSPSysScaleModifier* self = (BSPSysScaleModifier*)storage;  // src: GUESS (high) same object as storage
+    (*(void**)(self)) = BSPSysScaleModifier_vftable;
+    self->tableCurve = curve;
+    if (curve)
+        _InterlockedIncrement((volatile long*)&curve->_refCount);  // addref the stored curve
+    return storage;  // src: GUESS (low)
 }
 
 // sub_141003b50  name: BSPSysScaleModifier::~BSPSysScaleModifier  // src: FO4_PDB (BSPSysScaleModifier::~BSPSysScaleModifier, Diaphora partial match (Local affinity, ratio 0.712), agrees with candidate rank 1)
@@ -275,7 +273,6 @@ long long BSPSysScaleModifier::CopyMembers_141003860(void* pkDest__p, NiCloningP
     return ctrl;  // src: GUESS (low)
 }
 
-MADE_BY(NiPSysModifier, 0x38, 140fa12b0);
 namespace made {
 namespace {
 struct BSPSysScaleModifier : NiPSysModifier {

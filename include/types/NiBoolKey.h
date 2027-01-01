@@ -9,7 +9,7 @@
 struct NiStream;
 struct FloatKeyTableEntry;  // classhdr: method type
 struct NiBoolKey {
-    static SKD_METHOD int SaveBinary(NiStream* self /* src: GUESS (medium) */, void* other__p); // sub_140f8fd60
+    static SKD_METHOD void SaveBinary(NiStream* self /* src: GUESS (medium) */, void* other__p); // sub_140f8fd60
     static SKD_METHOD __int64 GenInterpDefault(float key /* src: GUESS (medium) */, FloatKeyTableEntry* table /* src: GUESS (medium) */, unsigned int lookupHint /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */, unsigned char stride /* src: GUESS (low) */); // sub_140f8ffb0
     static SKD_METHOD bool Equal(void* lhs__p, void* rhs__p); // sub_140f8fdc0
 };
