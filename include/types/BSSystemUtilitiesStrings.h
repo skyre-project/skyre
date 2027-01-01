@@ -26,10 +26,12 @@ struct BSSystemUtilitiesStrings {
 
     // flat union member was: const BSSystemUtilitiesStrings_vtbl* vtbl;    // classhdr: vtable access
 
+    char* strings[19];                        // 08  // src: EXE (ReleaseEntries frees 19 texts from here on)
+
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void ReleaseEntries();                   // sub_14159dc30
     SKD_METHOD BSSystemUtilitiesStrings* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14159de20
     __declspec(noinline) void SetString(int slotIndex /* src: GUESS (medium) */, const char* src /* src: GUESS (medium) */);     // sub_14159dcc0
 };
 
-static_assert(sizeof(BSSystemUtilitiesStrings) == 0x8, "BSSystemUtilitiesStrings layout");
+static_assert(sizeof(BSSystemUtilitiesStrings) == 0xA0, "BSSystemUtilitiesStrings layout");

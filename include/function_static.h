@@ -13,7 +13,9 @@ template <size_t kBytes, void (*kConstruct)(void*), void (*kDestroy)(void*)> str
     __forceinline ~StaticObject() { kDestroy(this); }
 };
 
-// An object without fields: the constructor sets its virtual table, the destructor that of the base class.
+// An object without fields: the constructor sets its virtual table, the destructor that of the base class. An object WITH
+// fields derives from it and lists them: functions elsewhere reach them through the returned pointer, and the code of the
+// function that owns the object doesn't show its size.
 template <char* kTable, char* kBaseTable = kTable> struct StaticInterface {
     const void* vtable;
     constexpr StaticInterface() : vtable(kTable) {}
