@@ -63,11 +63,10 @@ extern "C" char DAT_1418ddd00[];
 extern "C" char DAT_1420b32bc[];
 extern "C" void* crt_memset(void* dest, int Val, size_t Size);  // 1415a97f8
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
-extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
-extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
-extern "C" void ReleaseSlotArray_e5b10(void* p);  // 1404e5b10
+extern "C" void BSTArrayBase_dtor_e0ca0(void*) throw(...);  // 140ce0ca0
+extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec) throw(...);  // 140ce2900
+extern "C" void ReleaseSlotArray_e5b10(void* p) throw(...);  // 1404e5b10
 extern "C" long long BSScrapHeap_Clear(void* self);  // 1404e59e0
-#define EHCALL(x) try { x; } catch (...) { throw; }
 extern "C" char DAT_1418de218[];
 extern "C" char DAT_1420b32c0[];
 extern "C" void BSTArray_ClearAndFree_e93e0(void* p);  // 1404e93e0
@@ -128,7 +127,7 @@ struct FullObj : BasePart {
 };
 }
 extern "C" char DAT_141acaac8[];
-extern "C" void ClearEntryTable(void* p);  // 14123de70
+extern "C" void ClearEntryTable(void* p) throw(...);  // 14123de70
 extern "C" long long sub_14123dd40(void* p);
 
 // sub_1404e5840  name: AStarSearch::AStarSearch  // src: GUESS (confidence: high) (Writes vtable pointer and zeroes members in place, returns self; folder is AStarSearch, so it is the)
@@ -159,27 +158,37 @@ AStarSearch* AStarSearch::Construct_1404e5840() {
     return this;  // src: GUESS (low)
 }
 
+namespace {
+// The parts of an AStarSearch that its destructor destroys: the small array of the connected nodes
+// (the items stand in the object itself when the top bit of the capacity is set), the map and the heap.
+struct NodeArraySize {
+    unsigned value;
+    __forceinline ~NodeArraySize() noexcept { BSTArrayBase_dtor_e0ca0(this); }
+};
+template <unsigned kInlineBytes> struct ConnectedNodes {
+    int capacity;
+    union { void* data; char inlineItems[kInlineBytes]; };
+    NodeArraySize size;
+    __forceinline ~ConnectedNodes() noexcept(false) {
+        void* items = inlineItems;
+        if (capacity >= 0)
+            items = data;
+        if (items) {
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&capacity);
+            size.value = 0;
+        }
+    }
+};
+}
+
 // sub_1404e5920  name: AStarSearch::~AStarSearch  // src: GUESS (confidence: medium) (resets vtable to class, frees owned buffer, then member and base cleanup calls)
 // AStarSearch<ParentSpaceNode,TeleportLink,1> dtor body: reset vtable, release owned buffer, then member/base cleanup.
-long long AStarSearch::Destruct_1404e5920() {
+long long AStarSearch::Destruct_1404e5920() noexcept {
     SKD_FN(1404e5920);
-  EHCALL((*(void**)this) = (void*)AStarSearch_ParentSpaceNode_TeleportLink_1_vftable);
-  char* buffer;  // src: GUESS (low) (heap buffer pointer or inline storage, chosen by flag at +0x130)
-  if (this->connectedNodesCapacity >= 0)
-    buffer = (char*)(*(void**)&this->connectedNodesData);
-  else
-    buffer = (char*)&this->connectedNodesData;
-  char* cleanupTarget;  // src: GUESS (low) (sub-object passed to sub_140ce0ca0)
-  if (buffer) {
-    EHCALL(BSTSmallArrayHeapAllocatorCore_Deallocate((int*)&this->connectedNodesCapacity));
-    cleanupTarget = (char*)&this->connectedNodesSize;
-    this->connectedNodesSize = 0;
-  } else {
-    cleanupTarget = (char*)&this->connectedNodesSize;
-  }
-  EHCALL(BSTArrayBase_dtor_e0ca0(cleanupTarget));
-  EHCALL(ReleaseSlotArray_e5b10((char*)this->nodeMap));
-  return BSScrapHeap_Clear(&this->nodeHeap);
+    (*(void**)this) = (void*)AStarSearch_ParentSpaceNode_TeleportLink_1_vftable;
+    ((ConnectedNodes<8>*)&this->connectedNodesCapacity)->~ConnectedNodes();
+    ReleaseSlotArray_e5b10((char*)this->nodeMap);
+    return BSScrapHeap_Clear(&this->nodeHeap);
 }
 
 // sub_1404e8ee0  name: AStarSearch::AStarSearch  // src: GUESS (confidence: high) (Constructor-shaped: sets vtable, zeroes fields, memsets search block at +0x78, returns self)
@@ -319,18 +328,10 @@ void* AStarSearch::Construct_14123d990() {
 // sub_14123dab0  name: AStarSearch<BSPathSmootherPOVNode,BSPathSmootherPOVLink,12>::~AStarSearch<BSPathSmootherPOVNode,BSPathSmootherPOVLink,12>  // src: FO4_PDB (AStarSearch<BSPathSmootherPOVNode,BSPathSmootherPOVLink,12>::~AStarSearch<BSPathSmootherPOVNode,BSPathSmootherPOVLink,12>, confidence: medium; stands at the same place in 1 paired function; 4 neighbours of the same source file paired; size 1.2; callees same 2, other 0)
 // sub_14123dab0: AStarSearch<BSPathSmootherPOVNode,BSPathSmootherPOVLink,12> teardown
 // (vtable set, conditional release of the open-list storage, member cleanups, base-class tail call)
-long long AStarSearch::Destruct_14123dab0() {
+long long AStarSearch::Destruct_14123dab0() noexcept {
     SKD_FN(14123dab0);
     (*(void**)this) = AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_vftable;
-    char* storage = (char*)&this->connectedNodesData;  // src: GUESS (low) (open-list storage pointer, inline buffer by default)
-    if (this->connectedNodesCapacity >= 0)
-        storage = (char*)(*(void**)&this->connectedNodesData);
-    int* openCount = (int*)&static_cast<BSPathSmootherPOVSearch*>(this)->connectedNodeCount;  // src: GUESS (low) (counter cleared after storage release)
-    if (storage) {
-        EHCALL(BSTSmallArrayHeapAllocatorCore_Deallocate((int*)&this->connectedNodesCapacity));
-        *openCount = 0;
-    }
-    EHCALL(BSTArrayBase_dtor_e0ca0(openCount));
-    EHCALL(ClearEntryTable((char*)this->nodeMap));
+    ((ConnectedNodes<0x60>*)&this->connectedNodesCapacity)->~ConnectedNodes();
+    ClearEntryTable((char*)this->nodeMap);
     return sub_14123dd40(&this->nodeHeap);
 }

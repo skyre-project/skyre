@@ -3,7 +3,10 @@
 #include "types/GFxSubImageResourceInfo.h"
 #include <windows.h>
 #include <intrin.h>
+#include "function_static.h"
 #include "global_names.h"  // global names
+extern "C" char DAT_141a3c378[];
+extern "C" char DAT_141a3c260[];
 
 namespace {
 // Struct_140df9560_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -25,26 +28,14 @@ struct Struct_140df9560_a1 {
 static_assert(sizeof(Struct_140df9560_a1) == 0x10, "Struct_140df9560_a1 layout");
 }
 
-extern "C" char DAT_1420ce000[];
-extern "C" int DAT_1432766f0;
 extern "C" unsigned int DAT_14369a278;
-extern "C" void sub_1417b16a0(void);
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 
 extern "C" char* sub_140df9560(Struct_140df9560_a1* object /* src: GUESS (low) */, GFxSubImageResourceInfo* subImageResourceInfo) {
     char** tlsArr = (char**)__readgsqword(0x58);
     Struct_140df9560_tlsBase* tlsBase = (Struct_140df9560_tlsBase*)tlsArr[g_tls_index];
-    if (GFxSubImageResourceCreator_CreateResourceData_guard > tlsBase->initThreadEpoch) {
-        crt_Init_thread_header(&GFxSubImageResourceCreator_CreateResourceData_guard);
-        if (GFxSubImageResourceCreator_CreateResourceData_guard == -1) {
-            crt_atexit(sub_1417b16a0);
-            crt_Init_thread_footer(&GFxSubImageResourceCreator_CreateResourceData_guard);
-        }
-    }
-    (*(void (**)(void*, char*))(*(char**)DAT_1420ce000 + 8))(DAT_1420ce000, (char*)subImageResourceInfo);
-    object->__vftable = DAT_1420ce000;
+    static StaticInterface<DAT_141a3c378, GFxResourceData_DataInterface_vftable> creator;
+    (*(void (**)(void*, char*))(*(char**)(char*)&creator + 8))((char*)&creator, (char*)subImageResourceInfo);
+    object->__vftable = (char*)&creator;
     object->subImageResourceInfo = subImageResourceInfo;
     return (char*)object;
 }

@@ -1,5 +1,6 @@
 // name: FindEdge  // src: GUESS (confidence: medium) (looks for the side of a triangle that goes from one vertex to another)
 // Looks in a list of triangles for the edge from `start` to `end`; an edge is a triangle and the number of its first corner.
+#include "havok_null_edge.h"
 #include <stddef.h>
 #include "crt_static_once.h"
 #include "global_names.h"
@@ -21,8 +22,6 @@ struct Triangles {
 };
 static_assert(offsetof(Triangle, vertices) == 0x10 && sizeof(Edge) == 0x10 && offsetof(Triangles, first) == 0x30, "Triangle layout");
 }  // namespace
-extern "C" Edge DAT_14333ae30;  // no edge
-extern "C" int DAT_14333ae40;  // its guard
 
 extern "C" Edge* sub_141147420(const Triangles* self, Edge* result, const void* start, const void* end) {
     for (const Triangle* triangle = self->first; triangle; triangle = triangle->next) {
@@ -34,10 +33,6 @@ extern "C" Edge* sub_141147420(const Triangles* self, Edge* result, const void* 
             }
         }
     }
-    InitStaticOnce(&hkgpMeshBase_Edge_null_guard, [] {
-        hkgpMeshBase_Edge_null_e.triangle = nullptr;
-        hkgpMeshBase_Edge_null_e.start = 0;
-    });
-    *result = hkgpMeshBase_Edge_null_e;
+    *result = havok::NoMeshEdgeAs<Edge>();
     return result;
 }

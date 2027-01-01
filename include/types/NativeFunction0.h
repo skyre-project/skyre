@@ -90,8 +90,6 @@ struct NativeFunction0 {
     void* stub;                               // 50  // src: FO4_PDB +0x50 (old: unk50)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NativeFunction0* NativeFunction(const char* name /* src: GUESS (medium) */, const char* cls /* src: GUESS (medium) */, void* initArg /* src: GUESS (low) */, void** argRef /* src: GUESS (low) */); // sub_140a0b3b0
-    SKD_METHOD NativeFunction0* Construct_140a53cb0(const char* name /* src: GUESS (medium) */, const char* cls /* src: GUESS (medium) */, void* owner /* src: GUESS (medium) */, void** ownerSlot /* src: GUESS (low) */); // sub_140a53cb0
     SKD_METHOD NativeFunction0* DeletingDtor_ActiveEffect_ToActor(unsigned int flags /* src: GUESS (medium) */); // sub_1409fdcd0
     SKD_METHOD NativeFunction0* DeletingDtor_ActiveEffect_ToEffectSetting(unsigned int flags /* src: GUESS (medium) */); // sub_1409fdd10
     SKD_METHOD NativeFunction0* DeletingDtor_ActiveEffect(unsigned int flags); // sub_1409fdd50

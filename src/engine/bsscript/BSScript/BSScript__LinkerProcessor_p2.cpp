@@ -17,6 +17,7 @@
 #include <stdint.h>
 #include "types/_nested.h"
 #include <windows.h>
+#include "empty_fixed_string.h"
 #include "global_names.h"  // global names
 #include "singletons.h"
 #include "static_fixed_name.h"
@@ -399,8 +400,6 @@ struct ConvertFunctor {
 extern "C" char DAT_141b2e050[];
 extern "C" char DAT_1420d6594[];
 extern "C" char DAT_1420d661c[];
-extern "C" void* DAT_1421a3cb0;
-extern "C" int DAT_1421a3cb8;
 extern "C" void BSTArray_Clear_ba870(char* self);
 extern "C" void ScrapHeap_Deallocate(char* heap, u64 p);
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);
@@ -1219,17 +1218,7 @@ unsigned char BSScript__LinkerProcessor::ConvertState(Struct_1414dff80* classInf
 
             const char* curFnName = fnName;
             if (fnName == getState.data || fnName == gotoState.data) {
-                if (BSFixedString_QEmptyString_guard > *tlsEpoch) {
-                    crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
-                    if (BSFixedString_QEmptyString_guard == -1) {
-                        void* emptyStr2 = InputEvent_QUserEvent_7eed0();
-                        BSFixedString_ctor_b1040(&BSFixedString_QEmptyString_empty, (void* const*)emptyStr2);
-                        ((int (*)(void (*func)(void)))crt_atexit)(dtor_141741290);
-                        crt_Init_thread_footer(&BSFixedString_QEmptyString_guard);
-                    }
-                    curFnName = fnName;
-                }
-                if ((void*)classInfo->unk88 != BSFixedString_QEmptyString_empty && *stateNamePtr == (*(const char**)&sEmptyStateNameC_3))
+                if ((void*)classInfo->unk88 != *SharedEmptyString() && *stateNamePtr == (*(const char**)&sEmptyStateNameC_3))
                     goto skip_link;
             }
 

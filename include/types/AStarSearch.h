@@ -63,7 +63,7 @@ struct AStarSearch {
 
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) AStarSearch* Construct_1404e5840();      // sub_1404e5840
-    SKD_METHOD long long Destruct_1404e5920();          // sub_1404e5920
+    __declspec(noinline) long long Destruct_1404e5920() noexcept;          // sub_1404e5920
     __declspec(noinline) AStarSearch* Construct_1404e8ee0();      // sub_1404e8ee0
     __declspec(noinline) long long Destruct_1404e91f0();          // sub_1404e91f0
     __declspec(noinline) void Destruct_1404ebaa0();               // sub_1404ebaa0
@@ -71,7 +71,7 @@ struct AStarSearch {
     __declspec(noinline) AStarSearch* Construct_1411c9180();      // sub_1411c9180
     __declspec(noinline) long long Destruct_1411c9260();          // sub_1411c9260
     SKD_METHOD void* Construct_14123d990();             // sub_14123d990
-    SKD_METHOD long long Destruct_14123dab0();          // sub_14123dab0
+    __declspec(noinline) long long Destruct_14123dab0() noexcept;          // sub_14123dab0
     SKD_METHOD AStarSearch* DeletingDtor_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(unsigned int flag /* src: GUESS (medium) */); // sub_1404e9650
     SKD_METHOD AStarSearch* DeletingDtor_BSNavmeshInfo(unsigned int flags /* src: GUESS (medium) */); // sub_1411c9520
     SKD_METHOD AStarSearch* DeletingDtor_BSPathSmootherPOVNode(unsigned int flags /* src: GUESS (medium) */); // sub_14123e040

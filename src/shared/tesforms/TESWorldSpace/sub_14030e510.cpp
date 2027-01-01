@@ -8,6 +8,7 @@
 #include "types/TESObjectCELL.h"
 #include <stdint.h>
 #include "types/TESDataHandler.h"
+#include "static_fixed_name.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -70,12 +71,8 @@ struct Struct_14030e510_item {
 static_assert(sizeof(Struct_14030e510_item) == 0x38, "Struct_14030e510_item layout");
 }
 
-extern "C" __declspec(thread) int _Init_thread_epoch;
-
 extern "C" const char* DAT_14207b9c8;
 extern "C" TESDataHandler* DAT_14219ded8;  // class: TESDataHandler (te: singleton (methods retail calls on it))
-extern "C" char* DAT_1431df4f0;
-extern "C" int DAT_1431df4f8;
 extern "C" float DAT_1431df500;
 extern "C" float DAT_1431df504;
 extern "C" float DAT_1431df508;
@@ -91,10 +88,6 @@ extern "C" char* sub_1402591e0(char* a, char* b);
 extern "C" bool TESRegionPointList_IsInsideRegion(long long* self, float* pt);  // 14025ad80
 extern "C" char** sub_140314a60();
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_1417498f0();
 
 namespace {
 struct Point2D {
@@ -103,15 +96,16 @@ struct Point2D {
 };
 }
 
+namespace {
+struct StaticLocalizedString {
+    char* data;
+    __forceinline StaticLocalizedString() { BGSLocalizedString_ctor(&data); }
+    __forceinline ~StaticLocalizedString() { SKD_BY_ADDRESS(140eb1100)(&data); }
+};
+}
+
 extern "C" char** sub_14030e510(TESWorldSpace* self /* src: GUESS (low) */, float* pos /* src: GUESS (medium) */, Point2D pt) throw(...) {
-    if (TESWorldSpace_GetMapNameForLocation_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&TESWorldSpace_GetMapNameForLocation_guard);
-        if (TESWorldSpace_GetMapNameForLocation_guard == -1) {
-            BGSLocalizedString_ctor(&TESWorldSpace_GetMapNameForLocation_lastMapName);
-            crt_atexit(dtor_1417498f0);
-            crt_Init_thread_footer(&TESWorldSpace_GetMapNameForLocation_guard);
-        }
-    }
+    static StaticLocalizedString lastMapName;
 
     if (!g_pTESDataHandler) {
         return sub_140314a60();
@@ -127,7 +121,7 @@ extern "C" char** sub_14030e510(TESWorldSpace* self /* src: GUESS (low) */, floa
         g_TESWorldSpace_GetMapNameForLocation_float_3 = pos[2];
 
         char** empty = sub_140314a60();
-        BSFixedString_assign_b11e0(&TESWorldSpace_GetMapNameForLocation_lastMapName, empty);
+        BSFixedString_assign_b11e0(&lastMapName.data, empty);
 
         TESObjectCELL* cell = TESDataHandler_GetCellFromWorldCoord(g_pTESDataHandler, pos[0], pos[1], self, 0);
         if (cell) {
@@ -138,12 +132,12 @@ extern "C" char** sub_14030e510(TESWorldSpace* self /* src: GUESS (low) */, floa
                 long long arg = TESRegionList_GetDerivedData_55840(rgnList, 4u, pos, (long long)self);
                 char* regionEntry = ((char* (*)(void*, long long))((const TESRegionDataManager_vtbl*)vtbl)->AsRegionDataMap)(unkDb0, arg);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                 if (regionEntry) {
-                    BSFixedString_assign_b11e0(&TESWorldSpace_GetMapNameForLocation_lastMapName, &((Struct_14030e510_regionEntry_2*)regionEntry)->mapName);
+                    BSFixedString_assign_b11e0(&lastMapName.data, &((Struct_14030e510_regionEntry_2*)regionEntry)->mapName);
                 } else {
-                    BSFixedString_assign_b11e0(&TESWorldSpace_GetMapNameForLocation_lastMapName, (char**)&cell->fullName);
+                    BSFixedString_assign_b11e0(&lastMapName.data, (char**)&cell->fullName);
                 }
             } else {
-                BSFixedString_assign_b11e0(&TESWorldSpace_GetMapNameForLocation_lastMapName, (char**)&cell->fullName);
+                BSFixedString_assign_b11e0(&lastMapName.data, (char**)&cell->fullName);
             }
         } else {
             Struct_14030e510_listObj* listObj = (Struct_14030e510_listObj*)(*(char**)&g_pTESDataHandler->regionList);
@@ -197,7 +191,7 @@ extern "C" char** sub_14030e510(TESWorldSpace* self /* src: GUESS (low) */, floa
                                         update_best:
                                             bestFlag = flag;
                                             bestPrio = prio;
-                                            BSFixedString_assign_b11e0(&TESWorldSpace_GetMapNameForLocation_lastMapName, &((Struct_14030e510_regionEntry_2*)regionEntry)->mapName);
+                                            BSFixedString_assign_b11e0(&lastMapName.data, &((Struct_14030e510_regionEntry_2*)regionEntry)->mapName);
                                         }
                                     }
                                 }
@@ -210,13 +204,13 @@ extern "C" char** sub_14030e510(TESWorldSpace* self /* src: GUESS (low) */, floa
             }
         }
 
-        if (!(uint32_t)BGSLocalizedString_QLength(&TESWorldSpace_GetMapNameForLocation_lastMapName)) {
-            BSFixedString_assign_b11e0(&TESWorldSpace_GetMapNameForLocation_lastMapName, (char**)&self->fullName);
-            if (!(uint32_t)BGSLocalizedString_QLength(&TESWorldSpace_GetMapNameForLocation_lastMapName)) {
-                UpdateTaggedString((const char**)&TESWorldSpace_GetMapNameForLocation_lastMapName, sDefaultCellName);
+        if (!(uint32_t)BGSLocalizedString_QLength(&lastMapName.data)) {
+            BSFixedString_assign_b11e0(&lastMapName.data, (char**)&self->fullName);
+            if (!(uint32_t)BGSLocalizedString_QLength(&lastMapName.data)) {
+                UpdateTaggedString((const char**)&lastMapName.data, sDefaultCellName);
             }
         }
     }
 
-    return &TESWorldSpace_GetMapNameForLocation_lastMapName;
+    return &lastMapName.data;
 }

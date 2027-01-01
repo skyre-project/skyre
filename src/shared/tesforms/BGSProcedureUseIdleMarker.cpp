@@ -11,6 +11,7 @@
 #include "types/BGSProcedureUseIdleMarkerExecState.h"
 #include "types/Actor.h"
 #include <intrin.h>
+#include "procedure_name.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
 #include "types/Struct_BSPointerHandleManager_5_HandleEntries_el.h"
@@ -89,18 +90,8 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 struct Opaque_14048d760_creatorSlot;
 // Opaque_14048d760_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14048d760_key;
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s);  // 140eb0f90
-extern "C" void BSFixedString_Release(void* fs);  // 140eb1100
-extern "C" void BSFixedString_MoveAssign(void* dst, void* src);  // 140eb1250
 extern "C" char DAT_1431ec9d0[];
 extern "C" char DAT_1418d1850[];
-namespace {
-struct FS {
-    void* p;
-    ~FS() { BSFixedString_Release(this); }
-};
-}
-
 // sub_14048d500  name: BGSProcedureUseIdleMarker::InitExecState  // src: LE_MAP (?InitExecState@BGSProcedureUseIdleMarker@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0x9 of BGSProcedureUseIdleMarker)
 // Cached-table lookup: fast path returns cached entry, slow path resolves via sub_14045c380 and virtual dispatch.
 void* BGSProcedureUseIdleMarker::InitExecState(Struct_14048d500* arContext /* name src: FO4_PDB */) {
@@ -208,11 +199,6 @@ BGSProcedureUseIdleMarker* BGSProcedureUseIdleMarker::DeletingDtor(unsigned int 
 // static
 void BGSProcedureUseIdleMarker::InitSDM() {
     SKD_FN(14048d760);
-    {
-        FS tmp;  // src: GUESS (low) (scratch BSFixedString released on scope exit)
-        Opaque_14048d760_key* key = (Opaque_14048d760_key*)BSFixedString_ctor_b0f90(&tmp, "UseIdleMarker");  // src: GUESS (high) (factory key string)
-        BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureUseIdleMarkerParamTypes_ProcedureTypeName, key);
-    }
-    // one-time guard: the init-thread header/footer bracket the registration
+    SetProcedureName(BGSProcedureTyped_kProcedureUseIdleMarkerParamTypes_ProcedureTypeName, "UseIdleMarker");
     static CalledProcedureCreator creator(BGSProcedureTyped_kProcedureUseIdleMarkerParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_28);
 }

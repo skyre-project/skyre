@@ -13,10 +13,9 @@
 #include "mem_tag_ref_rwlock_spin_guards.h"
 #include <stdint.h>
 #include "field_vcall_ref_lock_dyn_cast.h"
+#include "free_global_block.h"
+#include "bst_item_array.h"
 #include "global_names.h"  // global names
-extern "C" void BSTArrayHeapAllocator_Deallocate(void*) throw(...);
-extern "C" void BSTArrayHeapAllocator_dtor(void*) noexcept;
-extern "C" void BSTArrayBase_dtor_e0ca0(void*) throw(...);
 // 140ce0ca0
 namespace {
 struct Base {
@@ -77,7 +76,6 @@ struct Struct_140540f60_record {
 };
 static_assert(sizeof(Struct_140540f60_record) == 0x28, "Struct_140540f60_record layout");
 }
-#define EHCALL(x) try { x; } catch (...) { throw; }
 extern "C" void FreeBlockAndNull(void* pp) throw(...);
 struct BSSaveDataSystemUtility__Entry;
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);
@@ -190,7 +188,6 @@ struct Array : AllocBase, SizeBase {
 namespace {
 struct ScrapArray;
 }
-extern "C" void BSScrapArrayAllocator_Deallocate(void* arr) throw(...);
 // 140eb1100
 namespace {
 struct Base_140bd7bf0 {
@@ -313,7 +310,7 @@ void* BSTArray::Destruct_1402f7e70() {
 
 // sub_140314200  name: BSTArray::BSTArray  // src: GUESS (confidence: high) (constructs an empty array: allocator part, then the size)
 // sub_140314200 -- constructor of a two-member object: members at +0 (sub_140ce0cb0) and
-// +0x10 (sub_140ce0970), each with a destructor (per-call EH states).
+// +0x10 (sub_140ce0970), each with a destructor.
 void* BSTArray::Construct_140314200() {
     SKD_FN(140314200);
     Obj* self = (Obj*)this;
@@ -323,7 +320,7 @@ void* BSTArray::Construct_140314200() {
 // sub_14046cf60  name: BSTArray::~BSTArray  // src: GUESS (confidence: high) (sets the size to 0 and frees the block of an array whose items need no destructor; callers call it on arrays at the end of their life)
 // sub_14046cf60 -- array container dtor: if data(+0): sub_140ce0ed0(); count(+0x10) = 0; (second clear pass if data still set);
 // sub_140ce0ca0(&count); sub_140ce0f30(this).
-void BSTArray::Destruct_14046cf60() {
+void BSTArray::Destruct_14046cf60() noexcept {
     SKD_FN(14046cf60);
     RefCountedArray* self = (RefCountedArray*)this;
   long long data = (long long)self->entries;  // src: GUESS (medium)
@@ -331,17 +328,17 @@ void BSTArray::Destruct_14046cf60() {
   if (data == 0) {
     count = &self->entryCount;
   } else {
-    try { BSTArrayHeapAllocator_Deallocate(self); } catch (...) { throw; }
+    BSTArrayHeapAllocator_Deallocate(self);
     count = &self->entryCount;
     *count = 0;
     data = (long long)self->entries;
   }
   if (data != 0) {
-    try { BSTArrayHeapAllocator_Deallocate(self); } catch (...) { throw; }
+    BSTArrayHeapAllocator_Deallocate(self);
     *count = 0;
   }
-  try { BSTArrayBase_dtor_e0ca0(count); } catch (...) { throw; }
-  try { BSTArrayHeapAllocator_dtor(self); } catch (...) { throw; }
+  BSTArrayBase_dtor_e0ca0(count);
+  BSTArrayHeapAllocator_dtor(self);
 }
 
 namespace {
@@ -385,33 +382,23 @@ void BSTArray::Destruct_1404de820() noexcept {
     ((Array_1404de820*)this)->~Array_1404de820();
 }
 
+namespace {
+struct BlockPair {
+    Struct_140540f60_record record;
+    __forceinline ~BlockPair() {
+        // the low bit of each pointer is a flag
+        FreeGameBlock((void*)(record.unk10 & ~1ull));
+        FreeGameBlock((void*)(*(unsigned long long*)&record & ~1ull));
+    }
+};
+}
 // sub_140540f60  name: BSTArray::~BSTArray  // src: GUESS (confidence: high) (frees the two blocks of each item of 0x28 bytes, sets the size to 0 and frees the block)
 // sub_140540f60 -- dtor of a dynamic array of 0x28-byte records {ptr@0, ptr@0x10 (tagged low bit)} (count @self+0x10): free both pointers of each record through the
 // MemoryManager (lazy init), then release/clear the array; finishes with a tail call sub_140ce0f30(self).
 // sub_140cde6a0 = MemoryManager::Deallocate (known name, comment only)
-void BSTArray::Destruct_140540f60() {
+void BSTArray::Destruct_140540f60() noexcept {
     SKD_FN(140540f60);
-    clib::BSTArray<void>* self = (clib::BSTArray<void>*)this;
-  Struct_140540f60_record* record = (Struct_140540f60_record*)*(char**)&self->data;  // src: GUESS (medium) first 0x28-byte record of the array
-  unsigned* countPtr = &self->size;  // src: GUESS (high) element count at +0x10
-  if (record != nullptr) {
-    if (*countPtr != 0) {
-      unsigned long long remaining = *countPtr;  // src: GUESS (medium) loop counter
-      do {
-        // low bit of the tagged pointer is a flag, masked off before freeing
-        void* ptr = (void*)(record->unk10 & ~1ull);  // src: GUESS (medium) tagged second pointer
-        EHCALL(MemoryManager::Instance().Deallocate(ptr, 0));
-        ptr = (void*)(*(unsigned long long*)record & ~1ull);  // src: GUESS (medium) first pointer, masked
-        EHCALL(MemoryManager::Instance().Deallocate(ptr, 0));
-        ++record;
-        remaining -= 1;
-      } while (remaining != 0);
-    }
-    EHCALL(BSTArrayHeapAllocator_Deallocate(self));
-    *countPtr = 0;
-  }
-  EHCALL(BSTArrayBase_dtor_e0ca0(countPtr));
-  BSTArrayHeapAllocator_dtor(self);
+    ((bst_item_array::Array<BlockPair>*)this)->~Array();
 }
 
 // sub_140585690  name: BSTArray::~BSTArray  // src: GUESS (confidence: medium) (destroys each 0x2a8-byte element, frees storage, resets count; reads like an array destructor)

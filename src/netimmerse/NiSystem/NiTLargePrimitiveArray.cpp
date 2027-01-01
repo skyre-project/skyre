@@ -20,10 +20,10 @@ NiTLargePrimitiveArray* NiTLargePrimitiveArray::DeletingDtor_TESForm(unsigned in
 
 // sub_140ee9100  name: NiTLargePrimitiveArray<unsigned int>::`scalar deleting destructor'  // src: FO4_PDB (NiTLargePrimitiveArray<unsigned int>::`scalar deleting destructor', vtable sim 0.68)
 // sub_140ee9100 -- scalar deleting destructor of an NiTLargeArray<unsigned>: set vptr, free the data block, delete self (0x20).
-NiTLargePrimitiveArray* NiTLargePrimitiveArray::DeletingDtor_UInt(int flags) {
+NiTLargePrimitiveArray* NiTLargePrimitiveArray::DeletingDtor_UInt(int flags) noexcept {
     SKD_FN(140ee9100);
     ((void**)this)[0] = vtbl_141a470c8;
-    TC(crt_NiFree(((void**)this)[1]));
-    if (flags & 1) TC(operator_delete_sized((void**)this, 0x20));
+    crt_NiFree(((void**)this)[1]);
+    if (flags & 1) operator_delete_sized((void**)this, 0x20);
     return this;
 }

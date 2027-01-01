@@ -16,6 +16,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "alloc_tag_vslot_path_helpers.h"
+#include "array_add_item.h"
 #include "global_names.h"  // global names
 extern "C" void* DAT_1433016a0;
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize) throw(...);  // 140ce0980
@@ -90,51 +91,35 @@ static_assert(sizeof(Struct_140ec3fb0_listHead) == 0x10, "Struct_140ec3fb0_listH
 void FileFinder::Destruct_140eb2f00() noexcept {
     SKD_FN(140eb2f00);
     clib::BSTArray<void>* arr /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
-    try {
-        unsigned remaining = arr->size;  // src: GUESS (medium) loop counter, counts down
-        if (remaining) {
-            unsigned long long byteOff = (unsigned long long)remaining << 3;  // src: GUESS (medium) 8-byte slot offset
-            do {
-                --remaining;
-                byteOff -= 8;
-                void* entry = *(void**)(byteOff + (char*)arr->data);  // src: GUESS (medium) pointer array element
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    try {
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    } catch (...) { throw; }
-                try {
-                    MemoryManager_Instance_cbuffer.Deallocate(entry, false);
-                } catch (...) { throw; }
-                unsigned liveCount = arr->size;  // src: GUESS (medium) count before shift
-                unsigned delta = liveCount - remaining - 1;  // src: GUESS (low) distance to tail
-                unsigned chunk = 1;  // src: GUESS (low)
-                if (delta < chunk) chunk = delta;
-                int chunkCount = chunk;  // src: GUESS (low) elements moved
-                try {
-                    BSTArrayBase_MoveItems(&arr->size, arr->data, remaining, (int)(liveCount - chunk /* src: GUESS (low) */), chunkCount, 8);
-                } catch (...) { throw; }
-                --arr->size;
-            } while (remaining);
-        }
-        FileFinder* head = (FileFinder*)FileFinder_pFinder;  // src: GUESS (medium) global holding self-reference
-        if (head == (void*)arr)
-            head = 0;
-        FileFinder_pFinder = head;
-        if (arr->data) {
-            try {
-                BSTArrayHeapAllocator_Deallocate(arr);
-            } catch (...) { throw; }
-            arr->size = 0;
-        }
-        try {
-            BSTArrayBase_dtor_e0ca0();
-        } catch (...) { throw; }
-        try {
-            BSTArrayHeapAllocator_dtor();
-        } catch (...) { throw; }
-    } catch (...) {
-        throw;
+    unsigned remaining = arr->size;  // src: GUESS (medium) loop counter, counts down
+    if (remaining) {
+        unsigned long long byteOff = (unsigned long long)remaining << 3;  // src: GUESS (medium) 8-byte slot offset
+        do {
+            --remaining;
+            byteOff -= 8;
+            void* entry = *(void**)(byteOff + (char*)arr->data);  // src: GUESS (medium) pointer array element
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+            MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+            unsigned liveCount = arr->size;  // src: GUESS (medium) count before shift
+            unsigned delta = liveCount - remaining - 1;  // src: GUESS (low) distance to tail
+            unsigned chunk = 1;  // src: GUESS (low)
+            if (delta < chunk) chunk = delta;
+            int chunkCount = chunk;  // src: GUESS (low) elements moved
+            BSTArrayBase_MoveItems(&arr->size, arr->data, remaining, (int)(liveCount - chunk /* src: GUESS (low) */), chunkCount, 8);
+            --arr->size;
+        } while (remaining);
     }
+    FileFinder* head = (FileFinder*)FileFinder_pFinder;  // src: GUESS (medium) global holding self-reference
+    if (head == (void*)arr)
+        head = 0;
+    FileFinder_pFinder = head;
+    if (arr->data) {
+        BSTArrayHeapAllocator_Deallocate(arr);
+        arr->size = 0;
+    }
+    BSTArrayBase_dtor_e0ca0();
+    BSTArrayHeapAllocator_dtor();
 }
 
 // sub_140eb3010  name: FileFinder::AccessFile  // src: LE_MAP (?AccessFile@FileFinder@@SA_NPBDW4OpenMode@NiFile@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -330,44 +315,28 @@ copy:
 
 // sub_140eb3b10  name: FileFinder::_AddPath  // src: FO4_PDB (order: between 140eb3600 and 140eb3c60; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 332, here 324)
 // sub_140eb3b10: TLS-tagged path copy with optional trailing '\' appended into a BSTArray<char*> at a1.
-unsigned long long FileFinder::_AddPath(const char* path /* src: GUESS (medium) */) {
+void FileFinder::_AddPath(const char* path /* src: GUESS (medium) */) {
     SKD_FN(140eb3b10);
     clib::BSTArray<void>* pathList /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
-    unsigned long long result;  // src: GUESS (medium) return value, index or TEB pointer
-    char* tebTls = (char*)__readgsqword(0x58);  // src: GUESS (medium) TEB ThreadLocalStoragePointer
-    unsigned* savedFlagPtr = &tls_memContext;  // src: GUESS (low)
-    int savedFlag = *savedFlagPtr;  // src: GUESS (low) old value restored at exit
-    *savedFlagPtr = MC_FILE_SYSTEM;
-    try {
-        result = (unsigned long long)tebTls;
-        if (path) {
-            u64 pathLen = 0xFFFFFFFFFFFFFFFFULL;  // src: GUESS (high) strlen counter
-            u64 pathLenMinus = 0xFFFFFFFFFFFFFFFFULL;  // src: GUESS (high) strlen counter
-            do ++pathLenMinus;
-            while (path[pathLenMinus]);
-            char lastChar = path[pathLenMinus - 1];  // src: GUESS (high) last character of path
-            do ++pathLen;
-            while (path[pathLen]);
-            // Room for the copy plus a '\' when the path does not already end in one.
-            unsigned long long allocSize = (unsigned long long)(lastChar != 0x5C) + 1ULL + pathLen;  // src: GUESS (medium)
-            char* buf = (char*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium)
-            strcpy_s(buf, allocSize, path);
-            if (lastChar != 0x5C)
-                *(short*)(buf + pathLenMinus) = 0x5C;
-            void* allocArgs[2];  // src: GUESS (medium) functor context pair
-            allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            allocArgs[1] = pathList;
-            result = BSTArrayBase_AddUninitialized(&pathList->size, allocArgs, pathList->capacity, 8u);
-            if ((unsigned)result != 0xFFFFFFFFu) {
-                result = (unsigned)result;
-                ((void**)(*(char**)pathList))[(unsigned)result] = buf;
-            }
-        }
-    } catch (...) {
-        throw;
+    AutoMemContext context(MC_FILE_SYSTEM);
+    if (path) {
+        u64 pathLen = 0xFFFFFFFFFFFFFFFFULL;  // src: GUESS (high) strlen counter
+        u64 pathLenMinus = 0xFFFFFFFFFFFFFFFFULL;  // src: GUESS (high) strlen counter
+        do ++pathLenMinus;
+        while (path[pathLenMinus]);
+        char lastChar = path[pathLenMinus - 1];  // src: GUESS (high) last character of path
+        do ++pathLen;
+        while (path[pathLen]);
+        // Room for the copy plus a '\\' when the path does not already end in one.
+        unsigned long long allocSize = (unsigned long long)(lastChar != 0x5C) + 1ULL + pathLen;  // src: GUESS (medium)
+        char* buf = (char*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium)
+        strcpy_s(buf, allocSize, path);
+        if (lastChar != 0x5C)
+            *(short*)(buf + pathLenMinus) = 0x5C;
+        unsigned int index = array_add_item::AddUninitialized(pathList, 8);
+        if (index != array_add_item::kNoMemory)
+            ((char**)pathList->data)[index] = buf;
     }
-    *savedFlagPtr = savedFlag;
-    return result;
 }
 
 // sub_140eb3d00  name: FileFinder::CombineFileNames  // src: FO4_PDB (FileFinder::CombineFileNames, Diaphora partial match (Same constants, ratio 0.808), agrees with candidate rank 1)

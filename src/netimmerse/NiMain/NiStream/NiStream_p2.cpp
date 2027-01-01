@@ -14,6 +14,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/_nested.h"
+#define TC(x) do { try { x; } catch (...) { throw; } } while (0)
 
 namespace {
 // Struct_140ee48e0_Data_arr: the fields this code uses; src: SHAPE (2 accesses, class not known)

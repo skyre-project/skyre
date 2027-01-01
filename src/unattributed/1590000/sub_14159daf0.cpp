@@ -3,26 +3,13 @@
 #include "types/BSMsgDialogSystemUtility.h"
 #include <windows.h>
 #include <stdlib.h>
+#include "function_static.h"
 #include "global_names.h"  // global names
 
-extern "C" char DAT_143699e58[];
-extern "C" int DAT_143699e70;
-extern "C" void BSMsgDialogSystemUtility_AtExit(void);  // 1417c7460
-extern "C" char* BSMsgDialogSystemUtility_ctor(char* obj /* src: GUESS (low) */);  // 14159f420
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-
-extern "C" __declspec(thread) int _Init_thread_epoch;
+extern "C" void BSMsgDialogSystemUtility_dtor(void* obj);  // 14159f400
+extern "C" void BSMsgDialogSystemUtility_ctor(void* obj) throw(...);  // 14159f420
 
 extern "C" BSMsgDialogSystemUtility* sub_14159daf0() throw(...) {
-    if (GetStaticInstance_guard <= _Init_thread_epoch)
-        return (BSMsgDialogSystemUtility*)g_BSMsgDialogSystemUtility;
-    crt_Init_thread_header(&GetStaticInstance_guard);
-    if (GetStaticInstance_guard != -1)
-        return (BSMsgDialogSystemUtility*)g_BSMsgDialogSystemUtility;
-    BSMsgDialogSystemUtility_ctor(g_BSMsgDialogSystemUtility);
-    crt_atexit(BSMsgDialogSystemUtility_AtExit);
-    crt_Init_thread_footer(&GetStaticInstance_guard);
-    return (BSMsgDialogSystemUtility*)g_BSMsgDialogSystemUtility;
+    static StaticObject<0x18, BSMsgDialogSystemUtility_ctor, BSMsgDialogSystemUtility_dtor> utility;
+    return (BSMsgDialogSystemUtility*)&utility;
 }

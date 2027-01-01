@@ -3,6 +3,7 @@
 #include <windows.h>
 #include "types/BGSNamedNodeAttach__DetachPolicy.h"
 #include "types/BGSNamedNodeAttach.h"
+#include "stack_visitor.h"
 #include "global_names.h"  // global names
 struct BSAttachTechniques__BSAttachTechnique;
 
@@ -19,27 +20,17 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // sub_1401f6d80: stores BGSNamedNodeAttach::AttachPolicy vtable into a local and tail-calls the indirect callee (sub_1401f8540) with &local.
 long long BGSNamedNodeAttach::Attach_1401f6d80() {
     SKD_FN(1401f6d80);
-    void** policyVtbl;  // src: GUESS (medium)
-    try {
-        // Policy vtable is passed by address to the indirect callee.
-        policyVtbl = (void**)BGSNamedNodeAttach_AttachPolicy_vftable;
-        return ((long long (*)(void*))BGSNamedNodeAttach_AttachPolicy_vftable_slot1)(&policyVtbl);
-    } catch (...) {
-        throw;
-    }
+    // the policy is passed by address to the callee
+    stack_visitor::NamedNodePolicy policy(BGSNamedNodeAttach_AttachPolicy_vftable);
+    return ((long long (*)(void*) throw(...))BGSNamedNodeAttach_AttachPolicy_vftable_slot1)(&policy);
 }
 
 // sub_1401f6db0  name: BGSNamedNodeAttach::Detach  // src: LE_MAP (?Detach@BGSNamedNodeAttach@@UAE_NABUAttachTechniqueInput@BSAttachTechniques@@@Z, matched by vtable slot 0x2 of BGSNamedNodeAttach)
 // Stores BGSNamedNodeAttach::DetachPolicy vtable into a stack slot and calls through the global dispatch pointer.
 long long BGSNamedNodeAttach::ApplyDetachPolicy() {
     SKD_FN(1401f6db0);
-    try {
-        // Stack copy of the policy vtable pointer; its address is passed to the dispatcher.
-        void* policyVtbl = BGSNamedNodeAttach_DetachPolicy_vftable;  // src: GUESS (medium) (global holds DetachPolicy vtable)
-        return BGSNamedNodeAttach_DetachPolicy_vftable_slot1(&policyVtbl);
-    } catch (...) {
-        throw;
-    }
+    stack_visitor::NamedNodePolicy policy(BGSNamedNodeAttach_DetachPolicy_vftable);
+    return ((long long (*)(void*) throw(...))BGSNamedNodeAttach_DetachPolicy_vftable_slot1)(&policy);
 }
 
 // sub_1401f7da0  name: BGSNamedNodeAttach::~BGSNamedNodeAttach  // src: GUESS (confidence: high) (calls base dtor sub_140fe0250, then frees self via sub_1415a743cself, 8 when flags&1 is set)

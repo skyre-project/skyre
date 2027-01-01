@@ -5,6 +5,7 @@
 #include "types/BSSoundMessage.h"
 #include "types/BSGameSound.h"
 #include "types/BSAudioManager.h"
+#include "sound_message.h"
 #include "types/NiAVObject.h"
 #include "mem_ref_release_rwlock_read_spin.h"
 #include <windows.h>
@@ -100,7 +101,7 @@ extern "C" void AppendNodeToList_d4e30(void* chan, void* node);  // 140cd4e30
 // ctor sub_140ce0970 / dtor sub_140ce0ca0). *out = {-1, 0, 0}. If obj->vfunc[1](obj, &rec) succeeds: id = ++DAT_143273924
 // (interlocked), h = DAT_143273938->vfunc[3](&rec); if h: h->+0x50 = merge(rec flags, `flags`), h->+0x4c = id,
 // sub_140cd2ee0(h,&rec), sub_140cd4400(id, rec.flags, &DAT_143273950, this+0x58),
-// sub_140ccd1a0((BSAudioManager*)this, 0x19, id, 0, h, &nullref, &DAT_14331c458); *out = {id,0,0}; result true. Compile: -EHs (RAII tag/rec guards).
+// sub_140ccd1a0((BSAudioManager*)this, 0x19, id, 0, h, &nullref, &DAT_14331c458); *out = {id,0,0}; result true.
 bool BSAudioManager::GetSoundHandle(int* out /* src: GUESS (high) */, void* obj__p, unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140ccb320);
     Obj140ccb320* obj /* src: GUESS (high) */ = (Obj140ccb320*)obj__p;
@@ -132,8 +133,7 @@ bool BSAudioManager::GetSoundHandle(int* out /* src: GUESS (high) */, void* obj_
             h->soundID = id;
             ApplyResolutionToGameSound(h, rec);
             SetInitialMapEntry(h->soundID, ((Struct_140ccb320_rec*)rec)->soundFlags, StateMapRWLock, &this->stateMap);
-            Opaque_140ccb320_nullref* nullref = 0;  // src: GUESS (medium)
-            this->ComposeMessage(0x19, h->soundID, 0, h, (NiAVObject**)&nullref, (int*)NiPoint3_ZERO);
+            sound_message::Post(this, 0x19, h->soundID, 0, h);
             out[0] = h->soundID;
             ((Struct_140ccb320_out*)out)->unk04 = 0;
             out[2] = 0;
@@ -147,7 +147,7 @@ bool BSAudioManager::GetSoundHandle(int* out /* src: GUESS (high) */, void* obj_
 // sub_140ccd1a0 -- enqueue a 0x40-byte request record into one of the owner's channels, under the global recursive lock
 // (DAT_143273958 {owner, count}; enter sub_1401b4d80, leave inlined): only when (this->+0x16c & 1) or (kind-1) < 2.
 // node = sub_140ccfe00(this, 0); fill {kind, a, b, ptr5 @+0x10, ref-counted *p6 @+0x18 (refcount at +8), 3 floats from *p7 @+0x20,
-// zero @+0x30/+0x38}; sub_140cd4e30(this->channel[*this], node). Compile: -EHs.
+// zero @+0x30/+0x38}; sub_140cd4e30(this->channel[*this], node).
 void BSAudioManager::ComposeMessage(int kind /* src: GUESS (medium) */, int valueA /* src: GUESS (low) */, int valueB /* src: GUESS (low) */, void* payload /* src: GUESS (low) */, NiAVObject** payloadRef /* src: COMMONLIB (NiPointer<NiAVObject> a_spData, passed by address) */, int* vec /* src: GUESS (medium) */) {
     SKD_FN(140ccd1a0);
     // the 0x16c byte is read as a raw byte; the record is only queued for flagged managers or kinds 1..2
@@ -177,10 +177,5 @@ void BSAudioManager::ComposeMessage(int kind /* src: GUESS (medium) */, int valu
 // sub_140cd0db0: forwards to sub_140ccd1a0 with kind 0x10 and a zeroed out-slot.
 void BSAudioManager::RefreshAllSounds() {
     SKD_FN(140cd0db0);
-    NiAVObject* outValue = 0;  // src: GUESS (medium) out-slot zeroed before the call
-    try {
-        this->ComposeMessage(0x10, 0, 0, 0, &outValue, (int*)NiPoint3_ZERO);
-    } catch (...) {
-        throw;
-    }
+    sound_message::Post(this, 0x10, 0, 0, 0);
 }

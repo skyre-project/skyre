@@ -32,7 +32,7 @@
 #include "types/IMovementState.h"
 #include "win_macro_names.h"
 #include "skd_ints.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "null_movement_objects.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
 #include "second_base.h"
@@ -244,53 +244,12 @@ struct Struct_1411d3da0_block {
 static_assert(sizeof(Struct_1411d3da0_block) == 0x30, "Struct_1411d3da0_block layout");
 }
 
-namespace {
-// Struct_1411d3920_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411d3920_self {
-    unsigned char _pad_0[0x10];
-    void* unk10;  // 10
-    unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
-    unsigned char _pad_24[0xC];
-    int unk30;  // 30
-    unsigned char _pad_34[0x4];
-    void* unk38;                        // 38
-    void* unk40;                        // 40
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    void* unk60;                        // 60
-};
-static_assert(sizeof(Struct_1411d3920_self) == 0x68, "Struct_1411d3920_self layout");
-}
-
-namespace {
-// Struct_1411d3ad0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411d3ad0_self {
-    unsigned char _pad_0[0x30];
-    int unk30;  // 30
-    unsigned char _pad_34[0x4];
-    void* unk38;  // 38
-    unsigned char _pad_40[0x8];
-    void* unk48;                        // 48
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    void* unk60;                        // 60
-};
-static_assert(sizeof(Struct_1411d3ad0_self) == 0x68, "Struct_1411d3ad0_self layout");
-}
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" unsigned int* BSReadWriteLock_ctor(unsigned int* p);  // 140ce3230
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_1417b6100(void);
 extern "C" char DAT_141abece0[];
 extern "C" char DAT_141abed78[];
 extern "C" char DAT_141abeda8[];
-extern "C" char DAT_141abee98[];
-extern "C" int DAT_14369a278;
-extern "C" int DAT_1433509b8;
-extern "C" void* DAT_1433509b0;
 extern "C" char DAT_143350980[];
 extern "C" char DAT_143350988[];
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
@@ -631,12 +590,6 @@ extern "C" char* DAT_1433509a0;
 extern "C" int DAT_1433509a8;
 extern "C" void dtor_1417b6110(void);
 namespace {
-struct Pin {
-    char** p;
-    __forceinline ~Pin() {}
-};
-}
-namespace {
 // Struct_1411d5690_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d5690_p {
     unsigned int capacity;  // 00  src: GUESS (low)
@@ -689,15 +642,7 @@ MovementPathManagerArbiter* MovementPathManagerArbiter::Construct() {
     BSReadWriteLock_ctor((unsigned int*)&this->lock);
     this->myID = 0;
     // Lazy one-time init of the null-tracker singleton
-    if (MovementPathManagerArbiter_ctor_d31c0_guard > *(int*)(*(char**)(__readgsqword(0x58) + g_tls_index * 8) + 0x2A08)) {
-        crt_Init_thread_header(&MovementPathManagerArbiter_ctor_d31c0_guard);
-        if (MovementPathManagerArbiter_ctor_d31c0_guard == -1) {
-            g_MovementPathManagerNullTracker = MovementPathManagerNullTracker_vftable;
-            crt_atexit(dtor_1417b6100);
-            crt_Init_thread_footer(&MovementPathManagerArbiter_ctor_d31c0_guard);
-        }
-    }
-    this->dataTracker = (MovementPathManagerNullTracker*)&g_MovementPathManagerNullTracker;
+    this->dataTracker = (MovementPathManagerNullTracker*)GetNullPathManagerTracker();
     return this;
 }
 

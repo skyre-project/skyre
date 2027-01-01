@@ -64,7 +64,7 @@ struct BGSProcedureTreeBranch : public BGSProcedureTreeConditionalItem {
     unsigned char _pad_2C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSProcedureTreeBranch* Construct();           // sub_140456a90
+    __declspec(noinline) BGSProcedureTreeBranch* Construct();           // sub_140456a90
     SKD_METHOD long long DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);         // sub_140458eb0
     __declspec(noinline) void** Destruct();                       // sub_14048a880
 };

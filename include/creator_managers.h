@@ -73,6 +73,12 @@ extern "C" void MovementAgent_RegisterSaveType(char number, const void* name) th
 extern "C" void MovementArbiter_RegisterSaveType(char number, const void* name) throw(...);  // 141220970
 extern "C" void* BSTSingletonImplicit_QInstance_0dc90();  // 14080dc90: the manager of CombatObjects
 
+extern "C" char DAT_1420b0f08[], DAT_1420d45e0[], DAT_1420d45e4[], DAT_1420b10a8[];
+extern "C" void SKD_BY_ADDRESS(140449590)(void* map);
+extern "C" void SKD_BY_ADDRESS(141220410)(void* map);
+extern "C" void SKD_BY_ADDRESS(141220c10)(void* map);
+extern "C" void SKD_BY_ADDRESS(140456e00)(void* map);
+
 namespace creator_managers {
 
 // BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>
@@ -119,6 +125,14 @@ typedef auto_register::Manager<auto_register::StaticHashMap<0xc0, AutoRegisterCr
 typedef auto_register::Manager<auto_register::StaticHashMap<0x600, BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IBSTCreator_MovementMessage_static_data, sub_14079a2f0, BSTScatterTable_Insert_a6be0>> MovementMessages;
 // 64 creators by class number, for the classes of MovementParameters
 typedef auto_register::Manager<auto_register::StaticHashMap<0x600, ResolveHashedRefObject_static_data, sub_140792d50, HashTable_Insert>> MovementParameterTypes;
+// BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16>
+typedef auto_register::Manager<auto_register::StaticHashMap<0x180, DAT_1420b0f08, SKD_BY_ADDRESS(140449590), nullptr>> WorldLocations;
+// the types of movement agents, which MovementAgent::GetTypeFromSaveType searches
+typedef auto_register::Manager<auto_register::StaticHashMap<0x300, DAT_1420d45e0, SKD_BY_ADDRESS(141220410), nullptr>> AgentTypes;
+// src: GUESS (confidence: low) a small map of the same kind in the movement code
+typedef auto_register::Manager<auto_register::StaticHashMap<0xc0, DAT_1420d45e4, SKD_BY_ADDRESS(141220c10), nullptr>> ArbiterTypes;
+// BSTFactoryManager<BSFixedString, ...>, 256 creators, used by the procedures of AI packages  src: GUESS (confidence: low)
+typedef auto_register::Manager<auto_register::StaticHashMap<0x1800, DAT_1420b10a8, SKD_BY_ADDRESS(140456e00), nullptr>> ProcedureStates;
 
 // The number that stands for the class in saved games.
 __forceinline void SetMovementAgentSaveNumber(char number, const void* name) noexcept { MovementAgent_RegisterSaveType(number, name); }

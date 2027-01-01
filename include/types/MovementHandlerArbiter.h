@@ -82,7 +82,7 @@ struct MovementHandlerArbiter : public MovementArbiter {
     SKD_METHOD void* Construct();                       // sub_141223630
     SKD_METHOD void Destruct();                         // sub_141223780
     SKD_METHOD int RefreshActiveHandlerState();         // sub_141223930
-    SKD_METHOD void Init(BSPathingStreamSimpleBufferRead* query /* src: GUESS (low) */);                   // sub_141223960
+    __declspec(noinline) void Init(BSPathingStreamSimpleBufferRead* query /* src: GUESS (low) */);                   // sub_141223960
     SKD_METHOD __int64 UpdateSmallDelta(unsigned* src /* src: GUESS (medium) */); // sub_141223aa0
     SKD_METHOD void* UpdateLargeDelta(Opaque_141223b80_srcVec* srcVec /* src: GUESS (low) */);   // sub_141223b80
     SKD_METHOD bool AddAgent(void** holder /* src: GUESS (high) */);      // sub_141223be0

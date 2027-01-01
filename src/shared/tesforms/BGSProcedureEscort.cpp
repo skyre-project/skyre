@@ -32,6 +32,7 @@
 #include "types/TESObjectREFR.h"
 #include "types/ActorState.h"
 #include "types/TESPackage.h"
+#include "procedure_name.h"
 #include "global_names.h"  // global names
 #include "types/BGSProcedureBase.h"
 #include <new>
@@ -162,9 +163,7 @@ extern "C" char DAT_1418cab40[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // Opaque_140465730_factoryArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140465730_factoryArg;
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" char DAT_1431ec758[];
 extern "C" char DAT_1418cad40[];
 namespace {
@@ -716,11 +715,7 @@ BGSProcedureEscort* BGSProcedureEscort::DeletingDtor(unsigned int flags /* src: 
 // static
 void BGSProcedureEscort::InitSDM() {
     SKD_FN(140465730);
-    {
-        StrTmp t;
-        char* escortName = (char*)BSFixedString_ctor_b0f90(&t.p, "Escort");  // src: GUESS (medium)
-        BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureEscortParamTypes_ProcedureTypeName, escortName);
-    }
+    SetProcedureName(BGSProcedureTyped_BGSProcedureBase_kProcedureEscortParamTypes_ProcedureTypeName, "Escort");
     static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureEscortParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_7);
 }
 

@@ -7,14 +7,22 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_141a23ca8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" int DAT_14369a278;
-extern "C" int DAT_1432765b8;
-extern "C" char DAT_1432764f0[];
-extern "C" void BSWin32GamerProfile_dtor_b1330(void);
-extern "C" void BSGamerProfile_ctor(void* self);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
+extern "C" void BSGamerProfile_ctor(void* self) throw(...);  // 140d02dc0
+extern "C" void sub_140d028f0(void* self);  // BSGamerProfile::~BSGamerProfile
+
+namespace {
+struct StaticProfile {  // the profile as a static object
+    alignas(8) unsigned char bytes[0xC8];
+    __forceinline StaticProfile() {
+        BSGamerProfile_ctor(this);
+        *(void**)bytes = BSWin32GamerProfile_vftable;
+    }
+    __forceinline ~StaticProfile() {
+        *(void**)bytes = BSWin32GamerProfile_vftable;
+        sub_140d028f0(this);
+    }
+};
+}
 
 // sub_140cfad30  name: BSWin32GamerProfile::~BSWin32GamerProfile  // src: GUESS (confidence: high) (sets vtable, calls base dtor, conditionally frees 0xc8-byte object via flag bit 0)
 // BSWin32GamerProfile scalar deleting dtor: set vtable, base dtor, optional sized delete(0xc8).
@@ -33,17 +41,6 @@ BSWin32GamerProfile* BSWin32GamerProfile::DeletingDtor(unsigned int flags /* src
 // static
 long long* BSWin32GamerProfile::GetSingleton() {
     SKD_FN(140cfac80);
-    // Fast path: the guard is already past init for this thread's TLS slot.
-    if (BSWin32GamerProfile_GetSingleton_guard <= *(int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned)g_tls_index * 8) + 0x2a08))
-        return (long long*)&g_BSWin32GamerProfile;
-    crt_Init_thread_header(&BSWin32GamerProfile_GetSingleton_guard);
-    // Another thread finished initialising while we waited on the guard.
-    if (BSWin32GamerProfile_GetSingleton_guard != -1)
-        return (long long*)&g_BSWin32GamerProfile;
-    BSGamerProfile_ctor(&g_BSWin32GamerProfile);
-    *(void**)&g_BSWin32GamerProfile = BSWin32GamerProfile_vftable;
-    // Register the destructor with atexit before releasing the guard.
-    crt_atexit(BSWin32GamerProfile_dtor_b1330);
-    crt_Init_thread_footer(&BSWin32GamerProfile_GetSingleton_guard);
-    return (long long*)&g_BSWin32GamerProfile;
+    static StaticProfile profile;
+    return (long long*)profile.bytes;
 }

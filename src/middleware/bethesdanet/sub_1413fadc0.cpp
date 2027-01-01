@@ -65,55 +65,54 @@ struct Struct_1413fadc0_o2 {
 static_assert(sizeof(Struct_1413fadc0_o2) == 0x49, "Struct_1413fadc0_o2 layout");
 }
 
-extern "C" void FixedString_FixedString_Move_0c6e0(char* dst, char* src);  // 14130c6e0
-extern "C" void bnet_FixedVector_unsigned_int_FixedVector_Move(char* dst, char* src);  // 1413fa3f0
-extern "C" void FixedString_Append_59dd0(char* dst, char* srcData, long long len);  // 141259dd0
-extern "C" void FixedString_FixedString_Move_f9910(char* dst, char* src);  // 1413f9910
-extern "C" void FixedString_FixedString_Move_f9700(char* dst, char* src);  // 1413f9700
-extern "C" void FixedString_FixedString_Move_7c470(char* dst, char* src);  // 14137c470
-extern "C" void bnet_FixedVector_0x48_FixedVector_Move(char* dst, char* src);  // 1413f9c80
-extern "C" void bnet_FixedVector_0xA0_FixedVector_Move(char* dst, char* src);  // 1413f9ed0
-extern "C" void bnet_FixedVector_FixedVector_Move_f9db0(char* dst, char* src);  // 1413f9db0
-extern "C" void bnet_FixedVector_unsigned_int64_FixedVector_Move(char* dst, char* src);  // 1413fa300
-extern "C" void bnet_Mods_MediaInfo_MediaInfo_Move(char* dst, char* src);  // 1413fb480
-extern "C" void FixedString_FixedString_Move_f99c0(char* dst, char* src);  // 1413f99c0
-extern "C" void bnet_FixedVector_FixedVector_Move_fa000(char* dst, char* src);  // 1413fa000
+extern "C" void FixedString_FixedString_Move_0c6e0(char* dst, char* src) throw(...);  // 14130c6e0
+extern "C" void bnet_FixedVector_unsigned_int_FixedVector_Move(char* dst, char* src) throw(...);  // 1413fa3f0
+extern "C" void FixedString_Append_59dd0(char* dst, char* srcData, long long len) throw(...);  // 141259dd0
+extern "C" void FixedString_FixedString_Move_f9910(char* dst, char* src) throw(...);  // 1413f9910
+extern "C" void FixedString_FixedString_Move_f9700(char* dst, char* src) throw(...);  // 1413f9700
+extern "C" void FixedString_FixedString_Move_7c470(char* dst, char* src) throw(...);  // 14137c470
+extern "C" void bnet_FixedVector_0x48_FixedVector_Move(char* dst, char* src) throw(...);  // 1413f9c80
+extern "C" void bnet_FixedVector_0xA0_FixedVector_Move(char* dst, char* src) throw(...);  // 1413f9ed0
+extern "C" void bnet_FixedVector_FixedVector_Move_f9db0(char* dst, char* src) throw(...);  // 1413f9db0
+extern "C" void bnet_FixedVector_unsigned_int64_FixedVector_Move(char* dst, char* src) throw(...);  // 1413fa300
+extern "C" void bnet_Mods_MediaInfo_MediaInfo_Move(char* dst, char* src) throw(...);  // 1413fb480
+extern "C" void FixedString_FixedString_Move_f99c0(char* dst, char* src) throw(...);  // 1413f99c0
+extern "C" void bnet_FixedVector_FixedVector_Move_fa000(char* dst, char* src) throw(...);  // 1413fa000
 
-#define EHCALL(x) try { x; } catch (...) { throw; }
 #define Q(off) (*(unsigned long long*)(dst /* src: GUESS (medium) */ + (off)) = *(unsigned long long*)(src /* src: GUESS (medium) */ + (off)))
 #define B(off) (*(unsigned char*)(dst /* src: GUESS (medium) */ + (off)) = *(unsigned char*)(src /* src: GUESS (medium) */ + (off)))
 
-extern "C" char* sub_1413fadc0(char* dst /* src: GUESS (medium) */, char* src /* src: GUESS (medium) */) {
-    EHCALL(FixedString_FixedString_Move_0c6e0(dst, src));
+extern "C" char* sub_1413fadc0(char* dst /* src: GUESS (medium) */, char* src /* src: GUESS (medium) */) noexcept {
+    FixedString_FixedString_Move_0c6e0(dst, src);
     Q(0x48);
     Q(0x50);
     ((Struct_1413fadc0_a1*)dst)->unk58 = ((Struct_1413fadc0_a2*)src)->unk58;
-    EHCALL(bnet_FixedVector_unsigned_int_FixedVector_Move(dst + 0x60, src + 0x60));
+    bnet_FixedVector_unsigned_int_FixedVector_Move(dst + 0x60, src + 0x60);
     char* c8 = dst + 0xC8;
     ((Struct_1413fadc0_c8*)c8)->unk08 = 0;
     ((Struct_1413fadc0_c8*)c8)->unk10 = 0;
-    EHCALL(FixedString_Append_59dd0(c8, src + 0xD8, ((Struct_1413fadc0_a2*)src)->textLength));
+    FixedString_Append_59dd0(c8, src + 0xD8, ((Struct_1413fadc0_a2*)src)->textLength);
     ((Struct_1413fadc0_a2*)src)->textLength = 0;
     ((Struct_1413fadc0_a2*)src)->inlineText = 0;
-    EHCALL(FixedString_FixedString_Move_f9910(dst + 0x1D8, src + 0x1D8));
-    EHCALL(FixedString_FixedString_Move_f9700(dst + 0x238, src + 0x238));
-    EHCALL(FixedString_FixedString_Move_f9700(dst + 0x358, src + 0x358));
-    EHCALL(FixedString_FixedString_Move_f9910(dst + 0x478, src + 0x478));
-    EHCALL(FixedString_FixedString_Move_f9700(dst + 0x4D8, src + 0x4D8));
-    EHCALL(FixedString_FixedString_Move_7c470(dst + 0x5F8, src + 0x5F8));
+    FixedString_FixedString_Move_f9910(dst + 0x1D8, src + 0x1D8);
+    FixedString_FixedString_Move_f9700(dst + 0x238, src + 0x238);
+    FixedString_FixedString_Move_f9700(dst + 0x358, src + 0x358);
+    FixedString_FixedString_Move_f9910(dst + 0x478, src + 0x478);
+    FixedString_FixedString_Move_f9700(dst + 0x4D8, src + 0x4D8);
+    FixedString_FixedString_Move_7c470(dst + 0x5F8, src + 0x5F8);
     Q(0x658);
-    EHCALL(FixedString_FixedString_Move_0c6e0(dst + 0x660, src + 0x660));
-    EHCALL(FixedString_FixedString_Move_0c6e0(dst + 0x6A8, src + 0x6A8));
+    FixedString_FixedString_Move_0c6e0(dst + 0x660, src + 0x660);
+    FixedString_FixedString_Move_0c6e0(dst + 0x6A8, src + 0x6A8);
     Struct_1413fadc0_o1* o1 = (Struct_1413fadc0_o1*)(dst + 0x6F0);
     o1->hasText = ((Struct_1413fadc0_a2*)src)->unk738;
     if (((Struct_1413fadc0_a2*)src)->unk738) {
-        EHCALL(FixedString_FixedString_Move_0c6e0(dst + 0x6F0, src + 0x6F0));
+        FixedString_FixedString_Move_0c6e0(dst + 0x6F0, src + 0x6F0);
         ((Struct_1413fadc0_a2*)src)->unk738 = 0;
     }
     Struct_1413fadc0_o2* o2 = (Struct_1413fadc0_o2*)(dst + 0x740);
     o2->hasText = ((Struct_1413fadc0_a2*)src)->unk788;
     if (((Struct_1413fadc0_a2*)src)->unk788) {
-        EHCALL(FixedString_FixedString_Move_0c6e0(dst + 0x740, src + 0x740));
+        FixedString_FixedString_Move_0c6e0(dst + 0x740, src + 0x740);
         ((Struct_1413fadc0_a2*)src)->unk788 = 0;
     }
     Q(0x790);
@@ -146,15 +145,15 @@ extern "C" char* sub_1413fadc0(char* dst /* src: GUESS (medium) */, char* src /*
     B(0x7CE);
     B(0x7CF);
     B(0x7D0);
-    EHCALL(bnet_FixedVector_0x48_FixedVector_Move(dst + 0x7D8, src + 0x7D8));
-    EHCALL(bnet_FixedVector_0xA0_FixedVector_Move(dst + 0x918, src + 0x918));
-    EHCALL(bnet_FixedVector_FixedVector_Move_f9db0(dst + 0xBB8, src + 0xBB8));
-    EHCALL(bnet_FixedVector_unsigned_int64_FixedVector_Move(dst + 0xD58, src + 0xD58));
-    EHCALL(bnet_Mods_MediaInfo_MediaInfo_Move(dst + 0xDC0, src + 0xDC0));
+    bnet_FixedVector_0x48_FixedVector_Move(dst + 0x7D8, src + 0x7D8);
+    bnet_FixedVector_0xA0_FixedVector_Move(dst + 0x918, src + 0x918);
+    bnet_FixedVector_FixedVector_Move_f9db0(dst + 0xBB8, src + 0xBB8);
+    bnet_FixedVector_unsigned_int64_FixedVector_Move(dst + 0xD58, src + 0xD58);
+    bnet_Mods_MediaInfo_MediaInfo_Move(dst + 0xDC0, src + 0xDC0);
     Q(0x1368);
     Q(0x1370);
-    EHCALL(FixedString_FixedString_Move_f99c0(dst + 0x1378, src + 0x1378));
-    EHCALL(bnet_FixedVector_FixedVector_Move_fa000(dst + 0x1418, src + 0x1418));
+    FixedString_FixedString_Move_f99c0(dst + 0x1378, src + 0x1378);
+    bnet_FixedVector_FixedVector_Move_fa000(dst + 0x1418, src + 0x1418);
     __m128i* cursor = (__m128i*)(dst + 0x5438);
     const __m128i* srcCursor = (const __m128i*)(src + 0x5438);
     long long remaining = 6;

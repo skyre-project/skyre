@@ -12,8 +12,7 @@
 #include "free_global_block.h"
 #include <intrin.h>
 extern "C" char desc_141b58020[];
-extern "C" void* BSFixedString_ctor_b0f90(void*, const char*);
-#define EHCALL(x) try { x; } catch (...) { throw; }
+extern "C" void* BSFixedString_ctor_b0f90(void*, const char*) throw(...);
 namespace {
 // Struct_1406e2d40_keyIndex: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406e2d40_keyIndex {
@@ -99,16 +98,28 @@ namespace {
 struct Rec_1406e3860 { unsigned a, b, c; };
 }
 
+namespace {
+// A list of actor values: a byte for each, kept as a string.
+struct ActorValueString {
+    char* text;
+    __forceinline ActorValueString() { BSFixedString_ctor_b0f90(&text, desc_141b58020); }
+    __forceinline ~ActorValueString() { BSFixedString_Release(&text); }
+};
+// The two lists and the values that belong to them.
+struct ValueLists {
+    ActorValueString baseActorValues;
+    void* baseValues;
+    ActorValueString modifiedActorValues;
+    void* modifiers;
+    __forceinline ValueLists() : baseValues(nullptr), modifiers(nullptr) {}
+};
+}
+
 // sub_1406e2b60  name: ActorValueStorage::ActorValueStorage  // src: FO4_PDB (??0ActorValueStorage@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 10.6)
 void* ActorValueStorage::Construct_1406e2b60() {
     SKD_FN(1406e2b60);
-    ActorValueStorage* self /* src: GUESS (medium) */ = (ActorValueStorage*)this;
-  // two BSFixedString-sized slots, each initialised via detail::BSFixedString::ctor
-  EHCALL(BSFixedString_ctor_b0f90(self, desc_141b58020));  // src: GUESS (low)
-  self->baseValues = nullptr;
-  EHCALL(BSFixedString_ctor_b0f90(&self->unk10, desc_141b58020));  // src: GUESS (low)
-  self->modifiers = nullptr;
-  return self;  // src: GUESS (low)
+    ((ValueLists*)this)->ValueLists::ValueLists();
+    return this;
 }
 
 // sub_1406e2d40  name: ActorValueStorage::GetBaseActorValue  // src: FO4_PDB (?GetBaseActorValue@ActorValueStorage@@QEBAMAEBVActorValueInfo@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 10.5, 2.1 above the next one)

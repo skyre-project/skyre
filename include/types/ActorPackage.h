@@ -32,7 +32,7 @@ struct ActorPackage {
     SKD_METHOD long long SaveGame(BGSSaveFormBuffer* archive /* src: GUESS (medium) */); // sub_1406e0680
     SKD_METHOD unsigned int ApplyFlagOverrides(void* mask__p); // sub_1406e0db0
     SKD_METHOD char* Construct_1406e01a0();             // sub_1406e01a0
-    SKD_METHOD void ResetAndReleaseHeldObject();        // sub_1406e01d0
+    __declspec(noinline) void ResetAndReleaseHeldObject() noexcept;        // sub_1406e01d0
     SKD_METHOD void* GetProcedureExecState();           // sub_1406e0620
     SKD_METHOD void SetProcedureExecState();            // sub_1406e0640
 

@@ -46,7 +46,7 @@ extern "C" void* BSScript_Variable_FromArray(void* self, void* out);  // 141490a
 extern "C" long long BSScript_Variable_FromString(void* self, void* p);  // 1414906d0
 struct Variant;
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
-extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
+extern "C" void BSScript_Variable_Cleanup(void* v) throw(...);  // 141491a00
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TagScope {
@@ -209,7 +209,7 @@ __forceinline bool var_is_array(const unsigned* v) {
 extern "C" void __cdecl _Init_thread_header(int* guard);
 extern "C" void __cdecl _Init_thread_footer(int* guard);
 extern "C" void __cdecl _Init_thread_abort(int* guard);
-extern "C" int atexit(void(__cdecl*)(void));
+extern "C" int atexit(void(__cdecl*)(void)) throw(...);
 extern "C" void dtor_1417c0450(void);
 extern "C" extern int DAT_1433d37a0;  // thread-safe static guard
 extern "C" extern char DAT_1433d3798[];  // fallback object
@@ -743,12 +743,10 @@ copy:
 
 // sub_140340550  name: BSScript::Variable::~Variable  // src: GUESS (confidence: high) (calls BSScript::Variable::Cleanup)
 // sub_140340550 -- tiny EH-framed wrapper (atexit-dtor style): calls sub_141491a00 (args pass-through, none in Ghidra view)
-void BSScript__Variable::Destruct_140340550() {
+void BSScript__Variable::Destruct_140340550() noexcept {
     SKD_FN(140340550);
     BSScript__Variable* arg /* src: GUESS (low) */ = this;
-    try {
-        BSScript_Variable_Cleanup(arg);
-    } catch (...) { throw; }
+    BSScript_Variable_Cleanup(arg);
 }
 
 // sub_141490780  name: BSScript::Variable::AsObjectReference  // src: LE_MAP (matched by hand, confidence: medium: body, callers; BSScript::Variable::AsObjectReference: the functions of BSScriptVariable.obj have the same order in the exe; gives the value of an object variable, else a static null reference)

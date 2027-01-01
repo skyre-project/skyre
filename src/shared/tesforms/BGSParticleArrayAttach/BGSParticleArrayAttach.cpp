@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "crt_static_once.h"
 #include "types/_nested.h"
+#include "attach_technique_statics.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -97,13 +98,6 @@ extern "C" __declspec(dllimport) char* strtok_s(char* s, const char* delim, char
 extern "C" void BSAttachTechniques_BSAttachTechnique_dtor(void** a);  // 140fe0250
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct BGSParticleArrayAttach;
-extern "C" char BSAttachTechniques_Register(const clib::BSFixedString* name, BGSParticleArrayAttach* technique);  // 140fe0290
-extern "C" void BGSParticleArrayAttach_AtExit();  // 1417417d0
-extern "C" void AtExit_BSFixedString_41740();  // 141741740
-extern "C" int DAT_1421a3da0;
-extern "C" char DAT_142079198[];
-extern "C" int DAT_1421a3db0;
-extern "C" clib::BSFixedString DAT_1421a3da8;
 // Find first index whose qword entry equals *(a1+0x10) in global array; return found.
 namespace {
 // Struct_1401f6af0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -207,12 +201,7 @@ long long BGSParticleArrayAttach::DeletingDtor(unsigned int flags /* src: GUESS 
 // static
 char BGSParticleArrayAttach::Instantiate() {
     SKD_FN(1401f6b50);
-    InitStaticOnce(&BGSParticleArrayAttach_Instantiate_guard, [] { crt_atexit(BGSParticleArrayAttach_AtExit); });
-    InitStaticOnce(&BGSParticleArrayAttach_Instantiate_guard_2, [] {
-        ((char** (*)(clib::BSFixedString* string, const char* text))BSFixedString_ctor_b0f90)(&g_strPArrayOnHand, "PArrayOnHand");
-        crt_atexit(AtExit_BSFixedString_41740);
-    });
-    return BSAttachTechniques_Register(&g_strPArrayOnHand, (BGSParticleArrayAttach*)g_BGSParticleArrayAttach);
+    return attach_technique::InstantiateParticleArray();
 }
 
 // sub_1401f6af0  name: BGSParticleArrayAttach::IsExcluded  // src: FO4_PDB (BGSParticleArrayAttach::IsExcluded, Diaphora partial match (Local affinity, ratio 0.766), agrees with candidate rank 1)

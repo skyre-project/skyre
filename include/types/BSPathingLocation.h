@@ -18,7 +18,7 @@ struct BSPathingLocation {
     SKD_METHOD void* SetLocationAndCell(int* arLocation /* name src: FO4_PDB */, void** aspCell /* name src: FO4_PDB */); // sub_1411b6cf0
     SKD_METHOD void* Construct_1411b65c0();             // sub_1411b65c0
     SKD_METHOD BSPathingLocation* Construct_1411b6600(const BSPathingLocation* src); // sub_1411b6600
-    SKD_METHOD BSPathingLocation* ctor(clib::NiPoint3* arLocation /* name src: FO4_PDB */, BSPathingCell** aspCell /* name src: FO4_PDB */); // sub_1411b6810
+    __declspec(noinline) BSPathingLocation* ctor(clib::NiPoint3* arLocation /* name src: FO4_PDB */, BSPathingCell** aspCell /* name src: FO4_PDB */); // sub_1411b6810
     SKD_METHOD char* Construct_1411b68b0(unsigned* srcData /* src: GUESS (medium) */, void* target__p); // sub_1411b68b0
     SKD_METHOD char* Construct_1411b6900(unsigned* src /* src: GUESS (medium) */, Struct_141208400* owner /* src: GUESS (medium) */, unsigned short handleFlags /* src: GUESS (low) */); // sub_1411b6900
     SKD_METHOD unsigned * Construct_1411b6950(unsigned *point /* src: GUESS (medium) */, void* context__p, long long worldspace /* src: GUESS (low) */); // sub_1411b6950

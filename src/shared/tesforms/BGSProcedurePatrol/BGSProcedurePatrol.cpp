@@ -51,7 +51,6 @@
 #include "types/BGSIdleCollection.h"
 #include "types/PlayerCharacter.h"
 #include "types/BGSPackageDataList.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/_nested.h"
 #include "types/IProcedureTreeExecState.h"
 #include "types/BGSProcedureUseIdleMarkerExecState.h"
@@ -304,6 +303,8 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 extern "C" unsigned char PatrolActorPackageData_Init(char* self, TESObjectREFR* refr, int* a3, unsigned char a4, char runRoute, unsigned char a6);  // 1407bc200
 #include "skd_ints.h"
+#include "procedure_name.h"
+#include "procedure_creator.h"
 #include "global_names.h"  // global names
 #include "creator_managers.h"
 struct PackageProcedureNodeState;
@@ -476,7 +477,7 @@ extern "C" void PathingLockData_dtor(char* s);  // 1404e2550
 extern "C" void Actor_ClearPath(Actor* self);  // 1406a61f0
 extern "C" void Actor_WarpActorAndFollowers_846b0(Actor* a, char* obj, unsigned char p3, unsigned char p4, unsigned char p5);  // 1406846b0
 extern "C" char* DAT_1431df208;
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1418cebe0[];
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" void BGSProcedurePatrol_AtRef(BGSProcedurePatrol* self, void* context, bool a3);  // 14047a880
@@ -485,9 +486,6 @@ extern "C" bool Actor_CanFly(Actor* self);  // 140673bb0
 extern "C" bool Actor_IsInSittingSleepingState(Actor* self, char force);  // 140679460
 extern "C" bool Actor_CanMove(Actor* self);  // 1406878c0
 extern "C" bool Actor_IsPathValid(Actor* self);  // 1406a6920
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void* DAT_1431df300;
 namespace {
 
@@ -587,23 +585,8 @@ extern "C" float BGSProcedurePatrol_TravelingToNextRefLow(BGSProcedurePatrol* se
 extern "C" float BGSProcedurePatrol_AtRefLow(BGSProcedurePatrol* self, char** ctx, bool b, float f);  // 14047b5c0
 // Opaque_140479880_factoryPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140479880_factoryPtr;
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(void* self, void* key, void* value);  // 14045c9f0
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(void* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */);  // 140eb1250
-extern "C" void sub_14178b920(void);
-extern "C" char DAT_1418c88c4[];
 extern "C" char DAT_1418cede0[];
-extern "C" void* DAT_1420b1990;
 extern "C" char DAT_1431ec8c0[];
-extern "C" int DAT_1431ec8d0;
-extern "C" int DAT_14369a278;
-namespace {
-struct StrTmp {
-    char* p;
-    ~StrTmp() { BSFixedString_Release(this); }
-};
-}
 namespace {
 // Struct_14047a880_HasArrived_goal: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14047a880_HasArrived_goal {
@@ -1851,25 +1834,8 @@ char BGSProcedurePatrol::ProcessLow(Struct_1404797c0* ctx /* src: GUESS (low) */
 // static
 void BGSProcedurePatrol::InitSDM() {
     SKD_FN(140479880);
-    {
-        StrTmp s;  // src: GUESS (medium) temporary string holder, released by destructor
-        char** strRef = (char**)BSFixedString_ctor_b0f90(&s.p, str_Patrol);  // src: GUESS (medium)
-        BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedurePatrolParamTypes_ProcedureTypeName, strRef);
-    }
-    ModuleTlsBlock** tebPtr = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block pointer
-    int* tlsSlot = &tebPtr[(unsigned)g_tls_index]->initThreadEpoch;  // src: GUESS (medium) per-thread slot
-    int currentCount = *tlsSlot;  // src: GUESS (low)
-    if (BGSProcedurePatrol_InitSDM_guard_2 > currentCount) {
-        ((void (*)(void* guard /* src: GUESS (low) */))crt_Init_thread_header)(&BGSProcedurePatrol_InitSDM_guard_2);
-        if (BGSProcedurePatrol_InitSDM_guard_2 == -1) {
-            creator_managers::Procedures* procedures = creator_managers::Procedures::GetSingleton();
-            Opaque_140479880_factoryPtr* factoryPtr = (Opaque_140479880_factoryPtr*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_21;  // src: GUESS (low) out-param for registration
-            BSTScatterTable_InsertOrAssign_5c9f0(&procedures->creators, BGSProcedureTyped_BGSProcedureBase_kProcedurePatrolParamTypes_ProcedureTypeName, &factoryPtr);
-            g_AutoRegisterFactory_BSFixedString_IProcedure_256_21 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_20;
-            ((int (*)(void (*func /* src: GUESS (low) */)(void)))crt_atexit)(sub_14178b920);
-            ((void (*)(void* guard /* src: GUESS (low) */))crt_Init_thread_footer)(&BGSProcedurePatrol_InitSDM_guard_2);
-        }
-    }
+    SetProcedureName(BGSProcedureTyped_BGSProcedureBase_kProcedurePatrolParamTypes_ProcedureTypeName, "Patrol");
+    static ProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedurePatrolParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_20);
 }
 
 // sub_14047a880  name: BGSProcedurePatrol::AtRef  // src: FO4_PDB (order: between 14047a550 and 14047be40; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1302, here 968)

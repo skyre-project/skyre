@@ -52,7 +52,7 @@ struct MemoryManager {
     static MemoryManager& Instance();
 
     // ---- class methods (classhdr.py) ----
-    static SKD_METHOD void RegisterMemoryManager();     // sub_14063b3d0
+    static __declspec(noinline) void RegisterMemoryManager();     // sub_14063b3d0
     SKD_METHOD ScrapHeap* GetThreadScrapHeap(const char* name); // sub_140cdd7e0
     __declspec(noinline) void Deallocate(void* p /* src: GUESS (high) freed pointer */, bool aligned /* src: GUESS (high) selects _aligned_free */); // sub_140cde6a0
     __declspec(noinline) void OneTimeInit(volatile int* once /* src: GUESS (high) */); // sub_140cde810

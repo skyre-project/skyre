@@ -7,7 +7,10 @@
 #include "types/GFxLoadProcess.h"
 #include <intrin.h>
 #include "types/GFxImageResource.h"
+#include "function_static.h"
 #include "global_names.h"  // global names
+extern "C" char DAT_141a3c358[];
+extern "C" char DAT_141a3c260[];
 
 namespace {
 // Struct_140df8400_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -71,19 +74,10 @@ static_assert(sizeof(Struct_140df8400_v7) == 0x20, "Struct_140df8400_v7 layout")
 }
 
 extern "C" void GFxResource_Release_07fb0(void* self);  // 140d07fb0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void GFxMovieDataDef_LoadTaskData_AddResource(void* a, unsigned int* b, void* c);  // 140d7da90
 extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
 extern "C" GFxImageResource* GFxImageResource_ctor(void* a, void* b, int c);  // 140df33b0
 extern "C" void GFxLoadProcess_AddDataResource(void* self, void* out, unsigned int* key, void* pair);  // 140df81c0
-extern "C" void sub_1417b1690(void);
-
-extern "C" int DAT_1432766ec;
-extern "C" unsigned int DAT_14369a278;
-extern "C" char* DAT_1420cdff8[];
-extern "C" char DAT_141a3c358[];
 
 namespace {
 struct Req {
@@ -155,23 +149,16 @@ extern "C" void sub_140df8400(GFxLoadProcess* self, unsigned int* rid, unsigned 
         if (createdImage)
             GRefCountNTSImpl_Release(createdImage);
     } else {
-        if (GFxLoadProcess_AddImageResource_guard > *(int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x2a08)) {
-            crt_Init_thread_header(&GFxLoadProcess_AddImageResource_guard);
-            if (GFxLoadProcess_AddImageResource_guard == -1) {
-                g_GFxImageResourceCreator[0] = DAT_141a3c358;
-                crt_atexit(sub_1417b1690);
-                crt_Init_thread_footer(&GFxLoadProcess_AddImageResource_guard);
-            }
-        }
+        static StaticImplementation<DAT_141a3c358, GFxResourceData_DataInterface_vftable> creator;
         char* resourceLibrary;
         char* pendingLibrary;
         Pair128 resData;
         if (pimage) {
-            resourceLibrary = (char*)g_GFxImageResourceCreator;
-            (*(void (**)(void*, unsigned long long))(g_GFxImageResourceCreator[0] + 8))(resourceLibrary, pimage);
-            resData.lo = g_GFxImageResourceCreator;
+            resourceLibrary = (char*)&creator;
+            (*(void (**)(void*, unsigned long long))((char*)creator.vtable + 8))(resourceLibrary, pimage);
+            resData.lo = (char**)&creator;
             resData.hi = pimage;
-            pendingLibrary = (char*)g_GFxImageResourceCreator;
+            pendingLibrary = (char*)&creator;
         } else {
             pendingLibrary = 0;
             resData.lo = 0;

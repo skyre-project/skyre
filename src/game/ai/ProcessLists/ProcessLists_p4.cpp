@@ -45,6 +45,8 @@
 #include "types/ProcessLists__GetActorsFilter.h"
 #include "types/Struct_14078a860.h"
 #include <new>
+#include "rw_lock_guard.h"
+#include "array_add_item.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
 
@@ -101,7 +103,7 @@ static_assert(sizeof(Struct_14077a890_arr) == 0x18, "Struct_14077a890_arr layout
 }
 extern "C" char DAT_143245560[];
 extern "C" unsigned BSTArrayBase_AddUninitialized(void* a, void* functor, unsigned n, int sz);  // 140ce0a20
-extern "C" char vtbl_1417e16e8[];
+extern "C" void* vtbl_1417e16e8[];
 namespace {
 struct Lock {
     void* l;
@@ -127,7 +129,7 @@ extern "C" Calendar* DAT_1421a05d0;
 extern "C" GarbageCollector* DAT_14219e5d0;
 extern "C" clib::BSSpinLock DAT_143245558;
 extern "C" char DAT_1417e16e8[];
-extern "C" void BSRecursiveLock_Lock(clib::BSSpinLock* lock, unsigned int maxPauses);  // 1401b4d80
+extern "C" void BSRecursiveLock_Lock(clib::BSSpinLock* lock, unsigned int maxPauses) throw(...);  // 1401b4d80
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(const unsigned int* handle, refhandle::ReferencePointer* result);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(const unsigned int* handle, refhandle::ReferencePointer* result);  // 14017ed00
 extern "C" long long BSTArrayBase_RemoveRange_7f2e0(void* array, unsigned int first, unsigned int count);  // 14017f2e0
@@ -1029,8 +1031,8 @@ static_assert(sizeof(Struct_14078a860_slot) == 0x8, "Struct_14078a860_slot layou
 }
 struct IAllocatorFunctor;
 extern "C" void sub_14078b910(Struct_14078a860* self, long long* item);
-extern "C" char vtbl_1417e1408[];
-extern "C" char vtbl_1417efb40[];
+extern "C" void* vtbl_1417e1408[];
+extern "C" void* vtbl_1417efb40[];
 struct IAllocatorFunctor {
     void* vt;
     __forceinline IAllocatorFunctor() : vt(vtbl_1417e1408) {}
@@ -1102,16 +1104,13 @@ struct RefRel {
 // i = sub_140ce0a20(arr+0x10, &{vtbl_1417e16e8, arr}, arr->+8, 4); if i != -1: arr->data[i] = *val.
 void ProcessLists::AddReference(int* val /* src: GUESS (medium) */, int idx /* src: GUESS (medium) */) {
     SKD_FN(14077a890);
-    Lock lk(ProcessArraysLock);
-    Struct_14077a890_arr* arr = (Struct_14077a890_arr*)((char**)(&this->allProcesses[0]))[(long long)idx];  // src: GUESS (medium) per-index entry list at this+0x90
-    Functor functor(((char*)arr));
-    unsigned index;  // src: GUESS (medium) search result, -1 means not found
-    try {
-        index = BSTArrayBase_AddUninitialized(&arr->entryCount, &functor, arr->capacity, 4);
-    } catch (...) { throw; }
-    if (index != 0xFFFFFFFFu) {
-        int* dst = (int*)*(char**)arr + index;  // src: GUESS (medium) element slot
-        *dst = *val;
+    rw_lock::WriteGuard lock(&ProcessArraysLock);
+    clib::BSTArray<uint32_t>* const actors = this->allProcesses[idx];
+    const unsigned int slot = array_add_item::AddUninitialized(actors, 4);
+    if (slot != array_add_item::kNoMemory) {
+        int* const items = (int*)actors->data;
+        int* const item = &items[slot];
+        *item = *val;
     }
 }
 
@@ -1568,63 +1567,45 @@ unsigned char ProcessLists::UpdateLowProcessStaticGameTimeValues() {
     return cachedByte;  // src: GUESS (low)
 }
 
-// sub_14077e050  name: ProcessLists::ProcessInitPackageLocationsQueue  // src: FO4_PDB (?ProcessInitPackageLocationsQueue@ProcessLists@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 13.7, gap 5.0)
-unsigned long ProcessLists::ProcessInitPackageLocationsQueue() {
-    SKD_FN(14077e050);
-    LockHold guard;  // src: GUESS (medium) (lock holder)
-    guard.p = (char*)&this->packageLocationsQueueLock;
-    unsigned long ret;  // src: GUESS (medium) (return status)
-    try {
-        ((void (*)(unsigned* lock, unsigned spins))BSRecursiveLock_Lock)((unsigned*)guard.p, 0);
-    } catch (...) { throw; }
-    unsigned idx = 0;  // src: GUESS (medium) (loop index into pointer array)
-    if (this->syncPositionQueue.size) {
-        do {
-            long long byteOff = 8LL * idx;  // src: GUESS (medium) (element byte offset)
-            volatile Struct_14077e050_entry* entry = (Struct_14077e050_entry*)*(volatile long**)((char*)this->syncPositionQueue.data + byteOff);  // src: GUESS (medium)
-            volatile long* entryRc = (volatile long*)&entry->refCount;  // src: GUESS (medium) (refcount slot)
-            int moveCount;  // src: GUESS (low) (number of entries to shift)
-            if (entry) {
-                _InterlockedIncrement(entryRc);
-                ret = ((long (*)(void*))(*(const SyncQueueObj_vtbl**)entry)->QueuedSync)((void*)entry);  // class: GUESS (confidence: medium) (read, not recorded)
-                if (ret == 1) {
-                    ++idx;
-                    goto tail;
-                }
-            }
-            moveCount = 1;
-            if ((int)this->syncPositionQueue.size - (int)idx == 1)
-                moveCount = (int)this->syncPositionQueue.size - (int)idx - 1;
-            {
-                Struct_14077e050_releasing* releasing = (Struct_14077e050_releasing*)*(char**)((char*)this->syncPositionQueue.data + byteOff);  // src: GUESS (medium)
-                if (releasing && _InterlockedExchangeAdd((volatile long*)&releasing->refCount, -1) == 1)
-                    ((PolymorphicObject*)releasing)->DeletingDtor(1);
-            }
-            ((void (*)(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&this->syncPositionQueue.size, (char*)this->syncPositionQueue.data, idx,
-                                                                                                                        (int)this->syncPositionQueue.size - moveCount, moveCount, 8);
-            --*(int*)&this->syncPositionQueue.size;
-        tail:
-            if (entry) {
-                ret = _InterlockedExchangeAdd(entryRc, -1);
-                if (ret == 1)
-                    ((PolymorphicObject*)entry)->DeletingDtor(1);
-            }
-        } while (idx < (unsigned)(int)this->syncPositionQueue.size);
+namespace {
+struct HeldSpinLock : spinlock::ScopedUnlock {
+    __forceinline HeldSpinLock(clib::BSSpinLock* lockToHold) : ScopedUnlock{lockToHold} { BSRecursiveLock_Lock(lock, 0); }
+};
+struct SyncEntry {  // SyncQueueObj
+    virtual void DeletingDtor(unsigned int flags) noexcept;
+    virtual int QueuedSync();
+    long refCount;
+};
+struct SyncEntryPointer {  // BSTSmartPointer<SyncQueueObj>
+    SyncEntry* object;
+    __forceinline SyncEntryPointer(const SyncEntryPointer& other) : object(other.object) {
+        if (object)
+            _InterlockedIncrement((volatile long*)&object->refCount);
     }
-    if (guard.p) {
-        _mm_lfence();
-        ret = GetCurrentThreadId();
-        if (*(unsigned*)guard.p == ret) {
-            if (((Struct_14077e050_p*)guard.p)->lockCount == 1) {
-                *(unsigned*)guard.p = 0;
-                _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&((Struct_14077e050_p_b*)guard.p)->lockCount[0], 0, 1);
-            } else {
-                _InterlockedDecrement((volatile long*)&((Struct_14077e050_p_b*)guard.p)->lockCount[0]);
-            }
+    ~SyncEntryPointer() {
+        SyncEntry* const held = object;
+        if (held && _InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1)
+            held->DeletingDtor(1);
+    }
+};
+}
+
+// sub_14077e050  name: ProcessLists::ProcessInitPackageLocationsQueue  // src: FO4_PDB (?ProcessInitPackageLocationsQueue@ProcessLists@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 13.7, gap 5.0)
+void ProcessLists::ProcessInitPackageLocationsQueue() {
+    SKD_FN(14077e050);
+    HeldSpinLock lock(&this->packageLocationsQueueLock);
+    for (unsigned int i = 0; i < this->syncPositionQueue.size;) {
+        SyncEntryPointer entry(((SyncEntryPointer*)this->syncPositionQueue.data)[i]);
+        if (entry.object && entry.object->QueuedSync() == 1) {
+            ++i;
+        } else {
+            const unsigned int behind = this->syncPositionQueue.size - i - 1;
+            const unsigned int count = behind < 1 ? behind : 1;
+            ((SyncEntryPointer*)this->syncPositionQueue.data)[i].~SyncEntryPointer();
+            BSTArrayBase_MoveItems(&this->syncPositionQueue.size, this->syncPositionQueue.data, i, this->syncPositionQueue.size - count, count, 8);
+            --this->syncPositionQueue.size;
         }
     }
-    return ret;  // src: GUESS (low)
 }
 
 // sub_14077e410  name: ProcessLists::InsertAliveActor  // src: FO4_PDB (?InsertAliveActor@ProcessLists@@QEAAXV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 12.4, 2.7 above the next one)

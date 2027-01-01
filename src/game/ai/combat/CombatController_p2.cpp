@@ -31,6 +31,7 @@
 #include "types/MagicCaster.h"
 #include "types/CombatBehaviorContext.h"
 #include "types/MemoryManager.h"
+#include "array_add_item.h"
 #include "global_names.h"  // global names
 #include "types/CombatInventory.h"
 #include "types/AIProcess.h"
@@ -233,14 +234,6 @@ struct Struct_140561900_arr {
 static_assert(sizeof(Struct_140561900_arr) == 0x18, "Struct_140561900_arr layout");
 }
 extern "C" unsigned BSTArrayBase_AddUninitialized(void* a, void* functor, unsigned n, int sz);  // 140ce0a20
-extern "C" char vtbl_1417e16e8[];
-namespace {
-struct Functor {
-    void* vtbl;
-    void* arr;
-    Functor(void* a) : vtbl(vtbl_1417e16e8), arr(a) {}
-};
-}
 namespace {
 // Struct_140561c20_combatGroup: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140561c20_combatGroup {
@@ -1618,16 +1611,10 @@ void CombatController::UpdateCombatTarget() {
 // sub_140561900 -- BSTArray<void*> push on the array at self+0xa0 (data +0, size +8, allocator +0x10): data[slot] = val.
 void CombatController::AddTargetSelector(CombatTargetSelector* apTargetSelector /* name src: FO4_PDB */) {
     SKD_FN(140561900);
-    Struct_140561900_arr* arr = (Struct_140561900_arr*)&this->targetSelectors.capacity;  // src: GUESS (medium) BSTArray header embedded at this+0xa0
-    Functor f(arr);
-    unsigned slot;  // src: GUESS (medium) index returned by ReserveSlot
-    try {
-        slot = BSTArrayBase_AddUninitialized(&arr->count, &f, arr->capacity, 8);
-    } catch (...) { throw; }
-    // 0xFFFFFFFF means ReserveSlot failed; nothing is stored in that case.
-    if (slot != 0xFFFFFFFFu) {
-        ((long long*)(*(char**)arr))[(unsigned long long)slot] = (long long)apTargetSelector;
-    }
+    clib::BSTArray<CombatTargetSelector*>* selectors = (clib::BSTArray<CombatTargetSelector*>*)&this->targetSelectors.capacity;  // src: GUESS (medium) (the array is at A0)
+    unsigned index = array_add_item::AddUninitialized(selectors);
+    if (index != array_add_item::kNoMemory)
+        selectors->items[index] = apTargetSelector;
 }
 
 // sub_140561c20  name: CombatController::SaveGame  // src: FO4_PDB (order: between 140561900 and 140561fd0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1544, here 934)

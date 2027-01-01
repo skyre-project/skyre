@@ -1,6 +1,7 @@
 // TESObjectREFR: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectREFR.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with TESObjectREFR.cpp.
+#include "rw_lock_guard.h"
 #include "singletons.h"
 #include "mem_context.h"
 struct NiAVObject;
@@ -451,7 +452,7 @@ struct ExtraLitWaterRefs : MMObj {
     }
     static void* operator new(size_t) { return MMAlloc(0x20); }
 };
-extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr) throw(...);  // 14017e640
 extern "C" void* Destructible_QDestructibleObjects(void);  // 1401d6d50
 extern "C" bool NiTMapBase_RemoveAt(long long* self, int* key);  // 1401d6fb0
 extern "C" int DAT_14219e55c;
@@ -544,8 +545,8 @@ extern "C" void ExtraDataList_dtor_57470();  // 140157470
 extern "C" void BSTEventSource_Notify_fae10(char* self, void* arg);  // 1402fae10
 extern "C" void IAnimationGraphManagerHolder_dtor_53600(void** a);  // 140553600
 extern "C" long _tls_index;
-extern "C" void IAnimationGraphManagerHolder_ctor(void*);  // 1405535e0
-extern "C" void ExtraDataList_ctor(void*);  // 140157420
+extern "C" void IAnimationGraphManagerHolder_ctor(void*) throw(...);  // 1405535e0
+extern "C" void ExtraDataList_ctor(void*) throw(...);  // 140157420
 extern "C" char vtbl_1417fffb8[];
 extern "C" char vtbl_141827080[];
 extern "C" char vtbl_1418277a8[];
@@ -1192,74 +1193,119 @@ void** TESObjectREFR::Destruct() {
     return ((void**)this->TESForm::Destruct());
 }
 
+extern "C" void sub_1402f8030(void* sink);    // ~BSTEventSink<BSAnimationGraphEvent>
+extern "C" void sub_140157470(void* list);    // ~ExtraDataList
+extern "C" void sub_1401e3350(void* form);    // ~TESForm
+namespace {
+// The base classes and the members of a TESObjectREFR; each is destroyed again when a later one throws.
+struct ConstructedForm {
+    unsigned char bytes[0x20];
+    __forceinline ConstructedForm() { ((TESForm*)this)->TESForm::Construct(); }
+    ~ConstructedForm() { sub_1401e3350(this); }
+};
+struct HandleRefObject {
+    const void* vtbl;
+    unsigned int refCount;
+    __forceinline HandleRefObject() {
+        vtbl = vtbl_1417fffb8;
+        refCount = 0;
+        _InterlockedIncrement((long*)&NiRefObject_ms_uiObjects);
+        vtbl = vtbl_141827080;
+        refCount &= 0x3ff;
+    }
+    ~HandleRefObject() {
+        refCount &= 0x3ff;
+        vtbl = vtbl_1417fffb8;
+        _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
+    }
+};
+struct AnimationEventSink {
+    const void* vtbl;
+    __forceinline AnimationEventSink() : vtbl(vtbl_1418277a8) {}
+    ~AnimationEventSink() { sub_1402f8030(this); }
+};
+struct GraphManagerHolder {
+    const void* vtbl;
+    __forceinline GraphManagerHolder() { IAnimationGraphManagerHolder_ctor(this); }
+    ~GraphManagerHolder() { IAnimationGraphManagerHolder_dtor_53600((void**)this); }
+};
+struct ReferenceBases {
+    ConstructedForm form;
+    HandleRefObject handleRefObject;
+    AnimationEventSink eventSink;
+    GraphManagerHolder graphManagerHolder;
+    __forceinline ReferenceBases() {}
+};
+// The base object, the angle and the position.
+struct ReferenceData {
+    void* baseObject;
+    unsigned long long angleAndPosition[3];
+    __forceinline void Clear() {
+        angleAndPosition[0] = 0;
+        angleAndPosition[1] = 0;
+        angleAndPosition[2] = 0;
+    }
+};
+struct ReferenceExtraList {
+    unsigned char bytes[0x20];
+    __forceinline ReferenceExtraList() { ExtraDataList_ctor(this); }
+    ~ReferenceExtraList() { sub_140157470(this); }
+};
+__forceinline bool IsLoadingOnThisThread() {
+    const unsigned int flags = tls_threadSpecificFlags >> 2;
+    return flags & 1;
+}
+struct ReferenceConstructor : ReferenceBases {
+    struct Data : ReferenceData {
+        // the vtables of the class go in before its members are constructed
+        __forceinline Data(ReferenceBases* bases) {
+            *(const void**)&bases->form = vtbl_1418277c0;
+            bases->handleRefObject.vtbl = vtbl_141827cd8;
+            bases->eventSink.vtbl = vtbl_141827cf0;
+            bases->graphManagerHolder.vtbl = vtbl_141827d08;
+            Clear();
+        }
+    };
+    Data data;
+    void* parentCell;
+    void* loadedData;
+    ReferenceExtraList extraList;
+    void* unk90;
+    unsigned short refScale;
+    unsigned char modelState;
+    unsigned char preDestroyed;
+    __forceinline ReferenceConstructor() : data(this), unk90(nullptr), modelState(0) {
+        TESObjectREFR* reference = (TESObjectREFR*)this;
+        unsigned int handle;  // not used any further
+        CreateRefHandle(&handle, reference);
+        reference->formType = 0x3d;
+        loadedData = nullptr;
+        void* const baseObject = data.baseObject;
+        data.Clear();
+        data.baseObject = baseObject;
+        refScale = 100;
+        if (loadedData) {
+            ((Struct_1402dd7d0_h*)loadedData)->unk18 = 0;
+            ((Struct_1402dd7d0_h*)loadedData)->unk20 = 0xff7fffff;  // -FLT_MAX
+        }
+        // not while a saved game is loaded on this thread
+        if (!pSaveLoadGame || !IsLoadingOnThisThread())
+            reference->ReleaseLoadedData();
+        data.baseObject = nullptr;
+        parentCell = nullptr;
+        preDestroyed = 0;
+    }
+};
+}
+
 // sub_1402dd7d0  name: TESObjectREFR::TESObjectREFR  // src: LE_MAP (??0TESObjectREFR@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1402dd7d0 - TESObjectREFR constructor. Chains base ctors (NiRefObject /
 // BSHandleRefObject / BSTEventSink / TESForm bits), stamps the multiple-inheritance
 // vtables, bumps the global handle refcount @14331c620, and initialises members.
 TESObjectREFR* TESObjectREFR::Construct(Struct_1407e16e0* unusedArg2 /* src: GUESS (low) */, Struct_1402cdb80* handleArg3 /* src: GUESS (low) */, Opaque_1402dd7d0_handleArg4* handleArg4 /* src: GUESS (low) */) {
     SKD_FN(1402dd7d0);
-    Struct_1402dd7d0* const self_ = (Struct_1402dd7d0*)this;  // src: GUESS (medium)
-    TESObjectREFR* self = this;  // src: GUESS (medium)
-
-    try {
-        this->TESForm::Construct();
-    } catch (...) { throw; }
-    self_->unk20 = vtbl_1417fffb8;
-    self_->_refCount = 0;
-    _InterlockedIncrement((long*)&(*(int*)&NiRefObject_ms_uiObjects));
-    self_->unk20 = vtbl_141827080;
-    self_->_refCount &= 0x3ff;
-    self_->unk30 = vtbl_1418277a8;
-    try {
-        IAnimationGraphManagerHolder_ctor(&static_cast<IAnimationGraphManagerHolder&>(*self));
-    } catch (...) { throw; }
-    self_->unk00 = vtbl_1418277c0;
-    self_->unk20 = vtbl_141827cd8;
-    self_->unk30 = vtbl_141827cf0;
-    self_->unk38 = vtbl_141827d08;
-    self_->unk48 = 0;
-    self_->unk50 = 0;
-    self_->unk58 = 0;
-    try {
-        ExtraDataList_ctor(&self->extraList);
-    } catch (...) { throw; }
-    self_->unk90 = 0;
-    self_->modelState = 0;
-
-    char out[8];  // src: GUESS (low)
-    ((void (*)(void* out, TESObjectREFR* self, void* p3, void* p4))CreateRefHandle)(out, self, handleArg3, handleArg4);
-
-    self_->formType = 0x3d;
-    self_->loadedData = 0;
-    {
-        long long t = (long long)self_->unk40;  // src: GUESS (low)
-        self_->unk48 = 0;
-        self_->unk50 = 0;
-        self_->unk58 = 0;
-        *(long long*)&self_->unk40 = t;
-    }
-    self_->refScale = 100;
-    {
-        Struct_1402dd7d0_h* h = (Struct_1402dd7d0_h*)*(long long*)&self_->loadedData;  // src: GUESS (low)
-        if (h != 0) {
-            h->unk18 = 0;
-            h = (Struct_1402dd7d0_h*)*(long long*)&self_->loadedData;
-            h->unk20 = 0xff7fffff;
-        }
-    }
-
-    if (pSaveLoadGame == 0) {
-        self->ReleaseLoadedData();
-    } else {
-        ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);  // src: GUESS (low)
-        if (((tls->threadSpecificFlags >> 2) & 1) == 0)
-            self->ReleaseLoadedData();
-    }
-
-    self_->unk40 = 0;
-    self_->parentCell = 0;
-    self_->preDestroyed = 0;
-    return this;  // src: GUESS (low)
+    ((ReferenceConstructor*)this)->ReferenceConstructor::ReferenceConstructor();
+    return this;
 }
 
 // sub_1402dfa00  name: TESObjectREFR::SetLastFinishedSequence  // src: FO4_PDB (TESObjectREFR::SetLastFinishedSequence, Diaphora partial match (Local affinity, ratio 0.777), agrees with candidate rank 1)
@@ -1937,21 +1983,19 @@ long long TESObjectREFR::SetRefPersists(char attachFlag /* src: GUESS (medium) (
     }
     return ret;  // src: GUESS (low)
 }
+extern "C" void* SKD_MAY_THROW(1401571c0)(void* list, int type) throw(...);  // BaseExtraList::GetComponentByTypeId
 
 // sub_1402e5b20  name: TESObjectREFR::HasNonStartsEnabledAlias  // src: FO4_PDB (TESObjectREFR::HasNonStartsEnabledAlias, grow rv6 G1 (name deferred to rv7: file was in a READY batch))
 // sub_1402e5b20: lock this+0x88, look up object via sub_1401571c0(this+0x70, 0x88), unlock, return validity check.
 bool TESObjectREFR::HasNonStartsEnabledAlias() {
     SKD_FN(1402e5b20);
-    try {
-        BaseExtraList* extraList = (BaseExtraList*)&this->extraList;  // src: GUESS (high) (offset 0x70 is extraList)
-        BSReadWriteLock_LockForRead((unsigned*)(&this->extraList._lock));
-        void** obj = (void**)extraList->GetComponentByTypeId(0x88);  // src: GUESS (medium) (looked-up object handle)
-        if ((&this->extraList._lock))
-            BSReadWriteLock_UnlockForRead(&this->extraList._lock);
-        return obj && ExtraAliasInstanceArray_HasNonStartsEnabledAlias(obj);
-    } catch (...) {
-        throw;
+    void** aliases;  // src: GUESS (medium) (the extra data of type 0x88)
+    {
+        auto* list = &this->extraList;
+        rw_lock::ReadGuard guard(&list->_lock);
+        aliases = (void**)SKD_MAY_THROW(1401571c0)(list, 0x88);
     }
+    return aliases && ExtraAliasInstanceArray_HasNonStartsEnabledAlias(aliases);
 }
 
 // sub_1402e64a0  name: TESObjectREFR::GetOriginalOpenByDefaultState  // src: FO4_PDB (order: between 1402e6480 and 1402e6620; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 72, here 71)

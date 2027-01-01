@@ -28,7 +28,7 @@ struct BSAnimGraphVisit__BShkbVisitor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSAnimGraphVisit__BShkbVisitor* Destruct_14036d7a0(unsigned int flags /* src: GUESS (medium) */); // sub_14036d7a0
-    SKD_METHOD void Destruct_140bdc810();               // sub_140bdc810
+    __declspec(noinline) void Destruct_140bdc810() noexcept;               // sub_140bdc810
 };
 
 static_assert(sizeof(BSAnimGraphVisit__BShkbVisitor) == 0x10, "BSAnimGraphVisit__BShkbVisitor layout");

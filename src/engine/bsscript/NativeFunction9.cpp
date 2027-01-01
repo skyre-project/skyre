@@ -10,43 +10,13 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "skd_ints.h"
+#include "native_function_object.h"
 #include "global_names.h"  // global names
 #include "singletons.h"
 
-namespace {
-// Struct_NativeFunction9_descTable: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_NativeFunction9_descTable {
-    unsigned char _pad_0[0x88];
-    unsigned long long unk88;           // 88
-};
-}
-
-namespace {
-// Struct_140a2a060_slotArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a2a060_slotArray {
-    unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char _pad_10[0x8];
-    unsigned long long unk18;           // 18
-    unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
-    unsigned char _pad_30[0x8];
-    unsigned long long unk38;           // 38
-    unsigned char _pad_40[0x8];
-    unsigned long long unk48;           // 48
-    unsigned char _pad_50[0x8];
-    unsigned long long unk58;           // 58
-    unsigned char _pad_60[0x8];
-    unsigned long long unk68;           // 68
-    unsigned char _pad_70[0x8];
-    unsigned long long unk78;           // 78
-};
-static_assert(sizeof(Struct_140a2a060_slotArray) == 0x80, "Struct_140a2a060_slotArray layout");
-}
-
+extern "C" void BSScript_NF_util_NativeFunctionBase_dtor(BSScript__NF_util__NativeFunctionBase* self);  // 1414aa340
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char vtbl_14199fe58[];
-extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned np);  // 1414aa0f0
-#define MK(t, ty) do { t = 0; *(volatile unsigned*)&t = (ty); } while (0)
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 extern "C" void BSScript_Variable_Cleanup(unsigned long long* variant);  // 141491a00
 namespace {
@@ -81,43 +51,18 @@ NativeFunction9* NativeFunction9::DeletingDtor_BGSMessage(unsigned int flags /* 
   return DeletingDestructor<script::NativeFunctionBase>(this, flags);
 }
 
+struct NativeFunction9_140a2a060 : native_function::Function<native_function::Void, native_function::Bool, native_function::Bool, native_function::Bool, native_function::Bool, native_function::Bool, native_function::Bool, native_function::Bool, native_function::Bool, native_function::Int> {
+    NativeFunction9_140a2a060(const char* name, const char* className, void* callback, const native_function::VirtualMachinePointer& vm) throw(...);
+};
+
 // sub_140a2a060  name: BSScript::NativeFunction9<StaticFunctionTag,void,bool x8,unsigned>::NativeFunction9  // src: GUESS (confidence: medium) (ctor: base ctor, vtable, 9 param slots)
 // sub_140a2a060: BSScript::NativeFunction9<StaticFunctionTag,void,bool x8,unsigned> ctor: base ctor, vtable,
 // TLS alloc-tag scope while the 9 parameter slots (8 x type 5, 1 x type 3) are initialised.
 // Each slot is a by-value 8-byte variant {u32 type, u32 pad} built in a stack temp (retail: the arg-1 home slot)
 // and copied into the slot array.
-NativeFunction9* NativeFunction9::Construct(const char* name /* src: GUESS (high) */, const char* className /* src: GUESS (medium) */, void* owner /* src: GUESS (low) */) {
+NativeFunction9_140a2a060::NativeFunction9_140a2a060(const char* name, const char* className, void* callback, const native_function::VirtualMachinePointer& vm) throw(...)
+    : Function(vtbl_14199fe58, true, name, className, callback, vm) {
     SKD_FN(140a2a060);
-    NativeFunction9* self = this;  // src: GUESS (high)
-    BSScript_NF_util_NativeFunctionBase_ctor(this, name, className, 1, 9);
-    *(char**)self = vtbl_14199fe58;
-    self->stub = owner;
-    // reuses the arg home slot as the variant temp, as in retail
-    volatile unsigned long long& variantTmp = *(volatile unsigned long long*)&((void*)this);  // src: GUESS (medium)
-    u64 copyVal;  // src: GUESS (medium)
-    MK(variantTmp, 5);
-    copyVal = variantTmp;
-    AutoMemContext tag(MC_VM_SYSTEM);
-    (*(unsigned long long*)&self->_retType) = 0;
-    Struct_140a2a060_slotArray* slotArray = (Struct_140a2a060_slotArray*)*(char**)&self->_descTable;  // src: GUESS (medium)
-    MK(variantTmp, 5); slotArray->unk08 = copyVal; copyVal = variantTmp;
-    slotArray = (Struct_140a2a060_slotArray*)*(char**)&self->_descTable;
-    MK(variantTmp, 5); slotArray->unk18 = copyVal; copyVal = variantTmp;
-    slotArray = (Struct_140a2a060_slotArray*)*(char**)&self->_descTable;
-    MK(variantTmp, 5); slotArray->unk28 = copyVal; copyVal = variantTmp;
-    slotArray = (Struct_140a2a060_slotArray*)*(char**)&self->_descTable;
-    MK(variantTmp, 5); slotArray->unk38 = copyVal; copyVal = variantTmp;
-    slotArray = (Struct_140a2a060_slotArray*)*(char**)&self->_descTable;
-    MK(variantTmp, 5); slotArray->unk48 = copyVal; copyVal = variantTmp;
-    slotArray = (Struct_140a2a060_slotArray*)*(char**)&self->_descTable;
-    MK(variantTmp, 5); slotArray->unk58 = copyVal; copyVal = variantTmp;
-    slotArray = (Struct_140a2a060_slotArray*)*(char**)&self->_descTable;
-    MK(variantTmp, 5); slotArray->unk68 = copyVal; copyVal = variantTmp;
-    slotArray = (Struct_140a2a060_slotArray*)*(char**)&self->_descTable;
-    MK(variantTmp, 3); unsigned long long typeVal = variantTmp;  // src: GUESS (medium)
-    slotArray->unk78 = copyVal;
-    ((Struct_NativeFunction9_descTable*)(*(char**)&self->_descTable))->unk88 = typeVal;
-    return self;
 }
 
 // sub_140a2abb0  name: BSScript::NativeFunction9<BSScript::StaticFunctionTag,void,bool,bool,bool,bool,bool,bool,bool,bool,unsigned int>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunction; 288 of 288 other functions with a known name in this slot have it; the LE vtable of the class too)

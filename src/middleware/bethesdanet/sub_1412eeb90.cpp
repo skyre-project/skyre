@@ -21,30 +21,22 @@ struct Struct_1412eeb90_a1 {
 };
 static_assert(sizeof(Struct_1412eeb90_a1) == 0x219C0, "Struct_1412eeb90_a1 layout");
 }
-extern "C" void* bnet_FixedVector_dtor_93bc0(void*) throw(...);  // 141293bc0
+extern "C" void bnet_FixedVector_dtor_93bc0(void*) throw(...);  // 141293bc0
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_1412eeb90(Struct_1412eeb90_a1* self /* src: GUESS (medium) */) noexcept {
-    try {
-        self->unk219B8 = 0;
-        self->unk217D0 = 0;
-        self->unk215E8 = 0;
-        self->unk21400 = 0;
-        void* result = bnet_FixedVector_dtor_93bc0(&self->entries);
-        void* unk18 = self->begin;
-        if (unk18) {
-            if (g_bnet_ModDetails_dtor_pItem) {
-                result = g_bnet_ModDetails_dtor_ptr;
-                if (g_bnet_ModDetails_dtor_ptr)
-                    result = ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(unk18);
-            }
-            self->begin = 0;
-            self->end = 0;
-            self->capacityEnd = 0;
-        }
-        return result;
-    } catch (...) {
-        throw;
+extern "C" void sub_1412eeb90(Struct_1412eeb90_a1* self /* src: GUESS (medium) */) noexcept {
+    self->unk219B8 = 0;
+    self->unk217D0 = 0;
+    self->unk215E8 = 0;
+    self->unk21400 = 0;
+    bnet_FixedVector_dtor_93bc0(&self->entries);
+    void* unk18 = self->begin;
+    if (unk18) {
+        if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(unk18);
+        self->begin = 0;
+        self->end = 0;
+        self->capacityEnd = 0;
     }
 }

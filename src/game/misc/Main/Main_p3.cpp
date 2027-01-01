@@ -15,6 +15,7 @@
 #include "types/Main.h"
 #include <string.h>
 #include "types/TES.h"
+#include "array_add_item.h"
 #include "global_names.h"  // global names
 #include "types/BSStreamSystemUtility.h"
 #include "types/hkpContactListener.h"
@@ -1187,8 +1188,6 @@ static_assert(sizeof(Struct_14065c560_prevMenu) == 0xC, "Struct_14065c560_prevMe
 }
 struct MemoryManager;
 extern "C" char str_1419144dc[];
-extern "C" char vtbl_1417e16e8[];
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
 extern "C" long long* DAT_143230788;
 extern "C" unsigned DAT_143230790;
 extern "C" char DAT_143230798[];
@@ -2761,14 +2760,11 @@ SceneGraph* Main::CreateMenuRootNode3D() {
 // static
 void Main::AddLoadedComplexSceneObject(TESObjectREFR* object /* src: GUESS (medium) */) {
     SKD_FN(14065c6c0);
-    Functor allocator = {vtbl_1417e16e8, &g_Main_UpdateComplexCount_data};  // src: GUESS (medium)
-    unsigned slot;  // src: GUESS (medium) -- index returned by the array grow/append helper
-    try {
-        slot = BSTArrayBase_AddUninitialized(g_Main_UpdateComplexCount_BSTArrayBase, &allocator, g_Main_AddLoadedComplexSceneObject_int, 8);
-    } catch (...) { throw; }
-    if (slot != 0xFFFFFFFFu) {
+    unsigned slot = array_add_item::AddUninitialized(vtbl_1417e16e8, &g_Main_UpdateComplexCount_data, g_Main_UpdateComplexCount_BSTArrayBase, g_Main_AddLoadedComplexSceneObject_int, 8);  // src: GUESS (medium)
+    if (slot != array_add_item::kNoMemory) {
         g_Main_UpdateComplexCount_data[slot] = (long long)object;
-        if (object) _InterlockedIncrement(&object->_refCount);  // AddRef
+        if (object)
+            _InterlockedIncrement(&object->_refCount);  // AddRef
     }
 }
 

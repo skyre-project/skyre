@@ -17,6 +17,7 @@
 #include "types/AIProcess.h"
 #include "types/Actor.h"
 #include "types/_nested.h"
+#include "procedure_name.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -153,20 +154,8 @@ struct Opaque_140473540_factoryKey;
 // Opaque_140473540_factoryObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140473540_factoryObj;
 struct BSStringPool__Entry;
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(void* self);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
-extern "C" char DAT_1418c887c[];
 extern "C" char DAT_1431ec828[];
 extern "C" char DAT_1418ccd58[];
-namespace {
-struct TmpGuard {
-    char** p;  // src: GUESS (medium) saved key address for release
-    TmpGuard(char** q /* src: GUESS (medium) key storage to release on scope exit */) : p(q) {}
-    ~TmpGuard() { BSFixedString_Release((clib::BSFixedString*)p); }
-};
-}
-
 // sub_140473390  name: BGSProcedureGuard::Process  // src: LE_MAP (?Process@BGSProcedureGuard@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xc of BGSProcedureGuard)
 // sub_140473390: guarded dispatch on a2[1]->+8 (vfunc +0x90), fallback vcall +0x48, then conditional sub_140473620 on *a2->+0x34 <= 1
 void BGSProcedureGuard::Process(void** arContext /* name src: FO4_PDB */) {
@@ -346,13 +335,6 @@ BGSProcedureGuard* BGSProcedureGuard::DeletingDtor(unsigned int flags) {
 // static
 void BGSProcedureGuard::InitSDM() {
     SKD_FN(140473540);
-    char* key;  // src: GUESS (medium) BSFixedString "Guard" key storage
-    char* keyResult;  // src: GUESS (low) return of key construction
-    {
-        TmpGuard g(&key);
-        keyResult = (char*)BSFixedString_ctor_b0f90(&key, str_Guard);
-        BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureGuardParamTypes_ProcedureTypeName, keyResult);
-    }
-    // Per-thread slot lookup for the guard's current value
+    SetProcedureName(BGSProcedureTyped_BGSProcedureBase_kProcedureGuardParamTypes_ProcedureTypeName, "Guard");
     static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureGuardParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_14);
 }

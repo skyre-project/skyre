@@ -66,15 +66,11 @@ SlowTimeEffect* SlowTimeEffect::Construct(long long baseArg2 /* src: GUESS (low)
 
 // sub_1405e24b0  name: SlowTimeEffect::~SlowTimeEffect  // src: LE_MAP (??1SlowTimeEffect@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1405e24b0: set vtable to SlowTimeEffect, reset global time scale, tail-call base dtor
-void SlowTimeEffect::Destruct() {
+void SlowTimeEffect::Destruct() noexcept {
     SKD_FN(1405e24b0);
-    try {
-        *(void**)this = SlowTimeEffect_vftable;
-        // VATS::SetMagicTimeSlowdown: restore the global time scale
-        VATS_SetMagicTimeSlowdown(VATS_pInstance, 0.0f, kFloat_1_copy10);
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = SlowTimeEffect_vftable;
+    // VATS::SetMagicTimeSlowdown: restore the global time scale
+    VATS_SetMagicTimeSlowdown(VATS_pInstance, 0.0f, kFloat_1_copy10);
     this->ScriptEffect::Destruct();
 }
 
@@ -115,11 +111,12 @@ void SlowTimeEffect::Finish() {
     this->ScriptEffect::Finish();
 }
 
+extern "C" void SKD_MAY_THROW(1405dd320)(void* effect) throw(...);  // ScriptEffect::~ScriptEffect
 namespace {
 // the teardown chain of SlowTimeEffect: this class resets the global slowdown, then the base teardown runs
 struct DtorBase1405e2750 {
     ~DtorBase1405e2750() {
-        ((ScriptEffect*)this)->ScriptEffect::Destruct();
+        SKD_MAY_THROW(1405dd320)(this);
     }
 };
 struct DtorBody1405e2750 : DtorBase1405e2750 {

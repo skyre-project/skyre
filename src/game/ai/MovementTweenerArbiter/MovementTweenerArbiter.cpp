@@ -16,6 +16,7 @@
 #include "types/IMovementSetTweener.h"
 #include "types/PathingStreamSaveGame.h"
 #include "types/IMovementState.h"
+#include "null_movement_objects.h"
 #include "global_names.h"  // global names
 #include "second_base.h"
 
@@ -33,9 +34,6 @@ struct Struct_141230990_subobj160 {
     unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141230990_subobj160) == 0x18, "Struct_141230990_subobj160 layout");
-}
-
-namespace {
 }
 
 namespace {
@@ -151,21 +149,13 @@ extern "C" float NiTransform_MakeIdentity(char* a);  // 140ef5b60
 extern "C" char* ZeroInit_0x78(char* a);  // 141218830
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void sub_1417b7890();
 extern "C" char vtbl_141ac97f0[];
 extern "C" char vtbl_141ac9888[];
 extern "C" char vtbl_141ac98b0[];
-extern "C" char vtbl_141ac99b0[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" void* DAT_143351188;
-extern "C" int DAT_143351190;
 extern "C" unsigned int _tls_index;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_143350a38[];
 extern "C" char DAT_143351160[];
 struct Struct_141232870;
@@ -227,7 +217,6 @@ struct Guard {
     ~Guard() {}
 };
 }
-extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_143351180;
 extern "C" char DAT_143351178[];
 
@@ -264,15 +253,7 @@ MovementTweenerArbiter* MovementTweenerArbiter::Construct() {
     this->registerInterface = nullptr;
 
     // one-time guarded init of the static slot, registered with atexit
-    if (MovementTweenerArbiter_ctor_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&MovementTweenerArbiter_ctor_guard);
-        if (MovementTweenerArbiter_ctor_guard == -1) {
-            g_MovementAgentNullTracker_IMovementTweenerAgent_MovementTweenerAgentOutputData = vtbl_141ac99b0;
-            crt_atexit(sub_1417b7890);
-            crt_Init_thread_footer(&MovementTweenerArbiter_ctor_guard);
-        }
-    }
-    this->dataTracker = &g_MovementAgentNullTracker_IMovementTweenerAgent_MovementTweenerAgentOutputData;
+    this->dataTracker = GetNullTweenerTracker();
     return this;
 }
 

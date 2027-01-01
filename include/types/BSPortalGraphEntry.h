@@ -43,7 +43,7 @@ struct BSPortalGraphEntry : public NiRefObject {
     unsigned char _pad_13C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSPortalGraphEntry* Construct();           // sub_140fd92c0
+    __declspec(noinline) BSPortalGraphEntry* Construct();           // sub_140fd92c0
     SKD_METHOD void** Destruct();                       // sub_140fd9370
     SKD_METHOD void ResetRoomAccumList();               // sub_140fd9540
     SKD_METHOD void ClearVisibility();                  // sub_140fd96a0
@@ -52,7 +52,7 @@ struct BSPortalGraphEntry : public NiRefObject {
     SKD_METHOD BSPortalGraphEntry* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fdb1f0
     SKD_METHOD char GetHasSharedVisibleRoom(BSPortalGraphEntry* other /* src: GUESS (medium) */); // sub_140fd97a0
     SKD_METHOD unsigned long long SetRoomRoot(volatile long* newRoot /* src: GUESS (medium) */); // sub_140fd9500
-    SKD_METHOD void AddRoomToAccumList(BSMultiBoundRoom* obj /* src: GUESS (medium) object being added */); // sub_140fd95c0
+    __declspec(noinline) void AddRoomToAccumList(BSMultiBoundRoom* obj /* src: GUESS (medium) object being added */); // sub_140fd95c0
     SKD_METHOD long long SetPortalGraph(BSPortalGraph* portalGraph /* src: GUESS (medium) */); // sub_140fd9760
     SKD_METHOD void RemoveVisibilityFromMap(unsigned long long key /* src: GUESS (medium) */); // sub_140fd99a0
 };

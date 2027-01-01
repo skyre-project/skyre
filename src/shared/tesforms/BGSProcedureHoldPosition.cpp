@@ -12,6 +12,7 @@
 #include "types/BGSProcedureHoldPosition.h"
 #include <intrin.h>
 #include "types/_nested.h"
+#include "procedure_name.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -46,9 +47,6 @@ struct Opaque_140474160_keyHandle;
 struct Opaque_140474160_creatorInst;
 // Opaque_140474160_creatorSlot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140474160_creatorSlot;
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(void* self);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" char DAT_1431ec840[];
 extern "C" char DAT_1418cd098[];
 
@@ -92,10 +90,6 @@ BGSProcedureHoldPosition* BGSProcedureHoldPosition::DeletingDtor(unsigned int fl
 // static
 void BGSProcedureHoldPosition::InitSDM() {
     SKD_FN(140474160);
-    char keyStorage[8];  // src: GUESS (high) BSFixedString buffer filled by the ctor call
-    Opaque_140474160_keyHandle* keyHandle = (Opaque_140474160_keyHandle*)(BSFixedString_ctor_b0f90((char**)keyStorage, "HoldPosition"));  // src: GUESS (medium) ctor return value
-    BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureHoldPositionParamTypes_ProcedureTypeName, (char*)keyHandle);
-    BSFixedString_Release((clib::BSFixedString*)keyStorage);
-    // Run registration only once: guard is -1 until the first init completes.
+    SetProcedureName(BGSProcedureTyped_kProcedureHoldPositionParamTypes_ProcedureTypeName, "HoldPosition");
     static CalledProcedureCreator creator(BGSProcedureTyped_kProcedureHoldPositionParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_15);
 }

@@ -59,7 +59,7 @@ struct BSPortalGraph : public NiRefObject {
     SKD_METHOD void AddUniqueRefCounted(BSMultiBoundRoom* item /* src: GUESS (medium) */); // sub_140fda080
     SKD_METHOD void RemoveRefCountedPtrFromArray(BSMultiBoundRoom* refObj /* src: GUESS (medium) */); // sub_140fda140
     SKD_METHOD unsigned long AttachAlwaysRenderChild(BSFadeNode* handle /* src: GUESS (medium) */); // sub_140fda3b0
-    SKD_METHOD void DetachAlwaysRenderChild(BSFadeNode* item /* src: GUESS (medium) */); // sub_140fda4e0
+    __declspec(noinline) void DetachAlwaysRenderChild(BSFadeNode* item /* src: GUESS (medium) */); // sub_140fda4e0
     SKD_METHOD void RemoveAllAlwaysRenderChildren();    // sub_140fda600
     SKD_METHOD unsigned int GetAlwaysRenderArrayCount(); // sub_140fda6e0
     SKD_METHOD NiNode* GetAlwaysRenderObjectByName(Struct_14069e080* key /* src: GUESS (medium) */); // sub_140fda6f0

@@ -1,6 +1,7 @@
 // TESPackage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESPackage.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESPackage.cpp.
+#include "new_object.h"
 #include "types/Struct_1407ba090.h"
 #include "types/PackageTarget.h"
 #include "types/BSHandleRefObject.h"
@@ -162,11 +163,7 @@ static_assert(sizeof(Struct_14049cc70_resolved) == 0x1C, "Struct_14049cc70_resol
 }
 struct Opaque_140499c30_resource;
 
-// Opaque_140497dd0_m: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140497dd0_m;
 
-// Opaque_1404982d0_raw: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404982d0_raw;
 
 // Opaque_14049b050_smartPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14049b050_smartPtr;
@@ -186,6 +183,8 @@ struct Struct_14049a190_local_res10 {
 };
 static_assert(sizeof(Struct_14049a190_local_res10) == 0x60, "Struct_14049a190_local_res10 layout");
 }
+MADE_BY(PackageLocation, 0x18, 1404a3370);
+MADE_BY(PackageTarget, 0x18, 1404a5820);
 extern "C" void* PackageLocation_ctor_a3370(void*);  // 1404a3370
 extern "C" void* PackageTarget_ctor(void*);  // 1404a5820
 extern "C" void PackageTarget_Copy(void*, PackageTarget*);  // 1404a5d10
@@ -220,7 +219,6 @@ extern "C" int PackageLocation_GetLocType(long long);  // 1404a3480
 extern "C" long long PackageLocation_GetCell(long long);  // 1404a35f0
 #include <stdint.h>
 #include "global_names.h"  // global names
-#include "new_object.h"
 namespace {
 // Struct_14049a190_cur_b: the fields this code uses; src: SHAPE (class not known)
 struct Struct_14049a190_cur_b {
@@ -425,13 +423,7 @@ void TESPackage::SetPackageLocation(PackageLocation* p /* src: GUESS (medium) */
     if (p) {
         PackageLocation* helper = this->packLoc;  // src: GUESS (medium) -- helper slot at +0x38
         if (!helper) {
-            Opaque_140497dd0_m* m = (Opaque_140497dd0_m*)MMAlloc(0x18);  // src: GUESS (medium) -- raw 0x18-byte block for the helper
-            helper = 0;
-            if (m) {
-                try {
-                    helper = (PackageLocation*)PackageLocation_ctor_a3370(m);
-                } catch (...) { throw; }
-            }
+            helper = (PackageLocation*)new made::PackageLocation;
             this->packLoc = helper;
         }
         helper->Copy(p, 0);
@@ -450,13 +442,7 @@ void TESPackage::SetPackageTarget(PackageTarget* target /* src: GUESS (low) */) 
     if (target) {
         PackageTarget* helper = this->packTarg;  // src: GUESS (medium)
         if (!helper) {
-            Opaque_1404982d0_raw* raw = (Opaque_1404982d0_raw*)MMAlloc(0x18);  // src: GUESS (medium)
-            helper = 0;
-            if (raw) {
-                try {
-                    helper = (PackageTarget*)PackageTarget_ctor(raw);
-                } catch (...) { throw; }
-            }
+            helper = (PackageTarget*)new made::PackageTarget;
             this->packTarg = helper;
         }
         PackageTarget_Copy(helper, target);  // src: GUESS (low)
@@ -648,7 +634,7 @@ TESWorldSpace* TESPackage::GetLocationWorld(Actor* target /* src: GUESS (medium)
 // (param_1+0x38 selector). Dispatches on the selector kind sub_1404a3480 and
 // returns the resolved object pointer (*+0x60). Kinds 4/5 resolve a handle to a
 // scoped NiPointer (sub_1406ea950/sub_14017ed00); kind 8/9 holds a scoped ref
-// around the field read. The scoped NiPointer dtor produces the -2 EH frame.
+// around the field read.
 TESObjectCELL* TESPackage::GetLocationCell(Actor* target /* src: GUESS (medium) */, long long arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */) {
     SKD_FN(140499f50);
     Struct_140499f50_locPtr* locPtr = (Struct_140499f50_locPtr*)*(long long*)&this->packLoc;  // src: GUESS (medium)
@@ -724,7 +710,7 @@ TESObjectCELL* TESPackage::GetLocationCell(Actor* target /* src: GUESS (medium) 
 //   Switch on the location type (sub_1404a3480): 0 near-editor ref, 1 linked ref
 //   (fallback sub_1402bc6d0), 3 object vf[0x298], 4/5 current package target
 //   (handle resolve + interlocked release), 6 sub_140302050, 8/9 sub_14049a590
-//   (interlocked addref/release). Extracts pos @+0x54/+0x58/+0x5c. -2 EH frame.
+//   (interlocked addref/release). Extracts pos @+0x54/+0x58/+0x5c.
 unsigned* TESPackage::GetLocationCoord(unsigned* outPos /* src: GUESS (high) */, long long* target /* src: GUESS (medium) */, Struct_1407ba090* extra /* src: GUESS (low) */) {
     SKD_FN(14049a190);
     Struct_14049a190_locPtr* locPtr = (Struct_14049a190_locPtr*)*(long long*)&this->packLoc;  // src: GUESS (medium) packLoc value as integer

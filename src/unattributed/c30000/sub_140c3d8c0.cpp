@@ -27,17 +27,15 @@
 #include "types/hkbStateMachineTransitionInfo.h"
 #include "types/hkbStateMachine__StateInfo.h"
 #include "types/hkbStateMachine__TransitionInfoArray.h"
+#include "empty_fixed_string.h"
 #include "global_names.h"  // global names
 
 extern "C" {
 extern char DAT_14190b1c0[];  // "/"
 extern char DAT_1420c7978[];  // value of a Setting: record the state machines that are in their start state, too
-extern char DAT_1421a3cb0[];  // function-local static BSFixedString ("")
-extern int DAT_1421a3cb8;     // and its guard
 extern char vtbl_1417efb40[];  // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>
 extern char vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor
 extern char DAT_1419de9f0[];   // hkbPoseMatchingGeneratorInternalState
-extern __declspec(thread) int _Init_thread_epoch;
 
 void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count) throw(...);  // 14010c240
 const void* InputEvent_QUserEvent_7eed0() throw(...);  // 14017eed0: the empty BSFixedString
@@ -105,18 +103,6 @@ struct CalledFixedString {  // the same, made by a call
     __forceinline explicit CalledFixedString(const char* text) : string(*(const FixedString*)BSFixedString_ctor_4c4c0(this, text)) {}
     __forceinline ~CalledFixedString() { BSFixedString_Release(this); }
 };
-
-__forceinline const FixedString& EmptyString() {  // BSFixedString::EmptyString: a function-local static
-    if (BSFixedString_QEmptyString_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
-        if (BSFixedString_QEmptyString_guard == -1) {
-            BSFixedString_ctor_b1040(BSFixedString_QEmptyString_empty, InputEvent_QUserEvent_7eed0());
-            crt_atexit(AtExit_BSFixedString_41290);
-            crt_Init_thread_footer(&BSFixedString_QEmptyString_guard);
-        }
-    }
-    return *(const FixedString*)BSFixedString_QEmptyString_empty;
-}
 
 // The lowest bit of a hkStringPtr says who owns the text.
 __forceinline const char* Text(const clib::hkStringPtr& string) { return (const char*)(*(const uint64_t*)&string & ~1ull); }
@@ -314,7 +300,7 @@ __forceinline const char* StateName(const hkbStateMachine* machine, int64_t inde
 extern "C" void sub_140c3d8c0(hkbCharacter* character, char includeTiming, char* output) throw(...);
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, char includeTiming /* src: GUESS (medium) */, char* output /* src: GUESS (medium) */) {
+extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, char includeTiming /* src: GUESS (medium) */, char* output /* src: GUESS (medium) */) throw(...) {
     AnimationSaveData* const data = (AnimationSaveData*)output;
     hkbBehaviorGraph* const graph = character->behaviorGraph;
     if (!graph)
@@ -347,7 +333,7 @@ extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, c
                             transition = &machine->states.items[reference.fromStateIndex]->transitions->transitions.items[reference.transitionIndex];
                         }
                         record.toStateId = active.toStateId;
-                        record.toState = EmptyString();
+                        record.toState = *(const FixedString*)SharedEmptyString();
                         hkbStateMachine* target;
                         if (transition && transition->flags & 0x2000 && reference.stateMachineId != -1)
                             target = FindStateMachine(graph, reference.stateMachineId);
@@ -370,7 +356,7 @@ extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, c
                             record.stateMachine = FixedString(Text(machine->name));
                             record.fromStateIndex = reference.fromStateIndex;
                             record.hasStateMachineId = reference.stateMachineId != -1;
-                            record.fromState = EmptyString();
+                            record.fromState = *(const FixedString*)SharedEmptyString();
                             const int fromIndex = (short)hkbStateMachine_getStateIndex(machine, active.fromStateId, nullptr);
                             if (fromIndex >= 0 && fromIndex < machine->states.size)
                                 record.fromState = FixedString(StateName(machine, fromIndex));

@@ -21,6 +21,7 @@
 #include <math.h>
 #include "scatter_table_erase.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
+#include "stack_visitor.h"
 #include "global_names.h"  // global names
 #include "types/_nested.h"
 #include "free_global_block.h"
@@ -1063,16 +1064,12 @@ unsigned char NavMeshInfoMap::CheckAllNavmeshBoundingBoxes() {
 }
 
 // sub_1404c6a80  name: NavMeshInfoMap::ClearAllPrecomputedPathFlags  // src: FO4_PDB (order: between 1404c5510 and 1404c6ac0; position, no other candidate close, 1 direct neighbour paired; FO4 size 36, here 46)
-// sub_1404c6a80: forwards this+0x20 and a ClearPrecomputedPathFlag temp to vslot +0x28 of this+0x20 (EH frame via try/catch).
+// sub_1404c6a80: forwards this+0x20 and a ClearPrecomputedPathFlag temp to vslot +0x28 of this+0x20.
 long long NavMeshInfoMap::ClearAllPrecomputedPathFlags() {
     SKD_FN(1404c6a80);
-    try {
-        ClearPrecomputedPathFlag clearFlag = {ClearPrecomputedPathFlag_vftable};  // src: GUESS (medium)
-        BSNavmeshInfoMap* subobject = &static_cast<BSNavmeshInfoMap&>(*this);  // src: GUESS (medium) (object at this+0x20, vtable slot 0x28 is called on it)
-        return ((long long (*)(void*, void*))(*(BSNavmeshInfoMap_vtbl**)subobject)->ForEach)(subobject, &clearFlag);
-    } catch (...) {
-        throw;
-    }
+    stack_visitor::NavmeshInfoVisitor clearFlag(ClearPrecomputedPathFlag_vftable);  // src: GUESS (medium)
+    BSNavmeshInfoMap* subobject = &static_cast<BSNavmeshInfoMap&>(*this);  // src: GUESS (medium) (object at this+0x20)
+    return ((long long (*)(void*, void*) throw(...))(*(BSNavmeshInfoMap_vtbl**)subobject)->ForEach)(subobject, &clearFlag);
 }
 
 // sub_1404c6ac0  name: NavMeshInfoMap::FindNavMeshInfoForCell  // src: FO4_PDB (NavMeshInfoMap::FindNavMeshInfoForCell, Diaphora partial match (Same rare KOKA hash, ratio 0.786), agrees with candidate rank 1)

@@ -5,18 +5,18 @@
 // Build: -EHsc -Ot.
 #include "pkgdata_common.h"
 
-PKG_TC(1431ec6b0, 1418c99c8, 14178b4c0)
-PKG_TC(1431ec670, 1418c9040, 14178b440)
+extern "C" char DAT_1418c99c8[];
+extern "C" char DAT_1418c9040[];
 extern "C" const void* BGSPackageDataTypeCheck_GetInstance();  // 14045ee70
 extern "C" PkgRec DAT_1420b1188[5];
 
 extern "C" void sub_1400824f0(void)
 {
-    const void* p_1431ec6b0 = &GetTC_1431ec6b0();
+    const void* p_1431ec6b0 = PackageDataTypeCheck<DAT_1418c99c8>();
     DAT_1420b1188[0].flag = 1;
     DAT_1420b1188[0].tc = p_1431ec6b0;
     DAT_1420b1188[0].name = "Target";
-    const void* p_1431ec670 = &GetTC_1431ec670();
+    const void* p_1431ec670 = PackageDataTypeCheck<DAT_1418c9040>();
     DAT_1420b1188[1].flag = 1;
     DAT_1420b1188[1].tc = p_1431ec670;
     DAT_1420b1188[1].name = "FinishSpeaking";

@@ -734,18 +734,14 @@ done:
 void PlayerCharacter::sub_1407688c0() noexcept {
     SKD_FN(1407688c0);
     s64* smartPtr /* src: GUESS (medium) */ = (s64*)this;
-    try {
-        Struct_1407688c0_target* target = (Struct_1407688c0_target*)(*smartPtr);  // src: GUESS (medium)
-        if (target) {
-            NiRefObject* refCountBlock = (NiRefObject*)&target->handleRefObject;  // src: GUESS (medium)
-            long prevCount = _InterlockedExchangeAdd((volatile long*)&refCountBlock->_refCount, -1);  // src: GUESS (medium)
-            unsigned newCount = prevCount - 1;  // src: GUESS (medium)
-            // Release callback at vtable slot 1 runs only when the low 10 bits of the count are zero.
-            if ((newCount & 0x3ff) == 0)
-                refCountBlock->DeleteThis();
-        }
-    } catch (...) {
-        throw;
+    Struct_1407688c0_target* target = (Struct_1407688c0_target*)(*smartPtr);  // src: GUESS (medium)
+    if (target) {
+        NiRefObject* refCountBlock = (NiRefObject*)&target->handleRefObject;  // src: GUESS (medium)
+        long prevCount = _InterlockedExchangeAdd((volatile long*)&refCountBlock->_refCount, -1);  // src: GUESS (medium)
+        unsigned newCount = prevCount - 1;  // src: GUESS (medium)
+        // Release callback at vtable slot 1 runs only when the low 10 bits of the count are zero.
+        if ((newCount & 0x3ff) == 0)
+            refCountBlock->DeleteThis();
     }
 }
 

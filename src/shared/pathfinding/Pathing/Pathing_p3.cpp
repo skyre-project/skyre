@@ -216,6 +216,7 @@ static_assert(sizeof(Struct_1404d9fd0_stepNode) == 0x60, "Struct_1404d9fd0_stepN
 }
 extern "C" unsigned char Pathing_GetPathingCell(Pathing* self, TESObjectREFR* obj, void* callbackData);  // 1404dae30
 extern "C" unsigned* BSPathingLocation_ctor_b6810(BSPathingLocation* self, unsigned* key, char** ref);  // 1411b6810
+extern "C" unsigned* SKD_MAY_THROW(1411b6810)(BSPathingLocation* self, unsigned* key, char** ref) throw(...);
 namespace {
 struct H {
     void* p;
@@ -803,9 +804,7 @@ void* Pathing::MakePathingLocation(BSPathingLocation* result /* src: GUESS (medi
     SKD_FN(1404d7280);
     H h;
     ::Pathing_GetPathingCell(this, owner, &h.p);
-    try {
-        BSPathingLocation_ctor_b6810(result, (unsigned*)&owner->data.location, (char**)&h.p);
-    } catch (...) { throw; }
+    SKD_MAY_THROW(1411b6810)(result, (unsigned*)&owner->data.location, (char**)&h.p);
     return result;
 }
 

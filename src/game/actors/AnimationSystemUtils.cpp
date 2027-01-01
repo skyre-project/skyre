@@ -11,7 +11,6 @@
 #include "engine_views.h"
 #include "ref_handle.h"
 #include "polymorphic_object.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/TESObjectREFR.h"
 #include "mem_tag_ref_rwlock_havok_alloc.h"
 #include "types/Actor.h"
@@ -28,6 +27,7 @@
 #include "skd_ints.h"
 #include "types/_nested.h"
 #include "types/MovementWeightedPoseTrack.h"
+#include "animation_graph_event.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -312,40 +312,10 @@ struct ScrapClipArray {
 }
 // Opaque_140549640_driverObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140549640_driverObj;
-extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void sub_1417901d0(void);
-extern "C" char DAT_143204608[];
-extern "C" char DAT_143204618[];
-extern "C" void* DAT_143204610;
-extern "C" int DAT_143204620;
-extern "C" unsigned int DAT_14369a278;
-extern "C" char DAT_1418e98e8[];
-namespace {
-struct StrTmp {
-    char* p;
-    ~StrTmp() { BSFixedString_Release(this); }
-};
-}
 // Opaque_140549720_srcObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140549720_srcObj;
-extern "C" void sub_141790160(void);
-extern "C" char DAT_143204628[];
-extern "C" char DAT_143204638[];
-extern "C" void* DAT_143204630;
-extern "C" int DAT_143204640;
-extern "C" char DAT_1418e9900[];
 // Opaque_140549800_implObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140549800_implObj;
-extern "C" void sub_141790140(void);
-extern "C" char DAT_143204648[];
-extern "C" char DAT_143204658[];
-extern "C" void* DAT_143204650;
-extern "C" int DAT_143204660;
-extern "C" char DAT_1418e9918[];
 extern "C" void NiQuaternion_FromEulerAnglesXYZ(void*, float, float, float);  // 140ef9110
 namespace {
 // Struct_140548290_record: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
@@ -721,24 +691,7 @@ bool AnimationSystemUtils::GetDeltaTransform(Actor* self /* src: GUESS (high) */
 // static
 void* AnimationSystemUtils::QMotionDrivenEvent() {
     SKD_FN(140549640);
-    unsigned tlsSlotIdx = g_tls_index;  // src: GUESS (medium) TLS slot index for the per-thread block
-    char* tlsBase = ((char**)__readgsqword(0x58))[tlsSlotIdx];  // src: GUESS (medium) per-thread data block
-    unsigned tlsOffset = 0x2a08;  // src: GUESS (medium) offset of the guard's thread-local entry
-    _ReadWriteBarrier();
-    if (InitMotionDrivenStatics_guard > *(int*)(tlsBase + tlsOffset)) {
-        crt_Init_thread_header(&InitMotionDrivenStatics_guard);
-        if (InitMotionDrivenStatics_guard == -1) {
-            StrTmp tmpStr;  // src: GUESS (low) temporary string built from DAT_1418e98e8
-            BSFixedString_ctor_b0f90(&tmpStr, str_StartMotionDriven);
-            BSFixedString_ctor_b1040(g_strStartMotionDriven, &tmpStr);
-            InitMotionDrivenStatics_static_ptr = 0;
-            Opaque_140549640_driverObj* driverObj = (Opaque_140549640_driverObj*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low) object returned by the factory call
-            BSFixedString_ctor_b1040(InitMotionDrivenStatics_static_data, driverObj);
-            crt_atexit(sub_1417901d0);
-            crt_Init_thread_footer(&InitMotionDrivenStatics_guard);
-        }
-    }
-    return g_strStartMotionDriven;
+    return GetMotionDrivenEvent();
 }
 
 // sub_140549720  name: AnimationSystemUtils::QAnimationDrivenEvent  // src: LE_MAP (?QAnimationDrivenEvent@AnimationSystemUtils@@YAABUBSAnimationGraphEvent@@XZ, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
@@ -747,24 +700,7 @@ void* AnimationSystemUtils::QMotionDrivenEvent() {
 // static
 void* AnimationSystemUtils::QAnimationDrivenEvent() {
     SKD_FN(140549720);
-    unsigned tlsSlot = g_tls_index;  // src: GUESS (medium) TLS slot index
-    char* tlsBase = ((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium) per-thread block
-    unsigned off = 0x2a08;  // src: GUESS (medium) offset of this module's slot in the thread block
-    _ReadWriteBarrier();
-    if (InitMotionDrivenStatics_guard_2 > *(int*)(tlsBase + off)) {
-        crt_Init_thread_header(&InitMotionDrivenStatics_guard_2);
-        if (InitMotionDrivenStatics_guard_2 == -1) {
-            StrTmp nameTmp;  // src: GUESS (medium) temporary string built from DAT_1418e9900
-            BSFixedString_ctor_b0f90(&nameTmp, str_StartAnimationDriven);
-            BSFixedString_ctor_b1040(g_strStartAnimationDriven, &nameTmp);
-            InitMotionDrivenStatics_static_ptr_2 = 0;
-            Opaque_140549720_srcObj* srcObj = (Opaque_140549720_srcObj*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low) object copied into DAT_143204638
-            BSFixedString_ctor_b1040(InitMotionDrivenStatics_static_data_2, srcObj);
-            crt_atexit(sub_141790160);
-            crt_Init_thread_footer(&InitMotionDrivenStatics_guard_2);
-        }
-    }
-    return g_strStartAnimationDriven;
+    return GetAnimationDrivenEvent();
 }
 
 // sub_140549800  name: AnimationSystemUtils::QAllowRotationEvent  // src: LE_MAP (?QAllowRotationEvent@AnimationSystemUtils@@YAABUBSAnimationGraphEvent@@XZ, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
@@ -773,24 +709,7 @@ void* AnimationSystemUtils::QAnimationDrivenEvent() {
 // static
 void* AnimationSystemUtils::QAllowRotationEvent() {
     SKD_FN(140549800);
-    unsigned threadSlot = g_tls_index;  // src: GUESS (low) (TLS slot index)
-    char* threadBlock = ((char**)__readgsqword(0x58))[threadSlot];  // src: GUESS (low) (per-thread block from TLS)
-    unsigned off = 0x2a08;
-    _ReadWriteBarrier();
-    if (InitMotionDrivenStatics_guard_3 > *(int*)(threadBlock + off)) {
-        crt_Init_thread_header(&InitMotionDrivenStatics_guard_3);
-        if (InitMotionDrivenStatics_guard_3 == -1) {
-            StrTmp tmpStr;  // src: GUESS (medium) (temporary string built from DAT_1418e9918)
-            BSFixedString_ctor_b0f90(&tmpStr, str_StartAllowRotation);
-            BSFixedString_ctor_b1040(g_strStartAllowRotation, &tmpStr);
-            InitMotionDrivenStatics_static_ptr_3 = 0;
-            Opaque_140549800_implObj* implObj = (Opaque_140549800_implObj*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low) (object returned by sub_14017eed0)
-            BSFixedString_ctor_b1040(InitMotionDrivenStatics_static_data_3, implObj);
-            crt_atexit(sub_141790140);
-            crt_Init_thread_footer(&InitMotionDrivenStatics_guard_3);
-        }
-    }
-    return g_strStartAllowRotation;
+    return GetAllowRotationEvent();
 }
 
 // sub_140547cf0  name: AnimationSystemUtils::GetAnimationDataAtTime  // src: LE_MAP (?GetAnimationDataAtTime@AnimationSystemUtils@@YA_NABV?$BSScrapArray@UUtilsClipData@AnimationSystemUtils@@@@MAAVNiPoint3@@AAVNiQuaternion@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.8, gap 7.4)

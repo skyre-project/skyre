@@ -2,7 +2,10 @@
 // sub_140e1b1d0: indexed table accessor with per-TLS lazy one-time init and atexit registration.
 #include <windows.h>
 #include <intrin.h>
+#include "skd.h"
 #include "global_names.h"  // global names
+extern "C" char DAT_1418ef390[];
+extern "C" char DAT_141a3cca8[];
 
 namespace {
 // Struct_140e1b1d0_unk28_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -23,38 +26,42 @@ struct Struct_140e1b1d0_a1 {
 static_assert(sizeof(Struct_140e1b1d0_a1) == 0x38, "Struct_140e1b1d0_a1 layout");
 }
 
+extern "C" char DAT_1417b1810[];
+
+extern "C" void SKD_BY_ADDRESS(140cf3100)(void* self);   // GRefCountImplCore::~GRefCountImplCore
+extern "C" void SKD_BY_ADDRESS(140d07fb0)(void* resource);  // GFxResource::Release
+
 namespace {
-// Struct_140e1b1d0_tp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e1b1d0_tp {
-    unsigned char _pad_0[0x2A08];
-    int initThreadEpoch;  // 2A08  src: GUESS (medium)
-    unsigned char _pad_2A0C[0x4];
+// What is drawn for a glyph that is not there.
+struct GlyphImage {
+    const void* vtable;  // 00
+    int refCount;        // 08
+    int pad0C;
+    int kind;            // 10 0: the image is an object, else its number  src: GUESS (low)
+    int pad14;
+    void* image;         // 18
+    void* unk20[3];
+    constexpr GlyphImage() : vtable(GRefCountImplCore_vftable), refCount(1), pad0C(0), kind(0), pad14(0), image(nullptr), unk20() {}
 };
-static_assert(sizeof(Struct_140e1b1d0_tp) == 0x2A10, "Struct_140e1b1d0_tp layout");
+
+struct EmptyGlyph : GlyphImage {
+    __forceinline EmptyGlyph() { vtable = GFxTextureGlyph_vftable; }
+    __forceinline ~EmptyGlyph() {
+        vtable = GFxTextureGlyph_vftable;
+        if (kind == 0 && image)
+            SKD_BY_ADDRESS(140d07fb0)(image);
+        SKD_BY_ADDRESS(140cf3100)(this);
+    }
+};
+
+__forceinline EmptyGlyph* GetEmptyGlyph() {
+    static EmptyGlyph empty;
+    return &empty;
+}
 }
 
-extern "C" int DAT_14369a278;
-extern "C" int DAT_143276818;
-extern "C" char DAT_1420ce5c8[];
-extern "C" char DAT_141a3cca8[];
-extern "C" char DAT_1417b1810[];
-extern "C" void GRefCountImplCore_Init(void);  // 1417b1810
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-
 extern "C" void*** sub_140e1b1d0(Struct_140e1b1d0_a1* self, unsigned int glyphIndex /* src: GUESS (medium) */) {
-    if ((unsigned long long)glyphIndex < self->TextureGlyphs_Size)
-        return (void***)(self->TextureGlyphs)[glyphIndex].unk00;
-    unsigned long long idx = (unsigned int)g_tls_index;
-    Struct_140e1b1d0_tp* tp = (Struct_140e1b1d0_tp*)*(char**)((char*)__readgsqword(0x58) + idx * 8);
-    if (GFxTextureGlyphData_GetTextureGlyph_guard <= tp->initThreadEpoch)
-        return (void***)GFxTextureGlyphData_emptyGlyph;
-    crt_Init_thread_header(&GFxTextureGlyphData_GetTextureGlyph_guard);
-    if (GFxTextureGlyphData_GetTextureGlyph_guard != -1)
-        return (void***)GFxTextureGlyphData_emptyGlyph;
-    *(void**)GFxTextureGlyphData_emptyGlyph = GFxTextureGlyph_vftable;
-    crt_atexit(GRefCountImplCore_Init);
-    crt_Init_thread_footer(&GFxTextureGlyphData_GetTextureGlyph_guard);
-    return (void***)GFxTextureGlyphData_emptyGlyph;
+    if (glyphIndex >= self->TextureGlyphs_Size)
+        return (void***)GetEmptyGlyph();
+    return (void***)(self->TextureGlyphs)[glyphIndex].unk00;
 }

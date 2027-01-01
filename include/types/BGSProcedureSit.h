@@ -80,7 +80,7 @@ struct BGSProcedureSit : public BGSProcedureTyped {
     SKD_METHOD char InitActorLocation(void** ownerPair /* src: GUESS (low) */, BGSVisitProceduresInitActorLocation* outBuf /* src: GUESS (low) */);       // sub_140485e60
     SKD_METHOD __int64 Process(__int64* arContext /* name src: FO4_PDB */); // sub_140486000
     SKD_METHOD BGSProcedureSit* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140487bd0
-    static SKD_METHOD void InitSDM();                   // sub_140486090
+    static __declspec(noinline) void InitSDM();                   // sub_140486090
     static SKD_METHOD void StaticDtor();                // sub_14178ba20
 };
 

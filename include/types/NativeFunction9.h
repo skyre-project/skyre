@@ -92,7 +92,6 @@ struct NativeFunction9 {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NativeFunction9* DeletingDtor_Actor(unsigned int flags /* src: GUESS (medium) */); // sub_140a0d2b0
     SKD_METHOD NativeFunction9* DeletingDtor_BGSMessage(unsigned int flags /* src: GUESS (medium) */); // sub_140a1a580
-    SKD_METHOD NativeFunction9* Construct(const char* name /* src: GUESS (high) */, const char* className /* src: GUESS (medium) */, void* owner /* src: GUESS (low) */);           // sub_140a2a060
     SKD_METHOD NativeFunction9* DeletingDtor_StaticFunctionTag(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140a2abb0
     __declspec(noinline) bool MarshallAndDispatch_Global_BoolBoolBoolBoolBoolBoolBoolBoolUInt(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame);  // sub_140a2e4d0
     SKD_METHOD NativeFunction9* DeletingDtor_TESObjectREFR(unsigned int flags /* src: GUESS (medium) */); // sub_140a55d90

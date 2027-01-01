@@ -109,31 +109,29 @@ void* CachedValues::Construct() {
 // sub_140738750 -- dtor of an object holding two BSTArrays (+0x30 and +0x48): each is first cleared if it owns storage, then
 // destroyed (clear again if needed, release the allocator state at +0x10 via sub_140ce0ca0, free the header via
 // sub_140ce0f30); the +0x48 array is torn down before the +0x30 one.
-void CachedValues::Destruct() {
+extern "C" void SKD_MAY_THROW(140ce0ed0)(void* allocator) throw(...);  // BSTArrayHeapAllocator::Deallocate
+extern "C" void SKD_MAY_THROW(140ce0ca0)(void* base) throw(...);       // BSTArrayBase::~BSTArrayBase
+extern "C" void SKD_MAY_THROW(140ce0f30)(void* allocator) throw(...);  // BSTArrayHeapAllocator::~BSTArrayHeapAllocator
+namespace {
+__forceinline void ClearCache(clib::BSTArray<void>* array) {
+    if (array->data) {
+        SKD_MAY_THROW(140ce0ed0)(array);
+        array->size = 0;
+    }
+}
+__forceinline void DestroyCache(clib::BSTArray<void>* array) noexcept {
+    ClearCache(array);
+    SKD_MAY_THROW(140ce0ca0)(&array->size);
+    SKD_MAY_THROW(140ce0f30)(array);
+}
+}
+// noexcept: the original ends the program if this throws.
+void CachedValues::Destruct() noexcept {
     SKD_FN(140738750);
-    clib::BSTArray<void>* arr30 = (clib::BSTArray<void>*)&this->actorValueCache;  // src: GUESS (medium) BSTArray at +0x30
-    if ((long long)arr30->data != 0) {
-        GUARD(BSTArrayHeapAllocator_Deallocate(arr30));
-        arr30->size = 0;
-    }
-    clib::BSTArray<void>* arr48 = (clib::BSTArray<void>*)&this->maxActorValueCache;  // src: GUESS (medium) BSTArray at +0x48
-    if ((long long)arr48->data != 0) {
-        GUARD(BSTArrayHeapAllocator_Deallocate(arr48));
-        arr48->size = 0;
-    }
-    if ((long long)arr48->data != 0) {
-        GUARD(BSTArrayHeapAllocator_Deallocate(arr48));
-        arr48->size = 0;
-    }
-    // +0x48 array is destroyed first
-    GUARD(BSTArrayBase_dtor_e0ca0(&arr48->size));
-    GUARD(BSTArrayHeapAllocator_dtor(arr48));
-    if ((long long)arr30->data != 0) {
-        GUARD(BSTArrayHeapAllocator_Deallocate(arr30));
-        arr30->size = 0;
-    }
-    GUARD(BSTArrayBase_dtor_e0ca0(&arr30->size));
-    GUARD(BSTArrayHeapAllocator_dtor(arr30));
+    ClearCache((clib::BSTArray<void>*)&this->actorValueCache);
+    ClearCache((clib::BSTArray<void>*)&this->maxActorValueCache);
+    DestroyCache((clib::BSTArray<void>*)&this->maxActorValueCache);
+    DestroyCache((clib::BSTArray<void>*)&this->actorValueCache);
 }
 
 namespace {

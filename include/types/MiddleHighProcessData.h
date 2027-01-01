@@ -163,7 +163,7 @@ struct MiddleHighProcessData {
     SKD_METHOD __int64 ClearNodeList();                 // sub_140733e40
     SKD_METHOD void ReleaseEntryTable();                // sub_140733f00
     SKD_METHOD MiddleHighProcessData* Construct_140732de0(); // sub_140732de0
-    SKD_METHOD void ClearThreeDynamicArrays();          // sub_140735010
+    __declspec(noinline) void ClearThreeDynamicArrays() noexcept;          // sub_140735010
 };
 
 static_assert(sizeof(MiddleHighProcessData) == 0x338, "MiddleHighProcessData layout");

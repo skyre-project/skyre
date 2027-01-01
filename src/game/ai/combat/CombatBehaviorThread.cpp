@@ -22,6 +22,7 @@
 #include "types/MagicCaster.h"
 #include "types/CombatBehaviorTreeNodeObjectBase.h"
 #include <windows.h>
+#include "combat_behavior_trees.h"
 #include "global_names.h"  // global names
 #include "placeholder_slots.h"
 
@@ -100,23 +101,12 @@ extern "C" void SaveGameWarning(void* a, ...);  // 140614100
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* s, void* dst, unsigned n, unsigned count);  // 140637e70
 extern "C" void CombatBehaviorController_QueueThread(char* self, long long item);  // 14086e1c0
 extern "C" void* CombatBehaviorController_RemoveThread(CombatBehaviorController* self, CombatBehaviorThread* target);  // 14086e2a0
-extern "C" __int64 CombatBehaviorTreeManager_FindRootNode(char* self, unsigned long long* key);  // 140874660
+extern "C" __int64 CombatBehaviorTreeManager_FindRootNode(void* self, unsigned long long* key);  // 140874660
 extern "C" __int64 CombatBehaviorTreeNode_FindChild(void* self, unsigned long long* keyPtr);  // 1408754d0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void sub_141790dc0();
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_14192fb58[];
-extern "C" char DAT_1420b3f78[];
-extern "C" char DAT_143204950[];
-extern "C" long long DAT_14320495c;
-extern "C" int DAT_143204964;
-extern "C" void* DAT_143204968;
-extern "C" long long DAT_143204978;
-extern "C" int DAT_143204980;
 extern "C" unsigned _tls_index;
 namespace {
 struct FixedStr {
@@ -249,60 +239,8 @@ struct Struct_14088cff0_unk158 {
 };
 static_assert(sizeof(Struct_14088cff0_unk158) == 0x28, "Struct_14088cff0_unk158 layout");
 }
-namespace {
-// Struct_14088cff0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14088cff0_unk00 {
-    unsigned char _pad_0[0x128];
-    unsigned char unk128[0x20];         // 128  src: SHAPE (embedded object: address only)
-    unsigned int unk148;                // 148
-    unsigned char _pad_14C[0xC];
-    char* unk158;  // 158
-};
-static_assert(sizeof(Struct_14088cff0_unk00) == 0x160, "Struct_14088cff0_unk00 layout");
-}
-namespace {
-// Struct_14088cff0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14088cff0_unk08 {
-    unsigned char _pad_0[0x10];
-    void* unk10;  // 10
-    unsigned char _pad_18[0x8];
-    void* unk20;  // 20
-};
-static_assert(sizeof(Struct_14088cff0_unk08) == 0x28, "Struct_14088cff0_unk08 layout");
-}
-namespace {
-// Struct_14088cff0_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14088cff0_tlsSlot {
-    Struct_14088cff0_unk00* unk00;  // 00
-};
-static_assert(sizeof(Struct_14088cff0_tlsSlot) == 0x8, "Struct_14088cff0_tlsSlot layout");
-}
 // Opaque_14088cff0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14088cff0_ctx;
-namespace {
-// Struct_14088cff0_aiState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14088cff0_aiState {
-    unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
-    unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
-    unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
-};
-static_assert(sizeof(Struct_14088cff0_aiState) == 0xD8, "Struct_14088cff0_aiState layout");
-}
-namespace {
-// Struct_14088cff0_cache: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14088cff0_cache {
-    unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
-    unsigned char _pad_F8[0x8];
-    void* unk100;  // 100
-    unsigned char _pad_108[0x8];
-    void* unk110;  // 110
-};
-static_assert(sizeof(Struct_14088cff0_cache) == 0x118, "Struct_14088cff0_cache layout");
-}
 extern "C" void ActorEquipManager_EquipObject_dc310(void* self, long long actor, long long form, long long filterRef, unsigned param_5, long long handler, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10);  // 1406dc310
 extern "C" void ActorEquipManager_UnequipSlot(void* self, Actor* actor, BGSEquipSlot* x, bool flag);  // 1406dce50
 extern "C" bool CombatInventoryItemDataMap_GetCount_247e0(char* self, void* target);  // 1408247e0
@@ -560,29 +498,8 @@ struct RefGuard_1408a9470 {
     }
 };
 }
-namespace {
-// Struct_1408b5a10_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408b5a10_currentThread {
-    unsigned char _pad_0[0x128];
-    unsigned char unk128[0x30];         // 128  src: SHAPE (embedded object: address only)
-    char* unk158;                       // 158
-};
-static_assert(sizeof(Struct_1408b5a10_currentThread) == 0x160, "Struct_1408b5a10_currentThread layout");
-}
 // Opaque_1408b5a10_combatCtx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408b5a10_combatCtx;
-namespace {
-// Struct_1408b5a10_dialogueState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408b5a10_dialogueState {
-    unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
-    unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
-    unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
-};
-static_assert(sizeof(Struct_1408b5a10_dialogueState) == 0xD8, "Struct_1408b5a10_dialogueState layout");
-}
 extern "C" char sub_1406cbc60(Actor* self, int a2);
 extern "C" void CombatBehaviorThread_Descend(char* a, char* b);  // 140872ff0
 extern "C" unsigned char CombatBehaviorThread_GetAscendingUpdate(char* a);  // 140873070
@@ -952,18 +869,7 @@ void CombatBehaviorThread::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (hig
             void* parentNode = self->previousNode;  // src: GUESS (medium) current parent node
             __int64 childRef = 0;  // src: GUESS (medium) resolved child node
             if (!parentNode || (childRef = CombatBehaviorTreeNode_FindChild(parentNode, &nameStr.data)) == 0) {
-                if (CombatBehaviorTree_ctor_guard > tls->initThreadEpoch) {
-                    crt_Init_thread_header(&CombatBehaviorTree_ctor_guard);
-                    if (CombatBehaviorTree_ctor_guard == -1) {
-                        CombatBehaviorTree_ctor_static_qword = 0;
-                        CombatBehaviorTree_ctor_static_int = 0;
-                        CombatBehaviorTree_ctor_static_ptr = CombatBehaviorTree_ctor_static_data;
-                        CombatBehaviorTree_ctor_static_qword_2 = 0;
-                        crt_atexit(sub_141790dc0);
-                        crt_Init_thread_footer(&CombatBehaviorTree_ctor_guard);
-                    }
-                }
-                childRef = CombatBehaviorTreeManager_FindRootNode(g_CombatBehaviorTreeManager_func_data, &nameStr.data);
+                childRef = CombatBehaviorTreeManager_FindRootNode(GetCombatBehaviorTrees(), &nameStr.data);
                 if (!childRef) {
                     void* prevNode = childIndex ? self->previousNode : nullptr;  // src: GUESS (low)
                     Struct_140873750_curNode* curNode = (Struct_140873750_curNode*)self->previousNode;  // src: GUESS (low)

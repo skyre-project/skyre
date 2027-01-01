@@ -17,7 +17,7 @@
 #include <stdint.h>
 #include "types/IMovementState.h"
 #include "skd_ints.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "null_movement_objects.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
 extern "C" void BSFixedString_Release(void* string);  // 140eb1100
@@ -57,21 +57,9 @@ struct Opaque_141223b80_vecPtr;
 struct Opaque_141223be0_ctx;
 
 extern "C" char vtbl_141ac6ad8[];
-extern "C" char vtbl_141ac6c20[];
-extern "C" char vtbl_141ac6c50[];
-extern "C" void* DAT_143350fe0;
-extern "C" int DAT_143350fe8;
-extern "C" void* DAT_143350ff0;
-extern "C" int DAT_143350ff8;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" MovementArbiter* MovementArbiter_ctor_207f0(void* base /* src: GUESS (low) */);  // 1412207f0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* elem /* src: GUESS (low) */);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void sub_1417b72e0();
-extern "C" void sub_1417b72f0();
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
 struct BaseArb {
@@ -117,24 +105,8 @@ struct Arbiter : BaseArb {
         new (&arr) ArrMember();
         f60 = 0;
         f68 = 0;
-        if (MovementHandlerArbiter_ctor_guard_2 > _Init_thread_epoch) {
-            crt_Init_thread_header(&MovementHandlerArbiter_ctor_guard_2);
-            if (MovementHandlerArbiter_ctor_guard_2 == -1) {
-                g_MovementAgentNullTracker_MovementAgentNullTracker_IMovementHandlerAgent_MovementHandlerUpda = vtbl_141ac6c20;
-                crt_atexit(sub_1417b72f0);
-                crt_Init_thread_footer(&MovementHandlerArbiter_ctor_guard_2);
-            }
-        }
-        f70 = &g_MovementAgentNullTracker_MovementAgentNullTracker_IMovementHandlerAgent_MovementHandlerUpda;
-        if (MovementHandlerArbiter_ctor_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&MovementHandlerArbiter_ctor_guard);
-            if (MovementHandlerArbiter_ctor_guard == -1) {
-                g_MovementAgentNullTracker_MovementAgentNullTracker_IMovementHandlerAgent_MovementHandlerOutp = vtbl_141ac6c50;
-                crt_atexit(sub_1417b72e0);
-                crt_Init_thread_footer(&MovementHandlerArbiter_ctor_guard);
-            }
-        }
-        f78 = &g_MovementAgentNullTracker_MovementAgentNullTracker_IMovementHandlerAgent_MovementHandlerOutp;
+        f70 = GetNullHandlerUpdateTracker();
+        f78 = GetNullHandlerOutputTracker();
     }
 };
 #pragma pack(pop)
@@ -156,8 +128,7 @@ struct ScrapArray {
 }
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" bool FindAgentByType_23fe0(void* a, void* b);  // 141223fe0
-extern "C" bool BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(BSPathingStreamSimpleBufferRead* a, ScrapArray* out);  // 1412242e0
-#define CALL(x) do { try { x; } catch (...) { throw; } } while (0)
+extern "C" bool BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(BSPathingStreamSimpleBufferRead* a, ScrapArray* out) throw(...);  // 1412242e0
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -213,61 +184,54 @@ int MovementHandlerArbiter::RefreshActiveHandlerState() {
     return vfResult;  // src: GUESS (low)
 }
 
+extern "C" char* SKD_MAY_THROW(140ce0970)(void* base) throw(...);  // BSTArrayBase::BSTArrayBase
+extern "C" void SKD_MAY_THROW(140ce0ca0)(void* base) throw(...);   // BSTArrayBase::~BSTArrayBase
+namespace {
+struct TypeNames : ScrapArray {  // BSScrapArray<BSFixedString>
+    __forceinline TypeNames() {
+        heap = nullptr;
+        data = nullptr;
+        cap = 0;
+        SKD_MAY_THROW(140ce0970)(&count);
+    }
+    ~TypeNames() {
+        if (data) {
+            void** name = data;
+            const unsigned size = count;
+            for (unsigned i = 0; i < size; ++i, ++name)
+                BSFixedString_Release(name);
+            BSScrapArrayAllocator_Deallocate(this);
+            count = 0;
+        }
+        SKD_MAY_THROW(140ce0ca0)(&count);
+    }
+};
+}
+
 // sub_141223960  name: MovementHandlerArbiter::Init  // src: FO4_PDB (order: between 141223930 and 141223aa0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 353, here 301)
 // For each element i of the scrap array produced by sub_1412242e0(a2): finds the first entry j >= i of the
 // pointer array at a1+0x48 (count a1+0x58) that matches it (sub_141223fe0) and swaps it into slot i. The scrap
 // array (0x20 bytes: heap +0, data +8, cap +0x10, count +0x18) is destroyed afterwards.
 void MovementHandlerArbiter::Init(BSPathingStreamSimpleBufferRead* query /* src: GUESS (low) */) {
     SKD_FN(141223960);
-    ScrapArray scrap;  // src: GUESS (medium)
-    scrap.heap = 0;
-    scrap.data = 0;
-    scrap.cap = 0;
-    CALL(BSTArrayBase_ctor((char*)&scrap.count));
+    TypeNames scrap;
     BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(query, &scrap);
     unsigned i = 0;  // src: GUESS (medium)
     for (i = 0; i < scrap.count; i = i + 1) {
-        Opaque_141223960_scrapData* scrapData = (Opaque_141223960_scrapData*)scrap.data;  // src: GUESS (medium)
+        void** const names = scrap.data;
         unsigned matchIdx = 0xFFFFFFFFu;  // src: GUESS (medium)
         unsigned limit = this->agentsA.size;  // src: GUESS (medium)
-        unsigned j = i;  // src: GUESS (medium)
-        if (i < limit) {
-            unsigned long long byteOff = 8ull * i;  // src: GUESS (medium)
-            while (matchIdx == 0xFFFFFFFFu) {
-                if (FindAgentByType_23fe0(*(void**)(byteOff + *(unsigned long long*)&this->agentsA), &((unsigned long long*)scrapData)[i]))
-                    matchIdx = j;
-                ++j;
-                byteOff += 8;
-                if (j >= limit) {
-                    if (matchIdx == 0xFFFFFFFFu)
-                        goto LABEL_10;
-                    break;
-                }
-            }
-            {
-                void** base = (void**)(*(void**)&this->agentsA);  // src: GUESS (medium)
-                Struct_141223960_pa* pa = (Struct_141223960_pa*)(base + matchIdx);  // src: GUESS (medium)
-                Opaque_141223960_tmp* tmp = (Opaque_141223960_tmp*)pa->agent;  // src: GUESS (medium)
-                pa->agent = base[i];
-                base[i] = tmp;
-            }
+        for (unsigned j = i; j < limit && matchIdx == 0xFFFFFFFFu; ++j) {  // src: GUESS (medium)
+            if (FindAgentByType_23fe0(((void**)this->agentsA.data)[j], &names[i]))
+                matchIdx = j;
         }
-    LABEL_10:
-        ;
-    }
-    {
-        BSStringPool__Entry* cursor = (BSStringPool__Entry*)scrap.data;  // src: GUESS (medium)
-        if (cursor) {
-            unsigned n = scrap.count;  // src: GUESS (medium)
-            for (unsigned k = 0; k < n; ++k) {  // src: GUESS (medium)
-                BSFixedString_Release((clib::BSFixedString*)cursor);
-                cursor = (BSStringPool__Entry*)&cursor->_crc;
-            }
-            BSScrapArrayAllocator_Deallocate(&scrap);
-            scrap.count = 0;
+        if (matchIdx != 0xFFFFFFFFu) {
+            void** const agents = (void**)this->agentsA.data;
+            void* const agent = agents[matchIdx];
+            agents[matchIdx] = agents[i];
+            agents[i] = agent;
         }
     }
-    CALL(((void (*)(void* p))BSTArrayBase_dtor_e0ca0)(&scrap.count));
 }
 
 // sub_141223aa0  name: MovementHandlerArbiter::UpdateSmallDelta  // src: FO4_PDB (MovementHandlerArbiter::UpdateSmallDelta, grow rv6 G2)

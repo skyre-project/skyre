@@ -259,6 +259,7 @@
 #include "types/CombatObject.h"
 #include "types/IUIMessageData.h"
 #include "types/BSAudio.h"
+#include "null_movement_objects.h"
 #include "global_names.h"  // global names
 #include "types/CombatPathingRequestAdapter.h"
 #include "types/BGSPackageDataRef.h"
@@ -640,23 +641,6 @@ namespace {
 struct Struct_14122c3a0_instance {
     unsigned char _pad_0[0x18];
     void* movementHandlerAgentDirectionPassThroughVtbl;  // 18  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14122c910_handler: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
-struct Struct_14122c910_handler {
-    unsigned char _pad_0[0x18];
-    void* unk18;  // 18
-};
-}
-
-namespace {
-// Struct_141233020_tweener: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_141233020_tweener {
-    unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
 };
 }
 
@@ -2069,19 +2053,8 @@ extern "C" char DAT_141ac65d0[];
 extern "C" char DAT_141ac6820[];
 extern "C" char DAT_141ac6890[];
 extern "C" char DAT_141ac68b8[];
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void sub_1417b72e0();
-extern "C" void sub_1417b72f0();
 extern "C" void dtor_1412233b0(void*);
 extern "C" char vtbl_141ac6ad8[];
-extern "C" char vtbl_141ac6c20[];
-extern "C" char vtbl_141ac6c50[];
-extern "C" void* DAT_143350fe0;
-extern "C" int DAT_143350fe8;
-extern "C" void* DAT_143350ff0;
-extern "C" int DAT_143350ff8;
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct BaseObj_1412233b0 {
@@ -2134,13 +2107,9 @@ struct MovementHandlerArbiter : MidObj {
 }
 extern "C" void sub_1415a743c_sized(void*, unsigned);
 #pragma comment(linker, "/alternatename:sub_1415a743c_sized=sub_1415a743c")
-extern "C" void sub_1417b7480();
 extern "C" void dtor_141224590(void*);
 extern "C" char vtbl_141ac71f8[];
 extern "C" char vtbl_141ac7290[];
-extern "C" char vtbl_141ac7380[];
-extern "C" void* DAT_143351028;
-extern "C" int DAT_143351030;
 namespace {
 struct BaseObj_141224590 {
     char pad[0x20];
@@ -2288,13 +2257,9 @@ struct MovementPathManagerAgentAvoidBox : MidObj_14122f180 {
     }
 };
 }
-extern "C" int DAT_143351190;
-extern "C" void* DAT_143351188;
 extern "C" char DAT_141ac97f0[];
 extern "C" char DAT_141ac9888[];
 extern "C" char DAT_141ac98b0[];
-extern "C" char DAT_141ac99b0[];
-extern "C" void sub_1417b7890(void);
 extern "C" float NiTransform_MakeIdentity(char* a);  // 140ef5b60
 extern "C" char* ZeroInit_0x78(char* a);  // 141218830
 extern "C" char DAT_141ac9b20[];
@@ -10386,25 +10351,9 @@ MovementArbiter* BSTDerivedCreator::CreateImpl_MovementHandlerArbiter() {
 
     // per-thread data block, indexed by the TLS slot in DAT_14369a278
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (TLS block pointer)
-    if (MovementHandlerArbiter_ctor_guard_2 > tls->initThreadEpoch) {
-        crt_Init_thread_header(&MovementHandlerArbiter_ctor_guard_2);
-        if (MovementHandlerArbiter_ctor_guard_2 == -1) {
-            g_MovementAgentNullTracker_MovementAgentNullTracker_IMovementHandlerAgent_MovementHandlerUpda = vtbl_141ac6c20;
-            crt_atexit(sub_1417b72f0);
-            crt_Init_thread_footer(&MovementHandlerArbiter_ctor_guard_2);
-        }
-    }
-    arbiter->f70 = &g_MovementAgentNullTracker_MovementAgentNullTracker_IMovementHandlerAgent_MovementHandlerUpda;
+    arbiter->f70 = GetNullHandlerUpdateTracker();
 
-    if (MovementHandlerArbiter_ctor_guard > tls->initThreadEpoch) {
-        crt_Init_thread_header(&MovementHandlerArbiter_ctor_guard);
-        if (MovementHandlerArbiter_ctor_guard == -1) {
-            g_MovementAgentNullTracker_MovementAgentNullTracker_IMovementHandlerAgent_MovementHandlerOutp = vtbl_141ac6c50;
-            crt_atexit(sub_1417b72e0);
-            crt_Init_thread_footer(&MovementHandlerArbiter_ctor_guard);
-        }
-    }
-    arbiter->f78 = &g_MovementAgentNullTracker_MovementAgentNullTracker_IMovementHandlerAgent_MovementHandlerOutp;
+    arbiter->f78 = GetNullHandlerOutputTracker();
 
     return (MovementArbiter*)(arbiter);  // src: GUESS (low)
 }
@@ -10434,15 +10383,7 @@ MovementArbiter* BSTDerivedCreator::CreateImpl_MovementPlannerArbiter() {
 
     // per-thread block; slot index comes from DAT_14369a278
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (thread-local base)
-    if (MovementPlannerArbiter_ctor_247c0_guard > tls->initThreadEpoch) {
-        crt_Init_thread_header(&MovementPlannerArbiter_ctor_247c0_guard);
-        if (MovementPlannerArbiter_ctor_247c0_guard == -1) {
-            g_MovementAgentNullTracker_MovementAgentNullTracker_IMovementPlannerAgent_MovementPlannerAgen = vtbl_141ac7380;
-            crt_atexit(sub_1417b7480);
-            crt_Init_thread_footer(&MovementPlannerArbiter_ctor_247c0_guard);
-        }
-    }
-    arbiter->f68 = &g_MovementAgentNullTracker_MovementAgentNullTracker_IMovementPlannerAgent_MovementPlannerAgen;
+    arbiter->f68 = GetNullPlannerTracker();
 
     return (MovementArbiter*)(arbiter);  // src: GUESS (low)
 }
@@ -10843,15 +10784,7 @@ MovementArbiter* BSTDerivedCreator::CreateImpl_MovementTweenerArbiter() {
     arbiter->registerInterface = 0;
     unsigned tlsIndex = (g_tls_index);  // src: GUESS (medium) TLS slot index
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (size_t)tlsIndex * 8);  // per-thread block for gs:[0x58][idx] (src: GUESS (low))
-    if (MovementTweenerArbiter_ctor_guard > tlsBlock->initThreadEpoch) {
-        crt_Init_thread_header(&MovementTweenerArbiter_ctor_guard);
-        if (MovementTweenerArbiter_ctor_guard == -1) {
-            g_MovementAgentNullTracker_IMovementTweenerAgent_MovementTweenerAgentOutputData = MovementAgentNullTracker_IMovementTweenerAgent_MovementTweenerAgentOutputData_vftable;
-            crt_atexit(sub_1417b7890);  // atexit
-            crt_Init_thread_footer(&MovementTweenerArbiter_ctor_guard);
-        }
-    }
-    arbiter->dataTracker = &g_MovementAgentNullTracker_IMovementTweenerAgent_MovementTweenerAgentOutputData;
+    arbiter->dataTracker = GetNullTweenerTracker();
     return (MovementArbiter*)(arbiter);  // src: GUESS (low)
 }
 

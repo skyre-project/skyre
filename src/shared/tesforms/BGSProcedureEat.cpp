@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <windows.h>
+#include "procedure_name.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -88,19 +89,8 @@ struct RefGuard {
 }
 extern "C" char DAT_1418ca588[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(void* self);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" char DAT_1431ec720[];
 extern "C" char DAT_1418ca6e8[];
-extern "C" char DAT_1418c885c[];
-namespace {
-struct StrTmp {
-    char* buf;
-    __forceinline ~StrTmp() { reinterpret_cast<void (*)(void*)>(BSFixedString_Release)(&buf); }
-};
-}
-
 // sub_140464650  name: BGSProcedureEat::Process  // src: LE_MAP (?Process@BGSProcedureEat@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xc of BGSProcedureEat)
 // sub_140464650: resolves target ref/keyword and flag on a2[1] then dispatches by sub_1406af250
 void BGSProcedureEat::Process(char*** params /* src: GUESS (medium) */) {
@@ -193,11 +183,6 @@ BGSProcedureEat* BGSProcedureEat::DeletingDtor(unsigned int flags /* src: GUESS 
 // static
 void BGSProcedureEat::InitSDM() {
     SKD_FN(1404648d0);
-    char* eatStr;  // src: GUESS (medium)
-    {
-        StrTmp t;
-        eatStr = (char*)BSFixedString_ctor_b0f90((char**)&t, str_Eat);
-        BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureEatParamTypes_ProcedureTypeName, eatStr);
-    }
+    SetProcedureName(BGSProcedureTyped_BGSProcedureBase_kProcedureEatParamTypes_ProcedureTypeName, "Eat");
     static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureEatParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_6);
 }

@@ -1,37 +1,23 @@
-// bnet_owned_pointer.h -- the pointer that owns an object, of Bethesda's online client library. Layout from the code that uses it.
+// bnet::OwnedPointer: an object with the function that deletes it; the destructor calls that function.
 #pragma once
 
 namespace bnet {
-
-// std::unique_ptr with a function as its deleter
 struct OwnedPointer {
-    void* object;             // 00
-    void (*deleter)(void*);   // 08
+    void* object;             // 00  src: GUESS (high)
+    void (*deleter)(void*);   // 08  src: GUESS (high)
 
-    __forceinline void Reset() {
+    // Move assignment to a pointer that owns nothing yet.
+    __forceinline void TakeFrom(OwnedPointer& other) {
+        object = other.object;
+        deleter = other.deleter;
+        other.object = nullptr;
+        other.deleter = nullptr;
+    }
+    __forceinline ~OwnedPointer() {
         if (deleter)
             deleter(object);
         object = nullptr;
     }
-
-    // The move constructor of `target`, which does not exist yet; this one is empty afterwards.
-    __forceinline void MoveTo(OwnedPointer* target) {
-        target->object = object;
-        target->deleter = deleter;
-        object = nullptr;
-        deleter = nullptr;
-    }
-
-    // Move assignment: swaps the two, then deletes what this one held before.
-    __forceinline void TakeFrom(OwnedPointer& other) {
-        void (*oldDeleter)(void*) = deleter;
-        deleter = other.deleter;
-        other.deleter = oldDeleter;
-        void* oldObject = object;
-        object = other.object;
-        other.object = oldObject;
-        other.Reset();
-    }
 };
-
+static_assert(sizeof(OwnedPointer) == 0x10, "OwnedPointer layout");
 }  // namespace bnet

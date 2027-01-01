@@ -55,7 +55,7 @@ struct PathingTaskData : public BSWin32TaskletData {
     SKD_METHOD unsigned Process_1411f44d0();            // sub_1411f44d0
     SKD_METHOD PathingTaskData* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1411f7950
     SKD_METHOD volatile long* SetSources(void** src /* src: GUESS (medium) */, volatile long** dst /* src: GUESS (medium) */); // sub_1411f4410
-    SKD_METHOD unsigned ReserveScrapArray();            // sub_1411f7aa0
+    __declspec(noinline) unsigned ReserveScrapArray();            // sub_1411f7aa0
     SKD_METHOD void ComputeRayCasts();                  // sub_1411f49c0
     SKD_METHOD unsigned GetRayCastPath(BSPathingLocation* key0 /* src: GUESS (medium) */, BSPathingLocation* key1 /* src: GUESS (medium) */, Struct_1411f6c20* forwardArg /* src: GUESS (low) */); // sub_1411f4b40
     SKD_METHOD unsigned GetRayCastPathToNavmesh(void* outFirst /* src: GUESS (low) */, BSPathingLocation* srcRec /* src: GUESS (medium) */, Struct_1411f6c20* payload /* src: GUESS (low) */, unsigned char flag /* src: GUESS (medium) */); // sub_1411f4e90

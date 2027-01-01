@@ -11,6 +11,7 @@
 #include "field_vcall_fixed_strings_ref.h"
 #include "types/bsaudio.h"
 #include "types/MemoryManager.h"
+#include "sound_message.h"
 #include "types/BSXAudio2GameSound.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -122,8 +123,7 @@ long long BSAudioManager::Shutdown() {
     if (ownerThread) {
         if (ownerThread->suspended)
             ReleaseSemaphore(ownerThread->semaphore1, 1, nullptr);
-        NiAVObject* outPtr = nullptr;  // src: GUESS (low)
-        this->ComposeMessage(2, 0, 0, nullptr, &outPtr, (int*)NiPoint3_ZERO);
+        sound_message::Post(this, 2, 0, 0, nullptr);
         WaitForSingleObject(this->ownerThread->semaphore2, 0xFFFFFFFF);
         this->ownerThread->Shutdown();
     }
@@ -151,8 +151,7 @@ int BSAudioManager::SuspendAudioThread() {
     SKD_FN(140ccafe0);
     BSAudioManagerThread* ownerThread = this->ownerThread;
     if (ownerThread && !ownerThread->suspended) {
-        NiAVObject* composedMessage = 0;  // src: GUESS (medium) out-param of ComposeMessage
-        this->ComposeMessage(0x27, 0, 0, 0, &composedMessage, (int*)NiPoint3_ZERO);
+        sound_message::Post(this, 0x27, 0, 0, 0);
         return WaitForSingleObject(this->ownerThread->semaphore2, 0xFFFFFFFF);
     }
     return (int)(intptr_t)ownerThread;

@@ -64,7 +64,7 @@ struct BSShader : public NiRefObject, public NiBoneMatrixSetterI {
     __declspec(noinline) BSShader* Construct(void* refObj /* src: GUESS (low) */);           // sub_141578980
     SKD_METHOD long long SetupBoneMatrices(NiSkinInstance* skinInstance /* src: GUESS (high) */, void* geometry /* src: GUESS (medium) */, void* extra /* src: GUESS (low) */); // sub_141578c80
     SKD_METHOD BSShader* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1415796f0
-    SKD_METHOD void DeleteShaders();                    // sub_141579050
+    __declspec(noinline) void DeleteShaders();                    // sub_141579050
     SKD_METHOD bool FindShaderPair(unsigned vertexId /* src: GUESS (medium) */, unsigned pixelId /* src: GUESS (medium) */, unsigned char skipPixel /* src: GUESS (medium) */); // sub_141579120
     SKD_METHOD void sub_141578930(const NiAlphaProperty* byteScale /* src: GUESS (medium) */, const char* params /* src: GUESS (medium) */); // sub_141578930
     SKD_METHOD void** Destruct();                       // sub_141578a30

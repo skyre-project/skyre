@@ -6,17 +6,16 @@
 #include "types/ActorPackageData.h"
 #include "types/PackageProcedureNodeState.h"
 #include "types/_nested.h"
-extern "C" void ActorPackage_SetPackageData(char* self, void** n);
-#define EHCALL(x) try { x; } catch (...) { throw; }
+extern "C" void ActorPackage_SetPackageData(char* self, void** n) throw(...);
 
 // sub_1406e01d0  name: ActorPackage::ResetAndReleaseHeldObject  // src: GUESS (confidence: low) (calls a reset helper, then virtual slot +0x20 on the object at +0x10 if non-null)
-void ActorPackage::ResetAndReleaseHeldObject() {
+void ActorPackage::ResetAndReleaseHeldObject() noexcept {
     SKD_FN(1406e01d0);
     clib::ActorPackage* self /* src: GUESS (medium) */ = (clib::ActorPackage*)this;
-  EHCALL(ActorPackage_SetPackageData((char*)self, 0));
+  ActorPackage_SetPackageData((char*)self, 0);
   // Object at +0x10 is the held item; its slot +0x20 is the release hook.
   void** heldObject = (void**)self->data;  // src: GUESS (low)
-  if (heldObject) EHCALL(((void (*)(void*))(*(const ActorPackageData_vtbl**)heldObject)->ClearProcedureExecState)(heldObject));  // class: GUESS (confidence: medium) (read, not recorded)
+  if (heldObject) ((void (*)(void*))(*(const ActorPackageData_vtbl**)heldObject)->ClearProcedureExecState)(heldObject);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
 // sub_1406e0620  name: ActorPackage::GetProcedureExecState  // src: FO4_PDB (order: between 1406e0300 and 1406e08a0; same size, bytes nearly identical, no other candidate close, 1 direct neighbour paired; FO4 size 19, here 19)

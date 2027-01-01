@@ -33,7 +33,7 @@ struct BGSHavokGeometryAttach : public BSAttachTechniques__BSAttachTechnique {
 
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) long long Attach_1401f6c30() noexcept;            // sub_1401f6c30
-    SKD_METHOD __int64 Detach_1401f6c60();              // sub_1401f6c60
+    __declspec(noinline) __int64 Detach_1401f6c60();              // sub_1401f6c60
     SKD_METHOD BGSHavokGeometryAttach* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401f7ce0
 };
 

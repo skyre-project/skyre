@@ -101,11 +101,10 @@ static_assert(sizeof(Struct_140739c10_aiProcess) == 0x28, "Struct_140739c10_aiPr
 
 // Opaque_140739c10_holder2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140739c10_holder2;
-extern "C" void Actor_ctor(void*, char);  // 140670c60
-extern "C" void ActorValueStorage_RemoveValue(void*, int);  // 1406e3120
+extern "C" void Actor_ctor(void*, char) throw(...);  // 140670c60
+extern "C" void ActorValueStorage_RemoveValue(void*, int) throw(...);  // 1406e3120
 extern "C" char vtbl_141923258[], vtbl_141923bb0[], vtbl_141923bc8[], vtbl_141923be0[], vtbl_141923c80[];
 extern "C" char vtbl_141923ce8[], vtbl_141923d38[], vtbl_141923df0[], vtbl_141923e08[], vtbl_141923e20[];
-#define EH(x) try { x; } catch (...) { throw; }
 struct BipedAnim;
 struct ExtraDataList;
 struct GarbageCollector;
@@ -278,31 +277,45 @@ extern "C" float CombatAIFormulas_Interpolate_ByFactor(float a, float b, float c
 extern "C" float DAT_1420a19a8;
 extern "C" float DAT_1420a19c0;
 
+namespace {
+// The base class: destroyed again when the rest of the constructor throws.
+struct ConstructedActor {
+    __forceinline ConstructedActor() { Actor_ctor(this, 1); }
+    ~ConstructedActor() { ((Actor*)this)->Destruct_140670e20(); }
+};
+struct CharacterConstructor : ConstructedActor {
+    __forceinline CharacterConstructor() {
+        char* self /* src: GUESS (high) */ = (char*)this;
+        Character* character = (Character*)this;
+        // install the Character vtables for each base-class subobject, in order
+        ((Struct_140739180_self*)self)->vtbl = vtbl_141923258;
+        ((Struct_140739180_self*)self)->unk20 = vtbl_141923bb0;
+        ((Struct_140739180_self*)self)->unk30 = vtbl_141923bc8;
+        ((Struct_140739180_self*)self)->unk38 = vtbl_141923be0;
+        ((Struct_140739180_self*)self)->unkA0 = vtbl_141923c80;
+        ((Struct_140739180_self*)self)->unkB8 = vtbl_141923ce8;
+        ((Struct_140739180_self*)self)->unkC0 = vtbl_141923d38;
+        ((Struct_140739180_self*)self)->unkD0 = vtbl_141923df0;
+        ((Struct_140739180_self*)self)->unkD8 = vtbl_141923e08;
+        ((Struct_140739180_self*)self)->unkE0 = vtbl_141923e20;
+        character->formType = 0x3e;
+        ((Struct_140739180_self*)self)->armorRating = 0xbf800000;  // float -1.0f
+        ((Struct_140739180_self*)self)->armorBaseFactorSum = 0xbf800000;  // float -1.0f
+        ActorValueStorage_RemoveValue(&character->avStorage, 0x27);  // src: GUESS (low)
+        ((Struct_140739180_self*)self)->unk279[0] = 0;
+        ((Struct_140739180_self*)self)->unk279[1] = 0;
+        character->boolBits &= 0xbfff7fff;  // clear flag bits 30 and 15
+        character->thiefCrimeStamp = 0;
+    }
+};
+}
+
 // sub_140739180  name: Character::Character  // src: LE_MAP (??0Character@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 14.5, gap 10.3)
 // sub_140739180 -- Character constructor: base ctor, install 10 vtable pointers, init fields.
 Character* Character::Construct() {
     SKD_FN(140739180);
-    char* self /* src: GUESS (high) */ = (char*)this;
-  EH(Actor_ctor(self, 1));  // src: GUESS (low)
-  // install the Character vtables for each base-class subobject, in order
-  ((Struct_140739180_self*)self)->vtbl = vtbl_141923258;
-  ((Struct_140739180_self*)self)->unk20 = vtbl_141923bb0;
-  ((Struct_140739180_self*)self)->unk30 = vtbl_141923bc8;
-  ((Struct_140739180_self*)self)->unk38 = vtbl_141923be0;
-  ((Struct_140739180_self*)self)->unkA0 = vtbl_141923c80;
-  ((Struct_140739180_self*)self)->unkB8 = vtbl_141923ce8;
-  ((Struct_140739180_self*)self)->unkC0 = vtbl_141923d38;
-  ((Struct_140739180_self*)self)->unkD0 = vtbl_141923df0;
-  ((Struct_140739180_self*)self)->unkD8 = vtbl_141923e08;
-  ((Struct_140739180_self*)self)->unkE0 = vtbl_141923e20;
-  this->formType = 0x3e;
-  ((Struct_140739180_self*)self)->armorRating = 0xbf800000;  // float -1.0f
-  ((Struct_140739180_self*)self)->armorBaseFactorSum = 0xbf800000;  // float -1.0f
-  EH(ActorValueStorage_RemoveValue(&((Character*)self)->avStorage, 0x27));  // src: GUESS (low)
-  *(unsigned short*)((Struct_140739180_self*)self)->unk279 = 0;
-  this->boolBits &= 0xbfff7fff;  // clear flag bits 30 and 15
-  this->thiefCrimeStamp = 0;
-  return (Character*)self;  // src: GUESS (low)
+    ((CharacterConstructor*)this)->CharacterConstructor::CharacterConstructor();
+    return this;
 }
 
 // sub_140739380  name: Character::Predestroy  // src: COMMONLIB (vtable slot 0x3b: void Predestroy(void) override)

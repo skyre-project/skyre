@@ -22,7 +22,7 @@ struct TIStream {
     clib::BSFixedString fileName;             // 18  BSFixedString  // src: FO4_PDB +0x18 (old: unk18)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TIStream* Construct(char* src /* src: GUESS (medium) */);           // sub_140fe4b50
+    __declspec(noinline) TIStream* Construct(char* src /* src: GUESS (medium) */);           // sub_140fe4b50
     SKD_METHOD long long Destruct();                    // sub_140fe4c50
     SKD_METHOD TIStream* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */); // sub_140fe4d90
 };

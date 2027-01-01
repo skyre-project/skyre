@@ -23,6 +23,7 @@
 #include "types/Actor.h"
 #include <intrin.h>
 #include "types/ActorEquipManager.h"
+#include "procedure_name.h"
 #include "global_names.h"  // global names
 #include "types/CombatUtilities.h"
 #include "types/Struct_1404740b0.h"
@@ -392,8 +393,6 @@ inline float settingF(Struct_140491990_settingF_setting* setting) { return setti
 }
 // Opaque_1404918b0_creatorSlot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404918b0_creatorSlot;
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s);  // 140eb0f90
-extern "C" void BSFixedString_MoveAssign(void* dst, void* src);  // 140eb1250
 extern "C" char DAT_1431eca00[];
 extern "C" char DAT_1418d2620[];
 namespace {
@@ -1282,12 +1281,7 @@ END:
 // static
 void BGSProcedureUseWeapon::InitSDM() {
     SKD_FN(1404918b0);
-    {
-        FS keyName;  // src: GUESS (medium) (temporary BSFixedString holding the key)
-        void* keyStr = BSFixedString_ctor_b0f90(&keyName, "UseWeapon");  // src: GUESS (medium) (ctor result used as key)
-        BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureUseWeaponParamTypes_ProcedureTypeName, keyStr);
-    }
-    // per-thread TLS block; the offset 0x2a08 holds the init-guard generation
+    SetProcedureName(BGSProcedureTyped_kProcedureUseWeaponParamTypes_ProcedureTypeName, "UseWeapon");
     static CalledProcedureCreator creator(BGSProcedureTyped_kProcedureUseWeaponParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_30);
 }
 

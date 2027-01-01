@@ -36,8 +36,8 @@ static_assert(sizeof(AudioLoadToCacheTask_vtbl) == 0x60, "AudioLoadToCacheTask v
 struct AudioLoadToCacheTask : public _A0x207ffa87__AudioLoadTask {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~AudioLoadToCacheTask();             // slot 000
-    virtual SKD_METHOD void Run() override;             // slot 001  sub_140cd0ed0
-    virtual SKD_METHOD void Cancel(uint32_t previousState, void* unk) override; // slot 003  sub_140cd0fc0
+    virtual __declspec(noinline) void Run() override;             // slot 001  sub_140cd0ed0
+    virtual __declspec(noinline) void Cancel(uint32_t previousState, void* unk) override; // slot 003  sub_140cd0fc0
 
     // flat union member was: const AudioLoadToCacheTask_vtbl* vtbl;        // classhdr: vtable access
 

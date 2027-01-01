@@ -90,14 +90,6 @@ struct NativeFunction2 {
     void* stub;                               // 50  // src: FO4_PDB +0x50 (old: unk50)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NativeFunction2* Construct_1409fdbf0(const char* name /* src: GUESS (medium) */, const char* cls /* src: GUESS (medium) */, void* handler /* src: GUESS (medium) */, long long* vm /* src: GUESS (high) */); // sub_1409fdbf0
-    SKD_METHOD NativeFunction2* Construct_140a0beb0(const char* name /* src: GUESS (medium) */, const char* cls /* src: GUESS (medium) */, void* callback /* src: GUESS (low) */); // sub_140a0beb0
-    SKD_METHOD NativeFunction2* Construct_140a0bf60(const char* name /* src: GUESS (low) */, const char* cls /* src: GUESS (low) */, void* ownerData /* src: GUESS (low) stored at +0x50 */, void** slotArg /* src: GUESS (low) */); // sub_140a0bf60
-    SKD_METHOD NativeFunction2* Construct_140a0c030(long long name /* src: GUESS (medium) */, long long cls /* src: GUESS (medium) */, long long ownerData /* src: GUESS (low) */, long long* argPtr /* src: GUESS (low) */); // sub_140a0c030
-    SKD_METHOD NativeFunction2* Construct_140a15280(const char* funcName /* src: GUESS (medium) */, const char* className /* src: GUESS (medium) */, long long slotValue /* src: GUESS (low) */, void** objRef /* src: GUESS (medium) */); // sub_140a15280
-    SKD_METHOD NativeFunction2* Construct_TESFaction(const char* name /* src: GUESS (high) */, const char* cls /* src: GUESS (medium) */, void* owner /* src: GUESS (low) */, long long* typeRef /* src: GUESS (low) */); // sub_140a36090
-    SKD_METHOD NativeFunction2* Construct_TESForm(const char* name /* src: GUESS (medium) */, const char* cls /* src: GUESS (medium) */, void* callback /* src: GUESS (low) */, void** refHolder /* src: GUESS (medium) */);   // sub_140a38e30
-    SKD_METHOD NativeFunction2* Construct_140a5e330(const char* name /* src: GUESS (medium) */, const char* cls /* src: GUESS (medium) */, void* owner /* src: GUESS (low) */, long long* vm /* src: GUESS (medium) */); // sub_140a5e330
     SKD_METHOD NativeFunction2* DeletingDtor_Actor_UIntUInt(unsigned int flags /* src: GUESS (medium) */); // sub_140a0cef0
     SKD_METHOD NativeFunction2* DeletingDtor_Actor_FloatBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a0cf30
     SKD_METHOD NativeFunction2* DeletingDtor_Actor_BoolBool(unsigned int flags /* src: GUESS (high) */); // sub_140a0d0b0

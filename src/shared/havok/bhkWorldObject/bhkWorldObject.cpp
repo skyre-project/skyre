@@ -309,7 +309,7 @@ bhkWorldObject* bhkWorldObject::Construct() {
 
 // sub_141047ae0  name: bhkWorldObject::~bhkWorldObject  // src: GUESS (confidence: medium) (installs vtable, calls base teardown bhkSerializable::Unk_30, decrements global, tail-calls free)
 // sub_141047ae0: bhkWorldObject deleting-style teardown: set vtable, base dtor, dec global, tail-call free.
-void* bhkWorldObject::Destruct() {
+void* bhkWorldObject::Destruct() noexcept {
     SKD_FN(141047ae0);
     // Install the bhkWorldObject vtable before the base teardown runs.
     (*(void**)this) = bhkWorldObject_vftable;

@@ -56,7 +56,7 @@ struct HitData {
     SKD_METHOD void ReduceDamage(bool skipBlock);          // sub_1407f09d0
     SKD_METHOD void SetTargetedLimb(Projectile* sourceProj /* src: GUESS (medium) */);    // sub_1407f1040
     SKD_METHOD void InitializeHitData(Actor* attacker /* src: GUESS (medium) */, Actor* target /* src: GUESS (medium) */, Projectile* source /* src: GUESS (low) */);  // sub_1407f0030
-    SKD_METHOD void Construct();                        // sub_1407ef9e0
+    __declspec(noinline) void Construct() noexcept;                        // sub_1407ef9e0
     SKD_METHOD unsigned InitializeHitData(void* record__p, Actor* lookupObj /* src: GUESS (low) */);  // sub_1407efb90
     SKD_METHOD void InitializeHitData(TESObjectREFR* first /* src: GUESS (low) */, TESObjectREFR* second /* src: GUESS (low) */, float value /* src: GUESS (low) */);          // sub_1407f01a0
     SKD_METHOD void InitFromActor(TESObjectREFR* unusedArg /* src: GUESS (high) */, TESObjectREFR* actorRef /* src: GUESS (medium) */, float value /* src: GUESS (medium) */, void* targetData__p); // sub_1407f0330

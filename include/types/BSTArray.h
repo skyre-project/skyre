@@ -12,9 +12,9 @@ struct BSTArray {
     SKD_METHOD __int64 Destruct_14020aa40();            // sub_14020aa40
     SKD_METHOD void* Destruct_1402f7e70();              // sub_1402f7e70
     SKD_METHOD void* Construct_140314200();             // sub_140314200
-    SKD_METHOD void Destruct_14046cf60();               // sub_14046cf60
+    __declspec(noinline) void Destruct_14046cf60() noexcept;               // sub_14046cf60
     __declspec(noinline) void Destruct_1404de820() noexcept;          // sub_1404de820
-    SKD_METHOD void Destruct_140540f60();               // sub_140540f60
+    __declspec(noinline) void Destruct_140540f60() noexcept;               // sub_140540f60
     SKD_METHOD void Destruct_140585690();               // sub_140585690
     SKD_METHOD void* Destruct_14058ec30();              // sub_14058ec30
     SKD_METHOD char* Construct_14062b820(unsigned int capacity /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_14062b820

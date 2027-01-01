@@ -14,6 +14,7 @@
 #include <stddef.h>
 #include <new>
 #include "types/CombatBehaviorTreeLinkNode.h"
+#include "combat_behavior_trees.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -46,28 +47,6 @@ struct Struct_140880fb0_node_b {
     unsigned char _pad_0[0x40];
     char isEnabled;  // 40  src: GUESS (low)
 };
-}
-
-namespace {
-// Struct_140873f20_DAT_143204950: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140873f20_DAT_143204950 {
-    unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned int unk14;                 // 14
-    void* emptyEntry;                        // 18  src: GUESS (low)
-    unsigned char _pad_20[0x8];
-    unsigned long long entries;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140873f20_DAT_143204950) == 0x30, "Struct_140873f20_DAT_143204950 layout");
-}
-
-namespace {
-// Struct_1408742a0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408742a0_currentThread {
-    unsigned char _pad_0[0x158];
-    char* unk158;  // 158
-};
-static_assert(sizeof(Struct_1408742a0_currentThread) == 0x160, "Struct_1408742a0_currentThread layout");
 }
 
 namespace {
@@ -122,15 +101,8 @@ struct Opaque_140880fb0_src;
 // Opaque_1408810e0_callbackData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408810e0_callbackData;
 extern "C" {
-extern __declspec(thread) int _Init_thread_epoch;
-void __cdecl _Init_thread_header(int* guard);
-void __cdecl _Init_thread_footer(int* guard);
-void __cdecl _Init_thread_abort(int* guard);
 int atexit(void(__cdecl*)(void));
 extern char vtbl_1419574d8[];
-extern char DAT_143204950[];
-extern int DAT_143204980;
-extern char DAT_1420b3f78[];
 struct BSStringPool__Entry;
 void dtor_141790dc0(void);
 char** BSFixedString_ctor_b0f90(char** out, const char* str);
@@ -306,23 +278,7 @@ CombatBehaviorTree* CombatBehaviorTree::Construct(Opaque_140873f20_name* name /*
     (*(void**)(this)) = vtbl_1419574d8;
     BSFixedString_ctor_b0f90((char**)&this->name, (const char*)name);
     this->root = nullptr;
-    if (CombatBehaviorTree_ctor_guard > _Init_thread_epoch) {
-        _Init_thread_header(&CombatBehaviorTree_ctor_guard);
-        if (CombatBehaviorTree_ctor_guard == -1) {
-            try {
-                *(unsigned long long*)((Struct_140873f20_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->unk0C = 0;
-                ((Struct_140873f20_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->unk14 = 0;
-                ((Struct_140873f20_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->emptyEntry = CombatBehaviorTree_ctor_static_data;
-                ((Struct_140873f20_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->entries = 0;
-                atexit(dtor_141790dc0);
-            } catch (...) {
-                _Init_thread_abort(&CombatBehaviorTree_ctor_guard);
-                throw;
-            }
-            _Init_thread_footer(&CombatBehaviorTree_ctor_guard);
-        }
-    }
-    BSTHashMap_Find_74540(g_CombatBehaviorTreeManager_func_data, this);
+    BSTHashMap_Find_74540(GetCombatBehaviorTrees(), this);
     return this;
 }
 

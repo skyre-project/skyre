@@ -195,6 +195,7 @@ struct TESObjectREFR;
 #include "skd_ints.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/UI.h"
+#include "stack_visitor.h"
 #include "global_names.h"  // global names
 #include "types/AiFormulas.h"
 #include "types/AnimationSystemUtils.h"
@@ -1554,8 +1555,6 @@ struct Opaque_1403b94e0_elem;
 // Opaque_1405d56c0_smartObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405d56c0_smartObj;
 
-// Opaque_1405d5af0_visitor: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405d5af0_visitor;
 
 // Opaque_1406771e0_biped: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406771e0_biped;
@@ -1608,8 +1607,6 @@ struct Opaque_1406b5880_subObj;
 // Opaque_1406b5bc0_animGraphHolder: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406b5bc0_animGraphHolder;
 
-// Opaque_1406b60d0_callbackAdapter: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406b60d0_callbackAdapter;
 
 // Opaque_1406cbee0_weaponRecord: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406cbee0_weaponRecord;
@@ -2279,8 +2276,6 @@ extern "C" InventoryChanges* TESObjectREFR_MakeInventoryChanges(TESObjectREFR* s
 extern "C" char* BaseExtraList_GetExtraByType_0x8e(void*);  // 1401648b0
 extern "C" char DAT_1431df320;
 struct Node { void* d; Node* next; };
-// Opaque_1406b5780_record: an object the code only passes on, never accesses (what sub_1404d71a0 builds); src: SHAPE (opaque placeholder, class not known)
-struct Opaque_1406b5780_record;
 // Struct_1406bdda0_handleEntry: a record only this function uses (one 0x10-byte entry of the handle table at DAT_1421a4280: flags/key, object); fields as it accesses them (unk<offset>); src: SHAPE (class not known)
 struct Struct_1406bdda0_handleEntry {
     unsigned int handleBits;                 // 00  src: GUESS (medium)
@@ -2440,21 +2435,19 @@ DECL(14209ebb8)
 extern "C" char DAT_141876900[];
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 namespace {
-struct WarmthVisitor {
-    void* vtable;   // src: GUESS (medium) visitor vtable, set to DAT_141876900
-    float warmth;   // src: GUESS (medium) accumulated warmth from visited items
+struct WarmthVisitor : stack_visitor::ItemChangeVisitor {
+    float warmth = 0.0f;  // src: GUESS (medium) accumulated warmth from visited items
+    __forceinline WarmthVisitor() : ItemChangeVisitor(WarmthCalcFunc_vftable) {}
 };
-typedef char** (*WarmthGetFn)(char* a);
 }
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(TESObjectREFR* self, unsigned* out);  // 1402f60c0
 extern "C" void ScriptEventSourceHolder_ctor(void* p);  // 1401acfc0
 extern "C" void BSTEventSource_Notify_d61c0(void* table, void* refSlot);  // 1405d61c0
 extern "C" char vtbl_1418f9190[];
 namespace {
-struct Visitor {
-  void* vtbl;
-  void* ctx;
-  Visitor(void* c) : vtbl(vtbl_1418f9190), ctx(c) {}
+struct DispelVisitor : stack_visitor::ItemChangeVisitor {
+    void* target;
+    __forceinline DispelVisitor(void* target) : ItemChangeVisitor(vtbl_1418f9190), target(target) {}
 };
 }
 extern "C" char DAT_1418f91b8[];
@@ -3100,7 +3093,7 @@ extern "C" float DAT_143275608;
 extern "C" const float DAT_141b5be90;
 extern "C" void NiPoint3_Unitize(float* vec);  // 1402b6540
 extern "C" void Actor_UpdateMovement_Primary(Actor* self, float dt);  // 14067c380
-extern "C" char Actor_GetMountedBy(Actor* self, void* target);  // 1406d33d0
+extern "C" bool Actor_GetMountedBy(Actor* self, void* target) throw(...);  // 1406d33d0
 extern "C" void AIProcess_SetBumped(char* a, char* b);  // 1406fde10
 extern "C" int AIProcess_GetBumped(AIProcess* a);  // 1406fde30
 extern "C" void AIProcess_UpdatePassByCameraEffects(NiObjectNET* self, Actor* a2);  // 140700e00
@@ -4539,6 +4532,16 @@ extern "C" char* ActorMover_ctor(char* a, char* b);  // 14078fc60
 extern "C" void* Pathing_MakePathingLocation_d71a0(void* self, void* out, Actor* key);  // 1404d71a0
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
 extern "C" void* BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
+extern "C" void* SKD_MAY_THROW(1404d71a0)(void* self, void* out, Actor* key) throw(...);
+extern "C" void* SKD_MAY_THROW(1411b6ae0)(void* self, const void* src) throw(...);
+extern "C" Pathing* DAT_1431df208;
+namespace {
+struct PathingLocationCopy {
+    unsigned char bytes[0x38];
+    __forceinline PathingLocationCopy(Actor* actor) { SKD_MAY_THROW(1404d71a0)(Pathing_pInstance, this, actor); }
+    ~PathingLocationCopy() { BSPathingLocation_dtor_b6ab0(this); }
+};
+}
 extern "C" Pathing* DAT_1431df208;
 extern "C" TESForm* BGSMovementType_GetDefaultMovementForm(int index);  // 140393860
 extern "C" bool Actor_ComputeCurrentMovementType(char* self, unsigned* a2);  // 1406ae5c0
@@ -4573,6 +4576,14 @@ extern "C" void* GetEmptyUserEvent(void);  // 140545380
 extern "C" bool AIProcess_SetAnimationGraphManager(AIProcess* self, char** a2);  // 140721850
 extern "C" void BGSAnimationSystemUtils_DemandAnimationSet(void* rcx, BSAnimationGraphManager* rdx, int r8, void* r9);  // 1407daac0
 extern "C" void Actor_SendAnimationEvent_da9b0(Actor* rcx, int* rdx, void* r8, int r9, void* stack0);  // 1407da9b0
+extern "C" void SKD_MAY_THROW(1407da9b0)(Actor* actor, int* event, void* manager, int flag, void* callback) throw(...);
+namespace {
+extern "C" char DAT_14191c420[];
+struct ActorCallbackAdapter : stack_visitor::AnimationSetCallbackFunctor {
+    Actor* actor;
+    __forceinline ActorCallbackAdapter(Actor* actor) : AnimationSetCallbackFunctor(ProcessCallbackAdapter_vftable), actor(actor) {}
+};
+}
 extern "C" char DAT_14191c420[];
 extern "C" void* AIProcess_GetVariableCache(void* obj);  // 1407219f0
 extern "C" bool sub_140bec140(void* obj, void* a2, void* a3);
@@ -4864,7 +4875,7 @@ extern "C" char MagicTarget_IsSpellTarget(long long* self, void* target);  // 14
 extern "C" void BGSInfectionEvent_ctor(void* r, TESObjectREFR* a, void* b);  // 140530810
 extern "C" void BGSNewVoicePowerEvent_ctor(void* r, TESObjectREFR* a, void* b);  // 140530880
 extern "C" void* SpellsLearned_QEventSource();  // 1406db6d0
-extern "C" void Actor_VisitSpells(Actor* a, void* b);  // 1406d7560
+extern "C" void Actor_VisitSpells(Actor* a, void* b) throw(...);  // 1406d7560
 extern "C" void BSTEventSource_SpellsLearned_Event_Notify(void* a, void* b);  // 1406db0e0
 extern "C" char DAT_14191df48[];
 extern "C" char DAT_141835d38[];
@@ -4911,10 +4922,10 @@ struct LockG_1406d5ea0 {
 extern "C" void sub_14067e340(char* a, char* b);
 extern "C" char* AIProcess_GetLeveledSpells(AIProcess* self, TESObjectREFR* ref, bool a3);  // 1406fdae0
 namespace {
-struct HSV {
-    void* vt;
-    TESForm* spell;          // src: GUESS (medium) form being searched for
-    unsigned char r;         // src: GUESS (medium) found flag
+struct HasSpellVisitor : stack_visitor::ForEachSpellVisitor {
+    TESForm* spell;            // src: GUESS (medium) form being searched for
+    unsigned char found = 0;   // src: GUESS (medium) found flag
+    __forceinline HasSpellVisitor(TESForm* spell) : ForEachSpellVisitor(HasSpellVisitor_vftable), spell(spell) {}
 };
 }
 namespace {
@@ -5743,18 +5754,11 @@ int Actor::GetActorDetectedTarget(Actor* defender /* src: GUESS (low) */, float 
 float Actor::GetWarmthRating() {
     SKD_FN(14041de80);
     float warmthSum = 0.0f;  // src: GUESS (medium) accumulator for visitor result
-    try {
-        // resolve the container to visit, if any
-        InventoryChanges* container = (InventoryChanges*)((WarmthGetFn)TESObjectREFR_GetInventoryChanges)((char*)this);  // src: GUESS (medium) container lookup result
-        if (container) {
-            WarmthVisitor visitor;  // src: GUESS (high) visitor passed to VisitWornItems
-            visitor.vtable = WarmthCalcFunc_vftable;
-            visitor.warmth = 0.0f;
-            container->VisitWornItems(&visitor);
-            warmthSum = visitor.warmth;
-        }
-    } catch (...) {
-        throw;
+    InventoryChanges* container = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)this);  // src: GUESS (medium)
+    if (container) {
+        WarmthVisitor visitor;  // src: GUESS (high) visitor passed to VisitWornItems
+        container->VisitWornItems(&visitor);
+        warmthSum = visitor.warmth;
     }
     // add the base warmth from the ActorValueOwner subobject (at 0xB8): its vfunc slot 1 (offset 8, 0x4C arg)
     return ((float (*)(char*, unsigned int))(*(ActorValueOwner_vtbl**)&static_cast<ActorValueOwner&>(*this))->GetActorValue)((char*)(this) + 0xB8, 0x4C) + warmthSum;  // src: COMMONLIB (ActorValueOwner::GetActorValue, slot 1)
@@ -5764,30 +5768,20 @@ float Actor::GetWarmthRating() {
 // sub_1405d5aa0 -- build a stack visitor {vtbl DispelWornItemEnchantsVisitor, self+0xa0}; obj = sub_14022b2c0(); if (obj) sub_140237300(obj, &visitor).
 void Actor::DispelWornItemEnchantments() {
     SKD_FN(1405d5aa0);
-  Visitor visitor((((char*)(this) + 0xA0)));  // src: GUESS (high)
-  InventoryChanges* obj = (InventoryChanges*)((long long (*)(char*))TESObjectREFR_GetInventoryChanges)((char*)this);  // src: GUESS (medium)
-  if (obj != nullptr) {
-    try { obj->VisitWornItems(&visitor); } catch (...) { throw; }
-  }
+    DispelVisitor visitor((char*)(this) + 0xA0);  // src: GUESS (high)
+    InventoryChanges* changes = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)this);  // src: GUESS (medium)
+    if (changes)
+        changes->VisitWornItems(&visitor);
 }
 
 // sub_1405d5af0  name: PreloadWornItemEnchants  // src: GUESS (confidence: medium) (fetches inventory changes for a ref, then runs VisitWornItems with a preload visitor vtable)
 // sub_1405d5af0: calls sub_14022b2c0(a1); if non-null, visits it via sub_140237300 with the PreloadWornItemEnchantsVisitor vtable.
-__int64 Actor::PreloadWornItemEnchants() {
+void Actor::PreloadWornItemEnchants() {
     SKD_FN(1405d5af0);
-    Opaque_1405d5af0_visitor* visitor;  // src: GUESS (medium) (PreloadWornItemEnchantsVisitor vtable, from header comment)
-    InventoryChanges* invChanges;  // src: GUESS (medium) (passed as InventoryChanges this to VisitWornItems)
-    try {
-        visitor = (Opaque_1405d5af0_visitor*)PreloadWornItemEnchantsVisitor_vftable;
-        invChanges = ((InventoryChanges* (*)(char* ref /* src: GUESS (low) */))TESObjectREFR_GetInventoryChanges)((char*)this);  // src: GUESS (low)
-        if (invChanges) {
-            // sub_140237300 is InventoryChanges::VisitWornItems
-            invChanges->VisitWornItems(&visitor);  // src: GUESS (low) InventoryChanges::VisitWornItems
-        }
-        return (__int64)invChanges;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    stack_visitor::ItemChangeVisitor visitor(PreloadWornItemEnchantsVisitor_vftable);
+    InventoryChanges* invChanges = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)this);  // src: GUESS (medium)
+    if (invChanges)
+        invChanges->VisitWornItems(&visitor);
 }
 
 // sub_14066fc60  name: WeaponHandlerHelper::GetHandWeapon  // src: LE_MAP (?GetHandWeapon@WeaponHandlerHelper@@YAPBVTESObjectWEAP@@AAVActor@@ABW4WeaponHand@1@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 4.5)
@@ -12219,7 +12213,7 @@ unsigned int* Actor::RemoveItem(unsigned int* outResult /* src: GUESS (medium) *
 //   default (sub_1406a5540/sub_140790790). Else resolve the effective target
 //   (sub_1406d32c0 chain, flag gate &0x1c0000), notify sub_140790400, releasing
 //   the two temp handle refs (interlocked -1). Finally sub_140553560 w/ the
-//   player (sub_1401544f0). -2 EH frame from the AutoMemContext.
+//   player (sub_1401544f0).
 void Actor::StopMoving(float delta /* src: GUESS (medium) */, Opaque_1406a6050_arg3* arg3 /* src: GUESS (low) */, Opaque_1406a6050_arg4* arg4 /* src: GUESS (low) */) {
     SKD_FN(1406a6050);
     AutoMemContext guard(MC_NM_PATH);
@@ -13610,17 +13604,11 @@ char Actor::ShouldRespondToActorCollision(MovementMessageActorCollision* msg /* 
 }
 
 // sub_1406b5780  name: Actor::DoGetPathingLocation  // src: LE_MAP (slot 0x2 of the LE table ??_7Actor@@6BActorState@@@; SE's Actor table for the base at +C0; CommonLib: Unk_02)
-void* Actor::DoGetPathingLocation(Opaque_1406b5780_outRecord* outRecord /* src: GUESS (medium) */) {
+void Actor::DoGetPathingLocation(Opaque_1406b5780_outRecord* outRecord /* src: GUESS (medium) */) {
     SKD_FN(1406b5780);
     const WholeObject<Actor, 0xC0> self(this);  // called through the ActorState part at C0
-    try {
-        char tempRecord[64];  // src: GUESS (medium)
-        Opaque_1406b5780_record* record = (Opaque_1406b5780_record*)Pathing_MakePathingLocation_d71a0(Pathing_pInstance, tempRecord, self);  // src: GUESS (medium)
-        BSPathingLocation_assign(outRecord, record);
-        return BSPathingLocation_dtor_b6ab0(tempRecord);
-    } catch (...) {
-        throw;
-    }
+    PathingLocationCopy location(self);  // src: GUESS (medium)
+    SKD_MAY_THROW(1411b6ae0)(outRecord, &location);
 }
 
 // sub_1406b5880  name: Actor::DoGetCurrentMaxSpeeds  // src: LE_MAP (slot 0x8 of the LE table ??_7Actor@@6BActorState@@@; SE's Actor table for the base at +C0; CommonLib: Unk_08)
@@ -13733,21 +13721,14 @@ long long Actor::DoGetCharacterState_1406b5bf0() {
 unsigned int Actor::DoGetUseVelocityObstacles_1406b5c30() {
     SKD_FN(1406b5c30);
     const WholeObject<Actor, 0xC0> self(this);  // called through the ActorState part at C0
-    bool ok;  // src: GUESS (low)
-    try {
-        PlayerCharacter* expected = (PlayerCharacter*)(*(void**)&g_pPlayer);  // src: GUESS (low)
-        Actor* obj = 0;                  // src: GUESS (medium)
-        ok = Actor_GetMountedBy(self, &obj) && obj == (void*)expected;  // src: GUESS (low)
-        if (obj) {
-            BSHandleRefObject* handleRef = &static_cast<BSHandleRefObject&>(*obj);  // src: GUESS (medium)
-            // Drop the reference; the handle's destructor runs when the count reaches zero.
-            if (((unsigned)(_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) - 1) & 0x3ff) == 0)
-                handleRef->DeleteThis();  // src: COMMONLIB (NiRefObject::DeleteThis, slot 1)
-        }
-    } catch (...) {
-        throw;
-    }
-    return (unsigned int)(bool)(ok);
+    TESObjectREFR* const player = (TESObjectREFR*)g_pPlayer;
+    refhandle::ReferencePointer rider;
+    bool isPlayer;
+    if (Actor_GetMountedBy(self, &rider) && rider.object == player)
+        isPlayer = true;
+    else
+        isPlayer = false;
+    return isPlayer;
 }
 
 // sub_1406b5ee0  name: Actor::CalcEquippedWeight  // src: COMMONLIB (CommonLibSSE-po3)
@@ -13768,25 +13749,17 @@ void Actor::CalcEquippedWeight() {
 char Actor::SetAnimationGraphManagerImpl(char** animGraphMgrPtr /* src: GUESS (high) */) {
     SKD_FN(1406b60d0);
     const WholeObject<Actor, 0x38> self(this);  // called through the IAnimationGraphManagerHolder part at 38
-    try {
-        // Holder sits at +0x38 inside Actor (IAnimationGraphManagerHolder vtable slot).
-        BSAnimationGraphManager* animGraphManager = (BSAnimationGraphManager*)(*animGraphMgrPtr);  // src: GUESS (medium)
-        if (animGraphManager && (!pSaveLoadGame || !((pSaveLoadGame->globalFlags >> 1) & 1))) {
-            void* dispatchArgs[4];  // src: GUESS (low)
-            dispatchArgs[0] = ProcessCallbackAdapter_vftable;
-            dispatchArgs[1] = self;
-            Opaque_1406b60d0_callbackAdapter* callbackAdapter = (Opaque_1406b60d0_callbackAdapter*)GetEmptyUserEvent();  // src: GUESS (low)
-            BGSAnimationSystemUtils_DemandAnimationSet(callbackAdapter, animGraphManager, 0, dispatchArgs);  // src: GUESS (low)
-            int callbackEvent = 0x43;  // src: GUESS (low)
-            Actor_SendAnimationEvent_da9b0(self, &callbackEvent, *animGraphMgrPtr, 1, dispatchArgs);  // src: GUESS (low)
-        }
-        AIProcess* handler = (AIProcess*)self->currentProcess;  // src: GUESS (medium)
-        if (handler)
-            return AIProcess_SetAnimationGraphManager(handler, animGraphMgrPtr);
-        return 0;
-    } catch (...) {
-        throw;
+    BSAnimationGraphManager* animGraphManager = (BSAnimationGraphManager*)(*animGraphMgrPtr);  // src: GUESS (medium)
+    if (animGraphManager && (!pSaveLoadGame || !((pSaveLoadGame->globalFlags >> 1) & 1))) {
+        ActorCallbackAdapter adapter(self);
+        BGSAnimationSystemUtils_DemandAnimationSet(GetEmptyUserEvent(), animGraphManager, 0, &adapter);  // src: GUESS (low)
+        int callbackEvent = 0x43;  // src: GUESS (low)
+        SKD_MAY_THROW(1407da9b0)(self, &callbackEvent, *animGraphMgrPtr, 1, &adapter);  // src: GUESS (low)
     }
+    AIProcess* handler = (AIProcess*)self->currentProcess;  // src: GUESS (medium)
+    if (handler)
+        return AIProcess_SetAnimationGraphManager(handler, animGraphMgrPtr);
+    return 0;
 }
 
 // sub_1406b61c0  name: Actor::GetGraphVariableImpl3  // src: COMMONLIB (vtable slot 0x12: virtual bool GetGraphVariableImpl3(const BSFixedString& a_variableName, bool& a_out) const)
@@ -15983,16 +15956,9 @@ long long Actor::VisitSpells(Actor__ForEachSpellVisitor* visitor /* src: GUESS (
 // sub_1406d7710: build local HasSpellVisitor {vtbl, spell, found=0}, call sub_1406d7560(self, &v, visitArg), return found.
 unsigned char Actor::HasSpell(TESForm* spell /* src: GUESS (medium) */, Actor* visitArg /* src: GUESS (low) */) {
     SKD_FN(1406d7710);
-    HSV v;
-    v.vt = HasSpellVisitor_vftable;
-    v.spell = spell;
-    v.r = 0;
-    try {
-        ((void (*)(Actor* a1, void* v, long long a3))Actor_VisitSpells)(this, &v, (long long)visitArg);
-    } catch (...) {
-        throw;
-    }
-    return v.r;
+    HasSpellVisitor visitor(spell);
+    ((void (*)(Actor* a1, void* v, long long a3) throw(...))Actor_VisitSpells)(this, &visitor, (long long)visitArg);
+    return visitor.found;
 }
 
 // sub_1406d7b90  name: Actor::AddTarget  // src: COMMONLIB (vtable slot 0x1: virtual bool AddTarget(AddTargetData& a_targetData))

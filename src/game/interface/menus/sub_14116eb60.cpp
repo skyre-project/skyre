@@ -25,18 +25,13 @@ extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 
 // AddMessage-style dispatch; dispatcher is the source object, msgType the message type, payloadFlag a payload flag.
-extern "C" void* sub_14116eb60(char* dispatcher /* src: GUESS (low) */,
+extern "C" void sub_14116eb60(char* dispatcher /* src: GUESS (low) */,
                                            int msgType /* src: GUESS (medium) */,
-                                           char payloadFlag /* src: GUESS (medium) */) {
-    char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
+                                           char payloadFlag /* src: GUESS (medium) */) throw(...) {
     AutoMemContext g(MC_UI_SYSTEM);
-    UI* tlsRaw = (UI*)tls;  // src: GUESS (low)
     if (g_pUIMessageQueue) {
         Struct_14116eb60_payload* payload = (Struct_14116eb60_payload*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->bsUIMessageData);  // src: GUESS (medium)
         payload->payloadFlag = payloadFlag;
-        try {
-            g_pUIMessageQueue->AddMessage(dispatcher, msgType, (IUIMessageData*)payload);
-        } catch (...) { throw; }
+        g_pUIMessageQueue->AddMessage(dispatcher, msgType, (IUIMessageData*)payload);
     }
-    return tlsRaw;  // src: GUESS (low)
 }

@@ -5,14 +5,14 @@
 // Build: -EHsc -Ot.
 #include "pkgdata_common.h"
 
-PKG_TC(1431ec6d8, 1418c9da8, 14178b500)
-PKG_TC(1431ec738, 1418ca728, 14178b590)
+extern "C" char DAT_1418c9da8[];
+extern "C" char DAT_1418ca728[];
 extern "C" const void* BGSPackageDataTypeCheck_GetInstance();  // 14045ee70
 extern "C" PkgRec DAT_1420b2268[4];
 
 extern "C" void sub_140085610(void)
 {
-    const void* p_1431ec6d8 = &GetTC_1431ec6d8();
+    const void* p_1431ec6d8 = PackageDataTypeCheck<BGSPackageDataTypeCheck_IPackageDataAIWorldLocationHandle_BGSPackageDataLocation_vftable>();
     DAT_1420b2268[0].flag = 1;
     DAT_1420b2268[0].tc = p_1431ec6d8;
     DAT_1420b2268[0].name = "Preferred Path Only";
@@ -22,7 +22,7 @@ extern "C" void sub_140085610(void)
     DAT_1420b2268[2].tc = BGSPackageDataTypeCheck_GetInstance();
     DAT_1420b2268[2].name = "MinimumDistance";
     DAT_1420b2268[2].flag = 0;
-    const void* p_1431ec738 = &GetTC_1431ec738();
+    const void* p_1431ec738 = PackageDataTypeCheck<BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable>();
     DAT_1420b2268[3].flag = 0;
     DAT_1420b2268[3].tc = p_1431ec738;
 }

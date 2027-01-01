@@ -138,9 +138,8 @@ static_assert(sizeof(Struct_140502b10_self) == 0xA8, "Struct_140502b10_self layo
 }
 extern "C" void BSPathingNode_dtor(void* self);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
-extern "C" char* BSTArrayBase_ctor(void* p);
-extern "C" char* BSTArrayHeapAllocator_ctor(void* p);
-#define EHC(x) try { x; } catch (...) { throw; }
+extern "C" char* BSTArrayBase_ctor(void* p) throw(...);
+extern "C" char* BSTArrayHeapAllocator_ctor(void* p) throw(...);
 extern "C" void BSVirtualPathingNode_dtor(void*);
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void*);
 extern "C" void BSTArray_dtor_dc6f0(void*);
@@ -506,20 +505,51 @@ void BSPathingSolution::ClearCurrentDetailedPath() {
   }
 }
 
+extern "C" void sub_1411dc820(void* array);  // the destructor of the small array
+extern "C" void BSTArrayHeapAllocator_dtor(void* allocator);  // 140ce0f30
+namespace {
+struct SmallArray {  // BSTSmallArray: the first items are inside the object
+    unsigned capacityAndFlag;  // the highest bit: the items are inside
+    unsigned pad04;
+    unsigned char items[0x70];
+    unsigned size;
+    __forceinline SmallArray() {
+        capacityAndFlag = 0x80000000;
+        BSTArrayBase_ctor(&size);
+    }
+    ~SmallArray() { sub_1411dc820(this); }
+};
+struct HeapAllocator {
+    void* data;
+    unsigned capacity;
+    __forceinline HeapAllocator() { BSTArrayHeapAllocator_ctor(this); }
+    ~HeapAllocator() { BSTArrayHeapAllocator_dtor(this); }
+};
+struct HeapArray : HeapAllocator {
+    unsigned size;
+    unsigned pad14;
+    __forceinline HeapArray() { BSTArrayBase_ctor(&size); }
+};
+struct SolutionConstructor {
+    unsigned unk00;
+    unsigned pad04;
+    SmallArray unk08;
+    long long unk88;
+    HeapArray unk90;
+    bool unkA8;
+    bool unkA9;
+    __forceinline SolutionConstructor() : unk00(0), unk88(-1), unkA8(false), unkA9(false) {}
+};
+static_assert(offsetof(SolutionConstructor, unk90) == 0x90 && offsetof(SolutionConstructor, unk88) == 0x88, "BSPathingSolution layout");
+}
+
 // sub_1411d7270  name: BSPathingSolution::BSPathingSolution  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BSPathingSolution::BSPathingSolution: makes the empty node and point arrays that ~BSPathingSolution destroys; called on blocks of 0xb0 bytes, stands beside the registration of the class)
 // sub_1411d7270 -- constructor: count=0, capacity word +8 = 0x80000000 (inline), array member at +0x80, id = -1,
 // array pair at +0x90/+0xa0, word +0xa8 = 0.
 Struct_1404f9830* BSPathingSolution::Construct_1411d7270() {
     SKD_FN(1411d7270);
-    Struct_1404f9830* self = (Struct_1404f9830*)this;
-  self->unk00 = 0;
-  self->unk08 = 0x80000000;
-  EHC(BSTArrayBase_ctor((char*)&self->unk80));
-  self->unk88 = -1;
-  EHC(BSTArrayHeapAllocator_ctor((char*)&self->unk90));
-  EHC(BSTArrayBase_ctor((char*)&self->unkA0));
-  self->unkA8 = 0;
-  return self;
+    ((SolutionConstructor*)this)->SolutionConstructor::SolutionConstructor();
+    return (Struct_1404f9830*)this;
 }
 
 // sub_1411d7300  name: BSPathingSolution::~BSPathingSolution  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BSPathingSolution::~BSPathingSolution: in the exe between the registration of BSPathingSolution and its GetType; destroys the node and point arrays; callers delete 0xb0 bytes after the last reference, one is ~BSPathfindingTemporary<BSPathingSolution>)

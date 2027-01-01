@@ -22,7 +22,7 @@ struct ActorCause {
     int32_t refCount;                         // 14  volatile mutable std::int32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void DecRefCount();                      // sub_140441f30
+    __declspec(noinline) void DecRefCount();                      // sub_140441f30
     SKD_METHOD bool IsValid();                          // sub_140441ea0
     static SKD_METHOD Struct_140441fb0* GetActorCauseByID(int id); // sub_140441fb0
     SKD_METHOD long Destruct_140441af0() noexcept;      // sub_140441af0

@@ -18,6 +18,7 @@
 #include "skd_ints.h"
 #include <string.h>
 #include <stddef.h>
+#include "null_movement_objects.h"
 #include "global_names.h"  // global names
 #include "creator_managers.h"
 
@@ -67,14 +68,6 @@ struct Struct_create_e {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
-};
-}
-
-namespace {
-// Struct_1412130d0_g_tls_index: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1412130d0_g_tls_index {
-    unsigned char _pad_0[0x2A08];
-    int initThreadEpoch;  // 2A08  src: GUESS (medium)
 };
 }
 
@@ -240,22 +233,9 @@ struct Struct_1412134a0_arr {
 static_assert(sizeof(Struct_1412134a0_arr) == 0xC0, "Struct_1412134a0_arr layout");
 }
 extern "C" char DAT_141ac4220[];
-extern "C" char DAT_141ac43e0[];
-extern "C" char* DAT_143350a48;
-extern "C" int DAT_143350a50;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" unsigned int* BSReadWriteLock_ctor(unsigned int* p);  // 140ce3230
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void IMovementControllerDataTracker_dtor(void);  // 1417b6a60
 extern "C" char DAT_143350a10[];
-extern "C" char DAT_141ac4278[];
-extern "C" void* DAT_143350a58;
-extern "C" int DAT_143350a60;
-extern "C" unsigned int DAT_14369a278;
-extern "C" void IMovementInterface_dtor_b6a50(void);  // 1417b6a50
 extern "C" void sub_141216a90(void* p);
 extern "C" void sub_1411d2740(void* p);
 extern "C" float DAT_14331c458[3];
@@ -809,15 +789,7 @@ MovementControllerAI* MovementControllerAI::Construct(int value /* src: GUESS (l
     BSTArrayBase_ctor((char*)&this->interfacesSize.size);
     BSReadWriteLock_ctor((unsigned int*)&this->interfacesLock);
     this->myID = value;
-    if (MovementControllerAI_ctor_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&MovementControllerAI_ctor_guard);
-        if (MovementControllerAI_ctor_guard == -1) {
-            g_MovementControllerNullDataTracker = MovementControllerNullDataTracker_vftable;
-            crt_atexit(IMovementControllerDataTracker_dtor);
-            crt_Init_thread_footer(&MovementControllerAI_ctor_guard);
-        }
-    }
-    *(char**)&this->dataTracker = (char*)&g_MovementControllerNullDataTracker;
+    *(char**)&this->dataTracker = (char*)GetNullControllerTracker();
     return this;
 }
 
@@ -830,16 +802,7 @@ void* MovementControllerAI::QCurrentState() {
         return vcallResult;  // src: GUESS (low)
     // Thread-local base pointer, used to index the per-thread slot table.
     Opaque_1412130d0_threadLocalBase* threadLocalBase = (Opaque_1412130d0_threadLocalBase*)__readgsqword(0x58);  // src: GUESS (medium)
-    if (MovementArbiter_ctor_207f0_guard > ((Struct_1412130d0_g_tls_index*)(((char**)threadLocalBase)[g_tls_index]))->initThreadEpoch) {
-        crt_Init_thread_header(&MovementArbiter_ctor_207f0_guard);
-        if (MovementArbiter_ctor_207f0_guard == -1) {
-            g_NullMovementState = NullMovementState_vftable;
-            crt_atexit(IMovementInterface_dtor_b6a50);
-            crt_Init_thread_footer(&MovementArbiter_ctor_207f0_guard);
-            return &g_NullMovementState;
-        }
-    }
-    return &g_NullMovementState;
+    return GetNullMovementState();
 }
 
 // sub_141213180  name: MovementControllerAI::UpdateSmallDelta  // src: LE_MAP (?UpdateSmallDelta@MovementControllerAI@@UAEXMAAUMovementHandlerOutputDataSmallDelta@@@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))

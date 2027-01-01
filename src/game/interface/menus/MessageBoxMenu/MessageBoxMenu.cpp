@@ -108,9 +108,8 @@ struct LockGuard {
 
 }
 extern "C" char vtbl_14197c788[];
-extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" void crt_global_delete(void* p, unsigned size);  // 141177a80
-#define CALL(x) do { try { x; } catch (...) { throw; } } while (0)
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder) throw(...);  // 140ce0ed0
+extern "C" void crt_global_delete(void* p, unsigned size) throw(...);  // 141177a80
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
 extern "C" __declspec(dllimport) void Sleep(unsigned long);
 extern "C" unsigned BSString_GetLength_49ae0(long long);  // 140149ae0
@@ -295,7 +294,7 @@ void MessageBoxMenu::RemoveMessageFromQueue(MessageBoxData* message /* src: GUES
 
 // sub_140964150  name: MessageBoxMenu::~MessageBoxMenu  // src: COMMONLIB (vtable slot 0x0: ~MessageBoxMenu() override)
 // MessageBoxMenu destructor: reset vtable, destroy the shared handler list, base dtor, optional (sized) free.
-IMenu* MessageBoxMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+IMenu* MessageBoxMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140964150);
     IMenu* self /* src: GUESS (high) */ = this;
   (*(void**)self) = vtbl_14197c788;
@@ -305,22 +304,22 @@ IMenu* MessageBoxMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */
     if (handler != handlerEnd) {
       do {
         if (*handler)
-          CALL(((PolymorphicObject*)*handler)->DeletingDtor(1));
+          ((PolymorphicObject*)*handler)->DeletingDtor(1);
         ++handler;
       } while (handler != handlerEnd);
     }
   }
   if (g_MessageBoxMenu_BSTArrayHeapAllocator) {
-    CALL(BSTArrayHeapAllocator_Deallocate((void**)&g_MessageBoxMenu_BSTArrayHeapAllocator));
+    BSTArrayHeapAllocator_Deallocate((void**)&g_MessageBoxMenu_BSTArrayHeapAllocator);
     g_MessageBoxMenu_BSTArrayBase = 0;
   }
   g_pMessageBoxMenu = nullptr;
-  CALL(self->Destruct());
+  self->Destruct();
   if ((flags & 1) != 0) {
     if ((flags & 4) != 0)
-      CALL(crt_global_delete((void**)self, 0x38));
+      crt_global_delete((void**)self, 0x38);
     else
-      CALL(((void (*)(void*, void*))(*(const GMemoryHeap_vtbl**)((*(void***)&GMemory_pGlobalHeap)))->Free)((*(void***)&GMemory_pGlobalHeap), (void**)self));  // class: GUESS (confidence: medium) (read, not recorded)
+      ((void (*)(void*, void*))(*(const GMemoryHeap_vtbl**)((*(void***)&GMemory_pGlobalHeap)))->Free)((*(void***)&GMemory_pGlobalHeap), (void**)self);  // class: GUESS (confidence: medium) (read, not recorded)
   }
   return self;
 }
@@ -332,7 +331,7 @@ IMenu* MessageBoxMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */
 //   a per-type allow table. Sanitizes embedded '\r' to ' ', takes the mutex
 //   (CAS + Sleep backoff), binary-searches the sorted array (sub_140963ca0) and
 //   inserts (sub_140ce0ab0), releases the mutex, and pokes the UI (sub_141169530
-//   / sub_1401b47f0). Returns 1 on success. -2 EH frame.
+//   / sub_1401b47f0). Returns 1 on success.
 unsigned char MessageBoxMenu::QueueMessage() {
     SKD_FN(140962a90);
     AutoMemContext guard(MC_UI_SYSTEM);

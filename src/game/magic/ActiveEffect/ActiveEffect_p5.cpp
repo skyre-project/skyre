@@ -4,11 +4,11 @@
 #include "types/Actor.h"
 #include "types/BSHandleRefObject.h"
 #include "types/ActiveEffect.h"
-#include "mem_tag_ref_rwlock_spin_guards.h"
+#include "handle_result_pointer.h"
 #include "field_vcall_fixed_strings_ref.h"
 #include "global_names.h"  // global names
 struct TESDataHandler;
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* it, void* out);  // 1402676c0
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* it, void* out) throw(...);  // 1402676c0
 extern "C" char TESDataHandler_GetClearingData(void*);  // 1401c2280
 extern "C" TESDataHandler* DAT_14219ded8;
 
@@ -18,11 +18,9 @@ bool ActiveEffect::IsCaster(Actor* x) {
     SKD_FN(1405bc830);
     // caster handle is passed by address to BSPointerHandle::get
     uint32_t handle = this->caster;  // src: GUESS (medium)
-    Actor* resolved = nullptr;  // src: GUESS (medium) (caster resolved from the handle)
-    EHCALL(BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, (char**)&resolved));
-    bool isCaster = (resolved == x);  // src: GUESS (medium)
-    RELEASE_OBJ20((char*)resolved);
-    return isCaster;  // src: GUESS (low)
+    HandleResultPointer resolved;    // src: GUESS (medium) (caster resolved from the handle)
+    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &resolved.object);
+    return (Actor*)resolved.object == x;
 }
 
 // sub_1405bcbc0  name: ActiveEffect::ClearTarget  // src: FO4_PDB (order: between 1405bca00 and 1405bccd0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 63, here 71)

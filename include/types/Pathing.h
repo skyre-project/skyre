@@ -97,7 +97,7 @@ struct Pathing {
     SKD_METHOD BSEventNotifyControl ProcessEvent(void* evt__p);          // sub_1404dbad0
     SKD_METHOD Pathing* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_1404df070
     SKD_METHOD bool GetPathingCell(void* b, TESObjectCELL* cell /* src: GUESS (high) */, TESWorldSpace* worldSpace /* src: GUESS (high) */, void* e); // sub_1404db070
-    SKD_METHOD void* MakePathingLocation(BSPathingLocation* result /* src: GUESS (medium) */, TESObjectREFR* owner /* src: GUESS (low) */); // sub_1404d7280
+    __declspec(noinline) void* MakePathingLocation(BSPathingLocation* result /* src: GUESS (medium) */, TESObjectREFR* owner /* src: GUESS (low) */); // sub_1404d7280
     SKD_METHOD void* MakePathingLocation(void* out /* src: GUESS (medium) */, void* locationData /* src: GUESS (low) */, TESForm* form /* src: GUESS (medium) */); // sub_1404d74c0
     SKD_METHOD void FindClosePoint(PathingQueryObject** queryPoint /* src: GUESS (low) */, float* outPoint /* src: GUESS (medium) */);   // sub_1404d7d70
     SKD_METHOD unsigned char FindClosePointViaNavMesh(PathingQueryObject** managerHandle /* src: GUESS (medium) (deref gives manager) */, unsigned* queryPoint /* src: GUESS (medium) (3 floats written) */); // sub_1404d7ec0

@@ -50,6 +50,7 @@
 #include "types/PackageProcedureContext.h"
 #include "types/InterfaceStrings.h"
 #include <stdint.h>
+#include "ai_world_location.h"
 #include "global_names.h"  // global names
 #include "types/Struct_140669920_a1_el.h"
 #include "types/NiPointLight.h"
@@ -172,15 +173,6 @@ struct Struct_140669920_actor {
 static_assert(sizeof(Struct_140669920_actor) == 0x168, "Struct_140669920_actor layout");
 }
 namespace {
-// Struct_140669920_e: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140669920_e {
-    unsigned char _pad_0[0x8];
-    char* handler;                        // 08  src: GUESS (low)
-    char* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140669920_e) == 0x18, "Struct_140669920_e layout");
-}
-namespace {
 // Struct_140669920_y: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140669920_y {
     unsigned char _pad_0[0x2C];
@@ -241,15 +233,6 @@ struct Struct_140669920_mat {
 static_assert(sizeof(Struct_140669920_mat) == 0x80, "Struct_140669920_mat layout");
 }
 // InventoryEntryData in sub_140669920: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-namespace {
-// Struct_140669920_queue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140669920_queue {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x370];         // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk378;                // 378
-};
-static_assert(sizeof(Struct_140669920_queue) == 0x37C, "Struct_140669920_queue layout");
-}
 struct PlayerCharacter;
 struct TESWaterSystem;
 struct UIMessageQueue;
@@ -275,7 +258,6 @@ struct Struct_140669920_m {
 };
 static_assert(sizeof(Struct_140669920_m) == 0x20, "Struct_140669920_m layout");
 }
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" ProcessLists* DAT_14219e570;
@@ -291,13 +273,6 @@ extern "C" char DAT_14331d880[];
 extern "C" char DAT_14331d7c0[];
 extern "C" InterfaceStrings* DAT_1421a05c8;
 extern "C" UIMessageQueue* DAT_1421a05c0;
-extern "C" char DAT_1431e7948[];
-extern "C" char DAT_1431e77a8[];
-extern "C" char DAT_1431e77ac[];
-extern "C" char DAT_1431e77b4[];
-extern "C" char DAT_1431e77b8[];
-extern "C" char DAT_1431e7940[];
-extern "C" char DAT_1420b0f08[];
 extern "C" char DAT_1433d49d8[];
 extern "C" char DAT_1433d4a10[];
 extern "C" char DAT_1419ba670[];
@@ -339,11 +314,6 @@ extern "C" bool KillHighProcessActor(int* p);  // 14066c100
 extern "C" unsigned long long TESObjectREFR_MoveToEditorLocation(char* self, void* p2, char forceCommit);  // 1402dfbd0
 extern "C" void* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" unsigned Actor_WarpTo(char* self, char* pos, float heading, float p4, void* destCell, void* destWorldspace, char p7);  // 140677370
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void TESForm_KeyedHandlerMap_AtExit();  // 14178af70
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void Actor_MeleeAttack(char* self, unsigned char isLeftHand, unsigned char canHit);  // 1406cbee0
 extern "C" void AIProcess_ClearKnockState(AIProcess* self, char* knockedActor);  // 140723ff0
 extern "C" void AIProcess_GetUpFromKnock(PackageProcedureContext* a, char* obj);  // 140724330
@@ -481,7 +451,6 @@ __forceinline void SpinUnlock(char* g) {
         }
     }
 }
-
 
 struct Vec3 {
     float x, y, z;
@@ -804,40 +773,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             }
         }
         if (src) {
-            unsigned long long* key = ((unsigned long long* (*)(char*))VF(src, SlotOf(IAIWorldLocation, QType)))(src);  // class: GUESS (confidence: medium) (read, not recorded)
-            if (*(int*)AIProcess_ProcessLand_High_guard > _Init_thread_epoch) {
-                crt_Init_thread_header((int*)AIProcess_ProcessLand_High_guard);
-                if (*(int*)AIProcess_ProcessLand_High_guard == -1) {
-                    memset(AIProcess_ProcessLand_High_static_data_2, 0, 0x1a0);
-                    *(unsigned long long*)AIProcess_ProcessLand_High_static_qword = 0;
-                    *(unsigned*)AIProcess_ProcessLand_High_static_int = 0;
-                    *(char**)AIProcess_ProcessLand_High_static_ptr = AIProcess_ProcessLand_High_static_data;
-                    *(char**)AIProcess_ProcessLand_High_static_ptr_2 = 0;
-                    crt_atexit(TESForm_KeyedHandlerMap_AtExit);
-                    crt_Init_thread_footer((int*)AIProcess_ProcessLand_High_guard);
-                }
-            }
-            unsigned h;
-            BSCRC32_CRC_8Bytes(&h, *key);
-            char* entries = *(char**)AIProcess_ProcessLand_High_static_ptr_2;
-            if (entries) {
-                Struct_140669920_e* e = &((Struct_140669920_e*)entries)[(unsigned long long)(h & (*(unsigned*)AIProcess_ProcessLand_High_static_qword - 1))];
-                if (e->next) {
-                    unsigned long long k = *key;
-                    char* sentinel = *(char**)AIProcess_ProcessLand_High_static_ptr;
-                    for (;;) {
-                        if (*(unsigned long long*)e == k) {
-                            Opaque_140669920_handler* handler = (Opaque_140669920_handler*)e->handler;
-                            if (handler)
-                                ((void (*)(char*, char*))(*(const FollowTarget_vtbl**)((char*)handler))->Slot_02)((char*)handler, src);  // class: GUESS (confidence: low) (placeholder: class not known)
-                            break;
-                        }
-                        e = (Struct_140669920_e*)e->next;
-                        if ((char*)e == sentinel)
-                            break;
-                    }
-                }
-            }
+            ai_location::Destroy((IAIWorldLocation*)src);
         }
         if (actor)
             HRelease(actor);

@@ -17,6 +17,7 @@
 #include "types/Struct_140851a00.h"
 #include "types/BSMusicManager.h"
 #include "types/BGSSaveLoadGame.h"
+#include "combat_behavior_trees.h"
 #include "global_names.h"  // global names
 #include "types/_nested.h"
 #include "types/NiRefObject.h"
@@ -685,11 +686,7 @@ static_assert(sizeof(Struct_140854120_found) == 0x28, "Struct_140854120_found la
 struct BSMusicManager;
 extern "C" void CombatGroup_StopCombat(void* p);  // 1408195c0
 extern "C" void CombatManager_ClearData(NiTPrimitiveArray* p);  // 1408514f0
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* DAT_143254a78;
-extern "C" int DAT_143204980;
-extern "C" char DAT_143204950[];
-extern "C" char DAT_1420b3f78[];
 namespace {
 // Struct_140851710_obj_2: the part of an object this function uses; src: SHAPE (a view, used as CombatManager by the code it comes from or goes to, field names from there)
 struct Struct_140851710_obj_2 {
@@ -698,18 +695,6 @@ struct Struct_140851710_obj_2 {
     unsigned char combatMusicUpdateTimer[0x4];           // 54  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140851710_obj_2) == 0x58, "Struct_140851710_obj_2 layout");
-}
-namespace {
-// Struct_140851710_DAT_143204950: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140851710_DAT_143204950 {
-    unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned int unk14;                 // 14
-    void* sentinel;                        // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
-};
-static_assert(sizeof(Struct_140851710_DAT_143204950) == 0x30, "Struct_140851710_DAT_143204950 layout");
 }
 namespace {
 // Struct_140851710_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -733,10 +718,6 @@ extern "C" long long sub_140866220(void);
 extern "C" void InitCollisionPairDispatchTable(void);  // 140566ec0
 extern "C" void sub_140816f00(void);
 extern "C" void CombatBehaviorTreeManager_Init(void* p);  // 140874720
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void sub_141790dc0(void);
 namespace {
 // Struct_140852450_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140852450_self {
@@ -1667,18 +1648,7 @@ void CombatManager::Init() {
     sub_140866220();
     InitCollisionPairDispatchTable();
     sub_140816f00();
-    if (CombatBehaviorTree_ctor_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&CombatBehaviorTree_ctor_guard);
-        if (CombatBehaviorTree_ctor_guard == -1) {
-            *(unsigned long long*)((Struct_140851710_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->unk0C = 0;   // DAT_14320495c
-            ((Struct_140851710_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->unk14 = 0;             // DAT_143204964
-            ((Struct_140851710_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->sentinel = CombatBehaviorTree_ctor_static_data;    // DAT_143204968
-            ((Struct_140851710_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->unk28 = 0;   // DAT_143204978
-            crt_atexit(sub_141790dc0);
-            crt_Init_thread_footer(&CombatBehaviorTree_ctor_guard);
-        }
-    }
-    CombatBehaviorTreeManager_Init(g_CombatBehaviorTreeManager_func_data);
+    CombatBehaviorTreeManager_Init(GetCombatBehaviorTrees());
     tls_memContext = oldTag;
 }
 

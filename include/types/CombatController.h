@@ -84,7 +84,7 @@ struct CombatController {
     SKD_METHOD char UpdateLow();                        // sub_1405609e0
     SKD_METHOD void UpdateTrackedReferencePair();       // sub_1405610f0
     SKD_METHOD void UpdateCombatTarget();               // sub_1405617a0
-    SKD_METHOD void AddTargetSelector(CombatTargetSelector* apTargetSelector /* name src: FO4_PDB */); // sub_140561900
+    __declspec(noinline) void AddTargetSelector(CombatTargetSelector* apTargetSelector /* name src: FO4_PDB */); // sub_140561900
     SKD_METHOD __int64 SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */);         // sub_140561c20
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_140561fd0
     __declspec(noinline) void FinishLoadGame(BGSLoadFormBuffer* visitor /* src: GUESS (low) */); // sub_140562620
@@ -120,7 +120,7 @@ struct CombatController {
     SKD_METHOD long long RemoveTargetSelector_61970(long long target /* src: GUESS (medium) */); // sub_140561970
     SKD_METHOD void ForceUpdateCombatArea();            // sub_140562db0
     SKD_METHOD void RemoveCombatArea(void* key__p);     // sub_140563050
-    SKD_METHOD void AddCombatArea(CombatAreaStandard* obj); // sub_140563ef0
+    __declspec(noinline) void AddCombatArea(CombatAreaStandard* obj); // sub_140563ef0
     SKD_METHOD long long UpdateAndSelectBestEntry();    // sub_140563dc0
     SKD_METHOD unsigned int IsFleeing();                // sub_140561300
 };

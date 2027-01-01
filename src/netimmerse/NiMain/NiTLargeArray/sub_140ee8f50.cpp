@@ -18,14 +18,14 @@ static_assert(sizeof(Struct_140ee8f50_self) == 0x10, "Struct_140ee8f50_self layo
 extern "C" char vtbl_141a470e8[];
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 
-extern "C" void* sub_140ee8f50(Struct_140ee8f50_self* self, int flags /* src: GUESS (medium) bit 0 = scalar delete */) {
+extern "C" void* sub_140ee8f50(Struct_140ee8f50_self* self, int flags /* src: GUESS (medium) bit 0 = scalar delete */) noexcept {
     self->vtbl = vtbl_141a470e8;
     Opaque_140ee8f50_arr* arr = (Opaque_140ee8f50_arr*)self->strings;  // src: GUESS (medium) element array pointer
     if (arr) {
         unsigned long long* blk = (unsigned long long*)arr - 1;  // src: GUESS (medium) counted block header holds element count
-        TC(CRT_EHVectorDestructorIterator(arr, 8, *blk, (void*)BSFixedString_Release));
-        TC(operator_delete_array_sized(blk, 8 * *blk + 8));
+        CRT_EHVectorDestructorIterator(arr, 8, *blk, (void*)BSFixedString_Release);
+        operator_delete_array_sized(blk, 8 * *blk + 8);
     }
-    if (flags & 1) TC(operator_delete_sized(self, 0x20));
+    if (flags & 1) operator_delete_sized(self, 0x20);
     return self;
 }

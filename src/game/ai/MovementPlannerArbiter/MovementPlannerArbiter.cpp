@@ -24,6 +24,7 @@
 #include <windows.h>
 #include "types/IMovementState.h"
 #include "skd_ints.h"
+#include "null_movement_objects.h"
 #include "global_names.h"  // global names
 #include "types/_nested.h"
 
@@ -120,16 +121,8 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" MovementArbiter* MovementArbiter_ctor_207f0(void* self);  // 1412207f0
 extern "C" void MovementArbiter_dtor(void** a);  // 141220890
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void sub_1417b7480();
 extern "C" char vtbl_141ac71f8[];
 extern "C" char vtbl_141ac7290[];
-extern "C" char vtbl_141ac7380[];
-extern "C" void* DAT_143351028;
-extern "C" int DAT_143351030;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct BasePart {
     char pad[0x30];
@@ -168,15 +161,7 @@ struct ArbiterObj : BasePart {
 
     __forceinline ArbiterObj() : BasePart(), sub30() {
         // one-time init of the shared null-tracker object (guarded by a thread-local-compared flag)
-        if (MovementPlannerArbiter_ctor_247c0_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&MovementPlannerArbiter_ctor_247c0_guard);
-            if (MovementPlannerArbiter_ctor_247c0_guard == -1) {
-                g_MovementAgentNullTracker_MovementAgentNullTracker_IMovementPlannerAgent_MovementPlannerAgen = vtbl_141ac7380;
-                crt_atexit(sub_1417b7480);
-                crt_Init_thread_footer(&MovementPlannerArbiter_ctor_247c0_guard);
-            }
-        }
-        tracker = &g_MovementAgentNullTracker_MovementAgentNullTracker_IMovementPlannerAgent_MovementPlannerAgen;
+        tracker = GetNullPlannerTracker();
     }
 };
 }

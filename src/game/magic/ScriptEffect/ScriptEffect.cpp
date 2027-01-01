@@ -83,7 +83,7 @@ void* ScriptEffect::Construct(long long apCaster /* name src: FO4_PDB */, char* 
 
 // sub_1405dd320  name: ScriptEffect::~ScriptEffect  // src: GUESS (confidence: high) (sets ScriptEffect vftable, calls base cleanup, tail-calls ActiveEffect::~ActiveEffect; SlowTimeEffec)
 // ScriptEffect dtor thunk: set vftable, call base dtor, tail-call sub_1405bccd0.
-void ScriptEffect::Destruct() {
+void ScriptEffect::Destruct() noexcept {
     SKD_FN(1405dd320);
     (*(void**)this) = ScriptEffect_vftable;
     this->ClearTarget();

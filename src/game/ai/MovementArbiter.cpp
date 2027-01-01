@@ -7,17 +7,10 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <new>
+#include "null_movement_objects.h"
 #include "global_names.h"  // global names
 
 extern "C" char DAT_141ac62a8[];
-extern "C" char DAT_141ac4278[];
-extern "C" void IMovementInterface_dtor_b6a50();  // 1417b6a50
-extern "C" int DAT_143350a60;
-extern "C" void* DAT_143350a58;
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 namespace {
 struct IAllocatorFunctor {
@@ -144,16 +137,8 @@ MovementArbiter* MovementArbiter::Construct() {
     this->_refCount = 0;
     (*(void**)(this)) = MovementArbiter_vftable;
     // Guard is initialised once per epoch; the first thread to see -1 builds the static.
-    if (MovementArbiter_ctor_207f0_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&MovementArbiter_ctor_207f0_guard);
-        if (MovementArbiter_ctor_207f0_guard == -1) {
-            g_NullMovementState = NullMovementState_vftable;
-            crt_atexit(&IMovementInterface_dtor_b6a50);
-            crt_Init_thread_footer(&MovementArbiter_ctor_207f0_guard);
-        }
-    }
     // Point the member at +0x10 at the shared static.
-    this->movementState = (IMovementState*)&g_NullMovementState;
+    this->movementState = (IMovementState*)GetNullMovementState();
     return this;  // src: GUESS (low)
 }
 

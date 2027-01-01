@@ -42,10 +42,9 @@ struct Struct_141202bd0_self {
 };
 static_assert(sizeof(Struct_141202bd0_self) == 0x78, "Struct_141202bd0_self layout");
 }
-extern "C" char* BSTArrayBase_ctor(void* a);
-extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
+extern "C" char* BSTArrayBase_ctor(void* a) throw(...);
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a) throw(...);
 extern "C" char DAT_14207b65c[];
-#define CALL(x) do { try { x; } catch (...) { throw; } } while (0)
 // sub_141202c70: if this->+0x30 is non-null, call sub_1415a743c(p,1); then sub_1404ebbf0(this+0x38); tail-return sub_140293b10(this+8).
 namespace {
 // Struct_141202c70_self_2: the part of an object this function uses; src: SHAPE (a view, used as BSPathingLOSMap by the code it comes from or goes to, field names from there)
@@ -217,30 +216,66 @@ struct Obj141203110 {
 };
 }
 
+extern "C" void BSTArrayHeapAllocator_dtor(void* allocator);  // 140ce0f30
+extern "C" void sub_140533b50(void* table);  // the destructor of the table
+namespace {
+struct OffsetTable {  // BSTScatterTable
+    unsigned char unk00[0xC];
+    unsigned char sizes[8];  // the number of entries and the number of free ones
+    unsigned lastFreeIndex;
+    const void* sentinel;
+    void* unk20;
+    void* entries;
+    __forceinline OffsetTable() {
+        *(unsigned long long*)sizes = 0;
+        lastFreeIndex = 0;
+        sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
+        entries = nullptr;
+    }
+    ~OffsetTable() { sub_140533b50(this); }
+};
+struct NavMeshAllocator {
+    void* data;
+    unsigned capacity;
+    __forceinline NavMeshAllocator() { BSTArrayHeapAllocator_ctor(this); }
+    ~NavMeshAllocator() { BSTArrayHeapAllocator_dtor(this); }
+};
+struct NavMeshArray : NavMeshAllocator {
+    unsigned size;
+    unsigned pad14;
+    __forceinline NavMeshArray() { BSTArrayBase_ctor(&size); }
+};
+struct MapConstructor {
+    OffsetTable navMeshToOffset;
+    void* triangleScores;
+    NavMeshArray navMeshes;
+    unsigned long long totalTriangleCount;
+    unsigned unk58;
+    unsigned short unk5C;
+    unsigned origin[3];
+    float radius;
+    unsigned unk70;
+
+    __forceinline MapConstructor(const unsigned* center, float size) : triangleScores(nullptr) {
+        totalTriangleCount = 0;
+        unk58 = 0;
+        unk5C = 0;
+        origin[0] = center[0];
+        origin[1] = center[1];
+        origin[2] = center[2];
+        radius = size;
+        unk70 = 0;
+    }
+};
+static_assert(offsetof(MapConstructor, navMeshes) == 0x38 && offsetof(MapConstructor, origin) == 0x60, "BSPathingLOSMap layout");
+}
+
 // sub_141202bd0  name: BSPathingLOSMap::BSPathingLOSMap  // src: LE_MAP (??0BSPathingLOSMap@@QAE@VNiPoint3@@M@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_141202bd0: init object (vtbl at +0x18, sub-objects at +0x38/+0x48, copies int3 + float to +0x60..+0x70)
 char* BSPathingLOSMap::Construct_141202bd0(unsigned int* src /* src: GUESS (low) */, float value /* src: GUESS (medium) */) {
     SKD_FN(141202bd0);
-    char* self /* src: GUESS (medium) */ = (char*)this;
-    *(unsigned long long*)((Struct_141202bd0_self*)self)->tableSizes = 0;
-    ((Struct_141202bd0_self*)self)->lastFreeIndex = 0;
-    ((Struct_141202bd0_self*)self)->sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;  // vtbl pointer
-    ((Struct_141202bd0_self*)self)->tableEntries = 0;
-    ((Struct_141202bd0_self*)self)->triangleScores = 0;
-    {
-        CALL(BSTArrayHeapAllocator_ctor(self + 0x38));  // src: GUESS (low)
-        CALL(BSTArrayBase_ctor(self + 0x48));  // src: GUESS (low)
-    }
-    ((Struct_141202bd0_self*)self)->totalTriangleCount = 0;
-    ((Struct_141202bd0_self*)self)->unk58 = 0;
-    ((Struct_141202bd0_self*)self)->unk5C = 0;
-    // copy three dwords from src, then the float value
-    ((Struct_141202bd0_self*)self)->originX = src[0];
-    ((Struct_141202bd0_self*)self)->originY = src[1];
-    ((Struct_141202bd0_self*)self)->originZ = src[2];
-    ((Struct_141202bd0_self*)self)->radius = value;
-    ((Struct_141202bd0_self*)self)->unk70 = 0;
-    return self;  // src: GUESS (low)
+    ((MapConstructor*)this)->MapConstructor::MapConstructor(src, value);
+    return (char*)this;
 }
 
 // sub_141202c70  name: BSPathingLOSMap::~BSPathingLOSMap  // src: FO4_PDB (??1BSPathingLOSMap@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.3, 8.3 above the next one)

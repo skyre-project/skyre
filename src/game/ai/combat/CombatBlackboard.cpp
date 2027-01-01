@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "free_global_block.h"
+#include "combat_blackboard_keys.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -87,22 +88,7 @@ extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, s
 extern "C" char BSTHashMap_Insert_644c0(void* a1, unsigned long long* a2, unsigned* a3);  // 1405644c0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" float BSFixedString_Release(void* p);  // 140eb1100
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" __int64 DestroyCombatBlackboardKeyTables();  // 1417a12e0
 extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" char DAT_1420b96e4[];
-extern "C" char DAT_1420b96e8[];
-extern "C" unsigned long long DAT_14325434c;
-extern "C" unsigned int DAT_143254354;
-extern "C" void* DAT_143254358;
-extern "C" unsigned long long* DAT_143254368;
-extern "C" unsigned long long DAT_14325437c;
-extern "C" unsigned int DAT_143254384;
-extern "C" void* DAT_143254388;
-extern "C" void* DAT_143254398;
-extern "C" int DAT_1432543a0;
 namespace {
 struct ScopedKey {
     unsigned long long val;
@@ -215,31 +201,17 @@ void CombatBlackboard::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (medium
         do {
             ScopedKey key;
             loadBuf->LoadStringA_140637c30(&key.val);
-            if (CombatBlackboardKey_ctor_f3270_guard > *epoch) {
-                crt_Init_thread_header(&CombatBlackboardKey_ctor_f3270_guard);
-                if (CombatBlackboardKey_ctor_f3270_guard == -1) {
-                    CombatBlackboardKey_ctor_f3270_static_qword = 0;
-                    CombatBlackboardKey_ctor_f3270_static_int = 0;
-                    CombatBlackboardKey_ctor_f3270_static_ptr = CombatBlackboardKey_ctor_f3270_static_data_2;
-                    CombatBlackboardKey_ctor_f3270_static_ptr_2 = 0;
-                    CombatBlackboardKey_ctor_f3270_static_qword_2 = 0;
-                    CombatBlackboardKey_ctor_f3270_static_int_2 = 0;
-                    CombatBlackboardKey_ctor_f3270_static_ptr_3 = CombatBlackboardKey_ctor_f3270_static_data;
-                    CombatBlackboardKey_ctor_f3270_static_ptr_4 = 0;
-                    crt_atexit(reinterpret_cast<void (*)(void)>(DestroyCombatBlackboardKeyTables));
-                    crt_Init_thread_footer(&CombatBlackboardKey_ctor_f3270_guard);
-                }
-            }
+            CombatBlackboardKeys* const keys = GetCombatBlackboardKeys();
 
             unsigned long long handler = 0;  // src: GUESS (medium) (serializer object looked up by key)
             unsigned int hash = 0;  // src: GUESS (medium) (hash of key)
             BSCRC32_CRC_8Bytes(&hash, key.val);
-            if (CombatBlackboardKey_ctor_f3270_static_ptr_2) {
-                Struct_140810590_entry* entry = (Struct_140810590_entry*)(CombatBlackboardKey_ctor_f3270_static_ptr_2 + 3ULL * (hash & (static_cast<unsigned int>(CombatBlackboardKey_ctor_f3270_static_qword) - 1)));  // src: GUESS (medium) (hash bucket walk)
+            if (((unsigned long long*)keys->byName.entries)) {
+                Struct_140810590_entry* entry = (Struct_140810590_entry*)(((unsigned long long*)keys->byName.entries) + 3ULL * (hash & (static_cast<unsigned int>(keys->byName.capacity) - 1)));  // src: GUESS (medium) (hash bucket walk)
                 if (entry->next) {
                     while (entry->key != key.val) {
                         entry = (Struct_140810590_entry*)entry->next;
-                        if ((unsigned long long*)entry == reinterpret_cast<unsigned long long*>(CombatBlackboardKey_ctor_f3270_static_ptr))
+                        if ((unsigned long long*)entry == reinterpret_cast<unsigned long long*>(keys->byName.endMark))
                             goto found_done;
                     }
                     handler = entry->handler;

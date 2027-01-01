@@ -49,7 +49,7 @@ struct InventoryChanges {
     SKD_METHOD void InitOutfitItems(BGSOutfit* obj /* src: GUESS (medium) */, unsigned short tag /* src: GUESS (medium) */); // sub_140233f90
     SKD_METHOD long long GetObjectInList(TESBoundObject* key /* src: GUESS (medium) */, unsigned long long param_3, int refKey /* src: GUESS (medium) */); // sub_140234120
     SKD_METHOD void VisitInventory(InventoryChanges__IItemChangeVisitor* visitor /* src: GUESS (medium) */); // sub_1402372c0
-    SKD_METHOD void VisitWornItems(void* visitor /* src: GUESS (high) */); // sub_140237300
+    __declspec(noinline) void VisitWornItems(void* visitor /* src: GUESS (high) */); // sub_140237300
     SKD_METHOD void RemoveFavorite(void** keyRef /* src: GUESS (low) */, char* extraNode /* src: GUESS (medium) */); // sub_140237a20
     __declspec(noinline) long long GetArmorInSlot(int slot /* src: GUESS (high) */); // sub_140239820
     SKD_METHOD float RemoveAllItems(void* b, TESObjectREFR* c, unsigned char d, unsigned char e, unsigned char f); // sub_140239e60
@@ -87,7 +87,7 @@ struct InventoryChanges {
     __declspec(noinline) unsigned int GetObjectCount(TESForm* b /* src: GUESS (low) (forwarded as first arg to the counting helper) */) throw(...); // sub_1402395c0
     SKD_METHOD unsigned int CountItemsByFormType(int typeFilter /* src: GUESS (medium) */); // sub_140239620
     SKD_METHOD unsigned CountItemsWithKeyword(TESForm* keyword /* src: GUESS (medium) */); // sub_140239750
-    SKD_METHOD unsigned int GetWornApparelCountWithKeyword(BGSKeyword* target /* src: GUESS (medium) */); // sub_1402397c0
+    __declspec(noinline) unsigned int GetWornApparelCountWithKeyword(BGSKeyword* target /* src: GUESS (medium) */); // sub_1402397c0
     SKD_METHOD void UnequipArmorInSlot(int flags /* src: GUESS (low) */, void* target__p); // sub_140239870
     SKD_METHOD int GetGoldAmount();                     // sub_140239b70
     SKD_METHOD long long** RemoveGold(Actor* target /* src: GUESS (low) compared against global DAT_1431df300 */, unsigned int count /* src: GUESS (medium) passed through as item count */, Character* extra /* src: GUESS (low) forwarded to RemoveItem */);              // sub_140239cd0

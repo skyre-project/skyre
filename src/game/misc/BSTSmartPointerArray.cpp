@@ -1,5 +1,6 @@
 // BSTSmartPointerArray: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTSmartPointerArray.h
+#include "bst_item_array.h"
 #include "types/BSTSmartPointerArray.h"
 #include "types/NiRefObject.h"
 #include "types/_nested.h"
@@ -15,9 +16,6 @@ struct Struct_140222980_elem {
 };
 static_assert(sizeof(Struct_140222980_elem) == 0xC, "Struct_140222980_elem layout");
 }
-extern "C" void BSTArrayHeapAllocator_Deallocate(void*) throw(...);
-extern "C" void BSTArrayBase_dtor_e0ca0(void*);
-extern "C" void BSTArrayHeapAllocator_dtor(void*);
 // 140ce0f30
 namespace {
 struct Guard {
@@ -36,32 +34,23 @@ struct Struct_140650300_element {
 static_assert(sizeof(Struct_140650300_element) == 0x10, "Struct_140650300_element layout");
 }
 
+namespace {
+struct ReferencePointer {
+    Struct_140222980_elem* object;
+    __forceinline ~ReferencePointer() noexcept {
+        // the last one destroys the object through its virtual slot 1
+        Struct_140222980_elem* const held = object;
+        if (held && _InterlockedExchangeAdd((long*)&held->refCount, -1) == 1)
+            ((void (*)(void*))(*(const NiRefObject_vtbl**)held)->DeleteThis)(held);
+    }
+};
+}
 // sub_140222980  name: BSTSmartPointerArray::~BSTSmartPointerArray  // src: GUESS (confidence: medium) (releases each refcounted element via xadd at +8, frees the array buffer, tail-calls a base dtor; des)
 // sub_140222980 -- array-of-refcounted destroy: data@0, count@+0x10; release each element (xadd -1 at +8; last -> vf[1]), free the array
-// (sub_140ce0ed0), count=0; sub_140ce0ca0(&count); tail-call sub_140ce0f30(this). Compile: -EHs with per-call try/catch wrappers.
-void BSTSmartPointerArray::Destruct_140222980() {
+// (sub_140ce0ed0), count=0; sub_140ce0ca0(&count); tail-call sub_140ce0f30(this).
+void BSTSmartPointerArray::Destruct_140222980() noexcept {
     SKD_FN(140222980);
-    clib::BSTArray<void>* self = (clib::BSTArray<void>*)this;
-    char** elems = ((char**)self->data);  // src: GUESS (high) array data pointer at +0
-    unsigned* count = &self->size;  // src: GUESS (high) element count at +0x10
-    if (elems != 0) {
-        if (*count != 0) {
-            unsigned long long remaining = *count;  // src: GUESS (medium) loop counter
-            do {
-                Struct_140222980_elem* elem = (Struct_140222980_elem*)*elems;  // src: GUESS (medium) refcounted element
-                if (elem != 0) {
-                    // refcount at +8; the last release destroys the element via vfunc slot 1
-                    if (_InterlockedExchangeAdd((long*)&elem->refCount, -1) == 1) { T_(((void (*)(void*))(*(const NiRefObject_vtbl**)elem)->DeleteThis)(elem)); }  // class: GUESS (confidence: high) (read, not recorded)
-                }
-                elems = elems + 1;
-                remaining = remaining - 1;
-            } while (remaining != 0);
-        }
-        T_(BSTArrayHeapAllocator_Deallocate(self));
-        *count = 0;
-    }
-    T_(BSTArrayBase_dtor_e0ca0(count));
-    BSTArrayHeapAllocator_dtor(self);
+    ((bst_item_array::Array<ReferencePointer>*)this)->~Array();
 }
 
 // sub_14052ea10  name: BSTSmartPointerArray::~BSTSmartPointerArray  // src: GUESS (confidence: medium) (releases refcounted items lock-add at +0x8, virtual dtor, frees buffer, zeros count, then tail-calls)

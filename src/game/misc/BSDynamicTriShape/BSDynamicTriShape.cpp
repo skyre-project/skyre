@@ -227,23 +227,19 @@ BSDynamicTriShape* BSDynamicTriShape::ctor() {
 
 // sub_140efd640  name: BSDynamicTriShape::~BSDynamicTriShape  // src: EXE (RTTI BSDynamicTriShape; destructor stores vtbl_141a4a408)
 // BSDynamicTriShape::~BSDynamicTriShape (sub_140efd640): vptr reset, release +0x160, virtual release of global, tail-call base dtor.
-void* BSDynamicTriShape::Destruct_140efd640() noexcept {
+void BSDynamicTriShape::Destruct_140efd640() noexcept {
     SKD_FN(140efd640);
-    try {
-        (*(void**)(this)) = BSDynamicTriShape_vftable;
-        char* dynamicData = (char*)this->dynamicData;
-        if (dynamicData)
-            crt_NiFree(dynamicData);
-        if (this->rendererData) {
-            // global renderer object; its vtable slot 0x58 releases the handle
-            BSShaderResourceManager* rendererManager = (BSShaderResourceManager*)IRendererResourceManager_pInstance;  // src: GUESS (low)
-            ((void (*)(void*, void*))(*(BSShaderResourceManager_vtbl**)(rendererManager))->DecRefDynamicTriShape)(rendererManager, this->rendererData);  // rdx = handle (retail); class: GUESS (confidence: medium) (read, not recorded)
-            this->rendererData = 0;
-        }
-        BSTriShape_dtor_f2290(this);
-    } catch (...) {
-        throw;
+    (*(void**)(this)) = BSDynamicTriShape_vftable;
+    char* dynamicData = (char*)this->dynamicData;
+    if (dynamicData)
+        crt_NiFree(dynamicData);
+    if (this->rendererData) {
+        // global renderer object; its vtable slot 0x58 releases the handle
+        BSShaderResourceManager* rendererManager = (BSShaderResourceManager*)IRendererResourceManager_pInstance;  // src: GUESS (low)
+        ((void (*)(void*, void*))(*(BSShaderResourceManager_vtbl**)(rendererManager))->DecRefDynamicTriShape)(rendererManager, this->rendererData);  // rdx = handle (retail); class: GUESS (confidence: medium) (read, not recorded)
+        this->rendererData = 0;
     }
+    BSTriShape_dtor_f2290(this);
 }
 
 // sub_140efd770  name: BSDynamicTriShape::SetDynamicDataSize  // src: FO4_PDB (?SetDynamicDataSize@BSDynamicTriShape@@QEAAXI@Z, matched within its source file (tools: small pool), confidence: medium: score 10.7, gap 8.1)

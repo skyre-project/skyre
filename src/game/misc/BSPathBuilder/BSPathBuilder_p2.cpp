@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "types/BSPathingLocation.h"
+#include "null_movement_objects.h"
 #include "global_names.h"  // global names
 #include "types/IPathBuilderTracker.h"
 #include "types/Struct_141204a20_unk90_el.h"
@@ -88,14 +89,10 @@ struct Struct_141207840_nextRec {
 };
 static_assert(sizeof(Struct_141207840_nextRec) == 0x30, "Struct_141207840_nextRec layout");
 }
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_1420d41f8[];
 extern "C" char DAT_1420d40c0[];
 extern "C" char DAT_1431ec8d8[];
 extern "C" char DAT_14331c458[];
-extern "C" char DAT_143350938[];
-extern "C" char DAT_143350940[];
-extern "C" char DAT_141abd2d8[];
 extern "C" char vtbl_1418de280[];
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_141ac3430[];
@@ -113,10 +110,6 @@ extern "C" char BSTArrayBase_InitialReserve(void* self, void* functor, unsigned 
 extern "C" bool BSPathing_BuildStraightPath(void* self, float* startPos, float* goalPos, char* request, void* a5, char* a6);  // 1411be8f0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void sub_1417b5d40(void);
 extern "C" void* BSPathingLocation_ctor_b6600(void* dst, const void* src);  // 1411b6600
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
@@ -191,15 +184,7 @@ struct Obj16 {
 __forceinline void* PassLogger(char* self) {
     if (((BSPathBuilder*)self)->request)
         return BSPathingRequest_GetSingleton();
-    if (*(int*)BSPathBuilder_GetNullPathTracker_guard > _Init_thread_epoch) {
-        crt_Init_thread_header((int*)BSPathBuilder_GetNullPathTracker_guard);
-        if (*(int*)BSPathBuilder_GetNullPathTracker_guard == -1) {
-            *(char**)g_NullPathBuilderTracker = NullPathBuilderTracker_vftable;
-            crt_atexit(sub_1417b5d40);
-            crt_Init_thread_footer((int*)BSPathBuilder_GetNullPathTracker_guard);
-        }
-    }
-    return g_NullPathBuilderTracker;
+    return GetNullPathBuilderTracker();
 }
 
 __forceinline void TrimNodes(char* selfArg, unsigned origCount) {

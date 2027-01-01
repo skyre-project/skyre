@@ -28,6 +28,10 @@ struct StaticHashMap {
         entries = nullptr;
     }
     __forceinline ~StaticHashMap() { kDestroy(this); }
+    __forceinline void InsertThrowing(const void* key, void* const& creator) {
+        unsigned result;
+        kInsert(this, key, (void*)&creator, &result);
+    }
     __forceinline void Insert(const void* key, void* const& creator) noexcept {
         char inserted;
         kInsert(this, key, (void*)&creator, &inserted);
@@ -62,6 +66,11 @@ struct Creator {
     template <class Manager, void* (*kGetSingleton)(), class Key> __forceinline void RegisterIn(const Key& key) {
         void* creator = this;
         ((Manager*)kGetSingleton())->creators.Insert(&key, creator);
+    }
+    // the same where an exception of the map reaches the caller
+    template <class Manager, void* (*kGetSingleton)(), class Key> __forceinline void RegisterThrowing(const Key& key) {
+        void* creator = this;
+        ((Manager*)kGetSingleton())->creators.InsertThrowing(&key, creator);
     }
 };
 

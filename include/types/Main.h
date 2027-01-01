@@ -98,7 +98,7 @@ struct Main : public BSTEventSinkT<PositionPlayerEvent>, public BSTEventSinkT<BS
     static SKD_METHOD void DoBeforeNewOrLoad();         // sub_14065c000
     static SKD_METHOD SceneGraph* CreateMenuRootNode(); // sub_14065c560
     static SKD_METHOD SceneGraph* CreateMenuRootNode3D(); // sub_14065c610
-    static SKD_METHOD void AddLoadedComplexSceneObject(TESObjectREFR* object /* src: GUESS (medium) */); // sub_14065c6c0
+    static __declspec(noinline) void AddLoadedComplexSceneObject(TESObjectREFR* object /* src: GUESS (medium) */); // sub_14065c6c0
     static SKD_METHOD long long UpdateComplexCount();   // sub_14065c730
     SKD_METHOD int ProcessEvent_14065cdf0(void* a2__p); // sub_14065cdf0
     SKD_METHOD void CleanUpWorld(void* param2__p);      // sub_14065d070

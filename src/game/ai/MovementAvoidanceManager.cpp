@@ -156,15 +156,7 @@ struct Struct_1407934c0_self {
     unsigned char trackedActors[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 }
-extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
-#define EHCALL(x) try { x; } catch (...) { throw; }
-namespace {
-struct Guard {
-  char* p;
-  __forceinline Guard(char* q) : p(q) {}
-  __forceinline ~Guard() {}
-};
-}
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a) throw(...);
 struct ProcessLists;
 namespace {
 // Struct_1407935f0_scrapSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -363,31 +355,61 @@ MovementAvoidanceManager* MovementAvoidanceManager::DeletingDtor(unsigned int fl
     return this;
 }
 
+extern "C" char* SKD_MAY_THROW(140ce0970)(void* base) throw(...);  // BSTArrayBase::BSTArrayBase
+extern "C" void sub_140794880(void* manager);  // the destructor of IMovementAvoidanceManager
+extern "C" void sub_140794870(void* singleton);  // the destructor of the second singleton
+namespace {
+struct ManagerVtable {
+    const void* vtbl;
+};
+struct InterfaceSingleton {  // BSTSingletonExplicit<IMovementAvoidanceManager>
+    __forceinline InterfaceSingleton();
+};
+struct InterfaceConstructor : ManagerVtable, InterfaceSingleton {
+    __forceinline InterfaceConstructor() { vtbl = IMovementAvoidanceManager_vftable; }
+    ~InterfaceConstructor() { sub_140794880(this); }
+};
+struct ManagerSingleton {  // BSTSingletonExplicit<MovementAvoidanceManager>
+    __forceinline ManagerSingleton();
+    ~ManagerSingleton() { sub_140794870(this); }
+};
+struct TrackedActorLock {  // BSReadWriteLock
+    unsigned writer;
+    unsigned state;
+    __forceinline TrackedActorLock() : writer(0), state(0) {}
+};
+struct TrackedActorAllocator {
+    void* data;
+    unsigned capacity;
+    __forceinline TrackedActorAllocator() { BSTArrayHeapAllocator_ctor(this); }
+    ~TrackedActorAllocator() { BSTArrayHeapAllocator_dtor(this); }
+};
+struct TrackedActorArray : TrackedActorAllocator {
+    unsigned size;
+    unsigned pad14;
+    __forceinline TrackedActorArray() { SKD_MAY_THROW(140ce0970)(&size); }
+};
+struct ManagerConstructor : InterfaceConstructor, ManagerSingleton {
+    TrackedActorLock lock;
+    TrackedActorArray trackedActors;
+    __forceinline ManagerConstructor() {}
+};
+__forceinline InterfaceSingleton::InterfaceSingleton() {
+    *(void**)&IMovementAvoidanceManager_pInstance = static_cast<InterfaceConstructor*>(this);
+}
+__forceinline ManagerSingleton::ManagerSingleton() {
+    *(void**)&g_pMovementAvoidanceManager = static_cast<ManagerConstructor*>(this);
+    ((ManagerVtable*)((char*)this - 9))->vtbl = MovementAvoidanceManager_vftable;  // before the members are built
+}
+static_assert(offsetof(ManagerConstructor, lock) == 0xC && offsetof(ManagerConstructor, trackedActors) == 0x18, "MovementAvoidanceManager layout");
+}
+
 // sub_1407934c0  name: MovementAvoidanceManager::MovementAvoidanceManager  // src: EXE (stores the vtables IMovementAvoidanceManager -> MovementAvoidanceManager into its object in this order (RTTI))
 // locals: src: GUESS (confidence: medium) (named from their use)
 IMovementAvoidanceManager* MovementAvoidanceManager::Construct() {
     SKD_FN(1407934c0);
-    IMovementAvoidanceManager* self_1407934c0 = (IMovementAvoidanceManager*)this;
-    Struct_1407934c0_self* self /* src: GUESS (high) */ = (Struct_1407934c0_self*)self_1407934c0;
-  char* subobject = (char*)&self->unk08;  // src: GUESS (low)
-  if (subobject)
-    (*(void**)&IMovementAvoidanceManager_pInstance) = subobject - 8;
-  else
-    (*(void**)&IMovementAvoidanceManager_pInstance) = 0;
-  *(void*volatile*)&self->vtbl = IMovementAvoidanceManager_vftable;
-  char* otherSubobject = (char*)&self->unk09;  // src: GUESS (low)
-  if (otherSubobject)
-    (*(void**)&g_pMovementAvoidanceManager) = otherSubobject - 9;
-  else
-    (*(void**)&g_pMovementAvoidanceManager) = 0;
-  self->vtbl = MovementAvoidanceManager_vftable;
-  *(void**)((Struct_1407934c0_self_2*)self)->trackedActorsLock = 0;
-  {
-    Guard g((char*)&self->trackedActors);  // src: GUESS (low)
-    EHCALL(BSTArrayHeapAllocator_ctor(g.p));
-    EHCALL(((char* (*)(void* a))BSTArrayBase_ctor)(g.p + 0x10));
-  }
-  return (IMovementAvoidanceManager*)self;  // src: GUESS (low)
+    ((ManagerConstructor*)this)->ManagerConstructor::ManagerConstructor();
+    return (IMovementAvoidanceManager*)this;
 }
 
 // sub_140793560  name: MovementAvoidanceManager::~MovementAvoidanceManager  // src: EXE (stores the vtables MovementAvoidanceManager -> IMovementAvoidanceManager into its object in this order (RTTI))

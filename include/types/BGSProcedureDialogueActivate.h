@@ -70,7 +70,7 @@ struct BGSProcedureDialogueActivate : public BGSProcedureTyped {
     SKD_METHOD __int64 InitActorLocation(Struct_140462a20* activateRef /* src: GUESS (low) */, void* dest /* src: GUESS (low) */);     // sub_140462a20
     SKD_METHOD void Process(char*** actionArgs /* src: GUESS (low) */);       // sub_140462a70
     SKD_METHOD BGSProcedureDialogueActivate* DeletingDtor(int flags /* src: GUESS (medium) (bit 0 = free the object) */);       // sub_1404643d0
-    static SKD_METHOD void InitSDM();              // sub_140462d20
+    static __declspec(noinline) void InitSDM();              // sub_140462d20
 };
 
 static_assert(sizeof(BGSProcedureDialogueActivate) == 0x38, "BGSProcedureDialogueActivate layout");

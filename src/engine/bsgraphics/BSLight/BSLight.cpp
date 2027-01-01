@@ -176,12 +176,11 @@ extern "C" volatile long DAT_14331c620;
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* p);  // 140ce0f30
-extern "C" void BSShaderPropertyLightData_RemoveLight(void* self, BSLight* arg);  // 141569260
+extern "C" void BSShaderPropertyLightData_RemoveLight(void* self, BSLight* arg) throw(...);  // 141569260
 extern "C" void NiTListBase_RemoveAll(void* p) throw(...);  // 141578890
-extern "C" void BSLight_dtor_787b0(void* p);  // 1415787b0
-#define CALL1(x) try { x; } catch (...) { throw; }
-#define DROP_ARRAY(OFF) do {     char* m = self + (OFF);     if (*(void**)m) {         CALL1(BSTArrayHeapAllocator_Deallocate(m));         ((clib::BSTArray<void>*)m)->size = 0;     } } while (0)
-#define DESTROY_ARRAY(OFF) do {     char* m = self + (OFF);     if (*(void**)m) {         CALL1(BSTArrayHeapAllocator_Deallocate(m));         ((clib::BSTArray<void>*)m)->size = 0;     } else {         CALL1(BSTArrayBase_dtor_e0ca0(&((clib::BSTArray<void>*)m)->size));     }     CALL1(BSTArrayHeapAllocator_dtor(m)); } while (0)
+extern "C" void BSLight_dtor_787b0(void* p) throw(...);  // 1415787b0
+#define DROP_ARRAY(OFF) do {     char* m = self + (OFF);     if (*(void**)m) {         BSTArrayHeapAllocator_Deallocate(m);         ((clib::BSTArray<void>*)m)->size = 0;     } } while (0)
+#define DESTROY_ARRAY(OFF) do {     char* m = self + (OFF);     if (*(void**)m) {         BSTArrayHeapAllocator_Deallocate(m);         ((clib::BSTArray<void>*)m)->size = 0;     } else {         BSTArrayBase_dtor_e0ca0(&((clib::BSTArray<void>*)m)->size);     }     BSTArrayHeapAllocator_dtor(m); } while (0)
 extern "C" float DAT_1433d3d34;
 extern "C" float DAT_1433d3d38;
 struct LNode { LNode* next; void* pad; char* obj; };
@@ -370,7 +369,7 @@ static_assert(sizeof(Struct_1415787b0_holder) == 0x18, "Struct_1415787b0_holder 
 // sub_141575af0  name: BSLight::~BSLight  // src: EXE (stores the vtables BSLight -> NiRefObject into its object in this order (RTTI))
 // sub_141575af0: BSLight destructor body: resets the vtable, notifies the owners on the list at +0x18,
 // drops the refcounted references and tears down the three array members, then installs the base vtable.
-void BSLight::Destruct() {
+void BSLight::Destruct() noexcept {
     SKD_FN(141575af0);
     char* self /* src: GUESS (high) */ = (char*)this;
     BSLight* const self_ = (BSLight*)self;  // src: GUESS (medium) typed view of self
@@ -384,15 +383,15 @@ void BSLight::Destruct() {
             Struct_141575af0_ownerObj* ownerObj = owner->ownerObj;  // src: GUESS (low) owner's sub-object
             char* notifyTarget = (char*)ownerObj->notifyTarget;  // src: GUESS (low) notify target
             if (notifyTarget)
-                CALL1(BSShaderPropertyLightData_RemoveLight(notifyTarget, self_));
+                BSShaderPropertyLightData_RemoveLight(notifyTarget, self_);
         }
     }
-    CALL1(NiTListBase_RemoveAll(&((BSLight*)self)->geomList));
+    NiTListBase_RemoveAll(&((BSLight*)self)->geomList);
     NiLight* refA = self_->light;  // src: GUESS (low) refcounted member
     if (refA) {
         self_->light = nullptr;
         if (_InterlockedExchangeAdd((volatile long*)refA + 2, -1) == 1)
-            CALL1(refA->DeleteThis());
+            refA->DeleteThis();
     }
     self_->frustrumCull = 0;
     self_->geomListFence = 0;
@@ -400,20 +399,20 @@ void BSLight::Destruct() {
     if (refB) {
         self_->objectNode = nullptr;
         if (_InterlockedExchangeAdd((volatile long*)refB + 2, -1) == 1)
-            CALL1(refB->DeleteThis());
+            refB->DeleteThis();
     }
     DROP_ARRAY(0xD8);
     DROP_ARRAY(0xF0);
     DROP_ARRAY(0x108);
     BSCullingProcess* subObj = self_->cullingProcess;  // src: GUESS (low) sub-object with virtual teardown
     if (subObj)
-        CALL1(((void (*)(void*, int))(*(const BSCullingProcess_vtbl**)(subObj))->__vecDelDtor)((void*)subObj, 1));
-    do {     volatile long* v = (volatile long*)((BSLight*)self)->objectNode;     if (v && _InterlockedExchangeAdd(v + 2, -1) == 1)         CALL1(((NiRefObject*)v)->DeleteThis()); } while (0);
+        ((void (*)(void*, int))(*(const BSCullingProcess_vtbl**)(subObj))->__vecDelDtor)((void*)subObj, 1);
+    do {     volatile long* v = (volatile long*)((BSLight*)self)->objectNode;     if (v && _InterlockedExchangeAdd(v + 2, -1) == 1)         ((NiRefObject*)v)->DeleteThis(); } while (0);
     DESTROY_ARRAY(0x108);
     DESTROY_ARRAY(0xF0);
     DESTROY_ARRAY(0xD8);
-    do {     volatile long* v = (volatile long*)((BSLight*)self)->light;     if (v && _InterlockedExchangeAdd(v + 2, -1) == 1)         CALL1(((NiRefObject*)v)->DeleteThis()); } while (0);
-    CALL1(BSLight_dtor_787b0(&((BSLight*)self)->geomList));
+    do {     volatile long* v = (volatile long*)((BSLight*)self)->light;     if (v && _InterlockedExchangeAdd(v + 2, -1) == 1)         ((NiRefObject*)v)->DeleteThis(); } while (0);
+    BSLight_dtor_787b0(&((BSLight*)self)->geomList);
     *(void**)self = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
 }
@@ -916,7 +915,7 @@ long long BSLight::Destruct_1415787b0() {
 }
 
 // sub_141578820  name: BSLight::ClearNodeList  // src: GUESS (confidence: medium) (ClearRefcountedNodeList on the light)
-// sub_141578820: forwards a1 to sub_141578890 under an EH frame (leaf thunk).
+// sub_141578820: forwards a1 to sub_141578890.
 long long BSLight::ClearNodeList() noexcept {
     SKD_FN(141578820);
     return ((long long (*)(void* p))NiTListBase_RemoveAll)(this);

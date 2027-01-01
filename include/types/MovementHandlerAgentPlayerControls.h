@@ -71,8 +71,8 @@ struct MovementHandlerAgentPlayerControls : public MovementHandlerAgent, public 
     SKD_METHOD void UpdateSmallDelta(Struct_1407a3fd0* io /* src: GUESS (medium) */); // sub_1407a3fd0
     SKD_METHOD long long SaveGame(PathingStreamSaveGame* obj /* src: GUESS (low) */);            // sub_1407a4900
     SKD_METHOD void LoadGame(PathingStreamLoadGame* agent /* src: GUESS (low) */);      // sub_1407a4950
-    SKD_METHOD void SetFreezeDirectionOnLargeDelta(char flag /* src: GUESS (medium) */); // sub_1407a49b0
-    SKD_METHOD void SetInputType(int aeInputType /* name src: FO4_PDB */);   // sub_1407a4a10
+    __declspec(noinline) void SetFreezeDirectionOnLargeDelta(char flag /* src: GUESS (medium) */); // sub_1407a49b0
+    __declspec(noinline) void SetInputType(int aeInputType /* name src: FO4_PDB */);   // sub_1407a4a10
     SKD_METHOD MovementHandlerAgentPlayerControls* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_1407a4d90
     __declspec(noinline) void* GetAgentType_1407a3f10();          // sub_1407a3f10
 };

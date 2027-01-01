@@ -55,6 +55,7 @@
 #include "types/CombatController.h"
 #include "types/TESCombatStyle.h"
 #include "types/CombatBlackboard.h"
+#include "array_add_item.h"
 #include "global_names.h"  // global names
 #include "types/CombatUtilities.h"
 #include "types/MiddleHighUtil.h"
@@ -1262,30 +1263,22 @@ long long Actor::StopBlockingIfActive() {
 // functor with vtable 0x1417e16e8) and stores *val at the new slot.
 void Actor::AddUniqueToFormArray(int* val /* src: GUESS (medium) */) {
     SKD_FN(1407baad0);
-    // +0xe0 holds the array data pointer; the allocator functor takes its address
-    IPostAnimationChannelUpdateFunctor* arrField = &static_cast<IPostAnimationChannelUpdateFunctor&>(*this);  // src: GUESS (medium)
+    // an array of 4-byte items at +0xe0 (the owner is not an actor then: the fields named there are others)
+    clib::BSTArray<int>* array = (clib::BSTArray<int>*)&static_cast<IPostAnimationChannelUpdateFunctor&>(*this);  // src: GUESS (medium)
     int found = -1;  // src: GUESS (medium)
-    unsigned count = this->criticalStage;  // src: GUESS (medium)
-    if (count != 0) {
-        unsigned scan = 0;  // src: GUESS (low)
-        do {
-            if (found != -1) return;
-            found = scan;
-            if (((int*)*(char**)arrField)[scan] != *val) found = -1;
-            scan++;
-        } while (scan < count);
-        if (found != -1) return;
+    unsigned count = array->size;  // src: GUESS (medium)
+    for (unsigned i = 0; i < count; ++i) {
+        if (found != -1)
+            return;
+        found = i;
+        if (array->items[i] != *val)
+            found = -1;
     }
-    Functor allocFunctor;  // src: GUESS (medium)
-    allocFunctor.vtbl = vtbl_1417e16e8;
-    allocFunctor.arr = arrField;
-    unsigned newSlot;  // src: GUESS (medium)
-    // sub_140ce0a20 is BSTArrayBase::ReserveSlot; boolBits is passed as the capacity field
-    try {
-        newSlot = BSTArrayBase_AddUninitialized(&this->criticalStage, &allocFunctor, this->boolBits, 4);
-    } catch (...) { throw; }
-    // 0xffffffff means the grow failed; nothing is stored in that case
-    if (newSlot != 0xffffffff) ((int*)(*(char**)arrField))[(unsigned long long)newSlot] = *val;
+    if (found != -1)
+        return;
+    unsigned newSlot = array_add_item::AddUninitialized(array);  // src: GUESS (medium)
+    if (newSlot != array_add_item::kNoMemory)
+        array->items[newSlot] = *val;
 }
 
 // sub_1407cf580  name: Actor::SetProcessValue  // src: GUESS (confidence: low) (forwards to +0xc0 subobject vtable when process level >1, otherwise pushes value into currentProcess)

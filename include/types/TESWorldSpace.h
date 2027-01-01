@@ -203,7 +203,7 @@ struct TESWorldSpace : public TESForm, public TESFullName, public TESModel {
     static SKD_METHOD void UpdateTerrain();             // sub_1406e6420
     SKD_METHOD void PrecacheStaticModel();              // sub_1409a0d30
     SKD_METHOD void SetFlagBit04(bool set);             // sub_14030dc50
-    SKD_METHOD void ReleaseLowResMaxHeightData();       // sub_140312140
+    __declspec(noinline) void ReleaseLowResMaxHeightData();       // sub_140312140
     SKD_METHOD bool IsFormTypeChild(unsigned char type);           // sub_140312ed0
     SKD_METHOD TESWorldSpace* CreateDuplicateForm(Opaque_14030b7a0_unused* unused /* src: GUESS (low) */, Opaque_14030b7a0_copyMap* copyMap /* src: GUESS (medium) */);           // sub_14030b7a0
     SKD_METHOD void FreeLoadedWorldData();              // sub_14030d780

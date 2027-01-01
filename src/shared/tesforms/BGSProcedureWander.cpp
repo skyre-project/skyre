@@ -14,6 +14,7 @@
 #include "types/BGSVisitProceduresInitActorLocation.h"
 #include <windows.h>
 #include <intrin.h>
+#include "procedure_name.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -101,9 +102,6 @@ extern "C" char DAT_1418d2c08[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // Opaque_140494cd0_factoryEntry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140494cd0_factoryEntry;
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(void* self);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" char DAT_1431eca30[];
 extern "C" char DAT_1418d2e08[];
 
@@ -207,14 +205,6 @@ BGSProcedureWander* BGSProcedureWander::DeletingDtor(unsigned int deleteFlags /*
 // static
 void BGSProcedureWander::InitSDM() {
     SKD_FN(140494cd0);
-    char* fixedStr[1];  // src: GUESS (medium) BSFixedString out-param for "Wander"
-    char** nameStr;  // src: GUESS (medium) fixed string returned by ctor
-
-    // BSFixedString::ctor8 builds "Wander"
-    nameStr = BSFixedString_ctor_b0f90(fixedStr, "Wander");
-    BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_ProcedureTypeName, (char*)nameStr);
-    // BSFixedString::Release on the temporary
-    BSFixedString_Release((clib::BSFixedString*)fixedStr);
-    // Init_thread guard: run registration only once
+    SetProcedureName(BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_ProcedureTypeName, "Wander");
     static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_32);
 }

@@ -24,7 +24,7 @@ struct BSScript__Variable {
     SKD_METHOD void CastToString(char* buf /* src: GUESS (high) */, unsigned bufSize /* src: GUESS (high) */, char quoteStr /* src: GUESS (medium) */, unsigned char nameOnly /* src: GUESS (medium) */); // sub_1414915c0
     SKD_METHOD void Cleanup();                          // sub_141491a00
     SKD_METHOD void Assign(unsigned long long* src /* src: GUESS (high) */); // sub_141491b00
-    SKD_METHOD void Destruct_140340550();               // sub_140340550
+    __declspec(noinline) void Destruct_140340550() noexcept;               // sub_140340550
     SKD_METHOD void* Variable(const unsigned* srcWords /* src: GUESS (medium) */); // sub_1414dc360
     SKD_METHOD unsigned* AsObjectReference();           // sub_141490780
     SKD_METHOD bool WriteVariable(BSMemStorage* stream /* src: GUESS (high) */, BSScript__IVMSaveLoadInterface* ctx /* src: GUESS (medium) */); // sub_141490c60

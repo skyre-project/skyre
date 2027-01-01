@@ -4,6 +4,7 @@
 //   new_used = used + align4(n); if it exceeds capacity: grow to max(2*new_used, 16) bytes
 //   (MM alloc), copy `used` bytes of the old data, free the old block.
 //   Writes {self, old_used} to *out, sets used = new_used, returns out.
+#include "free_global_block.h"
 #include "types/_nested.h"
 #include "mem_alloc_free_inline.h"
 #include "skd_ints.h"
@@ -21,10 +22,10 @@ static_assert(sizeof(Struct_14055f110_self) == 0x10, "Struct_14055f110_self layo
 }
 
 extern "C" int crt_memmove_s_0c1d0(void* dst, unsigned long long dstSz, const void* src, unsigned long long srcSz);  // 14010c1d0
-extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSz, const void* src, unsigned long long srcSz);  // 14010c240: memcpy_s-style
+extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSz, const void* src, unsigned long long srcSz) throw(...);  // 14010c240: memcpy_s-style
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" clib::CombatBehaviorStack__ObjectPtr* sub_14055f110(Struct_14055f110_self* self /* src: GUESS (high) */, clib::CombatBehaviorStack__ObjectPtr* out /* src: GUESS (high) */, unsigned n /* src: GUESS (medium) */) {
+extern "C" clib::CombatBehaviorStack__ObjectPtr* sub_14055f110(Struct_14055f110_self* self /* src: GUESS (high) */, clib::CombatBehaviorStack__ObjectPtr* out /* src: GUESS (high) */, unsigned n /* src: GUESS (medium) */) throw(...) {
     // align4(n) + used
     unsigned newUsed = ((n + 3) & ~3u) + self->used;  // src: GUESS (high)
     if (newUsed > self->capacity) {
@@ -35,12 +36,8 @@ extern "C" clib::CombatBehaviorStack__ObjectPtr* sub_14055f110(Struct_14055f110_
         Opaque_14055f110_nb* nb = (Opaque_14055f110_nb*)(MMAlloc(cap));  // src: GUESS (medium)
         self->buffer = nb;
         if (old) {
-            try {
-                crt_memcpy_s_0c240(nb, self->capacity, old, self->used);
-            } catch (...) { throw; }
-            try {
-                MMFree(old);
-            } catch (...) { throw; }
+            crt_memcpy_s_0c240(nb, self->capacity, old, self->used);
+            FreeGameBlock(old);
         }
     }
     out->stack = self;

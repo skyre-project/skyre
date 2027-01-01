@@ -2,6 +2,7 @@
 // Layout: types/BSAudioManager.h
 #include "types/BSXAudio2Audio.h"
 #include "field_vcall_ref_extra_handle.h"
+#include "sound_message.h"
 #include "types/BSAudioManager.h"
 #include "field_vcall_fixed_strings_ref.h"
 #include <windows.h>
@@ -67,8 +68,7 @@ void BSAudioManager::GetSoundHandleByFile(int* out, void* initData /* src: GUESS
     out[2] = 0;
     // this+0x58 is stateMap
     SetInitialMapEntry(seqId, soundType, StateMapRWLock, &this->stateMap);
-    Opaque_140ccb170_tmpSlot* tmpSlot /* src: GUESS (low) */ = 0;
-    this->ComposeMessage(0x19, rec->seqId, 0, rec, (NiAVObject**)&tmpSlot, (int*)NiPoint3_ZERO);
+    sound_message::Post(this, 0x19, rec->seqId, 0, rec);
 }
 
 // sub_140ccb290  name: BSAudioManager::GetSoundHandleByName  // src: COMMONLIB (CommonLibSSE-po3)
@@ -96,9 +96,8 @@ unsigned long BSAudioManager::KillAll(char waitForIdle /* src: GUESS (medium) */
     DWORD elapsed;  // src: GUESS (medium)
     DWORD startTick;  // src: GUESS (high)
     DWORD sleepMs;  // src: GUESS (high)
-    NiAVObject* calleeOut = 0;  // src: GUESS (low)
     {
-        this->ComposeMessage(0x1B, 0, 0, 0, &calleeOut, (int*)NiPoint3_ZERO);
+        sound_message::Post(this, 0x1B, 0, 0, 0);
         elapsed = GetTickCount();
         startTick = elapsed;
         if (waitForIdle) {

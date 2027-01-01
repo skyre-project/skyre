@@ -27,7 +27,7 @@ struct BSScript__ObjectTypeInfo {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long ReleaseData(char keepLive /* src: GUESS (medium) */); // sub_141493250
-    SKD_METHOD void Destruct_141491e00();               // sub_141491e00
+    __declspec(noinline) void Destruct_141491e00() noexcept;               // sub_141491e00
     SKD_METHOD void* GetProperty(void* visited /* src: GUESS (medium) */, void** link /* src: GUESS (low) */, char deferred /* src: GUESS (medium) */); // sub_141492270
     SKD_METHOD bool HasStaticFunction(void* target__p, bool noSearch /* src: GUESS (low) */); // sub_1414923a0
     SKD_METHOD char GetStaticFunction(void* handleKey__p, void** outRef /* src: GUESS (medium) */, char strict /* src: GUESS (low) */); // sub_141492470

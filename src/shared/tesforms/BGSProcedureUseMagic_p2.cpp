@@ -184,8 +184,8 @@ struct ActionDataBuf {
 struct Opaque_14048f0f0_creatorSlot;
 // Opaque_14048f0f0_useMagicKey: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14048f0f0_useMagicKey;
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s);  // 140eb0f90
-extern "C" void BSFixedString_MoveAssign(void* dst, void* src);  // 140eb1250
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s) throw(...);  // 140eb0f90
+extern "C" void BSFixedString_MoveAssign(void* dst, void* src) throw(...);  // 140eb1250
 extern "C" char DAT_1431ec9e8[];
 extern "C" char DAT_1418d1e08[];
 namespace {

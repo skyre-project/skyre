@@ -33,16 +33,12 @@ bhkPhantom* bhkPhantom::DeletingDtor_1402f9400(unsigned int flags /* src: GUESS 
 
 // sub_141083220  name: bhkPhantom::~bhkPhantom  // src: LE_MAP (??1bhkPhantom@@UAE@XZ, matched by the vtables it references: bhkPhantom)
 // bhkPhantom deleting dtor: set vtable, base dtor, decrement counter, tail-call free.
-long long bhkPhantom::DeletingDtor_141083220(long long flags /* src: GUESS (low) */) {
+long long bhkPhantom::DeletingDtor_141083220(long long flags /* src: GUESS (low) */) noexcept {
     SKD_FN(141083220);
     bhkWorldObject* self /* src: GUESS (high) */ = this;
     ((void**)self)[0] = bhkPhantom_vftable;
-    try {
-        // base destructor (named bhkSerializable::Unk_30 in the known-names list)
-        self->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    // base destructor (named bhkSerializable::Unk_30 in the known-names list)
+    self->bhkSerializable::Kill();
     --bhkPhantom_iCount;
     return (long long)self->Destruct();
 }

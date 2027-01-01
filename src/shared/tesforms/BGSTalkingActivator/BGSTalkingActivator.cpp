@@ -22,7 +22,7 @@ struct Struct_140267460_apSaveGameBuffer {
 };
 static_assert(sizeof(Struct_140267460_apSaveGameBuffer) == 0x20, "Struct_140267460_apSaveGameBuffer layout");
 }
-extern "C" unsigned int TESObjectACTI_InitializeData(char* a);  // 140279750
+extern "C" unsigned int TESObjectACTI_InitializeData(char* a) throw(...);  // 140279750
 extern "C" char DAT_14180f4c8[];
 extern "C" char DAT_14180f770[];
 extern "C" char DAT_14180f7a8[];
@@ -76,43 +76,48 @@ struct Struct_140267410_vtbl {
 static_assert(sizeof(Struct_140267410_vtbl) == 0x60, "Struct_140267410_vtbl layout");
 }
 
+namespace {
+// The base class: destroyed again when the rest of the constructor throws.
+struct ConstructedActivator {
+    __forceinline ConstructedActivator() { ((TESObjectACTI*)this)->TESObjectACTI::Construct(); }
+    ~ConstructedActivator() { ((TESObjectACTI*)this)->TESObjectACTI::Destruct(); }
+};
+struct TalkingActivatorConstructor : ConstructedActivator {
+    __forceinline TalkingActivatorConstructor() {
+        BGSTalkingActivator* activator = (BGSTalkingActivator*)this;
+        (*(void**)activator) = BGSTalkingActivator_vftable;
+        (*(void**)&static_cast<TESFullName&>(*activator)) = BGSTalkingActivator_vftable_TESFullName;
+        (*(void**)&static_cast<TESModelTextureSwap&>(*activator)) = BGSTalkingActivator_vftable_TESModelTextureSwap;
+        (*(void**)&static_cast<BGSDestructibleObjectForm&>(*activator)) = BGSTalkingActivator_vftable_BGSDestructibleObjectForm;
+        (*(void**)&static_cast<BGSOpenCloseForm&>(*activator)) = BGSTalkingActivator_vftable_BGSOpenCloseForm;
+        (*(void**)&static_cast<BGSKeywordForm&>(*activator)) = BGSTalkingActivator_vftable_BGSKeywordForm;
+        activator->formType = 0x19;
+        activator->voiceType = nullptr;
+        TESObjectACTI_InitializeData((char*)activator);
+    }
+};
+}
+
 // sub_1402670d0  name: BGSTalkingActivator::BGSTalkingActivator  // src: LE_MAP (??0BGSTalkingActivator@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1402670d0: BGSTalkingActivator ctor (base init, vtables at 6 offsets, byte +0x1A, qword +0xD0, second init, returns this)
 BGSTalkingActivator* BGSTalkingActivator::Construct() {
     SKD_FN(1402670d0);
-    try {
-        this->TESObjectACTI::Construct();
-        (*(void**)this) = BGSTalkingActivator_vftable;
-        (*(void**)&static_cast<TESFullName&>(*this)) = BGSTalkingActivator_vftable_TESFullName;
-        (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = BGSTalkingActivator_vftable_TESModelTextureSwap;
-        (*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)) = BGSTalkingActivator_vftable_BGSDestructibleObjectForm;
-        (*(void**)&static_cast<BGSOpenCloseForm&>(*this)) = BGSTalkingActivator_vftable_BGSOpenCloseForm;
-        (*(void**)&static_cast<BGSKeywordForm&>(*this)) = BGSTalkingActivator_vftable_BGSKeywordForm;
-        this->formType = 0x19;
-        this->voiceType = nullptr;
-        TESObjectACTI_InitializeData((char*)this);
-    } catch (...) {
-        throw;
-    }
+    ((TalkingActivatorConstructor*)this)->TalkingActivatorConstructor::TalkingActivatorConstructor();
     return this;
 }
 
 // sub_140267160  name: BGSTalkingActivator::~BGSTalkingActivator  // src: LE_MAP (??1BGSTalkingActivator@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Ctor: installs six vtable slots for BGSTalkingActivator bases, runs base ctor, tail-calls sub_140279690.
-long long BGSTalkingActivator::Destruct() noexcept {
+void BGSTalkingActivator::Destruct() noexcept {
     SKD_FN(140267160);
-    try {
-        (*(void**)this) = BGSTalkingActivator_vftable;
-        (*(void**)&static_cast<TESFullName&>(*this)) = BGSTalkingActivator_vftable_TESFullName;
-        (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = BGSTalkingActivator_vftable_TESModelTextureSwap;
-        (*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)) = BGSTalkingActivator_vftable_BGSDestructibleObjectForm;
-        (*(void**)&static_cast<BGSOpenCloseForm&>(*this)) = BGSTalkingActivator_vftable_BGSOpenCloseForm;
-        (*(void**)&static_cast<BGSKeywordForm&>(*this)) = BGSTalkingActivator_vftable_BGSKeywordForm;
-        this->TESObjectACTI::ClearData();
-        this->TESObjectACTI::Destruct();
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = BGSTalkingActivator_vftable;
+    (*(void**)&static_cast<TESFullName&>(*this)) = BGSTalkingActivator_vftable_TESFullName;
+    (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = BGSTalkingActivator_vftable_TESModelTextureSwap;
+    (*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)) = BGSTalkingActivator_vftable_BGSDestructibleObjectForm;
+    (*(void**)&static_cast<BGSOpenCloseForm&>(*this)) = BGSTalkingActivator_vftable_BGSOpenCloseForm;
+    (*(void**)&static_cast<BGSKeywordForm&>(*this)) = BGSTalkingActivator_vftable_BGSKeywordForm;
+    this->TESObjectACTI::ClearData();
+    this->TESObjectACTI::Destruct();
 }
 
 // sub_140267200  name: BGSTalkingActivator::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)

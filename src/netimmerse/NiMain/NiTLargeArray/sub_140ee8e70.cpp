@@ -4,10 +4,10 @@
 
 extern "C" char vtbl_141a470c8[];
 
-extern "C" void* sub_140ee8e70(void** self, int flags /* src: GUESS (high) */) {
+extern "C" void* sub_140ee8e70(void** self, int flags /* src: GUESS (high) */) noexcept {
     // Bit 0 of flags is the MSVC deleting-destructor "free this" bit.
     self[0] = vtbl_141a470c8;
-    TC(crt_NiFree(self[1]));
-    if (flags & 1) TC(operator_delete_sized(self, 0x20));
+    crt_NiFree(self[1]);
+    if (flags & 1) operator_delete_sized(self, 0x20);
     return self;
 }

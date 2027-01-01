@@ -18,6 +18,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/_nested.h"
+#include "procedure_name.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -99,9 +100,6 @@ extern "C" char Actor_FindHorsetoRideOnLoad(Actor* a);  // 1406abc90
 extern "C" char DAT_1418d0db0[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct BSStringPool__Entry;
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(void* self);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" char DAT_1431ec970[];
 extern "C" char DAT_1418d0fb0[];
 
@@ -228,11 +226,6 @@ BGSProcedureTravel* BGSProcedureTravel::DeletingDtor(unsigned int flags /* src: 
 // static
 void BGSProcedureTravel::InitSDM() {
     SKD_FN(1404882b0);
-    char* travelName;  // src: GUESS (medium)
-    long long travelArgs;  // src: GUESS (low)
-    char** nameRet = BSFixedString_ctor_b0f90(&travelName, "Travel");  // src: GUESS (medium)
-    BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureTravelParamTypes_ProcedureTypeName, (char*)nameRet);
-    BSFixedString_Release((clib::BSFixedString*)&travelName);
-    // Per-thread counter gates the one-time registration below.
+    SetProcedureName(BGSProcedureTyped_BGSProcedureBase_kProcedureTravelParamTypes_ProcedureTypeName, "Travel");
     static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureTravelParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_27);
 }

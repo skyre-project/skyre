@@ -25,6 +25,7 @@
 #include "types/MemoryManager.h"
 #include <stddef.h>
 #include <new>
+#include "array_add_item.h"
 #include "global_names.h"  // global names
 #include "polymorphic_object.h"
 #include "types/PackageLocation.h"
@@ -182,7 +183,7 @@ struct Struct_1406ea070_listHead {
 static_assert(sizeof(Struct_1406ea070_listHead) == 0x10, "Struct_1406ea070_listHead layout");
 }
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" void ClearIntrusiveListNodes(void*, long long, Opaque_1406eff50_arg*);
+extern "C" void ClearIntrusiveListNodes(void*, long long, Opaque_1406eff50_arg*) throw(...);
 #define EHCALL(x) try { x; } catch (...) { throw; }
 namespace {
 // Struct_1406ea1f0_item2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -251,12 +252,9 @@ struct Struct_1406eb1a0_dst {
 };
 static_assert(sizeof(Struct_1406eb1a0_dst) == 0x10, "Struct_1406eb1a0_dst layout");
 }
-extern "C" char vtbl_1417e16e8[];
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* arr, void* functor, unsigned int size, unsigned int elemSize);  // 140ce0a20
 extern "C" void* BGSEquipSlot_GetLeftHandSlot(void);  // 14038fa30
 extern "C" void* BGSEquipSlot_GetRightHandSlot(void);  // 14038fa40
 // 14038fa40
-namespace { struct HeapFunctor19 { void* vt; void* arr; }; }
 extern "C" bool BGSEquipSlot_CheckForSlotConflict(void*, void*);  // 14038f910
 extern "C" void BSTArrayBase_MoveItems(void*, void*, unsigned, unsigned, unsigned, unsigned);  // 140ce0980
 namespace {
@@ -1138,6 +1136,11 @@ void AIProcess::ProcessTravel(Actor* actor, bool a3, bool a4, u64 flags /* src: 
     }
 }
 
+namespace {
+// noexcept: the original ends the program if this throws.
+__forceinline void ClearNodes(void* node) noexcept { ClearIntrusiveListNodes(node, 0, 0); }
+}
+
 // sub_1406ea070  name: AIProcess::ClearAcquireList  // src: LE_MAP (?ClearAcquireList@AIProcess@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void AIProcess::ClearAcquireList() {
     SKD_FN(1406ea070);
@@ -1164,13 +1167,13 @@ void AIProcess::ClearAcquireList() {
             listHead->next = nextNode->next;
             listHead->firstNode = nextNode->firstNode;
             nextNode->next = 0;
-            EHCALL(ClearIntrusiveListNodes(nextNode, 0, 0));
+            ClearNodes(nextNode);
             operator_delete_sized(nextNode, 0x10);
           }
         } else {
           prevNode->next = node->next;
           node->next = 0;
-          EHCALL(ClearIntrusiveListNodes(node, 0, 0));
+          ClearNodes(node);
           operator_delete_sized(node, 0x10);
         }
         break;
@@ -1507,13 +1510,7 @@ void AIProcess::ClearCachedActorValues() {
 // remember `a` in +0xf0 / +0xf8 when b matches the first / second well-known tag (sub_14038fa30 / sub_14038fa40).
 void AIProcess::SetEquippedItem(TESForm* entry /* src: GUESS (medium) */, BGSEquipSlot* equipSlot /* src: GUESS (medium) */) {
     SKD_FN(1406eb1a0);
-  HeapFunctor19 functor;  // src: GUESS (medium)
-  functor.vt = vtbl_1417e16e8;
-  functor.arr = &this->equippedForms;
-  unsigned newIndex;  // src: GUESS (high)
-  try {
-    newIndex = BSTArrayBase_AddUninitialized(&this->equippedForms.size, &functor, this->equippedForms.capacity, 0x10);
-  } catch (...) { throw; }
+  unsigned newIndex = array_add_item::AddUninitialized(&this->equippedForms, 0x10);  // src: GUESS (high)
   Struct_1406eb1a0_dst* dst = &((Struct_1406eb1a0_dst*)this->equippedForms.data)[(unsigned long long)newIndex];  // src: GUESS (medium)
   dst->form = entry;
   dst->equipSlot = equipSlot;

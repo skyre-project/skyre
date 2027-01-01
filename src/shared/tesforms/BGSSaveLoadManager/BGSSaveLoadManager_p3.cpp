@@ -44,6 +44,7 @@
 #include "types/VATS.h"
 #include "crt_static_once.h"
 #include "free_global_block.h"
+#include "static_path_manager.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -110,17 +111,6 @@ static_assert(sizeof(Struct_140623a00_data_el) == 0x48, "Struct_140623a00_data_e
 }
 
 namespace {
-// Struct_140624ff0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140624ff0_this {
-    unsigned char _pad_0[0x284];
-    unsigned int unk284;  // 284
-    unsigned char _pad_288[0x14];
-    unsigned int unk29C;  // 29C
-};
-static_assert(sizeof(Struct_140624ff0_this) == 0x2A0, "Struct_140624ff0_this layout");
-}
-
-namespace {
 // Struct_140625850_state: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140625850_state {
     unsigned char _pad_0[0x38];
@@ -140,7 +130,6 @@ struct Struct_140625850_ref {
 };
 static_assert(sizeof(Struct_140625850_ref) == 0x10, "Struct_140625850_ref layout");
 }
-
 
 namespace {
 struct Struct_140625b90_reqData;
@@ -615,18 +604,11 @@ extern "C" TESWaterSystem* DAT_1421a05e8;
 extern "C" long long DAT_1431a5720;
 extern "C" char DAT_1432755f0[];
 extern "C" float DAT_141b5be28;
-extern "C" int DAT_1431ecca8;
-extern "C" char DAT_1431ecc98[];
 extern "C" long long DAT_1421a05a8;
 extern "C" long long DAT_143230010;
-extern "C" void BSTMessageQueue_AtExit(void);  // 14178dcb0
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" unsigned char BSTimer_SetGlobalTimeMultiplier(char* self, float scale, bool force);  // 140ce3970
-extern "C" char* sub_1411f2d90(char* a);
-extern "C" bool sub_1411f3c40(char* a);
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
+extern "C" bool sub_1411f3c40(void* manager);
 extern "C" void TES_CancelMasterFileLoads(long long);  // 1401a4670
 extern "C" unsigned long long TES_ShowLoadingMenu(char freeze, BGSLocation* arg, unsigned char arg3, char flag4);  // 1401a6540
 extern "C" void TESWaterSystem_ResetWaterDisplacementSimulation(char* a);  // 14052af40
@@ -636,7 +618,7 @@ extern "C" void ModelLoader_CancelAllFiles(long long self);  // 140197440
 extern "C" void VATS_QuitVATSPlayback(char* self, bool forceUpdate, bool compact, bool a4);  // 140806b40
 extern "C" void VATS_SetMode(long long a, int b);  // 140805d50
 extern "C" void UI_CloseAllMenus(long long a);  // 14116b3b0
-extern "C" void BSPathManager_Update(char* a, int b);  // 1411f3950
+extern "C" void BSPathManager_Update(void* manager, int b);  // 1411f3950
 extern "C" void NavMeshObstacleManager_Update(long long a);  // 1404c9e50
 extern "C" void BSPathManager_CancelCurrentPathsAndPause(void* a);  // 1411f3c60
 extern "C" void MovementAvoidBoxManager_RemoveAllPendingOperations(long long a, int b);  // 141210df0
@@ -1911,14 +1893,6 @@ void BGSSaveLoadManager::StartSaveGame() {
 // sub_140627680  name: BGSSaveLoadManager::StartLoadGame  // src: FO4_PDB (order: between 1406269b0 and 1406278b0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 700, here 554)
 // Brings the running game to rest before a save is loaded or a new game starts. `request` is the kind of request that is
 // about to run; those that load a save show the loading menu.
-static __forceinline char* PathingTasks() {
-    InitStaticOnce(&CombatPathManager_QueueRequest_guard, [] {
-        sub_1411f2d90(CombatPathManager_QueueRequest_static_data);
-        crt_atexit(BSTMessageQueue_AtExit);
-    });
-    return CombatPathManager_QueueRequest_static_data;
-}
-
 static __forceinline bool IsLoadRequest(unsigned int request) {
     switch (request) {
     case 0xD0000010:
@@ -1964,8 +1938,8 @@ void BGSSaveLoadManager::ResetAfterLoad(unsigned int request) {
     }
 
     // Until the list of pathing tasks is empty, keep the game's side of it running.
-    while (!sub_1411f3c40(PathingTasks())) {
-        BSPathManager_Update(PathingTasks(), 0);
+    while (!sub_1411f3c40(GetPathManager())) {
+        BSPathManager_Update(GetPathManager(), 0);
         NavMeshObstacleManager_Update(NavMeshObstacleManager_pInstance);
     }
 

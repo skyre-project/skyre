@@ -69,10 +69,9 @@ static_assert(sizeof(Struct_14048aff0_expectedOwner) == 0x8, "Struct_14048aff0_e
 }
 extern "C" char DAT_1418c6a90[];
 extern "C" char DAT_1418c6b20[];
-extern "C" void TESCondition_ctor(char* a);  // 1404a67f0
+extern "C" void TESCondition_ctor(char* a) throw(...);  // 1404a67f0
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
-extern "C" void BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
-#define C(x) try { x; } catch (...) { throw; }
+extern "C" void BSTArrayHeapAllocator_ctor(char* a) throw(...);  // 140ce0cb0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char vtbl_1417e16e8[];
 namespace {
@@ -166,20 +165,52 @@ struct Str17 {
 }
 extern "C" void TESCondition_InitItem(void* self, TESForm* apOwner);  // 1404a6940
 
+extern "C" char* SKD_MAY_THROW(140ce0970)(void* base) throw(...);  // BSTArrayBase::BSTArrayBase
+extern "C" void SKD_MAY_THROW(140ce0f30)(void* allocator);          // BSTArrayHeapAllocator::~BSTArrayHeapAllocator
+extern "C" void sub_140456f60(void* item);                          // the destructor of BGSProcedureTreeConditionalItem
+extern "C" void sub_140457150(void* item);                          // the destructor of BGSProcedureTreeItem
+namespace {
+struct ItemConstructor {  // BGSProcedureTreeItem
+    const void* vtbl;
+    __forceinline ItemConstructor() {}
+    ~ItemConstructor() { sub_140457150(this); }
+};
+struct ConditionalItemConstructor : ItemConstructor {  // BGSProcedureTreeConditionalItem
+    void* conditions;  // TESCondition
+    __forceinline ConditionalItemConstructor() {
+        vtbl = BGSProcedureTreeConditionalItem_vftable;
+        TESCondition_ctor((char*)&conditions);
+    }
+    ~ConditionalItemConstructor() { sub_140456f60(this); }
+};
+struct ChildAllocator {
+    void* data;
+    unsigned capacity;
+    __forceinline ChildAllocator() { BSTArrayHeapAllocator_ctor((char*)this); }
+    ~ChildAllocator() { SKD_MAY_THROW(140ce0f30)(this); }
+};
+struct ChildArray : ChildAllocator {
+    unsigned size;
+    unsigned pad14;
+    __forceinline ChildArray() { SKD_MAY_THROW(140ce0970)(&size); }
+};
+struct BranchVtable : ConditionalItemConstructor {
+    __forceinline BranchVtable() { vtbl = BGSProcedureTreeBranch_vftable; }
+};
+struct BranchConstructor : BranchVtable {
+    ChildArray children;
+    unsigned flags;
+    __forceinline BranchConstructor() : flags(0) {}
+};
+static_assert(offsetof(BranchConstructor, children) == 0x10 && offsetof(BranchConstructor, flags) == 0x28, "BGSProcedureTreeBranch layout");
+}
+
 // sub_140456a90  name: BGSProcedureTreeBranch::BGSProcedureTreeBranch  // src: GUESS (confidence: medium) (sets vtables and runs member ctors; called by the Random/Simultaneous/Stacked Create functions)
 // sub_140456a90: constructor for a BGSProcedureTreeBranch-derived object; sets vtables, runs member ctors, zeroes +0x28.
 BGSProcedureTreeBranch* BGSProcedureTreeBranch::Construct() {
     SKD_FN(140456a90);
-    // base vtable first, then base-class ctor on the +0x8 subobject
-    *(char**)this = BGSProcedureTreeConditionalItem_vftable;
-    C(TESCondition_ctor((char*)&this->conditions));  // src: GUESS (low)
-    // derived vtable replaces the base one before the remaining members are built
-    *(char**)this = BGSProcedureTreeBranch_vftable;
-    char* subobj = (char*)&this->conditions_10;  // src: GUESS (medium)
-    C(BSTArrayHeapAllocator_ctor(subobj));
-    C(BSTArrayBase_ctor(subobj + 0x10));
-    this->flags = 0;
-    return this;  // src: GUESS (low)
+    ((BranchConstructor*)this)->BranchConstructor::BranchConstructor();
+    return this;
 }
 
 // sub_140458eb0  name: BGSProcedureTreeBranch::`scalar deleting destructor'  // src: FO4_PDB (order: between 140458e70 and 140458f40; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 85, here 52)

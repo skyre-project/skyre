@@ -1,7 +1,6 @@
 // name: MemoryManager_FreeAndNull  // src: GUESS (confidence: medium) (frees *slot via lazily-initialised MemoryManager singleton sub_140cde6a0, then nulls the slot)
 // sub_1405c2b90 -- free *pp through the lazily-initialised allocator singleton (DAT_14369a810), null it
-#include "types/MemoryManager.h"
-#include "try_catch_rethrow_wrapper.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -13,8 +12,7 @@ static_assert(sizeof(Struct_1405c2b90_slot) == 0x8, "Struct_1405c2b90_slot layou
 }
 
 // MemoryManager::Deallocate is sub_140cde6a0 (comment only)
-extern "C" void sub_1405c2b90(Struct_1405c2b90_slot* slot /* src: GUESS (medium) */) {
-    void* mem = slot->mem;  // src: GUESS (medium)
-    TRYC(MemoryManager::Instance().Deallocate(mem, 0));
+extern "C" void sub_1405c2b90(Struct_1405c2b90_slot* slot /* src: GUESS (medium) */) throw(...) {
+    FreeGameBlock(slot->mem);
     slot->mem = 0;
 }

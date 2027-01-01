@@ -93,7 +93,6 @@ struct NativeFunction8 {
     SKD_METHOD NativeFunction8* DeletingDtor_TESObjectREFR_FloatFloatFloatFloatFloatFloatFloatFloat(unsigned int flags /* src: GUESS (high) */); // sub_140a55d10
     SKD_METHOD NativeFunction8* DeletingDtor_TESObjectREFR_BGSImpactDataSetStringFloatFloatFloatFloatBoolBool_ToBool(unsigned int flags); // sub_140a55d50
     __declspec(noinline) bool MarshallAndDispatch_TESObjectREFR_FloatFloatFloatFloatFloatFloatFloatFloat(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame); // sub_140a5c5e0
-    __declspec(noinline) NativeFunction8* Construct_140a544e0(long long name /* src: GUESS (medium) */, long long cls /* src: GUESS (medium) */, long long userData /* src: GUESS (low) */, volatile int** outRef /* src: GUESS (medium) */); // sub_140a544e0
 };
 
 static_assert(sizeof(NativeFunction8) == 0x58, "NativeFunction8 layout");

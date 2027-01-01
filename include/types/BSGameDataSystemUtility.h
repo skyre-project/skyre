@@ -66,7 +66,7 @@ struct BSGameDataSystemUtility {
     SKD_METHOD long long PreReleaseAndRelease();        // sub_141599ab0
     SKD_METHOD void ProcessGuarded();                   // sub_141599c70
     SKD_METHOD void AddUniqueFixedString(const char* name /* src: GUESS (medium) */); // sub_141599da0
-    static SKD_METHOD BSGameDataSystemUtility* QInstance(); // sub_1415999d0
+    static __declspec(noinline) BSGameDataSystemUtility* QInstance(); // sub_1415999d0
     SKD_METHOD void ReleaseOwnedArrays();               // sub_141599b80
 };
 

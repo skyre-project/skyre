@@ -19,6 +19,7 @@
 #include "types/BSScript__ByteCode__Argument.h"
 #include "pex7_common.h"
 #include "array_element.h"
+#include "stack_visitor.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -211,6 +212,7 @@ struct ScrapHeap;
 extern "C" char* BSTArrayBase_ctor(void* p);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* arr, void* functor, unsigned int cap, unsigned int elem);  // 140ce09f0
 extern "C" void BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction(void* self, void* visitor);  // 1414d85d0
+extern "C" void SKD_MAY_THROW(1414d85d0)(void* self, void* visitor) throw(...);
 extern "C" void BSScript_Variable_GetInt(void* item, void* out);  // 1414a21c0
 extern "C" unsigned long long BSScript_ByteCode_Argument_WriteBitStream(void* bw, void* item, unsigned int a, unsigned int b);  // 1414a25e0
 extern "C" void BSScript_ByteCode_PackedInstructionStream_ctor(void* out, i64 buf, unsigned bits, unsigned width, int a, int b);  // 1414a37a0
@@ -259,15 +261,11 @@ struct Struct_1414d85d0_record {
 };
 static_assert(sizeof(Struct_1414d85d0_record) == 0x8, "Struct_1414d85d0_record layout");
 }
-// Opaque_1414d86c0_outputSet: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414d86c0_outputSet;
 extern "C" char DAT_141b2d2a0[];
 namespace {
-struct CollectStringsFunctor {
-    void* vt;
-    void* output;  // src: GUESS (low) (stored from a2, collects strings into it)
-    void* pad;
-    ~CollectStringsFunctor() {}
+struct CollectStringsFunctor : stack_visitor::InstructionFunctor {
+    void* output;  // src: GUESS (low) (collects strings into it)
+    __forceinline CollectStringsFunctor(void* output) : InstructionFunctor(BSScript_UnlinkedTypes_CollectStringsFunctor_vftable), output(output) {}
 };
 }
 // Opaque_1414d8700_source: an object the code only passes on; src: SHAPE (class not known)
@@ -764,18 +762,11 @@ void BSScript__UnlinkedTypes__InstructionStream::ForEachInstruction(BSScript__Un
 }
 
 // sub_1414d86c0  name: BSScript::UnlinkedTypes::InstructionStream::AddToStringTable  // src: FO4_PDB (?AddToStringTable@InstructionStream@UnlinkedTypes@BSScript@@QEBAXAEAVWritableStringTable@Internal@3@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.3, 8.3 above the next one)
-// sub_1414d86c0: builds a CollectStringsFunctor (vtbl 0x141b2d2a0, a2) on the stack and calls sub_1414d85d0(a1, &functor) under an EH frame.
+// sub_1414d86c0: builds a CollectStringsFunctor (vtbl 0x141b2d2a0, a2) on the stack and calls sub_1414d85d0(a1, &functor).
 void BSScript__UnlinkedTypes__InstructionStream::AddToStringTable(void* outputSet__p) {
     SKD_FN(1414d86c0);
-    Opaque_1414d86c0_outputSet* outputSet /* src: GUESS (low) */ = (Opaque_1414d86c0_outputSet*)outputSet__p;
-    CollectStringsFunctor f;
-    f.vt = BSScript_UnlinkedTypes_CollectStringsFunctor_vftable;
-    f.output = outputSet;
-    try {
-        BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction(this, &f);
-    } catch (...) {
-        throw;
-    }
+    CollectStringsFunctor functor(outputSet__p);
+    SKD_MAY_THROW(1414d85d0)(this, &functor);
 }
 
 // sub_1414d8700  name: BSScript::UnlinkedTypes::InstructionStream::WriteToStorage  // src: LE_MAP (?WriteToStorage@InstructionStream@UnlinkedTypes@BSScript@@QBE_NABVWritableStringTable@Internal@3@AAVBSStorage@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

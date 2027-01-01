@@ -1,5 +1,6 @@
 // name: bnet_std::Functional::CopyableCallable::Move_141469940  // src: GUESS (confidence: medium) (moves the stored value into a new callable, in the caller's buffer when it fits, and returns it)
 // sub_141469940: moves 16-byte payload from sub_14145d200(this+8) into *out, zeroes source, runs its deleter if set.
+#include "bnet_owned_pointer.h"
 #include <windows.h>
 #include <stdint.h>
 
@@ -14,25 +15,9 @@ static_assert(sizeof(Struct_141469940_self) == 0x10, "Struct_141469940_self layo
 
 extern "C" void* bnet_std_Functional_ctor_5d200(void*, void*, void*, unsigned long long);  // 14145d200
 
-namespace {
-struct Tmp {
-    unsigned long long v;
-    void (*fn)(unsigned long long);
-};
-}
 
-extern "C" void* sub_141469940(Struct_141469940_self* self, unsigned long long* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
-    try {
-        Tmp t;
-        unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_5d200(&t, &self->capturedState, buffer, room);
-        out[0] = v[0];
-        out[1] = v[1];
-        v[0] = 0;
-        v[1] = 0;
-        if (t.fn)
-            t.fn(t.v);
-    } catch (...) {
-        throw;
-    }
+extern "C" bnet::OwnedPointer* sub_141469940(Struct_141469940_self* self, bnet::OwnedPointer* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) throw(...) {
+    bnet::OwnedPointer copy;
+    out->TakeFrom(*(bnet::OwnedPointer*)bnet_std_Functional_ctor_5d200(&copy, &self->capturedState, buffer, room));
     return out;
 }

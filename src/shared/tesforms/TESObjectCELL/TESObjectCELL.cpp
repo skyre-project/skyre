@@ -44,6 +44,7 @@
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "types/TESObjectSTAT.h"
 #include "types/FORM_GROUP.h"
+#include "new_object.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
 
@@ -351,7 +352,7 @@ static __forceinline void releaseArray(char* holderOff, char* sizeOff) {
     BSTArrayBase_dtor_e0ca0(sizeOff);
     BSTArrayHeapAllocator_dtor(h);
 }
-extern "C" void* MemoryManager_Allocate_0b9f0(size_t size);  // 14010b9f0
+extern "C" void* MemoryManager_Allocate_0b9f0(size_t size) throw(...);  // 14010b9f0
 extern "C" unsigned DAT_14219e55c;
 extern "C" void* DAT_1431df240;
 extern "C" void* DAT_1431df250;
@@ -866,31 +867,31 @@ int TESObjectCELL::ClearData_1402b8200() {
     return 0;
 }
 
+MADE_BY_GLOBAL_NEW(TESObjectLAND, 0x48, false, 1402a8ff0, (), "XZ");
+
+
 // sub_1402bcbf0  name: TESObjectCELL::GetLand  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_1402bcbf0 -- lazily create + cache this->+0x70 (skipped when flag byte +0x40 bit0, or u32 +0x10 bits 10/13 are set):
 // under alloc-tag scope 0x6c allocate 0x48 bytes (sub_14010b9f0), construct (null-checked sub_1402a8ff0), store at +0x70,
-// then sub_1402ad240(node, (TESObjectCELL*)this); returns the cached pointer (0 if skipped). Compile: -EHs + AutoMemContext. (src: GUESS (low))
+// then sub_1402ad240(node, (TESObjectCELL*)this); returns the cached pointer (0 if skipped). (src: GUESS (low))
 TESObjectLAND* TESObjectCELL::GetLand() {
     SKD_FN(1402bcbf0);
-    TESObjectLAND* cached = 0;  // src: GUESS (medium)
+    TESObjectLAND* land = nullptr;
     if (!(*(char*)&this->cellFlags & 1)) {
-        uint32_t flags = this->formFlags;  // src: GUESS (medium)
+        const uint32_t flags = this->formFlags;
         if (!((flags >> 10) & 1) && !((flags >> 13) & 1)) {
-            cached = this->cellLand;
-            if (!cached) {
-                AutoMemContext tag(MC_GAME_TERRAIN);  // src: GUESS (low)
-                TESObjectLAND* rawMem = (TESObjectLAND*)MemoryManager_Allocate_0b9f0(0x48);  // src: GUESS (medium)
-                TESObjectLAND* node = 0;  // src: GUESS (medium)
-                if (rawMem) node = (TESObjectLAND*)rawMem->Construct();
-                this->cellLand = node;
-                try {
-                    node->SetCell(this);
-                } catch (...) { throw; }
+            land = this->cellLand;
+            if (!land) {
+                {
+                    AutoMemContext tag(MC_GAME_TERRAIN);
+                    this->cellLand = (TESObjectLAND*)new made::TESObjectLAND;
+                    this->cellLand->SetCell(this);
+                }
                 return this->cellLand;
             }
         }
     }
-    return cached;  // src: GUESS (low)
+    return land;
 }
 
 // sub_1402da3d0  name: TESObjectCELL::AddMultiBoundRef  // src: LE_MAP (?AddMultiBoundRef@TESObjectCELL@@QAEPAVBSMultiBoundNode@@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BA@$09@@@@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

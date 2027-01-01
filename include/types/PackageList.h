@@ -9,7 +9,7 @@
 struct Struct_1404a2c50;  // classhdr: method type
 struct PackageList__IPackageVisitor;  // classhdr: method type
 struct PackageList {
-    SKD_METHOD long long Destruct_1404a2620();          // sub_1404a2620
+    __declspec(noinline) long long Destruct_1404a2620() noexcept;          // sub_1404a2620
     SKD_METHOD void AddPackage(void* value__p);         // sub_1404a2670
     SKD_METHOD Struct_1404a2c50* FreePackageList();     // sub_1404a2c50
     SKD_METHOD Struct_1404a2c50* Copy(Struct_1404a2c50* cursor /* src: GUESS (medium) walks source chain */); // sub_1404a2f10

@@ -85,7 +85,6 @@ struct NativeLatentFunction10 {
     uint64_t stub;                            // 50  std::uint64_t  // src: FO4_PDB +0x50 (old: unk50)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NativeLatentFunction10* Construct(const char* name /* src: GUESS (medium) */, const char* cls /* src: GUESS (medium) */, Opaque_140a2a1b0_owner* owner /* src: GUESS (low) */, unsigned long long arg /* src: GUESS (low) */);           // sub_140a2a1b0
     SKD_METHOD long long DeletingDtor(unsigned int flags /* src: GUESS (low) */);  // sub_140a2abf0
 };
 

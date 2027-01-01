@@ -54,7 +54,7 @@ struct PathingRequestClosePoint : public PathingRequest {
     unsigned char _pad_13B[0x5];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD PathingRequestClosePoint* Construct_1404f2240(); // sub_1404f2240
+    __declspec(noinline) PathingRequestClosePoint* Construct_1404f2240(); // sub_1404f2240
     SKD_METHOD void* Construct_1404f22c0(const PathingRequestClosePoint* src /* src: GUESS (high) */); // sub_1404f22c0
     SKD_METHOD long long CopyTo(long long dst /* src: GUESS (high) */);           // sub_1404f2360
     SKD_METHOD unsigned GetTypeID();                    // sub_1404f23e0

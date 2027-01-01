@@ -7,20 +7,13 @@
 #include <string.h>
 #include <stddef.h>
 #include <new>
+#include "empty_fixed_string.h"
 #include "global_names.h"  // global names
 
 struct ScrapHeap;
 typedef unsigned long long u64;
 extern "C" void BSScrapHashMap_Clear_ae460(void* p) throw(...);  // 1414ae460
 extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p) throw(...);  // 140cdfc60
-namespace {
-// Struct_1414ac250_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414ac250_unk00 {
-    unsigned char _pad_0[0x2A08];
-    int initThreadEpoch;  // 2A08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414ac250_unk00) == 0x2A0C, "Struct_1414ac250_unk00 layout");
-}
 namespace {
 // Struct_1414ac250_cur_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414ac250_cur_2 {
@@ -52,13 +45,6 @@ struct Struct_1414ac250_cur {
 };
 static_assert(sizeof(Struct_1414ac250_cur) == 0x30, "Struct_1414ac250_cur layout");
 }
-namespace {
-// Struct_1414ac250_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414ac250_tlsSlot {
-    Struct_1414ac250_unk00* tlsBlock;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414ac250_tlsSlot) == 0x8, "Struct_1414ac250_tlsSlot layout");
-}
 // Opaque_1414ac250_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414ac250_src;
 namespace {
@@ -86,17 +72,8 @@ struct Struct_1414ac250_node {
 static_assert(sizeof(Struct_1414ac250_node) == 0x18, "Struct_1414ac250_node layout");
 }
 struct ScrapArray;
-extern "C" int DAT_1421a3cb8;
-extern "C" unsigned long long DAT_1421a3cb0;
-extern "C" unsigned int DAT_14369a278;
-extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_BSFixedString_41290();  // 141741290
 extern "C" unsigned char BSScript_Internal_ReadableTypeTable_FindType(void* a, void* b, volatile long** out);  // 1414aea00
 extern "C" unsigned char sub_1414af250(void* self, unsigned int n);
 extern "C" unsigned char BSScript_Internal_ReadableTypeTable_BuildTypeIndexArrayRecursive(void** a, void* b, void* c);  // 1414ac550
@@ -196,21 +173,11 @@ unsigned char BSScript__Internal__ReadableTypeTable::GetTypeIndexArray(void* ctx
             goto L13;
         bool done = false;  // src: GUESS (medium) loop exit flag
         unsigned count = 0;  // src: GUESS (medium) accumulated refcount
-        Struct_1414ac250_tlsSlot* tlsSlot = (Struct_1414ac250_tlsSlot*)((char*)__readgsqword(0x58) + 8 * (unsigned long long)g_tls_index);  // src: GUESS (medium)
         while (!done) {
-            if (BSFixedString_QEmptyString_guard > tlsSlot->tlsBlock->initThreadEpoch) {
-                crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
-                if (BSFixedString_QEmptyString_guard == -1) {
-                    Opaque_1414ac250_src* src = (Opaque_1414ac250_src*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
-                    BSFixedString_ctor_b1040((void**)&BSFixedString_QEmptyString_empty, (void* const*)src);
-                    crt_atexit(AtExit_BSFixedString_41290);
-                    crt_Init_thread_footer(&BSFixedString_QEmptyString_guard);
-                }
-            }
             unsigned long long key = ((Struct_1414ac250_cur_2*)cur)->parentName;  // src: GUESS (medium)
-            done = key == BSFixedString_QEmptyString_empty;
+            done = key == (unsigned long long)*SharedEmptyString();
             count += *(unsigned*)&cur->memberCount;
-            if (key != BSFixedString_QEmptyString_empty) {
+            if (key != (unsigned long long)*SharedEmptyString()) {
                 unsigned hash;  // src: GUESS (medium) bucket hash of key
                 Struct_1414ac250_table* table = (Struct_1414ac250_table*)*owner;  // src: GUESS (medium)
                 BSCRC32_CRC_8Bytes(&hash, key);

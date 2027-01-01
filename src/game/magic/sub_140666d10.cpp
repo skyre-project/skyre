@@ -1,4 +1,4 @@
-// name: magic_ReleaseSlotObject  // src: GUESS (confidence: low) (null-checks a slot pointer then forwards the object to one callee; try/rethrow adds nothing)
+// name: magic_ReleaseSlotObject  // src: GUESS (confidence: low) (null-checks a slot pointer then forwards the object to one callee)
 // sub_140666d10: if (*p) sub_140441f30(*p); (EH-framed small thunk)
 #include "types/ActorCause.h"
 
@@ -12,9 +12,5 @@ static_assert(sizeof(Struct_140666d10_slot) == 0x8, "Struct_140666d10_slot layou
 
 extern "C" void sub_140666d10(Struct_140666d10_slot* slot /* src: GUESS (low) */) noexcept {
     ActorCause* obj = (ActorCause*)(slot->actorCause);  // src: GUESS (medium)
-    try {
-        if (obj) obj->DecRefCount();
-    } catch (...) {
-        throw;
-    }
+    if (obj) obj->DecRefCount();
 }

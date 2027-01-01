@@ -92,7 +92,7 @@ struct MenuTopicManager {
     SKD_METHOD long long SaveGame(BGSSaveGameBuffer* outBuf /* src: GUESS (low) */); // sub_1405f1330
     SKD_METHOD long long SelectTopic(BGSLoadGameBuffer* namePtr /* src: GUESS (medium) */); // sub_1405f13d0
     SKD_METHOD void ProcessCurrentTopic(char skipOwner /* src: GUESS (low) */, char forceFlag /* src: GUESS (low) */);     // sub_1405efb90
-    SKD_METHOD TESObjectREFR* GetActorIsInDialogue();    // sub_1405f06c0
+    __declspec(noinline) TESObjectREFR* GetActorIsInDialogue();    // sub_1405f06c0
     SKD_METHOD bool GoToTopic(int steps /* src: GUESS (medium) */); // sub_1405ee6d0
     SKD_METHOD void UpdateSpeaker();                    // sub_1405f0730
     SKD_METHOD void SpeakerShutMenu(TESForm* target, bool closeMenu); // sub_1405f0ad0

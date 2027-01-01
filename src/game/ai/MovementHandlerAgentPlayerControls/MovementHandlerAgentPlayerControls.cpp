@@ -1,5 +1,6 @@
 // MovementHandlerAgentPlayerControls: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementHandlerAgentPlayerControls.h
+#include "rw_lock_guard.h"
 #include "static_fixed_name.h"
 #include "types/ControllerInputTimedBuffer.h"
 #include "types/IMovementMessageInterface.h"
@@ -566,15 +567,8 @@ void MovementHandlerAgentPlayerControls::LoadGame(PathingStreamLoadGame* agent /
 void MovementHandlerAgentPlayerControls::SetFreezeDirectionOnLargeDelta(char flag /* src: GUESS (medium) */) {
     SKD_FN(1407a49b0);
     const WholeObject<MovementHandlerAgentPlayerControls, 0x20> self(this);  // called through the IMovementSetPlayerControls part at 20
-    char* lock = (char*)self->lock;  // src: GUESS (medium) BSReadWriteLock at +0x10
-    try {
-        BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
-        self->freezeDirectionOnLargeDelta = flag;
-        if (lock)
-            BSReadWriteLock_UnlockForWrite(lock);
-    } catch (...) {
-        throw;
-    }
+    rw_lock::WriteGuard guard(self->lock);
+    self->freezeDirectionOnLargeDelta = flag;
 }
 
 // sub_1407a4a10  name: MovementHandlerAgentPlayerControls::SetInputType  // src: LE_MAP (?SetInputType@MovementHandlerAgentPlayerControls@@EAEXW4PLAYER_CONTROLLED_INPUT@IMovementSetPlayerControls@@@Z, matched by vtable slot 0x3 of MovementHandlerAgentPlayerControls (+0x20))
@@ -582,15 +576,8 @@ void MovementHandlerAgentPlayerControls::SetFreezeDirectionOnLargeDelta(char fla
 void MovementHandlerAgentPlayerControls::SetInputType(int aeInputType /* name src: FO4_PDB */) {
     SKD_FN(1407a4a10);
     const WholeObject<MovementHandlerAgentPlayerControls, 0x20> self(this);  // called through the IMovementSetPlayerControls part at 20
-    try {
-        clib::BSReadWriteLock* rwLock = (clib::BSReadWriteLock*)self->lock;  // src: GUESS (confidence: medium)
-        BSReadWriteLock_LockForWrite((volatile unsigned long*)rwLock);
-        self->inputType = aeInputType;
-        if (rwLock)
-            BSReadWriteLock_UnlockForWrite((char*)rwLock);
-    } catch (...) {
-        throw;
-    }
+    rw_lock::WriteGuard guard(self->lock);
+    self->inputType = aeInputType;
 }
 
 // sub_1407a4d90  name: MovementHandlerAgentPlayerControls::`scalar deleting destructor'  // src: LE_MAP (??_GMovementHandlerAgentPlayerControls@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementHandlerAgentPlayerControls)

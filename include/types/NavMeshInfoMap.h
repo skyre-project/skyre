@@ -133,7 +133,7 @@ struct NavMeshInfoMap : public TESForm, public BSNavmeshInfoMap {
     SKD_METHOD void ForEach_1404c5510(void* visitor /* src: GUESS (high) */);        // sub_1404c5510
     SKD_METHOD void AddNavMeshInfo(unsigned* info /* src: GUESS (medium) */); // sub_1404c5630
     SKD_METHOD unsigned char CheckAllNavmeshBoundingBoxes(); // sub_1404c6980
-    SKD_METHOD long long ClearAllPrecomputedPathFlags(); // sub_1404c6a80
+    __declspec(noinline) long long ClearAllPrecomputedPathFlags(); // sub_1404c6a80
     SKD_METHOD __int64 FindNavMeshInfoForCell(TESObjectCELL* cell /* src: GUESS (medium) */); // sub_1404c6ac0
     SKD_METHOD void CheckMap();                         // sub_1404c5d80
 };

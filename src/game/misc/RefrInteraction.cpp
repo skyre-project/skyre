@@ -114,23 +114,39 @@ extern "C" unsigned DAT_14219e55c;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void*, void*);  // 1402676c0
 extern "C" void ExtraDataList_SetInteraction(void*, void*);  // 1401739a0
 
+extern "C" unsigned* Actor_GetActorHandle(TESObjectREFR* actor, unsigned* handle) throw(...);  // 140687400
+extern "C" void sub_14078c520(void* interaction);  // the destructor of the base class: its vtable
+namespace {
+struct InteractionBase {
+    const void* vtbl;
+    long refCount;
+    __forceinline InteractionBase() : refCount(0) { vtbl = vtbl_14192d890; }
+    ~InteractionBase() { sub_14078c520(this); }
+};
+struct InteractionHandle {
+    unsigned value;
+    __forceinline InteractionHandle() : value(0) {}
+    __forceinline void operator=(const InteractionHandle& other) { value = other.value; }
+};
+struct InteractionConstructor : InteractionBase {
+    InteractionHandle actor;
+    InteractionHandle targetRefr;
+    char synced;
+
+    __forceinline InteractionConstructor(TESObjectREFR* first, TESObjectREFR* second) : synced(0) {
+        unsigned handle[2];
+        targetRefr = *(const InteractionHandle*)Actor_GetActorHandle(first, handle);
+        actor = *(const InteractionHandle*)second->GetHandle(handle);
+    }
+};
+}
+
 // sub_14078c580  name: RefrInteraction::RefrInteraction  // src: FO4_PDB (RefrInteraction::RefrInteraction, vtref sim 0.82)
 // sub_14078c580 -- RefrInteraction constructor(this, refA, refB): handle of A at +0x14, handle of B at +0x10
 RefrInteraction* RefrInteraction::Construct(TESObjectREFR* arActor /* name src: FO4_PDB */, TESObjectREFR* arTargetRefr /* name src: FO4_PDB */) {
     SKD_FN(14078c580);
-    RefrInteraction* self /* src: GUESS (high) */ = (RefrInteraction*)this;
-    this->_refCount = 0;
-    (*(void**)self) = vtbl_14192d890;
-    (*(long long*)&self->actor) = 0;
-    *(char*)&this->synced = 0;
-    char handleBuf[8];  // src: GUESS (medium) scratch buffer passed to both lookups
-    try {
-        unsigned* handle = ((Actor*)arActor)->GetActorHandle((unsigned*)handleBuf);  // src: GUESS (medium)
-        this->targetRefr = *handle;
-        handle = arTargetRefr->GetHandle((unsigned*)handleBuf);
-        this->actor = *handle;
-    } catch (...) { throw; }
-    return (RefrInteraction*)self;  // src: GUESS (low)
+    ((InteractionConstructor*)this)->InteractionConstructor::InteractionConstructor(arActor, arTargetRefr);
+    return this;
 }
 
 // sub_14078d9e0  name: RefrInteraction::~RefrInteraction  // src: COMMONLIB (vtable slot 0x0: ~RefrInteraction() override)

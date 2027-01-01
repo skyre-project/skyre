@@ -4,7 +4,7 @@
 #include "types/BSResource__ArchiveStream.h"
 #include "types/TIStream.h"
 #include <intrin.h>
-#include "try_catch_rethrow_wrapper.h"
+#include <new>
 #include "global_names.h"  // global names
 
 namespace {
@@ -26,31 +26,50 @@ struct Struct_140fe4b50_buffer {
 };
 static_assert(sizeof(Struct_140fe4b50_buffer) == 0x18, "Struct_140fe4b50_buffer layout");
 }
+extern "C" void ReleaseSmartPointer_270b0(void* reference);  // 1401270b0
 extern "C" char vtbl_141a6d7e0[];
-extern "C" void* BSFixedString_ctor_b1040(void*, void*);  // 140eb1040
+extern "C" void* BSFixedString_ctor_b1040(void*, void*) throw(...);  // 140eb1040
 extern "C" char DAT_141a6d7e0[];
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
+
+namespace {
+// A reference to the stream, kept in the upper bits of its count.
+struct StreamReference {
+    Struct_140fe4b50_buffer* stream;
+    __forceinline StreamReference(const StreamReference& other) {
+        stream = other.stream;
+        Struct_140fe4b50_buffer* counted = other.stream;
+        if (counted) {
+            long observed = counted->refCount;  // src: GUESS (medium)
+            long expected;                      // src: GUESS (medium)
+            do {
+                expected = observed;
+                observed = _InterlockedCompareExchange((long*)&counted->refCount, expected + 0x1000, expected);
+            } while (observed != expected);
+        }
+    }
+    ~StreamReference() { ReleaseSmartPointer_270b0(&stream); }
+};
+struct FileName {
+    char* text;
+    __forceinline FileName(const FileName& other) { BSFixedString_ctor_b1040(&text, (void*)&other.text); }
+};
+// The members of a TIStream: an open file that several of them can share.
+struct SharedFile {
+    StreamReference stream;
+    bool valid;
+    FileName fileName;
+    __forceinline SharedFile(const SharedFile& other) : stream(other.stream), valid(other.valid), fileName(other.fileName) {}
+};
+}
 
 // sub_140fe4b50  name: BSTIOStream::TIStream::TIStream  // src: GUESS (confidence: high) (copy-ctor shape: shares buffer at +8, bumps refcount at +0x10 via CAS, copies fields, then sets vtab)
 // sub_140fe4b50 -- BSTIOStream::TIStream copy-ctor: share buffer (+8) taking a 0x1000 ref on its +0x10 via CAS loop, copy flag, copy string member
 TIStream* TIStream::Construct(char* src /* src: GUESS (medium) */) {
     SKD_FN(140fe4b50);
-    Struct_140fe4b50_buffer* buffer = (Struct_140fe4b50_buffer*)*(char**)src;  // src: GUESS (medium)
-    this->stream = buffer;
-    buffer = (Struct_140fe4b50_buffer*)*(char**)src;
-    if (buffer) {
-        // take a reference on the shared buffer (+0x10 refcount, CAS loop)
-        long observed = buffer->refCount;  // src: GUESS (medium)
-        long expected;  // src: GUESS (medium)
-        do {
-            expected = observed;
-            observed = _InterlockedCompareExchange((long*)&buffer->refCount, expected + 0x1000, expected);
-        } while (observed != expected);
-    }
-    this->valid = ((Struct_140fe4b50_a1*)src)->isValid;
-    TRYC(BSFixedString_ctor_b1040((char*)&this->fileName, (char*)&((Struct_140fe4b50_a1*)src)->fileName[0]));
-    (*(void**)this) = vtbl_141a6d7e0;
+    new (&this->stream) SharedFile(*(const SharedFile*)src);
+    *(void**)this = vtbl_141a6d7e0;
     return this;
 }
 

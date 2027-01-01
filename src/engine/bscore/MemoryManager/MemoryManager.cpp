@@ -15,6 +15,7 @@
 #include "types/CompactingStore__Store.h"
 #include "types/Struct_1415e3f40.h"
 #include "types/Struct_1415e3d60.h"
+#include "new_object.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -64,8 +65,6 @@ struct Struct_140cdd7e0_tls {
 static_assert(sizeof(Struct_140cdd7e0_tls) == 0x770, "Struct_140cdd7e0_tls layout");
 }
 extern "C" void* DAT_143281448;
-extern "C" void* BSNiAllocator_ctor(void*);  // 140eae590
-extern "C" void* sub_140eaea00(void*, void*);
 extern "C" void NiMemManager_SDMInit();  // 140eae4f0
 extern "C" {
 unsigned Return0x4000000_3bce0(void);
@@ -228,23 +227,15 @@ extern "C" int DAT_14369aff4;
 extern "C" long long DAT_14369ae68;
 extern "C" long long DAT_14369ae70;
 
+MADE_BY_GLOBAL_NEW(BSNiAllocator, 8, true, 140eae590, (), "XZ");
+MADE_BY_GLOBAL_NEW(NiInitOptions, 0x10, true, 140eaea00, (void* allocator), "PEAX@Z");
+
 // sub_14063b3d0  name: MemoryManager::RegisterMemoryManager  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_14063b3d0 -- static init: DAT_143281448 = new X(new Y()) via allocator singleton; then tail-call registrar
 // static
 void MemoryManager::RegisterMemoryManager() {
     SKD_FN(14063b3d0);
-    // sub_140cde810 = OneTimeInit, guarded by the once-flag DAT_14369ac98 (2 = done)
-    // sub_140cde250 = MemoryManager::GetThreadScrapHeap (allocation request)
-    Opaque_14063b3d0_block16* block16 = (Opaque_14063b3d0_block16*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) 16-byte alloc
-    Opaque_14063b3d0_result* result = 0;  // src: GUESS (medium)
-    if (block16) {
-        Opaque_14063b3d0_block8* block8 = (Opaque_14063b3d0_block8*)MemoryManager::Instance().Allocate(8, 0, 0);  // src: GUESS (medium) 8-byte alloc
-        Opaque_14063b3d0_inner* inner = 0;  // src: GUESS (low)
-        if (block8) { TRYC(inner = (Opaque_14063b3d0_inner*)(BSNiAllocator_ctor(block8))); }
-        TRYC(result = (Opaque_14063b3d0_result*)(sub_140eaea00(block16, inner)));
-    }
-    NiStaticDataManager_ms_pkInitOptions = result;
-    // sub_140eae4f0 = InitAllocatorProvider, tail call
+    *(void**)&NiStaticDataManager_ms_pkInitOptions = new made::NiInitOptions(new made::BSNiAllocator);
     NiMemManager_SDMInit();
 }
 

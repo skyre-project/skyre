@@ -1,5 +1,6 @@
 // name: bnet_std::Functional::CopyableCallable::Move_1412b10b0  // src: EXE (RTTI: vtable slot 3 of bnet_std::detail::FunctionImpl<>::CopyableCallable<>)
 // sub_1412b10b0: move two qwords out of sub_1412aa010(this+8) into out, clear source, call optional cleanup fn.
+#include "bnet_owned_pointer.h"
 
 namespace {
 // Struct_1412b10b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -11,25 +12,9 @@ static_assert(sizeof(Struct_1412b10b0_self) == 0x10, "Struct_1412b10b0_self layo
 }
 extern "C" void* bnet_std_Functional_ctor_aa010(void* tmp, void* src, void**, unsigned long long);  // 1412aa010
 
-namespace {
-struct MoveTmp {
-    void* a;
-    void (*fn)(void*);
-};
-}
 
-extern "C" void* sub_1412b10b0(Struct_1412b10b0_self* self, void** out, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
-    MoveTmp t;
-    try {
-        void** v = (void**)bnet_std_Functional_ctor_aa010(&t, &self->callable, buffer, room);
-        out[0] = v[0];
-        out[1] = v[1];
-        v[0] = 0;
-        v[1] = 0;
-        if (t.fn)
-            t.fn(t.a);
-    } catch (...) {
-        throw;
-    }
+extern "C" bnet::OwnedPointer* sub_1412b10b0(Struct_1412b10b0_self* self, bnet::OwnedPointer* out, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) throw(...) {
+    bnet::OwnedPointer copy;
+    out->TakeFrom(*(bnet::OwnedPointer*)bnet_std_Functional_ctor_aa010(&copy, &self->callable, buffer, room));
     return out;
 }

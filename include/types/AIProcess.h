@@ -383,12 +383,12 @@ struct AIProcess {
     SKD_METHOD unsigned int GetRunOnceProcedureIndex_1406e9a00(); // sub_1406e9a00
     SKD_METHOD void ProcessFollow(Actor* actor, bool useFallback /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, bool preferRun /* src: GUESS (medium) */); // sub_1406e9cd0
     SKD_METHOD void ProcessTravel(Actor* actor, bool a3, bool a4, unsigned long long flags /* src: GUESS (low) */, bool a6); // sub_1406e9fd0
-    SKD_METHOD void ClearAcquireList();                 // sub_1406ea070
+    __declspec(noinline) void ClearAcquireList();                 // sub_1406ea070
     SKD_METHOD void ClearObjectFromAcquireList(int formId /* src: GUESS (medium) */); // sub_1406ea1f0
     SKD_METHOD unsigned long long ClearObjectFromAcquireList_1406ea540(TESObjectREFR* key /* src: GUESS (medium) */); // sub_1406ea540
     SKD_METHOD void MoveRider(Actor* obj);              // sub_1406ea800
     SKD_METHOD void ClearCachedActorValues();           // sub_1406eaf40
-    SKD_METHOD void SetEquippedItem(TESForm* entry /* src: GUESS (medium) */, BGSEquipSlot* equipSlot /* src: GUESS (medium) */); // sub_1406eb1a0
+    __declspec(noinline) void SetEquippedItem(TESForm* entry /* src: GUESS (medium) */, BGSEquipSlot* equipSlot /* src: GUESS (medium) */); // sub_1406eb1a0
     SKD_METHOD void ClearEquippedItem(TESBoundObject* key /* src: GUESS (medium) */, BGSEquipSlot* typeForm /* src: GUESS (medium) */); // sub_1406eb260
     SKD_METHOD void SetEndAlarm(unsigned char b);       // sub_1406eb4f0
     SKD_METHOD unsigned char SetupPathFinding(Actor* obj, void* a, TESObjectCELL* b, TESWorldSpace* c); // sub_1406eb870

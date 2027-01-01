@@ -32,7 +32,7 @@ struct CachedValues {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct();                       // sub_140738640
-    SKD_METHOD void Destruct();                         // sub_140738750
+    __declspec(noinline) void Destruct() noexcept;                         // sub_140738750
     SKD_METHOD void Revert();                           // sub_140738870
     SKD_METHOD long long SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_140738910
     SKD_METHOD long long LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_140738a90

@@ -19,6 +19,8 @@
 #include "types/Struct_1404797c0.h"
 #include "types/BGSProcessParams.h"
 #include "types/Actor.h"
+#include "ai_world_location.h"
+#include "bst_array_member.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -36,7 +38,6 @@ struct Opaque_14045c020_manager;
 
 // Opaque_14045c240_oldValue: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14045c240_oldValue;
-
 
 namespace {
 // Struct_14045bf20_records: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -89,13 +90,12 @@ extern "C" char* sub_14044d790(char* a, char* b, char* c);
 typedef uint64_t u64;
 extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void BSTArrayHeapAllocator_Deallocate(void*);  // 140ce0ed0
-extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
+extern "C" void BSTArrayHeapAllocator_Deallocate(void*) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayBase_dtor_e0ca0(void*) throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_dtor(void*) throw(...);  // 140ce0f30
 extern "C" char vtbl_1418c8af8[];
 extern "C" char vtbl_1418c89f8[];
-#define EHCALL(x) try { x; } catch (...) { throw; }
 extern "C" void BSTArrayHeapAllocator_ctor(void*);  // 140ce0cb0
 extern "C" void BSTArrayBase_ctor(void*);  // 140ce0970
 namespace {
@@ -107,19 +107,6 @@ struct Struct_14045c070_bucket {
 };
 static_assert(sizeof(Struct_14045c070_bucket) == 0x18, "Struct_14045c070_bucket layout");
 }
-extern "C" int DAT_1431e7948;
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" unsigned long long DAT_1431e77ac;
-extern "C" int DAT_1431e77b4;
-extern "C" char* DAT_1431e7940;
-extern "C" char* DAT_1431e77b8;
-extern "C" char DAT_1431e77a8[];
-extern "C" char DAT_1420b0f08[];
-extern "C" void TESForm_KeyedHandlerMap_AtExit(void);  // 14178af70
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 namespace {
 // Struct_14045c650_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14045c650_obj {
@@ -346,17 +333,11 @@ void BGSProcedureBase::SetFlagOverrides(Opaque_14045c240_newValue* newValue /* s
 // sub_14045cc90  name: BGSProcedureBase::~BGSProcedureBase  // src: EXE (stores the vtables BGSProcedureBase -> IProcedure into its object in this order (RTTI))
 // sub_14045cc90 -- BGSProcedureBase destructor body: reset vftable, sized-free [+0x30], clear array [+8]
 // (zero count [+0x18]), run member dtors (+0x18, +8), then base (IProcedure) vftable.
-// Per-call try/catch(...){throw;} wrappers reproduce retail's -2 EH frame + nop after each call.
-void BGSProcedureBase::Destruct() {
+void BGSProcedureBase::Destruct() noexcept {
     SKD_FN(14045cc90);
     *((void**)this) = vtbl_1418c8af8;
-    EHCALL(operator_delete_sized(this->flagOverrides, 0x10));
-    if (*(void**)&this->parameters) {
-        EHCALL(BSTArrayHeapAllocator_Deallocate((void**)this + 1));
-        ((BGSProcedureBase*)((void**)this))->parameters.size = 0;
-    }
-    EHCALL(BSTArrayBase_dtor_e0ca0((void**)this + 3));
-    EHCALL(BSTArrayHeapAllocator_dtor((void**)this + 1));
+    operator_delete_sized(this->flagOverrides, 0x10);
+    ((bst_member::Array<>*)&this->parameters)->~Array();
     *((void**)this) = vtbl_1418c89f8;
 }
 
@@ -391,36 +372,8 @@ BGSProcedureBase* BGSProcedureBase::Construct_14045eaa0() noexcept {
 long long* BGSProcedureBase::AllocateLocation(BGSProcessContext* arContext /* name src: FO4_PDB */, unsigned int aiParamIndex /* name src: FO4_PDB */, s64* arpLocation /* name src: FO4_PDB */) {
     SKD_FN(14045c070);
     long long cached = *arpLocation;  // src: GUESS (medium)
-    if (cached) {
-        u64* keyPtr = (u64*)((long long (*)(long long))(*(const IAIWorldLocation_vtbl**)cached)->QType)(cached);  // src: GUESS (low)
-        if (AIProcess_ProcessLand_High_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&AIProcess_ProcessLand_High_guard);
-            if (AIProcess_ProcessLand_High_guard == -1) {
-                memset(AIProcess_ProcessLand_High_static_data_2, 0, 0x1a0);
-                AIProcess_ProcessLand_High_static_qword = 0;
-                AIProcess_ProcessLand_High_static_ptr = AIProcess_ProcessLand_High_static_data;
-                AIProcess_ProcessLand_High_static_int = 0;
-                AIProcess_ProcessLand_High_static_ptr_2 = 0;
-                crt_atexit(TESForm_KeyedHandlerMap_AtExit);
-                crt_Init_thread_footer(&AIProcess_ProcessLand_High_guard);
-            }
-        }
-        unsigned crc;  // src: GUESS (low)
-        BSCRC32_CRC_8Bytes(&crc, *keyPtr);
-        if (AIProcess_ProcessLand_High_static_ptr_2) {
-            Struct_14045c070_bucket* bucket = &((Struct_14045c070_bucket*)AIProcess_ProcessLand_High_static_ptr_2)[(crc & (unsigned)(AIProcess_ProcessLand_High_static_qword - 1))];  // src: GUESS (medium)
-            if (bucket->next) {
-                while (bucket->key != *keyPtr) {
-                    bucket = (Struct_14045c070_bucket*)bucket->next;
-                    if ((char*)bucket == AIProcess_ProcessLand_High_static_ptr) goto done;
-                }
-                long long* handler = (long long*)bucket->handler;  // src: GUESS (low)
-                if (handler)
-                    ((IBSTCreator*)handler)->Destroy((void*)cached);
-            }
-        }
-    }
-done:
+    if (cached)
+        ai_location::Destroy((IAIWorldLocation*)cached);
     *arpLocation = 0;
     char* entryPtr = (char*)&((void**)this->parameters.data)[aiParamIndex];  // src: GUESS (low)
     long long entry;  // src: GUESS (low)

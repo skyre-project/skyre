@@ -60,7 +60,7 @@ BGSKeyword* BGSKeyword::Construct() {
 
 // sub_140391fa0  name: BGSKeyword::~BGSKeyword  // src: FO4_PDB (order: between 140391f50 and 140391fe0; position, no other candidate close, 1 direct neighbour paired; FO4 size 46, here 57)
 // BGSKeyword dtor thunk: set vptr, base dtor, member dtor at +0x20, tail-jump to parent dtor.
-void** BGSKeyword::Destruct() {
+void** BGSKeyword::Destruct() noexcept {
     SKD_FN(140391fa0);
     *((void**)this) = BGSKeyword_vftable;
     ((void (*)(void*))TESForm_ClearData)(this);

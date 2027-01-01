@@ -90,8 +90,6 @@ struct NativeFunction3 {
     int64_t stub;                             // 50  std::int64_t  // src: FO4_PDB +0x50 (old: unk50)
 
     // ---- class methods (classhdr.py) ----
-    __declspec(noinline) NativeFunction3* Construct(long long name /* src: GUESS (medium) */, long long cls /* src: GUESS (medium) */, long long stored /* src: GUESS (low) */, long long* argPtr /* src: GUESS (low) */);           // sub_140a0c100
-    __declspec(noinline) NativeFunction3* Construct_TESFaction(long long funcName /* src: GUESS (medium) */, long long funcClass /* src: GUESS (medium) */, long long owner /* src: GUESS (medium) */, long long* argRef /* src: GUESS (low) */); // sub_140a36160
     SKD_METHOD NativeFunction3* DeletingDtor_Actor_TESFormBoolBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a0d1f0
     SKD_METHOD NativeFunction3* DeletingDtor_BGSReferenceEffect(unsigned int flags /* src: GUESS (medium) */); // sub_140a1cce0
     __declspec(noinline) bool MarshallAndDispatch_BGSReferenceEffect_TESObjectREFRFloatTESObjectREFR(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame); // sub_140a1cf60

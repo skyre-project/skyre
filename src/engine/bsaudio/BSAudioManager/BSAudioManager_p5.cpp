@@ -28,6 +28,7 @@
 #include "types/BSAudio.h"
 #include "types/SoundMessageStack.h"
 #include "global_names.h"  // global names
+#include "sound_message.h"
 #include "types/Struct_140ccbe60_unk10_el.h"
 #include "free_global_block.h"
 #include "creator_managers.h"
@@ -821,12 +822,7 @@ void BSAudioManager::RemoveObjectOutputOverride(uint64_t key) {
 // sub_140ccb7e0 -- post message type 4 for `id` (no payload) through sub_140ccd1a0.
 void BSAudioManager::PostSoundMessage(int id /* src: GUESS (high) */) {
     SKD_FN(140ccb7e0);
-    Opaque_140ccb7e0_slot* slot = 0;  // out-slot filled by ComposeMessage  // src: GUESS (medium)
-    try {
-        this->ComposeMessage(4, id, 0, 0, (NiAVObject**)&slot, (int*)NiPoint3_ZERO);
-    } catch (...) {
-        throw;
-    }
+    sound_message::Post(this, 4, id, 0, 0);
 }
 
 // sub_140ccb830  name: BSAudioManager::PlayAfter  // src: LE_MAP (?PlayAfter@BSAudioManager@@QAEXII@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -836,49 +832,30 @@ void BSAudioManager::PlayAfter(int id /* src: GUESS (medium) */, unsigned delay 
     unsigned long t = GetTickCount();  // src: GUESS (medium)
     unsigned d = 10000;  // src: GUESS (medium)
     if (delay <= 10000) d = delay;
-    Opaque_140ccb830_slot* slot = 0;  // src: GUESS (low)
-    try {
-        this->ComposeMessage(8, id, t + d, 0, (NiAVObject**)&slot, (int*)NiPoint3_ZERO);
-    } catch (...) {
-        throw;
-    }
+    sound_message::Post(this, 8, id, t + d, 0);
 }
 
 // sub_140ccb8b0  name: BSAudioManager::SendPauseMessage  // src: GUESS (confidence: medium) (forwards constant kind 5 to ComposeMessage; its only caller is BSSoundHandle::Pause)
-// sub_140ccb8b0: forwards (self, 5, arg, 0, 0, &msgOut, &DAT_14331c458) to sub_140ccd1a0 under an EH frame.
+// sub_140ccb8b0: forwards (self, 5, arg, 0, 0, &msgOut, &DAT_14331c458) to sub_140ccd1a0.
 void BSAudioManager::SendPauseMessage(int arg /* src: GUESS (low) */) {
     SKD_FN(140ccb8b0);
-    NiAVObject* msgOut = 0;  // src: GUESS (low) out-param filled by ComposeMessage
-    try {
-        // kind 5 is the pause message; the catch only rethrows, so it exists for the EH frame.
-        this->ComposeMessage(5, arg, 0, 0, &msgOut, (int*)NiPoint3_ZERO);
-    } catch (...) {
-        throw;
-    }
+    // kind 5 is the pause message.
+    sound_message::Post(this, 5, arg, 0, 0);
 }
 
 // sub_140ccb950  name: BSAudioManager::StopSound  // src: GUESS (confidence: medium) (thin wrapper sending fixed message type 7 via ComposeMessage; called from BSSoundHandle::Stop and Sc)
 // sub_140ccb950 -- thin wrapper: sub_140ccd1a0(a, 7, b, 0, 0, &local=0, DAT_14331c458).
 void BSAudioManager::StopSound(unsigned messageArg /* src: GUESS (low) */) {
     SKD_FN(140ccb950);
-    Opaque_140ccb950_composeOut* composeOut = 0;  // src: GUESS (low) out-param for ComposeMessage, always 0 on entry
-    try {
-        this->ComposeMessage(7, messageArg, 0, 0, (NiAVObject**)&composeOut, (int*)NiPoint3_ZERO);
-    } catch (...) { throw; }
+    sound_message::Post(this, 7, messageArg, 0, 0);
 }
 
 // sub_140ccbab0  name: BSAudioManager::FadeInPlay  // src: LE_MAP (?FadeInPlay@BSAudioManager@@QAEXIG@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void BSAudioManager::FadeInPlay(int handle /* src: GUESS (low) */, unsigned short priority /* src: GUESS (low) */) {
     SKD_FN(140ccbab0);
-    NiAVObject* message = 0;  // out-slot filled by ComposeMessage (src: GUESS (low))
-    try {
-        this->ComposeMessage(10, handle, 0, 0, &message, (int*)NiPoint3_ZERO);  // src: GUESS (low)
-        message = 0;  // reset out-slot before the second compose
-        this->ComposeMessage(4, handle, 0, 0, &message, (int*)NiPoint3_ZERO);  // src: GUESS (low)
-        BSAudioManager_FadeTo((int*)this, handle, 0, priority, 0);  // EnqueueEvent
-    } catch (...) {
-        throw;
-    }
+    sound_message::Post(this, 10, handle, 0, 0);
+    sound_message::Post(this, 4, handle, 0, 0);
+    BSAudioManager_FadeTo((int*)this, handle, 0, priority, 0);  // EnqueueEvent
 }
 
 // sub_140ccbb70  name: BSAudioManager::IsPlaying  // src: FO4_PDB (BSAudioManager::IsPlaying, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 0.96; callees same 2, other 1)
@@ -950,17 +927,9 @@ unsigned int BSAudioManager::FindStateValue(unsigned int key /* src: GUESS (high
 // Conditionally forwards a context/value pair to sub_140ccd1a0 (kind 0x33) with stack out-params.
 void BSAudioManager::CategoryFade(void* payload /* src: GUESS (medium) */, unsigned short ctxId /* src: GUESS (low) */, int value /* src: GUESS (medium) */) {
     SKD_FN(140ccbd30);
-    try {
-        if (payload) {
-            NiAVObject* outPtr = 0;  // src: GUESS (medium)  out-param for ComposeMessage
-            PkSlots outSlots;  // src: GUESS (low)  packed out-param block
-            outSlots.q = 0;
-            // value is converted (not bit-copied) to float in the packed slot
-            outSlots.f = (float)(unsigned int)value;
-            this->ComposeMessage(0x33, 0xC, ctxId, payload, &outPtr, (int*)&outSlots.f);
-        }
-    } catch (...) {
-        throw;
+    if (payload) {
+        float milliseconds[3] = {(float)(unsigned int)value, 0.0f, 0.0f};  // in the place of a position
+        sound_message::Post(this, 0x33, 0xC, ctxId, payload, milliseconds);
     }
 }
 
@@ -970,12 +939,7 @@ void BSAudioManager::SetSoundOutputModel(int id /* src: GUESS (medium) */, BSISo
     SKD_FN(140ccbda0);
     // Nothing to post without a payload.
     if (payload != 0) {
-        Opaque_140ccbda0_slot* slot = 0;  // src: GUESS (medium)
-        try {
-            this->ComposeMessage(0x32, id, 0, payload, (NiAVObject**)&slot, (int*)NiPoint3_ZERO);
-        } catch (...) {
-            throw;
-        }
+        sound_message::Post(this, 0x32, id, 0, payload);
     }
 }
 
@@ -983,12 +947,7 @@ void BSAudioManager::SetSoundOutputModel(int id /* src: GUESS (medium) */, BSISo
 // Calls sub_140ccd1a0 with kind 0xD, scaled float (x1000) as int, zeroed p5, and a local out-slot.
 void BSAudioManager::SetVolume(int soundParam /* src: GUESS (low) */, float volume /* src: GUESS (medium) */) {
     SKD_FN(140ccbe00);
-    NiAVObject* message = 0;  // src: GUESS (low)
-    try {
-        this->ComposeMessage(0xd, soundParam, volume * 1000.0f, 0, &message, (int*)NiPoint3_ZERO);
-    } catch (...) {
-        throw;
-    }
+    sound_message::Post(this, 0xd, soundParam, volume * 1000.0f, 0);
 }
 
 // sub_140ccbfd0  name: BSAudioManager::GetDuration  // src: FO4_PDB (?GetDuration@BSAudioManager@@QEBA_KI@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.2, 4.7 above the next one)
@@ -1075,24 +1034,8 @@ void BSAudioManager::QueueSoundPositionMessage(int id /* src: GUESS (medium) */,
 // locals: src: GUESS (confidence: medium) (named from their use)
 void BSAudioManager::SetSoundPlaybackRange(int soundId /* src: GUESS (low) */, float startSec /* src: GUESS (low) */, float endSec /* src: GUESS (low) */) {
     SKD_FN(140ccc330);
-    long long msgArgs[3];  // src: GUESS (medium) unwind-state slots for the message
-    try {
-        msgArgs[1] = -2;
-        if (endSec > 0.0f && startSec != endSec) {
-            msgArgs[0] = 0;
-            float scaledEnd = endSec * 1000.0f;  // src: GUESS (medium) seconds -> ms
-            u64 u64Bias = 0;  // src: GUESS (medium) unsigned-conversion adjustment
-            if (scaledEnd >= 9.2233720368547758e18f) {
-                scaledEnd = scaledEnd - 9.2233720368547758e18f;
-                if (scaledEnd < 9.2233720368547758e18f)
-                    u64Bias = 0x8000000000000000ULL;
-            }
-            unsigned long long endMs = (unsigned long long)(long long)scaledEnd + u64Bias;
-            this->ComposeMessage(0x17, soundId, startSec * 1000.0f, (void*)endMs, (NiAVObject**)&msgArgs[0], (int*)NiPoint3_ZERO);
-        }
-    } catch (...) {
-        throw;
-    }
+    if (endSec > 0.0f && startSec != endSec)
+        sound_message::Post(this, 0x17, soundId, startSec * 1000.0f, (void*)(unsigned long long)(endSec * 1000.0f));  // milliseconds
 }
 
 // sub_140ccc3d0  name: BSAudioManager::SetAttenuationCurve  // src: LE_MAP (?SetAttenuationCurve@BSAudioManager@@QAEXIGGGGG@Z, matched within its source file (tools: small pool), confidence: medium: score 15.1, gap 11.1)
@@ -1197,20 +1140,14 @@ done:
 // sub_140ccc670 -- thin wrapper: sub_140ccd1a0(a, 0x1a, b, 0, 0, &local=0, DAT_14331c458).
 void BSAudioManager::ReleaseSound(unsigned payload /* src: GUESS (low) */) {
     SKD_FN(140ccc670);
-    Opaque_140ccc670_outPtr* outPtr /* src: GUESS (low) */ = 0;
-    try {
-        this->ComposeMessage(0x1a, payload, 0, 0, (NiAVObject**)&outPtr, (int*)NiPoint3_ZERO);
-    } catch (...) { throw; }
+    sound_message::Post(this, 0x1a, payload, 0, 0);
 }
 
 // sub_140ccc710  name: BSAudioManager::SetPlayCallback  // src: LE_MAP (?SetPlayCallback@BSAudioManager@@QAEXIP6AXPAXH@Z0@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.8, 5.9 above the next one)
 // Thunk: calls sub_140ccd1a0(self, 0x2C, a2, a4, a3, &state, &DAT_14331c458) with the -2 state word stored.
 void BSAudioManager::ComposeMessageThunk(int payloadA /* src: GUESS (low) */, void* payload /* src: GUESS (medium) */, int payloadB /* src: GUESS (low) */) {
     SKD_FN(140ccc710);
-    char* callState[3];  // src: GUESS (medium) state words passed by pointer; [1] holds -2
-    callState[1] = (char*)(uintptr_t)-2;
-    callState[0] = 0;
-    this->ComposeMessage(0x2C, payloadA, payloadB, payload, (NiAVObject**)callState, (int*)NiPoint3_ZERO);
+    sound_message::Post(this, 0x2C, payloadA, payloadB, payload);
 }
 
 // sub_140ccc760  name: BSAudioManager::SetObjectToFollow  // src: LE_MAP (?SetObjectToFollow@BSAudioManager@@QAEXIPAVNiAVObject@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -1219,8 +1156,7 @@ void BSAudioManager::ComposeMessageThunk(int payloadA /* src: GUESS (low) */, vo
 void BSAudioManager::SetObjectToFollow(int id /* src: GUESS (medium) */, void* obj__p) {
     SKD_FN(140ccc760);
     RC* obj /* src: GUESS (medium) */ = (RC*)obj__p;
-    Opaque_140ccc760_slot* slot = 0;  // src: GUESS (medium)
-    this->ComposeMessage(0x13, id, 0, 0, (NiAVObject**)&slot, (int*)&((NiAVObject*)obj)->world.translate);
+    sound_message::Post(this, 0x13, id, 0, 0, &((NiAVObject*)obj)->world.translate);
     Ref ref(obj);  // src: GUESS (medium)
     this->ComposeMessage(0x1d, id, 0, 0, (NiAVObject**)&ref.p, (int*)NiPoint3_ZERO);
 }
@@ -1270,13 +1206,8 @@ unsigned BSAudioManager::GetPlaybackPosition(unsigned key /* src: GUESS (high) *
 // sub_140cccaa0 -- post message type 0x2f for `id` with a 32-bit arg through sub_140ccd1a0 (BSAudioManager::ComposeMessage).
 void BSAudioManager::SetPriority(int id /* src: GUESS (medium) */, unsigned arg /* src: GUESS (medium) */) {
     SKD_FN(140cccaa0);
-    Opaque_140cccaa0_slot* slot = 0;  // src: GUESS (medium) out-param slot for the composed message
-    try {
-        // ComposeMessage with message type 0x2f (post)
-        this->ComposeMessage(0x2f, id, arg, 0, (NiAVObject**)&slot, (int*)NiPoint3_ZERO);
-    } catch (...) {
-        throw;
-    }
+    // ComposeMessage with message type 0x2f (post)
+    sound_message::Post(this, 0x2f, id, arg, 0);
 }
 
 // sub_140cccaf0  name: BSAudioManager::StopMovingSounds  // src: LE_MAP (?StopMovingSounds@BSAudioManager@@QAEXPAVNiAVObject@@MI@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -1374,27 +1305,15 @@ unsigned long long BSAudioManager::UpdateMovingSounds() {
 // sub_140ccce50  name: BSAudioManager::PositionListener  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BSAudioManager::PositionListener: sends the message 0x28 with a position to the sound thread; the player's camera update passes the place of the ear)
 void BSAudioManager::PositionListener(int* request /* src: GUESS (low) */) {
     SKD_FN(140ccce50);
-    NiAVObject* composed = 0;  // src: GUESS (low) out-slot filled by ComposeMessage
-    try {
-        // callee takes a raw char*; the cast only changes the pointer type, not the value
-        this->ComposeMessage(0x28, 0, 0, 0, &composed, request);
-    } catch (...) {
-        throw;
-    }
+    sound_message::Post(this, 0x28, 0, 0, 0, request);
 }
 
 // sub_140cccea0  name: BSAudioManager::OrientListener  // src: FO4_PDB (order: between 140ccb540 and 140ccd1a0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 100, here 126)
 // sub_140cccea0: two sub_140ccd1a0 calls with a zeroed out-slot, EH-framed
 void BSAudioManager::OrientListener(int* msgA /* src: GUESS (medium) */, int* msgB /* src: GUESS (medium) */) {
     SKD_FN(140cccea0);
-    try {
-        NiAVObject* composed = 0;  // src: GUESS (low) out-slot for the composed message
-        this->ComposeMessage(0x29, 0, 0, 0, &composed, msgA);
-        composed = 0;  // reset out-slot before the second compose
-        this->ComposeMessage(0x2A, 0, 0, 0, &composed, msgB);
-    } catch (...) {
-        throw;
-    }
+    sound_message::Post(this, 0x29, 0, 0, 0, msgA);
+    sound_message::Post(this, 0x2A, 0, 0, 0, msgB);
 }
 
 // sub_140cccf70  name: BSAudioManager::SetMaxCacheSize  // src: GUESS (confidence: medium) (clamps the requested size to a stored max, stores it in a cache-size field, returns the max)
@@ -1909,21 +1828,16 @@ int BSAudioManager::StartAudioThread() {
 long long BSAudioManager::SendSyncMessageAndWait() {
     SKD_FN(140cd0190);
     BSAudioManagerThread* thread;  // src: GUESS (medium)
-    try {
-        thread = this->ownerThread;
-        if (thread) {
-            // flag byte at +0x61 requests a semaphore release before the message is queued
-            if (thread->suspended)
-                ReleaseSemaphore(thread->semaphore1, 1, nullptr);
-            NiAVObject* composed = 0;  // src: GUESS (low)
-            // message kind 2 is queued through ComposeMessage, then the caller blocks on the thread handle
-            this->ComposeMessage(2, 0, 0, 0, &composed, (int*)NiPoint3_ZERO);
-            WaitForSingleObject(this->ownerThread->semaphore2, 0xFFFFFFFF);
-            ((BSThread*)this->ownerThread)->Shutdown();
-            return 0;
-        }
-    } catch (...) {
-        throw;
+    thread = this->ownerThread;
+    if (thread) {
+        // flag byte at +0x61 requests a semaphore release before the message is queued
+        if (thread->suspended)
+            ReleaseSemaphore(thread->semaphore1, 1, nullptr);
+        // message kind 2 is queued through ComposeMessage, then the caller blocks on the thread handle
+        sound_message::Post(this, 2, 0, 0, 0);
+        WaitForSingleObject(this->ownerThread->semaphore2, 0xFFFFFFFF);
+        ((BSThread*)this->ownerThread)->Shutdown();
+        return 0;
     }
     return 0;
 }
@@ -2014,24 +1928,14 @@ int BSAudioManager::DeleteSound(unsigned int key /* src: GUESS (low) */) {
 // sub_140ccbf20: forwards (self, 0xE, a2, (int)(a3*1000), 0, &local_null, &DAT_14331c458) to sub_140ccd1a0
 void BSAudioManager::SetFrequency(int channel /* src: GUESS (low) */, float durationSec /* src: GUESS (medium) */) {
     SKD_FN(140ccbf20);
-    try {
-        NiAVObject* outPtr = 0;  // src: GUESS (low) out-param for ComposeMessage, starts null
-        this->ComposeMessage(0xe, channel, durationSec * 1000.0f, nullptr, &outPtr, (int*)NiPoint3_ZERO);
-    } catch (...) {
-        throw;
-    }
+    sound_message::Post(this, 0xe, channel, durationSec * 1000.0f, nullptr);
 }
 
 // sub_140ccbf80  name: BSAudioManager::SetFrequencyVariance  // src: LE_MAP (?SetFrequencyVariance@BSAudioManager@@QAEXIE@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140ccbf80: forwards to sub_140ccd1a0 with kind 0xF, a null p5, a local p6 slot, and the table p7.
 void BSAudioManager::SetFrequencyVariance(int value /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(140ccbf80);
-    NiAVObject* outSlot = 0;  // src: GUESS (medium) passed by address as the out-slot p6
-    try {
-        this->ComposeMessage(0xF, value, flag, 0, &outSlot, (int*)NiPoint3_ZERO);
-    } catch (...) {
-        throw;
-    }
+    sound_message::Post(this, 0xF, value, flag, 0);
 }
 
 // sub_140ccc6c0  name: BSAudioManager::SetCompletionCallback  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BSAudioManager::SetCompletionCallback: sends the message 0x2b with a sound's number, a function and its data; BSSoundHandle::SetCompletionCallback passes its own on)
@@ -2039,33 +1943,20 @@ void BSAudioManager::SetFrequencyVariance(int value /* src: GUESS (low) */, unsi
 void BSAudioManager::SetCompletionCallback(int firstArg /* src: GUESS (low) */, void* payload__p, int secondArg /* src: GUESS (low) */) {
     SKD_FN(140ccc6c0);
     Opaque_140ccc6c0_payload* payload /* src: GUESS (low) */ = (Opaque_140ccc6c0_payload*)payload__p;
-    char* callArgs[3];  // src: GUESS (low) -- zeroed scratch passed to ComposeMessage
-    callArgs[1] = (char*)0xFFFFFFFFFFFFFFFEull;
-    callArgs[0] = 0;
-    this->ComposeMessage(0x2B, firstArg, secondArg, payload, (NiAVObject**)callArgs, (int*)NiPoint3_ZERO);
+    sound_message::Post(this, 0x2B, firstArg, secondArg, payload);
 }
 
 // sub_140ccc900  name: BSAudioManager::Seek  // src: LE_MAP (?Seek@BSAudioManager@@QAEXII@Z, matched within its source file (tools: small pool), confidence: medium: score 16.8, gap 6.9)
 void BSAudioManager::Seek(int payloadA /* src: GUESS (low) */, int payloadB /* src: GUESS (low) */) {
     SKD_FN(140ccc900);
-    NiAVObject* outMessage = 0;  // src: GUESS (medium) out-slot filled by ComposeMessage
-    try {
-        this->ComposeMessage(0x2d, payloadA, payloadB, 0, &outMessage, (int*)NiPoint3_ZERO);
-    } catch (...) {
-        throw;
-    }
+    sound_message::Post(this, 0x2d, payloadA, payloadB, 0);
 }
 
 // sub_140ccca00  name: BSAudioManager::SetAtListener  // src: LE_MAP (?SetAtListener@BSAudioManager@@QAEXI_N@Z, matched within its source file (tools: small pool), confidence: medium: score 13.9, gap 3.9)
 // sub_140ccca00: forwards (self, 0x2E, a, b) to sub_140ccd1a0 with a zeroed char* out-slot and DAT_14331c458.
 void BSAudioManager::SetAtListener(int a /* src: GUESS (low) */, unsigned char b /* src: GUESS (low) */) {
     SKD_FN(140ccca00);
-    try {
-        NiAVObject* outSlot = 0;  // src: GUESS (medium) out-param zeroed before the call
-        this->ComposeMessage(0x2E, a, b, 0, &outSlot, (int*)NiPoint3_ZERO);
-    } catch (...) {
-        throw;
-    }
+    sound_message::Post(this, 0x2E, a, b, 0);
 }
 
 // sub_140ccf8c0  name: BSAudioManager::HandleRegisterMovingSound  // src: FO4_PDB (order: between 140ccd400 and 140cd00d0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 949, here 563)

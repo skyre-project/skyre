@@ -9,28 +9,6 @@
 #include "types/BNETRequester.h"
 
 namespace {
-// Struct_14159e300_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14159e300_this {
-    unsigned char _pad_0[0x1C0];
-    unsigned char unk1C0[0x8];  // 1C0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14159e300_this) == 0x1C8, "Struct_14159e300_this layout");
-}
-
-namespace {
-// Struct_14159e300_callback: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14159e300_callback {
-    void* unk00;                        // 00
-    char unk08;                         // 08
-    unsigned char _pad_9[0x3];
-    int unk0C;                          // 0C
-    void* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14159e300_callback) == 0x20, "Struct_14159e300_callback layout");
-}
-
-namespace {
 // Struct_14159e800_appsIface: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14159e800_appsIface {
     void* unk00;  // 00
@@ -48,14 +26,8 @@ extern "C" void sub_141599110(BSWin32SystemUtility*, const char*, __int64, int, 
 extern "C" void EmptyFunction_08060();  // 140608060
 extern "C" void* DAT_143210eb0;
 extern "C" {
-extern __declspec(thread) int _Init_thread_epoch;
-void __cdecl _Init_thread_header(int* guard);
-void __cdecl _Init_thread_footer(int* guard);
-void __cdecl _Init_thread_abort(int* guard);
 int atexit(void(__cdecl*)(void));
 void dtor_1417c72a0(void);
-extern BSWin32SystemUtility DAT_1436992d0;  // the singleton
-extern int DAT_1436994e0;  // thread-safe static guard
 }
 extern "C" char vtbl_141b525b0[];
 extern "C" char vtbl_141b52538[];
@@ -68,13 +40,6 @@ extern "C" void BSInputDevice_PollDeviceState_Forward(Opaque_14159e490_self* sel
 extern "C" void sub_14159e4a0(char* self /* src: GUESS (low) */, unsigned char* flag /* src: GUESS (low) */);
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
 extern "C" __declspec(dllimport) void SteamAPI_RegisterCallback(void* cb, int id);
-namespace {
-struct Fn16 {
-    void* p;
-    int adj;
-    int pad;
-};
-}
 extern "C" void sub_14159f540(BSWin32SystemUtility*);
 extern "C" __declspec(dllimport) unsigned char SteamAPI_Init();
 extern "C" __declspec(dllimport) void* SteamInternal_ContextInit(void*);
@@ -89,13 +54,6 @@ extern "C" char DAT_141b52688[];
 extern "C" void BSWin32SystemUtility_UpdateSteamRegionAndDlc();  // 14159e520
 extern "C" __declspec(dllimport) void* SteamAPI_RegisterCallResult(void*, void*);
 extern "C" __declspec(dllimport) void SteamAPI_UnregisterCallResult(void* callback, unsigned long long apiCall);
-namespace {
-struct CbSlot {
-    void* fn;
-    unsigned zero;
-    unsigned pad;
-};
-}
 extern "C" char DAT_1420d9860[];
 extern "C" char DAT_141b58508[];
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
@@ -105,6 +63,7 @@ extern "C" char DAT_141b51800[];
 extern "C" char DAT_141b517d8[];
 extern "C" __declspec(dllimport) void SteamAPI_UnregisterCallback(void*);
 extern "C" void sub_1415990f0(char* a);
+extern "C" void SKD_MAY_THROW(14159e300)(void* utility) throw(...);  // the constructor
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void BNETRequester_QueueRequestResponse(void* p1, unsigned int requestCode, void* srcName, unsigned int p4);  // 1405f6f50
 extern "C" void BNETRequester_OnRequestDone_fa6f0(int id, void* key, void* context);  // 1405fa6f0
@@ -125,6 +84,33 @@ void BSWin32SystemUtility::Shutdown() {
     ((void (*)(void*))EmptyFunction_08060)(g_pInstalledContent);
 }
 
+namespace {
+// The utility as a static object: the last result of Steam is given up and the callbacks are unregistered before the base
+// class goes.
+struct StaticUtility {
+    alignas(8) unsigned char bytes[0x210];
+    __forceinline StaticUtility() { SKD_MAY_THROW(14159e300)(this); }
+    __forceinline ~StaticUtility() {
+        BSWin32SystemUtility* const utility = (BSWin32SystemUtility*)bytes;
+        *(void**)&utility->steamcallresult_EncryptedAppTicketResponse = CCallResult_BSWin32SystemUtility_EncryptedAppTicketResponse_t_vftable;
+        if (const unsigned long long call = (unsigned long long)utility->steamcallresult_EncryptedAppTicketResponse.unk10) {
+            SteamAPI_UnregisterCallResult(&utility->steamcallresult_EncryptedAppTicketResponse, call);
+            utility->steamcallresult_EncryptedAppTicketResponse.unk10 = 0;
+        }
+        *(void**)&utility->steamcallback_GamepadTextInputDismissed = CCallbackImpl_8_vftable;
+        if (utility->steamcallback_GamepadTextInputDismissed.unk08 & 1)
+            SteamAPI_UnregisterCallback(&utility->steamcallback_GamepadTextInputDismissed);
+        *(void**)&utility->steamcallback_FloatingGamepadTextInputDismissed = CCallbackImpl_1_vftable;
+        if (utility->steamcallback_FloatingGamepadTextInputDismissed.unk08 & 1)
+            SteamAPI_UnregisterCallback(&utility->steamcallback_FloatingGamepadTextInputDismissed);
+        *(void**)&utility->steamcallback_GameOverlayActivated = CCallbackImpl_1_vftable;
+        if (utility->steamcallback_GameOverlayActivated.unk08 & 1)
+            SteamAPI_UnregisterCallback(&utility->steamcallback_GameOverlayActivated);
+        sub_1415990f0((char*)this);
+    }
+};
+}
+
 // sub_141598ef0  name: BSWin32SystemUtility::func  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_141598ef0 -- function-local-static getter: lazily constructs the global object at
 // DAT_1436992d0 (sub_14159e300(obj)) under the MSVC thread-safe-static guard (DAT_1436994e0),
@@ -132,21 +118,8 @@ void BSWin32SystemUtility::Shutdown() {
 // static
 BSWin32SystemUtility* BSWin32SystemUtility::func() {
     SKD_FN(141598ef0);
-    if (BSWin32SystemUtility_func_guard > _Init_thread_epoch) {
-        _Init_thread_header(&BSWin32SystemUtility_func_guard);
-        if (BSWin32SystemUtility_func_guard == -1) {
-            try {
-                g_BSWin32SystemUtility.Construct();
-                atexit(dtor_1417c72a0);
-            } catch (...) {
-                _Init_thread_abort(&BSWin32SystemUtility_func_guard);
-                throw;
-            }
-            _Init_thread_footer(&BSWin32SystemUtility_func_guard);
-            return &g_BSWin32SystemUtility;
-        }
-    }
-    return &g_BSWin32SystemUtility;
+    static StaticUtility utility;
+    return (BSWin32SystemUtility*)utility.bytes;
 }
 
 #include <new>

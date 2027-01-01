@@ -488,6 +488,51 @@ BSPathingLocation* BSPathingLocation::Construct_1411b6600(const BSPathingLocatio
     return this;
 }
 
+extern "C" void NiPointer_Release_d1360(void* pointer);  // 1402d1360: NiPointer<BSPathingCell>::~NiPointer
+namespace {
+struct CellPointer {  // NiPointer<BSPathingCell>
+    BSPathingCell* object;
+    __forceinline CellPointer(BSPathingCell* const* other) : object(*other) {
+        if (*other)
+            _InterlockedIncrement((volatile long*)&((NiRefObject*)*other)->_refCount);
+    }
+    ~CellPointer() { NiPointer_Release_d1360(this); }
+};
+struct LocationConstructor {
+    float x;
+    float y;
+    float z;
+    void* navMesh;
+    Struct_1411b6810_resolved* navMeshes;
+    CellPointer cell;
+    unsigned short triangle;
+    unsigned char flags;
+    unsigned char clientData;
+
+    __forceinline LocationConstructor(const clib::NiPoint3* point, BSPathingCell* const* pathingCell)
+        : x(point->x), y(point->y), z(point->z), cell(pathingCell) {
+        *(unsigned*)&triangle = 0xffff;  // no triangle, no flags, no client data
+        if (*pathingCell) {
+            Pathing* const pathing = *(Pathing**)&BSPathing_pInstance;
+            navMeshes = (Struct_1411b6810_resolved*)(*(const Pathing_vtbl**)pathing)->GetPotentialNavMeshInfoForLocation(pathing, (PathingCell*)*pathingCell);
+            // The only mesh there is: no need for the array.
+            if (navMeshes && navMeshes->count == 1) {
+                navMesh = *(void**)navMeshes->entries;
+                navMeshes = nullptr;
+                flags |= 1;
+            } else {
+                navMesh = nullptr;
+                flags &= 0xfe;
+            }
+        } else {
+            navMesh = nullptr;
+            navMeshes = nullptr;
+        }
+    }
+};
+static_assert(offsetof(LocationConstructor, cell) == 0x20 && offsetof(LocationConstructor, triangle) == 0x28, "BSPathingLocation layout");
+}
+
 // sub_1411b6810  name: BSPathingLocation::ctor  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_1411b6810 -- handle ctor: copy the 3-dword key, take a ref on the referenced object (*src),
 // reset the cached id to 0xffff and resolve the object's data through the global manager
@@ -495,31 +540,7 @@ BSPathingLocation* BSPathingLocation::Construct_1411b6600(const BSPathingLocatio
 // (flag bit0 at +0x2a set) and drop the block; otherwise clear the value and the flag.
 BSPathingLocation* BSPathingLocation::ctor(clib::NiPoint3* arLocation /* name src: FO4_PDB */, BSPathingCell** aspCell /* name src: FO4_PDB */) {
     SKD_FN(1411b6810);
-    this->location.x = arLocation->x;
-    this->location.y = arLocation->y;
-    this->location.z = arLocation->z;
-    this->pathingCell = *aspCell;
-    if (*aspCell) _InterlockedIncrement((volatile long*)&((NiRefObject*)*aspCell)->_refCount);
-    *(unsigned*)&this->triangle = 0xffff;  // no triangle, no flags, no client data
-    if (*aspCell == nullptr) {
-        this->navMesh = 0;
-        this->navMeshes = 0;
-    } else {
-        Struct_1411b6810_resolved* resolved;  // src: GUESS (medium)
-        try {
-            resolved = (Struct_1411b6810_resolved*)(void**)((Pathing*)(*(void***)&BSPathing_pInstance))->GetPotentialNavMeshInfoForLocation((PathingCell*)*aspCell);
-        } catch (...) { throw; }
-        this->navMeshes = (clib::BSTArray<void>*)resolved;
-        // single-entry block: inline its value and free the block
-        if (resolved && resolved->count == 1) {
-            this->navMesh = *(void**)resolved->entries;
-            this->navMeshes = 0;
-            this->flags |= 1;
-        } else {
-            this->navMesh = 0;
-            this->flags &= 0xfe;
-        }
-    }
+    ((LocationConstructor*)this)->LocationConstructor::LocationConstructor(arLocation, aspCell);
     return this;
 }
 

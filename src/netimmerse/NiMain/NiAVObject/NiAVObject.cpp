@@ -530,9 +530,8 @@ __forceinline void Release(char* refObj /* src: GUESS (medium) */) {
   if (_InterlockedExchangeAdd(&((NiRefObject*)refObj)->_refCount, -1) == 1) ((NiRefObject*)refObj)->DeleteThis();
 }
 }
-extern "C" void NiTransform_MakeIdentity(void* p);  // 140ef5b60
+extern "C" void NiTransform_MakeIdentity(void* p) throw(...);  // 140ef5b60
 extern "C" float DAT_14331c4b8, DAT_14331c4bc, DAT_14331c4c0, DAT_14331c4c4;
-#define EHC(x) try { x; } catch (...) { throw; }
 extern "C" void operator_delete_sized(void* p /* src: GUESS (low) */, unsigned long long bytes);  // 1415a743c
 namespace {
 struct BaseGuard {
@@ -1558,40 +1557,54 @@ void NiAVObject::ProcessClone(long long cloning__p /* src: COMMONLIB (ProcessClo
     return;  // src: GUESS (low)
 }
 
+extern "C" void sub_140eeabc0(void* object);  // ~NiObjectNET
+namespace {
+// The base class: destroyed again when the rest of the constructor throws.
+struct ConstructedObjectNET {
+    __forceinline ConstructedObjectNET() { ((NiObjectNET*)this)->Construct(); }
+    ~ConstructedObjectNET() { sub_140eeabc0(this); }
+};
+struct AVObjectConstructor : ConstructedObjectNET {
+    __forceinline AVObjectConstructor() {
+        NiAVObject* object = (NiAVObject*)this;
+        *(void**)object = vtbl_141a45ff8;
+        object->parent = nullptr;
+        object->parentIndex = 0xffffffff;
+        object->collisionObject = nullptr;
+        // raw writes below land inside the local/world transform blocks, which have no typed members
+        *(unsigned long long*)&object->local.translate.x = 0;
+        object->local.translate.z = 0.0f;
+        *(unsigned long long*)&object->world.translate.x = 0;
+        object->world.translate.z = 0.0f;
+        *(unsigned long long*)&object->previousWorld.translate.x = 0;
+        object->previousWorld.translate.z = 0.0f;
+        object->worldBound.center.x = NiAVObject_NullBoundS;
+        object->worldBound.center.y = g_NiMainSDM_Init_float;
+        object->worldBound.center.z = g_NiMainSDM_Init_float_2;
+        object->worldBound.radius = g_NiMainSDM_Init_float_3;
+        *(unsigned*)&object->worldBound.radius = *(unsigned*)&g_NiMainSDM_Init_float_3;
+        object->userData = nullptr;
+        *(unsigned long long*)&object->fadeAmount = 0x3f800000;
+        object->lodMode = 0;
+        object->flags02 &= 0xbf;
+        object->flags = 0;
+        // init the three embedded NiTransform blocks (local, world, previousWorld)
+        NiTransform_MakeIdentity(&object->local);
+        NiTransform_MakeIdentity(&object->world);
+        NiTransform_MakeIdentity(&object->previousWorld);
+        object->flags = (object->flags | 0xe) & 0xffffffef;
+        object->flags02 &= 0xdf;
+    }
+};
+}
+
 // sub_140ee10b0  name: NiAVObject::NiAVObject  // src: FO4_PDB (NiAVObject::NiAVObject, name bridge: our GUESS name, sim 0.61, call graph consistent)
 // sub_140ee10b0 -- NiAVObject constructor: base ctor, vtable, zero/default the transform & bound fields from the
 // global defaults (DAT_14331c4b8..c4), init three sub-objects, set default flags.
 NiAVObject* NiAVObject::Construct_140ee10b0() {
     SKD_FN(140ee10b0);
-  EHC(this->Construct());
-  *(void**)this = vtbl_141a45ff8;
-  this->parent = nullptr;
-  this->parentIndex = 0xffffffff;
-  this->collisionObject = nullptr;
-  // raw writes below land inside the local/world transform blocks, which have no typed members
-  *(unsigned long long*)&this->local.translate.x = 0;
-  this->local.translate.z = 0.0f;
-  *(unsigned long long*)&this->world.translate.x = 0;
-  this->world.translate.z = 0.0f;
-  *(unsigned long long*)&this->previousWorld.translate.x = 0;
-  this->previousWorld.translate.z = 0.0f;
-  this->worldBound.center.x = NiAVObject_NullBoundS;
-  this->worldBound.center.y = g_NiMainSDM_Init_float;
-  this->worldBound.center.z = g_NiMainSDM_Init_float_2;
-  this->worldBound.radius = g_NiMainSDM_Init_float_3;
-  *(unsigned*)&this->worldBound.radius = *(unsigned*)&g_NiMainSDM_Init_float_3;
-  this->userData = nullptr;
-  *(unsigned long long*)&this->fadeAmount = 0x3f800000;
-  this->lodMode = 0;
-  this->flags02 &= 0xbf;
-  this->flags = 0;
-  // init the three embedded NiTransform blocks (local, world, previousWorld)
-  NiTransform_MakeIdentity(&this->local);
-  NiTransform_MakeIdentity(&this->world);
-  NiTransform_MakeIdentity(&this->previousWorld);
-  this->flags = (this->flags | 0xe) & 0xffffffef;
-  this->flags02 &= 0xdf;
-  return this;
+    ((AVObjectConstructor*)this)->AVObjectConstructor::AVObjectConstructor();
+    return this;
 }
 
 // sub_140ee1250  name: NiAVObject::~NiAVObject  // src: COMMONLIB (vtable slot 0x0: ~NiAVObject() override)

@@ -71,7 +71,7 @@ struct BGSProcedurePursue : public BGSProcedureTyped {
     SKD_METHOD void InitActorLocation(void** arContext /* name src: FO4_PDB */, char* arVisitor /* name src: FO4_PDB */);   // sub_14047cfd0
     SKD_METHOD void ResolveTargetHandleAndProcess(void* arg /* src: GUESS (low) */); // sub_14047d020
     SKD_METHOD BGSProcedurePursue* DeletingDtor(unsigned int flags);       // sub_14047d330
-    static SKD_METHOD void InitSDM();                   // sub_14047d0e0
+    static __declspec(noinline) void InitSDM();                   // sub_14047d0e0
     SKD_METHOD void Destruct_14178b940();               // sub_14178b940
 };
 

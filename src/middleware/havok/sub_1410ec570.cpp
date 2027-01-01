@@ -17,17 +17,15 @@ static_assert(sizeof(Struct_1410ec570_a1) == 0x78, "Struct_1410ec570_a1 layout")
 struct RefObj;
 extern "C" char DAT_141a8d948[];
 extern "C" unsigned DAT_14369a278;
-extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj) throw(...);  // 140aa2770
 extern "C" void* hkpMoppBvTreeShape_dtor_41370(char* p);  // 140b41370
 extern "C" void* sub_1410ec570(Struct_1410ec570_a1* self /* src: GUESS (high) */) noexcept {
     self->vtbl = hkScaledMoppBvTreeShape_vftable;
-    try {
+    {
         AutoMemContext tag(MC_HAVOK_MOPP);
         RefObj* obj = (RefObj*)self->childShape;
         if (obj)
             hkReferencedObject_RemoveReference(obj);
-    } catch (...) {
-        throw;
     }
     return hkpMoppBvTreeShape_dtor_41370((char*)self);
 }

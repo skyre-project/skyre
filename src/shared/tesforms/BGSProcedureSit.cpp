@@ -16,6 +16,7 @@
 #include <intrin.h>
 #include "types/BGSVisitProceduresInitActorLocation.h"
 #include "skd_ints.h"
+#include "procedure_name.h"
 #include "global_names.h"  // global names
 #include "types/BGSProcessContext.h"
 
@@ -120,19 +121,9 @@ extern "C" char DAT_1418d0668[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // Opaque_140486090_factoryNode: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140486090_factoryNode;
-extern "C" char DAT_1418a80e8[];
 extern "C" char DAT_1418d0aa8[];
 extern "C" char DAT_1431ec950[];
 extern "C" void* DAT_1420b1cf0;
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
-extern "C" void BSFixedString_Release(void* self);  // 140eb1100
-namespace {
-struct StrTmp {
-    char* s;
-    ~StrTmp() { BSFixedString_Release((clib::BSFixedString*)&s); }
-};
-}
 extern "C" char vtbl_1418c8e50[];
 
 // sub_1404859e0  name: BGSProcedureSit::CreateExecState  // src: LE_MAP (by vtable slot, confidence: high: slot 0x8 of IProcedure; the LE vtable of the class has the same number of slots and this function there; 3 of 3 other sourced functions in this slot have the name)
@@ -391,13 +382,7 @@ BGSProcedureSit* BGSProcedureSit::DeletingDtor(unsigned int flags /* src: GUESS 
 // static
 void BGSProcedureSit::InitSDM() {
     SKD_FN(140486090);
-    char** strOut;  // src: GUESS (low)
-    {
-        StrTmp g;
-        strOut = BSFixedString_ctor_b0f90(&g.s, str_Sit);
-        BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureSitParamTypes_ProcedureTypeName, (char*)strOut);
-    }
-    // per-thread TLS slot value, compared against the guard
+    SetProcedureName(BGSProcedureTyped_BGSProcedureBase_kProcedureSitParamTypes_ProcedureTypeName, "Sit");
     static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureSitParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_25);
 }
 

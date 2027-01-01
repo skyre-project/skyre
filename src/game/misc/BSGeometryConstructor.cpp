@@ -158,11 +158,14 @@ struct RingCtorObj {
 struct BSShapeConstructor_141572db0;
 extern "C" char DAT_141b4c3d8[];
 // 14158fb70
+extern "C" void SKD_MAY_THROW(141572e80)(void* constructor, void* shape, void* center, __int64 color, __int64 rotation) throw(...);  // AddShape
 namespace {
 struct Quad {
     void** vt;
     float x;
     float y;
+    __forceinline Quad(float x, float y) : vt((void**)BSFlatQuadConstructor_vftable), x(x), y(y) {}
+    ~Quad() { BSShapeConstructor_dtor((BSShapeConstructor*)this); }
 };
 }
 struct BSShapeConstructor_141572e10;
@@ -279,6 +282,8 @@ struct CylCtorRec {
     float f1;
     float f2;
     int n;
+    __forceinline CylCtorRec(float radius, float height) : vt(BSCylinderConstructor_vftable), f0(radius), f1(radius), f2(height), n(0xA) {}
+    ~CylCtorRec() { BSShapeConstructor_dtor((BSShapeConstructor*)this); }
 };
 }
 struct BSShapeConstructor_141572bd0;
@@ -487,17 +492,8 @@ void BSGeometryConstructor::AddRing(float ringA /* src: GUESS (low) */, float ri
 // BSFlatQuadConstructor-style init: build quad object (vtable + 2 floats), call sub_141572e80 then sub_14158fb70.
 void BSGeometryConstructor::AddQuad(float x /* src: GUESS (medium) */, float y /* src: GUESS (medium) */, long long center /* src: GUESS (low) */, __int64 color /* src: GUESS (low) */, __int64 rotation /* src: GUESS (low) */) {
     SKD_FN(141572db0);
-    BSGeometryConstructor* target /* src: GUESS (low) */ = this;
-    Quad q;
-    try {
-        q.vt = (void**)BSFlatQuadConstructor_vftable;
-        q.x = x;
-        q.y = y;
-        ((void (*)(void* target /* src: GUESS (low) */, void* obj /* src: GUESS (low) */, void* center /* src: GUESS (low) */, __int64 color /* src: GUESS (low) */, __int64 rotation /* src: GUESS (low) */))BSGeometryConstructor_AddShape)(target, &q, (void*)center, color, rotation);
-    } catch (...) {
-        throw;
-    }
-    ((void (*)(BSShapeConstructor_141572db0* a))BSShapeConstructor_dtor)((BSShapeConstructor_141572db0*)&q);
+    Quad quad(x, y);
+    SKD_MAY_THROW(141572e80)(this, &quad, (void*)center, color, rotation);
 }
 
 // sub_141572e10  name: BSGeometryConstructor::AddDisk  // src: LE_MAP (order: between 141572db0 and 141572e80, callees or strings agree)
@@ -725,19 +721,8 @@ __int64 BSGeometryConstructor::AddAxisArrows(float* origin /* src: GUESS (medium
 // sub_141572450: builds a BSCylinderConstructor on the stack, runs sub_141572e80 on it, then destroys it via sub_14158fb70.
 void BSGeometryConstructor::SetCylinderShape(float radius /* src: GUESS (medium) */, float height /* src: GUESS (medium) */, long long ctx /* src: GUESS (low) */, __int64 extra0 /* src: GUESS (low) */, __int64 extra1 /* src: GUESS (low) */) {
     SKD_FN(141572450);
-    long long target /* src: GUESS (low) */ = (long long)this;
-    CylCtorRec ctor;  // src: GUESS (medium)
-    ctor.vt = BSCylinderConstructor_vftable;
-    ctor.f0 = radius;
-    ctor.f1 = radius;
-    ctor.f2 = height;
-    ctor.n = 0xA;
-    try {
-        ((void (*)(void* dst /* src: GUESS (low) */, void* obj, void* ctxArg /* src: GUESS (low) */, __int64 a5, __int64 a6))BSGeometryConstructor_AddShape)((void*)target, &ctor, (void*)ctx, extra0, extra1);
-    } catch (...) {
-        throw;
-    }
-    ((void (*)(BSShapeConstructor_141572450* ctorRef /* src: GUESS (low) */))BSShapeConstructor_dtor)((BSShapeConstructor_141572450*)&ctor);
+    CylCtorRec cylinder(radius, height);  // src: GUESS (medium)
+    SKD_MAY_THROW(141572e80)(this, &cylinder, (void*)ctx, extra0, extra1);
 }
 
 // sub_141572bd0  name: BSGeometryConstructor::CastBSArrowSweep  // src: GUESS (confidence: low) (builds a temp arrow from start point, direction and a4 radius, then forwards it to sub_141572e80)

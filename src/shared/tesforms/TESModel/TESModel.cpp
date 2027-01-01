@@ -32,6 +32,7 @@ struct BipedAnim;
 #include "types/FixedStrings.h"
 #include "skd_ints.h"
 #include <windows.h>
+#include "empty_fixed_string.h"
 #include "global_names.h"  // global names
 #include "mem_tag_scope_core_tls.h"
 #include <string.h>
@@ -163,17 +164,11 @@ extern "C" void BGSTextureSet_QueueTextureSet(BGSTextureSet*, unsigned, QueuedFi
 extern "C" void sub_1401d1510(TESModel* obj, QueuedFile* src);
 extern "C" int BSModelDB_Request(const char* name, void* a, void* b, unsigned c);  // 140fc8e80
 extern "C" {
-extern __declspec(thread) int _Init_thread_epoch;
-void __cdecl _Init_thread_header(int* guard);
-void __cdecl _Init_thread_footer(int* guard);
-void __cdecl _Init_thread_abort(int* guard);
 int atexit(void(__cdecl*)(void));
 void dtor_141741290(void);
 void* InputEvent_QUserEvent_7eed0(void);
 void BSFixedString_ctor_b1040(void*, void*);
 void BSFixedString_assign_b11e0(void*, void*);
-extern char DAT_1421a3cb0[];
-extern int DAT_1421a3cb8;
 extern char vtbl_1417faf50[];
 }
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
@@ -184,7 +179,6 @@ extern "C" char DAT_1420dbb20[];
 struct BSStringPool__Entry;
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" u64* BSFixedString_write(u64* self, const char* str);  // 140eb1120
-extern "C" unsigned int DAT_14369a278;
 extern "C" void TESFile_GetChunkData(void*, void*);  // 1401cdf30
 extern "C" void TESModel_LoadModelChildDataChunkIntoArrays_eaf50(void*, void*, void*, void*, TESFile*);  // 1401eaf50
 struct Holder;
@@ -459,14 +453,6 @@ struct Mat3 {
     float m[9];
 };
 }
-namespace {
-// Struct_1401d92f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401d92f0_self {
-    unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
-};
-static_assert(sizeof(Struct_1401d92f0_self) == 0x18, "Struct_1401d92f0_self layout");
-}
 typedef unsigned long long u64;
 
 // 1415a743c
@@ -545,15 +531,7 @@ TESModel* TESModel::Construct() {
     ((void**)this)[0] = vtbl_1417faf50;
     BSFixedString_ctor_b1040(&this->model, InputEvent_QUserEvent_7eed0());
     AutoMemContext g(MC_GAME_FORMS);  // src: GUESS (low) (RAII allocation-tag scope guard)
-    if (BSFixedString_QEmptyString_guard > _Init_thread_epoch) {
-        _Init_thread_header(&BSFixedString_QEmptyString_guard);
-        if (BSFixedString_QEmptyString_guard == -1) {
-            BSFixedString_ctor_b1040(BSFixedString_QEmptyString_empty, InputEvent_QUserEvent_7eed0());
-            atexit(dtor_141741290);
-            _Init_thread_footer(&BSFixedString_QEmptyString_guard);
-        }
-    }
-    BSFixedString_assign_b11e0(&this->model, BSFixedString_QEmptyString_empty);
+    BSFixedString_assign_b11e0(&this->model, SharedEmptyString());
     this->textures = 0;
     this->addons = 0;
     ((Struct_1401ea8e0_a0*)((void**)this))->unk20 = 0;

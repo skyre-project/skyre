@@ -20,6 +20,7 @@
 #include <windows.h>
 #include "types/TESPackage.h"
 #include "types/CombatGroup.h"
+#include "ref_handle.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -162,75 +163,75 @@ struct BGSPkgDataLocation : BGSPkgDataPtrTmpl {
 };
 
 }
-extern "C" char* BSTArrayHeapAllocator_ctor(char* self);  // 140ce0cb0
-extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
+extern "C" char* BSTArrayHeapAllocator_ctor(char* self) throw(...);  // 140ce0cb0
+extern "C" char* BSTArrayBase_ctor(char* self) throw(...);  // 140ce0970
 extern "C" void dtor_1407c3b10(void*);
 extern "C" void dtor_1407c4e80(void*);
 extern "C" void dtor_1407c4eb0(void*);
 extern "C" char vtbl_1417fffb8[];
 extern "C" char vtbl_141937730[];
 extern "C" volatile long DAT_14331c620;
+extern "C" int DAT_14219e55c;
+extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
+extern "C" void ActorKnowledge_ReleaseEntries(void*);  // 1407c48b0: the destructor of the array of listeners
+extern "C" void NiRefObject_dtor_139a0(void*);  // 1402139a0: NiRefObject::~NiRefObject
+extern "C" void sub_14071c390(void*);  // NiPointer<DetectionState>::~NiPointer
 namespace {
-struct Base {
-    void* vftable;
+struct KnowledgeBase {  // NiRefObject
+    const void* vtbl;
     uint32_t refCount;
     uint32_t pad0C;
-    __forceinline Base() {
-        vftable = vtbl_1417fffb8;
-        refCount = 0;
+    __forceinline KnowledgeBase() : vtbl(vtbl_1417fffb8), refCount(0) {
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
+        vtbl = vtbl_141937730;  // ActorKnowledge
     }
-    __forceinline ~Base() {
-        dtor_1407c3b10(this);
-    }
+    ~KnowledgeBase() { NiRefObject_dtor_139a0(this); }
+};
+struct DetectionStatePointer {
+    void* object;
+    __forceinline DetectionStatePointer() : object(nullptr) {}
+    ~DetectionStatePointer() { sub_14071c390(this); }
+};
+struct ListenerAllocator {
+    void* data;
+    uint32_t capacity;
+    __forceinline ListenerAllocator() { BSTArrayHeapAllocator_ctor((char*)this); }
+    ~ListenerAllocator() { BSTArrayHeapAllocator_dtor((char*)this); }
+};
+struct ListenerArrayParts : ListenerAllocator {
+    uint32_t size;
+    uint32_t pad14;
+    __forceinline ListenerArrayParts() { BSTArrayBase_ctor((char*)&size); }
+};
+struct ListenerArray : ListenerArrayParts {
+    __forceinline ListenerArray() {}
+    ~ListenerArray() { ActorKnowledge_ReleaseEntries(this); }
+};
+struct KnowledgeTime {
+    uint32_t value;
+    __forceinline KnowledgeTime() : value(0xFF7FFFFFu) {}  // the lowest float: never
 };
 
-struct Sub1 {
-    char data[0x10];
-    __forceinline Sub1() {
-        BSTArrayHeapAllocator_ctor(data);
-    }
-    __forceinline ~Sub1() {
-        dtor_1407c4e80(this);
+struct KnowledgeConstructor : KnowledgeBase {
+    uint32_t owner;
+    uint32_t target;
+    uint32_t factionFightReaction;
+    KnowledgeTime shouldAttackTargetTime;
+    DetectionStatePointer detectionState;
+    ListenerArray listeners;
+    uint32_t flags;
+    KnowledgeTime detectionQueuedTime;
+
+    __forceinline KnowledgeConstructor() : owner(0), target(0), factionFightReaction(4), flags(0) {}
+    __forceinline KnowledgeConstructor(TESObjectREFR* ownerRef, TESObjectREFR* targetRef)
+        : owner(0), target(0), factionFightReaction(4), flags(0) {
+        owner = refhandle::Of(ownerRef, BSUntypedPointerHandle_16_10_hNull);
+        target = refhandle::Of(targetRef, BSUntypedPointerHandle_16_10_hNull);
     }
 };
-
-struct Sub2 {
-    char data[0x08];
-    __forceinline Sub2() {
-        BSTArrayBase_ctor(data);
-    }
-    __forceinline ~Sub2() {
-        dtor_1407c4eb0(this);
-    }
-};
-
-struct Pair {
-    Sub1 s1;
-    Sub2 s2;
-    __forceinline Pair() : s1(), s2() {}
-};
-
-struct ActorKnowledge_1407c3a80 : Base {
-    uint64_t f10;
-    uint32_t f18;
-    uint32_t f1C;
-    uint64_t f20;
-    Pair pair;
-    uint32_t f40;
-    uint32_t f44;
-
-    __forceinline ActorKnowledge_1407c3a80() : Base() {
-        vftable = vtbl_141937730;
-        f10 = 0;
-        f18 = 4;
-        f1C = 0xFF7FFFFFu;
-        f20 = 0;
-    }
-};
+static_assert(sizeof(KnowledgeConstructor) == 0x48, "ActorKnowledge layout");
 }
 extern "C" int DAT_14219e55c;
-extern "C" void BSPointerHandleManager_GetHandle(int*, TESObjectREFR*);  // 14017e4b0
 extern "C" void Actor_SetFloatAtF44IfUnsetAndNotifyProcess(void*, unsigned);  // 1407c4580
 extern "C" void BSTArray_NiPointer_PushBack_c4800(void*, void*);  // 1407c4800
 extern "C" float DAT_14324430c;
@@ -256,7 +257,7 @@ BSA33_DEFINE_REFG20()
 extern "C" void ActorKnowledge_ReleaseEntries(void*);  // 1407c48b0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1417fffb8[];
-extern "C" void ActorKnowledge_UpdateDetectionListeners(void* p);  // 1407c4340
+extern "C" void ActorKnowledge_UpdateDetectionListeners(void* p) throw(...);  // 1407c4340
 extern "C" unsigned int DAT_143250820;
 extern "C" void* DAT_143250810;
 namespace {
@@ -378,11 +379,8 @@ done:
 // ActorKnowledge::ctor
 void* ActorKnowledge::Construct_1407c3a80() {
     SKD_FN(1407c3a80);
-    __assume(this != nullptr);
-    ActorKnowledge_1407c3a80* knowledge = new ((void*)this) ActorKnowledge_1407c3a80();  // src: GUESS (high) placement-new target
-    knowledge->f40 = 0;
-    knowledge->f44 = 0xFF7FFFFFu;
-    return knowledge;  // src: GUESS (low)
+    ((KnowledgeConstructor*)this)->KnowledgeConstructor::KnowledgeConstructor();
+    return this;
 }
 
 // sub_1407c3b20  name: ActorKnowledge::ActorKnowledge  // src: LE_MAP (??0ActorKnowledge@@QAE@PAVActor@@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -390,39 +388,8 @@ void* ActorKnowledge::Construct_1407c3a80() {
 // bump), two member containers (+0x28, +0x38), and the handles of the two references at +0x10/+0x14.
 long long* ActorKnowledge::Construct_1407c3b20(TESObjectREFR* refA /* src: GUESS (medium) */, TESObjectREFR* refB /* src: GUESS (medium) */) {
     SKD_FN(1407c3b20);
-    ActorKnowledge* self /* src: GUESS (medium) */ = this;
-    *(long long*)self = (long long)vtbl_1417fffb8;
-    self->_refCount = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));  // global object count bump
-    *(long long*)self = (long long)vtbl_141937730;
-    *(long long*)&self->owner = 0;
-    self->factionFightReaction = 4;
-    *(unsigned int*)&self->shouldAttackTargetTimeStamp.timeStamp = 0xff7fffff;
-    self->detectionState = 0;
-    long long* container0 = (long long*)&self->listeners;  // src: GUESS (medium) member container at +0x28
-    void* volatile sp = container0;  // src: GUESS (low) address spill kept for the calls below
-    try {
-        BSTArrayHeapAllocator_ctor((char*)container0);
-    } catch (...) { throw; }
-    try {
-        BSTArrayBase_ctor((char*)((long long*)self + 7));
-    } catch (...) { throw; }  // second member container at +0x38
-    self->flags = 0;
-    *(unsigned int*)&self->detectionQueuedTimeStamp.timeStamp = 0xff7fffff;
-    int handleA;  // src: GUESS (medium) handle of refA
-    int tmp;  // src: GUESS (low) out-parameter for the handle lookup
-    if (refA == nullptr || (handleA = BSUntypedPointerHandle_16_10_hNull, (refA->_refCount & 0x3ff) != 0)) {
-        BSPointerHandleManager_GetHandle(&tmp, refA);
-        handleA = tmp;
-    }
-    self->owner = handleA;
-    int handleB;  // src: GUESS (medium) handle of refB
-    if (refB == nullptr || (handleB = BSUntypedPointerHandle_16_10_hNull, (refB->_refCount & 0x3ff) != 0)) {
-        BSPointerHandleManager_GetHandle(&tmp, refB);
-        handleB = tmp;
-    }
-    self->target = handleB;
-    return (long long*)self;  // src: GUESS (low)
+    ((KnowledgeConstructor*)this)->KnowledgeConstructor::KnowledgeConstructor(refA, refB);
+    return (long long*)this;
 }
 
 // sub_1407c3c10  name: ActorKnowledge::AddDetectionListener  // src: LE_MAP (?AddDetectionListener@ActorKnowledge@@QAEXPAVDetectionListener@@W4DETECTION_PRIORITY@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -535,39 +502,30 @@ ActorKnowledge* ActorKnowledge::DeletingDtor(unsigned int freeMemory /* src: GUE
     return this;
 }
 
+namespace {
+struct KnowledgePointer {
+    ActorKnowledge* object;
+    __forceinline ~KnowledgePointer() {
+        ActorKnowledge* const held = object;
+        if (held && _InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1)
+            ((NiRefObject*)held)->DeleteThis();
+    }
+};
+}
+
 // sub_1407c3f20  name: ActorKnowledge::UpdateQueuedDetectionListeners  // src: LE_MAP (?UpdateQueuedDetectionListeners@ActorKnowledge@@SAXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // static
 void ActorKnowledge::UpdateQueuedDetectionListeners() {
     SKD_FN(1407c3f20);
-    try {
-        unsigned int entryIndex = 0;  // src: GUESS (medium) loop index over global entries
-        unsigned int entryCount = g_ActorKnowledge_UpdateQueuedDetectionListeners_BSTArrayBase;  // src: GUESS (medium) count of global entries
-        if (entryCount) {
-            do {
-                // sub_1407c4340 is ActorKnowledge::UpdateDetectionListeners
-                ActorKnowledge_UpdateDetectionListeners(((void**)g_pNiRefObject)[entryIndex]);
-                entryIndex++;
-                entryCount = g_ActorKnowledge_UpdateQueuedDetectionListeners_BSTArrayBase;
-            } while (entryIndex < entryCount);
-        }
-        void** entries = (void**)g_pNiRefObject;  // src: GUESS (medium) pointer to the global entry array
-        if (entries) {
-            if (entryCount) {
-                do {
-                    NiRefObject* entry = (NiRefObject*)*entries;  // src: GUESS (medium) refcounted entry
-                    if (entry) {
-                        // refcount lives at +8; the last release calls the object's slot at +8
-                        if (_InterlockedExchangeAdd((volatile long*)&entry->_refCount, -1) == 1)
-                            entry->DeleteThis();
-                    }
-                    entries++;
-                    entryCount--;
-                } while (entryCount);
-            }
-            g_ActorKnowledge_UpdateQueuedDetectionListeners_BSTArrayBase = 0;
-        }
-    } catch (...) {
-        throw;
+    KnowledgePointer*& queue = (KnowledgePointer*&)g_pNiRefObject;
+    for (unsigned int i = 0; i < g_ActorKnowledge_UpdateQueuedDetectionListeners_BSTArrayBase; ++i)
+        ActorKnowledge_UpdateDetectionListeners(queue[i].object);
+    KnowledgePointer* const entries = queue;
+    if (entries) {
+        const unsigned int count = g_ActorKnowledge_UpdateQueuedDetectionListeners_BSTArrayBase;
+        for (unsigned int i = 0; i < count; ++i)
+            entries[i].~KnowledgePointer();
+        g_ActorKnowledge_UpdateQueuedDetectionListeners_BSTArrayBase = 0;
     }
 }
 

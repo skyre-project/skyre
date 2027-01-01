@@ -143,7 +143,7 @@ struct BSMultiBoundRoom : public BSMultiBoundNode {
     clib::BSTArray<BSLight*> lights;          // 180  BSTArray<BSLight*>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSMultiBoundRoom* Construct();           // sub_140fcdb70
+    __declspec(noinline) BSMultiBoundRoom* Construct();           // sub_140fcdb70
     SKD_METHOD void Destruct();                         // sub_140fcdc20
     SKD_METHOD __int64 QPointWithin(__int64 point /* src: GUESS (low) */);           // sub_140fce0c0
     SKD_METHOD unsigned int CheckBound2(NiBound* targetBound);           // sub_140fce130

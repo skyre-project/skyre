@@ -29,7 +29,7 @@ struct BSSysInfoSystemUtility {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSSysInfoSystemUtility* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14159e2b0
     SKD_METHOD void Construct_14159e050();              // sub_14159e050
-    static SKD_METHOD BSSysInfoSystemUtility* QInstance(); // sub_14159dfc0
+    static __declspec(noinline) BSSysInfoSystemUtility* QInstance(); // sub_14159dfc0
 };
 
 static_assert(sizeof(BSSysInfoSystemUtility) == 0x8, "BSSysInfoSystemUtility layout");

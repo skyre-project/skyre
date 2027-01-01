@@ -9,6 +9,7 @@
 #include "types/SkyrimScript__Logger.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "empty_fixed_string.h"
 #include "global_names.h"  // global names
 #include "free_global_block.h"
 #include "array_element.h"
@@ -158,14 +159,6 @@ struct Tmp {
 }
 extern "C" unsigned char BSScript_Internal_VirtualMachine_StartScriptExecution(void* owner /* src: GUESS (low) */, void* func /* src: GUESS (medium) */);  // 1414ba260
 extern "C" long long BSScript_ByteCode_PackedInstructionStream_GetInstructionNumberForOffset(void* self, unsigned int targetOffset);  // 1414a3350
-extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_141741290(void);
-extern "C" void* DAT_1421a3cb0;
-extern "C" int DAT_1421a3cb8;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_141b2e990[];
 extern "C" char DAT_141b26c08[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -286,16 +279,7 @@ unsigned int BSScript__Internal__ScriptFunction::GetVariableEntry(unsigned int i
         else
             src = (char**)((void** (*)())BSScript_GetEmptyParamInfo)();
     } else {
-        if (BSFixedString_QEmptyString_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
-            if (BSFixedString_QEmptyString_guard == -1) {
-                Opaque_1414e5600_def* def = (Opaque_1414e5600_def*)InputEvent_QUserEvent_7eed0();  // src: GUESS (medium)
-                BSFixedString_ctor_b1040(&BSFixedString_QEmptyString_empty, (void* const*)def);
-                crt_atexit(dtor_141741290);
-                crt_Init_thread_footer(&BSFixedString_QEmptyString_guard);
-            }
-        }
-        src = (char**)&BSFixedString_QEmptyString_empty;
+        src = SharedEmptyString();
     }
     BSFixedString_assign_b11e0(out, src);
     return (unsigned int)(bool)(valid);

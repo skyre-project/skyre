@@ -103,8 +103,6 @@ struct NativeFunction5 {
     SKD_METHOD NativeFunction5* DeletingDtor_TESObjectREFR_StringStringTESObjectREFRStringString_ToBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a55c90
     SKD_METHOD NativeFunction5* DeletingDtor_TESObjectREFR_TESObjectREFRFloatFloatFloatBool_ToBool(unsigned int flags); // sub_140a55cd0
     __declspec(noinline) bool MarshallAndDispatch_Global_StringBoolBoolBoolBool(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame);           // sub_140a2e1f0
-    SKD_METHOD NativeFunction5* Construct_140a29db0(const char* name /* src: GUESS (high) */, const char* cls /* src: GUESS (high) */, void* target /* src: GUESS (medium) */, void** objRef /* src: GUESS (low) */); // sub_140a29db0
-    __declspec(noinline) NativeFunction5* Construct_140a29f30(long long name /* src: GUESS (medium) */, long long cls /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */, long long* paramArgs /* src: GUESS (low) */); // sub_140a29f30
 };
 
 static_assert(sizeof(NativeFunction5) == 0x58, "NativeFunction5 layout");

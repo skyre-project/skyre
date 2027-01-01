@@ -5,7 +5,7 @@
 #include "mem_tag_field_vcall.h"
 #include "global_names.h"  // global names
 struct Opaque_14010bac0_p;
-extern "C" void sub_14010bac0(Opaque_14010bac0_p* p) {
-  if (MemoryManager_Instance_uiinitFence != 2) { try { MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence); } catch (...) { throw; } }
-  try { MemoryManager_Instance_cbuffer.Deallocate(p, 0); } catch (...) { throw; }
+extern "C" void sub_14010bac0(Opaque_14010bac0_p* p) noexcept {
+  if (MemoryManager_Instance_uiinitFence != 2) { MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence); }
+  MemoryManager_Instance_cbuffer.Deallocate(p, 0);
 }

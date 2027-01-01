@@ -167,7 +167,7 @@ struct NiAVObject : public NiObjectNET {
     SKD_METHOD unsigned int SetHavokBodyNamesRecursive(void* ctx /* src: GUESS (low) */); // sub_1406b8cb0
     SKD_METHOD void CopyMembers(NiAVObject* dst /* src: GUESS (high) */, void* ctx /* src: GUESS (medium) */);            // sub_140ee04d0
     SKD_METHOD void Destruct();                         // sub_140ee0890
-    SKD_METHOD NiAVObject* Construct_140ee10b0();                 // sub_140ee10b0
+    __declspec(noinline) NiAVObject* Construct_140ee10b0();                 // sub_140ee10b0
     SKD_METHOD NiAVObject* DeletingDtor(unsigned flags /* src: GUESS (high) */);       // sub_140ee1250
     SKD_METHOD void UpdateWorldLoc();                   // sub_140eec1a0
     SKD_METHOD bool RayIntersectsWorldBound(float* p /* src: GUESS (medium) */, float* d /* src: GUESS (medium) */); // sub_140f25140

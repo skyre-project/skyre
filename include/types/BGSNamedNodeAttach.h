@@ -32,7 +32,7 @@ struct BGSNamedNodeAttach : public BSAttachTechniques__BSAttachTechnique {
     // flat union member was: const BGSNamedNodeAttach_vtbl* vtbl;          // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long Attach_1401f6d80();            // sub_1401f6d80
+    __declspec(noinline) long long Attach_1401f6d80();            // sub_1401f6d80
     __declspec(noinline) long long ApplyDetachPolicy();           // sub_1401f6db0
     SKD_METHOD BGSNamedNodeAttach* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_1401f7da0
 };

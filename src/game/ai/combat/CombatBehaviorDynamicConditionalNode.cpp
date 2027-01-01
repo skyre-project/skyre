@@ -10,6 +10,7 @@
 #include "types/MemoryManager.h"
 #include "types/BGSLoadGameBuffer.h"
 #include <windows.h>
+#include "new_object.h"
 #include "global_names.h"  // global names
 #include "types/BGSSaveGameBuffer.h"
 extern "C" float DAT_14324430c;
@@ -84,12 +85,6 @@ static_assert(sizeof(Struct_140870dd0_currentThread) == 0x154, "Struct_140870dd0
 // CombatBehaviorThread in sub_140870dd0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
-// Struct_140870e80_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140870e80_threadBlock {
-    unsigned char _pad_0[0x6A0];
-    void* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_140870e80_threadBlock) == 0x6A8, "Struct_140870e80_threadBlock layout");
 }
 namespace {
 // Struct_140870e80_subsystem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -102,7 +97,7 @@ struct Struct_140870e80_subsystem {
 static_assert(sizeof(Struct_140870e80_subsystem) == 0x160, "Struct_140870e80_subsystem layout");
 }
 extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 140736f20
-extern "C" void** CombatBehaviorThread_ctor(void** self, long long owner, void* ctx);  // 140872ae0
+MADE_BY_WITH(CombatBehaviorThread, 0x198, 140872ae0, (void* controller, void* parent), "PEAX0");
 extern "C" void CombatBehaviorThread_SetCurrentNode(char* a, char* b);  // 140873020
 namespace {
 // Struct_140870f50_actual: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -214,23 +209,14 @@ void CombatBehaviorDynamicConditionalNode::Abort() {
 
 // sub_140870e80  name: CombatBehaviorDynamicConditionalNode::LoadGame  // src: FO4_PDB (order: between 140870e40 and 140871130; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 177, here 193)
 // Lazy-init the 0x198-byte object at self->[0] from the per-thread pointer; tail-calls sub_1408734d0.
-long long CombatBehaviorDynamicConditionalNode::LoadGame(BGSLoadGameBuffer* ctx /* src: GUESS (low) */) {
+void CombatBehaviorDynamicConditionalNode::LoadGame(BGSLoadGameBuffer* ctx /* src: GUESS (low) */) {
     SKD_FN(140870e80);
-    CombatBehaviorDynamicConditionalNode* self /* src: GUESS (medium) */ = this;
-    try {
-        AITimer_LoadGame(&self->updateTimer.startTime, ctx);
-        char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium) TLS array base (retail: mov rax,gs:[0x58]; blk = [rax+idx*8])
-        Struct_140870e80_threadBlock* threadBlock = (Struct_140870e80_threadBlock*)*(char**)(tls + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-        Struct_140870e80_subsystem* subsystem = (Struct_140870e80_subsystem*)threadBlock->currentThread;  // src: GUESS (medium)
-        void* obj = MemoryManager::Instance().Allocate(0x198, 0, 0);  // src: GUESS (medium)
-        if (obj)
-            obj = CombatBehaviorThread_ctor((void**)obj, subsystem->controller, subsystem);
-        self->childThread = obj;
-        CombatBehaviorThread_SetCurrentNode((char*)obj, (char*)subsystem->currentNode);
-        CombatBehaviorThread::Load(ctx, (CombatBehaviorThread*)self->childThread);
-    } catch (...) {
-        throw;
-    }
+    AITimer_LoadGame(&this->updateTimer.startTime, ctx);
+    Struct_140870e80_subsystem* subsystem = (Struct_140870e80_subsystem*)tls_currentThread;  // src: GUESS (medium)
+    void* thread = new made::CombatBehaviorThread((void*)subsystem->controller, subsystem);
+    this->childThread = thread;
+    CombatBehaviorThread_SetCurrentNode((char*)thread, (char*)subsystem->currentNode);
+    CombatBehaviorThread::Load(ctx, (CombatBehaviorThread*)this->childThread);
 }
 
 // sub_140870f50  name: CombatBehaviorDynamicConditionalNode::Validate  // src: FO4_PDB (?Validate@CombatBehaviorDynamicConditionalNode@@SA_NPEBVCombatBehaviorTreeNode@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.4, gap 9.9)

@@ -84,7 +84,7 @@ struct BGSProcedurePatrol : public BGSProcedureTyped {
     SKD_METHOD __int64 StartAtRefBehavior(Struct_1404797c0* args /* src: GUESS (medium) */);     // sub_14047a480
     SKD_METHOD char ProcessLow(Struct_1404797c0* ctx /* src: GUESS (low) */);       // sub_14047ac50
     SKD_METHOD float AtRefLow(Struct_1404797c0* ctx /* src: GUESS (medium) */, bool forceFlag /* src: GUESS (low) */, float budget /* src: GUESS (medium) */);      // sub_14047b5c0
-    static SKD_METHOD void InitSDM();                   // sub_140479880
+    static __declspec(noinline) void InitSDM();                   // sub_140479880
     SKD_METHOD void AtRef(Struct_1404797c0* context /* src: GUESS (high) */, bool allowPartial /* src: GUESS (low) */); // sub_14047a880
     SKD_METHOD char ProcessStaticPath(Struct_1404797c0* context /* src: GUESS (high) */); // sub_14047b840
 };

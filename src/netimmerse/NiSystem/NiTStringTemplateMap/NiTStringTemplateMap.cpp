@@ -92,7 +92,7 @@ extern "C" void NiTMapBase_RemoveAll_7e130(char* map /* src: GUESS (low) */);  /
 // sub_140ee8c40 -- destructor of NiTStringTemplateMap<NiTPointerMap<char const*, unsigned short>>:
 // when the map owns its keys (+0x20), free every chained node's key string; then step down the vtable
 // hierarchy clearing the map at each level and free the bucket array (+0x10).
-void NiTStringTemplateMap::Destruct_140ee8c40() {
+void NiTStringTemplateMap::Destruct_140ee8c40() noexcept {
     SKD_FN(140ee8c40);
     *(void**)this = vtbl_141a47598;
     // flag at +0x20: map owns the keys stored in its chained nodes
@@ -102,15 +102,15 @@ void NiTStringTemplateMap::Destruct_140ee8c40() {
             while (node) {
                 Opaque_140ee8c40_key* key = (Opaque_140ee8c40_key*)node->key;  // src: GUESS (medium)
                 node = node->next;
-                TC(crt_NiFree(key));
+                crt_NiFree(key);
             }
         }
     }
     *(void**)this = vtbl_141a47558;
-    TC(NiTMapBase_RemoveAll(this));
+    NiTMapBase_RemoveAll(this);
     *(void**)this = vtbl_141a47518;
-    TC(NiTMapBase_RemoveAll(this));
-    TC(crt_NiFree(this->ppkHashTable));
+    NiTMapBase_RemoveAll(this);
+    crt_NiFree(this->ppkHashTable);
 }
 
 // sub_140ee8ce0  name: NiTStringTemplateMap::~NiTStringTemplateMap  // src: GUESS (confidence: medium) (resets vptr per base step, walks buckets freeing chained entries, calls base dtors)

@@ -28,7 +28,8 @@ extern "C" char DAT_141955910[];
 extern "C" volatile long DAT_14331c620;
 extern "C" void CombatController_AddTargetSelector(char* self, CombatTargetSelector* val);  // 140561900
 extern "C" void CombatController_RemoveTargetSelector(void* obj, void* arg) throw(...);  // 140561970
-extern "C" void** NiRefObject_dtor_54f30(NiRefObject* self) throw(...);  // 140854f30
+extern "C" void** NiRefObject_dtor_54f30(NiRefObject* self);  // 140854f30
+extern "C" void SKD_MAY_THROW(140854f30)(NiRefObject* self) throw(...);
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void CombatObject_SaveGame();  // 140854f80
 namespace {
@@ -127,16 +128,12 @@ CombatTargetSelector* CombatTargetSelector::Construct(long long target /* src: G
 
 // sub_140861d50  name: CombatTargetSelector::~CombatTargetSelector  // src: FO4_PDB (order: between 140861ce0 and 140861db0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 49, here 59)
 // Dtor thunk: sets CombatTargetSelector vtable, releases member at +0x10, tail-calls base dtor.
-void** CombatTargetSelector::Destruct() {
+void** CombatTargetSelector::Destruct() noexcept {
     SKD_FN(140861d50);
-    try {
-        (*(void**)(this)) = CombatTargetSelector_vftable;
-        Opaque_140861d50_ownedObj* ownedObj = (Opaque_140861d50_ownedObj*)this->combatController;  // src: GUESS (medium)
-        if (ownedObj)
-            CombatController_RemoveTargetSelector(ownedObj, this);
-    } catch (...) {
-        throw;
-    }
+    (*(void**)(this)) = CombatTargetSelector_vftable;
+    Opaque_140861d50_ownedObj* ownedObj = (Opaque_140861d50_ownedObj*)this->combatController;  // src: GUESS (medium)
+    if (ownedObj)
+        CombatController_RemoveTargetSelector(ownedObj, this);
     return NiRefObject_dtor_54f30(this);
 }
 
@@ -355,7 +352,7 @@ namespace {
 struct TargetSelectorBase_140862b70 {
     void* vtbl;
     unsigned char rest[0x8];
-    __forceinline ~TargetSelectorBase_140862b70() { NiRefObject_dtor_54f30((NiRefObject*)this); }
+    __forceinline ~TargetSelectorBase_140862b70() { SKD_MAY_THROW(140854f30)((NiRefObject*)this); }
 };
 struct TargetSelector_140862b70 : TargetSelectorBase_140862b70 {
     Opaque_140861d50_ownedObj* owner;  // 10

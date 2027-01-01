@@ -40,7 +40,7 @@ struct Crime {
     unsigned short numberComments;      // 6A  // src: FO4_PDB (confidence: high) Crime::iNumberComments
     unsigned int witnessLock;           // 6C  // src: GUESS (confidence: medium) (taken around every access to the knowing actors)
     SKD_METHOD Struct_1407b6cb0* Construct_1407b6cb0(); // sub_1407b6cb0
-    SKD_METHOD unsigned* Construct_1407b6d60(unsigned id /* src: GUESS (medium) record id */, unsigned* criminalHandle /* src: GUESS (low) first identity source */, unsigned* victimHandle /* src: GUESS (low) second identity source */, TESObjectWEAP* stolenObject /* src: GUESS (low) stored pointer */, unsigned crimeKind /* src: GUESS (low) stored dword */, void* ownerRecord /* src: GUESS (low) stored pointer */); // sub_1407b6d60
+    __declspec(noinline) unsigned* Construct_1407b6d60(unsigned id /* src: GUESS (medium) record id */, unsigned* criminalHandle /* src: GUESS (low) first identity source */, unsigned* victimHandle /* src: GUESS (low) second identity source */, TESObjectWEAP* stolenObject /* src: GUESS (low) stored pointer */, unsigned crimeKind /* src: GUESS (low) stored dword */, void* ownerRecord /* src: GUESS (low) stored pointer */); // sub_1407b6d60
     SKD_METHOD bool DoesActorKnowaboutCrime(int* key /* src: GUESS (high) */); // sub_1407b7180
     SKD_METHOD void AddtoActorKnowList(unsigned* value /* src: GUESS (medium) */); // sub_1407b7210
     SKD_METHOD void ClearActorKnowList();               // sub_1407b73d0

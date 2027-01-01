@@ -119,12 +119,10 @@ CommandEffect* CommandEffect::Construct(TESObjectREFR* apCaster /* name src: FO4
 
 // sub_1405c4760  name: CommandEffect::~CommandEffect  // src: GUESS (confidence: high) (sets vtable, runs base dtor, tail-calls ActiveEffect::~ActiveEffect; called by ReanimateEffect dtor)
 // ~ExternalContextBase: set vftable, base dtor, tail-call sub_1405bccd0
-void CommandEffect::Destruct() {
+void CommandEffect::Destruct() noexcept {
     SKD_FN(1405c4760);
     *((void**)this) = CommandEffect_vftable;
-    try {
-        this->ClearTarget();
-    } catch (...) { throw; }
+    this->ClearTarget();
     return this->Destruct_1405bccd0();
 }
 

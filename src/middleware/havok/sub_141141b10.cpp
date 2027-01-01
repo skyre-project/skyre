@@ -1,7 +1,7 @@
 // name: hkgpMesh::splitEdge_141141b10  // src: GUESS (confidence: medium) (sub_141141ea0 makes the new vertex and passes it)
 // Puts a vertex into an edge: each triangle at the edge becomes two. Returns the edge from the new vertex to the corner opposite the old edge.
+#include "havok_null_edge.h"
 #include "havok_gp_mesh.h"
-#include "crt_static_once.h"
 #include "global_names.h"
 
 using havok::GpEdge;
@@ -9,8 +9,6 @@ using havok::GpTriangle;
 
 extern "C" GpTriangle* hkgpAbstractMeshDefinitions_List_allocate_520d0(void* triangles, const GpTriangle* source);  // 1411520d0: a copy of a triangle, in the list
 extern "C" bool hkgpMesh_updatePlane(havok::GpMesh* self, GpTriangle* triangle);  // 141140480: updatePlane
-extern "C" GpEdge DAT_14333ae30;  // an edge of no triangle
-extern "C" int DAT_14333ae40;  // its guard
 
 namespace {
 // Makes two edges neighbours.
@@ -20,11 +18,7 @@ __forceinline void Bind(GpTriangle* triangle, int index, uintptr_t link) {
         other->links[havok::IndexOfLink(link)] = havok::LinkTo(triangle, index);
 }
 __forceinline const GpEdge& NoEdge() {
-    InitStaticOnce(&hkgpMeshBase_Edge_null_guard, [] {
-        hkgpMeshBase_Edge_null_e.triangle = nullptr;
-        hkgpMeshBase_Edge_null_e.index = 0;
-    });
-    return hkgpMeshBase_Edge_null_e;
+    return havok::NoMeshEdgeAs<GpEdge>();
 }
 }
 

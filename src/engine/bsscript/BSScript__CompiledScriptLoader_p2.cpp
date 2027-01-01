@@ -9,8 +9,8 @@
 #include "types/CompiledScriptStringTable.h"
 #include "pex4_common.h"
 #include <stdint.h>
+#include "empty_fixed_string.h"
 #include "global_names.h"  // global names
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <windows.h>
 
 namespace {
@@ -90,13 +90,7 @@ struct CompiledScriptStringTable;
 // Opaque_1414a44e0_initVal: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414a44e0_initVal;
 extern "C" bool CompiledScriptLoader_SkipDocString(CompiledScriptStringTable* strtab, void* store);
-extern "C" int crt_atexit(void (*func)(void));
 extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
-extern "C" void AtExit_BSFixedString_41290();
-extern "C" int DAT_1421a3cb8;
-extern "C" char DAT_1421a3cb0[];
-extern "C" unsigned int DAT_14369a278;
 namespace {
 struct InitFooter {
     int* g;
@@ -336,18 +330,6 @@ bool BSScript__CompiledScriptLoader::LookupName(char** out /* src: GUESS (medium
     if (flags == 3)
         return ((bool (*)(CompiledScriptStringTable* strtab, void* store, void* out))BSScript_Internal_ReadableStringTable_ReadString)((CompiledScriptStringTable*)&self->readableStringTable, (*(void**)&self->scriptStore), out);
     bool found = CompiledScriptLoader_SkipDocString((CompiledScriptStringTable*)&self->readableStringTable, (*(void**)&self->scriptStore));  // src: GUESS (medium)
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TEB thread-local storage pointer)
-    int cur = tls[g_tls_index]->initThreadEpoch;  // src: GUESS (low)
-    if (BSFixedString_QEmptyString_guard > cur) {
-        crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
-        if (BSFixedString_QEmptyString_guard == -1) {
-            // Guard released by the footer's destructor after init completes.
-            InitFooter footer = { &BSFixedString_QEmptyString_guard };  // src: GUESS (medium)
-            Opaque_1414a44e0_initVal* initVal = (Opaque_1414a44e0_initVal*)((void* (*)())InputEvent_QUserEvent_7eed0)();  // src: GUESS (low)
-            ((void* (*)(void* dst, void* src))BSFixedString_ctor_b1040)(BSFixedString_QEmptyString_empty, initVal);
-            crt_atexit(AtExit_BSFixedString_41290);
-        }
-    }
-    ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(out, BSFixedString_QEmptyString_empty);
+    ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(out, SharedEmptyString());
     return found;  // src: GUESS (low)
 }

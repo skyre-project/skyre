@@ -60,8 +60,8 @@ static_assert(sizeof(Struct_1412010e0_node) == 0x18, "Struct_1412010e0_node layo
 }
 extern "C" char vtbl_141ac1dc8[];
 extern "C" char DAT_1420d41b0[];
-extern "C" void BSPathingLocation_ctor_b65c0(void* p);  // 1411b65c0
-extern "C" unsigned int* BSReadWriteLock_ctor(unsigned int* p);  // 140ce3230
+extern "C" void BSPathingLocation_ctor_b65c0(void* p) throw(...);  // 1411b65c0
+extern "C" unsigned int* BSReadWriteLock_ctor(unsigned int* p) throw(...);  // 140ce3230
 extern "C" char DAT_141ac1dc8[];
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p) throw(...);  // 1411b6ab0
 extern "C" void BSPathingLOSGridMap_ReleaseEntries(void* p) throw(...);  // 1412024c0
@@ -127,24 +127,54 @@ struct LockGuard {
 };
 }
 
+extern "C" void sub_1412024b0(void* map);  // destroys the map from navmeshes to their grids
+namespace {
+// The members of a BSPathingLOSGridMap; each is destroyed again when a later one throws.
+struct NavMeshMap {
+    unsigned int unk00[3];
+    unsigned int capacityAndFree[2];
+    unsigned int good;
+    const void* sentinel;
+    unsigned long long unk20;
+    void* entries;
+    __forceinline NavMeshMap() {
+        *(unsigned long long*)capacityAndFree = 0;
+        good = 0;
+        sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_21;
+        entries = nullptr;
+    }
+    ~NavMeshMap() { sub_1412024b0(this); }
+};
+struct CenterLocation {
+    unsigned long long words[6];
+    __forceinline CenterLocation() { BSPathingLocation_ctor_b65c0(this); }
+    ~CenterLocation() { BSPathingLocation_dtor_b6ab0(this); }
+};
+struct GridMapVtable {
+    const void* vtbl;
+    __forceinline GridMapVtable() : vtbl(vtbl_141ac1dc8) {}
+};
+struct GridMapConstructor : GridMapVtable {
+    NavMeshMap navMeshToLOSGridMap;
+    float percentSeen;
+    CenterLocation center;
+    float radius;
+    float sightRadius;
+    unsigned int lock[2];
+    unsigned int refCount;
+    __forceinline GridMapConstructor() : percentSeen(0.0f), radius(0.0f), sightRadius(0.0f) {
+        BSReadWriteLock_ctor(lock);
+        refCount = 0;
+    }
+};
+static_assert(offsetof(GridMapConstructor, refCount) == offsetof(BSPathingLOSGridMap, refCount), "GridMapConstructor layout");
+}
+
 // sub_141200230  name: BSPathingLOSGridMap::BSPathingLOSGridMap  // src: EXE (RTTI BSPathingLOSGridMap; constructor stores vtbl_141ac1dc8)
 // BSPathingLOSGridMap::BSPathingLOSGridMap (ctor) -- sets vtable, zero-inits fields, calls sub-object inits at +0x40 and +0x78.
 BSPathingLOSGridMap* BSPathingLOSGridMap::Construct() {
     SKD_FN(141200230);
-    try {
-        *(void**)this = vtbl_141ac1dc8;
-        *(long long*)&this->navMeshToLOSGridMap.capacity = 0;
-        this->navMeshToLOSGridMap.good = 0;
-        this->navMeshToLOSGridMap.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_21;
-        this->navMeshToLOSGridMap.entries = nullptr;
-        *(unsigned int*)&this->percentSeen = 0;
-        BSPathingLocation_ctor_b65c0(&this->center[0]);
-        *(long long*)&this->radius = 0;
-        BSReadWriteLock_ctor((unsigned int*)&this->lock);
-        this->refCount = 0;
-    } catch (...) {
-        throw;
-    }
+    ((GridMapConstructor*)this)->GridMapConstructor::GridMapConstructor();
     return this;
 }
 

@@ -13,6 +13,7 @@ struct BSPathingRequest;
 #include "types/Struct_1408dd390.h"
 #include <windows.h>
 #include "skd_ints.h"
+#include "static_path_manager.h"
 #include "global_names.h"  // global names
 // sub_1408dc950: stores singleton, calls sub_140ce3230(this+4), initializes fields at +0x1c/+0x24/+0x28/+0x38, returns this.
 namespace {
@@ -59,19 +60,11 @@ static_assert(sizeof(Struct_1408dc9d0_keyObj) == 0xC, "Struct_1408dc9d0_keyObj l
 extern "C" char* BSTArrayBase_ctor(void* p);  // 140ce0970
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" char* sub_1411f2d90(void* tbl);
 extern "C" bool BSPathManager_BuildPath(void* tbl, void* key, void* out, bool flag);  // 1411f30e0
 extern "C" void BSTScatterTable_Insert_dd390(void* self, void* a, void* b, void* c);  // 1408dd390
 extern "C" void BSPathingSolution_dtor(MovementControllerAI* p);  // 1411d7300
 extern "C" void ReleaseRefCountedArrayElements(void* p);  // 14071c030
-extern "C" void dtor_14178dcb0(void);
-extern "C" volatile int DAT_1431ecca8;
-extern "C" char DAT_1431ecc98[];
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct Req {
     long long a2;
@@ -292,15 +285,7 @@ unsigned char CombatPathManager::QueueRequest(CombatPathT* payload /* src: GUESS
     volatile int* nodeRef = (volatile int*)node;  // src: GUESS (medium) (holds the node's ref for this call)
     if (node)
         _InterlockedIncrement((volatile long*)node);
-    if (CombatPathManager_QueueRequest_guard > _Init_thread_epoch) {
-        crt_Init_thread_header((void*)&CombatPathManager_QueueRequest_guard);
-        if (CombatPathManager_QueueRequest_guard == -1) {
-            sub_1411f2d90(CombatPathManager_QueueRequest_static_data);
-            crt_atexit(dtor_14178dcb0);
-            crt_Init_thread_footer((void*)&CombatPathManager_QueueRequest_guard);
-        }
-    }
-    if (BSPathManager_BuildPath(CombatPathManager_QueueRequest_static_data, keyPtr, &nodeRef, true)) {
+    if (BSPathManager_BuildPath(GetPathManager(), keyPtr, &nodeRef, true)) {
         Held h;  // src: GUESS (medium) (temporary refs to release at the end)
         h.node = 0;
         h.key = 0;

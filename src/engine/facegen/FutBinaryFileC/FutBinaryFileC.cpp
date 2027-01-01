@@ -60,9 +60,8 @@ struct Struct_14159fbf0_s2 {
 };
 static_assert(sizeof(Struct_14159fbf0_s2) == 0x20, "Struct_14159fbf0_s2 layout");
 }
-extern "C" long long* std_string_assign_0d1b0(void* dst, const void* p, unsigned long long n);
-extern "C" void EmptyFunction_a6bb0(const void* file, int line);
-#define EH(x) try { x; } catch (...) { throw; }
+extern "C" long long* std_string_assign_0d1b0(void* dst, const void* p, unsigned long long n) throw(...);
+extern "C" void EmptyFunction_a6bb0(const void* file, int line) throw(...);
 namespace {
 // Struct_14159fcb0_strBuf_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14159fcb0_strBuf_2 {
@@ -179,31 +178,64 @@ bool FutBinaryFileC::valid() {
     return this->fptr != nullptr;
 }
 
+extern "C" void std_basic_string_Tidy_0cad0(void* string);  // 14010cad0: what the destructor of std::string does
+namespace {
+struct FileName {  // std::string
+    union {
+        char* text;
+        char inlineText[16];  // up to 15 characters
+    };
+    unsigned long long length;
+    unsigned long long capacity;
+
+    __forceinline FileName() {
+        length = 0;
+        capacity = 15;
+        inlineText[0] = 0;
+    }
+    ~FileName() { std_basic_string_Tidy_0cad0(this); }
+    __forceinline unsigned long long Length() const { return length; }
+    __forceinline char* Text() {
+        char* result = inlineText;
+        if (capacity >= 16)
+            result = text;
+        return result;
+    }
+    __forceinline const char* Text() const { return const_cast<FileName*>(this)->Text(); }
+    __forceinline void operator=(const FileName& other) {
+        if (this != &other)
+            std_string_assign_0d1b0(this, other.Text(), other.length);
+    }
+};
+static_assert(sizeof(FileName) == 0x20, "std::string layout");
+
+struct BinaryFileVtable {
+    const void* vtbl;
+    __forceinline BinaryFileVtable() : vtbl(vtbl_1418bde90) {}
+};
+struct BinaryFileConstructor : BinaryFileVtable {
+    FileName fileName;
+    FileName fileId;
+    void* file;
+
+    __forceinline BinaryFileConstructor(const FileName* id) {
+        fileId = *id;
+        FileName& name = fileId;
+        if (name.Length() != 8)
+            EmptyFunction_a6bb0(str_EBuildagentWorkF683c548f9575350Scripts_copy5, 30);
+        file = nullptr;
+        name.Text()[5] = '0';
+    }
+};
+}
+
 // sub_14159fbf0  name: FutBinaryFileC::FutBinaryFileC  // src: FO4_PDB (FutBinaryFileC::FutBinaryFileC, Diaphora partial match (Local affinity, ratio 0.737), agrees with candidate rank 1)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14159fbf0 -- FutBinaryFileC ctor: two std::string-like members (+8, +0x28), copy 2nd from `src`, assert length 8
 FutBinaryFileC* FutBinaryFileC::Construct_14159fbf0(char* a_fileId /* name src: FO4_PDB */) {
     SKD_FN(14159fbf0);
-  (*(void**)(this)) = vtbl_1418bde90;
-  this->unk18 = 0;
-  this->fileNameCapacity = 0xF;
-  this->fname = 0;
-  Struct_14159fbf0_s2* fileIdStr = (Struct_14159fbf0_s2*)&this->fileId;  // src: GUESS (medium) second string member at +0x28
-  fileIdStr->length = 0;
-  fileIdStr->capacity = 0xF;
-  *(char*)fileIdStr = 0;
-  if ((char*)fileIdStr != a_fileId) {
-    char* p = a_fileId;  // src: GUESS (medium) source data pointer, inline if short
-    if (0xF < ((Struct_14159fbf0_a_fileId*)a_fileId)->capacity) p = *(char**)a_fileId;
-    EH(std_string_assign_0d1b0(fileIdStr, p, ((Struct_14159fbf0_a_fileId*)a_fileId)->length));
-  }
-  if (fileIdStr->length != 8)
-    EH(EmptyFunction_a6bb0("e:\\buildagent\\work\\f683c548f9575350\\scripts\\_workspace\\code\\facegen\\binaryfile.cpp", 0x1E));
-  this->fptr = 0;
-  char* tailPtr = (char*)fileIdStr;  // src: GUESS (medium) data pointer of the +0x28 string, inline if short
-  if (0xF < (unsigned long long)fileIdStr->capacity) tailPtr = fileIdStr->tailPtr;
-  tailPtr[5] = 0x30;
-  return this;
+    ((BinaryFileConstructor*)this)->BinaryFileConstructor::BinaryFileConstructor((const FileName*)a_fileId);
+    return this;
 }
 
 // sub_14159fcb0  name: FutBinaryFileC::changeFileId  // src: LE_MAP (?changeFileId@FutBinaryFileC@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

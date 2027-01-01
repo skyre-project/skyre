@@ -16,7 +16,7 @@ struct CombatBehaviorDynamicConditionalNode {
     SKD_METHOD void* Enter();                           // sub_140870c60
     SKD_METHOD void Update();                           // sub_140870ce0
     SKD_METHOD void Abort();                            // sub_140870dd0
-    SKD_METHOD long long LoadGame(BGSLoadGameBuffer* ctx /* src: GUESS (low) */); // sub_140870e80
+    __declspec(noinline) void LoadGame(BGSLoadGameBuffer* ctx /* src: GUESS (low) */); // sub_140870e80
     static SKD_METHOD bool Validate(CombatBehaviorTreeNodeObjectBase* self /* src: GUESS (high) */); // sub_140870f50
     SKD_METHOD long long SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_140870e40
 

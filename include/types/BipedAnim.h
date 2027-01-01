@@ -42,8 +42,8 @@ struct BipedAnim {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BipedAnim* Construct(TESObjectREFR* ref /* src: GUESS (medium) */, Opaque_140217c10_owner__p* owner__p); // sub_140217c10
-    SKD_METHOD void Destruct();                         // sub_140217d30
-    SKD_METHOD void RemoveAllParts();                   // sub_140217e30
+    __declspec(noinline) void Destruct() noexcept;                         // sub_140217d30
+    __declspec(noinline) void RemoveAllParts();                   // sub_140217e30
     SKD_METHOD long long* GetShieldObject();            // sub_14021b950
     SKD_METHOD void Release();                          // sub_14021fcf0
     SKD_METHOD NiNode* CacheNodeByFixedKey(void* obj__p); // sub_140217d90

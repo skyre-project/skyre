@@ -19,6 +19,7 @@
 #include "types/Struct_140462800.h"
 #include <stdint.h>
 #include "types/TESObjectREFR.h"
+#include "procedure_name.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -58,11 +59,7 @@ extern "C" char DAT_1418cb608[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1431ec798[];
 extern "C" char DAT_1418cb808[];
-extern "C" char DAT_14184e274[];
 struct BSStringPool__Entry;
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(void* self);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 namespace {
 // Struct_140469c20_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140469c20_unk00 {
@@ -265,13 +262,7 @@ BGSProcedureFlee* BGSProcedureFlee::DeletingDtor(unsigned int flags) {
 // static
 void BGSProcedureFlee::InitSDM() {
     SKD_FN(140469890);
-    // retail keeps the temporary BSFixedString and the creator pointer in its own home slots ([rsp+0x40]/[rsp+0x48]);
-    // they were mis-modelled as two incoming pointer arguments (garbage from the caller -> boot host crash).
-    char* fixedStr = 0;  // src: GUESS (medium) BSFixedString temporary
-    char** fixedStrOut = &fixedStr;  // src: GUESS (medium) out-param address of fixedStr
-    char* fixedStrPtr = (char*)BSFixedString_ctor_b0f90(fixedStrOut, str_Flee);  // src: GUESS (low) returned string handle
-    BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureFleeParamTypes_ProcedureTypeName, fixedStrPtr);
-    BSFixedString_Release((clib::BSFixedString*)fixedStrOut);
+    SetProcedureName(BGSProcedureTyped_BGSProcedureBase_kProcedureFleeParamTypes_ProcedureTypeName, "Flee");
     static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureFleeParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_9);
 }
 

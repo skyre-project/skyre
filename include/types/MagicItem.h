@@ -221,7 +221,7 @@ struct MagicItem : public TESBoundObject, public TESFullName, public BGSKeywordF
     SKD_METHOD TESForm* GetAVEffect();                  // sub_140150aa0
     SKD_METHOD float CalculateTotalGoldValue(void* ctx /* src: GUESS (low) */); // sub_140151780
     SKD_METHOD char HasScript(unsigned long long apScript /* name src: FO4_PDB */);      // sub_140151510
-    SKD_METHOD void ClearEffects();                     // sub_140151700
+    __declspec(noinline) void ClearEffects();                     // sub_140151700
     SKD_METHOD void* GetUsageMonitorEffect();           // sub_140151990
     __declspec(noinline) void* GetCostliestEffectItem(unsigned arg /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */); // sub_140151a00
     SKD_METHOD unsigned GetLargestArea();               // sub_140151bd0

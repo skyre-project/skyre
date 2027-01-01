@@ -18,6 +18,7 @@
 #include <intrin.h>
 #include "types/IAITarget.h"
 #include "types/NiRefObject.h"
+#include "procedure_name.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -38,17 +39,8 @@ extern "C" void* BGSProcedureBase_ParameterArray_GetParam(void* self, unsigned i
 extern "C" void Actor_InitiateKeepAnEyeOnPackage(void* self, Actor* a, void* b, void* c);  // 140681560
 extern "C" char DAT_1418cd758[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(void* self);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" char DAT_1431ec870[];
 extern "C" char DAT_1418cd8b8[];
-namespace {
-struct KeepTemp {
-    char* p;
-    ~KeepTemp() { BSFixedString_Release((clib::BSFixedString*)this); }
-};
-}
 namespace {
 // Struct_140475f10_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140475f10_ref {
@@ -172,13 +164,7 @@ BGSProcedureKeepAnEyeOn* BGSProcedureKeepAnEyeOn::DeletingDtor(unsigned int flag
 // static
 void BGSProcedureKeepAnEyeOn::InitSDM() {
     SKD_FN(140475e30);
-    long long keepAnEyeOnName;  // src: GUESS (medium) string built from "KeepAnEyeOn"
-    {
-        KeepTemp keepTemp;  // src: GUESS (medium) temporary string holder, destroyed at scope end
-        keepAnEyeOnName = (long long)BSFixedString_ctor_b0f90((char**)&keepTemp, "KeepAnEyeOn");
-        BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureKeepAnEyeOnParamTypes_ProcedureTypeName, (char*)keepAnEyeOnName);
-    }
-    // Per-thread value read via the TEB thread-local array (gs:[0x58]); compared against the guard below.
+    SetProcedureName(BGSProcedureTyped_kProcedureKeepAnEyeOnParamTypes_ProcedureTypeName, "KeepAnEyeOn");
     static CalledProcedureCreator creator(BGSProcedureTyped_kProcedureKeepAnEyeOnParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_17);
 }
 

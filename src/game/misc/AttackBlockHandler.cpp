@@ -17,6 +17,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "types/UserEvents.h"
+#include "empty_fixed_string.h"
 #include "global_names.h"  // global names
 #include "types/BSHandleRefObject.h"
 #include "types/MagicItem.h"
@@ -134,16 +135,8 @@ extern "C" void* SpellAttack_QEventSource();  // 1407b4740
 extern "C" long long BSTEventSource_SpellAttack_Event_Notify(void* self, void* p);  // 1407b4500
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" char** ButtonEvent_Init(char* self, int deviceType, int buttonCode, float a4, float a5);  // 140cfb060
-extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void BSFixedString_Release_On_9fb30(void);  // 14179fb30
 extern "C" float DAT_1420b8898;
 extern "C" uint64_t DAT_143250750;
-extern "C" char* DAT_143250758;
-extern "C" int DAT_143250760;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct ButtonEvent_1407b20d0 {
     void** vtbl;
@@ -612,41 +605,31 @@ void AttackBlockHandler::CheckForDualAttackInput(void* a2__p, void* a3__p) {
     AttackBlockHandler* attackHandler = this;
     ButtonEvent_1407b20d0* buttonEvent = (ButtonEvent_1407b20d0*)a2__p;
     ButtonEvent* outEvent = (ButtonEvent*)a3__p;
-    if (AttackBlockHandler_CheckForDualAttackInput_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&AttackBlockHandler_CheckForDualAttackInput_guard);
-        if (AttackBlockHandler_CheckForDualAttackInput_guard == -1) {
-            {
-                void* emptyStr = InputEvent_QUserEvent_7eed0();
-                BSFixedString_ctor_b1040(&AttackBlockHandler_CheckForDualAttackInput_strFirstButtonEvent, emptyStr);
-            }
-            crt_atexit(BSFixedString_Release_On_9fb30);
-            crt_Init_thread_footer(&AttackBlockHandler_CheckForDualAttackInput_guard);
-        }
-    }
+    static StaticEmptyString firstButtonEvent;
 
     float val = buttonEvent->value;
     if (val != 0.0f && buttonEvent->duration == 0.0f) {
         if (AttackBlockHandler_CheckForDualAttackInput_uifirstButtonPressTime_S == 0) {
             AttackBlockHandler_CheckForDualAttackInput_uifirstButtonPressTime_S = GetTickCount();
             char** id = buttonEvent->GetControlID();
-            ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&AttackBlockHandler_CheckForDualAttackInput_strFirstButtonEvent, id);
+            ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&firstButtonEvent.data, id);
             char** emptyStr = (char**)InputEvent_QUserEvent_7eed0();
             ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&outEvent->userEvent, emptyStr);
             goto check_timer;
         }
         char** id = buttonEvent->GetControlID();
-        if (*id == AttackBlockHandler_CheckForDualAttackInput_strFirstButtonEvent) {
+        if (*id == firstButtonEvent.data) {
             goto check_timer;
         }
         attackHandler->dualAttackStartTime = GetTickCount();
         AttackBlockHandler_CheckForDualAttackInput_uifirstButtonPressTime_S = 0;
         char** emptyStr = (char**)InputEvent_QUserEvent_7eed0();
-        ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&AttackBlockHandler_CheckForDualAttackInput_strFirstButtonEvent, emptyStr);
+        ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&firstButtonEvent.data, emptyStr);
         goto check_timer;
     }
 
     if (AttackBlockHandler_CheckForDualAttackInput_uifirstButtonPressTime_S != 0) {
-        if ((val != 0.0f && fDualCastChordTime_Controls <= buttonEvent->duration && *buttonEvent->GetControlID() == AttackBlockHandler_CheckForDualAttackInput_strFirstButtonEvent) ||
+        if ((val != 0.0f && fDualCastChordTime_Controls <= buttonEvent->duration && *buttonEvent->GetControlID() == firstButtonEvent.data) ||
             (buttonEvent->value == 0.0f && buttonEvent->duration >= 0.0f)) {
             if (buttonEvent->value != 0.0f && buttonEvent->duration >= 0.0f) {
                 ButtonEvent_Init((char*)outEvent, buttonEvent->field_08, buttonEvent->field_20, buttonEvent->value, 0.0f);
@@ -655,7 +638,7 @@ void AttackBlockHandler::CheckForDualAttackInput(void* a2__p, void* a3__p) {
             }
             AttackBlockHandler_CheckForDualAttackInput_uifirstButtonPressTime_S = 0;
             char** emptyStr = (char**)InputEvent_QUserEvent_7eed0();
-            ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&AttackBlockHandler_CheckForDualAttackInput_strFirstButtonEvent, emptyStr);
+            ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&firstButtonEvent.data, emptyStr);
         }
     }
 

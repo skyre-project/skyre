@@ -56,14 +56,13 @@ struct Opaque_140217c10_owner__p;
 struct Obj;
 extern "C" void BIPOBJECT_Clear(void* p);  // 1402178d0
 extern "C" void __cdecl sub_14021e940(void* p);
-extern "C" void __cdecl BipedAnim_ReleaseResources(void* p);  // 14021ece0
+extern "C" void __cdecl BipedAnim_ReleaseResources(void* p) throw(...);  // 14021ece0
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" unsigned long long BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (__cdecl* ctor)(void*), void (__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" int DAT_14219e55c;
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
-#define CALL_EH(stmt) try { stmt; } catch (...) { throw; }
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
 extern "C" SpinLock DAT_1421a3f68;
 extern "C" char DAT_1431df320;
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer(void*, void*);  // 14017ebe0
@@ -264,11 +263,11 @@ BipedAnim* BipedAnim::Construct(TESObjectREFR* ref /* src: GUESS (medium) */, Op
 // sub_140217d30  name: BipedAnim::~BipedAnim  // src: LE_MAP (??1BipedAnim@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: BipedAnim::Dtor)
 // sub_140217d30 -- destructor body: run sub_140217e30(this) then destroy two arrays of 0x2a
 // 0x78-byte elements (this+0x13c0, this+0x10) with the CRT eh vector destructor iterator.
-void BipedAnim::Destruct() {
+void BipedAnim::Destruct() noexcept {
     SKD_FN(140217d30);
-    CALL_EH(this->RemoveAllParts());
-    CALL_EH(CRT_EHVectorDestructorIterator((char*)this->bufferedObjects, 0x78, 0x2a, BipedAnim_ReleaseResources));
-    CALL_EH(CRT_EHVectorDestructorIterator((char*)this->objects, 0x78, 0x2a, BipedAnim_ReleaseResources));
+    this->RemoveAllParts();
+    CRT_EHVectorDestructorIterator((char*)this->bufferedObjects, 0x78, 0x2a, BipedAnim_ReleaseResources);
+    CRT_EHVectorDestructorIterator((char*)this->objects, 0x78, 0x2a, BipedAnim_ReleaseResources);
 }
 
 // sub_140217e30  name: BipedAnim::RemoveAllParts  // src: COMMONLIB (CommonLibSSE-po3)

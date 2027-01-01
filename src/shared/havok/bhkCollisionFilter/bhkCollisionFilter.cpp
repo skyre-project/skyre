@@ -138,7 +138,7 @@ extern "C" unsigned char DAT_1433376c8_dummy_unused_guard;
 extern "C" unsigned int DAT_1433376c8;
 extern "C" unsigned char bhkCollisionFilter_CompareFilterInfo(bhkCollisionFilter* self, unsigned int infoA, unsigned int infoB);  // 14107c870
 extern "C" int dword_1433376C8;
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
+extern "C" void BSFixedString_Release(clib::BSFixedString* str) throw(...);  // 140eb1100
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" char DAT_1419e68c8[];
 extern "C" char DAT_1419e6908[];
@@ -146,7 +146,6 @@ extern "C" char DAT_1419e68e0[];
 extern "C" char DAT_1419e68b0[];
 extern "C" char DAT_141820b98[];
 extern "C" bhkCollisionFilter* DAT_1421a3e00;
-#define CALL1(x) try { x; } catch (...) { throw; }
 // Calls sub_14107c870 with (a1-0x10, a3->+0x2C, a4->+0x2C), stores the byte result to a2, returns a2.
 namespace {
 // Struct_14107c570_collidableA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -254,8 +253,8 @@ unsigned char* bhkCollisionFilter::isCollisionEnabled(unsigned char* result /* s
 // the in-place release path.
 bhkCollisionFilter* bhkCollisionFilter::DeletingDtor(unsigned flags /* src: GUESS (high) */) noexcept {
     SKD_FN(14107f300);
-    CALL1(CRT_EHVectorDestructorIterator(this->collisionBoneNames, 8, 0x20, (void (*)(void*))BSFixedString_Release));
-    CALL1(CRT_EHVectorDestructorIterator(this->collisionLayerNames, 8, 0x40, (void (*)(void*))BSFixedString_Release));
+    CRT_EHVectorDestructorIterator(this->collisionBoneNames, 8, 0x20, (void (*)(void*))BSFixedString_Release);
+    CRT_EHVectorDestructorIterator(this->collisionLayerNames, 8, 0x40, (void (*)(void*))BSFixedString_Release);
     bhkCollisionFilter_pInstance = 0;
     (*(void**)&static_cast<hkpRayCollidableFilter&>(*this)) = hkpRayCollidableFilter_vftable;
     (*(void**)&static_cast<hkpRayShapeCollectionFilter&>(*this)) = hkpRayShapeCollectionFilter_vftable;

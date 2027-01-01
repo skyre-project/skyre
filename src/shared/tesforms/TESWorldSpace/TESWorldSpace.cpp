@@ -2426,13 +2426,7 @@ void TESWorldSpace::SetFlagBit04(bool set) {
 // sub_140312140: lazy-init MM singleton, free this->[+0x350] (aligned=0), clear slot
 void TESWorldSpace::ReleaseLowResMaxHeightData() {
     SKD_FN(140312140);
-    Opaque_140312140_allocation* allocation = (Opaque_140312140_allocation*)(this->maxHeightData);  // src: GUESS (medium)
-    try {
-        // one-time init of the memory manager singleton before freeing
-        MemoryManager::Instance().Deallocate(allocation, 0);
-    } catch (...) {
-        throw;
-    }
+    FreeGameBlock(this->maxHeightData);
     this->maxHeightData = 0;
 }
 

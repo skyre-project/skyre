@@ -1,3 +1,4 @@
+#include "rw_lock_guard.h"
 #include "mem_context.h"
 struct TESObjectREFR;
 #include "mem_context.h"
@@ -149,6 +150,9 @@ struct TESObjectREFR;
 #include "types/hkpBvShape.h"
 #include "types/hkpShape.h"
 #include "skd_ints.h"
+#include "empty_fixed_string.h"
+#include "stack_visitor.h"
+#include "array_add_item.h"
 #include "global_names.h"  // global names
 #include "second_base.h"
 
@@ -331,16 +335,6 @@ static_assert(sizeof(Struct_1402ebd20_v62) == 0xC, "Struct_1402ebd20_v62 layout"
 }
 
 namespace {
-// Struct_1402f3330_boundObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402f3330_boundObj {
-    unsigned char _pad_0[0x30];
-    unsigned char unk30[0x58];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1402f3330_boundObj) == 0x90, "Struct_1402f3330_boundObj layout");
-}
-
-namespace {
 // Struct_1402f4a50_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402f4a50_list {
     int unk00;                          // 00
@@ -449,15 +443,6 @@ static_assert(sizeof(Struct_1402dfd50_ret) == 0x1B, "Struct_1402dfd50_ret layout
 }
 
 namespace {
-// Struct_1402e09d0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402e09d0_self {
-    unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
-};
-static_assert(sizeof(Struct_1402e09d0_self) == 0x48, "Struct_1402e09d0_self layout");
-}
-
-namespace {
 // Struct_1402e0a40_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402e0a40_buf {
     unsigned char _pad_0[0x1B];
@@ -515,15 +500,6 @@ struct Struct_1402e3d10_result {
     long long worldSpace;                   // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e3d10_result) == 0x130, "Struct_1402e3d10_result layout");
-}
-
-namespace {
-// Struct_1402e3fd0_base: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402e3fd0_base {
-    unsigned char _pad_0[0xF8];
-    long long unkF8;                    // F8
-};
-static_assert(sizeof(Struct_1402e3fd0_base) == 0x100, "Struct_1402e3fd0_base layout");
 }
 
 namespace { struct Struct_1402e40c0_effectData; }
@@ -674,16 +650,6 @@ static_assert(sizeof(Struct_1402f3b70_DAT_143230778) == 0xAE0, "Struct_1402f3b70
 }
 
 namespace {
-// Struct_1402fc5e0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402fc5e0_vtbl {
-    unsigned char _pad_0[0x38];
-    unsigned char unk38[0x18];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1402fc5e0_vtbl) == 0x58, "Struct_1402fc5e0_vtbl layout");
-}
-
-namespace {
 // Struct_1402fc9e0_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402fc9e0_record {
     unsigned char _pad_0[0x108];
@@ -701,15 +667,6 @@ struct Struct_1402fd220_unk10 {
     int unk58;                          // 58
 };
 static_assert(sizeof(Struct_1402fd220_unk10) == 0x5C, "Struct_1402fd220_unk10 layout");
-}
-
-namespace {
-// Struct_1402fd3f0_base: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402fd3f0_base {
-    unsigned char _pad_0[0x19D];
-    unsigned char unk19D;               // 19D
-};
-static_assert(sizeof(Struct_1402fd3f0_base) == 0x19E, "Struct_1402fd3f0_base layout");
 }
 
 namespace {
@@ -758,51 +715,12 @@ static_assert(sizeof(Struct_1403038c0_xform) == 0x24, "Struct_1403038c0_xform la
 }
 
 namespace {
-// Struct_140331740_container: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140331740_container {
-    unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    unsigned char _pad_28[0x8];
-    int unk30;                          // 30
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_140331740_container) == 0x38, "Struct_140331740_container layout");
-}
-
-namespace {
-// Struct_140333790_refTarget: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140333790_refTarget {
-    unsigned char _pad_0[0x158];
-    char* unk158;                       // 158
-};
-static_assert(sizeof(Struct_140333790_refTarget) == 0x160, "Struct_140333790_refTarget layout");
-}
-
-namespace {
-// Struct_140337fe0_debugBlock: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140337fe0_debugBlock {
-    unsigned char _pad_0[0x600];
-    char unk600;                        // 600
-};
-static_assert(sizeof(Struct_140337fe0_debugBlock) == 0x601, "Struct_140337fe0_debugBlock layout");
-}
-
-namespace {
 // Struct_1404420d0_object: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404420d0_object {
     unsigned char _pad_0[0x8];
     unsigned int _refCount;                 // 08  src: GUESS (low) (field of BSHandleRefObject)
 };
 static_assert(sizeof(Struct_1404420d0_object) == 0xC, "Struct_1404420d0_object layout");
-}
-
-namespace {
-// Struct_140481120_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140481120_objectReference {
-    unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140481120_objectReference) == 0x60, "Struct_140481120_objectReference layout");
 }
 
 namespace {
@@ -815,17 +733,6 @@ struct Struct_1405d54b0_owner {
     unsigned char _pad_161[0x3];
 };
 static_assert(sizeof(Struct_1405d54b0_owner) == 0x164, "Struct_1405d54b0_owner layout");
-}
-
-namespace {
-// Struct_1401d5580_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401d5580_table {
-    unsigned char _pad_0[0x4];
-    unsigned char unk04;                // 04
-    unsigned char _pad_5[0x3];
-    void* unk08;                        // 08
-};
-static_assert(sizeof(Struct_1401d5580_table) == 0x10, "Struct_1401d5580_table layout");
 }
 
 namespace {
@@ -990,43 +897,6 @@ struct Struct_140300cf0_target {
     unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140300cf0_target) == 0x30, "Struct_140300cf0_target layout");
-}
-
-namespace {
-// Struct_140399950_curForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140399950_curForm {
-    unsigned char _pad_0[0x14];
-    unsigned int unk14;                 // 14
-    unsigned char _pad_18[0x18];
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140399950_curForm) == 0x38, "Struct_140399950_curForm layout");
-}
-
-namespace {
-// Struct_140481120_anchor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140481120_anchor {
-    unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-};
-static_assert(sizeof(Struct_140481120_anchor) == 0xC, "Struct_140481120_anchor layout");
-}
-
-namespace {
-// Struct_140481120_execState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140481120_execState {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
-    void* unk28;                        // 28
-    unsigned char _pad_30[0x8];
-    unsigned int unk38;                 // 38
-    unsigned char _pad_3C[0x30];
-    unsigned char unk6C[0x41];          // 6C  src: SHAPE (embedded object: address only)
-    char unkAD;                         // AD
-    char unkAE;                         // AE
-    unsigned char _pad_AF[0x1];
-};
-static_assert(sizeof(Struct_140481120_execState) == 0xB0, "Struct_140481120_execState layout");
 }
 
 namespace {
@@ -1256,27 +1126,6 @@ static_assert(sizeof(Struct_1403038c0_handleList) == 0x10, "Struct_1403038c0_han
 }
 
 namespace {
-// Struct_1403340e0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403340e0_tls {
-    unsigned char _pad_0[0x600];
-    unsigned char systemOutput;               // 600  // src: LE_MAP (Script::m_bSystemOutput)
-    unsigned char _pad_601[0x7];
-};
-static_assert(sizeof(Struct_1403340e0_tls) == 0x608, "Struct_1403340e0_tls layout");
-}
-
-namespace {
-// Struct_14033a6f0_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14033a6f0_threadData {
-    unsigned char _pad_0[0x600];
-    char unk600;                        // 600
-    unsigned char _pad_601[0x1F];
-    void* unk620;                       // 620
-};
-static_assert(sizeof(Struct_14033a6f0_threadData) == 0x628, "Struct_14033a6f0_threadData layout");
-}
-
-namespace {
 // Struct_1405d54b0_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405d54b0_listHead {
     unsigned char _pad_0[0x8];
@@ -1304,17 +1153,6 @@ struct Struct_1402dfd50_tlsBlock {
     long long backgroundLoadingRef;                   // 5F8  // src: LE_MAP (TESObjectREFR::pBackgroundLoadingRef)
 };
 static_assert(sizeof(Struct_1402dfd50_tlsBlock) == 0x600, "Struct_1402dfd50_tlsBlock layout");
-}
-
-namespace {
-// Struct_1402e1020_cell: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402e1020_cell {
-    unsigned char _pad_0[0x40];
-    char unk40;                         // 40
-    unsigned char _pad_41[0xE7];
-    void* unk128;                       // 128
-};
-static_assert(sizeof(Struct_1402e1020_cell) == 0x130, "Struct_1402e1020_cell layout");
 }
 
 namespace {
@@ -1368,17 +1206,6 @@ struct Struct_1402eefc0_tlsCtx {
     void* backgroundLoadingRef;                       // 5F8  // src: LE_MAP (TESObjectREFR::pBackgroundLoadingRef)
 };
 static_assert(sizeof(Struct_1402eefc0_tlsCtx) == 0x600, "Struct_1402eefc0_tlsCtx layout");
-}
-
-namespace {
-// Struct_1402f0730_cell: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402f0730_cell {
-    unsigned char _pad_0[0x40];
-    unsigned char unk40;                // 40
-    unsigned char _pad_41[0xE7];
-    void* unk128;                       // 128
-};
-static_assert(sizeof(Struct_1402f0730_cell) == 0x130, "Struct_1402f0730_cell layout");
 }
 
 namespace {
@@ -1540,24 +1367,6 @@ static_assert(sizeof(Struct_1402f08d0_pooled) == 0x38, "Struct_1402f08d0_pooled 
 }
 
 namespace {
-// Struct_1403036a0_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403036a0_state {
-    unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    unsigned char _pad_38[0x10];
-    unsigned char unk48[0x10];          // 48
-    unsigned char unk58[0x10];          // 58
-    int unk68;                          // 68
-    int unk6C;                          // 6C
-    int unk70;                          // 70
-    int unk74;                          // 74
-    float unk78;                        // 78
-    unsigned char _pad_7C[0x4];
-};
-static_assert(sizeof(Struct_1403036a0_state) == 0x80, "Struct_1403036a0_state layout");
-}
-
-namespace {
 // Struct_1403038c0_cache: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403038c0_cache {
     unsigned char _pad_0[0x30];
@@ -1577,23 +1386,6 @@ struct Struct_1403038c0_cache {
 static_assert(sizeof(Struct_1403038c0_cache) == 0x80, "Struct_1403038c0_cache layout");
 }
 
-namespace {
-// Struct_140350a40_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140350a40_child {
-    unsigned char _pad_0[0x48];
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
-    unsigned int unk68;                 // 68
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_140350a40_child) == 0x70, "Struct_140350a40_child layout");
-}
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 struct BipedAnim;
 struct GarbageCollector;
@@ -2194,7 +1986,6 @@ extern "C" char DAT_1420bce08[];
 extern "C" float DAT_1417fde5c;
 extern "C" __declspec(align(16)) float DAT_141829450[4];
 extern "C" float DAT_1418215d8;
-extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_141828518[];
 extern "C" char vtbl_141828388[];
 extern "C" char vtbl_1418270b0[];
@@ -2506,11 +2297,7 @@ extern "C" void TaskQueueInterface_QueueHavokMotionChange(void* a, char* obj, un
 extern "C" void AnimationObjects_CheckEvent(void* self, void* wantId, void* a3);  // 1407d88f0
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" char* crt_strchr_a97e0(const char* str, int ch);  // 1415a97e0
-extern "C" void AtExit_BSFixedString_41290();  // 141741290
-extern "C" void* DAT_1421a3cb0;
-extern "C" int DAT_1421a3cb8;
 extern "C" void* DAT_1421a3d68;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct FixedStr {
@@ -2629,7 +2416,6 @@ struct RefGuard_140300640 {
 };
 }
 extern "C" void ExtraDataList_SetOwnership(void* p, TESForm* x);  // 14015fda0
-#define EHCALL(x) try { x; } catch (...) { throw; }
 extern "C" void BaseExtraList_GetExtraByType_0x5d(char* a);  // 1401713f0
 typedef void* (*sub_1401713f0_fn)(char*);
 extern "C" int Actor_GetFactionRank(long long*, long long, int);  // 14069d3c0
@@ -2787,7 +2573,6 @@ extern "C" void BoundAnimationData_GetRotationAtTime(void* clip, float time, flo
 extern "C" void NiQuaternion_multiply_49fa0(float* q1, float* q2);  // 140549fa0
 extern "C" unsigned char BSAnimationGraphManager_QueryAnimations(char* self, float f, void* a3, void* a4, int a5);  // 140bc1770
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
-extern "C" void* vtbl_1417efb40;
 extern "C" char* DAT_1431e09f0;
 extern "C" float DAT_1420cf010;
 extern "C" float DAT_1420cf014;
@@ -2841,7 +2626,7 @@ struct ScrapClipArray {
         arr.capacity = 0;
         BSTArrayBase_ctor((char*)&arr.size);
         void* functor[2];
-        functor[0] = &vtbl_1417efb40;
+        functor[0] = vtbl_1417efb40;
         functor[1] = &arr;
         BSTArrayBase_InitialReserve(&arr.size, (void***)functor, 0xA, 0x20);
     }
@@ -2869,6 +2654,7 @@ struct ScrapClipArray {
 extern "C" void* DAT_1432118e8;
 extern "C" unsigned char DAT_1432118f0;
 extern "C" void InventoryChanges_VisitWornItems(InventoryChanges* self, void* visitor);  // 140237300
+extern "C" void SKD_MAY_THROW(140237300)(InventoryChanges* self, void* visitor) throw(...);
 extern "C" char DAT_1418f91e0[];
 
 // sub_14017fcd0  name: TESObjectREFR::TrySet3D  // src: GUESS (confidence: medium) (tries referenceLock, calls virtual Set3Dnode, flag, unlocks; gives up when another thread holds it)
@@ -6554,7 +6340,7 @@ int TESObjectREFR::GetFormDetailedString(char* out, unsigned int size) {
 //   releasing the temp. Read the display scale (locked: sub_140ce3250/3510,
 //   sub_1401573e0(0x25), sub_1401648c0). If none and scale != ~1.0, create a
 //   pooled 0x38 ExtraTextDisplayData and attach it (sub_14017e0e0). Then apply
-//   (sub_140189740) or clear (sub_1401e8460). -2 EH frame.
+//   (sub_140189740) or clear (sub_1401e8460).
 long long TESObjectREFR::GetDisplayFullName() {
     SKD_FN(1402f08d0);
     // attached display data at this+0x70 (extraList)
@@ -7916,19 +7702,11 @@ long long TESObjectREFR::ProcessEvent(BSAnimationGraphEvent* event /* src: GUESS
         char* src = (char*)event->holder;
         unsigned int val = src ? *TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)src, &refHandle) : (BSUntypedPointerHandle_16_10_hNull);  // src: GUESS (low)
         void* sink = g_pBGSAnimSoundStateManager;  // src: GUESS (medium)
-        if (BSFixedString_QEmptyString_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
-            if (BSFixedString_QEmptyString_guard == -1) {
-                BSFixedString_ctor_b1040(&BSFixedString_QEmptyString_empty, reinterpret_cast<void* const*>(InputEvent_QUserEvent_7eed0()));
-                crt_atexit(AtExit_BSFixedString_41290);
-                crt_Init_thread_footer(&BSFixedString_QEmptyString_guard);
-            }
-        }
         EventPayload ev(
             reinterpret_cast<void* const*>(GetGlobal_f5030()),
             val,
             reinterpret_cast<void* const*>(InputEvent_QUserEvent_7eed0()),
-            &BSFixedString_QEmptyString_empty);
+            (void* const*)SharedEmptyString());
         SendEvent(sink, ev);
     } else if ((void*)event->tag.data == *(void**)&((FixedStrings*)FixedStrings_GetSingleton())->objectActivated) {
         TESObjectREFR_InitChildActivates(self, nullptr);
@@ -8079,23 +7857,17 @@ char TESObjectREFR::InitKFAnimation(BSFadeNode* node /* src: GUESS (low) */) {
 // sub_1402fd4f0  name: TESObjectREFR::PopulateGraphNodesToTarget  // src: COMMONLIB (vtable slot 0x4: bool PopulateGraphNodesToTarget(BSScrapArray<NiAVObject*>& a_nodes) override)
 // Finds/inserts an entry via sub_1402ebce0 and appends it into the nodes scrap array; returns 1 on success.
 char TESObjectREFR::PopulateGraphNodesToTarget(char* nodes__p /* src: GUESS (high) */) {
-    clib::BSScrapArray<void>* nodes = (clib::BSScrapArray<void>*)nodes__p;
     SKD_FN(1402fd4f0);
+    clib::BSScrapArray<void>* nodes = (clib::BSScrapArray<void>*)nodes__p;
     const WholeObject<TESObjectREFR, 0x38> self(this);  // called through the IAnimationGraphManagerHolder part at 38
-  try {
     NiNode* targetNode = TESObjectREFR_Get3D2(self);  // src: GUESS (high)
-    if (!targetNode)
-      return 0;
-    void* allocator[2];  // src: GUESS (medium)
-    allocator[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    allocator[1] = nodes;
-    unsigned index = BSTArrayBase_AddUninitialized(&nodes->size, allocator, nodes->capacity, 8);  // src: GUESS (high)
-    if (index != 0xFFFFFFFFu)
-      ((void**)nodes->data)[(uintptr_t)index] = targetNode;
-    return 1;
-  } catch (...) {
-    throw;
-  }
+    if (targetNode) {
+        unsigned index = array_add_item::AddUninitialized(nodes, 8);  // src: GUESS (high)
+        if (index != array_add_item::kNoMemory)
+            ((void**)nodes->data)[(uintptr_t)index] = targetNode;
+        return 1;
+    }
+    return 0;
 }
 
 // sub_1402fd630  name: TESObjectREFR::PostChangeAnimationManager  // src: COMMONLIB (vtable slot 0xd: void PostChangeAnimationManager(const BSTSmartPointer<BShkbAnimationGraph>& a_arg1, const BSTSmartPointer<BShkbAnimationGraph>& a_arg2) override)
@@ -8113,6 +7885,7 @@ long long TESObjectREFR::PostChangeAnimationManager(unsigned long long* graph1 /
     unsigned* handlePtr = TESObjectREFR_GetHandle_f60c0(self, &handle);  // src: GUESS (medium)
     return BGSSynchronizedAnimationManager_RemoveScenesContainingReference(manager, handlePtr);
 }
+extern "C" void SKD_MAY_THROW(140157020)(void* list, int type) throw(...);  // BaseExtraList::RemoveExtra
 
 // sub_1402fd6a0  name: TESObjectREFR::SetAnimationGraphManagerImpl  // src: COMMONLIB (vtable slot 0x3: bool SetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& a_in) override)
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -8120,19 +7893,13 @@ long long TESObjectREFR::PostChangeAnimationManager(unsigned long long* graph1 /
 bool TESObjectREFR::SetAnimationGraphManagerImpl(unsigned long long* manager /* src: GUESS (medium) */) {
     SKD_FN(1402fd6a0);
     const WholeObject<TESObjectREFR, 0x38> self(this);  // called through the IAnimationGraphManagerHolder part at 38
-    try {
-        if (*manager)
-            return ExtraDataList_SetAnimationGraphManager((char*)&self->extraList, manager) != 0;
-        BaseExtraList* rdi = (BaseExtraList*)&self->extraList;
-        char* lockObj = (char*)&self->extraList._lock;  // src: GUESS (confidence: medium)
-        BSReadWriteLock_LockForWrite(lockObj);
-        BaseExtraList_RemoveExtra(rdi, 0x10);
-        if (lockObj)
-            BSReadWriteLock_UnlockForWrite(lockObj);
+    if (!*manager) {
+        auto* list = &self->extraList;
+        rw_lock::WriteGuard guard(&list->_lock);
+        SKD_MAY_THROW(140157020)(list, 0x10);
         return true;
-    } catch (...) {
-        throw;
     }
+    return ExtraDataList_SetAnimationGraphManager((char*)&self->extraList, manager) != 0;
 }
 
 // sub_1402fd720  name: TESObjectREFR::GetAnimationGraphManagerImpl  // src: COMMONLIB (vtable slot 0x2: bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& a_out) const override)
@@ -8458,31 +8225,30 @@ int TESObjectREFR::GetOwnershipRank() {
     return ownerId == -1 ? fallbackId : ownerId;  // src: GUESS (low)
 }
 
+extern "C" bool SKD_MAY_THROW(14017ed00)(void* handle, void* reference) throw(...);  // BSPointerHandleManagerInterface::GetSmartPointer
+namespace {
+struct ReferenceOfHandle : refhandle::ReferencePointer {
+    __forceinline ReferenceOfHandle(unsigned int* handle) { SKD_MAY_THROW(14017ed00)(handle, this); }
+};
+}
+
 // sub_140300740  name: TESObjectREFR::SetOwner  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_140300740 -- reset/replace helper: sub_14015fda0(self+0x70, a); self->vfn[10](self, 0x40); r = sub_1401644b0(self+0x70);
 // tmp = null; k = DAT_14219e55c; sub_14017ed00(&k,&tmp); sub_140304ae0(r,&tmp); then if tmp: sub_14015fda0(tmp+0x70,0), tmp->vfn[10](tmp,0x40);
 // release tmp (rc at +0x28, when (new rc & 0x3ff)==0 call (tmp+0x20)->vfn[1]).
 void TESObjectREFR::SetOwner(TESForm* a /* src: GUESS (low) */) {
     SKD_FN(140300740);
-  ExtraDataList_SetOwnership(&this->extraList, a);
-  this->AddChange(0x40);  // class: GUESS (confidence: medium) (read, not recorded)
-  void* extraHandle = ((ExtraDataList*)((BaseExtraList*)&this->extraList))->GetTeleport();  // src: GUESS (low) -- handle from this->extraList
-  unsigned handleKey = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (low) -- global key for the lookup
-  char* resolvedRef = nullptr;  // src: GUESS (medium) -- out-param of the handle lookup
-  EHCALL(BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleKey, (long long*)&resolvedRef));
-  BSPointerHandle_AssignSmartPointer((unsigned*)extraHandle, (s64*)&resolvedRef);
-  Struct_140300740_owner* owner = (Struct_140300740_owner*)resolvedRef;  // src: GUESS (medium) -- copy of the resolved object
-  if (owner != nullptr) {
-    ExtraDataList_SetOwnership(&owner->extraList, nullptr);
-    EHCALL(((void (*)(void*, int))(*(const TESForm_vtbl**)owner)->AddChange)(owner, 0x40));
-  }
-  if (owner != nullptr) {
-    Struct_140300740_handleRefObj* handleRefObj = (Struct_140300740_handleRefObj*)&owner->handleRefObject;  // src: GUESS (medium) -- BSHandleRefObject base at +0x20
-    long newRefCount = _InterlockedExchangeAdd((volatile long*)&handleRefObj->_refCount, -1) - 1;  // src: GUESS (medium) -- refcount after decrement
-    if ((newRefCount & 0x3ff) == 0) {
-      EHCALL(((void (*)(void*))(*(const NiRefObject_vtbl**)handleRefObj)->DeleteThis)(handleRefObj));  // class: GUESS (confidence: high) (read, not recorded)
+    ExtraDataList_SetOwnership(&this->extraList, a);
+    this->AddChange(0x40);
+    void* const teleport = ((ExtraDataList*)&this->extraList)->GetTeleport();
+    unsigned int handle = BSUntypedPointerHandle_16_10_hNull;
+    ReferenceOfHandle otherDoor(&handle);
+    BSPointerHandle_AssignSmartPointer((unsigned*)teleport, (s64*)&otherDoor);
+    TESObjectREFR* const door = otherDoor.object;
+    if (door) {
+        ExtraDataList_SetOwnership(&door->extraList, nullptr);
+        ((void (*)(void*, int))(*(const TESForm_vtbl**)door)->AddChange)(door, 0x40);
     }
-  }
 }
 
 // sub_140300cc0  name: TESObjectREFR::GetActorCause  // src: COMMONLIB (vtable slot 0x51: virtual ActorCause* GetActorCause() const)
@@ -8502,7 +8268,7 @@ long long TESObjectREFR::GetActorCause() {
 //   releasing the temp), the linked object (p1+0x40 type gate), sub_140300ab0,
 //   or the container (p1+0x60 -> sub_1402be530). With a result, compares to the
 //   candidate's current (p2[8]), ownership vf[0x7c8] + detection ranges, and the
-//   player special-case. -2 EH frame (handle temp). Returns a byte.
+//   player special-case. Returns a byte.
 unsigned char TESObjectREFR::IsAnOwner(long long* candidate /* src: GUESS (medium) */, char checkOwnership /* src: GUESS (medium) */, unsigned char defaultResult /* src: GUESS (medium) */) {
     SKD_FN(140300cf0);
     TESFaction* owner = (TESFaction*)((ExtraDataList*)((TESObjectREFR*)&this->extraList))->GetOwner();  // src: GUESS (medium)
@@ -8793,7 +8559,6 @@ void TESObjectREFR::SetDroppedItemData(TESObjectREFR* child /* src: GUESS (mediu
   }
 }
 
-
 // sub_1404420d0  name: TESObjectREFR::ClearRememberedPositions  // src: GUESS (confidence: low) (every record of a global list that belongs to this reference gets the empty handle and the zero point)
 // Walks a global list of {reference handle, position} records and empties those that belong to this reference. A record only
 // counts if its handle is still valid.
@@ -8922,18 +8687,10 @@ bool TESObjectREFR::HasCollidableBody() {
 
 // sub_1405d5b30  name: TESObjectREFR::UnloadWornItemEnchants  // src: GUESS (confidence: medium) (builds an UnloadWornItemEnchantsVisitor, fetches the ref's inventory changes, and dispatches the vis)
 // sub_1405d5b30: build UnloadWornItemEnchantsVisitor on stack, fetch target via sub_14022b2c0, and if non-null dispatch it through sub_140237300.
-unsigned long long TESObjectREFR::UnloadWornItemEnchants() {
+void TESObjectREFR::UnloadWornItemEnchants() {
     SKD_FN(1405d5b30);
-    struct Visitor { void* vt; };
-    Visitor visitor;  // src: GUESS (high) (UnloadWornItemEnchantsVisitor on stack)
-    visitor.vt = UnloadWornItemEnchantsVisitor_vftable;
-    try {
-        // Target lookup; a null result means there is nothing to unload.
-        unsigned long long inventoryChanges = ((unsigned long long (*)(char* a))TESObjectREFR_GetInventoryChanges)((char*)this);  // src: GUESS (medium) (result is passed on as the InventoryChanges this)
-        if (!inventoryChanges)
-            return inventoryChanges;  // src: GUESS (low)
-        return ((unsigned long long(*)(char**, void*))InventoryChanges_VisitWornItems)((char**)inventoryChanges, &visitor);
-    } catch (...) {
-        throw;
-    }
+    stack_visitor::ItemChangeVisitor visitor(UnloadWornItemEnchantsVisitor_vftable);
+    InventoryChanges* inventoryChanges = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)this);  // src: GUESS (medium)
+    if (inventoryChanges)
+        SKD_MAY_THROW(140237300)(inventoryChanges, &visitor);
 }

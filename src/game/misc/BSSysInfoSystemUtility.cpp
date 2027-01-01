@@ -1,19 +1,13 @@
 // BSSysInfoSystemUtility: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSSysInfoSystemUtility.h
 #include "types/BSSysInfoSystemUtility.h"
+#include "function_static.h"
 #include "global_names.h"  // global names
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141b52458[];
 extern "C" char vtbl_141b52458[];
-extern "C" extern __declspec(thread) int _Init_thread_epoch;
-extern "C" void __cdecl _Init_thread_header(int* guard);
-extern "C" void __cdecl _Init_thread_footer(int* guard);
-extern "C" void __cdecl _Init_thread_abort(int* guard);
-extern "C" int atexit(void(__cdecl*)(void));
-extern "C" void BSSysInfoSystemUtility_ctor_9e290(void* obj);
-extern "C" void dtor_1417c7490(void);
-extern "C" extern char DAT_143699e80[];
-extern "C" extern int DAT_143699ed0;
+extern "C" void BSSysInfoSystemUtility_ctor_9e290(void* obj) throw(...);  // 14159e290
+extern "C" void BSSysInfoSystemUtility_ctor_9e050(void* obj);  // 14159e050: the destructor
 
 // sub_14159e2b0  name: BSSysInfoSystemUtility::`scalar deleting destructor'  // src: FO4_PDB (BSSysInfoSystemUtility::`scalar deleting destructor', vtable sim 0.73)
 // sub_14159e2b0: scalar deleting dtor for BSSysInfoSystemUtility (vtable 0x141b52458); frees 0x50-byte object when bit0 of flags set.
@@ -38,20 +32,6 @@ void BSSysInfoSystemUtility::Construct_14159e050() {
 // static
 BSSysInfoSystemUtility* BSSysInfoSystemUtility::QInstance() {
     SKD_FN(14159dfc0);
-    BSSysInfoSystemUtility* inst = (BSSysInfoSystemUtility*)g_BSSysInfoSystemUtility;  // src: GUESS (medium) (singleton object held in the static slot)
-    if (BSSysInfoSystemUtility_QInstance_guard > _Init_thread_epoch) {
-        _Init_thread_header(&BSSysInfoSystemUtility_QInstance_guard);
-        if (BSSysInfoSystemUtility_QInstance_guard == -1) {
-            try {
-                BSSysInfoSystemUtility_ctor_9e290(inst);
-                atexit(dtor_1417c7490);
-            } catch (...) {
-                _Init_thread_abort(&BSSysInfoSystemUtility_QInstance_guard);
-                throw;
-            }
-            _Init_thread_footer(&BSSysInfoSystemUtility_QInstance_guard);
-            return inst;
-        }
-    }
-    return inst;
+    static StaticObject<0x50, BSSysInfoSystemUtility_ctor_9e290, BSSysInfoSystemUtility_ctor_9e050> utility;
+    return (BSSysInfoSystemUtility*)&utility;
 }

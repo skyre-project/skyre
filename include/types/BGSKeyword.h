@@ -96,7 +96,7 @@ struct BGSKeyword : public TESForm {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSKeyword* Construct();                 // sub_140391f50
-    __declspec(noinline) void** Destruct();                       // sub_140391fa0
+    __declspec(noinline) void** Destruct() noexcept;              // sub_140391fa0
     __declspec(noinline) BGSKeyword* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140392150
     SKD_METHOD char* GetFormEditorID_14029e710();       // sub_14029e710
 };

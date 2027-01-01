@@ -18,6 +18,7 @@
 #include "types/Struct_1405614a0.h"
 #include "types/ScriptEventSourceHolder.h"
 #include "types/HighProcessData.h"
+#include "array_add_item.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
 #include "types/CombatArea.h"
@@ -410,8 +411,6 @@ struct Struct_140563ef0_self {
 };
 static_assert(sizeof(Struct_140563ef0_self) == 0x98, "Struct_140563ef0_self layout");
 }
-extern "C" char vtbl_1417e16e8[];
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
 
 // sub_140560f10  name: CombatController::CallState  // src: GUESS (confidence: medium) (passes on the field at that offset; nothing else happens)
 long long CombatController::CallState() {
@@ -776,19 +775,12 @@ void CombatController::RemoveCombatArea(void* key__p) {
 // sub_140563ef0 -- append NiPointer to array at this+0x80 (grow via functor), AddRef
 void CombatController::AddCombatArea(CombatAreaStandard* obj) {
     SKD_FN(140563ef0);
-    Struct_140563ef0_self* self = (Struct_140563ef0_self*)this;
-    struct {
-        void* vt;
-        void* a;
-    } fn = {vtbl_1417e16e8, (char*)&self->areas};
-    unsigned i;
-    try {
-        i = BSTArrayBase_AddUninitialized(&self->currentArea, &fn, self->areaCapacity, 8);
-    } catch (...) { throw; }
-    // 0xFFFFFFFF means the grow/append call failed; nothing is stored or ref-counted then
-    if (i != 0xFFFFFFFFu) {
-        (((char**)self->areas))[i] = (char*)obj;
-        if (obj) _InterlockedIncrement((long*)&obj->_refCount);
+    clib::BSTArray<CombatAreaStandard*>* array = (clib::BSTArray<CombatAreaStandard*>*)&((Struct_140563ef0_self*)this)->areas;
+    unsigned index = array_add_item::AddUninitialized(array);
+    if (index != array_add_item::kNoMemory) {
+        array->items[index] = obj;
+        if (obj)
+            _InterlockedIncrement((long*)&obj->_refCount);
     }
 }
 

@@ -12,7 +12,7 @@ struct ActorValueStorage {
     SKD_METHOD void ClearBaseValues();                  // sub_1406e3430
     SKD_METHOD char* GetModifiers(char key /* src: GUESS (medium) */); // sub_1406e3500
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* ctx /* src: GUESS (low) */); // sub_1406e3d00
-    SKD_METHOD void* Construct_1406e2b60();             // sub_1406e2b60
+    __declspec(noinline) void* Construct_1406e2b60();             // sub_1406e2b60
     SKD_METHOD float GetBaseActorValue(char key /* src: GUESS (medium) */); // sub_1406e2d40
     SKD_METHOD bool GetBaseValueAt(char index /* src: GUESS (medium) */, float* outValue /* src: GUESS (high) */); // sub_1406e2de0
     SKD_METHOD long long DestroySubobjects();           // sub_1406e2bc0

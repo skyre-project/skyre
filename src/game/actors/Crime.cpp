@@ -40,15 +40,15 @@ struct Struct_1407b6cb0_subobj28 {
 };
 static_assert(sizeof(Struct_1407b6cb0_subobj28) == 0x18, "Struct_1407b6cb0_subobj28 layout");
 }
-extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
-extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
+extern "C" char* BSTArrayBase_ctor(void* a) throw(...);  // 140ce0970
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a) throw(...);  // 140ce0cb0
 extern "C" unsigned int* BSReadWriteLock_ctor(void* p);  // 140ce3230
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" char* DAT_1421a05d0;
 extern "C" unsigned DAT_14324430c;
-extern "C" int Calendar_GetYear(Calendar*);
-extern "C" unsigned Calendar_GetMonth(Calendar*);  // 140645fa0
-extern "C" char Calendar_GetDay(Calendar*);  // 140645fc0
+extern "C" int Calendar_GetYear(Calendar*) throw(...);
+extern "C" unsigned Calendar_GetMonth(Calendar*) throw(...);  // 140645fa0
+extern "C" char Calendar_GetDay(Calendar*) throw(...);  // 140645fc0
 BSA33_DEFINE_LOCKG(LockG, BSReadWriteLock_LockForRead, BSReadWriteLock_UnlockForRead)
 namespace {
 // Struct_1407b7210_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -282,45 +282,92 @@ Struct_1407b6cb0* Crime::Construct_1407b6cb0() {
     return self;
 }
 
+extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
+extern "C" void BSTArray_dtor_855f0(void*);  // 1402855f0: the destructor of the array of handles
+namespace {
+struct CrimeHandle {
+    unsigned value;
+    __forceinline CrimeHandle() : value(0) {}
+};
+struct WitnessAllocator {
+    void* data;
+    unsigned capacity;
+    __forceinline WitnessAllocator() { BSTArrayHeapAllocator_ctor(this); }
+    ~WitnessAllocator() { BSTArrayHeapAllocator_dtor(this); }
+};
+struct WitnessArrayParts : WitnessAllocator {
+    unsigned size;
+    unsigned pad14;
+    __forceinline WitnessArrayParts() { BSTArrayBase_ctor(&size); }
+};
+struct WitnessArray : WitnessArrayParts {
+    __forceinline WitnessArray() {}
+    ~WitnessArray() { BSTArray_dtor_855f0(this); }
+};
+struct CrimeTime {
+    float value;
+    __forceinline CrimeTime() : value(-3.402823466e+38f) {}  // never
+};
+struct WitnessLock {
+    unsigned char lock[8];
+    __forceinline WitnessLock() { BSReadWriteLock_ctor(this); }
+};
+
+struct CrimeConstructor {
+    unsigned refCount;
+    unsigned crimeType;
+    CrimeHandle crimeTargetHandle;
+    CrimeHandle criminalHandle;
+    char reported;
+    void* objectStolen;
+    unsigned numberStolen;
+    WitnessArray witnesses;
+    void* ownership;
+    unsigned crimeNumber;
+    char guardResponded;
+    unsigned crimeStamp;
+    CrimeTime crimeTime;
+    unsigned crimeGoldAdded;
+    void* crimeFaction;
+    char cannotRemove;
+    unsigned short numberComments;
+    WitnessLock witnessLock;
+
+    __forceinline CrimeConstructor(unsigned type, const unsigned& target, const unsigned& criminal, void* stolen, unsigned stolenCount, void* owner) {
+        crimeType = type;
+        refCount = 0;
+        criminalHandle.value = criminal;
+        crimeTargetHandle.value = target;
+        reported = 0;
+        objectStolen = stolen;
+        numberStolen = stolenCount;
+        ownership = owner;
+        ProcessLists* const processLists = ProcessLists_pInstance;
+        const int number = processLists->nextCrimeNumber;
+        processLists->nextCrimeNumber = number + 1;
+        crimeNumber = number;
+        guardResponded = 0;
+        crimeGoldAdded = 0;
+        crimeFaction = nullptr;
+        Calendar* const calendar = (Calendar*)Calendar_pInstance;
+        // the year, then 4 bits for the month, then 9 bits for the day
+        crimeStamp = ((Calendar_GetYear(calendar) << 4 | Calendar_GetMonth(calendar)) << 9) | Calendar_GetDay(calendar);
+        crimeTime.value = *(float*)&AITimer_fTimer;
+        cannotRemove = 0;
+        numberComments = 0;
+    }
+};
+static_assert(offsetof(CrimeConstructor, witnesses) == 0x28 && offsetof(CrimeConstructor, witnessLock) == 0x6C, "Crime layout");
+}
+
 // sub_1407b6d60  name: Crime::Crime  // src: LE_MAP (??0Crime@@QAE@W4CRIME_TYPE@PackageNS@@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BA@$09@@@@V?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BA@$09@@@@PAVTESBoundObject@@HPAVTESForm@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1407b6d60 -- record constructor: zero the head, construct the sub-objects at +0x28 / +0x38 /
 // +0x6c, fill identity fields from the arguments, take a sequence number from DAT_14219e570+0x18,
 // and pack a flags dword at +0x50 from three queries on DAT_1421a05d0.
 unsigned* Crime::Construct_1407b6d60(unsigned id /* src: GUESS (medium) record id */, unsigned* criminalHandle /* src: GUESS (low) first identity source */, unsigned* victimHandle /* src: GUESS (low) second identity source */, TESObjectWEAP* stolenObject /* src: GUESS (low) stored pointer */, unsigned crimeKind /* src: GUESS (low) stored dword */, void* ownerRecord /* src: GUESS (low) stored pointer */) {
     SKD_FN(1407b6d60);
-    Crime* self = (Crime*)this;
-    (*(unsigned long long*)&self->crimeTargetHandle) = 0;
-    try {
-        ((void (*)(void*))BSTArrayHeapAllocator_ctor)((unsigned*)self + 10);
-    } catch (...) { throw; }
-    try {
-        ((void (*)(void*))BSTArrayBase_ctor)((unsigned*)self + 0xe);
-    } catch (...) { throw; }
-    ((unsigned*)self)[0x15] = 0xff7fffff;  // float -FLT_MAX bit pattern as an initial sentinel
-    ((void (*)(void*))BSReadWriteLock_ctor)((unsigned*)self + 0x1b);
-    ((unsigned*)self)[1] = id;
-    ((unsigned*)self)[0] = 0;
-    ((unsigned*)self)[3] = *victimHandle;
-    *(unsigned int*)&(*(unsigned long long*)&self->crimeTargetHandle) = *criminalHandle;
-    self->reported = 0;
-    self->objectStolen = stolenObject;
-    ((unsigned*)self)[8] = crimeKind;
-    self->ownership = ownerRecord;
-    int seqNum = (ProcessLists_pInstance->nextCrimeNumber);  // src: GUESS (medium) sequence number from global counter
-    ProcessLists_pInstance->nextCrimeNumber = seqNum + 1;
-    ((unsigned*)self)[0x12] = seqNum;
-    self->guardResponded = 0;
-    ((unsigned*)self)[0x16] = 0;
-    self->crimeFaction = 0;
-    Calendar* queryObj = (Calendar*)Calendar_pInstance;  // src: GUESS (medium) query target for the flag packing below
-    int stateA = Calendar_GetYear(queryObj);  // src: GUESS (low) first query result
-    unsigned stateB = Calendar_GetMonth(queryObj);  // src: GUESS (low) second query result
-    char stateC = Calendar_GetDay(queryObj);  // src: GUESS (low) third query result
-    ((unsigned*)self)[0x14] = (int)stateC | ((stateB | (stateA << 4)) << 9);
-    ((unsigned*)self)[0x15] = AITimer_fTimer;
-    self->cannotRemove = 0;
-    self->numberComments = 0;
-    return (unsigned*)self;
+    ((CrimeConstructor*)this)->CrimeConstructor::CrimeConstructor(id, *criminalHandle, *victimHandle, stolenObject, crimeKind, ownerRecord);
+    return (unsigned*)this;
 }
 
 // sub_1407b7180  name: Crime::DoesActorKnowaboutCrime  // src: FO4_PDB (order: between 1407b6e80 and 1407b7e30; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 124, here 135)

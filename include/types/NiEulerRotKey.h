@@ -13,7 +13,7 @@ struct NiEulerRotKey {
     static SKD_METHOD void Interpolate(float x /* src: GUESS (medium) evaluation time */, char* track /* src: GUESS (medium) */, void* a3__p, float* quat /* src: GUESS (high) */); // sub_140f6e150
     static SKD_METHOD bool Equal(void* key0__p, void* key1__p); // sub_140f6e310
     SKD_METHOD __int64 CleanUp();                       // sub_140f6e4c0
-    static SKD_METHOD void DeleteArray(char* elements /* src: GUESS (medium) */); // sub_140f6dfa0
+    static __declspec(noinline) void DeleteArray(char* elements /* src: GUESS (medium) */); // sub_140f6dfa0
     static SKD_METHOD __int64 FillDerivedVals(void* self__p); // sub_140f6e440
     SKD_METHOD long long ReplaceKeys(unsigned char slot /* src: GUESS (medium) */, int value /* src: GUESS (low) */, void* newPtr__p); // sub_140f6e540
     static __declspec(noinline) void* CreateArray(unsigned int count /* src: GUESS (high) */); // sub_140f6dee0

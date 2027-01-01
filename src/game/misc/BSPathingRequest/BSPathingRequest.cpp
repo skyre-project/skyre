@@ -11,6 +11,7 @@
 #include "types/BSPathingStreamRead.h"
 #include "types/IDebugText.h"
 #include <windows.h>
+#include "null_movement_objects.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -69,15 +70,6 @@ struct Struct_1411cbe20_obj {
     int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411cbe20_obj) == 0xC, "Struct_1411cbe20_obj layout");
-}
-
-namespace {
-// Struct_1411cbe20_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411cbe20_old {
-    unsigned char _pad_0[0x8];
-    int unk08;  // 08
-};
-static_assert(sizeof(Struct_1411cbe20_old) == 0xC, "Struct_1411cbe20_old layout");
 }
 
 namespace {
@@ -225,14 +217,6 @@ struct Rec;
 extern "C" void MovementActorAvoidanceParameters_SetActorAvoidanceType(void*, int);
 extern "C" void MovementActorAvoidanceParameters_AddActor(void*, int);
 extern "C" char* BSPathingLocation_GetCell(void* obj /* src: GUESS (low) */);
-extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_143350940;
-extern "C" long long DAT_143350938;
-extern "C" char DAT_141abd2d8[];
-extern "C" void sub_1417b5d40(void);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
 
 // sub_1411cb830  name: BSPathingRequest::BSPathingRequest  // src: FO4_PDB (BSPathingRequest::BSPathingRequest, grow rv6 G1)
 // sub_1411cb830 -- BSPathingRequest::BSPathingRequest(): refcount 0 + vtable, start location
@@ -586,13 +570,5 @@ bool BSPathingRequest::IsValid() {
 // static
 long long* BSPathingRequest::GetSingleton() {
     SKD_FN(1411cc020);
-    if (BSPathBuilder_GetNullPathTracker_guard <= *(int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x2a08))
-        return &g_NullPathBuilderTracker;
-    crt_Init_thread_header(&BSPathBuilder_GetNullPathTracker_guard);
-    if (BSPathBuilder_GetNullPathTracker_guard != -1)
-        return &g_NullPathBuilderTracker;
-    g_NullPathBuilderTracker = (long long)NullPathBuilderTracker_vftable;
-    crt_atexit(sub_1417b5d40);
-    crt_Init_thread_footer(&BSPathBuilder_GetNullPathTracker_guard);
-    return &g_NullPathBuilderTracker;
+    return (long long*)GetNullPathBuilderTracker();
 }

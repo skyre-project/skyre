@@ -579,20 +579,26 @@ void* LockpickingMenu::PostDisplay_14094d580() {
     return allocResult;  // src: GUESS (low)
 }
 
+extern "C" void SKD_MAY_THROW(141169b40)(void* ui, void** menu, int depth) throw(...);  // UI::GetTopMenu
+extern "C" void SKD_MAY_THROW(140cf3250)(void* menu) throw(...);                         // RefCountImpl::Release
+namespace {
+struct MenuPointer {  // GPtr<IMenu>
+    void* object;
+    __forceinline MenuPointer() : object(nullptr) {}
+    __forceinline ~MenuPointer() {
+        if (object)
+            SKD_MAY_THROW(140cf3250)(object);
+    }
+};
+}
+
 // sub_14094d5d0  name: LockpickingMenu::ProcessEvent  // src: COMMONLIB (vtable slot 0x1: BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent* a_event, BSTEventSource<MenuOpenCloseEvent>* a_eventSource) override)
 // sub_14094d5d0: query global manager for object; flag if it equals this-0x40; release it; return 0.
 BSEventNotifyControl LockpickingMenu::ProcessEvent(const MenuOpenCloseEvent* a_event, BSTEventSourceT<MenuOpenCloseEvent>* a_eventSource) {
     SKD_FN(14094d5d0);
-    Opaque_14094d5d0_queried* queried = 0;  // src: GUESS (medium)
-    try {
-        UI_GetTopMenu(UI_pInstance, (void**)&queried, 6);
-        // flag is set when the queried object is the one at self-0x40
-        *(unsigned char*)&this->isTopMenu = ((char*)queried == (char*)this);
-        if (queried)
-            RefCountImpl_Release(queried);
-    } catch (...) {
-        throw;
-    }
+    MenuPointer topMenu;
+    SKD_MAY_THROW(141169b40)(UI_pInstance, &topMenu.object, 6);
+    this->isTopMenu = topMenu.object == this;
     return BSEventNotifyControl::kContinue;
 }
 

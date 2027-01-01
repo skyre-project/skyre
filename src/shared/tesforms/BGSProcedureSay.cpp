@@ -17,6 +17,7 @@
 #include "types/BGSProcedureSay.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "procedure_name.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -97,9 +98,7 @@ extern "C" char DAT_1418cfb80[];
 struct Opaque_140483380_creator;
 // Opaque_140483380_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140483380_key;
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* fs);  // 140eb1100
-extern "C" void BSFixedString_MoveAssign(void* dst, void* src);  // 140eb1250
 extern "C" char DAT_1431ec920[];
 extern "C" char DAT_1418cfce0[];
 namespace {
@@ -238,12 +237,6 @@ BGSProcedureSay* BGSProcedureSay::DeletingDtor(unsigned int shouldFree /* src: G
 // static
 void BGSProcedureSay::InitSDM() {
     SKD_FN(140483380);
-    {
-        FS fsKey;  // src: GUESS (medium) (temporary BSFixedString, released at scope exit)
-        Opaque_140483380_key* key = (Opaque_140483380_key*)BSFixedString_ctor_b0f90(&fsKey, "Say");  // src: GUESS (high) (BSFixedString built from "Say")
-        BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureSayParamTypes_ProcedureTypeName, key);
-    }
-    // per-thread base pointer, used for the once-guard check below
-    // once-guard: only the thread that flips the guard to -1 performs registration
+    SetProcedureName(BGSProcedureTyped_BGSProcedureBase_kProcedureSayParamTypes_ProcedureTypeName, "Say");
     static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureSayParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_23);
 }

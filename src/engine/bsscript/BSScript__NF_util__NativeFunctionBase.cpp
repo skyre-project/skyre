@@ -8,6 +8,7 @@
 #include "types/SkyrimScript__Logger.h"
 #include <new>
 #include "skd_ints.h"
+#include "empty_fixed_string.h"
 #include "global_names.h"  // global names
 #include "types/BSScript__Stack.h"
 #include "array_element.h"
@@ -53,15 +54,8 @@ struct BSStringPool__Entry;
 struct Opaque_1414a9fc0_docSrc;
 extern "C" void** BSScript_GetEmptyParamInfo();  // 1414aa440
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_1421a3cb8;
-extern "C" void* DAT_1421a3cb0;
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_BSFixedString_41290();  // 141741290
 struct Variant;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void BSScript_FormatError_9ab10(long long a1, const char* a2, int a3, char* a4, unsigned BufferCount);  // 14149ab10
@@ -186,15 +180,7 @@ unsigned int BSScript__NF_util__NativeFunctionBase::GetVarName(unsigned int auiI
             src = (char**)BSScript_GetEmptyParamInfo();
     } else {
         // Lazy init of the shared empty BSFixedString, guarded by DAT_1421a3cb8.
-        if (BSFixedString_QEmptyString_guard > *(int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2A08)) {
-            crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
-            if (BSFixedString_QEmptyString_guard == -1) {
-                BSFixedString_ctor_b1040(&BSFixedString_QEmptyString_empty, (void* const*)InputEvent_QUserEvent_7eed0());
-                crt_atexit(AtExit_BSFixedString_41290);
-                crt_Init_thread_footer(&BSFixedString_QEmptyString_guard);
-            }
-        }
-        src = (char**)&BSFixedString_QEmptyString_empty;
+        src = SharedEmptyString();
     }
     BSFixedString_assign_b11e0(arsVariableName, src);
     return inRange;

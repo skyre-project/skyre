@@ -12,9 +12,5 @@ extern "C" void EmptyFunction_cb920(void*, void*) throw(...);
 __int64 SkyrimScript__EntryTable::Destruct_1409cae20() noexcept {
     SKD_FN(1409cae20);
     SkyrimScript__EntryTable* rcx = this;
-    try {
-        return ReleaseRefCountedEntries_ca390(&rcx->unk08, ((char*)&EmptyFunction_cb920), true);
-    } catch (...) {
-        throw;
-    }
+    return ReleaseRefCountedEntries_ca390(&rcx->unk08, ((char*)&EmptyFunction_cb920), true);
 }

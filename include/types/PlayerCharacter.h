@@ -852,7 +852,7 @@ struct PlayerCharacter : public Character {
     SKD_METHOD void ResetMagicCastSound();              // sub_140754980
     SKD_METHOD unsigned* GetRecentActionObject(unsigned* result); // sub_140756cb0
     SKD_METHOD void AddPlayerAction(int aeAction /* name src: FO4_PDB */, TESObjectREFR* apActObject /* name src: FO4_PDB */); // sub_140756d20
-    SKD_METHOD Actor* GetActorDoingPlayerCommand();     // sub_14075adf0
+    __declspec(noinline) Actor* GetActorDoingPlayerCommand();     // sub_14075adf0
     SKD_METHOD unsigned long long HasDroppedRefForForm(TESForm* form /* src: GUESS (high) */); // sub_14075c610
     SKD_METHOD void ShowInsufficientChargeMessage(char on /* src: GUESS (medium) */); // sub_140755640
     SKD_METHOD void SetCurrentCommandTarget(TESObjectREFR* obj /* src: GUESS (medium) reference being cached */); // sub_14075ae60

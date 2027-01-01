@@ -9,6 +9,6 @@
 struct Struct_1404e6a50;  // classhdr: method type
 struct TeleportPath {
     SKD_METHOD void Clear();                            // sub_140951830
-    SKD_METHOD Struct_1404e6a50* Construct_1404e6a50(); // sub_1404e6a50
-    SKD_METHOD void Destruct_1404e6b80();               // sub_1404e6b80
+    __declspec(noinline) Struct_1404e6a50* Construct_1404e6a50(); // sub_1404e6a50
+    __declspec(noinline) void Destruct_1404e6b80() noexcept;               // sub_1404e6b80
 };

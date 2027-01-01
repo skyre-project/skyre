@@ -4,6 +4,7 @@
 #include "polymorphic_object.h"
 #include "types/PathingTaskData.h"
 #include <intrin.h>
+#include "array_add_item.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -42,12 +43,6 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 struct IAllocatorFunctor;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char DAT_1417efb40[];
-namespace {
-struct ScrapAllocFunctor {
-    void* vt;
-    void* owner;
-};
-}
 
 // sub_1411f4410  name: PathingTaskData::SetSources  // src: GUESS (confidence: medium) (Class folder; swaps two refcounted members at +0x30 and +0x80 from src/dst arguments)
 // sub_1411f4410: Replaces the two refcounted members of PathingTaskData with new references, releasing old ones and tearing down the last one.
@@ -86,13 +81,5 @@ volatile long* PathingTaskData::SetSources(void** src /* src: GUESS (medium) */,
 // sub_1411f7aa0  name: PathingTaskData::ReserveScrapArray  // src: GUESS (confidence: medium) (forwards this+0x18 array and this+0x10 capacity to BSTArrayBase::ReserveSlot with a scrap allocator )
 unsigned PathingTaskData::ReserveScrapArray() {
     SKD_FN(1411f7aa0);
-    try {
-        ScrapAllocFunctor f;  // src: GUESS (medium)
-        f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        f.owner = this;
-        // unk10 is typed uint64_t in the header but the code reads 32 bits here, so keep the raw cast.
-        return BSTArrayBase_AddUninitialized(&this->runOnStartup, &f, *(unsigned int*)&this->groupData, 8u);
-    } catch (...) {
-        throw;
-    }
+    return array_add_item::AddUninitialized((clib::BSScrapArray<void*>*)this);
 }

@@ -48,6 +48,7 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "types/ItemChange.h"
 #include "types/TESValueForm.h"
+#include "stack_visitor.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
 
@@ -690,10 +691,8 @@ typedef long long ll;
 struct IAllocatorFunctor;
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];
-// Opaque_1402395c0_filter: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402395c0_filter;
 extern "C" char vtbl_141805880[];
-extern "C" unsigned int sub_140240fe0(TESForm* b, InventoryChanges* a, void* filter);
+extern "C" unsigned int sub_140240fe0(TESForm* b, InventoryChanges* a, void* filter) throw(...);
 extern "C" char DAT_141805958[];
 namespace {
 struct EhGuard {
@@ -706,11 +705,11 @@ struct CountFunctor {
 };
 }
 namespace {
-struct CountFunctor_1402397c0 {
-    void* vptr;
-    void* obj;
-    unsigned int count;
-    int kw;
+struct CountFunctor_1402397c0 : stack_visitor::ItemChangeVisitor {
+    void* keyword;
+    unsigned int count = 0;
+    int formType = 0x1a;  // armour
+    __forceinline CountFunctor_1402397c0(BGSKeyword* keyword) : ItemChangeVisitor(CountObjectsWithKeywordFunctor_vftable), keyword(keyword) {}
 };
 }
 struct Opaque_140239870_target;
@@ -3142,12 +3141,8 @@ void InventoryChanges::GetEntriesForObject(long long targetKey /* src: GUESS (me
 // sub_1402395c0 -- build a stack InventoryUtils::ItemFilter (vtable only) and call sub_140240fe0(b, a, &filter).
 unsigned int InventoryChanges::GetObjectCount(TESForm* b /* src: GUESS (low) (forwarded as first arg to the counting helper) */) {
     SKD_FN(1402395c0);
-    Opaque_1402395c0_filter* filter = (Opaque_1402395c0_filter*)vtbl_141805880;  // stack filter object; only its vtable is set here
-    try {
-        return sub_140240fe0(b, this, &filter);
-    } catch (...) {
-        throw;
-    }
+    stack_visitor::ItemFilter filter(InventoryUtils_ItemFilter_vftable);
+    return sub_140240fe0(b, this, &filter);
 }
 
 // sub_140239620  name: InventoryChanges::CountItemsByFormType  // src: GUESS (confidence: medium) (sums entry counts filtered by form type byte +0x1a across entry list and owner container)
@@ -3242,20 +3237,13 @@ unsigned InventoryChanges::CountItemsWithKeyword(TESForm* keyword /* src: GUESS 
 // sub_1402397c0: CountObjectsWithKeywordFunctor setup; calls visitor and returns count (0 if a2 null)
 unsigned int InventoryChanges::GetWornApparelCountWithKeyword(BGSKeyword* target /* src: GUESS (medium) */) {
     SKD_FN(1402397c0);
-    if (!target)
-        return 0;
-    CountFunctor_1402397c0 functor;  // src: GUESS (high)
-    try {
-        functor.vptr = CountObjectsWithKeywordFunctor_vftable;
-        functor.obj = target;
-        functor.count = 0;
-        functor.kw = 0x1a;
+    if (target) {
+        CountFunctor_1402397c0 functor(target);  // src: GUESS (high)
         // VisitWornItems walks the inventory and calls the functor for each match
         this->VisitWornItems(&functor);
-    } catch (...) {
-        throw;
+        return functor.count;
     }
-    return functor.count;
+    return 0;
 }
 
 // sub_140239870  name: InventoryChanges::UnequipArmorInSlot  // src: GUESS (confidence: medium) (builds an unequip visitor with idx = flags-0x1E biped slot and dispatches via VisitWornItems)

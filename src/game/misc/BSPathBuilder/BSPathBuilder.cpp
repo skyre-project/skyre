@@ -31,7 +31,7 @@
 #include <xmmintrin.h>
 #include "types/BSNavmeshSearchFilters.h"
 #include <new>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "null_movement_objects.h"
 #include "global_names.h"  // global names
 #include "types/BSPathingLocation.h"
 #include "types/BSPathManager.h"
@@ -335,17 +335,9 @@ extern "C" char DAT_1420d42a8;
 extern "C" char DAT_141ac2be0[];
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
-extern "C" char DAT_141abd2d8[];
-extern "C" void* DAT_143350938;
-extern "C" int DAT_143350940;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void*, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" long long* BSPathingRequest_GetSingleton(void);  // 1411cc020
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void sub_1417b5d40();
 namespace {
 struct ScrapArr {  // BSScrapArray<12-byte element>
     void* alloc;
@@ -360,15 +352,7 @@ struct AllocFunctor {
 };
 
 inline long long* GetTracker() {
-    if (BSPathBuilder_GetNullPathTracker_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSPathBuilder_GetNullPathTracker_guard);
-        if (BSPathBuilder_GetNullPathTracker_guard == -1) {
-            g_NullPathBuilderTracker = NullPathBuilderTracker_vftable;
-            crt_atexit(sub_1417b5d40);
-            crt_Init_thread_footer(&BSPathBuilder_GetNullPathTracker_guard);
-        }
-    }
-    return (long long*)&g_NullPathBuilderTracker;
+    return (long long*)GetNullPathBuilderTracker();
 }
 }
 extern "C" char vtbl_1417efb40[];
@@ -730,7 +714,6 @@ struct AStarSolver {
 
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" unsigned int DAT_14369a278;
 namespace {
 // Struct_141207b30_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141207b30_old {
@@ -2064,18 +2047,7 @@ long long* BSPathBuilder::GetNullPathTracker() {
     PathingRequest* req = this->request;  // src: GUESS (medium)
     if (req)
         return (long long*)((void* (*)(void* p))BSPathingRequest_GetSingleton)(req);
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-    // Per-thread guard: skip initialisation if this thread already passed it.
-    if (BSPathBuilder_GetNullPathTracker_guard <= tlsData->initThreadEpoch)
-        return &(*(long long*)&g_NullPathBuilderTracker);
-    crt_Init_thread_header(&BSPathBuilder_GetNullPathTracker_guard);
-    if (BSPathBuilder_GetNullPathTracker_guard != -1)
-        return &(*(long long*)&g_NullPathBuilderTracker);
-    g_NullPathBuilderTracker = NullPathBuilderTracker_vftable;
-    crt_atexit(sub_1417b5d40);
-    crt_Init_thread_footer(&BSPathBuilder_GetNullPathTracker_guard);
-    return &(*(long long*)&g_NullPathBuilderTracker);
+    return (long long*)GetNullPathBuilderTracker();
 }
 
 // sub_141204c60  name: BSPathBuilder::UpdatePathMoveToLow  // src: FO4_PDB (BSPathBuilder::UpdatePathMoveToLow, tufill sim 1.00)

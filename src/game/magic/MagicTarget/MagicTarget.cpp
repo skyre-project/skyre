@@ -28,7 +28,6 @@
 #include "types/TESForm.h"
 #include "types/SkyrimVM__EffectEventRelayFunctor.h"
 #include "mem_tag_field_vcall.h"
-#include "try_catch_rethrow_wrapper.h"
 #include "global_names.h"  // global names
 #include "types/ImageSpaceModifierInstanceForm.h"
 #include "types/Struct_1407dfa20.h"
@@ -336,7 +335,7 @@ struct VisitorScope {
 };
 
 }
-extern "C" void ClearSinglyLinkedList_7f550(void*, void*, long long);  // 14017f550
+extern "C" void ClearSinglyLinkedList_7f550(void*, void*, long long) throw(...);  // 14017f550
 extern "C" void TaskQueueInterface_QueueDeleteActiveEffect(void*, void*);  // 140668f70
 extern "C" void* DAT_143242650;
 namespace {
@@ -1067,6 +1066,11 @@ void MagicTarget::VisitEffects(SkyrimVM__EffectEventRelayFunctor* visitor) {
     }
 }
 
+namespace {
+// what the destructor of a list node does: it frees the nodes behind it
+__forceinline void DestroyListNode(Struct_14017f550* node) noexcept { ClearSinglyLinkedList_7f550(node, 0, 0); }
+}
+
 // sub_1405d3980  name: MagicTarget::RemoveActiveEffect  // src: GUESS (confidence: medium) (unlinks obj from the vf7 list, then calls vf9, obj->vf2 and a global notify; flag==0 only sets a fla)
 // sub_1405d3980 -- remove `obj` from this->vf7() list (nodes {data,next} size 0x10); then this->vf9(obj), obj->vf2(), notify global
 void MagicTarget::RemoveActiveEffect(void** obj /* src: GUESS (high) */, char flag /* src: GUESS (medium) */) {
@@ -1093,12 +1097,12 @@ void MagicTarget::RemoveActiveEffect(void** obj /* src: GUESS (high) */, char fl
                     *(void**)&head->next = (void*)nx->next;
                     *(void**)&head->item = (void*)nx->item;
                     *(void**)&nx->next = 0;
-                    TRYC(ClearSinglyLinkedList_7f550(nx, 0, 0));
+                    DestroyListNode(nx);
                     cur = nx;
                 } else {
                     *(void**)&((Struct_14017f550*)prev)->next = (void*)cur->next;
                     *(void**)&cur->next = 0;
-                    TRYC(ClearSinglyLinkedList_7f550(cur, 0, 0));
+                    DestroyListNode(cur);
                 }
                 operator_delete_sized(cur, 0x10);
                 break;

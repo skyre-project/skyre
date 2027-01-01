@@ -76,7 +76,7 @@ struct CommandEffect : public ActiveEffect {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CommandEffect* Construct(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */);           // sub_1405c4720
-    SKD_METHOD void Destruct();                         // sub_1405c4760
+    __declspec(noinline) void Destruct() noexcept;                         // sub_1405c4760
     SKD_METHOD unsigned int OnAdd_1405c48a0(MagicTarget* apOriginalTarget /* name src: FO4_PDB */); // sub_1405c48a0
     SKD_METHOD void Update();                           // sub_1405c4970
     __declspec(noinline) char Start_1405c4c90();                  // sub_1405c4c90

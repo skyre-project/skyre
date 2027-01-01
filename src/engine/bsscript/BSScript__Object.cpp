@@ -23,6 +23,7 @@
 #include "types/ScriptObjectHandleEntry.h"
 #include "skd_ints.h"
 #include "types/Struct_1414d3850.h"
+#include "empty_fixed_string.h"
 #include "global_names.h"  // global names
 #include "free_global_block.h"
 #include "types/MemoryManager.h"
@@ -282,12 +283,6 @@ struct Struct_14148f420_tlsSlot {
 static_assert(sizeof(Struct_14148f420_tlsSlot) == 0x8, "Struct_14148f420_tlsSlot layout");
 }
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_1421a3cb8;
-extern "C" void* DAT_1421a3cb0;
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void AtExit_BSFixedString_41290();  // 141741290
 extern "C" long long BSScript_ObjectTypeInfo_ConstructObjectMemberVars(void* a, void* b);  // 141492ef0
 // 141492ef0
 namespace {
@@ -356,15 +351,6 @@ struct OutGuard {
 // Opaque_14148fb60_newPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14148fb60_newPtr;
 namespace {
-// Struct_14148f770_a1: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
-struct Struct_14148f770_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
-    unsigned char _pad_10[0x20];
-    unsigned char unk30[0x8];  // 30
-};
-}
-namespace {
 // Struct_14148f770_ScrapStream_p: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14148f770_ScrapStream_p {
     unsigned char _pad_0[0x30];
@@ -373,13 +359,6 @@ struct Struct_14148f770_ScrapStream_p {
     unsigned int unk68;  // 68
 };
 static_assert(sizeof(Struct_14148f770_ScrapStream_p) == 0x70, "Struct_14148f770_ScrapStream_p layout");
-}
-namespace {
-// Struct_14148f770_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14148f770_obj {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_14148f770_obj) == 0x8, "Struct_14148f770_obj layout");
 }
 extern "C" void* MemoryManager_GetThreadScrapHeap_e3f00(void* out);  // 140ce3f00
 extern "C" char* AllocateFromScrapHeap(char* a, char* b);  // 140ce3f70
@@ -1114,20 +1093,7 @@ void BSScript__Object::Construct() {
                     slot = (char*)GetEmptyUserEvent();
                 }
                 ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&((ScriptObjectHandleEntry*)this)->next, slot);
-                if (BSFixedString_QEmptyString_guard > tlsSlot->tlsBlock->initThreadEpoch) {
-                    crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
-                    if (BSFixedString_QEmptyString_guard == -1) {
-                        // tailfix 11-10: retail passes rdx = the BSFixedString* returned by sub_14017eed0 (the
-                        // copy ctor reads *src); ours passed &v8, so the static held a stack address.
-                        void* strSrc = InputEvent_QUserEvent_7eed0();  // src: GUESS (medium) BSFixedString* source
-                        ((void* (*)(void* dst, void* src))BSFixedString_ctor_b1040)(&BSFixedString_QEmptyString_empty, strSrc);
-                        try {
-                            crt_atexit(AtExit_BSFixedString_41290);
-                        } catch (...) { throw; }
-                        crt_Init_thread_footer(&BSFixedString_QEmptyString_guard);
-                    }
-                }
-                slotResolved = ((ScriptObjectHandleEntry*)this)->next != BSFixedString_QEmptyString_empty;
+                slotResolved = ((ScriptObjectHandleEntry*)this)->next != (void*)*SharedEmptyString();
             }
             char* next = (char*)node->parentTypeInfo;  // src: GUESS (medium) next node in chain
             if (next != (char*)node) {

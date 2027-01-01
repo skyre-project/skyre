@@ -21,6 +21,7 @@
 #include "types/MemoryManager.h"
 #include "types/InventoryChanges.h"
 #include <stdint.h>
+#include "ref_handle.h"
 #include "global_names.h"  // global names
 #include "types/UI.h"
 #include "types/ActiveEffect.h"
@@ -398,7 +399,7 @@ extern "C" void TESObjectREFR_SetTargeted(TESForm*, bool);  // 1402e4920
 extern "C" void CreateRefHandle(unsigned*, TESObjectREFR*);  // 14017e640
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" float DAT_14209fae8;
-extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void*, void*);  // 14018ff80
+extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void*, void*) throw(...);  // 14018ff80
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern "C" void BSCRC32_CRC_4Bytes(int*, unsigned);  // 140ce2570
 extern "C" volatile unsigned DAT_143244cf8;
@@ -452,7 +453,6 @@ struct LockGuard {
 extern "C" void* MagicSystem_GetCannotCastString(int);  // 1401537e0
 extern "C" void SendHUDMessage_ShowHUDMessage(void*, const char*, bool);  // 140991a30
 extern "C" void TutorialMenu_OpenTutorialMenu(int);  // 140987240
-extern "C" void BSPointerHandleManager_GetHandle(void*, TESObjectREFR*);  // 14017e4b0
 extern "C" void* ExtraDataList_GetInventoryChanges(void*);  // 140164c20
 extern "C" void InventoryChanges_MarkCurrentlyWornItems(InventoryChanges*);  // 1402381a0
 namespace {
@@ -670,22 +670,18 @@ void PlayerCharacter::AddPlayerAction(int aeAction /* name src: FO4_PDB */, TESO
     this->mostRecentAction = aeAction;
 }
 
+namespace {
+struct ReferenceOfHandle : refhandle::ReferencePointer {
+    __forceinline ReferenceOfHandle(void* handle) { BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handle, this); }
+};
+}
+
 // sub_14075adf0  name: PlayerCharacter::GetActorDoingPlayerCommand  // src: FO4_PDB (matched by hand, confidence: medium: object order, body, callers; PlayerCharacter::GetActorDoingPlayerCommand: resolves the player's handle of the actor who carries out a command; ActivateHandler and the activate texts ask for it)
 // sub_14075adf0 -- fetch a ref-counted object via sub_14018ff80(this+0x8a4, &p), drop the temporary reference and return the pointer.
 Actor* PlayerCharacter::GetActorDoingPlayerCommand() {
     SKD_FN(14075adf0);
-    char* volatile resolved = 0;  // src: GUESS (medium) (out-param filled by handle lookup)
-    try {
-        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->actorDoingPlayerCommand, (void*)&resolved);
-    } catch (...) { throw; }
-    if (resolved) {
-        // release the temporary reference taken by the lookup
-        try {
-            RelRef(resolved);
-        } catch (...) { throw; }
-        return (Actor*)resolved;
-    }
-    return nullptr;
+    ReferenceOfHandle actor(&this->actorDoingPlayerCommand);
+    return (Actor*)actor.object;
 }
 
 // sub_14075c610  name: PlayerCharacter::HasDroppedRefForForm  // src: GUESS (confidence: low) (locks a recursive spin-lock, hashes form->formID, probes a bucket chain in self's hash set, returns )
@@ -749,7 +745,7 @@ void PlayerCharacter::SetCurrentCommandTarget(TESObjectREFR* obj /* src: GUESS (
         this->actorDoingPlayerCommand = (*(int*)&BSUntypedPointerHandle_16_10_hNull);
         return;
     }
-    BSPointerHandleManager_GetHandle(buf, obj);
+    BSPointerHandleManager_GetHandle((unsigned int*)buf, obj);
     this->actorDoingPlayerCommand = buf[0];
 }
 

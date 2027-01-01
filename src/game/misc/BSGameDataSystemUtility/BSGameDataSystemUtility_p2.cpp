@@ -4,6 +4,7 @@
 #include "types/BSGameDataSystemUtility.h"
 #include <stdint.h>
 #include "types/BSWin32GameDataSystemUtility.h"
+#include "function_static.h"
 #include "global_names.h"  // global names
 #include "skd_ints.h"
 
@@ -16,6 +17,8 @@ struct Struct_141599c70_vtable {
 static_assert(sizeof(Struct_141599c70_vtable) == 0x30, "Struct_141599c70_vtable layout");
 }
 struct BSStringPool__Entry;
+extern "C" void SKD_MAY_THROW(14159f040)(void* utility) throw(...);  // BSWin32GameDataSystemUtility()
+extern "C" void BSWin32GameDataSystemUtility_dtor_9f070(void* utility);  // 14159f070
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" long long sub_14159a6c0(void);
@@ -43,14 +46,6 @@ struct FixedStrGuard {
     ~FixedStrGuard() { BSFixedString_Release(&data); }
 };
 }
-extern "C" extern __declspec(thread) int _Init_thread_epoch;
-extern "C" void __cdecl _Init_thread_header(int* guard);
-extern "C" void __cdecl _Init_thread_footer(int* guard);
-extern "C" void __cdecl _Init_thread_abort(int* guard);
-extern "C" int atexit(void(__cdecl*)(void));
-extern "C" void dtor_1417c7350(void);
-extern "C" extern char DAT_1436994f0[];  // the singleton
-extern "C" extern int DAT_143699bc8;  // thread-safe static guard
 
 // sub_141599ab0  name: BSGameDataSystemUtility::PreReleaseAndRelease  // src: GUESS (confidence: medium) (virtual hooks bracket two pointer-array releases)
 // sub_141599ab0: virtual pre-release hook, release two pointer arrays at +0x698/+0x6b8 (counts +0x6a8/+0x6c8), virtual post hook, tail-call sub_14159a6c0.
@@ -139,22 +134,8 @@ void BSGameDataSystemUtility::AddUniqueFixedString(const char* name /* src: GUES
 // static
 BSGameDataSystemUtility* BSGameDataSystemUtility::QInstance() {
     SKD_FN(1415999d0);
-    BSWin32GameDataSystemUtility* instance = (BSWin32GameDataSystemUtility*)g_BSWin32GameDataSystemUtility;  // src: GUESS (medium)
-    if (BSGameDataSystemUtility_QInstance_guard > _Init_thread_epoch) {
-        _Init_thread_header(&BSGameDataSystemUtility_QInstance_guard);
-        if (BSGameDataSystemUtility_QInstance_guard == -1) {
-            try {
-                instance->Construct();  // src: GUESS (low)
-                atexit(dtor_1417c7350);
-            } catch (...) {
-                _Init_thread_abort(&BSGameDataSystemUtility_QInstance_guard);
-                throw;
-            }
-            _Init_thread_footer(&BSGameDataSystemUtility_QInstance_guard);
-            return instance;  // src: GUESS (low)
-        }
-    }
-    return instance;  // src: GUESS (low)
+    static StaticObject<0x6D8, SKD_MAY_THROW(14159f040), BSWin32GameDataSystemUtility_dtor_9f070> utility;
+    return (BSWin32GameDataSystemUtility*)&utility;
 }
 
 // sub_141599b80  name: BSGameDataSystemUtility::ReleaseOwnedArrays  // src: GUESS (confidence: low) (virtual slot 3 call, then two arrays each element released and holder freed, counts zeroed)

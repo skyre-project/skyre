@@ -27,6 +27,7 @@
 #include "types/Struct_1415ef5b0.h"
 #include "types/Struct_1415ee690.h"
 #include "types/OfflineLoadOrder.h"
+#include "static_fixed_name.h"
 #include "global_names.h"  // global names
 #include "types/UI_Manager.h"
 
@@ -38,7 +39,7 @@ struct Struct_141169b40_cursor {
 };
 }
 extern "C" void UI_Dialog_Draw(void* self);  // 14160ab00
-extern "C" bool BSTCRC32Map_Find(void*, void*, void*);  // 14116cda0
+extern "C" bool BSTCRC32Map_Find(void*, void*, void*) throw(...);  // 14116cda0
 extern "C" void RefCountImpl_Release(void*) throw(...);  // 140cf3250
 // 140cf3250
 namespace {
@@ -137,16 +138,10 @@ extern "C" void BSTEventSource_ProcessPendingListeners(void* source, const MenuM
 extern "C" void BSTEventSource_SendEvent_6d4a0(void* source, const MenuOpenCloseEvent* event);  // 14116d4a0
 extern "C" void sub_141172cf0(void* counters);
 extern "C" void operator_delete_sized(void* object, unsigned long long size);  // 1415a743c
-extern "C" void dtor_1417b5270();
-extern "C" void dtor_1417b5620();
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" const InterfaceStrings* DAT_1421a05c8;
 extern "C" ControlMap* DAT_1431a5690;
 extern "C" void* DAT_143210e30;
-extern "C" clib::BSFixedString DAT_14333b058;
-extern "C" int DAT_14333b060;
-extern "C" clib::BSFixedString DAT_14333b068;
-extern "C" int DAT_14333b070;
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>
@@ -226,8 +221,8 @@ __forceinline const RegisteredMenu* FindRegistered(UI* ui, const clib::BSFixedSt
     return entry ? &entry->value : nullptr;
 }
 
-__forceinline void FindTarget(UI* ui, const clib::BSFixedString& name, MenuPointer* target) {
-    if (name.data == g_strTopMenu.data) {
+__forceinline void FindTarget(UI* ui, const clib::BSFixedString& name, const StaticFixedName& topMenu, MenuPointer* target) {
+    if (name.data == topMenu.data) {
         UI_GetTopMenu(ui, &target->menu, kAnyDepth);
         return;
     }
@@ -423,10 +418,10 @@ __forceinline void PassDown(UI* ui, IMenu* target, UIMessage* message) {
     }
 }
 
-__forceinline void Dispatch(UI* ui, UIMessage* message) {
+__forceinline void Dispatch(UI* ui, UIMessage* message, const StaticFixedName& topMenu) {
     const Before before = {ui->numPausesGame != 0, UI_IsOnlyCustomRendering(ui)};
     MenuPointer target;
-    FindTarget(ui, message->menu, &target);
+    FindTarget(ui, message->menu, topMenu, &target);
     if (target.menu || message->type == kShow) {
         if (message->type == kShow)
             Show(ui, &target, message, before);
@@ -674,7 +669,6 @@ struct Struct_14116b780_node {
 static_assert(sizeof(Struct_14116b780_node) == 0x18, "Struct_14116b780_node layout");
 }
 struct BSStr;
-extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_14197ba38[];
 extern "C" char* MessageDataFactoryManager_GetSingleton();  // 14098eb30
 extern "C" int BSString_vFormat(void* self, const char* fmt, void* args);  // 1401271c0
@@ -923,7 +917,7 @@ __forceinline void RenderBottomBar(char* bar) {
 }
 
 }
-extern "C" void sub_14116f0e0(void* a);
+extern "C" void sub_14116f0e0(void* a) throw(...);
 
 // sub_141169530  name: UI::GetMenuOpen  // src: LE_MAP (?GetMenuOpen@UI@@QAE_NABVBSFixedString@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 7.0)
 // sub_141169530 -- bool query: ref-holder local {obj*, aux} = {0,0}; sub_14116cda0(this+0x128, p2, &holder);
@@ -1039,16 +1033,10 @@ void UI::ProcessMessages() {
     SortByDepth(OpenMenus(this));
     spinlock::ScopedUnlock processMessagesLock;
     BSAutoLock_BSSpinLock_ctor(&processMessagesLock.lock, &this->processMessagesLock);
-    InitStaticOnce(&UI_ProcessMessages_guard, [] {
-        BSFixedString_ctor_b0f90(&g_strTopMenu, "Top Menu");
-        crt_atexit(dtor_1417b5620);
-    });
-    InitStaticOnce(&UI_ProcessMessages_guard_2, [] {
-        BSFixedString_ctor_b0f90(&g_strCursorMenu, "Cursor Menu");
-        crt_atexit(dtor_1417b5270);
-    });
+    static StaticFixedName topMenu("Top Menu");
+    static StaticFixedName cursorMenu("Cursor Menu");
     while (UIMessage* message = NextMessage())
-        Dispatch(this, message);
+        Dispatch(this, message, topMenu);
     g_pUIMessageQueue->ProcessCommands();
     sub_141172cf0(g_BSInputDeviceManager_ctor_ptr);
     this->closingAllMenus = false;
@@ -1528,22 +1516,33 @@ void UI::RenderMenus_1415ef5b0() {
     }
 }
 
+namespace {
+struct MenuLookup {
+    struct Menu {
+        void* object;
+        __forceinline Menu() : object(nullptr) {}
+        ~Menu() {
+            if (object)
+                RefCountImpl_Release(object);
+        }
+    } menu;
+    void* creator;
+    __forceinline MenuLookup() { creator = nullptr; }
+};
+}
+
 // sub_14116b9c0  name: UI::RemoveMenuEntry  // src: LE_MAP (?RemoveMenuEntry@UI@@IAEXABVBSFixedString@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.9, 2.9 above the next one)
 // sub_14116b9c0: looks up key in map at this+0x128 and this+0x130, releasing found objects via sub_14116f0e0/sub_140cf3250.
-long long UI::RemoveMenuEntry(Struct_141169d20* key /* src: GUESS (medium) */) {
+void UI::RemoveMenuEntry(Struct_141169d20* key /* src: GUESS (medium) */) {
     SKD_FN(14116b9c0);
-    long long found[4];  // src: GUESS (medium)
-    char flag;  // src: GUESS (low)
-    found[0] = 0;
-    found[1] = 0;
-    try { BSTCRC32Map_Find(&this->menuMap, key, found); } catch (...) { throw; }
-    if (found[0]) {
-        try { sub_14116f0e0((char*)found[0]); } catch (...) { throw; }
-        try { ((long long (*)(void* p))RefCountImpl_Release)((void*)found[0]); } catch (...) { throw; }
+    UI* const self = this;
+    MenuLookup entry;
+    BSTCRC32Map_Find(&self->menuMap, key, &entry);
+    if (entry.menu.object) {
+        sub_14116f0e0(entry.menu.object);
+        RefCountImpl_Release(entry.menu.object);
     }
-    found[0] = 0;
-    long long result = ((long long (*)(char* map, unsigned long long* key, void** out, char* flag))BSTHashMap_Insert_6bfb0)((char*)&this->menuMap.pad08, (unsigned long long*)key, (void**)found, &flag);  // src: GUESS (medium)
-    if (found[0])
-        return ((long long (*)(void* p))RefCountImpl_Release)((void*)found[0]);
-    return result;
+    entry.menu.object = nullptr;
+    char removed;
+    ((bool (*)(void* map, const void* name, void* result, char* removed) throw(...))BSTHashMap_Insert_6bfb0)((char*)&self->menuMap + 8, key, &entry, &removed);
 }

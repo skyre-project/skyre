@@ -47,7 +47,7 @@ struct NiTStringTemplateMap {
     uint32_t _pad24;                          // 24  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void Destruct_140ee8c40();               // sub_140ee8c40
+    __declspec(noinline) void Destruct_140ee8c40() noexcept;               // sub_140ee8c40
     SKD_METHOD void Destruct_140ee8ce0();               // sub_140ee8ce0
     SKD_METHOD NiTStringTemplateMap* DeletingDtor_Char_UShort(unsigned int flags); // sub_140ee9490
     SKD_METHOD bool key_eq_Char_UShort(const char* pcKey1 /* name src: FO4_PDB */, const char* pcKey2 /* name src: FO4_PDB */); // sub_140ee9a20

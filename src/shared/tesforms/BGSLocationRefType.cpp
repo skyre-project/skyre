@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 extern "C" char vtbl_14181d4e0[];
-extern "C" void TESForm_ClearData();  // 1401e36b0
+extern "C" void TESForm_ClearData(void* form) throw(...);  // 1401e36b0
 extern "C" char DAT_14181d4e0[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
@@ -22,14 +22,10 @@ BGSLocationRefType* BGSLocationRefType::Construct() {
 
 // sub_14029e620  name: BGSLocationRefType::~BGSLocationRefType  // src: FO4_PDB (??1BGSLocationRefType@@UEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.8, 5.9 above the next one)
 // sub_14029e620: set BGSLocationRefType vptr, call base init, tail-call sub_140391fa0(this)
-long long BGSLocationRefType::Construct_14029e620() {
+long long BGSLocationRefType::Construct_14029e620() noexcept {
     SKD_FN(14029e620);
-    try {
-        *((void**)this) = BGSLocationRefType_vftable;
-        TESForm_ClearData();
-    } catch (...) {
-        throw;
-    }
+    *((void**)this) = BGSLocationRefType_vftable;
+    TESForm_ClearData(this);
     return (long long)this->Destruct();
 }
 
@@ -38,7 +34,7 @@ long long BGSLocationRefType::Construct_14029e620() {
 BGSLocationRefType* BGSLocationRefType::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14029e6b0);  // bit 0 = free storage after teardown
     *(void**)this = BGSLocationRefType_vftable;
-    ((void (*)(void*))TESForm_ClearData)(this);
+    TESForm_ClearData(this);
     this->Destruct();
     if ((flags & 1) != 0)
         operator_delete_sized(this, 0x28);
