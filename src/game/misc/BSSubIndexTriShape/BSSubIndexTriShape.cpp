@@ -20,6 +20,7 @@
 #include "types/Struct_BSSubIndexTriShape_segmentData_el.h"
 #include "types/NiExtraData.h"
 #include "types/NiObjectNET.h"
+#include "free_global_block.h"
 #include "types/BSDistantObjectLargeRefExtraData.h"
 
 namespace {
@@ -105,7 +106,7 @@ struct Seg20 {
     }
     static void operator delete(void* p) noexcept {
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };
@@ -125,7 +126,7 @@ struct BSSubIndexTriShape_140ff5d10 {
         return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) noexcept {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 
     __forceinline BSSubIndexTriShape_140ff5d10() {
@@ -204,7 +205,7 @@ void BSSubIndexTriShape::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     this->LoadBinary_140ef1c30(stream);
     void* oldSegments = this->segmentData;  // src: GUESS (medium)
     if (oldSegments) {
-        MemoryManager::Instance().Deallocate(oldSegments, false);
+        FreeGameBlock(oldSegments);
     }
     unsigned int* numSegments = &this->numSegments;  // src: GUESS (medium)
     unsigned int segIdx = 1;  // src: GUESS (medium)
@@ -292,7 +293,7 @@ void BSSubIndexTriShape::Destruct() {
     *(void**)self = BSSubIndexTriShape_vftable;
     // field at +0x160 is freed below via MemoryManager::Deallocate
     SegmentData* subIndexData = self->segmentData;  // src: GUESS (low)
-    MemoryManager::Instance().Deallocate(subIndexData, false);
+    FreeGameBlock(subIndexData);
     self->Destruct_140ef2290();
 }
 
@@ -326,7 +327,7 @@ BSSubIndexTriShape* BSSubIndexTriShape::DeletingDtor(unsigned int deleteFlag /* 
     BSSubIndexTriShape* self /* src: GUESS (high) */ = this;  // src: GUESS (confidence: low) (read off the code: self -> BSSubIndexTriShape)
     *(void**)self = BSSubIndexTriShape_vftable;
     void* buffer = self->segmentData;  // src: GUESS (medium) owned 0x160 buffer
-    MemoryManager::Instance().Deallocate(buffer, false);
+    FreeGameBlock(buffer);
     self->Destruct_140ef2290();
     if ((deleteFlag & 1) != 0)
         operator_delete_sized(self, 0x178);

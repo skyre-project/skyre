@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -246,7 +247,7 @@ extern "C" void sub_140957720(MagicMenuAddActiveEffectVisitor* visitorState /* s
                 }
 
                 if (oldBuf != entryObj->buffer && oldBuf) {
-                    MemoryManager::Instance().Deallocate(oldBuf, false);
+                    FreeGameBlock(oldBuf);
                 }
             }
 

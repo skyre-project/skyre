@@ -26,6 +26,7 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 #include "singletons.h"
+#include "free_global_block.h"
 #include "second_base.h"
 
 namespace {
@@ -357,7 +358,7 @@ void SummonPlacementEffect::FinishLoadGame(BGSLoadGameBuffer* buf) {
         BGSLoadGameBuffer_dtor((void**)head);
     }
     Opaque_1405e4c60_loadedData* loadedData = (Opaque_1405e4c60_loadedData*)*subBufSlot;  // src: GUESS (medium) pointer previously held in the slot
-    MemoryManager::Instance().Deallocate(loadedData, false);
+    FreeGameBlock(loadedData);
     *subBufSlot = 0;
 }
 

@@ -9,6 +9,7 @@
 #include <math.h>
 #include <intrin.h>
 #include <stddef.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -346,7 +347,7 @@ void** BSParticleShaderEmitter::Destruct() {
     // vtable is reset to the derived class first, then the base vtable is set again below
     (*(void**)self) = BSParticleShaderEmitter_vftable;
     Opaque_1415355b0_allocPtr* allocPtr = (Opaque_1415355b0_allocPtr*)self->textureAnims;  // src: GUESS (medium)
-    MemoryManager::Instance().Deallocate(allocPtr, false);
+    FreeGameBlock(allocPtr);
     (*(void**)self) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     return (void**)NiRefObject_vftable;

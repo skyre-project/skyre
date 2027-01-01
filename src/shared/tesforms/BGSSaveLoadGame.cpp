@@ -38,6 +38,7 @@
 #include "types/NiFile.h"
 #include "types/BSWin32SaveDataSystemUtility.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "new_object.h"
 
 namespace {
@@ -1981,7 +1982,7 @@ void BGSSaveLoadGame::CleanupExpiredData() {
                         }
                     }
                     void* oldBuf = val.buf;
-                    MemoryManager::Instance().Deallocate(oldBuf, false);
+                    FreeGameBlock(oldBuf);
                     val.buf = nullptr;
                     ++allRemoved;
                 } else {
@@ -1994,7 +1995,7 @@ void BGSSaveLoadGame::CleanupExpiredData() {
                             BGSSaveLoadUtilities_ScrapBuffer_4096_ctor(tmp.buf, bufSize);
                             BGSUnloadedFormBuffer_CopyData(&val.buf, tmp.ptr, bufSize);
                             void* oldBuf = val.buf;
-                            MemoryManager::Instance().Deallocate(oldBuf, false);
+                            FreeGameBlock(oldBuf);
                             val.buf = nullptr;
                             unsigned int off = BGSSaveLoadInitialData_GetInitialDataTypeDataSize((char*)(uintptr_t)t);
                             char* pData = tmp.ptr + off;
@@ -2028,7 +2029,7 @@ void BGSSaveLoadGame::CleanupExpiredData() {
                             unsigned int newSize = bufSize - hdrLen - subLen;
                             crt_memmove_s_0c1d0(pData, bufSize - off, pData + hdrLen + subLen, newSize - off);
                             void* oldBuf = val.buf;
-                            MemoryManager::Instance().Deallocate(oldBuf, false);
+                            FreeGameBlock(oldBuf);
                             val.buf = nullptr;
                             BGSUnloadedFormBuffer_Initialize(&val.buf, tmp.ptr, newSize, 0x3E, ver);
                             BSTScatterTable_Insert_140613a40((Map*)((Struct_1406170c0_changeQueue*)saveGame->changesMap)->changes, &curFormId, &val, &pScrap);

@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -62,7 +63,7 @@ extern "C" void sub_1405fe3c0() {
         if (object) {
             void* unk60 = object->buffer;
             if (unk60) {
-                MemoryManager::Instance().Deallocate(unk60, false);
+                FreeGameBlock(unk60);
             }
             Struct_1405fe3c0_v5* unk88 = (Struct_1405fe3c0_v5*)object->fileStorage;
             if (unk88) {

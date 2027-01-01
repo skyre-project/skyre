@@ -15,6 +15,7 @@
 #include "ref_release.h"
 #include "global_names.h"  // global names
 #include <windows.h>
+#include "free_global_block.h"
 #include <stddef.h>
 struct Opaque_140eb46a0_cachedPtr;
 extern "C" void* DAT_1433017d8;
@@ -303,11 +304,11 @@ void ArchiveManager::Shutdown() {
     Opaque_140eb46a0_cachedPtr* cachedPtr = (Opaque_140eb46a0_cachedPtr*)(ArchiveManager_sArchiveInvalidationFile);  // src: GUESS (medium)
     if (cachedPtr) {
         // once-flag value 2 means the MM singleton is already initialised
-        MemoryManager::Instance().Deallocate(cachedPtr, false);
+        FreeGameBlock(cachedPtr);
     }
     cachedPtr = (Opaque_140eb46a0_cachedPtr*)(ArchiveManager_sMasterArchiveList);
     if (cachedPtr) {
-        MemoryManager::Instance().Deallocate(cachedPtr, false);
+        FreeGameBlock(cachedPtr);
     }
 }
 
@@ -563,7 +564,7 @@ void ArchiveManager::AddToFileList(Struct_140eb3600* nodeList /* src: GUESS (med
                         --nodeCount;
                     } while (nodeCount);
                 }
-                MemoryManager::Instance().Deallocate(matches, false);  // MemoryManager::Deallocate
+                FreeGameBlock(matches);  // MemoryManager::Deallocate
             }
         }
     }

@@ -1,6 +1,7 @@
 // name: BSScript::Internal::ForEachEntryAndRelease  // src: GUESS (confidence: low) (loops 0x18-byte entries, invokes callback, interlocked-decrements refcounts, optionally frees the ar)
 #include "types/MemoryManager.h"
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -66,7 +67,7 @@ extern "C" long long sub_1409b0600(Struct_1409b0600_self* self /* src: GUESS (me
         if (clearTable) {
             // clear the table under the global lock (MemoryManager::Deallocate)
             Struct_1409b0600_base* base = (Struct_1409b0600_base*)self->entries;  // src: GUESS (medium) table base to free
-            MemoryManager::Instance().Deallocate(base, false);
+            FreeGameBlock(base);
             self->capacity = 0;
             remaining = 0;
             self->entries = 0;

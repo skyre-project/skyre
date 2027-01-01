@@ -16,6 +16,7 @@
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "types/Struct_14100f570.h"
 extern "C" long long BSGraphics_CreateSwapChainRenderTarget(unsigned int a1);  // 141012480
 extern "C" void BSGraphics_State_ResetCachedState(void* self);  // 1410149f0
@@ -897,7 +898,7 @@ SkinPartitionIndexBuffer* BSGraphics__Renderer::Create(Struct_14100bac0* srcData
         oldBuf = (Opaque_140feaf60_newBuf*)record->data;
     }
     if (oldBuf) {
-        MemoryManager::Instance().Deallocate(oldBuf, false);
+        FreeGameBlock(oldBuf);
     }
 
     unsigned long long srcSize = srcData->byteSize;  // src: GUESS (medium)

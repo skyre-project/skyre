@@ -1,6 +1,7 @@
 // name: ClearContentDownload  // src: GUESS (confidence: medium) (empties the current file name and resets the ContentId and request id after install, cancel or failure)
 // Lazy-init string buffer copy with 0xFFFF clamp; resets DAT_1420b43c0 on exit after sub_14125b000.
 #include <windows.h>
+#include "free_global_block.h"
 #include "types/MemoryManager.h"
 
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
@@ -77,7 +78,7 @@ extern "C" long long sub_1405985d0() {
             g_InitializeGlobalState_short = copyLen;
     L21:
         if (oldBuf != buf && oldBuf) {
-            MemoryManager::Instance().Deallocate(oldBuf, false);
+            FreeGameBlock(oldBuf);
         }
     }
     ret = BSPlatform_ContentId_Clear(g_BSPlatform_ContentId_2);  // src: GUESS (low)

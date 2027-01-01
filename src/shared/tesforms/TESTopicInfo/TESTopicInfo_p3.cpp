@@ -28,6 +28,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/MenuTopicManager.h"
+#include "free_global_block.h"
 #include "types/BSTEventSink.h"
 
 namespace {
@@ -852,7 +853,7 @@ struct ScatterTable403f4130 {
     void ReleaseEntries() {
         ScatterEntry403f4130* storage = entries;
         // one-time init of the allocator before freeing the array
-        MemoryManager::Instance().Deallocate(storage, false);
+        FreeGameBlock(storage);
     }
     // destroy the occupied entries and optionally free the entry array
     void ClearEach(bool releaseStorage) {
@@ -917,7 +918,7 @@ void TESTopicInfo::ClearEntryArray() {
         }
         // One-time init of the allocator before freeing the array.
         // MemoryManager::Deallocate
-        MemoryManager::Instance().Deallocate(entries, false);
+        FreeGameBlock(entries);
         *(long long*)&((Struct_1403f42b0_this*)this)->capacity = 0;
         this->parentTopic = nullptr;
         ((Struct_1403f42b0_this*)this)->unk0C = 0;
@@ -946,7 +947,7 @@ struct ScatterTable403f4370 {
     void ReleaseEntries() {
         ScatterEntry403f4370* storage = entries;
         // one-time init of the allocator before freeing the array
-        MemoryManager::Instance().Deallocate(storage, false);
+        FreeGameBlock(storage);
     }
     // destroy the occupied entries and optionally free the entry array
     void ClearEach(bool releaseStorage) {
@@ -1187,7 +1188,7 @@ void TESTopicInfo::KillSDM() {
             arrayA = (Struct_1403f1380_arrayA*)(*(char**)&g_pEntry_2);
         }
         // once-init guard for the allocator; value 2 means already initialised
-        MemoryManager::Instance().Deallocate(arrayA, false);
+        FreeGameBlock(arrayA);
         g_pEntry_2 = nullptr;
     }
     Struct_1403f1380_arrayA* arrayB = (Struct_1403f1380_arrayA*)(*(char**)&g_TESTopicInfo_ptr);  // src: GUESS (medium)
@@ -1206,7 +1207,7 @@ void TESTopicInfo::KillSDM() {
             } while (countB);
             arrayB = (Struct_1403f1380_arrayA*)(*(char**)&g_TESTopicInfo_ptr);
         }
-        MemoryManager::Instance().Deallocate(arrayB, false);
+        FreeGameBlock(arrayB);
         (*(char**)&g_TESTopicInfo_ptr) = 0;
     }
     Struct_1403f1380_arrayA* arrayC = (Struct_1403f1380_arrayA*)(*(char**)&g_TESTopicInfo_KillSDM_ptr);  // src: GUESS (medium)
@@ -1225,7 +1226,7 @@ void TESTopicInfo::KillSDM() {
             } while (countC);
             arrayC = (Struct_1403f1380_arrayA*)(*(char**)&g_TESTopicInfo_KillSDM_ptr);
         }
-        MemoryManager::Instance().Deallocate(arrayC, false);
+        FreeGameBlock(arrayC);
         g_TESTopicInfo_KillSDM_ptr = nullptr;
     }
     g_TESTopicInfo_KillSDM_int_2 = 0;

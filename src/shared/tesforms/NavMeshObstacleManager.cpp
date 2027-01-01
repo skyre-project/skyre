@@ -38,6 +38,7 @@
 #include "types/BSWin32TaskletManager.h"
 #include "field_vcall_dyn_cast.h"
 #include "types/TES.h"
+#include "free_global_block.h"
 #include "types/TESObjectCELL.h"
 
 namespace {
@@ -2662,7 +2663,7 @@ void NavMeshObstacleManager::ClearAllObstacles() {
             } while (count);
             entry = (Struct_1404c9450_entry*)self->entries;
         }
-        MemoryManager::Instance().Deallocate(entry, false);
+        FreeGameBlock(entry);
         self->entries = 0;
     }
     self->count = 0;

@@ -11,6 +11,7 @@
 #include <stddef.h>
 #include "types/BSScript__ObjectBindPolicy.h"
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -105,7 +106,7 @@ extern "C" unsigned long long* sub_140a5ebd0(unsigned long long* out /* src: GUE
     ScriptBoundObjectRef* obj = boundObj;  // src: GUESS (low)
     if (obj && !BSScript_Object_DecRef((BSScript__Object*)obj)) {
         BSScript_Object_Dtor(obj);
-        MemoryManager::Instance().Deallocate(obj, false);
+        FreeGameBlock(obj);
     }
 
     return out;  // src: GUESS (low)

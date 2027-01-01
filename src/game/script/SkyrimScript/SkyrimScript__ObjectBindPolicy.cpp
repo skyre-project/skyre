@@ -25,6 +25,7 @@
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "bs_spin_lock.h"
 #include "types/Struct_1409bc3f0.h"
+#include "free_global_block.h"
 #include "types/_enums.h"
 
 namespace {
@@ -548,7 +549,7 @@ struct ScriptObject {  // BSTSmartPointer<BSScript::Object>
     __forceinline ~ScriptObject() {
         if (!object || BSScript_Object_DecRef((char*)object)) return;
         BSScript_Object_Dtor(object);
-        MemoryManager::Instance().Deallocate(object, false);
+        FreeGameBlock(object);
     }
 };
 

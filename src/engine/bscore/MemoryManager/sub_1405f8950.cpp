@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -105,7 +106,7 @@ __forceinline void ClearBSStr(BSStr* s) noexcept {
             newData = s->data;
         }
         if (oldData != newData && oldData) {
-            MemoryManager::Instance().Deallocate(oldData, false);
+            FreeGameBlock(oldData);
         }
     }
 }

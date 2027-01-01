@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412d2400: release a 0x30-byte owned record (via vtable dtor + pool free), clear the callback slot, optionally free self.
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -30,7 +31,7 @@ extern "C" char* sub_1412d2400(Struct_1412d2400_a1* self, unsigned flags) noexce
     if (uploadData) {
         char* unk30 = uploadData->buffer;
         if (unk30) {
-            MemoryManager::Instance().Deallocate(unk30, false);
+            FreeGameBlock(unk30);
         }
         char* obj = uploadData->stream;
         if (obj)

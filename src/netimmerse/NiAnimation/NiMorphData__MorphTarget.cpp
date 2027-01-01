@@ -10,6 +10,7 @@
 #include "types/NiStream.h"
 #include "skd_ints.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 namespace {
 // Struct_140f81930_morphEntry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -48,7 +49,7 @@ long long NiMorphData__MorphTarget::Destruct_140f81930() {
     SKD_FN(140f81930);
     NiMorphData__MorphTarget* morphEntry /* src: GUESS (medium) */ = this;
     Opaque_140f81930_buffer* buffer = (Opaque_140f81930_buffer*)*(void**)morphEntry;  // src: GUESS (medium)
-    MemoryManager::Instance().Deallocate(buffer, false);
+    FreeGameBlock(buffer);
     // release the refcounted object held at +0x18 (drop to zero -> destroy via vtable slot 1)
     NiRefObject* refObj = (NiRefObject*)*(volatile long**)&morphEntry->legacyInterpolator;  // src: GUESS (medium)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)

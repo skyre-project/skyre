@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "types/JsonValueNode.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -54,7 +55,7 @@ struct BSStr {
     }
     __forceinline ~BSStr() noexcept {
         if (data) {
-            MemoryManager::Instance().Deallocate(data, false);
+            FreeGameBlock(data);
         }
     }
     __forceinline const char* c_str() const {

@@ -24,6 +24,7 @@
 #include "types/ExtraTextDisplayData.h"
 #include "types/TESNPC.h"
 #include "types/TESForm.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -162,7 +163,7 @@ namespace {
 BSStr::~BSStr() {
     char* p = data;  // src: GUESS (medium)
     if (p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 }
 

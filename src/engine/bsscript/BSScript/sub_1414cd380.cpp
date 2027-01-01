@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include <stddef.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -51,7 +52,7 @@ extern "C" void sub_1414cd380(Struct_1414cd380_handles* handles /* src: GUESS (m
         *_errno() = 0x16;
         _invalid_parameter_noinfo();
     label9:
-        MemoryManager::Instance().Deallocate(base, false);
+        FreeGameBlock(base);
         *(unsigned int*)handles = 1;
         return;
     }

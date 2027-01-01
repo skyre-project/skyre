@@ -15,6 +15,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
+#include "free_global_block.h"
 #include "second_base.h"
 
 namespace {
@@ -192,7 +193,7 @@ void TESTopic::Destruct() {
         }
     }
     Opaque_1403ed880_childArray* childArray = (Opaque_1403ed880_childArray*)this->topicInfos;  // src: GUESS (medium)
-    MemoryManager::Instance().Deallocate(childArray, false);
+    FreeGameBlock(childArray);
     this->topicInfos = nullptr;
     this->numTopicInfos = 0;
     TESForm_ClearData(this);
@@ -573,7 +574,7 @@ struct TopicDtorBody_1403f0910 {
             }
         }
         TESTopicInfo** oldInfos = topic->topicInfos;  // src: GUESS (medium)
-        MemoryManager::Instance().Deallocate(oldInfos, false);
+        FreeGameBlock(oldInfos);
         topic->topicInfos = nullptr;
         topic->numTopicInfos = 0;
         TESForm_ClearData(topic);

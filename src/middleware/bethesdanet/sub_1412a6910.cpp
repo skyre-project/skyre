@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -110,7 +111,7 @@ extern "C" void sub_1412a6910(char** owner /* src: GUESS (medium) */, char* oper
 
                 void* p = tmp.p38;
                 if (p) {
-                    MemoryManager::Instance().Deallocate(p, false);
+                    FreeGameBlock(p);
                 }
                 FreeBlockAndNull(&tmp.s3);
                 FreeBlockAndNull(&tmp.s2);

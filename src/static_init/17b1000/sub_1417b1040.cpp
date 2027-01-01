@@ -2,6 +2,7 @@
 // Clears DAT_143275628, lazily inits the MM singleton, releases the pending pointer DAT_1432755f0 via sub_140cde6a0.
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct Opaque_1417b1040_v;
 
@@ -12,6 +13,6 @@ extern "C" void* DAT_1432755f0;
 extern "C" void sub_1417b1040() throw(...) {
     DAT_143275628 = 0;
     Opaque_1417b1040_v* v = (Opaque_1417b1040_v*)(g_appTimer);
-    MemoryManager::Instance().Deallocate(v, false);
+    FreeGameBlock(v);
     g_appTimer = nullptr;
 }

@@ -4,6 +4,7 @@
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include <string.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -89,7 +90,7 @@ struct TempBuf {
     uint32_t pad;
     ~TempBuf() {
         if (ptr) {
-            MemoryManager::Instance().Deallocate(ptr, false);
+            FreeGameBlock(ptr);
         }
     }
 };
@@ -190,7 +191,7 @@ extern "C" void sub_140999330(TargetList* object /* src: GUESS (low) */, InputAr
                 MapMenu_UpdateTargets(data->ptr, &callParams);
             }
             if (objectiveText.ptr) {
-                MemoryManager::Instance().Deallocate(objectiveText.ptr, false);
+                FreeGameBlock(objectiveText.ptr);
                 objectiveText.ptr = nullptr;
             }
         }

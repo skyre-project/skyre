@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "types/Struct_141498fc0.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct BSScript__IVMSaveLoadInterface;
 struct BSScript__IVirtualMachine;
@@ -63,7 +64,7 @@ struct RecPtr {
         Rec* r = p;
         if (r && !BSScript_Object_DecRef((BSScript__Object*)r)) {
             BSScript_Object_Dtor(r);
-            MemoryManager::Instance().Deallocate(r, false);
+            FreeGameBlock(r);
         }
     }
 };

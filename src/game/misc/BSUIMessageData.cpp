@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include "types/BSUIMessageData.h"
 #include <stddef.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 extern "C" char DAT_141915648[];
 extern "C" char DAT_1418eec18[];
@@ -18,7 +19,7 @@ BSUIMessageData* BSUIMessageData::DeletingDtor(unsigned int flags /* src: GUESS 
     if (str) {
         char* heapData = (char*)*str;  // src: GUESS (low)
         if (heapData) {
-            MemoryManager::Instance().Deallocate(heapData, false);
+            FreeGameBlock(heapData);
             *str = 0;
         }
         ((void (*)(void*, unsigned))operator_delete_sized)(str, 0x10);

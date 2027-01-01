@@ -11,6 +11,7 @@
 #include "types/BSEffectShaderProperty.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "new_object.h"
 
 namespace {
@@ -104,7 +105,7 @@ void BSShaderResourceManager::sub_141582390(char* obj /* src: GUESS (medium) */,
     unsigned long long count64 = count;  // src: GUESS (medium)
     Opaque_141582390_newBuf* oldBuf = (Opaque_141582390_newBuf*)((Struct_1415822b0_owner*)obj)->buffer;  // src: GUESS (medium)
     if (oldBuf) {
-        MemoryManager::Instance().Deallocate(oldBuf, false);
+        FreeGameBlock(oldBuf);
     }
     u64 hi;  // src: GUESS (low)
     unsigned long long lo = _umul128(2, count64, &hi);  // src: GUESS (low)

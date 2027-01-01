@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct AIProcess;
 struct InventoryEntryData;
@@ -105,7 +106,7 @@ extern "C" char sub_1406c82d0(Actor* shooter /* src: GUESS (low) */, void** sear
                                         attachNode = handler->GetObjectByName(fixedName);
                                         BSFixedString_Release(&shooter);
                                         if (formatted) {
-                                            MemoryManager::Instance().Deallocate((void*)formatted, false);
+                                            FreeGameBlock((void*)formatted);
                                         }
                                     }
                                     if (attachNode)

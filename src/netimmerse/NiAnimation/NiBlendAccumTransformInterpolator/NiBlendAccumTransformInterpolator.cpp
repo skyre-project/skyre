@@ -13,6 +13,7 @@
 #include "skd_ints.h"
 #include "types/NiObjectNET.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "new_object.h"
 
 MADE_BY(NiBlendAccumTransformInterpolator, 0x78, 140f6cb30);
@@ -398,7 +399,7 @@ long long NiBlendAccumTransformInterpolator::Destruct() {
     SKD_FN(140f6b010);
     (*(void**)this) = NiBlendAccumTransformInterpolator_vftable;  // reset vtable to this class before freeing members
     Opaque_140f6b010_block* block = (Opaque_140f6b010_block*)(this->accumArray);  // src: GUESS (medium) heap block freed below
-    MemoryManager::Instance().Deallocate(block, false);
+    FreeGameBlock(block);
     return this->NiBlendInterpolator::Destruct();
 }
 

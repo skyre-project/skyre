@@ -9,6 +9,7 @@
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include <windows.h>
 #include <intrin.h>
+#include "free_global_block.h"
 #include "types/MemoryManager.h"
 
 namespace {
@@ -332,7 +333,7 @@ unsigned int BSScript__ErrorLogger::Reset() {
             } while (count);
             entry = self->entries;
         }
-        MemoryManager::Instance().Deallocate(entry, false);
+        FreeGameBlock(entry);
         self->entries = 0;
     }
     self->count = 0;

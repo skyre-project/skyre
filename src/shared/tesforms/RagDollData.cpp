@@ -24,6 +24,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include "polymorphic_object.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -481,7 +482,7 @@ void RagDollData::Destruct_14024b110() {
     SKD_FN(14024b110);
     RagDollData* self /* src: GUESS (medium) */ = this;
     Opaque_14024b110_ownedBuffer* ownedBuffer = (Opaque_14024b110_ownedBuffer*)self->boneArray;  // src: GUESS (medium)
-    MemoryManager::Instance().Deallocate(ownedBuffer, false);
+    FreeGameBlock(ownedBuffer);
     *(char*)self = 0;
     self->boneArray = 0;
 }

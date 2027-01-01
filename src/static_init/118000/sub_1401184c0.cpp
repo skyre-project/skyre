@@ -1,13 +1,14 @@
 // name: MemoryManager_DeallocateAndNull  // src: GUESS (confidence: medium) (frees *a2 via MemoryManager::Deallocate when non-null, then nulls it; lazy-inits MM)
 // sub_1401184c0: if (*a2) { lazy-init MM once; sub_140cde6a0(MM, *a2, 0); *a2 = 0; }
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1401184c0(char* a1, void** pointerSlot /* src: GUESS (medium) */) throw(...) {
     void* storage = *pointerSlot;
     if (storage) {
-        MemoryManager::Instance().Deallocate(storage, false);
+        FreeGameBlock(storage);
         *pointerSlot = 0;
     }
 }

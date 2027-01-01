@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <new>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -35,7 +36,7 @@ struct BSStr {
 
     __forceinline ~BSStr() {
         if (data) {
-            MemoryManager::Instance().Deallocate(data, false);
+            FreeGameBlock(data);
         }
     }
 };

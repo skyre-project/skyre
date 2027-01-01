@@ -9,6 +9,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "polymorphic_object.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct Mopp;
@@ -58,7 +59,7 @@ __forceinline void ClearRefPtr(RefCounted*& ptr) {
 }
 
 __forceinline void FreeMM(void* p) noexcept {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 struct Node {

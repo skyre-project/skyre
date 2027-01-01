@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 namespace {
 struct Container;
@@ -25,7 +26,7 @@ extern "C" void operator_delete_sized(void* p, unsigned long long sz) noexcept; 
 namespace {
 
 __forceinline void MMFree(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 struct Obj38 {

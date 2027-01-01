@@ -14,6 +14,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "second_base.h"
 
 namespace {
@@ -98,7 +99,7 @@ struct DebrisData {
 
     __forceinline ~DebrisData() {
         void* p = ptr8;
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 };
 
@@ -219,7 +220,7 @@ struct DebrisData_14025ff60 {
 
     __forceinline ~DebrisData_14025ff60() {
         void* p = ptr8;
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 };
 

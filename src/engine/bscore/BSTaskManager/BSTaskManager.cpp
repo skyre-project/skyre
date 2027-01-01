@@ -20,6 +20,7 @@
 #include "types/QueuedFile.h"
 #include "types/IOTask.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "array_element.h"
 
 namespace {
@@ -284,9 +285,9 @@ long long BSTaskManager::Destruct() {
         } while (idx < this->workerThreadCount);
     }
     Opaque_140fc2aa0_slotArray* slotArray = (Opaque_140fc2aa0_slotArray*)this->workerThreads;  // src: GUESS (medium) (first task array, freed below)
-    MemoryManager::Instance().Deallocate(slotArray, false);
+    FreeGameBlock(slotArray);
     Struct_140196ee0* auxArray = (Struct_140196ee0*)this->bucketTaskCounts;  // src: GUESS (low) (second task array, freed below)
-    MemoryManager::Instance().Deallocate(auxArray, false);
+    FreeGameBlock(auxArray);
     sub_140fc4040((char*)&this->waitActionSource[0]);
     return SynchronizedMap_dtor((char*)this);
 }

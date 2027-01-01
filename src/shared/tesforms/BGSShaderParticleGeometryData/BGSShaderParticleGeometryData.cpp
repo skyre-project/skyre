@@ -22,6 +22,7 @@
 #include "types/BSGeometry.h"
 #include <string.h>
 #include "types/NiCamera.h"
+#include "free_global_block.h"
 #include <math.h>
 
 namespace {
@@ -153,7 +154,7 @@ struct Str {  // BSString: {char* data; u16 len; u16 cap}
     __forceinline ~Str() {
         char* p = data;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
             data = 0;
         }
     }
@@ -244,7 +245,7 @@ long long BGSShaderParticleGeometryData::Construct() {
             FormatString_27190(&fmtResult, str_BGSShaderParticleGeometryDataUndefinedData, (void*)(unsigned long long)typeIndex, 0);
             long long ptrResult = fmtResult.a;  // src: GUESS (low)
             if (ptrResult) {
-                MemoryManager::Instance().Deallocate((void*)ptrResult, false);
+                FreeGameBlock((void*)ptrResult);
                 fmtResult.a = 0;
             }
         }
@@ -529,7 +530,7 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float scale /* src: GUE
                                                        0, 0, 0, 0, 0, 0, 0, 0, 0);  // src: GUESS (medium)
     shape->flags |= 0x800;
     shape->worldBound.radius = 1.0f;
-    MemoryManager::Instance().Deallocate(indexBuf, false);
+    FreeGameBlock(indexBuf);
     MemoryManager::Instance().GetThreadScrapHeap(0)->Deallocate((unsigned long long)posBuf);
     MemoryManager::Instance().GetThreadScrapHeap(0)->Deallocate((unsigned long long)uvBuf);
     MemoryManager::Instance().GetThreadScrapHeap(0)->Deallocate((unsigned long long)vecBuf);

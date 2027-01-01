@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 struct MemoryManager;
@@ -25,7 +26,7 @@ struct ScriptObj {
         BSScript_Object_Dtor(this);
     }
     static void operator delete(void* p) noexcept {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 };
 

@@ -6,6 +6,7 @@
 #include "types/GetMagicItemDescriptionFunctor.h"
 #include <windows.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 extern "C" void* BSString_Append_497e0(void* param_1_, const char* src);  // 1401497e0
@@ -48,7 +49,7 @@ extern "C" long long sub_1401542e0(GetMagicItemDescriptionFunctor* self, Effect*
         descText = s.p;
     }
     if (descText) {
-        MemoryManager::Instance().Deallocate(descText, false);
+        FreeGameBlock(descText);
     }
     return 1;
 }

@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include "types/Struct_14059e680.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_14059dc40_table: an object the code only passes on; src: SHAPE (class not known)
@@ -32,6 +33,6 @@ extern "C" BOOL sub_14059dc40(Struct_14059dc40_self* self /* src: GUESS (medium)
         }
     }
     Opaque_14059dc40_table* table = (Opaque_14059dc40_table*)self->table;  // src: GUESS (medium)
-    MemoryManager::Instance().Deallocate(table, false);
+    FreeGameBlock(table);
     return TlsFree(self->tlsIndex);
 }

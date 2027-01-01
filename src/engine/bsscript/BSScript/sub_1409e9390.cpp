@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "types/BSScript__ObjectBindPolicy.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct BSScript__Object;
 struct BSScript__ObjectTypeInfo;
@@ -66,7 +67,7 @@ struct OutRecordGuard {
         char* p = reinterpret_cast<char*>(*slot);
         if (p && !BSScript_Object_DecRef((BSScript__Object*)p)) {
             BSScript_Object_Dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };

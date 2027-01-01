@@ -16,6 +16,7 @@
 #include "types/TESForm.h"
 #include "types/TESFile.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "singletons.h"
 extern "C" void TESWeatherList_FlushList(TESRegionDataWeather* p) throw(...);
 extern "C" long long sub_14030a880(long long self);
@@ -135,7 +136,7 @@ __forceinline void* MMAlloc(size_t sz) {
 }
 
 __forceinline void MMFree(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 struct RawEntry {

@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "types/ImageSpaceShaderParam.h"
 #include "types/BSTriShape.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 namespace {
 // Struct_ImageSpaceEffect_input: the fields this code uses; src: SHAPE (class not known)
@@ -312,7 +313,7 @@ ImageSpaceEffect* ImageSpaceEffect::DeletingDtor(unsigned int flags /* src: GUES
         unsigned long long byteOffset = 8ULL * index;  // src: GUESS (medium)
         Opaque_141554d20_entry* entry = (Opaque_141554d20_entry*)*(void**)(byteOffset + (char*)this->effectInputs.data);  // src: GUESS (medium)
         if (entry) {
-            MemoryManager::Instance().Deallocate(entry, false);  // MemoryManager::Deallocate
+            FreeGameBlock(entry);  // MemoryManager::Deallocate
             char* table;  // src: GUESS (medium)
             if (index < this->effectInputs.freeIdx) {
                 table = (char*)this->effectInputs.data;

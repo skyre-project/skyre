@@ -2,6 +2,7 @@
 // sub_140ebfb40: lazy-init MM singleton guard, release *a2 via sub_140cde6a0, then null *a2.
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -23,6 +24,6 @@ struct Opaque_140ebfb40_ptr;
 extern "C" void sub_140ebfb40(Opaque_140ebfb40_mmUnused* mmUnused /* src: GUESS (low) */, Struct_140ebfb40_slot* slot /* src: GUESS (medium) */) throw(...) {
     Opaque_140ebfb40_ptr* ptr = (Opaque_140ebfb40_ptr*)slot->unk00;  // src: GUESS (medium)
     // once-guard: value 2 means MM singleton is already initialised
-    MemoryManager::Instance().Deallocate(ptr, false);
+    FreeGameBlock(ptr);
     slot->unk00 = nullptr;
 }

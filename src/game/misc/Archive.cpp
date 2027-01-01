@@ -13,6 +13,7 @@
 #include "types/ArchiveFile.h"
 #include "mem_tag_ref8_release_rwlock.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "second_base.h"
 struct Archive;
 struct BSFile;
@@ -524,10 +525,10 @@ void Archive::DeleteFileData() {
         if (this->directoryEntries) {
             for (unsigned entryIndex = 0; entryIndex < this->directories; ++entryIndex) {  // src: GUESS (low)
                 Opaque_140eb9500_entry* entry = (Opaque_140eb9500_entry*)((Struct_140eb9500_unk1B8_el*)this->directoryEntries)[(size_t)entryIndex].unk10;  // src: GUESS (medium)
-                MemoryManager::Instance().Deallocate(entry, false);
+                FreeGameBlock(entry);
             }
             Opaque_140eb9500_last* last = (Opaque_140eb9500_last*)this->directoryEntries;  // src: GUESS (medium)
-            MemoryManager::Instance().Deallocate(last, false);
+            FreeGameBlock(last);
         }
         this->directoryEntries = 0;
     }

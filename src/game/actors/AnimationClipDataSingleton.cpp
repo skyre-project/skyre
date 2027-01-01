@@ -11,6 +11,7 @@
 #include "array_functor.h"
 #include "types/NiObjectNET.h"
 #include "types/FixedStrings.h"
+#include "free_global_block.h"
 #include <windows.h>
 
 namespace {
@@ -487,7 +488,7 @@ void AnimationClipDataSingleton::Destruct_1405410e0() {
             } while (remaining);
             entryArray = (Struct_1405410e0_entryArray*)self->entryArray;
         }
-        MemoryManager::Instance().Deallocate(entryArray, false);
+        FreeGameBlock(entryArray);
         *(unsigned long long*)&self->capacity = 0;
         self->entryArray = 0;
         self->freeCount = 0;

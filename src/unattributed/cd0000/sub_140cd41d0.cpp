@@ -1,5 +1,6 @@
 // name: ListRemoveAndFreeNode  // src: GUESS (confidence: medium) (unlinks node from prev/next pointers, frees it via MemoryManager::Deallocate, writes successor to ou)
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -51,7 +52,7 @@ extern "C" void* sub_140cd41d0(void* a1 /* src: GUESS (low) unused */,
     next->prev = node->prev;  // next->prev = prev
     node->prev = 0;
     node->next = 0;
-    MemoryManager::Instance().Deallocate(node, false);
+    FreeGameBlock(node);
     outNext->next = next;
     return outNext;  // src: GUESS (low)
 }

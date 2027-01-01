@@ -3,6 +3,7 @@
 #include "public_slots.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_141011dc0_old_data: an object the code only passes on; src: SHAPE (class not known)
@@ -84,7 +85,7 @@ extern "C" void sub_141011dc0() {
                 }
             }
             Opaque_141011dc0_old_data* old_data = (Opaque_141011dc0_old_data*)entry->data;  // src: GUESS (medium) array freed below
-            MemoryManager::Instance().Deallocate(old_data, false);
+            FreeGameBlock(old_data);
             entry->data = 0;
         }
         entry->count = 0;

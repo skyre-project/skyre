@@ -60,6 +60,7 @@
 #include "types/BSFaceGenAnimationData.h"
 #include "types/TESDataHandler.h"
 #include "types/BSFaceGenNiNode.h"
+#include "free_global_block.h"
 #include "singletons.h"
 // Opaque_14032fc30_arg1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14032fc30_arg1;
@@ -541,7 +542,7 @@ struct TempBSString {
     __forceinline ~TempBSString() {
         char* p = data;  // src: GUESS (high) (local copy of the string buffer pointer)
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };
@@ -806,7 +807,7 @@ namespace {
 __forceinline BSString::~BSString() {
     char* p = data;
     if (p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 }
 

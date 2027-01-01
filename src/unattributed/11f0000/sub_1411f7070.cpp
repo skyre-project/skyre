@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MovementControllerAI;
 
@@ -114,7 +115,7 @@ extern "C" void sub_1411f7070(clib::BSTScatterTableBody* self /* src: GUESS (hig
         }
         if (freeBuffer) {
             Opaque_1411f7070_mem* mem = (Opaque_1411f7070_mem*)self->entries;  // src: GUESS (medium) (buffer to free)
-            MemoryManager::Instance().Deallocate(mem, false);
+            FreeGameBlock(mem);
             self->capacity = 0;
             self->entries = nullptr;
             count = 0;

@@ -64,6 +64,7 @@
 #include "array_element.h"
 #include "types/TESActorBaseData.h"
 #include "types/TESModelTri.h"
+#include "free_global_block.h"
 #include "new_object.h"
 
 namespace {
@@ -2620,7 +2621,7 @@ void TESNPC::RebuildNodeListExcludingMatch(int nodeId /* src: GUESS (high) */) {
     Opaque_1403c5eb0_oldPtr* oldPtr = (Opaque_1403c5eb0_oldPtr*)*arrPtr;  // src: GUESS (medium) previous node array
     unsigned char newCount = this->numHeadParts;  // src: GUESS (medium) count after rebuild
     if (oldPtr) {
-        MemoryManager::Instance().Deallocate(oldPtr, false);
+        FreeGameBlock(oldPtr);
         *arrPtr = 0;
         newCount = 0;
     }

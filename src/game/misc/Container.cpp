@@ -10,6 +10,7 @@
 #include <stddef.h>
 #include <new>
 #include "ref_release.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct SynchronizedPriorityQueue;
@@ -69,7 +70,7 @@ struct TableObj {
             } while (i < count);
         }
         void* buf = slots;
-        MemoryManager::Instance().Deallocate(buf, false);
+        FreeGameBlock(buf);
         TlsFree(tlsIndex);
     }
     static void* operator new(size_t s) {

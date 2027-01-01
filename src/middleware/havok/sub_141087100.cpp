@@ -4,6 +4,7 @@
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 extern "C" void operator_delete_sized(void* p, uint64_t size) noexcept;  // 1415a743c
@@ -37,16 +38,16 @@ struct hkPackedNiTriStripsDataObj : NiRefObjectBase {
         vftable = vtbl_141a83ef0;
         AutoMemContext tag(MC_HAVOK_SHAPE);
         if (f20) {
-            MemoryManager::Instance().Deallocate(f20, false);
+            FreeGameBlock(f20);
         }
         if (f28) {
-            MemoryManager::Instance().Deallocate(f28, false);
+            FreeGameBlock(f28);
         }
         if (f38) {
-            MemoryManager::Instance().Deallocate(f38, false);
+            FreeGameBlock(f38);
         }
         if (f30) {
-            MemoryManager::Instance().Deallocate(f30, false);
+            FreeGameBlock(f30);
         }
     }
 };

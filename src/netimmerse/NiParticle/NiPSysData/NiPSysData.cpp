@@ -16,6 +16,7 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 #include "types/NiParticleInfo.h"
+#include "free_global_block.h"
 #include "new_object.h"
 
 namespace {
@@ -226,7 +227,7 @@ void** NiPSysData::Destruct() {
     SKD_FN(140fab280);
     (*(void**)this) = NiPSysData_vftable;
     NiParticleInfo* particleInfo = this->particleInfo;  // +0x90
-    MemoryManager::Instance().Deallocate(particleInfo, false);
+    FreeGameBlock(particleInfo);
     crt_NiFree((char*)this->rotationSpeeds);  // +0x98
     return this->NiParticlesData::Destruct();
 }
@@ -306,7 +307,7 @@ NiPSysData* NiPSysData::DeletingDtor(unsigned int flags /* src: GUESS (medium) *
     SKD_FN(140fab640);
     (*(void**)this) = NiPSysData_vftable;
     NiParticleInfo* particleInfo = this->particleInfo;
-    MemoryManager::Instance().Deallocate(particleInfo, false);
+    FreeGameBlock(particleInfo);
     crt_NiFree((char*)this->rotationSpeeds);
     this->NiParticlesData::Destruct();
     if (flags & 1)

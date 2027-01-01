@@ -21,6 +21,7 @@
 #include "types/Struct_140ff9ac0.h"
 #include <ctype.h>
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "static_fixed_name.h"
 
 namespace {
@@ -197,7 +198,7 @@ struct RecGuard {
     __forceinline ~RecGuard() {
         if (p && !((BSScript__Object*)p)->DecRef()) {
             ((BSScript__Object*)p)->Dtor();
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };
@@ -677,7 +678,7 @@ if (entry) {
     } while (remaining);
     entry = (Struct_1409c5340_entry*)*(char**)&this->stackLogs.free;
   }
-  MemoryManager::Instance().Deallocate(entry, false);
+  FreeGameBlock(entry);
   *(long long*)&((Struct_1409c5280_this*)this)->capacity = 0;
   *(char**)&this->stackLogs.free = 0;
   this->lock.lockCount = 0;

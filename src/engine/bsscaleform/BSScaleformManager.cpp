@@ -31,6 +31,7 @@
 #include <stddef.h>
 #include <new>
 #include "field_vcall_ref_lock_dyn_cast.h"
+#include "free_global_block.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 
 namespace {
@@ -388,7 +389,7 @@ __forceinline bool ReadToken(StreamParser* p, BSStr* out, const char* delims) {
 }
 
 __forceinline void GameFree(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 struct StrGuard {

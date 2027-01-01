@@ -6,6 +6,7 @@
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -116,7 +117,7 @@ extern "C" long long sub_1404d1ce0(Struct_1404d1ce0_self* self /* src: GUESS (me
         }
         if (freeArray) {
             long long oldEntries = self->entries;  // src: GUESS (medium)
-            MemoryManager::Instance().Deallocate((void*)oldEntries, false);
+            FreeGameBlock((void*)oldEntries);
             self->capacity = 0;
             self->entries = 0;
             count = 0;

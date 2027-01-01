@@ -5,6 +5,7 @@
 #include "types/DestructibleObjectData.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -56,7 +57,7 @@ extern "C" char* sub_1401d6850(DestructibleObjectData* self /* src: GUESS (mediu
     }
     // Items array is freed through the memory manager, which is lazily initialised once.
     Opaque_1401d2af0_ptrArray* items = (Opaque_1401d2af0_ptrArray*)self->stagesArray;  // src: GUESS (medium)
-    MemoryManager::Instance().Deallocate(items, false);
+    FreeGameBlock(items);
     // Refcounted member: decrement at +8 and destroy when the count drops to zero.
     Struct_1401d6850_refCounted* refCounted = (Struct_1401d6850_refCounted*)(((Struct_1401d6850_self*)self)->preloadedReplacementModels);  // src: GUESS (medium)
     if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->refCount, -1) == 1)

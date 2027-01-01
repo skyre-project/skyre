@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -115,7 +116,7 @@ struct DummyEH {
 
 __forceinline void FreeBSString(BSStr& s) {
     if (s.data) {
-        MemoryManager::Instance().Deallocate(s.data, false);
+        FreeGameBlock(s.data);
         s.data = nullptr;
     }
 }
@@ -352,7 +353,7 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
         ClearStrArray(btn_arr);
         FreeBSString(s_msg);
         if (s_list.data) {
-            MemoryManager::Instance().Deallocate(s_list.data, false);
+            FreeGameBlock(s_list.data);
         }
     } else {
         BSStr s_list;
@@ -436,7 +437,7 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
         ClearStrArray(btn_arr);
         FreeBSString(s_msg);
         if (s_list.data) {
-            MemoryManager::Instance().Deallocate(s_list.data, false);
+            FreeGameBlock(s_list.data);
         }
     }
 }

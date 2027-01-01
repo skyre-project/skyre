@@ -19,6 +19,7 @@
 #include "types/BSParticleShaderGeometry.h"
 #include "types/Struct_141533780.h"
 #include "types/NiBound.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -293,7 +294,7 @@ void** BSParticleShaderProperty::Destruct() {
     }
     if (--(*(int*)&g_BSParticleShaderProperty_count) == 0) {
         Opaque_141532b80_oldBuffer* oldBuffer = (Opaque_141532b80_oldBuffer*)(*(void**)&g_BSParticleShaderProperty_ptr);  // src: GUESS (medium)
-        MemoryManager::Instance().Deallocate(oldBuffer, false);
+        FreeGameBlock(oldBuffer);
         g_BSParticleShaderProperty_ptr = nullptr;
     }
     ReleaseRefCountedArray_339c0((clib::BSTArray<void>*)(self + 0x2A));
@@ -374,7 +375,7 @@ void* BSParticleShaderProperty::DeletingDtor(unsigned int deleteFlag /* src: GUE
     }
     if (!--(*(int*)&g_BSParticleShaderProperty_count)) {
         staticBuffer = (Opaque_141532b80_oldBuffer*)(*(void**)&g_BSParticleShaderProperty_ptr);
-        MemoryManager::Instance().Deallocate(staticBuffer, false);
+        FreeGameBlock(staticBuffer);
         g_BSParticleShaderProperty_ptr = nullptr;
     }
     ReleaseRefCountedArray_339c0((clib::BSTArray<void>*)(&self->particleEmitters));

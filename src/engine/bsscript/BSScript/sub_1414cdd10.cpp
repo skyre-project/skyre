@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -85,7 +86,7 @@ struct VariableCleanup {
         Rec* cur = p;
         if (cur && !BSScript_Object_DecRef((BSScript__Object*)cur)) {
             BSScript_Object_Dtor(cur);
-            MemoryManager::Instance().Deallocate(cur, false);
+            FreeGameBlock(cur);
         }
     }
 };

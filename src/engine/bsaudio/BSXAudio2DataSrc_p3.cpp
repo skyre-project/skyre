@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <stddef.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -99,14 +100,14 @@ void BSXAudio2DataSrc::Destruct() {
         } else {
             char* mem = (char*)(void*)this->asyncBufferPacketBuffer;  // src: GUESS (low)
             if (mem) {
-                MemoryManager::Instance().Deallocate(mem, false);
+                FreeGameBlock(mem);
             } else {
                 mem = (char*)this->audioData;
-                MemoryManager::Instance().Deallocate(mem, false);
+                FreeGameBlock(mem);
             }
         }
         char* lastMem = (char*)this->decodedPacketCumulativeBytes;  // src: GUESS (low)
-        MemoryManager::Instance().Deallocate(lastMem, false);
+        FreeGameBlock(lastMem);
         --(*(int*)&g_BSXAudio2DataSrc_count);
     }
     *((void**)this) = BSAudioDataSrc_BSXAudio2DataSrc_vftable;

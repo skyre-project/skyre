@@ -21,6 +21,7 @@
 #include "types/TESObjectREFR.h"
 #include "types/UIMessageQueue.h"
 #include "types/InterfaceStrings.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_140228c60_found: an object the code only passes on; src: SHAPE (class not known)
@@ -90,7 +91,7 @@ namespace {
 BSStr::~BSStr() {
     char* p = data;
     if (p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 }
 

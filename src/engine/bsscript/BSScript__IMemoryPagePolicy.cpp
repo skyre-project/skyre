@@ -5,6 +5,7 @@
 #include "types/MemoryManager.h"
 #include "skd_ints.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 extern "C" char DAT_141b257a0[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -62,7 +63,7 @@ bool BSScript__IMemoryPagePolicy::CreatePage(unsigned int size, void* slot__p) {
     if (newPtr != oldPtr) {
         slot->ptr = newPtr;
         if (oldPtr) {
-            MemoryManager::Instance().Deallocate(oldPtr, false);
+            FreeGameBlock(oldPtr);
         }
     }
     bool nonNull = slot->ptr != nullptr;  // src: GUESS (high)

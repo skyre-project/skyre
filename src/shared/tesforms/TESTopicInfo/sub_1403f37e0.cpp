@@ -4,6 +4,7 @@
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -51,7 +52,7 @@ extern "C" __int64 sub_1403f37e0(clib::BSTScatterTableBody* container /* src: GU
         }
         if (clearTable) {
             Opaque_1403f37e0_table* table = (Opaque_1403f37e0_table*)container->entries;  // src: GUESS (medium) table to free
-            MemoryManager::Instance().Deallocate(table, false);  // MemoryManager::Deallocate
+            FreeGameBlock(table);  // MemoryManager::Deallocate
             container->capacity = 0;
             count = 0;
             container->entries = 0;

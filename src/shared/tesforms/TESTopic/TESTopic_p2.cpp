@@ -28,6 +28,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/Struct_1403ef3c0_DAT_14209ce58_el.h"
+#include "free_global_block.h"
 #include "singletons.h"
 
 namespace {
@@ -773,7 +774,7 @@ void* TESTopic::InitSDM() {
         }
         entry->node = nodeMem;
         if (formatted) {
-            MemoryManager::Instance().Deallocate(formatted, false);
+            FreeGameBlock(formatted);
             out.s = 0;
         }
         entry = (Ent*)&entry->unk28;
@@ -930,7 +931,7 @@ void TESTopic::InsertTopicInfosAt(unsigned int keepCount /* src: GUESS (low) */,
             *(unsigned long long*)(newData + 8ULL * (unsigned int)(keepCount + idx + src->count)) =
                 ((unsigned long long*)(this->topicInfos))[idx];
         Opaque_1403f0420_newData* oldData = (Opaque_1403f0420_newData*)this->topicInfos;  // src: GUESS (medium)
-        MemoryManager::Instance().Deallocate(oldData, false);
+        FreeGameBlock(oldData);
         this->topicInfos = (TESTopicInfo**)newData;
         this->numTopicInfos += src->count;
     }

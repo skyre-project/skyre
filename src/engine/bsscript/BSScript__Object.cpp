@@ -24,6 +24,7 @@
 #include "skd_ints.h"
 #include "types/Struct_1414d3850.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "types/MemoryManager.h"
 struct BSScript__ObjectTypeInfo;
 struct Opaque_14148e250_handleValue;
@@ -468,7 +469,7 @@ struct ArrGuard {
         volatile long* v = p;
         if (v && _InterlockedExchangeAdd(v, -1) == 1) {
             BSScript_Array_dtor((void*)v);
-            MemoryManager::Instance().Deallocate((void*)v, false);
+            FreeGameBlock((void*)v);
         }
     }
 };

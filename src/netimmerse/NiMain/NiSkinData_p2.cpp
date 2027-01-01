@@ -8,6 +8,7 @@
 #include <stddef.h>
 #include "skd_ints.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 namespace {
 // Struct_140f0e540_unk48: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -126,7 +127,7 @@ void NiSkinData::SortAndMergeBoneData() {
                 } while (outLeft);
             }
             Opaque_140f0e540_oldArray* oldArray = (Opaque_140f0e540_oldArray*)record->merged;  // src: GUESS (medium)
-            MemoryManager::Instance().Deallocate(oldArray, false);
+            FreeGameBlock(oldArray);
             record->merged = merged;
             record->weightCount = uniqueCount;
         }

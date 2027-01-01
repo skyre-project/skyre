@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "types/BSPathEventManager.h"
+#include "free_global_block.h"
 #include "types/BSTEventSource.h"
 
 namespace {
@@ -802,7 +803,7 @@ void** BSTEventSink::Destruct_1401f4500() {
             } while (count2);
             entries2 = (Struct_1401f4500_entries2*)((Struct_1401f4500_this*)this)->entries;
         }
-        MemoryManager::Instance().Deallocate(entries2, false);
+        FreeGameBlock(entries2);
         ((Struct_1401f4500_this*)this)->entries = nullptr;
     }
     ((Struct_1401f4500_this*)this)->capacity = 0;

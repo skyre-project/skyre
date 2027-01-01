@@ -41,6 +41,7 @@
 #include "types/NiObject.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "second_base.h"
 
 namespace {
@@ -274,7 +275,7 @@ namespace {
 
 __forceinline void FreeStr(void** slot) noexcept {
     void* p = *slot;
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
     *slot = nullptr;
 }
 }
@@ -888,7 +889,7 @@ ActorMagicCaster* ActorMagicCaster::DeletingDtor_1405c28e0(bool freeSelf /* src:
     this->__vftable_BSTEventSink_ = ActorMagicCaster_vftable_BSTEventSink;
     this->DetachCastingArt(true);
     Opaque_1405bf230_bufferData* bufferPtr = (Opaque_1405bf230_bufferData*)this->loadGameSubBuffer.buffer.buffer;  // src: GUESS (low)
-    MemoryManager::Instance().Deallocate(bufferPtr, false);
+    FreeGameBlock(bufferPtr);
     this->loadGameSubBuffer.buffer.buffer = nullptr;
     Actor* actor = this->actor;  // src: GUESS (medium)
     if (actor && (void*)actor == TESObjectREFR_pPlayerRefr)

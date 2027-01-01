@@ -7,6 +7,7 @@
 #include "types/SCRIPT_PARAMETER.h"
 #include "types/TESObjectREFR.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct TESObjectREFR;
 
@@ -26,7 +27,7 @@ struct BSString {
     __forceinline BSString() : data(nullptr), len(0), cap(0) {}
     __forceinline ~BSString() {
         if (data) {
-            MemoryManager::Instance().Deallocate(data, false);
+            FreeGameBlock(data);
         }
     }
 };

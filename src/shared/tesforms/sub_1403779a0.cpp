@@ -7,6 +7,7 @@
 #include "types/SCRIPT_PARAMETER.h"
 #include "types/TESObjectREFR.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, char* ctx, ...);  // 140344ca0
@@ -29,7 +30,7 @@ struct BSString {
     __forceinline BSString() : data(nullptr), lenCap(0) {}
     __forceinline ~BSString() {
         if (data) {
-            MemoryManager::Instance().Deallocate(data, false);
+            FreeGameBlock(data);
         }
     }
     __forceinline const char* c_str() const {

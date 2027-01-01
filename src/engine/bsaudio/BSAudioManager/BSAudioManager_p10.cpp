@@ -6,6 +6,7 @@
 #include "types/MemoryManager.h"
 #include "types/BSResource__ID.h"
 #include "types/BSXAudio2Audio.h"
+#include "free_global_block.h"
 #include <intrin.h>
 
 extern "C" volatile long DAT_143273960;
@@ -103,7 +104,7 @@ struct CachedSounds {  // BSTList<BSGameSound*>: a ring, the last used sound fir
         node->next->prev = node->prev;
         node->prev = nullptr;
         node->next = nullptr;
-        MemoryManager::Instance().Deallocate(node, false);
+        FreeGameBlock(node);
     }
     __forceinline void AddFirst(BSGameSound* sound) {
         if (!end) {

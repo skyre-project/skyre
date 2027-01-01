@@ -17,6 +17,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/NiSkinData.h"
+#include "free_global_block.h"
 #include "new_object.h"
 
 MADE_BY_WITH(BSDismemberSkinInstance, 0xA0, 140ef64b0, (void*, void*), "PEAX0");
@@ -409,7 +410,7 @@ void* BSDismemberSkinInstance::Destruct() {
     DismemberPartitionEntry* partitions = this->partitions;
     if (partitions) {
         // one-time init of the memory manager before freeing the partition array
-        MemoryManager::Instance().Deallocate(partitions, false);
+        FreeGameBlock(partitions);
         this->partitions = 0;
         this->numPartitions = 0;
     }
@@ -425,7 +426,7 @@ char* BSDismemberSkinInstance::DeletingDtor(unsigned int flags /* src: GUESS (hi
     DismemberPartitionEntry* partitions = this->partitions;
     if (partitions) {
         // one-time init of the memory manager before freeing
-        MemoryManager::Instance().Deallocate(partitions, false);
+        FreeGameBlock(partitions);
         this->partitions = 0;
         this->numPartitions = 0;
     }

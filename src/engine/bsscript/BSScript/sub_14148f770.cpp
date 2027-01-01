@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -132,7 +133,7 @@ struct ArrGuard {
         volatile long* v = p;
         if (v && _InterlockedExchangeAdd(v, -1) == 1) {
             BSScript_Array_dtor((void*)v);
-            MemoryManager::Instance().Deallocate((void*)v, false);
+            FreeGameBlock((void*)v);
         }
     }
 };

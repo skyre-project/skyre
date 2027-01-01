@@ -8,6 +8,7 @@
 #include "types/TESObjectREFR.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 extern "C" void* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
@@ -27,7 +28,7 @@ struct BSString {
     __forceinline BSString() : data(nullptr), lenCap(0) {}
     __forceinline ~BSString() {
         if (data) {
-            MemoryManager::Instance().Deallocate(data, false);
+            FreeGameBlock(data);
         }
     }
 };

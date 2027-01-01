@@ -4,6 +4,7 @@
 #include <intrin.h>
 // Releases array entries at table+0x20 (stride 0x18, count at table+4), optionally clears the table under lock.
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -88,7 +89,7 @@ extern "C" void sub_1401c56f0(Struct_1401c56f0_table* table /* src: GUESS (mediu
         if (clearTable) {
             Struct_1401c56f0_arrayBase* arrayBase = (Struct_1401c56f0_arrayBase*)table->entries;  // src: GUESS (high)
             // Lazily initialise the memory manager's one-time state before freeing.
-            MemoryManager::Instance().Deallocate(arrayBase, false);
+            FreeGameBlock(arrayBase);
             table->capacity = 0;
             count = 0;
             table->entries = 0;

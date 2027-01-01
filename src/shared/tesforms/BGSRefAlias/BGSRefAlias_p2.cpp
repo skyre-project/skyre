@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSRefAlias.cpp.
 #include "types/BGSRefAlias.h"
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -82,7 +83,7 @@ inline void FreeTable(char* ptrSlot /* src: GUESS (medium) */, char* cntSlot /* 
             } while (remaining);
             table = *(char**)ptrSlot;
         }
-        MemoryManager::Instance().Deallocate(table, false);
+        FreeGameBlock(table);
         *(char**)ptrSlot = 0;
     }
 }

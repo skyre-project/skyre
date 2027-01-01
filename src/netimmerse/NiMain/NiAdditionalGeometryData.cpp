@@ -15,6 +15,7 @@
 #include <string.h>
 #include "global_names.h"  // global names
 #include "new_object.h"
+#include "free_global_block.h"
 #include "ni_stream_binary.h"
 
 namespace {
@@ -115,7 +116,7 @@ struct NiAdditionalGeometryData_140f1d3c0 {
         return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 
     __forceinline NiAdditionalGeometryData_140f1d3c0() {
@@ -309,7 +310,7 @@ void** NiAdditionalGeometryData::Destruct() {
     }
     Opaque_140f1b910_table* buffer = (Opaque_140f1b910_table*)this->dataStreamEntries;  // src: GUESS (medium)
     if (buffer) {
-        MemoryManager::Instance().Deallocate(buffer, false);
+        FreeGameBlock(buffer);
     }
     *(void***)this = (void**)NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
@@ -490,7 +491,7 @@ void NiAdditionalGeometryData::SetDataStreamCount(unsigned int newCount /* src: 
     if (oldRecords) {
         // copy existing entries (count stored at +0x16) into the new array, then free the old one
         memcpy(records, oldRecords, 12 * (unsigned long long)(unsigned char)self->dataStreamCount);
-        MemoryManager::Instance().Deallocate(oldRecords, false);
+        FreeGameBlock(oldRecords);
     }
     self->dataStreamCount = newCount;
 }

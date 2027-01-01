@@ -2,6 +2,7 @@
 // Tears down a circular intrusive list at *listHead: frees each node, re-links the head, frees it, nulls *listHead.
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -43,7 +44,7 @@ extern "C" void sub_140cd2320(Struct_140cd2320_listHead* listHead /* src: GUESS 
             void** next;  // src: GUESS (medium)
             do {
                 next = (void**)*node;
-                MemoryManager::Instance().Deallocate(node, false);
+                FreeGameBlock(node);
                 node = next;
                 head = (Struct_140cd2320_head*)listHead->sentinel;
             } while (next != (void**)listHead->sentinel);
@@ -52,7 +53,7 @@ extern "C" void sub_140cd2320(Struct_140cd2320_listHead* listHead /* src: GUESS 
         *(void**)listHead->sentinel = listHead->sentinel;
         Struct_140cd2320_sentinel* sentinel = listHead->sentinel;  // src: GUESS (low)
         if (sentinel) {
-            MemoryManager::Instance().Deallocate(sentinel, false);
+            FreeGameBlock(sentinel);
             listHead->sentinel = 0;
         }
     }

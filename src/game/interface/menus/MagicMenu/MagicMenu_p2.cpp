@@ -20,6 +20,7 @@
 #include "types/MagicFavoriteEntry.h"
 #include "global_names.h"  // global names
 #include "types/Inventory3DManager.h"
+#include "free_global_block.h"
 #include "types/TESForm.h"
 
 namespace {
@@ -188,7 +189,7 @@ struct BSStringGuard {
     __forceinline ~BSStringGuard() {
         char* p = s.data;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };

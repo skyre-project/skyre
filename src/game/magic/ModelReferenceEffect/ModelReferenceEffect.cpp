@@ -33,6 +33,7 @@
 #include "global_names.h"  // global names
 #include "types/Actor.h"
 #include "second_base.h"
+#include "free_global_block.h"
 #include <stddef.h>
 
 namespace {
@@ -733,6 +734,6 @@ void ModelReferenceEffect::Shutdown() {
         IAnimationStreamRead_dtor(visitor);
     }
     Opaque_1405d83b0_v6* block = (Opaque_1405d83b0_v6*)*unkB0;
-    MemoryManager::Instance().Deallocate(block, false);
+    FreeGameBlock(block);
     *unkB0 = 0;
 }

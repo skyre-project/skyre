@@ -40,6 +40,7 @@
 #include "array_element.h"
 #include "global_names.h"  // global names
 #include "types/Struct_1405068c0_a0.h"
+#include "free_global_block.h"
 #include "singletons.h"
 
 namespace {
@@ -3251,7 +3252,7 @@ void BSResource::ClearEntryArray_14063c720(void* self__p) {
         }
         // MM singleton init-once guard before deallocating the array
         // MemoryManager::Deallocate
-        MemoryManager::Instance().Deallocate(entries, false);
+        FreeGameBlock(entries);
         *(unsigned long long*)&self->entryCount = 0;
         self->entries = 0;
         self->unk0C = 0;

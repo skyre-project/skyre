@@ -3,6 +3,7 @@
 // Frees each pointer in the array at a1 (count +0x10) via the MM singleton after a lazy once-init, then optionally calls sub_140ce0ed0 and zeroes the count.
 #include "types/MemoryManager.h"
 #include "types/_nested.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_14061ff70_ptr: an object the code only passes on; src: SHAPE (class not known)
@@ -18,7 +19,7 @@ extern "C" void sub_14061ff70(clib::BSTArray<void>* array /* src: GUESS (medium)
             do {
                 Opaque_14061ff70_ptr* ptr = (Opaque_14061ff70_ptr*)*cur;  // src: GUESS (medium)
                 // lazy-init the MM singleton once
-                MemoryManager::Instance().Deallocate(ptr, false);
+                FreeGameBlock(ptr);
                 ++cur;
             } while (cur != end);
         }

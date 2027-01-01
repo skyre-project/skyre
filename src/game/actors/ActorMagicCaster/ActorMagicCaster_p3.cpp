@@ -28,6 +28,7 @@
 #include "types/ImageSpaceModifierInstanceForm.h"
 #include "types/BGSArtObject.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "singletons.h"
 
 namespace {
@@ -320,7 +321,7 @@ void ActorMagicCaster::DeletingDtor_1405bf230(bool deleteThis /* src: GUESS (low
     this->__vftable_BSTEventSink_ = ActorMagicCaster_vftable_BSTEventSink;
     this->DetachCastingArt(true);
     Opaque_1405bf230_bufferData* bufferData = (Opaque_1405bf230_bufferData*)this->loadGameSubBuffer.buffer.buffer;  // src: GUESS (medium)
-    MemoryManager::Instance().Deallocate(bufferData, false);
+    FreeGameBlock(bufferData);
     this->loadGameSubBuffer.buffer.buffer = nullptr;
     Actor* actorRef = this->actor;  // src: GUESS (medium)
     if (actorRef && actorRef == TESObjectREFR_pPlayerRefr)

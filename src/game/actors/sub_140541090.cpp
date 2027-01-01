@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct Opaque_140541090_object;
 
@@ -10,5 +11,5 @@ struct Opaque_140541090_object;
 extern "C" void sub_140541090(u64* taggedPtr /* src: GUESS (low) */) noexcept {
     // low bit of the stored value is a flag; strip it to get the real pointer
     Opaque_140541090_object* object = (Opaque_140541090_object*)(*taggedPtr & 0xFFFFFFFFFFFFFFFEull);  // src: GUESS (medium)
-    MemoryManager::Instance().Deallocate(object, false);
+    FreeGameBlock(object);
 }

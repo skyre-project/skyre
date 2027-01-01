@@ -9,6 +9,7 @@
 #include "types/NiBinaryStream.h"
 #include "skd_ints.h"
 #include <string.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 // Opaque_140ebf7f0_sizes: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ebf7f0_sizes;
@@ -86,11 +87,11 @@ void CompressedArchiveFile::Destruct() {
         // inflateEnd (sub_140a96fb0)
         inflateEnd(owned190);
         // MemoryManager::Deallocate (sub_140cde6a0)
-        MemoryManager::Instance().Deallocate(owned190, false);
+        FreeGameBlock(owned190);
     }
     owned190 = (Struct_140a95710*)this->uncompressedBuffer;  // src: GUESS (low) (member at +0x198 released in dtor)
     if (owned190) {
-        MemoryManager::Instance().Deallocate(owned190, false);
+        FreeGameBlock(owned190);
     }
     // base dtor, tail call
     this->ArchiveFile::Destruct();

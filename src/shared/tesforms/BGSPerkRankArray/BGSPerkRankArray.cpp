@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "types/TESNPC.h"
+#include "free_global_block.h"
 #include "skd_ints.h"
 
 namespace {
@@ -270,7 +271,7 @@ void* BGSPerkRankArray::ClearPerks() {
     AutoMemContext tag(MC_GAME_FORMS);
     Struct_1401db1d0_dstBase* block = (Struct_1401db1d0_dstBase*)this->perks;  // src: GUESS (medium) (pointer freed below)
     if (block) {
-        MemoryManager::Instance().Deallocate(block, false);  // MemoryManager::Deallocate
+        FreeGameBlock(block);  // MemoryManager::Deallocate
         this->perks = nullptr;
         this->perkCount = 0;
     }

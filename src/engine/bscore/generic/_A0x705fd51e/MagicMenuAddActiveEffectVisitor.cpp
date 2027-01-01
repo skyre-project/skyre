@@ -12,6 +12,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -121,7 +122,7 @@ struct TempBSStr {
     __forceinline ~TempBSStr() {
         char* p = s.data;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };

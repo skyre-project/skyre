@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -35,7 +36,7 @@ extern "C" char* DAT_1431e0138;
 
 namespace {
 __forceinline void FreeOldStr(char* oldData) noexcept {
-    MemoryManager::Instance().Deallocate(oldData, false);
+    FreeGameBlock(oldData);
 }
 }  // namespace
 

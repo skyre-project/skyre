@@ -13,6 +13,7 @@
 #include <windows.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "singletons.h"
 
 namespace {
@@ -80,7 +81,7 @@ struct DebrisData {
 
     __forceinline ~DebrisData() {
         void* p = ptr8;
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 };
 

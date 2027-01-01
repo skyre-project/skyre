@@ -41,6 +41,7 @@
 #include "types/_nested.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "second_base.h"
 
 namespace {
@@ -1018,7 +1019,7 @@ struct AutoLock {
 };
 
 __forceinline void FreeBuf(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 // release elements (size > 1: buffer entries, then the buffer itself)
@@ -1314,7 +1315,7 @@ struct RecPtr {
         char* v = p;
         if (v && !((BSScript__Object*)v)->DecRef()) {
             ((BSScript__Object*)v)->Dtor();
-            MemoryManager::Instance().Deallocate(v, false);
+            FreeGameBlock(v);
         }
     }
     __forceinline void assign(char* np) {
@@ -1460,7 +1461,7 @@ struct ObjPtr_1414b4840 {
     __forceinline ~ObjPtr_1414b4840() {
         if (p && !((BSScript__Object*)p)->DecRef()) {
             ((BSScript__Object*)p)->Dtor();
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };
@@ -3217,7 +3218,7 @@ unsigned int BSScript__Internal__VirtualMachine::LookupAndReleaseObject(void* lo
     // release only when the object is not still referenced (DecRef returns zero)
     if (obj && !obj->DecRef()) {
         obj->Dtor();
-        MemoryManager::Instance().Deallocate(obj, false);
+        FreeGameBlock(obj);
     }
     return (unsigned int)(unsigned char)(result);
 }
@@ -3518,7 +3519,7 @@ void BSScript__Internal__VirtualMachine::RemoveAndReleaseKeyedEntries(void* key 
                     ++j;
                 } while (j < (unsigned)count);
                 Opaque_1414b54d0_heapPtr* heapPtr = (Opaque_1414b54d0_heapPtr*)slots[0];  // src: GUESS (medium) (heap block to free)
-                MemoryManager::Instance().Deallocate(heapPtr, false);  // MemoryManager::Deallocate
+                FreeGameBlock(heapPtr);  // MemoryManager::Deallocate
             }
             leftover = 0;
             count = 0;
@@ -3605,7 +3606,7 @@ void BSScript__Internal__VirtualMachine::RemoveObjectBindings(long long key /* s
                     heapIdx = (unsigned)(heapIdx + 1);
                 } while ((unsigned)heapIdx < (unsigned)count);
                 Opaque_1414b5820_heapPtr* heapPtr = (Opaque_1414b5820_heapPtr*)slots[0];  // src: GUESS (medium)
-                MemoryManager::Instance().Deallocate(heapPtr, false);  // MemoryManager::Deallocate
+                FreeGameBlock(heapPtr);  // MemoryManager::Deallocate
             }
             releaseFlag = 0;
             count = 0;
@@ -3818,7 +3819,7 @@ unsigned int BSScript__Internal__VirtualMachine::Load(BSMemStorage* reader /* sr
                             }
                             if (obj && BSScript_Object_DecRef(obj) == 0) {
                                 BSScript_Object_Dtor(obj);
-                                MemoryManager::Instance().Deallocate(obj, false);
+                                FreeGameBlock(obj);
                             }
                         }
                     }

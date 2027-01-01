@@ -5,6 +5,7 @@
 #include "types/BGSMessage.h"
 #include <windows.h>
 #include "types/TESDescription.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct TESDescription;
 
@@ -45,6 +46,6 @@ extern "C" void sub_140a19ff0(BSScript__Internal__VirtualMachine* self /* src: G
     }
     const char* text = desc.p;  // buffer to release if the description was allocated  // src: GUESS (low)
     if (text) {
-        MemoryManager::Instance().Deallocate((void*)text, false);  // src: GUESS (low)
+        FreeGameBlock((void*)text);  // src: GUESS (low)
     }
 }

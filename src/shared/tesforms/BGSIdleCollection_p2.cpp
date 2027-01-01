@@ -8,6 +8,7 @@
 #include <stddef.h>
 #include <string.h>
 #include <new>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 extern "C" char vtbl_1417df548[];
 extern "C" char vtbl_1417f7ee8[];
@@ -30,7 +31,7 @@ struct BGSIdleCollection_1401d7620 : BaseFormComponent {
         AutoMemContext tag(MC_GAME_FORMS);
         void* idleArray = idles;  // src: GUESS (high)
         // MemoryManager::Deallocate
-        MemoryManager::Instance().Deallocate(idleArray, false);
+        FreeGameBlock(idleArray);
         count = 0;
         idles = nullptr;
     }
@@ -61,7 +62,7 @@ __forceinline void* MMAlloc(unsigned long long sz) {
 }
 
 __forceinline void MMFree(void* p) noexcept {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 }
 

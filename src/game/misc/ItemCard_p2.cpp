@@ -25,6 +25,7 @@
 #include "types/TESWeightForm.h"
 #include "types/_nested.h"
 #include "types/InventoryEntryData.h"
+#include "free_global_block.h"
 #include "types/ItemChange.h"
 namespace {
 // Struct_1409472c0_spell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -181,7 +182,7 @@ struct ScopedBSStr : BSStr {
     __forceinline ~ScopedBSStr() {
         char* p = data;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };
@@ -256,7 +257,7 @@ void ItemCard::SetItem(void** formAndExtra /* src: GUESS (low) */, bool skipOwne
             newData = self->infoText.data;
         }
         if (oldData != newData && oldData) {
-            MemoryManager::Instance().Deallocate(oldData, false);
+            FreeGameBlock(oldData);
         }
     }
 

@@ -4,6 +4,7 @@
 #include "types/Struct_140575240.h"
 #include "types/MemoryManager.h"
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -136,7 +137,7 @@ extern "C" char sub_140575240(Struct_140575240_srcArr* srcArr /* src: GUESS (hig
             do {
                 Opaque_140575240_blk* blk = (Opaque_140575240_blk*)e->blk;
                 if (blk) {
-                    MemoryManager::Instance().Deallocate(blk, false);
+                    FreeGameBlock(blk);
                 }
                 FreeBlockAndNull(e);
                 FreeBlockAndNull((char*)e - 0x10);

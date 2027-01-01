@@ -2,6 +2,7 @@
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -125,7 +126,7 @@ extern "C" __int64 sub_1409eb380(Struct_1409eb380_self* self /* src: GUESS (medi
         }
         if (freeStorage) {
             Struct_1409eb380_entry* storage = (Struct_1409eb380_entry*)self->storage;  // src: GUESS (medium)
-            MemoryManager::Instance().Deallocate(storage, false);
+            FreeGameBlock(storage);
             self->capacity = 0;
             count = 0;
             self->storage = 0;

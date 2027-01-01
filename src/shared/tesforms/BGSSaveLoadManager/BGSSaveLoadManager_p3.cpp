@@ -43,6 +43,7 @@
 #include "types/InterfaceStrings.h"
 #include "types/VATS.h"
 #include "crt_static_once.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -745,7 +746,7 @@ struct MissingLists {
 __forceinline void FreeBSString(BSStr& s) {
     char* p = s.data;
     if (p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 }
 

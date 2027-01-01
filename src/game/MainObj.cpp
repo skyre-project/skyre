@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 extern "C" void EmptyFunction_b7ac0(void*, void*);
 extern "C" void BSTScatterTable_Clear_ec8a0(void* p);
@@ -102,7 +103,7 @@ struct MainObj_1409ed5d0 {
                 entries = entries70;
             }
             // MemoryManager::Deallocate
-            MemoryManager::Instance().Deallocate(entries, false);
+            FreeGameBlock(entries);
             count54 = 0;
             entries70 = nullptr;
         } else {

@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "types/TESDataHandler.h"
 
 namespace {
@@ -160,7 +161,7 @@ struct A4Guard {
 
 __forceinline void FreeStr(char* s) {
     if (s) {
-        MemoryManager::Instance().Deallocate(s, false);
+        FreeGameBlock(s);
     }
 }
 

@@ -6,6 +6,7 @@
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -81,7 +82,7 @@ extern "C" void sub_140ff9de0(BSLog* self /* src: GUESS (medium) */) {
     }
     BSLog_WriteEntry(self, str_LogClosed, true);
     void* oldPtr = self->buffer;  // src: GUESS (low) (owned sub-object freed below)
-    MemoryManager::Instance().Deallocate(oldPtr, false);
+    FreeGameBlock(oldPtr);
     self->buffer = 0;
     self->writePosition = 0;
     self->readPosition = 0;

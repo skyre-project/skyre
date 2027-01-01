@@ -47,6 +47,7 @@
 #include <malloc.h>
 #include <string.h>
 #include "types/TESObjectLIGH.h"
+#include "free_global_block.h"
 #include "array_element.h"
 namespace {
 // Struct_EffectShaderData: the fields this code uses; src: SHAPE (class not known)
@@ -426,7 +427,7 @@ struct BSString {
 };
 
 __forceinline void FreeOld(char* oldData) noexcept {
-    MemoryManager::Instance().Deallocate(oldData, false);
+    FreeGameBlock(oldData);
 }
 }
 namespace {
@@ -823,7 +824,7 @@ TESForm* TESForm::DeletingDtor(int flags /* src: GUESS (medium) */) {
                     } while (count);
                     entries = (Struct_1401e7910_entries*)instance->entries;
                 }
-                MemoryManager::Instance().Deallocate(entries, false);
+                FreeGameBlock(entries);
                 instance->entries = 0;
             }
             instance->unk0C = 0;

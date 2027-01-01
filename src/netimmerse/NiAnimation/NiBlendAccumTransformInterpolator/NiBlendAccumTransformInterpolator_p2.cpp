@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -122,7 +123,7 @@ struct Elem {
     }
 
     static __forceinline void operator delete[](void* p) noexcept {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 };
 
@@ -162,7 +163,7 @@ unsigned int NiBlendAccumTransformInterpolator::ReallocateArrays_140f6bf60() {
             } while (count);
         }
         void* oldArr = this->accumArray;  // src: GUESS (high) (old element array, freed below)
-        MemoryManager::Instance().Deallocate(oldArr, false);
+        FreeGameBlock(oldArr);
         this->accumArray = newArr;
     }
     return (unsigned int)(unsigned char)(reallocated);

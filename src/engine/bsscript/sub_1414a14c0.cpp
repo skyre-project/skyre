@@ -1,6 +1,7 @@
 // name: ReleaseSlotMemory  // src: GUESS (confidence: medium) (loads *slot, if non-null lazily inits MM singleton then calls MemoryManager::Deallocate on it)
 // Conditionally ensures the MM singleton is initialised, then calls sub_140cde6a0 with *slot (if non-null).
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -17,6 +18,6 @@ struct Opaque_1414a14c0_block;
 extern "C" void sub_1414a14c0(Struct_1414a14c0_slot* slot /* src: GUESS (medium) */) noexcept {
     Opaque_1414a14c0_block* block = (Opaque_1414a14c0_block*)slot->allocation;  // src: GUESS (medium)
     if (block) {
-        MemoryManager::Instance().Deallocate(block, false);
+        FreeGameBlock(block);
     }
 }

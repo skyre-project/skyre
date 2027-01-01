@@ -26,6 +26,7 @@
 #include "types/MessageBoxData.h"
 #include "types/MemoryManager.h"
 #include "creator_managers.h"
+#include "free_global_block.h"
 #include "second_base.h"
 extern "C" void* BSFixedString_ctor_b0f90(void* string, const char* text);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* string);  // 140eb1100
@@ -598,7 +599,7 @@ char MainMenu::CreateDefaultMessage() {
     LABEL_26:
         // Release the old buffer if the record now points at a different one.
         if (oldBuffer != curBuffer && oldBuffer) {
-            MemoryManager::Instance().Deallocate(oldBuffer, false);
+            FreeGameBlock(oldBuffer);
         }
     LABEL_31:
         BSTArray_AppendStringSlot(&record->buttonText, sOk);

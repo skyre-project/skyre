@@ -2,6 +2,7 @@
 // sub_140321be0: lazy-once guarded call of sub_140cde6a0 on *a1 (aligned=false)
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_140321be0_mem: an object the code only passes on; src: SHAPE (class not known)
@@ -20,5 +21,5 @@ static_assert(sizeof(Struct_140321be0_slot) == 0x8, "Struct_140321be0_slot layou
 extern "C" void sub_140321be0(Struct_140321be0_slot* slot /* src: GUESS (medium) */) noexcept {
     Opaque_140321be0_mem* mem = (Opaque_140321be0_mem*)slot->mem;  // src: GUESS (medium) pointer read from the slot
     // lazy-init guard: run the once-initializer unless the flag is already 2
-    MemoryManager::Instance().Deallocate(mem, false);
+    FreeGameBlock(mem);
 }

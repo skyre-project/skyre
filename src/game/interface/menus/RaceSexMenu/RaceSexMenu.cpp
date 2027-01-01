@@ -58,6 +58,7 @@
 #include "types/NiRefObject.h"
 #include "types/Struct_1403c86b0.h"
 #include "array_element.h"
+#include "free_global_block.h"
 #include "second_base.h"
 
 namespace {
@@ -190,7 +191,7 @@ struct BSStringHolder : BSStr {
     __forceinline ~BSStringHolder() {
         char* p = data;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };
@@ -767,7 +768,7 @@ struct BSStr_140969ea0 {
     }
     __forceinline ~BSStr_140969ea0() {
         if (data) {
-            MemoryManager::Instance().Deallocate(data, false);
+            FreeGameBlock(data);
         }
     }
 };
@@ -1319,7 +1320,7 @@ __forceinline void* MMAlloc(size_t sz) {
 }
 
 __forceinline void MMFree(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 __forceinline BSStr_14096a420::BSStr_14096a420(const char* src) : data(nullptr), size_cap(0) {

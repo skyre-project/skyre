@@ -15,6 +15,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct TESTopic;
 struct TESTopicInfo;
@@ -82,7 +83,7 @@ struct FreeGuard {
     void* p;
     ~FreeGuard() noexcept {
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };

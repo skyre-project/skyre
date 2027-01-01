@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "types/NiParticlesData.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 extern "C" void crt_NiFree(const char* str);  // 140eaca30
 extern "C" char DAT_141a4e0b8[];
@@ -21,9 +22,9 @@ void** NiParticlesData::Destruct() {
     crt_NiFree((char*)this->sizes);
     crt_NiFree((char*)this->rotationAngles);
     void* rotationsBuf = this->rotations;  // src: GUESS (medium) (freed via MemoryManager below)
-    MemoryManager::Instance().Deallocate(rotationsBuf, false);
+    FreeGameBlock(rotationsBuf);
     rotationsBuf = this->rotationAxes;
-    MemoryManager::Instance().Deallocate(rotationsBuf, false);
+    FreeGameBlock(rotationsBuf);
     char* block = (char*)this->textureIndices;  // src: GUESS (low) (optional buffer released if non-null)
     if (block)
         crt_NiFree(block);
@@ -56,7 +57,7 @@ void NiParticlesData::SetSizes(float* newSizes /* src: GUESS (high) */) {
 void NiParticlesData::SetRotations(NiQuaternion* newRotations /* src: GUESS (medium) */) {
     SKD_FN(140f14ca0);
     NiQuaternion* oldRotations = this->rotations;  // src: GUESS (medium)
-    MemoryManager::Instance().Deallocate(oldRotations, false);
+    FreeGameBlock(oldRotations);
     // Replace the rotations buffer; the old one is released above.
     this->rotations = newRotations;
 }
@@ -76,7 +77,7 @@ void NiParticlesData::SetRotationAxes(NiPoint3* newValue /* src: GUESS (medium) 
     // The 0x58 slot is the rotationAxes array pointer (NiPoint3*) per the header.
     NiPoint3* oldValue = this->rotationAxes;  // src: GUESS (high)
     // Release the old pointer through the memory manager before replacing it.
-    MemoryManager::Instance().Deallocate(oldValue, false);
+    FreeGameBlock(oldValue);
     this->rotationAxes = newValue;
 }
 

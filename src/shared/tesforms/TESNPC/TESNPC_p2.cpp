@@ -52,6 +52,7 @@
 #include "types/Struct_1403c90c0.h"
 #include "types/Struct_1403c86b0.h"
 #include "types/UI.h"
+#include "free_global_block.h"
 #include "second_base.h"
 namespace {
 // Struct_TESNPC_p2_morphs: the fields this code uses; src: SHAPE (class not known)
@@ -2184,7 +2185,7 @@ __int64 TESNPC::ClearHeadParts_1403c58e0(void* formSlot__p, int* countSlot /* sr
     Opaque_1403c58e0_obj* obj = (Opaque_1403c58e0_obj*)formSlot->headParts;  // src: GUESS (medium)
     if (obj) {
         // one-time MM init guard; state 2 means already initialised
-        MemoryManager::Instance().Deallocate(obj, false);
+        FreeGameBlock(obj);
         formSlot->headParts = 0;
         *countSlot = 0;
         return 0;

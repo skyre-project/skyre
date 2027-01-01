@@ -2,6 +2,7 @@
 // sub_140582fe0: looks up a named entry in the manager array or forwards 0x191 to the default handler.
 #include "types/MemoryManager.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -30,7 +31,7 @@ struct BSStr {
     __forceinline ~BSStr() {
         const char* p = data;  // src: GUESS (medium)
         if (p) {
-            MemoryManager::Instance().Deallocate((void*)p, false);
+            FreeGameBlock((void*)p);
         }
     }
 };

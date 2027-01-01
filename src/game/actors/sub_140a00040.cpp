@@ -10,6 +10,7 @@
 #include "types/MemoryManager.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/Actor.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct Actor;
 struct BSScript__IVirtualMachine;
@@ -101,7 +102,7 @@ extern "C" void sub_140a00040(BSScript__Internal__VirtualMachine* self /* src: G
         SendHUDMessage_ShowHUDMessage(msgText, 0, true);
         sub_1407481c0(g_pPlayer);
         if (msgPtr) {
-            MemoryManager::Instance().Deallocate(msgPtr, false);
+            FreeGameBlock(msgPtr);
         }
     }
 }

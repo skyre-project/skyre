@@ -4,6 +4,7 @@
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -67,12 +68,12 @@ extern "C" long long sub_14055a9a0(Struct_14055a9a0_self* self /* src: GUESS (me
             u64 remaining = handleCount;  // src: GUESS (low)
             do {
                 long long handle = *cursor;  // src: GUESS (medium)
-                MemoryManager::Instance().Deallocate((void*)handle, false);
+                FreeGameBlock((void*)handle);
                 cursor += 2;
                 --remaining;
             } while (remaining);
         }
-        MemoryManager::Instance().Deallocate(handles, false);
+        FreeGameBlock(handles);
         do
             entry += 4;
         while ((unsigned long long)entry < entryEnd && !entry[3]);

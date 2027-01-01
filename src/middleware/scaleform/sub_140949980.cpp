@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 typedef uint64_t u64;
@@ -96,7 +97,7 @@ __forceinline void ClearStr(BSStr* s) {
             s->len = zero;
         }
         if (oldData != newData && oldData) {
-            MemoryManager::Instance().Deallocate(oldData, false);
+            FreeGameBlock(oldData);
         }
     }
 }

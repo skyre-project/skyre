@@ -18,6 +18,7 @@ struct Opaque_140feac00_data;
 // Opaque_140fea960_buffer: an object the code only passes on; src: SHAPE (class not known)
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "new_object.h"
 struct MemoryManager;
 struct Opaque_140fea960_buffer;
@@ -87,7 +88,7 @@ BSBodyMorphOffsetsExtraData* BSBodyMorphOffsetsExtraData::DeletingDtor(unsigned 
     (*(void**)this) = BSBodyMorphOffsetsExtraData_vftable;
     Opaque_140fea960_buffer* buffer = (Opaque_140fea960_buffer*)this->morphOffsets;  // src: GUESS (medium)
     if (buffer) {
-        MemoryManager::Instance().Deallocate(buffer, false);
+        FreeGameBlock(buffer);
     }
     this->Destruct_140ef9b00();
     if (flags & 1)

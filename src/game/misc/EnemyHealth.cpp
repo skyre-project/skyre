@@ -21,6 +21,7 @@
 #include <stddef.h>
 #include "types/PlayerCharacter.h"
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -96,7 +97,7 @@ struct BSStrGuard {
     }
     __forceinline ~BSStrGuard() {
         if (s.data) {
-            MemoryManager::Instance().Deallocate(s.data, false);
+            FreeGameBlock(s.data);
         }
     }
 };

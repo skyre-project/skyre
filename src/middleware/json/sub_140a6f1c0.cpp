@@ -13,6 +13,7 @@
 #include <string.h>
 #include <sys/stat.h>
 #include "types/JsonValueNode.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -92,7 +93,7 @@ extern "C" char vtbl_1417e1408[];
 
 namespace {
 inline void mmfree(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 // BSString {char* data; u16 len, cap}
 struct BS {

@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MarketplaceContent;
 struct MemoryManager;
@@ -127,7 +128,7 @@ extern "C" void sub_1405988a0(BSPlatform__ContentId* src /* src: GUESS (medium) 
             }
         }
         if (oldBuf != buf && oldBuf) {
-            MemoryManager::Instance().Deallocate(oldBuf, false);
+            FreeGameBlock(oldBuf);
         }
     }
 

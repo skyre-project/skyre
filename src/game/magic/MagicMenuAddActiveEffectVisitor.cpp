@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -101,7 +102,7 @@ MagicMenuAddActiveEffectVisitor* MagicMenuAddActiveEffectVisitor::Construct(void
         }
 
         if (oldBuffer != finalBuffer && oldBuffer) {
-            MemoryManager::Instance().Deallocate(oldBuffer, false);
+            FreeGameBlock(oldBuffer);
         }
     }
     return (MagicMenuAddActiveEffectVisitor*)self;  // src: GUESS (low)

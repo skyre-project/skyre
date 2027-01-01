@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -36,7 +37,7 @@ __forceinline BSStr::BSStr(const char* src) : data(nullptr), lenAndCap(0) {
 __forceinline BSStr::~BSStr() {
     void* p = (void*)data;
     if (p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
         data = nullptr;
     }
 }

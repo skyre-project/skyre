@@ -4,6 +4,7 @@
 #include "types/BSScript__Object.h"
 #include <windows.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct Rec;
 extern "C" void BSScript_Object_Dtor(void* r);  // 14148e1a0
@@ -15,6 +16,6 @@ void BSScript__Object::ReleaseAndFree() {
     if (this && !this->DecRef()) {
         BSScript_Object_Dtor(this);
         // once-init guard for the allocator; value 2 means already initialised
-        MemoryManager::Instance().Deallocate(this, false);
+        FreeGameBlock(this);
     }
 }

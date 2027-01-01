@@ -9,6 +9,7 @@
 #include <string.h>
 #include <new>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "polymorphic_object.h"
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long cap, const char* src);
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
@@ -32,7 +33,7 @@ static __forceinline void* MMAlloc(size_t size /* src: GUESS (medium) */) {
 }
 
 static __forceinline void MMFree(void* p /* src: GUESS (medium) */) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 struct BSFile {

@@ -30,6 +30,7 @@
 #include "skd_ints.h"
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include <string.h>
 
 namespace {
@@ -781,7 +782,7 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
                                 }
                                 BSTArray_BSString_dtor(arr);
                                 if (str.data) {
-                                    MemoryManager::Instance().Deallocate(str.data, false);
+                                    FreeGameBlock(str.data);
                                 }
                             }
                         }

@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -62,7 +63,7 @@ extern "C" void sub_14090d290(Struct_14090d290_self* self) throw(...) {
             curBuffer = (char*)self->buffer;
         }
         if (oldBuffer != curBuffer && oldBuffer) {
-            MemoryManager::Instance().Deallocate(oldBuffer, false);
+            FreeGameBlock(oldBuffer);
         }
     }
 }

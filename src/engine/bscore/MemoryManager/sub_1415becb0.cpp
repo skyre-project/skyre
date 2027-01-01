@@ -5,6 +5,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -59,7 +60,7 @@ struct A1Release {
     ~A1Release() {
         char* held = *p;  // src: GUESS (medium) value read from the handle
         if (held) {
-            MemoryManager::Instance().Deallocate(held, false);
+            FreeGameBlock(held);
             *p = nullptr;
         }
     }

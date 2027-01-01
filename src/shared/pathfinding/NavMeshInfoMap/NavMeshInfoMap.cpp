@@ -23,6 +23,7 @@
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "global_names.h"  // global names
 #include "types/_nested.h"
+#include "free_global_block.h"
 #include "second_base.h"
 
 namespace {
@@ -649,7 +650,7 @@ __forceinline void FreeRemovedMeshes() {
             BSTScatterTableKernel_NoOpFunctor_9d020(mesh, mesh);
             mesh->next = nullptr;
         }
-        MemoryManager::Instance().Deallocate(table->entries, false);
+        FreeGameBlock(table->entries);
         table->entries = nullptr;
     }
     table->capacity = 0;

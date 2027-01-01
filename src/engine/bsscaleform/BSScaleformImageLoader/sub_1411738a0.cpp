@@ -3,6 +3,7 @@
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -64,7 +65,7 @@ extern "C" void sub_1411738a0(Struct_1411738a0_self* self) throw(...) {
             entries = (Struct_1411738a0_entries*)self->entries;
         }
         // one-time init of the allocator state before freeing
-        MemoryManager::Instance().Deallocate(entries, false);  // MemoryManager::Deallocate
+        FreeGameBlock(entries);  // MemoryManager::Deallocate
         *(unsigned long long*)&self->capacity = 0;
         self->entries = 0;
         self->unk0C = 0;

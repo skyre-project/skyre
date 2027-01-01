@@ -18,6 +18,7 @@
 #include "types/Struct_14063e5f0.h"
 #include "types/EnchantmentItem.h"
 #include "types/TESFullName.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -589,7 +590,7 @@ uint64_t BGSCreatedObjectManager::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
             } while (cap1);
         }
         void* freePtr = self->potionEntries;  // src: GUESS (medium) table 1 buffer to free
-        MemoryManager::Instance().Deallocate(freePtr, false);
+        FreeGameBlock(freePtr);
         self->potionEntries = nullptr;
     }
     *(uint64_t*)&self->potionCapacity = 0;
@@ -651,7 +652,7 @@ uint64_t BGSCreatedObjectManager::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
             } while (cap2);
         }
         void* freePtr = self->poisonEntries;  // src: GUESS (medium) table 2 buffer to free
-        MemoryManager::Instance().Deallocate(freePtr, false);
+        FreeGameBlock(freePtr);
         self->poisonEntries = nullptr;
     }
     *(uint64_t*)&self->poisonCapacity = 0;
@@ -743,7 +744,7 @@ void BGSCreatedObjectManager::PerformQueuedDeletes() {
             slot = (Struct_14063efc0_slot*)self->queuedDeleteEntries;
         }
         // Memory manager singleton init guard, then free the array.
-        MemoryManager::Instance().Deallocate(slot, false);
+        FreeGameBlock(slot);
         self->queuedDeleteEntries = 0;
     }
     *(u64*)&self->queuedDeleteCapacity = 0;  // src: GUESS (confidence: medium) (read off the code: member u64)

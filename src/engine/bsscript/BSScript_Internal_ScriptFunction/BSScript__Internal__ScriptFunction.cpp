@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "array_element.h"
 
 namespace {
@@ -308,7 +309,7 @@ BSScript__Internal__ScriptFunction* BSScript__Internal__ScriptFunction::Destruct
     (*(void**)this) = BSScript_Internal_ScriptFunction_vftable;
     Opaque_1414e5250_buffer* lineNumbers = (Opaque_1414e5250_buffer*)this->lineNumbers;
     // MemoryManager::Deallocate on the line-number table
-    MemoryManager::Instance().Deallocate(lineNumbers, false);
+    FreeGameBlock(lineNumbers);
     BSFixedString_Release(&this->sourceFileName);
     BSFixedString_Release(&this->docString);
     BSScript_ByteCode_PackedInstructionStream_dtor((BSScript__ByteCode__PackedInstructionStream*)&this->instructions);

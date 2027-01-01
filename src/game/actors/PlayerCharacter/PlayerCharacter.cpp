@@ -116,6 +116,7 @@ struct TESObjectREFR;
 #include "types/BGSSaveLoadGame.h"
 #include "types/hkpEntity.h"
 #include "static_fixed_name.h"
+#include "free_global_block.h"
 #include "second_base.h"
 
 namespace {
@@ -3750,7 +3751,7 @@ unsigned PlayerCharacter::UpdateCrosshairs() {
                 hud->crosshairRef = crosshairHandle;
                 char* nameData = nameBuf.data;  // src: GUESS (medium)
                 if (nameData) {
-                    MemoryManager::Instance().Deallocate(nameData, false);
+                    FreeGameBlock(nameData);
                 }
             } else {
                 *(unsigned char*)&hud->show = 0;
@@ -3761,7 +3762,7 @@ unsigned PlayerCharacter::UpdateCrosshairs() {
             g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->hudMenu, 0, hud);
             Opaque_140757a70_promptData* promptData = (Opaque_140757a70_promptData*)promptBuf.data;  // src: GUESS (medium)
             if (promptData) {
-                MemoryManager::Instance().Deallocate(promptData, false);
+                FreeGameBlock(promptData);
             }
         }
     }

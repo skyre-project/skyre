@@ -8,6 +8,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 namespace {
 struct Struct_1405be4e0_mgef;
@@ -118,7 +119,7 @@ struct TagContext {
 };
 
 __forceinline void FreeOldBuf(char* oldData) noexcept {
-    MemoryManager::Instance().Deallocate(oldData, false);
+    FreeGameBlock(oldData);
 }
 
 __forceinline void ClearString(TagContext* s) {

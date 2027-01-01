@@ -8,6 +8,7 @@
 #include "types/TESObjectREFR.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 extern "C" void* DAT_1431e0138;
@@ -33,7 +34,7 @@ struct SrcGuard {
     __forceinline ~SrcGuard() {
         char* s = sl->s;
         if (s) {
-            MemoryManager::Instance().Deallocate(s, false);
+            FreeGameBlock(s);
         }
     }
 };

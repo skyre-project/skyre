@@ -18,6 +18,7 @@ struct ImageSpaceEffectParam;
 #include <string.h>
 #include <math.h>
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -107,7 +108,7 @@ struct PassBuffer {
         return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void* p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 };
 
@@ -117,12 +118,12 @@ struct FloatElem {
         return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete[](void* p) noexcept {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 };
 
 __forceinline void mm_free(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 }

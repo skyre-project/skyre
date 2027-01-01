@@ -2,6 +2,7 @@
 // sub_1411754d0: if (p) { if (once != 2) once_init(&mm, &once); mm_free(&mm, p, false); }
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_1411754d0_buffer: an object the code only passes on; src: SHAPE (class not known)
@@ -13,6 +14,6 @@ struct Opaque_1411754d0_buffer;
 extern "C" void sub_1411754d0(Opaque_1411754d0_buffer* buffer /* src: GUESS (medium) */) noexcept {
     if (buffer) {
         // one-time init of the memory manager before first use
-        MemoryManager::Instance().Deallocate(buffer, false);
+        FreeGameBlock(buffer);
     }
 }

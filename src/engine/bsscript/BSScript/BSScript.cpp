@@ -27,6 +27,7 @@
 #include "types/_nested.h"
 #include "types/BSScript__IFunction.h"
 #include "types/BSScript__ObjectTypeInfo.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -270,7 +271,7 @@ struct ObjGuard {
         long long b = p;
         if (b && !BSScript_Object_DecRef((BSScript__Object*)b)) {
             BSScript_Object_Dtor((Rec*)b);
-            MemoryManager::Instance().Deallocate((void*)b, false);
+            FreeGameBlock((void*)b);
         }
     }
 };
@@ -828,7 +829,7 @@ long long BSScript::ClearEntries(void* self__p) {
             } while (count);
             entries = (Struct_140a18520_entries*)self->entries;
         }
-        MemoryManager::Instance().Deallocate(entries, false);
+        FreeGameBlock(entries);
         *(long long*)&self->count = 0;
         self->entries = 0;
         self->unk0C = 0;

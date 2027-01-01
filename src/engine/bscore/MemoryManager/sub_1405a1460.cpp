@@ -2,6 +2,7 @@
 // sub_1405a1460: stbi__convert_format — channel count conversion for 8-bit image data
 #include "types/MemoryManager.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -15,7 +16,7 @@ __forceinline void* mm_alloc(unsigned int size) {
 }
 
 __forceinline void mm_free(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 __forceinline unsigned char compute_y(int r, int g, int b) {

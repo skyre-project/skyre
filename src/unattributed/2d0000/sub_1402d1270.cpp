@@ -4,6 +4,7 @@
 #include "types/NiRefObject.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -63,7 +64,7 @@ extern "C" void sub_1402d1270(Table* self) {
             } while (count);
             entry = self->entries;
         }
-        MemoryManager::Instance().Deallocate(entry, false);
+        FreeGameBlock(entry);
         *(uint64_t*)&self->capacity = 0;
         self->entries = nullptr;
         self->lastFree = 0;

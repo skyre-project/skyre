@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -44,7 +45,7 @@ struct SubresourceData {
         return MemoryManager::Instance().Allocate(bytes, 0, false);
     }
     static void operator delete[](void* p) noexcept {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 };
 
@@ -53,7 +54,7 @@ struct ScopedSubresourceArray {
     ScopedSubresourceArray(SubresourceData* ptr) noexcept : p(ptr) {}
     ~ScopedSubresourceArray() noexcept {
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };

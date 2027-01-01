@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 namespace {
@@ -18,7 +19,7 @@ struct Sub270 {
     }
 
     static void operator delete(void* p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 
     __forceinline Sub270() {
@@ -153,7 +154,7 @@ void BSParticleShaderProperty::SetSubObjectsEnabled(bool enable) {
                 }
             } else {
                 Sub270* p = elem->sub;
-                MemoryManager::Instance().Deallocate(p, false);
+                FreeGameBlock(p);
                 elem->sub = nullptr;
             }
         }

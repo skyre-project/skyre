@@ -43,6 +43,7 @@
 #include "global_names.h"  // global names
 #include "singletons.h"
 #include "new_object.h"
+#include "free_global_block.h"
 #include "second_base.h"
 
 namespace {
@@ -1026,7 +1027,7 @@ struct HexText {  // BSString
     __forceinline ~HexText() {
         if (!string.data)
             return;
-        MemoryManager::Instance().Deallocate(string.data, false);
+        FreeGameBlock(string.data);
     }
     __forceinline const char* Text() const { return string.data ? string.data : str_Empty_19; }
     __forceinline unsigned int Length() const {

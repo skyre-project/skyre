@@ -2,6 +2,7 @@
 // Hash table rehash: reallocate bucket array via MemoryManager, zero it, reinsert old entries.
 #include <stdint.h>
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -179,6 +180,6 @@ extern "C" void sub_141562030(Struct_141562030_table* table /* src: GUESS (mediu
                 }
             }
         }
-        MemoryManager::Instance().Deallocate(oldBuckets, false);
+        FreeGameBlock(oldBuckets);
     }
 }

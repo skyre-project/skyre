@@ -10,6 +10,7 @@
 #include "global_names.h"  // global names
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "free_global_block.h"
 #include "ni_stream_binary.h"
 namespace {
 struct Struct_14063a790_payloadHeader;
@@ -101,7 +102,7 @@ extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const 
 namespace {
 
 __forceinline void MMFree(void* p) noexcept {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 }

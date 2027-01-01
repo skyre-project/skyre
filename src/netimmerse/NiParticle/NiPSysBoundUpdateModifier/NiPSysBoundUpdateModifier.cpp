@@ -14,6 +14,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include <xmmintrin.h>
 
 namespace {
@@ -179,7 +180,7 @@ void NiPSysBoundUpdateModifier::Destruct_140fa8060() {
     (*(void**)this) = NiPSysBoundUpdateModifier_vftable;
     Opaque_140fa8060_heap* heap = (Opaque_140fa8060_heap*)this->skipBounds;  // src: GUESS (medium)
     // free the member block owned at +0x38 before chaining to the base dtor
-    MemoryManager::Instance().Deallocate(heap, false);
+    FreeGameBlock(heap);
     this->Destruct();
 }
 
@@ -327,7 +328,7 @@ NiPSysBoundUpdateModifier* NiPSysBoundUpdateModifier::DeletingDtor(unsigned int 
     SKD_FN(140fa8e80);
     (*(void**)this) = NiPSysBoundUpdateModifier_vftable;
     Opaque_140fa8060_heap* block = (Opaque_140fa8060_heap*)this->skipBounds;  // src: GUESS (low)
-    MemoryManager::Instance().Deallocate(block, false);
+    FreeGameBlock(block);
     this->Destruct();
     // bit 0 of deleteFlags: also free the object itself (size 0x40)
     if (deleteFlags & 1)

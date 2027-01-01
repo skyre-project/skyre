@@ -2,11 +2,12 @@
 // sub_140577f40: lazy-init MM singleton then allocate/release p = a1->+0x10 via sub_140cde6a0
 #include "types/MemoryManager.h"
 #include "types/_Ref_count_resource.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 
 extern "C" void sub_140577f40(_Ref_count_resource* resource /* src: GUESS (medium) */) noexcept {
     void* p;
     p = resource->resource;
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }

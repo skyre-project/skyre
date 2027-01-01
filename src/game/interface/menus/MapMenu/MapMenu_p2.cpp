@@ -22,6 +22,7 @@
 #include "types/FxDelegateArgs.h"
 #include <stddef.h>
 #include <new>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -264,7 +265,7 @@ struct BSStringHolder {
     __forceinline ~BSStringHolder() {
         const char* d = str.data;
         if (d) {
-            MemoryManager::Instance().Deallocate((void*)d, false);
+            FreeGameBlock((void*)d);
         }
     }
 };
@@ -295,7 +296,7 @@ struct FastTravelCB : CallbackBase {
         return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void* p) noexcept {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
     __forceinline FastTravelCB(char* m) {
         refCount = 0;

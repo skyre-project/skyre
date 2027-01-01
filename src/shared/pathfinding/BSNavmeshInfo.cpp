@@ -17,6 +17,7 @@
 #include "global_names.h"  // global names
 #include "types/BSNavmeshInfo.h"
 #include "types/Struct_1404c4160.h"
+#include "free_global_block.h"
 #include "new_object.h"
 
 namespace {
@@ -673,7 +674,7 @@ void BSNavmeshInfo::RemoveAdjacentMeshByIndex(unsigned short index /* src: GUESS
             if (index < cap)
                 self->preferredStartIndex = cap - 1;
             Opaque_1404c5d80_ids* oldData = (Opaque_1404c5d80_ids*)self->adjacentMeshes;  // src: GUESS (medium)
-            MemoryManager::Instance().Deallocate(oldData, false);  // MemoryManager::Deallocate
+            FreeGameBlock(oldData);  // MemoryManager::Deallocate
             self->adjacentMeshes = newData;
             self->adjacentMeshCount = newCount;
         }

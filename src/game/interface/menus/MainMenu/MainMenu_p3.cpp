@@ -10,6 +10,7 @@
 #include "polymorphic_object.h"
 #include "types/BSWin32SystemUtility.h"
 #include <intrin.h>
+#include "free_global_block.h"
 #include <stdint.h>
 // Opaque_14095c780_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14095c780_unused;
@@ -82,7 +83,7 @@ struct MsgBoxData {
         return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void* p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 
     __forceinline MsgBoxData() {
@@ -99,7 +100,7 @@ struct ErrorCallback {
         return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void* p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 
     __forceinline ErrorCallback() {
@@ -183,7 +184,7 @@ void MainMenu::OpenCreationClubMenu() {
             finalData = box->textData;
         }
         if (oldData != finalData && oldData) {
-            MemoryManager::Instance().Deallocate(oldData, false);
+            FreeGameBlock(oldData);
         }
     }
 

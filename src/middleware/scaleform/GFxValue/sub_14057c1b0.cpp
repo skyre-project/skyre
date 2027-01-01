@@ -1,6 +1,7 @@
 // name: BNetAccountMenu_OnLoginFailedByType  // src: GUESS (confidence: medium) (makes the text for the login type and calls BackToLogin or ShowLoginScreen_AfterFailure)
 // sub_14057c1b0: login failure handler; builds a login-type string and calls BackToLogin / ShowLoginScreen_AfterFailure.
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct BSStr;
 typedef void* (*GetStrFn)(unsigned int);
@@ -64,7 +65,7 @@ extern "C" long long sub_14057c1b0(unsigned int code /* src: GUESS (medium) */) 
             rec.a = 0;
         }
         if (ownedText) {
-            MemoryManager::Instance().Deallocate((void*)ownedText, false);
+            FreeGameBlock((void*)ownedText);
         }
     }
     return result;

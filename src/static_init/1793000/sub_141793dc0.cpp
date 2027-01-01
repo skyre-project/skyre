@@ -2,6 +2,7 @@
 // sub_141793dc0: if global ptr set, ensure MM once-init, free it via MM, clear global.
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct Opaque_141793dc0_p;
 
@@ -11,11 +12,7 @@ extern "C" void* DAT_14322fea0;
 extern "C" void sub_141793dc0() {
   Opaque_141793dc0_p* p = (Opaque_141793dc0_p*)(g_ReleaseStaticGlobalBuffer_93dc0_data);
   if (p) {
-    try {
-      MemoryManager::Instance().Deallocate(p, false);
-    } catch (...) {
-      throw;
-    }
+    FreeGameBlock(p);
     g_ReleaseStaticGlobalBuffer_93dc0_data = 0;
   }
 }

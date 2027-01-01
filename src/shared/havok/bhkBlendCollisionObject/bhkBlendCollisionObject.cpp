@@ -31,6 +31,7 @@
 #include "types/bhkWorldObject.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "new_object.h"
 
 namespace {
@@ -190,7 +191,7 @@ struct BlendCollisionObj {
     }
 
     static void operator delete(void* p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 
     __forceinline BlendCollisionObj() {

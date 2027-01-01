@@ -63,6 +63,7 @@
 #include "types/CombatController.h"
 #include "types/TESObjectARMO.h"
 #include "types/FixedStrings.h"
+#include "free_global_block.h"
 #include "skd_ints.h"
 
 namespace {
@@ -1334,7 +1335,7 @@ char TESNPC::SwitchRace(char* newRace /* src: GUESS (medium) */) {
         }
         this->SetAlternateHeadPartList((void**)newHeadParts, newHeadPartCount);
         if (newHeadParts) {
-            MemoryManager::Instance().Deallocate(newHeadParts, false);
+            FreeGameBlock(newHeadParts);
         }
         if (g_pPlayer && npcId == 7 && TESRace_GetIsVampire(resolvedRace) && *(uint32_t*)(GetActiveTintingTextureArray((char*)&g_pPlayer->tintMasks) + 0x10) != 0) {
             EffectHolderScope holder;
@@ -2592,7 +2593,7 @@ void TESNPC::ChangeHeadPart(char* headPart /* src: GUESS (medium) */) {
     Opaque_1403c5bd0_oldList* oldList = (Opaque_1403c5bd0_oldList*)*listSlot;  // src: GUESS (medium)
     unsigned char newCount = this->numHeadParts;  // src: GUESS (medium)
     if (oldList) {
-        MemoryManager::Instance().Deallocate(oldList, false);
+        FreeGameBlock(oldList);
         *listSlot = 0;
         newCount = 0;
     }

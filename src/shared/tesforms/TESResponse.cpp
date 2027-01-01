@@ -15,6 +15,7 @@
 #include "types/TESForm.h"
 #include "global_names.h"  // global names
 #include "types/TESTopic.h"
+#include "free_global_block.h"
 #include "types/TESQuest.h"
 struct MemoryManager;
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
@@ -186,7 +187,7 @@ void TESResponse::KillSDM() {
             }
         }
 
-        MemoryManager::Instance().Deallocate(oldTable, false);
+        FreeGameBlock(oldTable);
     }
 }
 

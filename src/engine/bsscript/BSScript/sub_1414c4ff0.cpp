@@ -1,6 +1,7 @@
 // name: BSTScatterTableBase::KillTable  // src: GUESS (confidence: medium) (calls the functor per live slot, releases the script object, optionally frees entries; clears objectsAwaitingReset)
 // sub_1414c4ff0: walk 0x18-byte entry array at a1->[0x20], callback+release each live slot, optionally free block under lock.
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -49,7 +50,7 @@ extern "C" void sub_1414c4ff0(Struct_1414c4ff0_self* self /* src: GUESS (high) *
         }
         if (releaseBlock) {
             Opaque_1414c4ff0_block* block = (Opaque_1414c4ff0_block*)self->entryTable;  // src: GUESS (medium)
-            MemoryManager::Instance().Deallocate(block, false);
+            FreeGameBlock(block);
             self->capacity = 0;
             liveCount = 0;
             self->entryTable = 0;

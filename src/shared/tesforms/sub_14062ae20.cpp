@@ -2,6 +2,7 @@
 // sub_14062ae20: iterate 0x18-byte entries at a1->+0x20 (callback + cleanup), optionally free under lock, reset counts.
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -53,7 +54,7 @@ extern "C" void sub_14062ae20(Struct_14062ae20_self* self /* src: GUESS (low) */
         }
         if (freeEntries) {
             Opaque_14062ae20_entries* oldEntries = (Opaque_14062ae20_entries*)self->entries;  // src: GUESS (medium) array to release
-            MemoryManager::Instance().Deallocate(oldEntries, false);
+            FreeGameBlock(oldEntries);
             self->capacity = 0;
             count = 0;
             self->entries = 0;

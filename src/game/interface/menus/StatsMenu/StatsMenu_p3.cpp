@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 namespace {
 // Struct_14097a2e0_from: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -148,7 +149,7 @@ __forceinline void pushStr(Args<8>& a, const char* s) {
 }
 
 inline void freeData(char* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 inline const char* fullName(char* form) {

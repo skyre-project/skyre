@@ -210,6 +210,7 @@ struct TESObjectREFR;
 #include "types/CombatPathT_Generic_FindTargetLocation_Standard_Ref.h"
 #include "types/CombatState.h"
 #include "singletons.h"
+#include "free_global_block.h"
 #include "second_base.h"
 
 namespace {
@@ -14423,7 +14424,7 @@ void* Actor::DetachArrow(void* arrowName /* src: GUESS (medium) */) {
                     attachedObj = (Struct_1406c84c0_attachedObj*)((void* (*)(void*, void*))(*(NiAVObject_vtbl**)attachNode)->GetObjectByName)(attachNode, resolvedName);
                     BSFixedString_Release((clib::BSFixedString*)fixedStr);
                     if (ownedName) {
-                        MemoryManager::Instance().Deallocate((void*)ownedName, false);
+                        FreeGameBlock((void*)ownedName);
                     }
                     goto LABEL_14;
                 }

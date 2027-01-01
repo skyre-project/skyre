@@ -2,6 +2,7 @@
 // sub_1415c3930: assign *a2 (or default) into a1+0x78 string, then free *a2 via DAT_14369a810 and null it.
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -35,7 +36,7 @@ extern "C" void sub_1415c3930(Struct_1415c3930_self* self /* src: GUESS (medium)
     char* heap = (char*)strPtr->heap;  // src: GUESS (medium)
     if (heap) {
         // Lazily initialise the allocator once before freeing the pointer.
-        MemoryManager::Instance().Deallocate(heap, false);  // MemoryManager::Deallocate
+        FreeGameBlock(heap);  // MemoryManager::Deallocate
         strPtr->heap = nullptr;
     }
 }

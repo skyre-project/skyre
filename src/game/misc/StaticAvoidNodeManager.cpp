@@ -14,6 +14,7 @@
 #include <string.h>
 #include "skd_ints.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -643,7 +644,7 @@ int StaticAvoidNodeManager::Clear() {
     base_reload: {
         Struct_1407b60f0_base* bufToFree = (Struct_1407b60f0_base*)self->entries;  // src: GUESS (medium)
         endTag = 0;
-        MemoryManager::Instance().Deallocate(bufToFree, false);
+        FreeGameBlock(bufToFree);
         self->entries = 0;
     }
     }

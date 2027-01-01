@@ -41,6 +41,7 @@
 #include "ni_point_copy.h"
 #include "types/Struct_1401d3420.h"
 #include "types/TESBoundObject.h"
+#include "free_global_block.h"
 #include "types/DestructibleObjectData.h"
 
 namespace {
@@ -826,7 +827,7 @@ void* BGSDestructibleObjectForm::AddStage(char* entry /* src: GUESS (medium) */)
         sub = obj->sub;
     }
     Opaque_1401d31e0_oldItems* oldItems = (Opaque_1401d31e0_oldItems*)sub->items;  // src: GUESS (medium)
-    MemoryManager::Instance().Deallocate(oldItems, false);
+    FreeGameBlock(oldItems);
     obj->sub->count = newCount;
     SubObj* res = obj->sub;  // src: GUESS (medium)
     res->items = newItems;
@@ -973,7 +974,7 @@ long long BGSDestructibleObjectForm::ClearStages() {
         allocation = (long long)node->data->stagesArray;  // src: GUESS (confidence: low) (read off the code: member DestructibleObjectData)
         // one-time init of the memory manager guard before freeing
         // MemoryManager::Deallocate(payload, unaligned)
-        MemoryManager::Instance().Deallocate((void*)allocation, false);
+        FreeGameBlock((void*)allocation);
         record = node->data;
         // unlink the payload from the record
         record->stagesArray = 0;

@@ -29,6 +29,7 @@
 #include "types/SoundMessageStack.h"
 #include "global_names.h"  // global names
 #include "types/Struct_140ccbe60_unk10_el.h"
+#include "free_global_block.h"
 #include "creator_managers.h"
 
 namespace {
@@ -2189,7 +2190,7 @@ unsigned long BSAudioManager::ClearCache() {
             node->nextNode->unk08 = (char*)node->prevNode;
             node->prevNode = nullptr;
             node->nextNode = nullptr;
-            MemoryManager::Instance().Deallocate(node, false);
+            FreeGameBlock(node);
             node = (Struct_140cd0ad0_node*)nextNode;
             BSXAudio2Audio* obj = (BSXAudio2Audio*)(*(void**)&tPlatformInstanceS);  // src: GUESS (low)
             obj->ReleaseGameSound(nodeData);

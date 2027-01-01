@@ -20,6 +20,7 @@
 #include <windows.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "new_object.h"
 
 MADE_BY(bhkLiquidAction, 0x58, 1410bf080);
@@ -265,7 +266,7 @@ struct LiquidAction : BaseAction {
                             found->next->prev = found->prev;
                             found->prev = nullptr;
                             found->next = nullptr;
-                            MemoryManager::Instance().Deallocate(found, false);
+                            FreeGameBlock(found);
                             head = list->head;
                         }
                         if (!head || head->next == head) {
@@ -313,7 +314,7 @@ struct LiquidAction : BaseAction {
                                     ListNode* nextNode;
                                     do {
                                         nextNode = node->next;
-                                        MemoryManager::Instance().Deallocate(node, false);
+                                        FreeGameBlock(node);
                                         node = nextNode;
                                         h = list->head;
                                     } while (nextNode != h);
@@ -322,7 +323,7 @@ struct LiquidAction : BaseAction {
                                 list->head->next = list->head;
                                 ListNode* delHead = list->head;
                                 if (delHead) {
-                                    MemoryManager::Instance().Deallocate(delHead, false);
+                                    FreeGameBlock(delHead);
                                     list->head = nullptr;
                                 }
                             }

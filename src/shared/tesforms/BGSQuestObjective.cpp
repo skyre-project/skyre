@@ -15,6 +15,7 @@
 #include "types/ConditionEvalContext.h"
 #include "types/TESQuestTarget.h"
 #include "types/TESObjectREFR.h"
+#include "free_global_block.h"
 #include "types/PlayerCharacter.h"
 struct TESQuest;
 extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
@@ -340,7 +341,7 @@ void BGSQuestObjective::AddTarget(Struct_1403e2a00* item /* src: GUESS (medium) 
     ((void**)newData)[count] = item;
     ++this->numTargets;
     char* oldData = (char*)this->targets;  // src: GUESS (high)
-    MemoryManager::Instance().Deallocate(oldData, false);
+    FreeGameBlock(oldData);
     *(void**)&this->targets = newBuffer;
 }
 
@@ -378,7 +379,7 @@ void BGSQuestObjective::RemoveTarget(void* elem__p) {
     if (--self->size == 0) {
         // array is empty: free the backing buffer
         Elem** oldData = self->data;  // src: GUESS (medium)
-        MemoryManager::Instance().Deallocate(oldData, false);
+        FreeGameBlock(oldData);
         self->data = nullptr;
     }
 }
@@ -402,7 +403,7 @@ void BGSQuestObjective::ClearTargetList() {
             }
         }
         // sub_140cde6a0 = MemoryManager::Deallocate
-        MemoryManager::Instance().Deallocate(entries, false);
+        FreeGameBlock(entries);
         self->targets = 0;
         self->numTargets = 0;
     }

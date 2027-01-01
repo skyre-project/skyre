@@ -4,6 +4,7 @@
 #include "types/GFxValue__ObjectInterface.h"
 #include "types/Struct_140571400.h"
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -98,7 +99,7 @@ extern "C" char sub_140571400(Struct_140571400_a1* menu /* src: GUESS (medium) *
                                                  (menu->rootType & 0x8f) == 8);
         const char* ownedName = sName.s;
         if (ownedName) {
-            MemoryManager::Instance().Deallocate((void*)ownedName, false);
+            FreeGameBlock((void*)ownedName);
         }
     }
     return result;

@@ -82,6 +82,7 @@ struct NiAVObject;
 #include "types/Struct_TESObjectCELL_references_entries_el.h"
 #include "array_element.h"
 #include "static_fixed_name.h"
+#include "free_global_block.h"
 #include "new_object.h"
 
 namespace {
@@ -5197,7 +5198,7 @@ unsigned TESObjectCELL::ClearRefCountedArrays() {
             } while (slotCount);
             slotArray = (char**)self->references.entries;
         }
-        MemoryManager::Instance().Deallocate(slotArray, false);
+        FreeGameBlock(slotArray);
         self->references.entries = 0;
     }
     self->references.capacity = 0;

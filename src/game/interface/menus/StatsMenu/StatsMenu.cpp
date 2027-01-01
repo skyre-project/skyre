@@ -49,6 +49,7 @@
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
 #include "singletons.h"
+#include "free_global_block.h"
 #include "second_base.h"
 // UIMessage: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
@@ -556,7 +557,7 @@ inline void requestClose(char* self) {
 
 inline void freeStr(char* data) {
     if (data) {
-        MemoryManager::Instance().Deallocate(data, false);
+        FreeGameBlock(data);
     }
 }
 
@@ -2000,7 +2001,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
 
                     Opaque_140978580_v15* data = (Opaque_140978580_v15*)resetText.data;
                     if (data) {
-                        MemoryManager::Instance().Deallocate(data, false);
+                        FreeGameBlock(data);
                     }
                 }
                 StatsMenu_HandleMovement(self, moveX, moveY);
@@ -2255,7 +2256,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
 
                 Opaque_140978580_v47* data = (Opaque_140978580_v47*)perkPromptText.data;
                 if (data) {
-                    MemoryManager::Instance().Deallocate(data, false);
+                    FreeGameBlock(data);
                 }
             }
         }

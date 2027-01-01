@@ -2,6 +2,7 @@
 // Layout: types/InterfacedClass.h
 #include "types/MemoryManager.h"
 #include "types/InterfacedClass.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_14019b100_allocBlock: an object the code only passes on; src: SHAPE (class not known)
@@ -29,7 +30,7 @@ void** InterfacedClass::Destruct_14059dbc0() {
     (*(void**)(this)) = SynchronizedQueue_TextureCreator_createTask_Ptr_vftable;  // base vptr first, so Reset runs as the base dtor
     SynchronizedQueue_Reset_9ec00(this, true);
     node = (Opaque_14019b100_allocBlock*)self_->interfaceSlots;
-    MemoryManager::Instance().Deallocate(node, false);
+    FreeGameBlock(node);
     (*(void**)(this)) = InterfacedClass_vftable;  // rebase vptr to InterfacedClass
     return (void**)InterfacedClass_vftable;
 }

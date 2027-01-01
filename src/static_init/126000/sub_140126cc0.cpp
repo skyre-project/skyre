@@ -1,6 +1,7 @@
 // name: SubHeap::~SubHeap  // src: GUESS (confidence: low) (frees two MM-owned blocks, unregisters slot +0x28, then sized-frees self 0x38; a deleting destructor)
 // sub_140126cc0: release two MM-owned blocks (+0x18 always, +0x8 if set), then sized-free this (0x38).
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct Opaque_140126cc0_v2;
 struct Opaque_140126cc0_v3;
@@ -10,11 +11,11 @@ extern "C" void ReleaseMenuTexture(void** slot);  // 1415d4d00
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140126cc0(MemoryManager* self) noexcept {
     Opaque_140126cc0_v2* firstHeap = (Opaque_140126cc0_v2*)((*(void**)&self->heapsByContext[0]));
-    MemoryManager::Instance().Deallocate(firstHeap, false);
+    FreeGameBlock(firstHeap);
     ReleaseMenuTexture((void**)((char*)&self->heapsByContext[2]));
     Opaque_140126cc0_v3* heaps = (Opaque_140126cc0_v3*)((void*)self->heaps);
     if (heaps) {
-        MemoryManager::Instance().Deallocate(heaps, false);
+        FreeGameBlock(heaps);
         *(void**)&self->heaps = 0;
     }
     operator_delete_sized((char*)self, 0x38);

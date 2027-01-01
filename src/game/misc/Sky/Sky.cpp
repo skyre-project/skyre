@@ -50,6 +50,7 @@
 #include "types/BGSReferenceEffect.h"
 #include "array_element.h"
 #include "types/TESRegionList.h"
+#include "free_global_block.h"
 #include "singletons.h"
 
 namespace {
@@ -261,7 +262,7 @@ extern "C" long long Precipitation_CreatePrecip(void* a1, BGSShaderParticleGeome
 extern "C" void Sky_SetMode(Sky* self, int newState);  // 140411660
 namespace {
 inline void mm_free(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 }
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970

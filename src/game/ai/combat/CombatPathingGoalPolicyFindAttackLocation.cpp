@@ -5,6 +5,7 @@
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 namespace {
 // Struct_140891cd0_elems_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -40,7 +41,7 @@ struct FindAttackScatterTable {
 
     __forceinline void ReleaseEntries() {
         void* storage = entries;
-        MemoryManager::Instance().Deallocate(storage, false);
+        FreeGameBlock(storage);
     }
     __forceinline void Kill(bool releaseStorage) {
         Struct_140891cd0_elems* entry = entries;

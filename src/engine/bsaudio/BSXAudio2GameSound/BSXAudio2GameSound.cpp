@@ -26,6 +26,7 @@
 #include "array_element.h"
 #include "types/_nested.h"
 #include "new_object.h"
+#include "free_global_block.h"
 #include "second_base.h"
 
 namespace {
@@ -381,7 +382,7 @@ struct GameSound : BaseSound {
         }
 
         void* v8 = field_130;
-        MemoryManager::Instance().Deallocate(v8, false);
+        FreeGameBlock(v8);
 
         for (int i = 0; i < 2; ++i) {
             if (arr_210[i]) {
@@ -498,7 +499,7 @@ void BSXAudio2GameSound::Destruct() {
                 ((PolymorphicObject*)o)->DeletingDtor(1);
         }
         Opaque_140cd90c0_q* q = (Opaque_140cd90c0_q*)voice->dspSettings.pMatrixCoefficients;
-        MemoryManager::Instance().Deallocate(q, false);
+        FreeGameBlock(q);
         QW* packetSlot = (QW*)&voice->streamPackets[0];
         int n = 2;
         do {

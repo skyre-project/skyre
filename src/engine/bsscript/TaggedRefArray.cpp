@@ -4,6 +4,7 @@
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;
@@ -37,7 +38,7 @@ void TaggedRefArray::Clear() {
             BSScript_Object_ReleaseHeld(elem);
         }
         uintptr_t* ptr = self->heapEntries;
-        MemoryManager::Instance().Deallocate(ptr, false);
+        FreeGameBlock(ptr);
         self->header = 0;
     } else {
         self->header = 0;

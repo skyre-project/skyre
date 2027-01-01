@@ -4,6 +4,7 @@
 // back to the global pool and nulls it.
 #include "types/MemoryManager.h"
 #include "types/NamedObjectRecord.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -58,7 +59,7 @@ extern "C" char* sub_1415bfca0(NamedObjectRecord* record /* src: GUESS (medium) 
     Struct_Struct_bf9b0(record);  // src: GUESS (low) (Struct_1415bf9b0 ctor)
     char* ownedBuf = (char*)nameSlot->ownedBuffer;  // src: GUESS (medium)
     if (ownedBuf) {
-        MemoryManager::Instance().Deallocate(ownedBuf, false);  // MemoryManager::Deallocate
+        FreeGameBlock(ownedBuf);  // MemoryManager::Deallocate
         nameSlot->ownedBuffer = 0;
     }
     return (char*)record;  // src: GUESS (low)

@@ -24,6 +24,7 @@
 #include <new>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "second_base.h"
 
 namespace {
@@ -379,7 +380,7 @@ struct ScriptObjPtr {
         void* p = ptr;
         if (p && !((BSScript__Object*)p)->DecRef()) {
             ((BSScript__Object*)p)->Dtor();
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };
@@ -804,7 +805,7 @@ void BSScript__Internal__VirtualMachine::SendEventToRegisteredObjects(unsigned l
                     *dst = (u64)newObj;
                     if (oldObj && !((BSScript__Object*)oldObj)->DecRef()) {
                         ((BSScript__Object*)oldObj)->Dtor();
-                        MemoryManager::Instance().Deallocate((void*)oldObj, false);
+                        FreeGameBlock((void*)oldObj);
                     }
                 }
             }
@@ -988,7 +989,7 @@ void BSScript__Internal__VirtualMachine::MoveObjectBinding(unsigned long long* t
             } else {
                 crt_memcpy_s_0c240(buf, allocSize, (const void*)listB.d, 8ull * oldCount);
                 Opaque_1414b5160_oldBuf* oldBuf = (Opaque_1414b5160_oldBuf*)listB.d;  // src: GUESS (medium)
-                MemoryManager::Instance().Deallocate(oldBuf, false);
+                FreeGameBlock(oldBuf);
             }
         }
         u64* slot = &((u64*)buf)[oldCount];  // src: GUESS (medium)
@@ -1217,7 +1218,7 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
                         BSScript__Object* castObject = scriptObject;
                         if (castObject && !BSScript_Object_DecRef(castObject)) {
                             BSScript_Object_Dtor(castObject);
-                            MemoryManager::Instance().Deallocate(castObject, false);
+                            FreeGameBlock(castObject);
                         }
                     }
                 }

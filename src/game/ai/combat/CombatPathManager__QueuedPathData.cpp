@@ -3,6 +3,7 @@
 #include "types/CombatPathManager__QueuedPathData.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void CombatPath_ReleaseMembers(void* self);
@@ -44,7 +45,7 @@ struct Table {
                 } while (n);
                 p = entries;
             }
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
             *reinterpret_cast<uint64_t*>(&capacity) = 0;
             entries = nullptr;
             freeOffset = 0;

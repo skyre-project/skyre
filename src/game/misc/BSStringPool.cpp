@@ -9,6 +9,7 @@
 #include "types/MemoryManager.h"
 #include "mem_alloc_free_tag_sized_delete.h"
 #include "types/Struct_1415c0ed0.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 namespace {
 // Struct_140eb0d60_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -244,7 +245,7 @@ void BSStringPool::KillSDM() {
             if (node) {
                 do {
                     void** nxt = (void**)*node;  // src: GUESS (medium) next link saved before free
-                    MemoryManager::Instance().Deallocate(node, false);  // MemoryManager::Deallocate
+                    FreeGameBlock(node);  // MemoryManager::Deallocate
                     node = nxt;
                 } while (node);
             }

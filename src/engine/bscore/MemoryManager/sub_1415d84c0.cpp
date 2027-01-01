@@ -4,6 +4,7 @@
 #include "skd_ints.h"
 struct Inflate;
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" int zlib_inflate(void* s, int checkHeader);  // 1415d8600
@@ -35,7 +36,7 @@ extern "C" void* sub_1415d84c0(char* src /* src: GUESS (medium) */, int srcOffse
     f.nWindows = 1;
     if (!zlib_inflate(&f, checkHeader)) {
         // validator failed: re-run init guard, then release the output buffer
-        MemoryManager::Instance().Deallocate(f.outBase, false);
+        FreeGameBlock(f.outBase);
         return nullptr;
     }
     if (outUsed)

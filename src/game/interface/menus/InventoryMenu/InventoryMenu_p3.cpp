@@ -18,6 +18,7 @@
 #include "types/TESObjectBOOK.h"
 #include <stdint.h>
 #include "types/Inventory3DManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -89,7 +90,7 @@ struct BSStrGuard : BSStr {
     __forceinline ~BSStrGuard() {
         const char* p = data;
         if (p) {
-            MemoryManager::Instance().Deallocate((void*)p, false);
+            FreeGameBlock((void*)p);
         }
     }
 };

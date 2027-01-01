@@ -15,6 +15,7 @@
 #include "types/NiObject.h"
 #include "types/NiObjectNET.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "new_object.h"
 
 MADE_BY(NiBSBoneLODController, 0x68, 140fecc60);
@@ -569,7 +570,7 @@ void NiBSBoneLODController::CollectMarkedBones(Struct_140fec380* node /* src: GU
                     }
                 }
             }
-            MemoryManager::Instance().Deallocate(nameCopy, false);
+            FreeGameBlock(nameCopy);
         }
     }
     if (node->childCount) {

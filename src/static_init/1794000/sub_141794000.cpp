@@ -1,6 +1,7 @@
 // name: ShutdownGlobalObject  // src: GUESS (confidence: medium) (frees global DAT_14322fe90 via MemoryManager::Deallocate, then nulls it; static-init folder suggests)
 // frees global object via MemoryManager lazily-initialised singleton, then nulls the global
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct Opaque_141794000_p;
 extern "C" void* DAT_14322fe90;
@@ -8,11 +9,7 @@ extern "C" void* DAT_14322fe90;
 extern "C" void sub_141794000() {
     Opaque_141794000_p* p = (Opaque_141794000_p*)(g_ShutdownGlobalObject_94000_data);
     if (p) {
-        try {
-            MemoryManager::Instance().Deallocate(p, false);
-        } catch (...) {
-            throw;
-        }
+        FreeGameBlock(p);
         g_ShutdownGlobalObject_94000_data = 0;
     }
 }

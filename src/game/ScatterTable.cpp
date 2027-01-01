@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "skd_ints.h"
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 namespace {
 // Struct_1409bb160_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -232,6 +233,6 @@ void ScatterTable::Grow() {
             } while (oldCap);
         }
 
-        MemoryManager::Instance().Deallocate(oldTable, false);
+        FreeGameBlock(oldTable);
     }
 }

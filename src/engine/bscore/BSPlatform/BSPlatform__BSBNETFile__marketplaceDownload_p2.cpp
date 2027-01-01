@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include <new>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct BSPlatform__BSBNETFile__download;
 // Opaque_1412948f0_a3: an object the code only passes on; src: SHAPE (class not known)
@@ -22,7 +23,7 @@ __forceinline void* MMAlloc(unsigned long long size) {
 }
 
 __forceinline void MMFree(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 struct BSString {

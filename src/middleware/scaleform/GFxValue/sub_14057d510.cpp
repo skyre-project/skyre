@@ -2,6 +2,7 @@
 // sub_14057d510: updates DefaultEmail in UI and state
 #include "types/MemoryManager.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 struct BSStr {
@@ -35,7 +36,7 @@ struct TempBSStr {
     __forceinline ~TempBSStr() {
         char* p = s.data;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };

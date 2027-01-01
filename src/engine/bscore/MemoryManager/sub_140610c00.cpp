@@ -2,6 +2,7 @@
 // Invokes the callback functor at self+0x68 after calling sub_140610d20(self). (src: GUESS (low))
 #include "types/MemoryManager.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -37,7 +38,7 @@ struct BSStrGuard {
     }
     __forceinline ~BSStrGuard() {
         if (s.data) {
-            MemoryManager::Instance().Deallocate(s.data, false);
+            FreeGameBlock(s.data);
         }
     }
 };

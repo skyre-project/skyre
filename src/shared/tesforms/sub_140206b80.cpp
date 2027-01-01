@@ -6,6 +6,7 @@
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include "types/NiNode.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -65,7 +66,7 @@ extern "C" long long sub_140206b80(BGSGrassManager* self /* src: GUESS (high) */
             nodeTable = (Struct_140206b80_nodeTable*)self->shapeTableEntries;
             subobject = (char*)&self->shapeTable[0];
         }
-        MemoryManager::Instance().Deallocate(nodeTable, false);
+        FreeGameBlock(nodeTable);
         self->shapeTableEntries = 0;
     }
     self->shapeTableCapacity = 0;
@@ -76,7 +77,7 @@ extern "C" long long sub_140206b80(BGSGrassManager* self /* src: GUESS (high) */
     *tlsTag = 0x22;
     char* pendingBuf = (char*)self->instanceBuffer;  // src: GUESS (medium) freed when non-null
     if (pendingBuf) {
-        MemoryManager::Instance().Deallocate(pendingBuf, false);
+        FreeGameBlock(pendingBuf);
     }
     *tlsTag = savedTlsTag;
     NiNode* refObj = self->grassNode;  // src: GUESS (medium) refcounted owner

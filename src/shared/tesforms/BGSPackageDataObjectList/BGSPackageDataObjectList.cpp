@@ -18,6 +18,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "second_base.h"
 
 namespace {
@@ -101,7 +102,7 @@ struct Str {  // BSString: {char* data; u16 len; u16 cap}
     __forceinline ~Str() {
         char* p = data;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
             data = 0;
         }
     }

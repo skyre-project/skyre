@@ -6,6 +6,7 @@
 // buffer); on a miss assign `key` itself. Returns whether the lookup hit (false if no translator).
 #include "types/DownloadAll.h"
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "skd_ints.h"
 struct BSScaleformManager;
 
@@ -93,7 +94,7 @@ extern "C" bool sub_1406061f0(DownloadAll* self /* src: GUESS (medium) */, const
                     out->size = n <= 0xffff ? (unsigned short)n : 0xffff;
                 }
                 if (oldBuf != out->data && oldBuf) {
-                    MemoryManager::Instance().Deallocate(oldBuf, false);
+                    FreeGameBlock(oldBuf);
                 }
             }
         } else {

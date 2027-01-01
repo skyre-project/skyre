@@ -10,6 +10,7 @@
 #include "skd_ints.h"
 #include <ctype.h>
 #include "types/ScriptCompiler.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 // sub_140349830: forwards to sub_140349870 with isMessageBox=false, hasText=false.
 struct ScriptParam;
@@ -62,7 +63,7 @@ struct HeapStr {
     HeapStr() : p(0), n(0) {}
     ~HeapStr() {
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };

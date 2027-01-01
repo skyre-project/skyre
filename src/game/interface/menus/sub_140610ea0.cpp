@@ -6,6 +6,7 @@
 // invokes the copied callback with (name, true), destroys the copy and frees the string.
 #include "types/Struct_140610230.h"
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 extern "C" char* DAT_143220e70;
 extern "C" char DAT_141b58020[];  // ""
@@ -41,7 +42,7 @@ struct HeapString {
     HeapString() : data(0), lenCap(0) {}
     ~HeapString() {
         if (data) {
-            MemoryManager::Instance().Deallocate(data, false);
+            FreeGameBlock(data);
         }
     }
 };

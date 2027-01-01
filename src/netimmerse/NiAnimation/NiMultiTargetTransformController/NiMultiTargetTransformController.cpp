@@ -22,6 +22,7 @@
 #include "skd_ints.h"
 #include "types/NiInterpController.h"
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "new_object.h"
 
 namespace {
@@ -274,7 +275,7 @@ void NiMultiTargetTransformController::DestructImpl() {
         if (*(long long*)allocBase) {
             blendInterp->__vecDelDtor(3);
         } else {
-            MemoryManager::Instance().Deallocate(allocBase, false);
+            FreeGameBlock(allocBase);
         }
     }
     crt_NiFree((char*)this->targets);

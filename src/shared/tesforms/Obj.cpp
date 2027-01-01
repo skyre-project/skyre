@@ -3,6 +3,7 @@
 #include "types/Obj.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 extern "C" void TESQuestTarget_dtor(void* self);  // 1403e2a50
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -35,7 +36,7 @@ struct Obj_14039aee0 : Base {
                 elems = data;
             }
             // Memory manager is lazily initialised on first use
-            MemoryManager::Instance().Deallocate(elems, false);
+            FreeGameBlock(elems);
             data = nullptr;
             size = 0;
         }

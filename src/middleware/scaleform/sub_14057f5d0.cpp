@@ -5,6 +5,7 @@
 #include "types/MarketplaceMenu__errorCallback.h"
 #include <stddef.h>
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -48,7 +49,7 @@ extern "C" char vtbl_1418f0488[];
 
 namespace {
 __forceinline void mmFree(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 __forceinline void* mmAlloc(unsigned long long n) {
     return MemoryManager::Instance().Allocate(n, 0, 0);

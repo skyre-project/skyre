@@ -18,6 +18,7 @@
 #include <new>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "singletons.h"
 
 namespace {
@@ -274,7 +275,7 @@ void Clouds::SetBaseTexturesFromWeather(TESWeather* weather /* src: GUESS (mediu
             }
             ((Struct_14040cdc0_slot*)(*slot))->shapeFlags &= ~1u;
             if (data) {
-                MemoryManager::Instance().Deallocate(data, false);
+                FreeGameBlock(data);
                 s.data = nullptr;
             }
         }

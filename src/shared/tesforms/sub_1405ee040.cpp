@@ -6,6 +6,7 @@
 #include "types/TESForm.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct TESForm;
@@ -47,7 +48,7 @@ struct BSString {
     uint32_t pad0C;
 
     static __forceinline void FreeOld(char* oldData) noexcept {
-        MemoryManager::Instance().Deallocate(oldData, false);
+        FreeGameBlock(oldData);
     }
 
     __forceinline void Set(const char* str) {

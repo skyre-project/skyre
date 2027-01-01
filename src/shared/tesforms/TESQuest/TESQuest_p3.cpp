@@ -46,6 +46,7 @@ struct TESObjectREFR;
 #include "types/BGSRefAlias.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
+#include "free_global_block.h"
 #include "singletons.h"
 
 namespace {
@@ -2549,7 +2550,7 @@ void TESQuest::ClearPartialAliasFill() {
             } while (count1);
             table1 = (Slot16*)this->refAliasMap.entries;
         }
-        MemoryManager::Instance().Deallocate(table1, false);
+        FreeGameBlock(table1);
         this->refAliasMap.entries = nullptr;
     }
     this->refAliasMap.capacity = 0;
@@ -2569,7 +2570,7 @@ void TESQuest::ClearPartialAliasFill() {
             } while (count2);
             table2 = (Slot24*)this->aliasedLocMap.entries;
         }
-        MemoryManager::Instance().Deallocate(table2, false);
+        FreeGameBlock(table2);
         this->aliasedLocMap.entries = nullptr;
     }
     this->aliasedLocMap.capacity = 0;

@@ -7,6 +7,7 @@
 #include "types/Actor.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct BSScript__IVirtualMachine;
 struct MemoryManager;
@@ -70,7 +71,7 @@ struct BSString {
 
     __forceinline ~BSString() {
         if (data) {
-            MemoryManager::Instance().Deallocate(data, false);
+            FreeGameBlock(data);
         }
     }
 };

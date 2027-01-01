@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "skd_ints.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -132,7 +133,7 @@ extern "C" long long sub_1415d4dc0(const char* path /* src: GUESS (medium) */,
         isRgb = true;
     }
 
-    MemoryManager::Instance().Deallocate((void*)pixels, false);
+    FreeGameBlock((void*)pixels);
 
     if (isRgb) {
         long long texRef = 0;  // src: GUESS (medium)

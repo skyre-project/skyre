@@ -2,6 +2,7 @@
 // sub_1415e3970: flush loop over the global pointer table at DAT_14369b000, then reset its count to 0.
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -39,7 +40,7 @@ extern "C" void sub_1415e3970() {
         if (registryEntry) {
             // Free the owned block, unregister the entry's embedded slot, then release the entry itself.
             Opaque_1415e3970_entryBlock* entryBlock = (Opaque_1415e3970_entryBlock*)*(void**)registryEntry;  // src: GUESS (low)
-            MemoryManager::Instance().Deallocate(entryBlock, false);
+            FreeGameBlock(entryBlock);
             ReleaseMenuTexture(registryEntry + 0x10);
             operator_delete_sized(registryEntry, 0x18);
             entryCount = g_MemoryManager_Shutdown_bb9b0_count;

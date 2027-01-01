@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct BSStringPool__Entry;
 struct MemoryManager;
@@ -105,7 +106,7 @@ extern "C" bool sub_140629c20(BGSSaveLoadManager* self /* src: GUESS (low) */, c
             }
             // Free the previous buffer if the copy moved to a new one.
             if (oldData != finalData && oldData) {
-                MemoryManager::Instance().Deallocate(oldData, false);
+                FreeGameBlock(oldData);
             }
         }
     } else {

@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "types/BGSLoadGameBuffer.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);  // 14010ba30
@@ -37,7 +38,7 @@ struct MMSlot {
         return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete[](void* p) noexcept {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 };
 

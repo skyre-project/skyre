@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include <intrin.h>
 #include <new>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -65,7 +66,7 @@ struct RefCountObj {
     }
     static void operator delete(void* p) noexcept {
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 
@@ -134,7 +135,7 @@ extern "C" void sub_1405f8660(Struct_1405f8660* self /* src: GUESS (low) */, int
             newStr = (char*)self->responseText;
         }
         if (oldStr != newStr && oldStr) {
-            MemoryManager::Instance().Deallocate(oldStr, false);
+            FreeGameBlock(oldStr);
         }
     }
 

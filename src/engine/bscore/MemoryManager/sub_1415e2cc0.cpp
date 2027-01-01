@@ -2,6 +2,7 @@
 // sub_1415e2cc0: calls sub_1415e2970, then if *a1 is non-null, releases it via the MM at DAT_14369a810 and clears *a1; returns sub_1415e2970's result.
 #include "types/MemoryManager.h"
 #include <windows.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -23,7 +24,7 @@ extern "C" unsigned long long sub_1415e2cc0(Struct_1415e2cc0_slot* slot /* src: 
     unsigned long long result = FindMarketplaceItem(slot);  // src: GUESS (high)
     Opaque_1415e2cc0_ptr* ptr = (Opaque_1415e2cc0_ptr*)slot->name;  // src: GUESS (medium)
     if (ptr) {
-        MemoryManager::Instance().Deallocate(ptr, false);
+        FreeGameBlock(ptr);
         slot->name = nullptr;
     }
     return result;

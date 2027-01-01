@@ -15,6 +15,7 @@
 #include "skd_ints.h"
 #include <stddef.h>
 #include <emmintrin.h>
+#include "free_global_block.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 
 namespace {
@@ -447,12 +448,12 @@ NiSkinData* NiSkinData::DeletingDtor(unsigned int flags /* src: GUESS (medium) *
         for (unsigned int index = 0; index < this->bones; ++index) {  // src: GUESS (high)
             size_t entryOffset = (size_t)index * 0x58;  // src: GUESS (medium)
             Opaque_140f0ebc0_boneRef* boneRef = (Opaque_140f0ebc0_boneRef*)((Struct_140f0ebc0_boneData*)((char*)this->boneData + entryOffset))->boneVertData;  // src: GUESS (low)
-            MemoryManager::Instance().Deallocate(boneRef, false);
+            FreeGameBlock(boneRef);
             ((Struct_140f0ebc0_boneData*)((char*)this->boneData + entryOffset))->boneVertData = 0;
         }
     }
     Opaque_140f09cb0_boneData* boneArray = (Opaque_140f09cb0_boneData*)this->boneData;  // src: GUESS (medium)
-    MemoryManager::Instance().Deallocate(boneArray, false);
+    FreeGameBlock(boneArray);
     volatile NiSkinPartition* rootRef = this->skinPartition;  // src: GUESS (medium)
     // Release the refcounted root; the last release goes through vtable slot 1.
     if (rootRef && _InterlockedExchangeAdd((volatile long*)&rootRef->_refCount, -1) == 1)
@@ -500,7 +501,7 @@ void NiSkinData::FreeBoneVertData() {
                 u64 entryOffset = (uint64_t)index * 0x58;  // src: GUESS (medium) [retyped entryOffset -> u64: GUESS (confidence: low), read off the code]
                 Opaque_140f0e720_ptr* ptr = (Opaque_140f0e720_ptr*)*(void**)((char*)this->boneData + entryOffset + 0x48);  // src: GUESS (medium)
                 // Release the entry's block through the memory manager (MemoryManager::Deallocate).
-                MemoryManager::Instance().Deallocate(ptr, false);
+                FreeGameBlock(ptr);
                 *(void**)((char*)this->boneData + entryOffset + 0x48) = 0;
                 ++index;
             } while (index < this->bones);

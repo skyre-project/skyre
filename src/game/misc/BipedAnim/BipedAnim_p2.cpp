@@ -61,6 +61,7 @@ struct TESObjectREFR;
 #include "types/TailAnimationGraphManagerHolder.h"
 #include "types/WeaponAnimationGraphManagerHolder.h"
 #include "types/Struct_1401944d0_unk00_el.h"
+#include "free_global_block.h"
 #include "types/TESBipedModelForm.h"
 
 namespace {
@@ -857,7 +858,7 @@ struct BSStringLocal {
     __forceinline BSStringLocal() : data(nullptr), sizeAndCap(0) {}
     __forceinline ~BSStringLocal() {
         if (data) {
-            MemoryManager::Instance().Deallocate(data, false);
+            FreeGameBlock(data);
         }
     }
 };
@@ -1781,7 +1782,7 @@ struct FormattedText {
     unsigned length = 0;
     __forceinline ~FormattedText() {
         if (!data) return;
-        MemoryManager::Instance().Deallocate(data, false);
+        FreeGameBlock(data);
     }
 };
 

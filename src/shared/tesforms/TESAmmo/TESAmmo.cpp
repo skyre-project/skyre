@@ -26,6 +26,7 @@
 #include "types/NiAVObject.h"
 #include "types/TESObjectREFR.h"
 #include "types/BaseExtraList.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_140268b00_editorId: an object the code only passes on; src: SHAPE (class not known)
@@ -122,7 +123,7 @@ struct BSString {
     __forceinline ~BSString() {
         const char* p = data;
         if (p) {
-            MemoryManager::Instance().Deallocate((void*)p, false);
+            FreeGameBlock((void*)p);
             data = nullptr;
         }
     }

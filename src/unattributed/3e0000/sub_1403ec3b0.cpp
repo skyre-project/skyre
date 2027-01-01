@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -38,9 +39,9 @@ extern "C" void sub_1403ec3b0(Struct_1403ec3b0_self* self /* src: GUESS (high) *
                 do {
                     // Each entry holds two tagged pointers (low bit is a flag); free both.
                     uint64_t ptrHi = entries[2] & ~1ULL;  // src: GUESS (low)
-                    MemoryManager::Instance().Deallocate((void*)ptrHi, false);  // MemoryManager::Deallocate
+                    FreeGameBlock((void*)ptrHi);  // MemoryManager::Deallocate
                     uint64_t ptrLo = *entries & ~1ULL;  // src: GUESS (low)
-                    MemoryManager::Instance().Deallocate((void*)ptrLo, false);  // MemoryManager::Deallocate
+                    FreeGameBlock((void*)ptrLo);  // MemoryManager::Deallocate
                     entries += 5;
                     --remaining;
                 } while (remaining);

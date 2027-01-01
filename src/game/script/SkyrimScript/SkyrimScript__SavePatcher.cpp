@@ -9,6 +9,7 @@
 #include "types/SkyrimScript__HandlePolicy.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -116,7 +117,7 @@ struct ObjPtr {
     __forceinline ~ObjPtr() {
         if (p && !BSScript_Object_DecRef(p)) {
             BSScript_Object_Dtor((Rec*)p);
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };

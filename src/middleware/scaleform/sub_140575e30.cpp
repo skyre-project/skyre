@@ -1,6 +1,7 @@
 // name: BSTArrayRecord0x40::Clear  // src: GUESS (confidence: medium) (destroys the 0x40-byte records, frees the block when asked and sets the size to 0)
 // sub_140575e30: release loop over 0x40-byte records at *self (count at +0x10), optional holder free, zero count.
 #include "types/MemoryManager.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -47,7 +48,7 @@ extern "C" void sub_140575e30(Struct_140575e30_p* self, bool flag) {
             do {
                 void* entryBuffer = entryCursor->entryBuffer;
                 if (entryBuffer) {
-                    MemoryManager::Instance().Deallocate(entryBuffer, false);
+                    FreeGameBlock(entryBuffer);
                 }
                 FreeBlockAndNull((void**)entryCursor);
                 FreeBlockAndNull((void**)((char*)entryCursor - 0x10));

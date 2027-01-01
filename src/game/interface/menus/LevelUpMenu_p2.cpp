@@ -17,6 +17,7 @@
 #include "types/BSScaleformManager.h"
 #include "types/IMenu.h"
 #include "types/GMemoryHeap.h"
+#include "free_global_block.h"
 #include "singletons.h"
 namespace {
 struct BSStr {
@@ -60,7 +61,7 @@ __forceinline void* MMAlloc(size_t size) {
 }
 
 __forceinline void MMFree(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 
 struct BSStringScoped {

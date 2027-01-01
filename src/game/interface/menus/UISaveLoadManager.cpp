@@ -10,6 +10,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/GFxMovieView.h"
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -149,7 +150,7 @@ struct BSString {
     __forceinline BSString() : data(nullptr), lenCap(0) {}
     __forceinline ~BSString() {
         if (data) {
-            MemoryManager::Instance().Deallocate(data, false);
+            FreeGameBlock(data);
         }
     }
 };

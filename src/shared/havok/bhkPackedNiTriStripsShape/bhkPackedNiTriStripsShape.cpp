@@ -19,6 +19,7 @@
 #include "types/bhkRefObject.h"
 #include "types/NiRefObject.h"
 #include <stddef.h>
+#include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -379,7 +380,7 @@ int bhkPackedNiTriStripsShape::LoadCInfo(char* owner__p /* src: GUESS (low) */) 
     unsigned long long sz = (long long)bufSize;  // src: GUESS (medium)
     Opaque_14108c400_buf* buf = (Opaque_14108c400_buf*)MemoryManager::Instance().Allocate(sz, 0, false);  // src: GUESS (medium)
     NiStreamRead(*owner, buf, (unsigned)sz, nullptr, 0);
-    MemoryManager::Instance().Deallocate(buf, false);
+    FreeGameBlock(buf);
     return (unsigned int)sz;
 }
 

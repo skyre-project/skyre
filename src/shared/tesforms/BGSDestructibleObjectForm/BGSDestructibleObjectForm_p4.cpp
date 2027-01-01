@@ -82,6 +82,7 @@ struct BipedAnim;
 #include "types/SpellItem.h"
 #include "types/EffectSetting.h"
 #include "types/AnimationUpdateData.h"
+#include "free_global_block.h"
 #include "types/_nested.h"
 
 namespace {
@@ -341,7 +342,7 @@ struct Elem {
 
 // Frees a buffer through the MemoryManager (MemoryManager::Deallocate).
 __forceinline void MMFree(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    FreeGameBlock(p);
 }
 }
 

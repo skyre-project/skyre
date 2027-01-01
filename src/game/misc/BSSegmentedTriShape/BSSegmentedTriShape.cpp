@@ -15,6 +15,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include "global_names.h"  // global names
+#include "free_global_block.h"
 #include "new_object.h"
 
 // Opaque_140f1da70_oldTable: an object the code only passes on; src: SHAPE (class not known)
@@ -54,7 +55,7 @@ struct BSSegmentedTriShape_140f1d700 {
         return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        FreeGameBlock(p);
     }
 
     __forceinline BSSegmentedTriShape_140f1d700() {
@@ -104,7 +105,7 @@ NiObject* BSSegmentedTriShape::CreateClone(void* cloningProcess__p) {
     sub_140f17b80((__int64)src, (__int64)dst, cloningProcess);
     SegmentEntry* oldSegs = dst->segments;  // default-built segment array, freed before copy  // src: GUESS (medium)
     if (oldSegs) {
-        MemoryManager::Instance().Deallocate(oldSegs, false);
+        FreeGameBlock(oldSegs);
     }
     if (src->segmentDataSegments) {
         dst->numSegments = src->segmentDataNumSegments;
@@ -130,7 +131,7 @@ void BSSegmentedTriShape::LoadBinary_140f1da70(NiStream* loadStream /* src: GUES
     NiTriShape_LoadBinary((char*)this, (char*)loadStream);
     Opaque_140f1da70_oldTable* oldTable = (Opaque_140f1da70_oldTable*)this->segmentDataSegments;  // src: GUESS (medium) previous record table, freed below
     if (oldTable) {
-        MemoryManager::Instance().Deallocate(oldTable, false);
+        FreeGameBlock(oldTable);
     }
     int bytesRead = 4;  // src: GUESS (low) in/out byte count for stream read
     NiStreamLoadBinary(*loadStream, this->segmentDataNumSegments);
@@ -186,7 +187,7 @@ void BSSegmentedTriShape::Destruct() {
     SKD_FN(140f1e010);
     (*(void**)this) = BSSegmentedTriShape_vftable;
     Opaque_140f1da70_oldTable* allocation = (Opaque_140f1da70_oldTable*)this->segmentDataSegments;  // src: GUESS (medium) field freed below
-    MemoryManager::Instance().Deallocate(allocation, false);
+    FreeGameBlock(allocation);
     NiTriShape_dtor_183c0((void**)this);  // base dtor takes a generic void** this
 }
 
@@ -221,7 +222,7 @@ BSSegmentedTriShape* BSSegmentedTriShape::DeletingDtor(unsigned int freeStorage 
     (*(void**)this) = BSSegmentedTriShape_vftable;
     // buffer at +0x138 is released below
     Opaque_140f1da70_oldTable* buffer = (Opaque_140f1da70_oldTable*)this->segmentDataSegments;  // src: GUESS (low)
-    MemoryManager::Instance().Deallocate(buffer, false);
+    FreeGameBlock(buffer);
     NiTriShape_dtor_183c0((void**)this);  // src: GUESS (low)
     // bit 0 set: also free the object's storage (sized delete, 0x150)
     if ((freeStorage & 1) != 0)
@@ -239,7 +240,7 @@ void BSSegmentedTriShape::CopyMembers_140f1d900(void* dst__p, void* unused /* sr
     ((void (*)(void*, void*, long long))sub_140f17b80)(src, dst, (long long)unused);
     void* oldBuffer = dst->buffer;  // src: GUESS (medium) dst's previous record buffer
     if (oldBuffer) {
-        MemoryManager::Instance().Deallocate(oldBuffer, false);
+        FreeGameBlock(oldBuffer);
     }
     if (src->segmentDataSegments) {
         dst->segmentDataNumSegments = src->segmentDataNumSegments;

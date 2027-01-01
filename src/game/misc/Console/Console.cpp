@@ -41,6 +41,7 @@
 #include "types/TESForm.h"
 #include "types/AIProcess.h"
 #include "types/ScriptLocals.h"
+#include "free_global_block.h"
 #include "creator_managers.h"
 
 namespace {
@@ -222,7 +223,7 @@ struct BSString {
     __forceinline ~BSString() {
         char* p = m_data;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            FreeGameBlock(p);
         }
     }
 };
@@ -550,7 +551,7 @@ struct BSString_14090aeb0 {
     __forceinline BSString_14090aeb0() : data(nullptr), len(0), cap(0) {}
     __forceinline ~BSString_14090aeb0() {
         if (data) {
-            MemoryManager::Instance().Deallocate(data, false);
+            FreeGameBlock(data);
         }
     }
     __forceinline const char* c_str() const {
