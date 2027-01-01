@@ -37,7 +37,7 @@ only match with the other setting, "lost" those that only match with ours.
 
 - Some Havok files are 2015 code, most are not, so the compiler would have to be set for each file. Switching the whole
   library would lose matches too.
-- A sign of Visual C++ 2015: a field is set to all ones with `or [field], -1`, where 2017 loads the constant first. Of
+- A sign of Visual C++ 2015: a field is set to all ones by an OR with -1, where 2017 stores the constant. Of
   41 functions with only this difference, 18 match with 2015.
 - No setting measured here moves a whole library. Update 2, which made most of the 2015 files, was not tested.
 - The original mixes `/O2` and `/O1` for its own files. `#pragma optimize("s", on)` in a source file gives the second.
