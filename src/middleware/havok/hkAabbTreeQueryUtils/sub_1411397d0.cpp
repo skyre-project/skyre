@@ -1,5 +1,5 @@
 // name: hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb16,unsigned short>::AllHitsNodeCollector::addLeaf  // src: GUESS (confidence: medium) (by vtable slot: slot 0x1 of hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb16,unsigned short>::Collector; 1 of 1 other sourced functions in this slot have the name)
-// Append element to growable pointer array at a1->+8; returns array data pointer.
+// Append element to growable pointer array at a1->+8.
 #include <windows.h>
 #include "global_names.h"  // global names
 

@@ -1168,7 +1168,7 @@ namespace {
 // a range in xmm2); this used to call vfunc 0x28(area) with neither (2026-11-12).
 char CombatController::CheckMovement(CombatSearchLocation* pos /* src: GUESS (high) */, float range /* src: GUESS (medium) */) {
     SKD_FN(140563180);
-    CombatAreaStandard* combatArea = (CombatAreaStandard*)this->targetSelectors.data;  // src: GUESS (medium) [retyped combatArea -> CombatAreaStandard: GUESS (confidence: medium), read off the code]
+    CombatAreaStandard* combatArea = (CombatAreaStandard*)this->currentArea;  // src: GUESS (medium) [retyped combatArea -> CombatAreaStandard: GUESS (confidence: medium), read off the code]
     if (!combatArea)
         return 1;
     char inArea = ((char (*)(void*, void*, float))(*(const CombatArea_vtbl**)combatArea)->CheckLocation)(combatArea, pos, range);  // src: GUESS (medium)
@@ -1438,38 +1438,38 @@ void CombatController::UpdateTrackedReferencePair() {
 // sub_1405617a0: updates and sorts element array, selects active handle, and updates target
 void CombatController::UpdateCombatTarget() {
     SKD_FN(1405617a0);
-    unsigned count = (*(uint32_t*)&this->currentTargetSelector);  // src: GUESS (medium) (element count, first pass)
+    unsigned count = this->targetSelectors.size;  // src: GUESS (medium) (element count, first pass)
     for (unsigned i = 0; i < count; ++i) {  // src: GUESS (medium) (loop index, refresh pass)
-        CombatTargetSelector* elem = (CombatTargetSelector*)((char**)(*(void**)&this->targetSelectors.capacity))[i];  // src: GUESS (medium) (array element at this+0xA0) [retyped elem -> CombatTargetSelector: GUESS (confidence: medium), read off the code]
+        CombatTargetSelector* elem = (CombatTargetSelector*)((char**)(*(void**)&this->targetSelectors.data))[i];  // src: GUESS (medium) (array element at this+0xA0) [retyped elem -> CombatTargetSelector: GUESS (confidence: medium), read off the code]
         if (not_bit1(elem->flags)) {
             elem->Update();
         }
     }
 
     Opaque_1405617a0_cmp* cmp = (Opaque_1405617a0_cmp*)&sub_140564090;  // src: GUESS (medium) (comparator for the sort)
-    unsigned n = (*(uint32_t*)&this->currentTargetSelector);  // src: GUESS (medium) (element count)
+    unsigned n = this->targetSelectors.size;  // src: GUESS (medium) (element count)
     if (n > 1) {
-        QuickSortArray_64190(&(*(void**)&this->targetSelectors.capacity), &cmp, 0, n - 1);
+        QuickSortArray_64190(&(*(void**)&this->targetSelectors.data), &cmp, 0, n - 1);
     }
 
     unsigned handle = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (medium) (default handle value)
-    (*(void**)&this->handleCount) = nullptr;
+    this->previousTargetSelector = nullptr;
 
     unsigned idx = 0;  // src: GUESS (medium) (scan index)
-    if ((*(uint32_t*)&this->currentTargetSelector) > 0) {
+    if (this->targetSelectors.size > 0) {
         for (;;) {
-            CombatTargetSelector* elem = (CombatTargetSelector*)((char**)(*(void**)&this->targetSelectors.capacity))[idx];  // src: GUESS (medium) (array element at this+0xA0)
+            CombatTargetSelector* elem = (CombatTargetSelector*)((char**)(*(void**)&this->targetSelectors.data))[idx];  // src: GUESS (medium) (array element at this+0xA0)
             if (((*(unsigned char*)&elem->flags) & 1) && not_bit1(elem->flags)) {
                 unsigned tmp;  // src: GUESS (low) (out-param for virtual call)
                 unsigned* pHandle = elem->SelectTarget(&tmp);  // src: GUESS (low) (handle pointer returned by slot 0x30)
                 handle = *pHandle;
                 if (handle != 0) {
-                    (*(void**)&this->handleCount) = ((char**)(*(void**)&this->targetSelectors.capacity))[idx];
+                    (*(void**)&this->previousTargetSelector) = ((char**)(*(void**)&this->targetSelectors.data))[idx];
                     break;
                 }
             }
             ++idx;
-            if (idx >= (*(uint32_t*)&this->currentTargetSelector))
+            if (idx >= this->targetSelectors.size)
                 break;
         }
     }
@@ -1485,7 +1485,7 @@ void CombatController::UpdateCombatTarget() {
 // sub_140561900 -- BSTArray<void*> push on the array at self+0xa0 (data +0, size +8, allocator +0x10): data[slot] = val.
 void CombatController::AddTargetSelector(CombatTargetSelector* apTargetSelector /* name src: FO4_PDB */) {
     SKD_FN(140561900);
-    clib::BSTArray<CombatTargetSelector*>* selectors = (clib::BSTArray<CombatTargetSelector*>*)&this->targetSelectors.capacity;  // src: GUESS (medium) (the array is at A0)
+    clib::BSTArray<CombatTargetSelector*>* selectors = (clib::BSTArray<CombatTargetSelector*>*)&this->targetSelectors;  // src: GUESS (medium) (the array is at A0)
     unsigned index = array_add_item::AddUninitialized(selectors);
     if (index != array_add_item::kNoMemory)
         selectors->items[index] = apTargetSelector;
@@ -1524,32 +1524,32 @@ __int64 CombatController::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium)
             CombatObject_Save(buf, formList1->data[i]);
         }
 
-        unsigned int index1 = FindInArray(formList1, (VObj* const*)&this->previousAimController);  // src: GUESS (low)
+        unsigned int index1 = FindInArray(formList1, (VObj* const*)&this->currentAimController);  // src: GUESS (low)
         WriteBuf(buf, &index1, 4);
 
-        unsigned int index2 = FindInArray(formList1, (VObj* const*)&this->areas);  // src: GUESS (low)
+        unsigned int index2 = FindInArray(formList1, (VObj* const*)&this->previousAimController);  // src: GUESS (low)
         WriteBuf(buf, &index2, 4);
     }
 
-    PtrArray* formList2 = (PtrArray*)&this->areas.capacity;  // src: GUESS (low)
+    PtrArray* formList2 = (PtrArray*)&this->areas;  // src: GUESS (low)
     unsigned int listCount2 = GetArraySize(formList2);  // src: GUESS (medium)
     buf->SaveVariableSizedValue(listCount2, 0, 0);
     for (unsigned int i = 0; i < listCount2; ++i) {  // src: GUESS (medium)
         CombatObject_Save(buf, formList2->data[i]);
     }
 
-    unsigned int index3 = FindInArray(formList2, (VObj* const*)&this->targetSelectors);  // src: GUESS (low)
+    unsigned int index3 = FindInArray(formList2, (VObj* const*)&this->currentArea);  // src: GUESS (low)
     WriteBuf(buf, &index3, 4);
 
-    PtrArray* formList3 = (PtrArray*)&this->targetSelectors.capacity;  // src: GUESS (low)
+    PtrArray* formList3 = (PtrArray*)&this->targetSelectors;  // src: GUESS (low)
     unsigned int listCount3 = GetArraySize(formList3);  // src: GUESS (medium)
     buf->SaveVariableSizedValue(listCount3, 0, 0);
     for (unsigned int i = 0; i < listCount3; ++i) {  // src: GUESS (medium)
         CombatObject_Save(buf, formList3->data[i]);
     }
 
-    CombatObject_Save(buf, (VObj*)this->previousTargetSelector);
-    CombatObject_Save(buf, *(VObj**)&this->handleCount);
+    CombatObject_Save(buf, (VObj*)this->currentTargetSelector);
+    CombatObject_Save(buf, *(VObj**)&this->previousTargetSelector);
     CombatState_SaveGame(this->state, buf);
     CombatInventory_SaveGame(this->inventory, buf);
     CombatBlackboard_SaveGame(this->blackboard, buf, 0, 0);
@@ -1591,17 +1591,17 @@ void CombatController::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
         }
         unsigned int idxA = 0xFFFFFFFF;  // src: GUESS (low) index into +0x50 array, -1 = null
         stream->LoadDataEndian(&idxA, 4);
-        *(void**)&this->previousAimController = (idxA == 0xFFFFFFFF) ? nullptr : ((void**)this->aimControllers.data)[idxA];
+        this->currentAimController = (idxA == 0xFFFFFFFF) ? nullptr : ((CombatAimController**)this->aimControllers.data)[idxA];
 
         unsigned int idxB = 0xFFFFFFFF;  // src: GUESS (low) index into +0x50 array, -1 = null
         stream->LoadDataEndian(&idxB, 4);
-        this->areas.data = (idxB == 0xFFFFFFFF) ? nullptr : ((void**)this->aimControllers.data)[idxB];
+        this->previousAimController = (idxB == 0xFFFFFFFF) ? nullptr : ((CombatAimController**)this->aimControllers.data)[idxB];
     }
 
     unsigned int listCount2 = stream->ReadVarCount();  // src: GUESS (low) element count from stream
-    BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_SetSize(&(*(void**)&this->areas.capacity), listCount2);
+    BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_SetSize(&(*(void**)&this->areas.data), listCount2);
     for (unsigned int i = 0; i < listCount2; ++i) {
-        RefObj** slots = (RefObj**)(*(void**)&this->areas.capacity);  // src: GUESS (low) ref array at +0x80
+        RefObj** slots = (RefObj**)(*(void**)&this->areas.data);  // src: GUESS (low) ref array at +0x80
         RefObj* loaded = (RefObj*)ReadTaggedObject_55090(stream);  // src: GUESS (low) ref object read from stream
         AssignRef(&slots[i], loaded);
         slots[i]->owner = this;
@@ -1609,21 +1609,21 @@ void CombatController::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
 
     unsigned int idxC = 0xFFFFFFFF;  // src: GUESS (low) index into +0x80 array, -1 = null
     stream->LoadDataEndian(&idxC, 4);
-    this->targetSelectors.data = (idxC == 0xFFFFFFFF) ? NiPtr().p : NiPtr((((RefObj**)(*(void**)&this->areas.capacity)))[idxC]).p;
+    this->currentArea = (CombatAreaStandard*)((idxC == 0xFFFFFFFF) ? NiPtr().p : NiPtr((((RefObj**)(*(void**)&this->areas.data)))[idxC]).p);
 
     unsigned int listCount3 = stream->ReadVarCount();  // src: GUESS (low) element count from stream
-    ResizePtrArray((char*)&(*(void**)&this->targetSelectors.capacity), listCount3);
+    ResizePtrArray((char*)&(*(void**)&this->targetSelectors.data), listCount3);
     for (unsigned int i = 0; i < listCount3; ++i) {
-        char** slots = (char**)(*(void**)&this->targetSelectors.capacity);  // src: GUESS (low) pointer array at +0xA0
+        char** slots = (char**)(*(void**)&this->targetSelectors.data);  // src: GUESS (low) pointer array at +0xA0
         CombatProjectileAimController* loaded = ReadTaggedObject_55090(stream);  // src: GUESS (low) object read from stream [retyped loaded -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
         slots[i] = (char*)loaded;
         loaded->unk10 = this;
     }
 
     CombatProjectileAimController* loadedB8 = ReadTaggedObject_55090(stream);  // src: GUESS (low) object read from stream
-    AssignRef((RefObj**)&this->previousTargetSelector, (RefObj*)loadedB8);
+    AssignRef((RefObj**)&this->currentTargetSelector, (RefObj*)loadedB8);
 
-    (*(void**)&this->handleCount) = ReadTaggedObject_55090(stream);
+    (*(void**)&this->previousTargetSelector) = ReadTaggedObject_55090(stream);
     CombatState_LoadGame((char*)this->state, stream);
     CombatInventory_LoadGame((char*)this->inventory, stream);
     CombatBlackboard_LoadGame((char*)this->blackboard, stream);
@@ -1707,9 +1707,7 @@ void CombatController::RemoveAimController(CombatAimController* aim) {
     clib::BSSpinLock* guard;
     ((void (*)(clib::BSSpinLock** guard, clib::BSSpinLock* lock))BSAutoLock_BSSpinLock_ctor)(&guard, &this->aimControllerLock);
     RemoveFast(this->aimControllers, aim);
-    // +0x70 and +0x78: the this used before and the one in use (the header takes +0x78 for an array)
-    CombatAimController* const* current = (CombatAimController* const*)&this->areas;
-    if (aim == this->previousAimController || aim == *current)
+    if (aim == this->currentAimController || aim == this->previousAimController)
         CombatController_UpdateAimLocation(this);
     if (guard)
         spinlock::Unlock(guard);
@@ -1784,7 +1782,7 @@ bool CombatController::SetupPath(float slotValue /* src: GUESS (medium) */) {
     outRef[1] = (char*)owner;
     unsigned keyBuf[6];  // src: GUESS (low)
     owner->GetWorldLocation(keyBuf);
-    CombatAreaStandard* matcher = (CombatAreaStandard*)(this->targetSelectors.data);  // src: GUESS (medium) [retyped matcher -> CombatAreaStandard: GUESS (confidence: medium), read off the code]
+    CombatAreaStandard* matcher = (CombatAreaStandard*)(this->currentArea);  // src: GUESS (medium) [retyped matcher -> CombatAreaStandard: GUESS (confidence: medium), read off the code]
     if (matcher && !((bool (*)(void*, void*, float))(*(const CombatArea_vtbl**)matcher)->CheckLocation)(matcher, keyBuf, slotValue)) {
         CombatBlackboard* table = this->blackboard;  // src: GUESS (medium)
         unsigned hashKey;  // src: GUESS (medium)
@@ -1874,7 +1872,7 @@ bool CombatController::IsTargetReachable(float threshold /* src: GUESS (medium) 
     }
     unsigned outBuf[6];  // src: GUESS (low)
     unsigned* result = TESObjectREFR_GetWorldLocation(refPtr, outBuf);  // src: GUESS (medium)
-    char* handler = (char*)this->targetSelectors.data;  // src: GUESS (low)
+    char* handler = (char*)this->currentArea;  // src: GUESS (low)
     bool accepted = !handler || (*(unsigned char (**)(void*, void*, float))(*(char**)handler + 0x28))(handler, result, threshold);  // src: GUESS (medium)
     releaser.p = tempRef;
     return accepted;  // src: GUESS (low)
@@ -1919,7 +1917,7 @@ unsigned int CombatController::UpdateAimControllers() {
 // Reconstruct sub_140563b50
 void CombatController::UpdateAimLocation() {
     SKD_FN(140563b50);
-    char* prevTarget = (char*)this->areas.data;  // src: GUESS (medium)
+    char* prevTarget = (char*)this->previousAimController;  // src: GUESS (medium)
     CombatAimController* best1 = nullptr;  // src: GUESS (low)
     unsigned int bestScore1 = 0;  // src: GUESS (low)
     CombatAimController* best2 = nullptr;  // src: GUESS (low)
@@ -1945,11 +1943,11 @@ void CombatController::UpdateAimLocation() {
                 }
             }
         }
-        this->previousAimController = best1;
-        this->areas.data = best2;
+        this->currentAimController = best1;
+        this->previousAimController = best2;
     }
 
-    Struct_140563b50_curTarget* curTarget = (Struct_140563b50_curTarget*)this->areas.data;  // src: GUESS (medium)
+    Struct_140563b50_curTarget* curTarget = (Struct_140563b50_curTarget*)this->previousAimController;  // src: GUESS (medium)
     if (prevTarget != (char*)curTarget || (curTarget && curTarget->updateTime == AITimer_fTimer)) {
         HandlePair handlePair;  // src: GUESS (low)
         Actor* target;  // src: GUESS (medium)
@@ -1975,7 +1973,7 @@ void CombatController::UpdateAimLocation() {
         }
 
         if (target) {
-            CombatAimController* curEntry = (CombatAimController*)this->areas.data;  // src: GUESS (medium)
+            CombatAimController* curEntry = (CombatAimController*)this->previousAimController;  // src: GUESS (medium)
             unsigned int curFlags;  // src: GUESS (medium)
             if (!curEntry || (curFlags = curEntry->ownerID, test_bit(curFlags, 4))) {
                 Actor_ClearLookAtTarget(target);
@@ -1990,7 +1988,7 @@ void CombatController::UpdateAimLocation() {
                 }
                 float scale6 = fCombatPathingRotationAccelerationMult;  // src: GUESS (low)
                 float scale7 = fCombatPathingNormalizedRotationSpeed;  // src: GUESS (low)
-                Struct_140563b50_curEntry3* curEntry3 = (Struct_140563b50_curEntry3*)this->areas.data;  // src: GUESS (medium)
+                Struct_140563b50_curEntry3* curEntry3 = (Struct_140563b50_curEntry3*)this->previousAimController;  // src: GUESS (medium)
                 float effect = Actor_GetNormalizedAngleAcceleration(target) * scale6;  // src: GUESS (low)
                 Actor_SetLookAtTarget_a6b20(target, &curEntry3->aimLocation, threshold, scale7, effect);
             }
@@ -2010,10 +2008,10 @@ CombatController* CombatController::Construct_14055fee0(Actor* actor /* src: GUE
     new (&this->aimControllers) SubPair();
     (*(unsigned long long*)&this->aimControllerLock.owningThread) = 0;
 
-    new (&this->areas.capacity) SubPair();
-    new (&this->targetSelectors.capacity) SubPair();
+    new (&this->areas) SubPair();
+    new (&this->targetSelectors) SubPair();
 
-    this->previousTargetSelector = nullptr;
+    this->currentTargetSelector = nullptr;
     this->cachedAttacker = nullptr;
     this->cachedTarget = nullptr;
     *(void**)&this->combatGroup = owner;
@@ -2030,10 +2028,10 @@ CombatController* CombatController::Construct_14055fee0(Actor* actor /* src: GUE
     CombatBehaviorController* behaviorBlock = (CombatBehaviorController*)Obj78::operator new(0x78);
     *(void**)&this->behaviorController = behaviorBlock ? CombatBehaviorController_ctor((char*)behaviorBlock, this) : nullptr;
 
+    this->currentAimController = nullptr;
     this->previousAimController = nullptr;
-    this->areas.data = nullptr;
-    this->targetSelectors.data = nullptr;
-    (*(unsigned long long*)&this->handleCount) = 0;
+    this->currentArea = nullptr;
+    this->previousTargetSelector = nullptr;
     this->combatStyle = nullptr;
     *(unsigned int*)&this->lowMovementDelta = 0;
 
@@ -2100,12 +2098,12 @@ CombatController* CombatController::Construct_14055fee0(Actor* actor /* src: GUE
 
         CombatTargetSelectorStandard* selectorBlock = (CombatTargetSelectorStandard*)(Obj30::operator new(0x30));
         CombatTargetSelectorStandard* newB8 = (CombatTargetSelectorStandard*)(selectorBlock ? (char*)selectorBlock->Construct(this, 1) : nullptr);
-        NiRefObject* oldB8 = (NiRefObject*)*(void**)&this->previousTargetSelector;
+        NiRefObject* oldB8 = (NiRefObject*)*(void**)&this->currentTargetSelector;
         if (((char*)oldB8) != (char*)newB8) {
             if (newB8) {
                 _InterlockedIncrement((volatile long*)&newB8->_refCount);
             }
-            *(void**)&this->previousTargetSelector = newB8;
+            *(void**)&this->currentTargetSelector = newB8;
             if (oldB8 && _InterlockedExchangeAdd(&oldB8->_refCount, -1) == 1) {
                 oldB8->DeleteThis();
             }
@@ -2252,7 +2250,7 @@ void CombatController::InitLoadGame() {
 // sub_1405629c0: copies 3 dwords from *(this + 0x70) + 0x18 into out and returns true if non-null
 bool CombatController::GetAimLocation(uint32_t* out) {
     SKD_FN(1405629c0);
-    const CombatAimController* p = this->previousAimController;
+    const CombatAimController* p = this->currentAimController;
     if (p) {
         out[0] = *(const uint32_t*)&p->targetLocation.x;
         out[1] = *(const uint32_t*)&p->targetLocation.y;
@@ -2332,7 +2330,7 @@ bool CombatController::CheckStraightPath(float* pos, float f2, float r) {
     char* volatile targetPin = (char*)target;  // src: GUESS (low) (volatile copy keeps target live)
     (void)targetPin;
 
-    CombatArea* filter = (CombatArea*)this->targetSelectors.data;  // src: GUESS (medium) (vtable object tested at slot 7)
+    CombatArea* filter = (CombatArea*)this->currentArea;  // src: GUESS (medium) (vtable object tested at slot 7)
     bool call;  // src: GUESS (medium) (whether the distance gate passes)
     if (!filter) {
         call = true;
@@ -2378,13 +2376,13 @@ struct CombatAreaCalls {
 // body: MUDCRAB (skyrim/ai/combat/CombatController_563690.cpp)
 char CombatController::SetupPathingRequest(BSPathingRequest* request /* src: GUESS (low) */) {
     SKD_FN(140563690);
-    CombatAreaCalls* area = (CombatAreaCalls*)this->targetSelectors.data;  // src: GUESS (medium) (object at this+0x98, used as vtbl receiver)
+    CombatAreaCalls* area = (CombatAreaCalls*)this->currentArea;  // src: GUESS (medium) (object at this+0x98, used as vtbl receiver)
     bool accepted = true;
     if (area) {
         accepted = (request->goal.location.flags & 2) > 0 || (*(unsigned char*)&request->searchParameters.flags & 1) != 0 ||
                    area->CheckLocation(&request->goal.location, request->goal.goalRadius);
         if (accepted)
-            ((CombatAreaCalls*)this->targetSelectors.data)->SetupPathingRequest(request);
+            ((CombatAreaCalls*)this->currentArea)->SetupPathingRequest(request);
     }
     return accepted;
 }
@@ -2457,8 +2455,8 @@ char CombatController::UpdateActiveAimController() {
         }
     }
 
-    self->previousAimController = (CombatAimController *)bestFirst;
-    self->areas.data = bestSecond;
+    self->currentAimController = (CombatAimController *)bestFirst;
+    self->previousAimController = (CombatAimController*)bestSecond;
 
     if (guard) {
         unsigned int* lk = (unsigned int*)guard;  // src: GUESS (medium)

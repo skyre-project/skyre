@@ -112,7 +112,7 @@ extern "C" void sub_1408bc3c0(SelfObj* self /* src: GUESS (high) */) {
     CombatBehaviorThread* ctx0 = (CombatBehaviorThread*)tls->currentThread;
     CombatController* ctx20 = ((ctx0->controller))->combatController;
 
-    RefObj8* newTarget = (RefObj8*)ctx20->targetSelectors.data;  // src: GUESS (medium)
+    RefObj8* newTarget = (RefObj8*)ctx20->currentArea;  // src: GUESS (medium)
     RefObj8* oldTarget = self->target;
     if (oldTarget != newTarget) {
         if (newTarget) {

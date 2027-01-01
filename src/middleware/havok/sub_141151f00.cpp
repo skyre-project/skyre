@@ -1,5 +1,5 @@
 // name: hkgpMeshInternals::SimpleCollector::addLeaf  // src: LE_MAP (?addLeaf@SimpleCollector@hkgpMeshInternals@@UAEMPBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@Z, matched by vtable slot 0x1 of hkgpMeshInternals::SimpleCollector)
-// Append a2->[0x20] to the array embedded at a1+8 (grow when full); returns the data pointer.
+// Append a2->[0x20] to the array embedded at a1+8 (grow when full).
 #include "types/hkgpMeshInternals__SimpleCollector.h"
 #include <stdint.h>
 #include "global_names.h"  // global names

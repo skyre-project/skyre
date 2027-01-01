@@ -1,5 +1,5 @@
 // name: hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb16,unsigned short>::AllHitsCollector::addLeaf  // src: GUESS (confidence: medium) (by vtable slot: slot 0x1 of hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb16,unsigned short>::Collector; 1 of 1 other sourced functions in this slot have the name)
-// sub_141139650: append qword (a2+0x10) to growable array at a1+8 (grow when full); returns data ptr
+// sub_141139650: append qword (a2+0x10) to growable array at a1+8 (grow when full)
 #include "global_names.h"  // global names
 
 namespace {

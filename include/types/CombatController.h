@@ -59,14 +59,13 @@ struct CombatController {
     float lowMovementDelta;                   // 4C
     clib::BSTArray<CombatAimController*> aimControllers; // 50  BSTArray<CombatAimController*>
     clib::BSSpinLock aimControllerLock;       // 68  mutable BSSpinLock
-    CombatAimController* previousAimController; // 70
-    clib::BSTArray<CombatAreaStandard*> areas; // 78  BSTArray<CombatAreaStandard*>
-    CombatAreaStandard* currentArea;          // 90
-    clib::BSTArray<CombatTargetSelectorStandard*> targetSelectors; // 98  BSTArray<CombatTargetSelectorStandard*>
-    CombatTargetSelectorStandard* currentTargetSelector; // B0
-    CombatTargetSelectorStandard* previousTargetSelector; // B8
-    uint32_t handleCount;                     // C0  std::uint32_t
-    int32_t unkC4;                            // C4  std::int32_t
+    CombatAimController* currentAimController; // 70
+    CombatAimController* previousAimController; // 78
+    clib::BSTArray<CombatAreaStandard*> areas; // 80  BSTArray<CombatAreaStandard*>
+    CombatAreaStandard* currentArea;          // 98
+    clib::BSTArray<CombatTargetSelectorStandard*> targetSelectors; // A0  BSTArray<CombatTargetSelectorStandard*>
+    CombatTargetSelectorStandard* currentTargetSelector; // B8
+    CombatTargetSelectorStandard* previousTargetSelector; // C0
     uint32_t cacheCount;                      // C8  std::uint32_t  // src: FO4_PDB +0xC8 (old: unkC8)
     unsigned char _pad_CC[0x4];
     Actor* cachedAttacker;                    // D0
@@ -147,14 +146,13 @@ static_assert(offsetof(CombatController, updateTimer) == 0x44, "CombatController
 static_assert(offsetof(CombatController, lowMovementDelta) == 0x4C, "CombatController layout");
 static_assert(offsetof(CombatController, aimControllers) == 0x50, "CombatController layout");
 static_assert(offsetof(CombatController, aimControllerLock) == 0x68, "CombatController layout");
-static_assert(offsetof(CombatController, previousAimController) == 0x70, "CombatController layout");
-static_assert(offsetof(CombatController, areas) == 0x78, "CombatController layout");
-static_assert(offsetof(CombatController, currentArea) == 0x90, "CombatController layout");
-static_assert(offsetof(CombatController, targetSelectors) == 0x98, "CombatController layout");
-static_assert(offsetof(CombatController, currentTargetSelector) == 0xB0, "CombatController layout");
-static_assert(offsetof(CombatController, previousTargetSelector) == 0xB8, "CombatController layout");
-static_assert(offsetof(CombatController, handleCount) == 0xC0, "CombatController layout");
-static_assert(offsetof(CombatController, unkC4) == 0xC4, "CombatController layout");
+static_assert(offsetof(CombatController, currentAimController) == 0x70, "CombatController layout");
+static_assert(offsetof(CombatController, previousAimController) == 0x78, "CombatController layout");
+static_assert(offsetof(CombatController, areas) == 0x80, "CombatController layout");
+static_assert(offsetof(CombatController, currentArea) == 0x98, "CombatController layout");
+static_assert(offsetof(CombatController, targetSelectors) == 0xA0, "CombatController layout");
+static_assert(offsetof(CombatController, currentTargetSelector) == 0xB8, "CombatController layout");
+static_assert(offsetof(CombatController, previousTargetSelector) == 0xC0, "CombatController layout");
 static_assert(offsetof(CombatController, cacheCount) == 0xC8, "CombatController layout");
 static_assert(offsetof(CombatController, cachedAttacker) == 0xD0, "CombatController layout");
 static_assert(offsetof(CombatController, cachedTarget) == 0xD8, "CombatController layout");

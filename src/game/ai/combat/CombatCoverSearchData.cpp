@@ -157,7 +157,7 @@ char* CombatCoverSearchData::Construct_140813880(CombatController* combat /* src
         data->actorLocation = actor.p->data.location;
         data->threatLocation = threat.p->data.location;
         CombatGroup_BuildTargetLastSeenLocationArray(combat->combatGroup, data->secondaryThreats, fCombatCoverSecondaryThreatLastSeenTime);
-        if (data->coverType == 0 && combat->previousAimController) data->CopyAim(combat->previousAimController);
+        if (data->coverType == 0 && combat->currentAimController) data->CopyAim(combat->currentAimController);
         data->unk14 = unk14;
         data->unk18 = unk18;
     }
