@@ -2,6 +2,7 @@
 // variable inside an inline function. Every caller carries the check for the first use; all of them share one object.
 #pragma once
 #include <stddef.h>
+#include "skd.h"
 
 struct BGSDefaultObjectManager;
 struct BGSLocalizedString;
@@ -12,21 +13,21 @@ struct FixedStrings;
 struct ScriptEventSourceHolder;
 
 extern "C" {
-void sub_140ce4400(void* self) throw(...);  // the constructors
-void sub_14031b830(void* self) throw(...);
-void sub_140224be0(void* self) throw(...);
-void sub_1401acfc0(void* self) throw(...);
-void sub_140532f90(void* self) throw(...);
-void sub_140ce4430(void* self);  // the destructors
-void sub_14031b890(void* self);
-void sub_140153a00(void* self);
-void sub_1401b2da0(void* self);
-void sub_140533020(void* self);
+void SKD_BY_ADDRESS(140ce4400)(void* self) throw(...);  // the constructors
+void SKD_BY_ADDRESS(14031b830)(void* self) throw(...);
+void SKD_BY_ADDRESS(140224be0)(void* self) throw(...);
+void SKD_BY_ADDRESS(1401acfc0)(void* self) throw(...);
+void SKD_BY_ADDRESS(140532f90)(void* self) throw(...);
+void SKD_BY_ADDRESS(140ce4430)(void* self);  // the destructors
+void SKD_BY_ADDRESS(14031b890)(void* self);
+void SKD_BY_ADDRESS(140153a00)(void* self);
+void SKD_BY_ADDRESS(1401b2da0)(void* self);
+void SKD_BY_ADDRESS(140533020)(void* self);
 
-void* sub_140eb0f90(void* self, const char* text) throw(...);   // BSFixedString(const char*)
-void* sub_14020d060(void* self, const char* text) throw(...);   // BGSLocalizedString(const char*)
-void sub_140eb1100(void* self);                                 // ~BSFixedString
-void sub_141491a00(void* self);                                 // BSScript::Variable::Cleanup
+void* SKD_BY_ADDRESS(140eb0f90)(void* self, const char* text) throw(...);   // BSFixedString(const char*)
+void* SKD_BY_ADDRESS(14020d060)(void* self, const char* text) throw(...);   // BGSLocalizedString(const char*)
+void SKD_BY_ADDRESS(140eb1100)(void* self);                                 // ~BSFixedString
+void SKD_BY_ADDRESS(141491a00)(void* self);                                 // BSScript::Variable::Cleanup
 }
 
 namespace singletons {
@@ -39,24 +40,24 @@ template <size_t kBytes, void (*kConstruct)(void*), void (*kDestroy)(void*)> str
 };
 
 template <class T> struct Storage;
-template <> struct Storage<BSRandom> { typedef Object<0x9CC, sub_140ce4400, sub_140ce4430> Type; };
-template <> struct Storage<BGSDefaultObjectManager> { typedef Object<0xD38, sub_14031b830, sub_14031b890> Type; };
-template <> struct Storage<FixedStrings> { typedef Object<0x5F0, sub_140224be0, sub_140153a00> Type; };
-template <> struct Storage<ScriptEventSourceHolder> { typedef Object<0x1340, sub_1401acfc0, sub_1401b2da0> Type; };
-template <> struct Storage<BGSStoryEventManager> { typedef Object<0x68, sub_140532f90, sub_140533020> Type; };
+template <> struct Storage<BSRandom> { typedef Object<0x9CC, SKD_BY_ADDRESS(140ce4400), SKD_BY_ADDRESS(140ce4430)> Type; };
+template <> struct Storage<BGSDefaultObjectManager> { typedef Object<0xD38, SKD_BY_ADDRESS(14031b830), SKD_BY_ADDRESS(14031b890)> Type; };
+template <> struct Storage<FixedStrings> { typedef Object<0x5F0, SKD_BY_ADDRESS(140224be0), SKD_BY_ADDRESS(140153a00)> Type; };
+template <> struct Storage<ScriptEventSourceHolder> { typedef Object<0x1340, SKD_BY_ADDRESS(1401acfc0), SKD_BY_ADDRESS(1401b2da0)> Type; };
+template <> struct Storage<BGSStoryEventManager> { typedef Object<0x68, SKD_BY_ADDRESS(140532f90), SKD_BY_ADDRESS(140533020)> Type; };
 
 template <void* (*kConstruct)(void*, const char*)> struct EmptyString {
     void* text;
     __forceinline EmptyString() { kConstruct(this, ""); }
-    __forceinline ~EmptyString() { sub_140eb1100(this); }
+    __forceinline ~EmptyString() { SKD_BY_ADDRESS(140eb1100)(this); }
 };
-template <> struct Storage<BSFixedString> { typedef EmptyString<sub_140eb0f90> Type; };
-template <> struct Storage<BGSLocalizedString> { typedef EmptyString<sub_14020d060> Type; };
+template <> struct Storage<BSFixedString> { typedef EmptyString<SKD_BY_ADDRESS(140eb0f90)> Type; };
+template <> struct Storage<BGSLocalizedString> { typedef EmptyString<SKD_BY_ADDRESS(14020d060)> Type; };
 
 struct NoneValue {
     unsigned long long type, value;
     __forceinline NoneValue() : type(0), value(0) {}
-    __forceinline ~NoneValue() { sub_141491a00(this); }
+    __forceinline ~NoneValue() { SKD_BY_ADDRESS(141491a00)(this); }
 };
 
 }  // namespace singletons
