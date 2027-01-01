@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_1410bb9c0_prism) == 0x28, "Struct_1410bb9c0_prism la
 }
 extern "C" char DAT_141a8fcb8[];
 extern "C" int DAT_143338a10;
-extern "C" void* bhkConstraint_dtor_91830(bhkConstraint* self) throw(...);  // 141091830
+extern "C" void* bhkConstraint_dtor_91830(bhkConstraint* self);  // 141091830
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141864f78[];
 extern "C" int DAT_143337a68;
@@ -55,14 +55,10 @@ struct MemoryManager;
 
 // sub_1410bb7b0  name: bhkWheelConstraint::~bhkWheelConstraint  // src: GUESS (confidence: high) (sets the wheel constraint vtable, calls the base-class destructor chain, decrements a global counter)
 // bhkWheelConstraint dtor: set vptr, base dtor, --DAT_143338a10, tail-call sub_141091830(this).
-void* bhkWheelConstraint::Destruct() {
+void* bhkWheelConstraint::Destruct() noexcept {
     SKD_FN(1410bb7b0);
     (*(void**)this) = bhkWheelConstraint_vftable;
-    try {
-        this->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    this->bhkSerializable::Kill();
     --g_bhkWheelConstraint_count;
     return bhkConstraint_dtor_91830(this);
 }

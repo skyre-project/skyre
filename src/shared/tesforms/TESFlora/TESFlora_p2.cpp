@@ -14,7 +14,7 @@ extern "C" char DAT_1418114c8[];
 extern "C" char DAT_1417df548[];
 
 // sub_14026d870  name: TESFlora::~TESFlora  // src: LE_MAP (??1TESFlora@@UAE@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 2.9 above the next one)
-long long TESFlora::Construct_14026d870() {
+long long TESFlora::Construct_14026d870() noexcept {
     SKD_FN(14026d870);
     try {
         // install the primary vtable and each embedded base-interface vtable

@@ -149,7 +149,7 @@ struct Script : public TESForm {
     static SKD_METHOD char ToggleGrassFunction();       // sub_140371260
     static SKD_METHOD bool ShowGlobalVarsFunction();    // sub_140373f80
     SKD_METHOD void* SetCompileData(unsigned int size /* src: GUESS (high) */, const void* src /* src: GUESS (medium) */); // sub_1403430c0
-    SKD_METHOD void* sub_1409cadf0();                   // sub_1409cadf0
+    __declspec(noinline) void* sub_1409cadf0() noexcept;                   // sub_1409cadf0
     static SKD_METHOD char IsInCritStageConditionFunction(TESObjectREFR* self /* src: GUESS (medium) */, int stageId /* src: GUESS (high) */, void* ctx__p, double* outBits /* src: GUESS (high) */); // sub_14032fb10
     static SKD_METHOD char GetThreatRatioConditionFunction(TESObjectREFR* self /* src: GUESS (low) */, Actor* second /* src: GUESS (low) */, void* unused__p, double* result /* src: GUESS (medium) */); // sub_14032fdf0
     static SKD_METHOD char GetSecondsPassedConditionFunction(TESObjectREFR* self /* src: GUESS (low) */, void* ctx__p, void* param3__p, double* outSeconds /* src: GUESS (medium) */); // sub_140330730

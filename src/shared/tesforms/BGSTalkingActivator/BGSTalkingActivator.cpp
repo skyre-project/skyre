@@ -57,7 +57,7 @@ struct HandleHold {
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
 extern "C" char DAT_1420de278[];
 extern "C" void TESForm_Revert();  // 1401e5850
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 namespace {
 // Struct_140267410_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140267410_a2 {
@@ -109,7 +109,7 @@ BGSTalkingActivator* BGSTalkingActivator::Construct() {
 
 // sub_140267160  name: BGSTalkingActivator::~BGSTalkingActivator  // src: LE_MAP (??1BGSTalkingActivator@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Ctor: installs six vtable slots for BGSTalkingActivator bases, runs base ctor, tail-calls sub_140279690.
-long long BGSTalkingActivator::Destruct() {
+long long BGSTalkingActivator::Destruct() noexcept {
     SKD_FN(140267160);
     try {
         (*(void**)this) = BGSTalkingActivator_vftable;
@@ -239,24 +239,20 @@ long long BGSTalkingActivator::Revert(BGSLoadGameBuffer* apLoadGameBuffer /* nam
 
 // sub_1402675e0  name: BGSTalkingActivator::~BGSTalkingActivator  // src: COMMONLIB (vtable slot 0x0: ~BGSTalkingActivator() override)
 // BGSTalkingActivator scalar deleting destructor (size 0xd8)
-BGSTalkingActivator* BGSTalkingActivator::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
+BGSTalkingActivator* BGSTalkingActivator::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1402675e0);
-    try {
-        // Reset each base-class vtable pointer in turn, as the destructor chain unwinds.
-        (*(void**)this) = BGSTalkingActivator_vftable;
-        (*(void**)&static_cast<TESFullName&>(*this)) = BGSTalkingActivator_vftable_TESFullName;
-        (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = BGSTalkingActivator_vftable_TESModelTextureSwap;
-        (*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)) = BGSTalkingActivator_vftable_BGSDestructibleObjectForm;
-        (*(void**)&static_cast<BGSOpenCloseForm&>(*this)) = BGSTalkingActivator_vftable_BGSOpenCloseForm;
-        (*(void**)&static_cast<BGSKeywordForm&>(*this)) = BGSTalkingActivator_vftable_BGSKeywordForm;
-        this->TESObjectACTI::ClearData();
-        this->TESObjectACTI::Destruct();
-        // Bit 0 requests the scalar delete (free memory of size 0xd8).
-        if (deleteFlags & 1)
-            operator_delete_sized(this, 0xd8u);
-    } catch (...) {
-        throw;
-    }
+    // Reset each base-class vtable pointer in turn, as the destructor chain unwinds.
+    (*(void**)this) = BGSTalkingActivator_vftable;
+    (*(void**)&static_cast<TESFullName&>(*this)) = BGSTalkingActivator_vftable_TESFullName;
+    (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = BGSTalkingActivator_vftable_TESModelTextureSwap;
+    (*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)) = BGSTalkingActivator_vftable_BGSDestructibleObjectForm;
+    (*(void**)&static_cast<BGSOpenCloseForm&>(*this)) = BGSTalkingActivator_vftable_BGSOpenCloseForm;
+    (*(void**)&static_cast<BGSKeywordForm&>(*this)) = BGSTalkingActivator_vftable_BGSKeywordForm;
+    this->TESObjectACTI::ClearData();
+    this->TESObjectACTI::Destruct();
+    // Bit 0 requests the scalar delete (free memory of size 0xd8).
+    if (deleteFlags & 1)
+        operator_delete_sized(this, 0xd8u);
     return this;
 }
 

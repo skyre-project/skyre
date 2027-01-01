@@ -116,7 +116,7 @@ struct bhkConvexSweepShape : public bhkConvexShape {
     // flat union member was: const bhkConvexSweepShape_vtbl* vtbl;         // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** Construct_1410ac510();            // sub_1410ac510
+    __declspec(noinline) void** Construct_1410ac510() noexcept;            // sub_1410ac510
     SKD_METHOD void* GetOrCreateSerializable(bool* wasNull /* src: GUESS (high) */); // sub_1410ac640
     SKD_METHOD void KillCinfo(bool freeRecord /* src: GUESS (high) */);                 // sub_1410ac720
     SKD_METHOD bhkConvexSweepShape* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_1410ac8d0

@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct NiTArray_int {
-    SKD_METHOD void Destruct_141554950();               // sub_141554950
+    __declspec(noinline) void Destruct_141554950() noexcept;               // sub_141554950
 };

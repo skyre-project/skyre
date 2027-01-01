@@ -66,7 +66,7 @@ extern "C" void TESTopicInfo_SetWalkAwayTopic(TESTopicInfo* self, void* value); 
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 struct Node;
-extern "C" void TESCondition_dtor(Node** list);  // 1404a6810
+extern "C" void TESCondition_dtor(Node** list) throw(...);  // 1404a6810
 extern "C" bool TESFile_GetOptimizedFile(char* a);  // 1401ce4c0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
@@ -253,17 +253,13 @@ LABEL_16:
 
 // sub_1403f1340  name: TESTopicInfo::~TESTopicInfo  // src: LE_MAP (??1TESTopicInfo@@UAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 12.8, gap 8.7)
 // sub_1403f1340: TESTopicInfo scalar-deleting-style dtor body (set vptr, base dtor, member dtor, tail-free)
-void** TESTopicInfo::Destruct() {
+void TESTopicInfo::Destruct() noexcept {
     SKD_FN(1403f1340);
-    try {
-        // set vtable pointer for TESTopicInfo
-        (*(void**)this) = TESTopicInfo_vftable;
-        this->TESTopicInfo::ClearData();
-        // objConditions member destroyed via list helper
-        TESCondition_dtor((Node**)&this->objConditions);
-    } catch (...) {
-        throw;
-    }
+    // set vtable pointer for TESTopicInfo
+    (*(void**)this) = TESTopicInfo_vftable;
+    this->TESTopicInfo::ClearData();
+    // objConditions member destroyed via list helper
+    TESCondition_dtor((Node**)&this->objConditions);
     this->TESForm::Destruct();
 }
 

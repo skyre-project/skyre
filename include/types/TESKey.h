@@ -135,7 +135,7 @@ struct TESKey : public TESObjectMISC {
 
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) TESKey* Construct();                     // sub_140270cb0
-    SKD_METHOD void* Destruct();                        // sub_140270d70
+    __declspec(noinline) void* Destruct() noexcept;                        // sub_140270d70
     __declspec(noinline) long long GetDefaultKeyword_140270e20(); // sub_140270e20
     SKD_METHOD TESKey* DeletingDtor(unsigned int flag);         // sub_140270f50
 };

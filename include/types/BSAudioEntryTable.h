@@ -7,7 +7,7 @@
 #include "skd.h"
 
 struct BSAudioEntryTable {
-    SKD_METHOD long long Destruct_140cd22e0();          // sub_140cd22e0
+    __declspec(noinline) long long Destruct_140cd22e0() noexcept;          // sub_140cd22e0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];

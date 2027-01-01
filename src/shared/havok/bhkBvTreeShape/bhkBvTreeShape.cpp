@@ -101,7 +101,7 @@ extern "C" void* NiStream_GetObjectFromLinkID(void* s);  // 140ee5390
 extern "C" void bhkShape_LinkObject();  // 141082d50
 extern "C" void bhkShape_RegisterStreamables();  // 141082d60
 extern "C" void bhkShape_SaveBinary(bhkShape* self, NiStream* stream);  // 141082d70
-extern "C" void bhkSerializable_Kill(void** self);  // 141082b90
+extern "C" void bhkSerializable_Kill(void** self) throw(...);  // 141082b90
 extern "C" void** bhkShape_dtor_82e30(bhkShape* self);  // 141082e30
 extern "C" char DAT_141865eb0[];
 extern "C" unsigned int DAT_143337990;
@@ -202,14 +202,10 @@ void bhkBvTreeShape::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
 
 // sub_14108a0a0  name: bhkBvTreeShape::~bhkBvTreeShape  // src: LE_MAP (??1bhkBvTreeShape@@UAE@XZ, matched by the vtables it references: bhkBvTreeShape)
 // sub_14108a0a0: bhkBvTreeShape dtor thunk: set vptr, base dtor, --DAT_143337990, tail-call sub_141082e30
-void** bhkBvTreeShape::Destruct() {
+void** bhkBvTreeShape::Destruct() noexcept {
     SKD_FN(14108a0a0);
-    try {
-        (*(void**)this) = bhkBvTreeShape_vftable;
-        bhkSerializable_Kill(reinterpret_cast<void**>(this));
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = bhkBvTreeShape_vftable;
+    bhkSerializable_Kill(reinterpret_cast<void**>(this));
     --bhkBvTreeShape_iCount;
     return bhkShape_dtor_82e30(this);
 }

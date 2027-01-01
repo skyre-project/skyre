@@ -78,14 +78,10 @@ struct TagScope_1410bc630 {
 
 // sub_1410bc200  name: bhkBreakableConstraint::~bhkBreakableConstraint  // src: GUESS (confidence: high) (sets the class vptr, calls base cleanup, decrements a global counter, then tail-calls the bhkConstra)
 // sub_1410bc200: bhkBreakableConstraint deleting-chain step: set vptr, base dtor, dec global counter, tail-call.
-void** bhkBreakableConstraint::Destruct() {
+void** bhkBreakableConstraint::Destruct() noexcept {
     SKD_FN(1410bc200);
-    try {
-        *((void**)this) = bhkBreakableConstraint_vftable;
-        this->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    *((void**)this) = bhkBreakableConstraint_vftable;
+    this->bhkSerializable::Kill();
     --g_bhkBreakableConstraint_count;
     return bhkConstraint_dtor_91830(this);
 }

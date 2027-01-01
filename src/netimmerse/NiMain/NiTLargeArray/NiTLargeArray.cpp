@@ -12,7 +12,7 @@ extern "C" void operator_delete_array_sized(void* block, unsigned long long size
 struct NiObject;
 // Opaque_140ee8a80_vtbl: an object the code only passes on, never accesses (the NiTLargeArray vtable, stored and returned); src: SHAPE (opaque placeholder, class not known)
 struct Opaque_140ee8a80_vtbl;
-extern "C" void crt_NiFree(const char* buffer /* src: GUESS (medium) */);
+extern "C" void crt_NiFree(const char* buffer /* src: GUESS (medium) */) throw(...);
 extern "C" char DAT_141a470c8[];
 // sub_141084a40: NiTLargeArray<hkNiTriStripsData> dtor body (set vtable, destroy elements, free block)
 extern "C" char DAT_141a83b18[];
@@ -70,7 +70,7 @@ void** NiTLargeArray::Destruct_140ee8a80() {
 
 // sub_140ee8b40  name: NiTLargeArray::~NiTLargeArray  // src: GUESS (confidence: medium) (resets vtable to NiTLargeArray then frees the buffer at +8, destructor pattern)
 // sub_140ee8b40: set NiTLargeArray<unsigned int> vtable at [0], then call sub_140eaca30(this->[+8]).
-void NiTLargeArray::Destruct_140ee8b40() {
+void NiTLargeArray::Destruct_140ee8b40() noexcept {
     SKD_FN(140ee8b40);
     clib::NiTLargeArray<void>* self /* src: GUESS (medium) */ = (clib::NiTLargeArray<void>*)this;
     try {

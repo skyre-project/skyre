@@ -23,7 +23,7 @@
 struct MemoryManager;
 struct NiCloningProcess;
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
-extern "C" void crt_NiFree(const char* a);  // 140eaca30
+extern "C" void crt_NiFree(const char* a) throw(...);  // 140eaca30
 extern "C" BSTriShape* BSTriShape_ctor_f2250(void* self);  // 140ef2250
 extern "C" void* BSGeometry_CopyMembers(void* self, void* dst, NiCloningProcess* ctx);  // 140efc040
 extern "C" __declspec(dllimport) int* _errno();
@@ -86,7 +86,7 @@ struct DynTriShape_140efd540 : BaseTriShape {
 
 }
 extern "C" char DAT_141a4a408[];
-extern "C" void BSTriShape_dtor_f2290(void* a);  // 140ef2290
+extern "C" void BSTriShape_dtor_f2290(void* a) throw(...);  // 140ef2290
 extern "C" void NiBound_ComputeFromData(void*, int, void*);  // 140efe640
 extern "C" void BSGraphics_PackFloatChannelToBytes(void* dst /* src: GUESS (medium) */, unsigned int dstStride /* src: GUESS (medium) */, void* src /* src: GUESS (medium) */, unsigned int srcStride /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */, float rangeMin /* src: GUESS (medium) */, float rangeMax /* src: GUESS (medium) */, const void* indices /* src: GUESS (medium) */);  // 141019090
 extern "C" void CopyStridedFloats(void* dst /* src: GUESS (medium) */, unsigned int dstStride /* src: GUESS (medium) */, const void* src /* src: GUESS (medium) */, unsigned int srcStride /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */, const void* indices /* src: GUESS (medium) */);  // 1410193c0
@@ -227,7 +227,7 @@ BSDynamicTriShape* BSDynamicTriShape::ctor() {
 
 // sub_140efd640  name: BSDynamicTriShape::~BSDynamicTriShape  // src: EXE (RTTI BSDynamicTriShape; destructor stores vtbl_141a4a408)
 // BSDynamicTriShape::~BSDynamicTriShape (sub_140efd640): vptr reset, release +0x160, virtual release of global, tail-call base dtor.
-void* BSDynamicTriShape::Destruct_140efd640() {
+void* BSDynamicTriShape::Destruct_140efd640() noexcept {
     SKD_FN(140efd640);
     try {
         (*(void**)(this)) = BSDynamicTriShape_vftable;

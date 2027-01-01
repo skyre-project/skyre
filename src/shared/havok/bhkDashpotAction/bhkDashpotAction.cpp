@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_1410bd440_record) == 0x48, "Struct_1410bd440_record 
 }
 extern "C" char DAT_141a90900[];
 extern "C" int DAT_143338a58;
-extern "C" __int64 bhkBinaryAction_dtor_eda80(bhkBinaryAction* p) throw(...);  // 1410eda80
+extern "C" __int64 bhkBinaryAction_dtor_eda80(bhkBinaryAction* p);  // 1410eda80
 extern "C" char vtbl_141865328[];
 extern "C" char vtbl_141a90450[];
 extern "C" char vtbl_141a90900[];
@@ -170,15 +170,11 @@ struct TagScope_1410bd910 {
 }
 
 // sub_1410bd190  name: bhkDashpotAction::~bhkDashpotAction  // src: GUESS (confidence: high) (resets vftable to bhkDashpotAction, calls base dtor, decrements counter, then frees self)
-__int64 bhkDashpotAction::Destruct(__int64 flags /* src: GUESS (low) */) {
+__int64 bhkDashpotAction::Destruct(__int64 flags /* src: GUESS (low) */) noexcept {
     SKD_FN(1410bd190);
-    try {
-        // Reset the vptr to bhkDashpotAction before running the base destructor.
-        (*(void**)this) = bhkDashpotAction_vftable;
-        this->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    // Reset the vptr to bhkDashpotAction before running the base destructor.
+    (*(void**)this) = bhkDashpotAction_vftable;
+    this->bhkSerializable::Kill();
     --g_bhkDashpotAction_count;
     return bhkBinaryAction_dtor_eda80(this);
 }

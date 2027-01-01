@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_1410b7c50_cinfo) == 0x14, "Struct_1410b7c50_cinfo la
 }
 extern "C" char DAT_141a8ed38[];
 extern "C" int DAT_143338998;
-extern "C" void** bhkConstraint_dtor_91830(bhkConstraint* self) throw(...);  // 141091830
+extern "C" void** bhkConstraint_dtor_91830(bhkConstraint* self);  // 141091830
 extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, void* p);  // 141092320
 extern "C" char DAT_141a8ed08[];
 extern "C" unsigned int DAT_14369a278;
@@ -61,14 +61,10 @@ struct TagScope_1410b7e10 {
 }
 
 // sub_1410b7a40  name: bhkHingeLimitsConstraint::~bhkHingeLimitsConstraint  // src: GUESS (confidence: high) (resets vtable to this class, calls bhkSerializable::Unk_30, decrements global count, then tail-calls)
-void** bhkHingeLimitsConstraint::Destruct() {
+void** bhkHingeLimitsConstraint::Destruct() noexcept {
     SKD_FN(1410b7a40);
     (*(void**)this) = bhkHingeLimitsConstraint_vftable;  // reset vtable to this class before base teardown
-    try {
-        this->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    this->bhkSerializable::Kill();
     --g_bhkHingeLimitsConstraint_count;
     return bhkConstraint_dtor_91830(this);
 }

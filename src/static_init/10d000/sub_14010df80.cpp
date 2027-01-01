@@ -10,13 +10,9 @@ struct Struct_14010df80_a1 {
 static_assert(sizeof(Struct_14010df80_a1) == 0x20, "Struct_14010df80_a1 layout");
 }
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void ScrapArray_Clear_0e050(void* self, bool flag);  // 14010e050
+extern "C" void ScrapArray_Clear_0e050(void* self, bool flag) throw(...);  // 14010e050
 
-extern "C" void sub_14010df80(Struct_14010df80_a1* array /* src: GUESS (medium) */) {
-    try {
-        ScrapArray_Clear_0e050(array, true);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_14010df80(Struct_14010df80_a1* array /* src: GUESS (medium) */) noexcept {
+    ScrapArray_Clear_0e050(array, true);
     BSTArrayBase_dtor_e0ca0((char*)&array->count);
 }

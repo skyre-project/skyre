@@ -136,11 +136,11 @@ extern "C" char DAT_14193d1c0[];
 extern "C" char DAT_14193d1d8[];
 extern "C" char vtbl_14193cb90[], vtbl_14193d1a8[], vtbl_14193d1c0[], vtbl_14193d1d8[];
 extern "C" float DAT_1420aac88;
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
-extern "C" void BarrierProjectile_OnLeaveBarrier(void* self, int flag);  // 1407dfa20
-extern "C" long long Projectile_dtor_f8e30(Projectile* self);  // 1407f8e30
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
+extern "C" void BarrierProjectile_OnLeaveBarrier(void* self, int flag) throw(...);  // 1407dfa20
+extern "C" long long Projectile_dtor_f8e30(Projectile* self) throw(...);  // 1407f8e30
 namespace {
 struct Node;
 }
@@ -462,7 +462,7 @@ BarrierProjectile* BarrierProjectile::Construct_1407deb30(void* unused /* src: G
 
 // sub_1407debd0  name: BarrierProjectile::~BarrierProjectile  // src: LE_MAP (??1BarrierProjectile@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1407debd0: BarrierProjectile teardown (vtable reset, drain 0x1f8 loop, release 0x1e8 holder, tail-call base dtor)
-long long BarrierProjectile::Destruct() {
+long long BarrierProjectile::Destruct() noexcept {
     SKD_FN(1407debd0);
     BarrierProjectile* const self_ = this;  // src: GUESS (medium)
     BarrierProjectile* self = this;  // src: GUESS (medium)

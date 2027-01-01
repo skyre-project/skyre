@@ -11,15 +11,11 @@ struct Struct_141336e70_a1 {
 };
 static_assert(sizeof(Struct_141336e70_a1) == 0x368, "Struct_141336e70_a1 layout");
 }
-extern "C" void bnet_Buffer_Close_6ded0(void*);  // 14126ded0
+extern "C" void bnet_Buffer_Close_6ded0(void*) throw(...);  // 14126ded0
 extern "C" void bnet_SearchParams_Clear(void*);  // 141281fb0
 
-extern "C" void sub_141336e70(Struct_141336e70_a1* self /* src: GUESS (high) */) {
-    try {
-        bnet_Buffer_Close_6ded0(&self->buffer);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_141336e70(Struct_141336e70_a1* self /* src: GUESS (high) */) noexcept {
+    bnet_Buffer_Close_6ded0(&self->buffer);
     if (self->hasData)
         self->hasData = 0;
     bnet_SearchParams_Clear(self);

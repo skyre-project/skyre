@@ -31,7 +31,7 @@ extern "C" long long NiStream_ResolveLinkID(NiStream*);  // 140ee5310
 extern "C" void bhkConvexShape_LoadBinary(bhkConvexShape*, NiStream*);  // 141083c10
 extern "C" char DAT_141a8bb98[];
 extern "C" void bhkSerializable_Kill(bhkSerializable* self);  // 141082b90
-extern "C" void** bhkConvexShape_dtor_83bd0(bhkConvexShape* self) throw(...);  // 141083bd0
+extern "C" void** bhkConvexShape_dtor_83bd0(bhkConvexShape* self);  // 141083bd0
 extern "C" unsigned int DAT_14369a278;
 extern "C" float DAT_1433378e4;
 namespace {
@@ -71,16 +71,12 @@ void bhkConvexSweepShape::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
 
 // sub_1410ac510  name: bhkConvexSweepShape::~bhkConvexSweepShape  // src: GUESS (confidence: medium) (writes the vtable of this class and doesn't return this, so a destructor, goes on to the base's)
 // sub_1410ac510: bhkConvexSweepShape ctor -- set vtable, base init, tail-call sub_141083bd0
-void** bhkConvexSweepShape::Construct_1410ac510() {
+void** bhkConvexSweepShape::Construct_1410ac510() noexcept {
     SKD_FN(1410ac510);
     // install bhkConvexSweepShape vtable before base init
     *((void**)this) = bhkConvexSweepShape_vftable;
-    try {
-        // bhkSerializable::Unk_30 base initialisation
-        this->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    // bhkSerializable::Unk_30 base initialisation
+    this->bhkSerializable::Kill();
     return bhkConvexShape_dtor_83bd0(this);
 }
 

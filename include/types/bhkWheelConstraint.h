@@ -112,7 +112,7 @@ struct bhkWheelConstraint : public bhkConstraint {
     // flat union member was: const bhkWheelConstraint_vtbl* vtbl;          // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* Destruct();                        // sub_1410bb7b0
+    __declspec(noinline) void* Destruct() noexcept;                        // sub_1410bb7b0
     __declspec(noinline) bhkSerializable* CreateRefObject(void* group /* src: GUESS (low) */); // sub_1410bb8c0
     SKD_METHOD __int64 GetOrCreateCinfo(bool* wasEmpty /* src: GUESS (medium) */); // sub_1410bb9c0
     SKD_METHOD void KillCinfo(bool releaseRef /* src: GUESS (medium) */);           // sub_1410bbab0

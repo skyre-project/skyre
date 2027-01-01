@@ -17,7 +17,7 @@
 #include "types/TESFile.h"
 #include "global_names.h"  // global names
 #include "singletons.h"
-extern "C" void TESWeatherList_FlushList(TESRegionDataWeather* p);
+extern "C" void TESWeatherList_FlushList(TESRegionDataWeather* p) throw(...);
 extern "C" long long sub_14030a880(long long self);
 struct MemoryManager;
 struct TESRegionDataWeather;
@@ -264,14 +264,10 @@ TESRegionDataWeather* TESWeatherList::Construct() {
 }
 
 // sub_14030a190  name: TESWeatherList::~TESWeatherList  // src: FO4_PDB (order: between 14030a150 and 14030a1c0; position, no other candidate close, 2 direct neighbours paired; FO4 size 27, here 37)
-long long TESWeatherList::Destruct() {
+long long TESWeatherList::Destruct() noexcept {
     SKD_FN(14030a190);
     TESRegionDataWeather* self = (TESRegionDataWeather*)this;
-    try {
-        TESWeatherList_FlushList(self);
-    } catch (...) {
-        throw;
-    }
+    TESWeatherList_FlushList(self);
     return sub_14030a880((long long)self);
 }
 

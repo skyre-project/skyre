@@ -115,7 +115,7 @@ struct bhkDashpotAction : public bhkBinaryAction {
     // flat union member was: const bhkDashpotAction_vtbl* vtbl;            // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD __int64 Destruct(__int64 flags /* src: GUESS (low) */);           // sub_1410bd190
+    __declspec(noinline) __int64 Destruct(__int64 flags /* src: GUESS (low) */) noexcept;           // sub_1410bd190
     SKD_METHOD void* Create(void* extra /* src: GUESS (low) */); // sub_1410bd2b0
     SKD_METHOD __int64 CopyMembers(bhkSerializable* unkArg /* src: GUESS (low) */, __int64 scaleSource /* src: GUESS (medium) */);        // sub_1410bd3c0
     SKD_METHOD bhkSerializable* GetOrCreateRecord(bool* outWasNull /* src: GUESS (medium) */); // sub_1410bd440

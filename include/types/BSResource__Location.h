@@ -52,7 +52,7 @@ struct BSResource__Location {
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) void** Location();                       // sub_14020b1b0
     __declspec(noinline) BSResource__Location* Destruct_14020b300(unsigned flags /* src: GUESS (high) */) noexcept; // sub_14020b300
-    SKD_METHOD void Destruct_140ed07b0();               // sub_140ed07b0
+    __declspec(noinline) void Destruct_140ed07b0() noexcept;               // sub_140ed07b0
 };
 
 static_assert(sizeof(BSResource__Location) == 0x10, "BSResource__Location layout");

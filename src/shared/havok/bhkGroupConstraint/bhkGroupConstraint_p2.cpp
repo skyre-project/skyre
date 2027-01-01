@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_1410b7370_blk) == 0x14, "Struct_1410b7370_blk layout
 }
 extern "C" char DAT_141a8e990[];
 extern "C" int DAT_143338980;
-extern "C" void** bhkConstraint_dtor_91830(bhkConstraint* self) throw(...);  // 141091830
+extern "C" void** bhkConstraint_dtor_91830(bhkConstraint* self);  // 141091830
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141864f78[];
 extern "C" int DAT_143337a68;
@@ -73,14 +73,10 @@ struct TagScope_1410b7190 {
 
 // sub_1410b7150  name: bhkGroupConstraint::~bhkGroupConstraint  // src: GUESS (confidence: high) (stores derived vptr, calls base dtors, decrements a counter, tail-jumps to bhkConstraint dtor)
 // sub_1410b7150: bhkGroupConstraint dtor thunk (vptr store, base dtor, --counter, tail-jump)
-void** bhkGroupConstraint::Destruct() {
+void** bhkGroupConstraint::Destruct() noexcept {
     SKD_FN(1410b7150);
     *((void**)this) = bhkGroupConstraint_vftable;
-    try {
-        this->bhkSerializable::Kill();  // bhkSerializable::Unk_30
-    } catch (...) {
-        throw;  // rethrow only; the try block keeps the call's EH layout
-    }
+    this->bhkSerializable::Kill();  // bhkSerializable::Unk_30
     --g_bhkGroupConstraint_count;
     return bhkConstraint_dtor_91830(this);  // bhkConstraint::~bhkConstraint
 }

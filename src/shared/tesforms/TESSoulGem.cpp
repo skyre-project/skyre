@@ -24,7 +24,7 @@ extern "C" char DAT_14181b600[];
 extern "C" char DAT_14181b628[];
 extern "C" char DAT_14181b650[];
 extern "C" char DAT_14181b678[];
-extern "C" void TESForm_ClearData();  // 1401e36b0
+extern "C" void TESForm_ClearData() throw(...);  // 1401e36b0
 extern "C" void** TESObjectMISC_dtor_86830(TESObjectMISC* self);  // 140286830
 extern "C" void DestroyDefaultObjectManagerAtExit(void);  // 14173c080
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
@@ -73,24 +73,20 @@ TESSoulGem* TESSoulGem::Construct() {
 
 // sub_14028eda0  name: TESSoulGem::~TESSoulGem  // src: LE_MAP (??1TESSoulGem@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // TESSoulGem ctor: set secondary vtables, call base ctor sub_1401e36b0, tail-call sub_140286830.
-void** TESSoulGem::Destruct() {
+void** TESSoulGem::Destruct() noexcept {
     SKD_FN(14028eda0);
-    try {
-        // primary vtable first, then one secondary vtable per mixin base
-        (*(void**)this) = TESSoulGem_vftable;
-        (*(void**)&static_cast<TESFullName&>(*this)) = TESSoulGem_vftable_TESFullName;
-        (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = TESSoulGem_vftable_TESModelTextureSwap;
-        (*(void**)&static_cast<TESIcon&>(*this)) = TESSoulGem_vftable_TESIcon;
-        (*(void**)&static_cast<TESValueForm&>(*this)) = TESSoulGem_vftable_TESValueForm;
-        (*(void**)&static_cast<TESWeightForm&>(*this)) = TESSoulGem_vftable_TESWeightForm;
-        (*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)) = TESSoulGem_vftable_BGSDestructibleObjectForm;
-        (*(void**)&static_cast<BGSMessageIcon&>(*this)) = TESSoulGem_vftable_BGSMessageIcon;
-        (*(void**)&static_cast<BGSPickupPutdownSounds&>(*this)) = TESSoulGem_vftable_BGSPickupPutdownSounds;
-        (*(void**)&static_cast<BGSKeywordForm&>(*this)) = TESSoulGem_vftable_BGSKeywordForm;
-        ((void (*)(void*))TESForm_ClearData)(this);
-    } catch (...) {
-        throw;
-    }
+    // primary vtable first, then one secondary vtable per mixin base
+    (*(void**)this) = TESSoulGem_vftable;
+    (*(void**)&static_cast<TESFullName&>(*this)) = TESSoulGem_vftable_TESFullName;
+    (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = TESSoulGem_vftable_TESModelTextureSwap;
+    (*(void**)&static_cast<TESIcon&>(*this)) = TESSoulGem_vftable_TESIcon;
+    (*(void**)&static_cast<TESValueForm&>(*this)) = TESSoulGem_vftable_TESValueForm;
+    (*(void**)&static_cast<TESWeightForm&>(*this)) = TESSoulGem_vftable_TESWeightForm;
+    (*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)) = TESSoulGem_vftable_BGSDestructibleObjectForm;
+    (*(void**)&static_cast<BGSMessageIcon&>(*this)) = TESSoulGem_vftable_BGSMessageIcon;
+    (*(void**)&static_cast<BGSPickupPutdownSounds&>(*this)) = TESSoulGem_vftable_BGSPickupPutdownSounds;
+    (*(void**)&static_cast<BGSKeywordForm&>(*this)) = TESSoulGem_vftable_BGSKeywordForm;
+    ((void (*)(void*))TESForm_ClearData)(this);
     return TESObjectMISC_dtor_86830(this);
 }
 

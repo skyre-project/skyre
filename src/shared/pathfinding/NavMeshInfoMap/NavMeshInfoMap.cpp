@@ -149,10 +149,10 @@ extern "C" PrecomputedNavmeshInfoPathMap* PrecomputedNavmeshInfoPathMap_ctor(Pre
 extern "C" void BSReadWriteLock_ctor(void*);  // 140ce3230
 extern "C" char DAT_1418da810[];
 extern "C" char DAT_1418da9f0[];
-extern "C" void NavMeshInfoMap_FreeEntries(void* self);  // 1404c7760
-extern "C" void NavMeshInfoMap_Clear_c76a0(void* self);  // 1404c76a0
-extern "C" void sub_1404c8380(NavMeshInfoMap* self);
-extern "C" char* BSNavmeshInfoMap_dtor_ef900(char* a);  // 1411ef900
+extern "C" void NavMeshInfoMap_FreeEntries(void* self) throw(...);  // 1404c7760
+extern "C" void NavMeshInfoMap_Clear_c76a0(void* self) throw(...);  // 1404c76a0
+extern "C" void sub_1404c8380(NavMeshInfoMap* self) throw(...);
+extern "C" char* BSNavmeshInfoMap_dtor_ef900(char* a) throw(...);  // 1411ef900
 extern "C" char DAT_1420b31d8[];
 extern "C" char vtbl_1418d9768[];
 extern "C" char vtbl_1418d9810[];
@@ -173,7 +173,7 @@ extern "C" void NavMeshInfo_CopyTo(char* info, char* navmesh);  // 1404c28c0
 extern "C" void sub_1404c28a0(char* info);
 extern "C" char* NavMeshInfo_SetNavMesh(char* navmesh, NavMesh* ref);  // 1404c3350
 extern "C" bool BSTHashMap_u32_NavMeshInfo_insert_or_assign(char* map, unsigned* key, char** value, char* out);  // 1404c7250
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 namespace {
 
 // Reader object handed to the pathing loaders: {vtbl, begin, cursor, stream}.
@@ -483,20 +483,16 @@ NavMeshInfoMap* NavMeshInfoMap::Construct_1404c3a50() {
 
 // sub_1404c3b10  name: NavMeshInfoMap::~NavMeshInfoMap  // src: LE_MAP (??1NavMeshInfoMap@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1404c3b10: NavMeshInfoMap ctor/dtor body; sets vptrs, destroys members, tail-calls base cleanup.
-void NavMeshInfoMap::Destruct_1404c3b10() {
+void NavMeshInfoMap::Destruct_1404c3b10() noexcept {
     SKD_FN(1404c3b10);
-    try {
-        // vptr for the primary base, then the BSNavmeshInfoMap secondary vtable at +0x20
-        *(void**)this = NavMeshInfoMap_vftable;
-        *(void**)&static_cast<BSNavmeshInfoMap&>(*this) = NavMeshInfoMap_vftable_BSNavmeshInfoMap;
-        this->Clear();
-        NavMeshInfoMap_FreeEntries((char*)SCATTER_BODY(&this->ckNavMeshInfoMap));
-        NavMeshInfoMap_Clear_c76a0((char*)SCATTER_BODY(&this->infoMap));
-        sub_1404c8380((NavMeshInfoMap*)&this->allPaths);
-        BSNavmeshInfoMap_dtor_ef900((char*)&static_cast<BSNavmeshInfoMap&>(*this));
-    } catch (...) {
-        throw;
-    }
+    // vptr for the primary base, then the BSNavmeshInfoMap secondary vtable at +0x20
+    *(void**)this = NavMeshInfoMap_vftable;
+    *(void**)&static_cast<BSNavmeshInfoMap&>(*this) = NavMeshInfoMap_vftable_BSNavmeshInfoMap;
+    this->Clear();
+    NavMeshInfoMap_FreeEntries((char*)SCATTER_BODY(&this->ckNavMeshInfoMap));
+    NavMeshInfoMap_Clear_c76a0((char*)SCATTER_BODY(&this->infoMap));
+    sub_1404c8380((NavMeshInfoMap*)&this->allPaths);
+    BSNavmeshInfoMap_dtor_ef900((char*)&static_cast<BSNavmeshInfoMap&>(*this));
     this->TESForm::Destruct();
 }
 
@@ -952,22 +948,18 @@ void NavMeshInfoMap::BuildListOfConnectedInfos_1404c5190(char* apNavMeshInfo /* 
 
 // sub_1404c78b0  name: NavMeshInfoMap::~NavMeshInfoMap  // src: COMMONLIB (vtable slot 0x0: ~NavMeshInfoMap() override)
 // sub_1404c78b0: NavMeshInfoMap ctor/teardown with optional sized free (flags bit 0).
-NavMeshInfoMap* NavMeshInfoMap::DeletingDtor_1404c78b0(unsigned int flags) {
+NavMeshInfoMap* NavMeshInfoMap::DeletingDtor_1404c78b0(unsigned int flags) noexcept {
     SKD_FN(1404c78b0);
-    try {
-        (*(void**)this) = NavMeshInfoMap_vftable;
-        (*(void**)&static_cast<BSNavmeshInfoMap&>(*this)) = NavMeshInfoMap_vftable_BSNavmeshInfoMap;
-        this->Clear();  // src: GUESS (low)
-        NavMeshInfoMap_FreeEntries((char*)SCATTER_BODY(&this->ckNavMeshInfoMap));  // src: GUESS (low)
-        NavMeshInfoMap_Clear_c76a0((char*)SCATTER_BODY(&this->infoMap));  // src: GUESS (low)
-        sub_1404c8380((NavMeshInfoMap*)&this->allPaths.data);  // src: GUESS (low)
-        BSNavmeshInfoMap_dtor_ef900(((char*)this) + 0x20);  // src: GUESS (low)
-        this->TESForm::Destruct();  // src: GUESS (low)
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 0xf0);
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = NavMeshInfoMap_vftable;
+    (*(void**)&static_cast<BSNavmeshInfoMap&>(*this)) = NavMeshInfoMap_vftable_BSNavmeshInfoMap;
+    this->Clear();  // src: GUESS (low)
+    NavMeshInfoMap_FreeEntries((char*)SCATTER_BODY(&this->ckNavMeshInfoMap));  // src: GUESS (low)
+    NavMeshInfoMap_Clear_c76a0((char*)SCATTER_BODY(&this->infoMap));  // src: GUESS (low)
+    sub_1404c8380((NavMeshInfoMap*)&this->allPaths.data);  // src: GUESS (low)
+    BSNavmeshInfoMap_dtor_ef900(((char*)this) + 0x20);  // src: GUESS (low)
+    this->TESForm::Destruct();  // src: GUESS (low)
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0xf0);
     return this;  // src: GUESS (low)
 }
 

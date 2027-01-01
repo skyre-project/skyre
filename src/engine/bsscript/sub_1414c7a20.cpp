@@ -10,14 +10,10 @@ struct Struct_1414c7a20_self {
 static_assert(sizeof(Struct_1414c7a20_self) == 0x10, "Struct_1414c7a20_self layout");
 }
 struct Variant;
-extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
+extern "C" void BSScript_Variable_Cleanup(void* v) throw(...);  // 141491a00
 extern "C" void BSScript_IFunctionArguments_dtor(void* a);  // 141496cd0
 
-extern "C" void sub_1414c7a20(Struct_1414c7a20_self* self /* src: GUESS (medium) */) {
-    try {
-        BSScript_Variable_Cleanup(&self->variable);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1414c7a20(Struct_1414c7a20_self* self /* src: GUESS (medium) */) noexcept {
+    BSScript_Variable_Cleanup(&self->variable);
     BSScript_IFunctionArguments_dtor(self);
 }

@@ -7,7 +7,7 @@
 #include "skd.h"
 
 struct RefCountedBufferHolder {
-    SKD_METHOD void Destruct_140735130();               // sub_140735130
+    __declspec(noinline) void Destruct_140735130() noexcept;               // sub_140735130
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* unk00;                             // 00

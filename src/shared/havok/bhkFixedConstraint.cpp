@@ -17,7 +17,7 @@
 #include "new_object.h"
 extern "C" char DAT_141a8f298[];
 extern "C" int DAT_1433389b0;
-extern "C" void* bhkGenericConstraint_dtor(bhkGenericConstraint* self) throw(...);  // 1410c3770
+extern "C" void* bhkGenericConstraint_dtor(bhkGenericConstraint* self);  // 1410c3770
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkConstraint_CopyMembers(bhkSerializable* a, void* b, void* c);  // 141091ca0
@@ -46,16 +46,12 @@ struct TagScope_1410b8430 {
 
 // sub_1410b83f0  name: bhkFixedConstraint::~bhkFixedConstraint  // src: GUESS (confidence: high) (resets vtable to class, calls base dtor, decrements counter, tail-calls free)
 // sub_1410b83f0: bhkFixedConstraint scalar dtor: set vtable, base dtor, --counter, tail-call free.
-void* bhkFixedConstraint::Destruct() {
+void* bhkFixedConstraint::Destruct() noexcept {
     SKD_FN(1410b83f0);
     // reset the vtable to this class before running the base dtor
     (*(void**)this) = bhkFixedConstraint_vftable;
-    try {
-        // base dtor, bhkSerializable::Unk_30
-        this->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    // base dtor, bhkSerializable::Unk_30
+    this->bhkSerializable::Kill();
     --g_bhkFixedConstraint_count;
     // tail-call the free of the object
     return bhkGenericConstraint_dtor(this);

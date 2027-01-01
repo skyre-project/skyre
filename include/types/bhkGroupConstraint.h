@@ -118,7 +118,7 @@ struct bhkGroupConstraint : public bhkConstraint {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkGroupConstraint* Construct(char* src /* src: GUESS (low) */);                 // sub_1410b70e0
-    SKD_METHOD void** Destruct();                       // sub_1410b7150
+    __declspec(noinline) void** Destruct() noexcept;                       // sub_1410b7150
     __declspec(noinline) bhkGroupConstraint* CreateClone(NiCloningProcess* arg /* src: GUESS (low) */); // sub_1410b7270
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* isNull /* src: GUESS (medium) */); // sub_1410b7370
     SKD_METHOD void KillCinfo(bool guard /* src: GUESS (medium) */);                 // sub_1410b7460

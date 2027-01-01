@@ -112,7 +112,7 @@ struct bhkFixedConstraint : public bhkGenericConstraint {
     // flat union member was: const bhkFixedConstraint_vtbl* vtbl;          // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* Destruct();                        // sub_1410b83f0
+    __declspec(noinline) void* Destruct() noexcept;                        // sub_1410b83f0
     __declspec(noinline) void** CreateRefObject(void* init /* src: GUESS (low) */); // sub_1410b8510
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* wasNull /* src: GUESS (medium) */); // sub_1410b8930
     SKD_METHOD void KillCinfo(bool doRelease /* src: GUESS (medium) */);           // sub_1410b8a30

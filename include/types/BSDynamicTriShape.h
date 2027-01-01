@@ -212,7 +212,7 @@ struct BSDynamicTriShape {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct_140efd540(void* a2__p, uint16_t vertexCount /* src: GUESS (medium) */, uint16_t triangleCount /* src: GUESS (medium) */, uint32_t dynamicDataSize /* src: GUESS (medium) */); // sub_140efd540
     SKD_METHOD BSDynamicTriShape* ctor();               // sub_140efd5f0
-    SKD_METHOD void* Destruct_140efd640();              // sub_140efd640
+    __declspec(noinline) void* Destruct_140efd640() noexcept;              // sub_140efd640
     SKD_METHOD void SetDynamicDataSize(unsigned int newSize /* src: GUESS (medium) */); // sub_140efd770
     SKD_METHOD void UpdateDynamicPositions(clib::NiPoint3* src__p /* src: GUESS (low) */, char flag /* src: GUESS (medium) */); // sub_140efd7c0
     SKD_METHOD void UpdateDynamicLandPositionsNormalsColors(float* pos /* src: GUESS (medium) */, float* norm /* src: GUESS (medium) */, float* tan /* src: GUESS (medium) */, float* bitan /* src: GUESS (medium) */, float* color /* src: GUESS (medium) */, bool updateBound /* src: GUESS (medium) */); // sub_140efd8e0

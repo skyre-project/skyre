@@ -65,7 +65,7 @@ struct MemoryHeap : public AbstractHeap {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct(void* ctorArg1 /* src: GUESS (low) */, void* ctorArg2 /* src: GUESS (low) */, void* ctorArg3 /* src: GUESS (low) */, bool allowDecommits /* src: GUESS (medium) */, bool supportsSwapping /* src: GUESS (medium) */);           // sub_140ce8460
-    SKD_METHOD void* Destruct();                        // sub_140ce84d0
+    __declspec(noinline) void Destruct() noexcept;                        // sub_140ce84d0
     SKD_METHOD unsigned long long DecommitPages(HeapBlock* apBlock /* name src: FO4_PDB */);           // sub_140ce8710
     SKD_METHOD MemoryHeap* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140ce8a90
     SKD_METHOD void TrimTrailingFreeSpace();            // sub_140cecf20

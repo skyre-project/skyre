@@ -63,8 +63,8 @@ extern "C" char DAT_1420d41b0[];
 extern "C" void BSPathingLocation_ctor_b65c0(void* p);  // 1411b65c0
 extern "C" unsigned int* BSReadWriteLock_ctor(unsigned int* p);  // 140ce3230
 extern "C" char DAT_141ac1dc8[];
-extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
-extern "C" void BSPathingLOSGridMap_ReleaseEntries(void* p);  // 1412024c0
+extern "C" void BSPathingLocation_dtor_b6ab0(void* p) throw(...);  // 1411b6ab0
+extern "C" void BSPathingLOSGridMap_ReleaseEntries(void* p) throw(...);  // 1412024c0
 // sub_1412002f0: updates the float at +0x70, runs a vtable-dispatched fill into a scrap array, then releases its refcounted entries.
 struct Rec;
 struct ScrapArray;
@@ -149,15 +149,11 @@ BSPathingLOSGridMap* BSPathingLOSGridMap::Construct() {
 }
 
 // sub_1412002b0  name: BSPathingLOSGridMap::~BSPathingLOSGridMap  // src: FO4_PDB (order: between 141200230 and 141200410; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 47, here 58)
-long long BSPathingLOSGridMap::Destruct() {
+void BSPathingLOSGridMap::Destruct() noexcept {
     SKD_FN(1412002b0);
-    try {
-        (*(void**)this) = BSPathingLOSGridMap_vftable;
-        this->Clear();
-        BSPathingLocation_dtor_b6ab0(&this->center[0]);
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = BSPathingLOSGridMap_vftable;
+    this->Clear();
+    BSPathingLocation_dtor_b6ab0(&this->center[0]);
     BSPathingLOSGridMap_ReleaseEntries((char*)SCATTER_BODY(&this->navMeshToLOSGridMap));
 }
 

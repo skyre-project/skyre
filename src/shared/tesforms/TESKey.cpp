@@ -22,7 +22,7 @@ extern "C" char DAT_1418127b0[];
 extern "C" char DAT_1418127d8[];
 extern "C" char DAT_141812800[];
 extern "C" char DAT_141812828[];
-extern "C" void TESForm_ClearData();  // 1401e36b0
+extern "C" void TESForm_ClearData() throw(...);  // 1401e36b0
 extern "C" void* TESObjectMISC_dtor_86830(TESObjectMISC* self);  // 140286830
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -49,7 +49,7 @@ TESKey* TESKey::Construct() {
 
 // sub_140270d70  name: TESKey::~TESKey  // src: LE_MAP (??1TESKey@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140270d70: multi-base ctor; stores 10 vtable pointers, calls base init, tail-calls sub_140286830(this).
-void* TESKey::Destruct() {
+void* TESKey::Destruct() noexcept {
     SKD_FN(140270d70);
     // Each secondary base's vtable pointer is stored at its subobject offset.
     (*(void**)this) = TESKey_vftable;
@@ -62,11 +62,7 @@ void* TESKey::Destruct() {
     (*(void**)&static_cast<BGSMessageIcon&>(*this)) = TESKey_vftable_BGSMessageIcon;
     (*(void**)&static_cast<BGSPickupPutdownSounds&>(*this)) = TESKey_vftable_BGSPickupPutdownSounds;
     (*(void**)&static_cast<BGSKeywordForm&>(*this)) = TESKey_vftable_BGSKeywordForm;
-    try {
-        TESForm_ClearData();
-    } catch (...) {
-        throw;
-    }
+    TESForm_ClearData();
     return TESObjectMISC_dtor_86830(this);
 }
 
