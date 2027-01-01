@@ -13,6 +13,7 @@
 #include "types/NiObject.h"
 #include "types/NiLookAtInterpolator.h"
 #include <intrin.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include <windows.h>
@@ -270,9 +271,7 @@ NiObject* NiLookAtInterpolator::CreateClone(void* cloning /* src: GUESS (medium)
 long long NiLookAtInterpolator::LoadBinary_140f7ff50(NiStream* stream /* src: GUESS (low) */) {
     SKD_FN(140f7ff50);
     NiInterpolator_LoadBinary();
-    NiBinaryStream* inputStream = stream->iStr;  // src: GUESS (medium) (object loaded from iStr; vtable-style call on it)
-    int dispatchArg = 2;  // src: GUESS (low) (passed by pointer to the dispatched call)
-    *(int*)&inputStream->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))inputStream->_readFn)(inputStream, &this->flags, 2, &dispatchArg, 1);
+    NiStreamLoadBinary(*stream, this->flags);
     this->pkLookAt = (NiAVObject*)NiStream_ResolveLinkID(stream);  // src: GUESS (low)
     stream->LoadFixedString((long long*)&this->lookAtName);  // src: GUESS (low)
     NiQuatTransform_LoadBinary(&this->transformValueTranslate, stream);  // src: GUESS (low)
@@ -327,10 +326,7 @@ char NiLookAtInterpolator::Accept(NiStream* kStream /* name src: FO4_PDB */) {
 void NiLookAtInterpolator::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f800c0);
     NiInterpolator_SaveBinary();
-    NiBinaryStream* oStream = kStream->oStr;  // src: GUESS (medium)
-    int count = 2;  // src: GUESS (low)
-    *(int*)&oStream->_absoluteCurrentPos += ((int (*)(void*, void*, long long, int*, int))(oStream->_writeFn))(
-        oStream, &this->flags, 2, &count, 1);
+    NiStreamSaveBinary(*kStream, this->flags);
     kStream->SaveLinkID(this->pkLookAt);
     kStream->SaveFixedString((long long*)&this->lookAtName);
     NiQuatTransform_SaveBinary(&this->transformValueTranslate, kStream);

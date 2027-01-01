@@ -10,6 +10,7 @@
 #include <windows.h>
 #include "types/ScrapHeap.h"
 #include "types/BSShaderProperty.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/BSShaderMaterial.h"
 #include "types/NiBinaryStream.h"
@@ -192,10 +193,8 @@ void BSWaterShaderProperty::LoadBinary(NiStream* kStream /* name src: FO4_PDB */
         this->SetMaterial(0, false);
         this->material = material;
         BSShaderProperty_LoadBinary_e74e0(this, kStream, (char*)material);
-        NiBinaryStream* binStream = kStream->iStr;  // src: GUESS (low)
         *(int*)&heapRef = 4;
-        int result = (((int (*)(char*, char*, int, int*, int))binStream->_readFn))((char*)binStream, (char*)&this->waterFlags, 4, (int*)&heapRef, 1);  // src: GUESS (low) call result
-        *(int*)&binStream->_absoluteCurrentPos += result;
+        NiStreamLoadBinary(*kStream, this->waterFlags);
         return;
     } catch (...) {
         throw;
@@ -222,10 +221,7 @@ void BSWaterShaderProperty::SaveBinary(NiStream* stream) {
     SKD_FN(14152c410);
     this->BSShaderProperty::SaveBinary(stream);
     // Write the water flags through the stream's output object's write function (_writeFn at +0x18).
-    NiBinaryStream* oStream = stream->oStr;
-    int bytesWritten = 4;  // src: GUESS (low)
-    int written = ((int (*)(NiBinaryStream*, void*, int, int*, int))oStream->_writeFn)(oStream, &this->waterFlags, 4, &bytesWritten, 1);  // src: GUESS (medium)
-    *(int*)&oStream->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*stream, this->waterFlags);
     return;  // src: GUESS (low)
 }
 

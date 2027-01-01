@@ -6,14 +6,14 @@ extern "C" void sub_1410bb2b0(havok::ConstraintCinfo<hkpWheelConstraintData>* se
     hkConstraintCinfo_LoadBinary(self, stream);
     hkpWheelConstraintData* data = self->data;
     auto& atoms = data->atoms;
-    havok::ReadField(stream, &atoms.suspensionBase.transformA);
-    havok::ReadField(stream, &atoms.suspensionBase.transformB);
-    havok::ReadField(stream, &atoms.steeringBase.rotationA);
-    havok::ReadField(stream, &atoms.steeringBase.rotationB);
-    havok::ReadField(stream, &data->initialAxleInB);
-    havok::ReadField(stream, &data->initialSteeringAxisInB);
-    havok::ReadField(stream, &atoms.lin0Limit.min);
-    havok::ReadField(stream, &atoms.lin0Limit.max);
-    havok::ReadField(stream, &atoms.lin0Soft.tau);
-    havok::ReadField(stream, &atoms.lin0Soft.damping);
+    NiStreamLoadBinary(*stream, atoms.suspensionBase.transformA);
+    NiStreamLoadBinary(*stream, atoms.suspensionBase.transformB);
+    NiStreamLoadBinary(*stream, atoms.steeringBase.rotationA);
+    NiStreamLoadBinary(*stream, atoms.steeringBase.rotationB);
+    NiStreamLoadBinary(*stream, data->initialAxleInB);
+    NiStreamLoadBinary(*stream, data->initialSteeringAxisInB);
+    NiStreamLoadBinary(*stream, atoms.lin0Limit.min);
+    NiStreamLoadBinary(*stream, atoms.lin0Limit.max);
+    NiStreamLoadBinary(*stream, atoms.lin0Soft.tau);
+    NiStreamLoadBinary(*stream, atoms.lin0Soft.damping);
 }

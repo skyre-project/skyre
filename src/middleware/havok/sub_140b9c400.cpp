@@ -5,27 +5,12 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" void hkpPoweredChainMapper_dtor_a49e0(hkpPoweredChainMapper* a, unsigned int f);  // 140ba49e0
-extern "C" void crt_global_delete();  // 141177a80
-extern "C" unsigned long DAT_14325a844;
 
-extern "C" hkpPoweredChainMapper* sub_140b9c400(hkpPoweredChainMapper* self /* src: GUESS (high) */, unsigned int flags /* src: GUESS (high) */) {
+extern "C" hkpPoweredChainMapper* sub_140b9c400(hkpPoweredChainMapper* self /* src: GUESS (high) */, unsigned flags /* src: GUESS (high) */) throw(...) {
     hkpPoweredChainMapper_dtor_a49e0(self, flags);
-    if ((flags & 1) == 0)
-        return self;
-    if ((flags & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x40);
-        return self;
-    }
-    unsigned short w = self->memSizeAndFlags;
-    unsigned int n;
-    if (w == 0xFFFF)
-        n = 0x40;
-    else
-        n = w;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, n);
+    havok::FinishDelete(self, flags, 0x40);
     return self;
 }

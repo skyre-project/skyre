@@ -5,24 +5,13 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" char DAT_141820b98[];
-extern "C" unsigned int DAT_14325a844;
-extern "C" void crt_global_delete();  // 141177a80
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" hkgpTriangulatorBase* sub_1411519a0(hkgpTriangulatorBase* triBase /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" hkgpTriangulatorBase* sub_1411519a0(hkgpTriangulatorBase* triBase /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) throw(...) {
     *(void**)triBase = hkBaseObject_vftable;
-    if ((flags & 1) == 0)
-        return triBase;
-    if ((flags & 4) != 0) {
-        ((void (*)(void*, int))crt_global_delete)(triBase, 0x10);
-        return triBase;
-    }
-    unsigned short w = triBase->memSizeAndFlags;
-    unsigned int blockSize = (w == 0xFFFF) ? 0x10u : (unsigned int)w;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(triBase, blockSize);
+    havok::FinishDelete(triBase, flags, 0x10);
     return triBase;
 }

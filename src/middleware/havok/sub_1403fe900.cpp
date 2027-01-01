@@ -3,7 +3,7 @@
 #include "types/hkFileSystem.h"
 #include "havok_b_delete.h"
 
-extern "C" hkFileSystem* sub_1403fe900(hkFileSystem* self, unsigned flags) {
+extern "C" hkFileSystem* sub_1403fe900(hkFileSystem* self, unsigned flags) noexcept {
     havok::ResetToBaseObject(self);
     havok::FinishDelete(self, flags, 0x10);
     return self;

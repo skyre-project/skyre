@@ -1,6 +1,7 @@
 // BSStripPSysData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSStripPSysData.h
 #include "mem_context.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/BSStripPSysData.h"
 #include "types/NiStream.h"
@@ -204,13 +205,6 @@ struct Struct_140fbe280_row_el {
 // sub_140fbd4e0: init sampler/record state on object a1 (4 vcall writes, float step, per-slot record table alloc).
 void BSStripPSysData::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fbd4e0);
-    NiBinaryStream* binStr1;  // src: GUESS (low) stream iStr copy for write #1
-    int written1;  // src: GUESS (medium) byte count returned by write #1
-    NiBinaryStream* binStr2;  // src: GUESS (low) stream iStr copy for write #2
-    int written2;  // src: GUESS (medium) byte count returned by write #2
-    NiBinaryStream* binStr3;  // src: GUESS (low) stream iStr copy for write #3
-    int written3;  // src: GUESS (medium) byte count returned by write #3
-    NiBinaryStream* binStr4;  // src: GUESS (low) stream iStr copy for write #4
     unsigned long long recordCount;  // src: GUESS (medium) unsigned short at ((char*)this)+0x12
     float sampleCountF;  // src: GUESS (low) float copy of ((char*)this)+0xBC
     long long table;  // src: GUESS (medium) per-slot record table pointer
@@ -219,26 +213,13 @@ void BSStripPSysData::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     long long offset;  // src: GUESS (low) byte offset into table, steps of 0x28
     unsigned int slot;  // src: GUESS (low) 16-bit slot index
     long long slot8;  // src: GUESS (low) slot * 5 scaled index
-    int flag;  // src: GUESS (medium) stream flag passed by pointer
 
     this->LoadBinary_140faadf0(stream);
     // each write goes through the iStr vtable slot at +0x10, then bumps the stream byte counter at +8
-    binStr1 = stream->iStr;
-    flag = 2;
-    written1 = (((int (*)(void*, void*, int, int*, int))binStr1->_readFn))(binStr1, (char*)&this->maxPointCount, 2, &flag, 1);
-    flag = 4;
-    *(int*)&binStr1->_absoluteCurrentPos += written1;
-    binStr2 = stream->iStr;
-    written2 = (((int (*)(void*, void*, int, int*, int))binStr2->_readFn))(binStr2, (char*)&this->startCapSize, 4, &flag, 1);
-    flag = 4;
-    *(int*)&binStr2->_absoluteCurrentPos += written2;
-    binStr3 = stream->iStr;
-    written3 = (((int (*)(void*, void*, int, int*, int))binStr3->_readFn))(binStr3, (char*)&this->endCapSize, 4, &flag, 1);
-    flag = 1;
-    *(int*)&binStr3->_absoluteCurrentPos += written3;
-    binStr4 = stream->iStr;
-    written1 = (((int (*)(void*, void*, int, int*, int))binStr4->_readFn))(binStr4, (char*)&this->doZPrepass, 1, &flag, 1);
-    *(int*)&binStr4->_absoluteCurrentPos += written1;
+    NiStreamLoadBinary(*stream, this->maxPointCount);
+    NiStreamLoadBinary(*stream, this->startCapSize);
+    NiStreamLoadBinary(*stream, this->endCapSize);
+    NiStreamLoadBinary(*stream, this->doZPrepass);
     recordCount = *(unsigned short*)&this->maxNumVertices;
     sampleCountF = *(unsigned short*)&this->maxPointCount;
     *(unsigned short*)&this->maxPointCount += 3;
@@ -273,22 +254,10 @@ void BSStripPSysData::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140fbd700);
     this->NiPSysData::SaveBinary(kStream);
     // Each field is written through the output stream's vtbl +0x18 (write), then the byte counter at +8 is advanced.
-    NiBinaryStream* writer1 = kStream->oStr;  // src: GUESS (medium) output stream, vtbl +0x18 = write
-    int elemSize = 2;  // src: GUESS (medium) size argument passed by pointer to write
-    int wrote1 = (((VFn_140fbd700)writer1->_writeFn))(writer1, &this->maxPointCount, 2, &elemSize, 1);  // src: GUESS (medium)
-    elemSize = 4;
-    *(int*)&writer1->_absoluteCurrentPos += wrote1;
-    NiBinaryStream* writer2 = kStream->oStr;  // src: GUESS (medium) output stream
-    int wrote2 = (((VFn_140fbd700)writer2->_writeFn))(writer2, &this->startCapSize, 4, &elemSize, 1);  // src: GUESS (medium)
-    elemSize = 4;
-    *(int*)&writer2->_absoluteCurrentPos += wrote2;
-    NiBinaryStream* writer3 = kStream->oStr;  // src: GUESS (medium) output stream
-    int wrote3 = (((VFn_140fbd700)writer3->_writeFn))(writer3, &this->endCapSize, 4, &elemSize, 1);  // src: GUESS (medium)
-    elemSize = 1;
-    *(int*)&writer3->_absoluteCurrentPos += wrote3;
-    NiBinaryStream* writer4 = kStream->oStr;  // src: GUESS (medium) output stream
-    __int64 result = (((VFn_140fbd700)writer4->_writeFn))(writer4, &this->doZPrepass, 1, &elemSize, 1);  // src: GUESS (medium) write return value
-    *(int*)&writer4->_absoluteCurrentPos += (int)result;
+    NiStreamSaveBinary(*kStream, this->maxPointCount);  // src: GUESS (medium)
+    NiStreamSaveBinary(*kStream, this->startCapSize);  // src: GUESS (medium)
+    NiStreamSaveBinary(*kStream, this->endCapSize);  // src: GUESS (medium)
+    NiStreamSaveBinary(*kStream, this->doZPrepass);
     return;
 }
 

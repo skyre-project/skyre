@@ -1,6 +1,7 @@
 // name: bhkSpringDamperConstraintMotor::LoadBinary  // src: GUESS (confidence: medium) (the limited force motor's part, then two numbers)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410d0530: forwards to sub_141104050, then two indirect 4-byte transfers via obj+0x298, accumulating counts into obj+8.
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiBinaryStream.h"
 
@@ -15,17 +16,8 @@ static_assert(sizeof(Struct_1410d0530_a1) == 0x28, "Struct_1410d0530_a1 layout")
 }
 extern "C" void bhkLimitedForceConstraintMotor_LoadBinary(NiStream* a, void* b);  // 141104050
 
-extern "C" int sub_1410d0530(Struct_1410d0530_a1* self /* src: GUESS (medium) */, NiStream* stream) {
+extern "C" void sub_1410d0530(Struct_1410d0530_a1* self /* src: GUESS (medium) */, NiStream* stream) {
     bhkLimitedForceConstraintMotor_LoadBinary(stream, self);
-    NiBinaryStream* text = stream->iStr;
-    int componentSize = 4;
-    int bytesRead = ((int (*)(void*, void*, int, int*, int))(text->_readFn))(
-        text, &self->tau, 4, &componentSize, 1);
-    componentSize = 4;
-    *(int*)&text->_absoluteCurrentPos += bytesRead;
-    NiBinaryStream* reloadedText = stream->iStr;
-    int result = ((int (*)(void*, void*, int, int*, int))(reloadedText->_readFn))(
-        reloadedText, &self->damping, 4, &componentSize, 1);
-    *(int*)&reloadedText->_absoluteCurrentPos += result;
-    return result;
+    NiStreamLoadBinary(*stream, self->tau);
+    NiStreamLoadBinary(*stream, self->damping);
 }

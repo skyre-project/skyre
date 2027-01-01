@@ -6,7 +6,7 @@
 
 extern "C" char DAT_141a19d08[];  // vtable of hkpBvTreeAgent
 
-extern "C" hkpBvTreeAgent* sub_140c809a0(hkpBvTreeAgent* self, unsigned int flags) {
+extern "C" hkpBvTreeAgent* sub_140c809a0(hkpBvTreeAgent* self, unsigned flags) throw(...) {
     havok::SetVtbl(self, hkpBvTreeAgent_vftable);
     havok::FreeArray<0x10>(self->collisionPartners);
     havok::DestroyBase(self);

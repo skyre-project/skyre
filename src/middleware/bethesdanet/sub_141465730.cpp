@@ -1,10 +1,20 @@
 // name: bnet_std::Functional::CopyableCallable::Copy  // src: GUESS (confidence: medium) (builds a callable from this one's lambda through the functional's constructor)
-// Builds a new callable from the lambda of this one, a captured pointer.
-#include "bnet_callable.h"
+// sub_141465730: builds a new functional for the same callable, in the caller's buffer or on the heap. The lambda captured one word.
+#include "bnet_functional_result.h"
+#include "skd.h"
 
-extern "C" bnet::CallableConstructor bnet_std_Functional_ctor_5d500;
+extern "C" bnet::FunctionalResult* bnet_std_Functional_ctor_5d500(bnet::FunctionalResult* self, const void* lambda, void* buffer, size_t room);
 
-extern "C" bnet::OwnedPointer* sub_141465730(const bnet::PointerCallable* self, bnet::OwnedPointer* result, void* buffer, size_t room) {
-    void* target = self->target;
-    return bnet::CloneCallable(result, bnet_std_Functional_ctor_5d500, &target, buffer, room);
+struct CopyableCallable_141465730 {
+    const void* vtbl;  // 00
+    void* captured;    // 08
+
+    bnet::FunctionalResult Copy(void* buffer, size_t room) const;
+};
+
+bnet::FunctionalResult CopyableCallable_141465730::Copy(void* buffer, size_t room) const {
+    SKD_FN(141465730);
+    bnet::FunctionalResult built;
+    void* lambda = captured;
+    return static_cast<bnet::FunctionalResult&&>(*bnet_std_Functional_ctor_5d500(&built, &lambda, buffer, room));
 }

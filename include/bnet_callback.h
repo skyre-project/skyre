@@ -5,6 +5,8 @@
 #pragma once
 #include "bnet_support.h"
 
+extern "C" void operator_delete_sized(void* block, size_t size);  // 1415a743c: operator delete
+
 namespace bnet {
 struct HttpResponseInfo;
 }
@@ -70,6 +72,12 @@ template <class Answer> struct Callback {
 static_assert(offsetof(Callback<OwnedPointer>, params) == 0x78, "bnet Callback layout");
 static_assert(offsetof(Callback<OwnedPointer>, hasAnswer) == 0x4C8, "bnet Callback layout");
 static_assert(sizeof(Callback<OwnedPointer>) == 0x4D0, "bnet Callback layout");
+
+// Destroys the functional of a callback whose answer has nothing to destroy.
+struct OwnedMember : OwnedPointer {
+    __forceinline ~OwnedMember() { Reset(); }
+};
+template <class Answer> __forceinline void DestroyFunctional(Callback<Answer>* self) { ((OwnedMember*)&self->callable)->~OwnedMember(); }
 
 // ---- what callbacks are made of -------------------------------------------------------------------------------------
 

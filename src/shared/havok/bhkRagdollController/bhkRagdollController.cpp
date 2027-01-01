@@ -49,7 +49,6 @@ extern "C" int sub_14107a2a0(void* obj, void* ctx) throw(...);
 struct SavedBones;
 extern "C" void ResetPose(NiNode* root, SavedBones* pose, bool enable, unsigned int motionType) throw(...);  // 14107c220
 extern "C" void bhkRagdollController_dtor_6c670(void* p);  // 14106c670
-extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" void* vtbl_1418e9d00[];
 extern "C" clib::BSTScatterTableBody DAT_1420d1e78;
 extern "C" clib::BSTScatterTableBody DAT_1420d1f50;

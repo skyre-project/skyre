@@ -5,6 +5,6 @@
 extern "C" void sub_1410b5bf0(havok::ConstraintCinfo<hkpBallAndSocketConstraintData>* self, NiStream* stream) {
     hkConstraintCinfo_LoadBinary(self, stream);
     auto& pivots = self->data->atoms.pivots;
-    havok::ReadField(stream, &pivots.translationA);
-    havok::ReadField(stream, &pivots.translationB);
+    NiStreamLoadBinary(*stream, pivots.translationA);
+    NiStreamLoadBinary(*stream, pivots.translationB);
 }

@@ -5,7 +5,7 @@
 
 extern "C" void hkMemoryResourceHandle_dtor_32bd0(hkMemoryResourceHandle* self);  // 140b32bd0: hkMemoryResourceHandle::~hkMemoryResourceHandle
 
-extern "C" hkMemoryResourceHandle* sub_140b33f80(hkMemoryResourceHandle* self, unsigned int flags) {
+extern "C" hkMemoryResourceHandle* sub_140b33f80(hkMemoryResourceHandle* self, unsigned flags) throw(...) {
     hkMemoryResourceHandle_dtor_32bd0(self);
     return havok::FreeDestroyed(self, flags);
 }

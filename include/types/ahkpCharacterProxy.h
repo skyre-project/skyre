@@ -44,7 +44,7 @@ struct ahkpCharacterProxy : public hkpCharacterProxy {
     uint64_t unk0F8;                          // F8  std::uint64_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ahkpCharacterProxy* DeletingDtor(int flags /* src: GUESS (medium) */);       // sub_1410deed0
+    __declspec(noinline) ahkpCharacterProxy* DeletingDtor(unsigned flags /* src: GUESS (medium) */) noexcept;       // sub_1410deed0
     SKD_METHOD __int64 RemoveEntityListeners();         // sub_1410deb70
 };
 

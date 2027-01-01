@@ -1,38 +1,20 @@
 // name: bnet_std::Functional::CopyableCallable::Copy_1413b1fa0  // src: GUESS (confidence: medium) (copies the stored value into a new callable, in the caller's buffer when it fits, and returns it)
-// locals: src: GUESS (confidence: medium) (named from their use)
-// Moves the result pair of sub_1413b19e0 into *a2, clears the source, then runs the guard's cleanup fn.
-#include <windows.h>
-#include <stdint.h>
+// sub_1413b1fa0: builds a new functional for the same callable, in the caller's buffer or on the heap. The lambda captured one word.
+#include "bnet_functional_result.h"
+#include "skd.h"
 
-namespace {
-// Struct_1413b1fa0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413b1fa0_a1 {
-    unsigned char _pad_0[0x8];
-    void* capturedState;  // 08  src: GUESS (low)
+extern "C" bnet::FunctionalResult* bnet_std_Functional_ctor_b19e0(bnet::FunctionalResult* self, const void* lambda, void* buffer, size_t room);
+
+struct CopyableCallable_1413b1fa0 {
+    const void* vtbl;  // 00
+    void* captured;    // 08
+
+    bnet::FunctionalResult Copy(void* buffer, size_t room) const;
 };
-static_assert(sizeof(Struct_1413b1fa0_a1) == 0x10, "Struct_1413b1fa0_a1 layout");
-}
 
-extern "C" void* bnet_std_Functional_ctor_b19e0(void* out, void* in, void* buffer, void* room);  // 1413b19e0
-
-namespace {
-struct CleanupGuard {
-    unsigned long long v7;
-    void (*v8)(unsigned long long);
-    ~CleanupGuard() {
-        if (v8)
-            v8(v7);
-    }
-};
-}
-
-extern "C" void* sub_1413b1fa0(Struct_1413b1fa0_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
-    void* tmp = self->capturedState;
-    CleanupGuard g;
-    void** functional = (void**)bnet_std_Functional_ctor_b19e0(&g, &tmp, buffer, room);
-    *(void**)out = functional[0];
-    ((void**)out)[1] = functional[1];
-    functional[0] = 0;
-    functional[1] = 0;
-    return out;
+bnet::FunctionalResult CopyableCallable_1413b1fa0::Copy(void* buffer, size_t room) const {
+    SKD_FN(1413b1fa0);
+    bnet::FunctionalResult built;
+    void* lambda = captured;
+    return static_cast<bnet::FunctionalResult&&>(*bnet_std_Functional_ctor_b19e0(&built, &lambda, buffer, room));
 }

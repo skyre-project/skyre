@@ -107,17 +107,16 @@ int NiMorphData__MorphTarget::LoadBinary(NiStream* owner /* src: GUESS (low) */,
 
 // sub_140f81b40  name: NiMorphData::MorphTarget::SaveBinary  // src: FO4_PDB (order: between 140f819c0 and 140f81fb0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 88, here 104)
 // sub_140f81b40: forwards to sub_140ee4a50, then if a3!=0 calls obj->fp(+0x18) with 12*a3 bytes and accumulates into obj->count(+8).
-long long NiMorphData__MorphTarget::SaveBinary(NiStream* stream /* src: GUESS (medium) */, int count /* src: GUESS (medium) */) {
+void NiMorphData__MorphTarget::SaveBinary(NiStream* stream /* src: GUESS (medium) */, int count /* src: GUESS (medium) */) {
     SKD_FN(140f81b40);
     Struct_140f81b40_buf* buf /* src: GUESS (low) */ = (Struct_140f81b40_buf*)this;
-    long long retVal = stream->SaveFixedString((long long*)&buf->name);  // src: GUESS (medium) (retail: lea rdx,[rcx+0x8] -- the member after the data pointer)
+    stream->SaveFixedString((long long*)&buf->name);  // src: GUESS (medium) (retail: lea rdx,[rcx+0x8] -- the member after the data pointer)
     if (count) {
         NiBinaryStream* oStr = stream->oStr;
         long long handle = buf->targetVerts;  // src: GUESS (low)
         int elemSize = 4;  // src: GUESS (low)
         // bulk write of count records of 12 bytes each
-        retVal = ((FnVirt18)oStr->_writeFn)(oStr, handle, 0xC * count, &elemSize, 1);
+        long long retVal = ((FnVirt18)oStr->_writeFn)(oStr, handle, 0xC * count, &elemSize, 1);
         *(int*)&oStr->_absoluteCurrentPos += (int)retVal;
     }
-    return retVal;  // src: GUESS (low)
 }

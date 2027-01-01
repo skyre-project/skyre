@@ -1,5 +1,6 @@
 // BSAnimInteractionMarker: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSAnimInteractionMarker.h
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiExtraData.h"
 #include "types/NiStream.h"
@@ -33,9 +34,7 @@ int BSAnimInteractionMarker::LoadBinary_140ff42b0(NiStream* stream /* src: GUESS
     SKD_FN(140ff42b0);
     this->NiExtraData::LoadBinary(stream);
     ReadNiPoint3(&this->markerOffset.x, stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (low) iStr at 0x298, used as a vtable object
-    int bufSize = 2;  // src: GUESS (low) element size passed by pointer to the read call
-    *(int*)&binStream->_absoluteCurrentPos += (((int (*)(char*, char*, int, int*, int))binStream->_readFn))((char*)binStream, (char*)&this->markerAngle, 2, &bufSize, 1);
+    NiStreamLoadBinary(*stream, this->markerAngle);
     unsigned int angleRaw = this->markerAngle;  // src: GUESS (medium) 16-bit angle, sign bit 0x8000 flags negative
     if ((angleRaw & 0x8000u) != 0) {
         float angle = (float)(short)angleRaw * 0.001f;  // src: GUESS (medium) angle in radians, scaled from millis
@@ -54,11 +53,8 @@ void BSAnimInteractionMarker::SaveBinary(NiStream* ctx /* src: GUESS (medium) */
     SKD_FN(140ff4390);
     this->NiExtraData::SaveBinary(ctx);
     NiPoint3_SaveBinary(&this->markerOffset.x, ctx);
-    NiBinaryStream* oStr = ctx->oStr;
     // Stream-side call-through at +0x18 has no vtbl struct here; keep the raw pointer call.
-    int limit = 2;  // src: GUESS (low)
-    int result = (((int (*)(void*, void*, int, int*, int))oStr->_writeFn))(oStr, &this->markerAngle, 2, &limit, 1);  // src: GUESS (high)
-    *(int*)&oStr->_absoluteCurrentPos += result;
+    NiStreamSaveBinary(*ctx, this->markerAngle);
     return;
 }
 

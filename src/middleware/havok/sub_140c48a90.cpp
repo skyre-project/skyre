@@ -6,15 +6,14 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
-extern "C" unsigned int DAT_14325a844;
-extern "C" void crt_global_delete();  // 141177a80
 extern "C" void hkStringPtr_dtor(void*);  // 140aa77d0
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" hkxMaterialEffect* sub_140c48a90(hkxMaterialEffect* self, unsigned char flags, unsigned int a3, hkpSimulationIsland* a4) {
+extern "C" hkxMaterialEffect* sub_140c48a90(hkxMaterialEffect* self, unsigned flags) throw(...) {
     unsigned int capFlags = self->data.capacityAndFlags;
     self->data.size = 0;
     if ((int)capFlags >= 0) {
@@ -24,16 +23,6 @@ extern "C" hkxMaterialEffect* sub_140c48a90(hkxMaterialEffect* self, unsigned ch
     self->data.capacityAndFlags = 0x80000000u;
     hkStringPtr_dtor(&self->name);
     *(void**)self = hkBaseObject_vftable;
-    if ((flags & 1) == 0)
-        return self;
-    if ((flags & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x30);
-        return self;
-    }
-    unsigned short memSize = self->memSizeAndFlags;
-    unsigned int blockBytes = (memSize == 0xFFFF) ? 0x30u : (unsigned int)memSize;
-    hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* o = Value->heap;
-    o->blockFree(self, blockBytes);
+    havok::FinishDelete(self, flags, 0x30);
     return self;
 }

@@ -101,7 +101,7 @@ struct CstringArrayImplementation : public BasicArrayImplementation {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_140c5d850
-    SKD_METHOD CstringArrayImplementation* DeletingDtor(unsigned int flags /* src: GUESS (medium) */); // sub_140c5e060
+    SKD_METHOD CstringArrayImplementation* DeletingDtor(unsigned flags /* src: GUESS (medium) */); // sub_140c5e060
     SKD_METHOD long long setString(int slot /* src: GUESS (medium) */, Opaque_140c639c0_obj* obj /* src: GUESS (medium) */); // sub_140c639c0
 };
 

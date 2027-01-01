@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiParticleSystem.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysModifier.h"
@@ -210,25 +211,12 @@ void NiPSysBombModifier::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     this->NiPSysModifier::LoadBinary(stream);
     NiStream_ReadLinkID((char*)stream);
     ReadNiPoint3((char*)&this->bombAxis, stream);  // ReadNiPoint3 into unk38
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
-    int size = 4;  // src: GUESS (medium)
     unsigned int value;  // src: GUESS (medium)
-    // read via the stream's vtable (slot 0x10); the counter at +8 accumulates bytes read
-    int result = ((StreamFn)binStream->_readFn)((char*)binStream, &this->decay, 4, &size, 1);  // src: GUESS (medium)
-    size = 4;
-    *(int*)&binStream->_absoluteCurrentPos += result;
-    binStream = stream->iStr;
-    result = ((StreamFn)binStream->_readFn)((char*)binStream, &this->deltaV, 4, &size, 1);
-    size = 4;
-    *(int*)&binStream->_absoluteCurrentPos += result;
-    binStream = stream->iStr;
-    result = ((StreamFn)binStream->_readFn)((char*)binStream, &value, 4, &size, 1);
-    size = 4;
-    *(int*)&binStream->_absoluteCurrentPos += result;
+    NiStreamLoadBinary(*stream, this->decay);  // src: GUESS (medium)
+    NiStreamLoadBinary(*stream, this->deltaV);
+    NiStreamLoadBinary(*stream, value);
     this->decayType = value;
-    binStream = stream->iStr;
-    result = ((StreamFn)binStream->_readFn)((char*)binStream, &value, 4, &size, 1);
-    *(int*)&binStream->_absoluteCurrentPos += result;
+    NiStreamLoadBinary(*stream, value);
     this->symmType = value;
     return;  // src: GUESS (low)
 }
@@ -249,22 +237,10 @@ void NiPSysBombModifier::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     this->NiPSysModifier::SaveBinary(kStream);
     kStream->SaveLinkID(this->bombObj);
     NiPoint3_SaveBinary((char*)&this->bombAxis, kStream);
-    NiBinaryStream* ioStream = kStream->oStr;  // src: GUESS (medium)
-    int size = 4;  // in/out byte count for the write call (src: GUESS (low))
-    int written = (((int (*)(char*, char*, int, int*, int))ioStream->_writeFn))((char*)ioStream, (char*)&this->decay, 4, &size, 1);  // src: GUESS (medium)
-    size = 4;
-    *(int*)&ioStream->_absoluteCurrentPos += written;
-    NiBinaryStream* ioStream2 = kStream->oStr;  // src: GUESS (medium)
-    int written2 = (((int (*)(char*, char*, int, int*, int))ioStream2->_writeFn))((char*)ioStream2, (char*)&this->deltaV, 4, &size, 1);  // src: GUESS (medium)
-    size = 4;
-    *(int*)&ioStream2->_absoluteCurrentPos += written2;
-    NiBinaryStream* ioStream3 = kStream->oStr;  // src: GUESS (medium)
-    int written3 = (((int (*)(char*, char*, int, int*, int))ioStream3->_writeFn))((char*)ioStream3, (char*)&this->decayType, 4, &size, 1);  // src: GUESS (medium)
-    size = 4;
-    *(int*)&ioStream3->_absoluteCurrentPos += written3;
-    NiBinaryStream* ioStream4 = kStream->oStr;  // src: GUESS (medium)
-    int lastWritten = (((int (*)(char*, char*, int, int*, int))ioStream4->_writeFn))((char*)ioStream4, (char*)&this->symmType, 4, &size, 1);  // src: GUESS (medium)
-    *(int*)&ioStream4->_absoluteCurrentPos += lastWritten;
+    NiStreamSaveBinary(*kStream, this->decay);  // src: GUESS (medium)
+    NiStreamSaveBinary(*kStream, this->deltaV);  // src: GUESS (medium)
+    NiStreamSaveBinary(*kStream, this->decayType);  // src: GUESS (medium)
+    NiStreamSaveBinary(*kStream, this->symmType);
     return;  // src: GUESS (low)
 }
 

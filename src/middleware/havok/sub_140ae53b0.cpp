@@ -3,7 +3,7 @@
 #include "types/hkbSequencedData.h"
 #include "havok_object.h"
 
-extern "C" hkbSequencedData* sub_140ae53b0(hkbSequencedData* self, unsigned int flags) {
+extern "C" hkbSequencedData* sub_140ae53b0(hkbSequencedData* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

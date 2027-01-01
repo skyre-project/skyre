@@ -12,10 +12,10 @@ extern "C" void sub_141091460(void*, const hkpConstraintMotor* motor, NiStream* 
                                    kSpringDamper };  // hkpConstraintMotor::MotorType
     if (!motor) {
         const signed char none = kNone;
-        havok::WriteField(stream, &none);
+        NiStreamSaveBinary(*stream, none);
         return;
     }
-    havok::WriteField(stream, &motor->type);
+    NiStreamSaveBinary(*stream, motor->type);
     switch (motor->type) {
     case kPosition: sub_1410cfe30(motor, stream); break;
     case kVelocity: sub_1410d0240(motor, stream); break;

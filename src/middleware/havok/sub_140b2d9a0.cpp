@@ -5,7 +5,7 @@
 
 extern "C" void hkbSymbolIdMap_dtor_2d920(hkbSymbolIdMap* self);  // 140b2d920: the destructor proper
 
-extern "C" hkbSymbolIdMap* sub_140b2d9a0(hkbSymbolIdMap* self, unsigned int flags) {
+extern "C" hkbSymbolIdMap* sub_140b2d9a0(hkbSymbolIdMap* self, unsigned flags) throw(...) {
     hkbSymbolIdMap_dtor_2d920(self);
     return havok::FreeDestroyed<0x30>(self, flags);
 }

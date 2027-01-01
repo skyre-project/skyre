@@ -5,7 +5,7 @@
 
 extern "C" void hkxSparselyAnimatedString_dtor_48180(hkxSparselyAnimatedString* self);  // 140c48180: the destructor proper
 
-extern "C" hkxSparselyAnimatedString* sub_140c49000(hkxSparselyAnimatedString* self, unsigned int flags) {
+extern "C" hkxSparselyAnimatedString* sub_140c49000(hkxSparselyAnimatedString* self, unsigned flags) throw(...) {
     hkxSparselyAnimatedString_dtor_48180(self);
     return havok::FreeDestroyed(self, flags);
 }

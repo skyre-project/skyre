@@ -5,6 +5,7 @@
 #include "types/NiFloatExtraData.h"
 #include "types/MemoryManager.h"
 #include "types/NiFloatsExtraDataController.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiExtraDataController.h"
@@ -103,24 +104,17 @@ void NiFloatsExtraDataController::LoadBinary(NiStream* kStream /* name src: FO4_
     SKD_FN(140f7c5f0);
     this->NiExtraDataController::LoadBinary(kStream);
     // inStream is the NiStream's binary input (iStr); its vtable slot 2 performs the read
-    NiBinaryStream* inStream = kStream->iStr;  // src: GUESS (medium) (input stream, read via iStr)
-    int bytesPerItem = 4;  // src: GUESS (low) (value passed by pointer to the callee)
-    int readCount = ((int (*)(void*, void*, int, int*, int))inStream->_readFn)(inStream, &this->floatsExtraDataIndex, 4, &bytesPerItem, 1);  // src: GUESS (medium) (callee return value)
-    *(int*)&inStream->_absoluteCurrentPos += readCount;
+    NiStreamLoadBinary(*kStream, this->floatsExtraDataIndex);
     return;  // src: GUESS (low)
 }
 
 // sub_140f7c670  name: NiFloatsExtraDataController::SaveBinary  // src: FO4_PDB (order: between 140f7c5f0 and 140f7c880; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 62, here 79)
 // Dispatches a 4-byte-record call via *(a2+0x2A0)+0x18 and accumulates the result into its +8 counter.
-int NiFloatsExtraDataController::LoadBinary_140f7c670(NiStream* ctx /* src: GUESS (low) */) {
+void NiFloatsExtraDataController::LoadBinary_140f7c670(NiStream* ctx /* src: GUESS (low) */) {
     SKD_FN(140f7c670);
     this->LoadBinary_140f96e90(ctx);
-    NiBinaryStream* dispatch = ctx->oStr;  // src: GUESS (low) object at ctx+0x2A0 with vfunc at +0x18
-    int count = 4;  // src: GUESS (medium) in/out record count
     typedef int (*Fn)(void*, void*, int, int*, int);
-    int written = (((Fn)dispatch->_writeFn))(dispatch, &this->floatsExtraDataIndex, 4, &count, 1);  // src: GUESS (medium)
-    *(int*)&dispatch->_absoluteCurrentPos += written;  // +8 accumulates the returned count
-    return written;  // src: GUESS (low)
+    NiStreamSaveBinary(*ctx, this->floatsExtraDataIndex);  // +8 accumulates the returned count
 }
 
 // sub_140f7c6d0  name: NiFloatsExtraDataController::IsEqual  // src: FO4_PDB (order: between 140f7c5f0 and 140f7c880; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 56, here 59)

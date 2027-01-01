@@ -1,6 +1,7 @@
 // NiTCBPosKey: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiTCBPosKey.h
 #include "types/NiTCBPosKey.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiStream.h"
@@ -130,15 +131,9 @@ void* NiTCBPosKey::CreateFromStream(NiStream* self /* src: GUESS (low) */, unsig
         char* rec = (char*)&records->continuity;  // src: GUESS (medium)
         do {
             NiPosKey_LoadBinary(rec - 0x14, self);
-            NiBinaryStream* streamObj = self->iStr;  // src: GUESS (medium)
-            int readSize = 4;  // src: GUESS (medium)
-            *(int*)&streamObj->_absoluteCurrentPos += (((int (*)(char*, char*, unsigned long long, int*, int))streamObj->_readFn))((char*)streamObj, rec - 4, 4, &readSize, 1);
-            streamObj = self->iStr;
-            readSize = 4;
-            *(int*)&streamObj->_absoluteCurrentPos += (((int (*)(char*, char*, unsigned long long, int*, int))streamObj->_readFn))((char*)streamObj, rec, 4, &readSize, 1);
-            streamObj = self->iStr;
-            readSize = 4;
-            *(int*)&streamObj->_absoluteCurrentPos += (((int (*)(char*, char*, unsigned long long, int*, int))streamObj->_readFn))((char*)streamObj, rec + 4, 4, &readSize, 1);
+            NiStreamLoadBinary(*self, (unsigned int*)(rec - 4), 1);
+            NiStreamLoadBinary(*self, (unsigned int*)rec, 1);
+            NiStreamLoadBinary(*self, (unsigned int*)(rec + 4), 1);
             rec += 0x4C;
             remaining--;
         } while (remaining);
@@ -148,32 +143,19 @@ void* NiTCBPosKey::CreateFromStream(NiStream* self /* src: GUESS (low) */, unsig
 
 // sub_140f94ba0  name: NiTCBPosKey::LoadBinary  // src: LE_MAP (?LoadBinary@NiTCBPosKey@@IAEXAAVNiStream@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140f94ba0: serialize three 4-byte fields (a1+0x10/+0x14/+0x18) via a2->stream vfunc+0x10, accumulating byte counts at stream+8.
-int NiTCBPosKey::LoadBinary(BSStream* ctx /* src: GUESS (medium) */) {
+void NiTCBPosKey::LoadBinary(BSStream* ctx /* src: GUESS (medium) */) {
     SKD_FN(140f94ba0);
     void* record /* src: GUESS (medium) */ = (void*)this;
     NiPosKey_LoadBinary(record, ctx);
     char* self = (char*)record;  // src: GUESS (medium)
     BSStream* obj = ctx;  // src: GUESS (medium)
-    int byteCount;  // src: GUESS (medium)
-    NiBinaryStream* stream;  // src: GUESS (medium)
-    int written;  // src: GUESS (medium)
 
     // each write goes through the stream's vfunc at +0x10 and adds its byte count to stream+8
-    stream = obj->iStr;
-    byteCount = 4;
-    written = (((int (*)(void*, void*, int, int*, int))stream->_readFn))(stream, self + 0x10, 4, &byteCount, 1);
-    byteCount = 4;
-    *(int*)&stream->_absoluteCurrentPos += written;
+    NiStreamLoadBinary(*obj, (unsigned int*)(self + 0x10), 1);
 
-    stream = obj->iStr;
-    written = (((int (*)(void*, void*, int, int*, int))stream->_readFn))(stream, self + 0x14, 4, &byteCount, 1);
-    byteCount = 4;
-    *(int*)&stream->_absoluteCurrentPos += written;
+    NiStreamLoadBinary(*obj, (unsigned int*)(self + 0x14), 1);
 
-    stream = obj->iStr;
-    written = (((int (*)(void*, void*, int, int*, int))stream->_readFn))(stream, self + 0x18, 4, &byteCount, 1);
-    *(int*)&stream->_absoluteCurrentPos += written;
-    return written;  // src: GUESS (low)
+    NiStreamLoadBinary(*obj, (unsigned int*)(self + 0x18), 1);
 }
 
 // sub_140f94c60  name: NiTCBPosKey::SaveToStream  // src: FO4_PDB (?SaveToStream@NiTCBPosKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 6.1)

@@ -3,7 +3,7 @@
 #include "types/hkbFootIkDriverInfo.h"
 #include "havok_object.h"
 
-extern "C" hkbFootIkDriverInfo* sub_140ae3740(hkbFootIkDriverInfo* self, unsigned int flags) {
+extern "C" hkbFootIkDriverInfo* sub_140ae3740(hkbFootIkDriverInfo* self, unsigned flags) throw(...) {
     havok::FreeArray<0x60>(self->legs);
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);

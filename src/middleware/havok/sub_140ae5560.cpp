@@ -5,7 +5,7 @@
 
 extern "C" void hkbStateMachineInternalState_dtor_e1560(hkbStateMachineInternalState* self);  // 140ae1560: the destructor proper
 
-extern "C" hkbStateMachineInternalState* sub_140ae5560(hkbStateMachineInternalState* self, unsigned int flags) {
+extern "C" hkbStateMachineInternalState* sub_140ae5560(hkbStateMachineInternalState* self, unsigned flags) throw(...) {
     hkbStateMachineInternalState_dtor_e1560(self);
     return havok::FreeDestroyed(self, flags);
 }

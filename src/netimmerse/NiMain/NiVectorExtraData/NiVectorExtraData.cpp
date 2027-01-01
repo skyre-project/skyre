@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <stddef.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiExtraData.h"
 #include "types/NiVectorExtraData.h"
@@ -67,25 +68,12 @@ NiObject* NiVectorExtraData::CreateClone(void* cloning__p /* src: GUESS (medium)
 // sub_140f19fd0: calls sub_140ef9880, then four writes of 4-byte fields at a1+0x18..0x24 through a2->[0x298] fn ptr, accumulating results into obj+8.
 void NiVectorExtraData::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f19fd0);
-    int bytesRequested;  // src: GUESS (medium)
     this->NiExtraData::LoadBinary(stream);
     // Each component read goes through the stream's binary-stream read vfunc (+0x10) and adds its byte count to the stream counter (+8).
-    NiBinaryStream* ioStream = stream->iStr;  // src: GUESS (medium)
-    bytesRequested = 4;
-    int count0 = ((int (*)(void*, void*, int, int*, int))ioStream->_readFn)(ioStream, &this->vectorX, 4, &bytesRequested, 1);  // src: GUESS (medium)
-    bytesRequested = 4;
-    *(int*)&ioStream->_absoluteCurrentPos += count0;
-    NiBinaryStream* ioStream1 = stream->iStr;  // src: GUESS (medium)
-    int count1 = ((int (*)(void*, void*, int, int*, int))ioStream1->_readFn)(ioStream1, &this->vectorY, 4, &bytesRequested, 1);  // src: GUESS (medium)
-    bytesRequested = 4;
-    *(int*)&ioStream1->_absoluteCurrentPos += count1;
-    NiBinaryStream* ioStream2 = stream->iStr;  // src: GUESS (medium)
-    int count2 = ((int (*)(void*, void*, int, int*, int))ioStream2->_readFn)(ioStream2, &this->vectorZ, 4, &bytesRequested, 1);  // src: GUESS (medium)
-    bytesRequested = 4;
-    *(int*)&ioStream2->_absoluteCurrentPos += count2;
-    NiBinaryStream* ioStream3 = stream->iStr;  // src: GUESS (medium)
-    int lastCount = ((int (*)(void*, void*, int, int*, int))ioStream3->_readFn)(ioStream3, &this->vectorW, 4, &bytesRequested, 1);  // src: GUESS (medium)
-    *(int*)&ioStream3->_absoluteCurrentPos += lastCount;
+    NiStreamLoadBinary(*stream, this->vectorX);  // src: GUESS (medium)
+    NiStreamLoadBinary(*stream, this->vectorY);  // src: GUESS (medium)
+    NiStreamLoadBinary(*stream, this->vectorZ);  // src: GUESS (medium)
+    NiStreamLoadBinary(*stream, this->vectorW);
     return;  // src: GUESS (low)
 }
 
@@ -94,27 +82,11 @@ void NiVectorExtraData::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
 void NiVectorExtraData::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f1a0e0);
     typedef int (*Fn)(void*, void*, int, int*, int);
-    int count;  // src: GUESS (medium)
-    NiBinaryStream* outStream;  // src: GUESS (medium)
-    int written;  // src: GUESS (medium)
     this->NiExtraData::SaveBinary(kStream);
-    outStream = kStream->oStr;
-    count = 4;
-    // Each field is written through the output stream's vfunc at slot 3; written count is added to outStream+8.
-    written = (((Fn)outStream->_writeFn))(outStream, &this->vectorX, 4, &count, 1);
-    count = 4;
-    *(int*)&outStream->_absoluteCurrentPos += written;
-    outStream = kStream->oStr;
-    written = (((Fn)outStream->_writeFn))(outStream, &this->vectorY, 4, &count, 1);
-    count = 4;
-    *(int*)&outStream->_absoluteCurrentPos += written;
-    outStream = kStream->oStr;
-    written = (((Fn)outStream->_writeFn))(outStream, &this->vectorZ, 4, &count, 1);
-    count = 4;
-    *(int*)&outStream->_absoluteCurrentPos += written;
-    outStream = kStream->oStr;
-    written = (((Fn)outStream->_writeFn))(outStream, &this->vectorW, 4, &count, 1);
-    *(int*)&outStream->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*kStream, this->vectorX);
+    NiStreamSaveBinary(*kStream, this->vectorY);
+    NiStreamSaveBinary(*kStream, this->vectorZ);
+    NiStreamSaveBinary(*kStream, this->vectorW);
     return;  // src: GUESS (low)
 }
 

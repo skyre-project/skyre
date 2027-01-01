@@ -3,7 +3,7 @@
 #include "types/hkpConvexShape.h"
 #include "havok_object.h"
 
-extern "C" hkpConvexShape* sub_140b37580(hkpConvexShape* self, unsigned int flags) {
+extern "C" hkpConvexShape* sub_140b37580(hkpConvexShape* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

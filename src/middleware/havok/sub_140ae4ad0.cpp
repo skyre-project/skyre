@@ -3,7 +3,7 @@
 #include "types/hkbPoseMatchingGeneratorInternalState.h"
 #include "havok_object.h"
 
-extern "C" hkbPoseMatchingGeneratorInternalState* sub_140ae4ad0(hkbPoseMatchingGeneratorInternalState* self, unsigned int flags) {
+extern "C" hkbPoseMatchingGeneratorInternalState* sub_140ae4ad0(hkbPoseMatchingGeneratorInternalState* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

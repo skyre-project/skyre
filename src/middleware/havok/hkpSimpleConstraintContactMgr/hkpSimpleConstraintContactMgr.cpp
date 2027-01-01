@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_140b7e370_copy_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -85,11 +86,8 @@ struct Struct_140b7e370_a3 {
 };
 static_assert(sizeof(Struct_140b7e370_a3) == 0x20, "Struct_140b7e370_a3 layout");
 }
-extern "C" unsigned int DAT_14325a844;
-extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" __int64 hkpSimpleConstraintContactMgr_ctor(void*, void*, void*, void*);  // 140b7d190
 extern "C" char DAT_141820b98[];
-extern "C" void crt_global_delete();  // 141177a80
 extern "C" void QuantizeFloatToByte(void* p, int* out);  // 140aa4190
 
 // sub_140b7de60  name: hkpSimpleConstraintContactMgr::Factory::createContactMgr  // src: HAVOK_SDK (vtable slot 0x3 of hkpSimpleConstraintContactMgr::Factory, declared by hkpContactMgrFactory: hkpContactMgr* createContactMgr(hkpCollidable* a, hkpCollidable* b, hkpCollisionInput* input))
@@ -110,20 +108,11 @@ __int64 hkpSimpleConstraintContactMgr::createContactMgr(__int64 collidableA /* s
 // sub_140b7df70  name: hkpSimpleConstraintContactMgr::Factory::~Factory  // src: EXE (RTTI: slot 0 of hkpSimpleConstraintContactMgr::Factory's vtable, the deleting destructor)
 // locals: src: GUESS (confidence: high) (named from their use)
 // Sets hkBaseObject vtable; if flag&1, dispatches to TLS-held allocator (flag&4 -> sub_141177a80 path).
-void* hkpSimpleConstraintContactMgr::Destruct_140b7df70(char flags) {
+void* hkpSimpleConstraintContactMgr::Destruct_140b7df70(unsigned flags) {
     SKD_FN(140b7df70);
     hkpSimpleConstraintContactMgr__Factory* self = (hkpSimpleConstraintContactMgr__Factory*)this;
     *(void**)self = hkBaseObject_vftable;
-    if (!(flags & 1))
-        return self;
-    if (flags & 4) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x18);
-        return self;
-    }
-    unsigned short w = self->memSizeAndFlags;
-    unsigned int bucketSize = (w == 0xFFFF) ? 0x18u : (unsigned int)w;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    tls->heap->blockFree(self, bucketSize);
+    havok::FinishDelete(this, flags, 0x18);
     return self;
 }
 

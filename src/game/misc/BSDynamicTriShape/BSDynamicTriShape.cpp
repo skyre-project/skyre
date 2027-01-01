@@ -10,6 +10,7 @@
 #include "types/BSDynamicTriShape.h"
 #include <string.h>
 #include <stdint.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include <new>
@@ -174,14 +175,12 @@ BSDynamicTriShape* BSDynamicTriShape::CreateClone(NiCloningProcess* cloningProce
 
 // sub_140efd2d0  name: BSDynamicTriShape::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
 // sub_140efd2d0: refresh id-keyed resource at a1+0x160 from stream at a2+0x298, accumulate counts
-int BSDynamicTriShape::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
+void BSDynamicTriShape::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140efd2d0);
     BSTriShape_LoadBinary((BSTriShape*)this, kStream);
-    NiBinaryStream* binStream = kStream->iStr;  // src: GUESS (medium)
     uint32_t count = 0;  // src: GUESS (medium)
-    int elemSize = 4;  // src: GUESS (low)
     // read the element count from the stream, then rebuild the resource if it changed
-    *(int*)&binStream->_absoluteCurrentPos += ((int (*)(void*, uint32_t*, unsigned, int*, int))(binStream->_readFn))(binStream, &count, 4, &elemSize, 1);
+    NiStreamLoadBinary(*kStream, count);
     uint32_t newCount = count;  // src: GUESS (medium)
     uint32_t size = this->dataSize;  // src: GUESS (medium)
     if (count != size) {
@@ -190,29 +189,18 @@ int BSDynamicTriShape::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
         size = newCount;
         this->dataSize = newCount;
     }
-    NiBinaryStream* binStream2 = kStream->iStr;  // src: GUESS (low)
     Opaque_140efd2d0_buffer* buffer = (Opaque_140efd2d0_buffer*)(this->dynamicData);  // src: GUESS (medium)
-    elemSize = 1;
-    int result = ((int (*)(void*, void*, unsigned, int*, int))(binStream2->_readFn))(binStream2, buffer, size, &elemSize, 1);
-    *(int*)&binStream2->_absoluteCurrentPos += result;
-    return result;
+    NiStreamLoadBinary(*kStream, (unsigned char*)buffer, size);
 }
 
 // sub_140efd3c0  name: BSDynamicTriShape::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-int BSDynamicTriShape::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
+void BSDynamicTriShape::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140efd3c0);
     // Base-class save first, then the dynamic data block.
     BSTriShape_SaveBinary((BSTriShape*)this, kStream);
-    NiBinaryStream* oStr = kStream->oStr;
-    int elementSize = 4;  // src: GUESS (low)
     // _writeFn is the stream's write callback (offset 0x18).
-    int sizeWritten = ((int (*)(void*, void*, int, int*, int))oStr->_writeFn)(oStr, &this->dataSize, 4, &elementSize, 1);  // src: GUESS (medium)
-    elementSize = 1;
-    *(int*)&oStr->_absoluteCurrentPos += sizeWritten;
-    NiBinaryStream* dataStream = kStream->oStr;  // src: GUESS (medium)
-    int dataWritten = ((int (*)(void*, void*, int, int*, int))dataStream->_writeFn)(dataStream, this->dynamicData, this->dataSize, &elementSize, 1);  // src: GUESS (medium)
-    *(int*)&dataStream->_absoluteCurrentPos += dataWritten;
-    return dataWritten;  // src: GUESS (low)
+    NiStreamSaveBinary(*kStream, this->dataSize);  // src: GUESS (medium)
+    NiStreamSaveBinary(*kStream, (const unsigned char*)this->dynamicData, this->dataSize);
 }
 
 // sub_140efd540  name: BSDynamicTriShape::BSDynamicTriShape  // src: FO4_PDB (??0BSDynamicTriShape@@QEAA@_KIII@Z, matched within its source file (tools: small pool), confidence: medium: score 12.0, gap 7.2)

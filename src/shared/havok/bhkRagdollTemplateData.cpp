@@ -2,6 +2,7 @@
 // Layout: types/bhkRagdollTemplateData.h
 #include "mem_context.h"
 #include "polymorphic_object.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "skd_ints.h"
 #include "types/MemoryManager.h"
@@ -279,58 +280,35 @@ bool bhkRagdollTemplateData::RegisterStreamables(NiStream* stream /* src: GUESS 
 long long bhkRagdollTemplateData::SaveBinary_14109ca40(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(14109ca40);
     unsigned int childCount;  // src: GUESS (medium)
-    int elemSize;  // src: GUESS (low)
     int id;  // src: GUESS (low)
-    int r;  // src: GUESS (low)
     u64 childIdx;  // src: GUESS (low)
     long long ret;  // src: GUESS (low)
     unsigned int i;  // src: GUESS (low)
-    NiBinaryStream* obj;  // src: GUESS (low)
     char* table;  // src: GUESS (low)
-    NiBinaryStream* writer;  // src: GUESS (medium)
     long long child;  // src: GUESS (medium)
 
     NiObject_SaveBinary();
     childCount = this->constraintCinfos.size;
     stream->SaveFixedString((long long*)((long long)this + 0x10));
 
-    obj = stream->oStr;
-    elemSize = 4;
-    r = (((int (*)(void*, void*, unsigned int, int*, int))obj->_writeFn))(obj, (void*)((long long)this + 0x48), 4, &elemSize, 1);
-    elemSize = 4;
-    *(int*)&obj->_absoluteCurrentPos += r;
+    NiStreamSaveBinary(*stream, (const unsigned int*)(((void*)((long long)this + 0x48))), 1);
 
-    obj = stream->oStr;
-    r = (((int (*)(void*, void*, unsigned int, int*, int))obj->_writeFn))(obj, (void*)((long long)this + 0x4C), 4, &elemSize, 1);
-    elemSize = 4;
-    *(int*)&obj->_absoluteCurrentPos += r;
+    NiStreamSaveBinary(*stream, (const unsigned int*)(((void*)((long long)this + 0x4C))), 1);
 
-    obj = stream->oStr;
-    r = (((int (*)(void*, void*, unsigned int, int*, int))obj->_writeFn))(obj, (void*)((long long)this + 0x50), 4, &elemSize, 1);
-    elemSize = 4;
-    *(int*)&obj->_absoluteCurrentPos += r;
+    NiStreamSaveBinary(*stream, (const unsigned int*)(((void*)((long long)this + 0x50))), 1);
 
-    obj = stream->oStr;
-    r = (((int (*)(void*, void*, unsigned int, int*, int))obj->_writeFn))(obj, (void*)((long long)this + 0x54), 4, &elemSize, 1);
-    elemSize = 4;
-    *(int*)&obj->_absoluteCurrentPos += r;
+    NiStreamSaveBinary(*stream, (const unsigned int*)(((void*)((long long)this + 0x54))), 1);
 
-    obj = stream->oStr;
-    r = (((int (*)(void*, void*, unsigned int, int*, int))obj->_writeFn))(obj, (void*)((long long)this + 0x58), 4, &elemSize, 1);
-    elemSize = 4;
-    *(int*)&obj->_absoluteCurrentPos += r;
+    NiStreamSaveBinary(*stream, (const unsigned int*)(((void*)((long long)this + 0x58))), 1);
 
-    obj = stream->oStr;
-    *(int*)&obj->_absoluteCurrentPos += (((int (*)(void*, void*, unsigned int, int*, int))obj->_writeFn))(obj, &childCount, 4, &elemSize, 1);
+    NiStreamSaveBinary(*stream, childCount);
 
     childIdx = 0;
     ret = childCount;
     for (i = 0; i < childCount; ret = childCount) {
         table = (char*)(*(void**)&this->constraintTypes);
-        writer = stream->oStr;
-        elemSize = 4;
         id = *(int*)(table + 4LL * i);
-        *(int*)&writer->_absoluteCurrentPos += (((int (*)(void*, int*, unsigned int, int*, int))writer->_writeFn))(writer, &id, 4, &elemSize, 1);
+        NiStreamSaveBinary(*stream, id);
         ++i;
     }
     if ((int)ret) {

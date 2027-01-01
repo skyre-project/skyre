@@ -1,14 +1,7 @@
 // name: bnet::OwnedPointer::~OwnedPointer_1412dd680  // src: GUESS (confidence: high) (calls the stored deleter with the object and clears it)
-// Resets a {object, callback} slot: invokes callback(object) if set, then nulls the object pointer.
-#include <windows.h>
-extern "C" void sub_1412dd680(void** self /* src: GUESS (medium) */) noexcept {
-    {
-        void (*fn)(void*) = (void (*)(void*))self[1];
-        if (fn) {
-            fn(self[0]);
-            self[0] = 0;
-        } else {
-            self[0] = 0;
-        }
-    }
+// sub_1412dd680: an owned pointer lets go: its deleter gets the object, and the pointer to it is cleared.
+#include "bnet_containers.h"
+
+extern "C" void sub_1412dd680(bnet::OwnedPointer* self) noexcept {
+    self->Reset();
 }

@@ -1,6 +1,7 @@
 // NiStringPalette: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiStringPalette.h
 #include "mem_context.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStringPalette.h"
@@ -44,25 +45,17 @@ void NiStringPalette::LoadBinary(NiStream* ctxArg /* src: GUESS (medium) */) {
     NiStream* ctx = ctxArg;  // src: GUESS (medium)
     NiObject_LoadBinary();
     // stream object lives at ctx+0x298; its +0x10 slot is the read function
-    NiBinaryStream* stream = ctx->iStr;  // src: GUESS (medium)
-    int count = 4;  // src: GUESS (medium)
-    // read the 4-byte allocatedSize field; the stream's +8 slot accumulates the result
-    *(int*)&stream->_absoluteCurrentPos += ((ReadFn)stream->_readFn)(stream, &this->allocatedSize, 4, &count, 1);
+    NiStreamLoadBinary(*ctx, this->allocatedSize);
     unsigned size = this->allocatedSize;  // src: GUESS (medium)
     if (size) {
         // allocate the buffer through the global dispatcher (NotifyGlobalDispatcherWithId), then read into it
         Opaque_140f88360_buffer* buffer = (Opaque_140f88360_buffer*)crt_NiMalloc(size);  // src: GUESS (medium)
         this->pcBuffer = buffer;
         unsigned allocSize = this->allocatedSize;  // src: GUESS (medium)
-        stream = ctx->iStr;
-        count = 1;
-        *(int*)&stream->_absoluteCurrentPos += ((ReadFn)stream->_readFn)(stream, buffer, allocSize, &count, 1);
+        NiStreamLoadBinary(*ctx, (unsigned char*)buffer, allocSize);
     }
-    NiBinaryStream* stream2 = ctx->iStr;  // src: GUESS (medium)
-    count = 4;
     // read endOfBuffer and return the stream read result
-    int result = ((ReadFn)stream2->_readFn)(stream2, &this->endOfBuffer, 4, &count, 1);  // src: GUESS (medium)
-    *(int*)&stream2->_absoluteCurrentPos += result;
+    NiStreamLoadBinary(*ctx, this->endOfBuffer);
     return;
 }
 
@@ -71,22 +64,14 @@ void NiStringPalette::SaveBinary(NiStream* ctx__p /* src: GUESS (low) */) {
     SKD_FN(140f88460);
     NiStream* ctx = ctx__p;
     unsigned size;  // src: GUESS (high) (value copied from endOfBuffer and written first)
-    int elemSize;  // src: GUESS (medium) (element size argument passed by pointer to the stream write)
     NiObject_SaveBinary();
-    NiBinaryStream* io = ctx->oStr;  // src: GUESS (low)
     size = this->endOfBuffer;
-    elemSize = 4;
-    *(int*)&io->_absoluteCurrentPos += ((int (*)(void*, void*, unsigned, int*, int))io->_writeFn)(io, &size, 4, &elemSize, 1);
+    NiStreamSaveBinary(*ctx, size);
     if (size) {
-        NiBinaryStream* ioBlock = ctx->oStr;  // src: GUESS (low)
         Opaque_140f88360_buffer* buffer = (Opaque_140f88360_buffer*)this->pcBuffer;  // src: GUESS (high) (pcBuffer contents written after the size)
-        elemSize = 1;
-        *(int*)&ioBlock->_absoluteCurrentPos += ((int (*)(void*, void*, unsigned, int*, int))ioBlock->_writeFn)(ioBlock, buffer, size, &elemSize, 1);
+        NiStreamSaveBinary(*ctx, (const unsigned char*)buffer, size);
     }
-    NiBinaryStream* ioTail = ctx->oStr;  // src: GUESS (low)
-    elemSize = 4;
-    int written = ((int (*)(void*, void*, unsigned, int*, int))ioTail->_writeFn)(ioTail, &this->endOfBuffer, 4, &elemSize, 1);  // src: GUESS (medium) (bytes written by the stream call)
-    *(int*)&ioTail->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*ctx, this->endOfBuffer);
     return;  // src: GUESS (low)
 }
 

@@ -3,7 +3,7 @@
 #include "types/hkbComputeRotationToTargetModifierInternalState.h"
 #include "havok_object.h"
 
-extern "C" hkbComputeRotationToTargetModifierInternalState* sub_140ae29a0(hkbComputeRotationToTargetModifierInternalState* self, unsigned int flags) {
+extern "C" hkbComputeRotationToTargetModifierInternalState* sub_140ae29a0(hkbComputeRotationToTargetModifierInternalState* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

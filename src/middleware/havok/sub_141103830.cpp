@@ -5,8 +5,8 @@
 extern "C" void sub_141103830(havok::ConstraintCinfo<hkpPointToPathConstraintData>* self, NiStream* stream) {
     hkConstraintCinfo_LoadBinary(self, stream);
     hkpPointToPathConstraintData* data = self->data;
-    havok::ReadField(stream, &data->maxFrictionForce);
-    havok::ReadField(stream, &data->angularConstrainedDOF);
-    havok::ReadField(stream, &data->transform_OS_KS[0]);
-    havok::ReadField(stream, &data->transform_OS_KS[1]);
+    NiStreamLoadBinary(*stream, data->maxFrictionForce);
+    NiStreamLoadBinary(*stream, data->angularConstrainedDOF);
+    NiStreamLoadBinary(*stream, data->transform_OS_KS[0]);
+    NiStreamLoadBinary(*stream, data->transform_OS_KS[1]);
 }

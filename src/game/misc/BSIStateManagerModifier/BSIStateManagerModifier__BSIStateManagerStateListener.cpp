@@ -7,6 +7,7 @@
 #include "types/BSIStateManagerModifier__BSIStateManagerStateListener.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_140bafbb0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -18,32 +19,14 @@ static_assert(sizeof(Struct_140bafbb0_tls) == 0x60, "Struct_140bafbb0_tls layout
 }
 
 extern "C" char DAT_141820b98[];
-extern "C" unsigned long DAT_14325a844;
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" void* hkbBehaviorGraph_getNodeClone_ce3b0(char* self, char* o);  // 140ace3b0
 extern "C" long long BSIStateManagerModifier_OnStateEntry(char* self, long long* a2, long long arStateMachine);  // 140bb2d60
 
 // sub_140bafbb0  name: BSIStateManagerModifier::BSIStateManagerStateListener::~BSIStateManagerStateListener  // src: GUESS (confidence: medium) (deleting dtor: resets vtable, flag bit 1 frees the object)
-BSIStateManagerModifier__BSIStateManagerStateListener* BSIStateManagerModifier__BSIStateManagerStateListener::Destruct_140bafbb0(char flags /* src: GUESS (medium) */) {
+BSIStateManagerModifier__BSIStateManagerStateListener* BSIStateManagerModifier__BSIStateManagerStateListener::Destruct_140bafbb0(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140bafbb0);
     (*(void**)this) = hkBaseObject_vftable;
-    if ((flags & 1) == 0)
-        return this;
-    // flag bit 4: free directly with the fixed 0x18 listener size
-    if ((flags & 4) != 0) {
-        crt_global_delete(this, 0x18);
-        return this;
-    }
-    uint16_t w = this->memSizeAndFlags;  // src: GUESS (medium)
-    unsigned int size;  // src: GUESS (medium)
-    // 0xFFFF in the stored field means "use the default listener size"
-    if (w == 0xFFFF)
-        size = 0x18;
-    else
-        size = w;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
-    hkMemoryAllocator* obj = tls->heap;  // src: GUESS (low)
-    obj->blockFree(this, size);
+    havok::FinishDelete(this, flags, 0x18);
     return this;
 }
 

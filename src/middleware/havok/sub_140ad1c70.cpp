@@ -5,29 +5,13 @@
 #include "types/hkbBehaviorGraph.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" void hkbBehaviorGraph_dtor_cb5a0(hkbBehaviorGraph* self);  // 140acb5a0
-extern "C" void crt_global_delete();  // 141177a80
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
-extern "C" unsigned int DAT_14325a844;
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" void* sub_140ad1c70(hkbBehaviorGraph* self, char deleteFlags /* src: GUESS (high) */) {
+extern "C" void* sub_140ad1c70(hkbBehaviorGraph* self, unsigned deleteFlags /* src: GUESS (high) */) throw(...) {
     hkbBehaviorGraph_dtor_cb5a0(self);
-    if (!(deleteFlags & 1))
-        return self;
-    if (deleteFlags & 4) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x130);
-        return self;
-    }
-    unsigned short memSize = self->memSizeAndFlags;
-    unsigned int allocSize;
-    if (memSize == 0xFFFF)
-        allocSize = 0x130;
-    else
-        allocSize = memSize;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, allocSize);
+    havok::FinishDelete(self, deleteFlags, 0x130);
     return self;
 }

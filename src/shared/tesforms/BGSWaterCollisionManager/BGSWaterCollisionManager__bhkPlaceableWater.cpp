@@ -13,6 +13,7 @@
 #include "types/BGSWaterCollisionManager__BGSWaterUpdateI.h"
 #include <string.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_1402f9440_this: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -116,9 +117,7 @@ struct Struct_140525e50_hitList {
 static_assert(sizeof(Struct_140525e50_hitList) == 0x18, "Struct_140525e50_hitList layout");
 }
 extern "C" void* vtbl_141820b98[];
-extern "C" uint32_t DAT_14325a844;
 extern "C" void BGSWaterCollisionManager_BGSWaterUpdateI_dtor(char* self);  // 140524ee0
-extern "C" void crt_global_delete(__int64 aw1);  // 141177a80
 namespace {
 struct BaseGuard {
     void* p;  // src: GUESS (low)
@@ -204,24 +203,13 @@ extern "C" BGSWaterCollisionManager__bhkPlaceableWater* BGSWaterCollisionManager
 
 // sub_1402f9440  name: BGSWaterCollisionManager::bhkPlaceableWater::`scalar deleting destructor'  // src: LE_MAP (??_GbhkPlaceableWater@BGSWaterCollisionManager@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSWaterCollisionManager::bhkPlaceableWater)
 // sub_1402f9440: Havok-derived scalar deleting destructor
-BGSWaterCollisionManager__bhkPlaceableWater* BGSWaterCollisionManager__bhkPlaceableWater::Destruct_1402f9440(unsigned int flags /* src: GUESS (medium) */) {
+BGSWaterCollisionManager__bhkPlaceableWater* BGSWaterCollisionManager__bhkPlaceableWater::Destruct_1402f9440(unsigned flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1402f9440);
     {
         BaseGuard g{(this)};  // src: GUESS (low)
         BGSWaterCollisionManager_BGSWaterUpdateI_dtor((char*)((Struct_1402f9440_this*)this)->unk20);
     }
-    if ((flags & 1) != 0) {
-        if ((flags & 4) != 0) {
-            reinterpret_cast<void (*)(void*, uint32_t)>(&crt_global_delete)(this, 0x70);
-            return this;
-        }
-        uint16_t storedSize = this->unk08;  // src: GUESS (medium)
-        // 0xFFFF marks an unset size; fall back to the default 0x70
-        uint32_t freeSize = (storedSize == 0xFFFF) ? 0x70 : storedSize;  // src: GUESS (medium)
-        hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
-        hkMemoryAllocator* router = tls->heap;  // src: GUESS (low)
-        router->blockFree(this, freeSize);
-    }
+    havok::FinishDelete(this, flags, 0x70);
     return this;
 }
 

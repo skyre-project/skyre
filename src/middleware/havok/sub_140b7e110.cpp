@@ -5,7 +5,7 @@
 
 extern "C" void hkpSimpleContactConstraintData_dtor_7ded0(hkpSimpleContactConstraintData* self);  // 140b7ded0
 
-extern "C" hkpSimpleContactConstraintData* sub_140b7e110(hkpSimpleContactConstraintData* self, unsigned flags) {
+extern "C" hkpSimpleContactConstraintData* sub_140b7e110(hkpSimpleContactConstraintData* self, unsigned flags) throw(...) {
     hkpSimpleContactConstraintData_dtor_7ded0(self);  // ~hkpSimpleContactConstraintData
     havok::FinishDelete(self, flags, 0x50);
     return self;

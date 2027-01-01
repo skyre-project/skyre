@@ -5,7 +5,7 @@
 
 extern "C" void hkpEntity_dtor_4a990(hkpEntity* self);  // 140b4a990: hkpEntity::~hkpEntity
 
-extern "C" hkpEntity* sub_140b4c440(hkpEntity* self, unsigned int flags) {
+extern "C" hkpEntity* sub_140b4c440(hkpEntity* self, unsigned flags) throw(...) {
     hkpEntity_dtor_4a990(self);
     return havok::FreeDestroyed(self, flags);
 }

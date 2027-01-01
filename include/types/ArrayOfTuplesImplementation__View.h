@@ -95,7 +95,7 @@ struct ArrayOfTuplesImplementation__View : public hkDataArrayImpl {
     unsigned char _pad_1C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ArrayOfTuplesImplementation* Destruct_140c5e480(char flags /* src: GUESS (medium) */); // sub_140c5e480
+    SKD_METHOD ArrayOfTuplesImplementation* Destruct_140c5e480(unsigned flags /* src: GUESS (medium) */); // sub_140c5e480
     SKD_METHOD unsigned int GetInvertedInnerFlag20();   // sub_140c61150
     SKD_METHOD void SetByteRange(const uint8_t* bytes /* src: GUESS (high) */, int count /* src: GUESS (high) */); // sub_140c62e70
     SKD_METHOD void SetFloatValues(const float* values /* src: GUESS (medium) */, int count /* src: GUESS (medium) */); // sub_140c62ef0

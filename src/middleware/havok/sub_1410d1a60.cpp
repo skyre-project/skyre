@@ -5,7 +5,7 @@
 
 extern "C" void hkbCharacterAddedInfo_dtor_d1400(hkbCharacterAddedInfo* self);  // 1410d1400: the destructor proper
 
-extern "C" hkbCharacterAddedInfo* sub_1410d1a60(hkbCharacterAddedInfo* self, unsigned int flags) {
+extern "C" hkbCharacterAddedInfo* sub_1410d1a60(hkbCharacterAddedInfo* self, unsigned flags) throw(...) {
     hkbCharacterAddedInfo_dtor_d1400(self);
     return havok::FreeDestroyed(self, flags);
 }

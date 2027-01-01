@@ -1,5 +1,6 @@
 // NiTriBasedGeomData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiTriBasedGeomData.h
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiGeometryData.h"
 #include "types/NiStream.h"
@@ -16,10 +17,7 @@ void NiTriBasedGeomData::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f1ee50);
     this->NiGeometryData::LoadBinary(stream);
     // iStr at +0x298 is used as a raw block; its fn pointer sits at +0x10 (not a vtable slot)
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
-    int count = 2;  // src: GUESS (medium)
-    int result = ((int (*)(void*, void*, int, int*, int))binStream->_readFn)(binStream, &this->triangles, 2, &count, 1);  // src: GUESS (medium)
-    *(int*)&binStream->_absoluteCurrentPos += result;
+    NiStreamLoadBinary(*stream, this->triangles);
     return;
 }
 
@@ -27,11 +25,7 @@ void NiTriBasedGeomData::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
 void NiTriBasedGeomData::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f1eed0);
     this->NiGeometryData::SaveBinary(kStream);
-    NiBinaryStream* oStr = kStream->oStr;  // src: GUESS (medium)
-    int count = 2;  // src: GUESS (low)
-    // slot +0x18 of oStr's vtable; passes the geometry's 0x68 field by address
-    int bytes = ((int (*)(void*, void*, int, int*, int))(oStr->_writeFn))(oStr, &this->triangles, 2, &count, 1);  // src: GUESS (low)
-    *(int*)&oStr->_absoluteCurrentPos += bytes;
+    NiStreamSaveBinary(*kStream, this->triangles);
     return;  // src: GUESS (low)
 }
 

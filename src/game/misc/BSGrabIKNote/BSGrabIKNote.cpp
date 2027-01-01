@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "types/Struct_140f8b410.h"
 #include "types/MemoryManager.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/BSAnimNote.h"
 #include "types/BSGrabIKNote.h"
@@ -41,22 +42,12 @@ struct NiObject;
 // module TLS +0x768
 // sub_140f8af40  name: BSGrabIKNote::LoadBinary  // src: FO4_PDB (BSGrabIKNote::LoadBinary, vttail_end sim 0.69)
 // sub_140f8af40: calls sub_140f8a600, then three stream writes (4-byte fields at a1+0x18/0x1C/0x20) accumulating counts into stream+8.
-int BSGrabIKNote::SaveBinary_140f8af40(NiStream* stream /* src: GUESS (high) */) {
+void BSGrabIKNote::SaveBinary_140f8af40(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f8af40);
     this->BSAnimNote::LoadBinary(stream);
-    NiBinaryStream* rawStream = stream->iStr;  // src: GUESS (medium) raw NiBinaryStream behind iStr, used through its vtable
-    int count = 4;  // in/out byte count for the write call (src: GUESS (low))
-    int written0 = ((int (*)(void*, char*, int, int*, int))rawStream->_readFn)(rawStream, (char*)&this->arm, 4, &count, 1);  // src: GUESS (medium)
-    count = 4;
-    *(int*)&rawStream->_absoluteCurrentPos += written0;
-    NiBinaryStream* rawStream2 = stream->iStr;  // src: GUESS (medium) second write goes through the same stream
-    int written1 = ((int (*)(void*, char*, int, int*, int))rawStream2->_readFn)(rawStream2, (char*)&this->gain, 4, &count, 1);  // src: GUESS (medium)
-    count = 4;
-    *(int*)&rawStream2->_absoluteCurrentPos += written1;
-    NiBinaryStream* rawStream3 = stream->iStr;  // src: GUESS (medium) third write goes through the same stream
-    int written2 = ((int (*)(void*, char*, int, int*, int))rawStream3->_readFn)(rawStream3, (char*)&this->state, 4, &count, 1);  // src: GUESS (medium)
-    *(int*)&rawStream3->_absoluteCurrentPos += written2;
-    return written2;  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, this->arm);  // src: GUESS (medium)
+    NiStreamLoadBinary(*stream, this->gain);  // src: GUESS (medium)
+    NiStreamLoadBinary(*stream, this->state);
 }
 
 // sub_140f8b010  name: BSGrabIKNote::RegisterStreamables  // src: FO4_PDB (BSGrabIKNote::RegisterStreamables, Diaphora best match (Equal assembly, ratio 1.000), agrees with candidate rank 1)
@@ -72,18 +63,9 @@ void BSGrabIKNote::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     NiStream* streamObj = stream;  // src: GUESS (medium)
     this->BSAnimNote::SaveBinary(stream);
     // Each field is written through the stream's write slot (+0x18), then the stream's counter at +8 is advanced.
-    NiBinaryStream* writer = streamObj->oStr;  // src: GUESS (medium)
-    int size = 4;  // src: GUESS (medium)
-    int written = (((int (*)(void*, void*, unsigned int, int*, int))writer->_writeFn))(writer, &this->arm, 4, &size, 1);  // src: GUESS (low)
-    size = 4;
-    *(int*)&writer->_absoluteCurrentPos += written;
-    writer = streamObj->oStr;
-    int written2 = (((int (*)(void*, void*, unsigned int, int*, int))writer->_writeFn))(writer, &this->gain, 4, &size, 1);  // src: GUESS (low)
-    size = 4;
-    *(int*)&writer->_absoluteCurrentPos += written2;
-    writer = streamObj->oStr;
-    int written3 = (((int (*)(void*, void*, unsigned int, int*, int))writer->_writeFn))(writer, &this->state, 4, &size, 1);  // src: GUESS (low)
-    *(int*)&writer->_absoluteCurrentPos += written3;
+    NiStreamSaveBinary(*streamObj, this->arm);  // src: GUESS (low)
+    NiStreamSaveBinary(*streamObj, this->gain);  // src: GUESS (low)
+    NiStreamSaveBinary(*streamObj, this->state);
     return;  // src: GUESS (low)
 }
 

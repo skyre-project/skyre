@@ -10,7 +10,7 @@
 // ---- external symbols (undecorated retail names) ---------------------------------------
 extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810: MM lazy init
 extern "C" void  operator_delete_sized(void*, unsigned long long);  // 1415a743c: sized operator delete thunk
-extern "C" unsigned DAT_14325a844;                            // TLS index of the scrap-heap block
+extern "C" unsigned long DAT_14325a844;                            // TLS index of the scrap-heap block
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void*, int);  // 140aa31a0: scrap heap: slow-path alloc
 extern "C" void  hkLifoAllocator_slowBlockFree(void*, void*, int);  // 140aa3430: scrap heap: slow-path free(lifo, p, size16)

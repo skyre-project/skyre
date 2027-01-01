@@ -4,10 +4,9 @@
 #include <windows.h>
 #include <emmintrin.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" void** __fastcall hkpWorldCinfo_dtor_d1c30(void** self);  // 1402d1c30
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
-extern "C" unsigned long DAT_14325a844;
 extern "C" void hkpWorldCinfo_ctor_4dfa0(void*);  // 140b4dfa0
 extern "C" char vtbl_141824020[];
 extern "C" char DAT_1420d176c;
@@ -15,29 +14,13 @@ extern "C" float DAT_1420d1780;
 
 // sub_1402d3a40  name: bhkWorldCinfo::~bhkWorldCinfo  // src: COMMONLIB (vtable slot 0x0: ~bhkWorldCinfo() override)
 // The scalar deleting destructor: ends the hkpWorldCinfo and gives the memory back, to the heap or to Havok's allocator.
-bhkWorldCinfo* bhkWorldCinfo::DeletingDtor(int flags /* src: GUESS (low) */) {
+bhkWorldCinfo* bhkWorldCinfo::DeletingDtor(unsigned flags /* src: GUESS (low) */) noexcept {
     SKD_FN(1402d3a40);
     bhkWorldCinfo* self /* src: GUESS (medium) */ = this;
-    try {
-        // hkpWorldCinfo::ReleaseMembers
-        hkpWorldCinfo_dtor_d1c30((void**)self);  // src: GUESS (low)
-        // bit 0 gates the whole dispatch
-        if ((flags & 1) == 0)
-            return self;  // src: GUESS (low)
-        // bit 2 selects the direct path
-        if ((flags & 4) != 0) {
-            crt_global_delete(self, 0x100);
-            return self;  // src: GUESS (low)
-        }
-        unsigned short storedId = self->memSizeAndFlags;  // src: GUESS (low)
-        // 0xFFFF is a sentinel mapped to 0x100
-        unsigned int priority = (storedId == 0xFFFF) ? 0x100u : (unsigned int)storedId;  // src: GUESS (low)
-        char* handler = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low)
-        (*(void (**)(void*, void*, unsigned int))(*(char**)handler + 0x10))(handler, self, priority);
-        return self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // hkpWorldCinfo::ReleaseMembers
+    hkpWorldCinfo_dtor_d1c30((void**)self);  // src: GUESS (low)
+    havok::FinishDelete(this, flags, 0x100);
+    return self;
 }
 
 // sub_141048aa0  name: bhkWorldCinfo::bhkWorldCinfo  // src: GUESS (confidence: high) (base ctor call, vtable store, then default gravity -9.81 and tuning fields; returns self)

@@ -1,13 +1,7 @@
 // name: bnet::OwnedPointer::~OwnedPointer_1413b13f0  // src: GUESS (confidence: high) (calls the stored deleter with the object and clears it)
-extern "C" void* sub_1413b13f0(void** ownedSlot /* src: GUESS (medium) */) noexcept {
-    {
-        void* result = ownedSlot[1];
-        if (result) {
-            result = ((void* (*)(void*))result)(ownedSlot[0]);
-            ownedSlot[0] = 0;
-        } else {
-            ownedSlot[0] = 0;
-        }
-        return result;
-    }
+// sub_1413b13f0: an owned pointer lets go: its deleter gets the object, and the pointer to it is cleared.
+#include "bnet_containers.h"
+
+extern "C" void sub_1413b13f0(bnet::OwnedPointer* self) noexcept {
+    self->Reset();
 }

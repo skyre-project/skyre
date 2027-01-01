@@ -2,6 +2,7 @@
 // Layout: types/BSTreadTransfInterpolator.h
 #include "mem_context.h"
 #include "types/NiFloatData.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
@@ -165,10 +166,7 @@ unsigned int BSTreadTransfInterpolator::Accept(NiStream* visitor /* src: GUESS (
 void BSTreadTransfInterpolator::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f8ca60);
     NiKeyBasedInterpolator_SaveBinary();
-    NiBinaryStream* oStrObj = stream->oStr;  // src: GUESS (medium)
-    int size = 4;  // src: GUESS (low)
-    // Write a 4-byte value from this->unk20 through the output stream's vtable (slot 3).
-    *(int*)&oStrObj->_absoluteCurrentPos += (((int (*)(char*, char*, int, int*, int))oStrObj->_writeFn))((char*)oStrObj, (char*)&this->numLinks, 4, &size, 1);
+    NiStreamSaveBinary(*stream, this->numLinks);
     // Per record: NiStream::SaveFixedString on the +0x40 field, then NiAnimation::SaveBinary on two sub-objects.
     for (unsigned i = 0; i < this->numLinks; i++) {
         stream->SaveFixedString((long long*)((char*)((Struct_140f8ca60_links*)this->links)->name + 0x48 * (size_t)i));

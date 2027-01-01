@@ -22,8 +22,8 @@ struct NiBound {
     SKD_METHOD void Update(float* in /* src: GUESS (medium) */, float* matrix /* src: GUESS (medium) */); // sub_140efcf20
     static SKD_METHOD bool TestIntersect(float tMax /* src: GUESS (low) */, float* posA /* src: GUESS (medium) */, float* velA /* src: GUESS (medium) */, float* posB /* src: GUESS (medium) */, float* velB /* src: GUESS (medium) */); // sub_140efee60
     static SKD_METHOD bool FindIntersect(float dt, const float* sphereA, void* velA__p, const float* sphereB, void* velB__p, float* outTime, void* outPoint__p, bool calcNormals, void* outNormalA__p, void* outNormalB__p); // sub_140efefc0
-    SKD_METHOD int LoadBinary(NiStream* kStream /* name src: FO4_PDB */); // sub_140eff4a0
-    SKD_METHOD int SaveBinary(NiStream* kStream /* name src: FO4_PDB */); // sub_140eff500
+    SKD_METHOD void LoadBinary(NiStream* kStream /* name src: FO4_PDB */); // sub_140eff4a0
+    SKD_METHOD void SaveBinary(NiStream* kStream /* name src: FO4_PDB */); // sub_140eff500
     SKD_METHOD void ComputeFromData(int n /* src: GUESS (high) */, float* p /* src: GUESS (high) */); // sub_140efe640
     SKD_METHOD __int64 ComputeMinimalBound(void* src__p); // sub_140efede0
 };

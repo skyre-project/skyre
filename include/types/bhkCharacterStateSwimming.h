@@ -9,7 +9,7 @@
 struct bhkCharacterController;  // classhdr: method type
 struct bhkCharacterStateSwimming {
     SKD_METHOD void Update(bhkCharacterController* controller /* src: GUESS (medium) */); // sub_1410c88b0
-    SKD_METHOD __int64 Destruct_1410c8b50(char flags /* src: GUESS (medium) */); // sub_1410c8b50
+    __declspec(noinline) __int64 Destruct_1410c8b50(unsigned flags /* src: GUESS (medium) */) noexcept; // sub_1410c8b50
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* unk00;                             // 00

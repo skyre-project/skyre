@@ -5,24 +5,13 @@
 #include <windows.h>
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" void hkStdioStreamReader_dtor_ace50(void* self);  // 140aace50
-extern "C" void crt_global_delete();  // 141177a80
-extern "C" DWORD DAT_14325a844;
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" hkStdioStreamReader* sub_140aacfd0(hkStdioStreamReader* self, char flags) {
+extern "C" hkStdioStreamReader* sub_140aacfd0(hkStdioStreamReader* self, unsigned flags) throw(...) {
     hkStdioStreamReader_dtor_ace50(self);
-    if (!(flags & 1))
-        return self;
-    if (flags & 4) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x28);
-        return self;
-    }
-    unsigned short w = self->memSizeAndFlags;
-    unsigned int allocSize = (w == 0xFFFF) ? 0x28u : (unsigned int)w;
-    hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = value->heap;
-    obj->blockFree(self, allocSize);
+    havok::FinishDelete(self, flags, 0x28);
     return self;
 }

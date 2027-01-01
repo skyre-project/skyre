@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141091110: calls sub_140ee51a0(a2), vfunc+0x20 on a1, then a2->0x298 fnptr+0x10 with (4 bytes at a1+0x10, count 4), accumulates result into obj+8.
 #include "types/hkConstraintCinfo.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 
@@ -15,12 +16,8 @@ static_assert(sizeof(Struct_141091110_a1) == 0x18, "Struct_141091110_a1 layout")
 }
 extern "C" unsigned NiStream_ReadMultipleLinkIDs(NiStream* self);  // 140ee51a0
 
-extern "C" int sub_141091110(Struct_141091110_a1* self /* src: GUESS (medium) */, NiStream* stream) {
+extern "C" void sub_141091110(Struct_141091110_a1* self /* src: GUESS (medium) */, NiStream* stream) {
     NiStream_ReadMultipleLinkIDs(stream);
     ((hkConstraintCinfo*)self)->CreateData();
-    NiBinaryStream* text = stream->iStr;
-    int componentSize = 4;
-    int r = (((int (*)(char*, char*, unsigned int, int*, int))text->_readFn))((char*)text, (char*)&self->unk10, 4, &componentSize, 1);
-    *(int*)&text->_absoluteCurrentPos += r;
-    return r;
+    NiStreamLoadBinary(*stream, (unsigned int*)(&self->unk10), 1);
 }

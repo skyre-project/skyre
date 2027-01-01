@@ -2,6 +2,7 @@
 // sub_1410947f0: read hkArray<int32> from stream at a1+0x298
 // Allocator DAT_1420bce08 called through ONE dereference (vtable = qword at the symbol), as retail.
 #include "mem_context.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/NiStream.h"
@@ -39,11 +40,7 @@ extern "C" __int64 sub_1410947f0(NiStream* self /* src: GUESS (high) */, ArrData
     AutoMemContext scope(MC_HAVOK_SYSTEM);  // src: GUESS (medium)
     int i = 0;  // src: GUESS (medium)
     int count = 0;  // src: GUESS (medium)
-    NiBinaryStream* stream = self->iStr;  // src: GUESS (medium)
-    int elemSize = 4;  // src: GUESS (medium)
-    // read element count via the stream's read callback (_readFn at +0x10)
-    *(int*)&stream->_absoluteCurrentPos += ((int(__fastcall*)(char*, int*, __int64, int*, int))stream->_readFn)(
-        (char*)stream, &count, 4, &elemSize, 1);
+    NiStreamLoadBinary(*self, count);
 
     arr->size = 0;
     int cap = arr->capacityAndFlags;  // src: GUESS (medium)
@@ -64,10 +61,7 @@ extern "C" __int64 sub_1410947f0(NiStream* self /* src: GUESS (high) */, ArrData
     if (count > 0) {
         do {
             char* dst = (char*)&((Struct_1410947f0_data_el*)arr->data)[(int64_t)i];  // src: GUESS (medium)
-            NiBinaryStream* loopStream = self->iStr;  // src: GUESS (medium)
-            elemSize = 4;
-            *(int*)&loopStream->_absoluteCurrentPos += ((int(__fastcall*)(char*, char*, __int64, int*, int))loopStream->_readFn)(
-                (char*)loopStream, dst, 4, &elemSize, 1);
+            NiStreamLoadBinary(*self, (unsigned int*)dst, 1);
             ++i;
         } while (i < count);
     }

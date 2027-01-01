@@ -3,7 +3,7 @@
 #include "types/hkpShape.h"
 #include "havok_b_delete.h"
 
-extern "C" hkpShape* sub_1402f97c0(hkpShape* self, unsigned flags) {
+extern "C" hkpShape* sub_1402f97c0(hkpShape* self, unsigned flags) noexcept {
     havok::ResetToBaseObject(self);
     havok::FinishDelete(self, flags, 0x20);
     return self;

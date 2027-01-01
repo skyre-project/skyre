@@ -4,22 +4,12 @@
 #include "types/hkXmlTagfileReader.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" char DAT_141820b98[];
-extern "C" unsigned long DAT_14325a844;
-extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" hkXmlTagfileReader* sub_140c2bd10(hkXmlTagfileReader* reader /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+extern "C" hkXmlTagfileReader* sub_140c2bd10(hkXmlTagfileReader* reader /* src: GUESS (high) */, unsigned deleteFlags /* src: GUESS (high) */) throw(...) {
     *(void**)reader = hkBaseObject_vftable;
-    if ((deleteFlags & 1) == 0)
-        return reader;
-    if ((deleteFlags & 4) != 0) {
-        ((void (*)(void*, int))crt_global_delete)(reader, 0x10);
-        return reader;
-    }
-    unsigned short w = reader->memSizeAndFlags;
-    unsigned v = (w == 0xFFFF) ? 0x10u : (unsigned)w;
-    hkMemoryAllocator* obj = (hkMemoryAllocator*)(((void**)TlsGetValue(hkMemoryRouter_s_memoryRouter))[0xB]);
-    obj->blockFree(reader, v);
+    havok::FinishDelete(reader, deleteFlags, 0x10);
     return reader;
 }

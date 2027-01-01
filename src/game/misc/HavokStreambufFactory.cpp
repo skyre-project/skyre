@@ -16,40 +16,21 @@ struct Struct_1403ff190_tls {
 };
 static_assert(sizeof(Struct_1403ff190_tls) == 0x60, "Struct_1403ff190_tls layout");
 }
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" char DAT_141820b98[];
-extern "C" unsigned int DAT_14325a844;
 struct BSFile;
 extern "C" char DAT_141866cd8[];
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 struct MemoryManager;
 
 // sub_1403fe6b0  name: HavokStreambufFactory::~HavokStreambufFactory  // src: FNV_XBOX_PDB (vtable slot 0x0 of HavokStreambufFactory, by order between named slots)
 // hkBaseObject ctor/scalar-deleting dtor: set vftable, optional free via TLS allocator (sub_1403fe6b0)
-HavokStreambufFactory* HavokStreambufFactory::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+HavokStreambufFactory* HavokStreambufFactory::DeletingDtor(unsigned flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1403fe6b0);
-    try {
-        (*(void**)(this)) = hkBaseObject_vftable;
-        if ((flags & 1) == 0)
-            return this;
-        if ((flags & 4) != 0) {
-            crt_global_delete(this, 0x10);
-            return this;
-        }
-        uint16_t sizeField = this->memSizeAndFlags;  // src: GUESS (medium)
-        unsigned int allocSize;  // src: GUESS (medium)
-        if (sizeField == 0xFFFF)
-            allocSize = 0x10;
-        else
-            allocSize = sizeField;
-        // per-thread allocator pointer lives in the TLS block
-        hkMemoryAllocator* allocator = (hkMemoryAllocator*)*(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium)
-        allocator->blockFree(this, allocSize);
-        return this;
-    } catch (...) {
-        throw;
-    }
+    (*(void**)(this)) = hkBaseObject_vftable;
+    havok::FinishDelete(this, flags, 0x10);
+    return this;
 }
 
 // sub_1403ff190  name: HavokStreambufFactory::openWriter  // src: LE_MAP (?openWriter@HavokStreambufFactory@@UAEPAVhkStreamWriter@@PBD@Z, matched by vtable slot 0x4 of HavokStreambufFactory; was: HavokStreambufFactory::openWriter (src: FNV_XBOX_PDB))

@@ -1,6 +1,7 @@
 // NiParticleSystem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiParticleSystem.h
 #include "mem_context.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiParticles.h"
 #include "types/NiStream.h"
@@ -343,11 +344,8 @@ struct NiParticleSystem;
 unsigned NiParticleSystem::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f98f50);
     char readFlag;  // src: GUESS (medium) out-byte written by the stream read callback
-    int readCount;  // src: GUESS (medium) in/out count passed to the stream read callback
     NiParticles_LoadBinary(this, stream);
-    NiBinaryStream* binaryStream = stream->iStr;  // src: GUESS (medium)
-    readCount = 1;
-    *(int*)&binaryStream->_absoluteCurrentPos += ((int (*)(char*, char*, int, int*, int))(binaryStream->_readFn))((char*)binaryStream, &readFlag, 1, &readCount, 1);
+    NiStreamLoadBinary(*stream, readFlag);
     this->isWorldspace = readFlag != 0;
     if (readFlag)
         NiTransform_MakeIdentity(&this->world);
@@ -456,12 +454,10 @@ char NiParticleSystem::RegisterStreamables(NiStream* kStream /* name src: FO4_PD
 void NiParticleSystem::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f992c0);
     NiParticles_SaveBinary((NiParticles*)this, stream);
-    NiBinaryStream* oStream = stream->oStr;  // src: GUESS (medium)
     char worldspaceByte = *(char*)&this->isWorldspace;  // src: GUESS (high)
     int elemSize = 1;  // src: GUESS (medium)
-    int bytesWritten1 = ((int (*)(void*, char*, int, int*, int))oStream->_writeFn)(oStream, &worldspaceByte, 1, &elemSize, 1);  // src: GUESS (low)
+    NiStreamSaveBinary(*stream, worldspaceByte);  // src: GUESS (low)
     elemSize = 4;
-    *(int*)&oStream->_absoluteCurrentPos += bytesWritten1;
     NiBinaryStream* oStreamDword = stream->oStr;  // src: GUESS (medium)
     int dwordValue = this->modifierList.numItems;  // src: GUESS (medium)
     s64 written = ((long long (*)(void*, int*, int, int*, int))oStreamDword->_writeFn)(oStreamDword, &dwordValue, 4, &elemSize, 1);  // src: GUESS (confidence: low) (read off the code: written -> s64)

@@ -10,7 +10,7 @@
 struct NiStream;  // classhdr: method type
 struct NiTCBRotKey {
     static SKD_METHOD void* CreateFromStream(NiStream* self /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_140f95cd0
-    SKD_METHOD int LoadBinary(NiStream* ctx /* src: GUESS (low) */); // sub_140f95e50
+    SKD_METHOD void LoadBinary(NiStream* ctx /* src: GUESS (low) */); // sub_140f95e50
     static SKD_METHOD void SaveToStream(NiStream* self /* src: GUESS (high) */, void* record__p, unsigned int count /* src: GUESS (high) */); // sub_140f95f10
     static SKD_METHOD int SaveBinary(NiStream* selfPtr /* src: GUESS (medium) */, void* input /* src: GUESS (low) */); // sub_140f96010
     static SKD_METHOD void* CreateArray(unsigned int n); // sub_140f96110

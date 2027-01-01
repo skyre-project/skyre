@@ -18,6 +18,7 @@
 #include <windows.h>
 #include "types/BSSynchronizedClipGenerator.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_14054e8c0_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -118,10 +119,8 @@ extern "C" int DAT_143204850;
 extern "C" void* DAT_143242650;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" void crt_global_delete(__int64 aw1, unsigned int sz);  // 141177a80
 extern "C" void* vtbl_1418ea810;
 extern "C" void* vtbl_141820b98;
-extern "C" unsigned int DAT_14325a844;
 namespace {
 struct RefGuard {
     char* p;
@@ -550,7 +549,7 @@ void BGSSynchronizedAnimationInstance::removeCharacterFromSceneImpl() {
 
 // sub_140551850  name: BGSSynchronizedAnimationInstance::`scalar deleting destructor'  // src: LE_MAP (??_GBGSSynchronizedAnimationInstance@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSSynchronizedAnimationInstance)
 // sub_140551850: BGSSynchronizedAnimationInstance scalar deleting destructor.
-BGSSynchronizedAnimationInstance* BGSSynchronizedAnimationInstance::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+BGSSynchronizedAnimationInstance* BGSSynchronizedAnimationInstance::DeletingDtor(unsigned flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140551850);
     {
         HkBase* base = (HkBase*)this;  // src: GUESS (medium)
@@ -599,18 +598,7 @@ BGSSynchronizedAnimationInstance* BGSSynchronizedAnimationInstance::DeletingDtor
 
         base->~HkBase();
     }
-
-    if (flags & 1) {
-        if (flags & 4) {
-            crt_global_delete((__int64)this, 0xA0);
-        } else {
-            uint16_t memSize = this->unk08;  // src: GUESS (medium)
-            unsigned int sz = (memSize == 0xFFFF) ? 0xA0 : memSize;  // src: GUESS (medium)
-            hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
-            hkMemoryAllocator* alloc = tls->heap;  // src: GUESS (medium)
-            alloc->blockFree(this, sz);
-        }
-    }
+    havok::FinishDelete(this, flags, 0xa0);
     return this;
 }
 

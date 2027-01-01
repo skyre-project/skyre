@@ -7,6 +7,7 @@
 #include "types/NiInterpolator.h"
 #include "types/NiPoint3InterpController.h"
 #include "types/BSLightingShaderPropertyColorController.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include <stddef.h>
@@ -131,11 +132,7 @@ NiObject* BSLightingShaderPropertyColorController::CreateClone(void* kCloning /*
 void BSLightingShaderPropertyColorController::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(14157b6c0);
     NiPoint3InterpController_LoadBinary((char*)this, (char*)kStream);
-    NiBinaryStream* iStr = kStream->iStr;
-    int count = 4;  // src: GUESS (low)
-    // _readFn sits at +0x10 of the stream; call it through the raw slot
-    int processed = ((int (*)(void*, void*, int, int*, int))iStr->_readFn)(iStr, &this->type, 4, &count, 1);  // src: GUESS (low)
-    *(int*)&iStr->_absoluteCurrentPos += processed;
+    NiStreamLoadBinary(*kStream, this->type);
     return;  // src: GUESS (low)
 }
 
@@ -145,11 +142,8 @@ void BSLightingShaderPropertyColorController::SaveBinary(NiStream* request__p /*
     SKD_FN(14157b740);
     NiStream* request = request__p;
     NiPoint3InterpController_SaveBinary((char*)this, (char*)request);
-    NiBinaryStream* handler = request->oStr;  // src: GUESS (low)
-    int requestSize = 4;  // src: GUESS (medium)
     // Pass the object's unk50 field by address; the callee writes the 4-byte value here.
-    int written = ((int (*)(void*, void*, int, int*, int))(handler->_writeFn))(handler, &this->type, 4, &requestSize, 1);  // src: GUESS (medium)
-    *(int*)&handler->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*request, this->type);
     return;  // src: GUESS (low)
 }
 

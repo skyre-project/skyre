@@ -5,7 +5,7 @@
 
 extern "C" void hkOstream_dtor_aeed0(hkOstream* self);  // 140aaeed0
 
-extern "C" hkOstream* sub_140aaf720(hkOstream* self, unsigned flags) {
+extern "C" hkOstream* sub_140aaf720(hkOstream* self, unsigned flags) throw(...) {
     hkOstream_dtor_aeed0(self);  // ~hkOstream
     havok::FinishDelete(self, flags, 0x18);
     return self;

@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiObject.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysModifier.h"
@@ -245,29 +246,12 @@ void BSPSysSimpleColorModifier::LoadBinary(NiStream* kStream /* name src: FO4_PD
     SKD_FN(14157ceb0);
     // base class LoadBinary first, then this class's float fields
     this->NiPSysModifier::LoadBinary(kStream);
-    NiBinaryStream* ioStr = kStream->iStr;  // src: GUESS (medium)
-    int xferSize = 4;  // src: GUESS (medium)
-    int written = ((XferFn)ioStr->_readFn)(ioStr, &this->fadeInPct, 4, &xferSize, 1);  // src: GUESS (medium)
-    xferSize = 4;
-    *(int*)&ioStr->_absoluteCurrentPos += written;
-    NiBinaryStream* ioStr2 = kStream->iStr;  // src: GUESS (medium)
-    int written2 = ((XferFn)ioStr2->_readFn)(ioStr2, &this->fadeOutPct, 4, &xferSize, 1);  // src: GUESS (medium)
-    xferSize = 4;
-    *(int*)&ioStr2->_absoluteCurrentPos += written2;
-    NiBinaryStream* ioStr3 = kStream->iStr;  // src: GUESS (medium)
-    int written3 = ((XferFn)ioStr3->_readFn)(ioStr3, &this->color1EndPct, 4, &xferSize, 1);  // src: GUESS (medium)
-    xferSize = 4;
-    *(int*)&ioStr3->_absoluteCurrentPos += written3;
-    NiBinaryStream* ioStr4 = kStream->iStr;  // src: GUESS (medium)
-    int written4 = ((XferFn)ioStr4->_readFn)(ioStr4, &this->color2StartPct, 4, &xferSize, 1);  // src: GUESS (medium)
-    xferSize = 4;
-    *(int*)&ioStr4->_absoluteCurrentPos += written4;
-    NiBinaryStream* ioStr5 = kStream->iStr;  // src: GUESS (medium)
-    int written5 = ((XferFn)ioStr5->_readFn)(ioStr5, &this->color2EndPct, 4, &xferSize, 1);  // src: GUESS (medium)
-    xferSize = 4;
-    *(int*)&ioStr5->_absoluteCurrentPos += written5;
-    NiBinaryStream* ioStr6 = kStream->iStr;  // src: GUESS (medium)
-    *(int*)&ioStr6->_absoluteCurrentPos += ((XferFn)ioStr6->_readFn)(ioStr6, &this->color3StartPct, 4, &xferSize, 1);
+    NiStreamLoadBinary(*kStream, this->fadeInPct);  // src: GUESS (medium)
+    NiStreamLoadBinary(*kStream, this->fadeOutPct);  // src: GUESS (medium)
+    NiStreamLoadBinary(*kStream, this->color1EndPct);  // src: GUESS (medium)
+    NiStreamLoadBinary(*kStream, this->color2StartPct);  // src: GUESS (medium)
+    NiStreamLoadBinary(*kStream, this->color2EndPct);  // src: GUESS (medium)
+    NiStreamLoadBinary(*kStream, this->color3StartPct);
     NiColorA_LoadBinary_f31c0(&this->color1, kStream);
     NiColorA_LoadBinary_f31c0(&this->color2, kStream);
     return (void)(NiColorA_LoadBinary_f31c0(&this->color3, kStream));

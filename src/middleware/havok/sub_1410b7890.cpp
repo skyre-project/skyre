@@ -4,9 +4,9 @@
 #include "types/hkpHingeLimitsData.h"
 extern "C" void sub_1410b7890(havok::ConstraintCinfo<hkpHingeLimitsData>* self, NiStream* stream) {
     const auto& atoms = self->data->atoms;
-    havok::WriteField(stream, &atoms.rotations.rotationA);
-    havok::WriteField(stream, &atoms.rotations.rotationB);
-    havok::WriteField(stream, &atoms.angLimit.minAngle);
-    havok::WriteField(stream, &atoms.angLimit.maxAngle);
+    NiStreamSaveBinary(*stream, atoms.rotations.rotationA);
+    NiStreamSaveBinary(*stream, atoms.rotations.rotationB);
+    NiStreamSaveBinary(*stream, atoms.angLimit.minAngle);
+    NiStreamSaveBinary(*stream, atoms.angLimit.maxAngle);
     hkConstraintCinfo_SaveBinary(self, stream);
 }

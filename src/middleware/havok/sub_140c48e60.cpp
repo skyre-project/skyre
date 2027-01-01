@@ -5,7 +5,7 @@
 
 extern "C" void hkxSparselyAnimatedBool_dtor_48050(hkxSparselyAnimatedBool* self);  // 140c48050
 
-extern "C" hkxSparselyAnimatedBool* sub_140c48e60(hkxSparselyAnimatedBool* self, unsigned flags) {
+extern "C" hkxSparselyAnimatedBool* sub_140c48e60(hkxSparselyAnimatedBool* self, unsigned flags) throw(...) {
     hkxSparselyAnimatedBool_dtor_48050(self);  // the destructor proper
     havok::FinishDelete(self, flags, 0x30);
     return self;

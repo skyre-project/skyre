@@ -2,6 +2,7 @@
 // Layout: types/BSLagBoneController.h
 #include "mem_context.h"
 #include "mem_context.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/BSLagBoneController.h"
@@ -181,18 +182,9 @@ void BSLagBoneController::SaveBinary(NiStream* arStream /* name src: FO4_PDB */)
     NiStream* obj = arStream;  // src: GUESS (medium)
     this->NiTimeController::SaveBinary(arStream);
     // Each field is written through the stream's write slot (+0x18); the stream's running byte count sits at +8.
-    NiBinaryStream* writer = obj->oStr;  // src: GUESS (low)
-    int size = 4;  // src: GUESS (low)
-    int result1 = (((int (*)(void*, void*, unsigned long long, int*, int))writer->_writeFn))(writer, &this->linVelocity, 4, &size, 1);  // src: GUESS (low)
-    size = 4;
-    *(int*)&writer->_absoluteCurrentPos += result1;
-    NiBinaryStream* writer2 = obj->oStr;  // src: GUESS (low)
-    int result2 = (((int (*)(void*, void*, unsigned long long, int*, int))writer2->_writeFn))(writer2, &this->rotVelocity, 4, &size, 1);  // src: GUESS (low)
-    size = 4;
-    *(int*)&writer2->_absoluteCurrentPos += result2;
-    NiBinaryStream* writer3 = obj->oStr;  // src: GUESS (low)
-    int result3 = (((int (*)(void*, void*, unsigned long long, int*, int))writer3->_writeFn))(writer3, &this->maxDistance, 4, &size, 1);  // src: GUESS (low)
-    *(int*)&writer3->_absoluteCurrentPos += result3;
+    NiStreamSaveBinary(*obj, this->linVelocity);  // src: GUESS (low)
+    NiStreamSaveBinary(*obj, this->rotVelocity);  // src: GUESS (low)
+    NiStreamSaveBinary(*obj, this->maxDistance);
     return;  // src: GUESS (low)
 }
 

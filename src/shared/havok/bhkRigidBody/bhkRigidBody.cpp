@@ -20,6 +20,7 @@
 #include "types/TES.h"
 #include <intrin.h>
 #include <math.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/bhkEntity.h"
 #include "types/NiStream.h"
@@ -661,11 +662,9 @@ bhkRigidBody* bhkRigidBody::DeletingDtor(unsigned int deleteFlags /* src: GUESS 
 
 // sub_1410568d0  name: bhkRigidBody::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
 // sub_1410568d0: vtable-dispatched record init with float clamps, 16-bit state write, and conditional tail call.
-void* bhkRigidBody::LoadBinary_1410568d0(NiStream* stream) {
+void bhkRigidBody::LoadBinary_1410568d0(NiStream* stream) {
     SKD_FN(1410568d0);
     char slotFlag;  // src: GUESS (low) out-param of vtbl slot 0x2F
-    int count;  // src: GUESS (medium) record count passed to stream read
-    int size;  // src: GUESS (low) byte size passed to stream read
     this->LoadBinary_141083110(stream);
     bhkRigidBodyCinfo* record = (bhkRigidBodyCinfo*)this->CreateCinfo((bool*)&slotFlag);  // src: GUESS (medium)
     if (stream->sourceIsLittleEndian != 1)
@@ -698,24 +697,16 @@ void* bhkRigidBody::LoadBinary_1410568d0(NiStream* stream) {
         }
     }
     NiStream_ReadMultipleLinkIDs(stream);
-    NiBinaryStream* io = stream->iStr;  // src: GUESS (medium) stream I/O object
-    void* ret;  // src: GUESS (low) return value
     if (stream->header.version >= 0x4Cu) {
-        count = 2;
-        unsigned bytesRead = ((unsigned (*)(void*, void*, int, int*, int))io->_readFn)(io, &this->world, 2, &count, 1);  // src: GUESS (medium)
-        *(int*)&io->_absoluteCurrentPos += (int)bytesRead;
-        ret = (void*)(uintptr_t)bytesRead;
+        NiStreamLoadBinary(*stream, *(unsigned short*)&this->world);
     } else {
-        count = 0;
-        size = 4;
-        *(int*)&io->_absoluteCurrentPos += (int)((unsigned (*)(void*, int*, int, int*, int))io->_readFn)(io, &count, 4, &size, 1);
-        ret = (void*)(uintptr_t)(unsigned short)count;
-        *(short*)&this->world = count;
+        int filterInfo = 0;  // src: GUESS (medium)
+        NiStreamLoadBinary(*stream, filterInfo);
+        *(unsigned short*)&this->world = (unsigned short)filterInfo;
     }
     ((Struct_1410568d0_this*)this)->unk22 = 0;
     if (stream->header.version < 0x2Fu)
-        return bhkRigidBody_ApplyScale(record, kFloat_0p1);
-    return ret;  // src: GUESS (low)
+        bhkRigidBody_ApplyScale(record, kFloat_0p1);
 }
 
 // sub_141056a60  name: bhkRigidBody::LinkObject  // src: COMMONLIB (vtable slot 0x19: void LinkObject(NiStream& a_stream) override)
@@ -776,25 +767,18 @@ unsigned int bhkRigidBody::RegisterStreamables_141056b40(NiStream* stream /* src
 void bhkRigidBody::SaveBinary(NiStream* stream) {
     SKD_FN(141056bc0);
     char stateBuf;  // src: GUESS (low)
-    int ioSize;  // src: GUESS (low)
     int count;  // src: GUESS (medium)
     long long cleanupHandle = this->CreateCinfo((bool*)&stateBuf);
     long long savedHandle = cleanupHandle;
     if (stream->saveLittleEndian != 1)
         bhkRigidBody_EndianSwap((char*)cleanupHandle);
     this->bhkEntity::SaveBinary(stream);
-    NiBinaryStream* outStr = stream->oStr;  // src: GUESS (medium)
     count = this->constraints.size;
-    ioSize = 4;
-    *(int*)&outStr->_absoluteCurrentPos += (((int (*)(void*, int*, int, int*, int))outStr->_writeFn))(outStr, &count, 4, &ioSize, 1);
+    NiStreamSaveBinary(*stream, count);
     unsigned childIndex = 0;  // src: GUESS (high)
     for (; childIndex < this->constraints.size; childIndex = childIndex + 1)
         stream->SaveLinkID((NiObject*)(this->constraints.items[childIndex]));
-    NiBinaryStream* outStrTrailer = stream->oStr;  // src: GUESS (medium)
-    ioSize = 2;
-    // &this->world is the field address at +0x20 that the record is written from
-    long long bytesWritten = (((long long (*)(void*, void*, int, int*, int))outStrTrailer->_writeFn))(outStrTrailer, &this->world, 2, &ioSize, 1);  // src: GUESS (medium)
-    *(int*)&outStrTrailer->_absoluteCurrentPos += (int)bytesWritten;
+    NiStreamSaveBinary(*stream, (const unsigned short*)(&this->world), 1);
     if (stream->saveLittleEndian != 1)
         return (void)(bhkRigidBody_EndianSwap((char*)savedHandle));
     return;  // src: GUESS (low)

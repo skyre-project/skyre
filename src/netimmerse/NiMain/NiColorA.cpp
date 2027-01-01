@@ -1,6 +1,7 @@
 // NiColorA: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiColorA.h
 #include "types/NiColorA.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include <windows.h>
@@ -12,8 +13,7 @@ struct Opaque_140ef33a0_buffer;
 namespace {
 // one four-byte value read from a binary stream, the position moved by what the read function returns
 inline void BinaryRead_140ef31c0(NiBinaryStream* stream, float* value) {
-    int size = 4;
-    *(int*)&stream->_absoluteCurrentPos += ((int (*)(NiBinaryStream*, void*, long long, int*, int))stream->_readFn)(stream, value, 4, &size, 1);
+    NiStreamLoadBinary(*stream, (unsigned int*)value, 1);
 }
 }
 
@@ -31,34 +31,18 @@ void NiColorA::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
 
 // sub_140ef32b0  name: NiColorA::SaveBinary  // src: LE_MAP (?SaveBinary@NiColorA@@QAEXAAVNiStream@@@Z, grow rv6 G1)
 // sub_140ef32b0: four 4-byte stream reads from a1 via a2->stream vfunc+0x18, accumulating counts into stream+8.
-int NiColorA::SaveBinary(NiStream* niStream /* src: GUESS (medium) */) {
+void NiColorA::SaveBinary(NiStream* niStream /* src: GUESS (medium) */) {
     SKD_FN(140ef32b0);
     char* buffer /* src: GUESS (medium) */ = (char*)this;
-    NiBinaryStream* stream;  // src: GUESS (medium) -- oStr, used as NiBinaryStream with byte offsets
-    int count;  // src: GUESS (medium) -- in/out byte count passed to the read vfunc
-    int bytesRead;  // src: GUESS (medium) -- bytes returned by each read
 
     // oStr is read fresh before each call; the read vfunc may change the stream state
-    stream = niStream->oStr;
-    count = 4;
-    bytesRead = (((StreamRW_t)stream->_writeFn))(stream, buffer, 4, &count, 1);
-    count = 4;
-    *(int*)&stream->_absoluteCurrentPos += bytesRead;
+    NiStreamSaveBinary(*niStream, (const unsigned int*)buffer, 1);
 
-    stream = niStream->oStr;
-    bytesRead = (((StreamRW_t)stream->_writeFn))(stream, buffer + 4, 4, &count, 1);
-    count = 4;
-    *(int*)&stream->_absoluteCurrentPos += bytesRead;
+    NiStreamSaveBinary(*niStream, (const unsigned int*)(buffer + 4), 1);
 
-    stream = niStream->oStr;
-    bytesRead = (((StreamRW_t)stream->_writeFn))(stream, buffer + 8, 4, &count, 1);
-    count = 4;
-    *(int*)&stream->_absoluteCurrentPos += bytesRead;
+    NiStreamSaveBinary(*niStream, (const unsigned int*)(buffer + 8), 1);
 
-    stream = niStream->oStr;
-    bytesRead = (((StreamRW_t)stream->_writeFn))(stream, buffer + 0xC, 4, &count, 1);
-    *(int*)&stream->_absoluteCurrentPos += bytesRead;
-    return bytesRead;  // src: GUESS (low)
+    NiStreamSaveBinary(*niStream, (const unsigned int*)(buffer + 0xC), 1);
 }
 
 // sub_140ef33a0  name: NiColorA::LoadBinary  // src: LE_MAP (?LoadBinary@NiColorA@@SAXAAVNiStream@@PAV1@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

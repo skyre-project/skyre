@@ -8,15 +8,14 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
-extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_141a19ea8[];
 extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
-extern "C" unsigned int DAT_14325a844;
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" void* sub_140c7f9f0(hkpBvTreeStreamAgent* a1, char deleteFlags /* src: GUESS (high) */) {
+extern "C" void* sub_140c7f9f0(hkpBvTreeStreamAgent* a1, unsigned deleteFlags /* src: GUESS (high) */) throw(...) {
     hkpBvTreeStreamAgent* self = a1;
     int capacity = self->agentTrack.sectors.capacityAndFlags;
     *(void**)self = hkpBvTreeStreamAgent_vftable;
@@ -28,20 +27,6 @@ extern "C" void* sub_140c7f9f0(hkpBvTreeStreamAgent* a1, char deleteFlags /* src
     self->agentTrack.sectors.data = 0;
     self->agentTrack.sectors.capacityAndFlags = 0x80000000;
     *(void**)self = hkBaseObject_vftable;
-    if ((deleteFlags & 1) == 0)
-        return a1;
-    if ((deleteFlags & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x50);
-        return a1;
-    }
-    unsigned short memSize = self->memSizeAndFlags;
-    unsigned int allocSize;
-    if (memSize == 0xFFFF)
-        allocSize = 0x50;
-    else
-        allocSize = memSize;
-    hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = tv->heap;
-    obj->blockFree(a1, allocSize);
+    havok::FinishDelete(a1, deleteFlags, 0x50);
     return a1;
 }

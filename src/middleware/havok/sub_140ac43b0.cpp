@@ -3,7 +3,7 @@
 #include "types/hkTrackerRefPtrLayoutHandler.h"
 #include "havok_object.h"
 
-extern "C" hkTrackerRefPtrLayoutHandler* sub_140ac43b0(hkTrackerRefPtrLayoutHandler* self, unsigned int flags) {
+extern "C" hkTrackerRefPtrLayoutHandler* sub_140ac43b0(hkTrackerRefPtrLayoutHandler* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

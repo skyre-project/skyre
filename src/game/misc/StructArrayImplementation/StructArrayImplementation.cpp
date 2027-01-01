@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 #include "types/Struct_StructArrayImplementation_unk10_el.h"
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_140c5d6c0_a1_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -153,9 +154,6 @@ extern "C" void hkSerializeMultiMap_hkDataClassDict_hkDataClassDict_insert(void*
 extern "C" char DAT_141a173a0[];
 extern "C" int sub_140c60ae0(char* a, char* b);
 extern "C" void hkSerializeMultiMap_removeByIndex_61b20(char* a, char* b, int c);  // 140c61b20
-extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern "C" unsigned long DAT_14325a844;
 extern "C" char DAT_141a18618[];
 extern "C" void hkDataArrayImpl_set(void* obj, unsigned int a2, void* arg);  // 140c62bd0
 extern "C" int StructArrayImplementation_find(void* self, long long name);  // 140c5eb90
@@ -257,24 +255,10 @@ LABEL_12:
 
 // sub_140c5e2b0  name: StructArrayImplementation::`scalar deleting destructor'  // src: LE_MAP (??_GStructArrayImplementation@@UAEPAXI@Z, matched by vtable slot 0x0 of StructArrayImplementation)
 // sub_140c5e2b0: flag-driven dispatch on flags (pre-call sub_140c5d9e0(self); flag 0x4 -> sub_141177a80; else TLS vtable slot +0x10).
-StructArrayImplementation* StructArrayImplementation::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+StructArrayImplementation* StructArrayImplementation::DeletingDtor(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140c5e2b0);
     this->Destruct();
-    if ((flags & 1) == 0)
-        return this;
-    if ((flags & 4) != 0) {
-        crt_global_delete(this, 0x38);
-        return this;
-    }
-    unsigned short slotSize = this->allocatedSize;  // src: GUESS (low)
-    unsigned allocSize;  // src: GUESS (low)
-    if (slotSize == 0xFFFF)
-        allocSize = 0x38;
-    else
-        allocSize = slotSize;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
-    hkMemoryAllocator* obj = tls->heap;  // [TlsGetValue() + 0x58]: the Havok router's allocator (was one deref too many)  // src: GUESS (medium)
-    obj->blockFree(this, allocSize);
+    havok::FinishDelete(this, flags, 0x38);
     return this;
 }
 

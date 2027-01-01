@@ -5,7 +5,7 @@
 
 extern "C" void hkpStorageExtendedMeshShape_ShapeSubpartStorage_dtor_2a780(hkpStorageExtendedMeshShape__ShapeSubpartStorage* self);  // 140c2a780: hkpStorageExtendedMeshShape::ShapeSubpartStorage::~ShapeSubpartStorage
 
-extern "C" hkpStorageExtendedMeshShape__ShapeSubpartStorage* sub_140c2aa50(hkpStorageExtendedMeshShape__ShapeSubpartStorage* self, unsigned int flags) {
+extern "C" hkpStorageExtendedMeshShape__ShapeSubpartStorage* sub_140c2aa50(hkpStorageExtendedMeshShape__ShapeSubpartStorage* self, unsigned flags) throw(...) {
     hkpStorageExtendedMeshShape_ShapeSubpartStorage_dtor_2a780(self);
     return havok::FreeDestroyed(self, flags);
 }

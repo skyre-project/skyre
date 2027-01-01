@@ -5,7 +5,7 @@
 
 extern "C" void hkbTwistModifier_dtor_e16a0(hkbTwistModifier* self);  // 140ae16a0: the destructor proper
 
-extern "C" hkbTwistModifier* sub_140ae59e0(hkbTwistModifier* self, unsigned int flags) {
+extern "C" hkbTwistModifier* sub_140ae59e0(hkbTwistModifier* self, unsigned flags) throw(...) {
     hkbTwistModifier_dtor_e16a0(self);
     return havok::FreeDestroyed(self, flags);
 }

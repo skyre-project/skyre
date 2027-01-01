@@ -5,7 +5,7 @@
 
 extern "C" void hkbKeyframeBonesModifier_dtor_e0fe0(hkbKeyframeBonesModifier* self);  // 140ae0fe0: the destructor proper
 
-extern "C" hkbKeyframeBonesModifier* sub_140ae4070(hkbKeyframeBonesModifier* self, unsigned int flags) {
+extern "C" hkbKeyframeBonesModifier* sub_140ae4070(hkbKeyframeBonesModifier* self, unsigned flags) throw(...) {
     hkbKeyframeBonesModifier_dtor_e0fe0(self);
     return havok::FreeDestroyed(self, flags);
 }

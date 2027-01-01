@@ -5,7 +5,7 @@
 
 extern "C" void hkpBroadPhase_dtor_1eed0(hkpBroadPhase* self);  // 140c1eed0: hkpBroadPhase::~hkpBroadPhase
 
-extern "C" hkpBroadPhase* sub_140c1efe0(hkpBroadPhase* self, unsigned int flags) {
+extern "C" hkpBroadPhase* sub_140c1efe0(hkpBroadPhase* self, unsigned flags) throw(...) {
     hkpBroadPhase_dtor_1eed0(self);
     return havok::FreeDestroyed(self, flags);
 }

@@ -129,10 +129,10 @@ struct BSDynamicTriShape {
     virtual bhkRigidBody* AsBhkRigidBody();             // slot 015
     virtual bhkLimitedHingeConstraint* AsBhkLimitedHingeConstraint(); // slot 016
     virtual SKD_METHOD BSDynamicTriShape* CreateClone(NiCloningProcess* cloningProcess); // slot 017  sub_140efd000
-    virtual SKD_METHOD int LoadBinary(NiStream* kStream /* name src: FO4_PDB */); // slot 018  sub_140efd2d0
+    virtual SKD_METHOD void LoadBinary(NiStream* kStream /* name src: FO4_PDB */); // slot 018  sub_140efd2d0
     virtual void LinkObject(NiStream* stream);          // slot 019
     virtual bool RegisterStreamables(NiStream* stream); // slot 01A
-    virtual SKD_METHOD int SaveBinary(NiStream* kStream /* name src: FO4_PDB */); // slot 01B  sub_140efd3c0
+    virtual SKD_METHOD void SaveBinary(NiStream* kStream /* name src: FO4_PDB */); // slot 01B  sub_140efd3c0
     virtual bool IsEqual(NiObject* object);             // slot 01C
     virtual void ProcessClone(void* cloning);           // slot 01D
     virtual void PostLinkObject(NiStream* stream);      // slot 01E

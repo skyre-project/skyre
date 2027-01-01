@@ -66,7 +66,7 @@ struct BGSSynchronizedAnimationInstance {
     SKD_METHOD unsigned int getCharactersAtMarksImpl(); // sub_14054e8c0
     SKD_METHOD void setLocalSceneTimeOffsetImpl(float val /* src: GUESS (medium) */);    // sub_14054e990
     SKD_METHOD void removeCharacterFromSceneImpl();     // sub_14054f110
-    SKD_METHOD BGSSynchronizedAnimationInstance* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140551850
+    __declspec(noinline) BGSSynchronizedAnimationInstance* DeletingDtor(unsigned flags /* src: GUESS (medium) */) noexcept;       // sub_140551850
     SKD_METHOD void** Destruct();                       // sub_14054cfb0
     SKD_METHOD char AddCharacter(unsigned* handle /* src: GUESS (medium) */, long long animEvent /* src: GUESS (medium) */);           // sub_14054d0f0
     SKD_METHOD void SetEntryOwners();                   // sub_14054d400

@@ -4,24 +4,13 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" char DAT_141820b98[];
-extern "C" unsigned int DAT_14325a844;
-extern "C" void crt_global_delete();  // 141177a80
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" hkpCogWheelConstraintData* sub_140b51b20(hkpCogWheelConstraintData* self, char flags) {
+extern "C" hkpCogWheelConstraintData* sub_140b51b20(hkpCogWheelConstraintData* self, unsigned flags) throw(...) {
     *(void**)self = hkBaseObject_vftable;
-    if ((flags & 1) == 0)
-        return self;
-    if (flags & 4) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0xC0);
-        return self;
-    }
-    unsigned short w = self->memSizeAndFlags;
-    unsigned int allocSize = (w == 0xFFFF) ? 0xC0u : (unsigned int)w;
-    hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = tv->heap;
-    obj->blockFree(self, allocSize);
+    havok::FinishDelete(self, flags, 0xc0);
     return self;
 }

@@ -41,7 +41,7 @@ struct bhkCharacterStateInAir : public bhkCharacterState {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Update(char* self__p /* src: GUESS (medium) */);           // sub_1410c7cc0
-    SKD_METHOD bhkCharacterStateInAir* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1410c7f70
+    __declspec(noinline) bhkCharacterStateInAir* DeletingDtor(unsigned flags /* src: GUESS (high) */) noexcept;       // sub_1410c7f70
 };
 
 static_assert(sizeof(bhkCharacterStateInAir) == 0x18, "bhkCharacterStateInAir layout");

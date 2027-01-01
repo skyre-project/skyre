@@ -5,27 +5,12 @@
 #include "types/hkReferencedObject.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" char DAT_141820b98[];
-extern "C" DWORD DAT_14325a844;
-extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" hkReferencedObject* sub_140c8a9e0(hkReferencedObject* self, char flags) {
+extern "C" hkReferencedObject* sub_140c8a9e0(hkReferencedObject* self, unsigned flags) throw(...) {
     *(void**)self = hkBaseObject_vftable;
-    if ((flags & 1) == 0)
-        return self;
-    if ((flags & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x20);
-        return self;
-    }
-    unsigned short v = self->memSizeAndFlags;
-    unsigned int n;
-    if (v == 0xFFFF)
-        n = 0x20;
-    else
-        n = v;
-    hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = tv->heap;
-    obj->blockFree(self, n);
+    havok::FinishDelete(self, flags, 0x20);
     return self;
 }

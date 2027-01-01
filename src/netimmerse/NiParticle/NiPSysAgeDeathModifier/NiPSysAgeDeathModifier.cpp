@@ -5,6 +5,7 @@
 #include "types/MemoryManager.h"
 #include "types/NiPSysModifier.h"
 #include <stddef.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiPSysAgeDeathModifier.h"
 #include "types/NiStream.h"
@@ -105,11 +106,8 @@ NiObject* NiPSysAgeDeathModifier::CreateClone(void* cloning__p /* src: GUESS (me
 void NiPSysAgeDeathModifier::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fa64f0);
     char spawnFlag;  // src: GUESS (medium) (byte read into spawnOnDeath)
-    int count;  // src: GUESS (low) (count argument passed by pointer)
     this->NiPSysModifier::LoadBinary(stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium) (NiStream::iStr vfunc target)
-    count = 1;
-    *(int*)&binStream->_absoluteCurrentPos += ((int (*)(void*, char*, int, int*, int))binStream->_readFn)(binStream, &spawnFlag, 1, &count, 1);
+    NiStreamLoadBinary(*stream, spawnFlag);
     this->spawnOnDeath = spawnFlag != 0;
     NiStream_ReadLinkID((char*)stream);
     this->order = 0;  // clears order (+0x18)
@@ -131,10 +129,8 @@ void NiPSysAgeDeathModifier::SaveBinary(NiStream* kStream /* name src: FO4_PDB *
     SKD_FN(140fa65c0);
     this->NiPSysModifier::SaveBinary(kStream);
     // oStr is the output stream; its vtable-like block takes the write callback
-    NiBinaryStream* oStream = kStream->oStr;  // src: GUESS (medium)
     char spawnFlag = *(char*)&this->spawnOnDeath;  // src: GUESS (high)
-    int count = 1;  // src: GUESS (medium)
-    *(int*)&oStream->_absoluteCurrentPos += ((int (*)(void*, char*, int, int*, int))oStream->_writeFn)(oStream, &spawnFlag, 1, &count, 1);
+    NiStreamSaveBinary(*kStream, spawnFlag);
     return (void)(kStream->SaveLinkID(this->pkSpawnModifier));
 }
 

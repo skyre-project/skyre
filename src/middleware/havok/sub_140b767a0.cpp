@@ -5,7 +5,7 @@
 
 extern "C" void hkpBreakableConstraintData_dtor_76080(hkpBreakableConstraintData* self);  // 140b76080: hkpBreakableConstraintData::~hkpBreakableConstraintData
 
-extern "C" hkpBreakableConstraintData* sub_140b767a0(hkpBreakableConstraintData* self, unsigned int flags) {
+extern "C" hkpBreakableConstraintData* sub_140b767a0(hkpBreakableConstraintData* self, unsigned flags) throw(...) {
     hkpBreakableConstraintData_dtor_76080(self);
     return havok::FreeDestroyed(self, flags);
 }

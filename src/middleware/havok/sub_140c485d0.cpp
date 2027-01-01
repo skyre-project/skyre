@@ -5,14 +5,13 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
-extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_141820b98[];
 extern "C" void* DAT_1420bce08;
-extern "C" unsigned int DAT_14325a844;
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" void* sub_140c485d0(hkxAnimatedVector* self, unsigned char flags) {
+extern "C" void* sub_140c485d0(hkxAnimatedVector* self, unsigned flags) throw(...) {
     hkxAnimatedVector* p = self;
     int v = p->vectors.capacityAndFlags;
     p->vectors.size = 0;
@@ -23,20 +22,6 @@ extern "C" void* sub_140c485d0(hkxAnimatedVector* self, unsigned char flags) {
     p->vectors.data = 0;
     p->vectors.capacityAndFlags = 0x80000000u;
     *(void**)p = hkBaseObject_vftable;
-    if ((flags & 1) == 0)
-        return self;
-    if ((flags & 4) != 0) {
-        ((void (*)(void*, unsigned))crt_global_delete)(self, 0x28);
-        return self;
-    }
-    unsigned short memSize = p->memSizeAndFlags;
-    unsigned int blockBytes;
-    if (memSize == 0xFFFF)
-        blockBytes = 0x28;
-    else
-        blockBytes = memSize;
-    hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* o = tv->heap;
-    o->blockFree(self, blockBytes);
+    havok::FinishDelete(self, flags, 0x28);
     return self;
 }

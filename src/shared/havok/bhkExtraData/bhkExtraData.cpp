@@ -9,6 +9,7 @@
 #include "types/bhkExtraData.h"
 #include <intrin.h>
 #include <stddef.h>
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include <windows.h>
 #include <stdint.h>
@@ -328,11 +329,8 @@ unsigned int bhkExtraData::RegisterStreamables_1410c1d20(NiStream* context /* sr
 void bhkExtraData::SaveBinary_1410c1db0(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410c1db0);
     this->NiExtraData::SaveBinary(stream);
-    NiBinaryStream* outStream = stream->oStr;  // src: GUESS (high)
     uint32_t count = this->objects.size;  // src: GUESS (medium)
-    int elemSize = 4;  // src: GUESS (low)
-    uint32_t delta = (*(uint32_t (**)(void*, uint32_t*, int, int*, int))(&outStream->_writeFn))(outStream, &count, 4, &elemSize, 1);  // src: GUESS (low)
-    outStream->_absoluteCurrentPos += delta;
+    NiStreamSaveBinary(*stream, count);
     uint32_t idx = 0;  // src: GUESS (high)
     for (; idx < count; idx++) {
         //: retail +0x60 `mov rax,[rsi+0x18]; mov rdx,[rax+rbx*8]; test rdx,rdx; jz;

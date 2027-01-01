@@ -3,7 +3,7 @@
 #include "types/hkTrackerCachedHashMapLayoutHandler.h"
 #include "havok_object.h"
 
-extern "C" hkTrackerCachedHashMapLayoutHandler* sub_140ac4210(hkTrackerCachedHashMapLayoutHandler* self, unsigned int flags) {
+extern "C" hkTrackerCachedHashMapLayoutHandler* sub_140ac4210(hkTrackerCachedHashMapLayoutHandler* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

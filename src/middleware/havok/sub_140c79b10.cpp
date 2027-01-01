@@ -3,7 +3,7 @@
 #include "types/hkpPredGskfAgent.h"
 #include "havok_object.h"
 
-extern "C" hkpPredGskfAgent* sub_140c79b10(hkpPredGskfAgent* self, unsigned int flags) {
+extern "C" hkpPredGskfAgent* sub_140c79b10(hkpPredGskfAgent* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

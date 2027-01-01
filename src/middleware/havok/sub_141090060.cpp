@@ -12,5 +12,5 @@ extern "C" void sub_141090060(havok::ConstraintCinfo<hkpMalleableConstraintData>
     ahkpMalleableConstraintData_SetChild(data, wrapped);
     hkpBridgeConstraintAtom_init(&data->atoms, data);
     hkReferencedObject_RemoveReference(wrapped);
-    havok::ReadField(stream, &data->strength);
+    NiStreamLoadBinary(*stream, data->strength);
 }

@@ -3,7 +3,7 @@
 #include "types/hkSeekableStreamReader.h"
 #include "havok_b_delete.h"
 
-extern "C" hkSeekableStreamReader* sub_140aacf40(hkSeekableStreamReader* self, unsigned flags) {
+extern "C" hkSeekableStreamReader* sub_140aacf40(hkSeekableStreamReader* self, unsigned flags) throw(...) {
     havok::ResetToBaseObject(self);
     havok::FinishDelete(self, flags, 0x18);
     return self;

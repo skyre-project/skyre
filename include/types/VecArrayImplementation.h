@@ -80,7 +80,7 @@ struct VecArrayImplementation : public hkDataArrayImpl {
     unsigned char _pad_2C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140c5e3b0
+    SKD_METHOD void* DeletingDtor(unsigned flags /* src: GUESS (medium) */);       // sub_140c5e3b0
     SKD_METHOD __int64 setSize_140c63930(int count /* src: GUESS (medium) */);       // sub_140c63930
     SKD_METHOD long long getType_140c61120();           // sub_140c61120
     SKD_METHOD int setVec_140c63a60(int row /* src: GUESS (medium) */, const int* src /* src: GUESS (medium) */); // sub_140c63a60

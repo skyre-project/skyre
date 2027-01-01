@@ -8,6 +8,6 @@
 
 struct NiStream;  // classhdr: method type
 struct NiColor {
-    SKD_METHOD int LoadBinary(NiStream* self /* src: GUESS (high) */); // sub_140ef2f10
-    SKD_METHOD int SaveBinary(NiStream* stream /* src: GUESS (medium) */); // sub_140ef2fd0
+    SKD_METHOD void LoadBinary(NiStream* self /* src: GUESS (high) */); // sub_140ef2f10
+    SKD_METHOD void SaveBinary(NiStream* stream /* src: GUESS (medium) */); // sub_140ef2fd0
 };

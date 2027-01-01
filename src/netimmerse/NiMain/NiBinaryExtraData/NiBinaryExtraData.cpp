@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include <windows.h>
 #include "types/NiBinaryStream.h"
@@ -79,25 +80,18 @@ NiObject* NiBinaryExtraData::CreateClone(void* cloning__p /* src: GUESS (high) *
 
 // sub_140f0f9c0  name: NiBinaryExtraData::LoadBinary  // src: FO4_PDB (NiBinaryExtraData::LoadBinary, vttail_end sim 0.89)
 // Calls sub_140ef9880, then via a2->0x298 vtable-slot fn adds counts into its +8 and allocates via sub_140eac790 when a1->0x20 is nonzero.
-int NiBinaryExtraData::LoadBinary_140f0f9c0(NiStream* stream /* src: GUESS (high) */) {
+void NiBinaryExtraData::LoadBinary_140f0f9c0(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f0f9c0);
-    int byteCount;  // src: GUESS (low)
     this->NiExtraData::LoadBinary(stream);
-    NiBinaryStream* ioStream = stream->iStr;  // src: GUESS (medium)
-    byteCount = 4;
-    *(int*)&ioStream->_absoluteCurrentPos += (((CountFn)ioStream->_readFn))(ioStream, &this->size, 4, &byteCount, 1);
+    NiStreamLoadBinary(*stream, this->size);
     unsigned int size = this->size;  // src: GUESS (medium)
     if (size) {
         Opaque_140f0f950_buffer* buffer = (Opaque_140f0f950_buffer*)crt_NiMalloc(size);  // src: GUESS (medium)
         unsigned int payloadSize = this->size;  // src: GUESS (low)
         this->pcBinaryData = buffer;
-        ioStream = stream->iStr;
-        byteCount = 1;
-        int result = (((CountFn)ioStream->_readFn))(ioStream, buffer, payloadSize, &byteCount, 1);  // src: GUESS (medium)
-        *(int*)&ioStream->_absoluteCurrentPos += result;
-        return result;
+        NiStreamLoadBinary(*stream, (unsigned char*)buffer, payloadSize);
+        return;
     }
-    return size;
 }
 
 // sub_140f0fa90  name: NiBinaryExtraData::SaveBinary  // src: FO4_PDB (NiBinaryExtraData::SaveBinary, Diaphora partial match (Local affinity, ratio 0.741), agrees with candidate rank 1)
@@ -105,17 +99,11 @@ int NiBinaryExtraData::LoadBinary_140f0f9c0(NiStream* stream /* src: GUESS (high
 void NiBinaryExtraData::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f0fa90);
     this->NiExtraData::SaveBinary(kStream);
-    NiBinaryStream* oStrObj = kStream->oStr;  // src: GUESS (medium)  // output stream object
-    int itemCount = 4;  // src: GUESS (low)  // count written ahead of the buffer
-    int bytesWritten = ((int (*)(char*, char*, unsigned, int*, int))oStrObj->_writeFn)((char*)oStrObj, (char*)&this->size, 4, &itemCount, 1);  // src: GUESS (medium)  // size field is the count's address
-    *(int*)&oStrObj->_absoluteCurrentPos += bytesWritten;
+    NiStreamSaveBinary(*kStream, this->size);
     unsigned dataSize = this->size;  // src: GUESS (medium)
     if (dataSize) {
-        NiBinaryStream* dataOStr = kStream->oStr;  // src: GUESS (medium)
         Opaque_140f0f950_buffer* binaryData = (Opaque_140f0f950_buffer*)this->pcBinaryData;  // src: GUESS (medium)
-        itemCount = 1;
-        bytesWritten = ((int (*)(char*, char*, unsigned, int*, int))dataOStr->_writeFn)((char*)dataOStr, (char*)binaryData, dataSize, &itemCount, 1);
-        *(int*)&dataOStr->_absoluteCurrentPos += bytesWritten;
+        NiStreamSaveBinary(*kStream, (const unsigned char*)binaryData, dataSize);
     }
     return;  // src: GUESS (low)
 }

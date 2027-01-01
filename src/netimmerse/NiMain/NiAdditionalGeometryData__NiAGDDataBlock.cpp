@@ -1,7 +1,7 @@
 // NiAdditionalGeometryData__NiAGDDataBlock: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiAdditionalGeometryData__NiAGDDataBlock.h
 #include "types/NiAdditionalGeometryData__NiAGDDataBlock.h"
-#include "ni_stream_read.h"
+#include "ni_stream_binary.h"
 #include <string.h>
 extern "C" unsigned char* crt_NiMalloc(unsigned long long size);
 // 140eac790: _NiMalloc
@@ -28,25 +28,25 @@ extern "C" void crt_NiFree(const char* owned_obj /* src: GUESS (low) */);
 void NiAdditionalGeometryData__NiAGDDataBlock::LoadBinary(NiStream* stream /* src: GUESS (high) */, void* /* not used */, unsigned char /* not used */, unsigned short vertexCount /* src: GUESS (medium) */) {
     SKD_FN(140f1cba0);
     DataBlock* self /* src: GUESS (high) */ = (DataBlock*)this;
-    ni_stream::Read(*stream, self->size);
+    NiStreamLoadBinary(*stream, self->size);
     self->data = crt_NiMalloc(self->size);
     self->ownData = true;
 
     unsigned streamCount;  // src: GUESS (medium)
     unsigned offsets[kMaxStreams];  // src: GUESS (high)
-    ni_stream::Read(*stream, streamCount);
-    ni_stream::ReadArray(*stream, offsets, streamCount);
+    NiStreamLoadBinary(*stream, streamCount);
+    NiStreamLoadBinary(*stream, offsets, streamCount);
 
     for (unsigned i = 0; i < streamCount; ++i) {
         unsigned componentCount;  // src: GUESS (high)
         unsigned componentSizes[kMaxStreams];  // src: GUESS (high)
-        ni_stream::Read(*stream, componentCount);
-        ni_stream::ReadArray(*stream, componentSizes, componentCount);
+        NiStreamLoadBinary(*stream, componentCount);
+        NiStreamLoadBinary(*stream, componentSizes, componentCount);
 
         unsigned bytesPerVertex = 0;  // src: GUESS (medium)
         for (unsigned k = 0; k < componentCount; ++k)
             bytesPerVertex += componentSizes[k];
-        ni_stream::ReadBytes(*stream, self->data + offsets[i], bytesPerVertex * vertexCount, componentSizes, componentCount);
+        NiStreamRead(*stream, self->data + offsets[i], bytesPerVertex * vertexCount, componentSizes, componentCount);
     }
 }
 

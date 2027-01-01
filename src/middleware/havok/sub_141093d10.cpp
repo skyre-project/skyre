@@ -5,7 +5,7 @@
 
 extern "C" void hkBaseObject_dtor_46df0(hkBSHeightFieldShape* self);  // 140b46df0: the destructor proper
 
-extern "C" hkBSHeightFieldShape* sub_141093d10(hkBSHeightFieldShape* self, unsigned int flags) {
+extern "C" hkBSHeightFieldShape* sub_141093d10(hkBSHeightFieldShape* self, unsigned flags) noexcept {
     hkBaseObject_dtor_46df0(self);
     return havok::FreeDestroyed<0x80>(self, flags);
 }

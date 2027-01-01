@@ -53,7 +53,7 @@ struct NiUnionBV : public NiBoundingVolume {
     unsigned char _pad_24[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD __int64 SaveBinary(NiStream* stream /* src: GUESS (high) */);           // sub_140f3d4e0
+    SKD_METHOD void SaveBinary(NiStream* stream /* src: GUESS (high) */);           // sub_140f3d4e0
     SKD_METHOD NiUnionBV* Construct();                  // sub_140f3d580
     SKD_METHOD __int64 UpdateWorldData(char* kModelABV /* name src: FO4_PDB */, void* kWorld /* name src: FO4_PDB */); // sub_140f3d830
     SKD_METHOD void* CreateChildSnapshot();             // sub_140f3d8b0

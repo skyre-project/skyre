@@ -12,6 +12,7 @@
 #include "types/NiRefObject.h"
 #include "types/TESRace.h"
 #include "types/NiAVObject.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/BSGeometry.h"
@@ -403,10 +404,8 @@ done:
     NiStream_ReadLinkID((char*)stream);
     NiStream_ReadLinkID((char*)stream);
     {
-        NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium) (stream->iStr, dispatched on below)
         *(int*)&px = 8;
-        int result = ((int (*)(char*, char*, unsigned int, float*, int))binStream->_readFn)((char*)binStream, (char*)&this->vertexDesc, 8, &px, 1);  // src: GUESS (low) (return value of stream dispatch)
-        *(int*)&binStream->_absoluteCurrentPos += result;
+        NiStreamLoadBinary(*stream, this->vertexDesc);
         return;
     }
 }
@@ -469,11 +468,7 @@ void BSGeometry::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     kStream->SaveLinkID(this->skinInstance);
     kStream->SaveLinkID((NiObject*)this->shaderProperty);
     kStream->SaveLinkID((NiObject*)this->alphaProperty);
-    NiBinaryStream* binStream = kStream->oStr;  // src: GUESS (low)
-    int ioSize = 8;  // src: GUESS (low)
-    // write-function slot of the output stream, called with the vertex descriptor bytes
-    int result = ((int (*)(void*, void*, unsigned long long, int*, int))binStream->_writeFn)(binStream, &this->vertexDesc, 8, &ioSize, 1);  // src: GUESS (medium)
-    *(int*)&binStream->_absoluteCurrentPos += result;
+    NiStreamSaveBinary(*kStream, this->vertexDesc);
     return;
 }
 

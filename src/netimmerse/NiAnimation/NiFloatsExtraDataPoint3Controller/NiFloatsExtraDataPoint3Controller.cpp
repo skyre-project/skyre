@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "types/NiInterpolator.h"
 #include "types/NiFloatExtraData.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiExtraDataController.h"
@@ -90,23 +91,16 @@ NiFloatsExtraDataPoint3Controller* NiFloatsExtraDataPoint3Controller::Clone(void
 void NiFloatsExtraDataPoint3Controller::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f7ce70);
     this->NiExtraDataController::LoadBinary(kStream);
-    NiBinaryStream* obj = kStream->iStr;  // src: GUESS (high) obj = a2->[0x298] per header comment
-    int count = 4;  // src: GUESS (low) passed by pointer as a size/count argument
-    int delta = ((int (*)(void*, void*, int, int*, int))obj->_readFn)(obj, &this->floatsExtraDataIndex, 4, &count, 1);  // src: GUESS (medium) return value added to obj+8
-    *(int*)&obj->_absoluteCurrentPos += delta;
+    NiStreamLoadBinary(*kStream, this->floatsExtraDataIndex);
     return;  // src: GUESS (low)
 }
 
 // sub_140f7cef0  name: NiFloatsExtraDataPoint3Controller::SaveBinary  // src: FO4_PDB (order: between 140f7ce70 and 140f7cf50; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 62, here 79)
 // sub_140f7cef0: calls sub_140f96e90, then vfunc+0x18 on a2->[0x2a0] with (a1+0x60, 4, &v, 1) and adds the result into obj->[+8].
-int NiFloatsExtraDataPoint3Controller::LoadBinary_140f7cef0(NiStream* ctx /* src: GUESS (low) */) {
+void NiFloatsExtraDataPoint3Controller::LoadBinary_140f7cef0(NiStream* ctx /* src: GUESS (low) */) {
     SKD_FN(140f7cef0);
     this->LoadBinary_140f96e90(ctx);
-    NiBinaryStream* obj = ctx->oStr;  // src: GUESS (low)
-    int count = 4;  // src: GUESS (low)
-    int added = (((int (*)(void*, void*, int, int*, int))obj->_writeFn))(obj, &this->floatsExtraDataIndex, 4, &count, 1);  // src: GUESS (medium)
-    *(int*)&obj->_absoluteCurrentPos += added;
-    return added;  // src: GUESS (low)
+    NiStreamSaveBinary(*ctx, this->floatsExtraDataIndex);
 }
 
 // sub_140f7cf50  name: NiFloatsExtraDataPoint3Controller::IsEqual  // src: FO4_PDB (NiFloatsExtraDataPoint3Controller::IsEqual, Diaphora partial match (Local affinity, ratio 0.711), agrees with candidate rank 1)

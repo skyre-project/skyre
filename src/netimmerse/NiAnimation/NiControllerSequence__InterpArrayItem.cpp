@@ -1,6 +1,7 @@
 // NiControllerSequence__InterpArrayItem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiControllerSequence__InterpArrayItem.h
 #include "types/NiControllerSequence__InterpArrayItem.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiObject.h"
 #include "types/NiStream.h"
@@ -79,7 +80,7 @@ static_assert(sizeof(Struct_140f59ab0_recB) == 0x20, "Struct_140f59ab0_recB layo
 }
 
 // sub_140f599e0  name: NiControllerSequence::InterpArrayItem::LoadBinary  // src: FO4_PDB (order: between 140f58fb0 and 140f5a030; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 159, here 191)
-int NiControllerSequence__InterpArrayItem::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
+void NiControllerSequence__InterpArrayItem::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f599e0);
     volatile long** refPair /* src: GUESS (low) */ = (volatile long**)this;
     // slot 0: refcounted object from the stream, swapped in with add-ref / release
@@ -103,12 +104,7 @@ int NiControllerSequence__InterpArrayItem::LoadBinary(NiStream* stream /* src: G
             oldRef1->DeleteThis();
     }
     // call the stream's binary-stream vtable slot 2 (+0x10) on iStr
-    NiBinaryStream* iStr = stream->iStr;  // src: GUESS (medium)
-    int count = 1;  // src: GUESS (low)
-    int result = (*(int (**)(char*, char*, int, int*, int))(&iStr->_readFn))(
-        (char*)iStr, (char*)((Struct_140f599e0_refPair*)refPair)->unk19, 1, &count, 1);
-    *(int*)&iStr->_absoluteCurrentPos += result;
-    return result;
+    NiStreamLoadBinary(*stream, (unsigned char*)(((char*)((Struct_140f599e0_refPair*)refPair)->unk19)), 1);
 }
 
 // sub_140f59920  name: NiControllerSequence::InterpArrayItem::RegisterStreamables  // src: FO4_PDB (order: between 140f58fb0 and 140f5a030; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 65, here 65)

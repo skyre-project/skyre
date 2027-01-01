@@ -1,5 +1,6 @@
 // name: NiTextKeyExtraData::SaveKeys  // src: GUESS (confidence: low) (writes a 4-byte value via the stream vtable, then saves obj+8 through a sub-save call; likely called)
 // Calls vtable slot +0x18 of a2->[0x2a0] with (obj, a1, 4, &v6, 1), accumulates the result into obj+8, then tail-calls sub_140ee4a50(a2, a1+8).
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 
@@ -18,13 +19,12 @@ struct Opaque_140f986d0_obj;
 namespace {
 // WriteKeyTime_140f986d0: writes the 4-byte time (the key's first field) through the stream's write function; src: GUESS (low)
 void WriteKeyTime_140f986d0(NiBinaryStream* out, const void* key) {
-    unsigned int componentSize = 4;
-    out->_absoluteCurrentPos += ((unsigned int (*)(NiBinaryStream*, const void*, unsigned int, unsigned int*, unsigned int))out->_writeFn)(out, key, 4, &componentSize, 1);
+    NiStreamSaveBinary(*out, (const unsigned int*)key, 1);
 }
 }
 
 // body: MUDCRAB (unmapped/support/FreeFunction_f986d0.cpp)
-extern "C" long long sub_140f986d0(Opaque_140f986d0_obj* obj /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */) {
+extern "C" void sub_140f986d0(Opaque_140f986d0_obj* obj /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */) {
     WriteKeyTime_140f986d0(stream->oStr, obj);  // src: GUESS (low)
-    return stream->SaveFixedString((long long*)((Struct_140f986d0_obj*)obj)->text);
+    stream->SaveFixedString((long long*)((Struct_140f986d0_obj*)obj)->text);
 }

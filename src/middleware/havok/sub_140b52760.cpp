@@ -3,7 +3,7 @@
 #include "types/hkpRotationalConstraintData.h"
 #include "havok_object.h"
 
-extern "C" hkpRotationalConstraintData* sub_140b52760(hkpRotationalConstraintData* self, unsigned int flags) {
+extern "C" hkpRotationalConstraintData* sub_140b52760(hkpRotationalConstraintData* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

@@ -5,7 +5,7 @@
 
 extern "C" void hkDefaultError_dtor_b82b0(hkDefaultError* self);  // 140ab82b0
 
-extern "C" hkDefaultError* sub_140ab8330(hkDefaultError* self, unsigned flags) {
+extern "C" hkDefaultError* sub_140ab8330(hkDefaultError* self, unsigned flags) throw(...) {
     hkDefaultError_dtor_b82b0(self);  // the destructor proper
     havok::FinishDelete(self, flags, 0x40);
     return self;

@@ -4,6 +4,7 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/CstringArrayImplementation.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 // Opaque_140c639c0_obj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140c639c0_obj;
@@ -20,9 +21,6 @@ extern "C" char DAT_141a184e8[];
 extern "C" char DAT_141a183b8[];
 extern "C" char DAT_141a173a0[];
 extern "C" void hkString_strFree_a5e50(void* a1);  // 140aa5e50
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern "C" unsigned long DAT_14325a844;
 extern "C" void* hkString_strDup_a5e80(void* self);  // 140aa5e80
 
 // sub_140c5d850  name: CstringArrayImplementation::~CstringArrayImplementation  // src: LE_MAP (??1CstringArrayImplementation@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -55,21 +53,10 @@ void** CstringArrayImplementation::Destruct() {
 }
 
 // sub_140c5e060  name: CstringArrayImplementation::`scalar deleting destructor'  // src: LE_MAP (??_GCstringArrayImplementation@@UAEPAXI@Z, matched by vtable slot 0x0 of CstringArrayImplementation)
-CstringArrayImplementation* CstringArrayImplementation::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+CstringArrayImplementation* CstringArrayImplementation::DeletingDtor(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140c5e060);
     this->Destruct();
-    if ((flags & 1) == 0)
-        return this;
-    if ((flags & 4) != 0) {
-        crt_global_delete(this, 0x28);
-        return this;
-    }
-    // 0xFFFF is a sentinel meaning "default capacity of 0x28"
-    unsigned short capacity = this->memSizeAndFlags;  // src: GUESS (medium)
-    unsigned int count = (capacity == 0xFFFF) ? 0x28u : (unsigned int)capacity;  // src: GUESS (low)
-    hkMemoryRouter* tlsData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
-    hkMemoryAllocator* heap = tlsData->heap;  // src: GUESS (low)
-    heap->blockFree(this, count);
+    havok::FinishDelete(this, flags, 0x28);
     return this;
 }
 

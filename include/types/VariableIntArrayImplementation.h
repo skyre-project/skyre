@@ -101,7 +101,7 @@ struct VariableIntArrayImplementation : public hkDataArrayImpl {
     SKD_METHOD unsigned int asInt_140c5f820(int idx /* src: GUESS (medium) */); // sub_140c5f820
     SKD_METHOD unsigned int getIntType_140c60c70();     // sub_140c60c70
     SKD_METHOD unsigned getSize_140c60f70();            // sub_140c60f70
-    SKD_METHOD VariableIntArrayImplementation* sub_140c5e330(char flags /* src: GUESS (medium) */); // sub_140c5e330
+    SKD_METHOD VariableIntArrayImplementation* sub_140c5e330(unsigned flags /* src: GUESS (medium) */); // sub_140c5e330
 };
 
 static_assert(sizeof(VariableIntArrayImplementation) == 0x48, "VariableIntArrayImplementation layout");

@@ -1,29 +1,17 @@
 // name: bnet_std::Functional::CopyableCallable::Copy_1412c9f00  // src: EXE (RTTI: vtable slot 2 of bnet_std::detail::FunctionImpl<>::CopyableCallable<>)
-// locals: src: GUESS (confidence: medium) (named from their use)
-#include <windows.h>
-#include <stdint.h>
+// sub_1412c9f00: builds a new functional for the same callable, in the caller's buffer or on the heap. The lambda captures nothing.
+#include "bnet_functional_result.h"
+#include "skd.h"
 
-extern "C" __int64* bnet_std_Functional_ctor_c73a0(void* out, __int64* ref, void* buffer, void* room);  // 1412c73a0
+extern "C" bnet::FunctionalResult* bnet_std_Functional_ctor_c73a0(bnet::FunctionalResult* self, const void* lambda, void* buffer, size_t room);
 
-namespace {
-struct Guard {
-    __int64 state;
-    __int64 v;
-    void (*fn)(__int64);
-    ~Guard() {
-        if (fn) fn(v);
-    }
+struct CopyableCallable_1412c9f00 {
+    bnet::FunctionalResult Copy(void* buffer, size_t room) const;
 };
-}
 
-// locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64* sub_1412c9f00(void* unusedArg /* src: GUESS (low) */, __int64* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
-    Guard g;
-    __int64 source = (__int64)out;
-    __int64* functional = bnet_std_Functional_ctor_c73a0(&g.v, &source, buffer, room);
-    out[0] = functional[0];
-    out[1] = functional[1];
-    functional[0] = 0;
-    functional[1] = 0;
-    return out;
+bnet::FunctionalResult CopyableCallable_1412c9f00::Copy(void* buffer, size_t room) const {
+    SKD_FN(1412c9f00);
+    bnet::FunctionalResult built;
+    char lambda;  // an empty object: there is nothing to copy
+    return static_cast<bnet::FunctionalResult&&>(*bnet_std_Functional_ctor_c73a0(&built, &lambda, buffer, room));
 }

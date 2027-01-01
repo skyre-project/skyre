@@ -3,6 +3,7 @@
 #include "types/bhkEntityListener.h"
 #include "types/bhkAcousticSpacePhantomCallbackShape.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_141083b00_a3_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -65,35 +66,15 @@ struct Struct_141083b50_listener {
 };
 static_assert(sizeof(Struct_141083b50_listener) == 0xC5D0, "Struct_141083b50_listener layout");
 }
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern "C" unsigned long DAT_14325a844;
 extern "C" char DAT_141820b98[];
 
 // sub_1402f9230  name: bhkAcousticSpacePhantomCallbackShape::~bhkAcousticSpacePhantomCallbackShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkAcousticSpacePhantomCallbackShape, by order between named slots)
 // sub_1402f9230: hkBaseObject scalar deleting dtor; frees via TLS allocator (vfunc +0x10) or sub_141177a80
-bhkAcousticSpacePhantomCallbackShape* bhkAcousticSpacePhantomCallbackShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+bhkAcousticSpacePhantomCallbackShape* bhkAcousticSpacePhantomCallbackShape::DeletingDtor(unsigned flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1402f9230);
-    try {
-        (*(void**)(this)) = hkBaseObject_vftable;  // reset vtable to this class before freeing
-        if ((flags & 1) == 0)
-            return this;  // src: GUESS (low)
-        if ((flags & 4) != 0) {
-            crt_global_delete(this, 0x20);
-            return this;  // src: GUESS (low)
-        }
-        unsigned short storedSize = this->memSizeAndFlags;  // src: GUESS (medium)
-        unsigned int size;  // src: GUESS (medium)
-        if (storedSize == 0xFFFF)
-            size = 0x20;
-        else
-            size = storedSize;
-        char* allocator = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium)
-        (*(void (**)(void*, void*, unsigned int))(*(char**)allocator + 0x10))(allocator, this, size);
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    (*(void**)(this)) = hkBaseObject_vftable;  // reset vtable to this class before freeing
+    havok::FinishDelete(this, flags, 0x20);
+    return this;
 }
 
 // sub_141083b00  name: bhkAcousticSpacePhantomCallbackShape::phantomEnterEvent  // src: LE_MAP (?phantomEnterEvent@bhkAcousticSpacePhantomCallbackShape@@UAEXPBVhkpCollidable@@0ABUhkpCollisionInput@@@Z, matched by vtable slot 0xb of bhkAcousticSpacePhantomCallbackShape; was: bhkAcousticSpacePhantomCallbackShape::phantomEnterEvent (src: FNV_XBOX_PDB))

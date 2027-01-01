@@ -1,5 +1,6 @@
 // name: AnimInteractionMark::LoadBinary  // src: LE_MAP (?LoadBinary@AnimInteractionMark@@QAEXAAVNiStream@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.7, 3.3 above the next one)
 #include "types/Struct_140ff4150.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 struct NiStream;
@@ -7,9 +8,7 @@ extern "C" void ReadNiPoint3(void* dst, NiStream* ctx);  // 140edbfb0
 
 extern "C" unsigned int sub_140ff4150(Struct_140ff4150* dst /* src: GUESS (medium) */, NiStream* ctx /* src: GUESS (medium) */) {
     ReadNiPoint3(dst, ctx);
-    NiBinaryStream* streamObj = ctx->iStr;  // src: GUESS (medium) iStr's object, called through its vtable
-    int count = 2;  // src: GUESS (low) in/out count for the read call
-    *(int*)&streamObj->_absoluteCurrentPos += (*(int (**)(void*, void*, unsigned int, int*, int))(&streamObj->_readFn))(streamObj, &dst->unk0C, 2, &count, 1);
+    NiStreamLoadBinary(*ctx, dst->unk0C);
     unsigned short flags = dst->unk0C;  // src: GUESS (medium) 16-bit field read from the stream
     unsigned int outValue = flags;  // src: GUESS (medium) value returned unchanged unless the high bit is set
     if ((flags & 0x8000) != 0) {

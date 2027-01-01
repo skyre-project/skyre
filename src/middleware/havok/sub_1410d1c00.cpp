@@ -5,7 +5,7 @@
 
 extern "C" void hkbCharacterSkinInfo_dtor_d1480(hkbCharacterSkinInfo* self);  // 1410d1480: the destructor proper
 
-extern "C" hkbCharacterSkinInfo* sub_1410d1c00(hkbCharacterSkinInfo* self, unsigned int flags) {
+extern "C" hkbCharacterSkinInfo* sub_1410d1c00(hkbCharacterSkinInfo* self, unsigned flags) throw(...) {
     hkbCharacterSkinInfo_dtor_d1480(self);
     return havok::FreeDestroyed(self, flags);
 }

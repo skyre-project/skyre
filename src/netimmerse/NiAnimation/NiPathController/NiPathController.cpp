@@ -4,6 +4,7 @@
 #include "types/Struct_140f6ecb0.h"
 #include "types/NiFloatData.h"
 #include "types/NiPosData.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiTimeController.h"
@@ -287,31 +288,14 @@ NiObject* NiPathController::CreateClone(void* cloningProcess) {
 // sub_140f82380  name: NiPathController::LoadBinary  // src: FO4_PDB (NiPathController::LoadBinary, vttail_end sim 0.73)
 void NiPathController::LoadBinary(NiStream* stream /* src: GUESS (low) */) {
     SKD_FN(140f82380);
-    int count;  // src: GUESS (low)
     int value;  // src: GUESS (low)
-    int bytes;  // src: GUESS (low)
-    NiBinaryStream* archive;  // src: GUESS (medium)
     this->NiTimeController::LoadBinary(stream);  // src: GUESS (low)
-    archive = stream->iStr;
-    count = 2;
-    bytes = (((int (*)(void*, void*, int, int*, int))archive->_readFn))(archive, &this->pathFlags, 2, &count, 1);
-    count = 4;
-    *(int*)&archive->_absoluteCurrentPos += bytes;
-    archive = stream->iStr;
-    bytes = (((int (*)(void*, void*, int, int*, int))archive->_readFn))(archive, &value, 4, &count, 1);
-    count = 4;
-    *(int*)&archive->_absoluteCurrentPos += bytes;
+    NiStreamLoadBinary(*stream, this->pathFlags);
+    NiStreamLoadBinary(*stream, value);
     this->bankDir = value;
-    archive = stream->iStr;
-    bytes = (((int (*)(void*, void*, int, int*, int))archive->_readFn))(archive, &this->maxBankAngle, 4, &count, 1);
-    count = 4;
-    *(int*)&archive->_absoluteCurrentPos += bytes;
-    archive = stream->iStr;
-    bytes = (((int (*)(void*, void*, int, int*, int))archive->_readFn))(archive, &this->smoothing, 4, &count, 1);
-    count = 2;
-    *(int*)&archive->_absoluteCurrentPos += bytes;
-    archive = stream->iStr;
-    *(int*)&archive->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))archive->_readFn))(archive, &this->followAxis, 2, &count, 1);
+    NiStreamLoadBinary(*stream, this->maxBankAngle);
+    NiStreamLoadBinary(*stream, this->smoothing);
+    NiStreamLoadBinary(*stream, this->followAxis);
     NiStream_ReadLinkID((char*)stream);  // src: GUESS (low)
     NiStream_ReadLinkID((char*)stream);  // src: GUESS (low)
 }

@@ -5,7 +5,7 @@
 
 extern "C" void hkbAttachmentModifier_dtor_e0230(hkbAttachmentModifier* self);  // 140ae0230: the destructor proper
 
-extern "C" hkbAttachmentModifier* sub_140ae18d0(hkbAttachmentModifier* self, unsigned int flags) {
+extern "C" hkbAttachmentModifier* sub_140ae18d0(hkbAttachmentModifier* self, unsigned flags) throw(...) {
     hkbAttachmentModifier_dtor_e0230(self);
     return havok::FreeDestroyed(self, flags);
 }

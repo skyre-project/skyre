@@ -8,6 +8,6 @@
 
 struct NiStream;  // classhdr: method type
 struct BSFurnitureMarker {
-    SKD_METHOD int LoadBinary(NiStream* ctx /* src: GUESS (medium) */); // sub_140ff0c10
-    SKD_METHOD int SaveBinary(NiStream* ctx /* src: GUESS (medium) */); // sub_140ff0ca0
+    SKD_METHOD void LoadBinary(NiStream* ctx /* src: GUESS (medium) */); // sub_140ff0c10
+    SKD_METHOD void SaveBinary(NiStream* ctx /* src: GUESS (medium) */); // sub_140ff0ca0
 };

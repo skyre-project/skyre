@@ -5,7 +5,7 @@
 
 extern "C" void hkScaledMoppBvTreeShape_dtor_ec570(hkScaledMoppBvTreeShape* self);  // 1410ec570: the destructor proper
 
-extern "C" hkScaledMoppBvTreeShape* sub_1410b3510(hkScaledMoppBvTreeShape* self, unsigned int flags) {
+extern "C" hkScaledMoppBvTreeShape* sub_1410b3510(hkScaledMoppBvTreeShape* self, unsigned flags) noexcept {
     hkScaledMoppBvTreeShape_dtor_ec570(self);
     return havok::FreeDestroyed<0x80>(self, flags);
 }

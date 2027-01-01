@@ -5,6 +5,7 @@
 #include <windows.h>
 #include "types/BSTimerModifier.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_140bbbd30_a1: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
@@ -73,7 +74,6 @@ extern "C" char* hkStringPtr_ctor_a76c0(void* a);  // 140aa76c0
 extern "C" char DAT_1419c0800[];
 extern "C" char DAT_141a04df8[];
 extern "C" char* hkStringPtr_ctor_a77c0(void* a);  // 140aa77c0
-extern "C" unsigned int DAT_14325a844;
 extern "C" char* BSTimerModifier_ctor_bbe60(void*, const BSTimerModifier*);  // 140bbbe60
 struct RingBuf;
 extern "C" void hkbEventQueue_Reserve(void* b, int want);  // 140acb130
@@ -88,7 +88,6 @@ struct Ent {
 extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj);  // 140aa2770
 extern "C" void hkbNode_dtor_d1a70(hkbNode* self);  // 140ad1a70
 extern "C" void hkStringPtr_dtor(void* p);  // 140aa77d0
-extern "C" void crt_global_delete(void*, int);  // 141177a80
 extern "C" void sub_141177a80_x(void* self, unsigned v);
 #pragma comment(linker, "/alternatename:sub_141177a80_x=sub_141177a80")
 
@@ -198,7 +197,7 @@ void BSTimerModifier::Update(void** ctx /* src: GUESS (low) */, float dt /* src:
 
 // sub_140bbbf00  name: BSTimerModifier::~BSTimerModifier  // src: GUESS (confidence: medium) (releases +0x60 member, runs member and base teardown, then flag bit 0 frees memory via TLS allocator)
 // sub_140bbbf00: release a1+0x60 object, reset slot, run sub_140ad1a70, then flag-driven dispose / TLS vtable dispatch
-BSTimerModifier* BSTimerModifier::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+BSTimerModifier* BSTimerModifier::DeletingDtor(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140bbbf00);
     Opaque_140bbbf00_held* held = (Opaque_140bbbf00_held*)this->alarmEventPayload;  // src: GUESS (medium) object owned at +0x60
     if (held)
@@ -206,20 +205,6 @@ BSTimerModifier* BSTimerModifier::DeletingDtor(unsigned int flags /* src: GUESS 
     this->alarmEventPayload = 0;
     hkStringPtr_dtor(&this->name);
     hkbNode_dtor_d1a70(this);
-    if ((flags & 1) == 0)
-        return this;
-    if ((flags & 4) != 0) {
-        sub_141177a80_x(this, 0x70);
-        return this;
-    }
-    uint16_t timerType = this->memSizeAndFlags;  // src: GUESS (medium) type id, 0xFFFF = none
-    unsigned disposeArg;  // src: GUESS (low) argument for dispatch
-    if (timerType == 0xFFFF)
-        disposeArg = 0x70;
-    else
-        disposeArg = timerType;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue((hkMemoryRouter_s_memoryRouter));
-    hkMemoryAllocator* obj = tls->heap;  // src: GUESS (low) TLS-held allocator object
-    obj->blockFree(this, disposeArg);
+    havok::FinishDelete(this, flags, 0x70);
     return this;
 }

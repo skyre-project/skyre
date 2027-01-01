@@ -3,7 +3,7 @@
 #include "types/hkbEventSequencedData.h"
 #include "havok_object.h"
 
-extern "C" hkbEventSequencedData* sub_140ae32f0(hkbEventSequencedData* self, unsigned int flags) {
+extern "C" hkbEventSequencedData* sub_140ae32f0(hkbEventSequencedData* self, unsigned flags) throw(...) {
     havok::FreeArray<0x20>(self->events);
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);

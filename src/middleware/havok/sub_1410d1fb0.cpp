@@ -5,24 +5,13 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" char DAT_141820b98[];
-extern "C" unsigned long DAT_14325a844;
-extern "C" void crt_global_delete();  // 141177a80
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" hkbSetLocalTimeOfClipGeneratorCommand* sub_1410d1fb0(hkbSetLocalTimeOfClipGeneratorCommand* self, char flags) {
+extern "C" hkbSetLocalTimeOfClipGeneratorCommand* sub_1410d1fb0(hkbSetLocalTimeOfClipGeneratorCommand* self, unsigned flags) throw(...) {
     *(void**)self = hkBaseObject_vftable;
-    if (!(flags & 1))
-        return self;
-    if (flags & 4) {
-        ((void (*)(void*, int))crt_global_delete)(self, 0x20);
-        return self;
-    }
-    unsigned short rawSize = self->memSizeAndFlags;
-    unsigned allocSize = (rawSize == 0xFFFF) ? 0x20u : (unsigned)rawSize;
-    hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = value->heap;
-    obj->blockFree(self, allocSize);
+    havok::FinishDelete(self, flags, 0x20);
     return self;
 }

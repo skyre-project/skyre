@@ -3,7 +3,7 @@
 #include "types/hkbTimerModifierInternalState.h"
 #include "havok_object.h"
 
-extern "C" hkbTimerModifierInternalState* sub_140ae57a0(hkbTimerModifierInternalState* self, unsigned int flags) {
+extern "C" hkbTimerModifierInternalState* sub_140ae57a0(hkbTimerModifierInternalState* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

@@ -9,6 +9,7 @@
 #include <string.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 struct MemoryManager;
 
 // Opaque_1403fdee0_buf: an object the code only passes on; src: SHAPE (class not known)
@@ -19,8 +20,6 @@ struct Opaque_1403fdee0_data;
 struct BSFile;
 extern "C" char DAT_141866cd8[];
 extern "C" char DAT_141820b98[];
-extern "C" DWORD DAT_14325a844;
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 namespace {
 const int kNoPosition = -1;
 }
@@ -66,35 +65,17 @@ int HavokFileStreambufWriter::seek(int offset, int whence) {
 }
 
 // sub_1403fe5f0  name: HavokFileStreambufWriter::~HavokFileStreambufWriter  // src: FNV_XBOX_PDB (vtable slot 0x0 of HavokFileStreambufWriter, by order between named slots)
-HavokFileStreambufWriter* HavokFileStreambufWriter::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
+HavokFileStreambufWriter* HavokFileStreambufWriter::DeletingDtor(unsigned flags /* src: GUESS (high) */) noexcept {
     SKD_FN(1403fe5f0);
-    try {
-        (*(void**)this) = HavokFileStreambufWriter_vftable;
-        if (this->owned) {
-            BSFile* embedded = this->file;  // src: GUESS (medium)
-            if (embedded)
-                ((void (*)(void*, int))(*(const BSFile_vtbl**)embedded)->__vecDelDtor)(embedded, 1);
-        }
-        (*(void**)this) = hkBaseObject_vftable;
-        if ((flags & 1) == 0)
-            return this;  // src: GUESS (low)
-        if ((flags & 4) != 0) {
-            crt_global_delete(this, 0x20);
-            return this;  // src: GUESS (low)
-        }
-        // 0xFFFF is a sentinel meaning "use the default 0x20 size"
-        unsigned short storedSize = *(unsigned short*)&this->memSizeAndRefCount;  // src: GUESS (medium)
-        unsigned int size;  // src: GUESS (medium)
-        if (storedSize == 0xFFFF)
-            size = 0x20;
-        else
-            size = storedSize;
-        char* allocator = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low)
-        (*(void (**)(void*, void*, unsigned int))(*(char**)allocator + 0x10))(allocator, this, size);
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    (*(void**)this) = HavokFileStreambufWriter_vftable;
+    if (this->owned) {
+        BSFile* embedded = this->file;  // src: GUESS (medium)
+        if (embedded)
+            ((void (*)(void*, int))(*(const BSFile_vtbl**)embedded)->__vecDelDtor)(embedded, 1);
     }
+    (*(void**)this) = hkBaseObject_vftable;
+    havok::FinishDelete(this, flags, 0x20);
+    return this;
 }
 
 // sub_1403fde80  name: HavokFileStreambufWriter::~HavokFileStreambufWriter  // src: LE_MAP (??1HavokFileStreambufWriter@@UAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 14.1, gap 9.4)

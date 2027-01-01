@@ -20,7 +20,7 @@ struct NiParticleInfo {
     unsigned short unk1C;               // 1C
     unsigned short unk1E;               // 1E
     SKD_METHOD void* Construct_140fc1330();             // sub_140fc1330
-    SKD_METHOD int LoadBinary(NiStream* ctx /* src: GUESS (medium) */); // sub_140fc1370
-    SKD_METHOD int SaveBinary(NiStream* niStream /* src: GUESS (medium) */); // sub_140fc14c0
+    SKD_METHOD void LoadBinary(NiStream* ctx /* src: GUESS (medium) */); // sub_140fc1370
+    SKD_METHOD void SaveBinary(NiStream* niStream /* src: GUESS (medium) */); // sub_140fc14c0
     SKD_METHOD bool IsEqual(void* a2__p);               // sub_140fc15e0
 };

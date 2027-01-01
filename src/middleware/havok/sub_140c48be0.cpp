@@ -5,7 +5,7 @@
 
 extern "C" void hkxMeshSection_dtor_47db0(hkxMeshSection* self);  // 140c47db0: hkxMeshSection::~hkxMeshSection
 
-extern "C" hkxMeshSection* sub_140c48be0(hkxMeshSection* self, unsigned int flags) {
+extern "C" hkxMeshSection* sub_140c48be0(hkxMeshSection* self, unsigned flags) throw(...) {
     hkxMeshSection_dtor_47db0(self);
     return havok::FreeDestroyed(self, flags);
 }

@@ -5,7 +5,7 @@
 
 extern "C" void hkbSetBehaviorCommand_dtor_d16c0(hkbSetBehaviorCommand* self);  // 1410d16c0: the destructor proper
 
-extern "C" hkbSetBehaviorCommand* sub_1410d1f30(hkbSetBehaviorCommand* self, unsigned int flags) {
+extern "C" hkbSetBehaviorCommand* sub_1410d1f30(hkbSetBehaviorCommand* self, unsigned flags) throw(...) {
     hkbSetBehaviorCommand_dtor_d16c0(self);
     return havok::FreeDestroyed(self, flags);
 }

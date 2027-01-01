@@ -6,6 +6,7 @@
 #include "polymorphic_object.h"
 #include "types/_nested.h"
 #include "types/NiTLargeObjectArray.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include <string.h>
 #include "types/BSStream.h"
@@ -333,9 +334,7 @@ extern "C" NiTArray* DAT_14331c508;
 void NiStream::SaveLinkID(NiObject* a_object /* src: GUESS (high) */) {
     SKD_FN(14019e930);
     uint32_t linkId = this->GetLinkIDFromObject(a_object);  // src: GUESS (medium)
-    NiBinaryStream* stream = this->oStr;  // src: GUESS (medium)
-    int compSize = 4;  // src: GUESS (medium)
-    *(int*)&stream->_absoluteCurrentPos += (int)((WriteFn)stream->_writeFn)(stream, &linkId, 4, &compSize, 1);
+    NiStreamSaveBinary(*this, linkId);
 }
 
 // sub_140ee3980  name: NiStream::NiStream  // src: FO4_PDB (order: between 140ee3960 and 140ee3de0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 554, here 597)

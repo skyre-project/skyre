@@ -7,6 +7,7 @@
 #include "types/BSParticleShaderProperty.h"
 #include "types/BSParticleShaderEmitter.h"
 #include "types/Struct_1414e7640.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/BSShaderProperty.h"
 #include "types/NiBinaryStream.h"
@@ -253,9 +254,7 @@ __int64 BSShaderProperty::LoadBinary_1414e7390(NiStream* stream /* src: GUESS (h
     SKD_FN(1414e7390);
     Struct_1414e7390_material* material = (Struct_1414e7390_material*)this->material;
     NiShadeProperty_LoadBinary(this, stream);   // hosts2 fix: retail passes this + stream through (rcx/rdx)
-    NiBinaryStream* iStr = stream->iStr;
-    int bytesToRead = 8;  // src: GUESS (low)
-    *(int*)&iStr->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))iStr->_readFn))(iStr, &this->flags, 8, &bytesToRead, 1);
+    NiStreamLoadBinary(*stream, this->flags);
     NiPoint2_LoadBinary(&material->texCoordOffset, stream);
     __int64 readResult = NiPoint2_LoadBinary(&material->texCoordScale, stream);  // src: GUESS (low)
     double value = *(double*)material->texCoordScale;  // src: GUESS (low)
@@ -269,9 +268,7 @@ __int64 BSShaderProperty::LoadBinary_1414e7390(NiStream* stream /* src: GUESS (h
 void BSShaderProperty::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(1414e7450);
     ((void (*)(char*, char*))NiShadeProperty_SaveBinary)((char*)this, (char*)kStream);
-    NiBinaryStream* oStream = kStream->oStr;  // src: GUESS (medium) (stream->oStr, output binary stream)
-    int size = 8;  // src: GUESS (medium) (8-byte flags written through ((char*)oStream) vtable slot 3)
-    *(int*)&oStream->_absoluteCurrentPos += ((int (*)(char*, char*, unsigned long long, int*, int))(oStream->_writeFn))((char*)oStream, (char*)&this->flags, 8, &size, 1);
+    NiStreamSaveBinary(*kStream, this->flags);
     NiPoint2_SaveBinary(&this->material->texCoordOffset[0], kStream);
     return (void)(NiPoint2_SaveBinary(&this->material->texCoordScale[0], kStream));
 }
@@ -497,10 +494,7 @@ unsigned int BSShaderProperty::sub_1415336e0() {
 long long BSShaderProperty::LoadBinary_1414e74e0(NiStream* stream /* src: GUESS (high) */, BSShaderMaterial* out /* src: GUESS (low) */) {
     SKD_FN(1414e74e0);
     ((void (*)(NiShadeProperty*, NiStream*))NiShadeProperty_LoadBinary)(this, stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium) iStr's underlying stream object
-    int size = 8;  // src: GUESS (medium) byte count passed by pointer
-    int written = ((int (*)(void*, void*, unsigned, int*, int))binStream->_readFn)(binStream, &this->flags, 8, &size, 1);  // src: GUESS (medium) bytes written
-    *(int*)&binStream->_absoluteCurrentPos += written;
+    NiStreamLoadBinary(*stream, this->flags);
     ((long long (*)(void*, NiStream*))NiPoint2_LoadBinary)(out->texCoordOffset, stream);
     long long res = ((long long (*)(void*, NiStream*))NiPoint2_LoadBinary)(out->texCoordScale, stream);  // src: GUESS (high) return value of second sub-call
     *(long long*)&out->texCoordOffset[1].x = *(long long*)&out->texCoordOffset[0].x;

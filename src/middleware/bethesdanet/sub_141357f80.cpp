@@ -1,22 +1,13 @@
 // name: bnet::OwnedPointer::OwnedPointer_WithDeleter_141357f80  // src: GUESS (confidence: high) (takes the object of another pointer over and stores the given deleter)
-// Move-construct pair {*src -> dst[0], dst[1] = extra}, zero *src, return dst.
+// sub_141357f80: an owned pointer takes the object over from a plain pointer and keeps the deleter that goes with it.
+#include "bnet_callback.h"
 
-namespace {
-// Struct_141357f80_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is OwnedPointer, field names from there)
-struct Struct_141357f80_a1 {
-    void* object;                        // 00
-    void* deleter;                        // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141357f80_a1) == 0x10, "Struct_141357f80_a1 layout");
-}
-extern "C" void* sub_141357f80(Struct_141357f80_a1* self, void** source /* src: GUESS (medium) */, void* deleter /* src: GUESS (medium) */) {
-    try {
-        void* v = *source;
-        *source = 0;
-        self->object = v;
-        self->deleter = deleter;
-    } catch (...) {
-        throw;
-    }
+extern "C" bnet::OwnedPointer* sub_141357f80(bnet::OwnedPointer* self, void** source, void (*deleter)(void*)) noexcept {
+    bnet::TemporaryPointer taken;
+    taken.object = *source;
+    taken.deleter = nullptr;
+    *source = nullptr;
+    self->object = taken.object;
+    self->deleter = deleter;
     return self;
 }

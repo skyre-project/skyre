@@ -94,10 +94,10 @@ char NiExtraDataController::ProcessVisitor(NiStream* visitor /* src: GUESS (low)
 
 // sub_140f96e90  name: NiExtraDataController::SaveBinary  // src: FO4_PDB (NiExtraDataController::SaveBinary, obj order: same position between paired neighbours, sim 1.00)
 // sub_140f96e90: calls sub_140f62f20((NiSingleInterpController*)a1, a2), then tail-calls sub_140ee4a50(a2, a1+0x50).
-long long NiExtraDataController::LoadBinary_140f96e90(NiStream* kStream /* name src: FO4_PDB */) {
+void NiExtraDataController::LoadBinary_140f96e90(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f96e90);
     this->NiSingleInterpController::SaveBinary((char**)kStream);
-    return kStream->SaveFixedString((long long*)&this->extraDataName);
+    kStream->SaveFixedString((long long*)&this->extraDataName);
 }
 
 // sub_140f96ed0  name: NiExtraDataController::IsEqual  // src: FO4_PDB (NiExtraDataController::IsEqual, Diaphora partial match (Local affinity, ratio 0.782), agrees with candidate rank 1)

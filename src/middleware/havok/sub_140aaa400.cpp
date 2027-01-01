@@ -5,7 +5,7 @@
 
 extern "C" void hkSimpleLocalFrame_dtor_b52e0(hkSimpleLocalFrame* self);  // 140ab52e0
 
-extern "C" hkSimpleLocalFrame* sub_140aaa400(hkSimpleLocalFrame* self, unsigned flags) {
+extern "C" hkSimpleLocalFrame* sub_140aaa400(hkSimpleLocalFrame* self, unsigned flags) throw(...) {
     hkSimpleLocalFrame_dtor_b52e0(self);  // ~hkSimpleLocalFrame
     havok::FinishDelete(self, flags, 0x80);
     return self;

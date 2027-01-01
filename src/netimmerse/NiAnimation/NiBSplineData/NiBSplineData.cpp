@@ -2,6 +2,7 @@
 // Layout: types/NiBSplineData.h
 #include "mem_context.h"
 #include "mem_context.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiBSplineData.h"
@@ -45,28 +46,19 @@ int NiBSplineData::LoadBinary(char* owner__p /* src: GUESS (low) */) {
     SKD_FN(140f76b40);
     NiObject_LoadBinary();
     // stream object lives at owner+0x298; its vtable slot 2 performs the read
-    NiBinaryStream* ioStream = owner->iStr;  // src: GUESS (medium)
-    int readSize = 4;  // src: GUESS (medium)
-    *(int*)&ioStream->_absoluteCurrentPos += (((int (*)(char*, char*, unsigned int, int*, int))ioStream->_readFn))((char*)ioStream, (char*)&this->controlPointCount, 4, &readSize, 1);
+    NiStreamLoadBinary(*owner, this->controlPointCount);
     unsigned int controlPointCount = this->controlPointCount;  // src: GUESS (high)
     if (controlPointCount) {
         long long pafBuf = crt_NiMalloc((unsigned long long)controlPointCount << 2);  // src: GUESS (medium)
         *(long long*)&this->pafControlPoints = pafBuf;
-        NiBinaryStream* ioStreamB = owner->iStr;  // src: GUESS (medium)
-        readSize = 4;
-        *(int*)&ioStreamB->_absoluteCurrentPos += (((int (*)(char*, char*, unsigned int, int*, int))ioStreamB->_readFn))((char*)ioStreamB, (char*)pafBuf, this->controlPointCount << 2, &readSize, 1);
+        NiStreamLoadBinary(*owner, (unsigned int*)pafBuf, this->controlPointCount);
     }
-    NiBinaryStream* ioStreamC = owner->iStr;  // src: GUESS (medium)
-    readSize = 4;
-    *(int*)&ioStreamC->_absoluteCurrentPos += (((int (*)(char*, char*, unsigned int, int*, int))ioStreamC->_readFn))((char*)ioStreamC, (char*)&this->compactControlPointCount, 4, &readSize, 1);
+    NiStreamLoadBinary(*owner, this->compactControlPointCount);
     int readResult = this->compactControlPointCount;  // src: GUESS (medium)
     if (readResult) {
         long long compactBuf = crt_NiMalloc((unsigned long long)(unsigned int)readResult << 1);  // src: GUESS (medium)
         *(long long*)&this->pasCompactControlPoints = compactBuf;
-        NiBinaryStream* ioStreamD = owner->iStr;  // src: GUESS (medium)
-        readSize = 2;
-        readResult = (((int (*)(char*, char*, unsigned int, int*, int))ioStreamD->_readFn))((char*)ioStreamD, (char*)compactBuf, this->compactControlPointCount << 1, &readSize, 1);
-        *(int*)&ioStreamD->_absoluteCurrentPos += readResult;
+        NiStreamLoadBinary(*owner, (unsigned short*)compactBuf, this->compactControlPointCount);
     }
     return readResult;  // src: GUESS (low)
 }
@@ -78,27 +70,17 @@ void NiBSplineData::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     // write slot signature: (writer, buffer, byteCount, &ioSize, itemCount)
     typedef int (*Fn)(void*, void*, unsigned, int*, int);
     NiObject_SaveBinary();
-    NiBinaryStream* headerWriter = stream->oStr;  // src: GUESS (low)
-    int ioSize = 4;  // src: GUESS (medium)
-    *(int*)&headerWriter->_absoluteCurrentPos += ((Fn)(headerWriter->_writeFn))(headerWriter, &this->controlPointCount, 4, &ioSize, 1);
+    NiStreamSaveBinary(*stream, this->controlPointCount);
     unsigned pointCount = this->controlPointCount;  // src: GUESS (high)
     if (pointCount) {
-        NiBinaryStream* pointWriter = stream->oStr;  // src: GUESS (low)
         Opaque_140f76c90_pafPoints* pafPoints = (Opaque_140f76c90_pafPoints*)(this->pafControlPoints);  // src: GUESS (high)
-        ioSize = 4;
-        *(int*)&pointWriter->_absoluteCurrentPos += ((Fn)(pointWriter->_writeFn))(pointWriter, pafPoints, 4 * pointCount, &ioSize, 1);
+        NiStreamSaveBinary(*stream, (const unsigned int*)pafPoints, pointCount);
     }
-    NiBinaryStream* compactWriter = stream->oStr;  // src: GUESS (low)
-    ioSize = 4;
-    int written = ((Fn)(compactWriter->_writeFn))(compactWriter, &this->compactControlPointCount, 4, &ioSize, 1);  // src: GUESS (medium)
-    *(int*)&compactWriter->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*stream, this->compactControlPointCount);
     unsigned compactCount = this->compactControlPointCount;  // src: GUESS (high)
     if (compactCount) {
-        NiBinaryStream* compactPointWriter = stream->oStr;  // src: GUESS (low)
         Opaque_140f76c90_pasPoints* pasPoints = (Opaque_140f76c90_pasPoints*)(this->pasCompactControlPoints);  // src: GUESS (high)
-        ioSize = 2;
-        written = ((Fn)(compactPointWriter->_writeFn))(compactPointWriter, pasPoints, 2 * compactCount, &ioSize, 1);
-        *(int*)&compactPointWriter->_absoluteCurrentPos += written;
+        NiStreamSaveBinary(*stream, (const unsigned short*)pasPoints, compactCount);
     }
     return;  // src: GUESS (low)
 }

@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "types/NiPSysEmitter.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include <windows.h>
 #include "types/BSStream.h"
@@ -172,15 +173,10 @@ void NiPSysMeshEmitter::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fb2d70);
     this->NiPSysEmitter::LoadBinary(stream);
     NiStream_ReadMultipleLinkIDs(stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium) (iStr as raw stream pointer)
-    int size = 4;  // src: GUESS (medium) (in/out byte count for the read call)
     int value;  // src: GUESS (medium) (value read from the stream)
-    int readResult = (((int (*)(char*, int*, unsigned int, int*, int))binStream->_readFn))((char*)binStream, &value, 4, &size, 1);  // src: GUESS (medium)
-    size = 4;
-    *(int*)&binStream->_absoluteCurrentPos += readResult;
+    NiStreamLoadBinary(*stream, value);  // src: GUESS (medium)
     this->initVelocityType = value;
-    NiBinaryStream* binStream2 = stream->iStr;  // src: GUESS (medium) (second read of the same stream)
-    *(int*)&binStream2->_absoluteCurrentPos += (((int (*)(char*, int*, unsigned int, int*, int))binStream2->_readFn))((char*)binStream2, &value, 4, &size, 1);
+    NiStreamLoadBinary(*stream, value);
     this->emissionType = value;
     // 0xA8 is past the known NiPSysMeshEmitter members; left as a raw offset
     ReadNiPoint3((char*)&this->emitAxis, stream);
@@ -263,20 +259,13 @@ void NiPSysMeshEmitter::SaveBinary(NiStream* nifStream /* src: GUESS (medium) */
     SKD_FN(140fb30a0);
     this->NiPSysEmitter::SaveBinary(nifStream);
     // write the element count, then each linked object ID
-    NiBinaryStream* binStream = nifStream->oStr;  // src: GUESS (medium) output stream's vtable-bearing object
     unsigned count = this->geomEmitterArray.freeIdx;  // src: GUESS (medium) element count written first
-    int elemSize = 4;  // src: GUESS (medium) size of each written field
-    *(int*)&binStream->_absoluteCurrentPos += ((int (*)(void*, void*, unsigned, int*, int))binStream->_writeFn)(binStream, &count, 4, &elemSize, 1);
+    NiStreamSaveBinary(*nifStream, count);
     for (unsigned i = 0; i < count; i++)
         nifStream->SaveLinkID((NiObject*)(*(void**)((char*)this->geomEmitterArray.data + 8 * i)));
     // stream may have changed while writing links, so reload it
-    NiBinaryStream* binStream2 = nifStream->oStr;  // src: GUESS (medium) output stream reloaded after links
-    elemSize = 4;
-    int written = ((int (*)(void*, void*, unsigned, int*, int))binStream2->_writeFn)(binStream2, &this->initVelocityType, 4, &elemSize, 1);  // src: GUESS (medium) initVelocityType field
-    elemSize = 4;
-    *(int*)&binStream2->_absoluteCurrentPos += written;
-    NiBinaryStream* binStream3 = nifStream->oStr;  // src: GUESS (medium) output stream for second field
-    *(int*)&binStream3->_absoluteCurrentPos += ((int (*)(void*, void*, unsigned, int*, int))binStream3->_writeFn)(binStream3, &this->emissionType, 4, &elemSize, 1);  // src: GUESS (medium) emissionType field
+    NiStreamSaveBinary(*nifStream, this->initVelocityType);  // src: GUESS (medium) initVelocityType field
+    NiStreamSaveBinary(*nifStream, this->emissionType);  // src: GUESS (medium) emissionType field
     NiPoint3_SaveBinary((char*)&this->emitAxis, nifStream);
 }
 

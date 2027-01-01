@@ -5,7 +5,7 @@
 
 extern "C" void hkbEventPayloadList_dtor_ffc40(hkbEventPayloadList* self);  // 140affc40: hkbEventPayloadList::~hkbEventPayloadList
 
-extern "C" hkbEventPayloadList* sub_140ae31f0(hkbEventPayloadList* self, unsigned int flags) {
+extern "C" hkbEventPayloadList* sub_140ae31f0(hkbEventPayloadList* self, unsigned flags) throw(...) {
     hkbEventPayloadList_dtor_ffc40(self);
     return havok::FreeDestroyed(self, flags);
 }

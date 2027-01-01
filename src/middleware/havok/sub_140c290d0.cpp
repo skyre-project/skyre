@@ -5,7 +5,7 @@
 
 extern "C" void hkpStorageMeshShape_dtor_28660(hkpStorageMeshShape* self);  // 140c28660
 
-extern "C" hkpStorageMeshShape* sub_140c290d0(hkpStorageMeshShape* self, unsigned flags) {
+extern "C" hkpStorageMeshShape* sub_140c290d0(hkpStorageMeshShape* self, unsigned flags) throw(...) {
     hkpStorageMeshShape_dtor_28660(self);  // ~hkpStorageMeshShape
     havok::FinishDelete(self, flags, 0x90);
     return self;

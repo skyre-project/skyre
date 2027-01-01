@@ -104,7 +104,7 @@ struct PointerArrayImplementation : public BasicArrayImplementation {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_140c5d900
-    SKD_METHOD PointerArrayImplementation* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140c5e160
+    SKD_METHOD PointerArrayImplementation* DeletingDtor(unsigned flags /* src: GUESS (medium) */);       // sub_140c5e160
     SKD_METHOD void setObject(int index /* src: GUESS (high) */, char* newObj /* src: GUESS (medium) */); // sub_140c63470
     SKD_METHOD void* getClass();                        // sub_140c60940
     SKD_METHOD void* Construct_140c5d680(hkPooledAllocator* a2, hkDataClassDict* classDict /* src: GUESS (medium) */); // sub_140c5d680

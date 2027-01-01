@@ -12,6 +12,7 @@
 #include "types/hkReferencedObject.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_140c10f90_data_el_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -394,7 +395,6 @@ struct LocalArray {
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" void hkp3AxisSweep_calcAabbCacheInternal(void* self, void* nodes, void* out);  // 140c0eeb0
-extern "C" uint32_t DAT_14325a844;
 extern "C" void* DAT_1420bce08;
 extern "C" char DAT_141a10040[];
 extern "C" char DAT_141a10050[];
@@ -405,7 +405,6 @@ __forceinline __m128 clear_w(__m128 v, __m128 zero) {
 }
 }
 extern "C" void hkp3AxisSweep_dtor_07d00(void* p);  // 140c07d00
-extern "C" void crt_global_delete();  // 141177a80
 namespace {
 struct BoxEntry {
     uint16_t w[12];
@@ -1292,25 +1291,11 @@ unsigned long long hkp3AxisSweep::setBitsBasedOnXInterval(int numNodes /* src: G
 // sub_140c124c0  name: hkp3AxisSweep::~hkp3AxisSweep  // src: COMMONLIB (vtable slot 0x0: ~hkp3AxisSweep() override)
 // locals: src: GUESS (confidence: high) (named from their use)
 // sub_140c124c0: calls sub_140c07d00, then either sub_141177a80(a1,0x110) or a TLS-object vtable dispatch (+0x10) on a1 with the size from a1+8.
-void* hkp3AxisSweep::Destruct_140c124c0(unsigned int flags /* src: GUESS (high) */) {
+void* hkp3AxisSweep::Destruct_140c124c0(unsigned flags /* src: GUESS (high) */) {
     SKD_FN(140c124c0);
     hkp3AxisSweep* self = this;
     hkp3AxisSweep_dtor_07d00((void*)self);
-    if ((flags & 1) == 0)
-        return ((void*)self);
-    if ((flags & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)((void*)self, 0x110);
-        return ((void*)self);
-    }
-    unsigned short rawSize = self->memSizeAndFlags;
-    unsigned int blockBytes;
-    if (rawSize == 0xFFFF)
-        blockBytes = 0x110;
-    else
-        blockBytes = rawSize;
-    hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue((*(unsigned long*)&hkMemoryRouter_s_memoryRouter));
-    hkMemoryAllocator* obj = tv->heap;
-    ((hkMemoryAllocator*)obj)->blockFree((void*)self, blockBytes);
+    havok::FinishDelete(this, flags, 0x110);
     return ((void*)self);
 }
 

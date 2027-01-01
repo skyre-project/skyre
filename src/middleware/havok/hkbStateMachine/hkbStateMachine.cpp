@@ -15,6 +15,7 @@
 #include "types/hkbCondition.h"
 #include "types/hkbContext.h"
 #include <new>
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_140af8b20_x58_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -183,7 +184,6 @@ struct Struct_140af9070_v32 {
 static_assert(sizeof(Struct_140af9070_v32) == 0x8, "Struct_140af9070_v32 layout");
 }
 extern "C" void hkbStateMachine_EventPropertyArray_dtor_e0180(void*);  // 140ae0180
-extern "C" void crt_global_delete();  // 141177a80
 extern "C" void** hkbStateMachine_StateInfo_dtor_f3a50(char* self, void* a2, void* a3, void* a4);  // 140af3a50
 extern "C" void hkbStateMachine_TransitionInfoArray_dtor_f37c0(__int64);  // 140af37c0
 namespace {
@@ -420,21 +420,11 @@ struct OutElem {
 // sub_140ae1750  name: hkbStateMachine::EventPropertyArray::~EventPropertyArray  // src: EXE (RTTI: slot 0 of hkbStateMachine::EventPropertyArray's vtable, the deleting destructor)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ae1750: releases/dispatches a0 via TLS-held manager vtable slot 0x10 (or sub_141177a80 when bit 2 is set); returns self.
-void* hkbStateMachine::Destruct_140ae1750(char flags /* src: GUESS (medium) */) {
+void* hkbStateMachine::Destruct_140ae1750(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140ae1750);
     hkbStateMachine__EventPropertyArray* self = (hkbStateMachine__EventPropertyArray*)this;
     hkbStateMachine_EventPropertyArray_dtor_e0180(self);
-    if ((flags & 1) == 0)
-        return self;
-    if ((flags & 4) != 0) {
-        ((void (*)(void*, int))crt_global_delete)(self, 0x20);
-        return self;
-    }
-    unsigned short sizeField = self->memSizeAndFlags;
-    unsigned blockSize = (sizeField == 0xFFFF) ? 0x20u : (unsigned)sizeField;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue((hkMemoryRouter_s_memoryRouter));
-    hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, blockSize);
+    havok::FinishDelete(this, flags, 0x20);
     return self;
 }
 
@@ -465,24 +455,11 @@ void* hkbStateMachine::Destruct_140ae17d0(unsigned int flags /* src: GUESS (medi
 
 // sub_140ae1850  name: hkbStateMachine::TransitionInfoArray::~TransitionInfoArray  // src: EXE (RTTI: slot 0 of hkbStateMachine::TransitionInfoArray's vtable, the deleting destructor)
 // locals: src: GUESS (confidence: medium) (named from their use)
-__int64 hkbStateMachine::Destruct_140ae1850(char flags /* src: GUESS (medium) */) {
+__int64 hkbStateMachine::Destruct_140ae1850(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140ae1850);
     hkbStateMachine__TransitionInfoArray* self = (hkbStateMachine__TransitionInfoArray*)this;
     hkbStateMachine_TransitionInfoArray_dtor_f37c0((__int64)self);
-    if ((flags & 1) == 0)
-        return ((__int64)self);
-    if ((flags & 4) != 0) {
-        ((void (*)(__int64, unsigned int))crt_global_delete)((__int64)self, 0x20);
-        return ((__int64)self);
-    }
-    unsigned short sizeField = self->memSizeAndFlags;
-    unsigned int blockSize;
-    if (sizeField == 0xFFFF)
-        blockSize = 0x20;
-    else
-        blockSize = sizeField;
-    hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue((hkMemoryRouter_s_memoryRouter));
-    Value->heap->blockFree((void*)((__int64)self), blockSize);
+    havok::FinishDelete(this, flags, 0x20);
     return ((__int64)self);
 }
 

@@ -1,6 +1,7 @@
 // NiTCBFloatKey: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiTCBFloatKey.h
 #include "types/NiTCBFloatKey.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiStream.h"
@@ -110,18 +111,9 @@ void* NiTCBFloatKey::CreateFromStream(NiStream* self, unsigned int count /* src:
         char* cursor = (char*)&elems->continuity;  // src: GUESS (medium) points at field 2 of current element
         do {
             NiFloatKey_LoadBinary(cursor - 0xC, self);
-            NiBinaryStream* stream = self->iStr;  // src: GUESS (medium) binary stream for reads
-            int ioSize = 4;  // src: GUESS (medium) in/out byte count for the read call
-            int read0 = (((int (*)(char*, char*, unsigned int, int*, int))stream->_readFn))((char*)stream, cursor - 4, 4, &ioSize, 1);  // src: GUESS (low)
-            *(int*)&stream->_absoluteCurrentPos += read0;
-            stream = self->iStr;
-            ioSize = 4;
-            int read1 = (((int (*)(char*, char*, unsigned int, int*, int))stream->_readFn))((char*)stream, cursor, 4, &ioSize, 1);  // src: GUESS (low)
-            *(int*)&stream->_absoluteCurrentPos += read1;
-            stream = self->iStr;
-            ioSize = 4;
-            int read2 = (((int (*)(char*, char*, unsigned int, int*, int))stream->_readFn))((char*)stream, cursor + 4, 4, &ioSize, 1);  // src: GUESS (low)
-            *(int*)&stream->_absoluteCurrentPos += read2;
+            NiStreamLoadBinary(*self, (unsigned int*)(cursor - 4), 1);
+            NiStreamLoadBinary(*self, (unsigned int*)cursor, 1);
+            NiStreamLoadBinary(*self, (unsigned int*)(cursor + 4), 1);
             cursor += 0x1c;
             --remaining;
         } while (remaining);
@@ -130,25 +122,14 @@ void* NiTCBFloatKey::CreateFromStream(NiStream* self, unsigned int count /* src:
 }
 
 // sub_140f93fc0  name: NiTCBFloatKey::LoadBinary  // src: LE_MAP (?LoadBinary@NiTCBFloatKey@@IAEXAAVNiStream@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-int NiTCBFloatKey::LoadBinary(NiStream* niStream /* src: GUESS (medium) */) {
+void NiTCBFloatKey::LoadBinary(NiStream* niStream /* src: GUESS (medium) */) {
     SKD_FN(140f93fc0);
     char* self /* src: GUESS (medium) */ = (char*)this;
-    int transferSize;  // src: GUESS (medium)
     ((void (*)(void* a, NiStream* b))NiFloatKey_LoadBinary)(self, niStream);
     // _readFn is a raw function pointer stored in the stream object, not a vtable slot
-    NiBinaryStream* binStream = niStream->iStr;  // src: GUESS (medium)
-    transferSize = 4;
-    int bytesRead1 = ((int (*)(NiBinaryStream*, void*, int, int*, int))binStream->_readFn)(binStream, self + 8, 4, &transferSize, 1);  // src: GUESS (medium)
-    transferSize = 4;
-    *(int*)&binStream->_absoluteCurrentPos += bytesRead1;
-    NiBinaryStream* binStream2 = niStream->iStr;  // src: GUESS (medium)
-    int bytesRead2 = ((int (*)(NiBinaryStream*, void*, int, int*, int))binStream2->_readFn)(binStream2, self + 0xC, 4, &transferSize, 1);  // src: GUESS (medium)
-    transferSize = 4;
-    *(int*)&binStream2->_absoluteCurrentPos += bytesRead2;
-    NiBinaryStream* binStream3 = niStream->iStr;  // src: GUESS (medium)
-    int bytesRead3 = ((int (*)(NiBinaryStream*, void*, int, int*, int))binStream3->_readFn)(binStream3, self + 0x10, 4, &transferSize, 1);  // src: GUESS (medium)
-    *(int*)&binStream3->_absoluteCurrentPos += bytesRead3;
-    return bytesRead3;  // src: GUESS (low)
+    NiStreamLoadBinary(*niStream, (unsigned int*)(self + 8), 1);  // src: GUESS (medium)
+    NiStreamLoadBinary(*niStream, (unsigned int*)(self + 0xC), 1);  // src: GUESS (medium)
+    NiStreamLoadBinary(*niStream, (unsigned int*)(self + 0x10), 1);
 }
 
 // sub_140f94080  name: NiTCBFloatKey::SaveToStream  // src: FO4_PDB (?SaveToStream@NiTCBFloatKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 15.1, gap 7.3)

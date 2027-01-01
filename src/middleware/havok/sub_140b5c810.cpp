@@ -6,7 +6,7 @@
 
 extern "C" char DAT_1419f4ed8[];  // vtable of hkpBroadPhaseListener
 
-extern "C" hkpBroadPhaseBorderListener* sub_140b5c810(hkpBroadPhaseBorderListener* self, unsigned int flags) {
+extern "C" hkpBroadPhaseBorderListener* sub_140b5c810(hkpBroadPhaseBorderListener* self, unsigned flags) throw(...) {
     havok::SetVtbl(static_cast<hkpBroadPhaseListener*>(self), hkpBroadPhaseListener_vftable);
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);

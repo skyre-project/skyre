@@ -2,6 +2,7 @@
 // Layout: types/BGSSaveGameBuffer.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSSaveGameBuffer.cpp.
 #include "mem_context.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/BGSSaveLoadManager.h"
 #include "types/BGSSaveGameBuffer.h"
@@ -85,9 +86,7 @@ long long BGSSaveGameBuffer::Load(NiBinaryStream* apFile /* name src: FO4_PDB */
         if (!readBuf || !position)
             return result;
     }
-    int elemSize = 1;  // src: GUESS (low)
-    result = ((long long (*)(char*, char*, unsigned, int*, int))(apFile->_writeFn))((char*)apFile, readBuf, position, &elemSize, 1);
-    *(int*)&apFile->_absoluteCurrentPos += (int)result;
+    NiStreamSaveBinary(*apFile, (const unsigned char*)readBuf, position);
     return result;
 }
 

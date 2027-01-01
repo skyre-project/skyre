@@ -1,6 +1,7 @@
 // NiBSplineInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBSplineInterpolator.h
 #include "types/Struct_140194c20.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiRefObject.h"
 #include "types/NiObject.h"
@@ -109,13 +110,8 @@ extern "C" long long NiInterpolator_CopyMembers(NiInterpolator*, NiInterpolator*
 void NiBSplineInterpolator::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f97510);
     NiInterpolator_LoadBinary();
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium) (stream's binary I/O object)
-    int count = 4;  // src: GUESS (low) (byte count passed to Read)
-    int written = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &this->startTime, 4, &count, 1);  // src: GUESS (low) (bytes read)
-    int count2 = 4;  // src: GUESS (low) (byte count passed to Read)
-    *(int*)&binStream->_absoluteCurrentPos += written;
-    NiBinaryStream* binStream2 = stream->iStr;  // src: GUESS (medium) (stream's binary I/O object)
-    *(int*)&binStream2->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))binStream2->_readFn))(binStream2, &this->endTime, 4, &count2, 1);
+    NiStreamLoadBinary(*stream, this->startTime);  // src: GUESS (low) (bytes read)
+    NiStreamLoadBinary(*stream, this->endTime);
 
     // +8 of a refcounted object is its refcount; the old pointer is released when it drops to zero
     NiObject* newPtr = NiStream_ResolveLinkID(stream);  // src: GUESS (medium) (refcounted object from stream)
@@ -164,13 +160,8 @@ void NiBSplineInterpolator::SaveBinary(NiStream* kStream /* name src: FO4_PDB */
     SKD_FN(140f97690);
     NiInterpolator_SaveBinary();
     // oStr is the NiBinaryStream write target; its vtable slot 0x18 is the write call
-    NiBinaryStream* binOut = kStream->oStr;  // src: GUESS (medium)
-    int count = 4;  // src: GUESS (low)
-    int written = ((int (*)(void*, void*, unsigned, int*, int))(binOut->_writeFn))(binOut, &this->startTime, 4, &count, 1);  // src: GUESS (medium)
-    count = 4;
-    *(int*)&binOut->_absoluteCurrentPos += written;
-    NiBinaryStream* binOut2 = kStream->oStr;  // src: GUESS (medium)
-    *(int*)&binOut2->_absoluteCurrentPos += ((int (*)(void*, void*, unsigned, int*, int))(binOut2->_writeFn))(binOut2, &this->endTime, 4, &count, 1);
+    NiStreamSaveBinary(*kStream, this->startTime);  // src: GUESS (medium)
+    NiStreamSaveBinary(*kStream, this->endTime);
     void** vt = *(void***)kStream;  // src: GUESS (low)
     ((long long (*)(void*, void*))vt[0x60 / sizeof(void*)])(kStream, ((Struct_140f97510_this*)this)->splineData);
     vt = *(void***)kStream;

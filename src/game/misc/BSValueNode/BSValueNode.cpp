@@ -5,6 +5,7 @@
 #include "types/BSNiNode.h"
 #include "types/BSValueNode.h"
 #include <intrin.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiNode.h"
 #include "types/NiStream.h"
@@ -116,16 +117,10 @@ NiObject* BSValueNode::CreateClone(void* a2__p) {
 void BSValueNode::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fd32a0);
     this->NiNode::LoadBinary(stream);
-    NiBinaryStream* readStream = stream->iStr;  // src: GUESS (medium) iStr at 0x298, used as a raw object with a read callback at +0x10
-    int count = 4;  // src: GUESS (low)
     int value;  // src: GUESS (medium) stored to this->value
-    int readResult1 = ((int (*)(void*, int*, int, int*, int))(readStream->_readFn))(readStream, &value, 4, &count, 1);  // src: GUESS (low)
-    count = 1;
-    *(int*)&readStream->_absoluteCurrentPos += readResult1;
+    NiStreamLoadBinary(*stream, value);  // src: GUESS (low)
     this->value = value;
-    NiBinaryStream* readStream2 = stream->iStr;  // src: GUESS (medium) re-read after the first call, as in the original
-    int result = ((int (*)(void*, char*, int, int*, int))(readStream2->_readFn))(readStream2, (char*)&this->flags_128, 1, &count, 1);  // src: GUESS (medium) writes one byte at 0x128
-    *(int*)&readStream2->_absoluteCurrentPos += result;
+    NiStreamLoadBinary(*stream, this->flags_128);
     return;
 }
 
@@ -144,13 +139,9 @@ void BSValueNode::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     this->NiNode::SaveBinary(stream);
     NiBinaryStream* oStr = stream->oStr;  // src: GUESS (high) (output stream of the NiStream)
     int value = this->value;  // src: GUESS (medium) (written to stream as 4-byte value)
-    int count = 4;  // src: GUESS (medium) (byte count passed by pointer to the write call)
-    int written = (((int (*)(void*, void*, unsigned int, void*, int))oStr->_writeFn))(oStr, &value, 4, &count, 1);  // src: GUESS (medium) (bytes written by the stream call)
-    count = 1;
-    *(int*)&oStr->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*stream, value);  // src: GUESS (medium) (bytes written by the stream call)
     oStr = stream->oStr;
-    written = (((int (*)(void*, void*, unsigned int, void*, int))oStr->_writeFn))(oStr, &this->flags_128, 1, &count, 1);
-    *(int*)&oStr->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*stream, this->flags_128);
     return;  // src: GUESS (low)
 }
 

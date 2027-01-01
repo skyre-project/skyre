@@ -12,6 +12,7 @@
 #include <xmmintrin.h>
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_StartFalling_context: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -40,8 +41,6 @@ extern "C" float DAT_1417f423c;
 extern "C" float DAT_141b5bdc4;
 extern "C" float DAT_141829400;
 extern "C" char DAT_141820b98[];
-extern "C" unsigned long DAT_14325a844;
-extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 
 namespace on_ground {
 
@@ -218,23 +217,9 @@ long long bhkCharacterStateOnGround::Update(char* controller_) {
 // sub_1410c87f0  name: bhkCharacterStateOnGround::~bhkCharacterStateOnGround  // src: COMMONLIB (vtable slot 0x0: ~bhkCharacterStateOnGround() override)
 // sub_1410c87f0: cloned from sub_140c44f60 (same instruction shape; address references re-pointed by shapeclone.py)
 // hkBaseObject scalar deleting dtor: set vptr, then free via sub_141177a80 or the TLS allocator's vfunc+0x10.
-bhkCharacterStateOnGround* bhkCharacterStateOnGround::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+bhkCharacterStateOnGround* bhkCharacterStateOnGround::DeletingDtor(unsigned flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410c87f0);
-    try {
-        *(void**)this = hkBaseObject_vftable;
-        if ((flags & 1) == 0)
-            return this;  // src: GUESS (low)
-        // bit 2 selects the non-pooled free path
-        if ((flags & 4) != 0) {
-            crt_global_delete(this, 0x18);
-            return this;  // src: GUESS (low)
-        }
-        unsigned short storedSize = this->memSizeAndFlags;  // src: GUESS (medium)
-        unsigned int allocSize = (storedSize == 0xFFFF) ? 0x18u : (unsigned int)storedSize;  // src: GUESS (medium)
-        char* allocator = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium)
-        (*(void (**)(void*, void*, unsigned int))(*(char**)allocator + 0x10))(allocator, this, allocSize);
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = hkBaseObject_vftable;
+    havok::FinishDelete(this, flags, 0x18);
+    return this;
 }

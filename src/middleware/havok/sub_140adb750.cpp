@@ -3,7 +3,7 @@
 #include "types/hkbFootIkSceneModifier.h"
 #include "havok_object.h"
 
-extern "C" hkbFootIkSceneModifier* sub_140adb750(hkbFootIkSceneModifier* self, unsigned int flags) {
+extern "C" hkbFootIkSceneModifier* sub_140adb750(hkbFootIkSceneModifier* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

@@ -18,9 +18,9 @@ extern "C" void hkConstraintChainCinfo_SaveBinary(ChainCinfo* self, NiStream* st
 extern "C" void sub_1410b65b0(ChainCinfo* self, NiStream* stream) {
     const hkpBallSocketChainData* data = self->data;
     SaveHkVector4Array(stream, &self->pivots);
-    havok::WriteField(stream, &data->damping);
-    havok::WriteField(stream, &data->tau);
-    havok::WriteField(stream, &data->cfm);
-    havok::WriteField(stream, &data->maxErrorDistance);
+    NiStreamSaveBinary(*stream, data->damping);
+    NiStreamSaveBinary(*stream, data->tau);
+    NiStreamSaveBinary(*stream, data->cfm);
+    NiStreamSaveBinary(*stream, data->maxErrorDistance);
     hkConstraintChainCinfo_SaveBinary(self, stream);
 }

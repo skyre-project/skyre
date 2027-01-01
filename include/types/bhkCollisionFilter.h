@@ -51,7 +51,7 @@ struct bhkCollisionFilter : public hkpCollisionFilter, public BSTSingletonSDM {
     SKD_METHOD unsigned char* isCollisionEnabled(unsigned char* outResult /* src: GUESS (medium) */, char* shapeInput /* src: GUESS (low) */, void* unusedArg /* src: GUESS (low) */, char* container /* src: GUESS (low) */, unsigned shapeKey /* src: GUESS (low) */);           // sub_14107c690
     SKD_METHOD char* isCollisionEnabled(char* result /* src: GUESS (high) */, char* rayInput /* src: GUESS (medium) */, char* collidable /* src: GUESS (medium) */);           // sub_14107c6f0
     SKD_METHOD unsigned char* isCollisionEnabled(unsigned char* result /* src: GUESS (medium) */, void* unusedArg3 /* src: GUESS (low) */, char* bodyA /* src: GUESS (medium) */, char* bodyB /* src: GUESS (medium) */, char* containerA /* src: GUESS (low) */, char* containerB /* src: GUESS (low) */, unsigned int keyA /* src: GUESS (low) */, unsigned int keyB /* src: GUESS (low) */);  // sub_14107c720
-    SKD_METHOD bhkCollisionFilter* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14107f300
+    __declspec(noinline) bhkCollisionFilter* DeletingDtor(unsigned flags /* src: GUESS (high) */) noexcept;       // sub_14107f300
     SKD_METHOD unsigned char CompareFilterInfo(unsigned int infoA /* src: GUESS (high) */, unsigned int infoB /* src: GUESS (high) */); // sub_14107c870
     SKD_METHOD void SetLayerCollision(int a /* src: GUESS (medium) */, int b /* src: GUESS (medium) */, char set /* src: GUESS (medium) */); // sub_14107cae0
     SKD_METHOD char* isCollisionEnabled_14107c570(char* outResult /* src: GUESS (high) */, void* collidableA__p, void* collidableB__p); // sub_14107c570

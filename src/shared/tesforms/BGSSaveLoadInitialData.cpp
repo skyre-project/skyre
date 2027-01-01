@@ -16,6 +16,7 @@
 #include "skd_ints.h"
 #include <emmintrin.h>
 #include "global_names.h"  // global names
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/ScrapHeap.h"
@@ -683,7 +684,6 @@ unsigned int BGSSaveLoadInitialData::LoadInitialDataStruct(NiBinaryStream* strea
     char srcBuf[128];  // src: GUESS (medium)
     char stackBuf[4096];  // src: GUESS (medium)
     char* buf;  // src: GUESS (medium)
-    int flag;  // src: GUESS (low)
     if (!count)
         return 0;
     ret = (unsigned char)((char*)BGSSaveLoadInitialData_iInitialDataTypeData)[3 * (long long)count];
@@ -697,9 +697,7 @@ unsigned int BGSSaveLoadInitialData::LoadInitialDataStruct(NiBinaryStream* strea
             work = (char*)heap->Allocate(size, 8);
         }
         buf = work;
-        flag = 1;
-        // Callback result is accumulated into the stream counter at +8.
-        *(int*)&stream->_absoluteCurrentPos += (((int (*)(char*, char*, unsigned int, int*, int))stream->_readFn))((char*)stream, work, size, &flag, 1);
+        NiStreamLoadBinary(*stream, (unsigned char*)work, size);
         BGSSaveLoadUtilities_DecompressBuffer(buf, size, srcBuf, ret);  // src: GUESS (low)
         ret = size;
         if (buf != stackBuf) {
@@ -708,9 +706,7 @@ unsigned int BGSSaveLoadInitialData::LoadInitialDataStruct(NiBinaryStream* strea
             heap->Deallocate((u64)buf);
         }
     } else {
-        flag = 1;
-        // Small path: read straight into srcBuf, same counter update at +8.
-        *(int*)&stream->_absoluteCurrentPos += (((int (*)(char*, char*, unsigned int, int*, int))stream->_readFn))((char*)stream, srcBuf, ret, &flag, 1);
+        NiStreamLoadBinary(*stream, (unsigned char*)srcBuf, ret);
     }
     ((unsigned int (*)(const void* src, int n, void* out))BGSSaveLoadInitialData_LoadInitialDataStruct_20960)(srcBuf, count, out);
     return ret;  // src: GUESS (low)

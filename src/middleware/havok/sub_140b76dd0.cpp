@@ -4,24 +4,12 @@
 #include "types/hkpBallSocketChainData.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern "C" unsigned int DAT_14325a844;
+#include "havok_b_delete.h"
 extern "C" void hkpBallSocketChainData_dtor_768a0(hkpBallSocketChainData*);  // 140b768a0
-extern "C" void crt_global_delete();  // 141177a80
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" hkpBallSocketChainData* sub_140b76dd0(hkpBallSocketChainData* self, char flags) {
+extern "C" hkpBallSocketChainData* sub_140b76dd0(hkpBallSocketChainData* self, unsigned flags) throw(...) {
     hkpBallSocketChainData_dtor_768a0(self);
-    if (!(flags & 1))
-        return self;
-    if (flags & 4) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x50);
-        return self;
-    }
-    unsigned short memSizeAndFlags = self->memSizeAndFlags;
-    unsigned int allocSize = (memSizeAndFlags == 0xFFFF) ? 0x50u : (unsigned int)memSizeAndFlags;
-    hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = Value->heap;
-    obj->blockFree(self, allocSize);
+    havok::FinishDelete(self, flags, 0x50);
     return self;
 }

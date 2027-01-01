@@ -1,6 +1,7 @@
 // NiRotData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiRotData.h
 #include "mem_context.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiRotData.h"
@@ -44,22 +45,15 @@ extern "C" int DAT_14369a278;
 
 // sub_140f866e0  name: NiRotData::SaveBinary  // src: FO4_PDB (NiRotData::SaveBinary, Diaphora partial match (Local affinity, ratio 0.743), agrees with candidate rank 1)
 // sub_140f866e0: read count+index via stream vtable (v+0x18), then optional dispatch through DAT_14331e9a0[index].
-int NiRotData::LoadBinary_140f866e0(char* kStream /* name src: FO4_PDB */) {
+void NiRotData::LoadBinary_140f866e0(char* kStream /* name src: FO4_PDB */) {
     NiStream* ctx = (NiStream*)kStream;
     SKD_FN(140f866e0);
     NiObject_SaveBinary();
-    NiBinaryStream* stream = ctx->oStr;  // src: GUESS (medium) stream object at ctx+0x2a0
-    int count = 4;  // src: GUESS (medium) read size in bytes
-    // stream vtable slot 0x18 is a read call; returned count is added to the stream position
-    int bytesRead = ((int (*)(char*, char*, unsigned int, int*, int))(stream->_writeFn))((char*)stream, (char*)&this->numKeys, 4, &count, 1);  // src: GUESS (medium)
-    *(int*)&stream->_absoluteCurrentPos += bytesRead;
+    NiStreamSaveBinary(*ctx, this->numKeys);
     if (this->numKeys) {
-        NiBinaryStream* stream2 = ctx->oStr;  // src: GUESS (medium) stream object reloaded
-        count = 4;
-        *(int*)&stream2->_absoluteCurrentPos += ((int (*)(char*, char*, unsigned int, int*, int))(stream2->_writeFn))((char*)stream2, (char*)&this->type, 4, &count, 1);
-        return ((int (*)(char*, void*, unsigned int))g_NiRotData_SaveBinary_data[this->type])((char*)ctx, this->pkKeys, this->numKeys);
+        NiStreamSaveBinary(*ctx, this->type);
+        ((void (*)(char*, void*, unsigned int))g_NiRotData_SaveBinary_data[this->type])((char*)ctx, this->pkKeys, this->numKeys);
     }
-    return bytesRead;  // src: GUESS (low)
 }
 
 // sub_140f867a0  name: NiRotData::IsEqual  // src: FO4_PDB (NiRotData::IsEqual, Diaphora partial match (Local affinity, ratio 0.829), agrees with candidate rank 1)
@@ -127,16 +121,12 @@ void NiRotData::LoadBinary(NiStream* loadStream /* src: GUESS (medium) */) {
     SKD_FN(140f865c0);
     unsigned int count;
     int type_id;
-    int elem_size;
 
     NiObject_LoadBinary();
-    NiBinaryStream* stream = loadStream->iStr;
     type_id = 4;
-    stream->_absoluteCurrentPos += ((unsigned int (*)(StreamReader*, void*, unsigned int, int*, unsigned int))stream->_readFn)((StreamReader*)stream, &count, 4, &type_id, 1);
+    NiStreamLoadBinary(*loadStream, count);
     if (count > 0) {
-        NiBinaryStream* stream2 = loadStream->iStr;
-        elem_size = 4;
-        stream2->_absoluteCurrentPos += ((unsigned int (*)(StreamReader*, void*, unsigned int, int*, unsigned int))stream2->_readFn)((StreamReader*)stream2, &type_id, 4, &elem_size, 1);
+        NiStreamLoadBinary(*loadStream, type_id);
         ptrdiff_t idx = type_id;
         this->keySize = g_NiRotData_LoadBinary_data[idx];
         void* (*create_fn)(char*, unsigned int) = *(void* (**)(char*, unsigned int))(g_NiUVData_LoadBinary_data + idx * 8 + 0x60);

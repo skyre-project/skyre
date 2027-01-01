@@ -6,6 +6,7 @@
 #include "types/NiPSysEmitterCtlr.h"
 #include <stdint.h>
 #include <new>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/BSPSysMultiTargetEmitterCtlr.h"
 #include "types/NiStream.h"
@@ -175,9 +176,7 @@ long long BSPSysMultiTargetEmitterCtlr::LoadBinary_140ff4f80(NiStream* stream /*
     SKD_FN(140ff4f80);
     this->NiPSysEmitterCtlr::LinkObject((BSStream*)stream);
     // iStr at NiStream+0x298 is a NiBinaryStream*; its layout is not in the shown headers, so it stays char*
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (low)
-    int count = 2;  // src: GUESS (low)
-    *(int*)&binStream->_absoluteCurrentPos += ((int (*)(char*, char*, int, int*, int))binStream->_readFn)((char*)binStream, (char*)&this->maxFullEmitters, 2, &count, 1);
+    NiStreamLoadBinary(*stream, this->maxFullEmitters);
     if (!this->maxFullEmitters)
         this->maxFullEmitters = 1;
     long long loaded = NiStream_ResolveLinkID(stream);  // src: GUESS (low)
@@ -197,8 +196,7 @@ bool BSPSysMultiTargetEmitterCtlr::RegisterStreamables_140ff5020(NiStream* kStre
 namespace {
 // writes a 2-byte value and counts the bytes on the stream
 inline void SaveWord_ff5040(NiBinaryStream* stream, void* value) {
-    int count = 2;
-    *(int*)&stream->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))(stream->_writeFn))(stream, value, 2, &count, 1);
+    NiStreamSaveBinary(*stream, (const unsigned short*)value, 1);
 }
 }
 

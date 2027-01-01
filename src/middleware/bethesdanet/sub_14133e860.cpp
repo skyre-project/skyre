@@ -1,20 +1,7 @@
 // name: bnet::OwnedPointer::~OwnedPointer_14133e860  // src: GUESS (confidence: high) (calls the stored deleter with the object and clears it)
-// Invoke optional callback stored in {obj, fn} slot, then null obj.
-#include <windows.h>
+// sub_14133e860: an owned pointer lets go: its deleter gets the object, and the pointer to it is cleared.
+#include "bnet_containers.h"
 
-namespace {
-struct CallbackSlot {
-    void* obj;
-    void (*fn)(void*);
-};
-
-}  // namespace
-extern "C" void sub_14133e860(CallbackSlot* self /* src: GUESS (high) */) noexcept {
-    {
-        void (*f)(void*) = self->fn;
-        if (f) {
-            f(self->obj);
-        }
-        self->obj = 0;
-    }
+extern "C" void sub_14133e860(bnet::OwnedPointer* self) noexcept {
+    self->Reset();
 }

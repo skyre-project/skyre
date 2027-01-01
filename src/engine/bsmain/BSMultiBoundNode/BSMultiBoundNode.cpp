@@ -11,6 +11,7 @@
 #include "types/BSMultiBoundNode.h"
 #include <windows.h>
 #include <intrin.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiNode.h"
 #include "types/NiStream.h"
@@ -137,10 +138,8 @@ unsigned long long BSMultiBoundNode::LoadBinary_140ff2a20(NiStream* stream /* sr
     NiStream_ReadLinkID((char*)stream);
     // Format version gate: the binary-stream read path only exists from 0x4e onward.
     if (stream->header.version >= 0x4Eu) {
-        NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
-        int elemSize = 4;  // src: GUESS (low)
         unsigned loadedValue;  // src: GUESS (medium)
-        *(int*)&binStream->_absoluteCurrentPos += ((int (*)(void*, unsigned*, int, int*, int))binStream->_readFn)(binStream, &loadedValue, 4, &elemSize, 1);
+        NiStreamLoadBinary(*stream, loadedValue);
         result = loadedValue;
         this->cullingMode = loadedValue;
     }
@@ -183,10 +182,7 @@ void BSMultiBoundNode::SaveBinary(NiStream* arStream /* name src: FO4_PDB */) {
     SKD_FN(140ff2b50);
     this->NiNode::SaveBinary(arStream);
     arStream->SaveLinkID(this->multiBound);
-    NiBinaryStream* oStr = arStream->oStr;  // src: GUESS (medium) (output stream field)
-    int len = 4;  // src: GUESS (low) (passed by pointer as a size)
-    int written = ((int (*)(void*, void*, int, int*, int))oStr->_writeFn)(oStr, &this->cullingMode, 4, &len, 1);  // src: GUESS (medium) (vfunc result)
-    *(int*)&oStr->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*arStream, this->cullingMode);
     return;  // src: GUESS (low)
 }
 

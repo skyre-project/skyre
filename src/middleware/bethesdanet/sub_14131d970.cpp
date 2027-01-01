@@ -1,18 +1,7 @@
 // name: bnet::DeleteObject_14131d970  // src: GUESS (confidence: high) (calls the object's slot 0 with 0 and frees it through the library's free function)
-// sub_14131d970: if p, call vtbl[0](p,0); if DAT_143356368 && DAT_143356370, tail-return DAT_143356370(p).
-#include "global_names.h"  // global names
-extern "C" long long DAT_143356368;
-extern "C" void* DAT_143356370;
+// sub_14131d970: deletes an object of the client library.
+#include "bnet_delete_object.h"
 
-extern "C" long long sub_14131d970(void* p) {
-    long long result = 0;
-    if (p) {
-        result = (*(long long (**)(void*, int))(*(char**)p))(p, 0);
-        if (g_bnet_ModDetails_dtor_pItem) {
-            result = (long long)g_bnet_ModDetails_dtor_ptr;
-            if (g_bnet_ModDetails_dtor_ptr)
-                return ((long long (*)(void*))g_bnet_ModDetails_dtor_ptr)(p);
-        }
-    }
-    return result;
+extern "C" void sub_14131d970(bnet::Deletable* object) {
+    bnet::DeleteObject(object);
 }

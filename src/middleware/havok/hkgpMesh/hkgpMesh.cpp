@@ -10,6 +10,7 @@
 #include "types/Struct_141140bb0.h"
 #include <stdint.h>
 #include "types/hkgpMesh.h"
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_141151920_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -20,8 +21,6 @@ struct Struct_141151920_a1 {
 static_assert(sizeof(Struct_141151920_a1) == 0xA, "Struct_141151920_a1 layout");
 }
 extern "C" void** hkgpMesh_dtor_3ffc0(char* self);  // 14113ffc0
-extern "C" void crt_global_delete();  // 141177a80
-extern "C" DWORD DAT_14325a844;
 struct ArrData;
 extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSize);
 extern "C" void hkMemUtil_MemMove(void* dst, void* src, int bytes);
@@ -63,21 +62,11 @@ static_assert(sizeof(Struct_141146130_p) == 0x58, "Struct_141146130_p layout");
 // sub_141151920  name: hkgpMesh::~hkgpMesh  // src: EXE (RTTI: slot 0 of hkgpMesh's vtable, the deleting destructor)
 // locals: src: GUESS (confidence: high) (named from their use)
 // sub_141151920: flag-gated dispatch on a[8] (or 0x120) through TLS object vtable slot 0x10
-char* hkgpMesh::Destruct_141151920(char flags /* src: GUESS (high) */) {
+char* hkgpMesh::Destruct_141151920(unsigned flags /* src: GUESS (high) */) {
     SKD_FN(141151920);
     hkgpMesh* self = this;
     hkgpMesh_dtor_3ffc0((char*)self);
-    if ((flags & 1) == 0)
-        return (char*)self;
-    if ((flags & 4) != 0) {
-        ((void (*)(char*, unsigned))crt_global_delete)((char*)self, 0x120);
-        return (char*)self;
-    }
-    unsigned short w = self->memSizeAndFlags;
-    unsigned v = (w == 0xFFFF) ? 0x120u : (unsigned)w;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, v);
+    havok::FinishDelete(this, flags, 0x120);
     return (char*)self;
 }
 

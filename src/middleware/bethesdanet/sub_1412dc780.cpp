@@ -1,15 +1,7 @@
 // name: bnet::OwnedPointer::~OwnedPointer_1412dc780  // src: GUESS (confidence: high) (calls the stored deleter with the object and clears it)
-// Reset a function-object holder: invoke its manager (self[1]) on payload self[0] if set, then null the payload.
-extern "C" void* sub_1412dc780(void** self /* src: GUESS (medium) */) noexcept {
-    void* result = self[1];
-    {
-        if (result) {
-            void* (*fn)(void*) = (void* (*)(void*))self[1];
-            result = fn(self[0]);
-            self[0] = 0;
-        } else {
-            self[0] = 0;
-        }
-    }
-    return result;
+// sub_1412dc780: an owned pointer lets go: its deleter gets the object, and the pointer to it is cleared.
+#include "bnet_containers.h"
+
+extern "C" void sub_1412dc780(bnet::OwnedPointer* self) noexcept {
+    self->Reset();
 }

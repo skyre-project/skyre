@@ -29,7 +29,7 @@ struct bhkWorldCinfo : public hkpWorldCinfo {
     // flat union member was: const bhkWorldCinfo_vtbl* vtbl;               // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkWorldCinfo* DeletingDtor(int flags /* src: GUESS (low) */);       // sub_1402d3a40
+    __declspec(noinline) bhkWorldCinfo* DeletingDtor(unsigned flags /* src: GUESS (low) */) noexcept;       // sub_1402d3a40
     SKD_METHOD bhkWorldCinfo* Construct();              // sub_141048aa0
 };
 

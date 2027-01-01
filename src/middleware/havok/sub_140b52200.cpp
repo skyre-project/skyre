@@ -5,7 +5,7 @@
 
 extern "C" void hkpPairCollisionFilter_dtor_70a50(hkpPairCollisionFilter* self);  // 140b70a50
 
-extern "C" hkpPairCollisionFilter* sub_140b52200(hkpPairCollisionFilter* self, unsigned flags) {
+extern "C" hkpPairCollisionFilter* sub_140b52200(hkpPairCollisionFilter* self, unsigned flags) throw(...) {
     hkpPairCollisionFilter_dtor_70a50(self);  // ~hkpPairCollisionFilter
     havok::FinishDelete(self, flags, 0x60);
     return self;

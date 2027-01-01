@@ -5,11 +5,11 @@
 extern "C" void sub_141092a00(havok::ConstraintCinfo<hkpPrismaticConstraintData>* self, NiStream* stream) {
     hkConstraintCinfo_SaveBinary(self, stream);
     const auto& atoms = self->data->atoms;
-    havok::WriteField(stream, &atoms.transforms.transformA);
-    havok::WriteField(stream, &atoms.transforms.transformB);
-    havok::WriteField(stream, &atoms.linLimit.min);
-    havok::WriteField(stream, &atoms.linLimit.max);
-    havok::WriteField(stream, &atoms.friction.maxFrictionForce);
+    NiStreamSaveBinary(*stream, atoms.transforms.transformA);
+    NiStreamSaveBinary(*stream, atoms.transforms.transformB);
+    NiStreamSaveBinary(*stream, atoms.linLimit.min);
+    NiStreamSaveBinary(*stream, atoms.linLimit.max);
+    NiStreamSaveBinary(*stream, atoms.friction.maxFrictionForce);
     hkConstraintCinfo_SaveMotor(self, atoms.motor.motor, stream);
-    if (atoms.motor.motor) havok::WriteField(stream, &atoms.motor.isEnabled);
+    if (atoms.motor.motor) NiStreamSaveBinary(*stream, atoms.motor.isEnabled);
 }

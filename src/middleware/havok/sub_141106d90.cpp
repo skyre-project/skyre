@@ -5,27 +5,12 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" void hkbBehaviorClient_dtor_04690(void*);  // 141104690
-extern "C" void crt_global_delete();  // 141177a80
-extern "C" DWORD DAT_14325a844;
 
-extern "C" hkbBehaviorClient* sub_141106d90(hkbBehaviorClient* self /* src: GUESS (high) */, unsigned char freeFlags /* src: GUESS (high) */) {
+extern "C" hkbBehaviorClient* sub_141106d90(hkbBehaviorClient* self /* src: GUESS (high) */, unsigned freeFlags /* src: GUESS (high) */) throw(...) {
     hkbBehaviorClient_dtor_04690(self);
-    if (freeFlags & 1) {
-        if (!(freeFlags & 4)) {
-            unsigned short w = self->memSizeAndFlags;
-            unsigned int sz;
-            if (w == 0xFFFF)
-                sz = 0x80;
-            else
-                sz = w;
-            hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            hkMemoryAllocator* h = v->heap;
-            h->blockFree(self, sz);
-        } else {
-            ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x80);
-        }
-    }
+    havok::FinishDelete(self, freeFlags, 0x80);
     return self;
 }

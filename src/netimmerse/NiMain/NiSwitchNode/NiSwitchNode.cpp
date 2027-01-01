@@ -11,6 +11,7 @@
 #include "types/NiSwitchNode.h"
 #include <windows.h>
 #include <intrin.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiAVObject.h"
@@ -249,16 +250,9 @@ NiObject* NiSwitchNode::CreateClone(void* ctx /* src: GUESS (medium) */) {
 // sub_140eed3c0: init helper; two indirect calls via object+0x10 accumulating into obj+8, then sets flag bit 2 at self+0x128.
 void NiSwitchNode::LoadBinary(NiStream* stream) {
     SKD_FN(140eed3c0);
-    int flags;  // src: GUESS (low)
     this->NiNode::LoadBinary(stream);  // base NiNode::LoadBinary
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
-    flags = 2;
-    int count = ((int (*)(void*, void*, int, int*, int))binStream->_readFn)(binStream, &this->flags_128, 2, &flags, 1);  // src: GUESS (low)
-    flags = 4;
-    *(int*)&binStream->_absoluteCurrentPos += count;
-    NiBinaryStream* binStream2 = stream->iStr;  // src: GUESS (medium)
-    int bytes = ((int (*)(void*, void*, int, int*, int))binStream2->_readFn)(binStream2, &this->index, 4, &flags, 1);  // src: GUESS (low)
-    *(int*)&binStream2->_absoluteCurrentPos += bytes;
+    NiStreamLoadBinary(*stream, this->flags_128);  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, this->index);
     this->flags_128 |= 2;
     return;  // src: GUESS (low)
 }
@@ -268,15 +262,8 @@ void NiSwitchNode::LoadBinary(NiStream* stream) {
 void NiSwitchNode::SaveBinary(NiStream* stream) {
     SKD_FN(140eed490);
     this->NiNode::SaveBinary(stream);
-    NiBinaryStream* oStr = stream->oStr;  // src: GUESS (medium) output binary stream
-    int itemSize = 2;  // src: GUESS (low) count/size passed by pointer to the write call
-    // _writeFn lives at +0x18 of the binary stream; called directly, not through the vtable
-    int written = (*(int (**)(void*, void*, unsigned, int*, int))&oStr->_writeFn)(oStr, &this->flags_128, 2, &itemSize, 1);  // src: GUESS (low)
-    itemSize = 4;
-    *(int*)&oStr->_absoluteCurrentPos += written;
-    NiBinaryStream* oStr2 = stream->oStr;  // src: GUESS (medium) reloaded after the first call
-    int indexWritten = (*(int (**)(void*, void*, unsigned, int*, int))&oStr2->_writeFn)(oStr2, &this->index, 4, &itemSize, 1);  // src: GUESS (medium) second write of the index field
-    *(int*)&oStr2->_absoluteCurrentPos += indexWritten;
+    NiStreamSaveBinary(*stream, this->flags_128);  // src: GUESS (low)
+    NiStreamSaveBinary(*stream, this->index);
     return;  // src: GUESS (low)
 }
 

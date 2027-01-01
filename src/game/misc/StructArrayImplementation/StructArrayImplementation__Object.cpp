@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/Struct_StructArrayImplementation_unk10_el.h"
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_140c5f7e0_unk10: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -105,9 +106,7 @@ struct Struct_140c61780_node {
 };
 static_assert(sizeof(Struct_140c61780_node) == 0x18, "Struct_140c61780_node layout");
 }
-extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" char DAT_141a173a0[];
-extern "C" unsigned long DAT_14325a844;
 extern "C" long long hkDataArrayImpl_set(void* p, unsigned int n, void* v);  // 140c62bd0
 extern "C" void hkDataWorldDict_ObjectTracker_intern(void* p, long long, void*);  // 140c617b0
 // Opaque_140c5ff00_a2: an object the code only passes on; src: SHAPE (class not known)
@@ -115,26 +114,11 @@ struct Opaque_140c5ff00_a2;
 
 // sub_140c5e0e0  name: StructArrayImplementation::Object::`scalar deleting destructor'  // src: FO4_PDB (StructArrayImplementation::Object::`scalar deleting destructor', vtinherit sim 0.88)
 // sub_140c5e0e0: hkDataRefCounted ctor/release; sets vtable, flag-driven free or TLS allocator dispatch
-StructArrayImplementation* StructArrayImplementation__Object::Destruct_140c5e0e0(char flags /* src: GUESS (medium) */) {
+StructArrayImplementation* StructArrayImplementation__Object::Destruct_140c5e0e0(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140c5e0e0);
     StructArrayImplementation* self = (StructArrayImplementation*)this;
     (*(void**)self) = hkDataRefCounted_vftable;
-    if ((flags & 1) == 0)
-        return self;
-    if ((flags & 4) != 0) {
-        crt_global_delete(self, 0x20);
-        return self;
-    }
-    unsigned short rawSize = self->allocatedSize;  // src: GUESS (medium)
-    unsigned int size;  // src: GUESS (medium)
-    if (rawSize == 0xFFFF)
-        size = 0x20;
-    else
-        size = rawSize;
-    hkMemoryRouter* tlsSlots = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
-    hkMemoryAllocator* allocator = tlsSlots->heap;  // src: GUESS (low)
-    // Slot 2 of the allocator's vtable handles the release/free path
-    allocator->blockFree(self, size);
+    havok::FinishDelete(this, flags, 0x20);
     return self;
 }
 

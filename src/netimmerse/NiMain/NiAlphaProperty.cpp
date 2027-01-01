@@ -5,6 +5,7 @@
 #include "types/MemoryManager.h"
 #include "types/NiAlphaProperty.h"
 #include "types/NiObjectNET.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiBinaryStream.h"
 #include <intrin.h>
@@ -81,14 +82,8 @@ NiObject* NiAlphaProperty::CreateClone(NiCloningProcess* cloningCtx__p /* src: G
 void NiAlphaProperty::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140ef2830);
     NiProperty_LoadBinary(this, stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium) iStr is the binary stream
-    int count = 2;  // src: GUESS (low) element size passed by pointer
-    int bytesRead = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &this->alphaFlags, 2, &count, 1);  // src: GUESS (medium)
-    count = 1;
-    *(int*)&binStream->_absoluteCurrentPos += bytesRead;
-    NiBinaryStream* streamObj = stream->iStr;  // src: GUESS (medium) reloaded after dispatch
-    int readResult = (((int (*)(void*, void*, int, int*, int))streamObj->_readFn))(streamObj, &this->alphaThreshold, 1, &count, 1);  // src: GUESS (medium)
-    *(int*)&streamObj->_absoluteCurrentPos += readResult;
+    NiStreamLoadBinary(*stream, this->alphaFlags);  // src: GUESS (medium)
+    NiStreamLoadBinary(*stream, this->alphaThreshold);
     return;  // src: GUESS (low)
 }
 
@@ -99,14 +94,8 @@ void NiAlphaProperty::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     typedef int (*Fn)(void*, void*, int, int*, int);
     NiProperty_SaveBinary(this, kStream);
     // oStr is the output binary stream; its vtable slot +0x18 is a write call
-    NiBinaryStream* oStr = kStream->oStr;  // src: GUESS (medium)
-    int count = 2;  // src: GUESS (medium)
-    int written = ((Fn)oStr->_writeFn)(oStr, &this->alphaFlags, 2, &count, 1);  // src: GUESS (medium)
-    count = 1;
-    *(int*)&oStr->_absoluteCurrentPos += written;
-    NiBinaryStream* oStr2 = kStream->oStr;  // src: GUESS (medium)
-    int result = ((Fn)oStr2->_writeFn)(oStr2, &this->alphaThreshold, 1, &count, 1);
-    *(int*)&oStr2->_absoluteCurrentPos += result;
+    NiStreamSaveBinary(*kStream, this->alphaFlags);  // src: GUESS (medium)
+    NiStreamSaveBinary(*kStream, this->alphaThreshold);
     return;
 }
 

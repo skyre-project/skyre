@@ -2,6 +2,7 @@
 // Layout: types/BSSubIndexTriShape.h
 #include "mem_context.h"
 #include "types/BSGraphicsBufferPairRecord.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/BSSubIndexTriShape.h"
@@ -215,11 +216,9 @@ void BSSubIndexTriShape::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     if (oldSegments) {
         MemoryManager::Instance().Deallocate(oldSegments, false);
     }
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
-    int readCount = 4;  // src: GUESS (medium)
     unsigned int* numSegments = &this->numSegments;  // src: GUESS (medium)
     unsigned int segIdx = 1;  // src: GUESS (medium)
-    *(int*)&binStream->_absoluteCurrentPos += (((StreamFn)binStream->_readFn))(binStream, numSegments, 4, &readCount, 1);
+    NiStreamLoadBinary(*stream, this->numSegments);
     u64 hi;  // src: GUESS (low)
     unsigned long long lo = _umul128(0x14ull, *numSegments, &hi);  // src: GUESS (low)
     u64 allocSize = hi ? ~0ull : lo;  // src: GUESS (medium)
@@ -227,18 +226,13 @@ void BSSubIndexTriShape::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     unsigned int i = 0;  // src: GUESS (medium)
     if (*numSegments > 0) {
         do {
-            NiBinaryStream* flagStream = stream->iStr;  // src: GUESS (low)
-            int readInfo = 1;  // src: GUESS (low)
-            *(int*)&flagStream->_absoluteCurrentPos += (((StreamFn)flagStream->_readFn))(flagStream, &readCount, 1, &readInfo, 1);
+            unsigned char unused;  // src: GUESS (high) (read from the file and not used)
+            NiStreamLoadBinary(*stream, unused);
             unsigned long long segOffset = 0x14ull * i;  // src: GUESS (medium)
             char* startDst = (char*)(segOffset + (unsigned long long)this->segmentData);  // src: GUESS (medium)
-            NiBinaryStream* startStream = stream->iStr;  // src: GUESS (low)
-            readInfo = 4;
-            *(int*)&startStream->_absoluteCurrentPos += (((StreamFn)startStream->_readFn))(startStream, startDst, 4, &readInfo, 1);
+            NiStreamLoadBinary(*stream, (unsigned int*)startDst, 1);
             char* countDst = (char*)(segOffset + (unsigned long long)this->segmentData + 4);  // src: GUESS (medium)
-            NiBinaryStream* countStream = stream->iStr;  // src: GUESS (low)
-            readInfo = 4;
-            *(int*)&countStream->_absoluteCurrentPos += (((StreamFn)countStream->_readFn))(countStream, countDst, 4, &readInfo, 1);
+            NiStreamLoadBinary(*stream, (unsigned int*)countDst, 1);
             ((Struct_140ff60a0_segmentData_b*)((char*)this->segmentData + segOffset))->hasTriangles = 0;
             char* segBase = (char*)this->segmentData;  // src: GUESS (medium)
             int numTriangles = ((Struct_140ff60a0_segBase*)((char*)segBase + segOffset))->triangleCount;  // src: GUESS (medium)
@@ -271,37 +265,26 @@ void BSSubIndexTriShape::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
 // sub_140ff6330  name: BSSubIndexTriShape::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
 void BSSubIndexTriShape::SaveBinary(NiStream* stream) {
     SKD_FN(140ff6330);
-    NiBinaryStream* outStream;  // src: GUESS (medium)
-    int written;  // src: GUESS (medium)
     unsigned int i;  // src: GUESS (high)
     unsigned int dataSize;  // src: GUESS (medium)
-    int one;  // src: GUESS (low)
-    NiBinaryStream* flagStream;  // src: GUESS (low)
     NiBinaryStream* entryStream;  // src: GUESS (low)
-    NiBinaryStream* entryStreamTail;  // src: GUESS (low)
     int entryWritten;  // src: GUESS (low)
 
     // Base class save first, then the header count and per-entry records.
     this->BSTriShape::SaveBinary(stream);
-    outStream = stream->oStr;
     // Header count: 4 bytes read from self+0x168.
     dataSize = 4;
-    written = (((int (*)(void*, void*, unsigned int, unsigned int*, int))outStream->_writeFn))(outStream, &this->numSegments, 4, &dataSize, 1);
-    *(int*)&outStream->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*stream, this->numSegments);
     // One record per entry at self+0x160, stride 0x14.
     for (i = 0; i < this->numSegments; i = i + 1) {
         // Per-entry flag byte (written as 0), then the entry's first dword and second dword.
-        flagStream = stream->oStr;
         *(unsigned char*)&dataSize = 0;
-        one = 1;
-        *(int*)&flagStream->_absoluteCurrentPos += (((int (*)(void*, void*, unsigned int, int*, int))flagStream->_writeFn))(flagStream, &dataSize, 1, &one, 1);
+        NiStreamSaveBinary(*stream, (const unsigned char*)(&dataSize), 1);
         entryStream = stream->oStr;
         entryWritten = (((int (*)(void*, char*, unsigned int, unsigned int*, int))entryStream->_writeFn))(entryStream, (char*)((Struct_140ff6330_segmentData_el*)this->segmentData)[(size_t)i].startIndex, 4, &dataSize, 1);
         dataSize = 4;
         *(int*)&entryStream->_absoluteCurrentPos += entryWritten;
-        entryStreamTail = stream->oStr;
-        written = (((int (*)(void*, char*, unsigned int, unsigned int*, int))entryStreamTail->_writeFn))(entryStreamTail, (char*)((Struct_140ff6330_segmentData_el*)this->segmentData)[(size_t)i].triangleCount, 4, &dataSize, 1);
-        *(int*)&entryStreamTail->_absoluteCurrentPos += written;
+        NiStreamSaveBinary(*stream, (const unsigned int*)(((char*)((Struct_140ff6330_segmentData_el*)this->segmentData)[(size_t)i].triangleCount)), 1);
     }
     return;  // src: GUESS (low)
 }

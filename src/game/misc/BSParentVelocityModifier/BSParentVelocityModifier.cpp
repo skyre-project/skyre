@@ -5,6 +5,7 @@
 #include "types/BSParentVelocityModifier.h"
 #include <windows.h>
 #include "types/NiPSysModifier.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiBinaryStream.h"
 #include <stdint.h>
@@ -58,10 +59,7 @@ BSParentVelocityModifier* BSParentVelocityModifier::CreateClone(NiCloningProcess
 void BSParentVelocityModifier::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(141001890);
     this->NiPSysModifier::LoadBinary(stream);
-    NiBinaryStream* iStr = stream->iStr;
-    int count = 4;  // src: GUESS (low) (in/out element count passed by pointer)
-    int written = ((int (*)(void*, void*, int, int*, int))iStr->_readFn)(iStr, &this->damping, 4, &count, 1);  // src: GUESS (low)
-    *(int*)&iStr->_absoluteCurrentPos += written;
+    NiStreamLoadBinary(*stream, this->damping);
     return;  // src: GUESS (low)
 }
 
@@ -70,11 +68,7 @@ void BSParentVelocityModifier::LoadBinary(NiStream* stream /* src: GUESS (medium
 void BSParentVelocityModifier::SaveBinary(NiStream* arStream /* name src: FO4_PDB */) {
     SKD_FN(141001910);
     this->NiPSysModifier::SaveBinary(arStream);
-    NiBinaryStream* oStr = arStream->oStr;
-    int count = 4;  // src: GUESS (medium) (element count passed by pointer, in/out)
-    // _writeFn lives at +0x18 of NiBinaryStream (not a vtable slot)
-    int written = ((int (*)(void*, void*, int, int*, int))oStr->_writeFn)(oStr, &this->damping, 4, &count, 1);  // src: GUESS (medium)
-    *(int*)&oStr->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*arStream, this->damping);
     return;  // src: GUESS (low)
 }
 

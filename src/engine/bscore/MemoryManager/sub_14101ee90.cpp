@@ -1,6 +1,7 @@
 // name: LoadDDSFromStream  // src: GUESS (confidence: medium) (checks "DDS " magic and 0x7c header size, reads DX10 extension, copies header, then decodes body via)
 // Parses a DDS/DX10 header read from stream a2 into a4, dispatches body decode to sub_14101f570, releases the scratch buffer.
 #include "types/MemoryManager.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include <intrin.h>
 #include "skd_ints.h"
@@ -75,7 +76,6 @@ extern "C" unsigned int sub_14101ee90(long long ctx /* src: GUESS (low) */, NiBi
     unsigned int bodyOffset;  // src: GUESS (low)
     unsigned int result;  // src: GUESS (medium) (HRESULT returned to caller)
     unsigned int bytesRead;  // src: GUESS (low)
-    int readFlags;  // src: GUESS (low)
     bool hasDX10;  // src: GUESS (low)
     Struct_14101ee90_hdrSrc* hdrSrc;  // src: GUESS (low)
     HdrBuf hdrBuf;  // src: GUESS (low)
@@ -100,8 +100,8 @@ extern "C" unsigned int sub_14101ee90(long long ctx /* src: GUESS (low) */, NiBi
         result = 0x8007000e;
         goto cleanup;
     }
-    readFlags = 1;
-    bytesRead = ((unsigned int (*)(char*, char*, unsigned int, int*, int))(stream->_readFn))((char*)stream, (char*)ddsBuf, bytesToRead, &readFlags, 1);
+    unsigned componentSize = 1;
+    bytesRead = ((NiStreamFunction)stream->_readFn)(stream, ddsBuf, bytesToRead, &componentSize, 1);
     stream->_absoluteCurrentPos += bytesRead;
     // "DDS " magic, DDS_HEADER size 0x7c, pixel format size 0x20
     if (bytesRead < bytesToRead || ddsBuf->magic != 0x20534444 || ddsBuf->headerSize != 0x7c || ddsBuf->pixelFormatSize != 0x20) {

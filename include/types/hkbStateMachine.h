@@ -114,9 +114,9 @@ struct hkbStateMachine : public hkbGenerator {
     unsigned char _pad_104[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* Destruct_140ae1750(char flags /* src: GUESS (medium) */);       // sub_140ae1750
+    SKD_METHOD void* Destruct_140ae1750(unsigned flags /* src: GUESS (medium) */);       // sub_140ae1750
     SKD_METHOD void* Destruct_140ae17d0(unsigned int flags /* src: GUESS (medium) */, void* extraArgs /* src: GUESS (medium) */, void* extraState /* src: GUESS (medium) */); // sub_140ae17d0
-    SKD_METHOD __int64 Destruct_140ae1850(char flags /* src: GUESS (medium) */);     // sub_140ae1850
+    SKD_METHOD __int64 Destruct_140ae1850(unsigned flags /* src: GUESS (medium) */);     // sub_140ae1850
     SKD_METHOD char* ctor(hkbStateMachine* sm /* name src: FO4_PDB */, char* rootBehavior /* name src: FO4_PDB */); // sub_140af1b10
     SKD_METHOD bool isThereNextClosestStateId(unsigned long long /*unused rdx*/, int eventId /* src: GUESS (medium) */, int* out); // sub_140af50e0
     SKD_METHOD bool canTransition(char* rdx);           // sub_140af51f0

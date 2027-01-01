@@ -7,6 +7,7 @@
 #include "types/NiObject.h"
 #include "types/BSShaderLightData.h"
 #include "types/ShadowSceneNode.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/BSEffectShaderMaterial.h"
 #include "types/BSRenderPass.h"
@@ -423,27 +424,22 @@ void BSEffectShaderProperty::SaveBinary(NiStream* stream /* src: GUESS (high) */
     this->BSShaderProperty::SaveBinary(stream);
     stream->SaveCString((const char*)((Struct_141529790_material*)this->material)->texturePath);
     Struct_141529790_matBytes* matBytes = (Struct_141529790_matBytes*)this->material;  // src: GUESS (medium)
-    NiBinaryStream* outStream = streamBase->oStr;  // src: GUESS (medium)
     int dataSize = 4;  // src: GUESS (medium)
     int packedFlags = ((unsigned char)((char*)matBytes)[0x81] << 8) | (unsigned char)((char*)matBytes)[0x80];  // src: GUESS (medium)
-    int written0 = (((int (*)(void*, void*, unsigned int, int*, int))outStream->_writeFn))(outStream, &packedFlags, 4, &dataSize, 1);  // src: GUESS (medium)
+    NiStreamSaveBinary(*streamBase, packedFlags);  // src: GUESS (medium)
     dataSize = 0x10;
-    *(int*)&outStream->_absoluteCurrentPos += written0;
     NiBinaryStream* outStream2 = streamBase->oStr;  // src: GUESS (medium)
     // odd-looking null-check expression on material+0x38 is kept verbatim (codegen-sensitive)
     *(int*)&outStream2->_absoluteCurrentPos += (((int (*)(void*, void*, unsigned int, int*, int))outStream2->_writeFn))(
         outStream2, *(char**)this->material + 0x38 - 0 == 0 ? 0 : ((Struct_141529790_material_2*)this->material)->texCoord, 0x10, &dataSize, 1);
     NiColorA_SaveBinary_f32b0(((Struct_141529790_material*)this->material)->baseColor, stream);
     matBytes = (Struct_141529790_matBytes*)this->material;
-    NiBinaryStream* outStream3 = streamBase->oStr;  // src: GUESS (medium)
     dataSize = 4;
     float floatValue = matBytes->floatValue;  // src: GUESS (medium)
-    int written1 = (((int (*)(void*, void*, unsigned int, int*, int))outStream3->_writeFn))(outStream3, &floatValue, 4, &dataSize, 1);  // src: GUESS (medium)
+    NiStreamSaveBinary(*streamBase, floatValue);  // src: GUESS (medium)
     dataSize = 4;
-    *(int*)&outStream3->_absoluteCurrentPos += written1;
-    NiBinaryStream* outStream4 = streamBase->oStr;  // src: GUESS (medium)
     floatValue = ((Struct_141529790_material*)this->material)->colorScale;
-    *(int*)&outStream4->_absoluteCurrentPos += (((int (*)(void*, void*, unsigned int, int*, int))outStream4->_writeFn))(outStream4, &floatValue, 4, &dataSize, 1);
+    NiStreamSaveBinary(*streamBase, floatValue);
     return (void)(stream->SaveCString((const char*)((Struct_141529790_material*)this->material)->extraTexturePath));
 }
 

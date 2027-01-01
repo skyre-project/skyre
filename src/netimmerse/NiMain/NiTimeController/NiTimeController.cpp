@@ -2,6 +2,7 @@
 // Layout: types/NiTimeController.h
 #include "types/MemoryManager.h"
 #include "types/NiTimeController.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include <intrin.h>
 #include "types/NiObject.h"
@@ -111,38 +112,16 @@ void NiTimeController::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140ef7e30);
     NiObject_LoadBinary();
     NiStream_ReadLinkID((char*)kStream);
-    int count;  // src: GUESS (medium) // in/out size argument for the stream call
-    NiBinaryStream* binStream;  // src: GUESS (medium) // NiBinaryStream* held in stream->iStr
-    int bytes0;  // src: GUESS (low)
-    int bytes1;  // src: GUESS (low)
-    int bytes2;  // src: GUESS (low)
-    int bytes3;  // src: GUESS (low)
-    int bytes4;  // src: GUESS (low)
 
-    binStream = kStream->iStr;
-    count = 2;
-    bytes0 = ((int (*)(void*, char*, int, int*, int))(binStream->_readFn))(binStream, (char*)&this->flags, 2, &count, 1);
-    count = 4;
-    *(int*)&binStream->_absoluteCurrentPos += bytes0;
+    NiStreamLoadBinary(*kStream, this->flags);
 
-    binStream = kStream->iStr;
-    bytes1 = ((int (*)(void*, char*, int, int*, int))(binStream->_readFn))(binStream, (char*)&this->frequency, 4, &count, 1);
-    count = 4;
-    *(int*)&binStream->_absoluteCurrentPos += bytes1;
+    NiStreamLoadBinary(*kStream, this->frequency);
 
-    binStream = kStream->iStr;
-    bytes2 = ((int (*)(void*, char*, int, int*, int))(binStream->_readFn))(binStream, (char*)&this->phase, 4, &count, 1);
-    count = 4;
-    *(int*)&binStream->_absoluteCurrentPos += bytes2;
+    NiStreamLoadBinary(*kStream, this->phase);
 
-    binStream = kStream->iStr;
-    bytes3 = ((int (*)(void*, char*, int, int*, int))(binStream->_readFn))(binStream, (char*)&this->loKeyTime, 4, &count, 1);
-    count = 4;
-    *(int*)&binStream->_absoluteCurrentPos += bytes3;
+    NiStreamLoadBinary(*kStream, this->loKeyTime);
 
-    binStream = kStream->iStr;
-    bytes4 = ((int (*)(void*, char*, int, int*, int))(binStream->_readFn))(binStream, (char*)&this->hiKeyTime, 4, &count, 1);
-    *(int*)&binStream->_absoluteCurrentPos += bytes4;
+    NiStreamLoadBinary(*kStream, this->hiKeyTime);
 
     NiStream_ReadLinkID((char*)kStream);
     unsigned short newFlags;  // src: GUESS (medium) // flags word with bit 6 forced on
@@ -188,7 +167,6 @@ bool NiTimeController::RegisterStreamables(NiStream* stream) {
 // sub_140ef8040: walk child list, dispatch on a2 vtable, accumulate 5 counters via a2[0x54] vtable, tail-call a2 vfunc 0x60.
 void NiTimeController::SaveBinary(NiStream* stream) {
     SKD_FN(140ef8040);
-    int elemSize;  // src: GUESS (low)
     NiObject_SaveBinary();
     NiTimeController* child = this->next;  // src: GUESS (medium)
     while (child) {
@@ -199,25 +177,11 @@ void NiTimeController::SaveBinary(NiStream* stream) {
     // Vtable slot 0x60 is NiStream::SaveLinkID.
     stream->SaveLinkID(child);
     // Stream at 0x2A0 is oStr; the counters are written through it.
-    NiBinaryStream* auxStream0 = stream->oStr;  // src: GUESS (low)
-    elemSize = 2;
-    int flagsWritten = ((CountFn)(auxStream0->_writeFn))(auxStream0, &this->flags, 2, &elemSize, 1);  // src: GUESS (low)
-    elemSize = 4;
-    *(int*)&auxStream0->_absoluteCurrentPos += flagsWritten;
-    NiBinaryStream* auxStream1 = stream->oStr;  // src: GUESS (low)
-    int frequencyWritten = ((CountFn)(auxStream1->_writeFn))(auxStream1, &this->frequency, 4, &elemSize, 1);  // src: GUESS (low)
-    elemSize = 4;
-    *(int*)&auxStream1->_absoluteCurrentPos += frequencyWritten;
-    NiBinaryStream* auxStream2 = stream->oStr;  // src: GUESS (low)
-    int phaseWritten = ((CountFn)(auxStream2->_writeFn))(auxStream2, &this->phase, 4, &elemSize, 1);  // src: GUESS (low)
-    elemSize = 4;
-    *(int*)&auxStream2->_absoluteCurrentPos += phaseWritten;
-    NiBinaryStream* auxStream3 = stream->oStr;  // src: GUESS (low)
-    int loKeyWritten = ((CountFn)(auxStream3->_writeFn))(auxStream3, &this->loKeyTime, 4, &elemSize, 1);  // src: GUESS (low)
-    elemSize = 4;
-    *(int*)&auxStream3->_absoluteCurrentPos += loKeyWritten;
-    NiBinaryStream* auxStream4 = stream->oStr;  // src: GUESS (low)
-    *(int*)&auxStream4->_absoluteCurrentPos += ((CountFn)(auxStream4->_writeFn))(auxStream4, &this->hiKeyTime, 4, &elemSize, 1);
+    NiStreamSaveBinary(*stream, this->flags);  // src: GUESS (low)
+    NiStreamSaveBinary(*stream, this->frequency);  // src: GUESS (low)
+    NiStreamSaveBinary(*stream, this->phase);  // src: GUESS (low)
+    NiStreamSaveBinary(*stream, this->loKeyTime);  // src: GUESS (low)
+    NiStreamSaveBinary(*stream, this->hiKeyTime);
     // Tail call to the same NiStream::SaveLinkID slot with the target object.
     return (void)(((TailFn)((*(const NiStream_vtbl**)(stream))->SaveLinkID))(stream, this->target));
 }

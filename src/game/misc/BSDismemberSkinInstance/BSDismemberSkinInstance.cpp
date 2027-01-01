@@ -1,6 +1,7 @@
 // BSDismemberSkinInstance: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSDismemberSkinInstance.h
 #include "types/DismemberPartitionEntry.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/BSDismemberSkinInstance.h"
@@ -263,7 +264,7 @@ char BSDismemberSkinInstance::LoadBinary_140ef6000(NiStream* stream /* src: GUES
     NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
     unsigned long long tmp;  // src: GUESS (low)
     *(unsigned*)&tmp = 4;
-    *(int*)&binStream->_absoluteCurrentPos += (((int (*)(void*, void*, unsigned int, void*, int))binStream->_readFn))(binStream, &this->numPartitions, 4, &tmp, 1);
+    NiStreamLoadBinary(*stream, this->numPartitions);
     unsigned partCount = this->numPartitions;  // src: GUESS (medium)
     u64 mulHi;  // src: GUESS (low)
     unsigned long long mulLo = _umul128(4, partCount, &mulHi);  // src: GUESS (low)
@@ -323,10 +324,8 @@ bool BSDismemberSkinInstance::RegisterStreamables(NiStream* stream) {
 short BSDismemberSkinInstance::SaveBinary_140ef61a0(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140ef61a0);
     this->NiSkinInstance::SaveBinary(stream);
-    NiBinaryStream* binStream = stream->oStr;  // src: GUESS (medium)
-    int elemSize = 4;  // src: GUESS (medium)
-    int written = (((int (*)(void*, void*, unsigned int, int*, int))binStream->_writeFn))(binStream, &this->numPartitions, 4u, &elemSize, 1);  // src: GUESS (low)
-    *(int*)&binStream->_absoluteCurrentPos += written;
+    int written;  // src: GUESS (medium)
+    NiStreamSaveBinary(*stream, this->numPartitions);
     if (this->numPartitions) {
         unsigned int count = this->numPartitions;  // src: GUESS (medium)
         unsigned int idx = 0;  // src: GUESS (medium)
@@ -343,11 +342,8 @@ short BSDismemberSkinInstance::SaveBinary_140ef61a0(NiStream* stream /* src: GUE
                 count = this->numPartitions;
             } while (j < count);
         }
-        NiBinaryStream* binStream2 = stream->oStr;  // src: GUESS (medium)
         DismemberPartitionEntry* partitionData = this->partitions;  // src: GUESS (medium)
-        int elemSize2 = 4;  // src: GUESS (medium)
-        written = (((int (*)(void*, void*, unsigned int, int*, int))binStream2->_writeFn))(binStream2, partitionData, 4u * count, &elemSize2, 1);
-        *(int*)&binStream2->_absoluteCurrentPos += written;
+        NiStreamSaveBinary(*stream, (const unsigned int*)partitionData, count);
         if (stream->saveLittleEndian != 1 && this->numPartitions) {
             do {
                 unsigned int offset2 = 4u * idx;  // src: GUESS (medium)

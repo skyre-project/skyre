@@ -5,7 +5,7 @@
 
 extern "C" void hkPlatformObjectWriter_dtor_ba110(hkPlatformObjectWriter* self);  // 140cba110: hkPlatformObjectWriter::~hkPlatformObjectWriter
 
-extern "C" hkPlatformObjectWriter* sub_140cba450(hkPlatformObjectWriter* self, unsigned int flags) {
+extern "C" hkPlatformObjectWriter* sub_140cba450(hkPlatformObjectWriter* self, unsigned flags) throw(...) {
     hkPlatformObjectWriter_dtor_ba110(self);
     return havok::FreeDestroyed(self, flags);
 }

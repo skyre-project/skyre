@@ -5,29 +5,14 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" char DAT_141820b98[];
-extern "C" unsigned int DAT_14325a844;
-extern "C" void crt_global_delete();  // 141177a80
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" void* sub_140aff0d0(hkbAttachmentFixupSceneModifier* node /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+extern "C" void* sub_140aff0d0(hkbAttachmentFixupSceneModifier* node /* src: GUESS (high) */, unsigned deleteFlags /* src: GUESS (high) */) throw(...) {
     hkbAttachmentFixupSceneModifier* self = node;
     *(void**)self = hkBaseObject_vftable;
-    if ((deleteFlags & 1) == 0)
-        return node;
-    if ((deleteFlags & 4) != 0) {
-        ((void (*)(void*, int))crt_global_delete)(node, 0x18);
-        return node;
-    }
-    unsigned short w = self->memSizeAndFlags;
-    unsigned int allocSize;
-    if (w == 0xFFFF)
-        allocSize = 0x18;
-    else
-        allocSize = w;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(node, allocSize);
+    havok::FinishDelete(node, deleteFlags, 0x18);
     return node;
 }

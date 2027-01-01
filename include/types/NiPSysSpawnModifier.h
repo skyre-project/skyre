@@ -113,7 +113,7 @@ struct NiPSysSpawnModifier : public NiPSysModifier {
     unsigned char _pad_4C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD int SaveBinary_140fb9260(NiStream* stream /* src: GUESS (medium) */); // sub_140fb9260
+    SKD_METHOD void SaveBinary_140fb9260(NiStream* stream /* src: GUESS (medium) */); // sub_140fb9260
     SKD_METHOD NiPSysSpawnModifier* Construct_140fb9740(const char* name /* src: GUESS (medium) */, short value30 /* src: GUESS (low) */, float value34 /* src: GUESS (low) */, short value38 /* src: GUESS (low) */, short value3A /* src: GUESS (low) */, float value3C /* src: GUESS (low) */, float value40 /* src: GUESS (low) */, float value44 /* src: GUESS (low) */, float value48 /* src: GUESS (low) */); // sub_140fb9740
     SKD_METHOD int SpawnParticles(void* arg2 /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, unsigned short tableIndex /* src: GUESS (medium) */, char* owner /* src: GUESS (low) */); // sub_140fb9820
     SKD_METHOD NiPSysSpawnModifier* Construct_140fb9890(); // sub_140fb9890

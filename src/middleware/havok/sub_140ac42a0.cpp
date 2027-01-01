@@ -5,7 +5,7 @@
 
 extern "C" void hkTrackerLayoutCalculator_dtor_c3890(hkTrackerLayoutCalculator* self);  // 140ac3890: hkTrackerLayoutCalculator::~hkTrackerLayoutCalculator
 
-extern "C" hkTrackerLayoutCalculator* sub_140ac42a0(hkTrackerLayoutCalculator* self, unsigned int flags) {
+extern "C" hkTrackerLayoutCalculator* sub_140ac42a0(hkTrackerLayoutCalculator* self, unsigned flags) throw(...) {
     hkTrackerLayoutCalculator_dtor_c3890(self);
     return havok::FreeDestroyed(self, flags);
 }

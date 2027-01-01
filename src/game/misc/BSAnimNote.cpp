@@ -1,5 +1,6 @@
 // BSAnimNote: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSAnimNote.h
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/BSAnimNote.h"
 #include "types/NiStream.h"
@@ -25,14 +26,8 @@ void BSAnimNote::LoadBinary(NiStream* arStream /* name src: FO4_PDB */) {
     SKD_FN(140f8a600);
     NiObject_LoadBinary();
     // iStr is an opaque NiBinaryStream; its vtable is not shown, so calls stay raw
-    NiBinaryStream* binStream = arStream->iStr;  // src: GUESS (medium)
-    int count = 4;  // src: GUESS (medium) in/out byte count for the write
-    int written = (*(int (**)(void*, void*, int, int*, int))(&binStream->_readFn))(binStream, &this->type, 4, &count, 1);  // src: GUESS (high)
-    count = 4;
-    *(int*)&binStream->_absoluteCurrentPos += written;
-    NiBinaryStream* binStream2 = arStream->iStr;  // src: GUESS (medium)
-    int result = (*(int (**)(void*, void*, int, int*, int))(&binStream2->_readFn))(binStream2, &this->time, 4, &count, 1);  // src: GUESS (medium)
-    *(int*)&binStream2->_absoluteCurrentPos += result;
+    NiStreamLoadBinary(*arStream, this->type);  // src: GUESS (high)
+    NiStreamLoadBinary(*arStream, this->time);
     return;
 }
 
@@ -47,14 +42,8 @@ bool BSAnimNote::RegisterStreamables(NiStream* stream) {
 void BSAnimNote::SaveBinary(NiStream* arStream /* name src: FO4_PDB */) {
     SKD_FN(140f8a6c0);
     NiObject_SaveBinary();
-    NiBinaryStream* outStream = arStream->oStr;  // src: GUESS (medium)
-    int size = 4;  // src: GUESS (medium)
-    int written = ((int (*)(void*, void*, int, int*, int))outStream->_writeFn)(outStream, &this->type, 4, &size, 1);  // src: GUESS (medium)
-    size = 4;
-    *(int*)&outStream->_absoluteCurrentPos += written;
-    outStream = arStream->oStr;
-    written = ((int (*)(void*, void*, int, int*, int))outStream->_writeFn)(outStream, &this->time, 4, &size, 1);
-    *(int*)&outStream->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*arStream, this->type);  // src: GUESS (medium)
+    NiStreamSaveBinary(*arStream, this->time);
     return;  // src: GUESS (low)
 }
 

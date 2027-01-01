@@ -5,7 +5,7 @@
 
 extern "C" void hkPackfileWriter_dtor_58cf0(hkPackfileWriter* self);  // 140c58cf0: hkPackfileWriter::~hkPackfileWriter
 
-extern "C" hkPackfileWriter* sub_140c59ab0(hkPackfileWriter* self, unsigned int flags) {
+extern "C" hkPackfileWriter* sub_140c59ab0(hkPackfileWriter* self, unsigned flags) throw(...) {
     hkPackfileWriter_dtor_58cf0(self);
     return havok::FreeDestroyed(self, flags);
 }

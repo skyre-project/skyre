@@ -1,15 +1,7 @@
 // name: bnet::OwnedPointer::~OwnedPointer_1412dccc0  // src: GUESS (confidence: high) (calls the stored deleter with the object and clears it)
-// sub_1412dccc0: if a1[1] is non-null, r = a1[1](*a1); then *a1 = 0; return r (or a1[1] = 0 when null)
-typedef void* (*sub_1412dccc0_fn)(void*);
-extern "C" void* sub_1412dccc0(void** self /* src: GUESS (medium) */) noexcept {
-    sub_1412dccc0_fn result = (sub_1412dccc0_fn)self[1];
-    {
-        if (result) {
-            result = (sub_1412dccc0_fn)result(*self);
-            *self = 0;
-        } else {
-            *self = 0;
-        }
-    }
-    return (void*)result;
+// sub_1412dccc0: an owned pointer lets go: its deleter gets the object, and the pointer to it is cleared.
+#include "bnet_containers.h"
+
+extern "C" void sub_1412dccc0(bnet::OwnedPointer* self) noexcept {
+    self->Reset();
 }

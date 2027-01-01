@@ -130,7 +130,7 @@ struct NiFloatsExtraDataPoint3Controller : public NiExtraDataController {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiFloatsExtraDataPoint3Controller* Clone(void* kCloning /* name src: FO4_PDB */); // sub_140f7cd60
-    SKD_METHOD int LoadBinary_140f7cef0(NiStream* ctx /* src: GUESS (low) */); // sub_140f7cef0
+    SKD_METHOD void LoadBinary_140f7cef0(NiStream* ctx /* src: GUESS (low) */); // sub_140f7cef0
     SKD_METHOD NiFloatsExtraDataPoint3Controller* Construct_140f7d060(void* kFloatsExtraDataName /* name src: FO4_PDB */, int iFloatsExtraDataIndex /* name src: FO4_PDB */); // sub_140f7d060
     SKD_METHOD long long Destruct();                    // sub_140f7d0a0
     SKD_METHOD NiFloatsExtraDataPoint3Controller* Construct_140f7d510(); // sub_140f7d510

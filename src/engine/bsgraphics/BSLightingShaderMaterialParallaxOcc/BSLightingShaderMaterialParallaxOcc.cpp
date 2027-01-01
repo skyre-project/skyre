@@ -1,6 +1,7 @@
 // BSLightingShaderMaterialParallaxOcc: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLightingShaderMaterialParallaxOcc.h
 #include "types/MemoryManager.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/BSLightingShaderMaterialBase.h"
 #include "types/BSLightingShaderMaterialParallaxOcc.h"
@@ -191,14 +192,8 @@ void BSLightingShaderMaterialParallaxOcc::SaveBinary(NiStream* kStream /* name s
     SKD_FN(141526620);
     // base class serializes first, then the parallax-specific floats
     this->BSLightingShaderMaterialBase::SaveBinary(kStream);
-    NiBinaryStream* binStream = kStream->oStr;  // src: GUESS (high) (oStr is the output stream at 0x2A0)
-    int size = 4;  // in/out length passed to the stream write (src: GUESS (low))
-    int maxPassesWritten = (*(int (**)(void*, void*, int, int*, int))(&binStream->_writeFn))(binStream, &this->parallaxOccMaxPasses, 4, &size, 1);  // src: GUESS (medium) (writes parallaxOccMaxPasses)
-    size = 4;
-    *(int*)&binStream->_absoluteCurrentPos += maxPassesWritten;
-    NiBinaryStream* binStream2 = kStream->oStr;  // src: GUESS (medium) (reloaded stream for the second write)
-    int scaleWritten = (*(int (**)(void*, void*, int, int*, int))(&binStream2->_writeFn))(binStream2, &this->parallaxOccScale, 4, &size, 1);  // src: GUESS (medium) (writes parallaxOccScale)
-    *(int*)&binStream2->_absoluteCurrentPos += scaleWritten;
+    NiStreamSaveBinary(*kStream, this->parallaxOccMaxPasses);  // src: GUESS (medium) (writes parallaxOccMaxPasses)
+    NiStreamSaveBinary(*kStream, this->parallaxOccScale);
     return;  // src: GUESS (low)
 }
 
@@ -208,14 +203,8 @@ void BSLightingShaderMaterialParallaxOcc::LoadBinary(NiStream* kStream /* name s
     SKD_FN(1415266c0);
     this->BSLightingShaderMaterialBase::LoadBinary(kStream);
     // NiBinaryStream* at stream->iStr (0x298); its read slot is called below
-    NiBinaryStream* binaryStream = kStream->iStr;  // src: GUESS (medium)
-    int size = 4;  // src: GUESS (medium)
-    int bytesRead = (*(int (**)(void*, void*, int, int*, int))(&binaryStream->_readFn))(binaryStream, &this->parallaxOccMaxPasses, 4, &size, 1);  // src: GUESS (low)
-    size = 4;
-    *(int*)&binaryStream->_absoluteCurrentPos += bytesRead;
-    NiBinaryStream* binaryStream2 = kStream->iStr;  // src: GUESS (medium)
-    int result = (*(int (**)(void*, void*, int, int*, int))(&binaryStream2->_readFn))(binaryStream2, &this->parallaxOccScale, 4, &size, 1);  // src: GUESS (medium)
-    *(int*)&binaryStream2->_absoluteCurrentPos += result;
+    NiStreamLoadBinary(*kStream, this->parallaxOccMaxPasses);  // src: GUESS (low)
+    NiStreamLoadBinary(*kStream, this->parallaxOccScale);
     return;
 }
 

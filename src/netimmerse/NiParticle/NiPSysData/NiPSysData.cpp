@@ -1,6 +1,7 @@
 // NiPSysData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysData.h
 #include "mem_context.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiParticlesData.h"
@@ -119,8 +120,6 @@ long long NiPSysData::LoadBinary_140faadf0(NiStream* stream /* src: GUESS (high)
     long long retval;  // src: GUESS (medium)
     long long infoArray;  // src: GUESS (medium)
     long long infoCur;  // src: GUESS (medium)
-    NiBinaryStream* streamObj;  // src: GUESS (medium)
-    unsigned readRes;  // src: GUESS (medium)
 
     this->NiParticlesData::LoadBinary(stream);
     if (stream->nifMaxVersion < 0xA030005u && this->rotations) {
@@ -176,11 +175,8 @@ long long NiPSysData::LoadBinary_140faadf0(NiStream* stream /* src: GUESS (high)
             return (long long)crt_memset(speeds, 0, 4ULL * this->maxNumVertices);  // src: GUESS (low)
         }
     } else {
-        streamObj = stream->iStr;
         *(unsigned*)&readCount = 1;
-        readRes = (((unsigned int (*)(char*, char**, int, long long*, int))streamObj->_readFn))((char*)streamObj, &tmpPtr, 1, &readCount, 1);
-        streamObj->_absoluteCurrentPos += readRes;
-        retval = readRes;
+        NiStreamLoadBinary(*stream, (unsigned char*)(&tmpPtr), 1);
         if ((unsigned char)(unsigned long long)tmpPtr) {
             retval = (long long)alloc4(4LL * this->maxNumVertices);
             *(long long*)&this->rotationSpeeds = retval;
@@ -195,11 +191,7 @@ void NiPSysData::SaveBinary(NiStream* stream) {
     SKD_FN(140fab060);
     this->NiParticlesData::SaveBinary(stream);
     bool hasRotationSpeeds = this->rotationSpeeds != nullptr;  // src: GUESS (medium)
-    int count = 1;  // src: GUESS (low)
-    NiBinaryStream* oStream = stream->oStr;  // src: GUESS (low)
-    // Callback takes (stream, flag, 1, &count, 1); the return value is added into the stream's counter at +8.
-    int written = (((int (*)(void*, bool*, int, int*, int))oStream->_writeFn))(oStream, &hasRotationSpeeds, 1, &count, 1);  // src: GUESS (medium)
-    *(int*)&oStream->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*stream, hasRotationSpeeds);
     return;  // src: GUESS (low)
 }
 

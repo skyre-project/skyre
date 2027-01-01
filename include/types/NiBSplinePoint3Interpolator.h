@@ -143,7 +143,7 @@ struct NiBSplinePoint3Interpolator : public NiBSplineInterpolator {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool IsBaseSplineValid(NiStream* arg /* src: GUESS (low) */); // sub_140f7ac10
-    SKD_METHOD int LoadBinary_140f7ac30(NiStream* stream /* src: GUESS (medium) */); // sub_140f7ac30
+    SKD_METHOD void LoadBinary_140f7ac30(NiStream* stream /* src: GUESS (medium) */); // sub_140f7ac30
     SKD_METHOD NiBSplinePoint3Interpolator* Construct_140f7add0(NiObject* baseArg1 /* src: GUESS (low) */, int value /* src: GUESS (low) */, NiObject* baseArg2 /* src: GUESS (low) */); // sub_140f7add0
     SKD_METHOD NiBSplinePoint3Interpolator* Construct_140f7ae20(unsigned int* src /* src: GUESS (medium) */); // sub_140f7ae20
     SKD_METHOD unsigned int Update(float keyTime /* src: GUESS (medium) */, void* unusedArg /* src: GUESS (low) */, unsigned* outVec /* src: GUESS (medium) */); // sub_140f7ae70

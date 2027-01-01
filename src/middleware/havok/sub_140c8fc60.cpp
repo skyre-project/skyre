@@ -4,14 +4,13 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
-extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_141820b98[];
-extern "C" unsigned int DAT_14325a844;
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" void* sub_140c8fc60(hkpMultiSphereAgent* self, char flags /* src: GUESS (high) */) {
+extern "C" void* sub_140c8fc60(hkpMultiSphereAgent* self, unsigned flags /* src: GUESS (high) */) throw(...) {
     hkpMultiSphereAgent* p = self;
     int agentsCap = p->agents.capacityAndFlags;
     p->agents.size = 0;
@@ -21,20 +20,6 @@ extern "C" void* sub_140c8fc60(hkpMultiSphereAgent* self, char flags /* src: GUE
     *(void**)&p->agents = 0;
     p->agents.capacityAndFlags = 0x80000000u;
     *(void**)p = hkBaseObject_vftable;
-    if ((flags & 1) == 0)
-        return self;
-    if ((flags & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x68);
-        return self;
-    }
-    unsigned short memSizeRaw = p->memSizeAndFlags;
-    unsigned int allocSize;
-    if (memSizeRaw == 0xFFFF)
-        allocSize = 0x68;
-    else
-        allocSize = memSizeRaw;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* o = tls->heap;
-    o->blockFree(self, allocSize);
+    havok::FinishDelete(self, flags, 0x68);
     return self;
 }

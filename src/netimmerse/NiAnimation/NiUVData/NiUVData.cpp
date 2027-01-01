@@ -1,6 +1,7 @@
 // NiUVData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiUVData.h
 #include "mem_context.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiUVData.h"
@@ -46,47 +47,29 @@ struct NiObject;
 void NiUVData::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f89550);
     NiStream* ctx = kStream;
-    int count;  // src: GUESS (medium) per-record size argument, always 4
     NiObject_SaveBinary();
 
-    NiBinaryStream* sink0 = ctx->oStr;  // src: GUESS (medium) sink object from ctx
-    count = 4;
-    *(int*)&sink0->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))sink0->_writeFn))(sink0, &this->numUOffsetKeys, 4, &count, 1);
+    NiStreamSaveBinary(*ctx, this->numUOffsetKeys);
     if (this->numUOffsetKeys) {
-        NiBinaryStream* sink1 = ctx->oStr;  // src: GUESS (medium) sink object from ctx
-        count = 4;
-        *(int*)&sink1->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))sink1->_writeFn))(sink1, &this->uOffsetType, 4, &count, 1);
+        NiStreamSaveBinary(*ctx, this->uOffsetType);
         ((void (**)(void*, void*, unsigned))NiAnimationKey_ms_saves)[this->uOffsetType](ctx, this->uOffsetKeys, this->numUOffsetKeys);
     }
 
-    NiBinaryStream* sink2 = ctx->oStr;  // src: GUESS (medium) sink object from ctx
-    count = 4;
-    *(int*)&sink2->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))sink2->_writeFn))(sink2, &this->numVOffsetKeys, 4, &count, 1);
+    NiStreamSaveBinary(*ctx, this->numVOffsetKeys);
     if (this->numVOffsetKeys) {
-        NiBinaryStream* sink3 = ctx->oStr;  // src: GUESS (medium) sink object from ctx
-        count = 4;
-        *(int*)&sink3->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))sink3->_writeFn))(sink3, &this->vOffsetType, 4, &count, 1);
+        NiStreamSaveBinary(*ctx, this->vOffsetType);
         ((void (**)(void*, void*, unsigned))NiAnimationKey_ms_saves)[this->vOffsetType](ctx, this->vOffsetKeys, this->numVOffsetKeys);
     }
 
-    NiBinaryStream* sink4 = ctx->oStr;  // src: GUESS (medium) sink object from ctx
-    count = 4;
-    *(int*)&sink4->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))sink4->_writeFn))(sink4, &this->numUTilingKeys, 4, &count, 1);
+    NiStreamSaveBinary(*ctx, this->numUTilingKeys);
     if (this->numUTilingKeys) {
-        NiBinaryStream* sink5 = ctx->oStr;  // src: GUESS (medium) sink object from ctx
-        count = 4;
-        *(int*)&sink5->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))sink5->_writeFn))(sink5, &this->uTilingType, 4, &count, 1);
+        NiStreamSaveBinary(*ctx, this->uTilingType);
         ((void (**)(void*, void*, unsigned))NiAnimationKey_ms_saves)[this->uTilingType](ctx, this->uTilingKeys, this->numUTilingKeys);
     }
 
-    NiBinaryStream* sink6 = ctx->oStr;  // src: GUESS (medium) sink object from ctx
-    count = 4;
-    int result = (((int (*)(void*, void*, int, int*, int))sink6->_writeFn))(sink6, &this->numVTilingKeys, 4, &count, 1);  // src: GUESS (medium) bytes written by the call
-    *(int*)&sink6->_absoluteCurrentPos += result;
+    NiStreamSaveBinary(*ctx, this->numVTilingKeys);
     if (this->numVTilingKeys) {
-        NiBinaryStream* sink7 = ctx->oStr;  // src: GUESS (medium) sink object from ctx
-        count = 4;
-        *(int*)&sink7->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))sink7->_writeFn))(sink7, &this->vTilingType, 4, &count, 1);
+        NiStreamSaveBinary(*ctx, this->vTilingType);
         return (void)(((int (**)(void*, void*, unsigned))NiAnimationKey_ms_saves)[this->vTilingType](ctx, this->vTilingKeys, this->numVTilingKeys));
     }
     return;

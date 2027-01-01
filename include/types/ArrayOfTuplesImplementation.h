@@ -81,7 +81,7 @@ struct ArrayOfTuplesImplementation : public hkDataArrayImpl {
     ArrayOfTuplesImplementation* swizzle;     // 20  (retail code: ArrayOfTuplesImplementation)  // src: FO4_PDB +0x20 (old: unk20)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ArrayOfTuplesImplementation* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140c5dee0
+    SKD_METHOD ArrayOfTuplesImplementation* DeletingDtor(unsigned flags /* src: GUESS (medium) */);       // sub_140c5dee0
     SKD_METHOD void* asArray(unsigned int count /* src: GUESS (low) */);    // sub_140c5f5a0
     SKD_METHOD int GetTupleCount();                     // sub_140c60f40
     SKD_METHOD unsigned GetFlags();                     // sub_140c610e0

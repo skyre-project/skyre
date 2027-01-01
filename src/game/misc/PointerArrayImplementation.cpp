@@ -10,6 +10,7 @@
 #include "types/hkDataClassDict.h"
 #include "types/hkPooledAllocator.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_140c5d900_release_ref_obj: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -61,8 +62,6 @@ __forceinline void release_ref(Struct_140c5d900_release_ref_obj* obj /* src: GUE
     }
 }
 }
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
-extern "C" unsigned long DAT_14325a844;
 namespace {
 // Struct_140c5d680_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c5d680_p {
@@ -106,24 +105,10 @@ void** PointerArrayImplementation::Destruct() {
 }
 
 // sub_140c5e160  name: PointerArrayImplementation::`scalar deleting destructor'  // src: LE_MAP (??_GPointerArrayImplementation@@UAEPAXI@Z, matched by vtable slot 0x0 of PointerArrayImplementation)
-PointerArrayImplementation* PointerArrayImplementation::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+PointerArrayImplementation* PointerArrayImplementation::DeletingDtor(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140c5e160);
     this->Destruct();
-    if ((flags & 1) == 0)
-        return this;
-    if ((flags & 4) != 0) {
-        crt_global_delete(this, 0x30);
-        return this;
-    }
-    unsigned short capacity = this->memSizeAndFlags;  // src: GUESS (low)
-    unsigned int allocSize;  // src: GUESS (medium)
-    // 0xFFFF is a sentinel meaning "use the default 0x30 size"
-    if (capacity == 0xFFFF)
-        allocSize = 0x30;
-    else
-        allocSize = capacity;
-    hkMemoryRouter* tlsCtx = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (low)
-    tlsCtx->heap->blockFree(this, allocSize);
+    havok::FinishDelete(this, flags, 0x30);
     return this;
 }
 

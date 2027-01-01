@@ -5,7 +5,7 @@
 
 extern "C" void hkpCollisionDispatcher_dtor_345a0(hkpCollisionDispatcher* self);  // 140b345a0: hkpCollisionDispatcher::~hkpCollisionDispatcher
 
-extern "C" hkpCollisionDispatcher* sub_140b36560(hkpCollisionDispatcher* self, unsigned int flags) {
+extern "C" hkpCollisionDispatcher* sub_140b36560(hkpCollisionDispatcher* self, unsigned flags) throw(...) {
     hkpCollisionDispatcher_dtor_345a0(self);
     return havok::FreeDestroyed(self, flags);
 }

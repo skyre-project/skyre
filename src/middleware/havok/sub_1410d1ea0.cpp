@@ -3,7 +3,7 @@
 #include "types/hkbRaiseEventCommand.h"
 #include "havok_object.h"
 
-extern "C" hkbRaiseEventCommand* sub_1410d1ea0(hkbRaiseEventCommand* self, unsigned int flags) {
+extern "C" hkbRaiseEventCommand* sub_1410d1ea0(hkbRaiseEventCommand* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

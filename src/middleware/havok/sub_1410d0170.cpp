@@ -1,5 +1,6 @@
 // name: bhkVelocityConstraintMotor::LoadBinary  // src: GUESS (confidence: medium) (the limited force motor's part, then three fields)
 // sub_1410d0170: calls sub_141104050(a2,a1), then writes three fields of a1 (+0x20,+0x24,+0x28) through the stream vfunc at a2->+0x298 and accumulates each result into that stream's +8 counter.
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiBinaryStream.h"
 
@@ -15,23 +16,11 @@ static_assert(sizeof(Struct_1410d0170_self) == 0x30, "Struct_1410d0170_self layo
 }
 extern "C" void bhkLimitedForceConstraintMotor_LoadBinary(void* a, void* b);  // 141104050
 
-extern "C" int sub_1410d0170(void* motor /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */) {
+extern "C" void sub_1410d0170(void* motor /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */) {
     Struct_1410d0170_self* self = (Struct_1410d0170_self*)motor;
     NiStream* ctx = stream;
-    int out;
-    int r;
     bhkLimitedForceConstraintMotor_LoadBinary(stream, motor);
-    NiBinaryStream* s = ctx->iStr;
-    out = 4;
-    r = (((int (*)(void*, void*, unsigned int, int*, int))s->_readFn))(s, &self->unk20, 4, &out, 1);
-    out = 4;
-    *(int*)&s->_absoluteCurrentPos += r;
-    s = ctx->iStr;
-    r = (((int (*)(void*, void*, unsigned int, int*, int))s->_readFn))(s, &self->unk24, 4, &out, 1);
-    out = 1;
-    *(int*)&s->_absoluteCurrentPos += r;
-    s = ctx->iStr;
-    r = (((int (*)(void*, void*, unsigned int, int*, int))s->_readFn))(s, &self->unk28, 1, &out, 1);
-    *(int*)&s->_absoluteCurrentPos += r;
-    return r;
+    NiStreamLoadBinary(*ctx, self->unk20);
+    NiStreamLoadBinary(*ctx, self->unk24);
+    NiStreamLoadBinary(*ctx, (unsigned char*)(&self->unk28), 1);
 }

@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <new>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiBSplineInterpolator.h"
 #include "types/NiBSplineColorInterpolator.h"
@@ -93,10 +94,7 @@ void NiBSplineColorInterpolator::LoadBinary(NiStream* stream /* src: GUESS (medi
     this->NiBSplineInterpolator::LoadBinary(stream);
     NiColorA_LoadBinary_f31c0(&this->colorAValueR, stream);
     // iStr is used as an opaque object; its concrete type is not declared here.
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
-    int count = 4;  // src: GUESS (low)
-    int callResult = ((int (*)(char*, char*, int, int*, int))binStream->_readFn)((char*)binStream, (char*)&this->colorACPHandle, 4, &count, 1);  // src: GUESS (low)
-    *(int*)&binStream->_absoluteCurrentPos += callResult;
+    NiStreamLoadBinary(*stream, this->colorACPHandle);
     return;  // src: GUESS (low)
 }
 
@@ -109,15 +107,11 @@ bool NiBSplineColorInterpolator::RegisterStreamables_140f77fd0(NiStream* context
 
 // sub_140f77ff0  name: NiBSplineColorInterpolator::SaveBinary  // src: LE_MAP (?SaveBinary@NiBSplineColorInterpolator@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_140f77ff0: calls two helpers, then virtual dispatch on a2->+0x2A0 (vtbl+0x18) and accumulates the result into its +8 counter.
-int NiBSplineColorInterpolator::LoadBinary_140f77ff0(NiStream* stream /* src: GUESS (medium) */) {
+void NiBSplineColorInterpolator::LoadBinary_140f77ff0(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f77ff0);
     this->NiBSplineInterpolator::SaveBinary(stream);
     NiColorA_SaveBinary_f32b0(&this->colorAValueR, stream);
-    NiBinaryStream* oStr = stream->oStr;
-    int count = 4;  // src: GUESS (low) (in/out count passed by pointer)
-    int result = ((int (*)(void*, void*, int, int*, int))oStr->_writeFn)(oStr, &this->colorACPHandle, 4, &count, 1);  // src: GUESS (medium) (value returned by the stream's virtual read, added to the counter)
-    *(int*)&oStr->_absoluteCurrentPos += result;
-    return result;
+    NiStreamSaveBinary(*stream, this->colorACPHandle);
 }
 
 // sub_140f78060  name: NiBSplineColorInterpolator::IsEqual  // src: FO4_PDB (NiBSplineColorInterpolator::IsEqual, Diaphora partial match (Local affinity, ratio 0.846), agrees with candidate rank 1)

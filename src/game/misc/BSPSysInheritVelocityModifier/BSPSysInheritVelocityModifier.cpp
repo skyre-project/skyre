@@ -7,6 +7,7 @@
 #include "types/BSPSysInheritVelocityModifier.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiNode.h"
@@ -116,18 +117,9 @@ void BSPSysInheritVelocityModifier::LoadBinary(NiStream* stream /* src: GUESS (h
     SKD_FN(140fbfb60);
     this->NiPSysModifier::LoadBinary(stream);
     NiStream_ReadLinkID((char*)stream);
-    NiBinaryStream* ioObj = stream->iStr;  // src: GUESS (medium) binary stream held in NiStream::iStr
-    int ioSize = 4;  // src: GUESS (low) byte count passed by pointer
-    int wrote0 = ((int (*)(void*, void*, int, int*, int))ioObj->_readFn)(ioObj, &this->chanceToInherit, 4, &ioSize, 1);  // src: GUESS (low)
-    ioSize = 4;
-    *(int*)&ioObj->_absoluteCurrentPos += wrote0;
-    NiBinaryStream* ioObj1 = stream->iStr;  // src: GUESS (medium) binary stream held in NiStream::iStr
-    int wrote1 = ((int (*)(void*, void*, int, int*, int))ioObj1->_readFn)(ioObj1, &this->velocityMultiplier, 4, &ioSize, 1);  // src: GUESS (low)
-    ioSize = 4;
-    *(int*)&ioObj1->_absoluteCurrentPos += wrote1;
-    NiBinaryStream* ioObj2 = stream->iStr;  // src: GUESS (medium) binary stream held in NiStream::iStr
-    int wrote2 = ((int (*)(void*, void*, int, int*, int))ioObj2->_readFn)(ioObj2, &this->velocityVariation, 4, &ioSize, 1);  // src: GUESS (low)
-    *(int*)&ioObj2->_absoluteCurrentPos += wrote2;
+    NiStreamLoadBinary(*stream, this->chanceToInherit);  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, this->velocityMultiplier);  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, this->velocityVariation);
     return;  // src: GUESS (low)
 }
 
@@ -148,15 +140,11 @@ void BSPSysInheritVelocityModifier::SaveBinary(NiStream* arStream /* name src: F
     this->NiPSysModifier::SaveBinary(arStream);
     arStream->SaveLinkID(this->emitter);
     // Each float is written through the stream's write function pointer at +0x18 (_writeFn).
-    NiBinaryStream* oStream1 = arStream->oStr;  // src: GUESS (medium)
     int size1 = 4;  // src: GUESS (medium)
-    int written1 = ((int (*)(void*, void*, int, int*, int))oStream1->_writeFn)(oStream1, &this->chanceToInherit, 4, &size1, 1);  // src: GUESS (medium)
+    NiStreamSaveBinary(*arStream, this->chanceToInherit);  // src: GUESS (medium)
     size1 = 4;
-    *(int*)&oStream1->_absoluteCurrentPos += written1;
-    NiBinaryStream* oStream2 = arStream->oStr;  // src: GUESS (medium)
-    int written2 = ((int (*)(void*, void*, int, int*, int))oStream2->_writeFn)(oStream2, &this->velocityMultiplier, 4, &size1, 1);  // src: GUESS (medium)
+    NiStreamSaveBinary(*arStream, this->velocityMultiplier);  // src: GUESS (medium)
     size1 = 4;
-    *(int*)&oStream2->_absoluteCurrentPos += written2;
     NiBinaryStream* oStream3 = arStream->oStr;  // src: GUESS (medium)
     s64 written3 = ((long long (*)(void*, void*, int, int*, int))oStream3->_writeFn)(oStream3, &this->velocityVariation, 4, &size1, 1);  // src: GUESS (medium) [retyped written3 -> s64: GUESS (confidence: low), read off the code]
     *(int*)&oStream3->_absoluteCurrentPos += (int)written3;

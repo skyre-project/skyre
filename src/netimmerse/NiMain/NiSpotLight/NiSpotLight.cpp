@@ -1,6 +1,7 @@
 // NiSpotLight: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiSpotLight.h
 #include "mem_context.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiPointLight.h"
@@ -77,19 +78,9 @@ void NiSpotLight::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f161b0);
     // base class load first
     this->NiPointLight::LoadBinary(stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
-    int elemSize = 4;  // src: GUESS (low)
-    // each field is read through the stream's vtable read slot; the returned count is accumulated
-    int result = (((int (*)(void*, void*, unsigned int, int*, int))binStream->_readFn))(binStream, &this->outerSpotAngle, 4, &elemSize, 1);  // src: GUESS (medium)
-    elemSize = 4;
-    *(int*)&binStream->_absoluteCurrentPos += result;
-    binStream = stream->iStr;
-    result = (((int (*)(void*, void*, unsigned int, int*, int))binStream->_readFn))(binStream, &this->innerSpotAngle, 4, &elemSize, 1);
-    elemSize = 4;
-    *(int*)&binStream->_absoluteCurrentPos += result;
-    binStream = stream->iStr;
-    result = (((int (*)(void*, void*, unsigned int, int*, int))binStream->_readFn))(binStream, &this->spotExponent, 4, &elemSize, 1);
-    *(int*)&binStream->_absoluteCurrentPos += result;
+    NiStreamLoadBinary(*stream, this->outerSpotAngle);  // src: GUESS (medium)
+    NiStreamLoadBinary(*stream, this->innerSpotAngle);
+    NiStreamLoadBinary(*stream, this->spotExponent);
     return;
 }
 
@@ -98,20 +89,10 @@ void NiSpotLight::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
 void NiSpotLight::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f162a0);
     this->NiPointLight::SaveBinary(stream);
-    int size;  // src: GUESS (low)
     // oStr is the output binary stream; its vtable is not typed here
-    NiBinaryStream* outStream = stream->oStr;  // src: GUESS (medium)
-    size = 4;
-    int written0 = (((int (*)(void*, void*, unsigned int, int*, int))outStream->_writeFn))(outStream, &this->outerSpotAngle, 4, &size, 1);  // src: GUESS (low)
-    size = 4;
-    *(int*)&outStream->_absoluteCurrentPos += written0;
-    outStream = stream->oStr;
-    int written1 = (((int (*)(void*, void*, unsigned int, int*, int))outStream->_writeFn))(outStream, &this->innerSpotAngle, 4, &size, 1);  // src: GUESS (low)
-    size = 4;
-    *(int*)&outStream->_absoluteCurrentPos += written1;
-    outStream = stream->oStr;
-    int written2 = (((int (*)(void*, void*, unsigned int, int*, int))outStream->_writeFn))(outStream, &this->spotExponent, 4, &size, 1);  // src: GUESS (low)
-    *(int*)&outStream->_absoluteCurrentPos += written2;
+    NiStreamSaveBinary(*stream, this->outerSpotAngle);  // src: GUESS (low)
+    NiStreamSaveBinary(*stream, this->innerSpotAngle);  // src: GUESS (low)
+    NiStreamSaveBinary(*stream, this->spotExponent);
     return;  // src: GUESS (low)
 }
 

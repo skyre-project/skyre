@@ -4,6 +4,7 @@
 #include "types/MemoryManager.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiBSplineInterpolator.h"
 #include "types/NiBSplineFloatInterpolator.h"
@@ -83,18 +84,11 @@ NiObject* NiBSplineFloatInterpolator::CreateClone(void* kCloning /* name src: FO
 
 // sub_140f7a460  name: NiBSplineFloatInterpolator::LoadBinary  // src: FO4_PDB (NiBSplineFloatInterpolator::LoadBinary, vttail_end sim 0.71)
 // sub_140f7a460: calls sub_140f97510, then two indirect writes via obj+0x298 accumulating into obj+8.
-int NiBSplineFloatInterpolator::SaveBinary_140f7a460(NiStream* stream /* src: GUESS (medium) */) {
+void NiBSplineFloatInterpolator::SaveBinary_140f7a460(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f7a460);
     this->NiBSplineInterpolator::LoadBinary(stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium) iStr is the stream's binary sink
-    int count = 4;  // src: GUESS (medium) byte count passed by pointer to the write call
-    int written = ((int (*)(char*, char*, int, int*, int))(binStream->_readFn))((char*)binStream, (char*)&this->floatValue, 4, &count, 1);  // src: GUESS (medium)
-    count = 4;
-    *(int*)&binStream->_absoluteCurrentPos += written;
-    NiBinaryStream* binStream2 = stream->iStr;  // src: GUESS (medium) reloaded after the first write
-    int writtenBytes = ((int (*)(char*, char*, int, int*, int))(binStream2->_readFn))((char*)binStream2, (char*)&this->floatCPHandle, 4, &count, 1);  // src: GUESS (medium)
-    *(int*)&binStream2->_absoluteCurrentPos += writtenBytes;
-    return writtenBytes;  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, this->floatValue);  // src: GUESS (medium)
+    NiStreamLoadBinary(*stream, this->floatCPHandle);
 }
 
 // sub_140f7a500  name: NiBSplineFloatInterpolator::RegisterStreamables  // src: FO4_PDB (NiBSplineFloatInterpolator::RegisterStreamables, Diaphora best match (Equal assembly, ratio 1.000), agrees with candidate rank 1)
@@ -109,16 +103,9 @@ bool NiBSplineFloatInterpolator::RegisterStreamables_140f7a500(NiStream* context
 void NiBSplineFloatInterpolator::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f7a520);
     this->NiBSplineInterpolator::SaveBinary(kStream);
-    NiBinaryStream* oStr = kStream->oStr;
-    int size = 4;  // in/out byte count of the stream write // src: GUESS (low)
-    // _writeFn lives at +0x18 of the stream; called directly, not through the vtable
-    int written = ((int (*)(NiBinaryStream*, char*, int, int*, int))oStr->_writeFn)(oStr, (char*)&this->floatValue, 4, &size, 1);  // src: GUESS (medium)
-    size = 4;
-    oStr->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*kStream, this->floatValue);  // src: GUESS (medium)
     // stream pointer reloaded after the call, as in the original
-    NiBinaryStream* oStr2 = kStream->oStr;
-    int result = ((int (*)(NiBinaryStream*, char*, int, int*, int))oStr2->_writeFn)(oStr2, (char*)&this->floatCPHandle, 4, &size, 1);  // src: GUESS (medium)
-    oStr2->_absoluteCurrentPos += result;
+    NiStreamSaveBinary(*kStream, this->floatCPHandle);
     return;
 }
 

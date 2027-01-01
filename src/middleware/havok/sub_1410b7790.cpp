@@ -5,8 +5,8 @@
 extern "C" void sub_1410b7790(havok::ConstraintCinfo<hkpHingeLimitsData>* self, NiStream* stream) {
     hkConstraintCinfo_LoadBinary(self, stream);
     auto& atoms = self->data->atoms;
-    havok::ReadField(stream, &atoms.rotations.rotationA);
-    havok::ReadField(stream, &atoms.rotations.rotationB);
-    havok::ReadField(stream, &atoms.angLimit.minAngle);
-    havok::ReadField(stream, &atoms.angLimit.maxAngle);
+    NiStreamLoadBinary(*stream, atoms.rotations.rotationA);
+    NiStreamLoadBinary(*stream, atoms.rotations.rotationB);
+    NiStreamLoadBinary(*stream, atoms.angLimit.minAngle);
+    NiStreamLoadBinary(*stream, atoms.angLimit.maxAngle);
 }

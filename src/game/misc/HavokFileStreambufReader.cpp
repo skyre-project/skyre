@@ -8,6 +8,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 // Opaque_1403fdce0_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403fdce0_buffer;
@@ -25,10 +26,8 @@ static_assert(sizeof(Struct_1403fe530_tls) == 0x60, "Struct_1403fe530_tls layout
 }
 extern "C" char DAT_141866c68[];
 extern "C" char DAT_141820b98[];
-extern "C" void crt_global_delete(void*, int);  // 141177a80
 extern "C" char vtbl_141820b98[];
 extern "C" char vtbl_141866c68[];
-extern "C" uint32_t DAT_14325a844;
 namespace {
 
 typedef void (*DeallocFn)(__int64, uint32_t);
@@ -107,21 +106,11 @@ int HavokFileStreambufReader::seek() {
 
 // sub_1403fe530  name: HavokFileStreambufReader::~HavokFileStreambufReader  // src: FNV_XBOX_PDB (vtable slot 0x0 of HavokFileStreambufReader, by order between named slots)
 // sub_1403fe530: HavokFileStreambufReader scalar deleting destructor
-HavokFileStreambufReader* HavokFileStreambufReader::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
+HavokFileStreambufReader* HavokFileStreambufReader::DeletingDtor(unsigned flags /* src: GUESS (high) */) noexcept {
     SKD_FN(1403fe530);
     HavokFileStreambufReader* self /* src: GUESS (high) */ = this;
     ((HavokFileStreambufReader_1403fe530*)self)->HavokFileStreambufReader_1403fe530::~HavokFileStreambufReader_1403fe530();
-    if (flags & 1) {
-        if (flags & 4) {
-            crt_global_delete(self, 0x20);
-        } else {
-            uint16_t sz = self->memSizeAndFlags;  // src: GUESS (medium)
-            uint32_t realSz = (sz == 0xFFFF) ? 0x20 : sz;  // src: GUESS (medium) (0xFFFF means size not stored)
-            hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) (per-thread allocator table)
-            hkMemoryAllocator* mem = tls->heap;  // src: GUESS (medium) (allocator slot 0xB)
-            mem->blockFree(self, realSz);
-        }
-    }
+    havok::FinishDelete(this, flags, 0x20);
     return self;
 }
 

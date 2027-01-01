@@ -5,7 +5,7 @@
 
 extern "C" void hkbEventsFromRangeModifier_dtor_e0c40(hkbEventsFromRangeModifier* self);  // 140ae0c40: the destructor proper
 
-extern "C" hkbEventsFromRangeModifier* sub_140ae33c0(hkbEventsFromRangeModifier* self, unsigned int flags) {
+extern "C" hkbEventsFromRangeModifier* sub_140ae33c0(hkbEventsFromRangeModifier* self, unsigned flags) throw(...) {
     hkbEventsFromRangeModifier_dtor_e0c40(self);
     return havok::FreeDestroyed(self, flags);
 }

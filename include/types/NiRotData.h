@@ -97,7 +97,7 @@ struct NiRotData : public NiObject {
     unsigned char _pad_25[0x3];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD int LoadBinary_140f866e0(char* kStream /* name src: FO4_PDB */); // sub_140f866e0
+    SKD_METHOD void LoadBinary_140f866e0(char* kStream /* name src: FO4_PDB */); // sub_140f866e0
     SKD_METHOD NiRotData* Construct();                  // sub_140f86900
     SKD_METHOD NiRotData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f86cf0
     SKD_METHOD void** Destruct();                       // sub_140f86940

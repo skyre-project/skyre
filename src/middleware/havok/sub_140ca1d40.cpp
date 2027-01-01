@@ -5,7 +5,7 @@
 
 extern "C" void hkStringPtr_dtor(void* string);  // 140aa77d0: ~hkStringPtr
 
-extern "C" hkAlignSceneToNodeOptions* sub_140ca1d40(hkAlignSceneToNodeOptions* self, unsigned int flags) {
+extern "C" hkAlignSceneToNodeOptions* sub_140ca1d40(hkAlignSceneToNodeOptions* self, unsigned flags) throw(...) {
     hkStringPtr_dtor(&self->nodeName);
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);

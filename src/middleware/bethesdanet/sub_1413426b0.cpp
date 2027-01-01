@@ -1,15 +1,15 @@
 // name: bnet::OwnedPointer::OwnedPointer_DefaultDelete_1413426b0  // src: GUESS (confidence: high) (takes the object of another pointer over and stores bnet::DeleteObject as its deleter)
-// Move-constructs a 2-slot object from *a2 (nulling the source), sets its second slot to sub_141309e30, returns it.
-extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
+// sub_1413426b0: an owned pointer takes the object over from a plain pointer; bnet_DeleteObject_09e30 is what will delete it.
+#include "bnet_callback.h"
 
-extern "C" void** sub_1413426b0(void** self, void** source /* src: GUESS (high) */) {
-    try {
-        void* v = *source;
-        *source = 0;
-        self[0] = v;
-        self[1] = (void*)bnet_DeleteObject_09e30;
-        return self;
-    } catch (...) {
-        throw;
-    }
+extern "C" void bnet_DeleteObject_09e30(void* object);
+
+extern "C" bnet::OwnedPointer* sub_1413426b0(bnet::OwnedPointer* self, void** source) noexcept {
+    bnet::TemporaryPointer taken;
+    taken.object = *source;
+    taken.deleter = nullptr;
+    *source = nullptr;
+    self->object = taken.object;
+    self->deleter = bnet_DeleteObject_09e30;
+    return self;
 }

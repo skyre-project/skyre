@@ -5,7 +5,7 @@
 
 extern "C" void hkaInterleavedUncompressedAnimation_dtor_fb450(hkaInterleavedUncompressedAnimation* self);  // 140bfb450: the destructor proper
 
-extern "C" hkaInterleavedUncompressedAnimation* sub_140bfb8f0(hkaInterleavedUncompressedAnimation* self, unsigned int flags) {
+extern "C" hkaInterleavedUncompressedAnimation* sub_140bfb8f0(hkaInterleavedUncompressedAnimation* self, unsigned flags) throw(...) {
     hkaInterleavedUncompressedAnimation_dtor_fb450(self);
     return havok::FreeDestroyed(self, flags);
 }

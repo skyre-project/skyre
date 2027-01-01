@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiExtraData.h"
 #include "types/NiStream.h"
@@ -53,7 +54,7 @@ struct TagScope {
 }
 extern "C" void* sub_140f98660(void* a1, NiStream* ioStream);
 extern "C" void NiTextKey_RegisterStreamables(void* elem /* src: GUESS (medium) */, void* context /* src: GUESS (low) */);  // 140f98740
-extern "C" int sub_140f986d0(void* e, NiStream* b);
+extern "C" void sub_140f986d0(void* e, NiStream* b);
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -130,11 +131,10 @@ NiTextKeyExtraData* NiTextKeyExtraData::CreateClone(char* cloneCtx /* src: GUESS
 unsigned long long NiTextKeyExtraData::LoadBinary_140f88ad0(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f88ad0);
     this->NiExtraData::LoadBinary(stream);
-    NiBinaryStream* readStream = stream->iStr;  // src: GUESS (low) stream object; slot at +0x10 is called
     uint32_t keyCount;  // src: GUESS (medium) count read from the stream
     uint64_t readSize;  // src: GUESS (low) read size argument
     *(unsigned*)&readSize = 4;
-    *(int*)&readStream->_absoluteCurrentPos += ((int (*)(char*, unsigned*, unsigned, unsigned long long*, int))readStream->_readFn)((char*)readStream, &keyCount, 4, &readSize, 1);
+    NiStreamLoadBinary(*stream, keyCount);
     u64 returnValue = keyCount;  // src: GUESS (low) return value
     if (keyCount) {
         size_t count = keyCount;  // src: GUESS (medium) element count
@@ -188,12 +188,9 @@ bool NiTextKeyExtraData::RegisterStreamables_140f88c20(NiStream* stream /* name 
 void NiTextKeyExtraData::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f88c90);
     this->NiExtraData::SaveBinary(stream);
-    NiBinaryStream* oStream = stream->oStr;  // src: GUESS (low)
-    int count = 4;  // src: GUESS (low) (passed by pointer to the stream call)
-    int status = (*(int (**)(void*, void*, unsigned, int*, int))(&oStream->_writeFn))(oStream, &this->numKeys, 4, &count, 1);  // src: GUESS (low)
-    *(int*)&oStream->_absoluteCurrentPos += status;
+    NiStreamSaveBinary(*stream, this->numKeys);
     for (unsigned keyIndex = 0; keyIndex < this->numKeys; ++keyIndex)  // src: GUESS (high) (loop index over numKeys)
-        status = sub_140f986d0((char*)this->keys + 0x10 * keyIndex, stream);  // src: GUESS (low)
+        sub_140f986d0((char*)this->keys + 0x10 * keyIndex, stream);  // src: GUESS (low)
     return;  // src: GUESS (low)
 }
 

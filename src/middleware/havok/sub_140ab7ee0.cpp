@@ -5,7 +5,7 @@
 
 extern "C" void hkOArchive_dtor_b78d0(hkOArchive* self);  // 140ab78d0
 
-extern "C" hkOArchive* sub_140ab7ee0(hkOArchive* self, unsigned flags) {
+extern "C" hkOArchive* sub_140ab7ee0(hkOArchive* self, unsigned flags) throw(...) {
     hkOArchive_dtor_b78d0(self);  // ~hkOArchive
     havok::FinishDelete(self, flags, 0x20);
     return self;

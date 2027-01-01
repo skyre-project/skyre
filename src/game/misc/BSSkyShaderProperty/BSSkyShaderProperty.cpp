@@ -6,6 +6,7 @@
 #include "types/BSRenderPass.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/BSSkyShaderProperty.h"
 #include <intrin.h>
@@ -126,9 +127,7 @@ void BSSkyShaderProperty::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) 
     Scope s;  // src: GUESS (medium) scoped guard object, ctor/dtor bracket the body
     BSShaderProperty_LoadBinary_e74e0(this, kStream, s.d);
     kStream->LoadCStringAsFixedString(&this->unk0A8[8]);
-    NiBinaryStream* binStream = kStream->iStr;  // src: GUESS (medium) iStr, accessed via vtable-style slots
-    int count = 4;  // src: GUESS (low) element size passed by pointer to the read callback
-    *(int*)&binStream->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))binStream->_readFn)(binStream, &this->uiSkyObjectType, 4, &count, 1);
+    NiStreamLoadBinary(*kStream, this->uiSkyObjectType);
     if (this->uiSkyObjectType == 3) {
         this->usCloudLayer = BSSkyShaderProperty_uiCurrentCloudLayer;
         BSSkyShaderProperty_uiCurrentCloudLayer++;
@@ -142,12 +141,8 @@ void BSSkyShaderProperty::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) 
     SKD_FN(1415531e0);
     this->BSShaderProperty::SaveBinary(kStream);
     kStream->SaveCString((const char*)*(void**)((char*)this + 0xb0));
-    NiBinaryStream* outStream = kStream->oStr;
     // byte count passed by pointer to the write virtual
-    int writtenBytes = 4;  // src: GUESS (medium)
-    int result = ((int (*)(void*, void*, int, int*, int))outStream->_writeFn)(outStream, (char*)this + 0xc0, 4, &writtenBytes, 1);  // src: GUESS (medium)
-    // accumulate the written byte count into the stream's running total at +8
-    *(int*)&outStream->_absoluteCurrentPos += result;
+    NiStreamSaveBinary(*kStream, (const unsigned int*)(((char*)this + 0xc0)), 1);
     return;
 }
 

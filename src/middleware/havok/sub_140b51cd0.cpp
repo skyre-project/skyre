@@ -5,7 +5,7 @@
 
 extern "C" void hkpConstraintCollisionFilter_dtor_71850(hkpConstraintCollisionFilter* self);  // 140b71850: the destructor proper
 
-extern "C" hkpConstraintCollisionFilter* sub_140b51cd0(hkpConstraintCollisionFilter* self, unsigned int flags) {
+extern "C" hkpConstraintCollisionFilter* sub_140b51cd0(hkpConstraintCollisionFilter* self, unsigned flags) throw(...) {
     hkpConstraintCollisionFilter_dtor_71850(self);
     return havok::FreeDestroyed(self, flags);
 }

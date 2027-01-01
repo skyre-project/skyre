@@ -6,6 +6,7 @@
 #include "types/BSMultiBoundCapsule.h"
 #include <windows.h>
 #include <stdint.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/BSMultiBoundShape.h"
@@ -66,11 +67,7 @@ void BSMultiBoundCapsule::LoadBinary(NiStream* ctx /* src: GUESS (medium) */) {
     ReadNiPoint3((char*)&this->pointA, ctx);
     ReadNiPoint3((char*)&this->pointB, ctx);
     // iStr at +0x298 is the stream object whose read function is called below
-    NiBinaryStream* binStream = ctx->iStr;  // src: GUESS (medium)
-    int bytes = 4;  // src: GUESS (low)
-    // _readFn is the raw function pointer stored at +0x10 of the stream
-    int transferred = ((int (*)(void*, char*, int, int*, int))binStream->_readFn)(binStream, (char*)&this->radius, 4, &bytes, 1);  // src: GUESS (low)
-    *(int*)&binStream->_absoluteCurrentPos += transferred;
+    NiStreamLoadBinary(*ctx, this->radius);
     return;  // src: GUESS (low)
 }
 
@@ -90,10 +87,7 @@ void BSMultiBoundCapsule::SaveBinary(NiStream* arStream /* name src: FO4_PDB */)
     NiPoint3_SaveBinary((char*)&this->pointA, arStream);
     NiPoint3_SaveBinary((char*)&this->pointB, arStream);
     // oStr is the output binary stream; its vtable is not typed yet, so offsets are kept raw
-    NiBinaryStream* oStream = arStream->oStr;  // src: GUESS (high)
-    int bufSize = 4;  // src: GUESS (low)
-    int written = (((int (*)(void*, void*, int, int*, int))oStream->_writeFn))(oStream, &this->radius, 4, &bufSize, 1);  // src: GUESS (medium)
-    *(int*)&oStream->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*arStream, this->radius);
     return;  // src: GUESS (low)
 }
 

@@ -4,6 +4,7 @@
 #include "types/_nested.h"
 #include "types/NiCloningProcess.h"
 #include <intrin.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiPSysCollider.h"
 #include "types/NiStream.h"
@@ -106,21 +107,12 @@ void NiPSysCollider::CopyMembers(char* dst /* src: GUESS (medium) */, char* kClo
 void NiPSysCollider::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fc1b70);
     NiObject_LoadBinary();
-    NiBinaryStream* s = stream->iStr;  // src: GUESS (medium) binary stream held by NiStream::iStr
-    int readSize = 4;  // src: GUESS (medium) byte count passed to the read call
-    int readResult = ((int (*)(void*, void*, int, int*, int))s->_readFn)(s, &this->bounce, 4, &readSize, 1);  // src: GUESS (medium) bytes read by the stream call
-    readSize = 1;
-    *(int*)&s->_absoluteCurrentPos += readResult;
-    NiBinaryStream* spawnStream = stream->iStr;  // src: GUESS (medium) binary stream re-fetched for the next read
+    NiStreamLoadBinary(*stream, this->bounce);  // src: GUESS (medium) bytes read by the stream call
     char flagA;  // src: GUESS (medium) first bool read from the stream
-    int readResult2 = ((int (*)(void*, void*, int, int*, int))spawnStream->_readFn)(spawnStream, &flagA, 1, &readSize, 1);  // src: GUESS (medium) bytes read by the stream call
-    readSize = 1;
-    *(int*)&spawnStream->_absoluteCurrentPos += readResult2;
+    NiStreamLoadBinary(*stream, flagA);  // src: GUESS (medium) bytes read by the stream call
     this->spawnOnCollide = (flagA != 0);
-    NiBinaryStream* dieStream = stream->iStr;  // src: GUESS (medium) binary stream re-fetched for the third read
     char flagB;  // src: GUESS (medium) second bool read from the stream
-    int readResult3 = ((int (*)(void*, void*, int, int*, int))dieStream->_readFn)(dieStream, &flagB, 1, &readSize, 1);  // src: GUESS (medium) bytes read by the stream call
-    *(int*)&dieStream->_absoluteCurrentPos += readResult3;
+    NiStreamLoadBinary(*stream, flagB);
     this->dieOnCollide = (flagB != 0);
     NiStream_ReadLinkID((char*)stream);
     NiStream_ReadLinkID((char*)stream);
@@ -166,20 +158,12 @@ bool NiPSysCollider::RegisterStreamables(NiStream* stream /* src: GUESS (medium)
 void NiPSysCollider::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fc1d20);
     NiObject_SaveBinary();
-    NiBinaryStream* ioStr = stream->oStr;  // src: GUESS (medium) (oStr write-stream vtable call)
     int value = 4;  // src: GUESS (medium) (4-byte float field written as a block)
-    int count;  // src: GUESS (medium) (element count argument for the write call)
-    int wrote1 = ((int (*)(char*, int*, int, int*, int))ioStr->_writeFn)((char*)ioStr, (int*)&this->bounce, 4, &value, 1);  // src: GUESS (medium)
-    count = 1;
-    *(int*)&ioStr->_absoluteCurrentPos += wrote1;
-    NiBinaryStream* ioStr2 = stream->oStr;  // src: GUESS (medium) (oStr write-stream vtable call)
+    NiStreamSaveBinary(*stream, this->bounce);  // src: GUESS (medium)
     *(unsigned char*)&value = this->spawnOnCollide;
-    int wrote2 = ((int (*)(char*, int*, int, int*, int))ioStr2->_writeFn)((char*)ioStr2, &value, 1, &count, 1);  // src: GUESS (medium)
-    count = 1;
-    *(int*)&ioStr2->_absoluteCurrentPos += wrote2;
-    NiBinaryStream* ioStr3 = stream->oStr;  // src: GUESS (medium) (oStr write-stream vtable call)
+    NiStreamSaveBinary(*stream, (const unsigned char*)(&value), 1);  // src: GUESS (medium)
     *(unsigned char*)&value = this->dieOnCollide;
-    *(int*)&ioStr3->_absoluteCurrentPos += ((int (*)(char*, int*, int, int*, int))ioStr3->_writeFn)((char*)ioStr3, &value, 1, &count, 1);
+    NiStreamSaveBinary(*stream, (const unsigned char*)(&value), 1);
     stream->SaveLinkID(this->spawnModifier);
     stream->SaveLinkID((NiObject*)this->manager);
     return (void)(stream->SaveLinkID(this->next));

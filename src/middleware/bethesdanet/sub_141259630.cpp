@@ -1,21 +1,26 @@
 // name: std::function::~function_141259630  // src: GUESS (confidence: high) (destroys the stored callable through its slot 4 and clears the pointer)
-// sub_141259630: if this->+0x38 is set, call its vfunc[+0x20](obj, obj != this), then null the slot.
-
+// sub_141259630: destroys the callable that the function object holds: in its own buffer it stays where it is, else it is freed.
 namespace {
-// Struct_141259630_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141259630_self {
-    unsigned char _pad_0[0x38];
-    char* pendingCallback;  // 38  src: GUESS (low)
+
+struct Callable {
+    virtual void Copy();
+    virtual void Move();
+    virtual void Call();
+    virtual void TargetType();
+    virtual void Delete(bool freeMemory);  // slot 4
 };
-static_assert(sizeof(Struct_141259630_self) == 0x40, "Struct_141259630_self layout");
-}
-// locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_141259630(Struct_141259630_self* self, bool flag) {
-    char* pendingCallback = self->pendingCallback;
-    long long result;
-    if (pendingCallback) {
-        result = (*(long long (**)(void*, bool))(*(char**)pendingCallback + 0x20))(pendingCallback, pendingCallback != (char*)self);
-        self->pendingCallback = 0;
+
+struct Function {
+    unsigned char buffer[0x38];  // 00  room for a small callable
+    Callable* callable;          // 38
+};
+
+}  // namespace
+
+extern "C" void sub_141259630(Function* self) {
+    Callable* callable = self->callable;
+    if (callable) {
+        callable->Delete(callable != (Callable*)self);
+        self->callable = nullptr;
     }
-    return result;
 }

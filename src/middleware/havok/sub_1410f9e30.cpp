@@ -5,7 +5,7 @@
 
 extern "C" void hkgpConvexHull_dtor_f0f00(hkgpConvexHull* self);  // 1410f0f00
 
-extern "C" hkgpConvexHull* sub_1410f9e30(hkgpConvexHull* self, unsigned flags) {
+extern "C" hkgpConvexHull* sub_1410f9e30(hkgpConvexHull* self, unsigned flags) throw(...) {
     hkgpConvexHull_dtor_f0f00(self);  // ~hkgpConvexHull
     havok::FinishDelete(self, flags, 0x28);
     return self;

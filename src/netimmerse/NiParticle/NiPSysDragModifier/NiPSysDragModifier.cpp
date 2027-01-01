@@ -9,6 +9,7 @@
 #include "types/NiPSysModifier.h"
 #include "types/NiPSysDragModifier.h"
 #include <stddef.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiAVObject.h"
@@ -93,19 +94,9 @@ void NiPSysDragModifier::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     this->NiPSysModifier::LoadBinary(stream);
     NiStream_ReadLinkID((char*)stream);
     ReadNiPoint3((char*)&this->dragAxis, stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
-    int byteCount = 4;  // in/out byte count for the stream read (src: GUESS (low))
-    // read slot lives at +0x10 (_readFn); accumulate returned count into the stream position
-    int bytesRead = ((int (*)(char*, char*, int, int*, int))binStream->_readFn)((char*)binStream, (char*)&this->percentage, 4, &byteCount, 1);  // src: GUESS (low)
-    byteCount = 4;
-    binStream->_absoluteCurrentPos += bytesRead;
-    NiBinaryStream* binStream2 = stream->iStr;  // src: GUESS (medium)
-    int bytesRead2 = ((int (*)(char*, char*, int, int*, int))binStream2->_readFn)((char*)binStream2, (char*)&this->range, 4, &byteCount, 1);  // src: GUESS (low)
-    byteCount = 4;
-    binStream2->_absoluteCurrentPos += bytesRead2;
-    NiBinaryStream* binStream3 = stream->iStr;  // src: GUESS (medium)
-    int result = ((int (*)(char*, char*, int, int*, int))binStream3->_readFn)((char*)binStream3, (char*)&this->falloff, 4, &byteCount, 1);  // src: GUESS (low)
-    binStream3->_absoluteCurrentPos += result;
+    NiStreamLoadBinary(*stream, this->percentage);  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, this->range);  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, this->falloff);
     return;
 }
 
@@ -128,18 +119,9 @@ void NiPSysDragModifier::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     kStream->SaveLinkID(this->pkDragObj);
     NiPoint3_SaveBinary((char*)&this->dragAxis, kStream);
     // Each write goes through the output stream's vcall at +0x18 and adds its byte count to the counter at +8.
-    NiBinaryStream* outStream = kStream->oStr;  // src: GUESS (low) (stream's output binary stream, used as raw char* for +0x18 vcall and +8 counter)
-    int byteCount = 4;  // src: GUESS (low) (size argument passed by pointer to the write call)
-    int writtenPercentage = (((int (*)(char*, char*, int, int*, int))outStream->_writeFn))((char*)outStream, (char*)&this->percentage, 4, &byteCount, 1);  // src: GUESS (low)
-    byteCount = 4;
-    *(int*)&outStream->_absoluteCurrentPos += writtenPercentage;
-    outStream = kStream->oStr;
-    int writtenRange = (((int (*)(char*, char*, int, int*, int))outStream->_writeFn))((char*)outStream, (char*)&this->range, 4, &byteCount, 1);  // src: GUESS (low)
-    byteCount = 4;
-    *(int*)&outStream->_absoluteCurrentPos += writtenRange;
-    outStream = kStream->oStr;
-    int writtenFalloff = (((int (*)(char*, char*, int, int*, int))outStream->_writeFn))((char*)outStream, (char*)&this->falloff, 4, &byteCount, 1);  // src: GUESS (low)
-    *(int*)&outStream->_absoluteCurrentPos += writtenFalloff;
+    NiStreamSaveBinary(*kStream, this->percentage);  // src: GUESS (low)
+    NiStreamSaveBinary(*kStream, this->range);  // src: GUESS (low)
+    NiStreamSaveBinary(*kStream, this->falloff);
     return;  // src: GUESS (low)
 }
 

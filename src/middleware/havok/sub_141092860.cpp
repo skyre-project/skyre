@@ -12,11 +12,11 @@ extern "C" void sub_141092860(havok::ConstraintCinfo<hkpPrismaticConstraintData>
     hkConstraintCinfo_LoadBinary(self, stream);
     hkpPrismaticConstraintData* data = self->data;
     auto& transforms = data->atoms.transforms;
-    havok::ReadBytes(stream, &transforms.transformA, sizeof(clib::hkTransformf), nullptr, 0);
-    havok::ReadBytes(stream, &transforms.transformB, sizeof(clib::hkTransformf), nullptr, 0);
-    havok::ReadField(stream, &data->atoms.linLimit.min);
-    havok::ReadField(stream, &data->atoms.linLimit.max);
-    havok::ReadField(stream, &data->atoms.friction.maxFrictionForce);
+    NiStreamRead(*stream, &transforms.transformA, sizeof(clib::hkTransformf), nullptr, 0);
+    NiStreamRead(*stream, &transforms.transformB, sizeof(clib::hkTransformf), nullptr, 0);
+    NiStreamLoadBinary(*stream, data->atoms.linLimit.min);
+    NiStreamLoadBinary(*stream, data->atoms.linLimit.max);
+    NiStreamLoadBinary(*stream, data->atoms.friction.maxFrictionForce);
     if (stream->sourceIsLittleEndian != kLittleEndian) {  // the stream was told of no components, so it has not done it
         SwapTransformBytes(&transforms.transformA);
         SwapTransformBytes(&transforms.transformB);
@@ -26,6 +26,6 @@ extern "C" void sub_141092860(havok::ConstraintCinfo<hkpPrismaticConstraintData>
     hkpConstraintMotor* motor = hkConstraintCinfo_LoadMotor(self, stream);
     hkpPrismaticConstraintData_setMotor(data, motor);
     if (!motor) return;
-    havok::ReadField(stream, &data->atoms.motor.isEnabled);
+    NiStreamLoadBinary(*stream, data->atoms.motor.isEnabled);
     hkReferencedObject_RemoveReference(motor);
 }

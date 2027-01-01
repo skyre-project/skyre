@@ -1,6 +1,7 @@
 // NiPSysEmitterCtlrData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysEmitterCtlrData.h
 #include "mem_context.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiPSysEmitterCtlrData.h"
@@ -62,19 +63,13 @@ unsigned long long NiPSysEmitterCtlrData::LoadBinary_140fad5e0(char* stream__p /
     SKD_FN(140fad5e0);
     NiObject_SaveBinary();
     // stream object lives at stream+0x2A0; its +0x18 slot is the read callback
-    NiBinaryStream* streamObj = stream->oStr;  // src: GUESS (medium)
-    int byteCount = 4;  // src: GUESS (high)
-    *(int*)&streamObj->_absoluteCurrentPos += ((int (*)(char*, char*, int, int*, int))streamObj->_writeFn)((char*)streamObj, (char*)&this->numBirthRateKeys, 4, &byteCount, 1);
+    NiStreamSaveBinary(*stream, this->numBirthRateKeys);
     if (this->numBirthRateKeys) {
-        NiBinaryStream* streamObj2 = stream->oStr;  // src: GUESS (medium)
-        byteCount = 4;
-        *(int*)&streamObj2->_absoluteCurrentPos += ((int (*)(char*, char*, int, int*, int))streamObj2->_writeFn)((char*)streamObj2, (char*)&this->birthRateKeyType, 4, &byteCount, 1);
+        NiStreamSaveBinary(*stream, this->birthRateKeyType);
         ((void (*)(char*, void*, unsigned int))((void**)NiAnimationKey_ms_saves)[this->birthRateKeyType])(
             (char*)stream, this->pkBirthRateKeys, this->numBirthRateKeys);
     }
-    NiBinaryStream* streamObj3 = stream->oStr;  // src: GUESS (medium)
-    byteCount = 4;
-    *(int*)&streamObj3->_absoluteCurrentPos += ((int (*)(char*, char*, int, int*, int))streamObj3->_writeFn)((char*)streamObj3, (char*)&this->numEmitterActiveKeys, 4, &byteCount, 1);
+    NiStreamSaveBinary(*stream, this->numEmitterActiveKeys);
     unsigned int keyIndex = 0;  // src: GUESS (medium)
     unsigned int keyCount = 0;  // src: GUESS (medium)
     unsigned long long numActive = this->numEmitterActiveKeys;  // src: GUESS (medium)
@@ -82,9 +77,7 @@ unsigned long long NiPSysEmitterCtlrData::LoadBinary_140fad5e0(char* stream__p /
         do {
             keyCount = numActive;
             if (keyCount) {
-                NiBinaryStream* streamObj4 = stream->oStr;  // src: GUESS (medium)
-                byteCount = 4;
-                *(int*)&streamObj4->_absoluteCurrentPos += ((int (*)(char*, char*, int, int*, int))streamObj4->_writeFn)((char*)streamObj4, (char*)&this->emitterActiveKeyType, 4, &byteCount, 1);
+                NiStreamSaveBinary(*stream, this->emitterActiveKeyType);
                 ((void (*)(char*, void*, unsigned int))((void**)NiAnimationKey_ms_saves)[this->emitterActiveKeyType + 0x1E])(
                     (char*)stream, this->pkEmitterActiveKeys, this->numEmitterActiveKeys);
                 keyCount = this->numEmitterActiveKeys;

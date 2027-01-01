@@ -4,6 +4,7 @@
 #include "types/MemoryManager.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiBSplineInterpolator.h"
 #include "types/NiBSplinePoint3Interpolator.h"
@@ -85,11 +86,8 @@ void NiBSplinePoint3Interpolator::LoadBinary(NiStream* stream /* src: GUESS (hig
     SKD_FN(140f7ab90);
     this->NiBSplineInterpolator::LoadBinary(stream);
     ReadNiPoint3((char*)&this->point3Value, stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (low)
-    int count = 4;  // src: GUESS (low) passed by pointer to the callee
     // read callback fills this->unk3C with 4 bytes; count is in/out
-    int callResult = ((int (*)(char*, char*, int, int*, int))(binStream->_readFn))((char*)binStream, (char*)&this->point3CPHandle, 4, &count, 1);  // src: GUESS (medium)
-    *(int*)&binStream->_absoluteCurrentPos += callResult;
+    NiStreamLoadBinary(*stream, this->point3CPHandle);
     return;  // src: GUESS (low)
 }
 
@@ -101,15 +99,11 @@ bool NiBSplinePoint3Interpolator::IsBaseSplineValid(NiStream* arg /* src: GUESS 
 }
 
 // sub_140f7ac30  name: NiBSplinePoint3Interpolator::SaveBinary  // src: LE_MAP (?SaveBinary@NiBSplinePoint3Interpolator@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-int NiBSplinePoint3Interpolator::LoadBinary_140f7ac30(NiStream* stream /* src: GUESS (medium) */) {
+void NiBSplinePoint3Interpolator::LoadBinary_140f7ac30(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f7ac30);
     this->NiBSplineInterpolator::SaveBinary(stream);
     NiPoint3_SaveBinary((char*)&this->point3Value, stream);
-    NiBinaryStream* oStr = stream->oStr;
-    int count = 4;  // in/out size argument, starts at 4 (src: GUESS (low))
-    int bytesDone = ((int (*)(void*, void*, int, int*, int))oStr->_writeFn)(oStr, &this->point3CPHandle, 4, &count, 1);  // src: GUESS (low)
-    *(int*)&oStr->_absoluteCurrentPos += bytesDone;
-    return bytesDone;  // src: GUESS (low)
+    NiStreamSaveBinary(*stream, this->point3CPHandle);
 }
 
 // sub_140f7aca0  name: NiBSplinePoint3Interpolator::IsEqual  // src: FO4_PDB (NiBSplinePoint3Interpolator::IsEqual, Diaphora partial match (Local affinity, ratio 0.829), agrees with candidate rank 1)

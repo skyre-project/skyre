@@ -3,7 +3,7 @@
 #include "types/hkClassNameRegistry.h"
 #include "havok_object.h"
 
-extern "C" hkClassNameRegistry* sub_140b2eaa0(hkClassNameRegistry* self, unsigned int flags) {
+extern "C" hkClassNameRegistry* sub_140b2eaa0(hkClassNameRegistry* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

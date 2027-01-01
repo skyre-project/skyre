@@ -1,5 +1,6 @@
 // NiBoolData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBoolData.h
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiBoolData.h"
 #include "types/NiStream.h"
@@ -56,28 +57,21 @@ extern "C" long long NiAnimationKey_GuaranteeKeyAtStartAndEnd(long long, int, vo
 // sub_140f74e40  name: NiBoolData::LoadBinary  // src: FO4_PDB (NiBoolData::LoadBinary, vttail_end sim 0.81)
 // sub_140f74e40 -- NiBoolData stream load: same shape as sub_140f714c0 (count + key type from the stream, per-type
 // allocator/init tables at 0x14331de00/0x14331ea60 offset +0xf0), then the keys through sub_140f75200.
-long long NiBoolData::LoadBinary_140f74e40(NiStream* stream /* src: GUESS (high) */) {
+void NiBoolData::LoadBinary_140f74e40(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f74e40);
     NiObject_LoadBinary();
-    NiBinaryStream* binStream = stream->iStr;  // underlying NiBinaryStream, read via vtable slot 0x10 (src: GUESS (low))
     unsigned count;  // src: GUESS (medium) key count read from stream
     int type;  // src: GUESS (medium) key type read from stream
-    int ioSize = 4;  // src: GUESS (medium) in/out byte count for the read
-    int result = (((StreamRead)binStream->_readFn))(binStream, &count, 4, &ioSize, 1);  // src: GUESS (medium) bytes read
-    *(int*)&binStream->_absoluteCurrentPos += result;
+    NiStreamLoadBinary(*stream, count);
     if (count != 0) {
-        NiBinaryStream* binStream2 = stream->iStr;  // src: GUESS (medium) same stream object as above
-        int typeSize = 4;  // src: GUESS (medium) in/out byte count for the type read
-        int typeRead = (((StreamRead)binStream2->_readFn))(binStream2, &type, 4, &typeSize, 1);  // src: GUESS (medium) bytes read
-        long long typeIdx = type;  // src: GUESS (medium) key type index
-        *(int*)&binStream2->_absoluteCurrentPos += typeRead;
+        NiStreamLoadBinary(*stream, type);  // src: GUESS (medium) bytes read
+        long long typeIdx = type;
         long long vtOff = 8 * typeIdx + 0xf0;  // src: GUESS (low) offset into per-type table
         this->keySize = g_NiBoolData_data[typeIdx];
         char* keys = ((char* (*)(void*, unsigned))(*(void**)(g_NiUVData_LoadBinary_data + vtOff)))(stream, count);  // src: GUESS (medium) key buffer
         ((void (*)(char*, unsigned, unsigned int))(*(void**)(NiAnimationKey_ms_fillderived + vtOff)))(keys, count, this->keySize);
-        return NiBoolData_ReplaceAnim(this, keys, count, type, 1);
+        NiBoolData_ReplaceAnim(this, keys, count, type, 1);
     }
-    return result;
 }
 
 namespace {

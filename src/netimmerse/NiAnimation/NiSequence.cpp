@@ -1,5 +1,6 @@
 // NiSequence: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiSequence.h
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiSequence.h"
@@ -191,10 +192,7 @@ struct Obj {
 namespace {
 // reads one 32-bit value through the binary stream's read function
 __forceinline void ReadStreamUint32(NiStream* stream, unsigned int& value) {
-    NiBinaryStream* in = stream->iStr;  // src: GUESS (medium) (stream's binary stream object)
-    unsigned int size = 4;
-    *(int*)&in->_absoluteCurrentPos += ((int (*)(void*, void*, unsigned int, unsigned int*, unsigned int))(*(char**)&in->_readFn))(
-        in, &value, 4, &size, 1);
+    NiStreamLoadBinary(*stream, value);
 }
 // stores a name pointer and keeps the array's used-entry count
 __forceinline void SetNameAt(clib::NiTArray<void>& names, unsigned int i, void* name) {

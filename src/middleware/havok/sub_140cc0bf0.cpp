@@ -5,7 +5,7 @@
 
 extern "C" void hkParserBuffer_dtor_c08a0(hkParserBuffer* self);  // 140cc08a0: hkParserBuffer::~hkParserBuffer
 
-extern "C" hkParserBuffer* sub_140cc0bf0(hkParserBuffer* self, unsigned int flags) {
+extern "C" hkParserBuffer* sub_140cc0bf0(hkParserBuffer* self, unsigned flags) throw(...) {
     hkParserBuffer_dtor_c08a0(self);
     return havok::FreeDestroyed(self, flags);
 }

@@ -24,6 +24,7 @@
 #include "types/NiTimeController.h"
 #include "types/Struct_141558fd0.h"
 #include "types/Struct_14152f7e0.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiUpdateData.h"
 #include "types/NiRefObject.h"
@@ -1329,17 +1330,11 @@ void NiAVObject::CopyMembers(NiAVObject* dst /* src: GUESS (high) */, void* ctx 
 // then sub_140ee50f0(stream). Finally +0xf4 = (+0xf4 & ~0x10) | 0xe.
 void NiAVObject::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140ee05a0);
-  int ioSize;  // src: GUESS (medium) byte count passed to the read callback
   this->NiObjectNET::LoadBinary(stream);
-  NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium) NiBinaryStream* read via its callback table
-  ioSize = 4;
-  // read the flags dword through the stream callback; the returned count accumulates into the stream's byte total
-  *(int*)&binStream->_absoluteCurrentPos += (((int (*)(char*, void*, int, int*, int))binStream->_readFn))((char*)binStream, &this->flags, 4, &ioSize, 1);
+  NiStreamLoadBinary(*stream, this->flags);
   ReadNiPoint3(&this->local.translate, stream);
   NiMatrix3_LoadBinary(&this->local, stream);
-  binStream = stream->iStr;
-  ioSize = 4;
-  *(int*)&binStream->_absoluteCurrentPos += (((int (*)(char*, void*, int, int*, int))binStream->_readFn))((char*)binStream, &this->local.scale, 4, &ioSize, 1);
+  NiStreamLoadBinary(*stream, this->local.scale);
   if (stream->header.version < 0x44u) NiStream_ReadMultipleLinkIDs(stream);  // older stream versions need fix-up
   NiStream_ReadLinkID(stream);
   unsigned f = (this->flags & 0xFFFFFFEFu) | 0xEu;  // src: GUESS (medium) new flag word stored back to +0xf4

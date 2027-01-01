@@ -6,13 +6,12 @@
 #include <windows.h>
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" char DAT_1420bce08[];
-extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_141820b98[];
-extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" hkbIntVariableSequencedData* sub_140ae3fa0(hkbIntVariableSequencedData* self, char flags) {
+extern "C" hkbIntVariableSequencedData* sub_140ae3fa0(hkbIntVariableSequencedData* self, unsigned flags) throw(...) {
     int capacityAndFlags = self->samples.capacityAndFlags;
     self->samples.size = 0;
     if (capacityAndFlags >= 0) {
@@ -22,16 +21,6 @@ extern "C" hkbIntVariableSequencedData* sub_140ae3fa0(hkbIntVariableSequencedDat
     self->samples.data = 0;
     self->samples.capacityAndFlags = 0x80000000u;
     *(void**)self = hkBaseObject_vftable;
-    if ((flags & 1) == 0)
-        return self;
-    if ((flags & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x28);
-        return self;
-    }
-    unsigned short memSizeAndFlags = self->memSizeAndFlags;
-    unsigned int blockSize = (memSizeAndFlags == 0xFFFF) ? 0x28u : (unsigned int)memSizeAndFlags;
-    hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = Value->heap;
-    obj->blockFree(self, blockSize);
+    havok::FinishDelete(self, flags, 0x28);
     return self;
 }

@@ -7,6 +7,7 @@
 #include "types/BSShaderResourceManager.h"
 #include "types/IRendererResourceManager.h"
 #include "types/Struct_1404ab410.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_140f075f0.h"
@@ -243,14 +244,12 @@ struct MemoryManager;
 void NiSkinPartition::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f06bd0);
     NiObject_LoadBinary();
-    NiBinaryStream* ioStream = stream->iStr;  // src: GUESS (medium)
     u64 totalVertexBytes;  // src: GUESS (medium)
     unsigned vertexStride;  // src: GUESS (medium)
     u64 vertexDesc;  // src: GUESS (medium)
     u64* scratchSize;  // src: GUESS (low)
     unsigned attribSizes[80];  // src: GUESS (medium)
-    *(unsigned*)&totalVertexBytes = 4;
-    ioStream->_absoluteCurrentPos += (((int (*)(char*, char*, unsigned int, u64*, int))ioStream->_readFn))((char*)ioStream, (char*)&this->numPartitions, 4, &totalVertexBytes, 1);
+    NiStreamLoadBinary(*stream, this->numPartitions);
     unsigned partCount = this->numPartitions;  // src: GUESS (high)
     if (partCount) {
         u64 partCount64 = partCount;  // src: GUESS (medium)
@@ -274,15 +273,9 @@ void NiSkinPartition::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
         this->partitions.unk00 = partArray;
         Opaque_140f06bd0_vertexBlock* vertexBlock = nullptr;  // src: GUESS (medium)
         if (stream->header.version >= 0x64u) {
-            NiBinaryStream* ioStream2 = stream->iStr;  // src: GUESS (low)
-            *(unsigned*)&scratchSize = 4;
-            ioStream2->_absoluteCurrentPos += (((int (*)(char*, void*, unsigned int, void*, int))ioStream2->_readFn))((char*)ioStream2, &totalVertexBytes, 4, &scratchSize, 1);
-            NiBinaryStream* ioStream3 = stream->iStr;  // src: GUESS (low)
-            *(unsigned*)&scratchSize = 4;
-            ioStream3->_absoluteCurrentPos += (((int (*)(char*, void*, unsigned int, void*, int))ioStream3->_readFn))((char*)ioStream3, &vertexStride, 4, &scratchSize, 1);
-            NiBinaryStream* ioStream4 = stream->iStr;  // src: GUESS (low)
-            *(unsigned*)&scratchSize = 8;
-            ioStream4->_absoluteCurrentPos += (((int (*)(char*, void*, unsigned int, void*, int))ioStream4->_readFn))((char*)ioStream4, &vertexDesc, 8, &scratchSize, 1);
+            NiStreamLoadBinary(*stream, (unsigned&)totalVertexBytes);
+            NiStreamLoadBinary(*stream, vertexStride);
+            NiStreamLoadBinary(*stream, vertexDesc);
             this->vertexCount = (unsigned)totalVertexBytes / vertexStride;
             attribSizes[0] = 2;
             attribSizes[1] = 2;
@@ -355,41 +348,26 @@ void NiSkinPartition::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
 void NiSkinPartition::SaveBinary(NiStream* stream /* src: COMMONLIB (param a_stream) */) {
     SKD_FN(140f07040);
     int writeSize;  // src: GUESS (low) byte count passed to stream write
-    int elemSize;  // src: GUESS (low) element size passed to stream write
     int stride;  // src: GUESS (low) derived from partition header value
     int written;  // src: GUESS (medium) bytes-written result of stream calls
     NiObject_SaveBinary();
     // Stream write goes through the NiBinaryStream vtable slot at +0x18; bytes-written is added to the stream counter at +8.
-    NiBinaryStream* outStr = stream->oStr;  // src: GUESS (low)
     writeSize = 4;
-    written = (((int (*)(char*, char*, int, int*, int))outStr->_writeFn))((char*)outStr, (char*)&this->numPartitions, 4, &writeSize, 1);
-    *(int*)&outStr->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*stream, this->numPartitions);
     Struct_140f07040_partitionData* partitionData = (Struct_140f07040_partitionData*)*(char**)&this->partitions;  // src: GUESS (medium) partition table pointer
     if (partitionData) {
         int vertCount = this->vertexCount;  // src: GUESS (low)
         stride = (partitionData->vertexDesc << 2) & 0x3C;
-        NiBinaryStream* outStr2 = stream->oStr;  // src: GUESS (low)
-        elemSize = 4;
         writeSize = vertCount * stride;
-        written = (((int (*)(char*, int*, int, int*, int))outStr2->_writeFn))((char*)outStr2, &writeSize, 4, &elemSize, 1);
-        *(int*)&outStr2->_absoluteCurrentPos += written;
-        elemSize = 4;
-        NiBinaryStream* outStr3 = stream->oStr;  // src: GUESS (low)
-        written = (((int (*)(char*, int*, int, int*, int))outStr3->_writeFn))((char*)outStr3, &stride, 4, &elemSize, 1);
-        *(int*)&outStr3->_absoluteCurrentPos += written;
-        elemSize = 8;
-        NiBinaryStream* outStr4 = stream->oStr;  // src: GUESS (low)
-        written = (((int (*)(char*, char*, int, int*, int))outStr4->_writeFn))((char*)outStr4, (char*)partitionData, 8, &elemSize, 1);
-        *(int*)&outStr4->_absoluteCurrentPos += written;
+        NiStreamSaveBinary(*stream, writeSize);
+        NiStreamSaveBinary(*stream, stride);
+        NiStreamSaveBinary(*stream, (const unsigned long long*)partitionData, 1);
         Struct_1404ab410* geom = (Struct_1404ab410*)partitionData->geom;  // src: GUESS (low) nested buffer owner
         Struct_140f07040_tmpBuf* tmpBuf = (Struct_140f07040_tmpBuf*)MemoryManager::Instance().Allocate(16, 0, 0);  // src: GUESS (low) 16-byte temp allocation
         Opaque_1404ab410_rawVerts* data = (Opaque_1404ab410_rawVerts*)geom->unk20;  // src: GUESS (low) data block pointer
-        elemSize = 1;
         tmpBuf->rawVertices = data;
         tmpBuf->unk08 = geom->unk28;
-        NiBinaryStream* outStr5 = stream->oStr;  // src: GUESS (low)
-        written = (((int (*)(char*, char*, int, int*, int))outStr5->_writeFn))((char*)outStr5, (char*)data, writeSize, &elemSize, 1);
-        *(int*)&outStr5->_absoluteCurrentPos += written;
+        NiStreamSaveBinary(*stream, (const unsigned char*)data, writeSize);
         written = ((int (*)(char*, unsigned))operator_delete_sized)((char*)tmpBuf, 16);
         for (unsigned idx = 0; idx < (unsigned)(int)this->numPartitions; idx++)
             written = NiSkinPartition_Partition_SaveBinary((char*)&((Struct_NiSkinPartition_partitions_el*)(*(char**)&this->partitions))[(size_t)idx], stream);  // src: GUESS (low)

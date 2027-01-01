@@ -5,7 +5,7 @@
 
 extern "C" void hkStringPtr_dtor(void* string);  // 140aa77d0: ~hkStringPtr
 
-extern "C" hkbExpressionCondition* sub_140ae3500(hkbExpressionCondition* self, unsigned int flags) {
+extern "C" hkbExpressionCondition* sub_140ae3500(hkbExpressionCondition* self, unsigned flags) throw(...) {
     havok::Release(self->compiledExpressionSet);
     hkStringPtr_dtor(&self->expression);
     havok::DestroyBase(self);

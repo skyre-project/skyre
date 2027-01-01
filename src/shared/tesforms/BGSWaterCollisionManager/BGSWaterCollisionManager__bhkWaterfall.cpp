@@ -9,6 +9,7 @@
 #include "types/BGSWaterCollisionManager__BGSWaterUpdateI.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_140526290_children_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -42,8 +43,6 @@ struct Struct_140526290_item {
 };
 static_assert(sizeof(Struct_140526290_item) == 0x28, "Struct_140526290_item layout");
 }
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
-extern "C" unsigned int DAT_14325a844;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */);  // 14017ed00
 extern "C" void BGSWaterCollisionManager_ApplyCurrent(float f, TESObjectREFR* node, void* child, void* ctx);  // 140526fb0
 extern "C" char DAT_1418276f8[];
@@ -54,28 +53,11 @@ extern "C" BGSWaterCollisionManager__bhkWaterfall* BGSWaterCollisionManager_bhkW
 
 // sub_1402f96a0  name: BGSWaterCollisionManager::bhkWaterfall::`scalar deleting destructor'  // src: LE_MAP (??_GbhkWaterfall@BGSWaterCollisionManager@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSWaterCollisionManager::bhkWaterfall)
 // sub_1402f96a0: flag-driven release/dispatch of object a1 via TLS-held manager vtable.
-BGSWaterCollisionManager__bhkWaterfall* BGSWaterCollisionManager__bhkWaterfall::Destruct_1402f96a0(char flags /* src: GUESS (medium) */) {
+BGSWaterCollisionManager__bhkWaterfall* BGSWaterCollisionManager__bhkWaterfall::Destruct_1402f96a0(unsigned flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1402f96a0);
-    try {
-        this->bhkWaterfall();
-        if ((flags & 1) == 0)
-            return this;
-        if ((flags & 4) != 0) {
-            crt_global_delete(this, 0x68);
-            return this;
-        }
-        unsigned short unk08Val = this->unk08;  // src: GUESS (low)
-        unsigned int budget;  // src: GUESS (low)
-        if (unk08Val == 0xFFFF)
-            budget = 0x68;
-        else
-            budget = unk08Val;
-        char* manager = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low)
-        (*(void (**)(void*, void*, unsigned int))(*(char**)manager + 0x10))(manager, this, budget);
-        return this;
-    } catch (...) {
-        throw;
-    }
+    this->bhkWaterfall();
+    havok::FinishDelete(this, flags, 0x68);
+    return this;
 }
 
 // sub_140526290  name: BGSWaterCollisionManager::bhkWaterfall::Update  // src: FO4_PDB (?Update@bhkWaterfall@BGSWaterCollisionManager@@UEAAXM@Z, matched within its source file (tools: small pool), confidence: medium: score 11.7, gap 8.1)

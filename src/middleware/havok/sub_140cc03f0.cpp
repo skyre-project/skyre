@@ -5,7 +5,7 @@
 
 extern "C" void hkObjectResource_dtor_c01b0(hkObjectResource* self);  // 140cc01b0: hkObjectResource::~hkObjectResource
 
-extern "C" hkObjectResource* sub_140cc03f0(hkObjectResource* self, unsigned int flags) {
+extern "C" hkObjectResource* sub_140cc03f0(hkObjectResource* self, unsigned flags) throw(...) {
     hkObjectResource_dtor_c01b0(self);
     return havok::FreeDestroyed(self, flags);
 }

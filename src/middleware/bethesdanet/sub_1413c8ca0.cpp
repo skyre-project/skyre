@@ -1,25 +1,11 @@
 // name: bnet::DeleteSessionTokenRequest_1413c8ca0  // src: GUESS (confidence: medium) (sets the vtable 141b04770, destroys the object and frees it; class as in its named functions)
-// sub_1413c8ca0: guarded teardown of object (vptr reset, cleanup hook, callees, global hook).
-#include "types/Struct_141328320.h"
-#include "global_names.h"  // global names
+#include "bnet_b_request.h"
+#include "global_names.h"
 extern "C" char DAT_141b04770[];
-extern "C" void* DAT_143356368;
-extern "C" void* DAT_143356370;
-extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
-extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 
-extern "C" void sub_1413c8ca0(Struct_141328320* request /* src: GUESS (low) */) {
-    if (!request)
+extern "C" void sub_1413c8ca0(bnet::Request* self) noexcept {
+    if (!self)
         return;
-    request->unk00 = bnet_HttpRequest_SessionAuthResult_vftable;
-    void (*f)(void*) = *(void (**)(void*))(&request->callbackDeleter);
-    if (f)
-        f(request->callback);
-    request->callback = 0;
-    bnet_TextBuffers_Clear((void**)&request->jsonWriter);
-    bnet_Request_dtor_283c0((char*)request);
-    if (g_bnet_ModDetails_dtor_pItem) {
-        if (g_bnet_ModDetails_dtor_ptr)
-            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(request);
-    }
+    bnet::DestroyJsonRequest(self, bnet_HttpRequest_SessionAuthResult_vftable);
+    bnet::Free(self);
 }

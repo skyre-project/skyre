@@ -100,7 +100,7 @@ struct ByteArrayImplementation : public BasicArrayImplementation {
     // flat union member was: const ByteArrayImplementation_vtbl* vtbl;     // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ByteArrayImplementation* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140c5dfa0
+    SKD_METHOD ByteArrayImplementation* DeletingDtor(unsigned flags /* src: GUESS (medium) */);       // sub_140c5dfa0
     SKD_METHOD void* setAll(const Opaque_140c62d40_a2* source /* src: GUESS (medium) */, int count /* src: GUESS (medium) */); // sub_140c62d40
 };
 

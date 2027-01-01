@@ -3,7 +3,7 @@
 #include "types/hkpConstraintMotor.h"
 #include "havok_object.h"
 
-extern "C" hkpConstraintMotor* sub_140b51e30(hkpConstraintMotor* self, unsigned int flags) {
+extern "C" hkpConstraintMotor* sub_140b51e30(hkpConstraintMotor* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

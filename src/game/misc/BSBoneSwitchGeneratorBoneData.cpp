@@ -9,6 +9,7 @@
 #include "types/hkbVariableBindingSet.h"
 #include "types/hkbBoneWeightArray.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_140bb3880_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -35,13 +36,11 @@ static_assert(sizeof(Struct_140bb3880_threadLocal) == 0x60, "Struct_140bb3880_th
 struct RefObj;
 extern "C" char DAT_1419c07d8[];
 extern "C" char DAT_141a03520[];
-extern "C" unsigned int DAT_14325a844;
 extern "C" void hkReferencedObject_AddReference(char* obj /* src: GUESS (low) */);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char* hkbBoneWeightArray_ctor(char* a /* src: GUESS (low) */, char* b /* src: GUESS (low) */);  // 140b01390
 struct Obj;
 extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
-extern "C" void crt_global_delete();  // 141177a80
 
 // sub_140bb3810  name: BSBoneSwitchGeneratorBoneData::collectBindables  // src: LE_MAP (?collectBindables@BSBoneSwitchGeneratorBoneData@@UAEXAAVhkbBindableCollector@@@Z, matched by vtable slot 0x3 of BSBoneSwitchGeneratorBoneData)
 // sub_140bb3810: dispatch a2->vf0(a2,a1); if a1->[0x38] then return that->vf0x18(that,a2) else first result
@@ -100,23 +99,13 @@ BSBoneSwitchGeneratorBoneData* BSBoneSwitchGeneratorBoneData::Construct(BSBoneSw
 
 // sub_140bb3990  name: BSBoneSwitchGeneratorBoneData::~BSBoneSwitchGeneratorBoneData  // src: GUESS (confidence: high) (releases ref at +0x38, runs base dtor, then conditionally frees self via TLS allocator scalar deleti)
 // sub_140bb3990: release/clear helper; optionally forwards this to a TLS-resolved vtable slot (size from word at +8, 0xFFFF -> 0x40)
-BSBoneSwitchGeneratorBoneData* BSBoneSwitchGeneratorBoneData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+BSBoneSwitchGeneratorBoneData* BSBoneSwitchGeneratorBoneData::DeletingDtor(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140bb3990);
     RefObj* refObj = (RefObj*)this->boneWeight;  // src: GUESS (medium) -- ref held in unk38, released first
     if (refObj)
         hkReferencedObject_RemoveReference(refObj);
     this->boneWeight = 0;
     hkbNode_dtor_d1a70((Obj*)this);
-    if ((flags & 1) == 0)
-        return this;
-    if ((flags & 4) != 0) {
-        ((void (*)(void*, unsigned))crt_global_delete)(this, 0x40);
-        return this;
-    }
-    uint16_t size = this->memSizeAndFlags;  // src: GUESS (medium) -- allocation size word
-    unsigned objSize = (size == 0xFFFF) ? 0x40u : (unsigned)size;  // src: GUESS (low)
-    hkMemoryRouter* tlsSlots = (hkMemoryRouter*)TlsGetValue((hkMemoryRouter_s_memoryRouter));  // src: GUESS (medium) -- per-thread slot table
-    hkMemoryAllocator* memManager = tlsSlots->heap;  // src: GUESS (low)
-    memManager->blockFree(this, objSize);
+    havok::FinishDelete(this, flags, 0x40);
     return this;
 }

@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include <windows.h>
@@ -60,10 +61,7 @@ extern "C" __int64 sub_141094b10(NiStream* self, MoppCode** outCode /* src: GUES
     *outCode = mopp;
 
     int codeSize = 0;  // src: GUESS (high) size read from stream
-    NiBinaryStream* countStream = self->iStr;  // src: GUESS (low) stream handle for size read
-    int step4 = 4;  // src: GUESS (low) byte count argument
-    *(int*)&countStream->_absoluteCurrentPos += (*(int(__fastcall**)(char*, int*, __int64, int*, int))(&countStream->_readFn))(
-        (char*)countStream, &codeSize, 4, &step4, 1);
+    NiStreamLoadBinary(*self, codeSize);
 
     NiBinaryStream* infoStream = self->iStr;  // src: GUESS (low) stream handle for info read
     *(int*)&infoStream->_absoluteCurrentPos += (*(int(__fastcall**)(char*, __m128*, __int64, void*, int))(&infoStream->_readFn))(
@@ -71,10 +69,7 @@ extern "C" __int64 sub_141094b10(NiStream* self, MoppCode** outCode /* src: GUES
 
     if (self->header.version >= 0x51u) {
         int8_t bt = 0;  // src: GUESS (medium) build type read from stream
-        NiBinaryStream* typeStream = self->iStr;  // src: GUESS (low) stream handle for build type
-        int step1 = 1;  // src: GUESS (low) byte count argument
-        *(int*)&typeStream->_absoluteCurrentPos += (*(int(__fastcall**)(char*, int8_t*, __int64, int*, int))(&typeStream->_readFn))(
-            (char*)typeStream, &bt, 1, &step1, 1);
+        NiStreamLoadBinary(*self, bt);
         (*outCode)->buildType = bt;
     } else {
         (*outCode)->buildType = 1;

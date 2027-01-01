@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_140c62da0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -27,15 +28,13 @@ static_assert(sizeof(Struct_140c5e1e0_tls) == 0x60, "Struct_140c5e1e0_tls layout
 }
 extern "C" char DAT_141a17dc8[];
 extern "C" char DAT_141a173a0[];
-extern "C" int DAT_14325a844;
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 struct ArrData;
 extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSize);  // 140aa36f0
 extern "C" void hkString_memCpy(void* a, const char* b, void* c);  // 140aa5f70
 
 // sub_140c5e1e0  name: RealArrayImplementation::`vector deleting destructor'  // src: LE_MAP (??_ERealArrayImplementation@@UAEPAXI@Z, LE matcher haiku pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 2)
 // BasicArrayImplementation<float,3> teardown: free buffer, reset vtable, optional delete via TLS allocator.
-RealArrayImplementation* RealArrayImplementation::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+RealArrayImplementation* RealArrayImplementation::DeletingDtor(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140c5e1e0);
     (*(void**)(this)) = BasicArrayImplementation_float_3_vftable;
     hkMemoryAllocator* buffer = (hkMemoryAllocator*)this->allocator;  // src: GUESS (medium) [retyped buffer -> hkMemoryAllocator: GUESS (confidence: low), read off the code]
@@ -48,17 +47,7 @@ RealArrayImplementation* RealArrayImplementation::DeletingDtor(unsigned int flag
     this->elements = 0;
     this->capacityAndFlags = 0x80000000u;
     (*(void**)(this)) = hkDataRefCounted_vftable;
-    if ((flags & 1) == 0)
-        return this;
-    if ((flags & 4) != 0) {
-        crt_global_delete(this, 0x28);
-        return this;
-    }
-    uint16_t allocSize = this->memSizeAndFlags;  // src: GUESS (low)
-    unsigned int freeSize = (allocSize == 0xFFFF) ? 0x28u : (unsigned int)allocSize;  // src: GUESS (low)
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
-    hkMemoryAllocator* inner = tls->heap;  // src: GUESS (medium)
-    inner->blockFree(this, freeSize);
+    havok::FinishDelete(this, flags, 0x28);
     return this;
 }
 

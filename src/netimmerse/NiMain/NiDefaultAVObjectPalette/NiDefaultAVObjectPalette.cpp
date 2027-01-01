@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiObject.h"
 #include "types/NiStream.h"
@@ -178,10 +179,8 @@ void NiDefaultAVObjectPalette::LoadBinary(NiStream* stream /* src: GUESS (high) 
     *(void**)&this->scene = NiStream_ResolveLinkID(stream);
     int count = 0;  // src: GUESS (medium)
     unsigned long long header;  // src: GUESS (low)
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
     *(unsigned int*)&header = 4;
-    int bytesRead = ((int (*)(char*, int*, unsigned int, void*, int))binStream->_readFn)((char*)binStream, &count, 4, &header, 1);  // src: GUESS (low)
-    *(int*)&binStream->_absoluteCurrentPos += bytesRead;
+    NiStreamLoadBinary(*stream, count);
     int remaining = count;  // src: GUESS (medium)
     if (remaining) {
         do {
@@ -219,10 +218,8 @@ long long NiDefaultAVObjectPalette::SaveBinary(long long* stream__p /* src: GUES
     NiAVObjectPalette_SaveBinary();
     stream->SaveLinkID((NiObject*)(*(long long*)((long long)this + 0x40)));
     entryCount = *(int*)((long long)this + 0x1C) - *(int*)((long long)this + 0x20);
-    NiBinaryStream* writer = stream->oStr;  // src: GUESS (medium)
     *(int*)&key = 4;
-    written = (((long long (*)(char*, int*, int, long long*, int))writer->_writeFn))((char*)writer, &entryCount, 4, &key, 1);
-    *(int*)&writer->_absoluteCurrentPos += (int)written;
+    NiStreamSaveBinary(*stream, entryCount);
     if (entryCount) {
         Struct_140effcf0_entry* entry = 0;  // src: GUESS (medium)
         unsigned long long entryEnd = 0;  // src: GUESS (medium)

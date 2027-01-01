@@ -4,6 +4,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/BSShaderProperty.h"
 #include "types/BSFadeNode.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysModifier.h"
@@ -80,31 +81,16 @@ NiObject* BSPSysLODModifier::CreateClone(void* kCloning /* name src: FO4_PDB */)
 // sub_14157de60  name: BSPSysLODModifier::LoadBinary  // src: FO4_PDB (BSPSysLODModifier::LoadBinary, vttail_end sim 0.66)
 void BSPSysLODModifier::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(14157de60);
-    NiBinaryStream* binStream;  // src: GUESS (medium)
-    int byteCount;  // src: GUESS (medium)
-    int bytesRead;  // src: GUESS (medium)
 
     this->NiPSysModifier::LoadBinary(kStream);
 
-    binStream = kStream->iStr;  // iStr is the binary stream used for all reads below
-    byteCount = 4;
-    bytesRead = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &this->beginLODDist, 4, &byteCount, 1);
-    byteCount = 4;
-    *(int*)&binStream->_absoluteCurrentPos += bytesRead;
+    NiStreamLoadBinary(*kStream, this->beginLODDist);
 
-    binStream = kStream->iStr;
-    bytesRead = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &this->endLODDist, 4, &byteCount, 1);
-    byteCount = 4;
-    *(int*)&binStream->_absoluteCurrentPos += bytesRead;
+    NiStreamLoadBinary(*kStream, this->endLODDist);
 
-    binStream = kStream->iStr;
-    bytesRead = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &this->endEmitScale, 4, &byteCount, 1);
-    byteCount = 4;
-    *(int*)&binStream->_absoluteCurrentPos += bytesRead;
+    NiStreamLoadBinary(*kStream, this->endEmitScale);
 
-    binStream = kStream->iStr;
-    bytesRead = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &this->endSizeScale, 4, &byteCount, 1);
-    *(int*)&binStream->_absoluteCurrentPos += bytesRead;
+    NiStreamLoadBinary(*kStream, this->endSizeScale);
 
     {
         // Scale the two floats by 1/3 and mark the modifier as stored with order 1.
@@ -119,30 +105,12 @@ void BSPSysLODModifier::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
 // sub_14157dfb0  name: BSPSysLODModifier::SaveBinary  // src: FO4_PDB (order: between 14157de60 and 14157e0a0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 162, here 230)
 void BSPSysLODModifier::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(14157dfb0);
-    int byteCount;  // src: GUESS (medium)
-    NiBinaryStream* out;  // src: GUESS (medium)
-    int written;  // src: GUESS (medium)
-    int writtenB;  // src: GUESS (low)
-    int writtenC;  // src: GUESS (low)
-    int result;  // src: GUESS (medium)
     // base class first, then the four float/uint32 fields at 30, 34, 38, 3C
     this->NiPSysModifier::SaveBinary(stream);
-    out = stream->oStr;
-    byteCount = 4;
-    written = (((int (*)(void*, void*, int, int*, int))out->_writeFn))(out, &this->beginLODDist, 4, &byteCount, 1);
-    byteCount = 4;
-    *(int*)&out->_absoluteCurrentPos += written;
-    out = stream->oStr;
-    writtenB = (((int (*)(void*, void*, int, int*, int))out->_writeFn))(out, &this->endLODDist, 4, &byteCount, 1);
-    byteCount = 4;
-    *(int*)&out->_absoluteCurrentPos += writtenB;
-    out = stream->oStr;
-    writtenC = (((int (*)(void*, void*, int, int*, int))out->_writeFn))(out, &this->endEmitScale, 4, &byteCount, 1);
-    byteCount = 4;
-    *(int*)&out->_absoluteCurrentPos += writtenC;
-    out = stream->oStr;
-    result = (((int (*)(void*, void*, int, int*, int))out->_writeFn))(out, &this->endSizeScale, 4, &byteCount, 1);
-    *(int*)&out->_absoluteCurrentPos += result;
+    NiStreamSaveBinary(*stream, this->beginLODDist);
+    NiStreamSaveBinary(*stream, this->endLODDist);
+    NiStreamSaveBinary(*stream, this->endEmitScale);
+    NiStreamSaveBinary(*stream, this->endSizeScale);
     return;
 }
 

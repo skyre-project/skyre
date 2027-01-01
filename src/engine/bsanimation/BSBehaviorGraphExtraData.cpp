@@ -1,5 +1,6 @@
 // BSBehaviorGraphExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSBehaviorGraphExtraData.h
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiExtraData.h"
 #include "types/BSBehaviorGraphExtraData.h"
@@ -49,10 +50,7 @@ void BSBehaviorGraphExtraData::LoadBinary(NiStream* stream /* src: GUESS (high) 
     SKD_FN(140feb050);
     this->NiExtraData::LoadBinary(stream);
     stream->LoadFixedString((long long*)&this->graphPath);
-    NiBinaryStream* ioStream = stream->iStr;  // src: GUESS (medium)
-    int flag = 1;  // src: GUESS (low)
-    int count = ((NiBinaryStreamIoFn)ioStream->_readFn)(ioStream, &this->ctrlBaseSkel[0], 1, &flag, 1);  // src: GUESS (low)
-    *(int*)&ioStream->_absoluteCurrentPos += count;
+    NiStreamLoadBinary(*stream, this->ctrlBaseSkel[0]);
     return;  // src: GUESS (low)
 }
 
@@ -76,11 +74,8 @@ void BSBehaviorGraphExtraData::SaveBinary(NiStream* stream /* src: GUESS (high) 
     SKD_FN(140feb120);
     this->NiExtraData::SaveBinary(stream);
     stream->SaveFixedString((long long*)&this->graphPath);
-    NiBinaryStream* oStream = stream->oStr;  // src: GUESS (medium) NiBinaryStream* from the stream's oStr field, kept raw
     // function pointer stored at oStream+0x18 (_writeFn) is called directly, not through the vtbl
-    int flag = 1;  // src: GUESS (low) passed by pointer as an in/out flag
-    int result = ((NiBinaryStreamIoFn)oStream->_writeFn)(oStream, &this->ctrlBaseSkel[0], 1, &flag, 1);  // src: GUESS (medium) call result
-    *(int*)&oStream->_absoluteCurrentPos += result;
+    NiStreamSaveBinary(*stream, this->ctrlBaseSkel[0]);
     return;
 }
 

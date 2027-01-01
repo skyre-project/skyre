@@ -3,7 +3,7 @@
 #include "types/hkOffsetOnlyStreamWriter.h"
 #include "havok_object.h"
 
-extern "C" hkOffsetOnlyStreamWriter* sub_140cb9d70(hkOffsetOnlyStreamWriter* self, unsigned int flags) {
+extern "C" hkOffsetOnlyStreamWriter* sub_140cb9d70(hkOffsetOnlyStreamWriter* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

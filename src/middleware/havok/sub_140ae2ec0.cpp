@@ -3,7 +3,7 @@
 #include "types/hkbEvaluateExpressionModifierInternalState.h"
 #include "havok_object.h"
 
-extern "C" hkbEvaluateExpressionModifierInternalState* sub_140ae2ec0(hkbEvaluateExpressionModifierInternalState* self, unsigned int flags) {
+extern "C" hkbEvaluateExpressionModifierInternalState* sub_140ae2ec0(hkbEvaluateExpressionModifierInternalState* self, unsigned flags) throw(...) {
     havok::FreeArray<2>(self->internalExpressionsData);
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);

@@ -3,7 +3,7 @@
 #include "types/hkpDefaultConvexListFilter.h"
 #include "havok_object.h"
 
-extern "C" hkpDefaultConvexListFilter* sub_140b36670(hkpDefaultConvexListFilter* self, unsigned int flags) {
+extern "C" hkpDefaultConvexListFilter* sub_140b36670(hkpDefaultConvexListFilter* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

@@ -5,7 +5,7 @@
 
 extern "C" void hkbBehaviorReferenceGenerator_dtor_e70b0(hkbBehaviorReferenceGenerator* self);  // 140ae70b0: hkbBehaviorReferenceGenerator::~hkbBehaviorReferenceGenerator
 
-extern "C" hkbBehaviorReferenceGenerator* sub_140ae1c30(hkbBehaviorReferenceGenerator* self, unsigned int flags) {
+extern "C" hkbBehaviorReferenceGenerator* sub_140ae1c30(hkbBehaviorReferenceGenerator* self, unsigned flags) throw(...) {
     hkbBehaviorReferenceGenerator_dtor_e70b0(self);
     return havok::FreeDestroyed(self, flags);
 }

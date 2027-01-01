@@ -6,7 +6,7 @@
 
 extern "C" char DAT_1419e9d48[];  // vtable of hkMoppBvTreeShapeBase
 
-extern "C" hkMoppBvTreeShapeBase* sub_140b3db80(hkMoppBvTreeShapeBase* self, unsigned int flags) {
+extern "C" hkMoppBvTreeShapeBase* sub_140b3db80(hkMoppBvTreeShapeBase* self, unsigned flags) throw(...) {
     havok::SetVtbl(self, hkMoppBvTreeShapeBase_vftable);
     hkReferencedObject_RemoveReference(self->code);
     havok::DestroyBase(self);

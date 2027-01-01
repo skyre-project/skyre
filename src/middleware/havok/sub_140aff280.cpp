@@ -3,7 +3,7 @@
 #include "types/hkbRagdollSceneModifier.h"
 #include "havok_object.h"
 
-extern "C" hkbRagdollSceneModifier* sub_140aff280(hkbRagdollSceneModifier* self, unsigned int flags) {
+extern "C" hkbRagdollSceneModifier* sub_140aff280(hkbRagdollSceneModifier* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed<0x20>(self, flags);
 }

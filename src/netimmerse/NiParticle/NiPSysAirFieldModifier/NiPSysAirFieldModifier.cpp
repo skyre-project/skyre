@@ -6,6 +6,7 @@
 #include "types/NiPSysAirFieldModifier.h"
 #include <stddef.h>
 #include "types/NiPSysFieldModifier.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiBinaryStream.h"
 #include <intrin.h>
@@ -90,38 +91,19 @@ NiPSysAirFieldModifier* NiPSysAirFieldModifier::CreateClone(__int64 kCloning /* 
 void NiPSysAirFieldModifier::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fa4ab0);
     char flag;  // src: GUESS (medium)
-    int size;  // src: GUESS (low)
     this->NiPSysFieldModifier::LoadBinary(stream);
     ReadNiPoint3((char*)&this->direction, stream);
     this->SetDirection(&this->direction.x);
     // each read goes through the stream's binary-stream vtable (slot 0x10) and adds its byte count to the stream counter at +8
-    NiBinaryStream* streamA = stream->iStr;  // src: GUESS (medium)
-    size = 4;
-    int bytesA = (((int (*)(void*, char*, int, int*, int))streamA->_readFn))(streamA, (char*)&this->airFriction, 4, &size, 1);  // src: GUESS (low)
-    size = 4;
-    *(int*)&streamA->_absoluteCurrentPos += bytesA;
-    NiBinaryStream* streamB = stream->iStr;  // src: GUESS (medium)
-    int bytesB = (((int (*)(void*, char*, int, int*, int))streamB->_readFn))(streamB, (char*)&this->inheritVelocity, 4, &size, 1);  // src: GUESS (low)
-    size = 1;
-    *(int*)&streamB->_absoluteCurrentPos += bytesB;
-    NiBinaryStream* streamC = stream->iStr;  // src: GUESS (medium)
-    int bytesC = (((int (*)(void*, char*, int, int*, int))streamC->_readFn))(streamC, &flag, 1, &size, 1);  // src: GUESS (low)
-    size = 1;
-    *(int*)&streamC->_absoluteCurrentPos += bytesC;
+    NiStreamLoadBinary(*stream, this->airFriction);  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, this->inheritVelocity);  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, flag);  // src: GUESS (low)
     ((char*)this)[0x80] = flag != 0;
-    NiBinaryStream* streamD = stream->iStr;  // src: GUESS (medium)
-    int bytesD = (((int (*)(void*, char*, int, int*, int))streamD->_readFn))(streamD, &flag, 1, &size, 1);  // src: GUESS (low)
-    size = 1;
-    *(int*)&streamD->_absoluteCurrentPos += bytesD;
+    NiStreamLoadBinary(*stream, flag);  // src: GUESS (low)
     ((char*)this)[0x81] = flag != 0;
-    NiBinaryStream* streamE = stream->iStr;  // src: GUESS (medium)
-    int bytesE = (((int (*)(void*, char*, int, int*, int))streamE->_readFn))(streamE, &flag, 1, &size, 1);  // src: GUESS (low)
-    size = 4;
-    *(int*)&streamE->_absoluteCurrentPos += bytesE;
+    NiStreamLoadBinary(*stream, flag);  // src: GUESS (low)
     ((char*)this)[0x82] = flag != 0;
-    NiBinaryStream* streamF = stream->iStr;  // src: GUESS (medium)
-    int result = (((int (*)(void*, char*, int, int*, int))streamF->_readFn))(streamF, (char*)&this->spread, 4, &size, 1);  // src: GUESS (low)
-    *(int*)&streamF->_absoluteCurrentPos += result;
+    NiStreamLoadBinary(*stream, this->spread);
     return;
 }
 
@@ -129,43 +111,24 @@ void NiPSysAirFieldModifier::LoadBinary(NiStream* stream /* src: GUESS (high) */
 // sub_140fa4c70: serialize header fields (dwords and bytes) via stream vtable +0x18, accumulating byte counts into stream+8
 void NiPSysAirFieldModifier::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fa4c70);
-    int size;  // src: GUESS (low)
     char byteVal;  // src: GUESS (low)
     this->NiPSysFieldModifier::SaveBinary(stream);
     NiPoint3_SaveBinary((char*)&this->direction, stream);
 
-    NiBinaryStream* out0 = stream->oStr;  // src: GUESS (low)
-    size = 4;
-    int written0 = ((int (*)(void*, void*, unsigned, int*, int))out0->_writeFn)(out0, &this->airFriction, 4, &size, 1);  // src: GUESS (low)
-    size = 4;
-    *(int*)&out0->_absoluteCurrentPos += written0;
+    NiStreamSaveBinary(*stream, this->airFriction);  // src: GUESS (low)
 
-    NiBinaryStream* out1 = stream->oStr;  // src: GUESS (low)
-    int written1 = ((int (*)(void*, void*, unsigned, int*, int))out1->_writeFn)(out1, &this->inheritVelocity, 4, &size, 1);  // src: GUESS (low)
-    size = 1;
-    *(int*)&out1->_absoluteCurrentPos += written1;
+    NiStreamSaveBinary(*stream, this->inheritVelocity);  // src: GUESS (low)
 
-    NiBinaryStream* out2 = stream->oStr;  // src: GUESS (low)
     byteVal = ((char*)this)[0x80];
-    int written2 = ((int (*)(void*, void*, unsigned, int*, int))out2->_writeFn)(out2, &byteVal, 1, &size, 1);  // src: GUESS (low)
-    size = 1;
-    *(int*)&out2->_absoluteCurrentPos += written2;
+    NiStreamSaveBinary(*stream, byteVal);  // src: GUESS (low)
 
-    NiBinaryStream* out3 = stream->oStr;  // src: GUESS (low)
     byteVal = ((char*)this)[0x81];
-    int written3 = ((int (*)(void*, void*, unsigned, int*, int))out3->_writeFn)(out3, &byteVal, 1, &size, 1);  // src: GUESS (low)
-    size = 1;
-    *(int*)&out3->_absoluteCurrentPos += written3;
+    NiStreamSaveBinary(*stream, byteVal);  // src: GUESS (low)
 
-    NiBinaryStream* out4 = stream->oStr;  // src: GUESS (low)
     byteVal = ((char*)this)[0x82];
-    int written4 = ((int (*)(void*, void*, unsigned, int*, int))out4->_writeFn)(out4, &byteVal, 1, &size, 1);  // src: GUESS (low)
-    size = 4;
-    *(int*)&out4->_absoluteCurrentPos += written4;
+    NiStreamSaveBinary(*stream, byteVal);  // src: GUESS (low)
 
-    NiBinaryStream* out5 = stream->oStr;  // src: GUESS (low)
-    int written5 = ((int (*)(void*, void*, unsigned, int*, int))out5->_writeFn)(out5, &this->spread, 4, &size, 1);  // src: GUESS (low)
-    *(int*)&out5->_absoluteCurrentPos += written5;
+    NiStreamSaveBinary(*stream, this->spread);
     return;  // src: GUESS (low)
 }
 

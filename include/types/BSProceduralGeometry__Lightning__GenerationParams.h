@@ -8,6 +8,6 @@
 
 struct NiStream;  // classhdr: method type
 struct BSProceduralGeometry__Lightning__GenerationParams {
-    SKD_METHOD int SaveBinary(NiStream* niStream /* src: GUESS (medium) */); // sub_141005760
-    SKD_METHOD int LoadBinary(NiStream* niStream /* src: GUESS (medium) */); // sub_141005820
+    SKD_METHOD void SaveBinary(NiStream* niStream /* src: GUESS (medium) */); // sub_141005760
+    SKD_METHOD void LoadBinary(NiStream* niStream /* src: GUESS (medium) */); // sub_141005820
 };

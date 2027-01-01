@@ -5,7 +5,7 @@
 
 extern "C" void hkaMeshBinding_dtor_50c20(hkaMeshBinding* self);  // 140c50c20: hkaMeshBinding::~hkaMeshBinding
 
-extern "C" hkaMeshBinding* sub_140c50da0(hkaMeshBinding* self, unsigned int flags) {
+extern "C" hkaMeshBinding* sub_140c50da0(hkaMeshBinding* self, unsigned flags) throw(...) {
     hkaMeshBinding_dtor_50c20(self);
     return havok::FreeDestroyed(self, flags);
 }

@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_1410c7cc0_self: the part of an object this function uses; src: SHAPE (a view, used as bhkCharacterController by the code it comes from or goes to, field names from there)
@@ -46,8 +47,6 @@ struct alignas(16) Sub1411033f0Ctx {
 };
 }
 extern "C" char DAT_141820b98[];
-extern "C" unsigned long DAT_14325a844;
-extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 
 // sub_1410c7cc0  name: bhkCharacterStateInAir::Update  // src: LE_MAP (by vtable slot, confidence: high: slot 0x8 of bhkCharacterState; the LE vtable of the class has the same number of slots and this function there)
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -155,23 +154,9 @@ void bhkCharacterStateInAir::Update(char* self__p /* src: GUESS (medium) */) {
 
 // sub_1410c7f70  name: bhkCharacterStateInAir::~bhkCharacterStateInAir  // src: COMMONLIB (vtable slot 0x0: ~bhkCharacterStateInAir() override)
 // hkBaseObject scalar deleting destructor: reset vptr, free or dispatch via TLS allocator.
-bhkCharacterStateInAir* bhkCharacterStateInAir::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
+bhkCharacterStateInAir* bhkCharacterStateInAir::DeletingDtor(unsigned flags /* src: GUESS (high) */) noexcept {
     SKD_FN(1410c7f70);
-    try {
-        *(void**)this = hkBaseObject_vftable;
-        if ((flags & 1) == 0)
-            return this;  // src: GUESS (low)
-        if ((flags & 4) != 0) {
-            crt_global_delete(this, 0x18);
-            return this;  // src: GUESS (low)
-        }
-        unsigned size = this->memSizeAndFlags;  // src: GUESS (medium) (u16 at +0x8, 0xFFFF = default size)
-        if (size == 0xFFFF)
-            size = 0x18;
-        char* allocator = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low) (TLS-held allocator at +0x58)
-        (*(void (**)(void*, void*, unsigned))(*(char**)allocator + 0x10))(allocator, this, size);
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = hkBaseObject_vftable;
+    havok::FinishDelete(this, flags, 0x18);
+    return this;
 }

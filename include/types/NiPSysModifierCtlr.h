@@ -131,7 +131,7 @@ struct NiPSysModifierCtlr : public NiSingleInterpController {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char** CopyMembers(NiPSysModifierCtlr* source /* src: GUESS (low) */, void* context /* src: GUESS (low) */); // sub_140fa0950
-    SKD_METHOD long long LoadBinary_140fa0a00(NiStream* stream /* src: GUESS (medium) */); // sub_140fa0a00
+    SKD_METHOD void LoadBinary_140fa0a00(NiStream* stream /* src: GUESS (medium) */); // sub_140fa0a00
     SKD_METHOD void Destruct();                         // sub_140fa0ab0
     SKD_METHOD long long ProcessClone(void* table /* src: GUESS (medium) */);        // sub_140fa0b70
     SKD_METHOD void PostLinkObject();                   // sub_140fa0c60

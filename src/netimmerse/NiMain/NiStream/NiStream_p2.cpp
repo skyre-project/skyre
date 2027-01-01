@@ -2,6 +2,7 @@
 // Layout: types/NiStream.h
 #include "mem_context.h"
 #include "types/NiObject.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include <string.h>
@@ -135,11 +136,10 @@ void NiStream::SaveCString(const char* str /* src: GUESS (medium) */) {
 // id == -1 -> assign null string, else assign string table entry [id] (table at this+0x280, 8-byte entries) into *out
 long long* NiStream::LoadFixedString(long long* out /* src: GUESS (medium) */) {
     SKD_FN(140ee4990);
-    NiBinaryStream* stream = this->iStr;  // src: GUESS (low)
     long long readSize;  // src: GUESS (medium)
     unsigned linkId;  // src: GUESS (high)
     *(unsigned*)&readSize = 4;
-    *(int*)&stream->_absoluteCurrentPos += ((ReadFn)stream->_readFn)((char*)stream, &linkId, 4, &readSize, 1);
+    NiStreamLoadBinary(*this, linkId);
     if (linkId != 0xFFFFFFFFu) {
         return BSFixedString_assign_b11e0(out, (long long*)(&((unsigned long long*)this->fixedStrings.data)[linkId]));
     }
@@ -151,13 +151,10 @@ long long* NiStream::LoadFixedString(long long* out /* src: GUESS (medium) */) {
 
 // sub_140ee4a50  name: NiStream::SaveFixedString  // src: FO4_PDB (NiStream::SaveFixedString, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.795), agrees with candidate rank 1)
 // Table lookup (or sub_140eb1270 short-circuit) then indirect call via obj+0x18, accumulating result into obj+8.
-long long NiStream::SaveFixedString(long long* keyPtr /* src: GUESS (low) */) {
+void NiStream::SaveFixedString(long long* keyPtr /* src: GUESS (low) */) {
     SKD_FN(140ee4a50);
     int* idPtr;  // src: GUESS (medium)
-    int idSize;  // src: GUESS (medium)
     int idResult;  // src: GUESS (medium)
-    long long written;  // src: GUESS (medium)
-    NiBinaryStream* out;  // src: GUESS (medium)
     if (BSFixedString_IsEmpty((char*)keyPtr)) {
         idPtr = (int*)Table_NiStream_SaveFixedString;
     } else {
@@ -181,12 +178,7 @@ long long NiStream::SaveFixedString(long long* keyPtr /* src: GUESS (low) */) {
         idResult = idx;
         idPtr = &idResult;
     }
-    out = this->oStr;
-    idSize = 4;
-    // Indirect write through the output stream's vtable slot at +0x18.
-    written = (((long long (*)(void*, int*, int, int*, int))out->_writeFn))(out, idPtr, 4, &idSize, 1);
-    *(int*)&out->_absoluteCurrentPos += (int)written;
-    return written;  // src: GUESS (low)
+    NiStreamSaveBinary(*this, (const unsigned int*)idPtr, 1);
 }
 
 // sub_140ee4af0  name: NiStream::LoadCStringAsFixedString  // src: FO4_PDB (order: between 140ee4a50 and 140ee4c80; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 327, here 393)
@@ -324,10 +316,8 @@ hkReferencedObject* NiStream::ReadHavokObject() {
     NiStream* const self_ = bsStream;
     AutoMemContext scope(MC_HAVOK_CONSTRAINT);
     hkReferencedObject* result = nullptr;
-    NiBinaryStream* stream = self_->iStr;
-    int size = 4;
     int id;
-    *(int*)&stream->_absoluteCurrentPos += ((int (*)(Stream_1410cf600*, void*, int, int*, int))stream->_readFn)((Stream_1410cf600*)stream, &id, 4, &size, 1);
+    NiStreamLoadBinary(*self_, id);
     Loader* loader = (Loader*)bhkConstraintManager_GetInfo(id);
     if (loader) {
         loader->vtbl->load(loader, bsStream);
@@ -344,10 +334,8 @@ hkReferencedObject* NiStream::ReadHavokObject() {
 // object constructed (sub_140f06b70) from a u32 read off the input stream.
 void NiStream::LoadObjectGroups() {
     SKD_FN(140ee7e50);
-    NiBinaryStream* s = this->iStr;  // src: GUESS (medium) -- input stream wrapper
     unsigned total;  // src: GUESS (medium) -- group count read from stream
-    int comp = 4;  // src: GUESS (low) -- byte count passed to read
-    s->_absoluteCurrentPos += ((IOFn)s->_readFn)((Stream*)s, &total, 4, (unsigned*)&comp, 1);
+    NiStreamLoadBinary(*this, total);
     ++total;
     char* arr = (char*)&this->groups;  // group small array (+0xD0)
     Functor f;  // src: GUESS (medium) -- allocator functor for the array
@@ -360,10 +348,8 @@ void NiStream::LoadObjectGroups() {
     TC(idx = ((unsigned int (*)(void*, void*, unsigned int, unsigned int))BSTArrayBase_AddUninitialized)(arr + 0x28, &f, *(unsigned*)arr & 0x7fffffffu, 8));
     Data_140ee7e50((Struct_140ee7e50_Data_arr*)arr)[idx] = 0;  // slot 0 is the null sentinel
     for (unsigned i = 1; i < total; ++i) {  // src: GUESS (high) -- loop over group entries
-        NiBinaryStream* in = this->iStr;  // src: GUESS (medium) -- input stream wrapper
         unsigned v;  // src: GUESS (medium) -- u32 read for group object
-        comp = 4;
-        in->_absoluteCurrentPos += ((IOFn)in->_readFn)((Stream*)in, &v, 4, (unsigned*)&comp, 1);
+        NiStreamLoadBinary(*this, v);
         Opaque_140ee7e50_mem* mem = (Opaque_140ee7e50_mem*)MMAlloc(0x20);  // src: GUESS (medium) -- 0x20-byte group object
         clib::NiObjectGroup* obj = (clib::NiObjectGroup*)(mem ? NiObjectGroup_ctor(mem, v) : 0);
         f.vtbl = vtbl_1417ff7a0;

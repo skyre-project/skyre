@@ -6,6 +6,7 @@
 #include "types/hkReferencedObject.h"
 #include "types/Struct_141086d10.h"
 #include "types/MemoryManager.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/bhkPackedNiTriStripsShape.h"
 #include "types/NiStream.h"
@@ -230,9 +231,7 @@ void bhkPackedNiTriStripsShape::LoadBinary(NiStream* stream /* src: GUESS (high)
     Struct_14108bbd0_buf* buf = (Struct_14108bbd0_buf*)this->CreateCinfo((bool*)&outFlag);  // src: GUESS (low)
     this->bhkShape::LoadBinary(stream);
     // iStr sits at 0x298 in NiStream; the binary stream vtable is called through it
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (low)
-    int bytes1 = 4;  // src: GUESS (low)
-    *(int*)&binStream->_absoluteCurrentPos += (*(int (**)(char*, char*, int, int*, int))(&binStream->_readFn))((char*)binStream, (char*)&buf->radius, 4, &bytes1, 1);
+    NiStreamLoadBinary(*stream, buf->radius);
     NiBinaryStream* binStream2 = stream->iStr;  // src: GUESS (low)
     int bytes2 = 4;  // src: GUESS (low)
     *(int*)&binStream2->_absoluteCurrentPos += (*(int (**)(char*, char*, int, int*, int))(&binStream2->_readFn))((char*)binStream2, (char*)&buf->scale, 0x10, &bytes2, 1);
@@ -282,12 +281,10 @@ void bhkPackedNiTriStripsShape::SaveBinary(NiStream* stream /* src: GUESS (mediu
     this->CreateCinfo((bool*)&flag);
     Struct_14108bd50_refData* refData = (Struct_14108bd50_refData*)this->referencedObject;  // src: GUESS (low)
     this->bhkShape::SaveBinary(stream);
-    NiBinaryStream* outStream = stream->oStr;  // src: GUESS (low)
     floatValue = refData->floatValue;
     blobSize = 4;
-    int written = (*(int (**)(void*, float*, unsigned, int*, int))(&outStream->_writeFn))(outStream, &floatValue, 4, &blobSize, 1);  // src: GUESS (medium)
+    NiStreamSaveBinary(*stream, floatValue);  // src: GUESS (medium)
     blobSize = 0x10;
-    *(int*)&outStream->_absoluteCurrentPos += written;
     NiBinaryStream* outStream2 = stream->oStr;  // src: GUESS (medium)
     *(int*)&outStream2->_absoluteCurrentPos += (*(int (**)(void*, void*, unsigned, int*, int))(&outStream2->_writeFn))(outStream2, ((Struct_14108bd50_refData_2*)refData)->unkA0, 0x10, &blobSize, 1);
     stream->SaveLinkID((NiObject*)(refData->unk98));

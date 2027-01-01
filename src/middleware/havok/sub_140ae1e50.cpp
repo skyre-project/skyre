@@ -7,7 +7,7 @@
 extern "C" void hkStringPtr_dtor(void* string);  // 140aa77d0: ~hkStringPtr
 extern "C" void hkbNode_dtor_d1a70(hkbBindable* self);  // 140ad1a70: hkbBindable::~hkbBindable
 
-extern "C" hkbBlendingTransitionEffect* sub_140ae1e50(hkbBlendingTransitionEffect* self, unsigned int flags) {
+extern "C" hkbBlendingTransitionEffect* sub_140ae1e50(hkbBlendingTransitionEffect* self, unsigned flags) throw(...) {
     havok::FreeArray<0x30>(self->characterPoseAtBeginningOfTransition);
     hkStringPtr_dtor(&self->name);
     hkbNode_dtor_d1a70(self);

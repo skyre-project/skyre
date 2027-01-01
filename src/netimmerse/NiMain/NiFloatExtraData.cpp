@@ -5,6 +5,7 @@
 #include "types/NiExtraData.h"
 #include "types/NiFloatExtraData.h"
 #include <stddef.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiCloningProcess.h"
@@ -110,11 +111,7 @@ void NiFloatExtraData::LoadBinary(NiStream* stream) {
     SKD_FN(140f10eb0);
     NiExtraData* self = this;
     self->NiExtraData::LoadBinary(stream);
-    NiBinaryStream* in = stream->iStr;  // src: GUESS (high) binary stream pointer at NiStream +0x298
-    int compSize = 4;  // src: GUESS (low) size argument passed by pointer to the read function
-    // _readFn is the stream's read callback (NiBinaryStream +0x10)
-    unsigned bytesRead = ((unsigned (*)(char*, void*, long long, int*, int))in->_readFn)((char*)in, &static_cast<NiFloatExtraData*>(self)->value, 4, &compSize, 1);  // src: GUESS (high) read returns bytes read
-    in->_absoluteCurrentPos += bytesRead;  // advance the stream position counter
+    NiStreamLoadBinary(*stream, static_cast<NiFloatExtraData*>(self)->value);  // advance the stream position counter
     return;  // src: GUESS (low)
 }
 
@@ -123,10 +120,7 @@ void NiFloatExtraData::LoadBinary(NiStream* stream) {
 void NiFloatExtraData::SaveBinary(NiStream* stream) {
     SKD_FN(140f10f30);
     this->NiExtraData::SaveBinary(stream);
-    NiBinaryStream* oStr = stream->oStr;  // src: GUESS (medium) output stream from NiStream::oStr
-    int valueSize = 4;  // src: GUESS (low) passed by pointer as the size argument
-    int bytesWritten = ((int (*)(char*, char*, int, int*, int))oStr->_writeFn)((char*)oStr, (char*)&this->value, 4, &valueSize, 1);  // src: GUESS (medium)
-    *(int*)&oStr->_absoluteCurrentPos += bytesWritten;
+    NiStreamSaveBinary(*stream, this->value);
     return;  // src: GUESS (low)
 }
 

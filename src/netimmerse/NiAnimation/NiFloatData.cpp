@@ -4,6 +4,7 @@
 #include "types/Struct_140f61890.h"
 #include "types/NiObject.h"
 #include "types/NiFloatData.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include <stdint.h>
 #include "types/NiBinaryStream.h"
@@ -128,14 +129,11 @@ void NiFloatData::SaveBinary_140f60a80(NiStream& stream) {
     SKD_FN(140f60a80);
     NiObject_SaveBinary(this, &stream);
     NiBinaryStream* binStream = stream.oStr;  // src: GUESS (medium) output stream from NiStream::oStr
-    int count = 4;  // src: GUESS (medium) byte count passed by pointer to the write callback
-    int bytesWritten = ((int (*)(void*, void*, unsigned, int*, int))(binStream->_writeFn))(binStream, &this->numKeys, 4, &count, 1);  // src: GUESS (medium) writes numKeys
-    *(int*)&binStream->_absoluteCurrentPos += bytesWritten;
+    NiStreamSaveBinary(*binStream, this->numKeys);
     if (this->numKeys > 0) {
         // the output stream is read again after the calls above
         NiBinaryStream* keyBinStream = stream.oStr;  // src: GUESS (low) re-read of the output stream
-        count = 4;
-        *(int*)&keyBinStream->_absoluteCurrentPos += ((int (*)(void*, void*, unsigned, int*, int))(keyBinStream->_writeFn))(keyBinStream, &this->type, 4, &count, 1);  // src: GUESS (medium) writes key type
+        NiStreamSaveBinary(*keyBinStream, this->type);  // src: GUESS (medium) writes key type
         ((void (*)(NiStream*, void*, unsigned int))((void**)NiAnimationKey_ms_saves)[(int)this->type])(&stream, this->keys, this->numKeys);
     }
 }

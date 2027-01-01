@@ -1,34 +1,20 @@
 // name: bnet_std::Functional::CopyableCallable::Copy_141465850  // src: GUESS (confidence: medium) (copies the stored value into a new callable, in the caller's buffer when it fits, and returns it)
+// sub_141465850: builds a new functional for the same callable, in the caller's buffer or on the heap. The lambda captured one word.
+#include "bnet_functional_result.h"
+#include "skd.h"
 
-namespace {
-// Struct_141465850_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141465850_self {
-    unsigned char _pad_0[0x8];
-    void* handler;  // 08  src: GUESS (low)
+extern "C" bnet::FunctionalResult* bnet_std_Functional_ctor_5d800(bnet::FunctionalResult* self, const void* lambda, void* buffer, size_t room);
+
+struct CopyableCallable_141465850 {
+    const void* vtbl;  // 00
+    void* captured;    // 08
+
+    bnet::FunctionalResult Copy(void* buffer, size_t room) const;
 };
-static_assert(sizeof(Struct_141465850_self) == 0x10, "Struct_141465850_self layout");
-}
-extern "C" unsigned long long* bnet_std_Functional_ctor_5d800(void* guard, void* src, void* buffer, unsigned long long room);  // 14145d800
 
-namespace {
-struct Guard2 {
-    unsigned long long p;
-    void (*fn)(unsigned long long);
-    ~Guard2() {
-        if (fn) fn(p);
-    }
-};
-}
-
-// move-out of a (ptr,ptr) pair via callee-filled guard, then run guard release
-// locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned long long* sub_141465850(Struct_141465850_self* self, unsigned long long* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
-    Guard2 g;
-    void* handler = self->handler;
-    unsigned long long* v = bnet_std_Functional_ctor_5d800(&g, &handler, buffer, room);
-    out[0] = v[0];
-    out[1] = v[1];
-    v[0] = 0;
-    v[1] = 0;
-    return out;
+bnet::FunctionalResult CopyableCallable_141465850::Copy(void* buffer, size_t room) const {
+    SKD_FN(141465850);
+    bnet::FunctionalResult built;
+    void* lambda = captured;
+    return static_cast<bnet::FunctionalResult&&>(*bnet_std_Functional_ctor_5d800(&built, &lambda, buffer, room));
 }

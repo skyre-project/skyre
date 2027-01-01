@@ -13,7 +13,7 @@ static_assert(offsetof(ReferencedObjectLock, criticalSection) == 0x28, "hkRefere
 static_assert(sizeof(ReferencedObjectLock) == 0x50, "hkReferencedObjectLock layout");
 }  // namespace
 
-extern "C" ReferencedObjectLock* sub_140aa2d70(ReferencedObjectLock* self, unsigned flags) {
+extern "C" ReferencedObjectLock* sub_140aa2d70(ReferencedObjectLock* self, unsigned flags) throw(...) {
     DeleteCriticalSection(&self->criticalSection);
     havok::ResetToBaseObject(self);
     havok::FinishDelete(self, flags, sizeof(ReferencedObjectLock));

@@ -5,6 +5,7 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_140c04320_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -15,29 +16,13 @@ struct Struct_140c04320_a1 {
 static_assert(sizeof(Struct_140c04320_a1) == 0x18, "Struct_140c04320_a1 layout");
 }
 
-extern "C" void crt_global_delete();  // 141177a80
-extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_1419f4ed8[];
 extern "C" char DAT_141820b98[];
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" hkpNullBroadPhaseListener* sub_140c04320(hkpNullBroadPhaseListener* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+extern "C" hkpNullBroadPhaseListener* sub_140c04320(hkpNullBroadPhaseListener* self /* src: GUESS (high) */, unsigned deleteFlags /* src: GUESS (high) */) throw(...) {
     ((Struct_140c04320_a1*)self)->hkpBroadPhaseListenerVtbl = hkpBroadPhaseListener_vftable;
     *(void**)self = hkBaseObject_vftable;
-    if ((deleteFlags & 1) == 0)
-        return self;
-    if ((deleteFlags & 4) != 0) {
-        ((void (*)(char*, unsigned int))crt_global_delete)((char*)self, 0x18);
-        return self;
-    }
-    unsigned short w = self->memSizeAndFlags;
-    unsigned int blockSize;
-    if (w == 0xFFFF)
-        blockSize = 0x18;
-    else
-        blockSize = w;
-    hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = value->heap;
-    obj->blockFree(self, blockSize);
+    havok::FinishDelete(self, deleteFlags, 0x18);
     return self;
 }

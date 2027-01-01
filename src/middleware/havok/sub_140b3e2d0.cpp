@@ -5,7 +5,7 @@
 
 extern "C" void hkpShapeInfo_dtor_3da40(hkpShapeInfo* self);  // 140b3da40: the destructor proper
 
-extern "C" hkpShapeInfo* sub_140b3e2d0(hkpShapeInfo* self, unsigned int flags) {
+extern "C" hkpShapeInfo* sub_140b3e2d0(hkpShapeInfo* self, unsigned flags) throw(...) {
     hkpShapeInfo_dtor_3da40(self);
     return havok::FreeDestroyed(self, flags);
 }

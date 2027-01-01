@@ -4,24 +4,12 @@
 #include "types/hkMemoryRouter.h"
 #include "types/hkErrStream.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
-extern "C" void crt_global_delete();  // 141177a80
-extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
-extern "C" unsigned long DAT_14325a844;
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" hkErrStream* sub_140aa70c0(hkErrStream* self, char flags) {
+extern "C" hkErrStream* sub_140aa70c0(hkErrStream* self, unsigned flags) throw(...) {
     hkOstream_dtor_aeed0((void**)self);
-    if (!(flags & 1))
-        return self;
-    if (flags & 4) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x18);
-        return self;
-    }
-    unsigned short memSize = self->memSizeAndFlags;
-    unsigned int allocSize = (memSize == 0xFFFF) ? 0x18u : (unsigned int)memSize;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, allocSize);
+    havok::FinishDelete(self, flags, 0x18);
     return self;
 }

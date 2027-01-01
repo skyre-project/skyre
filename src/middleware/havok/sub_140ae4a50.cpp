@@ -5,7 +5,7 @@
 
 extern "C" void hkbPoseMatchingGenerator_dtor_04280(hkbPoseMatchingGenerator* self);  // 140b04280: the destructor proper
 
-extern "C" hkbPoseMatchingGenerator* sub_140ae4a50(hkbPoseMatchingGenerator* self, unsigned int flags) {
+extern "C" hkbPoseMatchingGenerator* sub_140ae4a50(hkbPoseMatchingGenerator* self, unsigned flags) throw(...) {
     hkbPoseMatchingGenerator_dtor_04280(self);
     return havok::FreeDestroyed(self, flags);
 }

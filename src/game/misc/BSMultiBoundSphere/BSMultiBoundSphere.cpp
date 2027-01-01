@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/BSMultiBoundSphere.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/BSMultiBoundShape.h"
@@ -89,11 +90,7 @@ void BSMultiBoundSphere::LoadBinary(NiStream* stream /* src: GUESS (medium) */) 
     SKD_FN(140fe5290);
     BSMultiBoundShape_LoadBinary();
     ReadNiPoint3((char*)&this->center, stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
-    int count = 4;  // src: GUESS (medium)
-    // _readFn sits at +0x10 of NiBinaryStream; called with the byte count in/out
-    int written = ((int (*)(NiBinaryStream*, char*, int, int*, int))binStream->_readFn)(binStream, (char*)&this->radius, 4, &count, 1);  // src: GUESS (low)
-    binStream->_absoluteCurrentPos += written;
+    NiStreamLoadBinary(*stream, this->radius);
     return;  // src: GUESS (low)
 }
 
@@ -110,11 +107,7 @@ void BSMultiBoundSphere::SaveBinary(NiStream* arStream /* name src: FO4_PDB */) 
     SKD_FN(140fe5330);
     BSMultiBoundShape_SaveBinary();
     NiPoint3_SaveBinary((char*)&this->center, arStream);
-    NiBinaryStream* outStream = arStream->oStr;  // src: GUESS (medium) (oStr field of the NiStream)
-    int count = 4;  // src: GUESS (low) (in/out element count passed by pointer)
-    // write hook is stored at the stream's _writeFn slot (+0x18)
-    int written = ((int (*)(void*, char*, int, int*, int))outStream->_writeFn)(outStream, (char*)&this->radius, 4, &count, 1);  // src: GUESS (medium) (return value of the stream write)
-    *(int*)&outStream->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*arStream, this->radius);
     return;  // src: GUESS (low)
 }
 

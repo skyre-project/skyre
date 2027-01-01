@@ -5,7 +5,7 @@
 
 extern "C" void hkBaseObject_dtor_075b0(hkpDefaultToiResourceMgr* self);  // 1411075b0: the destructor proper
 
-extern "C" hkpDefaultToiResourceMgr* sub_141107750(hkpDefaultToiResourceMgr* self, unsigned int flags) {
+extern "C" hkpDefaultToiResourceMgr* sub_141107750(hkpDefaultToiResourceMgr* self, unsigned flags) throw(...) {
     hkBaseObject_dtor_075b0(self);
     return havok::FreeDestroyed(self, flags);
 }

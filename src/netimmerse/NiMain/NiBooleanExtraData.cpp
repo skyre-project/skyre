@@ -6,6 +6,7 @@
 #include "types/NiExtraData.h"
 #include "types/NiBooleanExtraData.h"
 #include <intrin.h>
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiBinaryStream.h"
 #include <windows.h>
@@ -68,10 +69,8 @@ void NiBooleanExtraData::LoadBinary(NiStream* stream) {
     SKD_FN(140f0fe70);
     NiExtraData* self /* src: GUESS (medium) */ = this;
     self->NiExtraData::LoadBinary(stream);
-    NiBinaryStream* obj = stream->iStr;
-    int numRead = 1;  // src: GUESS (medium) in/out count for the read call
     char boolByte;  // src: GUESS (medium) byte filled by the read call
-    *(int*)&obj->_absoluteCurrentPos += ((int (*)(void*, char*, int, int*, int))obj->_readFn)(obj, &boolByte, 1, &numRead, 1);
+    NiStreamLoadBinary(*stream, boolByte);
     bool value = boolByte != 0;  // src: GUESS (medium)
     this->data = value;  // src: GUESS (confidence: low) (read off the code: member none)
     return;  // src: GUESS (low)
@@ -83,10 +82,7 @@ void NiBooleanExtraData::SaveBinary(NiStream* stream /* src: GUESS (medium) */) 
     SKD_FN(140f0ff00);
     this->NiExtraData::SaveBinary(stream);
     char flag = ((char*)this)[0x18];  // src: GUESS (low)
-    int count = 1;  // src: GUESS (low)
-    NiBinaryStream* obj = stream->oStr;  // src: GUESS (medium) // oStr at +0x2A0, same load as before
-    int written = (*(int (**)(void*, char*, int, int*, int))(&obj->_writeFn))(obj, &flag, 1, &count, 1);  // src: GUESS (medium)
-    *(int*)&obj->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*stream, flag);
     return;  // src: GUESS (low)
 }
 

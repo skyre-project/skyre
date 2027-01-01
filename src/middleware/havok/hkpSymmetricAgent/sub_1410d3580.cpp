@@ -5,15 +5,14 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" char DAT_141a95f60[];
 extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
-extern "C" unsigned int DAT_14325a844;
-extern "C" void crt_global_delete();  // 141177a80
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" void* sub_1410d3580(hkpHeightFieldAgent* a1, char deleteFlags /* src: GUESS (high) */) {
+extern "C" void* sub_1410d3580(hkpHeightFieldAgent* a1, unsigned deleteFlags /* src: GUESS (high) */) throw(...) {
     hkpHeightFieldAgent* self = a1;
     *(void**)self = hkpHeightFieldAgent_vftable;
     int capacity = self->contactPointId.capacityAndFlags;
@@ -24,20 +23,6 @@ extern "C" void* sub_1410d3580(hkpHeightFieldAgent* a1, char deleteFlags /* src:
     self->contactPointId.data = 0;
     self->contactPointId.capacityAndFlags = 0x80000000u;
     *(void**)self = hkBaseObject_vftable;
-    if ((deleteFlags & 1) == 0)
-        return a1;
-    if ((deleteFlags & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x28u);
-        return a1;
-    }
-    unsigned short memSize = self->memSizeAndFlags;
-    unsigned int allocSize;
-    if (memSize == 0xFFFF)
-        allocSize = 0x28;
-    else
-        allocSize = memSize;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, allocSize);
+    havok::FinishDelete(a1, deleteFlags, 0x28);
     return a1;
 }

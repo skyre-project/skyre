@@ -5,7 +5,7 @@
 
 extern "C" void hkaFootstepAnalysisInfo_dtor_52460(hkaFootstepAnalysisInfo* self);  // 140c52460: hkaFootstepAnalysisInfo::~hkaFootstepAnalysisInfo
 
-extern "C" hkaFootstepAnalysisInfo* sub_140c52b50(hkaFootstepAnalysisInfo* self, unsigned int flags) {
+extern "C" hkaFootstepAnalysisInfo* sub_140c52b50(hkaFootstepAnalysisInfo* self, unsigned flags) throw(...) {
     hkaFootstepAnalysisInfo_dtor_52460(self);
     return havok::FreeDestroyed(self, flags);
 }

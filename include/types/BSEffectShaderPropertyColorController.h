@@ -130,8 +130,8 @@ struct BSEffectShaderPropertyColorController : public NiPoint3InterpController {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSEffectShaderPropertyColorController* CreateClone(Opaque_14157c260_ctx* kCloning /* name src: FO4_PDB */); // sub_14157c260
-    SKD_METHOD int SaveBinary_14157c370(NiStream* kStream /* name src: FO4_PDB */); // sub_14157c370
-    SKD_METHOD int LoadBinary_14157c3f0(NiStream* ctx /* src: GUESS (low) */); // sub_14157c3f0
+    SKD_METHOD void SaveBinary_14157c370(NiStream* kStream /* name src: FO4_PDB */); // sub_14157c370
+    SKD_METHOD void LoadBinary_14157c3f0(NiStream* ctx /* src: GUESS (low) */); // sub_14157c3f0
     SKD_METHOD BSEffectShaderPropertyColorController* Construct();           // sub_14157c510
     SKD_METHOD void Update(float* time /* src: GUESS (high) */);           // sub_14157c540
     SKD_METHOD char InterpTargetIsCorrectType(char* list /* src: GUESS (medium) */); // sub_14157c6b0

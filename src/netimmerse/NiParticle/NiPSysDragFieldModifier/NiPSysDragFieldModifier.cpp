@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "types/NiPSysFieldModifier.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiPSysDragFieldModifier.h"
 #include "types/NiBinaryStream.h"
@@ -174,12 +175,8 @@ NiObject* NiPSysDragFieldModifier::CreateClone(void* cloning__p /* src: GUESS (l
 void NiPSysDragFieldModifier::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fab840);
     char flag;  // src: GUESS (medium)
-    int count;  // src: GUESS (low)
     this->NiPSysFieldModifier::LoadBinary(stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
-    count = 1;
-    // read callback at binStream+0x10 fills flag; its return value is accumulated at +8
-    *(int*)&binStream->_absoluteCurrentPos += (((int (*)(void*, char*, unsigned int, int*, int))binStream->_readFn))(binStream, &flag, 1, &count, 1);
+    NiStreamLoadBinary(*stream, flag);
     this->useDirection = flag != 0;
     ReadNiPoint3((char*)&this->direction, stream);
 }
@@ -188,10 +185,8 @@ void NiPSysDragFieldModifier::LoadBinary(NiStream* stream /* src: GUESS (medium)
 void NiPSysDragFieldModifier::LoadBinary_140fab8e0(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fab8e0);
     this->NiPSysFieldModifier::SaveBinary(stream);
-    NiBinaryStream* binStream = stream->oStr;  // src: GUESS (medium) (NiStream::oStr is the binary stream)
     char flag = this->useDirection;  // src: GUESS (medium) (unk50 byte written to the stream)
-    int count = 1;  // src: GUESS (low) (element count passed to stream write)
-    *(int*)&binStream->_absoluteCurrentPos += ((int (*)(char*, char*, int, int*, int))(binStream->_writeFn))((char*)binStream, &flag, 1, &count, 1);
+    NiStreamSaveBinary(*stream, flag);
     NiPoint3_SaveBinary((char*)&this->direction, stream);
 }
 

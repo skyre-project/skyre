@@ -5,7 +5,7 @@
 
 extern "C" void hkArrayStreamWriter_dtor_af4d0(hkArrayStreamWriter* self);  // 140aaf4d0
 
-extern "C" hkArrayStreamWriter* sub_140aaf620(hkArrayStreamWriter* self, unsigned flags) {
+extern "C" hkArrayStreamWriter* sub_140aaf620(hkArrayStreamWriter* self, unsigned flags) throw(...) {
     hkArrayStreamWriter_dtor_af4d0(self);  // ~hkArrayStreamWriter
     havok::FinishDelete(self, flags, 0x20);
     return self;

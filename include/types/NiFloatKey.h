@@ -8,7 +8,7 @@
 
 struct NiStream;  // classhdr: method type
 struct NiFloatKey {
-    SKD_METHOD int LoadBinary(NiStream* stream /* src: GUESS (medium) */); // sub_140f6eb80
+    SKD_METHOD void LoadBinary(NiStream* stream /* src: GUESS (medium) */); // sub_140f6eb80
     static SKD_METHOD int SaveBinary(NiStream* self /* src: GUESS (medium) */, char* input /* src: GUESS (low) */); // sub_140f6ebf0
     static SKD_METHOD bool Equal(float* lhs /* src: GUESS (low) */, float* rhs /* src: GUESS (low) */); // sub_140f6ec60
     static SKD_METHOD float GenInterp(float sampleTime /* src: GUESS (medium) */, char* keys /* src: GUESS (medium) */, int fnIndex /* src: GUESS (medium) */, unsigned int keyCount /* src: GUESS (medium) */, int* cachedIndex /* src: GUESS (medium) */, unsigned char keyStride /* src: GUESS (medium) */); // sub_140f6ecb0

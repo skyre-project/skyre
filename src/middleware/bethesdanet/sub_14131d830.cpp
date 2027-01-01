@@ -1,18 +1,7 @@
 // name: bnet::DeleteObject_14131d830  // src: GUESS (confidence: high) (calls the object's slot 0 with 0 and frees it through the library's free function)
-#include "global_names.h"  // global names
-extern "C" void* DAT_143356368;
-extern "C" void* DAT_143356370;
+// sub_14131d830: deletes an object of the client library.
+#include "bnet_delete_object.h"
 
-extern "C" void* sub_14131d830(void* p) {
-    void* r = 0;
-    if (p) {
-        r = (*(void* (**)(void*, int))(*(char**)p))(p, 0);
-        if (g_bnet_ModDetails_dtor_pItem) {
-            void* f = g_bnet_ModDetails_dtor_ptr;
-            r = f;
-            if (f)
-                return ((void* (*)(void*))f)(p);
-        }
-    }
-    return r;
+extern "C" void sub_14131d830(bnet::Deletable* object) {
+    bnet::DeleteObject(object);
 }

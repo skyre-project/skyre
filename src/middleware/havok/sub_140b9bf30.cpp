@@ -3,7 +3,7 @@
 #include "types/hkpCharacterRigidBodyCinfo.h"
 #include "havok_object.h"
 
-extern "C" hkpCharacterRigidBodyCinfo* sub_140b9bf30(hkpCharacterRigidBodyCinfo* self, unsigned int flags) {
+extern "C" hkpCharacterRigidBodyCinfo* sub_140b9bf30(hkpCharacterRigidBodyCinfo* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

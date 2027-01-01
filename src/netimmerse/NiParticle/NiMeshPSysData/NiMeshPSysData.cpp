@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/NiNode.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -512,22 +513,17 @@ void NiMeshPSysData::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     NiMeshPSysData* selfBytes = this;  // src: GUESS (medium)
     NiStream* streamBase = stream;  // src: GUESS (medium)
     this->NiPSysData::SaveBinary(stream);
-    NiBinaryStream* streamObj = streamBase->oStr;  // src: GUESS (medium)
     int sizeOrByte = 4;  // src: GUESS (low)
-    int bytesWritten = (((StreamWriteFn)streamObj->_writeFn))(streamObj, &this->defaultPoolSize, 4, &sizeOrByte, 1);  // src: GUESS (medium)
-    int valueOrCount = 1;  // src: GUESS (low)
-    *(int*)&streamObj->_absoluteCurrentPos += bytesWritten;
-    NiBinaryStream* streamForBool = streamBase->oStr;  // src: GUESS (medium)
+    NiStreamSaveBinary(*streamBase, this->defaultPoolSize);  // src: GUESS (medium)
+    int valueOrCount = 1;
     *(unsigned char*)&sizeOrByte = *(unsigned char*)&this->fillPoolsOnLoad;
-    *(int*)&streamForBool->_absoluteCurrentPos += (((StreamWriteFn)streamForBool->_writeFn))(streamForBool, &sizeOrByte, 1, &valueOrCount, 1);
-    NiBinaryStream* streamForWord = streamBase->oStr;  // src: GUESS (medium)
+    NiStreamSaveBinary(*streamBase, (const unsigned char*)(&sizeOrByte), 1);
     valueOrCount = selfBytes->pools.freeIdx;
     sizeOrByte = 4;
-    *(int*)&streamForWord->_absoluteCurrentPos += (((StreamWriteFn)streamForWord->_writeFn))(streamForWord, &valueOrCount, 4, &sizeOrByte, 1);
+    NiStreamSaveBinary(*streamBase, valueOrCount);
     unsigned i = 0;  // src: GUESS (high)
     for (; i < selfBytes->pools.freeIdx; ++i) {
         __int64 recordArray = (long long)selfBytes->pools.data;  // src: GUESS (medium)
-        NiBinaryStream* recordStream = streamBase->oStr;  // src: GUESS (medium)
         sizeOrByte = 4;
         Struct_140fa31b0_record* record = (Struct_140fa31b0_record*)((char**)recordArray)[i];  // src: GUESS (medium)
         void* dataPtr;  // src: GUESS (medium)
@@ -539,7 +535,7 @@ void NiMeshPSysData::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
             zeroBuf = 0;
             dataPtr = &zeroBuf;
         }
-        *(int*)&recordStream->_absoluteCurrentPos += (((StreamWriteFn)recordStream->_writeFn))(recordStream, dataPtr, 4, &sizeOrByte, 1);
+        NiStreamSaveBinary(*streamBase, (const unsigned int*)dataPtr, 1);
     }
     streamBase->SaveLinkID((NiObject*)(*(__int64*)&this->particleMeshes));
 }

@@ -5,7 +5,7 @@
 
 extern "C" void hkpCharacterProxy_dtor_9cb80(hkpCharacterProxy* self);  // 140b9cb80: hkpCharacterProxy::~hkpCharacterProxy
 
-extern "C" hkpCharacterProxy* sub_140ba15c0(hkpCharacterProxy* self, unsigned int flags) {
+extern "C" hkpCharacterProxy* sub_140ba15c0(hkpCharacterProxy* self, unsigned flags) throw(...) {
     hkpCharacterProxy_dtor_9cb80(self);
     return havok::FreeDestroyed(self, flags);
 }

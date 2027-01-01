@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "types/NiPoint3.h"
 #include "types/Struct_140ff4150.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "global_names.h"  // global names
@@ -61,29 +62,21 @@ void* NiPlane::Construct_140ef74f0(const clib::NiPoint3* a__p, const clib::NiPoi
 
 // sub_140ef7640  name: NiPlane::LoadBinary  // src: FO4_PDB (NiPlane::LoadBinary, callgraph sim 0.89)
 // Calls sub_140edbfb0, then invokes the object's +0x10 callback on a1+0xC (count 4), adds result to obj+8.
-int NiPlane::LoadBinary(NiStream* ctx /* src: GUESS (medium) */) {
+void NiPlane::LoadBinary(NiStream* ctx /* src: GUESS (medium) */) {
     SKD_FN(140ef7640);
     Struct_140ff4150* dst /* src: GUESS (medium) */ = (Struct_140ff4150*)this;
     ReadNiPoint3(dst, ctx);
-    NiBinaryStream* stream = ctx->iStr;  // src: GUESS (medium) (stream object pointer); +0x10 is a stored callback (src: GUESS (low))
-    int count = 4;  // passed by pointer to the callback (src: GUESS (low))
-    int callbackResult = ((int (*)(char*, char*, int, int*, int))stream->_readFn)((char*)stream, (char*)&dst->unk0C, 4, &count, 1);  // src: GUESS (low)
-    *(int*)&stream->_absoluteCurrentPos += callbackResult;
-    return callbackResult;  // src: GUESS (low)
+    NiStreamLoadBinary(*ctx, (unsigned int*)(&dst->unk0C), 1);
 }
 
 // sub_140ef76a0  name: NiPlane::SaveBinary  // src: FO4_PDB (NiPlane::SaveBinary, callgraph sim 0.89)
 // sub_140ef76a0: calls sub_140edc070(dst, ctx), then invokes the function pointer at (*(ctx->oStr))+0x18 with (stream, dst+0xC, 4, &elemSize, 1) and adds the result into stream->+8.
-int NiPlane::SaveBinary(NiStream* ctx /* src: GUESS (medium) */) {
+void NiPlane::SaveBinary(NiStream* ctx /* src: GUESS (medium) */) {
     SKD_FN(140ef76a0);
     char* dst /* src: GUESS (medium) */ = (char*)this;
     NiPoint3_SaveBinary(dst, ctx);
     // slot at +0x18 is the stream's _writeFn member, not a vtable entry
-    NiBinaryStream* stream = ctx->oStr;  // src: GUESS (medium)
-    int elemSize = 4;  // src: GUESS (low)
-    int transferred = ((int (*)(void*, void*, int, int*, int))stream->_writeFn)(stream, dst + 0xC, 4, &elemSize, 1);  // src: GUESS (low)
-    stream->_absoluteCurrentPos += transferred;
-    return transferred;  // src: GUESS (low)
+    NiStreamSaveBinary(*ctx, (const unsigned int*)(dst + 0xC), 1);
 }
 
 namespace {

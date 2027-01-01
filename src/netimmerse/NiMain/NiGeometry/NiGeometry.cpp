@@ -1,6 +1,7 @@
 // NiGeometry: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiGeometry.h
 #include "types/NiTimeController.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiUpdateData.h"
 #include "types/NiProperty.h"
@@ -453,34 +454,20 @@ bool NiGeometry::RegisterStreamables(NiStream* stream /* src: GUESS (high) */) {
 // sub_140f0adb0: serialize object fields to stream a2 (counted writes via a2+0x2a0), then dispatch vfuncs.
 void NiGeometry::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f0adb0);
-    int writtenA;  // src: GUESS (low)
-    int writtenB;  // src: GUESS (low)
-    int size;  // src: GUESS (medium)
     unsigned char zeroByte;  // src: GUESS (medium)
     int zeroWordB;  // src: GUESS (medium)
     int zeroWordA;  // src: GUESS (medium)
-    NiBinaryStream* outBuf;  // src: GUESS (medium)
-    NiBinaryStream* outBuf2;  // src: GUESS (low)
-    NiBinaryStream* outBuf3;  // src: GUESS (low)
 
     this->NiAVObject::SaveBinary(stream);
     stream->SaveLinkID(this->spModelData);
     stream->SaveLinkID(this->spSkinInstance);
     // oStr is the binary output stream; slot 3 (+0x18) writes a counted buffer
-    outBuf = stream->oStr;
     zeroWordA = 0;
-    size = 4;
-    writtenA = (((int (*)(void*, int*, long long, int*, int))outBuf->_writeFn))(outBuf, &zeroWordA, 4, &size, 1);
+    NiStreamSaveBinary(*stream, zeroWordA);
     zeroWordB = 0;
-    *(int*)&outBuf->_absoluteCurrentPos += writtenA;
-    outBuf2 = stream->oStr;
-    size = 4;
-    writtenB = (((int (*)(void*, int*, long long, int*, int))outBuf2->_writeFn))(outBuf2, &zeroWordB, 4, &size, 1);
-    size = 1;
-    *(int*)&outBuf2->_absoluteCurrentPos += writtenB;
-    outBuf3 = stream->oStr;
+    NiStreamSaveBinary(*stream, zeroWordB);
     zeroByte = 0;
-    *(int*)&outBuf3->_absoluteCurrentPos += (((int (*)(void*, void*, long long, int*, int))outBuf3->_writeFn))(outBuf3, &zeroByte, 1, &size, 1);
+    NiStreamSaveBinary(*stream, zeroByte);
     stream->SaveLinkID((NiObject*)this->spEffectState);
     return (void)(stream->SaveLinkID((NiObject*)this->spPropertyState));
 }

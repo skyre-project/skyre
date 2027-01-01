@@ -5,7 +5,7 @@
 
 extern "C" void hkbProjectStringData_dtor_e1060(hkbProjectStringData* self);  // 140ae1060: the destructor proper
 
-extern "C" hkbProjectStringData* sub_140ae4c20(hkbProjectStringData* self, unsigned int flags) {
+extern "C" hkbProjectStringData* sub_140ae4c20(hkbProjectStringData* self, unsigned flags) throw(...) {
     hkbProjectStringData_dtor_e1060(self);
     return havok::FreeDestroyed(self, flags);
 }

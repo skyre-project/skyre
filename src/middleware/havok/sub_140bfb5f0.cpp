@@ -5,7 +5,7 @@
 
 extern "C" void hkaAnimationContainer_dtor_fb190(hkaAnimationContainer* self);  // 140bfb190: the destructor proper
 
-extern "C" hkaAnimationContainer* sub_140bfb5f0(hkaAnimationContainer* self, unsigned int flags) {
+extern "C" hkaAnimationContainer* sub_140bfb5f0(hkaAnimationContainer* self, unsigned flags) throw(...) {
     hkaAnimationContainer_dtor_fb190(self);
     return havok::FreeDestroyed(self, flags);
 }

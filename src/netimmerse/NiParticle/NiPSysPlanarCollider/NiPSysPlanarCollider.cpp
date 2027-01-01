@@ -5,6 +5,7 @@
 #include "types/_nested.h"
 #include "ni_math.h"
 #include "ni_particle_info.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiPSysCollider.h"
 #include "types/NiPSysPlanarCollider.h"
@@ -165,8 +166,7 @@ struct TagScope {
 namespace {
 // one four-byte value read from a binary stream, the position moved by what the read function returns
 inline void BinaryRead_140fb5ae0(NiBinaryStream* stream, float* value) {
-    int size = 4;
-    *(int*)&stream->_absoluteCurrentPos += ((int (*)(NiBinaryStream*, void*, long long, int*, int))stream->_readFn)(stream, value, 4, &size, 1);
+    NiStreamLoadBinary(*stream, (unsigned int*)value, 1);
 }
 }
 
@@ -197,17 +197,11 @@ void NiPSysPlanarCollider::LinkObject(NiStream* arg /* src: GUESS (low) */) {
 // sub_140fb5be0: calls sub_140fc1d20, vcall a2+0x60, two accumulating [obj+0x18] calls on a2[0x54], then sub_140edc070 x2.
 void NiPSysPlanarCollider::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fb5be0);
-    int dataSize;  // src: GUESS (low)
     // parent SaveBinary runs first
     this->NiPSysCollider::SaveBinary(stream);
     stream->SaveLinkID(this->pkColliderObj);
-    NiBinaryStream* out = stream->oStr;  // src: GUESS (medium)
-    dataSize = 4;
-    int written = ((int (*)(void*, char*, int, int*, int))out->_writeFn)(out, (char*)&this->width, 4, &dataSize, 1);  // src: GUESS (medium)
-    dataSize = 4;
-    *(int*)&out->_absoluteCurrentPos += written;
-    NiBinaryStream* out2 = stream->oStr;  // src: GUESS (medium)
-    *(int*)&out2->_absoluteCurrentPos += ((int (*)(void*, char*, int, int*, int))out2->_writeFn)(out2, (char*)&this->height, 4, &dataSize, 1);
+    NiStreamSaveBinary(*stream, this->width);  // src: GUESS (medium)
+    NiStreamSaveBinary(*stream, this->height);
     NiPoint3_SaveBinary((char*)&this->xAxis, stream);
     return NiPoint3_SaveBinary((char*)&this->yAxis, stream);
 }

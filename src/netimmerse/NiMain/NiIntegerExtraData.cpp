@@ -6,6 +6,7 @@
 #include "types/NiExtraData.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiIntegerExtraData.h"
@@ -93,10 +94,7 @@ void NiIntegerExtraData::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f12100);
     NiExtraData* self /* src: GUESS (high) */ = this;
     self->NiExtraData::LoadBinary(kStream);
-    NiBinaryStream* binStream = kStream->iStr;  // src: GUESS (medium)  -- stream's binary stream pointer (+0x298)
-    int compSize = 4;  // src: GUESS (high)  -- byte count passed by pointer to the read function
-    unsigned bytesRead = ((unsigned (*)(char*, void*, long long, int*, int))binStream->_readFn)((char*)binStream, ((Struct_140f12100_self*)self)->value, 4, &compSize, 1);  // src: GUESS (medium)  -- bytes actually read
-    binStream->_absoluteCurrentPos += bytesRead;
+    NiStreamLoadBinary(*kStream, (unsigned int*)((((Struct_140f12100_self*)self)->value)), 1);
     return;  // src: GUESS (low)
 }
 
@@ -105,11 +103,7 @@ void NiIntegerExtraData::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
 void NiIntegerExtraData::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f12180);
     this->NiExtraData::SaveBinary(kStream);
-    NiBinaryStream* oStr = kStream->oStr;  // NiStream::oStr, the output binary stream
-    int elemSize = 4;  // src: GUESS (low) passed by pointer with count 1 to the write call
-    int bytesWritten = ((int (*)(void*, void*, int, int*, int))oStr->_writeFn)(  // src: GUESS (low)
-        oStr, &this->value, 4, &elemSize, 1);  // src: GUESS (medium) write-call return is the count written
-    *(int*)&oStr->_absoluteCurrentPos += bytesWritten;
+    NiStreamSaveBinary(*kStream, this->value);
     return;  // src: GUESS (low)
 }
 

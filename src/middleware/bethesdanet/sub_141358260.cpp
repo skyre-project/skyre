@@ -1,23 +1,7 @@
 // name: bnet::OwnedPointer::~OwnedPointer_141358260  // src: GUESS (confidence: high) (calls the stored deleter with the object and clears it)
-// Calls a[1](a[0]) if a[1] is non-null, zeroes a[0], and returns the call result (or null).
-#include <windows.h>
+// sub_141358260: an owned pointer lets go: its deleter gets the object, and the pointer to it is cleared.
+#include "bnet_containers.h"
 
-namespace {
-struct SlotPair {
-    void* obj;
-    void* (*fn)(void*);
-};
-
-}  // namespace
-extern "C" void* sub_141358260(SlotPair* ownedSlot /* src: GUESS (medium) */) noexcept {
-    void* result = ownedSlot->fn;
-    {
-        if (result) {
-            result = ((void* (*)(void*))result)(ownedSlot->obj);
-            ownedSlot->obj = 0;
-        } else {
-            ownedSlot->obj = 0;
-        }
-    }
-    return result;
+extern "C" void sub_141358260(bnet::OwnedPointer* self) noexcept {
+    self->Reset();
 }

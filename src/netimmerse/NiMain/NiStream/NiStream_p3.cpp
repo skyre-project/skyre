@@ -1,6 +1,7 @@
 // NiStream: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiStream.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiStream.cpp.
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include <windows.h>
@@ -197,21 +198,15 @@ static __forceinline bool LoadAll(NiStreamData* stream) {
 // sub_140ee4820: reads a length via obj->fn(+0x10), allocates len+1 bytes, reads the string, NUL-terminates it.
 long long NiStream::LoadCString(long long* outBuf /* src: GUESS (medium) */) {
     SKD_FN(140ee4820);
-    NiBinaryStream* stream = this->iStr;  // src: GUESS (low)
     int strLen;  // src: GUESS (medium)
-    int readCount;  // src: GUESS (medium)
-    readCount = 4;
-    // +0x10 is the stream's _readFn slot, called directly (not through the vtable)
-    *(int*)&stream->_absoluteCurrentPos += ((int (*)(void*, int*, int, int*, int))stream->_readFn)(stream, &strLen, 4, &readCount, 1);
+    NiStreamLoadBinary(*this, strLen);
     if (strLen <= 0) {
         *outBuf = 0;
         return (unsigned int)strLen;
     }
     long long buffer = ((long long (*)(long long))&crt_NiMalloc)(strLen + 1);  // src: GUESS (medium)
     *outBuf = buffer;
-    NiBinaryStream* strStream = this->iStr;  // src: GUESS (low)
-    readCount = 1;
-    *(int*)&strStream->_absoluteCurrentPos += ((int (*)(void*, long long, int, int*, int))strStream->_readFn)(strStream, buffer, strLen, &readCount, 1);
+    NiStreamLoadBinary(*this, (unsigned char*)buffer, strLen);
     *(char*)(*outBuf + strLen) = 0;
     return *outBuf;  // src: GUESS (low)
 }

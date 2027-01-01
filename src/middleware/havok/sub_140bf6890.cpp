@@ -5,30 +5,14 @@
 #include "types/hkReferencedObject.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" void hkaDefaultAnimationControl_dtor_f5e50(void* self);  // 140bf5e50
-extern "C" void crt_global_delete();  // 141177a80
-extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long idx);
-extern "C" unsigned long DAT_14325a844;
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" __int64 sub_140bf6890(__int64 self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+extern "C" __int64 sub_140bf6890(__int64 self /* src: GUESS (high) */, unsigned deleteFlags /* src: GUESS (high) */) throw(...) {
     hkReferencedObject* const self_ = (hkReferencedObject*)self;
     hkaDefaultAnimationControl_dtor_f5e50((void*)self);
-    if ((deleteFlags & 1) == 0)
-        return self;
-    if ((deleteFlags & 4) != 0) {
-        ((void (*)(__int64, unsigned int))crt_global_delete)(self, 0xC0);
-        return self;
-    }
-    unsigned short storedSize = self_->memSizeAndFlags;
-    unsigned int blockSize;
-    if (storedSize == 0xFFFF)
-        blockSize = 0xC0;
-    else
-        blockSize = storedSize;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree((void*)self, blockSize);
+    havok::FinishDelete((void*)self, deleteFlags, 0xc0);
     return self;
 }

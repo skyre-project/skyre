@@ -3,7 +3,7 @@
 #include "types/hkNormalTriangleShape.h"
 #include "havok_object.h"
 
-extern "C" hkNormalTriangleShape* sub_141084d60(hkNormalTriangleShape* self, unsigned int flags) {
+extern "C" hkNormalTriangleShape* sub_141084d60(hkNormalTriangleShape* self, unsigned flags) noexcept {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

@@ -5,27 +5,12 @@
 #include <windows.h>
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 extern "C" char DAT_141820b98[];
-extern "C" DWORD DAT_14325a844;
-extern "C" void crt_global_delete();  // 141177a80
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" hkpCapsuleCapsuleAgent* sub_140c84a90(hkpCapsuleCapsuleAgent* self, char flags /* src: GUESS (high) */) {
+extern "C" hkpCapsuleCapsuleAgent* sub_140c84a90(hkpCapsuleCapsuleAgent* self, unsigned flags /* src: GUESS (high) */) throw(...) {
     *(void**)self = hkBaseObject_vftable;
-    if ((flags & 1) == 0)
-        return self;
-    if ((flags & 4) != 0) {
-        reinterpret_cast<void (*)(void*, unsigned int)>(crt_global_delete)(self, 0x20);
-        return self;
-    }
-    unsigned short w = self->memSizeAndFlags;
-    unsigned int allocSize;
-    if (w == 0xFFFF)
-        allocSize = 0x20;
-    else
-        allocSize = w;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, allocSize);
+    havok::FinishDelete(self, flags, 0x20);
     return self;
 }

@@ -85,7 +85,7 @@ __forceinline void GFree(void* p) {
 
 // Havok allocator: TlsGetValue(DAT_14325a844)+0x58 -> allocator; vtbl[1] = alloc(self,size)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern "C" unsigned DAT_14325a844;
+extern "C" unsigned long DAT_14325a844;
 namespace {
 static __forceinline void* HkA(int n) {
   void* tls = TlsGetValue(DAT_14325a844);

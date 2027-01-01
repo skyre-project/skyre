@@ -32,7 +32,7 @@ struct hkgpMesh : public hkgpAbstractMesh {
     // flat union member was: const hkgpMesh_vtbl* vtbl;                    // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char* Destruct_141151920(char flags /* src: GUESS (high) */);       // sub_141151920
+    SKD_METHOD char* Destruct_141151920(unsigned flags /* src: GUESS (high) */);       // sub_141151920
     SKD_METHOD int* fetchPositions(void*** alloc /* src: GUESS (medium) */, int index /* src: GUESS (medium) */, int removeCount /* src: GUESS (medium) */, char* src /* src: GUESS (medium) */, int insertCount /* src: GUESS (medium) */); // sub_14112e9b0
     SKD_METHOD bool isClosedManifold();                 // sub_141140160
     SKD_METHOD int countParts();                        // sub_141140b80

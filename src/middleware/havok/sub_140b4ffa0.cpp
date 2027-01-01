@@ -5,7 +5,7 @@
 
 extern "C" void hkpPrismaticConstraintData_dtor_4f880(hkpPrismaticConstraintData* self);  // 140b4f880: hkpPrismaticConstraintData::~hkpPrismaticConstraintData
 
-extern "C" hkpPrismaticConstraintData* sub_140b4ffa0(hkpPrismaticConstraintData* self, unsigned int flags) {
+extern "C" hkpPrismaticConstraintData* sub_140b4ffa0(hkpPrismaticConstraintData* self, unsigned flags) throw(...) {
     hkpPrismaticConstraintData_dtor_4f880(self);
     return havok::FreeDestroyed(self, flags);
 }

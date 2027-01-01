@@ -5,7 +5,7 @@
 
 extern "C" void hkpTriSampledHeightFieldCollection_dtor_4a430(hkpTriSampledHeightFieldCollection* self);  // 140b4a430: hkpTriSampledHeightFieldCollection::~hkpTriSampledHeightFieldCollection
 
-extern "C" hkpTriSampledHeightFieldCollection* sub_140b3f720(hkpTriSampledHeightFieldCollection* self, unsigned int flags) {
+extern "C" hkpTriSampledHeightFieldCollection* sub_140b3f720(hkpTriSampledHeightFieldCollection* self, unsigned flags) throw(...) {
     hkpTriSampledHeightFieldCollection_dtor_4a430(self);
     return havok::FreeDestroyed(self, flags);
 }

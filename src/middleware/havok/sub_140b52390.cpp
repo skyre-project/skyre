@@ -5,7 +5,7 @@
 
 extern "C" void hkpPointToPathConstraintData_dtor_73710(hkpPointToPathConstraintData* self);  // 140b73710: hkpPointToPathConstraintData::~hkpPointToPathConstraintData
 
-extern "C" hkpPointToPathConstraintData* sub_140b52390(hkpPointToPathConstraintData* self, unsigned int flags) {
+extern "C" hkpPointToPathConstraintData* sub_140b52390(hkpPointToPathConstraintData* self, unsigned flags) throw(...) {
     hkpPointToPathConstraintData_dtor_73710(self);
     return havok::FreeDestroyed(self, flags);
 }

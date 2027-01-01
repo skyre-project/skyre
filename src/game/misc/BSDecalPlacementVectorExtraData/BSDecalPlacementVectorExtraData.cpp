@@ -1,5 +1,6 @@
 // BSDecalPlacementVectorExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSDecalPlacementVectorExtraData.h
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiExtraData.h"
@@ -156,14 +157,14 @@ void BSDecalPlacementVectorExtraData::LoadBinary(NiStream* stream /* src: GUESS 
 
     NiBinaryStream* rdr = stream->iStr;  // src: GUESS (medium)
     uint32_t elemSize = 2;  // src: GUESS (medium)
-    rdr->_absoluteCurrentPos += ((uint32_t (*)(StreamReader*, void*, uint32_t, uint32_t*, uint32_t))rdr->_readFn)((StreamReader*)rdr, &this->groupCount, 2, &elemSize, 1);
+    NiStreamLoadBinary(*stream, this->groupCount);
 
     for (uint16_t i = 0; i < this->groupCount; ++i) {  // src: GUESS (high)
         Entry* e = new Entry();  // src: GUESS (medium)
         elemSize = 2;
         ((Entry**)(&this->groups))[(size_t)i] = e;
         rdr = stream->iStr;
-        rdr->_absoluteCurrentPos += ((uint32_t (*)(StreamReader*, void*, uint32_t, uint32_t*, uint32_t))rdr->_readFn)((StreamReader*)rdr, e, 2, &elemSize, 1);
+        NiStreamLoadBinary(*stream, (unsigned short*)e, 1);
 
         Entry* cur = ((Entry**)(&this->groups))[(size_t)i];  // src: GUESS (low)
         if (cur->count) {
@@ -194,16 +195,14 @@ void BSDecalPlacementVectorExtraData::SaveBinary(NiStream* stream /* src: GUESS 
     this->NiIntegerExtraData::SaveBinary(stream);
     NiBinaryStream* oStr = stream->oStr;  // src: GUESS (high) output stream of the NiStream
     int kind = 2;  // src: GUESS (low) passed by pointer to the batch call
-    int written = (((int (*)(void*, void*, unsigned int, int*, int))oStr->_writeFn))(oStr, &this->groupCount, 2, &kind, 1);  // src: GUESS (medium)
-    *(int*)&oStr->_absoluteCurrentPos += written;
+    int written;  // src: GUESS (low) passed by pointer to the batch call
+    NiStreamSaveBinary(*stream, this->groupCount);
     for (unsigned short i = 0; i < this->groupCount; ++i) {  // src: GUESS (high) loop index over element table
-        NiBinaryStream* streamA = stream->oStr;  // src: GUESS (low)
         Opaque_141000e60_elemTable* elemTable = (Opaque_141000e60_elemTable*)*(char**)((char*)this + 8 * i + 0x28);  // src: GUESS (low)
         Struct_141000e60_elem* elem = (Struct_141000e60_elem*)(&((unsigned long long*)this)[i]);  // src: GUESS (medium)
         kind = 2;
-        int written1 = (((int (*)(void*, void*, unsigned int, int*, int))streamA->_writeFn))(streamA, elemTable, 2, &kind, 1);  // src: GUESS (medium)
+        NiStreamSaveBinary(*stream, (const unsigned short*)elemTable, 1);  // src: GUESS (medium)
         kind = 4;
-        *(int*)&streamA->_absoluteCurrentPos += written1;
         NiBinaryStream* streamB = stream->oStr;  // src: GUESS (low)
         unsigned byteCount1 = 0xC * (unsigned)*(unsigned short*)elem->vectors;  // src: GUESS (low)
         int written2 = (((int (*)(void*, void*, unsigned int, int*, int))streamB->_writeFn))(streamB, &elem->vectors->unk04, byteCount1, &kind, 1);  // src: GUESS (medium)

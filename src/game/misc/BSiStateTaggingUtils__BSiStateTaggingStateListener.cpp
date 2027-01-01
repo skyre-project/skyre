@@ -4,6 +4,7 @@
 #include "types/BShkbAnimationGraph.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 struct BShkbAnimationGraph;
 
 namespace {
@@ -51,8 +52,6 @@ static_assert(sizeof(Struct_140c44d00_root) == 0x60, "Struct_140c44d00_root layo
 extern "C" long long InsertSortedRecord_ca490(BShkbAnimationGraph* p, int a, int b, unsigned long long c);  // 140bca490
 extern "C" long long BShkbAnimationGraph_RemoveVariableBinding(BShkbAnimationGraph* p, int a, int b, long long c);  // 140bca620
 extern "C" char DAT_141820b98[];
-extern "C" unsigned long DAT_14325a844;
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 
 // sub_140c44ce0  name: BSiStateTaggingUtils::BSiStateTaggingStateListener::clone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of hkbStateListener; 1 of 1 other functions with a known name in this slot have it; the LE vtable of the class too)
 // sub_140c44ce0: calls sub_140aa26b0(obj) then returns obj unchanged.
@@ -90,24 +89,9 @@ long long BSiStateTaggingUtils__BSiStateTaggingStateListener::onExitImplementati
 
 // sub_140c44f60  name: BSiStateTaggingUtils::BSiStateTaggingStateListener::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of hkBaseObject; the LE vtable of the class has the same number of slots and this function there; 605 of 608 other sourced functions in this slot have the name)
 // hkBaseObject scalar deleting dtor: set vptr, then free via sub_141177a80 or the TLS allocator's vfunc+0x10.
-BSiStateTaggingUtils__BSiStateTaggingStateListener* BSiStateTaggingUtils__BSiStateTaggingStateListener::Destruct_140c44f60(char flags /* src: GUESS (medium) */) {
+BSiStateTaggingUtils__BSiStateTaggingStateListener* BSiStateTaggingUtils__BSiStateTaggingStateListener::Destruct_140c44f60(unsigned flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140c44f60);
-    try {
-        *(void**)this = hkBaseObject_vftable;
-        if ((flags & 1) == 0)
-            return this;  // src: GUESS (low)
-        if ((flags & 4) != 0) {
-            // Flag 4 frees with a fixed 0x18-byte size.
-            crt_global_delete(this, 0x18);
-            return this;  // src: GUESS (low)
-        }
-        unsigned short sizeField = this->memSizeAndFlags;  // src: GUESS (medium)
-        // 0xFFFF is a sentinel meaning the default 0x18-byte size.
-        unsigned int size = (sizeField == 0xFFFF) ? 0x18u : (unsigned int)sizeField;  // src: GUESS (medium)
-        char* allocator = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium)
-        (*(void (**)(void*, void*, unsigned int))(*(char**)allocator + 0x10))(allocator, this, size);
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = hkBaseObject_vftable;
+    havok::FinishDelete(this, flags, 0x18);
+    return this;
 }

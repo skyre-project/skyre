@@ -5,7 +5,7 @@
 
 extern "C" void hkVersionPatchManager_dtor_72a30(hkVersionPatchManager* self);  // 140c72a30: hkVersionPatchManager::~hkVersionPatchManager
 
-extern "C" hkVersionPatchManager* sub_140c74620(hkVersionPatchManager* self, unsigned int flags) {
+extern "C" hkVersionPatchManager* sub_140c74620(hkVersionPatchManager* self, unsigned flags) throw(...) {
     hkVersionPatchManager_dtor_72a30(self);
     return havok::FreeDestroyed(self, flags);
 }

@@ -4,29 +4,13 @@
 #include <windows.h>
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" char DAT_141820b98[];
-extern "C" unsigned long DAT_14325a844;
-extern "C" void crt_global_delete();  // 141177a80
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_140c31bd0(hkpMapPointsToSubShapeContactMgr* contactMgr /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+extern "C" void* sub_140c31bd0(hkpMapPointsToSubShapeContactMgr* contactMgr /* src: GUESS (medium) */, unsigned deleteFlags /* src: GUESS (medium) */) throw(...) {
     (*(void**)contactMgr) = hkBaseObject_vftable;
-    if ((deleteFlags & 1) == 0)
-        return contactMgr;
-    if ((deleteFlags & 4) != 0) {
-        ((void (*)(void*, int))crt_global_delete)(contactMgr, 0x28);
-        return contactMgr;
-    } else {
-        unsigned short w = contactMgr->unk08;
-        unsigned int blockBytes;
-        if (w == 0xFFFF)
-            blockBytes = 0x28;
-        else
-            blockBytes = w;
-        hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        hkMemoryAllocator* obj = (hkMemoryAllocator*)(void*)Value->heap;
-        obj->blockFree(contactMgr, blockBytes);
-        return contactMgr;
-    }
+    havok::FinishDelete(contactMgr, deleteFlags, 0x28);
+    return contactMgr;
 }

@@ -6,6 +6,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
 #include "types/NiMultiTargetTransformController.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include <stdint.h>
@@ -213,11 +214,7 @@ NiMultiTargetTransformController* NiMultiTargetTransformController::CreateClone(
 void NiMultiTargetTransformController::LoadBinary(NiStream* stream) {
     SKD_FN(140f5d7a0);
     NiInterpController_LoadBinary((__int64)this, (__int64)stream);
-    NiBinaryStream* istr = stream->iStr;  // src: GUESS (medium) (binary stream handle taken from stream->iStr)
-    unsigned compSize = 2;  // src: GUESS (medium) (element size passed to the stream read callback)
-    // read callback lives in the stream's _readFn slot (+0x10)
-    istr->_absoluteCurrentPos += ((unsigned (*)(NiBinaryStream*, char*, unsigned, unsigned*, unsigned))istr->_readFn)(
-        istr, (char*)&this->numInterps, 2, &compSize, 1);
+    NiStreamLoadBinary(*stream, this->numInterps);
     this->AllocateStorage(this->numInterps);
     for (unsigned short i = 0; i < this->numInterps; ++i) {  // src: GUESS (high) (loop over numInterps)
         NiObject* link = (NiObject*)NiStream_ResolveLinkID(stream);  // src: GUESS (medium) (link value read per target) [retyped link -> NiObject: GUESS (confidence: medium), read off the code]
@@ -230,13 +227,9 @@ void NiMultiTargetTransformController::LoadBinary(NiStream* stream) {
 // sub_140f5d860: init call, indirect dispatch on a2[0x54] with adjust of its +8 counter, then loop calling a2 vslot 0x60 per entry of a1[0x50].
 void NiMultiTargetTransformController::SaveBinary_140f5d860(NiStream* stream) {
     SKD_FN(140f5d860);
-    int elemBytes = 2;  // src: GUESS (low) passed by pointer as a count/flags argument
     NiInterpController_SaveBinary((char*)this, (void**)stream);
     // stream->oStr (0x2A0) is the output stream object used for the dispatch below
-    NiBinaryStream* outStream = stream->oStr;  // src: GUESS (medium) oStr at 0x2A0
-    long long result = ((long long (*)(void*, void*, int, int*, int))outStream->_writeFn)(outStream, &this->numInterps, 2, &elemBytes, 1);
-    // bump the stream's +8 counter by the value returned above
-    *(int*)&outStream->_absoluteCurrentPos += (int)result;
+    NiStreamSaveBinary(*stream, this->numInterps);
     for (unsigned short i = 0; i < this->numInterps; ++i) {
         void** arr = (void**)this->targets;
         stream->SaveLinkID((NiObject*)(arr[i]));

@@ -132,8 +132,8 @@ struct NiBlendFloatInterpolator : public NiBlendInterpolator {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* CreateClone(char* cloning /* src: GUESS (medium) */);           // sub_140f686d0
-    SKD_METHOD int LoadBinary_140f687e0(NiStream* stream /* src: GUESS (medium) */); // sub_140f687e0
-    SKD_METHOD int SaveBinary_140f68860(NiStream* kStream /* name src: FO4_PDB */); // sub_140f68860
+    SKD_METHOD void LoadBinary_140f687e0(NiStream* stream /* src: GUESS (medium) */); // sub_140f687e0
+    SKD_METHOD void SaveBinary_140f68860(NiStream* kStream /* name src: FO4_PDB */); // sub_140f68860
     __declspec(noinline) NiBlendFloatInterpolator* Construct_140f689d0(char flag /* src: GUESS (low) */, float value /* src: GUESS (low) */, unsigned char flags /* src: GUESS (low) */) throw(...); // sub_140f689d0
     SKD_METHOD char Update(float time /* src: GUESS (medium) */, NiObjectNET* interpTarget /* src: GUESS (low) */, float* out /* src: GUESS (medium) output value */); // sub_140f68a10
     SKD_METHOD NiBlendFloatInterpolator* Construct_140f68be0(); // sub_140f68be0

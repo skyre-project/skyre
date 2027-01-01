@@ -3,7 +3,7 @@
 #include "types/hkpMoppAssembler.h"
 #include "havok_object.h"
 
-extern "C" hkpMoppAssembler* sub_14112e880(hkpMoppAssembler* self, unsigned int flags) {
+extern "C" hkpMoppAssembler* sub_14112e880(hkpMoppAssembler* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

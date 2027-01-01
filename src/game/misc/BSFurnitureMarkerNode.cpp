@@ -1,6 +1,7 @@
 // BSFurnitureMarkerNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSFurnitureMarkerNode.h
 #include "types/Struct_140ff1660.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiExtraData.h"
 #include "types/BSFurnitureMarkerNode.h"
@@ -166,12 +167,9 @@ typedef void (*VoidArg)(void*);
 long long BSFurnitureMarkerNode::LoadBinary_140ff0fd0(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140ff0fd0);
     unsigned count;  // src: GUESS (medium)
-    int ioSize;  // src: GUESS (medium)
     unsigned ret;  // src: GUESS (medium)
     this->NiExtraData::LoadBinary(stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
-    ioSize = 4;
-    *(int*)&binStream->_absoluteCurrentPos += ((int (*)(char*, unsigned*, unsigned, int*, int))binStream->_readFn)((char*)binStream, &count, 4, &ioSize, 1);
+    NiStreamLoadBinary(*stream, count);
     ret = count;
     if (!count)
         return ret;  // src: GUESS (low)
@@ -206,13 +204,8 @@ long long BSFurnitureMarkerNode::LoadBinary_140ff0fd0(NiStream* stream /* src: G
     if (ret) {
         do {
             ReadNiPoint3((char*)pos, stream);
-            NiBinaryStream* readVtbl = stream->iStr;  // src: GUESS (medium)
-            ioSize = 4;
-            int bytesRead = ((int (*)(char*, void*, unsigned, int*, int))readVtbl->_readFn)((char*)readVtbl, &fieldF, 4, &ioSize, 1);  // src: GUESS (medium)
-            ioSize = 4;
-            *(int*)&readVtbl->_absoluteCurrentPos += bytesRead;
-            NiBinaryStream* readVtbl2 = stream->iStr;  // src: GUESS (medium)
-            *(int*)&readVtbl2->_absoluteCurrentPos += ((int (*)(char*, int*, unsigned, int*, int))readVtbl2->_readFn)((char*)readVtbl2, &fieldI, 4, &ioSize, 1);
+            NiStreamLoadBinary(*stream, fieldF);  // src: GUESS (medium)
+            NiStreamLoadBinary(*stream, fieldI);
             size_t recOff = 5 * (size_t)i;  // src: GUESS (medium)
             i = i + 1;
             float* records = (float*)markersBase->unk00;  // src: GUESS (medium)
@@ -231,22 +224,13 @@ long long BSFurnitureMarkerNode::LoadBinary_140ff0fd0(NiStream* stream /* src: G
 void BSFurnitureMarkerNode::SaveBinary(NiStream* stream) {
     SKD_FN(140ff11c0);
     this->NiExtraData::SaveBinary(stream);
-    NiBinaryStream* ioStream = stream->oStr;  // src: GUESS (medium) binary stream from oStr
     unsigned int count = this->markersSize;  // src: GUESS (high) marker count, written first
-    int size = 4;  // src: GUESS (medium) in/out byte count for the write call
-    int result = ((int (*)(char*, unsigned int*, unsigned int, int*, int))(*(char**)&ioStream->_writeFn))((char*)ioStream, &count, 4, &size, 1);
-    *(int*)&ioStream->_absoluteCurrentPos += result;
+    NiStreamSaveBinary(*stream, count);
     for (unsigned int i = 0; i < count; i++) {  // src: GUESS (high) loop index over markers
         Struct_140ff11c0_marker* marker = (Struct_140ff11c0_marker*)((char*)this->markers.unk00 + 0x14 * i);  // src: GUESS (medium) current marker entry, 0x14 bytes each
         NiPoint3_SaveBinary((char*)marker, stream);
-        NiBinaryStream* ioStreamLoop = stream->oStr;  // src: GUESS (medium) binary stream for field 0xC
-        size = 4;
-        int written = ((int (*)(char*, char*, unsigned int, int*, int))(*(char**)&ioStreamLoop->_writeFn))((char*)ioStreamLoop, (char*)&marker->heading, 4, &size, 1);  // src: GUESS (medium) written byte count
-        size = 4;
-        *(int*)&ioStreamLoop->_absoluteCurrentPos += written;
-        NiBinaryStream* ioStreamTail = stream->oStr;  // src: GUESS (medium) binary stream for field 0x10
-        result = ((int (*)(char*, char*, unsigned int, int*, int))(*(char**)&ioStreamTail->_writeFn))((char*)ioStreamTail, (char*)&marker->unk10, 4, &size, 1);
-        *(int*)&ioStreamTail->_absoluteCurrentPos += result;
+        NiStreamSaveBinary(*stream, marker->heading);  // src: GUESS (medium) written byte count
+        NiStreamSaveBinary(*stream, (const unsigned int*)(&marker->unk10), 1);
     }
     return;
 }

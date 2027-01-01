@@ -5,6 +5,7 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_140c8b620_g: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -28,13 +29,11 @@ struct Struct_140c8b620_a1 {
 static_assert(sizeof(Struct_140c8b620_a1) == 0x30, "Struct_140c8b620_a1 layout");
 }
 
-extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
-extern "C" DWORD DAT_14325a844;
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" char* sub_140c8b620(Struct_140c8b620_a1* self, char flags) {
+extern "C" char* sub_140c8b620(Struct_140c8b620_a1* self, unsigned flags) throw(...) {
     int unk2C = self->capacityAndFlags;
     self->entryCount = 0;
     if (unk2C >= 0) {
@@ -45,16 +44,6 @@ extern "C" char* sub_140c8b620(Struct_140c8b620_a1* self, char flags) {
     self->entries = 0;
     self->capacityAndFlags = 0x80000000;
     self->vtbl = hkBaseObject_vftable;
-    if ((flags & 1) == 0)
-        return (char*)self;
-    if ((flags & 4) != 0) {
-        ((void (*)(char*, unsigned int))crt_global_delete)((char*)self, 0x30);
-        return (char*)self;
-    }
-    unsigned short unk08 = self->memSize;
-    unsigned int allocSize = (unk08 == 0xFFFF) ? 0x30u : (unsigned int)unk08;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, allocSize);
+    havok::FinishDelete(self, flags, 0x30);
     return (char*)self;
 }

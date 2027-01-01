@@ -1,14 +1,13 @@
 // name: bnet::OwnedPointer::OwnedPointer_WithDeleter_141309f80  // src: GUESS (confidence: high) (takes the object of another pointer over and stores the given deleter)
-// sub_141309f80: move *source into a1[0], zero *source, store deleter in a1[1], return a1 (EH-frame leaf)
-#include <windows.h>
-extern "C" long long* sub_141309f80(long long* self, long long* source /* src: GUESS (high) */, long long deleter /* src: GUESS (high) */) {
-    try {
-        long long v = *source;
-        *source = 0;
-        *self = v;
-        self[1] = deleter;
-    } catch (...) {
-        throw;
-    }
+// sub_141309f80: an owned pointer takes the object over from a plain pointer and keeps the deleter that goes with it.
+#include "bnet_callback.h"
+
+extern "C" bnet::OwnedPointer* sub_141309f80(bnet::OwnedPointer* self, void** source, void (*deleter)(void*)) noexcept {
+    bnet::TemporaryPointer taken;
+    taken.object = *source;
+    taken.deleter = nullptr;
+    *source = nullptr;
+    self->object = taken.object;
+    self->deleter = deleter;
     return self;
 }

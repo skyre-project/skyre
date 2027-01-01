@@ -98,7 +98,7 @@ struct StructArrayImplementation__Object {
     unsigned char _pad_1C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD StructArrayImplementation* Destruct_140c5e0e0(char flags /* src: GUESS (medium) */); // sub_140c5e0e0
+    SKD_METHOD StructArrayImplementation* Destruct_140c5e0e0(unsigned flags /* src: GUESS (medium) */); // sub_140c5e0e0
     SKD_METHOD long long GetElement(void* handle /* name src: FO4_PDB */); // sub_140c5f610
     SKD_METHOD void* SetValueForKey(Opaque_140c5f6c0_value* value /* src: GUESS (low) */, void* key /* src: GUESS (low) */); // sub_140c5f6c0
     SKD_METHOD long long GetValueForKey(void* key /* src: GUESS (low) */); // sub_140c5f730

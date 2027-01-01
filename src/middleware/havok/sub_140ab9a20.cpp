@@ -4,24 +4,12 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 extern "C" void hkTrackerScanSnapshot_dtor_b9340(hkTrackerScanSnapshot*);  // 140ab9340
-extern "C" void crt_global_delete();  // 141177a80
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern "C" unsigned int DAT_14325a844;
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" hkTrackerScanSnapshot* sub_140ab9a20(hkTrackerScanSnapshot* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+extern "C" hkTrackerScanSnapshot* sub_140ab9a20(hkTrackerScanSnapshot* self /* src: GUESS (high) */, unsigned flags /* src: GUESS (high) */) throw(...) {
     hkTrackerScanSnapshot_dtor_b9340(self);
-    if (!(flags & 1))
-        return self;
-    if (flags & 4) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x118);
-        return self;
-    }
-    unsigned short v = self->memSizeAndFlags;
-    unsigned int allocSize = (v == 0xFFFF) ? 0x118u : (unsigned int)v;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, allocSize);
+    havok::FinishDelete(self, flags, 0x118);
     return self;
 }
