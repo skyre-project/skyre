@@ -1,82 +1,17 @@
 // name: BSScatterTable::Clear  // src: GUESS (confidence: medium) (walks 24-byte keyed entries, frees bucket buffer via MemoryManager, zeroes count; called from a dest)
-// sub_14017bae0: clears a scatter table, destroying occupied 24-byte entries and freeing the bucket buffer via MemoryManager
-#include "types/MemoryManager.h"
-#include <stdint.h>
-#include <stddef.h>
-#include <new>
-#include "global_names.h"  // global names
+// Empties the map and frees its array.
+#include "hash_map.h"
 
-struct MemoryManager;
+extern "C" void sub_14017eeb0(void* key, void* value) throw(...);
 
-extern "C" void EmptyFunction_7eeb0(void*, void*);  // 14017eeb0
-
-
-namespace {
-
-struct Entry {
-    uint32_t key;
-    uint32_t pad;
-    uint64_t val;
-    void* next;
-};
-
-#pragma pack(push, 4)
-struct Table {
-    uint32_t pad0;
-    uint64_t capAndFree;
-    uint32_t used;
-    uint64_t pad10;
-    uint64_t pad18;
-    Entry* entries;
-};
-#pragma pack(pop)
-
-struct ItemScope {
-    uint32_t k;
-    Entry* e;
-    __forceinline ItemScope(Entry* ent) : k(ent->key), e(ent) {
-        reinterpret_cast<void (*)(uint32_t*, uint64_t*)>(&EmptyFunction_7eeb0)(&k, &ent->val);
-    }
-    __forceinline ~ItemScope() {
-        e->next = nullptr;
-    }
-};
-
-struct FreeScope {
-    void* p;
-    __forceinline ~FreeScope() {
-        MemoryManager::Instance().Deallocate(p, false);
-    }
-};
-
-__forceinline void ClearImpl(Table* self) noexcept {
-    Entry* p = self->entries;
-    if (p) {
-        uint32_t count = self->capAndFree;
-        if (count) {
-            do {
-                --count;
-                if (p->next) {
-                    ItemScope scope(p);
-                }
-                ++p;
-            } while (count);
-            p = self->entries;
-        }
-        {
-            FreeScope f{p};
-        }
-        self->capAndFree = 0;
-        self->entries = nullptr;
-        self->used = 0;
-    } else {
-        self->capAndFree = 0;
-        self->used = 0;
-    }
+// The function takes a copy of the key.
+static __forceinline void DestroyEntry(void* key, void* value) {
+    uint32_t copy = *static_cast<uint32_t*>(key);
+    sub_14017eeb0(&copy, value);
 }
 
-}  // namespace
+typedef hash_map::HeapTable<uint32_t, uint64_t> Map;
 
-extern "C" void sub_14017bae0(void* table /* src: GUESS (medium) */) {
-    ClearImpl(static_cast<Table*>(table));
+extern "C" void sub_14017bae0(Map* map) noexcept {
+    map->Clear<DestroyEntry>(true);
 }

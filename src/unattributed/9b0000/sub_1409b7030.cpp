@@ -1,53 +1,20 @@
 // name: BSTScatterTable::Clear  // src: GUESS (confidence: low) (walks 0x18-byte entries calling per-entry release, frees the array via MemoryManager::Deallocate, ze)
-// sub_1409b7030: release entry array of a1 (per-entry callbacks), reset table state.
-#include "types/_nested.h"
-#include "types/MemoryManager.h"
-#include "global_names.h"  // global names
+// Empties the map and frees its array.
+#include "hash_map.h"
+
+extern "C" void sub_1409b7ac0(void* key, void* value) throw(...);
+extern "C" void sub_1409b8f50(void* object);
 
 namespace {
-// Struct_1409b7030_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409b7030_entry {
-    unsigned char _pad_0[0x8];
-    void* mappedItem;                        // 08  src: GUESS (low)
-    void* next;                        // 10  src: GUESS (medium)
+// The value of the map. src: SHAPE (class not known)
+struct Value {
+    void* object;
+    __forceinline ~Value() { sub_1409b8f50(object); }
 };
-static_assert(sizeof(Struct_1409b7030_entry) == 0x18, "Struct_1409b7030_entry layout");
-}
+}  // namespace
 
-namespace {
-// Struct_1409b7030_table: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409b7030_table {
-    unsigned char _pad_0[0x4];
-    unsigned char capacityAndFree[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1409b7030_table) == 0x8, "Struct_1409b7030_table layout");
-}
-extern "C" void EmptyFunction_b7ac0(void*, void*);  // 1409b7ac0
-extern "C" long long BSTSmartPointerIntrusiveRefCount_Release(void* p);  // 1409b8f50
+typedef hash_map::HeapTable<uint64_t, Value> Map;
 
-extern "C" void sub_1409b7030(clib::BSTScatterTableBody* table /* src: GUESS (medium) */) noexcept {
-    Struct_1409b7030_entry* entry = (Struct_1409b7030_entry*)table->entries;  // src: GUESS (medium) entry array base
-    if (entry) {
-        int remaining = table->capacity;  // src: GUESS (medium) entry count
-        if (remaining) {
-            do {
-                --remaining;
-                if (entry->next) {
-                    EmptyFunction_b7ac0(entry, &entry->mappedItem);
-                    entry->next = 0;
-                    BSTSmartPointerIntrusiveRefCount_Release(entry->mappedItem);
-                }
-                ++entry;
-            } while (remaining);
-            entry = (Struct_1409b7030_entry*)table->entries;
-        }
-        // one-time init guard for the memory manager before freeing
-        MemoryManager::Instance().Deallocate(entry, 0);
-        *(unsigned long long*)((Struct_1409b7030_table*)table)->capacityAndFree = 0;
-        table->entries = 0;
-        table->good = 0;
-    } else {
-        *(unsigned long long*)((Struct_1409b7030_table*)table)->capacityAndFree = 0;
-        table->good = 0;
-    }
+extern "C" void sub_1409b7030(Map* map) noexcept {
+    map->Clear<sub_1409b7ac0>(true);
 }

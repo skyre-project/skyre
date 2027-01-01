@@ -1,80 +1,31 @@
 // name: BSScatterTable::Clear  // src: GUESS (confidence: medium) (destroys live entries, frees the array via MemoryManager::Deallocate, resets size, freeCount and las)
-// sub_1402a2c10: clears and frees a 0x18-stride scatter table of refcounted entries
-#include "types/MemoryManager.h"
-#include "ref_release.h"
-#include <intrin.h>
-#include <stdint.h>
-#include <new>
-#include "global_names.h"  // global names
+// Empties the map and frees its array.
+#include "hash_map.h"
 
-struct MemoryManager;
-
-extern "C" void EmptyFunction_a2d60(void* entry, void* valuePtr);  // 1402a2d60
-
+extern "C" void sub_1402a2d60(void* key, void* value) throw(...);
 
 namespace {
-
-struct RefObj {
-    void (**vtbl)(RefObj*, unsigned int);
-    volatile long refCount;
-};
-
-struct PtrHolder {
-    RefObj* ptr;
-    ~PtrHolder() noexcept {
-        RefObj* p = ptr;
-        if (p) {
-            refs::Release((refs::CountedObject*)p);
-        }
+// The objects in the map. Only their reference count is known.
+// src: SHAPE (class not known)
+struct Object {
+    virtual ~Object();
+    volatile long references;
+    __forceinline void AddRef() { _InterlockedIncrement(&references); }
+    // of its own, as in the original: the count goes through a variable
+    __forceinline unsigned DecRefCount() {
+        const unsigned count = _InterlockedDecrement(&references);
+        return count;
+    }
+    __forceinline void Release() {
+        const unsigned count = DecRefCount();
+        if (!count)
+            delete this;
     }
 };
-
-struct Entry {
-    uint64_t pad0;
-    PtrHolder val;
-    void* next;
-
-    ~Entry() noexcept {
-        EmptyFunction_a2d60(this, &val);
-        next = nullptr;
-    }
-};
-
-struct Table {
-    uint32_t pad0;
-    uint32_t size;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    uint64_t pad10;
-    uint64_t pad18;
-    Entry* entries;
-};
-
-__forceinline void FreeEntries(void* p) noexcept {
-    MemoryManager::Instance().Deallocate(p, false);
-}
-
 }  // namespace
 
-extern "C" void sub_1402a2c10(Table* self) {
-    Entry* p = self->entries;
-    if (p) {
-        uint32_t count = self->size;
-        if (count) {
-            do {
-                --count;
-                if (p->next) {
-                    p->Entry::~Entry();
-                }
-                ++p;
-            } while (count);
-        }
-        FreeEntries(self->entries);
-        *reinterpret_cast<uint64_t*>(&self->size) = 0;
-        self->entries = nullptr;
-        self->lastFree = 0;
-    } else {
-        *reinterpret_cast<uint64_t*>(&self->size) = 0;
-        self->lastFree = 0;
-    }
+typedef hash_map::HeapTable<uint64_t, hash_map::Ref<Object>> Map;
+
+extern "C" void sub_1402a2c10(Map* map) noexcept {
+    map->Clear<sub_1402a2d60>(true);
 }

@@ -1,63 +1,32 @@
 // name: bhkRagdollController::ClearEntries  // src: GUESS (confidence: medium) (loops 0x18-byte entries releasing refcounted ptr at +8, frees array via MemoryManager::Deallocate, z)
-// Teardown of an array of 0x18-byte entries (refcounted ptr at +8), then reset of the owner's array fields.
-#include "types/MemoryManager.h"
-#include "types/NiRefObject.h"
-#include <windows.h>
-#include <intrin.h>
-#include "global_names.h"  // global names
+// Empties the map and frees its array.
+#include "hash_map.h"
+
+extern "C" void sub_14107ba80(void* key, void* value) throw(...);
 
 namespace {
-// Struct_14107a820_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14107a820_entry {
-    unsigned char _pad_0[0x8];
-    char* mappedValue;                        // 08  src: GUESS (medium)
-    void* nextInChain;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14107a820_entry) == 0x18, "Struct_14107a820_entry layout");
-}
-
-namespace {
-// Struct_14107a820_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14107a820_self {
-    unsigned char _pad_0[0x4];
-    int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x4];
-    int freeCount;  // 0C  src: GUESS (low)
-    unsigned char _pad_10[0x10];
-    void* entries;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14107a820_self) == 0x28, "Struct_14107a820_self layout");
-}
-
-extern "C" void EmptyFunction_7ba80(void*, void*);  // 14107ba80
-
-extern "C" void sub_14107a820(Struct_14107a820_self* self /* src: GUESS (medium) */) {
-    Struct_14107a820_entry* entry = (Struct_14107a820_entry*)self->entries;  // src: GUESS (medium)
-    if (entry) {
-        int remaining = self->capacity;  // src: GUESS (medium)
-        if (remaining) {
-            do {
-                --remaining;
-                if (entry->nextInChain) {
-                    EmptyFunction_7ba80(entry, &entry->mappedValue);
-                    entry->nextInChain = 0;
-                    NiRefObject* refObj = (NiRefObject*)entry->mappedValue;  // src: GUESS (medium)
-                    if (refObj) {
-                        // Drop the refcount; free the object when this was the last reference.
-                        if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
-                            refObj->DeleteThis();
-                    }
-                }
-                ++entry;
-            } while (remaining);
-            entry = (Struct_14107a820_entry*)self->entries;
-        }
-        MemoryManager::Instance().Deallocate(entry, false);
-        *(long long*)&self->capacity = 0;
-        self->entries = 0;
-        self->freeCount = 0;
-    } else {
-        *(long long*)&self->capacity = 0;
-        self->freeCount = 0;
+// The objects in the map. Only their reference count is known.
+// src: SHAPE (class not known)
+struct Object {
+    virtual ~Object();
+    virtual void DeleteThis();
+    volatile long references;
+    __forceinline void AddRef() { _InterlockedIncrement(&references); }
+    // of its own, as in the original: the count goes through a variable
+    __forceinline unsigned DecRefCount() {
+        const unsigned count = _InterlockedDecrement(&references);
+        return count;
     }
+    __forceinline void Release() {
+        const unsigned count = DecRefCount();
+        if (!count)
+            DeleteThis();
+    }
+};
+}  // namespace
+
+typedef hash_map::HeapTable<uint64_t, hash_map::NiRef<Object>> Map;
+
+extern "C" void sub_14107a820(Map* map) noexcept {
+    map->Clear<sub_14107ba80>(true);
 }

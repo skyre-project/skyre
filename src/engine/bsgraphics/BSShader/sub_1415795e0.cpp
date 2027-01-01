@@ -1,49 +1,18 @@
 // name: BSShader::ClearEntries  // src: GUESS (confidence: low) (walks pointer-pair list at +0x20, releases each node, frees buffer via MemoryManager::Deallocate, ze)
-// sub_1415795e0: cloned from sub_141579510 (same instruction shape; address references re-pointed by shapeclone.py)
-// Clears a pooled pointer-pair list at this+0x20 (count at +4, cap at +0xC) and releases it via the MM allocator.
-#include "types/MemoryManager.h"
-#include "types/BSShader.h"
-#include "global_names.h"  // global names
+// Empties the map and frees its array.
+#include "hash_map.h"
 
-namespace {
-// Struct_1415795e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415795e0_self {
-    unsigned char _pad_0[0x4];
-    int capacity;  // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415795e0_self) == 0x8, "Struct_1415795e0_self layout");
+extern "C" void sub_1415797e0(void* key, void* value) throw(...);
+
+// The key is a pointer to an object that begins with its id; the function takes a copy of the id and of the pointer.
+static __forceinline void DestroyEntry(void* key, void*) {
+    unsigned* pointer = *static_cast<unsigned**>(key);
+    unsigned id = *pointer;
+    sub_1415797e0(&id, &pointer);
 }
 
-// sub_140cde6a0 = MemoryManager::Deallocate, sub_140cde810 = MemoryManager::OneTimeInit
-extern "C" void EmptyFunction_797e0(void*, void*);  // 1415797e0
+typedef hash_map::HeapTable<uint64_t, hash_map::Nothing> Map;
 
-extern "C" void sub_1415795e0(BSShader* self /* src: GUESS (high) */) {
-    try {
-        int** entries = *(int***)&self->shaderType;  // src: GUESS (medium) pooled pair list
-        if (!entries) {
-            *(long long*)&((Struct_1415795e0_self*)self)->capacity = 0;
-            *(uint32_t*)&self->unk0C = 0;
-            return;
-        }
-        int remaining = ((Struct_1415795e0_self*)self)->capacity;  // src: GUESS (medium) element count
-        if (remaining) {
-            do {
-                --remaining;
-                if (entries[1]) {
-                    int* node = *entries;  // src: GUESS (low)
-                    int value = *node;  // src: GUESS (low)
-                    reinterpret_cast<void (*)(int*, int**)>(&EmptyFunction_797e0)(&value, &node);
-                    entries[1] = nullptr;
-                }
-                entries += 2;
-            } while (remaining);
-            entries = *(int***)&self->shaderType;
-        }
-        MemoryManager::Instance().Deallocate(entries, false);
-        *(long long*)&((Struct_1415795e0_self*)self)->capacity = 0;
-        *(long long*)&self->shaderType = 0;
-        *(uint32_t*)&self->unk0C = 0;
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1415795e0(Map* map) noexcept {
+    map->Clear<DestroyEntry>(true);
 }
