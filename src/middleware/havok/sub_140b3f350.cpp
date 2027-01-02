@@ -1,6 +1,7 @@
 // name: hkpTriSampledHeightFieldCollection_finishLoadedObject  // src: HAVOK_SDK (the class name; hkTypeInfo record, its finish function)
 // sub_140b3f350: finishes a hkpTriSampledHeightFieldCollection read from a file: the vtables of the shape and of its
 // hkpShapeContainer part, and when finishing the collection shape type and the kind of collection (base class's, then its own).
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_finish_object.h"
 #include "types/hkpShapeCollection.h"
 #include "global_names.h"

@@ -1,5 +1,6 @@
 // name: hkbEventsFromRangeModifier::hkbEventsFromRangeModifier  // src: LE_MAP (??0hkbEventsFromRangeModifier@@AAE@ABV0@@Z, matched by the vtables it references: hkbEventsFromRangeModifier,hkbModifier)
 // hkbEventsFromRangeModifier copy constructor (sub_140b09fc0): base copy, byte at +0x48, addref ptr at +0x58, init tail fields.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkbEventsFromRangeModifier.h"
 #include <windows.h>
 #include <stdint.h>

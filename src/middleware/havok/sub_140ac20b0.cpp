@@ -1,6 +1,7 @@
 // name: hkMemoryTracker::findTypeDefinition  // src: HAVOK_SDK (called from a matched function 0.852, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkMemoryTracker::TypeDefinition const * hkMemoryTracker::findTypeDefinition(hkSubString const &))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ac20b0: copy a [a2] string range into TLS bump storage, call vfunc+0x28 on it, then release the bump.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkMemoryRouter.h"
 #include "types/hkSubString.h"
 #include "types/hkMemoryTracker.h"

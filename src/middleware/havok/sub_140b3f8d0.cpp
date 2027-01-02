@@ -1,5 +1,6 @@
 // name: hkpCollisionFilterList::hkpCollisionFilterList_140b3f8d0  // src: EXE (constructor, RTTI: sets the vtable of hkpCollisionFilterList)
 // sub_140b3f8d0: hkpCollisionFilterList-style ctor; base ctor, five vtable stores, zeroed tail fields, returns this.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpCollisionFilterList.h"
 #include "types/hkpShapeCollectionFilter.h"
 #include "types/hkpRayShapeCollectionFilter.h"

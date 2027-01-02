@@ -1,5 +1,6 @@
 // name: hkMotionState::initMotionState  // src: GUESS (confidence: medium) (sets transform, both ends of the swept transform and the turn angle from a position and a rotation)
 // Puts a body at rest at a position: the motion's start and end are the same.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_simd.h"
 #include "types/hkMotionState.h"
 

@@ -1,6 +1,7 @@
 // name: hkbAttachmentManager::insert  // src: HAVOK_SDK (declared in hkbAttachmentManager.h; adds the instance so that parents come before their children)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140afc410: conditional swap-in over a pointer array, grow if full, append object, return data ptr.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <stdint.h>
 #include "global_names.h"  // global names
 

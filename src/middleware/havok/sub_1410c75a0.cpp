@@ -1,5 +1,6 @@
 // name: CheckConstraintType  // src: GUESS (confidence: high) (what the code does, for hkaRagdollUtils)
 // Can this constraint be used in a ragdoll?
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_constraint_pivots.h"
 
 extern "C" bool sub_1410c75a0(const hkpConstraintInstance* constraint, bool warn) {

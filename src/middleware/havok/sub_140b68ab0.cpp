@@ -1,5 +1,6 @@
 // name: hkpEntityCallbackUtil::fireContactPointAddedInternal  // src: HAVOK_SDK (called from a matched function 0.764; the same declaration in the 2010.2.0-r1 x86 libraries; declared static void hkpEntityCallbackUtil::fireContactPointAddedInternal(hkpEntity *,hkpContactPointAddedEvent &))
 // Tells the contact listeners of an entity about a new contact point.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_listeners.h"
 #include "types/hkpContactPointAddedEvent.h"
 #include "types/hkpEntity.h"

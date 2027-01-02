@@ -1,6 +1,7 @@
 // name: hkScanReportUtil::appendBlocksWithTypeIndex  // src: HAVOK_SDK (similar code, object vote 0.833, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared static void hkScanReportUtil::appendBlocksWithTypeIndex(hkTrackerScanSnapshot const *,hkPointerMap<hkTrackerTypeTreeNode const *,int,hkContainerHeapAllocator> const &,hkArray<hkTrackerScanSnapshot::Block const *,hkContainerHeapAllocator> &))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Scans a pointer array at a1 and appends entries whose key passes sub_140aa6700 against a2 into the growable array a3.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkTrackerScanSnapshot.h"
 #include "types/_hk.h"
 #include "types/_nested.h"

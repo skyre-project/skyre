@@ -1,5 +1,6 @@
 // name: hkTrackerTypeTreeParser::_calcBuiltInType  // src: LE_MAP (?_calcBuiltInType@hkTrackerTypeTreeParser@@KA?AW4Type@hkTrackerTypeTreeNode@@ABUhkSubString@@@Z, matched by unique string "hkFloat32")
 // sub_140aba100: Havok type-name token matcher
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <stdint.h>
 
 extern "C" char* hkSubString_equals_bb490(void* self, char* out, const char* str);  // 140abb490

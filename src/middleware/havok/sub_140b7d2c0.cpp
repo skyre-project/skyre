@@ -1,4 +1,5 @@
 // name: hkpSimpleConstraintContactMgr::~hkpSimpleConstraintContactMgr  // src: HAVOK_SDK (between matched neighbours of the same object 0.940, 3 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkpSimpleConstraintContactMgr::~hkpSimpleConstraintContactMgr(void))
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "global_names.h"  // global names
 
 namespace {

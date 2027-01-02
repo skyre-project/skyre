@@ -1,6 +1,7 @@
 // name: hkbGeneratorOutputUtils::overlayPaletteTrack  // src: FO4_PDB (hkbGeneratorOutputUtils::overlayPaletteTrack, grow rv6 G1)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140aec1b0: TLS bump-allocate (size from *a1 scaled by 4, 128-aligned), copy 16 bytes from a2, call sub_140aedb80, then commit/rollback allocation.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkMemoryRouter.h"
 #include <windows.h>
 #include <intrin.h>

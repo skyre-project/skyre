@@ -1,6 +1,7 @@
 // name: hkpConstraintUtils_CollectConstraintsOfEntity  // src: GUESS (confidence: medium) (for every constraint that has the entity adds the other entity to one array and the constraint to a second)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140bac450: scan a1 for entries matching key a2; append XOR-combo to a3 and entry to a4 (grow via sub_140aa3780).
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <stdint.h>
 #include "global_names.h"  // global names
 

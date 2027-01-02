@@ -1,5 +1,6 @@
 // name: hkQuaternion::setAndNormalize  // src: HAVOK_SDK (declared in hkQuaternion.h (from hkRotation); converts, then normalises the four floats)
 // sub_140aa49c0 -- post-process via sub_140aa5260(a1, a2), then normalise the 16-byte-aligned 4-float vector at a1 in place.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <intrin.h>
 
 extern "C" void hkQuaternionf_set(__m128* self, float* columns);  // 140aa5260

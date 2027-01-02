@@ -1,5 +1,6 @@
 // name: hkbIntVariableSequencedData::update  // src: LE_MAP (?update@hkbIntVariableSequencedData@@UAEXPAVhkbSequence@@ABVhkbContext@@MAAVhkbEventQueue@@PAVhkbSymbolIdMap@@AAH@Z, matched by vtable slot 0x3 of hkbIntVariableSequencedData)
 // sub_140b1b4e0: hkbVariableSequencedData::sampleIntOrBoolVariable
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/hkbBehaviorGraph.h"

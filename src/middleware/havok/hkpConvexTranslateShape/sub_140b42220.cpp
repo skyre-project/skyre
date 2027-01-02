@@ -1,4 +1,5 @@
 // name: hkpConvexTranslateShape::getCentreImpl  // src: HAVOK_SDK (vtable slot 0x11 of hkpConvexTranslateShape, declared by hkpConvexShape: void getCentreImpl(void* centreOut))
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpConvexTranslateShape.h"
 #include <intrin.h>
 #include "types/hkpConvexShape.h"

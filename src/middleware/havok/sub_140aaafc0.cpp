@@ -1,6 +1,7 @@
 // name: hkMatrix3f::setMul  // src: FO4_PDB (matching code, hkMatrix3f::setMul, hash_exact 1.000)
 // sub_140aaafc0: hkMatrix3f::setMul(vector, matrix): multiplies each of the three columns of the matrix
 // component-wise by the scale vector and stores the result in product.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <cstddef>
 #include <xmmintrin.h>
 

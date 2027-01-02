@@ -1,6 +1,7 @@
 // name: hkArrayUtil::_reserve  // src: LE_MAP (?_reserve@hkArrayUtil@@SAXAAVhkMemoryAllocator@@PAXHH@Z, matched by call graph: the one unmatched callee of a matched caller)
 // sub_140aa36f0 -- BSTArray allocator policy: resize storage to `count` elements of `elemSize`.
 // Same as sub_140aa3780 but the byte request is count*elemSize (no growth heuristic).
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <string.h>
 
 namespace {

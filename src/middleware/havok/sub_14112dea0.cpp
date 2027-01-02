@@ -1,6 +1,7 @@
 // name: hkpMoppDefaultAssembler::addReoffset  // src: GUESS (confidence: medium) (emits MOPP opcode 9/0xA/0xB = reoffset 8/16/32 with the value through hkpMoppCodeGenerator; called from sub_14112c360 when reoffset != 0)
 // sub_14112dea0: writes a MOPP "reoffset" command into the code generator of the assembler; one byte value plus opcode 9 when it fits
 // in 8 bits, otherwise the 16-bit (0xA) or 32-bit (0xB) command form.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <cstddef>
 #include "types/hkpMoppCodeGenerator.h"
 

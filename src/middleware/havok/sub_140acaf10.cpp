@@ -1,5 +1,6 @@
 // name: hkbContext_IsNodeActive  // src: GUESS (confidence: medium) (whether a node is in the given set or in the root behaviour's active nodes; transition effects ask it)
 // sub_140acaf10: range/identity check on a1[2] (or a1->+0x58 fallback); returns bool.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/_hk.h"
 
 namespace {

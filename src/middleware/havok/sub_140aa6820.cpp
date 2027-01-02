@@ -1,4 +1,5 @@
 // name: hkMapBase<unsigned long long,unsigned long long>::get  // src: GUESS (confidence: high) (looks up a key and stores its value; returns 0 (HK_SUCCESS) or 1)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkClass.h"
 
 namespace {

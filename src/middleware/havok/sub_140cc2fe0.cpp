@@ -1,5 +1,6 @@
 // name: hkpGskfAgent::calcSeparatingPlane  // src: GUESS (confidence: low) (the normal between the closest features of two convex bodies)
 // The normal between the closest features of two convex bodies in the space of the world; w is their distance without the radii.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_simd.h"
 #include "types/hkpConvexShape.h"
 

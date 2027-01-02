@@ -1,5 +1,6 @@
 // name: hkpMultiRayConvexAgent::staticGetPenetrations  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.286; declared static void hkpMultiRayConvexAgent::staticGetPenetrations(hkpCdBody const &,hkpCdBody const &,hkpCollisionInput const &,hkpCdBodyPairCollector &))
 // sub_140c88ae0: hkpMultiRayConvexAgent::getPenetrations
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpShape.h"
 #include "types/hkMonitorStream__TimerCommand.h"
 #include "types/hkMonitorStream.h"

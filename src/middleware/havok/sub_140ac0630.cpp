@@ -1,5 +1,6 @@
 // name: operator<<(hkOstream &, hkScanReportUtil::MemorySize const &)  // src: HAVOK_SDK (between matched neighbours of the same object 0.811, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkOstream & operator<<(hkOstream &,hkScanReportUtil::MemorySize const &))
 // sub_140ac0630: build a stack string buffer, append/transfer via helpers, then virtual-call the global sink (slot 4) and return a1.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkMemoryAllocator.h"
 #include "types/hkOstream.h"
 #include "global_names.h"  // global names

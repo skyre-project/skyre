@@ -1,5 +1,6 @@
 // name: hkObjectResource_AddCallback  // src: GUESS (confidence: low) (adds a pair of pointers to the array at +0x88)
 // sub_140cbfde0: append (a2,a3) pair to array at this+0x88 (grow via sub_140aa3780 when full); returns new count
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <windows.h>
 #include "global_names.h"  // global names
 #include "types/_nested.h"

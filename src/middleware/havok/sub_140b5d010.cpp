@@ -1,5 +1,6 @@
 // name: hkpWorld_AddActiveBodies  // src: GUESS (confidence: high) (called with a new hkpPhysicsSystem by hkpWorld::getWorldAsOneSystem and its neighbour)
 // Puts every body of the active simulation islands into a physics system. Tells whether there is an active island.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpSimulationIsland.h"
 #include "types/hkpWorld.h"
 

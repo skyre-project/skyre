@@ -1,5 +1,6 @@
 // name: hkpRigidBody::getCinfo  // src: HAVOK_SDK (declared in hkpRigidBody.h; copies the body's state into a construction record)
 // sub_140b4cbd0: copies/converts a1 state block into a2 (fields, calls sub_140b4d3d0/sub_140b4f4b0, vtable slot 0x28)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <xmmintrin.h>
 #include "types/hkpRigidBodyCinfo.h"
 #include "types/hkpMotion.h"

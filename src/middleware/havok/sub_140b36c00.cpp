@@ -1,5 +1,6 @@
 // name: hkpBvShape::castRayImpl  // src: HAVOK_SDK (vtable slot 0x8 of hkpBvShape, declared by hkpShape)
 // locals: src: GUESS (confidence: medium) (named from their use)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpBvShape.h"
 #include "types/hkMonitorStream__TimerCommand.h"
 #include "types/hkMonitorStream.h"

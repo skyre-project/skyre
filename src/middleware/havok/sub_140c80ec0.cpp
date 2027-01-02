@@ -1,4 +1,5 @@
 // name: hkpPhantomAgent::registerAgent  // src: HAVOK_SDK (called from a matched function 0.750; the same declaration in the 2010.2.0-r1 x86 libraries; declared static void hkpPhantomAgent::registerAgent(hkpCollisionDispatcher *))
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpCollisionDispatcher.h"
 #include "types/hkpPhantomAgent.h"
 // sub_140c80ec0 -- registers 2 callback records (4 fn ptrs + 2 flag bytes) with sub_140b34770.

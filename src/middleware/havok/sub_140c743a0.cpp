@@ -1,5 +1,6 @@
 // name: hkVersionPatchManager::UidFromClassVersion::~UidFromClassVersion  // src: HAVOK_SDK (called from a matched function 0.912; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkVersionPatchManager::UidFromClassVersion::~UidFromClassVersion(void))
 // Frees the copies of the class names and the tables.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <stddef.h>
 #include "havok_object.h"
 #include "havok_string_map.h"

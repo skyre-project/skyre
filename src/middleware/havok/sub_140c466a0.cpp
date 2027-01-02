@@ -1,5 +1,6 @@
 // name: hkVectorN::hkVectorN_140c466a0  // src: GUESS (confidence: medium) (the closest library function by code (stage gap, score 0.754))
 // Init a 16-byte-block buffer record: set count/flags, allocate via TLS memory manager, zero last block.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkMemoryAllocator.h"
 #include "types/_nested.h"
 #include "types/hkMemoryRouter.h"

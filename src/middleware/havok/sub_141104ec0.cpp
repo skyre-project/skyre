@@ -1,5 +1,6 @@
 // name: hkbServerDebugDisplay_AddListener  // src: GUESS (confidence: low) (adds a pointer to the array at +0x30)
 // sub_141104ec0: append a2 to the pointer array at a1+0x30 (grow via sub_140aa3780 when full); returns data pointer.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <windows.h>
 #include "global_names.h"  // global names
 

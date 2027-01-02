@@ -1,5 +1,6 @@
 // name: hkbComputeRotationToTargetModifier::hkbComputeRotationToTargetModifier  // src: LE_MAP (??0hkbComputeRotationToTargetModifier@@IAE@ABV0@@Z, matched by the vtables it references: hkbComputeRotationToTargetModifier,hkbModifier)
 // Copy constructor for hkbComputeRotationToTargetModifier: base copy via sub_140adbd30, then vtable and field copy.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkbComputeRotationToTargetModifier.h"
 #include <intrin.h>
 #include "global_names.h"  // global names

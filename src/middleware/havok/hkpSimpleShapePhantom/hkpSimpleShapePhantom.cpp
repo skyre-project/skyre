@@ -1,5 +1,6 @@
 // hkpSimpleShapePhantom: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkpSimpleShapePhantom.h
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkMemoryAllocator.h"
 #include "types/hkpProcessCollisionInput.h"
 #include "types/hkpWorld.h"

@@ -1,5 +1,6 @@
 // name: hkbComputeRotationFromAxisAngleModifier::hkbComputeRotationFromAxisAngleModifier  // src: LE_MAP (??0hkbComputeRotationFromAxisAngleModifier@@IAE@ABV0@@Z, matched by the vtables it references: hkbComputeRotationFromAxisAngleModifier,hkbModifier)
 // copy ctor: hkbComputeRotationFromAxisAngleModifier(const hkbComputeRotationFromAxisAngleModifier& src) (sub_140b06c30)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkbComputeRotationFromAxisAngleModifier.h"
 #include <intrin.h>
 #include <stdint.h>

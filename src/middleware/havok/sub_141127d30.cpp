@@ -1,5 +1,6 @@
 // name: hkCpuKdTreeBuildFastDistributedSubJob  // src: LE_MAP (?hkCpuKdTreeBuildFastDistributedSubJob@@YA?AW4JobStatus@hkJobQueue@@AAV2@AAUJobQueueEntry@2@@Z, matched by unique string "TtCpuKdTreeBuildFastDistributedSub")
 // Builds one of the four branches of a kd-tree whose top is there already.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_ray_cast_jobs.h"
 #include "havok_timer.h"
 

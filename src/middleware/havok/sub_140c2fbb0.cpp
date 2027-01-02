@@ -3,6 +3,7 @@
 // ORs 5 when body A's motion (**a1)+0x18 == 2, 0xa when body B's (*a1[1])+0x18 == 2. Returns the schema end.
 // Was a trap stub returning 0: the solver setup sub_140c9f1b0 took that as its next write pointer and stored through
 // null (crash sub_140c9f1b0+0x42b, MarkarthWizardsQuarters01).
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpShape.h"
 
 namespace {

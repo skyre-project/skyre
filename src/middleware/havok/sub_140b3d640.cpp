@@ -1,5 +1,6 @@
 // name: hkpTriangleShape_finishLoadedObject  // src: HAVOK_SDK (the class name; hkTypeInfo record, its finish function)
 // sub_140b3d640: finishes a hkpTriangleShape read from a file: vtable and shape type.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_finish_object.h"
 #include "global_names.h"
 

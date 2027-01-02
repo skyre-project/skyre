@@ -1,6 +1,7 @@
 // name: hkBvTreeAgent3::process_postMidphase  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.250; declared void * hkBvTreeAgent3::process_postMidphase(hkpAgent3ProcessInput const &,void *,hkpShapeKeyTrackConsumer &,hkpProcessCollisionOutput &))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c34b80: TLS-buffered profiler scope ("TtBvTree3PostMid") wrapping a child-dispatch and slot update.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkMemoryRouter.h"
 #include "types/hkMonitorStream__TimerCommand.h"
 #include "types/hkMonitorStream.h"

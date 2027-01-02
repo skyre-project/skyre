@@ -1,5 +1,6 @@
 // name: hkpTriSampledHeightFieldCollection::~hkpTriSampledHeightFieldCollection  // src: LE_MAP (??1hkpTriSampledHeightFieldCollection@@UAE@XZ, matched by the vtables it references: hkBaseObject,hkpShapeContainer,hkpTriSampledHeightFieldColle...)
 // sub_140b4a430: hkpTriSampledHeightFieldCollection dtor body (vtables, base teardown, buffer free via allocator vslot 4)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkMemoryAllocator.h"
 #include "types/hkpShapeContainer.h"
 #include "types/hkpTriSampledHeightFieldCollection.h"

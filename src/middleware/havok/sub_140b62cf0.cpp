@@ -1,5 +1,6 @@
 // name: hkpHingeConstraintData::hkpHingeConstraintData  // src: EXE (constructor, RTTI: sets the vtable of hkpHingeConstraintData and the reference count)
 // Constructs an hkpHingeConstraintData in place: sets vtable, inits sub-object at +0x20, writes default fields.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"

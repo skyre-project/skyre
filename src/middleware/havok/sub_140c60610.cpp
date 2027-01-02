@@ -1,6 +1,7 @@
 // name: hkDataWorldDict::ObjectTracker::findTrackedClasses  // src: HAVOK_SDK (between matched neighbours of the same object 0.743; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkDataWorldDict::ObjectTracker::findTrackedClasses(hkArray<hkDataClassImpl *,hkContainerTempAllocator> &)const)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c60610: grow-if-needed array reserve, then append iterator results from a1+8 into a2 (returns last bool* result)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "global_names.h"  // global names
 
 namespace {

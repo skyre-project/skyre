@@ -1,5 +1,6 @@
 // name: hkpConvexTransformShape::getCentreImpl  // src: HAVOK_SDK (vtable slot 0x11 of hkpConvexTransformShape, declared by hkpConvexShape: void getCentreImpl(void* centreOut))
 // Calls vfunc 0x88 on a1->+0x30, then transforms *a2 by columns at a1+0x40..0x70 in place.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpConvexTransformShape.h"
 #include <intrin.h>
 

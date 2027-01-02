@@ -1,6 +1,7 @@
 // name: hkbSenseHandleModifier::filterCandidates  // src: GUESS (confidence: medium) (adds the candidates that hkpGroupFilter accepts for the collision filter info to an array)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b18c60: for each entry in a2's pointer array, call the predicate sub_140b3c490 and append matching entries to growable array a4.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "global_names.h"  // global names
 #include "types/hkpGroupFilter.h"
 #include "types/hkpWorldObject.h"

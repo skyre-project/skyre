@@ -1,5 +1,6 @@
 // name: hkpDashpotAction::hkpDashpotAction  // src: HAVOK_SDK (between matched neighbours of the same object 0.767; the same name in the 2010.2.0-r1 x86 libraries (overloads); declared (2010.2 overloads: not resolved))
 // sub_140ba2a60: hkpDashpotAction constructor (base ctor call, vtable store, float fields, zero 0x40..0x60, return this)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"

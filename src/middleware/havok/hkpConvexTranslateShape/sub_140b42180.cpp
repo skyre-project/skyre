@@ -1,5 +1,6 @@
 // name: hkpConvexTranslateShape::getSupportingVertexImpl  // src: HAVOK_SDK (vtable slot 0xe of hkpConvexTranslateShape, declared by hkpConvexShape: void getSupportingVertexImpl(void* direction, hkpCdVertex* supportingVertexOut))
 // sub_140b42180: call vfunc[0x70] on this->+0x30, then *vertexOut = this->+0x40 + *vertexOut (ps add).
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpShape.h"
 #include "types/hkpConvexTranslateShape.h"
 #include <intrin.h>

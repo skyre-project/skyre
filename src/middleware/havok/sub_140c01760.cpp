@@ -1,6 +1,7 @@
 // name: ConvertMembersOnce  // src: GUESS (confidence: medium) (calls a function for every member of a class, its parents and the classes of its members; a flag in a map marks the classes that are done)
 // Calls `convert` for every member of a class, of its parents and of the classes its members have. `done` remembers with a flag
 // which classes were converted.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_class_member.h"
 #include "havok_map.h"
 

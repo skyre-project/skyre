@@ -1,5 +1,6 @@
 // name: hkbRotateCharacterModifier::hkbRotateCharacterModifier  // src: LE_MAP (??0hkbRotateCharacterModifier@@QAE@ABV0@@Z, matched by the vtables it references: hkbModifier,hkbRotateCharacterModifier)
 // hkbRotateCharacterModifier copy constructor (sub_140b17240): base copy, vtables, field copies, returns this.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkbRotateCharacterModifier.h"
 #include <windows.h>
 #include <intrin.h>

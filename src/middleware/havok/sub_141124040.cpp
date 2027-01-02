@@ -1,5 +1,6 @@
 // name: hkRemoteObjectProcess::~hkRemoteObjectProcess  // src: LE_MAP (??1hkRemoteObjectProcess@@UAE@XZ, matched by the vtables it references: hkBaseObject,hkProcess,hkRemoteObjectProcess)
 // Clears hkRemoteObjectProcess buffer (free via allocator vtbl+0x20), resets vptrs, returns hkBaseObject vtable.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkRemoteObjectProcess.h"
 #include "types/hkProcess.h"
 #include "types/hkMemoryAllocator.h"

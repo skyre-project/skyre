@@ -1,5 +1,6 @@
 // name: hkpEntityCallbackUtil::fireContactConstraintRemovedCallback  // src: HAVOK_SDK (called from a matched function 0.757; the same declaration in the 2010.2.0-r1 x86 libraries; declared static void hkpEntityCallbackUtil::fireContactConstraintRemovedCallback(hkpEntity *,hkpCollisionEvent &))
 // Dispatch TtFinCollCb listener callbacks (vfunc +0x10) and compact null slots
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpCollisionEvent.h"
 #include "types/hkMonitorStream__TimerCommand.h"
 #include "types/hkMonitorStream.h"

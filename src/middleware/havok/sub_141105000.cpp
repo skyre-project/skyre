@@ -1,5 +1,6 @@
 // name: hkbServerDebugDisplay_ProcessCommands  // src: GUESS (confidence: low) (gives each queued command to each listener, then drops the references and empties the queue)
 // Nested vfunc dispatch over a1->[0x20] items, then reverse-release of the 0x20 array and count reset.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 
 namespace {
 // Struct_141105000_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)

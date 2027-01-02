@@ -1,4 +1,5 @@
 // name: hkMotionState::initMotionState  // src: HAVOK_SDK (declared in hkMotionState.h (position, rotation); fills the transform and the swept transform)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <intrin.h>
 #include "types/hkMotionState.h"
 #include "types/_hk.h"

@@ -1,5 +1,6 @@
 // name: hkpListShape::calcSizeForSpu  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x6 of hkpShape; Havok's name for it; CommonLib: CalcSizeForSpu)
 // Validates element count and invokes virtual function +0x30 across all entries in the +0x30 array.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpListShape.h"
 #include "types/hkpListShape__ChildInfo.h"
 #include <stdint.h>

@@ -1,5 +1,6 @@
 // name: hkxNode::findDescendantByName  // src: HAVOK_SDK (similar code, object vote 0.849; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkxNode * hkxNode::findDescendantByName(char const *)const)
 // Searches all nodes below this one for a name; upper and lower case are the same.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_string_buf.h"
 #include "types/hkxNode.h"
 

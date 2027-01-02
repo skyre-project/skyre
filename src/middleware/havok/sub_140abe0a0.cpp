@@ -1,5 +1,6 @@
 // name: hkTrackerTypeTreeCache::getTypeExpressionTree  // src: HAVOK_SDK (similar code, object vote 0.924, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkBool hkTrackerTypeTreeCache::getTypeExpressionTree(char const *,hkTrackerTypeTreeNode const * *)const)
 // Looks up the tree of a type name that has been parsed before. Returns false, and a null tree, if there is none.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkTrackerTypeTreeCache.h"
 
 struct hkTrackerTypeTreeNode;

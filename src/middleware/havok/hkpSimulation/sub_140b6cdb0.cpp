@@ -1,5 +1,6 @@
 // name: hkpSimulation::integrate  // src: HAVOK_SDK (vtable slot 0x4 of hkpSimulation, declared by hkpSimulation: std::int32_t integrate(float physicsDeltaTime))
 // sub_140b6cdb0: profiler-tagged update of a float timing record; dispatches via vtable and returns sub_140b6e1b0 result.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpProcessCollisionInput.h"
 #include "types/hkpWorldMaintenanceMgr.h"
 #include "types/hkpSimulation.h"

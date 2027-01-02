@@ -1,5 +1,6 @@
 // name: hkDataWorldCloner::cloneMembers  // src: GUESS (confidence: medium) (gets the member descriptions of the object's class and copies each member)
 // sub_140cbe950: Populates a temporary array of 48-byte elements, processes each, and frees the buffer
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/hkMemoryAllocator.h"

@@ -1,6 +1,7 @@
 // name: hkTrackerTypeTreeParser_ParseTypeName  // src: GUESS (confidence: medium) (copies a sub-string to the thread's stack allocator with a zero at the end and parses the copy)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Thread-local bump-allocate a 0x80-rounded copy of the [a1->begin,a1->end) span, run sub_140ab9aa0 on it, then release/rewind the block.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkMemoryRouter.h"
 #include "types/hkTrackerTypeTreeNode.h"
 #include <windows.h>

@@ -1,5 +1,6 @@
 // name: hkpCompressedMeshShapeBuilder::beginSubpart  // src: GUESS (confidence: medium) (notes the numbers of chunks, triangles, pieces and shape keys so far and returns the index of the new subpart)
 // Everything that is added to the mesh from here on belongs to a new subpart.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_object.h"
 #include "types/hkpCompressedMeshShape.h"
 #include "types/hkpCompressedMeshShapeBuilder.h"

@@ -1,4 +1,5 @@
 // name: hkbCombineTransformsModifier::hkbCombineTransformsModifier  // src: LE_MAP (??0hkbCombineTransformsModifier@@IAE@ABV0@@Z, matched by the vtables it references: hkbCombineTransformsModifier,hkbModifier)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkbCombineTransformsModifier.h"
 #include <intrin.h>
 #include "global_names.h"  // global names

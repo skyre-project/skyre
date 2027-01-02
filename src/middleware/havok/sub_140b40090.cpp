@@ -2,6 +2,7 @@
 // sub_140b40090 -- Havok class finish-loading constructor (inlined chain): base vptr 0x141826e68, middle
 // 0x1419eade8/+0x20 0x1419eae58 (type 7, +0x29 = 3), final 0x1419eb078/+0x20 0x1419eb0e8 (type 9, +0x29 = 0); the
 // type/byte stores happen only with the finish flag. Returns this.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpListShape.h"
 #include "types/hkpShapeContainer.h"
 #include "global_names.h"

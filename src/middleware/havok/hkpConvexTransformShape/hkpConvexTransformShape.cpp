@@ -1,5 +1,6 @@
 // hkpConvexTransformShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkpConvexTransformShape.h
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_shapes.h"
 #include "havok_timer.h"
 #include "types/hkpSphereRepShape.h"

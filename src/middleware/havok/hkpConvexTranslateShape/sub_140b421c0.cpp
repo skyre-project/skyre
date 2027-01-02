@@ -1,5 +1,6 @@
 // name: hkpConvexTranslateShape::convertVertexIdsToVerticesImpl  // src: HAVOK_SDK (vtable slot 0xf of hkpConvexTranslateShape, declared by hkpConvexShape: void convertVertexIdsToVerticesImpl(void* ids, std::int32_t numIds, hkpCdVertex* vertixArrayOut))
 // The vertices of the child with the given numbers, moved by the translation. The numbers in the w lanes stay.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_shapes.h"
 #include "types/hkpConvexTranslateShape.h"
 

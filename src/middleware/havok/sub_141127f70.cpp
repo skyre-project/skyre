@@ -1,5 +1,6 @@
 // name: hkCpuAutoRayBundleJob  // src: LE_MAP (?hkCpuAutoRayBundleJob@@YA?AW4JobStatus@hkJobQueue@@AAV2@AAUJobQueueEntry@2@@Z, matched by unique string "TtCpuAutoRayBundleJob")
 // Sorts rays into bundles of four that run close together; the rays that are left stay single.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_ray_cast_jobs.h"
 #include "havok_timer.h"
 

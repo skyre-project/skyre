@@ -1,4 +1,5 @@
 // name: hkMemoryTracker::getInstance  // src: FO4_PDB (hkMemoryTracker::getInstance, grow rv6 G1)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <intrin.h>
 #include "function_static.h"
 #include "global_names.h"  // global names

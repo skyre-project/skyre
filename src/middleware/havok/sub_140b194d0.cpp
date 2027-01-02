@@ -1,5 +1,6 @@
 // name: hkbTwistModifier::Activate  // src: COMMONLIB (vtable slot 0x4 of hkbTwistModifier, declared by hkbTwistModifier (CommonLib))
 // sub_140b194d0: validate two u16 indices, look up graph chain via sub_140bf2560, append chain into ArrData at +0x80
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkbCharacter.h"
 #include "types/hkbContext.h"
 #include "types/hkbTwistModifier.h"

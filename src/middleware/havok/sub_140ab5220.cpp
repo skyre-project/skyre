@@ -1,5 +1,6 @@
 // name: hkLocalFrame::getDescendants  // src: HAVOK_SDK (vtable slot 0xe of hkLocalFrame, declared by hkLocalFrame: void getDescendants(void* descendants, hkMemoryAllocator* a))
 // sub_140ab5220: iterate vcall(0x50) children via vcall(0x58), append non-null to ArrData, call vfunc 0x70
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkLocalFrame.h"
 struct ArrData {
     void** data;

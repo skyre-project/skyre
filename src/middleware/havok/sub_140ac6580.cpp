@@ -1,5 +1,6 @@
 // name: hkTrackerCachedHashMapLayoutHandler::calcReferencedTypes  // src: HAVOK_SDK (vtable slot 0x4 of hkTrackerCachedHashMapLayoutHandler, declared by hkTrackerLayoutHandler: void calcReferencedTypes(hkTrackerTypeLayout* layout, hkTrackerLayoutCalculator* calc, hkTrackerSnapshot* snapshot, void* data, void* infosOut))
 // locals: src: GUESS (confidence: medium) (named from their use)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkTrackerTypeLayout.h"
 #include "types/hkTrackerCachedHashMapLayoutHandler.h"
 #include "types/hkTrackerLayoutCalculator.h"

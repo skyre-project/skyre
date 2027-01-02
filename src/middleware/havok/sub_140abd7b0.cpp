@@ -1,5 +1,6 @@
 // name: hkMemoryTracker_FindRange  // src: GUESS (confidence: high) (binary search in a sorted table of {start, length, extra} for the range that holds an address)
 // sub_140abd7b0: binary search of a sorted table of 24-byte {start, length, extra} ranges
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "skd_ints.h"
 // (data@0, count@8) for the range containing key a2; returns the entry or null.
 struct RangeEnt {

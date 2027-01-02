@@ -1,5 +1,6 @@
 // name: hkbEvaluateHandleModifier::hkbEvaluateHandleModifier  // src: LE_MAP (??0hkbEvaluateHandleModifier@@IAE@ABV0@@Z, matched by the vtables it references: hkbEvaluateHandleModifier,hkbHandle,hkbModifier)
 // sub_140b09500: hkbEvaluateHandleModifier copy constructor (this=a1, src=a2), returns this.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkbEvaluateHandleModifier.h"
 #include <intrin.h>
 #include <windows.h>

@@ -1,6 +1,7 @@
 // name: hkpEntityCallbackUtil::fireEntityDeleted  // src: HAVOK_SDK (called from a matched function 0.833; the same declaration in the 2010.2.0-r1 x86 libraries; declared static void hkpEntityCallbackUtil::fireEntityDeleted(hkpEntity *))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reverse-iterates the handler list at obj+0x2b8, calling vfn+0x28 on each entry and logging TLS trace records around it.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpEntity__ExtendedListeners.h"
 #include "types/hkMonitorStream__TimerCommand.h"
 #include "types/hkMonitorStream.h"
