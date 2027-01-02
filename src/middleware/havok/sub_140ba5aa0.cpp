@@ -1,5 +1,6 @@
 // name: hkpDisableEntityCollisionFilter::hkpDisableEntityCollisionFilter  // src: EXE (constructor, RTTI: sets the vtable of hkpDisableEntityCollisionFilter)
 // hkpDisableEntityCollisionFilter constructor: base ctor, vtable install, field init, returns this.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpDisableEntityCollisionFilter.h"
 #include "types/hkpShapeCollectionFilter.h"
 #include "types/hkpRayShapeCollectionFilter.h"

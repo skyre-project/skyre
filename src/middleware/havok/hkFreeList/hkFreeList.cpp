@@ -1,5 +1,6 @@
 // hkFreeList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkFreeList.h
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <stdint.h>
 #include "types/hkFreeList.h"
 #include "types/hkFreeList__Element.h"

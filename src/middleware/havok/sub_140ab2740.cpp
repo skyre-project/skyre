@@ -1,5 +1,6 @@
 // name: hkStackTracer::CallTree::operator=  // src: HAVOK_SDK (between matched neighbours of the same object 0.868, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkStackTracer::CallTree::operator=(hkStackTracer::CallTree const &))
 // sub_140ab2740: reset/move-assign container header from source (free old buffer, copy fields).
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkMemoryAllocator.h"
 #include "types/hkStackTracer__CallTree.h"
 #include <windows.h>

@@ -1,5 +1,6 @@
 // name: hkbModifierList::addModifier  // src: GUESS (confidence: medium) (adds a counted pointer to the array at +0x50)
 // sub_140b138e0: append obj to the array at self+0x50 (grow if count == cap & 0x3fffffff), then tail-call sub_140aa26b0(obj)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <stdint.h>
 #include "types/hkReferencedObject.h"
 #include "types/hkbModifierList.h"

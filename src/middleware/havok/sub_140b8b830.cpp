@@ -1,5 +1,6 @@
 // name: hkpConstraintConstructionKit::constrainToAngularDof  // src: GUESS (confidence: high) (the library declares it; adds command 12, e_constrainToAngularW, and the size of two rows)
 // Lets the bodies turn around one axis only: adds the command and the room for the two angular rows the solver needs for that.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_object.h"
 #include "types/hkpGenericConstraintDataScheme.h"
 

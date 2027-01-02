@@ -1,5 +1,6 @@
 // name: hkpGunProjectile::hkpGunProjectile  // src: HAVOK_SDK (between matched neighbours of the same object 0.846, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkpGunProjectile::hkpGunProjectile(hkpProjectileGun *,hkpRigidBody *))
 // hkpGunProjectile ctor: init vptrs/fields, call sub_140aa26b0(a3), return this.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpGunProjectile.h"
 #include "types/hkpContactListener.h"
 #include "global_names.h"

@@ -1,5 +1,6 @@
 // name: hkpWorld::addActionListener  // src: HAVOK_SDK (declared in hkpWorld.h; adds to the array at +0x1A8)
 // sub_140b58cc0: push_back of a qword into the growable array at this+0x1a8; grows via sub_140aa3780 when full.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpWorld.h"
 #include "global_names.h"  // global names
 

@@ -1,5 +1,6 @@
 // name: hkbWorld::addCharacter  // src: HAVOK_SDK (declared in hkbWorld.h; adds the character (counted), sets its world, activates it if asked and tells the listeners)
 // sub_140ad9590: registers child object, updates owner pointer, and notifies listeners
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkReferencedObject.h"
 #include "types/hkbWorld.h"
 #include "types/Struct_140ad7a00.h"

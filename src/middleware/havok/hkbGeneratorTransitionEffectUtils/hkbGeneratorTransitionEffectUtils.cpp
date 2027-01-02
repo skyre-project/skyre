@@ -1,5 +1,6 @@
 // hkbGeneratorTransitionEffectUtils: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkbGeneratorTransitionEffectUtils.h
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkbGeneratorTransitionEffectUtils.h"
 // sub_140b29ef0: computes two capped/scaled float weights from fields at +0x7c, +0x80, +0x84
 namespace {

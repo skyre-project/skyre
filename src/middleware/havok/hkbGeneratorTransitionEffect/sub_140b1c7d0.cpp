@@ -1,5 +1,6 @@
 // name: hkbGeneratorTransitionEffect::hkbGeneratorTransitionEffect  // src: LE_MAP (??0hkbGeneratorTransitionEffect@@IAE@ABV0@@Z, matched by the vtables it references: hkbGeneratorTransitionEffect)
 // hkbGeneratorTransitionEffect copy-ctor: base ctor, vptr, copy fields at 0x50..0x60, zero 0x68..0x8C.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkbGeneratorTransitionEffect.h"
 #include "global_names.h"
 

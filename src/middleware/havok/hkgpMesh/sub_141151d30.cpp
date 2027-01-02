@@ -1,6 +1,7 @@
 // name: hkgpMesh::NearestFeaturePolicy::addLeaf  // src: LE_MAP (?addLeaf@NearestFeaturePolicy@hkgpMesh@@UAEMPBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@Z, matched by vtable slot 0x1 of hkgpMesh::NearestFeaturePolicy)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141151d30: calls sub_141121ec0 on a2->[0x20] sub-pointers; if result < this->+0x20, stores result, two __m128 outs, and source ptr into this.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkgpMesh__NearestFeaturePolicy.h"
 #include <intrin.h>
 

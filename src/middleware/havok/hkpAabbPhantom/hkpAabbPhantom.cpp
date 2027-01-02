@@ -1,5 +1,6 @@
 // hkpAabbPhantom: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkpAabbPhantom.h
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <stddef.h>
 #include "types/hkpAabbPhantom.h"
 #include <stdint.h>

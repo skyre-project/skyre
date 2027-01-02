@@ -1,4 +1,5 @@
 // name: hkaSplineCompressedAnimation::write8  // src: FO4_PDB (order: between 140c4d5b0 and 140c4ec20; same size, bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 71, here 71)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <stdint.h>
 #include "global_names.h"  // global names
 

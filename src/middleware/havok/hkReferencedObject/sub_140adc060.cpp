@@ -1,6 +1,7 @@
 // name: hkbVariableValueSet::setObject  // src: HAVOK_SDK (declared in hkbVariableValueSet.h; counted, in the variant array at the index the word array holds)
 // sub_140adc060 -- replace the ref-counted pointer in slot `idx` (indirected through the int table at +0x10
 // into the pointer array at +0x30) with `obj`, adjusting refcounts.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/Struct_140adc060.h"
 #include <intrin.h>
 

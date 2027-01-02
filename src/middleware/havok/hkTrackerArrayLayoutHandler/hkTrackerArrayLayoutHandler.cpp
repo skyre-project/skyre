@@ -1,5 +1,6 @@
 // hkTrackerArrayLayoutHandler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkTrackerArrayLayoutHandler.h
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/hkTrackerArrayLayoutHandler.h"

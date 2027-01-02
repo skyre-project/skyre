@@ -1,6 +1,7 @@
 // name: hkp3AxisSweep::beginOverlap  // src: LE_MAP (matched by reading the code, confidence: high: adds the handles of two nodes to the list of new pairs)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c10e90: append a {a1+0x10, a2+0x10} pair to growable array at a3 (grow via sub_140aa3780 when full); returns a2+0x10
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <windows.h>
 #include "global_names.h"  // global names
 

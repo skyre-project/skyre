@@ -1,5 +1,6 @@
 // name: hkaDefaultAnimationControl::setSkeletonMapper  // src: HAVOK_SDK (declared in hkaDefaultAnimationControl.h; drops the old mapper data and makes the 0x48-byte record for the new one)
 // sub_140bf6340: release current object at +0xb8; if a2, allocate 0x48-byte record via TLS allocator and rebuild it into +0xb8, else null +0xb8.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkaDefaultAnimationControlMapperData.h"

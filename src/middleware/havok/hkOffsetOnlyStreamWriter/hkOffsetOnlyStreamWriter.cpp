@@ -1,5 +1,6 @@
 // hkOffsetOnlyStreamWriter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkOffsetOnlyStreamWriter.h
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkOffsetOnlyStreamWriter.h"
 #include <stdint.h>
 extern "C" char vtbl_141a1b858[];

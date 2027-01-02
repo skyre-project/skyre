@@ -1,5 +1,6 @@
 // hkbStateMachine: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkbStateMachine.h
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkMemoryAllocator.h"
 #include "types/hkbStateMachineTransitionInfo.h"
 #include "types/hkbCharacter.h"

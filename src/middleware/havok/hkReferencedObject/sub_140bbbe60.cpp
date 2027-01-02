@@ -1,5 +1,6 @@
 // name: BSTimerModifier::BSTimerModifier  // src: LE_MAP (??0BSTimerModifier@@IAE@ABV0@@Z, matched by the vtables it references: BSTimerModifier,hkbModifier)
 // locals: src: GUESS (confidence: medium) (named from their use)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/BSTimerModifier.h"
 #include "global_names.h"  // global names
 

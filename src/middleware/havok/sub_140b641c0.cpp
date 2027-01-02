@@ -1,5 +1,6 @@
 // name: hkpConstraintInstance::setVirtualMassInverse  // src: HAVOK_SDK (matching code (stage lsh, score 0.822))
 // sub_140b641c0: find-or-allocate a 0x50-byte record (type 0x1b) via TLS allocator, copy two 16-byte payloads, then link via sub_140b82f10.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkpConstraintInstance.h"

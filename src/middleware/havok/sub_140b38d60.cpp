@@ -1,5 +1,6 @@
 // name: hkpMeshWeldingUtility::isTriangleWindingValid  // src: HAVOK_SDK (similar code, object vote 0.763; the same declaration in the 2010.2.0-r1 x86 libraries; declared static hkBool hkpMeshWeldingUtility::isTriangleWindingValid(unsigned int,hkpBvTreeShape const *))
 // Whether a triangle of a mesh is wound the same way as its neighbours. The warning about that is switched off meanwhile.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_error.h"
 #include "havok_shapes.h"
 #include "global_names.h"  // global names

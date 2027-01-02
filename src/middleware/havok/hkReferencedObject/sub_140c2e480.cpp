@@ -1,5 +1,6 @@
 // name: hkpBinaryAction::setEntityB  // src: LE_MAP (order: between 140c2e3f0 and 140c2e4f0, callees or strings agree)
 // sub_140c2e480: release old ref at obj+0x38 (notifying via obj+0x10), store new ref, notify.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkReferencedObject.h"
 #include "types/hkpBinaryAction.h"
 

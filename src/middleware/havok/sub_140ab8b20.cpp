@@ -1,6 +1,7 @@
 // name: hkTrackerScanSnapshot::findBlocksByType  // src: HAVOK_SDK (similar code, object vote 0.777, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkTrackerScanSnapshot::findBlocksByType(char const *,hkArray<hkTrackerScanSnapshot::Block *,hkContainerHeapAllocator> &)const)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Filters a1's entries (via sub_140abb5c0 / sub_140abb490 predicates) into the growable array a3.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkTrackerScanSnapshot.h"
 #include "types/_nested.h"
 #include <windows.h>

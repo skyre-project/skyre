@@ -1,5 +1,6 @@
 // hkbSetWorldFromModelModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkbSetWorldFromModelModifier.h
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkbSetWorldFromModelModifier.h"
 #include "msvc_std.h"
 #include <intrin.h>

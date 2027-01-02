@@ -1,5 +1,6 @@
 // name: hkaPose::init  // src: FO4_PDB (hkaPose::init, grow rv6 G1)
 // sub_140aa04d0: resizes internal arrays and initializes entries via sub_140a9f120 / sub_140a9f180
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/Struct_140a9f000.h"
 #include <stdint.h>
 #include "global_names.h"  // global names

@@ -1,5 +1,6 @@
 // name: hkpSimulationIsland::addAction  // src: HAVOK_SDK (called from a matched function 0.917, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkpSimulationIsland::addAction(hkpAction *))
 // sub_140b7bda0 -- hkArray<void*>::pushBack(item) on the array at this+0x48, then item->owner(+0x18) = this.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpAction.h"
 #include "types/hkpSimulationIsland.h"
 #include "global_names.h"  // global names

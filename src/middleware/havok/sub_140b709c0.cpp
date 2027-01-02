@@ -1,5 +1,6 @@
 // name: hkpConstraintCollisionFilter::hkpConstraintCollisionFilter  // src: HAVOK_SDK (between matched neighbours of the same object 0.654; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkpConstraintCollisionFilter::hkpConstraintCollisionFilter(hkpCollisionFilter const *))
 // sub_140b709c0: hkpPairCollisionFilter-style ctor; sets vtables, fields at +0x38/+0x48/+0x50/+0x54/+0x58, refs a2 if non-null.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpPairCollisionFilter.h"
 #include "types/hkpShapeCollectionFilter.h"
 #include "types/hkpRayShapeCollectionFilter.h"

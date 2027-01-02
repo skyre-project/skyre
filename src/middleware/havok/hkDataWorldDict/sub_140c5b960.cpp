@@ -1,5 +1,6 @@
 // name: hkDataWorldDict::~hkDataWorldDict  // src: LE_MAP (??1hkDataWorldDict@@UAE@XZ, matched by the vtables it references: hkBaseObject,hkDataWorldDict)
 // sub_140c5b960: hkDataWorldDict vtable reset; if held ptr set, notify and dispatch via TLS object.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkMemoryAllocator.h"
 #include <windows.h>
 #include "types/hkMemoryRouter.h"

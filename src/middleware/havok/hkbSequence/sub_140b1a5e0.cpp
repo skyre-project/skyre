@@ -1,5 +1,6 @@
 // name: hkbSequence::getInternalState  // src: LE_MAP (?getInternalState@hkbSequence@@UBEXAAVhkReferencedObject@@@Z, matched by vtable slot 0xe of hkbSequence)
 // sub_140b1a5e0: copies four hkArray<int> fields and two scalar fields from a1 (+0xB0..+0xF4) to a2 (+0x10..+0x54)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkbSequence.h"
 #include "types/hkbSequenceInternalState.h"
 #include <stdint.h>

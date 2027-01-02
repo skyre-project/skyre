@@ -1,5 +1,6 @@
 // name: hkpConstraintChainUtil::addConstraintToChain  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.400, 2 matched callees agree; declared static hkResult hkpConstraintChainUtil::addConstraintToChain(hkpConstraintInstance *,hkpConstraintChainInstance *,hkpBallSocketChainData *))
 // sub_140bab9a0: match constraint endpoints to chain head or tail and append/prepend
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpConstraintChainInstance.h"
 #include "types/hkpBallSocketChainData.h"
 #include "types/hkpConstraintInstance.h"

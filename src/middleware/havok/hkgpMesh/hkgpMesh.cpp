@@ -1,5 +1,6 @@
 // hkgpMesh: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkgpMesh.h
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkgpMesh.h"

@@ -1,5 +1,6 @@
 // name: hkBufferedStreamReader::read  // src: HAVOK_SDK (vtable slot 0x4 of hkBufferedStreamReader, declared by hkStreamReader: std::int32_t read(void* buf, std::int32_t nbytes))
 // Copies the next bytes to `data` and fills the buffer again whenever it is used up. Returns how many bytes there were.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkBufferedStreamReader.h"
 
 extern "C" void hkString_memCpy(void* destination, const void* source, int byteCount);  // 140aa5f70: hkString::memCpy

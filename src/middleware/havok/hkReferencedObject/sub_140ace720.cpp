@@ -1,5 +1,6 @@
 // name: hkbBehaviorGraph::initializeGlobalTransitionData  // src: HAVOK_SDK (declared in hkbBehaviorGraph.h; makes the record (0x60 bytes) and fills it from the graph)
 // sub_140ace720 -- lazily create the behavior graph's GlobalTransitionData (0x60 bytes from the thread scrap heap) at +0xb0, then run sub_140ad03a0 and release both temporary arrays.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkMemoryRouter.h"
 #include "types/hkbBehaviorGraph.h"
 #include <stdint.h>

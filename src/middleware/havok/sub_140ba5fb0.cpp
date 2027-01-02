@@ -1,5 +1,6 @@
 // name: hkpGroupCollisionFilter::hkpGroupCollisionFilter  // src: EXE (constructor, RTTI: sets the vtable of hkpGroupCollisionFilter)
 // Constructs hkpGroupCollisionFilter: base ctor, vtable pointers, flag byte, zero-fill of 0x80 bytes at +0x4c.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpGroupCollisionFilter.h"
 #include "types/hkpShapeCollectionFilter.h"
 #include "types/hkpRayShapeCollectionFilter.h"

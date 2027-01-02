@@ -1,5 +1,6 @@
 // hkReferencedObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkReferencedObject.h
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/Struct_140aa26b0.h"
 #include "types/hkReferencedObject.h"
 #include "global_names.h"  // global names

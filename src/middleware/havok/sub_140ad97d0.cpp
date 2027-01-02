@@ -1,5 +1,6 @@
 // name: hkbWorld::addListener  // src: HAVOK_SDK (declared in hkbWorld.h; adds a pointer to the array at +0x30)
 // Append pointer to growable array at this+0x30 (grow via sub_140aa3780 when full); returns data ptr.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <windows.h>
 #include "global_names.h"  // global names
 #include "types/hkbWorld.h"

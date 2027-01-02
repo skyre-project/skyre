@@ -1,5 +1,6 @@
 // name: hkaSkeletonMapper_IsTransformOk  // src: GUESS (confidence: medium) (whether rotation, translation and scale of an hkQsTransform are finite and valid; checkMappingLocalSpace uses it)
 // sub_140bef280: short-circuit check of three byte flags via sub_140aa50d0 / sub_140aa74e0
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 
 namespace {
 // Struct_140bef280_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)

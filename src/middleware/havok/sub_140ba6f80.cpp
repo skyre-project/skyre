@@ -1,6 +1,7 @@
 // name: hkpBallGun::hkpBallGun  // src: HAVOK_SDK (same string literals 0.921, 3 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkpBallGun::hkpBallGun(int))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ba6f80: hkpBallGun ctor - base init, sets vtable/tuning fields, name, and TLS-allocated sub-object.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpBallGun.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"

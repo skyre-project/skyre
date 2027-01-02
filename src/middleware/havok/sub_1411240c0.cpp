@@ -1,4 +1,5 @@
 // name: hkRemoteObjectProcess::addListener  // src: HAVOK_SDK (between matched neighbours of the same object 0.905, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkRemoteObjectProcess::addListener(hkRemoteObjectServerSideListener *))
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkRemoteObjectServerSideListener.h"
 #include "types/hkRemoteObjectProcess.h"
 #include <windows.h>

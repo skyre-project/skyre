@@ -1,6 +1,7 @@
 // name: hkbRagdollDriver::mapHighResPoseLocalToLowResPoseWorld  // src: HAVOK_SDK (declared in hkbRagdollDriver.h; maps the pose, then takes it to world space)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Bump-allocates two 0x30-scaled scratch blocks from the TLS Lifo arena, runs the record init/copy helpers, and releases the blocks.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkMemoryRouter.h"
 #include "types/_hk.h"
 #include "types/hkaSkeletonMapper.h"
